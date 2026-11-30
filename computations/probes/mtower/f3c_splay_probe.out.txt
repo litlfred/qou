@@ -6,11 +6,32 @@ q0 = 1.109978582751380807591669  dps = 70  K = 4  tau_k = 1.0, 0.7527021133, 0.5
    bond.n: x_k = 1/R^_k = 0.31256205163315, 0.44154554081112, 0.22988680676818, 0.044329682555086
    bond.G: x_k = 1/R^_k = 0.12334134137182, 0.30601529720446, 0.6363335913532, 2.6067405672918
 
-| nucleus | pieces | A(atom) - Sum A(pieces) | splay Sum tau Delta | bond part Sum[M(Y)-M(bond.Y)] | B = bond - splay | B (MeV, E0) | AME |
-|---|---|---|---|---|---|---|---|
-| 2H | p+bond.n | 0.0 | -1.75527162616 | 0.441548860721 | 2.19682048688 | 1.7186461 | 2.224566 |
-| 3H | p+bond.n+bond.n | 0.0 | -2.84311116363 | 0.883097721442 | 3.72620888507 | 2.9151377 | 8.481798 |
-| 3He | p+bond.p+bond.n | 0.0 | -3.0699938635 | 1.04399481536 | 4.11398867886 | 3.2185108 | 7.718043 |
-| 4He | p+bond.p+bond.n+bond.n | 0.0 | -3.98008232977 | 1.48554367608 | 5.46562600585 | 4.2759418 | 28.295673 |
+| nucleus | pieces | A(atom) - Sum A(pieces) | splay Sum tau Delta | layer k=1 splay | bond part Sum[M(Y)-M(bond.Y)] | B = bond - splay | B (MeV, Q_beta) | B (MeV, E_0 4.2275) | AME |
+|---|---|---|---|---|---|---|---|---|---|
+| 2H | p+bond.n | 0.0 | -1.75527162616 | -0.709632608764 | 0.441548860721 | 2.19682048688 | 1.7186461 | 9.2870586 | 2.224566 |
+| 3H | p+bond.n+bond.n | 0.0 | -2.84311116363 | -1.14973603722 | 0.883097721442 | 3.72620888507 | 2.9151377 | 15.752548 | 8.481798 |
+| 3He | p+bond.p+bond.n | 0.0 | -3.0699938635 | -1.18619996535 | 1.04399481536 | 4.11398867886 | 3.2185108 | 17.391887 | 7.718043 |
+| 4He | p+bond.p+bond.n+bond.n | 0.0 | -3.98008232977 | -1.53487645721 | 1.48554367608 | 5.46562600585 | 4.2759418 | 23.105934 | 28.295673 |
+
+chart-free ratios B/B(2H) (lead with these):
+  3H/2H: splay-binding 1.696   AME 3.813
+  3He/2H: splay-binding 1.873   AME 3.469
+  4He/2H: splay-binding 2.488   AME 12.72
+  -> 4He/2H fails the registered factor-2 test; the splay grows ~linearly in the piece count (no saturation).
+
+splay vs -h ln p_lambda (F10j(a), PR #10537):
+  2H  pn S=3: -h ln p = 0.10738358   -splay(K=4) = 1.7552716  ratio 16.346   -splay(k=1) ratio 6.6084
+  2H  pn S=2: -h ln p = 0.346426   -splay(K=4) = 1.7552716  ratio 5.0668   -splay(k=1) ratio 2.0484
+  2H  pn S=1: -h ln p = 0.43099704   -splay(K=4) = 1.7552716  ratio 4.0726   -splay(k=1) ratio 1.6465
+  2H  pn S=0: -h ln p = 0.51847262   -splay(K=4) = 1.7552716  ratio 3.3855   -splay(k=1) ratio 1.3687
+  4He S=0: -h ln p = 0.86123885   -splay(K=4) = 3.9800823  ratio 4.6213   -splay(k=1) ratio 1.7822
+  4He S=1: -h ln p = 0.53826649   -splay(K=4) = 3.9800823  ratio 7.3943   -splay(k=1) ratio 2.8515
+  4He S=2: -h ln p = 0.38274088   -splay(K=4) = 3.9800823  ratio 10.399   -splay(k=1) ratio 4.0102
+splay vs projector binding (F10j(b), PR #10540, R^ chart K = 1, lowest-spin blocks):
+  2H: B_proj = 0.4560020061   -splay(K=4) / B_proj = 3.8493   -splay(k=1) / B_proj = 1.5562
+  3H: B_proj = 1.194577917   -splay(K=4) / B_proj = 2.38   -splay(k=1) / B_proj = 0.96246
+  3He: B_proj = 1.056491459   -splay(K=4) / B_proj = 2.9058   -splay(k=1) / B_proj = 1.1228
+  4He: B_proj = 0.9549081802   -splay(K=4) / B_proj = 4.168   -splay(k=1) / B_proj = 1.6074
+  -> no channel coincides and no ratio is constant across nuclei: the splay defect and -h ln p_lambda DIFFER.
 
 S2 identity f(ab) - f(a) - f(b) = h ln[E(ab)/(E(a)E(b))]: max dev 3.87e-66

@@ -11,7 +11,8 @@ S2  Splay defect (f-units): Delta_k = f(Prod_i x_i) - Sum_i f(x_i) = h ln[E(Prod
     connected (Ursell) part of ln E under multiplicative composition of fugacities.
 S3  F11b pieces (p, n, G, bond.p, bond.n, bond.G) and the gg-bonded nuclei of F2c cell P
     (2H, 3H, 3He, 4He): A additivity check; splay Sum tau Delta per nucleus; binding split
-    B = Sum_nucleons M - M(atom) = Sum_i [M(Y_i) - M(bond.Y_i)] - splay. AME diagnostic only (E0 = F11b's).
+    B = Sum_nucleons M - M(atom) = Sum_i [M(Y_i) - M(bond.Y_i)] - splay. AME diagnostic only: MeV scored in Q_beta(n) = 0.78233340931 (CAL-2, owner ruling 2026-11-30; F11b's
+    `E0` constant holds this value), with the posited E_0 = 4.2275 as an alternative.
 
 Run from the repository root (uses the F11b/F2c/F6b probes on main):
     python3 computations/probes/mtower/f3c_splay_probe.py
@@ -46,8 +47,11 @@ def main():
         print(f"  {nm:>7}: x_k = 1/R^_k = " + ", ".join(mp.nstr(v, 14) for v in x[nm]))
     Mf = lambda xs: mp.fsum(tau[k + 1] * f(xs[k]) for k in range(K))
     Af = lambda xs: mp.fsum(tau[k + 1] * h * mp.log(xs[k]) for k in range(K))
-    print("\n| nucleus | pieces | A(atom) - Sum A(pieces) | splay Sum tau Delta | bond part Sum[M(Y)-M(bond.Y)] | B = bond - splay | B (MeV, E0) | AME |")
-    print("|---|---|---|---|---|---|---|---|")
+    QB = B.E0  # = Q_beta(n) = 0.78233340931 MeV (F11b names it E0)
+    E0P = mp.mpf("4.2275")  # posited E_0 (alternative, unscored)
+    res = {}
+    print("\n| nucleus | pieces | A(atom) - Sum A(pieces) | splay Sum tau Delta | layer k=1 splay | bond part Sum[M(Y)-M(bond.Y)] | B = bond - splay | B (MeV, Q_beta) | B (MeV, E_0 4.2275) | AME |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for nm, Z, N in (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)):
         order = B.F2C.flavours(Z, N)
         pieces = [order[0]] + ["bond." + fl for fl in order[1:]]
@@ -62,8 +66,30 @@ def main():
         splay = Mf(xa) - mp.fsum(Mf(x[p]) for p in pieces)
         bondpart = mp.fsum(Mf(x[fl]) - Mf(x["bond." + fl]) for fl in order[1:])
         Bv = bondpart - splay
-        print(f"| {nm} | {'+'.join(pieces)} | {mp.nstr(addA, 3)} | {mp.nstr(splay, 12)} | {mp.nstr(bondpart, 12)} | "
-              f"{mp.nstr(Bv, 12)} | {mp.nstr(B.E0 * Bv, 8)} | {B.AME[nm]} |")
+        s1 = f(xa[0]) - mp.fsum(f(x[p][0]) for p in pieces)  # tau_1 = 1
+        res[nm] = (splay, s1, Bv)
+        print(f"| {nm} | {'+'.join(pieces)} | {mp.nstr(addA, 3)} | {mp.nstr(splay, 12)} | {mp.nstr(s1, 12)} | {mp.nstr(bondpart, 12)} | "
+              f"{mp.nstr(Bv, 12)} | {mp.nstr(QB * Bv, 8)} | {mp.nstr(E0P * Bv, 8)} | {B.AME[nm]} |")
+    AME = {k: mp.mpf(B.AME[k]) for k in res}
+    print("\nchart-free ratios B/B(2H) (lead with these):")
+    for nm in ("3H", "3He", "4He"):
+        print(f"  {nm}/2H: splay-binding {mp.nstr(res[nm][2] / res['2H'][2], 4)}   AME {mp.nstr(AME[nm] / AME['2H'], 4)}")
+    print("  -> 4He/2H fails the registered factor-2 test; the splay grows ~linearly in the piece count (no saturation).")
+    # Comparison with F10j's channel probabilities (data quoted from the F10j probe outputs, not recomputed):
+    #  (a) PR #10537 @ accf63c7a, f10j_fusion_probe.out.txt: h ln p_lambda (h ln Z chart, induction H3xH3 -> H6)
+    #  (b) PR #10540 @ f62329757, f10j_rhat_probe.out.txt: projector B = h ln(R^/R^free) (R^ chart, K = 1)
+    hlnp_pn = {"S=3": "-0.10738358", "S=2": "-0.346426", "S=1": "-0.43099704", "S=0": "-0.51847262"}
+    hlnp_4He = {"S=0": "-0.86123885", "S=1": "-0.53826649", "S=2": "-0.38274088"}
+    Bb = {"2H": "0.4560020061", "3H": "1.194577917", "3He": "1.056491459", "4He": "0.9549081802"}
+    print("\nsplay vs -h ln p_lambda (F10j(a), PR #10537):")
+    for ch, v in hlnp_pn.items():
+        print(f"  2H  pn {ch}: -h ln p = {mp.nstr(-mp.mpf(v), 8)}   -splay(K=4) = {mp.nstr(-res['2H'][0], 8)}  ratio {mp.nstr(res['2H'][0] / mp.mpf(v), 5)}   -splay(k=1) ratio {mp.nstr(res['2H'][1] / mp.mpf(v), 5)}")
+    for ch, v in hlnp_4He.items():
+        print(f"  4He {ch}: -h ln p = {mp.nstr(-mp.mpf(v), 8)}   -splay(K=4) = {mp.nstr(-res['4He'][0], 8)}  ratio {mp.nstr(res['4He'][0] / mp.mpf(v), 5)}   -splay(k=1) ratio {mp.nstr(res['4He'][1] / mp.mpf(v), 5)}")
+    print("splay vs projector binding (F10j(b), PR #10540, R^ chart K = 1, lowest-spin blocks):")
+    for nm, v in Bb.items():
+        print(f"  {nm}: B_proj = {v}   -splay(K=4) / B_proj = {mp.nstr(-res[nm][0] / mp.mpf(v), 5)}   -splay(k=1) / B_proj = {mp.nstr(-res[nm][1] / mp.mpf(v), 5)}")
+    print("  -> no channel coincides and no ratio is constant across nuclei: the splay defect and -h ln p_lambda DIFFER.")
     # S2 identity check
     w = mp.mpf(0)
     for a, b in ((mp.mpf("0.3"), mp.mpf("0.8")), (mp.mpf("0.9"), mp.mpf("0.25"))):
