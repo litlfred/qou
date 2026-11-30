@@ -1,0 +1,168 @@
+# ν_q route B*, item (iv): from a 1-D density to a vector velocity (bean `qou-ff5v`)
+
+2026-11-30. Interactive research child of route B* (`qou-jvlg`), under epic `qou-qrrb`.
+Owner, verbatim, 2026-11-30: *"do all"* (answer to the card "What should B* do next?").
+Builds on `docs/audits/2026-11-30-qns-nu-q-route-b-star.md` (checks K1–K15, PR #10499)
+and the ASEP child's `computations/asep_hecke_probe.py` (PR #10498), check A6, which
+already shows the multi-species σ satisfies the Hecke and braid relations. Neither is redone.
+
+**This memo changes no paper content.**
+
+- Exact probe: [`computations/qns_nu_q_b_star_multispecies_probe.py`](../../computations/qns_nu_q_b_star_multispecies_probe.py)
+  (sympy, symbolic, no float; checks V1–V9 with negative controls, all PASS, about 2 s).
+- Lean: [`QOU/FluidDynamics/HeckeMultispeciesLift.lean`](../../folio/quantum-observable-universe/lean/QOU/FluidDynamics/HeckeMultispeciesLift.lean)
+  (`lake env lean`, 0 `sorry`, no axioms). The m = 3 case: Hecke quadratic relation,
+  left–right symmetrisation, both threshold lumpings, diagonal Euler Jacobian.
+
+## 0. Headline
+
+1. **The multi-species lift gives a vector of N − 1 copies of the 1-D model, and no new
+   transport number.** Each cumulative class η_{≥k} (species k or higher counted as a
+   particle) evolves **exactly** as the one-species tick, in both readings R1 and R2.
+   This holds per bond (V3, Lean `tick3_lump1`, `tick3_lump2`), so it holds under every
+   clock and on every chain. The transport numbers are the 1-D table of the B* memo §3,
+   component by component.
+2. **The diffusion matrix is isotropic in species space; the Euler part is not.** In weak
+   asymmetry the diffusion matrix is D = (δx²/δt)·g·I_{N−1}, with g = p₋ = 1/(q²+1) for R1
+   and g = s = [2]_q/(2q) for R2 (V2, V6). It is independent of N. The Euler fluxes
+   decouple into N − 1 Burgers equations for the cumulative densities R_k, with distinct
+   characteristic speeds (1 − q⁻²)(1 − 2R_k) (V5, Lean `euler_jacobian_diag`). Those speeds
+   are ordered by species, so the inviscid part is anisotropic.
+3. **The vector lives in species space, not in physical space.** All N − 1 components move
+   along the one lattice axis. Nothing maps N to a spatial dimension d, so N is not forced.
+   Every field on one axis has zero curl, so the lift carries no circulation.
+4. **At fixed q > 1 there is no finite viscosity tensor.** Each component is exactly 1-D
+   ASEP, which is superdiffusive in the KPZ class (V8 and Balázs–Seppäläinen 2010, cited from
+   the record, not read). A finite D exists only in the weakly asymmetric scaling, and there it is g·I.
+5. **The fair coin persists.** The R1 diagonal entry is p₋(1) = ½ at q = 1 for every N (V7).
+   No entry equals ℏ_q/2 identically.
+6. **Mass (owner: "Let B* decide").** Per component, Nelson matching gives the 1-D
+   value of K15: m = ℏ_q/(4g²δx²) at consistency (V9). **The lift adds no mass constraint.**
+   It does not imply m = 1 (see §6).
+
+Scope. Headline 1 is **scope (b) within the stated class**: the class is the multi-species
+stochastic R-matrix ASEP (R2) and stirring (R1) lifts on a 1-D chain, under any clock.
+The proved invariant is the per-bond intertwining Π_k T_N = T_2 Π_k (V3, Lean). Every
+density transport coefficient of a class η_{≥k} equals a 1-D one. Headline 3 is
+**scope (a)**: these lifts alone do not produce a spatial vector velocity. Other
+carriers were not tried: a d-dimensional bond lattice, or the Kuniba–Maruyama–Okado
+three-dimensional R / tetrahedron-equation models (§5).
+
+## 1. Corpus-grep (path 2, `folio/`; paths 1, 3–7 as in the options memo §1)
+
+| searched | found |
+|---|---|
+| `multi-species`, `multispecies`, `second-class`, `stochastic R-matrix`, `Kuniba`, `gl_N` / `gl(N)` in `folio/quantum-observable-universe/` | **nothing** in the transport or fluid chapters. `GL_n` appears only in `mass-theory/springer-fibre-convention-scope.md` (Springer fibres; unrelated). |
+| spatial dimension tied to rank or species count | nothing |
+| `docs/audits`, `computations` | the ASEP child, PR #10498: A6 shows the 3-species σ satisfies Hecke + braid, and A6b forces the Markov weights for m local states. It has no hydrodynamics. |
+
+Scope (a): no corpus block fixes N, a species-to-direction map or a vector transport coefficient.
+
+## 2. The models
+
+Local states 0 < 1 < … < N − 1 (0 = hole). N is the N of U_q(gl_N).
+
+| | R1 (corpus `prop:hecke-markov-transition`, lifted) | R2 (σ/q, Hecke-faithful; A6 convention) |
+|---|---|---|
+| bond | K = p₊·1 + p₋·P (P = site swap), species-blind | for a pair {hi, lo}: (hi, lo) → (lo, hi) with prob 1; (lo, hi) → (hi, lo) with prob q⁻²; equal species stay |
+| symmetric part (T + PTP)/2 | K itself: stirring at p₋ | **species-blind stirring at s = (1 + q⁻²)/2 = [2]_q/(2q)** (V2, Lean `tick3_symmetrised`) |
+| antisymmetric part | 0 | (1 − q⁻²)/2 × (species-ordered drift) |
+| Hecke quadratic for σ = qT | — | V1 (N = 2..5), Lean `tick3_quadratic` |
+
+## 3. Results (probe V1–V9)
+
+**V3: lumpability, the key fact.** Let π_k(a) = [a ≥ k] and let Π_k be the two-site lumping
+matrix. Then Π_k T_N = T_2 Π_k (R2) and Π_k K_N = K_2 Π_k (R1), for every k = 1..N−1 and
+N = 2..5. This is a per-bond identity, so it passes to every product and sum of bond
+operators: Poisson, brickwork and BGK clocks, any length, open or ring. V4 checks the
+full-chain generator directly (ring L = 4, N = 3; open L = 3, N = 4). *Control:* the
+non-threshold lumping a ↦ [a = 1] fails for R2 and holds for R1. Species order matters
+only in R2.
+
+**V5: Euler level.** On a ring, the uniform law on each particle-number sector of the 1-D model
+is stationary (L = 5). Translation-invariant ergodic stationary laws of ASEP on ℤ are
+Bernoulli (Liggett; record only). So the class-k current is J_k = (1 − q⁻²)R_k(1 − R_k), and
+the species currents are j_a = J_a − J_{a+1}. For N = 3, 4 the Jacobian ∂j/∂ρ is diagonal in the
+coordinates R_k = Σ_{a≥k} ρ_a, with eigenvalues (1 − q⁻²)(1 − 2R_k). The cumulative densities
+are Riemann invariants, and the system is N − 1 uncoupled inviscid Burgers equations.
+
+**V6: diffusion matrix.** The stirring part closes linearly. G η_a(x) = s·Δη_a(x) for R2's
+symmetric part and p₋·Δη_a(x) for R1, for every species a and site x (ring L = 4, N = 3).
+*Control:* the full R2 generator does not close; it has the Burgers term. So in weak
+asymmetry D = (δx²/δt)·g·I_{N−1}. D ∝ I is invariant under any linear change of
+variables, so it is the same in ρ and in R coordinates.
+
+**V7: the ½.** Diagonal entries at q = 1: ½ (R1) and 1 (R2), for every N.
+
+**V8: no finite viscosity at fixed q > 1.** ∂²J_k/∂R_k² = −2(1 − q⁻²), which is zero iff q = 1.
+Each component is exactly 1-D ASEP (V3). At fixed q ≠ 1 its integrated current variance grows
+as t^{2/3} (Balázs–Seppäläinen 2010; record only). So the Green–Kubo diffusivity diverges.
+
+**V9: mass.** See §6.
+
+## 4. Answers to the brief
+
+**Isotropic or anisotropic viscosity tensor?** Both, in different parts. The dissipative part
+(weak asymmetry) is exactly isotropic in species space, D = g·I_{N−1}, because the symmetric part
+of the Hecke tick is species-blind stirring (V2). The inviscid part is anisotropic: each
+species class has its own characteristic speed (V5). At fixed q > 1 the dissipative part does
+not exist as a finite tensor (V8). Note the rank. D_ab is a rank-2 *diffusivity* on densities. A
+d-dimensional Newtonian viscosity is a rank-4 tensor acting on ∂_i u_j, with shear and bulk
+parts. The species lift supplies no candidate for the shear part.
+
+**Which N maps to d? Is it forced?** No N maps to d. The N − 1 components are conserved
+species charges, and all of them move along the same axis. Nothing in U_q(gl_N), the
+stochastic R-matrix or the corpus ties N − 1 to a spatial dimension (§1; scope (a)). Setting
+N − 1 = d by hand would be a free choice, and it was not made. The ½ would not depend on it:
+by V6 every diagonal entry is g, whatever N.
+
+**Does the ½ / fair-coin structure persist?** Yes, exactly, for every N (V7). It persists
+because each class η_{≥k} *is* the 1-D model (V3). The lift cannot change it.
+
+**Does the viscosity act on u (current velocity) or on w (drift)?** (Route C question, relayed
+by the parent.) D multiplies Δρ, so it is a density diffusivity. In Nelson's decomposition
+the forward drift is b = v + D∇ln ρ: the current velocity v plus the osmotic velocity. The
+lattice D therefore enters through the osmotic part of the drift w = b, not as a viscosity
+acting on the current velocity v. Circulation quantisation lives in v and needs a curl. In this
+lift every field lives on one axis, so the curl is identically zero (scope (a)).
+
+## 5. What would be needed, and what was not tried
+
+A spatial vector velocity needs bonds in d ≥ 2 directions. Type-A Hecke relations need a
+linear order of strands, and a square lattice's bonds are not a Coxeter chain. Two candidate
+carriers were not tried here: (i) one Hecke chain per lattice axis with a cross-axis coupling;
+(ii) the Kuniba–Maruyama–Okado multi-species models from the tetrahedron equation, whose
+three-dimensional R acts on layers. Both are known from records only (arxiv.org is blocked;
+nothing read or ingested). Either would be a new modelling choice, and the owner should be
+asked before one is pursued.
+
+## 6. The mass, and the m = 1 warning (owner: "Let B* decide"; "it m=1 is result---- warn me")
+
+Per component, Nelson matching ν = (δx²/δt)·g = ℏ_q/(2m) gives m_N = ℏ_q δt/(2δx² g). Requiring
+consistency with q-PV = NT (m_PV = T_q δt²/δx², T_q = ℏ_q) forces δt = 1/(2g) and
+m = ℏ_q/(4g²δx²), the 1-D K15 value, for every component and every N (V9). **B*'s choice from
+the list {1, ℏ_q, ℏ_q[n]_q, [n]_q/ℏ_q, none}: the lift adds "none", that is, no new constraint.**
+The 1-D answer stands: m → ℏ_q at leading order (δx = 1), not exact.
+
+**m = 1 does not follow from the lift.** One sub-case comes close. R2 with s(1) = 1 at q = 1,
+at the consistent δt = 1/(2s) = ½, gives m = ℏ_q/(4s²δx²) → ℏ_q/4 at δx = 1, not 1.
+Anti-fit audit of every chart, unit and normalisation behind V1–V9:
+
+| choice | value | forced? | could it have been tuned toward ℏ_q/2 or m = 1? |
+|---|---|---|---|
+| number of states N | 2..5 checked; results N-independent | not forced; nothing depends on it | no: V3 and V6 make every transport number N-independent |
+| Poisson rate per bond | 1 | convention, as in the B* memo | rescales δt only, which consistency fixes |
+| lattice spacing δx | 1 | **not forced** (as in the B* memo §9) | yes in principle: m ∝ 1/δx². Not used for that. |
+| δt | 1/(2g) | forced by m_PV = m_N | no |
+| T_q | ℏ_q | corpus `def:quantum-temperature` | no |
+| species order (hi drifts right) | A6 convention | a mirror choice; flips the sign of the drift only | no: D is mirror-symmetric (V2) |
+| Bernoulli stationarity | Liggett, record only | theorem (cited, not read) | no |
+
+## 7. Sources (records only; arxiv.org blocked; nothing ingested)
+
+Alcaraz–Rittenberg, *Phys. Lett. B* 314 (1993) (Hecke ↔ exclusion). Liggett, *Interacting
+Particle Systems* (1985), Ch. VIII (ASEP invariant measures). Balázs–Seppäläinen, *Ann. Math.*
+171 (2010) (order of current variance in ASEP, t^{2/3}). Kuniba–Maruyama–Okado, multi-species
+TASEP/ASEP and the tetrahedron equation (2015–2016 papers). Spohn, *J. Stat. Phys.* 154 (2014)
+(nonlinear fluctuating hydrodynamics, multi-component). None was read in full here. The
+lumpability (V3) is proved here directly and does not depend on any of them.
