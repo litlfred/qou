@@ -6,6 +6,7 @@ export default proposition({
   title: "Towers of networks: effective resistance along Kron-exact towers, and free and wired limits",
   uses: ["def:electrical-network", "prop:kron-reduction", "prop:kennelly-stellar-exact"],
   cites: ["lyons-peres2016"],
+  proofs: ["prf:kron-tower-resistance"],
   tags: ["electrical-network", "kron-reduction", "inverse-system", "dedekind-cut", "dirichlet-principle"],
   authorNotes: [
     {
