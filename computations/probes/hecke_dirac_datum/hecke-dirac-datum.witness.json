@@ -288,9 +288,7 @@
     }
   ],
   "description": "qou-2k68 step (1): boost covariance of braid-attached Hecke Dirac data, routes 1 (Bridge A KZ), 2 (JM Reeb Laplacian + ad_beta), 3 (Stokes)",
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "workdps": 80,
+  "workdps": "80",
   "predictions": {
     "R2a": true,
     "R2b": true,
@@ -322,5 +320,15 @@
     "A_half_over_b2": "9*(c**2*q**4 + 2*c**2*q**2 + c**2 - 2*c*q**4 - 2*c + q**4 + 1)/(q**2 + 1)**2",
     "C_half_over_b2": "24*q**2/(q**2 + 1)**2",
     "A_plus_cq2_C_half_over_b2": "3*(3*c**2*q**6 - 6*c**2*q**5 + 9*c**2*q**4 - 12*c**2*q**3 + 9*c**2*q**2 - 6*c**2*q + 3*c**2 - 6*c*q**6 + 12*c*q**5 - 6*c*q**4 - 6*c*q**2 + 12*c*q - 6*c + 3*q**6 - 6*q**5 + 3*q**4 + 11*q**2 - 6*q + 3)/((q - 1)**2*(q**2 + 1)**2)"
-  }
+  },
+  "scriptFile": "hecke_dirac_datum_probe.py",
+  "scriptHash": "0359dc859fc8",
+  "scriptCommitSha": "59ade69980856c900ec671af1acca5a23cd72976",
+  "commitSha": "62c0bd1a7eeef4a062839f881b9d66b7fba06817",
+  "engine": "sympy",
+  "computedAt": "2026-11-30T12:29:43.808732+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

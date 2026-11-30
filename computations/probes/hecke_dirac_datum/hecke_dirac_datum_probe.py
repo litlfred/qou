@@ -298,7 +298,7 @@ def main():
     out.update({
         "description": "qou-2k68 step (1): boost covariance of braid-attached Hecke Dirac data, "
                        "routes 1 (Bridge A KZ), 2 (JM Reeb Laplacian + ad_beta), 3 (Stokes)",
-        "q0Anchor": "proton", "q0Value": q0s, "workdps": 80,
+        "workdps": "80",
         "predictions": preds,
         "route1": {"n2": {k: str(v) for k, v in k1[2].items()},
                    "n3": {k: str(v) for k, v in r.items()},
@@ -306,6 +306,9 @@ def main():
                    "A_half_over_b2": str(sp.factor(A_half)), "C_half_over_b2": str(sp.factor(C_half)),
                    "A_plus_cq2_C_half_over_b2": str(sp.factor(covar_half))},
     })
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="sympy",
+                                            q0_anchor="proton")
     p = HERE / "hecke-dirac-datum.witness.json"
     p.write_text(json.dumps(out, indent=2, default=str) + "\n")
     print("wrote", p)
