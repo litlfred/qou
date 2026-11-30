@@ -1,0 +1,4 @@
+K=1: S_atom/A=1.245096922 S_free/A=1.931421285 (free-atom)/A=0.6863243632 | Ursell atom = S_atom - singles = -1.341859471  free = 0.03078925578
+K=2: S_atom/A=2.050626273 S_free/A=3.017560154 (free-atom)/A=0.9669338808 | Ursell atom = S_atom - singles = -2.490830693  free = -0.5569629309
+K=3: S_atom/A=3.590168849 S_free/A=4.86836288 (free-atom)/A=1.278194031 | Ursell atom = S_atom - singles = -3.263876492  free = -0.7074884293
+K=4: S_atom/A=9.084622198 S_free/A=10.89646164 (free-atom)/A=1.811839443 | Ursell atom = S_atom - singles = -1.058928232  free = 2.564750654
