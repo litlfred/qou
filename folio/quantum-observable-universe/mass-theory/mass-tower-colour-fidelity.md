@@ -18,11 +18,11 @@ $$
 
 This form is provisionally adopted for production, with the unsubtracted vacuum form and the colour weights $w_k$ as a provisional principle. It remains under research, and its four ingredients have different status.
 
-1. **The slot functional $f$ is derived**, conditional on premise P. It is the symmetric Jackson integral of $\ln(1+t)/t$ and the $K$-normalised trace-log on the Verma module $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)). Premise P and the log-determinant form of the radial factor are conjectural ([Verma origin](#conj:mtower-verma-origin)).
+1. **The slot functional $f$ is derived**, conditional on premise $P_f$, bar covariance of the slot functional. It is the symmetric Jackson integral of $\ln(1+t)/t$ and the $K$-normalised trace-log on the Verma module $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)). Premise $P_f$ and the log-determinant form of the radial factor are conjectural ([Verma origin](#conj:mtower-verma-origin)).
 2. **The orientation $x_k = 1/\hat R_k$ is forced.** When $\hat\omega_k$ is a positive state, Cauchy–Schwarz gives $\hat\omega_k(W)^2 \le \hat\omega_k(W^\dagger W)$. So $\hat R_k \ge 1$ and $x_k \in (0, 1]$, inside the disc of convergence of $f$. Among the tower charts tested, this is the only one whose entries stay in the base ring: $[k+1]_q$ enters only in a numerator.
 3. **The colour weights $w_k$ are a named choice, adopted as a provisional principle.** They are positive and invariant under $q \mapsto q^{-1}$, they lie in the base ring, and their total is finite: $\sum_{k\ge 0} w_k = [2]_q^2$. Of the candidates tested, they are the only ones meeting every derived constraint, but they are not forced. Combining the colour levels with these weights is itself a choice.
 4. **The vacuum convention is provisionally the unsubtracted form; its derivation is open.** The unsubtracted $\mathcal M$ is non-negative. The subtracted form's sign is not forced, and switching between the two flips every binding.
 
-Still to be derived: how the colour levels are combined, the vacuum form, and premise P. The scale in MeV is not derived but chosen: the binding unit is the calibration $Q_\beta(n)$.
+Still to be derived: how the colour levels are combined, the vacuum form, and premise $P_f$. The scale in MeV is not derived but chosen: the binding unit is the calibration $Q_\beta(n)$.
 
 With $x_k \in [0,1]$ the series converges absolutely and $0 \le \mathcal M(W) \le [2]_q^2$, because $0 \le f(x) \le x$ for $x \ge 0$.
