@@ -261,8 +261,10 @@ Split: this session does (2). Child `session_01EucfRn1kiBwRDhYd5QQjgD` does (3),
   a = −q⁻¹ for σ and a = −q for σ⁻¹, the two roots of 1 + [2]_q a + a² (K16). The ν_q lead's "positive
   conductance {q, q⁻¹} at δ = −[2]_q" is the same statement under e ↦ −e. The negative a in the
   corpus sign is a **positive** rate: e = qU with U the bond generator, so 1 + a e = 1 − (−aq)U.
-  *Flag:* `MathlibExt/Electrical/NonabelianKron.lean` mentions an "owner's sign convention
-  e′ = −e". No owner-rulings row records it (grep). Owner-gated, not edited.
+  *Resolved flag:* `MathlibExt/Electrical/NonabelianKron.lean` cites an "owner's sign convention
+  e′ = −e". The owner confirmed it on 2026-11-30 (card answer "Yes, record it"), and it is
+  recorded in owner-rulings.md on PR #10506. In that convention, the electrical parameter of σ
+  is a′ = +q⁻¹ and of σ⁻¹ is a′ = +q.
 - **E2, positivity picks the crossing.** 1 + a e is stochastic iff a ∈ [−q⁻¹, 0] (K17). σ sits on the
   boundary (its hop is certain). σ⁻¹ has stay probability 1 − q² < 0, so it is **not** a Markov tick
   for q > 1. A stochastic carrier uses σ only. The Keller–Dykhne σ_eff = √(q·q⁻¹) = 1 for a
