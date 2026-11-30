@@ -90,4 +90,4 @@ The [Master Reference Atlas](#app:knot-periodic-table) and the [Notation, Glossa
 Readers mainly interested in particle and nuclear computations and their comparison with experiment can read [Braids and Knots](#chap:path-integrals-braiding), the [mass chapters](#chap:mass-theory) and [Physical Observations](#chap:observations) first, taking the axioms of Part I through the concrete dictionary $\mathcal{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$. Readers interested in the axiomatics read Part I in order.
 
 **Calibration.**
-The three calibration inputs and the standard against which every comparison is judged are stated in [Mathematics and measurement](#sec:introduction-mathematics-measurement) above; every other mass ratio, binding energy, and coupling is computed rather than fitted.
+The three calibration inputs and the standard against which every comparison is judged are stated in [Mathematics and measurement](#prose:intro-model-and-measurement); every other mass ratio, binding energy, and coupling is computed rather than fitted.

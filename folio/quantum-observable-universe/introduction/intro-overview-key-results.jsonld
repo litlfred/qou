@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-introduction-overview-key-results",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:introduction-overview-key-results",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/sec-introduction-philosophical-ramblings",
+    "papers/quantum-observable-universe/blocks/sec-introduction-physics",
+    "papers/quantum-observable-universe/blocks/sec-introduction-mathematics",
+    "papers/quantum-observable-universe/blocks/sec-chapter-overview"
+  ],
+  "text": "intro-overview-key-results.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
