@@ -2,7 +2,12 @@
 
 Owner 2026-11-30: "Revisit gg rule", then "no approbal given yet -- changes to selection rule",
 then "justepxlore options see compute results".  So: NO selection, NO adoption, NO rule change.
-The 2026-11-15 gg rule and the 2026-11-25 cheapest-passing selection stand.  AME is a diagnostic
+The 2026-11-21 ruling (single-crossing letters superseded; their results are a bond-count
+diagnostic only) and the 2026-11-25 cheapest-passing selection (card 1, #9426) stand.  [Corrected:
+an earlier draft cited a "2026-11-15 gg ruling"; no such row exists.]  Columns (a) and (b) are the
+ribbon colour tower (conjugation and framed Markov exact), the principled columns.  Column (c),
+Q1 mass = Sum_k g(1/R_k), is a labelled RESEARCH column only: owner 2026-11-30 rejected it as the
+carried form ("It fails the Markov moves and conjugation. --> NO I DO NOT WANT").  AME is a diagnostic
 column only (Phase A's log-law B, copied from the witness), never a selector.
 
 Pre-registered (posted to the owner before computing):
