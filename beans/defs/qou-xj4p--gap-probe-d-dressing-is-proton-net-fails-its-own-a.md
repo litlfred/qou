@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-24T20:49:37Z
-updated_at: 2026-11-25T16:23:36Z
+updated_at: 2026-11-30T12:07:23Z
 ---
 
 Found by the 2026-11-24 paper-compute refresh (PR #9395, branch `claude/compute-refresh-2026-11-24`, main `dd5f163edbd`). `computations/probes/probe-d-dressing-is-proton-net.witness.json` was self-stale. Re-running the current producer `computations/probes/probe_d_dressing_is_proton_net.py` (exit 0) writes `allPassed: false`. The refreshed witness was **NOT committed** (owner decision 2026-11-24, "D2 commit all 42": hold producers that fail their own assertion). Main still carries the old passing witness.
@@ -78,3 +78,6 @@ Choosing among these by residual would be selection against the target; not done
 DONE: #9421 merged (probe-d cone on the log law, scoped); #9423 merged (Lean LogFormUniqueness). #9426 draft, head 963c58bc0b4 plus child pushes: gamma-gamma deuteron probes, first run + Phase A all bonds + card-1 selection (V^3 x V^3, bond V(2)^3, B = 0.0063 MeV, -99.7 %); four card rulings in owner-rulings.md.
 IN FLIGHT: child session_01EucfRmaNiqxRg52fQZeNVB, Phase B (4-strand nucleons, 8 strands) + card 2 (A net(p)/net(n) match, B bar pair, D all pairs), on branch claude/gg-deuteron-bond-20261125. Child session_01EucfRntKGFoPCof8huHo3z, deep binding-error budget (docs/audits/2026-11-25-binding-error-budget.md).
 NEXT: (1) collect Phase B results; if not run, run 'cd computations/probes/gg_deuteron_bond && PYTHONPATH=<repo>/tools/qou-substrate/python:<repo>/computations python3 -u gg_deuteron_flavoured_probe.py 6 | tee /tmp/ggdB.log' (est. 10-30 min). (2) Flip #9426 to ready once Phase B is in and the gates are green. (3) Keep this bean OPEN: the deuteron binding is unexplained (keV on gamma-gamma bonds vs 2.22 MeV).
+
+
+2026-11-30: #9426 closed in favour of salvage #9490 (merged 2026-11-27); gamma-gamma deuteron probes, Phase A, card-1 selection now on main. Error budget on main via #9443. Phase B child (session_01EucfRmaNiqxRg52fQZeNVB) stopped on the weekly limit 2026-11-25 with unpushed work; resumed 2026-11-30 with instructions to port onto a fresh branch from main and check overlap with qou-n93b first. Stays open: deuteron binding unexplained.
