@@ -38,6 +38,11 @@ Results, all over a generic field `K` (§7c), with `q ≠ 0`:
    one-particle gap `(1 + q⁻²) − 2q⁻¹` equals `(1 − q⁻¹)² = ℏ_q²`
    (`gap_limit_eq_hbar_sq`, corpus `ℏ_q = (q − 1)/q`).
 
+Prior art: sufficiency of the weight `(1, q²)` at every level, in the Jimbo-`Ř`
+gauge, is `BraidKnotOctonion/TensorMarkovModel.lean` (`trace_markov`). The XXZ
+anisotropy is `QOU/Confinement/TLIsXXZChain.lean` (`xxzAnisotropy_eq`). New here:
+the stochastic (ASEP) gauge, the converse in item 4, and the `ℏ_q²` gap.
+
 The braid relation on three sites, the Markov property on `H_3, H_4`, the blocking
 measure, the `N`-independence of the gap, self-duality and the type-B boundary
 relation are exact sympy checks in the probe (A1–A10). They are not restated here.
