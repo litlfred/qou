@@ -1,4 +1,4 @@
-Every algebraic construction possesses a Markov chain counterpart. The Hecke algebra $H_n(R, q)$ is simultaneously a space of braid-group representations and stochastic transition operators.
+Every algebraic construction possesses a Markov chain counterpart. The Hecke algebra $H_n(R, q)$ carries both braid-group representations and stochastic transition operators. These are different objects: the stochastic operator $K_i$ of the transition proposition does not satisfy the braid relation.
 
 ## SYT paths on the Young graph
 
@@ -8,7 +8,7 @@ The generator $\sigma_i \in B_n$ acts via $\rho_\lambda(\sigma_i)$, whose non-ze
 
 Two compatible pictures coexist:
 1. **Amplitude picture.** Amplitudes evolve a complex state vector on the SYT path space. The Jones polynomial is the closed-path sum over all SYT paths, matching the structure of a Feynman path integral.
-2. **Probability picture.** Summing amplitudes through spectral idempotents yields the classical stochastic operator $K_i$, which targets the Mallows measure.
+2. **Probability picture.** Summing amplitudes through spectral idempotents yields the classical stochastic operator $K_i$. It is doubly stochastic, so it targets the uniform measure on $S_n$, not the Mallows measure.
 
 The quadratic Hecke relation bridges these pictures. The amplitudes living on SYT edges square to the Boltzmann weights of the classical chain.
 
@@ -29,6 +29,6 @@ Each Markov step evaluates one Hecke crossing into its symmetric or antisymmetri
 
 ## Continuous-time limit
 
-In the continuous limit, the Markov chain becomes the asymmetric simple exclusion process (ASEP). The ASEP generator sums the Hecke algebra elements. The stationary distribution is the Mallows measure, which weights each permutation by $q$ raised to its inversion number.
+In the continuous limit, the braiding reading $\sigma_i/q$, not $K_i$, becomes the asymmetric simple exclusion process (ASEP): across each bond the move that creates an inversion has rate $1$ and the reverse move has rate $q^{-2}$. The ASEP generator sums the Hecke algebra elements. The stationary distribution is the Mallows measure, which weights each permutation by $q^2$ raised to its inversion number, that is by $Q^{\mathrm{inv}}$ with $Q = q^2$ the parameter of $(T - Q)(T + 1) = 0$. The chain $K_i$ has the uniform measure instead.
 
 Physical observables represent expectations under this measure, computed via the Markov trace.
