@@ -23,7 +23,7 @@ computed by the probes, not here), and its unconditional analytic facts:
 What is a CHOICE and not derived (stated in the paper block): the weights `w_k` (the only tested
 candidate meeting the derived constraints, not forced), and the vacuum convention (`towerMass`
 unsubtracted vs `towerMassSubtracted`). The functional `f` is derived conditionally on premise P
-(prop:mtower-radial-trace-log). Production compute is unchanged. No `sorry`, no axiom.
+(prop:mtower-radial-trace-log). Provisionally adopted for production (owner, 2026-11-30), with `towerMass` (form F). No `sorry`, no axiom.
 -/
 
 namespace QOU.MTower.ColourFidelity
