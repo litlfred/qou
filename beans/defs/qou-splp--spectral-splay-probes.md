@@ -1,0 +1,11 @@
+---
+# qou-splp
+title: Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)
+status: todo
+type: task
+created_at: 2026-11-30T19:15:00Z
+updated_at: 2026-11-30T19:15:00Z
+parent: qou-mfx2
+---
+
+Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), row P12. Two no-fitting probes: (A) u_k = E^{-1}(J~_k) and the splay defect x_XY vs x_X (+)_f x_Y as a binding measure, using F13's F_f = (E-1)^* Gm; (B) Zelevinsky / Temperley-Lieb character splay of two nucleons [2,1]*[2,1] -> [4,2] + [3,3] in TL_6(q) and 4N -> [6,6] in TL_12. Diagnostic AME only; nothing chosen by binding.
