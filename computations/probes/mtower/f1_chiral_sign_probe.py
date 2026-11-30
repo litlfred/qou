@@ -12,6 +12,16 @@ chiral choices; each is applied here to the WHOLE word (atom and free alike), no
   C4  right norm   R_k from tau(E_k(x) E_k(x)^+) instead of tau(E_k(x)^+ E_k(x))
   C5  C1 o C3  (mirror and flip)
   C6  C2 o C3
+  C7  braid dagger  x^+ = sum c_w T_w^{-1}  (sigma^+ = sigma^-1: the mirror AS the adjoint), instead of
+      F3's T_w -> T_{w^-1}. R_k = tau(E_k^+ E_k)/tau(E_{k-1}^+ E_{k-1}) with this dagger.
+
+C3, C5, C6 destroy the cut structure (letters of high generators come first), so their pieces are the
+whole word; they are computed for A <= 3 only, on the full word.
+
+SIGN LEMMA (why no word-level chirality can flip the sign under F3's dagger): tau is a positive trace at
+q0 and E_k commutes with that dagger (F3: [E,+] = 0), so E_k is the tau-orthogonal projection onto H_k
+and E_{k-1} = E_{k-1} E_k. Hence tau(E_{k-1}^+E_{k-1}) <= tau(E_k^+E_k), i.e. R_k >= 1 for every slot of
+every word. A free interface slot is empty (R = 1), so g(R_atom) >= 0 = g(R_free) and B_der <= 0.
 
 g = f - f(1), f = -Li_2^q(-.). Pieces are computed locally (piece locality is re-checked against the
 full word for 2H under every choice). No fitting; AME B/A appears only as a rank order.
@@ -51,8 +61,29 @@ def ratios_right(x, n):
     return [N[k] / N[k - 1] for k in range(1, n + 1)]
 
 
+def braid_dag(x):
+    """x^+ = sum c_w T_w^{-1}; T_w^{-1} = T_{g_l}^{-1} ... T_{g_1}^{-1}, T_g^{-1} = T_g - h."""
+    out = {}
+    for w, c in x.items():
+        gens = F3.reduced_word(w)
+        y = X.word_elem([(mp.mpf(1), -h, gg) for gg in reversed(gens)], len(w))
+        for v, cv in y.items():
+            out[v] = out.get(v, 0) + c * cv
+    return out
+
+
+def ratios_braid(x, n):
+    Es = [F3.E(x, k, n) for k in range(n, 0, -1)][::-1]
+    t0 = X.tau(x)
+    N = [X.tau(F3.mul({tuple(range(n)): t0}, {tuple(range(n)): t0}))] + \
+        [X.tau(F3.mul(braid_dag(Ek), Ek)) for Ek in Es]
+    return [N[k] / N[k - 1] for k in range(1, n + 1)]
+
+
 def ratios(w, n, right):
     x = X.word_elem(w, n)
+    if right == "braid":
+        return ratios_braid(x, n)
     return ratios_right(x, n) if right else F3.ratios(x, n)[0]
 
 
@@ -72,7 +103,9 @@ CHOICES = {
     "C2": (lambda w, n: hecke_inv(w), False), "C3": (lambda w, n: flip(w, n), False),
     "C4": (lambda w, n: w, True), "C5": (lambda w, n: flip(mirror(w), n), False),
     "C6": (lambda w, n: flip(hecke_inv(w), n), False),
+    "C7": (lambda w, n: w, "braid"),
 }
+FLIPPED = {"C3", "C5", "C6"}
 BA_REF = {"2H": 1.112, "3H": 2.827, "3He": 2.573, "4He": 7.074, "6Li": 5.332, "7Li": 5.606,
           "8Be": 7.062, "9Be": 6.463, "10B": 6.475, "11B": 6.928, "12C": 7.680}
 
@@ -97,15 +130,21 @@ def main():
         wf = M.atom_braid_word_3A(Z, N, q=X.q, include_inter=False)
         row = []
         for c, (T, right) in CHOICES.items():
+            if c in FLIPPED and A > 3:
+                row.append(None)
+                continue
             Sa = mp.fsum(g(r) for r in R_pieces(T(wa, n), n, right))
             Sf = mp.fsum(g(r) for r in R_pieces(T(wf, n), n, right))
             BA[c][name] = (Sf - Sa) / A
             row.append(BA[c][name])
-        print(f"{name:>4} " + " ".join(f"{s(b, 7):>12}" for b in row))
+        print(f"{name:>4} " + " ".join(f"{s(b, 7) if b is not None else '-':>12}" for b in row))
     print()
     rb = {k: i for i, k in enumerate(sorted(BA_REF, key=BA_REF.get))}
     print(f"{'choice':>6} {'all B>0':>8} {'12C/4He':>10} {'Spearman (order only)':>22}")
     for c in CHOICES:
+        if c in FLIPPED:
+            print(f"{c:>6}  (A <= 3 only; see table)")
+            continue
         ra = {k: i for i, k in enumerate(sorted(BA[c], key=BA[c].get))}
         nn = len(ra)
         rho = 1 - mp.mpf(6) * sum((ra[k] - rb[k]) ** 2 for k in ra) / (nn * (nn * nn - 1))
@@ -117,6 +156,8 @@ def main():
         n = 3 * (Z + N)
         wa = M.atom_braid_word_3A(Z, N, q=X.q, include_inter=True)
         for c, (T, right) in CHOICES.items():
+            if c in FLIPPED:
+                continue
             Ra = R_pieces(T(wa, n), n, right)
             Rf = R_pieces(T(M.atom_braid_word_3A(Z, N, q=X.q, include_inter=False), n), n, right)
             diff = [(k, Ra[k]) for k in range(n) if abs(Ra[k] - Rf[k]) > mp.mpf(10) ** -40]
