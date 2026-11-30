@@ -1,0 +1,291 @@
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import QOU.Core.LawvereCut
+
+/-!
+# Tower spectra without ℝ: conditional wraps, unit-modulus braid letters, isoradial angles
+
+Owner, 2026-11-30 (via the M_tower lead), verbatim: *"can we do redo not in \R but w/ cat R and
+Lauwere/dedekind cuts like? ith no sorry, that the tower's conditional-expectation operators have
+real spectra. Unit-modulus eigenvalues, the angles an isoradial layout needs"*. Redoes the claims of
+PR #10488 (`EigenphaseAlgebraicNoGo.lean`, `pdix_conditional_wrap_probe.py`, bean `qou-pdix`).
+
+Everything is over an **arbitrary field / ordered field `K`**; `ℝ`, `√`, `cos` and `π` never occur.
+`q` is an element of `K` (for instance `q` itself in an ordering of `ℚ(q)`, or a rational point), and
+where an order fact is needed it is decided from the probes of a `QOU.Core.LawvereCut.Cut` that
+contains `q`, by rational certificates, as in `QOU.Core.TarskiSign`.
+
+## L1. Conditional wraps have spectra in the base field
+For `σ₁ ∈ H₂ ⊂ H₃ ∋ σ₂` with `σᵢ² = hσᵢ + 1`, the braid relation, the conditional expectation
+`E` onto `H₂` with `E 1 = 1`, `E σ₂ = z` and the `H₂`-bimodule property:
+* `wrap_plus`: `Φ₊(x) = E(σ₂ x σ₂)` has eigenvectors `1 ↦ (1 + hz)·1`, `σ₁ − z ↦ hz·(σ₁ − z)`;
+* `wrap_minus`: `Φ₋(x) = E(σ₂ x σ₂⁻¹)` has eigenvectors `1 ↦ 1`, `σ₁ − z ↦ 0`.
+So both spectra lie in `K` itself (rational functions of `q`), the strongest form of "real".
+`wrap_signs`: for `1 < q`, `0 < hz` and `1 < 1 + hz` (convention D, `z = q³/(q²+1)`);
+`wrap_signs_of_cut`: decided by one accepted lower probe `a > 1`.
+
+## L2. Unit-modulus eigenvalues of the γγ letter `V = σ₁σ₂⁻¹`, φ⁻¹ ≤ q ≤ φ
+A rational 2×2 model of the `(2,1)` block: `σ₁ ↦ [[q,1],[0,−q⁻¹]]`, `σ₂ ↦ [[−q⁻¹,0],[1,q]]`
+(`hecke₁`, `hecke₂`, `braid`). `M = σ₁σ₂⁻¹` (F2c's `V(s)`) has `det M = 1`,
+`tr M = −(q⁴ − q² + 1)/q²`, and `M² − (tr M) M + 1 = 0`. Its discriminant factors as
+`tr² − 4 = (q²−q−1)(q²−q+1)(q²+q−1)(q²+q+1)/q⁴` (`disc_factor`), so for `q > 0`
+`tr² ≤ 4 ↔ q² ≤ q + 1 ∧ 1 ≤ q² + q` (`unit_window`): the golden window `φ⁻¹ ≤ q ≤ φ`, with no `√5`.
+`tr² ≤ 4` with `det = 1` is exactly "both eigenvalues on the unit circle" (they are `e^{±iθ}`
+in any real closure). The figure-eight letter `M²` and the γγ bond `V³ = M³` inherit it
+(`pow2_disc`, `pow3_disc`). (In the 1-dimensional blocks `(3)`, `(1³)` the letter acts by `1`.)
+`unit_window_of_cut`: the window is decided by a lower probe `a` (`1/2 ≤ a`, `1 ≤ a² + a`) and an
+upper probe `b` (`b² ≤ b + 1`); `q0_window` checks the rational probes `11/10`, `111/100`.
+
+## L3. Isoradial angle as an element of `K`
+`cos θ = tr/2 ∈ K` and `tan²θ = (4 − tr²)/tr² ∈ K`, `0 ≤ tan²θ ≤ …` in the window (`tan_sq_nonneg`).
+Kenyon's conductance `c = tan θ` is the nonnegative root of `c² = tan²θ`: an algebraic cut over `K`.
+Its existence as an element needs a real-closed `K` (or a `TarskiSign.gonshorCut` once a root is
+given); that step is **not** done here.
+
+No empirical value enters this file.
+-/
+
+namespace QOU.MTower.F8.LawvereSpectra
+
+open Matrix QOU.Core.LawvereCut
+
+/-! ## L1. Conditional wraps -/
+
+section Wraps
+
+variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+
+theorem wrap_plus (E : A →ₗ[K] A) (s1 s2 : A) (h z : K)
+    (hs1 : s1 * s1 = h • s1 + 1) (hs2 : s2 * s2 = h • s2 + 1)
+    (hbr : s2 * s1 * s2 = s1 * s2 * s1)
+    (hE1 : E 1 = 1) (hEs : E s2 = z • 1)
+    (hbi : ∀ x, E (s1 * x * s1) = s1 * E x * s1) :
+    E (s2 * 1 * s2) = (1 + h * z) • (1 : A) ∧
+      E (s2 * (s1 - z • 1) * s2) = (h * z) • (s1 - z • 1) := by
+  constructor
+  · rw [mul_one, hs2, map_add, map_smul, hEs, hE1, smul_smul, add_smul, one_smul, add_comm]
+  · have e1 : s2 * (s1 - z • 1) * s2 = s1 * s2 * s1 - z • (s2 * s2) := by
+      rw [mul_sub, sub_mul, ← hbr, mul_smul_comm, smul_mul_assoc, mul_one]
+    have e2 : E (s1 * s2 * s1) = z • (s1 * s1) := by
+      rw [hbi, hEs, mul_smul_comm, smul_mul_assoc, mul_one]
+    rw [e1, map_sub, e2, map_smul, hs2, map_add, map_smul, hEs, hE1, hs1]
+    simp only [smul_add, smul_sub, smul_smul]
+    rw [show z * (h * z) = h * z * z by ring, show z * h = h * z by ring]
+    abel
+
+theorem wrap_minus (E : A →ₗ[K] A) (s1 s1' s2 s2' : A) (z : K)
+    (hi1 : s1' * s1 = 1) (hi2 : s2 * s2' = 1)
+    (hbr : s2 * s1 * s2 = s1 * s2 * s1)
+    (hE1 : E 1 = 1) (hEs : E s2 = z • 1)
+    (hbi : ∀ x, E (s1' * x * s1) = s1' * E x * s1) :
+    E (s2 * 1 * s2') = (1 : A) ∧ E (s2 * (s1 - z • 1) * s2') = 0 := by
+  -- σ₂σ₁σ₂⁻¹ = σ₁⁻¹σ₂σ₁
+  have hconj : s2 * s1 * s2' = s1' * s2 * s1 := by
+    calc s2 * s1 * s2' = s1' * (s1 * (s2 * s1 * s2')) := by
+          rw [← mul_assoc s1', hi1, one_mul]
+      _ = s1' * (s1 * s2 * s1 * s2') := by simp only [mul_assoc]
+      _ = s1' * (s2 * s1 * s2 * s2') := by rw [hbr]
+      _ = s1' * s2 * s1 := by rw [mul_assoc (s2 * s1) s2 s2', hi2, mul_one, ← mul_assoc]
+  constructor
+  · rw [mul_one, hi2, hE1]
+  · rw [mul_sub, sub_mul, hconj, mul_smul_comm, smul_mul_assoc, mul_one, hi2, map_sub, hbi,
+      hEs, map_smul, hE1, mul_smul_comm, smul_mul_assoc, mul_one, hi1, sub_self]
+
+end Wraps
+
+section WrapSigns
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Convention D: `h = q − q⁻¹`, `z = q³/(q²+1)`; for `q > 1`, `0 < hz` and `1 < 1 + hz`. -/
+theorem wrap_signs {q : K} (hq : 1 < q) :
+    0 < (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) ∧ 1 < 1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) := by
+  have hq0 : 0 < q := by linarith
+  have hinv : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hh : 0 < q - q⁻¹ := by linarith
+  have hz : 0 < q ^ 3 / (q ^ 2 + 1) := by positivity
+  exact ⟨mul_pos hh hz, by linarith [mul_pos hh hz]⟩
+
+/-- The same signs, decided by one accepted lower probe `a > 1` of a cut containing `q`. -/
+theorem wrap_signs_of_cut (c : Cut K) {q a : K} (hq : c.Contains q) (ha : c.lower a)
+    (ha1 : 1 < a) :
+    0 < (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) ∧ 1 < 1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) :=
+  wrap_signs (lt_of_lt_of_le ha1 (hq.1 a ha))
+
+end WrapSigns
+
+/-! ## L2. The γγ letter `σ₁σ₂⁻¹` in a rational model of the `(2,1)` block -/
+
+section Letter
+
+variable {K : Type*} [Field K]
+
+/-- `σ₁` in the `(2,1)` block. -/
+def S1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
+/-- `σ₂` in the `(2,1)` block. -/
+def S2 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
+/-- `σ₂⁻¹ = σ₂ − h`. -/
+def S2inv (q : K) : Matrix (Fin 2) (Fin 2) K := S2 q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) K)
+/-- The letter `V = σ₁σ₂⁻¹`. -/
+def V (q : K) : Matrix (Fin 2) (Fin 2) K := S1 q * S2inv q
+
+variable {q : K}
+
+/-- `σ₂⁻¹ = [[−q, 0], [1, q⁻¹]]` and `V = [[1 − q², q⁻¹], [−q⁻¹, −q⁻²]]`. -/
+theorem S2inv_eq : S2inv q = !![-q, 0; 1, q⁻¹] := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [S2inv, S2] <;> ring
+
+theorem V_eq (hq : q ≠ 0) : V q = !![1 - q ^ 2, q⁻¹; -q⁻¹, -(q⁻¹ * q⁻¹)] := by
+  rw [V, S2inv_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem hecke₁ (hq : q ≠ 0) : S1 q * S1 q = (q - q⁻¹) • S1 q + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem hecke₂ (hq : q ≠ 0) : S2 q * S2 q = (q - q⁻¹) • S2 q + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [S2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem braid (hq : q ≠ 0) : S1 q * S2 q * S1 q = S2 q * S1 q * S2 q := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [S1, S2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem S2_mul_inv (hq : q ≠ 0) : S2 q * S2inv q = 1 := by
+  rw [S2inv_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [S2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem V_det (hq : q ≠ 0) : (V q).det = 1 := by
+  rw [V_eq hq, Matrix.det_fin_two_of]; field_simp; ring
+
+theorem V_trace (hq : q ≠ 0) : (V q).trace = -(q ^ 4 - q ^ 2 + 1) / q ^ 2 := by
+  rw [V_eq hq, Matrix.trace_fin_two_of]; field_simp; ring
+
+/-- Cayley–Hamilton for the letter: `V² − (tr V) V + 1 = 0`. -/
+theorem V_cayley (hq : q ≠ 0) : V q * V q - (V q).trace • V q + 1 = 0 := by
+  rw [V_eq hq, Matrix.trace_fin_two_of]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+theorem disc_factor (hq : q ≠ 0) :
+    (V q).trace ^ 2 - 4 =
+      (q ^ 2 - q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q - 1) * (q ^ 2 + q + 1) / q ^ 4 := by
+  rw [V_trace hq]; field_simp; ring
+
+/-- Figure-eight letter `V²` and γγ bond `V³` (`det = 1`): `tr(V²) = t² − 2`, `tr(V³) = t³ − 3t`,
+and their discriminants are `t²(t² − 4)` and `(t² − 4)(t² − 1)²`. -/
+theorem pow2_disc (t : K) : (t ^ 2 - 2) ^ 2 - 4 = t ^ 2 * (t ^ 2 - 4) := by ring
+theorem pow3_disc (t : K) : (t ^ 3 - 3 * t) ^ 2 - 4 = (t ^ 2 - 4) * (t ^ 2 - 1) ^ 2 := by ring
+
+theorem V_sq_trace (hq : q ≠ 0) : (V q * V q).trace = (V q).trace ^ 2 - 2 := by
+  have h := congrArg Matrix.trace (V_cayley hq)
+  rw [Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, Matrix.trace_zero,
+    Fintype.card_fin, smul_eq_mul] at h
+  push_cast at h
+  linear_combination h
+
+theorem V_cube_trace (hq : q ≠ 0) :
+    (V q * V q * V q).trace = (V q).trace ^ 3 - 3 * (V q).trace := by
+  have hc : V q * V q = (V q).trace • V q - 1 := by
+    have := V_cayley hq
+    rw [← sub_eq_zero]; rw [← this]; abel
+  rw [hc, sub_mul, smul_mul_assoc, one_mul, Matrix.trace_sub, Matrix.trace_smul, hc,
+    Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul,
+    smul_eq_mul]
+  push_cast
+  ring
+
+end Letter
+
+section Window
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Unit-modulus window, no `√5`.** For `q > 0`: `tr(V)² ≤ 4 ↔ q² ≤ q + 1 ∧ 1 ≤ q² + q`. -/
+theorem unit_window {q : K} (hq : 0 < q) :
+    (V q).trace ^ 2 ≤ 4 ↔ (q ^ 2 ≤ q + 1 ∧ 1 ≤ q ^ 2 + q) := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hd := disc_factor hq0
+  have p1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1 / 2)]
+  have p2 : 0 < q ^ 2 + q + 1 := by positivity
+  have p4 : 0 < q ^ 4 := by positivity
+  have key : (V q).trace ^ 2 ≤ 4 ↔ (q ^ 2 - q - 1) * (q ^ 2 + q - 1) ≤ 0 := by
+    have : (V q).trace ^ 2 - 4 =
+        (q ^ 2 - q - 1) * (q ^ 2 + q - 1) * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1) / q ^ 4) := by
+      rw [hd]; ring
+    have hpos : 0 < (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / q ^ 4 := by positivity
+    constructor
+    · intro h
+      have h' : (q ^ 2 - q - 1) * (q ^ 2 + q - 1) * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1) / q ^ 4)
+          ≤ 0 := by linarith
+      by_contra hc
+      push_neg at hc
+      linarith [mul_pos hc hpos]
+    · intro h
+      have := mul_nonpos_of_nonpos_of_nonneg h hpos.le
+      linarith
+  rw [key]
+  constructor
+  · intro h
+    constructor
+    · by_contra hc
+      push_neg at hc
+      have hb : 0 < q ^ 2 + q - 1 := by linarith
+      nlinarith [mul_pos (by linarith : (0 : K) < q ^ 2 - q - 1) hb]
+    · by_contra hc
+      push_neg at hc
+      have ha : q ^ 2 - q - 1 < 0 := by linarith
+      nlinarith [mul_pos (by linarith : (0 : K) < -(q ^ 2 - q - 1))
+        (by linarith : (0 : K) < -(q ^ 2 + q - 1))]
+  · rintro ⟨h1, h2⟩
+    exact mul_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+
+/-- The window decided by cut probes: a lower probe `a` with `1/2 ≤ a`, `1 ≤ a² + a`, and an
+upper probe `b` with `b² ≤ b + 1`. -/
+theorem unit_window_of_cut (c : Cut K) {q a b : K} (hq : c.Contains q) (ha : c.lower a)
+    (hb : c.upper b) (ha2 : 1 / 2 ≤ a) (haw : 1 ≤ a ^ 2 + a) (hbw : b ^ 2 ≤ b + 1) :
+    (V q).trace ^ 2 ≤ 4 := by
+  have haq := hq.1 a ha
+  have hqb := hq.2 b hb
+  have hq0 : 0 < q := by linarith
+  rw [unit_window hq0]
+  constructor
+  · nlinarith [mul_nonneg (by linarith : (0 : K) ≤ b - q) (by linarith : (0 : K) ≤ b + q - 1)]
+  · nlinarith [mul_nonneg (by linarith : (0 : K) ≤ q - a) (by linarith : (0 : K) ≤ q + a + 1)]
+
+/-- The rational probes `11/10 ≤ q₀ ≤ 111/100` (proton pin `q₀ ≈ 1.10998`) satisfy the window
+certificates. -/
+theorem q0_window :
+    (1 / 2 : ℚ) ≤ 11 / 10 ∧ (1 : ℚ) ≤ (11 / 10) ^ 2 + 11 / 10 ∧
+      ((111 / 100 : ℚ)) ^ 2 ≤ 111 / 100 + 1 := by norm_num
+
+/-! ## L3. The isoradial angle as an element of `K` -/
+
+/-- `tr V ≠ 0` (indeed `< 0`) for every `q ≠ 0`. -/
+theorem V_trace_neg {q : K} (hq : q ≠ 0) : (V q).trace < 0 := by
+  rw [V_trace hq]
+  have : 0 < q ^ 4 - q ^ 2 + 1 := by nlinarith [sq_nonneg (q ^ 2 - 1 / 2)]
+  have : 0 < q ^ 2 := by positivity
+  apply div_neg_of_neg_of_pos <;> linarith
+
+/-- In the window, `cos θ = tr/2` has `cos²θ ≤ 1`, and `tan²θ = (4 − tr²)/tr² ≥ 0`. -/
+theorem tan_sq_nonneg {q : K} (hq : 0 < q) (hw : q ^ 2 ≤ q + 1 ∧ 1 ≤ q ^ 2 + q) :
+    ((V q).trace / 2) ^ 2 ≤ 1 ∧ 0 ≤ (4 - (V q).trace ^ 2) / (V q).trace ^ 2 := by
+  have h4 := (unit_window hq).2 hw
+  constructor
+  · rw [div_pow]; linarith
+  · apply div_nonneg <;> nlinarith
+
+end Window
+
+end QOU.MTower.F8.LawvereSpectra
