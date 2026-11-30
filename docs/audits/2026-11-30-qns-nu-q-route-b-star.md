@@ -342,3 +342,22 @@ Pre-registered tests (no parameter is chosen to give ℏ_q/2):
 is a boundary reservoir with a free parameter. Two or more force q = 1, the same as the closed
 surfaces of carrier (3) S2, within the single-site ansatz. Interior punctures are not
 stochastic. It leaves ν_q exactly where §3 put it.
+
+## 12. Vector-velocity carriers: outcome (item (iv))
+
+**Owner verdict:** item (iv) is **closed as a recorded negative**. Card tap *"Close as negative (Recommended)"*, given on the
+child's card and on the lead's mirrored cards (`docs/coordination/owner-rulings.md`, 2026-11-30). No carrier tried gives
+a viscosity on u in physical space, and none implies m = 1. Full record:
+[`2026-11-30-qns-nu-q-b-star-iv-multispecies.md`](2026-11-30-qns-nu-q-b-star-iv-multispecies.md) (bean `qou-ff5v`, child `qou-e81b`).
+
+| carrier | outcome | scope | exact basis |
+|---|---|---|---|
+| multi-species U_q(gl_N) lift of R1 and R2 | N − 1 exact copies of the 1-D model (per-bond lumpability Π_k T_N = T_2 Π_k). D = g·I is isotropic in species space; the Euler part is N − 1 uncoupled Burgers equations. The vector lives in species space, on one axis. | (b) in the class | probe V1–V10; Lean `HeckeMultispeciesLift` (`tick3_lump1`, `tick3_lump2`, `tick3_symmetrised`, `euler_jacobian_diag`) |
+| annulus / affine Hecke | the 1-D ring: q free, no new number | (a) | probe S1 |
+| closed surfaces (genus ≥ 1, sphere), n ≥ 2 | a Markov Hecke carrier is forced to q = 1 (the positive character kills the boundary commutator) | (b) | probe S2–S3; Lean `SurfaceBraidMarkovCharacter.torus_forces_one` |
+| punctured plane (S4) | §11 above | — | §11 |
+| KMO n-TASEP, n-TAZRP | 1-D periodic lattices. The TASEP is the x = 0 case of V10. The TAZRP top classes lump onto the 1-species model. | (b) in the class | probe V10, T1–T1b |
+| KMO 3-D R (tetrahedron equation) | stochastic in no gauge for any real q ≠ 0: block (1,1) has diagonal entries (q, −q). A permutation at q = 0. | (b) | probe T2a–T2c; Lean `KMOThreeDRGauge.rblock11_no_stochastic_gauge` |
+| KMO 3-D L- and M-operators | stochastic in no gauge for any real q ≠ 0: every block has diagonal entries (d, −d), trace 0, det −1. A permutation at q = 0. | (b) | probe T4; Lean `KMOThreeDRGauge.lblock_no_stochastic_gauge`, `no_stochastic_gauge_of_opposite_diag` |
+
+**Not pursued** (owner closed the item): affine combinations a·1 + b·R and a·1 + b·L (scope (a)).

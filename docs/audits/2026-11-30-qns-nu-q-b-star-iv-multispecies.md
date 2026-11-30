@@ -341,7 +341,7 @@ of 1604.08304 eq. (39), with q > 0 and l ≤ min m_i.
   T2c holds for every real q ≠ 0, so that identification does not matter for it.
 - **Mass:** no new constraint, and **m = 1 is not implied**. No chart, clock or normalisation enters T1–T2c.
 
-**Item (iv) overall:** none of the carriers tried gives a viscosity on u in physical space. These are the
+**Item (iv) overall (closed as a recorded negative by owner card tap, 2026-11-30, after §13–§14):** none of the carriers tried gives a viscosity on u in physical space. These are the
 multi-species lift (§0–§7), the closed-surface and affine Hecke carriers (§9–§10), and the KMO TASEP, TAZRP and 3-D R (§11–§12).
 The punctured plane (S4) was done by the parent (#10499 §11).
 
@@ -364,3 +364,20 @@ M^{10}_{10} = −q k̃. My reading of (3.5): L conserves a + b and i + m, so the
 - **T4d.** *Viscosity on u:* only if T4a fails.
 
 The m = 1 warning rule applies. No q, z or gauge is chosen.
+
+## 14. The 3-D L-operator: results (probe T4, all PASS; Lean `lblock_no_stochastic_gauge`)
+
+| | prediction (§13) | result |
+|---|---|---|
+| **T4-tr** transcription | — | L and M built directly from (3.2) and (3.5) satisfy the tetrahedron equation (3.12) on V⊗⁴⊗F⊗² (Fock inputs ≤ 1, symbolic z₁…z₄, q). Negative control: flipping the sign of M^{10}_{10} breaks (3.12). |
+| **T4a** gauge | no stochastic gauge for real q ≠ 0 | **as predicted.** Every nontrivial block (s = 1..5 checked; all s in Lean) closes on {(1,0,s−1), (0,1,s)}, with diagonal entries (−(−q)^s, (−q)^s) for L and (−q^s, q^s) for M. **L and M are stochastic in no diagonal gauge and no normalisation for any real q ≠ 0.** Lean: `no_stochastic_gauge_of_opposite_diag`, `lblock_no_stochastic_gauge`. |
+| **T4b** spectrum | trace 0, det −1 | **as predicted** for all q: every block is isospectral to the swap. Only a state-mixing (non-gauge) similarity could carry it to a permutation, and that is deterministic. |
+| **T4c** q = 0 | monomial | **as predicted:** a permutation after the z-gauge. |
+| **T4d** viscosity on u | only if T4a fails | **T4a held, so no stochastic 3-D update and no viscosity on u.** |
+
+**Scope.** T4a is **scope (b)** for KMO's L and M under every diagonal gauge and scalar normalisation (the
+invariant is the sign of the gauge-invariant diagonal entries). This covers the spectral parameter z, and covers
+the Bazhanov–Sergeev gauge P₁(α)P₂(β) that 1509.09018 §3.4 mentions, provided those P_i are diagonal on V; the
+source does not display P_i, so that proviso is not checked.
+**Not covered (scope (a)):** affine combinations a·1 + b·L, and non-diagonal (state-mixing) changes of basis.
+**m = 1 is not implied**, because no chart or normalisation enters.
