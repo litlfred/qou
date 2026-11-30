@@ -29,9 +29,18 @@ q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.612688037
   L = 80: prod (1 + x q^-(2m+1)) = 8.549733104702   prod (1 + x q^+(2m+1)) = 8.29051e+268
   q > 1 forces the negative twist on P+ (sigma^-1), i.e. the def's framing correction direction q^(-2w); the bar-dual twist diverges.
 
+== R5 (F6b request): F3d C1 = Sum_i h ln tau E(X_i) under the braid relation ==
+  prefix []: tau diff 0.0   C1 diff 0.0
+  prefix [('1.0', '0.0', 0)]: tau diff 0.0   C1 diff -0.0268919891327
+  prefix [('1.0', '-0.209', 1)]: tau diff 0.0   C1 diff 0.0815844782813
+  prefix [('1.0', '0.0', 0), ('1.0', '0.0', 1)]: tau diff 0.0   C1 diff 0.0
+  prefix [('1.0', '-0.209', 0), ('1.0', '0.0', 1)]: tau diff 0.0   C1 diff -0.0546924891486
+  => C1 is invariant for the bare rewrite but not in context: per-generator grouping is not defined on braid classes (as for S). C1 is not a link invariant.
+
 == verdicts ==
   R1 exact: offset q^-1 and step q^-2 are the def's own framing-correction exponents (n = 1 strand, writhe m); radial m is the framing of one strand, not the colour index k.
   R2 exact (classical): E = det(1 + xK) on M(-1); f = h Tr ln(1 + xK).
   R3 refuted-(a): the def's strand tower truncates the exterior sector (tau(A_n) = 0, n >= 3) and its symmetric colour sum is rational; the infinite product over m is not produced.
   R4 exact: q > 1 fixes the twist direction (sigma^-1 on P+) = the def's framing sign.
+  R5 exact negative: C1 is not presentation-invariant (braid relation in context moves it by 0.027-0.082), so not a link invariant.
   Open: why a product over framings m >= 0 with exclusion (each framing used once), and the prefactor h, from def:mass-identity. Owner call on adoption.

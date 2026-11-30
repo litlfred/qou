@@ -102,6 +102,19 @@ def main():
     print("  q > 1 forces the negative twist on P+ (sigma^-1), i.e. the def's framing correction"
           " direction q^(-2w); the bar-dual twist diverges.")
 
+    print("\n== R5 (F6b request): F3d C1 = Sum_i h ln tau E(X_i) under the braid relation ==")
+    one, zero = mp.mpf(1), mp.mpf(0)
+    sg = lambda g: (one, zero, g)
+    sgi = lambda g: (one, -h, g)          # sigma^-1 = sigma - h
+    C1 = lambda w: mp.fsum(h * mp.log(D.tau2(D.transport(*sl)[:2])) for sl in D.slots(w, 3))
+    for ctx in ([], [sg(0)], [sgi(1)], [sg(0), sg(1)], [sgi(0), sg(1)]):
+        a = ctx + [sg(0), sg(1), sg(0)]
+        b = ctx + [sg(1), sg(0), sg(1)]
+        print(f"  prefix {[(e(c, 3), e(d, 3), g) for c, d, g in ctx]}: tau diff "
+              f"{e(D.tr_fact(a)[0] - D.tr_fact(b)[0], 3)}   C1 diff {e(C1(a) - C1(b), 12)}")
+    print("  => C1 is invariant for the bare rewrite but not in context: per-generator grouping is"
+          " not defined on braid classes (as for S). C1 is not a link invariant.")
+
     print("\n== verdicts ==")
     print("  R1 exact: offset q^-1 and step q^-2 are the def's own framing-correction exponents"
           " (n = 1 strand, writhe m); radial m is the framing of one strand, not the colour index k.")
@@ -109,6 +122,7 @@ def main():
     print("  R3 refuted-(a): the def's strand tower truncates the exterior sector (tau(A_n) = 0, n >= 3)"
           " and its symmetric colour sum is rational; the infinite product over m is not produced.")
     print("  R4 exact: q > 1 fixes the twist direction (sigma^-1 on P+) = the def's framing sign.")
+    print("  R5 exact negative: C1 is not presentation-invariant (braid relation in context moves it by 0.027-0.082), so not a link invariant.")
     print("  Open: why a product over framings m >= 0 with exclusion (each framing used once), and the"
           " prefactor h, from def:mass-identity. Owner call on adoption.")
 
