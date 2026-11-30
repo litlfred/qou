@@ -219,3 +219,18 @@ q0 = 1.109978582751380807591669  dps = 70  KMAX = 3
      4He [ppnn] cell G (pieces 4): gg B/A 0.002496903023 0.03731066647 0.2362056686
      12C [ppppppnnnnnn] cell P (pieces 12): gg B/A -0.001283427003 -0.02727700209 -0.2405891571 | single-crossing 0.8975164146 1.428691892 1.949731936
      12C [ppppppnnnnnn] cell G (pieces 12): gg B/A 0.003051770361 0.04560192569 0.2886958172
+
+== P5: extensivity M(X u Y) - M(X) - M(Y), split 2H (p, n on 6 strands, no bond), ribbon chart ==
+  check colour 1: J^fr(split, H_6 direct) = 19.771143332705646314  J^fr(p) J^fr(n) = 19.771143332705646314  dev 2.9e-70
+  1/r f : M(p u n) - M(p) - M(n) = -0.38053632115 -0.776956139396 -0.966203633658   (0 = extensive)
+  1/r g : M(p u n) - M(p) - M(n) = 0.44251499343 0.869146489765 1.50295031008   (0 = extensive)
+  r f   : M(p u n) - M(p) - M(n) = 0.945088946107 1.82216589213 5.82110257862   (0 = extensive)
+  r g   : M(p u n) - M(p) - M(n) = 1.76814026069 3.46826852129 8.29025652236   (0 = extensive)
+  h ln J (log chart): 0.0 0.0 -3.62e-71   (extensive by construction)
+
+== P6: is the ribbon framing the definition's framing? (def:mass-identity, mass-identity.md:31-36) ==
+  def value: (1+q^2)^n q^(-n-2w) tau = [2]^n q^(-2w) tau.  Ribbon J^fr_1 = [2]^n tau (blackboard).
+  So def = theta_1^(-w) J^fr_1 with theta_1 = q^2: the def REMOVES the ribbon twist (link chart at k = 1).
+  p: def value = 2.7015564973984245386  link-chart J_1 = 2.7015564973984245386 (dev 7.24e-71)   ribbon J^fr_1 = 5.1173688896462557957
+  n: def value = 3.1982300859515434779  link-chart J_1 = 3.1982300859515434779 (dev 7.24e-71)   ribbon J^fr_1 = 3.8635368602618659541
+  theta_1 = q^2 = 1.2320524541667639313; def per-writhe factor q^-2 = 0.81165375436575805813 = 1/theta_1

@@ -50,8 +50,6 @@
             "site:export",
             "site:relink",
             "site:accuracy",
-            "site:beans",
-            "site:qa",
             "site:lean",
             "site:realisations",
             "site:papers",
@@ -96,9 +94,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-29",
+              "on": "2026-11-30",
               "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
+              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
             }
           }
         }
@@ -130,9 +128,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-29",
+              "on": "2026-11-30",
               "ref": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
+              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
             }
           }
         }
@@ -189,9 +187,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-29",
+              "on": "2026-11-30",
               "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
+              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
             }
           }
         }

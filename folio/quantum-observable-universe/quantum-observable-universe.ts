@@ -96,6 +96,7 @@ export default paper({
       dir: "braids-and-knots",
       partTitle: "Structural Mechanics",
     }),                                                       // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
+    chapterRef({ dir: "quantum-networks-and-entanglement" }),  // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
     chapterRef({ dir: "brings-surface" }),                     // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "knots-particles-confinement" }),         // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }),                      // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation

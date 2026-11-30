@@ -344,7 +344,45 @@ def piece_local_section():
                 print(line)
 
 
+def extensivity_and_framing_section():
+    print("\n== P5: extensivity M(X u Y) - M(X) - M(Y), split 2H (p, n on 6 strands, no bond), ribbon chart ==")
+    split = WP + shifted(WN, 3)
+    TF = {"1/r f": lambda r: f(1 / r), "1/r g": lambda r: f(1 / r) - f(ONE),
+          "r f": lambda r: f(r), "r g": lambda r: f(r) - f(ONE)}
+    Jsp = [ONE] + [Jfr_w(split, k, 6) if k == 1 else Jfr_w(WP, k) * Jfr_w(WN, k) for k in range(1, KMAX + 1)]
+    print(f"  check colour 1: J^fr(split, H_6 direct) = {e(Jsp[1], 20)}  J^fr(p) J^fr(n) = "
+          f"{e(Jfr_w(WP, 1) * Jfr_w(WN, 1), 20)}  dev {e(abs(Jsp[1] - Jfr_w(WP, 1) * Jfr_w(WN, 1)), 3)}")
+    Jp = [ONE] + [Jfr_w(WP, k) for k in range(1, KMAX + 1)]
+    Jn = [ONE] + [Jfr_w(WN, k) for k in range(1, KMAX + 1)]
+    for orient, tf in TF.items():
+        def S(Js):
+            tot = ZERO_; out = []
+            for k in range(1, KMAX + 1):
+                tot += tf(abs(Js[k] / Js[k - 1])); out.append(tot)
+            return out
+        ex = [a - b - c for a, b, c in zip(S(Jsp), S(Jp), S(Jn))]
+        print(f"  {orient:<6}: M(p u n) - M(p) - M(n) = " + " ".join(e(v, 12) for v in ex)
+              + "   (0 = extensive)")
+    lnS = lambda Js: [h * mp.log(abs(Js[k])) for k in range(1, KMAX + 1)]
+    ex = [a - b - c for a, b, c in zip(lnS(Jsp), lnS(Jp), lnS(Jn))]
+    print(f"  h ln J (log chart): " + " ".join(e(v, 3) for v in ex) + "   (extensive by construction)")
+
+    print("\n== P6: is the ribbon framing the definition's framing? (def:mass-identity, mass-identity.md:31-36) ==")
+    print("  def value: (1+q^2)^n q^(-n-2w) tau = [2]^n q^(-2w) tau.  Ribbon J^fr_1 = [2]^n tau (blackboard).")
+    print("  So def = theta_1^(-w) J^fr_1 with theta_1 = q^2: the def REMOVES the ribbon twist (link chart at k = 1).")
+    for nm, base in (("p", WP), ("n", WN)):
+        terms = C.lift(base)
+        dval = mp.fsum(c * br(2) ** 3 * q ** (-2 * sum(sg for _, sg in w)) * X.tr_word([C.s(g, sg) for g, sg in w], 3)
+                       for c, w in terms)
+        link = T.J(terms, 3, 1)
+        fr = Jfr_w(base, 1)
+        print(f"  {nm}: def value = {e(dval, 20)}  link-chart J_1 = {e(link, 20)} (dev {e(abs(dval - link), 3)})"
+              f"   ribbon J^fr_1 = {e(fr, 20)}")
+    print(f"  theta_1 = q^2 = {e(theta(1), 20)}; def per-writhe factor q^-2 = {e(q ** -2, 20)} = 1/theta_1")
+
+
 if __name__ == "__main__":
     main()
     ribbon_section()
     piece_local_section()
+    extensivity_and_framing_section()

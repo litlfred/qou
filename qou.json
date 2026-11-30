@@ -102,17 +102,6 @@
         "branch": "cat/cat-harness/qa-reports",
         "keyedBy": "commit"
       },
-      "coverage": {
-        "visualiser": [
-          {
-            "ref": "qa/index.html",
-            "title": "QA",
-            "writer": [
-              "cat-harness-tools/scripts/qa-page-standalone.ts"
-            ]
-          }
-        ]
-      },
       "description": "What a QA process produced about this folio, published to the qa-reports branch keyed by commit and never committed (owner ruling 2026-10-04, decision 11: QA results go to the cat-harness qa-reports store). It holds what the writers declared under `qa.writers` produce (owner decision 2026-11-24, the integrated QA page): the compute-QA verdicts, one qou-compute-qa/v1 file per gate under compute-qa/ (scripts/compute-qa.py, TOOLS T7, bean qou-4dj1), the Lean vacuity/axiom audit under lean/, and the rendered-paper record under rendering/. Published by .github/workflows/compute-qa.yml (a caller of the platform's layer-qa-publish.yml) and, after a merge, by scripts/qa-publish-local.sh. The directory is gitignored except for a .gitkeep, so it is present in every checkout and a reader never mistakes an absent directory for a clean run. Story S3, bean qou-4rhu."
     },
     {
@@ -223,17 +212,6 @@
         "beans"
       ],
       "description": "The bean work-plan (beans/beans.json + beans/defs/, the layout the `beans` CLI reads through .beans.yml). Kept on its own branch, `cat/cat-harness/beans`, not on main (owner, 2026-10-10, re-confirmed 2026-11-15; issue #7642). The session-start hook installs the platform if it is absent and mounts it at `beans/` (`state:mount`); there is no read-only fallback (owner, 2026-11-15). An edit is pushed back with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`, a splice with `expect` that never forces, so a bean edit is no longer a commit in a PR.",
-      "coverage": {
-        "visualiser": [
-          {
-            "ref": "beans/index.html",
-            "title": "Work plan",
-            "writer": [
-              "cat-harness-tools/scripts/beans-board.ts"
-            ]
-          }
-        ]
-      },
       "_comment": "Same shape as the platform's own beans declaration (`scope: repository`, which dependents do not inherit, so qou declares its own) and as qou's fsh-guts entry above. The branch name is the owner's choice over the documented folio convention `cat/qou/beans`; the declaration names it explicitly, so no tool needs to compose it."
     },
     {
