@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Route B* for nu_q (bean qou-jvlg, parent qou-0nqs): the Hecke crossing as a
+stochastic tick, and the transport number it gives.
+
+Audit: docs/audits/2026-11-30-qns-nu-q-route-b-star.md
+Options memo this builds on: docs/audits/2026-11-30-qns-nu-q-derivation-options.md
+(branch claude/nu-q-derivation-options-2026-11-30, PR #10495), §3 Option B*, probe C8.
+
+All arithmetic is symbolic (sympy). No floating point. Each check prints PASS or
+FAIL; exit status is non-zero on any FAIL.
+
+Two stochastic readings of one crossing sigma_i (corpus convention
+sigma^2 = (q - q^{-1}) sigma + 1) on a two-site exclusion bond:
+
+  R1  K = p_+ id + p_- s, p_+ = q^2/(q^2+1), p_- = 1/(q^2+1)
+      (prop:hecke-markov-transition (ii), already in the corpus).
+  R2  T = sigma/q in the exclusion representation: right hop prob 1,
+      left hop prob q^{-2} (options memo, Option B*, probe C8).
+
+Three clocks for applying the bond update along a 1-D chain:
+  Poisson     every bond updated at the times of a rate-1 Poisson clock
+              (random-sequential update);
+  brickwork   even bonds, then odd bonds, one half-step each (the braid
+              circuit);
+  BGK         the bond update read as a lattice-BGK collision with relaxation
+              factor lambda (its non-trivial eigenvalue), D1Q2 streaming.
+
+Transport number g(q): D = (dx^2/dt) g(q), lone particle (rho -> 0).
+
+Checks
+  K1  R2 two-site T: column-stochastic, T = 1 - U with U^2 = (1+q^-2) U, eigenvalues
+      1 and lambda_2 = -q^-2; the 01/10 block has det -q^-2 < 0, so T is not
+      exp(tG) of any 2-state generator (Kingman: a 2x2 stochastic matrix is
+      embeddable iff det > 0). R2 is intrinsically discrete-time.
+  K2  R1 two-site K: lambda_1 = p_+ - p_- = (q^2-1)/(q^2+1) = tanh(ln q); K does
+      NOT satisfy the braid relation on three sites (exact defect
+      p_+^2 p_- (s1 - s2) != 0); R2's sigma/q does (K1, 8x8).
+  K3  Brickwork lone particle, general hop probabilities p (right), r (left):
+      drift v = (p-r)/(2-p-r), D = 2(1-p)(1-r)(p+r)/(2-p-r)^3 per half-step
+      (exact, from the tilted 2x2 phase matrix).
+  K4  R1 brickwork: v = 0, D = 1/(2 q^2). R2 brickwork: v = 1, D = 0 (ballistic:
+      the right hop is certain, so the left-of-bond phase is absorbing).
+  K5  Poisson clock: R1 D = p_- = 1/(q^2+1) = q^{-1}/[2]_q, v = 0;
+      R2 D = (1+q^-2)/2 = [2]_q/(2q), v = 1 - q^-2.
+  K6  D1Q2 lattice BGK (exact small-k cumulant): D = (dx^2/dt)(1/omega - 1/2),
+      omega = 1 - lambda. With lambda_1 (R1): g = q^2/2, tau/dt = q[2]_q/2;
+      with lambda_2 (R2): g = (q^2-1)/(2(q^2+1)) = tanh(ln q)/2,
+      tau/dt = q/[2]_q. tau = dt iff lambda = 0: R1 at q = 1 only, R2 never.
+  K7  Every R1 transport number equals 1/2 at q = 1 (the fair coin p_- = 1/2),
+      and none equals 1/2 or 1/(2q) identically in q. R2 numbers at q = 1 are
+      1, 0, 0.
+  K8  Exact gaps to the two corpus targets:
+      tanh(ln q)/2 - hbar_q/2 = (q-1)^2 / (2 q (q^2+1));
+      1/(q^2+1) - 1/(2q) = -(q-1)^2 / (2 q (q^2+1)).
+  K9  Geometric lattice x -> q^{+-1} x, symmetric: the generator is
+      cosh(ln q * theta) - 1 with theta = x d/dx, = (ln q)^2 theta^2 / 2 + O((ln q)^4):
+      the Taylor 1/2 survives; no 1/[2]_q appears.
+  K10 Local detailed balance: p/r = q^2 for R2 and p_+/p_- = q^2 for R1, so
+      Delta E * beta = 2 ln q. With beta = ln q (beta-eq-ln-q-dictionary)
+      Delta E = 2; with beta_q = 1/hbar_q (def:quantum-temperature)
+      Delta E = 2 hbar_q ln q. The two corpus inverse temperatures satisfy
+      beta_dict * beta_q = ln q / hbar_q = 1 + hbar_q/2 + O(hbar_q^2), i.e. they are
+      reciprocal to leading order, not equal.
+  K11 q-PV = NT link: c_s^2 = P/rho = T_q/m with c_s = dx/dt gives
+      m = T_q dt^2 / dx^2 and nu = (T_q dt / m) g(q). Chart (dx, dt) = (1, 1):
+      m = hbar_q (the rem:schrodinger-jet-coaction mass), nu = g(q).
+      Chart (1, t_P): m = 1/hbar_q, nu = hbar_q g(q).
+"""
+import sys
+
+import sympy as sp
+
+fails = 0
+
+
+def report(name, ok):
+    global fails
+    print(("PASS " if ok else "FAIL ") + name)
+    if not ok:
+        fails += 1
+
+
+def zero(e):
+    return sp.simplify(e) == 0
+
+
+q = sp.Symbol("q", positive=True)
+p, r, th, w = sp.symbols("p r theta omega", positive=True)
+hbar = (q - 1) / q
+br2 = q + 1 / q  # [2]_q
+pp, pm = q**2 / (q**2 + 1), 1 / (q**2 + 1)
+
+# ---------------------------------------------------------------- K1
+# basis 00, 01, 10, 11 (eta_left eta_right); column j = from-state j
+U = sp.zeros(4, 4)
+U[2, 2] = 1; U[1, 2] = -1          # 10 -> 01 with prob 1
+U[1, 1] = q**-2; U[2, 1] = -q**-2  # 01 -> 10 with prob q^-2
+T = sp.eye(4) - U
+ok = all(zero(sum(T[:, j]) - 1) for j in range(4))
+e_ = sp.Symbol("e", positive=True)  # q = 1 + e, the corpus regime q > 1
+ok &= all(sp.factor(T[i, j].subs(q, 1 + e_)).is_nonnegative for i in range(4) for j in range(4))
+ok &= sp.simplify(U * U - (1 + q**-2) * U) == sp.zeros(4, 4)
+sigma = q * T  # sigma = q (1 - U): check corpus quadratic relation
+ok &= sp.simplify(sigma * sigma - (q - 1 / q) * sigma - sp.eye(4)) == sp.zeros(4, 4)
+blk = T.extract([1, 2], [1, 2])
+ok &= zero(blk.det() + q**-2)
+ev = blk.eigenvals()
+ok &= set(sp.simplify(e) for e in ev) == {sp.Integer(1), -q**-2}
+S1 = sp.kronecker_product(sigma, sp.eye(2)); S2 = sp.kronecker_product(sp.eye(2), sigma)
+ok &= sp.simplify(S1 * S2 * S1 - S2 * S1 * S2) == sp.zeros(8, 8)
+report("K1 R2: T=sigma/q stochastic, U^2=(1+q^-2)U, braid ok, 01/10 block det=-q^-2<0 (not embeddable)", ok)
+
+# ---------------------------------------------------------------- K2
+s = sp.Matrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+K = pp * sp.eye(4) + pm * s
+okk = all(zero(sum(K[:, j]) - 1) for j in range(4))
+kb = K.extract([1, 2], [1, 2])
+okk &= zero(kb.det() - (q**2 - 1) / (q**2 + 1))
+okk &= set(sp.simplify(e) for e in kb.eigenvals()) == {sp.Integer(1), sp.simplify((q**2 - 1) / (q**2 + 1))}
+# tanh(ln q) = (q^2-1)/(q^2+1)
+okk &= zero(sp.tanh(sp.log(q)).rewrite(sp.exp) - (q**2 - 1) / (q**2 + 1))
+K1m = sp.kronecker_product(K, sp.eye(2)); K2m = sp.kronecker_product(sp.eye(2), K)
+s1 = sp.kronecker_product(s, sp.eye(2)); s2 = sp.kronecker_product(sp.eye(2), s)
+diff = sp.simplify(K1m * K2m * K1m - K2m * K1m * K2m)
+okk &= sp.simplify(diff - pp**2 * pm * (s1 - s2)) == sp.zeros(8, 8)
+okk &= diff != sp.zeros(8, 8)
+report("K2 R1: K stochastic, lambda=tanh(ln q); K braid defect = p+^2 p- (s1-s2) != 0", okk)
+
+
+# ---------------------------------------------------------------- K3/K4
+def cgf_moments(M, var):
+    """Drift and variance rate of the Perron branch Lambda(var), Lambda(0) = 1,
+    by implicit differentiation of det(M(var) - x) = 0 (exact)."""
+    x = sp.Function("x")(var)
+    F = (M - x * sp.eye(M.shape[0])).det()
+    X1, X2 = sp.symbols("X1 X2")
+    f1 = sp.diff(F, var).subs(sp.diff(x, var), X1).subs(x, 1).subs(var, 0)
+    x1 = sp.solve(f1, X1)[0]
+    f2 = sp.diff(F, var, 2).subs(sp.diff(x, var, 2), X2).subs(sp.diff(x, var), x1).subs(x, 1).subs(var, 0)
+    x2 = sp.solve(f2, X2)[0]
+    return sp.simplify(x1), sp.simplify(x2 - x1**2)
+
+
+# phases L (left site of the current bond), R; entry [to, from]; tilt e^{theta * move}
+Mb = sp.Matrix([[p * sp.exp(th), 1 - r], [1 - p, r * sp.exp(-th)]])
+vb, varb = cgf_moments(Mb, th)
+Db = varb / 2
+ok3 = zero(vb - (p - r) / (2 - p - r)) and zero(Db - 2 * (1 - p) * (1 - r) * (p + r) / (2 - p - r) ** 3)
+report("K3 brickwork lone particle: v=(p-r)/(2-p-r), D=2(1-p)(1-r)(p+r)/(2-p-r)^3 per half-step", ok3)
+
+g_R1_brick = sp.simplify(Db.subs({p: pm, r: pm}))
+v_R1_brick = sp.simplify(vb.subs({p: pm, r: pm}))
+g_R2_brick = sp.simplify(Db.subs({p: 1, r: q**-2}))
+v_R2_brick = sp.simplify(vb.subs({p: 1, r: q**-2}))
+ok4 = zero(g_R1_brick - 1 / (2 * q**2)) and zero(v_R1_brick) and zero(g_R2_brick) and zero(v_R2_brick - 1)
+report("K4 brickwork: R1 g=1/(2q^2), v=0; R2 g=0, v=1 (ballistic)", ok4)
+
+# ---------------------------------------------------------------- K5
+g_R1_pois, v_R1_pois = pm, 0
+g_R2_pois, v_R2_pois = (1 + q**-2) / 2, 1 - q**-2
+ok5 = zero(g_R1_pois - 1 / (q * br2)) and zero(g_R2_pois - br2 / (2 * q))
+report("K5 Poisson clock: R1 g=1/(q^2+1)=q^-1/[2]_q; R2 g=[2]_q/(2q), v=1-q^-2", ok5)
+
+# ---------------------------------------------------------------- K6
+E = sp.Rational(1, 2) * sp.ones(2, 2)
+C = sp.eye(2) - w * (sp.eye(2) - E)
+Md = sp.diag(sp.exp(th), sp.exp(-th)) * C
+vd, vard = cgf_moments(Md, th)
+ok6 = zero(vd) and zero(vard / 2 - (1 / w - sp.Rational(1, 2)))
+lam1 = (q**2 - 1) / (q**2 + 1)
+lam2 = -q**-2
+g_R1_bgk = sp.simplify(1 / (1 - lam1) - sp.Rational(1, 2))
+g_R2_bgk = sp.simplify(1 / (1 - lam2) - sp.Rational(1, 2))
+ok6 &= zero(g_R1_bgk - q**2 / 2) and zero(g_R2_bgk - (q**2 - 1) / (2 * (q**2 + 1)))
+ok6 &= zero(1 / (1 - lam1) - q * br2 / 2) and zero(1 / (1 - lam2) - q / br2)
+ok6 &= sp.solve(sp.Eq(1 / (1 - lam1), 1), q) == [1] and sp.solve(sp.Eq(1 / (1 - lam2), 1), q) == []
+report("K6 D1Q2 BGK: D=1/omega-1/2; R1 g=q^2/2 (tau/dt=q[2]_q/2), R2 g=tanh(ln q)/2 (tau/dt=q/[2]_q); tau=dt iff R1,q=1", ok6)
+
+# ---------------------------------------------------------------- K7
+R1 = [g_R1_pois, g_R1_brick, g_R1_bgk]
+R2 = [g_R2_pois, g_R2_brick, g_R2_bgk]
+ok7 = all(zero(g.subs(q, 1) - sp.Rational(1, 2)) for g in R1)
+ok7 &= [sp.simplify(g.subs(q, 1)) for g in R2] == [1, 0, 0]
+ok7 &= all(not zero(g - sp.Rational(1, 2)) and not zero(g - 1 / (2 * q)) for g in R1 + R2)
+report("K7 all R1 g(1)=1/2 (fair coin); R2 g(1)=1,0,0; no g equals 1/2 or 1/(2q) identically", ok7)
+
+# ---------------------------------------------------------------- K8
+ok8 = zero(g_R2_bgk - hbar / 2 - (q - 1) ** 2 / (2 * q * (q**2 + 1)))
+ok8 &= zero(g_R1_pois - 1 / (2 * q) + (q - 1) ** 2 / (2 * q * (q**2 + 1)))
+report("K8 tanh(ln q)/2 - hbar_q/2 = (q-1)^2/(2q(q^2+1)) = 1/(2q) - 1/(q^2+1)", ok8)
+
+# ---------------------------------------------------------------- K9
+eps, t = sp.symbols("epsilon t")
+# on f = x^n: (f(qx)+f(x/q))/2 - f = (cosh(n ln q) - 1) x^n ; theta x^n = n x^n
+gen = sp.series(sp.cosh(eps * t) - 1, eps, 0, 6).removeO()
+ok9 = zero(gen.coeff(eps, 2) - t**2 / 2) and zero(gen.coeff(eps, 4) - t**4 / 24)
+nn = sp.Symbol("n", integer=True, positive=True)
+ok9 &= zero(sp.simplify(((q**nn + q**-nn) / 2 - 1) - (sp.cosh(nn * sp.log(q)) - 1).rewrite(sp.exp)))
+report("K9 geometric lattice: generator cosh(ln q * theta) - 1 = (ln q)^2 theta^2/2 + ...; the Taylor 1/2 survives", ok9)
+
+# ---------------------------------------------------------------- K10
+ok10 = zero(sp.Integer(1) / q**-2 - q**2) and zero(pp / pm - q**2)
+lnq_series = sp.series(-sp.log(1 - sp.Symbol("h")), sp.Symbol("h"), 0, 4).removeO()
+hh = sp.Symbol("h")
+ratio = sp.series(lnq_series / hh, hh, 0, 2).removeO()
+ok10 &= zero(ratio - (1 + hh / 2))
+ok10 &= zero(sp.log(q**2) / sp.log(q) - 2)  # beta = ln q: Delta E = 2
+report("K10 LDB beta*DeltaE=2 ln q; beta=ln q gives DeltaE=2; ln q/hbar_q = 1 + hbar_q/2 + O(hbar_q^2)", ok10)
+
+# ---------------------------------------------------------------- K11
+dx, dt, m, Tq, g = sp.symbols("dx dt m T_q g", positive=True)
+m_sol = sp.solve(sp.Eq((dx / dt) ** 2, Tq / m), m)[0]
+nu = (dx**2 / dt) * g
+ok11 = zero(m_sol - Tq * dt**2 / dx**2)
+ok11 &= zero(nu - (Tq * dt / m_sol) * g)
+tP = q / (q - 1)
+ok11 &= zero(m_sol.subs({Tq: hbar, dt: 1, dx: 1}) - hbar)
+ok11 &= zero(m_sol.subs({Tq: hbar, dt: tP, dx: 1}) - 1 / hbar)
+ok11 &= zero(nu.subs({dt: tP, dx: 1}) - hbar * g)
+report("K11 c_s^2=T_q/m: m=T_q dt^2/dx^2, nu=(T_q dt/m) g; chart(1,1): m=hbar_q, nu=g; chart(1,t_P): m=1/hbar_q, nu=hbar_q g", ok11)
+
+print()
+print("transport numbers g(q), lone particle, D = (dx^2/dt) g:")
+for name, gg, vv in [("R1 Poisson", g_R1_pois, v_R1_pois), ("R1 brickwork", g_R1_brick, v_R1_brick),
+                     ("R1 BGK", g_R1_bgk, 0), ("R2 Poisson", g_R2_pois, v_R2_pois),
+                     ("R2 brickwork", g_R2_brick, v_R2_brick), ("R2 BGK", g_R2_bgk, None)]:
+    print(f"  {name:13s} g = {sp.factor(gg)!s:28s} g(1) = {sp.simplify(sp.sympify(gg).subs(q, 1))}   drift = {vv}")
+
+sys.exit(1 if fails else 0)
