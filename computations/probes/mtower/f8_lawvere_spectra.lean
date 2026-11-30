@@ -9,6 +9,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.LawvereCut
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # Tower spectra without ℝ: conditional wraps, unit-modulus braid letters, isoradial angles
@@ -46,9 +47,9 @@ upper probe `b` (`b² ≤ b + 1`); `q0_window` checks the rational probes `11/10
 
 ## L3. Isoradial angle as an element of `K`
 `cos θ = tr/2 ∈ K` and `tan²θ = (4 − tr²)/tr² ∈ K`, `0 ≤ tan²θ ≤ …` in the window (`tan_sq_nonneg`).
-Kenyon's conductance `c = tan θ` is the nonnegative root of `c² = tan²θ`: an algebraic cut over `K`.
-Its existence as an element needs a real-closed `K` (or a `TarskiSign.gonshorCut` once a root is
-given); that step is **not** done here.
+Kenyon's conductance `c = tan θ` is presented as the cut `kenyonCut` of the nonnegative root of
+`c² = tan²θ` (section L3b): `ev` is proved outright, and locatedness is proved by bisection with an
+explicit modulus over any Archimedean `K` (`kenyonCut_located`), with no `Coev`.
 
 No empirical value enters this file.
 -/
@@ -287,5 +288,94 @@ theorem tan_sq_nonneg {q : K} (hq : 0 < q) (hw : q ^ 2 ≤ q + 1 ∧ 1 ≤ q ^ 2
   · apply div_nonneg <;> nlinarith
 
 end Window
+
+/-! ## L3b. Kenyon's `c = tan θ` as a located cut, with no `Coev`
+
+The square root of `s ≥ 0` is presented by the cut with lower probes `a ≤ 0 ∨ a² ≤ s` and upper
+probes `0 ≤ b ∧ s ≤ b²`. `ev` is monotonicity of `x ↦ x²` on `x ≥ 0` (`sqrtCut`). Locatedness is
+bisection from `[0, s + 1]` with the explicit modulus `(s + 1)/2ⁿ ≤ ε` (`sqrtCut_located`); it uses
+only that `K` is Archimedean (true of `ℚ`), not `Coev`. In a non-Archimedean ordering (e.g. `ℚ(q)`
+with `q − 1` infinitesimal) the squeeze can fail, so locatedness is stated for Archimedean `K`.
+`kenyonCut`: the cut of `tan θ` for the γγ letter in the unit window. -/
+
+section SqrtCut
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The cut of `√s`, `s ≥ 0`. -/
+def sqrtCut (s : K) : Cut K where
+  lower a := a ≤ 0 ∨ a ^ 2 ≤ s
+  upper b := 0 ≤ b ∧ s ≤ b ^ 2
+  lower_down a a' h ha := by
+    rcases le_or_gt a' 0 with h0 | h0
+    · exact Or.inl h0
+    · right
+      rcases ha with ha | ha
+      · linarith
+      · nlinarith
+  upper_up b b' h hb := ⟨by linarith [hb.1], by nlinarith [hb.1, hb.2]⟩
+  ev a b ha hb := by
+    rcases ha with ha | ha
+    · linarith [hb.1]
+    · by_contra hc
+      push_neg at hc
+      nlinarith [hb.1, hb.2]
+
+theorem sqrtCut_contains {s r : K} (hr : 0 ≤ r) (hrs : r ^ 2 = s) : (sqrtCut s).Contains r := by
+  constructor
+  · intro a ha
+    rcases ha with ha | ha
+    · linarith
+    · by_contra hc; push_neg at hc; nlinarith
+  · intro b hb
+    by_contra hc; push_neg at hc; nlinarith [hb.1, hb.2]
+
+/-- One bisection step from `[a, b]`. -/
+def bisect (s : K) : ℕ → K × K
+  | 0 => (0, s + 1)
+  | n + 1 =>
+    let p := bisect s n
+    if ((p.1 + p.2) / 2) ^ 2 ≤ s then ((p.1 + p.2) / 2, p.2) else (p.1, (p.1 + p.2) / 2)
+
+theorem bisect_spec {s : K} (hs : 0 ≤ s) (n : ℕ) :
+    0 ≤ (bisect s n).1 ∧ (sqrtCut s).lower (bisect s n).1 ∧ (sqrtCut s).upper (bisect s n).2 ∧
+      (bisect s n).2 - (bisect s n).1 = (s + 1) / 2 ^ n := by
+  induction n with
+  | zero =>
+    simp only [bisect]
+    refine ⟨le_refl 0, Or.inl (le_refl 0), ⟨by linarith, by nlinarith⟩, by simp⟩
+  | succ n ih =>
+    obtain ⟨h0, hl, hu, hw⟩ := ih
+    have hab : (bisect s n).1 ≤ (bisect s n).2 := (sqrtCut s).ev _ _ hl hu
+    simp only [bisect]
+    split_ifs with hm
+    · refine ⟨by linarith, Or.inr hm, hu, ?_⟩
+      rw [pow_succ, ← div_div, ← hw]; ring
+    · push_neg at hm
+      refine ⟨h0, hl, ⟨by linarith [hu.1], hm.le⟩, ?_⟩
+      rw [pow_succ, ← div_div, ← hw]; ring
+
+/-- **Located with no `Coev`**: bisection with modulus `(s + 1)/2ⁿ`. -/
+theorem sqrtCut_located [Archimedean K] {s : K} (hs : 0 ≤ s) : (sqrtCut s).Located := by
+  intro ε hε
+  obtain ⟨n, hn⟩ := exists_nat_gt ((s + 1) / ε)
+  obtain ⟨h0, hl, hu, hw⟩ := bisect_spec hs n
+  refine ⟨_, _, hl, hu, ?_⟩
+  rw [hw]
+  have h2 : (n : K) < 2 ^ n := by exact_mod_cast Nat.lt_two_pow_self
+  have hpos : (0 : K) < 2 ^ n := by positivity
+  rw [div_le_iff₀ hpos]
+  rw [div_lt_iff₀ hε] at hn
+  nlinarith
+
+/-- Kenyon's conductance `c = tan θ` of the γγ letter in the unit window, as a cut: located with
+no `Coev` over any Archimedean `K`, and containing every nonnegative square root of `tan²θ`. -/
+def kenyonCut (q : K) : Cut K := sqrtCut ((4 - (V q).trace ^ 2) / (V q).trace ^ 2)
+
+theorem kenyonCut_located [Archimedean K] {q : K} (hq : 0 < q)
+    (hw : q ^ 2 ≤ q + 1 ∧ 1 ≤ q ^ 2 + q) : (kenyonCut q).Located :=
+  sqrtCut_located (tan_sq_nonneg hq hw).2
+
+end SqrtCut
 
 end QOU.MTower.F8.LawvereSpectra
