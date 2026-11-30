@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-30T17:47:29Z
+updated_at: 2026-11-30T18:17:28Z
 parent: qou-s028
 ---
 
@@ -71,3 +71,6 @@ Owner cards: (a) '2 question the trace, 1 corpus X regular trace'; (b) 'R1 modul
 - M1 (Lean): compact form su(2) (both parts skew) ⇒ covariance forces A=C=0. Scope (b).
 - M2 (probe): V_(2,1) orthogonal seminormal, X=log ρ(β) Cartan split: B=0; u²/ω² = (q−q⁻¹)² (photon vertex σ1σ2⁻¹ and powers), (q−q⁻¹)²/[3] (σ1σ2); required (q−1)². Not covariant. Observation only: photon vertex moves on a cone of speed 1/(q−q⁻¹), not c_q (factor 1+q⁻¹); NOT adopted (would be fitting c).
 Step (1) STILL OPEN. Rule 13a.
+
+## 2026-11-30 (late) — M2 photon vertex proved; family scan (PR #10496)
+Lean photonVertex_velocity_sq: u² = (q−q⁻¹)² ω² for σ1σ2⁻¹ on V_(2,1). Scan of 166 words (len ≤ 6): none covariant at c_q (V2 holds); V1 FALSIFIED as stated — non-pure words are at rest at q=1 with O(h) velocity (98/98), pure braids not (34 horizontal, 32 divergent, 2 finite). Only the photon-vertex axis has g = 1, i.e. speed exactly q − q⁻¹. Step (1) OPEN.
