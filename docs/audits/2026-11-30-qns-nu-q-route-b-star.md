@@ -288,3 +288,29 @@ Split: this session does (2). Child `session_01EucfRn1kiBwRDhYd5QQjgD` does (3),
 **Carrier (2) outcome:** a d-dimensional carrier exists, and in its label-transport form its
 viscosity acts on u, with ν = D exactly. The number it gives is the 1-D transport number. It
 adds no new q-dependence and does not close the (q−1)² gap.
+
+## 11. Carrier S4: braids in a punctured plane (owner: "Test punctured plane", 2026-11-30)
+
+Routed to this session; it overlaps carrier (2). Carrier (3)'s closed-surface result S2
+(q forced to 1) is on PR #10501. This section is the punctured case, where q stays free.
+
+### 11.1 Pre-registration (written before evaluation, 2026-11-30 ~13:55Z)
+
+Group: the braid group of the plane with m punctures, B_n(ℂ∖{m points}). Presentation
+(record only, used as a hypothesis, not read here: Lambropoulou's "mixed braids";
+Bellingeri 2004 for surfaces):
+σ_i satisfy the B_n relations; each puncture loop τ_j commutes with σ_i for i ≥ 2;
+σ₁τ_jσ₁τ_j = τ_jσ₁τ_jσ₁ (type-B relation); and for j < k,
+τ_k(σ₁τ_jσ₁⁻¹) = (σ₁τ_jσ₁⁻¹)τ_k.
+
+Stochastic carrier: exclusion on sites 1…n, σ_i ↦ q·T_i (T = σ/q, as K1). τ_j acts on site 1
+as a single-site stochastic matrix plus a scalar: τ_j = c_j(1 − λ_j B_j), with
+B_j = [[α_j, −γ_j], [−α_j, γ_j]] (inject α_j, eject γ_j; a reservoir at puncture j).
+
+Pre-registered tests (no parameter is chosen to give ℏ_q/2):
+- **F1.** For one puncture, n = 2: the set of (α, γ, λ) for which the type-B relation holds, with q free.
+- **F2.** Stochastic positivity on that set: is 1 − λB entrywise ≥ 0?
+- **F3.** For two punctures: whether the mixed relation can hold with both τ_j acting on site 1, and on which set.
+- **F4.** Bulk transport: on the admissible set, the bulk g(q) is that of the crossings alone (§3),
+  so punctures act as sources and sinks and do not change D. To be checked, not assumed.
+- **Mass and m = 1:** report as in §9.
