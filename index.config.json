@@ -50,8 +50,6 @@
             "site:export",
             "site:relink",
             "site:accuracy",
-            "site:beans",
-            "site:qa",
             "site:lean",
             "site:realisations",
             "site:papers",
