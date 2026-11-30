@@ -11,10 +11,10 @@ The mass-tower formula (per mass_endomorphism.py:114, mass_from_tower):
     𝔪 = |∏ V̂_i| + Σ_i F(|V̂_i|) + Σ_{i<j} z² F(|V̂_i V̂_j|)
 
 where F is the q-dilog. We compare F = Phi_q (Faddeev, legacy) vs
-F = Li_2^q (symmetric, per prop:mass-endomorphism-tower SUPERSEDED
+F = Li_2^q (symmetric, per conj:mass-endomorphism-tower SUPERSEDED
 banner).
 
-Ref: prop:mass-endomorphism-tower (SUPERSEDED banner: Li_2^q replaces Φ_q)
+Ref: conj:mass-endomorphism-tower (SUPERSEDED banner: Li_2^q replaces Φ_q)
 Ref: docs/audits/2026-05-19-faddeev-audit-pr801.md
 """
 
@@ -71,7 +71,7 @@ def main() -> int:
     builder = WitnessBuilder("m-p-m-e-li2q")
     builder.set_description(
         "Re-derives m_p/m_e under symmetric Li_2^q (replacing Faddeev "
-        "Φ_q per prop:mass-endomorphism-tower SUPERSEDED banner). "
+        "Φ_q per conj:mass-endomorphism-tower SUPERSEDED banner). "
         "Compares to legacy Faddeev result and CODATA 1836.152."
     )
 

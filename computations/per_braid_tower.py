@@ -4,7 +4,7 @@
 Implements the CONVERGENT per-braid form of `prop:per-braid-mass-tower`
 (folio/quantum-observable-universe/mass-theory/per-braid-mass-tower.md),
 replacing the DIVERGENT per-generator `binding_3A_tower` / `mass_from_tower`
-(deuteron B ≈ 6.9M MeV — the superseded `prop:mass-endomorphism-tower`
+(deuteron B ≈ 6.9M MeV — the superseded `conj:mass-endomorphism-tower`
 Φ_q-of-per-generator-product form).
 
 Mass functional (binding context → symmetric Li_2^q, bar-invariant, per

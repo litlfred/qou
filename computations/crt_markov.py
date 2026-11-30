@@ -234,7 +234,7 @@ def markov_trace_symbolic_eval(Z, N, include_inter, m_pp, m_pn, m_nn,
 def tower_mass_symbolic_eval(Z, N, include_inter, m_pp, m_pn, m_nn,
                               q_val, precision=30):
     """Full tower mass 𝔪 = |ΠV̂| + ΣΦ_q(|V̂|) + z²ΣΦ_q(|V̂V̂|)
-    per prop:mass-endomorphism-tower.
+    per conj:mass-endomorphism-tower.
 
     Uses V_full = w_sym·V_sym + w_std·V_s + w_alt·V_alt per generator.
     Returns dict {desc, single, cross, total, V_full_list}.

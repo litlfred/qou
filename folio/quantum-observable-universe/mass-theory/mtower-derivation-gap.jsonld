@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "What the mass tower does not yet derive",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower",
+    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
     "papers/quantum-observable-universe/blocks/conj-mtower-verma-origin"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
   "tags": [
     "mass-tower",
     "open-problem"

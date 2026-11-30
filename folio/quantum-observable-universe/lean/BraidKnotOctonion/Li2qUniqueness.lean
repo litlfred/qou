@@ -15,7 +15,7 @@ to establish that Li₂^q is the unique antiderivative of -ln_q(1-z)/z
 with Li₂^q(0) = 0.
 
 Ref: [kirillov1995] Kirillov, "Dilogarithm identities"
-Ref: [leitner2026] prop:mass-endomorphism-tower — Li₂^q subproof
+Ref: [leitner2026] conj:mass-endomorphism-tower — Li₂^q subproof
 -/
 
 namespace QOU.BraidKnot
@@ -50,7 +50,7 @@ theorem li2q_deriv_term (q : ℝ) (z : ℝ) (n : ℕ) (hn : n ≥ 1)
     = z ^ (n - 1) / symQInt q n := by
   field_simp
 
--- Ref: [leitner2026] prop:mass-endomorphism-tower lines 306-316
+-- Ref: [leitner2026] conj:mass-endomorphism-tower lines 306-316
 /-- **The Briggs–Klein integral identity** (named conditional conjecture).
     By FTC, if `F' = f` and `F 0 = 0` then `F V = ∫₀^V f`; with the
     substitution `u = −t` this reads `∫₀^V ln_q(1+t)/t dt = −Li₂^q(−V)`.
@@ -60,7 +60,7 @@ theorem li2q_deriv_term (q : ℝ) (z : ℝ) (n : ℕ) (hn : n ≥ 1)
     by the caller and `li2qAntideriv` its claimed antiderivative; the
     proposition names the FTC integral equation honestly as a `Prop`
     (its formalisation needs the q-log change-of-variables, the open part
-    per `prop:mass-endomorphism-tower`), rather than asserting `True`. -/
+    per `conj:mass-endomorphism-tower`), rather than asserting `True`. -/
 -- Ref: [kirillov1995] §1.1.1 eq. (1.1) (classical Li₂(x) = Σ xⁿ/n² = −∫₀ˣ log(1−t)/t dt only;
 --   the source has no 'Proposition 2.1' and no q-log integral identity)
 def briggs_klein_is_neg_li2q

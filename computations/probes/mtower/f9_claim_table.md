@@ -37,7 +37,7 @@ or the cheapest-passing selection (2026-11-25).
 | G2 | f = Tr_{M(−ρ)} ln(1+xK)/Tr K; h = 1/Tr K; offset q⁻¹ ↔ −ρ (shifted-Weyl fixed point); node = geometric midpoint of the Jackson cell | PROVED (conditional only on the symmetric q-integer) → block prop:mtower-radial-trace-log (was conj; owner 2026-11-30) | `SuqHaar.lean` (`verma_qdim_hasSum`, `dot_action_fixed_iff`, `midpoint_weight`) | — |
 | G3 | The strand tower cannot supply the radial weights (R3); no single Frobenius pairing yields E(1/R_k) | REFUTED-(b) | `QOU/MassTheory/MTower/SlotTransport.lean` (`functional_affine`) | — |
 | G4 | def:mass-identity picks M(−ρ)/the symmetric [n]_q (K = one-strand framing factors) | NAMED CONJECTURE conj:mtower-verma-origin (F10c working); strand-tower route REFUTED-(b) (`functional_affine`) | f3f; `SlotTransport.lean` | — |
-| H1 | prop:mass-endomorphism-tower's Li₂^q is NOT derived from def:mass-identity; sign of Σf(R_k) undetermined | OPEN (owner: "Record the gap as open") | rulings 2026-11-30 | — |
+| H1 | conj:mass-endomorphism-tower's Li₂^q is NOT derived from def:mass-identity; sign of Σf(R_k) undetermined | OPEN (owner: "Record the gap as open") | rulings 2026-11-30 | — |
 | H2 | q-Askey type (little q-Jacobi / q-Bessel) of nucleon colour recurrences | OPEN (bean qou-mtrc) | — | — |
 | H3 | Scale gap: B/A 0.48/0.56/0.57 (²H/⁴He/¹²C, dimensionless) 5–15× short for ⁴He, ¹²C | OPEN (diagnostic only) | F6 audit | — |
 | I1 | Woronowicz Haar reading of the tower term | REFUTED-(a): coefficients q^j/(j[j+1]) ≠ 1/(j[j]) (PROVED `haar_coeff`) | probe `f11_consistency_audit.lean`; f10 out | — |
