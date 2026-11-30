@@ -137,16 +137,33 @@ def main() -> int:
     print(f"fusion engine vs F6b (k <= 3): max rel dev {fmt(xmax, 5)}", flush=True)
 
     tau = [None] + [br(k + 1) / br(2) ** k for k in range(1, K + 1)]
+    # Optional resume cache (QOU_MTOWER_CACHE=<json path>): J_k values per (piece, k), stored as decimal
+    # strings at WORK_DPS. It only saves recomputation after an interrupted run; the witness is the same.
+    import os
+    cache_path = os.environ.get("QOU_MTOWER_CACHE")
+    cache = json.loads(Path(cache_path).read_text()) if cache_path and Path(cache_path).is_file() else {}
+
+    def J_cached(key, cw, k, n):
+        ck = f"{key}|{k}"
+        if ck in cache:
+            v = cache[ck]
+            return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
+        a = E.J_hecke(cw, k, n, H)
+        mid, rr = to_mp(a), rel_rad(a)
+        if cache_path:
+            cache[ck] = {"mid": mp.nstr(mid, WORK_DPS), "relrad": mp.nstr(rr, 5)}
+            Path(cache_path).write_text(json.dumps(cache))
+        return mid, rr
     R, M, radmax = {}, {}, mp.mpf(0)
     for nm, w in pieces.items():
         n = X.strands(X.shift(w)[0])
         cw, cdw = conv(w), conv(X.dag(w) + w)
         rs, mk, tot = [], [], mp.mpf(0)
         for k in range(1, K + 1):
-            a = E.J_hecke(cw, k, n, H)
-            b = E.J_hecke(cdw, k, n, H)
-            radmax = max(radmax, rel_rad(a), rel_rad(b))
-            r = br(k + 1) ** n * to_mp(b) / to_mp(a) ** 2
+            a, ra = J_cached(nm + ":W", cw, k, n)
+            b, rb = J_cached(nm + ":WdW", cdw, k, n)
+            radmax = max(radmax, ra, rb)
+            r = br(k + 1) ** n * b / a ** 2
             rs.append(r)
             tot += tau[k] * f(1 / r)
             mk.append(tot)
