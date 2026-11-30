@@ -69,7 +69,7 @@ CAVEATS:
     (Z protons followed by N neutrons); other orderings should give
     same result by S_n invariance of the unsigned Wedderburn average
 
-Ref: prop:mass-endomorphism-tower
+Ref: conj:mass-endomorphism-tower
 Ref: def:ew-interface-knot
 Ref: prop:atomic-mass-gb-nf
 Ref: _precision.py (COMPUTE_DPS / OUTPUT_DPS / PRECISION_GUARD)

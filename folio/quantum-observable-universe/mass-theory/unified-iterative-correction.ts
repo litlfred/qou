@@ -13,7 +13,6 @@ export default proposition({
     "prop:wigner-np-pairing",
     "prop:mass-coefficient-shadow-price",
     "def:q-resolvent",
-    "prop:mass-endomorphism-tower",
   ],
   cites: [
     "kerov1996",
@@ -29,6 +28,7 @@ export default proposition({
     "restartable-witness",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-11-30", body: "Removed `conj:mass-endomorphism-tower` (formerly prop:mass-endomorphism-tower) from `uses[]`: neither the statement nor the proof uses the tower formula, so the edge was a citation, not a premise. That block became a conjecture on 2026-11-30 (owner: \"be honest in paper. if needs to be a conj. make it so\"), and the propagation rule (qou-lean-rules §3b) applies only to premises. Front F9." },
     {
       kind: "caveat",
       date: "2026-11-29",

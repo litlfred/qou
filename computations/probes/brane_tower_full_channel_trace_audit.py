@@ -20,7 +20,7 @@ physical-z pin glossed:
      categorically forced by the mass being the trace of a left-multiplication
      endomorphism ``L_{α_ϱ}`` (`def:hecke-mass-element`). It is NOT the
      Jones–Markov trace: ``∏ V̂_i^std = tr_M`` exactly, but ``∏ V̂_i^full`` is
-     ~10% off — the descended term `prop:mass-endomorphism-tower` labels "the
+     ~10% off — the descended term `conj:mass-endomorphism-tower` labels "the
      base-level Markov trace" is computed in the regular-rep convention, a
      trace-convention conflation worth reconciling.
 
@@ -231,7 +231,7 @@ def main() -> None:
         "computation": "brane-tower-full-channel-trace-audit",
         "scriptFile": self_path.name,
         "scriptHash": script_hash,
-        "contentBlock": "prop:mass-endomorphism-tower",
+        "contentBlock": "conj:mass-endomorphism-tower",
         "description": (
             "Channel-level audit of the brane-tower per-generator argument. "
             "Decomposes |V̂_i| into std/sym/alt H_3 channels and records: (1) the "

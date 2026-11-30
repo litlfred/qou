@@ -1,0 +1,46 @@
+q0 = 1.109978582751380807591669  dps = 70  product terms = 782
+sanity: tau(f(1)) on H_3 = 0.823051314580334299  f(1) = 0.823051314580334299
+
+== A: spectral trace forms, exactness checks ==
+  (conjugation by s_0^{+1} and s_1^{-1}: must be 0 up to round-off)
+         p eigenvalues of L_x: ['-1.16091', '-1.16091', '-0.739224', '(0.880319 + 0.0j)', '(0.880319 + 0.0j)', '1.38249']
+         p Phi_f    value 0.2213381110144338 (Im 0.162)  conj s0: 4.99e-71  conj s1^-1: 1.38e-71
+         p Phi_log  value 0.9523200062059514 (Im 0.0)  conj s0: 1.81e-71  conj s1^-1: 1.81e-71
+    random eigenvalues of L_x: ['(4.16117 + 1.04309e-70j)', '(-0.395342 - 1.59677j)', '(-0.395342 - 1.59677j)', '(-0.395342 + 1.59677j)', '(-0.395342 + 1.59677j)', '(0.650288 + 9.99718e-72j)']
+    random Phi_f    value 1.319873622464878 (Im -1.73e-71)  conj s0: 1.67e-70  conj s1^-1: 1.45e-70
+    random Phi_log  value 2.294434131695194 (Im 0.0)  conj s0: 3.62e-71  conj s1^-1: 3.62e-71
+
+== A: Markov moves x -> x s_3^{+-1} (H_3 -> H_4). Invariant (up to a universal constant)
+   iff Delta is the same for every x. Linear control: tau(x s) / tau(x) = z for every x. ==
+                  p: S+ tau ratio 0.612688037146  dPhi_f              nan  dPhi_log  0.0029086390896 | S- tau ratio 0.403627738351  dPhi_f              nan  dPhi_log  -0.173238309913
+                  n: S+ tau ratio 0.612688037146  dPhi_f              nan  dPhi_log -0.00640372530945 | S- tau ratio 0.403627738351  dPhi_f              nan  dPhi_log  -0.158106504664
+       e = s0 s1 s0: S+ tau ratio 0.612688037146  dPhi_f              nan  dPhi_log 0.00393184489771 | S- tau ratio 0.403627738351  dPhi_f              nan  dPhi_log  -0.170864550246
+   Bor (s0 s1^-1)^3: S+ tau ratio 0.612688037146  dPhi_f  -0.465842961701  dPhi_log  0.0166964667702 | S- tau ratio 0.403627738351  dPhi_f              nan  dPhi_log  -0.127423680864
+             random: S+ tau ratio 0.612688037146  dPhi_f              nan  dPhi_log  0.0800226528569 | S- tau ratio 0.403627738351  dPhi_f              nan  dPhi_log   -0.26258538348
+  Phi_f S+  : defined on 1 of 5 elements only (spectrum meets the cut (-inf, -q] of f)
+  spread of Delta over the 5 elements, Phi_log S+: 0.08642637817
+  Phi_f S-  : defined on 0 of 5 elements only (spectrum meets the cut (-inf, -q] of f)
+  spread of Delta over the 5 elements, Phi_log S-: 0.1351617026
+  control, linear tau: spread of tau(xs)/tau(x) = 2.72e-71 (= z exactly)
+
+== A, why: second moment. tau((x s)^2) / tau(x^2) is not universal ==
+                  p: tau((xs)^2)/tau(x^2) = 0.41442266524617
+                  n: tau((xs)^2)/tau(x^2) = 0.33012523639889
+       e = s0 s1 s0: tau((xs)^2)/tau(x^2) = 0.46845537778664
+   Bor (s0 s1^-1)^3: tau((xs)^2)/tau(x^2) = 1.1310276865009
+             random: tau((xs)^2)/tau(x^2) = 0.87185860948952
+
+== B/C: cut-point average / min / max of F_c (functions of the WORD) ==
+  p word            (11 cuts): tau = 0.62932840220292  avg F_c = 1.7659739150374  min 1.72301867767  max 1.82685428509
+  p s1 word s1^-1   (13 cuts): tau = 0.62932840220292  avg F_c = 1.7701516582692  min 1.72301867767  max 1.82685428509
+  p s0^-1 word s0   (13 cuts): tau = 0.62932840220292  avg F_c = 1.7649258797134  min 1.72301867767  max 1.82685428509
+  n word            (11 cuts): tau = 0.47513351715568  avg F_c = 1.8095684423443  min 1.74243766021  max 1.88439410583
+  n s1 word s1^-1   (13 cuts): tau = 0.47513351715568  avg F_c = 1.8156029302749  min 1.74243766021  max 1.89010395954
+  n s0^-1 word s0   (13 cuts): tau = 0.47513351715568  avg F_c = 1.8112562384997  min 1.74243766021  max 1.88439410583
+
+== Casimir / categorical trace = regular trace: Markov test (recomputed, not cited) ==
+       1: Tr_reg/n! =                1.0   S+ ratio   0.104530149398   S- ratio  -0.104530149398   (Ocneanu: z = 0.612688037146, zbar = 0.403627738351)
+      s0: Tr_reg/n! =   0.10453014939782   S+ ratio   0.104530149398   S- ratio  -0.104530149398   (Ocneanu: z = 0.612688037146, zbar = 0.403627738351)
+   s0 s1: Tr_reg/n! = 0.0072843680887537   S+ ratio  0.0522650746989   S- ratio  -0.156795224097   (Ocneanu: z = 0.612688037146, zbar = 0.403627738351)
+       p: Tr_reg/n! =  0.013680698468196   S+ ratio  -0.163541532188   S- ratio  -0.372601830984   (Ocneanu: z = 0.612688037146, zbar = 0.403627738351)
+       n: Tr_reg/n! = -0.088761340405548   S+ ratio   0.144858994006   S- ratio -0.0642013047901   (Ocneanu: z = 0.612688037146, zbar = 0.403627738351)

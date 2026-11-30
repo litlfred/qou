@@ -767,7 +767,7 @@
         "rem:main-commutative-diagram-interpretation"
       ]
     },
-    "prop:mass-endomorphism-tower": {
+    "conj:mass-endomorphism-tower": {
       "derived": [
         "rem:mass-endomorphism-tower-phi-q-history"
       ],

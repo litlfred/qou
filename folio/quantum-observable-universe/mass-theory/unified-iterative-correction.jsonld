@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing",
     "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
-    "papers/quantum-observable-universe/blocks/def-q-resolvent",
-    "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower"
+    "papers/quantum-observable-universe/blocks/def-q-resolvent"
   ],
   "cites": [
     "references/kerov1996",

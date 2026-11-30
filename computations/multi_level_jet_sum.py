@@ -132,7 +132,7 @@ def binding_flat_all_pairs(Z, N, E_0=E_0_PROTON_TOWER_MEV):
     """Flat single-level binding with all-pairs cross-term.
 
     Prop-compliant EXCEPT that |i−j|≥2 pairs are INCLUDED (against
-    claim 1 of prop:mass-endomorphism-tower, which asserts adjacent
+    claim 1 of conj:mass-endomorphism-tower, which asserts adjacent
     only).  Matches the jet-brane reformulation
     (rem:mass-endomorphism-jet-tower) at a single jet level.
 

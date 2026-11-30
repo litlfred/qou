@@ -1,7 +1,7 @@
 {
   "auditOnly": "docs/audits/2026-05-02-tier3-final-state.md",
   "computation": "adjacent-vs-full-probe",
-  "description": "Empirical probe of prop:mass-endomorphism-tower. Compares (cross_mode, phi_q_variant) combinations: cross_mode ∈ {adjacent, full} and phi_q_variant ∈ {raw, series, noresonance, resonance_sum}.  The (1-q) series / resonance-regularized Φ_q variants are finite for V̂_i > q₀, allowing 7Li-type blow-ups to evaluate without diverging.  The 'full' cross_mode adds far-commuting (|i−j|≥2) quadratic terms that the prop forbids — empirically closing the heavy-atom 2-3% bias on A ≥ 6 atoms, challenging claim 1.",
+  "description": "Empirical probe of conj:mass-endomorphism-tower. Compares (cross_mode, phi_q_variant) combinations: cross_mode ∈ {adjacent, full} and phi_q_variant ∈ {raw, series, noresonance, resonance_sum}.  The (1-q) series / resonance-regularized Φ_q variants are finite for V̂_i > q₀, allowing 7Li-type blow-ups to evaluate without diverging.  The 'full' cross_mode adds far-commuting (|i−j|≥2) quadratic terms that the prop forbids — empirically closing the heavy-atom 2-3% bias on A ≥ 6 atoms, challenging claim 1.",
   "timestamp": "2026-05-30T20:07:04.981339+00:00",
   "parameters": {
     "q0": 1.1099785827513808,

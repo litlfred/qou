@@ -3,7 +3,7 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
 representative $\beta \in B_n$, the brane-tower refinement of the
 mass endomorphism
-([mass tower](#prop:mass-endomorphism-tower),
+([mass tower](#conj:mass-endomorphism-tower),
 [jet-brane reformulation](#rem:mass-endomorphism-jet-tower))
 takes the form
 
