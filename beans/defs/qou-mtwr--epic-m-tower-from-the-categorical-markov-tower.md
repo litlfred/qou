@@ -20,3 +20,4 @@ Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li
 - F3 presentation invariance: DONE (background agent before the ruling), merged into #10489 at ed803b413. The slot sum S is not a function of the element (ΔS = −0.757 on two words for the same element); Σf(R_k) is a function of the element but not conjugation/Markov invariant. Owner call pending: A/B/C replacement.
 - F4 closures / volume: session_01EucfRmX1LDumvLsf5Mw2j2
 - F5 stabilization audit: session_01EucfRpZ3hPkK4Pyq7Dnf4b
+- F3b (the three slot-sum candidates side by side; owner "try all..."): session_01EucfRmdPJPaA1LWfsZ3Gyd
