@@ -1,11 +1,11 @@
 ---
 # qou-2k68
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-29T10:25:46Z
+updated_at: 2026-11-30T12:11:14Z
 parent: qou-s028
 ---
 
@@ -51,3 +51,6 @@ Interactive research session: session_01EucfRpTfEzeh6w5EMGiM6Q (title 'qou-2k68:
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-11-30 — re-claimed by interactive session session_01EucfRpTfEzeh6w5EMGiM6Q
+Owner card (chat): Q1 = all of {4: F1–F4 structural lemmas, 1: Bridge A KZ datum, 2: JM Reeb Laplacian + ad_β, 3: Stokes + required C}; 'let me know if issues'. Q2 (meaning of step 2 coefficient, k vs √k) = deferred. Branch claude/hecke-dirac-datum-2026-11-30.
