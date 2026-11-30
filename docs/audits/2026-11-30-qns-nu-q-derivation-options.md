@@ -134,6 +134,12 @@ that the q-antisymmetriser trace vanishes at z = q³/(q²+1), as the corpus stat
   - **Target A is still excluded:** tr > 0 gives ⟨𝔖^ex⟩ > −1 > −coth(ln q) for every q > 1.
   - **Target B would need ⟨tr⟩ = (q²+3)/2 → 2.** Positive permutation braids give tr ≤ 1 near q = 1, so it is not attained (scope (a)).
   - A constant shift does not change Boltzmann averages, so Z_q and the ensemble weights are unchanged.
+- **What the subtracted 1 means** (owner asked: *"are we saying always background information in A, (unless A=\empty set or so?)"*). 𝔖 = tr(Φ), and the unknot/unlink is Φ = id. So 1 = tr_M(id), the normalised dimension of the state space: the background information carried by doing nothing.
+  - 𝔖^ex = tr(Φ − id), the deviation from the identity.
+  - The background vanishes only for the zero object, or for negligible objects (quantum dimension 0, at roots of unity: the radical quotiented in `jones-markov-trace`). At real q > 1, dim_q V = [2]_q > 0.
+  - Normalised tr_M makes the background 1 for every n. The unnormalised categorical trace gives [2]_q^n, which is extensive, with log-content n·ln[2]_q: an analogy to topological entanglement entropy ln 𝒟 (Kitaev–Preskill; Levin–Wen), not verified against the corpus.
+  - The 1/[2]_q already in the correction may be one dimension factor divided out (judgement).
+  - Subtracting the background means the vacuum information exerts no pressure. Counting it gives every gas, unknots included, a correction.
 - **What stays open:** the corpus never says what Conf(U) is for the brane fluid. E2 is the literal
   reading of Σ_{K∈Conf(U)}. E1 is the reading the hydrogen block uses.
 
