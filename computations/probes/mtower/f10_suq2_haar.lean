@@ -257,3 +257,61 @@ theorem trivial_character_hecke (q : ℝ) (hq : q ≠ 0) : q * q = (q - q⁻¹) 
   ring
 
 end QOU.MTowerF10
+
+namespace QOU.MTowerF10
+
+/-! ## F10b: the q-difference step is not a Kron rung of a connected ladder
+
+For a ladder (Jacobi matrix) with spectral weights `wₖ ≥ 0`, `Σ wₖ = 1`, at the input node and
+eigenvalues `pₖ`, Cramer's rule gives `det(1+xJ)/det(1+xJ_{≥1}) = 1/Z(x)`,
+`Z(x) = Σₖ wₖ/(1 + x pₖ)`. The q-difference step needs that ratio to be `1 + x` (the factor of the
+top eigenvalue `p₀ = 1`). The finite statement below shows this forces `wₖ = 0` for every `k` with
+`pₖ < 1`: the input node is an eigenvector, so the ladder is disconnected there. -/
+
+theorem kron_rung_forces_point_mass {ι : Type*} (s : Finset ι) (w pk : ι → ℝ) {x : ℝ}
+    (hx : 0 < x) (hw : ∀ k ∈ s, 0 ≤ w k) (hp0 : ∀ k ∈ s, 0 ≤ pk k) (hp1 : ∀ k ∈ s, pk k ≤ 1)
+    (hsum : ∑ k ∈ s, w k = 1)
+    (hZ : ∑ k ∈ s, w k / (1 + x * pk k) = 1 / (1 + x)) :
+    ∀ k ∈ s, pk k < 1 → w k = 0 := by
+  have hx1 : 0 < 1 + x := by linarith
+  -- multiply by (1 + x): Σ wₖ ((1+x)/(1+x pₖ) − 1) = 0, every term ≥ 0
+  have hterm : ∀ k ∈ s, 0 ≤ w k * ((1 + x) / (1 + x * pk k) - 1) := by
+    intro k hk
+    have hd : 0 < 1 + x * pk k := by nlinarith [hp0 k hk]
+    apply mul_nonneg (hw k hk)
+    rw [sub_nonneg, le_div_iff₀ hd]
+    nlinarith [hp1 k hk]
+  have htot : ∑ k ∈ s, w k * ((1 + x) / (1 + x * pk k) - 1) = 0 := by
+    have : ∑ k ∈ s, w k * ((1 + x) / (1 + x * pk k) - 1)
+        = (1 + x) * ∑ k ∈ s, w k / (1 + x * pk k) - ∑ k ∈ s, w k := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      ring
+    rw [this, hZ, hsum]
+    field_simp
+    ring
+  intro k hk hpk
+  have h0 := (Finset.sum_eq_zero_iff_of_nonneg hterm).mp htot k hk
+  have hd : 0 < 1 + x * pk k := by nlinarith [hp0 k hk]
+  have hpos : 0 < (1 + x) / (1 + x * pk k) - 1 := by
+    rw [sub_pos, lt_div_iff₀ hd]
+    nlinarith
+  rcases mul_eq_zero.mp h0 with h | h
+  · exact h
+  · linarith
+
+/-- The half-line exclusion gas (#10498 R3): the q-difference is the one-site shift,
+`∏_{y<N+1} (1 + qx·q^{−(2y+1)}) = (1 + x) · ∏_{y<N} (1 + (x/q)·q^{−(2y+1)})`. -/
+theorem gas_site_shift {q x : ℝ} (hq : q ≠ 0) (N : ℕ) :
+    ∏ y ∈ Finset.range (N + 1), (1 + q * x * q⁻¹ ^ (2 * y + 1)) =
+      (1 + x) * ∏ y ∈ Finset.range N, (1 + x / q * q⁻¹ ^ (2 * y + 1)) := by
+  have hqu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have h0 : 1 + q * x * q⁻¹ ^ (2 * 0 + 1) = 1 + x := by
+    linear_combination x * hqu
+  have hs : ∀ y : ℕ, 1 + q * x * q⁻¹ ^ (2 * (y + 1) + 1) = 1 + x / q * q⁻¹ ^ (2 * y + 1) := by
+    intro y
+    rw [div_eq_mul_inv]
+    linear_combination (x * q⁻¹ ^ (2 * y + 2)) * hqu
+  rw [Finset.prod_range_succ', Finset.prod_congr rfl (fun y _ => hs y), h0, mul_comm]
+
+end QOU.MTowerF10
