@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kenyon-pemantle2014",
+  "library": {
+    "docId": "arxiv-1404.1354v2",
+    "dir": "library/arxiv-1404.1354v2",
+    "pdf": "library/arxiv-1404.1354v2/arxiv-1404.1354v2.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 13,
+    "arxiv": "1404.1354v2"
+  },
+  "type": "article-journal",
+  "title": "Principal minors and rhombus tilings",
+  "author": [
+    {
+      "family": "Kenyon",
+      "given": "Richard"
+    },
+    {
+      "family": "Pemantle",
+      "given": "Robin"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "47",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1404.1354",
+  "note": "arXiv:1404.1354v2. Journal data from the M_tower bibliography (section E); article number not verified. Uses: Theorems 4.1, 4.3 (hexahedron relations), 6.1 (Kashaev relation). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1404.1354v2.pdf); PDF stays in qou-private."
+}

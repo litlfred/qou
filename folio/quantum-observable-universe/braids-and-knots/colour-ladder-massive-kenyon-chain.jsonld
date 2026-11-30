@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-ladder-massive-kenyon-chain",
+  "kind": "proposition",
+  "title": "The colour ladder is a massive one-dimensional Kenyon chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder",
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-ladder-massive-kenyon-chain"
+  ],
+  "cites": [
+    "references/kenyon2002",
+    "references/boutillier-detiliere-raschel2017"
+  ],
+  "tags": [
+    "jones-wenzl",
+    "electrical-network",
+    "kenyon",
+    "isoradial",
+    "massive-laplacian",
+    "hyperbolic-geometry"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.MassiveKenyonChain.coupling_sq_eq_tan_sq",
+  "text": "colour-ladder-massive-kenyon-chain.md",
+  "provenance": "authored"
+}
