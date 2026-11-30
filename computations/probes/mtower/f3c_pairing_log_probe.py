@@ -10,7 +10,9 @@ P2  Stokes telescoping on the pairing: Z(x) := prod_k 1/R_k = |tau x|^2 / tau(x^
     Cauchy-Schwarz fidelity of x with the vacuum 1 (tau(1) = 1). The definition's mass
     m = tau(x) is its numerator: ln|m|^2 = ln Z + ln tau(x^+ x) (exact).
 P3  Z is multiplicative across a cut (F1/F3b piece locality), so a mass additive over pieces
-    and a function of Z alone is c ln Z (Cauchy's functional equation, monotone solutions).
+    and a function of Z alone is c ln Z (Cauchy's functional equation, monotone solutions;
+    Lean: LogTraceCharacterisation.eq_mul_log_of_monotoneOn / _of_continuousOn, PR #10488,
+    with exists_additive_not_linear showing the regularity hypothesis is needed).
     c is NOT fixed by the pairing; M = h ln Z takes c = h (the normalisation of f = h ln E).
     With Z <= 1 the sign is then fixed: M = h ln Z = h Sum_k ln(1/R_k) <= 0, so the
     argument the pairing hands the slot functional is 1/R_k = cos^2 theta_k, not R_k.
