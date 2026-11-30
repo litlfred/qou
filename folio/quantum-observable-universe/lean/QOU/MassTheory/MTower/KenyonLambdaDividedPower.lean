@@ -1,4 +1,8 @@
 import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.Data.ZMod.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 import MathlibExt.HasseSchmidtAndQDividedPowerRMatrix
 
@@ -145,5 +149,79 @@ theorem lamInt_two (n : ℕ) : lamInt (2 : R) n = n := by
       rw [h1, h0]; push_cast; ring
 
 end LambdaDP
+
+/-! ## L6: what inverting `Φ₁₂(q)` costs, and what it means
+
+Owner, 2026-11-30: *"work Remaining cost: making tan θ an actual element costs exactly inverting
+Φ₁₂(q) = q⁴ − q² + 1."*
+* **Meaning** (`trace_eq_three_sub_sq`, `V_sq_neg_one_iff`): `t = 3 − [2]²`, and `Φ₁₂(q) = 0` iff
+  `t = 0` iff `V² = −1`: the letter is a quarter turn, and the loop value satisfies `[2]² = 3`
+  (Jones index `3 = 4cos²(π/6)`). So "`tan θ` is defined" means "`V` is not a quarter turn".
+* **What it excludes** (`zmod13_phi12`, `phi12_char_three`, `phi12_char_two`): the primitive 12th roots
+  of unity. In `ℤ/13`, `q = 2` keeps `q, q − 1, q² + 1` units but has `Φ₁₂(2) = 13 = 0`. In
+  characteristic 3, `Φ₁₂(q) = (q² + 1)²`, so nothing new is lost. In characteristic 2,
+  `Φ₁₂(q) = (q² + q + 1)²`, so the cube roots of unity are lost.
+* **At every evaluation** in an ordered field, `Φ₁₂(q) = (q² − 1/2)² + 3/4 > 0` (`phi12_pos`), so
+  `tan θ` is always defined there. Only roots of unity and characteristic `p` lose it.
+-/
+
+section Phi12
+
+variable {R : Type*} [CommRing R]
+
+/-- `Φ₁₂(q) = q⁴ − q² + 1`. -/
+def phi12 (q : R) : R := q ^ 4 - q ^ 2 + 1
+
+theorem trace_eq_three_sub_sq {q qi : R} (h : q * qi = 1) :
+    -(1 + (q - qi) ^ 2) = 3 - (q + qi) ^ 2 := by
+  linear_combination 4 * h
+
+/-- The letter `V = σ₁σ₂⁻¹` in the `(2,1)` block. -/
+def Vmat (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![1 - q ^ 2, qi; -qi, -(qi * qi)]
+
+theorem Vmat_cayley {q qi : R} (h : q * qi = 1) :
+    Vmat q qi * Vmat q qi + 1 = (-(qi ^ 2 * phi12 q)) • Vmat q qi := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Vmat, phi12, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    (first | ring1 | linear_combination (-(q * qi + 1) * (q ^ 4 - 2 * q ^ 2 + 2)) * h | linear_combination (-(-(q * qi + 1) * (q ^ 4 - 2 * q ^ 2 + 2))) * h | linear_combination (qi * (q - 1) * (q + 1) * (q * qi + 1)) * h | linear_combination (-(qi * (q - 1) * (q + 1) * (q * qi + 1))) * h | linear_combination (-(qi * (q - 1) * (q + 1) * (q * qi + 1))) * h | linear_combination (-(-(qi * (q - 1) * (q + 1) * (q * qi + 1)))) * h | linear_combination (-(q * qi + 1) * (q ^ 2 * qi ^ 2 - qi ^ 2 + 1)) * h | linear_combination (-(-(q * qi + 1) * (q ^ 2 * qi ^ 2 - qi ^ 2 + 1))) * h)
+
+/-- **`Φ₁₂(q) = 0` iff `V² = −1`** (a quarter turn), for `q q⁻¹ = 1`. -/
+theorem V_sq_neg_one_iff {q qi : R} (h : q * qi = 1) :
+    Vmat q qi * Vmat q qi = -1 ↔ phi12 q = 0 := by
+  have hC := Vmat_cayley h
+  constructor
+  · intro hv
+    rw [hv, neg_add_cancel] at hC
+    have h01 := congrFun (congrFun hC 0) 1
+    simp [Vmat] at h01
+    -- 0 = −qi² Φ₁₂ · qi, so Φ₁₂ = −q³ · (that) = 0
+    linear_combination (q ^ 3) * h01 - (phi12 q * (q ^ 2 * qi ^ 2 + q * qi + 1)) * h
+  · intro hp
+    rw [hp, mul_zero, neg_zero, zero_smul] at hC
+    exact eq_neg_of_add_eq_zero_left hC
+
+end Phi12
+
+/-- `(ℤ/13, q = 2)`: `q`, `q − 1`, `q² + 1` are units (inverses `7`, `1`, `8`) and `Φ₁₂(2) = 0`. -/
+theorem zmod13_phi12 :
+    (2 : ZMod 13) * 7 = 1 ∧ ((2 : ZMod 13) - 1) * 1 = 1 ∧ ((2 : ZMod 13) ^ 2 + 1) * 8 = 1 ∧
+      phi12 (2 : ZMod 13) = 0 := by
+  unfold phi12; decide
+
+/-- Characteristic 3: `Φ₁₂(q) = (q² + 1)²`, so `Φ₁₂(q)` is a unit whenever `q² + 1` is. -/
+theorem phi12_char_three {R : Type*} [CommRing R] (h3 : (3 : R) = 0) (q : R) :
+    phi12 q = (q ^ 2 + 1) ^ 2 := by
+  unfold phi12; linear_combination (-(q ^ 2)) * h3
+
+/-- Characteristic 2: `Φ₁₂(q) = (q² + q + 1)²`; the cube roots of unity are lost. -/
+theorem phi12_char_two {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (q : R) :
+    phi12 q = (q ^ 2 + q + 1) ^ 2 := by
+  unfold phi12; linear_combination (-(q ^ 3) - 2 * q ^ 2 - q) * h2
+
+/-- At every ordered-field evaluation, `Φ₁₂(q) > 0`. -/
+theorem phi12_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+    0 < phi12 q := by
+  have : phi12 q = (q ^ 2 - 1 / 2) ^ 2 + 3 / 4 := by unfold phi12; ring
+  rw [this]; positivity
 
 end QOU.MTower.KenyonLambdaDividedPower
