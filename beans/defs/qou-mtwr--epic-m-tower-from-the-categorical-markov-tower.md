@@ -21,3 +21,8 @@ Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li
 - F4 closures / volume: session_01EucfRmX1LDumvLsf5Mw2j2
 - F5 stabilization audit: session_01EucfRpZ3hPkK4Pyq7Dnf4b
 - F3b (the three slot-sum candidates side by side; owner "try all..."): session_01EucfRmdPJPaA1LWfsZ3Gyd
+- F1 DONE, merged (Lean QDilogCoeffHasSum.lean closed; Ursell-connected pair form makes B/A flat; owner card pending in F1).
+- F3b DONE, merged (Σf(R_k) values; dual (a) R_k via e = q − σ in TL, (b) theta inversion exact; owner card on duals pending in F3b).
+- F5 DONE, merged. Owner: "Markov moves only (Recommended)".
+- F6 Markov-invariant Σf(R_k): session_01EucfRnpdm1iB57ReL7upht (owner: "Research invariant form (Recommended)").
+- Precision fix: background agent, branch claude/mtower-precision-fix (owner: "fix precision").

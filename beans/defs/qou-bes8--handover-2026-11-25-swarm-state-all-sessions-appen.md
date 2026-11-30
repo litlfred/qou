@@ -141,3 +141,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Finding: corpus Q_q = -1/2 hbar_q^2 ... is Madelung at m=1; the corpus q-Schroedinger (rem:schrodinger-jet-coaction) has -1/2 hbar_q Delta => m=hbar_q, Nelson D=1/2. Every Nelson route waits on the mass normalisation (qou-s7gn).
 - Options beans: qou-s7gn (M), qou-la5e (C), qou-jvlg (B), qou-u8n4 (A), qou-a9s4 (ingest, blocked by network), qou-ep3y (sign/double-viscosity observations).
 - Next: owner card on which route first; then M.
+- 12:24Z M_tower lead: F1/F3b/F5 merged into #10489 (head a3765c853). F6 session_01EucfRnpdm1iB57ReL7upht launched. F2 and F4 are still running, and so is the precision fix.
