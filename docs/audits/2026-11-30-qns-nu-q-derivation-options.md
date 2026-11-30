@@ -81,6 +81,18 @@ integrality excludes ½).
   - The one unforced input is the lattice spacing δx (m ∝ 1/δx²). δx = ℏ_q^{1/2}/(2g) would give m = 1; it was not chosen, and δx = 1 was used.
 - **Consequence (judgement):** if B* stands, the paper's Q_q coefficient ½ℏ_q² (m = 1) is the inconsistent normalisation, and the q-Schrödinger normalisation is the consistent one. That is evidence against ν_q = ℏ_q/2 *via Nelson*. It is not a proof: δx and the clock remain open.
 
+**⚠ Lead, not a derivation (ASEP session, PR #10498, Lean `gap_limit_eq_hbar_sq`):**
+- With the forced rates (1, q⁻²) of C8, the ASEP spectral gap is the same in every particle sector: (1+q⁻²) − 2q⁻¹cos(π/L).
+- Its infinite-volume limit is (√p − √r)² = (1 − q⁻¹)² = **ℏ_q²** (exact).
+- Hence ℏ_q/2 = √gap/2 as closed forms. **Flagged under the owner's warn rule:** the rates and the gap are forced, but "take the square root and halve it" is not. No reason is known why a viscosity should be ½√gap, so this is a coincidence until a mechanism is found (anti-fit).
+- What *is* intrinsic: ℏ_q = √p − √r, the asymmetry of the square-root rates (the symmetric/XXZ gauge).
+
+**O1–O3 corpus fixes** (route B* child, draft PR #10500, owner-gated, 4 blocks):
+- K_i is not a B_n representation.
+- The Mallows parameter is Q = q² (O2 is a convention-C squaring mismatch).
+- The table's eigenvalues become channel probabilities.
+- O3: β_q = 1/ℏ_q and β = ln q are two different quantities; a notation-collision entry is added, with no rename.
+
 **Synthesis (judgement).** Across A, B* and C, the **½ has a structural source**:
 - the Taylor ½ (A);
 - the fair coin / symmetric half of the crossing (B*);
