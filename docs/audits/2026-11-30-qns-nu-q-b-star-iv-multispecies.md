@@ -200,5 +200,5 @@ standard. It does not rest on the unread papers.
    3-D R. This would need a stochastic normalisation of the 3-D R itself. It is the real d = 3
    question, and it is blocked on reading the sources.
 
-Next step: ingest the KMO TASEP-tetrahedron paper and the stochastic-R paper (or Kuniba's book,
+**Parked** (owner card tap "Park it", 2026-11-30); ingestion bean `qou-e81b`. When resumed: ingest the KMO TASEP-tetrahedron paper and the stochastic-R paper (or Kuniba's book,
 Ch. on stochastic models) under `skills/local/document-intake.md`, then test items 1 and 2 exactly.
