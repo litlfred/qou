@@ -88,6 +88,27 @@ integrality excludes ½).
 
 The **ℏ_q, the mass and the chart** are not forced by any route. No route derives ν_q = ℏ_q/2 exactly. C reproduces it only *given* the paper's Q_q, which itself assumes m = 1 (§0.1). By the owner's rule (*"it m=1 is result---- warn me"*) this is flagged: **C's ℏ_q/2 rests on m = 1, which is the paper's assumption, not a result.** `qou-0nqs` stays open.
 
+## 6. ⟨𝔖_q⟩: computing the thermal action (owner, 2026-11-30: *"fix -  corpus never computes ⟨𝔖_q⟩,"*)
+
+**Correction to the earlier statement.** The corpus *does* evaluate it for the simplest ensemble.
+`hydrogen-partition-function` puts ⟨𝔖_q⟩ = 𝔖_q(K_H) for a gas of one knot species: the action is
+fixed per particle, so its thermal average is that value. What the corpus does not do is
+compute it for any ensemble with more than one configuration.
+
+**Pre-registration (written and committed before any evaluation):**
+- Definitions: `def:quantum-pressure`, Z_q = Σ_{K∈Conf(U)} e^{−β_q𝔖_q(K)}, β_q = 1/ℏ_q,
+  𝔖_q(K) = tr_M(ρ(β)), corpus Jones–Markov trace (σ−q)(σ+q⁻¹) = 0, z = q³/(q²+1), tr(1) = 1.
+- Ensembles:
+  - **E1**: single species, ⟨𝔖⟩ = 𝔖_q(K).
+  - **E2**: Conf = the positive permutation braids T_w, w ∈ S_n, n = 2, 3, 4, Boltzmann-weighted at β_q = 1/ℏ_q.
+  - **E3**: the same set at infinite temperature (uniform average).
+- Targets from route B*'s hunt, to be compared *after*:
+  - (A) −coth(ln q);
+  - (B) (q²+1)/2.
+- Test: exact identity in q, and agreement of leading orders as q → 1.
+- A match at leading order only is reported as such. No ensemble, n or normalisation is
+  added after the targets are seen. Any extra one is labelled post hoc.
+
 ## 1. Corpus-grep (paths 0–7) for this memo's new surfaces
 
 | path | searched | found |
