@@ -29,13 +29,13 @@ The form binds for every nucleus, with no tuning, and gets the ordering right. A
 
 | item | verdict | statement | where |
 |---|---|---|---|
-| Markov move on the R-list | exact | Under $x \mapsto x\,l_n$, $R_1..R_n$ are unchanged and one universal $R_{n+1}$ is appended. For $\sigma^{\pm1}$ this is $[4]q^{\mp3}$, and $R_+ = m_e$. | `f6_markov_invariant_rk_probe.out.txt`; Lean `f6_markov_invariant_rk.lean` |
+| Markov move on the R-list | exact | Under $x \mapsto x\,l_n$, $R_1..R_n$ are unchanged and one universal $R_{n+1}$ is appended. For $\sigma^{\pm1}$ this is $[4]q^{\mp3}$, and $R_+ = m_e$. | `f6_markov_invariant_rk_probe.out.txt`; Lean `QOU/MassTheory/MTower/MarkovRatio.lean` |
 | F6 (c) $\sum_k[D(R_k/[4]) - D(q^3)]$ | exact under S±; adopted as an alternative | Exact under S±, but **not** under conjugation (the proton's value spreads by 0.104 across its 11 cut points). | same |
 | spectral class functions $\tau(F(x))$ | refuted-(a) | Exact under conjugation, but they fail S±, because $\tau((x\sigma)^2)/\tau(x^2)$ is not universal. On $H_n$ only the linear $\tau$ is both Markov- and conjugation-invariant. | `f6b_spectral_slot_probe.out.txt` |
 | Casimir / regular trace | refuted (recomputed, not cited) | $\mathrm{Tr}_{reg}(x\sigma)/\mathrm{Tr}_{reg}(x)$ is not constant. | same |
 | coloured traces $\hat J_k$ | exact | Exact under conjugation and S±. Colour (1,1) is trivial at convention D, which is therefore the SU(2)$_q$ point. Framing is $[2]^k$, $q^{-k(k+1)}$. The engine matches the Hecke trace (k = 1) and the cabled Hecke trace (k = 2). | `f6b_colored_trace_probe`, `f6b_colour_tower_probe` |
 | single-crossing bonds, link chart | refuted-(b) | A bond is a connected sum, and a flype turns σ into σ⁻¹. **No link invariant sees the bond sign.** | `f6b_colour_tower_probe.out.txt` |
-| ribbon chart bond lemma | exact; Lean at k = 1 | $J^{fr}(X\,l\,Y) = J^{fr}(X)J^{fr}(Y)\,\beta_k/[k+1]$ with $\beta_k = a\theta_k + b/\theta_k$. Checked to 1e-69 for k ≤ 2. Lean: `ribbon_bond_colour_one`. | `f6b_framed_mass_probe.out.txt`; `f6b_ribbon_bond.lean` |
+| ribbon chart bond lemma | exact; Lean at k = 1 | $J^{fr}(X\,l\,Y) = J^{fr}(X)J^{fr}(Y)\,\beta_k/[k+1]$ with $\beta_k = a\theta_k + b/\theta_k$. Checked to 1e-69 for k ≤ 2. Lean: `ribbon_bond_colour_one`. | `f6b_framed_mass_probe.out.txt`; `QOU/MassTheory/MTower/RibbonBond.lean` |
 | growth | exact | The maximum q-degree is $\delta_p = 4k(k+1)$ and $\delta_n = 6k(k+1)$: framing-type growth. | `f6b_growth_probe.out.txt` |
 | orientation | exact (numerical) | The r orientation diverges in every chart. 1/r with f converges in every chart, already stable at K = 6. | `f6b_tower_variants_probe_K6.out.txt` |
 | ladder reading | closed-Lean | A three-term recurrence gives a continued-fraction ratio, which is one Kron (star–mesh) rung. The Jones–Wenzl recurrence is a passive ladder with fixed point q. | `MathlibExt/Electrical/LadderContinuedFraction.lean`; `rem:colour-tower-ladder` |

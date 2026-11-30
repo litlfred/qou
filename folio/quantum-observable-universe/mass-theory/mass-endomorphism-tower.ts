@@ -23,6 +23,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-11-30", body: "Derivation status (F9, epic qou-mfx2; owner ruling 2026-11-30 \"Record the gap as open\"): $\\mathrm{Li}_2^q$ here is not derived from def:mass-identity. What the Markov tower does derive, and what stays open, is in sec:mtower-derivation-status, ending with rem:mtower-derivation-gap. This block's mathematics is unchanged." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mass_endomorphism_positive proves that the three-term mass expression is positive when its $q$-dilogarithm sums are non-positive and the product term is positive; that this expression evaluates the mass of a vortex is not formalised." },
     {
       kind: "refined-framing",

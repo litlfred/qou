@@ -2,7 +2,7 @@
 
 Owner ruling 2026-11-30 (card "Where should the pair term come from?"): "Word order".
 Under the Ocneanu trace two slots on different generators factorise (F2,
-f2_cumulant_h3_factor.lean), so the only connected two-generator structure is the
+QOU/MassTheory/MTower/CumulantH3.lean), so the only connected two-generator structure is the
 ORDER of the braid word, which the code's per-generator grouping W_i discards.
 
 Pre-registered (posted to the owner before computing; nothing tuned):
