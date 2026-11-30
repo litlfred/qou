@@ -73,6 +73,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json", "§3.2a (ruled trace-pipeline A=2 cross-check)"),
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
+    ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -359,6 +360,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     es_rows = loaded["computations/scorecard-epistemic-status.witness.json"]["data"]["rows"]
     gg_bond = loaded["computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json"]["data"]
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
+    cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -710,6 +712,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     else:
         ruled_minimax = mpf(0)
 
+    # Derived colour-fidelity tower (provisional, owner 2026-11-30): M(W) = Sum_k tau(P_k) f(1/R^_k), B = M(free) -
+    # M(bound) over the gamma-gamma V^3 bond pieces; the p = n cell (G), as the ruled row. The MeV unit is chosen in
+    # ONE place, the producer's scorecard_mev_unit (owner call); the chart-free ratios do not depend on it.
+    cf_unit = loaded["computations/mtower-colour-fidelity.witness.json"]["parameters"]["scorecard_mev_unit"]
+    cf_rows = {(r["nucleus"], r["cell"]): r for r in cf["rows"]}
+    def _cf(nuc: str, key: str = "B") -> mpf:
+        r = cf_rows[(nuc, "G")]
+        return _m(r[f"{key}_MeV_{cf_unit}"])
+    b2_cf, b3_cf, b4_cf = _cf("2H"), _cf("3H"), _cf("4He")
+    cf_err2, cf_err4 = _cf("2H", "err"), _cf("4He", "err")
+    cf_r3 = _m(cf["chart_free_ratios"]["G"]["B3H_over_B2"])
+    cf_r4 = _m(cf["chart_free_ratios"]["G"]["B4_over_B2"])
+    cf_r3_p = _m(cf["chart_free_ratios"]["P"]["B3H_over_B2"])
+    cf_r4_p = _m(cf["chart_free_ratios"]["P"]["B4_over_B2"])
+    cf_b2_p = _m(cf_rows[("2H", "P")][f"B_MeV_{cf_unit}"])
+    cf_K = int(cf["truncation"]["K"])
+    cf_T = _m(cf["truncation"]["T_lean_K"])
+    cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$"}[cf_unit]
+
     fewbody_rows = [
         (
             f"| AME2020 Experimental Reference | `{_fmt_fixed(b2_ame, 5)}` | `{_fmt_fixed(b3h_ame, 5)}` | "
@@ -726,6 +747,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
             f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
+        ),
+        (
+            f"| Derived colour-fidelity tower (provisional; γγ $V^3$ bonds, $p=n$ cell) | "
+            f"{_fb_cell(b2_cf, b2_ame)} | {_fb_cell(b3_cf, b3h_ame)} | "
+            f"{_fb_cell(b3_cf, b3he_ame)} | {_fb_cell(b4_cf, b4_ame)} | "
+            f"`{_fmt_fixed(cf_r3, 3)}` (`{_fmt_fixed((cf_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
+            f"`{_fmt_fixed(cf_r4, 3)}` (`{_fmt_fixed((cf_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
             f"| 3D $K_A$ Plaquette Exact (`M3a`, $E_{{\\mathrm{{osc}}}}$) | {_fb_cell(b2_m3a, b2_ame)} | "
@@ -752,9 +780,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_m(j_un['scaling_ratios_vs_A2']['A4_over_A2']), 3)}` |"
         ),
     ]
-    _fb_status = ["Reference", _st("hecke_1d_chain"), _st("ruled_trace_2h")] + [_st("ka_rows")] * (
-        len(fewbody_rows) - 3
-    )
+    _fb_status = ["Reference", _st("hecke_1d_chain"), _st("ruled_trace_2h"), _st("colour_fidelity_tower")] + [
+        _st("ka_rows")
+    ] * (len(fewbody_rows) - 4)
     fewbody_rows = [row + f" {st} |" for row, st in zip(fewbody_rows, _fb_status)]
 
     # ── Category 3: Charge, EM, Coulomb, Molecular ────────────────────────────
@@ -1214,6 +1242,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
+        "CF_NOTE": (
+            f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
+            f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\, f(1/\\hat R_k(W))$ with $\\tau(P_k) = [k+1]/[2]^k$, "
+            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$ unsubtracted, and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
+            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
+            f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
+            f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
+            f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "
+            f"`{_fmt_sci(cf_err4, 2)}` MeV on ${{}}^4\\mathrm{{He}}$. The binding is a sum of per-bond terms, so in this cell "
+            f"$B_3/B_2 = 2$ and $B_4/B_2 = 3$ exactly at every $K$; the typed $p/n$ cell gives ${{}}^2\\mathrm{{H}}$ "
+            f"`{_fmt_fixed(cf_b2_p, 4)}` MeV with ratios `{_fmt_fixed(cf_r3_p, 3)}` and `{_fmt_fixed(cf_r4_p, 3)}`. "
+            f"Witness `computations/mtower-colour-fidelity.witness.json`; derivation note "
+            f"`docs/audits/2026-11-30-mtower-colour-fidelity-production.md`."
+        ),
         "RULED_R4": _fmt_fixed(ruled_r4, 3),
         "AME_R3H": _fmt_fixed(ame_r3h, 3),
         "AME_R4": _fmt_fixed(ame_r4, 3),
@@ -1343,6 +1385,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
+                  "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         _bind_row("Iron-56 binding (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
         (
