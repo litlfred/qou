@@ -1,0 +1,622 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1506.04490v3",
+ "source": {
+  "file": "arxiv-1506.04490v3.pdf",
+  "sha256": "7b609a820af97cbd38a026f507ef26b6bf6f3c77bff06749a1ba6867548b0cff",
+  "bytes": 322591,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T13:48:27Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1506.04490",
+   "version": "3",
+   "primary_class": "math-ph",
+   "stamp_date": "2 Aug 2015"
+  },
+  "doi": null,
+  "title": "MULTISPECIES TASEP AND COMBINATORIAL R",
+  "authors_raw": "ATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO",
+  "title_lines": [
+   "MULTISPECIES TASEP AND COMBINATORIAL R"
+  ],
+  "abstract": "We identify the algorithm for constructing steady states of the n-species totally asymmetric simple exclusion process (TASEP) on L site periodic chain by Ferrari and Martin with a compo- sition of combinatorial R for the quantum a\ufb03ne algebra Uq( \u02c6slL) in crystal base theory. Based on this connection and the factorized form of the R matrix derived recently from the tetrahedron equation, we establish a new matrix product formula for the steady state of the TASEP which is expressed in terms of corner transfer matrices of the q-oscillator valued \ufb01ve-vertex model at q = 0.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20210620063947-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "MULTISPECIES TASEP AND COMBINATORIAL R",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "MULTISPECIES TASEP AND COMBINATORIAL R",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Background facts from Uq(sl\"0362slL)",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Uq(sl\"0362slL) and antisymmetric representation",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Quantum R matrix",
+   "page": 3,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Matrix product representation of R(z)",
+   "page": 3,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Combinatorial R",
+   "page": 4,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Matrix product representation of combinatorial R",
+   "page": 6,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "n-species TASEP and its steady state",
+   "page": 7,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "n-TASEP",
+   "page": 7,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Multiline process",
+   "page": 8,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Projection from multiline process to n-TASEP",
+   "page": 10,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Matrix product formula",
+   "page": 11,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Diagram for i: Combinatorial corner transfer matrix",
+   "page": 11,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Factorization into five-vertex model",
+   "page": 12,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 13,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Summary",
+   "page": 13,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Generalized dynamics",
+   "page": 14,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hat relations",
+   "page": 14,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 765,
+   "n_words": 124,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 4369,
+   "n_words": 751,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-background-facts-from-uqsl0362sll",
+   "number": "2",
+   "title": "Background facts from Uq(sl\"0362slL)",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 2046,
+   "n_words": 482,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-22-quantum-r-matrix",
+   "number": "2.2",
+   "title": "Quantum R matrix",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 2433,
+   "n_words": 564,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-23-matrix-product-representation-of-rz",
+   "number": "2.3",
+   "title": "Matrix product representation of R(z)",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 2754,
+   "n_words": 592,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-24-combinatorial-r",
+   "number": "2.4",
+   "title": "Combinatorial R",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 4716,
+   "n_words": 1079,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-25-matrix-product-representation-of-combinatoria",
+   "number": "2.5",
+   "title": "Matrix product representation of combinatorial R",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2841,
+   "n_words": 659,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-3-n-species-tasep-and-its-steady-state",
+   "number": "3",
+   "title": "n-species TASEP and its steady state",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-31-n-tasep",
+   "number": "3.1",
+   "title": "n-TASEP",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 3441,
+   "n_words": 714,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-32-multiline-process",
+   "number": "3.2",
+   "title": "Multiline process",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 10,
+   "n_chars": 3540,
+   "n_words": 894,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-33-projection-from-multiline-process-to-n-tasep",
+   "number": "3.3",
+   "title": "Projection from multiline process to n-TASEP",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 2463,
+   "n_words": 546,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-4-matrix-product-formula",
+   "number": "4",
+   "title": "Matrix product formula",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 99,
+   "n_words": 16,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-41-diagram-for-i-combinatorial-corner-transfer-m",
+   "number": "4.1",
+   "title": "Diagram for i: Combinatorial corner transfer matrix",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 2467,
+   "n_words": 482,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-42-factorization-into-five-vertex-model",
+   "number": "4.2",
+   "title": "Factorization into five-vertex model",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 4110,
+   "n_words": 874,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-5-discussion",
+   "number": "5",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 13,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-51-summary",
+   "number": "5.1",
+   "title": "Summary",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 758,
+   "n_words": 129,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-52-generalized-dynamics",
+   "number": "5.2",
+   "title": "Generalized dynamics",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 2583,
+   "n_words": 529,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-53-hat-relations",
+   "number": "5.3",
+   "title": "Hat relations",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 1491,
+   "n_words": 311,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 468,
+   "n_words": 77,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 4104,
+   "n_words": 659,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 20,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 20,
+  "chars_total": 45448,
+  "furniture_lines_stripped": 1
+ }
+}
