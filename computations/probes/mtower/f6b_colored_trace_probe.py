@@ -73,3 +73,85 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ nucleon colour values ---------
+PM = (-1 / br2, q / br2)                          # P_- = (q - sigma)/[2]  (colour (1,1))
+PROJ = {"(2)": PP, "(1,1)": PM}
+
+
+def lift(word):
+    """Hecke letters c s + d (c = 1) -> sign-weighted braid letters, mass_at_3A_proper.py:605-608:
+    s + d = a s + b s^-1 with a + b = 1, b = -d/h. Returns [(coeff, [(g, sign)])]."""
+    terms = [(ONE, [])]
+    for c, d, g in word:
+        assert abs(c - 1) < mp.mpf(10) ** -60
+        b = -d / h; a = 1 - b
+        new = []
+        for co, w in terms:
+            if abs(a) > mp.mpf(10) ** -60:
+                new.append((co * a, w + [(g, 1)]))
+            if abs(b) > mp.mpf(10) ** -60:
+                new.append((co * b, w + [(g, -1)]))
+        terms = new
+    return terms
+
+
+def Wl(terms, n, lam):
+    if lam == "(1)":
+        return mp.fsum(c * X.tr_word([s(g, sg) for g, sg in w], n) for c, w in terms)
+    P = PROJ[lam]
+    tot = ZERO
+    for c, word in terms:
+        lets = []
+        for i, sg in word:
+            lets += cable_letter(i, sg)
+        lets += [(P[0], P[1], 2 * j) for j in range(n)]
+        tot += c * X.tr_word(lets, 2 * n)
+    return tot
+
+
+def framing(lam):
+    """a, b with W(beta s^{+-1}) = a^-1 b^{-+1} W(beta): from beta = 1 on B_1 -> B_2."""
+    w1 = Wl([(ONE, [])], 1, lam)
+    kp = Wl([(ONE, [(0, 1)])], 2, lam) / w1
+    km = Wl([(ONE, [(0, -1)])], 2, lam) / w1
+    return 1 / mp.sqrt(kp * km), mp.sqrt(km / kp), kp, km
+
+
+def framed(terms, n, lam, a, b):
+    """Sum_beta c_beta a^n b^{wr(beta)} W_lam(beta): link invariant per braid term."""
+    return mp.fsum(c * a ** n * b ** sum(sg for _, sg in w) * Wl([(ONE, w)], n, lam) for c, w in terms)
+
+
+def nucleon_colours():
+    print("\n== (3) framing per colour (from B_1 -> B_2), and checks ==")
+    FR = {}
+    for lam in ("(1)", "(2)", "(1,1)"):
+        a, b, kp, km = framing(lam)
+        FR[lam] = (a, b)
+        print(f"  {lam:<6} kappa+ = {mp.nstr(kp, 16)}  kappa- = {mp.nstr(km, 16)}  a = {mp.nstr(a, 16)}  "
+              f"b = q^{mp.nstr(mp.log(b) / mp.log(q), 12)}   a/[2]^|lam| = {mp.nstr(a / br2 ** (1 if lam == '(1)' else 2), 12)}")
+    print("\n== (4) framed colour values of the nucleon elements (sign-weighted lift) ==")
+    for nm, Z, N in (("p", 1, 0), ("n", 0, 1)):
+        w = M.atom_braid_word_3A(Z, N, q=q)
+        T = lift(w)
+        assert abs(mp.fsum(c for c, _ in T) - 1) < mp.mpf(10) ** -60
+        hk = mp.fsum(c * X.tr_word([s(g, sg) for g, sg in ww], 3) for c, ww in T) - X.tr_word(w, 3)
+        print(f"  {nm}: {len(T)} braid terms; colour-(1) lift check |tau(lift) - tau(x)| = {mp.nstr(abs(hk), 3)}")
+        for lam in ("(1)", "(2)", "(1,1)"):
+            a, b = FR[lam]
+            v = framed(T, 3, lam, a, b)
+            # conjugation by s_1 (as braid words), and one S+ / S- stabilisation, colour (1) and (2) only
+            Tc = [(c, [(1, 1)] + ww + [(1, -1)]) for c, ww in T]
+            vc = framed(Tc, 3, lam, a, b)
+            msg = f"conj s1: {mp.nstr(abs(vc - v), 3)}"
+            if lam == "(1)":
+                vp = framed([(c, ww + [(2, 1)]) for c, ww in T], 4, lam, a, b)
+                vm = framed([(c, ww + [(2, -1)]) for c, ww in T], 4, lam, a, b)
+                msg += f"  S+: {mp.nstr(abs(vp - v), 3)}  S-: {mp.nstr(abs(vm - v), 3)}"
+            print(f"    {lam:<6} framed value = {mp.nstr(v, 20):>26}   {msg}")
+
+
+if __name__ == "__main__":
+    nucleon_colours()
