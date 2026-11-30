@@ -597,7 +597,7 @@ export default chapter({
         "phi-q-tower-algebraic-stratification",
         "mass-endomorphism-tower",
         "mass-endomorphism-tower-phi-q-history",
-        "mass-endomorphism-tower-proof",
+        "mass-endomorphism-tower-sketch",
         "mass-tower-exact-chain-trace",
         "quantum-dilog-convergence-proof",
         "motivic-mass-rationale",

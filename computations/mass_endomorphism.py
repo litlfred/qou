@@ -12,7 +12,7 @@ for every pair i<j by the Markov-trace factorization theorem
 Hecke braid relation + one Markov-property peel; non-adjacent
 pairs far-commute so σ_j is rightmost, and two successive
 Markov-property peels each contribute a factor z.  The earlier
-adjacent-only form (prop:mass-endomorphism-tower) empirically
+adjacent-only form (conj:mass-endomorphism-tower) empirically
 undercounts blow-up centres for A ≥ 3 atoms; see
 adjacent-vs-full-probe.witness.json.
 
@@ -203,7 +203,7 @@ def mass_from_tower(vols):
     applies; for non-adjacent pairs (|i−j|≥2) far-commutativity
     makes σ_j rightmost and two successive Markov-peels each
     contribute a factor z.  The earlier adjacent-only restriction
-    (prop:mass-endomorphism-tower) was empirically refuted by the
+    (conj:mass-endomorphism-tower) was empirically refuted by the
     adjacent-vs-full-probe witness: including non-adjacent pairs
     closes the 2–3% heavy-atom bias (A ≥ 6) and is required for
     consistency with the Wedderburn blow-up count of the brane

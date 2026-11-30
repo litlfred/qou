@@ -37,6 +37,6 @@ export default proposition({
         "visibly open instead of discharging it by assumption.",
     },
   ],
-  uses: ["prf:topological-mass", "prop:mass-endomorphism-tower", "thm:markov-trace-factorization"],
+  uses: ["prf:topological-mass", "conj:mass-endomorphism-tower", "thm:markov-trace-factorization"],
   cites: ["leitner2026"],
 });

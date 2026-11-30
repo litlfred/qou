@@ -1,4 +1,4 @@
-**Proof sketch.** The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
+**Derivation sketch.** The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
 ([Hecke mass element](#def:hecke-mass-element)) decomposes via the
 :refterm[descent]{#descent} involution into descended and transient contributions.  The
 transient trace localises to blow-up centres $p$ in the :refterm[brane]{#brane} tower

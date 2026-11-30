@@ -1390,7 +1390,7 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     ``cross_mode`` selects the quadratic cross-term:
       "adjacent" — z² · Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|)  (standard
-                   prop:mass-endomorphism-tower form)
+                   conj:mass-endomorphism-tower form)
       "full"     — z² · Σ_{i<j}     Φ_q(|V̂_i V̂_j|)  (full
                    quadratic channel over all generator pairs;
                    each pair weighted by z² as in adjacent case)
@@ -1455,7 +1455,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                        term: str = "tower_term") -> dict:
     """FULL-TOWER + H_{3A} binding.
 
-    Combines the Φ_q tower formula (prop:mass-endomorphism-tower)
+    Combines the Φ_q tower formula (conj:mass-endomorphism-tower)
     with H_{3A} Wedderburn character weighting on the per-generator
     V̂_i:
 
@@ -1654,7 +1654,7 @@ if __name__ == "__main__":
             "(a) single-brane Markov trace: B = E_0 · (|tr_M_free| − "
             "|tr_M_atom|), tr_M(W) = Σ_λ w_λ · χ_λ(W) / d_λ;\n"
             "(b) FULL TOWER combining H_{3A} per-generator V̂_i with "
-            "prop:mass-endomorphism-tower Φ_q formula: per-gen "
+            "conj:mass-endomorphism-tower Φ_q formula: per-gen "
             "V̂_i = Σ_λ w_λ · χ_λ(W_i)/d_λ, then "
             "𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{adj} Φ_q(|V̂_i V̂_j|), "
             "and B = E_0 · (𝔪_free − 𝔪_atom).\n"

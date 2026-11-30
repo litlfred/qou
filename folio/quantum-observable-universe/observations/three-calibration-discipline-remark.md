@@ -20,7 +20,7 @@ Induction along the 19-link derivation chain. At each step:
 * **Markov trace.** $\mathrm{tr}_M : H_n(q) \to \mathbb{Q}(q)$
   ([jones-markov-trace](#thm:jones-markov-trace)).
 * **Tower.** The mass-tower formula
-  ([mass-endomorphism-tower](#prop:mass-endomorphism-tower)) is
+  ([mass-endomorphism-tower](#conj:mass-endomorphism-tower)) is
   built from Markov-trace expressions, $\Phi_q$-tower terms, and
   rational coefficients in $z$ — all in $\mathbb{Q}(q)$.
 * **Meson sector.** The orthogonal $\mathrm{Vol}(\mathrm{Hopf}) = 0$
