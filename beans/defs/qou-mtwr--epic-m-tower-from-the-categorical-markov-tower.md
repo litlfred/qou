@@ -4,6 +4,7 @@ title: 'EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frob
 status: in-progress
 type: epic
 priority: high
+parent: qou-mfx1
 created_at: 2026-11-30T12:10:00Z
 updated_at: 2026-11-30T12:10:00Z
 ---
@@ -28,3 +29,4 @@ Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li
 - Precision fix: background agent, branch claude/mtower-precision-fix (owner: "fix precision").
 - LEMMAS (owner: "Record (a),(b) as lemmas"): (a) R_k = τ(y†y)/τ(e y† e y), y = E_k x, e = q − σ (TL quotient); (b) theta inversion f(x)+f(1/x) = 2f(1) + (h/4 ln q) ln²x + O(e^{−π²/ln q}). Lean follow-up: F3b child.
 - F2 DONE, merged (Lean markovWeights_two_slot_factor: grouped Markov cumulant ≡ 0; z² = disconnected moment). Owner: pair term from word order → F2b (same session).
+- 12:45Z: this epic is now under milestone qou-mfx1 ("Fix the mass formula"); the def → polylog work moved to sibling epic qou-mfx2.

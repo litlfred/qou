@@ -146,3 +146,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 ## nu_q route A child (qou-u8n4), 2026-11-30 ~13:10Z
 - Branch claude/nu-q-route-a-jackson-2026-11-30 (head 71650056b). Result: nu_A = 1/2 hbar_q w (1 - C), state-dependent; corpus connection has no truncation; corpus Jackson is forward (nu = -1/2(q-1)w). Route A does not give hbar_q/2 without w(1-C)=1, which no corpus block fixes (scope a).
 - Next: parent integrates; no paper content changed.
+- 12:45Z M_tower lead: the owner asked for milestone qou-mfx1 'Fix the mass formula'; epic qou-mfx2 holds the def → polylog work (F3c, F3d session_01EucfRoxhD4Ty2guET2pSZW, F3e session_01EucfRqeUQamJsRUYEnW6HJ, F6b); qou-mtwr moves under it. #10489 head c3ab3b971.
