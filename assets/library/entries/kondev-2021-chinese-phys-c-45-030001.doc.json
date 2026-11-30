@@ -820,11 +820,11 @@
           "heading": true
         },
         {
-          "term": "wixi",
+          "term": "policy",
           "heading": false
         },
         {
-          "term": "policy",
+          "term": "wixi",
           "heading": false
         },
         {
@@ -976,6 +976,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "geneity",
+          "heading": false
+        },
+        {
           "term": "synchronization",
           "heading": false
         },
@@ -985,10 +989,6 @@
         },
         {
           "term": "nubase",
-          "heading": false
-        },
-        {
-          "term": "ﬁrm",
           "heading": false
         }
       ],
@@ -3116,11 +3116,11 @@
           "heading": false
         },
         {
-          "term": "magnetic moment",
+          "term": "pbm",
           "heading": false
         },
         {
-          "term": "pbm",
+          "term": "magnetic moment",
           "heading": false
         }
       ],

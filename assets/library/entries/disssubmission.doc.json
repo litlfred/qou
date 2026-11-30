@@ -2144,11 +2144,11 @@
           "heading": true
         },
         {
-          "term": "perverse intersection",
+          "term": "complex ppav",
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "perverse intersection",
           "heading": false
         },
         {
@@ -2484,15 +2484,15 @@
           "heading": false
         },
         {
+          "term": "intersection form",
+          "heading": false
+        },
+        {
           "term": "intersection pairing",
           "heading": false
         },
         {
           "term": "symmetric bilinear",
-          "heading": false
-        },
-        {
-          "term": "degy",
           "heading": false
         }
       ],
@@ -3020,7 +3020,7 @@
           "heading": false
         },
         {
-          "term": "kostka",
+          "term": "len",
           "heading": false
         }
       ],

@@ -500,11 +500,11 @@
           "heading": false
         },
         {
-          "term": "normal velocity",
+          "term": "discrete primal",
           "heading": false
         },
         {
-          "term": "discrete primal",
+          "term": "normal velocity",
           "heading": false
         },
         {
@@ -552,11 +552,11 @@
           "heading": false
         },
         {
-          "term": "velocity forms",
+          "term": "dual cells",
           "heading": false
         },
         {
-          "term": "dual cells",
+          "term": "velocity forms",
           "heading": false
         }
       ],
@@ -592,7 +592,7 @@
           "heading": false
         },
         {
-          "term": "cretization",
+          "term": "perot",
           "heading": false
         }
       ],
@@ -952,11 +952,11 @@
           "heading": false
         },
         {
-          "term": "dis cretization",
+          "term": "covolume method",
           "heading": false
         },
         {
-          "term": "covolume method",
+          "term": "dis cretization",
           "heading": false
         }
       ],
@@ -996,11 +996,11 @@
           "heading": false
         },
         {
-          "term": "viscous term",
+          "term": "staggered mesh",
           "heading": false
         },
         {
-          "term": "staggered mesh",
+          "term": "viscous term",
           "heading": false
         },
         {

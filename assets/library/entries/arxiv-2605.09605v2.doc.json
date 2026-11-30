@@ -348,7 +348,7 @@
           "heading": false
         },
         {
-          "term": "subsequent hidden",
+          "term": "iao",
           "heading": false
         }
       ],
@@ -398,10 +398,6 @@
       "heading": false
     },
     {
-      "term": "hidden markov",
-      "heading": true
-    },
-    {
       "term": "caus invariance",
       "heading": false
     },
@@ -412,6 +408,10 @@
     {
       "term": "equivariance mathcal",
       "heading": false
+    },
+    {
+      "term": "hidden markov",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -485,11 +485,11 @@
           "heading": false
         },
         {
-          "term": "inhomogeneous linear",
+          "term": "q-holonomic module",
           "heading": false
         },
         {
-          "term": "q-holonomic module",
+          "term": "inhomogeneous linear",
           "heading": false
         },
         {
@@ -565,12 +565,12 @@
           "heading": false
         },
         {
-          "term": "yang baxter",
-          "heading": false
-        },
-        {
           "term": "spectral",
           "heading": true
+        },
+        {
+          "term": "yang baxter",
+          "heading": false
         },
         {
           "term": "spectral parameters",
@@ -665,12 +665,12 @@
           "heading": false
         },
         {
-          "term": "continuous spectral",
-          "heading": false
-        },
-        {
           "term": "knot",
           "heading": true
+        },
+        {
+          "term": "continuous spectral",
+          "heading": false
         },
         {
           "term": "kas",

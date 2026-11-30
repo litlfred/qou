@@ -802,12 +802,12 @@
       "heading": false
     },
     {
-      "term": "original proof",
-      "heading": true
-    },
-    {
       "term": "isabelle cite",
       "heading": false
+    },
+    {
+      "term": "original proof",
+      "heading": true
     },
     {
       "term": "tame graphs",

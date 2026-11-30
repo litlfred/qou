@@ -381,11 +381,11 @@
           "heading": true
         },
         {
-          "term": "sans-serif algebras",
+          "term": "otimes comodule",
           "heading": false
         },
         {
-          "term": "otimes comodule",
+          "term": "sans-serif algebras",
           "heading": false
         },
         {
@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "dimensional comodule",
+          "term": "alpha langle",
           "heading": false
         },
         {
-          "term": "alpha langle",
+          "term": "dimensional comodule",
           "heading": false
         }
       ],
@@ -611,12 +611,12 @@
           "heading": false
         },
         {
-          "term": "cqg",
-          "heading": true
-        },
-        {
           "term": "dim mathbb",
           "heading": false
+        },
+        {
+          "term": "cqg",
+          "heading": true
         },
         {
           "term": "dimensional mathcal",

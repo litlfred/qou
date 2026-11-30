@@ -798,11 +798,11 @@
           "heading": false
         },
         {
-          "term": "tableaux",
+          "term": "idempotents",
           "heading": false
         },
         {
-          "term": "idempotents",
+          "term": "tableaux",
           "heading": false
         },
         {
@@ -997,7 +997,7 @@
           "heading": false
         },
         {
-          "term": "boxes",
+          "term": "ney",
           "heading": false
         }
       ],
@@ -1421,11 +1421,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "wenzl",
           "heading": false
         },
         {
-          "term": "wenzl",
+          "term": "math",
           "heading": false
         }
       ],

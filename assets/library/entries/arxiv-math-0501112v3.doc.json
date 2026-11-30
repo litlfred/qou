@@ -917,12 +917,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "disjoint",
-          "heading": true
-        },
-        {
           "term": "alpha bullet",
           "heading": false
+        },
+        {
+          "term": "disjoint",
+          "heading": true
         },
         {
           "term": "algebraofconjugacy",
@@ -1744,11 +1744,11 @@
           "heading": false
         },
         {
-          "term": "j-th",
+          "term": "column",
           "heading": false
         },
         {
-          "term": "column",
+          "term": "j-th",
           "heading": false
         }
       ],
@@ -2056,11 +2056,11 @@
       "heading": false
     },
     {
-      "term": "dots frac",
+      "term": "bullet rho",
       "heading": false
     },
     {
-      "term": "bullet rho",
+      "term": "dots frac",
       "heading": false
     },
     {

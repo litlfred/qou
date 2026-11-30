@@ -154,11 +154,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "markov traces",
+          "term": "jucys-murphy elements",
           "heading": false
         },
         {
-          "term": "jucys-murphy elements",
+          "term": "markov traces",
           "heading": false
         },
         {
@@ -364,11 +364,11 @@
           "heading": false
         },
         {
-          "term": "pairing langle",
+          "term": "backslash rangle",
           "heading": false
         },
         {
-          "term": "backslash rangle",
+          "term": "pairing langle",
           "heading": false
         },
         {

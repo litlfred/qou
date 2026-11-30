@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "dot kappa",
+          "term": "bar kappa",
           "heading": false
         },
         {
-          "term": "bar kappa",
+          "term": "dot kappa",
           "heading": false
         },
         {
@@ -677,11 +677,11 @@
           "heading": false
         },
         {
-          "term": "dot kappa",
+          "term": "sub-inverse",
           "heading": false
         },
         {
-          "term": "sub-inverse",
+          "term": "dot kappa",
           "heading": false
         },
         {
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "outcome ref",
+          "term": "neq det",
           "heading": false
         },
         {
-          "term": "neq det",
+          "term": "outcome ref",
           "heading": false
         },
         {

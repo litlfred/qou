@@ -1945,10 +1945,6 @@
           "heading": false
         },
         {
-          "term": "soergel label",
-          "heading": false
-        },
-        {
           "term": "label eqn",
           "heading": false
         },
@@ -1966,6 +1962,10 @@
         },
         {
           "term": "graded",
+          "heading": false
+        },
+        {
+          "term": "grading",
           "heading": false
         }
       ],
@@ -2217,11 +2217,11 @@
           "heading": false
         },
         {
-          "term": "markov int",
+          "term": "wedge bullet",
           "heading": false
         },
         {
-          "term": "wedge bullet",
+          "term": "markov int",
           "heading": false
         },
         {

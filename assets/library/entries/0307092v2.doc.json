@@ -364,15 +364,15 @@
           "heading": true
         },
         {
+          "term": "term relation",
+          "heading": false
+        },
+        {
           "term": "transfer relation",
           "heading": false
         },
         {
           "term": "cheeger chern",
-          "heading": false
-        },
-        {
-          "term": "qπi",
           "heading": false
         }
       ],
@@ -416,11 +416,11 @@
           "heading": false
         },
         {
-          "term": "lifted ﬁve",
+          "term": "ideal simplex",
           "heading": false
         },
         {
-          "term": "ideal simplex",
+          "term": "lifted ﬁve",
           "heading": false
         }
       ],

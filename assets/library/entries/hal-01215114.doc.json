@@ -676,12 +676,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "j-th column",
-          "heading": false
-        },
-        {
           "term": "combinatorial lemmas",
           "heading": true
+        },
+        {
+          "term": "j-th column",
+          "heading": false
         },
         {
           "term": "same column",

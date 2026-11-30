@@ -339,11 +339,11 @@
           "heading": false
         },
         {
-          "term": "gresnigt",
+          "term": "knot complements",
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "gresnigt",
           "heading": false
         }
       ],
@@ -1297,11 +1297,11 @@
       "heading": false
     },
     {
-      "term": "branched covers",
+      "term": "hyperbolic manifold",
       "heading": false
     },
     {
-      "term": "hyperbolic manifold",
+      "term": "branched covers",
       "heading": false
     },
     {
@@ -1309,12 +1309,12 @@
       "heading": false
     },
     {
-      "term": "electric charge",
-      "heading": true
-    },
-    {
       "term": "manifold sigma",
       "heading": false
+    },
+    {
+      "term": "electric charge",
+      "heading": true
     },
     {
       "term": "knot link",

@@ -818,11 +818,11 @@
           "heading": false
         },
         {
-          "term": "steepest-descent contour",
+          "term": "borel singularities",
           "heading": false
         },
         {
-          "term": "borel singularities",
+          "term": "steepest-descent contour",
           "heading": false
         },
         {
@@ -1098,11 +1098,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "instanton sectors",
+          "term": "two-parameter transseries",
           "heading": false
         },
         {
-          "term": "two-parameter transseries",
+          "term": "instanton sectors",
           "heading": false
         },
         {
@@ -1122,11 +1122,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerent sectors",
+          "term": "third-order ode",
           "heading": false
         },
         {
-          "term": "third-order ode",
+          "term": "diﬀerent sectors",
           "heading": false
         }
       ],
@@ -1174,7 +1174,7 @@
           "heading": false
         },
         {
-          "term": "transseries parameters",
+          "term": "free-energy nonperturbative",
           "heading": false
         }
       ],

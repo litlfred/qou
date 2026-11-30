@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "restriction",
           "heading": false
         },
         {
-          "term": "restriction",
+          "term": "diﬀerence",
           "heading": false
         },
         {
@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "airy kernel",
+          "term": "airy ensemble",
           "heading": false
         },
         {
-          "term": "airy ensemble",
+          "term": "airy kernel",
           "heading": false
         },
         {
@@ -876,8 +876,8 @@
           "heading": false
         },
         {
-          "term": "processes",
-          "heading": true
+          "term": "determinant",
+          "heading": false
         }
       ],
       "extract": "In this Appendix, we collect some necessary facts about determinantal point processes, their correlation functions, Fredholm determinants, and convergence of trace class operators. Let X be a countable set, let Conf(X) = 2X be the set of subsets of X and denote by Conf(X)0 ⊂Conf(X) the set of ﬁnite subsets of X. We call elements of Conf(X) conﬁgurations. Let L be a kernel on X, that is, a function on X × X also",
@@ -964,7 +964,7 @@
           "heading": false
         },
         {
-          "term": "probability",
+          "term": "random",
           "heading": false
         }
       ],

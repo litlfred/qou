@@ -1011,15 +1011,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "whos",
+          "heading": false
+        },
+        {
           "term": "kok",
           "heading": false
         },
         {
           "term": "non-oriented",
-          "heading": false
-        },
-        {
-          "term": "turaey",
           "heading": false
         }
       ],

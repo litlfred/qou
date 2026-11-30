@@ -990,12 +990,12 @@
           "heading": false
         },
         {
-          "term": "factorization homology",
-          "heading": true
-        },
-        {
           "term": "simeq mathsf",
           "heading": false
+        },
+        {
+          "term": "factorization homology",
+          "heading": true
         },
         {
           "term": "alg mathop",

@@ -379,12 +379,12 @@
           "heading": false
         },
         {
-          "term": "tetrahedron",
-          "heading": true
-        },
-        {
           "term": "ket iota",
           "heading": false
+        },
+        {
+          "term": "tetrahedron",
+          "heading": true
         },
         {
           "term": "tetrahedron faces",

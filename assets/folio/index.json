@@ -2716,7 +2716,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md",
-          "bytes": 1341,
+          "bytes": 1371,
           "size": "1.3 KB"
         },
         {
@@ -9226,7 +9226,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 14754,
+          "bytes": 14785,
           "size": "14.4 KB"
         },
         {
@@ -9518,6 +9518,21 @@
           "path": "quantum-observable-universe/braids-and-knots/colour-singlet-rescaled-bond-law.ts",
           "bytes": 342,
           "size": "342 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/colour-tower-ladder.jsonld",
+          "bytes": 1012,
+          "size": "1012 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/colour-tower-ladder.md",
+          "bytes": 1488,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts",
+          "bytes": 1213,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided.jsonld",
@@ -22196,8 +22211,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/hydrogen-partition-function.md",
-          "bytes": 3401,
-          "size": "3.3 KB"
+          "bytes": 3671,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/hydrogen-partition-function.qa.json",
@@ -24111,7 +24126,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-ideal-gas-law-proof.md",
-          "bytes": 1100,
+          "bytes": 1114,
           "size": "1.1 KB"
         },
         {
@@ -24136,8 +24151,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-ideal-gas-law.md",
-          "bytes": 745,
-          "size": "745 B"
+          "bytes": 1013,
+          "size": "1013 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-ideal-gas-law.qa.json",
@@ -24601,8 +24616,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/stat-mech-computational-horizon.md",
-          "bytes": 3542,
-          "size": "3.5 KB"
+          "bytes": 3687,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/stat-mech-computational-horizon.qa.json",
@@ -36535,6 +36550,11 @@
           "size": "4.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/LadderContinuedFraction.lean",
+          "bytes": 5063,
+          "size": "4.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/NonabelianKron.lean",
           "bytes": 19116,
           "size": "18.7 KB"
@@ -42815,9 +42835,29 @@
           "size": "10.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/EuclideanColeHopf.lean",
+          "bytes": 3452,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/HeckeMultispeciesLift.lean",
+          "bytes": 5157,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/HeckeStochasticTick.lean",
+          "bytes": 5223,
+          "size": "5.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/IntegerSpin.lean",
           "bytes": 1992,
           "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/KMOThreeDRGauge.lean",
+          "bytes": 4878,
+          "size": "4.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/KhesinHelicityR3.lean",
@@ -42838,6 +42878,11 @@
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/QArithmetic.lean",
           "bytes": 10096,
           "size": "9.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/SurfaceBraidMarkovCharacter.lean",
+          "bytes": 2748,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/TwistedHarmonicBound.lean",
@@ -67451,8 +67496,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-interpretation-table-data.md",
-          "bytes": 979,
-          "size": "979 B"
+          "bytes": 1127,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-interpretation-table-data.qa.json",
@@ -67471,8 +67516,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-interpretation.md",
-          "bytes": 2996,
-          "size": "2.9 KB"
+          "bytes": 3434,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-interpretation.qa.json",
@@ -67491,8 +67536,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-transition-proof.md",
-          "bytes": 2817,
-          "size": "2.8 KB"
+          "bytes": 3357,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-transition-proof.qa.json",
@@ -67516,8 +67561,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-transition.md",
-          "bytes": 2109,
-          "size": "2.1 KB"
+          "bytes": 2282,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/hecke-markov-transition.qa.json",
@@ -83041,8 +83086,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-collisions.md",
-          "bytes": 64651,
-          "size": "63.1 KB"
+          "bytes": 65410,
+          "size": "63.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/notation-collisions.qa.json",
@@ -100910,9 +100955,149 @@
           "size": "454 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.jsonld",
+          "bytes": 1141,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.md",
+          "bytes": 1160,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.ts",
+          "bytes": 990,
+          "size": "990 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network.jsonld",
+          "bytes": 819,
+          "size": "819 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network.md",
+          "bytes": 1970,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network.ts",
+          "bytes": 1127,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact-proof.jsonld",
+          "bytes": 721,
+          "size": "721 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact-proof.md",
+          "bytes": 1397,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact-proof.ts",
+          "bytes": 904,
+          "size": "904 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact.jsonld",
+          "bytes": 1094,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact.md",
+          "bytes": 2625,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact.ts",
+          "bytes": 1451,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.jsonld",
+          "bytes": 680,
+          "size": "680 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.md",
+          "bytes": 2480,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.ts",
+          "bytes": 1006,
+          "size": "1006 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.jsonld",
+          "bytes": 1046,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.md",
+          "bytes": 2962,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.ts",
+          "bytes": 1472,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance-proof.jsonld",
+          "bytes": 784,
+          "size": "784 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance-proof.md",
+          "bytes": 1854,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance-proof.ts",
+          "bytes": 1105,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance.jsonld",
+          "bytes": 1118,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance.md",
+          "bytes": 2392,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance.ts",
+          "bytes": 1410,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts",
+          "bytes": 1298,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.jsonld",
+          "bytes": 469,
+          "size": "469 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.md",
+          "bytes": 561,
+          "size": "561 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.ts",
+          "bytes": 147,
+          "size": "147 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universe.ts",
-          "bytes": 10681,
-          "size": "10.4 KB"
+          "bytes": 10905,
+          "size": "10.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adjoint-trace.jsonld",
@@ -101061,8 +101246,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md",
-          "bytes": 1063,
-          "size": "1.0 KB"
+          "bytes": 1245,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.qa.json",
@@ -113585,6 +113770,11 @@
           "size": "705 B"
         },
         {
+          "path": "references/curtis-ingerman-morrow1998.json",
+          "bytes": 664,
+          "size": "664 B"
+        },
+        {
           "path": "references/czakon-gluza-hejczyk-2003.json",
           "bytes": 1083,
           "size": "1.1 KB"
@@ -113903,6 +114093,11 @@
           "path": "references/doplicher-roberts1989.json",
           "bytes": 559,
           "size": "559 B"
+        },
+        {
+          "path": "references/dorfler-bullo2013.json",
+          "bytes": 661,
+          "size": "661 B"
         },
         {
           "path": "references/doty-giaquinto-2002.json",
@@ -115900,6 +116095,11 @@
           "size": "488 B"
         },
         {
+          "path": "references/kennelly1899.json",
+          "bytes": 553,
+          "size": "553 B"
+        },
+        {
           "path": "references/kerov1993.json",
           "bytes": 435,
           "size": "435 B"
@@ -116248,6 +116448,11 @@
           "path": "references/lagarias2010.json",
           "bytes": 405,
           "size": "405 B"
+        },
+        {
+          "path": "references/lam-pylyavskyy2015.json",
+          "bytes": 591,
+          "size": "591 B"
         },
         {
           "path": "references/lamoreaux1997.json",
@@ -116653,6 +116858,11 @@
           "path": "references/lv2026.json",
           "bytes": 744,
           "size": "744 B"
+        },
+        {
+          "path": "references/lyons-peres2016.json",
+          "bytes": 549,
+          "size": "549 B"
         },
         {
           "path": "references/macbeath1961.json",
@@ -118970,6 +119180,11 @@
           "size": "438 B"
         },
         {
+          "path": "references/weyl1923.json",
+          "bytes": 526,
+          "size": "526 B"
+        },
+        {
           "path": "references/whipple1917.json",
           "bytes": 874,
           "size": "874 B"
@@ -119286,8 +119501,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 132951,
-          "size": "129.8 KB"
+          "bytes": 133216,
+          "size": "130.1 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

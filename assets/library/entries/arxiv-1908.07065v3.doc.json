@@ -282,11 +282,11 @@
           "heading": false
         },
         {
-          "term": "quantum periods",
+          "term": "cite post-zamo",
           "heading": false
         },
         {
-          "term": "cite post-zamo",
+          "term": "quantum periods",
           "heading": false
         },
         {
@@ -1093,12 +1093,12 @@
           "heading": true
         },
         {
-          "term": "zamolodchikov",
-          "heading": true
-        },
-        {
           "term": "nekrasov shatashvili",
           "heading": false
+        },
+        {
+          "term": "zamolodchikov",
+          "heading": true
         },
         {
           "term": "annales henri",

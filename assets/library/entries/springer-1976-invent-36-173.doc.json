@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "image",
           "heading": false
         },
         {
-          "term": "image",
+          "term": "lattice",
           "heading": false
         }
       ],
@@ -1547,11 +1547,11 @@
           "heading": false
         },
         {
-          "term": "standard representation",
+          "term": "degree",
           "heading": false
         },
         {
-          "term": "degree",
+          "term": "standard representation",
           "heading": false
         }
       ],

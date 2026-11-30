@@ -414,11 +414,11 @@
           "heading": true
         },
         {
-          "term": "growth rate",
+          "term": "lij",
           "heading": false
         },
         {
-          "term": "lij",
+          "term": "growth rate",
           "heading": false
         }
       ],
@@ -502,11 +502,11 @@
           "heading": false
         },
         {
-          "term": "edge",
+          "term": "dimensions",
           "heading": false
         },
         {
-          "term": "dimensions",
+          "term": "edge",
           "heading": false
         }
       ],

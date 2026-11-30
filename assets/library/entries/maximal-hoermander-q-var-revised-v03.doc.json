@@ -167,11 +167,11 @@
           "heading": false
         },
         {
-          "term": "hal",
+          "term": "functional calculus",
           "heading": false
         },
         {
-          "term": "functional calculus",
+          "term": "hal",
           "heading": false
         }
       ],
@@ -715,11 +715,11 @@
       "heading": true
     },
     {
-      "term": "hörmander spectral",
+      "term": "umd banach",
       "heading": false
     },
     {
-      "term": "umd banach",
+      "term": "hörmander spectral",
       "heading": false
     },
     {
@@ -755,8 +755,8 @@
       "heading": false
     },
     {
-      "term": "multiplier operator",
-      "heading": false
+      "term": "schrödinger maximal",
+      "heading": true
     }
   ],
   "pageLabels": [

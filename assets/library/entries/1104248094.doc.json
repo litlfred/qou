@@ -416,12 +416,12 @@
           "heading": false
         },
         {
-          "term": "spectral sequence",
-          "heading": true
-        },
-        {
           "term": "poisson lie",
           "heading": false
+        },
+        {
+          "term": "spectral sequence",
+          "heading": true
         },
         {
           "term": "algebra homology",

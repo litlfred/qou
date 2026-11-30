@@ -338,19 +338,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cabled knot",
-          "heading": false
-        },
-        {
           "term": "sigma mid",
           "heading": false
         },
         {
-          "term": "sikora cite",
+          "term": "cabled knot",
           "heading": false
         },
         {
           "term": "sigma invariant",
+          "heading": false
+        },
+        {
+          "term": "sikora cite",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
           "heading": false
         },
         {
-          "term": "tran",
+          "term": "gelca",
           "heading": false
         },
         {
-          "term": "gelca",
+          "term": "tran",
           "heading": false
         }
       ],

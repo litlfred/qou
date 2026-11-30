@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "vertices",
+          "term": "bers",
           "heading": false
         },
         {
-          "term": "bers",
+          "term": "vertices",
           "heading": false
         }
       ],
@@ -911,11 +911,11 @@
           "heading": false
         },
         {
-          "term": "particle irreducible",
+          "term": "effective action",
           "heading": false
         },
         {
-          "term": "effective action",
+          "term": "particle irreducible",
           "heading": false
         },
         {
@@ -1745,11 +1745,11 @@
           "heading": false
         },
         {
-          "term": "satisfies condition",
+          "term": "glued",
           "heading": false
         },
         {
-          "term": "glued",
+          "term": "satisfies condition",
           "heading": false
         },
         {
@@ -2451,11 +2451,11 @@
           "heading": false
         },
         {
-          "term": "external",
+          "term": "connected",
           "heading": false
         },
         {
-          "term": "connected",
+          "term": "external",
           "heading": false
         },
         {
@@ -2596,11 +2596,11 @@
           "heading": false
         },
         {
-          "term": "zero maps",
+          "term": "circle",
           "heading": false
         },
         {
-          "term": "circle",
+          "term": "zero maps",
           "heading": false
         },
         {
@@ -2667,7 +2667,7 @@
           "heading": false
         },
         {
-          "term": "motion",
+          "term": "field theory",
           "heading": false
         }
       ],
@@ -2903,11 +2903,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "feynman-kac formula",
+          "term": "lowest eigenvector",
           "heading": false
         },
         {
-          "term": "lowest eigenvector",
+          "term": "feynman-kac formula",
           "heading": false
         },
         {
@@ -3629,11 +3629,11 @@
           "heading": false
         },
         {
-          "term": "feynman-kac formula",
+          "term": "minkowski space",
           "heading": false
         },
         {
-          "term": "minkowski space",
+          "term": "feynman-kac formula",
           "heading": false
         },
         {
@@ -3953,11 +3953,11 @@
       "heading": false
     },
     {
-      "term": "corresponding quantum",
+      "term": "feynman integrals",
       "heading": false
     },
     {
-      "term": "feynman integrals",
+      "term": "notions",
       "heading": false
     }
   ],

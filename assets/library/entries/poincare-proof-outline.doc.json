@@ -770,15 +770,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "h-lines",
-          "heading": false
-        },
-        {
           "term": "poincaré disc",
           "heading": false
         },
         {
-          "term": "h-line intersects",
+          "term": "h-lines",
           "heading": false
         },
         {
@@ -787,6 +783,10 @@
         },
         {
           "term": "poincaré model",
+          "heading": false
+        },
+        {
+          "term": "h-line intersects",
           "heading": false
         },
         {
@@ -1154,8 +1154,8 @@
           "heading": false
         },
         {
-          "term": "h-line",
-          "heading": true
+          "term": "unique-circline-set",
+          "heading": false
         }
       ],
       "extract": "Each h-line in the Poincaré model contains at least two different points within the unit disc. First we prove an auxiliary lemma. lemma ex-is-poincare-line-points’: assumes 112: il € circline-set H unit-circle-set i2 € circline-set H M unit-circle-set il # i2 assumes a: a € circline-set H a ¢ unit-circle-set shows 3 b.b 4 i1 ADA i2 Ab fad bF inversion a A b € circline-set H proof— have inversion a ¢ unit-circle-set",
@@ -1190,12 +1190,12 @@
           "heading": false
         },
         {
-          "term": "h-line",
-          "heading": true
-        },
-        {
           "term": "simp add",
           "heading": false
+        },
+        {
+          "term": "h-line",
+          "heading": true
         },
         {
           "term": "subst complex-mult-cnj",
@@ -1222,12 +1222,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "h-lines",
-          "heading": true
-        },
-        {
           "term": "auto simp",
           "heading": false
+        },
+        {
+          "term": "h-lines",
+          "heading": true
         },
         {
           "term": "simp del",
@@ -1278,12 +1278,12 @@
           "heading": false
         },
         {
-          "term": "h-lines",
-          "heading": true
-        },
-        {
           "term": "moebius-circline",
           "heading": false
+        },
+        {
+          "term": "h-lines",
+          "heading": true
         },
         {
           "term": "auto moreover",
@@ -1334,8 +1334,8 @@
           "heading": false
         },
         {
-          "term": "h-line",
-          "heading": true
+          "term": "simp add",
+          "heading": false
         }
       ],
       "extract": "Next we show how to construct the (unique) h-line between the two given points in the Poincaré model Geometrically, h-line can be constructed by finding the inverse point of one of the two points and by constructing the circle (or line) trough it and the two given points. Algebraically, for two given points u and v in C, the h-line matrix coefficients can be A = i- (uv — vu) and B=i- (v(\\ul? +1) — u(\\v|? + 1)). We",
@@ -1410,11 +1410,11 @@
           "heading": false
         },
         {
-          "term": "h-line trough",
+          "term": "assumes unit-disc",
           "heading": false
         },
         {
-          "term": "assumes unit-disc",
+          "term": "h-line trough",
           "heading": false
         },
         {
@@ -1510,11 +1510,11 @@
           "heading": false
         },
         {
-          "term": "h-line",
+          "term": "assms",
           "heading": false
         },
         {
-          "term": "assms",
+          "term": "h-line",
           "heading": false
         }
       ],
@@ -1546,11 +1546,11 @@
           "heading": false
         },
         {
-          "term": "h-line construction",
+          "term": "assms",
           "heading": false
         },
         {
-          "term": "assms",
+          "term": "h-line construction",
           "heading": false
         }
       ],
@@ -2328,11 +2328,11 @@
           "heading": false
         },
         {
-          "term": "case false",
+          "term": "assms",
           "heading": false
         },
         {
-          "term": "assms",
+          "term": "case false",
           "heading": false
         },
         {
@@ -3407,7 +3407,7 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "auto qed",
           "heading": false
         },
         {

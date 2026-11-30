@@ -770,12 +770,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tetrahedron",
-          "heading": true
-        },
-        {
           "term": "rays",
           "heading": false
+        },
+        {
+          "term": "tetrahedron",
+          "heading": true
         },
         {
           "term": "polynomiality",
@@ -842,15 +842,15 @@
           "heading": false
         },
         {
-          "term": "ith edge",
-          "heading": false
-        },
-        {
           "term": "turning number",
           "heading": false
         },
         {
           "term": "signed number",
+          "heading": false
+        },
+        {
+          "term": "ith edge",
           "heading": false
         },
         {
@@ -878,12 +878,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "integer row",
-          "heading": false
-        },
-        {
           "term": "index",
           "heading": true
+        },
+        {
+          "term": "integer row",
+          "heading": false
         },
         {
           "term": "neumann-zagier matrix",

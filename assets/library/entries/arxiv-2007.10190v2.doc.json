@@ -337,11 +337,11 @@
           "heading": true
         },
         {
-          "term": "cdot tau",
+          "term": "frac tau",
           "heading": false
         },
         {
-          "term": "frac tau",
+          "term": "cdot tau",
           "heading": false
         },
         {
@@ -919,11 +919,11 @@
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "tudor dimofte",
           "heading": false
         },
         {
-          "term": "tudor dimofte",
+          "term": "theory phys",
           "heading": false
         },
         {

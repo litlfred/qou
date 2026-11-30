@@ -374,12 +374,12 @@
           "heading": false
         },
         {
-          "term": "algebra",
-          "heading": true
-        },
-        {
           "term": "otimes",
           "heading": false
+        },
+        {
+          "term": "algebra",
+          "heading": true
         }
       ],
       "extract": "We recall how to complete an affine Hecke algebra to a topological algebra called the Schwartz algebra. As a vector space $\\mc S$ will consist of rapidly decreasing functions on $W^e$, with respect to some length function. For this purpose it is unsatisfactory that $\\ell$ is 0 on the subgroup $Z(W^e)$, as this can be a large part of $W$. To overcome this inconvenience, let $L : X \\otimes \\mh R \\to [0,\\infty )$ be a",

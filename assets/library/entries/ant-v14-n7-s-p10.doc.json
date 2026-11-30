@@ -367,11 +367,11 @@
           "heading": true
         },
         {
-          "term": "max",
+          "term": "nonroot",
           "heading": false
         },
         {
-          "term": "nonroot",
+          "term": "max",
           "heading": false
         },
         {

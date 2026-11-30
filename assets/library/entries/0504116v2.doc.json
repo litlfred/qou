@@ -858,12 +858,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ˆsi",
-          "heading": false
-        },
-        {
           "term": "lifting",
           "heading": true
+        },
+        {
+          "term": "ˆsi",
+          "heading": false
         },
         {
           "term": "geometric",

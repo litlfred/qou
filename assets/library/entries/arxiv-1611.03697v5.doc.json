@@ -1911,7 +1911,7 @@
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "log",
           "heading": false
         }
       ],
@@ -1991,11 +1991,11 @@
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "b2g",
           "heading": false
         },
         {
@@ -2259,11 +2259,11 @@
           "heading": false
         },
         {
-          "term": "riemann-hilbert problem",
+          "term": "omega big",
           "heading": false
         },
         {
-          "term": "omega big",
+          "term": "riemann-hilbert problem",
           "heading": false
         }
       ],

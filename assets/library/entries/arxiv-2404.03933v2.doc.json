@@ -309,7 +309,7 @@
           "heading": false
         },
         {
-          "term": "begin array",
+          "term": "weyl modules",
           "heading": false
         }
       ],
@@ -955,12 +955,12 @@
       "heading": false
     },
     {
-      "term": "tensor powers",
-      "heading": true
-    },
-    {
       "term": "quad leq",
       "heading": false
+    },
+    {
+      "term": "tensor powers",
+      "heading": true
     },
     {
       "term": "mathbb geq",

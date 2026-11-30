@@ -1247,11 +1247,11 @@
           "heading": false
         },
         {
-          "term": "dynamical quantum",
+          "term": "modular category",
           "heading": false
         },
         {
-          "term": "modular category",
+          "term": "dynamical quantum",
           "heading": false
         },
         {
@@ -1853,12 +1853,12 @@
       "heading": false
     },
     {
-      "term": "groupoid dual",
-      "heading": true
-    },
-    {
       "term": "finite groupoid",
       "heading": false
+    },
+    {
+      "term": "groupoid dual",
+      "heading": true
     },
     {
       "term": "groupoid label",

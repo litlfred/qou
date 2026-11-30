@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "skew-orthogonal polynomials",
+          "term": "chgue",
           "heading": false
         },
         {
-          "term": "chgue",
+          "term": "skew-orthogonal polynomials",
           "heading": false
         },
         {
@@ -663,11 +663,11 @@
           "heading": false
         },
         {
-          "term": "vandermonde determinant",
+          "term": "ldots varphi",
           "heading": false
         },
         {
-          "term": "ldots varphi",
+          "term": "vandermonde determinant",
           "heading": false
         }
       ],
@@ -803,11 +803,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "hep-th",
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "phys",
           "heading": false
         }
       ],
@@ -841,6 +841,10 @@
       "heading": false
     },
     {
+      "term": "microscopic density",
+      "heading": true
+    },
+    {
       "term": "microscopic large-n",
       "heading": true
     },
@@ -867,10 +871,6 @@
     {
       "term": "partition function",
       "heading": true
-    },
-    {
-      "term": "hermitian wilson",
-      "heading": false
     }
   ],
   "pageLabels": [

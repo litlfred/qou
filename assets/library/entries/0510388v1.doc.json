@@ -2699,7 +2699,7 @@
           "heading": false
         },
         {
-          "term": "steady",
+          "term": "divergence-free",
           "heading": false
         }
       ],
@@ -2867,11 +2867,11 @@
           "heading": false
         },
         {
-          "term": "csch",
+          "term": "sinh",
           "heading": false
         },
         {
-          "term": "sinh",
+          "term": "csch",
           "heading": false
         },
         {

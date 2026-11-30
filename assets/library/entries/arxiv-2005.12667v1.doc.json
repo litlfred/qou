@@ -2943,12 +2943,12 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
-        },
-        {
           "term": "qubits",
           "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "superconducting",
@@ -4093,12 +4093,12 @@
           "heading": false
         },
         {
-          "term": "oscillator",
-          "heading": true
-        },
-        {
           "term": "χij",
           "heading": false
+        },
+        {
+          "term": "oscillator",
+          "heading": true
         },
         {
           "term": "ℏωj",

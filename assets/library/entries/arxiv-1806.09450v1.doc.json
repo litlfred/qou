@@ -422,12 +422,12 @@
           "heading": false
         },
         {
-          "term": "subgroups",
-          "heading": true
-        },
-        {
           "term": "cap frac",
           "heading": false
+        },
+        {
+          "term": "subgroups",
+          "heading": true
         },
         {
           "term": "maximal",

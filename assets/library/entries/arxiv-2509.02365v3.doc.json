@@ -1477,7 +1477,7 @@
           "heading": false
         },
         {
-          "term": "braiding maps",
+          "term": "planar isotopy",
           "heading": false
         }
       ],
@@ -1517,11 +1517,11 @@
           "heading": false
         },
         {
-          "term": "distinguished component",
+          "term": "simple object",
           "heading": false
         },
         {
-          "term": "simple object",
+          "term": "distinguished component",
           "heading": false
         },
         {
@@ -1685,11 +1685,11 @@
           "heading": false
         },
         {
-          "term": "e2πiζ",
+          "term": "chern-simons invariant",
           "heading": false
         },
         {
-          "term": "chern-simons invariant",
+          "term": "e2πiζ",
           "heading": false
         }
       ],
@@ -2683,11 +2683,11 @@
       "heading": false
     },
     {
-      "term": "same shadow",
+      "term": "choose tangle",
       "heading": false
     },
     {
-      "term": "choose tangle",
+      "term": "same shadow",
       "heading": false
     }
   ],

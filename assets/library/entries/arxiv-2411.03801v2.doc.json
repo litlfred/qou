@@ -440,8 +440,8 @@
           "heading": false
         },
         {
-          "term": "octahedral",
-          "heading": false
+          "term": "ideal",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.octa label=\"sec.octa\"} In this section we recall a well-known connection between planar projections of (hyperbolic) knots and their ideal triangulations. The history of the subject predates quantum topology, and the sought algorithm takes as input a planar projection $D$ of a knot $K$, produces as an intermediate stage an octahedral cell decomposition of its complement minus two points, and eventually",

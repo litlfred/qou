@@ -422,11 +422,11 @@
           "heading": false
         },
         {
-          "term": "neutrino mixing",
+          "term": "higgs ﬁeld",
           "heading": false
         },
         {
-          "term": "higgs ﬁeld",
+          "term": "neutrino mixing",
           "heading": false
         },
         {
@@ -1624,12 +1624,12 @@
       "heading": false
     },
     {
-      "term": "dirac operator",
-      "heading": true
-    },
-    {
       "term": "oﬀdiagonal dirac",
       "heading": false
+    },
+    {
+      "term": "dirac operator",
+      "heading": true
     },
     {
       "term": "chamseddine",

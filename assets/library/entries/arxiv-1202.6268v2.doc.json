@@ -2567,12 +2567,12 @@
           "heading": false
         },
         {
-          "term": "ˆxi",
-          "heading": false
-        },
-        {
           "term": "reduction",
           "heading": true
+        },
+        {
+          "term": "ˆxi",
+          "heading": false
         }
       ],
       "extract": "constraints XI →0, and the meridian XN →2u. In Section C.1, these functions were actu- ally used as moment maps to perform a symplectic reduction. Now we should do the same thing quantum mechanically. In order to reduce the product wavefunction Z×(Z1, ..., ZN) of (C.7) to the ﬁnal wavefunction ZM(u) of the glued manifold M, we must transform the wavefunction to a representation (or “polarization”) in which the",

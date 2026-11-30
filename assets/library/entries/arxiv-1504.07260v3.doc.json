@@ -985,11 +985,11 @@
           "heading": false
         },
         {
-          "term": "chl model",
+          "term": "cft mathcal",
           "heading": false
         },
         {
-          "term": "cft mathcal",
+          "term": "chl model",
           "heading": false
         }
       ],
@@ -1105,6 +1105,10 @@
           "heading": false
         },
         {
+          "term": "charges",
+          "heading": true
+        },
+        {
           "term": "electric charges",
           "heading": false
         },
@@ -1118,10 +1122,6 @@
         },
         {
           "term": "magnetic charges",
-          "heading": false
-        },
-        {
-          "term": "lambda cong",
           "heading": false
         }
       ],

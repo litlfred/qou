@@ -555,7 +555,7 @@
           "heading": false
         },
         {
-          "term": "exchange moves",
+          "term": "braid index",
           "heading": false
         }
       ],
@@ -1847,11 +1847,11 @@
           "heading": false
         },
         {
-          "term": "associated microblocks",
+          "term": "amalgamating blocks",
           "heading": false
         },
         {
-          "term": "amalgamating blocks",
+          "term": "associated microblocks",
           "heading": false
         },
         {
@@ -2308,11 +2308,11 @@
       "heading": false
     },
     {
-      "term": "move braid",
+      "term": "exchange foliation",
       "heading": true
     },
     {
-      "term": "exchange foliation",
+      "term": "move braid",
       "heading": true
     },
     {

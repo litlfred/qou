@@ -1099,11 +1099,11 @@
           "heading": true
         },
         {
-          "term": "q2l cot",
+          "term": "incoming wave",
           "heading": false
         },
         {
-          "term": "incoming wave",
+          "term": "q2l cot",
           "heading": false
         },
         {
@@ -1702,7 +1702,7 @@
           "heading": false
         },
         {
-          "term": "conﬁguration",
+          "term": "observable",
           "heading": false
         }
       ],
@@ -1841,11 +1841,11 @@
           "heading": true
         },
         {
-          "term": "lattice spacing",
+          "term": "pionless eft",
           "heading": false
         },
         {
-          "term": "pionless eft",
+          "term": "lattice spacing",
           "heading": false
         },
         {
@@ -1861,7 +1861,7 @@
           "heading": false
         },
         {
-          "term": "range expansion",
+          "term": "mev",
           "heading": false
         }
       ],
@@ -2662,7 +2662,7 @@
           "heading": false
         },
         {
-          "term": "outgoing particles",
+          "term": "two-boson",
           "heading": false
         }
       ],
@@ -2917,8 +2917,8 @@
           "heading": true
         },
         {
-          "term": "fulﬁll",
-          "heading": false
+          "term": "algebra",
+          "heading": true
         }
       ],
       "extract": "The Pauli matrices are the generators of the SU(2) algebra. They are deﬁned as σ1 = 0 1 1 0 ! , σ2 = 0 −i i 0 ! , σ3 = 1 0 0 −1 ! , (A.17) and fulﬁll the following angular momentum algebra, h σi, σj i = 2iϵi jkσk, (A.18) with ϵi jk the totally antisymmetric Levi-Civita tensor. The respective spin matrix is deﬁned as⃗ S = 1 2⃗σ, (A.19) 84",

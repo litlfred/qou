@@ -1140,8 +1140,8 @@
           "heading": false
         },
         {
-          "term": "exclusion",
-          "heading": true
+          "term": "occupied",
+          "heading": false
         }
       ],
       "extract": "This section summarizes an application of stable polynomials to probability and statistical mechanics from a 2009 paper of Borcea, Br\\\"and\\'en and Liggett \\cite{BBL}. Let $\\Lambda$ be a set of \\emph{sites}. A symmetric exclusion process (SEP) is a type of Markov chain with state space a subset of $\\{0,1\\}^\\Lambda$. In a state $S:\\Lambda\\goesto\\{0,1\\}$, the sites in $S^{-1}(1)$ are \\emph{occupied} and the sites in",

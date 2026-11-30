@@ -1496,11 +1496,11 @@
           "heading": true
         },
         {
-          "term": "stabilizes vertex",
+          "term": "g1g",
           "heading": false
         },
         {
-          "term": "g1g",
+          "term": "stabilizes vertex",
           "heading": false
         },
         {
@@ -2623,11 +2623,11 @@
           "heading": false
         },
         {
-          "term": "trivial eigenvalues",
+          "term": "hyperbolic manifold",
           "heading": false
         },
         {
-          "term": "hyperbolic manifold",
+          "term": "trivial eigenvalues",
           "heading": false
         }
       ],
@@ -2833,11 +2833,11 @@
           "heading": false
         },
         {
-          "term": "boundary curve",
+          "term": "torsion function",
           "heading": false
         },
         {
-          "term": "torsion function",
+          "term": "boundary curve",
           "heading": false
         },
         {

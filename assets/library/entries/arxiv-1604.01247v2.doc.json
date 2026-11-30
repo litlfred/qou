@@ -822,12 +822,12 @@
           "heading": false
         },
         {
-          "term": "reads",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "reads",
+          "heading": false
         }
       ],
       "extract": "Modules over Jordan algebras There are general deﬁnitions of bimodules for classes of algebras [38], [27] or for categories of algebras [14]. For Jordan algebras this reduces to the following (see also in [31]). Let J be a Jordan algebra and let M be a vector space equipped with left and right actions of J J ⊗M →M, x ⊗Φ 7→xΦ ∈M M ⊗J →M, Φ ⊗x 7→Φx ∈M for x ∈J, Φ ∈M. Deﬁne a bilinear product on J ⊕M by setting (x +",

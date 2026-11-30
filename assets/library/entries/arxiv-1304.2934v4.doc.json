@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "naive probabilistic",
+          "term": "random variables",
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "naive probabilistic",
           "heading": false
         },
         {
@@ -1124,11 +1124,11 @@
           "heading": false
         },
         {
-          "term": "divisible distribution",
+          "term": "subset gamma",
           "heading": false
         },
         {
-          "term": "subset gamma",
+          "term": "divisible distribution",
           "heading": false
         },
         {
@@ -1376,11 +1376,11 @@
           "heading": false
         },
         {
-          "term": "absolute continuity",
+          "term": "lim sup",
           "heading": false
         },
         {
-          "term": "lim sup",
+          "term": "absolute continuity",
           "heading": false
         },
         {
@@ -2788,12 +2788,12 @@
           "heading": false
         },
         {
-          "term": "tikzstyle vertex",
-          "heading": false
-        },
-        {
           "term": "count statistics",
           "heading": true
+        },
+        {
+          "term": "tikzstyle vertex",
+          "heading": false
         },
         {
           "term": "cumulant kappa",

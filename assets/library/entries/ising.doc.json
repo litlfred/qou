@@ -157,6 +157,10 @@
           "heading": false
         },
         {
+          "term": "xand",
+          "heading": false
+        },
+        {
           "term": "moment generating",
           "heading": false
         },
@@ -166,10 +170,6 @@
         },
         {
           "term": "generating function",
-          "heading": false
-        },
-        {
-          "term": "connected components",
           "heading": false
         }
       ],
@@ -201,11 +201,11 @@
           "heading": false
         },
         {
-          "term": "spin conﬁguration",
+          "term": "weighted dependency",
           "heading": false
         },
         {
-          "term": "weighted dependency",
+          "term": "spin conﬁguration",
           "heading": false
         },
         {

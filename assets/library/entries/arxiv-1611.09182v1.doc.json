@@ -1212,12 +1212,12 @@
           "heading": false
         },
         {
-          "term": "particles",
-          "heading": true
-        },
-        {
           "term": "persisting",
           "heading": false
+        },
+        {
+          "term": "particles",
+          "heading": true
         },
         {
           "term": "weak isospin",
@@ -2005,11 +2005,11 @@
           "heading": false
         },
         {
-          "term": "column vectors",
+          "term": "complex-dimensional",
           "heading": false
         },
         {
-          "term": "complex-dimensional",
+          "term": "column vectors",
           "heading": false
         }
       ],
@@ -3030,11 +3030,11 @@
           "heading": false
         },
         {
-          "term": "previous chapters",
+          "term": "spin-down",
           "heading": false
         },
         {
-          "term": "spin-down",
+          "term": "previous chapters",
           "heading": false
         },
         {
@@ -3233,11 +3233,11 @@
           "heading": false
         },
         {
-          "term": "model representations",
+          "term": "representing elements",
           "heading": false
         },
         {
-          "term": "representing elements",
+          "term": "model representations",
           "heading": false
         },
         {
@@ -3381,15 +3381,15 @@
           "heading": false
         },
         {
+          "term": "fermionic binary",
+          "heading": false
+        },
+        {
           "term": "model particles",
           "heading": false
         },
         {
           "term": "written underneath",
-          "heading": false
-        },
-        {
-          "term": "fermionic binary",
           "heading": false
         },
         {
@@ -3696,11 +3696,11 @@
           "heading": false
         },
         {
-          "term": "states",
+          "term": "projector",
           "heading": false
         },
         {
-          "term": "projector",
+          "term": "states",
           "heading": false
         },
         {
@@ -3820,11 +3820,11 @@
           "heading": false
         },
         {
-          "term": "algebraic causal",
+          "term": "division algebras",
           "heading": false
         },
         {
-          "term": "division algebras",
+          "term": "algebraic causal",
           "heading": false
         },
         {

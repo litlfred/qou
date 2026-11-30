@@ -2035,11 +2035,11 @@
           "heading": false
         },
         {
-          "term": "flajolet",
+          "term": "generating function",
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "flajolet",
           "heading": false
         },
         {
@@ -2334,11 +2334,11 @@
           "heading": false
         },
         {
-          "term": "gradient ﬂow",
+          "term": "phase function",
           "heading": false
         },
         {
-          "term": "phase function",
+          "term": "gradient ﬂow",
           "heading": false
         },
         {
@@ -3350,7 +3350,7 @@
           "heading": false
         },
         {
-          "term": "hessian matrix",
+          "term": "singular points",
           "heading": false
         }
       ],
@@ -3910,11 +3910,11 @@
           "heading": false
         },
         {
-          "term": "growth rate",
+          "term": "smooth points",
           "heading": false
         },
         {
-          "term": "smooth points",
+          "term": "growth rate",
           "heading": false
         },
         {
@@ -4318,10 +4318,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "transfer matrices",
-          "heading": true
-        },
-        {
           "term": "common members",
           "heading": false
         },
@@ -4330,15 +4326,19 @@
           "heading": false
         },
         {
+          "term": "transfer matrices",
+          "heading": true
+        },
+        {
           "term": "spent among",
           "heading": false
         },
         {
-          "term": "tracking time",
+          "term": "message passing",
           "heading": false
         },
         {
-          "term": "message passing",
+          "term": "tracking time",
           "heading": false
         },
         {
@@ -5182,7 +5182,7 @@
           "heading": false
         },
         {
-          "term": "cellular chain",
+          "term": "relative homology",
           "heading": false
         },
         {
@@ -5190,7 +5190,7 @@
           "heading": false
         },
         {
-          "term": "relative homology",
+          "term": "cellular chain",
           "heading": false
         },
         {

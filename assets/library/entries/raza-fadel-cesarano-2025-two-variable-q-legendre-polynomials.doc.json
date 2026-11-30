@@ -119,6 +119,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "q-operators ˆmq",
+          "heading": false
+        },
+        {
           "term": "q-bessel tricomi",
           "heading": false
         },
@@ -132,10 +136,6 @@
         },
         {
           "term": "ˆpq",
-          "heading": false
-        },
-        {
-          "term": "ˆmq",
           "heading": false
         },
         {

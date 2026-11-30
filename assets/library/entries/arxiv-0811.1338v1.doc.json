@@ -1321,11 +1321,11 @@
           "heading": false
         },
         {
-          "term": "sse",
+          "term": "chiral expansion",
           "heading": false
         },
         {
-          "term": "chiral expansion",
+          "term": "sse",
           "heading": false
         },
         {
@@ -1788,11 +1788,11 @@
           "heading": false
         },
         {
-          "term": "transfer matrices",
+          "term": "root-mean-square radius",
           "heading": false
         },
         {
-          "term": "root-mean-square radius",
+          "term": "transfer matrices",
           "heading": false
         }
       ],
@@ -2296,11 +2296,11 @@
           "heading": false
         },
         {
-          "term": "state energy",
+          "term": "nuclear",
           "heading": false
         },
         {
-          "term": "nuclear",
+          "term": "state energy",
           "heading": false
         },
         {
@@ -2445,11 +2445,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "robilotta",
           "heading": false
         },
         {
-          "term": "robilotta",
+          "term": "rev",
           "heading": false
         },
         {

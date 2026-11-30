@@ -1312,11 +1312,11 @@
           "heading": false
         },
         {
-          "term": "time evolved",
+          "term": "wave function",
           "heading": false
         },
         {
-          "term": "wave function",
+          "term": "time evolved",
           "heading": false
         }
       ],
@@ -1743,7 +1743,7 @@
           "heading": false
         },
         {
-          "term": "complex valued",
+          "term": "scattering matrix",
           "heading": false
         }
       ],
@@ -4552,12 +4552,12 @@
           "heading": false
         },
         {
-          "term": "inner products",
-          "heading": false
-        },
-        {
           "term": "manifolds",
           "heading": true
+        },
+        {
+          "term": "inner products",
+          "heading": false
         },
         {
           "term": "smooth functions",

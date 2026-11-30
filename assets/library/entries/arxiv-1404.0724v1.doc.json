@@ -654,15 +654,15 @@
           "heading": false
         },
         {
-          "term": "conﬁguration spaces",
-          "heading": false
-        },
-        {
           "term": "distinct points",
           "heading": false
         },
         {
           "term": "homeomorphism",
+          "heading": false
+        },
+        {
+          "term": "conﬁguration spaces",
           "heading": false
         }
       ],
@@ -849,7 +849,7 @@
           "heading": false
         },
         {
-          "term": "braided monoidal",
+          "term": "natural isomorphisms",
           "heading": false
         }
       ],

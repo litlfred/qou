@@ -307,12 +307,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "e0e",
-          "heading": false
-        },
-        {
           "term": "temperley-lieb algebras",
           "heading": true
+        },
+        {
+          "term": "e0e",
+          "heading": false
         },
         {
           "term": "brt",

@@ -1800,11 +1800,11 @@
           "heading": false
         },
         {
-          "term": "assoc end",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "assoc end",
           "heading": false
         }
       ],
@@ -2504,11 +2504,11 @@
           "heading": false
         },
         {
-          "term": "subsequences",
+          "term": "morphism phi",
           "heading": false
         },
         {
-          "term": "morphism phi",
+          "term": "subsequences",
           "heading": false
         },
         {
@@ -2564,11 +2564,11 @@
           "heading": false
         },
         {
-          "term": "dot",
+          "term": "eqref needle",
           "heading": false
         },
         {
-          "term": "eqref needle",
+          "term": "dot",
           "heading": false
         },
         {

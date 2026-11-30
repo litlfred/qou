@@ -1042,7 +1042,7 @@
           "heading": false
         },
         {
-          "term": "ﬁber",
+          "term": "surface",
           "heading": false
         }
       ],
@@ -1324,11 +1324,11 @@
           "heading": false
         },
         {
-          "term": "trace",
+          "term": "signature",
           "heading": false
         },
         {
-          "term": "signature",
+          "term": "trace",
           "heading": false
         },
         {
@@ -1528,11 +1528,11 @@
           "heading": false
         },
         {
-          "term": "diﬀer",
+          "term": "bounded",
           "heading": false
         },
         {
-          "term": "bounded",
+          "term": "diﬀer",
           "heading": false
         },
         {

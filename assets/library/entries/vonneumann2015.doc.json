@@ -2031,11 +2031,11 @@
           "heading": false
         },
         {
-          "term": "radon-nikodym",
+          "term": "hahn-banach",
           "heading": false
         },
         {
-          "term": "hahn-banach",
+          "term": "radon-nikodym",
           "heading": false
         }
       ],
@@ -2797,15 +2797,15 @@
           "heading": false
         },
         {
-          "term": "separating vector",
-          "heading": false
-        },
-        {
           "term": "hvn",
           "heading": false
         },
         {
           "term": "mnk",
+          "heading": false
+        },
+        {
+          "term": "separating vector",
           "heading": false
         },
         {
@@ -2897,12 +2897,12 @@
           "heading": false
         },
         {
-          "term": "normal state",
-          "heading": false
-        },
-        {
           "term": "unitary",
           "heading": true
+        },
+        {
+          "term": "normal state",
+          "heading": false
         },
         {
           "term": "type iii",
@@ -3438,11 +3438,11 @@
           "heading": false
         },
         {
-          "term": "full fock",
+          "term": "gaussian random",
           "heading": false
         },
         {
-          "term": "gaussian random",
+          "term": "full fock",
           "heading": false
         },
         {

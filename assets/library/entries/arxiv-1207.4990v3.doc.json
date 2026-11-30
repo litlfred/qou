@@ -342,12 +342,12 @@
           "heading": false
         },
         {
-          "term": "ising",
-          "heading": true
-        },
-        {
           "term": "rangle sim",
           "heading": false
+        },
+        {
+          "term": "ising",
+          "heading": true
         },
         {
           "term": "toeplitz determinant",
@@ -746,12 +746,12 @@
       "heading": false
     },
     {
-      "term": "toeplitz matrices",
-      "heading": true
-    },
-    {
       "term": "ell theta",
       "heading": false
+    },
+    {
+      "term": "toeplitz matrices",
+      "heading": true
     },
     {
       "term": "toeplitz matrix",

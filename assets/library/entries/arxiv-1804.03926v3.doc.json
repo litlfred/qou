@@ -320,6 +320,10 @@
           "heading": false
         },
         {
+          "term": "poincar inequality",
+          "heading": false
+        },
+        {
           "term": "weighted poincar",
           "heading": false
         },
@@ -341,10 +345,6 @@
         },
         {
           "term": "optimal weighted",
-          "heading": false
-        },
-        {
-          "term": "concentration rate",
           "heading": false
         }
       ],

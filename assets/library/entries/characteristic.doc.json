@@ -578,12 +578,12 @@
           "heading": false
         },
         {
-          "term": "algorithm",
-          "heading": false
-        },
-        {
           "term": "knot",
           "heading": true
+        },
+        {
+          "term": "algorithm",
+          "heading": false
         }
       ],
       "extract": "section explains how to compute the Aq polynomial of a knot. For more details, we refer the reader to [GL]. Starting from a generic planar projection of a knot K, it was shown in [GL, Sec.3.2] that the colored Jones function of a knot K can be written as a multisum (3) JK(n) = ∞ X k1,...,kr=0 F(n, k1, . . . , kr) of a proper q-hypergeometric function F(n, k1, . . . , kr). For a ﬁxed positive n, only ﬁnitely many",

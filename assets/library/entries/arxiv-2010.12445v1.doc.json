@@ -550,11 +550,11 @@
           "heading": true
         },
         {
-          "term": "shc odi",
+          "term": "mathrm textup",
           "heading": false
         },
         {
-          "term": "mathrm textup",
+          "term": "shc odi",
           "heading": false
         },
         {

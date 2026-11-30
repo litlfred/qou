@@ -2716,12 +2716,12 @@
           "heading": false
         },
         {
-          "term": "van der",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "van der",
+          "heading": false
         },
         {
           "term": "difference module",
@@ -2816,11 +2816,11 @@
           "heading": true
         },
         {
-          "term": "puremodules",
+          "term": "text aut",
           "heading": false
         },
         {
-          "term": "text aut",
+          "term": "puremodules",
           "heading": false
         },
         {
@@ -4098,11 +4098,11 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "ell geq",
           "heading": false
         },
         {
-          "term": "ell geq",
+          "term": "theo",
           "heading": false
         }
       ],
@@ -5993,12 +5993,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "solutions",
-          "heading": true
-        },
-        {
           "term": "c-modules",
           "heading": false
+        },
+        {
+          "term": "solutions",
+          "heading": true
         },
         {
           "term": "exact sequence",

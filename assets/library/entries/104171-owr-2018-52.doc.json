@@ -1184,11 +1184,11 @@
           "heading": true
         },
         {
-          "term": "linear degenerations",
+          "term": "ﬂag",
           "heading": true
         },
         {
-          "term": "ﬂag",
+          "term": "linear degenerations",
           "heading": true
         },
         {
@@ -1353,12 +1353,12 @@
       "heading": false
     },
     {
-      "term": "simple aﬃne",
-      "heading": false
-    },
-    {
       "term": "geometric representation",
       "heading": true
+    },
+    {
+      "term": "simple aﬃne",
+      "heading": false
     },
     {
       "term": "joint work",

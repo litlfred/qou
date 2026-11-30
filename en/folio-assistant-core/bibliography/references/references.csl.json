@@ -9155,6 +9155,36 @@
     "note": "Includes the SnapPy census of hyperbolic 3-manifolds; the reference hyperbolic-volume database used throughout this paper."
   },
   {
+    "id": "curtis-ingerman-morrow1998",
+    "type": "article-journal",
+    "title": "Circular planar graphs and resistor networks",
+    "author": [
+      {
+        "family": "Curtis",
+        "given": "E. B."
+      },
+      {
+        "family": "Ingerman",
+        "given": "D."
+      },
+      {
+        "family": "Morrow",
+        "given": "J. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Linear Algebra and its Applications",
+    "volume": "283",
+    "page": "115-150",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+  },
+  {
     "id": "czakon-gluza-hejczyk-2003",
     "type": "article-journal",
     "title": "The Minimal Left-Right Symmetric Model and Radiative Corrections to the Muon Decay",
@@ -10846,6 +10876,33 @@
     "page": "157-218",
     "DOI": "10.1007/BF01388849",
     "URL": "https://doi.org/10.1007/BF01388849"
+  },
+  {
+    "id": "dorfler-bullo2013",
+    "type": "article-journal",
+    "title": "Kron reduction of graphs with applications to electrical networks",
+    "author": [
+      {
+        "family": "Dörfler",
+        "given": "Florian"
+      },
+      {
+        "family": "Bullo",
+        "given": "Francesco"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+    "volume": "60",
+    "issue": "1",
+    "page": "150-163",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
     "id": "doty-giaquinto-2002",
@@ -21877,6 +21934,28 @@
     "collection-title": "London Mathematical Society Lecture Note Series"
   },
   {
+    "id": "kennelly1899",
+    "type": "article-journal",
+    "title": "The equivalence of triangles and three-pointed stars in conducting networks",
+    "author": [
+      {
+        "family": "Kennelly",
+        "given": "A. E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1899
+        ]
+      ]
+    },
+    "container-title": "Electrical World and Engineer",
+    "volume": "34",
+    "page": "413-414",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+  },
+  {
     "id": "kerov1993",
     "type": "article-journal",
     "title": "Generalized Robinson-Schensted-Knuth correspondence",
@@ -23635,6 +23714,33 @@
     "publisher": "American Mathematical Society",
     "DOI": "10.1090/mbk/078",
     "ISBN": "978-0-8218-4940-8"
+  },
+  {
+    "id": "lam-pylyavskyy2015",
+    "type": "article-journal",
+    "title": "Electrical networks and Lie theory",
+    "author": [
+      {
+        "family": "Lam",
+        "given": "Thomas"
+      },
+      {
+        "family": "Pylyavskyy",
+        "given": "Pavlo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Algebra & Number Theory",
+    "volume": "9",
+    "issue": "6",
+    "page": "1401-1418",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
     "id": "lamoreaux1997",
@@ -27438,6 +27544,31 @@
     ],
     "URL": "https://arxiv.org/abs/2607.29018",
     "note": "PDF library/arxiv-2607.29018v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "lyons-peres2016",
+    "type": "book",
+    "title": "Probability on Trees and Networks",
+    "author": [
+      {
+        "family": "Lyons",
+        "given": "Russell"
+      },
+      {
+        "family": "Peres",
+        "given": "Yuval"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "publisher-place": "Cambridge",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
     "id": "maclane1971",
@@ -38623,6 +38754,28 @@
     "volume": "133",
     "page": "383-432",
     "DOI": "10.1007/BF02097372"
+  },
+  {
+    "id": "weyl1923",
+    "type": "article-journal",
+    "title": "Repartición de corriente en una red conductora",
+    "author": [
+      {
+        "family": "Weyl",
+        "given": "Hermann"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1923
+        ]
+      ]
+    },
+    "container-title": "Revista Matemática Hispano-Americana",
+    "volume": "5",
+    "page": "153-164",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
     "id": "whipple1917",

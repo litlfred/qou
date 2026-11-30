@@ -939,11 +939,11 @@
           "heading": true
         },
         {
-          "term": "brownian motion",
+          "term": "winding number",
           "heading": true
         },
         {
-          "term": "winding number",
+          "term": "brownian motion",
           "heading": true
         },
         {
@@ -1522,7 +1522,7 @@
           "heading": false
         },
         {
-          "term": "markov processes",
+          "term": "normality zone",
           "heading": false
         }
       ],

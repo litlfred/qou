@@ -410,12 +410,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "feynman",
-          "heading": true
-        },
-        {
           "term": "vibrational mode",
           "heading": false
+        },
+        {
+          "term": "feynman",
+          "heading": true
         },
         {
           "term": "quanta occupying",
@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "duke math",
+          "term": "rhode island",
           "heading": false
         },
         {
-          "term": "rhode island",
+          "term": "duke math",
           "heading": false
         },
         {
@@ -899,12 +899,12 @@
       "heading": false
     },
     {
-      "term": "tame spans",
-      "heading": true
-    },
-    {
       "term": "mathbb utilde",
       "heading": false
+    },
+    {
+      "term": "tame spans",
+      "heading": true
     },
     {
       "term": "alpha utilde",
@@ -923,11 +923,11 @@
       "heading": false
     },
     {
-      "term": "vector utilde",
+      "term": "beta utilde",
       "heading": false
     },
     {
-      "term": "beta utilde",
+      "term": "vector utilde",
       "heading": false
     }
   ],

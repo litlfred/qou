@@ -1238,11 +1238,11 @@
           "heading": false
         },
         {
-          "term": "piecewise analytic",
+          "term": "pretzel knot",
           "heading": false
         },
         {
-          "term": "pretzel knot",
+          "term": "piecewise analytic",
           "heading": false
         }
       ],
@@ -1643,15 +1643,15 @@
       "heading": false
     },
     {
+      "term": "asymptotic series",
+      "heading": false
+    },
+    {
       "term": "q-series times",
       "heading": false
     },
     {
       "term": "quantum knot",
-      "heading": false
-    },
-    {
-      "term": "asymptotic series",
       "heading": false
     },
     {

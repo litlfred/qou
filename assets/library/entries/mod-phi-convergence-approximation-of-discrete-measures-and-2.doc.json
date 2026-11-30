@@ -423,12 +423,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "probability measures",
-          "heading": true
-        },
-        {
           "term": "lévy khintchine",
           "heading": false
+        },
+        {
+          "term": "probability measures",
+          "heading": true
         },
         {
           "term": "khintchine exponent",

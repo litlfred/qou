@@ -499,11 +499,11 @@
           "heading": false
         },
         {
-          "term": "q-diﬀerence equation",
+          "term": "linear q-diﬀerence",
           "heading": false
         },
         {
-          "term": "linear q-diﬀerence",
+          "term": "q-diﬀerence equation",
           "heading": false
         },
         {
@@ -551,11 +551,11 @@
           "heading": false
         },
         {
-          "term": "q-diﬀerence equation",
+          "term": "linear q-diﬀerence",
           "heading": false
         },
         {
-          "term": "linear q-diﬀerence",
+          "term": "q-diﬀerence equation",
           "heading": false
         },
         {
@@ -1786,12 +1786,12 @@
       "heading": false
     },
     {
-      "term": "q-diﬀerence equa",
-      "heading": false
-    },
-    {
       "term": "q-hypergeometric equation",
       "heading": true
+    },
+    {
+      "term": "q-diﬀerence equa",
+      "heading": false
     },
     {
       "term": "modular transformation",

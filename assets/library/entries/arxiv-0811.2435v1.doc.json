@@ -1016,11 +1016,11 @@
           "heading": false
         },
         {
-          "term": "factorization property",
+          "term": "prod subset",
           "heading": false
         },
         {
-          "term": "prod subset",
+          "term": "factorization property",
           "heading": false
         }
       ],
@@ -1232,11 +1232,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "integrable systems",
+          "term": "complex integrable",
           "heading": true
         },
         {
-          "term": "complex integrable",
+          "term": "integrable systems",
           "heading": true
         },
         {
@@ -1914,7 +1914,7 @@
           "heading": false
         },
         {
-          "term": "super line",
+          "term": "otimes simeq",
           "heading": false
         }
       ],
@@ -2852,7 +2852,7 @@
       "heading": false
     },
     {
-      "term": "cal otimes",
+      "term": "cal times",
       "heading": false
     }
   ],

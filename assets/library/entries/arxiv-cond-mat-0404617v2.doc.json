@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "cond-mat",
+          "term": "massachusetts",
           "heading": false
         },
         {
-          "term": "massachusetts",
+          "term": "cond-mat",
           "heading": false
         },
         {
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "spins adjacent",
+          "term": "topo logical",
           "heading": false
         }
       ],
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "condensation",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "condensation",
           "heading": false
         },
         {
@@ -1079,12 +1079,12 @@
       "heading": true
     },
     {
-      "term": "string-net model",
-      "heading": true
-    },
-    {
       "term": "string-net con",
       "heading": false
+    },
+    {
+      "term": "string-net model",
+      "heading": true
     },
     {
       "term": "string-net conﬁguration",

@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "efstratia",
+          "term": "punctured",
           "heading": false
         },
         {
-          "term": "punctured",
+          "term": "efstratia",
           "heading": false
         }
       ],
@@ -1272,11 +1272,11 @@
           "heading": false
         },
         {
-          "term": "disjoint-disks",
+          "term": "bridge link",
           "heading": false
         },
         {
-          "term": "bridge link",
+          "term": "disjoint-disks",
           "heading": false
         },
         {
@@ -1384,11 +1384,11 @@
           "heading": false
         },
         {
-          "term": "left vert",
+          "term": "right vert",
           "heading": false
         },
         {
-          "term": "right vert",
+          "term": "left vert",
           "heading": false
         },
         {

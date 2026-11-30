@@ -246,11 +246,11 @@
           "heading": false
         },
         {
-          "term": "line",
+          "term": "ﬁnite",
           "heading": false
         },
         {
-          "term": "ﬁnite",
+          "term": "line",
           "heading": false
         }
       ],
@@ -518,12 +518,12 @@
           "heading": false
         },
         {
-          "term": "probability",
-          "heading": false
-        },
-        {
           "term": "random",
           "heading": true
+        },
+        {
+          "term": "probability",
+          "heading": false
         }
       ],
       "extract": "We shall now apply the bounds obtained in Theorems 1.1 and 7.1, to the case of the spectral empirical distributions. Let {ξjk}1≤j≤k≤n be a family of independent random variables on some probability space with mean Eξjk = 0 and variance Var(ξjk) = 1. Put ξjk = ξkj for 1 ≤k < j ≤n and introduce a symmetric n × n random matrix, \u0011 = 1 √n ⎛ ⎜⎜⎝ ξ11 ξ12 ··· ξ1n ξ21 ξ22 ··· ξ2n ... ... ... ... ξn1 ξn2 ··· ξnn ⎞ ⎟⎟⎠.",
@@ -605,11 +605,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "studia math",
+          "term": "sobolev inequalities",
           "heading": false
         },
         {
-          "term": "sobolev inequalities",
+          "term": "studia math",
           "heading": false
         },
         {

@@ -358,11 +358,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mass splittings",
+          "term": "qcd qed",
           "heading": false
         },
         {
-          "term": "qcd qed",
+          "term": "mass splittings",
           "heading": false
         },
         {
@@ -890,8 +890,8 @@
           "heading": false
         },
         {
-          "term": "splittings",
-          "heading": false
+          "term": "qed",
+          "heading": true
         }
       ],
       "extract": "Comparison to numerical QCD+QED results Here we compare the ﬁnite-volume behavior of hadron masses to the analytical ﬁndings of the previous sub- sections. Let us begin with the kaon mass, whose volume dependence is shown in Fig. 1 of the main text. Panel A shows the neutral kaon mass as a function of the box size. For the plot we used four ensembles which differ only in box size, all other lattice parameters being",
@@ -1490,11 +1490,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "qedtl",
           "heading": false
         },
         {
-          "term": "qedtl",
+          "term": "phys",
           "heading": false
         },
         {

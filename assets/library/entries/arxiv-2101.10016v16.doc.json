@@ -530,7 +530,7 @@
           "heading": false
         },
         {
-          "term": "drinfeld category",
+          "term": "quasi-hopf algebras",
           "heading": false
         }
       ],
@@ -718,11 +718,11 @@
           "heading": true
         },
         {
-          "term": "rigid tensor",
+          "term": "braided symmetries",
           "heading": false
         },
         {
-          "term": "braided symmetries",
+          "term": "rigid tensor",
           "heading": false
         }
       ],
@@ -1058,7 +1058,7 @@
           "heading": false
         },
         {
-          "term": "unitary tensor",
+          "term": "quasi bialgebra",
           "heading": false
         }
       ],
@@ -1570,12 +1570,12 @@
           "heading": true
         },
         {
-          "term": "vertex operator",
-          "heading": true
-        },
-        {
           "term": "functor rep",
           "heading": false
+        },
+        {
+          "term": "vertex operator",
+          "heading": true
         },
         {
           "term": "equivalence rep",
@@ -2150,11 +2150,11 @@
           "heading": true
         },
         {
-          "term": "fusion tensor",
+          "term": "primary fields",
           "heading": false
         },
         {
-          "term": "primary fields",
+          "term": "fusion tensor",
           "heading": false
         },
         {
@@ -2294,11 +2294,11 @@
           "heading": false
         },
         {
-          "term": "intertwining operators",
+          "term": "algebra vgk",
           "heading": false
         },
         {
-          "term": "algebra vgk",
+          "term": "intertwining operators",
           "heading": false
         },
         {
@@ -2442,12 +2442,12 @@
       "heading": false
     },
     {
-      "term": "category tensor",
-      "heading": true
-    },
-    {
       "term": "quasi-hopf structure",
       "heading": false
+    },
+    {
+      "term": "category tensor",
+      "heading": true
     },
     {
       "term": "weak hopf",

@@ -615,7 +615,7 @@
           "heading": false
         },
         {
-          "term": "draw",
+          "term": "prod geq",
           "heading": false
         }
       ],
@@ -703,12 +703,12 @@
           "heading": false
         },
         {
-          "term": "order prime",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "order prime",
+          "heading": false
         },
         {
           "term": "series coming",
@@ -2121,12 +2121,12 @@
       "heading": true
     },
     {
-      "term": "p-completed habiro",
-      "heading": true
-    },
-    {
       "term": "series eqref",
       "heading": false
+    },
+    {
+      "term": "p-completed habiro",
+      "heading": true
     },
     {
       "term": "admissible series",

@@ -213,15 +213,15 @@
           "heading": false
         },
         {
-          "term": "continuous hypercube",
-          "heading": false
-        },
-        {
           "term": "function varphi",
           "heading": false
         },
         {
           "term": "nabla log",
+          "heading": false
+        },
+        {
+          "term": "continuous hypercube",
           "heading": false
         }
       ],
@@ -432,19 +432,19 @@
           "heading": true
         },
         {
-          "term": "brownian motion",
-          "heading": false
-        },
-        {
-          "term": "process defined",
-          "heading": false
-        },
-        {
           "term": "begin align",
           "heading": false
         },
         {
+          "term": "brownian motion",
+          "heading": false
+        },
+        {
           "term": "nonumber left",
+          "heading": false
+        },
+        {
+          "term": "process defined",
           "heading": false
         },
         {

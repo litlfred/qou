@@ -1670,6 +1670,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "invariant tkt",
+          "heading": false
+        },
+        {
           "term": "porti cite",
           "heading": false
         },
@@ -1680,10 +1684,6 @@
         {
           "term": "invariant tau",
           "heading": false
-        },
-        {
-          "term": "knots",
-          "heading": true
         }
       ],
       "extract": "Let $L\\subset S^3$ be a hyperbolic link. Then the corresponding representation $\\pi_1(S^3\\sm \\nu L)\\to PSL(2,\\C)$ lifts to a canonical representation $\\g_{can}:\\pi_1(S^3\\sm \\nu L)\\to SL(2,\\C)$ and it induces the adjoint representation $\\g_{adj}: \\pi_1(S^3\\sm \\nu L)\\to PSL(2,\\C)\\to \\aut(sl(2,\\C))\\cong \\mbox{SL}(3,\\C)$. The corresponding invariant $\\tau(L,\\g_{adj})$ has been studied in great detail by Dubois and",
@@ -1801,11 +1801,11 @@
           "heading": false
         },
         {
-          "term": "hln",
+          "term": "doteq delta",
           "heading": false
         },
         {
-          "term": "doteq delta",
+          "term": "hln",
           "heading": false
         },
         {
@@ -2152,11 +2152,11 @@
           "heading": false
         },
         {
-          "term": "cochran",
+          "term": "invariants corresponding",
           "heading": false
         },
         {
-          "term": "invariants corresponding",
+          "term": "cochran",
           "heading": false
         },
         {

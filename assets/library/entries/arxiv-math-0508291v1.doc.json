@@ -1092,11 +1092,11 @@
           "heading": false
         },
         {
-          "term": "ref asorthog",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "ref asorthog",
           "heading": false
         }
       ],

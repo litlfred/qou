@@ -1735,11 +1735,11 @@
           "heading": false
         },
         {
-          "term": "lowest kdv",
+          "term": "frac epsilon",
           "heading": false
         },
         {
-          "term": "frac epsilon",
+          "term": "lowest kdv",
           "heading": false
         },
         {
@@ -2001,7 +2001,7 @@
       "heading": false
     },
     {
-      "term": "matrix cal",
+      "term": "frac right",
       "heading": false
     }
   ],

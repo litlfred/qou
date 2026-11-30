@@ -675,11 +675,11 @@
           "heading": false
         },
         {
-          "term": "ﬁgure knot",
+          "term": "cij",
           "heading": false
         },
         {
-          "term": "cij",
+          "term": "ﬁgure knot",
           "heading": false
         },
         {
@@ -763,15 +763,15 @@
           "heading": false
         },
         {
-          "term": "intrinsicdiagonalaction",
-          "heading": false
-        },
-        {
           "term": "cusps",
           "heading": false
         },
         {
           "term": "decoration",
+          "heading": false
+        },
+        {
+          "term": "intrinsicdiagonalaction",
           "heading": false
         }
       ],

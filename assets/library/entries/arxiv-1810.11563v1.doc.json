@@ -1086,15 +1086,15 @@
           "heading": false
         },
         {
-          "term": "bethe end",
-          "heading": false
-        },
-        {
           "term": "pdf caption",
           "heading": false
         },
         {
           "term": "center includegraphics",
+          "heading": false
+        },
+        {
+          "term": "bethe end",
           "heading": false
         },
         {
@@ -1772,12 +1772,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "white",
-          "heading": true
-        },
-        {
           "term": "entropy bounce",
           "heading": false
+        },
+        {
+          "term": "white",
+          "heading": true
         },
         {
           "term": "white hole",
@@ -2657,11 +2657,11 @@
           "heading": false
         },
         {
-          "term": "statistical tendency",
+          "term": "quantum complexity",
           "heading": false
         },
         {
-          "term": "quantum complexity",
+          "term": "statistical tendency",
           "heading": false
         },
         {

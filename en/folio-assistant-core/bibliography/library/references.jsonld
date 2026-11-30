@@ -1105,6 +1105,74 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1912.10638v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1602.00764v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "INHOMOGENEOUS GENERALIZATION OF MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+      "dcterms:creator": [
+        "ATSUO KUNIBA, SHOUYA MARUYAMA",
+        "OKADO, MASATO"
+      ],
+      "dcterms:issued": "D:20180923",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.00764",
+      "dcterms:abstract": "The n-species totally asymmetric zero range process ( n-TAZRP) on one-dimensional periodic chain studied recently by the authors is a continuous time Markov proces s where arbitrary number of particles can occupy the same sites and hop to the adjacent sites o nly in one direction with a priority constraint according to their species. In this paper we introduce a n n-parameter generalization of the n-TAZRP having inhomogeneous transition rate. The steady state p robability is obtained in a matrix product form and also by an algorithm related to combinator ial R.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1602.00764v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1602.00764v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1506.04490v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "MULTISPECIES TASEP AND COMBINATORIAL R",
+      "dcterms:creator": [
+        "ATSUO KUNIBA, SHOUYA MARUYAMA",
+        "OKADO, MASATO"
+      ],
+      "dcterms:issued": "D:20210620",
+      "dcterms:identifier": "https://arxiv.org/abs/1506.04490",
+      "dcterms:abstract": "We identify the algorithm for constructing steady states of the n-species totally asymmetric simple exclusion process (TASEP) on L site periodic chain by Ferrari and Martin with a compo- sition of combinatorial R for the quantum aﬃne algebra Uq( ˆslL) in crystal base theory. Based on this connection and the factorized form of the R matrix derived recently from the tetrahedron equation, we establish a new matrix product formula for the steady state of the TASEP which is expressed in terms of corner transfer matrices of the q-oscillator valued ﬁve-vertex model at q = 0.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1506.04490v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1506.04490v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1509.09018v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "MULTISPECIES TASEP AND THE TETRAHEDRON EQUATION",
+      "dcterms:creator": [
+        "ATSUO KUNIBA, SHOUYA MARUYAMA",
+        "OKADO, MASATO"
+      ],
+      "dcterms:issued": "D:20210115",
+      "dcterms:identifier": "https://arxiv.org/abs/1509.09018",
+      "dcterms:abstract": "We introduce a family of layer to layer transfer matrices in a three-d imensional (3D) lattice model which can be viewed as partition functions of the q-oscillator valued six-vertex model on m× n square lattice. By invoking the tetrahedron equation we establish t heir commutativity and bilinear relations mixing various boundary conditions. At q = 0 and m = n, they ultimately yield a new proof of the steady state formula for the n-species totally asymmetric simple exclusion process (TASEP) obtained recently by the authors, revealing the 3D integr ability in the matrix product construction.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1509.09018v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1509.09018v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1602.04574v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS: II. HA T RELATION AND TETRAHEDRON EQUATION",
+      "dcterms:creator": [
+        "ATSUO KUNIBA, SHOUYA MARUYAMA",
+        "OKADO, MASATO"
+      ],
+      "dcterms:issued": "D:20181005",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.04574",
+      "dcterms:abstract": "We consider a three-dimensional (3D) lattice model associated with the intertwiner of the quantized coordinate ring Aq(sl3), and introduce a family of layer to layer transfer matrices on m × n square lattice. By using the tetrahedron equation we derive their commuta tivity and bilinear relations mixing various boundary conditions. At q = 0 and m = n, they lead to a new proof of the steady state probability of the n-species totally asymmetric zero range process obtained recently by the authors, revealing the 3D integrability in the matrix product constr uction.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1602.04574v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1602.04574v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/symmetry-04-00039-v3",
       "@type": [
         "fabio:Work",
@@ -5270,6 +5338,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2408.04921v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-cond-mat-9802013v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:cond-mat/9802013v1 2 Feb 1998",
+      "dcterms:creator": [
+        "Garbaczewski, Piotr",
+        "Kondrat, Grzegorz",
+        "Olkiewicz, Robert"
+      ],
+      "dcterms:issued": "D:20181117",
+      "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9802013",
+      "dcterms:abstract": "We analyze the unforced and deterministically forced Burge rs equation in the framework of the (diﬀusive) interpolating dynamics that solves the so- called Schr¨ odinger boundary data problem for the random ma tter transport. This entails an exploration of the consistency conditions t hat allow to inter- pret dispersion of passive contaminants in the Burgers ﬂow a s a Markovian diﬀusion process. In general, the usage of a continuity equat ion ∂tρ = −∇(⃗ vρ), where ⃗ v= ⃗ v(⃗ x, t) stands for the Burgers ﬁeld and ρ is the density of trans- ported matter, is at variance with the explicit diﬀusion scen ario. Under these circumstances, we give a complete characterisation of the d iﬀusive transport that is governed by Burgers velocity ﬁelds. The result exten ds both to the ap- proximate description of the transport driven by an incompr essible ﬂuid and to motions in an inﬁnitely compressible medium. Also, in con junction with the Born statistical postulate in quantum theory, it pertai ns to the probabilis- tic (diﬀusive) counterpart of the Schr¨ odinger picture quan tum dynamics. We give a generalisation of this dynamical problem to cases g overned by non- conservative force ﬁelds when it appears indispensable to r elax the gradient velocity ﬁeld assumption. The Hopf-Cole procedure has been appropriately generalised to yield solutions in that case. 1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-9802013v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-9802013v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1804.10084v1",
       "@type": [
         "fabio:Work",
@@ -7969,6 +8055,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1203.4538",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1203.4538v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1203.4538v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1604.08304v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "STOCHASTIC R MATRIX FOR Uq(A(1) n )",
+      "dcterms:creator": [
+        "KUNIBA, A.",
+        "MANGAZEEV, V. V.",
+        "MARUYAMA, S.",
+        "OKADO, ANDM."
+      ],
+      "dcterms:issued": "D:20180920",
+      "dcterms:identifier": "https://arxiv.org/abs/1604.08304",
+      "dcterms:abstract": "We show that the quantum R matrix for symmetric tensor representations of Uq(A(1) n ) satisﬁes the sum rule required for its stochastic interpretation under a suitable gau ge. Its matrix elements at a special point of the spectral parameter are found to factorize into the f orm that naturally extends Povolotsky’s local transition rate in the q-Hahn process for n = 1. Based on these results we formulate new discrete and continuous time integrable Markov processes on a one-dimensio nal chain in terms of n species of particles obeying asymmetric stochastic dynamics. Bethe ansatz e igenvalues of the Markov matrices are also given.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08304v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08304v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0309426v2",
@@ -10682,6 +10787,23 @@
       "dcterms:abstract": "We establish new lower bounds for the convergence radius of the Mayer series and the Virial series of a continuous particle system interacting via a stable and tempered pair potential. Our bounds considerably improve those given by Penrose and Ruelle in 1963 for the Mayer series and by Lebowitz and Penrose in 1964 for the Virial series. To get our results we exploit the tree-graph identity given by Penrose in 1967 using a new partition scheme based on minimum spanning trees.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1508.07379v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1508.07379v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1511.09168v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+      "dcterms:creator": [
+        "PROCESS, I. MUL TILINE",
+        "R, COMBINATORIAL"
+      ],
+      "dcterms:issued": "D:20220531",
+      "dcterms:identifier": "https://arxiv.org/abs/1511.09168",
+      "dcterms:abstract": "We introduce an n-species totally asymmetric zero range process ( n-TAZRP) on one-dimensional periodic lattice with L sites. It is a continuous time Markov process in which n species of particles hop to the adjacent site only in one direction under the condition tha t smaller species ones have the priority to do so. Also introduced is an n-line process, a companion stochastic system having the uniform steady state from which the n-TAZRP is derived as the image by a certain projection π. We construct the π by a combinatorial R of the quantum aﬃne algebra Uq( ˆslL) and establish a matrix product formula of the steady state probability of the n-TAZRP in terms of corner transfer matrices of a q = 0-oscillator valued vertex model. These results parallel the recen t reformulation of the n-species totally asymmetric simple exclusion process ( n-TASEP) by the authors, demonstrating that n-TAZRP and n-TASEP are the canonical sister models associated with the symmet ric and the antisymmetric tensor representations of Uq( ˆslL) at q = 0, respectively.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1511.09168v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1511.09168v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bujack-et-al-2022-the-non-riemannian-nature-of-perceptual-co",

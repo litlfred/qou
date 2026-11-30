@@ -719,12 +719,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "valent vertex",
-          "heading": false
-        },
-        {
           "term": "critical",
           "heading": true
+        },
+        {
+          "term": "valent vertex",
+          "heading": false
         },
         {
           "term": "sublemma",
@@ -843,7 +843,7 @@
           "heading": false
         },
         {
-          "term": "range condition",
+          "term": "ﬂatness",
           "heading": false
         }
       ],

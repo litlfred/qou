@@ -815,12 +815,12 @@
           "heading": false
         },
         {
-          "term": "quantum group",
-          "heading": true
-        },
-        {
           "term": "braiding morphisms",
           "heading": false
+        },
+        {
+          "term": "quantum group",
+          "heading": true
         },
         {
           "term": "braided tensor",
@@ -1265,11 +1265,11 @@
       "heading": true
     },
     {
-      "term": "vertex tensor",
+      "term": "drinfeld quasi-hopf",
       "heading": false
     },
     {
-      "term": "drinfeld quasi-hopf",
+      "term": "vertex tensor",
       "heading": false
     },
     {

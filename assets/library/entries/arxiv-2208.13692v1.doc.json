@@ -872,11 +872,11 @@
           "heading": false
         },
         {
-          "term": "mathcal left",
+          "term": "cong mathcal",
           "heading": false
         },
         {
-          "term": "cong mathcal",
+          "term": "mathcal left",
           "heading": false
         },
         {
@@ -1318,11 +1318,11 @@
       "heading": false
     },
     {
-      "term": "mathcal left",
+      "term": "plane curve",
       "heading": false
     },
     {
-      "term": "plane curve",
+      "term": "mathcal left",
       "heading": false
     },
     {

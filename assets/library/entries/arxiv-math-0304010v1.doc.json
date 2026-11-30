@@ -872,11 +872,11 @@
           "heading": false
         },
         {
-          "term": "inhomogeneous",
+          "term": "ﬁltration",
           "heading": false
         },
         {
-          "term": "ﬁltration",
+          "term": "inhomogeneous",
           "heading": false
         },
         {
@@ -1527,11 +1527,11 @@
           "heading": false
         },
         {
-          "term": "degree terms",
+          "term": "ﬁltration",
           "heading": false
         },
         {
-          "term": "ﬁltration",
+          "term": "degree terms",
           "heading": false
         },
         {
@@ -1821,11 +1821,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gaussian process",
+          "term": "btk",
           "heading": false
         },
         {
-          "term": "btk",
+          "term": "gaussian process",
           "heading": false
         },
         {
@@ -1911,11 +1911,11 @@
           "heading": false
         },
         {
-          "term": "random",
+          "term": "sin",
           "heading": false
         },
         {
-          "term": "sin",
+          "term": "random",
           "heading": false
         },
         {
@@ -2045,15 +2045,15 @@
           "heading": false
         },
         {
-          "term": "applied probability",
-          "heading": false
-        },
-        {
           "term": "diaconis",
           "heading": false
         },
         {
           "term": "deift",
+          "heading": false
+        },
+        {
+          "term": "applied probability",
           "heading": false
         },
         {

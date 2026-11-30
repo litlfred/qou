@@ -2708,11 +2708,11 @@
           "heading": false
         },
         {
-          "term": "mathrm crys",
+          "term": "ovl simeq",
           "heading": false
         },
         {
-          "term": "ovl simeq",
+          "term": "mathrm crys",
           "heading": false
         },
         {
@@ -4593,12 +4593,12 @@
           "heading": false
         },
         {
-          "term": "end para",
-          "heading": false
-        },
-        {
           "term": "galois",
           "heading": true
+        },
+        {
+          "term": "end para",
+          "heading": false
         },
         {
           "term": "local monodromy",

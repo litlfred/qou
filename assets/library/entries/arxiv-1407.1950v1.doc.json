@@ -325,11 +325,11 @@
           "heading": false
         },
         {
-          "term": "spin readout",
+          "term": "spin-down electron",
           "heading": false
         },
         {
-          "term": "spin-down electron",
+          "term": "spin readout",
           "heading": false
         },
         {
@@ -523,12 +523,12 @@
       "heading": true
     },
     {
-      "term": "quantum dot",
-      "heading": true
-    },
-    {
       "term": "electron spin-up",
       "heading": false
+    },
+    {
+      "term": "qubit coherence",
+      "heading": true
     }
   ],
   "pageLabels": [

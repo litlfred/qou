@@ -641,7 +641,7 @@
           "heading": false
         },
         {
-          "term": "convention",
+          "term": "alternated",
           "heading": false
         }
       ],
@@ -1065,11 +1065,11 @@
           "heading": false
         },
         {
-          "term": "spin manifold",
+          "term": "log vert",
           "heading": false
         },
         {
-          "term": "log vert",
+          "term": "spin manifold",
           "heading": false
         },
         {
@@ -2058,15 +2058,15 @@
           "heading": false
         },
         {
+          "term": "β3β",
+          "heading": false
+        },
+        {
           "term": "psl",
           "heading": true
         },
         {
           "term": "α1α",
-          "heading": false
-        },
-        {
-          "term": "rid",
           "heading": false
         }
       ],

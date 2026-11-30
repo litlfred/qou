@@ -808,11 +808,11 @@
           "heading": false
         },
         {
-          "term": "spectral gap",
+          "term": "infty leq",
           "heading": false
         },
         {
-          "term": "infty leq",
+          "term": "spectral gap",
           "heading": false
         },
         {
@@ -1794,11 +1794,11 @@
           "heading": false
         },
         {
-          "term": "random permutation",
+          "term": "infty frac",
           "heading": false
         },
         {
-          "term": "infty frac",
+          "term": "random permutation",
           "heading": false
         },
         {
@@ -1947,12 +1947,12 @@
       "heading": true
     },
     {
-      "term": "mallows measure",
-      "heading": true
-    },
-    {
       "term": "mathbb frac",
       "heading": false
+    },
+    {
+      "term": "mallows measure",
+      "heading": true
     },
     {
       "term": "frac left",

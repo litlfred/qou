@@ -4504,6 +4504,20 @@ UR  - https://snappy.computop.org
 ER  - 
 
 TY  - JOUR
+ID  - curtis-ingerman-morrow1998
+AU  - Curtis, E. B.
+AU  - Ingerman, D.
+AU  - Morrow, J. A.
+TI  - Circular planar graphs and resistor networks
+T2  - Linear Algebra and its Applications
+PY  - 1998
+DA  - 1998
+VL  - 283
+SP  - 115
+EP  - 150
+ER  - 
+
+TY  - JOUR
 ID  - czakon-gluza-hejczyk-2003
 AU  - Czakon, M.
 AU  - Gluza, J.
@@ -5320,6 +5334,20 @@ SP  - 157
 EP  - 218
 DO  - 10.1007/BF01388849
 UR  - https://doi.org/10.1007/BF01388849
+ER  - 
+
+TY  - JOUR
+ID  - dorfler-bullo2013
+AU  - Dörfler, Florian
+AU  - Bullo, Francesco
+TI  - Kron reduction of graphs with applications to electrical networks
+T2  - IEEE Transactions on Circuits and Systems I: Regular Papers
+PY  - 2013
+DA  - 2013
+VL  - 60
+IS  - 1
+SP  - 150
+EP  - 163
 ER  - 
 
 TY  - JOUR
@@ -10746,6 +10774,18 @@ SN  - 978-0-521-28702-9
 ER  - 
 
 TY  - JOUR
+ID  - kennelly1899
+AU  - Kennelly, A. E.
+TI  - The equivalence of triangles and three-pointed stars in conducting networks
+T2  - Electrical World and Engineer
+PY  - 1899
+DA  - 1899
+VL  - 34
+SP  - 413
+EP  - 414
+ER  - 
+
+TY  - JOUR
 ID  - kerov1993
 AU  - Kerov, Sergei V.
 TI  - Generalized Robinson-Schensted-Knuth correspondence
@@ -11645,6 +11685,20 @@ DA  - 2010
 PB  - American Mathematical Society
 DO  - 10.1090/mbk/078
 SN  - 978-0-8218-4940-8
+ER  - 
+
+TY  - JOUR
+ID  - lam-pylyavskyy2015
+AU  - Lam, Thomas
+AU  - Pylyavskyy, Pavlo
+TI  - Electrical networks and Lie theory
+T2  - Algebra & Number Theory
+PY  - 2015
+DA  - 2015
+VL  - 9
+IS  - 6
+SP  - 1401
+EP  - 1418
 ER  - 
 
 TY  - JOUR
@@ -12636,6 +12690,16 @@ AU  - Lv, Chenhui
 AU  - Zhou, Sanming
 TI  - The Aldous property for normal Cayley graphs on symmetric groups
 UR  - https://arxiv.org/abs/2607.29018
+ER  - 
+
+TY  - BOOK
+ID  - lyons-peres2016
+AU  - Lyons, Russell
+AU  - Peres, Yuval
+TI  - Probability on Trees and Networks
+PY  - 2016
+DA  - 2016
+PB  - Cambridge University Press
 ER  - 
 
 TY  - BOOK
@@ -18386,6 +18450,18 @@ VL  - 133
 SP  - 383
 EP  - 432
 DO  - 10.1007/BF02097372
+ER  - 
+
+TY  - JOUR
+ID  - weyl1923
+AU  - Weyl, Hermann
+TI  - Repartición de corriente en una red conductora
+T2  - Revista Matemática Hispano-Americana
+PY  - 1923
+DA  - 1923
+VL  - 5
+SP  - 153
+EP  - 164
 ER  - 
 
 TY  - JOUR

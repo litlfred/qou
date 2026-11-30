@@ -910,12 +910,12 @@
           "heading": false
         },
         {
-          "term": "bmatrix scriptscriptstyle",
-          "heading": false
-        },
-        {
           "term": "flag manifold",
           "heading": true
+        },
+        {
+          "term": "bmatrix scriptscriptstyle",
+          "heading": false
         },
         {
           "term": "rrbracket mathop",
@@ -1458,11 +1458,11 @@
           "heading": false
         },
         {
-          "term": "flag problem",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "flag problem",
           "heading": false
         },
         {

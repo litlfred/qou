@@ -770,7 +770,7 @@
           "heading": false
         },
         {
-          "term": "companion mathcal",
+          "term": "aligned arraycolsep",
           "heading": false
         }
       ],
@@ -1066,11 +1066,11 @@
           "heading": true
         },
         {
-          "term": "tork",
+          "term": "ctor",
           "heading": false
         },
         {
-          "term": "khk",
+          "term": "tork",
           "heading": false
         }
       ],

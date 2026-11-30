@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "outgoing sideband",
+          "term": "floquet scattering",
           "heading": false
         },
         {
-          "term": "floquet scattering",
+          "term": "outgoing sideband",
           "heading": false
         },
         {
@@ -453,11 +453,11 @@
           "heading": false
         },
         {
-          "term": "rectangular gate",
+          "term": "delta omega",
           "heading": false
         },
         {
-          "term": "delta omega",
+          "term": "rectangular gate",
           "heading": false
         },
         {
@@ -637,11 +637,11 @@
           "heading": false
         },
         {
-          "term": "omega probes",
+          "term": "omega big",
           "heading": false
         },
         {
-          "term": "omega big",
+          "term": "omega probes",
           "heading": false
         }
       ],
@@ -833,7 +833,7 @@
           "heading": false
         },
         {
-          "term": "rescaled kernel",
+          "term": "discretebessel",
           "heading": false
         }
       ],
@@ -893,12 +893,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "populated sideband",
-          "heading": false
-        },
-        {
           "term": "cusp",
           "heading": true
+        },
+        {
+          "term": "populated sideband",
+          "heading": false
         },
         {
           "term": "largest populated",
@@ -1181,7 +1181,7 @@
           "heading": false
         },
         {
-          "term": "airy kernel",
+          "term": "partial mathop",
           "heading": false
         }
       ],
@@ -1532,7 +1532,7 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "rev",
           "heading": false
         }
       ],
@@ -1586,12 +1586,12 @@
       "heading": false
     },
     {
-      "term": "kernel mathop",
-      "heading": false
-    },
-    {
       "term": "airy scaling",
       "heading": true
+    },
+    {
+      "term": "kernel mathop",
+      "heading": false
     },
     {
       "term": "finite-temperature airy",

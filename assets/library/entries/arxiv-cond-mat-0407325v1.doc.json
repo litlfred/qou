@@ -49,7 +49,7 @@
           "heading": false
         },
         {
-          "term": "circuit quantum",
+          "term": "single photon",
           "heading": false
         }
       ],
@@ -273,11 +273,11 @@
           "heading": false
         },
         {
-          "term": "qubit state",
+          "term": "probe beam",
           "heading": false
         },
         {
-          "term": "probe beam",
+          "term": "qubit state",
           "heading": false
         },
         {

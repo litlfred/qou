@@ -273,15 +273,15 @@
           "heading": false
         },
         {
-          "term": "ions",
-          "heading": false
-        },
-        {
           "term": "timescale",
           "heading": false
         },
         {
           "term": "mkt",
+          "heading": false
+        },
+        {
+          "term": "ions",
           "heading": false
         },
         {
@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "probability distribution",
+          "term": "phase factor",
           "heading": false
         },
         {
-          "term": "phase factor",
+          "term": "probability distribution",
           "heading": false
         }
       ],
@@ -713,11 +713,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "dewitt",
           "heading": false
         },
         {
-          "term": "dewitt",
+          "term": "phys",
           "heading": false
         }
       ],

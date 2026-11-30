@@ -553,11 +553,11 @@
           "heading": true
         },
         {
-          "term": "rlg",
+          "term": "rightarrow mathbb",
           "heading": false
         },
         {
-          "term": "rightarrow mathbb",
+          "term": "rlg",
           "heading": false
         }
       ],

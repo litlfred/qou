@@ -682,11 +682,11 @@
           "heading": false
         },
         {
-          "term": "eqref cables",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "eqref cables",
           "heading": false
         },
         {

@@ -489,12 +489,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "connection matrix",
-          "heading": true
-        },
-        {
           "term": "eqref qdes",
           "heading": false
+        },
+        {
+          "term": "connection matrix",
+          "heading": true
         },
         {
           "term": "stokes matrix",

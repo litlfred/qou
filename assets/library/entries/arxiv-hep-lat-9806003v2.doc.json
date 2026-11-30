@@ -660,11 +660,11 @@
           "heading": false
         },
         {
-          "term": "number variance",
+          "term": "ref ensscl",
           "heading": false
         },
         {
-          "term": "ref ensscl",
+          "term": "number variance",
           "heading": false
         }
       ],
@@ -796,11 +796,11 @@
           "heading": false
         },
         {
-          "term": "disordered systems",
+          "term": "thouless energy",
           "heading": false
         },
         {
-          "term": "thouless energy",
+          "term": "disordered systems",
           "heading": false
         },
         {
@@ -910,15 +910,15 @@
       "heading": false
     },
     {
-      "term": "local unfolding",
-      "heading": true
-    },
-    {
       "term": "scale lambda",
       "heading": false
     },
     {
       "term": "polynomial unfolding",
+      "heading": true
+    },
+    {
+      "term": "local unfolding",
       "heading": true
     }
   ],

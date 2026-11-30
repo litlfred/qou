@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "red transition",
+          "term": "special arc",
           "heading": false
         },
         {
-          "term": "special arc",
+          "term": "red transition",
           "heading": false
         },
         {
@@ -833,11 +833,11 @@
           "heading": true
         },
         {
-          "term": "red edge",
+          "term": "admissible sortings",
           "heading": false
         },
         {
-          "term": "admissible sortings",
+          "term": "red edge",
           "heading": false
         },
         {
@@ -1084,12 +1084,12 @@
           "heading": false
         },
         {
-          "term": "combinatorial",
-          "heading": true
-        },
-        {
           "term": "ordering",
           "heading": false
+        },
+        {
+          "term": "combinatorial",
+          "heading": true
         },
         {
           "term": "structures",

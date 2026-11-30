@@ -290,12 +290,12 @@
           "heading": true
         },
         {
-          "term": "heat kernel",
-          "heading": false
-        },
-        {
           "term": "building block",
           "heading": true
+        },
+        {
+          "term": "heat kernel",
+          "heading": false
         },
         {
           "term": "regular tree",
@@ -661,11 +661,11 @@
           "heading": false
         },
         {
-          "term": "probability density",
+          "term": "cjk",
           "heading": false
         },
         {
-          "term": "cjk",
+          "term": "probability density",
           "heading": false
         }
       ],

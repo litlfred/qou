@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "ensuremath widehat",
+          "term": "ensuremath overline",
           "heading": false
         },
         {
-          "term": "ensuremath overline",
+          "term": "ensuremath widehat",
           "heading": false
         },
         {

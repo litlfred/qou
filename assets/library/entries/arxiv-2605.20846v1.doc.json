@@ -309,10 +309,6 @@
           "heading": false
         },
         {
-          "term": "prime relations",
-          "heading": false
-        },
-        {
           "term": "kneser-milnor prime",
           "heading": false
         },
@@ -322,6 +318,10 @@
         },
         {
           "term": "dimensional tft",
+          "heading": false
+        },
+        {
+          "term": "frobenius object",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "circ left",
+          "term": "overline circ",
           "heading": false
         },
         {
-          "term": "overline circ",
+          "term": "circ left",
           "heading": false
         },
         {
@@ -1045,11 +1045,11 @@
           "heading": true
         },
         {
-          "term": "homs",
+          "term": "quotient category",
           "heading": false
         },
         {
-          "term": "quotient category",
+          "term": "homs",
           "heading": false
         },
         {

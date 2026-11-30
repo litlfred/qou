@@ -639,11 +639,11 @@
           "heading": false
         },
         {
-          "term": "relation msd",
+          "term": "define msd",
           "heading": false
         },
         {
-          "term": "define msd",
+          "term": "relation msd",
           "heading": false
         },
         {
@@ -1726,11 +1726,11 @@
           "heading": false
         },
         {
-          "term": "fibonacci border",
+          "term": "style cmd",
           "heading": false
         },
         {
-          "term": "style cmd",
+          "term": "fibonacci border",
           "heading": false
         },
         {
@@ -1842,7 +1842,7 @@
           "heading": false
         },
         {
-          "term": "walnut automata",
+          "term": "automaton accepting",
           "heading": false
         }
       ],

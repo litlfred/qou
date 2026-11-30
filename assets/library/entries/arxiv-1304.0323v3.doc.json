@@ -728,11 +728,11 @@
           "heading": false
         },
         {
-          "term": "col circ",
+          "term": "cdots circ",
           "heading": false
         },
         {
-          "term": "cdots circ",
+          "term": "col circ",
           "heading": false
         },
         {
@@ -1741,11 +1741,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne algebras",
+          "term": "quiver hecke",
           "heading": false
         },
         {
-          "term": "quiver hecke",
+          "term": "aﬃne algebras",
           "heading": false
         },
         {
@@ -1757,7 +1757,7 @@
           "heading": false
         },
         {
-          "term": "quantum grou",
+          "term": "cyclotomic hecke",
           "heading": false
         }
       ],

@@ -94,11 +94,11 @@
           "heading": false
         },
         {
-          "term": "equ",
+          "term": "geq lambda",
           "heading": false
         },
         {
-          "term": "geq lambda",
+          "term": "equ",
           "heading": false
         },
         {

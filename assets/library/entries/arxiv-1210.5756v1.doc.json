@@ -744,12 +744,12 @@
       "heading": false
     },
     {
-      "term": "touching neighbours",
-      "heading": false
-    },
-    {
       "term": "unit balls",
       "heading": true
+    },
+    {
+      "term": "touching neighbours",
+      "heading": false
     },
     {
       "term": "lattice packing",

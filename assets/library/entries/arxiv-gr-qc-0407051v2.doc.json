@@ -351,12 +351,12 @@
           "heading": false
         },
         {
-          "term": "probability",
-          "heading": true
-        },
-        {
           "term": "finite sequences",
           "heading": false
+        },
+        {
+          "term": "probability",
+          "heading": true
         }
       ],
       "extract": "Given any value $a$ of the classical horizon area, and the $N(a)$ quantum states of the horizon labeled by all the finite sequences $(m_1,...,m_n)$ of the non-zero half-integers such that ([\\[N(a)\\]](#N(a)){reference-type=\"ref\" reference=\"N(a)\"}) one can fix any arbitrary $$0\\not=m\\in\\frac{1}{2}{\\mathbb{Z}}$$ and consider the subset of states corresponding to the sequences such that $$m_1=m .$$ Denote the number of",

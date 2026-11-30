@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "attached handle",
+          "term": "braided network",
           "heading": false
         },
         {
-          "term": "braided network",
+          "term": "attached handle",
           "heading": false
         },
         {
@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "overall factor",
+          "term": "framed reidemeister",
           "heading": false
         }
       ],
@@ -748,12 +748,12 @@
           "heading": true
         },
         {
-          "term": "matter",
-          "heading": true
-        },
-        {
           "term": "handle attachment",
           "heading": false
+        },
+        {
+          "term": "matter",
+          "heading": true
         },
         {
           "term": "braided matter",

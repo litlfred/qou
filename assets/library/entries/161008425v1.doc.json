@@ -198,6 +198,10 @@
           "heading": false
         },
         {
+          "term": "fmo",
+          "heading": false
+        },
+        {
           "term": "black symbols",
           "heading": false
         },
@@ -206,15 +210,11 @@
           "heading": false
         },
         {
-          "term": "fmo",
+          "term": "black cross",
           "heading": false
         },
         {
           "term": "absorption spectrum",
-          "heading": false
-        },
-        {
-          "term": "black cross",
           "heading": false
         }
       ],

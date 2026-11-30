@@ -327,7 +327,7 @@
           "heading": false
         },
         {
-          "term": "symmetric exclusion",
+          "term": "ultra log-concave",
           "heading": false
         },
         {
@@ -335,7 +335,7 @@
           "heading": false
         },
         {
-          "term": "ultra log-concave",
+          "term": "symmetric exclusion",
           "heading": false
         }
       ],
@@ -1321,11 +1321,11 @@
       "heading": false
     },
     {
-      "term": "rayleigh property",
+      "term": "rayleigh inequalities",
       "heading": false
     },
     {
-      "term": "rayleigh inequalities",
+      "term": "rayleigh property",
       "heading": false
     },
     {

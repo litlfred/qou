@@ -744,12 +744,12 @@
       "heading": false
     },
     {
-      "term": "markov trace",
-      "heading": true
-    },
-    {
       "term": "alpha geq",
       "heading": false
+    },
+    {
+      "term": "markov trace",
+      "heading": true
     }
   ],
   "pageLabels": [

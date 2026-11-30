@@ -755,7 +755,7 @@
           "heading": false
         },
         {
-          "term": "rightarrow left",
+          "term": "aligned nonumber",
           "heading": false
         }
       ],
@@ -1069,12 +1069,12 @@
       "heading": false
     },
     {
-      "term": "generation model",
-      "heading": true
-    },
-    {
       "term": "recent braid",
       "heading": false
+    },
+    {
+      "term": "generation model",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "e-mail address",
+          "term": "level-spacing",
           "heading": false
         },
         {
-          "term": "level-spacing",
+          "term": "e-mail address",
           "heading": false
         },
         {
@@ -911,8 +911,8 @@
           "heading": false
         },
         {
-          "term": "widom",
-          "heading": false
+          "term": "asymptotics",
+          "heading": true
         }
       ],
       "extract": "If we look at the asymptotics of $f_i(x)$ (the eigenfunction associated with the eigenvalue $\\mu_i$ of $L$, normalized so that $f_i(0)=1$) given by ([\\[appx1\\]](#appx1){reference-type=\"ref\" reference=\"appx1\"}), ([\\[appx3\\]](#appx3){reference-type=\"ref\" reference=\"appx3\"}), ([\\[appx5\\]](#appx5){reference-type=\"ref\" reference=\"appx5\"}), and ([\\[appx8\\]](#appx8){reference-type=\"ref\" reference=\"appx8\"}) we see that the",

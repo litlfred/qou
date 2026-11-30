@@ -493,12 +493,12 @@
       "heading": false
     },
     {
-      "term": "handlebody diagram",
-      "heading": false
-    },
-    {
       "term": "handlebody hecke",
       "heading": true
+    },
+    {
+      "term": "handlebody diagram",
+      "heading": false
     },
     {
       "term": "handlebody coxeter",

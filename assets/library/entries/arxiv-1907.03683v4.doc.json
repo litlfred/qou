@@ -1122,12 +1122,12 @@
           "heading": false
         },
         {
-          "term": "palm",
-          "heading": true
-        },
-        {
           "term": "thmzmeas",
           "heading": false
+        },
+        {
+          "term": "palm",
+          "heading": true
         },
         {
           "term": "det left",

@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "correlation matrix",
+          "term": "weighted-shifted",
           "heading": false
         },
         {
-          "term": "weighted-shifted",
+          "term": "correlation matrix",
           "heading": false
         }
       ],
@@ -1037,11 +1037,11 @@
           "heading": false
         },
         {
-          "term": "black diamonds",
+          "term": "energy levels",
           "heading": false
         },
         {
-          "term": "energy levels",
+          "term": "black diamonds",
           "heading": false
         },
         {
@@ -1366,12 +1366,12 @@
       "heading": true
     },
     {
-      "term": "pion operators",
-      "heading": true
-    },
-    {
       "term": "pion momenta",
       "heading": false
+    },
+    {
+      "term": "pion operators",
+      "heading": true
     },
     {
       "term": "group irrep",

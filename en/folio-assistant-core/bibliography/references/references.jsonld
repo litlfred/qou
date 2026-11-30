@@ -5764,6 +5764,23 @@
       "dcterms:identifier": "https://snappy.computop.org"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/curtis-ingerman-morrow1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Circular planar graphs and resistor networks",
+      "dcterms:creator": [
+        "Curtis, E. B.",
+        "Ingerman, D.",
+        "Morrow, J. A."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Linear Algebra and its Applications",
+      "bibo:volume": "283",
+      "bibo:pages": "115-150"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/czakon-gluza-hejczyk-2003",
       "@type": [
         "fabio:Work",
@@ -6807,6 +6824,23 @@
       "bibo:pages": "157-218",
       "bibo:doi": "10.1007/BF01388849",
       "dcterms:identifier": "https://doi.org/10.1007/BF01388849"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dorfler-bullo2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Kron reduction of graphs with applications to electrical networks",
+      "dcterms:creator": [
+        "Dörfler, Florian",
+        "Bullo, Francesco"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+      "bibo:volume": "60",
+      "bibo:issue": "1",
+      "bibo:pages": "150-163"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/doty-giaquinto-2002",
@@ -13710,6 +13744,21 @@
       "bibo:isbn": "978-0-521-28702-9"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kennelly1899",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The equivalence of triangles and three-pointed stars in conducting networks",
+      "dcterms:creator": [
+        "Kennelly, A. E."
+      ],
+      "dcterms:issued": "1899",
+      "dcterms:isPartOf": "Electrical World and Engineer",
+      "bibo:volume": "34",
+      "bibo:pages": "413-414"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kerov1993",
       "@type": [
         "fabio:Work",
@@ -14861,6 +14910,23 @@
       "dcterms:publisher": "American Mathematical Society",
       "bibo:doi": "10.1090/mbk/078",
       "bibo:isbn": "978-0-8218-4940-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lam-pylyavskyy2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Electrical networks and Lie theory",
+      "dcterms:creator": [
+        "Lam, Thomas",
+        "Pylyavskyy, Pavlo"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Algebra & Number Theory",
+      "bibo:volume": "9",
+      "bibo:issue": "6",
+      "bibo:pages": "1401-1418"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lamoreaux1997",
@@ -16153,6 +16219,20 @@
         "Zhou, Sanming"
       ],
       "dcterms:identifier": "https://arxiv.org/abs/2607.29018"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lyons-peres2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Probability on Trees and Networks",
+      "dcterms:creator": [
+        "Lyons, Russell",
+        "Peres, Yuval"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:publisher": "Cambridge University Press"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/maclane1971",
@@ -23576,6 +23656,21 @@
       "bibo:volume": "133",
       "bibo:pages": "383-432",
       "bibo:doi": "10.1007/BF02097372"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/weyl1923",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Repartición de corriente en una red conductora",
+      "dcterms:creator": [
+        "Weyl, Hermann"
+      ],
+      "dcterms:issued": "1923",
+      "dcterms:isPartOf": "Revista Matemática Hispano-Americana",
+      "bibo:volume": "5",
+      "bibo:pages": "153-164"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/whipple1917",

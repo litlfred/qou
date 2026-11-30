@@ -92,11 +92,11 @@
           "heading": false
         },
         {
-          "term": "drinfeld",
+          "term": "localization",
           "heading": false
         },
         {
-          "term": "localization",
+          "term": "drinfeld",
           "heading": false
         },
         {
@@ -603,7 +603,7 @@
           "heading": false
         },
         {
-          "term": "chain",
+          "term": "surjective",
           "heading": false
         }
       ],
@@ -643,11 +643,11 @@
           "heading": false
         },
         {
-          "term": "multiplicity",
+          "term": "irreducible",
           "heading": false
         },
         {
-          "term": "irreducible",
+          "term": "multiplicity",
           "heading": false
         },
         {

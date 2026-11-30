@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "particle physics",
+          "term": "gauge theory",
           "heading": false
         }
       ],
@@ -352,12 +352,12 @@
           "heading": false
         },
         {
-          "term": "guide",
-          "heading": true
-        },
-        {
           "term": "familiarity",
           "heading": false
+        },
+        {
+          "term": "guide",
+          "heading": true
         },
         {
           "term": "particle physics",
@@ -499,11 +499,11 @@
           "heading": false
         },
         {
-          "term": "pions live",
+          "term": "otimes overline",
           "heading": false
         },
         {
-          "term": "otimes overline",
+          "term": "pions live",
           "heading": false
         },
         {
@@ -678,7 +678,7 @@
           "heading": false
         },
         {
-          "term": "right-handed electron",
+          "term": "mathbb frac",
           "heading": false
         }
       ],
@@ -1086,11 +1086,11 @@
           "heading": false
         },
         {
-          "term": "pati--salam representation",
+          "term": "oplus mathfrak",
           "heading": false
         },
         {
-          "term": "oplus mathfrak",
+          "term": "pati--salam representation",
           "heading": false
         },
         {
@@ -1240,11 +1240,11 @@
       "heading": false
     },
     {
-      "term": "left-handed particles",
+      "term": "mathbb times",
       "heading": false
     },
     {
-      "term": "mathbb times",
+      "term": "left-handed particles",
       "heading": false
     },
     {

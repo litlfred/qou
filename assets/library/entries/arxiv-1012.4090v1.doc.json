@@ -105,11 +105,11 @@
           "heading": false
         },
         {
-          "term": "skyrme model",
+          "term": "triply-periodic crystalline",
           "heading": false
         },
         {
-          "term": "triply-periodic crystalline",
+          "term": "skyrme model",
           "heading": false
         },
         {
@@ -253,15 +253,15 @@
           "heading": false
         },
         {
-          "term": "crystal",
-          "heading": false
-        },
-        {
           "term": "multi-sheet",
           "heading": false
         },
         {
           "term": "vortex-antivortex",
+          "heading": false
+        },
+        {
+          "term": "crystal",
           "heading": false
         }
       ],

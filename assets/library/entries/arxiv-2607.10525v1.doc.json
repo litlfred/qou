@@ -572,11 +572,11 @@
           "heading": true
         },
         {
-          "term": "mod cat",
+          "term": "mathcal module",
           "heading": false
         },
         {
-          "term": "mathcal module",
+          "term": "mod cat",
           "heading": false
         },
         {
@@ -862,12 +862,16 @@
       "heading": false
     },
     {
+      "term": "categories mathcal",
+      "heading": false
+    },
+    {
       "term": "module categories",
       "heading": true
     },
     {
-      "term": "module category",
-      "heading": true
+      "term": "category mathcal",
+      "heading": false
     },
     {
       "term": "gauging mathcal",
@@ -882,23 +886,19 @@
       "heading": false
     },
     {
-      "term": "equivariant module",
-      "heading": true
+      "term": "equivariant mathcal",
+      "heading": false
     },
     {
       "term": "fiber rank",
       "heading": false
     },
     {
-      "term": "indecomposable module",
+      "term": "indecomposable mathcal",
       "heading": false
     },
     {
       "term": "clifford fiber",
-      "heading": false
-    },
-    {
-      "term": "semisimple bbbk",
       "heading": false
     }
   ],

@@ -308,11 +308,11 @@
           "heading": false
         },
         {
-          "term": "left lfloor",
+          "term": "right rfloor",
           "heading": false
         },
         {
-          "term": "right rfloor",
+          "term": "left lfloor",
           "heading": false
         },
         {
@@ -458,15 +458,15 @@
           "heading": false
         },
         {
-          "term": "e-mail address",
-          "heading": false
-        },
-        {
           "term": "q-laguerre",
           "heading": false
         },
         {
           "term": "lyon",
+          "heading": false
+        },
+        {
+          "term": "e-mail address",
           "heading": false
         },
         {

@@ -1295,15 +1295,15 @@
           "heading": false
         },
         {
-          "term": "x1y",
-          "heading": false
-        },
-        {
           "term": "geometry",
           "heading": true
         },
         {
           "term": "geodesics",
+          "heading": false
+        },
+        {
+          "term": "x1y",
           "heading": false
         },
         {
@@ -1963,11 +1963,11 @@
           "heading": true
         },
         {
-          "term": "universal cover",
+          "term": "hyperbolic structure",
           "heading": false
         },
         {
-          "term": "hyperbolic structure",
+          "term": "universal cover",
           "heading": false
         },
         {
@@ -4169,11 +4169,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite volume",
+          "term": "complete hyperbolic",
           "heading": false
         },
         {
-          "term": "complete hyperbolic",
+          "term": "ﬁnite volume",
           "heading": false
         },
         {

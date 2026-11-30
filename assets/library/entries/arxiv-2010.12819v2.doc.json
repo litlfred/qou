@@ -1202,7 +1202,7 @@
           "heading": false
         },
         {
-          "term": "arrows",
+          "term": "following diagrams",
           "heading": false
         }
       ],
@@ -1349,19 +1349,19 @@
           "heading": false
         },
         {
-          "term": "bethe equations",
-          "heading": false
-        },
-        {
           "term": "koo-saleur generators",
           "heading": false
         },
         {
-          "term": "states",
-          "heading": true
+          "term": "bethe equations",
+          "heading": false
         },
         {
           "term": "null states",
+          "heading": false
+        },
+        {
+          "term": "degenerate chiral",
           "heading": false
         }
       ],
@@ -1781,11 +1781,11 @@
           "heading": false
         },
         {
-          "term": "scaling states",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "scaling states",
           "heading": false
         },
         {
@@ -1825,11 +1825,11 @@
           "heading": true
         },
         {
-          "term": "matrix elements",
+          "term": "e2iπn",
           "heading": false
         },
         {
-          "term": "e2iπn",
+          "term": "matrix elements",
           "heading": false
         },
         {
@@ -1889,11 +1889,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "absolute value",
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "ground state",
           "heading": false
         },
         {

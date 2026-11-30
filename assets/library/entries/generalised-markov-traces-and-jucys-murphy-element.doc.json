@@ -637,10 +637,6 @@
       "heading": false
     },
     {
-      "term": "geometric markov",
-      "heading": true
-    },
-    {
       "term": "murphy elements",
       "heading": false
     },
@@ -649,7 +645,11 @@
       "heading": false
     },
     {
-      "term": "called markov",
+      "term": "geometric markov",
+      "heading": true
+    },
+    {
+      "term": "hecke category",
       "heading": false
     }
   ],

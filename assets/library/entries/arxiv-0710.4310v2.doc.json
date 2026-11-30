@@ -626,12 +626,12 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
-          "heading": true
-        },
-        {
           "term": "frac left",
           "heading": false
+        },
+        {
+          "term": "parallel transport",
+          "heading": true
         },
         {
           "term": "quad frac",
@@ -1395,11 +1395,11 @@
           "heading": false
         },
         {
-          "term": "cormain",
+          "term": "aligned frac",
           "heading": false
         },
         {
-          "term": "aligned frac",
+          "term": "cormain",
           "heading": false
         },
         {

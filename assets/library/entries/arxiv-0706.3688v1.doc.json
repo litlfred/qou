@@ -321,7 +321,7 @@
           "heading": false
         },
         {
-          "term": "direct sum",
+          "term": "homc",
           "heading": false
         }
       ],
@@ -551,19 +551,19 @@
       "heading": false
     },
     {
-      "term": "dimension fulﬁlls",
-      "heading": false
-    },
-    {
       "term": "involutive subalgebra",
       "heading": false
     },
     {
-      "term": "standard model",
+      "term": "dimension fulﬁlls",
       "heading": false
     },
     {
       "term": "unique involutive",
+      "heading": false
+    },
+    {
+      "term": "standard model",
       "heading": false
     },
     {

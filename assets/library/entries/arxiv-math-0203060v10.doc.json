@@ -1814,11 +1814,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tensor category",
+          "term": "mathcal",
           "heading": false
         },
         {
-          "term": "mathcal",
+          "term": "tensor category",
           "heading": false
         },
         {
@@ -2068,10 +2068,6 @@
           "heading": false
         },
         {
-          "term": "tensor",
-          "heading": true
-        },
-        {
           "term": "tensor functor",
           "heading": false
         },
@@ -2089,6 +2085,10 @@
         },
         {
           "term": "tensor structure",
+          "heading": false
+        },
+        {
+          "term": "rep",
           "heading": false
         }
       ],
@@ -2335,7 +2335,7 @@
           "heading": false
         },
         {
-          "term": "sphpiv",
+          "term": "fusion category",
           "heading": false
         }
       ],

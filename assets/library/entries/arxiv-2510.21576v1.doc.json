@@ -508,10 +508,6 @@
           "heading": true
         },
         {
-          "term": "transfer",
-          "heading": true
-        },
-        {
           "term": "low-momentum transfer",
           "heading": false
         },
@@ -529,6 +525,10 @@
         },
         {
           "term": "charge operator",
+          "heading": false
+        },
+        {
+          "term": "responses obtained",
           "heading": false
         }
       ],

@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "bottom row",
+          "term": "sisi",
           "heading": false
         },
         {
-          "term": "sisi",
+          "term": "elementary braids",
           "heading": false
         }
       ],
@@ -823,15 +823,15 @@
           "heading": false
         },
         {
-          "term": "ket",
-          "heading": false
-        },
-        {
           "term": "quantum",
           "heading": true
         },
         {
           "term": "conjugate transpose",
+          "heading": false
+        },
+        {
+          "term": "ket",
           "heading": false
         },
         {
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "initial state",
+          "term": "transforma tions",
           "heading": false
         },
         {
-          "term": "transforma tions",
+          "term": "initial state",
           "heading": false
         },
         {
@@ -1163,11 +1163,11 @@
           "heading": false
         },
         {
-          "term": "matrix elements",
+          "term": "expectation",
           "heading": false
         },
         {
-          "term": "expectation",
+          "term": "matrix elements",
           "heading": false
         }
       ],
@@ -1639,11 +1639,11 @@
           "heading": false
         },
         {
-          "term": "recoupling matrix",
+          "term": "recoupling formula",
           "heading": false
         },
         {
-          "term": "recoupling formula",
+          "term": "recoupling matrix",
           "heading": false
         },
         {
@@ -1861,6 +1861,10 @@
           "heading": false
         },
         {
+          "term": "figure calculate",
+          "heading": false
+        },
+        {
           "term": "calculate tetrahedron",
           "heading": false
         },
@@ -1874,10 +1878,6 @@
         },
         {
           "term": "braiding operator",
-          "heading": false
-        },
-        {
-          "term": "projector",
           "heading": false
         }
       ],

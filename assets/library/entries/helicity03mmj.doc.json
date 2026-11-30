@@ -684,11 +684,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "brownian",
+          "term": "foliations",
           "heading": true
         },
         {
-          "term": "foliations",
+          "term": "brownian",
           "heading": true
         },
         {
@@ -881,11 +881,11 @@
       "heading": false
     },
     {
-      "term": "brownian ergodic",
+      "term": "ergodic average",
       "heading": false
     },
     {
-      "term": "ﬁeld trajectories",
+      "term": "brownian ergodic",
       "heading": false
     }
   ],

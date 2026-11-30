@@ -1113,11 +1113,11 @@
           "heading": false
         },
         {
-          "term": "arrows point",
+          "term": "tmin",
           "heading": false
         },
         {
-          "term": "tmin",
+          "term": "arrows point",
           "heading": false
         },
         {
@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "symbol",
+          "term": "arc",
           "heading": false
         },
         {
-          "term": "arc",
+          "term": "symbol",
           "heading": false
         },
         {
@@ -2497,11 +2497,11 @@
       "heading": false
     },
     {
-      "term": "external vertices",
+      "term": "lie algebra",
       "heading": false
     },
     {
-      "term": "lie algebra",
+      "term": "external vertices",
       "heading": false
     },
     {

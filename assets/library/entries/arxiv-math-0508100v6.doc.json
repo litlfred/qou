@@ -528,11 +528,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "nth colored",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "nth colored",
           "heading": false
         },
         {
@@ -774,12 +774,12 @@
           "heading": false
         },
         {
-          "term": "weave",
-          "heading": false
-        },
-        {
           "term": "hyperbolic",
           "heading": true
+        },
+        {
+          "term": "weave",
+          "heading": false
         }
       ],
       "extract": "\\lbl{sub.hypgeom} When $\\a=2 \\pi i$, the upper bound in Theorem \\ref{thm.up} is not optimal, and does not reveal any relationship between the $\\limsup$ and hyperbolic geometry. Our next theorem fills this gap. \\begin{theorem} \\lbl{thm.4} {\\rm (Proof in Section \\ref{sub.thm4})} For every knot $K$ with $c+2$ crossings we have $$ \\limsup_{n \\to \\infty} \\frac{\\log|f_{K,n}(2\\pi i)|}{n} \\leq \\frac{v_8}{2 \\pi} c, $$ where",

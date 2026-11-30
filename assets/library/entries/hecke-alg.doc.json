@@ -400,11 +400,11 @@
           "heading": false
         },
         {
-          "term": "analogue",
+          "term": "induction",
           "heading": false
         },
         {
-          "term": "induction",
+          "term": "analogue",
           "heading": false
         }
       ],
@@ -2509,11 +2509,11 @@
           "heading": false
         },
         {
-          "term": "ere",
+          "term": "now suppose",
           "heading": false
         },
         {
-          "term": "now suppose",
+          "term": "ere",
           "heading": false
         }
       ],
@@ -3622,7 +3622,7 @@
           "heading": false
         },
         {
-          "term": "tableau",
+          "term": "hook",
           "heading": false
         }
       ],

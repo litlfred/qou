@@ -119,11 +119,11 @@
           "heading": false
         },
         {
-          "term": "operators",
+          "term": "exp",
           "heading": false
         },
         {
-          "term": "exp",
+          "term": "operators",
           "heading": false
         },
         {
@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "zamolodchikov",
+          "term": "lett",
           "heading": false
         },
         {
-          "term": "lett",
+          "term": "zamolodchikov",
           "heading": false
         }
       ],
@@ -411,11 +411,11 @@
       "heading": false
     },
     {
-      "term": "bazhanov",
+      "term": "classical limit",
       "heading": false
     },
     {
-      "term": "classical limit",
+      "term": "bazhanov",
       "heading": false
     },
     {

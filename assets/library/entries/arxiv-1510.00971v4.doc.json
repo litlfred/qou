@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "periodic potential",
+          "term": "lyapunov exponent",
           "heading": false
         },
         {
-          "term": "lyapunov exponent",
+          "term": "periodic potential",
           "heading": false
         }
       ],
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "diﬃculties",
+          "term": "encounters",
           "heading": false
         },
         {
-          "term": "encounters",
+          "term": "diﬃculties",
           "heading": false
         },
         {
@@ -1657,7 +1657,7 @@
           "heading": false
         },
         {
-          "term": "periodic elliptic",
+          "term": "laplace-beltrami operator",
           "heading": false
         }
       ],
@@ -1729,12 +1729,12 @@
           "heading": true
         },
         {
-          "term": "elliptic periodic",
-          "heading": false
-        },
-        {
           "term": "singular continuous",
           "heading": true
+        },
+        {
+          "term": "elliptic periodic",
+          "heading": false
         },
         {
           "term": "periodic operators",
@@ -1825,7 +1825,7 @@
           "heading": false
         },
         {
-          "term": "crystal",
+          "term": "yes",
           "heading": false
         }
       ],
@@ -2295,7 +2295,7 @@
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "eﬃcients",
           "heading": false
         }
       ],
@@ -2430,11 +2430,11 @@
           "heading": false
         },
         {
-          "term": "periodic media",
+          "term": "periodic elliptic",
           "heading": false
         },
         {
-          "term": "periodic elliptic",
+          "term": "periodic media",
           "heading": false
         },
         {
@@ -2512,11 +2512,11 @@
       "heading": false
     },
     {
-      "term": "periodic magnetic",
+      "term": "periodic odes",
       "heading": false
     },
     {
-      "term": "periodic odes",
+      "term": "periodic magnetic",
       "heading": false
     },
     {

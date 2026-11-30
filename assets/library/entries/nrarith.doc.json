@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "parabolic ﬁxed",
+          "term": "arithmetic",
           "heading": false
         }
       ],
@@ -601,12 +601,12 @@
           "heading": false
         },
         {
-          "term": "hidden symmetries",
-          "heading": false
-        },
-        {
           "term": "dodecahedral",
           "heading": true
+        },
+        {
+          "term": "hidden symmetries",
+          "heading": false
         },
         {
           "term": "rigid cusp",

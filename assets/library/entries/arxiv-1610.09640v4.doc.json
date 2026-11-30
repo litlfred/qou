@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "derived bifunctors",
+          "term": "triangulated categories",
           "heading": false
         }
       ],
@@ -2231,8 +2231,8 @@
           "heading": false
         },
         {
-          "term": "direct system",
-          "heading": false
+          "term": "direct",
+          "heading": true
         },
         {
           "term": "category pro",
@@ -5020,7 +5020,7 @@
           "heading": false
         },
         {
-          "term": "uations",
+          "term": "rings",
           "heading": false
         }
       ],
@@ -5232,15 +5232,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "nondegenerate backward",
-          "heading": false
-        },
-        {
           "term": "functor restu",
           "heading": false
         },
         {
           "term": "functor rcindu",
+          "heading": false
+        },
+        {
+          "term": "nondegenerate backward",
           "heading": false
         },
         {
@@ -6512,11 +6512,11 @@
           "heading": false
         },
         {
-          "term": "copointed object",
+          "term": "functor rhoma",
           "heading": false
         },
         {
-          "term": "functor rhoma",
+          "term": "copointed object",
           "heading": false
         },
         {

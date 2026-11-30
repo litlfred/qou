@@ -166,11 +166,11 @@
           "heading": false
         },
         {
-          "term": "semistandard tableaux",
+          "term": "dim lambda",
           "heading": false
         },
         {
-          "term": "dim lambda",
+          "term": "semistandard tableaux",
           "heading": false
         },
         {
@@ -466,7 +466,7 @@
           "heading": false
         },
         {
-          "term": "probab",
+          "term": "wilf",
           "heading": false
         }
       ],

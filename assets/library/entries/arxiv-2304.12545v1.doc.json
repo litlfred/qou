@@ -145,7 +145,7 @@
           "heading": false
         },
         {
-          "term": "ideal tetrahedron",
+          "term": "hyperbolic manifolds",
           "heading": false
         }
       ],
@@ -373,19 +373,19 @@
           "heading": false
         },
         {
-          "term": "half-symplectic matrix",
-          "heading": false
-        },
-        {
           "term": "cite cgz",
           "heading": false
         },
         {
-          "term": "nahm equation",
+          "term": "half-symplectic matrix",
           "heading": false
         },
         {
           "term": "smallskip noindent",
+          "heading": false
+        },
+        {
+          "term": "nahm equation",
           "heading": false
         }
       ],
@@ -491,11 +491,11 @@
       "heading": false
     },
     {
-      "term": "sum bigl",
+      "term": "cite cgz",
       "heading": false
     },
     {
-      "term": "cite cgz",
+      "term": "sum bigl",
       "heading": false
     }
   ],

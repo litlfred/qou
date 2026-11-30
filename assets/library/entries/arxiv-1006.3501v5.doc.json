@@ -507,15 +507,15 @@
           "heading": true
         },
         {
-          "term": "boltzmann weight",
-          "heading": false
-        },
-        {
           "term": "i-colored",
           "heading": false
         },
         {
           "term": "closed oriented",
+          "heading": false
+        },
+        {
+          "term": "boltzmann weight",
           "heading": false
         },
         {
