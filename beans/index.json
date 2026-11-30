@@ -9692,7 +9692,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T15:52:43Z",
-      "updatedAt": "2026-11-25T16:32:15Z",
+      "updatedAt": "2026-11-30T12:00:42Z",
       "preview": "q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stokes.lean has it as a default field. Searched fluid-dynamics/ and stochastic-mechanics/ for a diffusion coefficient, eta/s or horizon condition fixing nu: nothing found (negative is about those surfaces). Candidate: Nelson diffusion hbar/(2m) has the same 1/2 but governs an osmotic term of an inviscid fluid. Open; do not",
       "file": "beans/defs/qou-0nqs--gap-derive-nu-q-hbar-q2-or-record-it-as-a-modellin.md",
       "page": "qou-0nqs/"
@@ -13725,14 +13725,14 @@
     {
       "id": "qou-2k68",
       "title": "GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T00:38:04Z",
-      "updatedAt": "2026-11-29T10:25:46Z",
+      "updatedAt": "2026-11-30T12:11:14Z",
       "preview": "Owner ask 2026-11-25: \"derive BraidBoostInertialEquivalence\" (QOU/Core/CategoricalHamiltonianLegendre.lean:501, from 1e8db432857). Related: qou-91w7 (E -> MeV map, owner call).\n\nFINDING (measured from the Lean source; this is not a derivation):\n1. The class takes `inertialMass` and `holonomyMass` as FREE functions `BraidClass -> R` and asserts that they are equal. The corpus nowhere defines inerti",
       "file": "beans/defs/qou-2k68--gap-braidboostinertialequivalence-cannot-be-derive.md",
       "page": "qou-2k68/"
@@ -60101,14 +60101,14 @@
     {
       "id": "qou-mqfl",
       "title": "Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-qrrb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T16:28:00Z",
-      "updatedAt": "2026-11-25T16:28:32Z",
+      "updatedAt": "2026-11-30T12:06:59Z",
       "preview": "Statement: (a) the closed Bring surface code has logical space H_1(Bring; Z2) of dimension 8, identified with the 8 harmonic 1-cochains (over Q) of bring54_cochain_complex_probe; (b) the universal-cover {5,4} HaPPY code descends to the quotient only without its boundary isometry. Source: pastawski2015 §3 pp. 8-11 Thm 1 ({5,4} pentagon code), §4.1 pp. 11-13. Derived: the k = 8 identification is the",
       "file": "beans/defs/qou-mqfl--route-3-bring-608-homological-code-logical-space-h.md",
       "page": "qou-mqfl/"
@@ -60309,6 +60309,21 @@
       "preview": "`lean/QOU/BraidsAndKnots/qmn_recursive_memoized.lean` is a genuine base-ring\ncandidate that **cannot be ported in isolation**: its class\n`QmnRecursiveMemoizedContext extends QOU.Shared.MarkovTraceContext`, so the `ℝ`\nwould have to be threaded through that shared parent — which **16 classes\nextend**.\n\n```\ngrep -rl \"extends QOU.Shared.MarkovTraceContext\\|extends MarkovTraceContext\" \\\n  --include=*.l",
       "file": "beans/defs/qou-mtcx--task-markovtracecontext-generic-base-ring-16-extenders.md",
       "page": "qou-mtcx/"
+    },
+    {
+      "id": "qou-mtwr",
+      "title": "EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frobenius pairing, characters, q-exponentials, polylogs)",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-30T12:10:00Z",
+      "updatedAt": "2026-11-30T12:10:00Z",
+      "preview": "Owner, 2026-11-30, verbatim: \"We should be able to go from the categorical definition of a mouse [Markov] Tower and look it down through the whataburn [Wedderburn] blocks and what not and the frobenius bearing [pairing] and get something like the mass Tower formula that we have or something akin to it. We just need to make sure that we break up all the operators and figure out the characters that ",
+      "file": "beans/defs/qou-mtwr--epic-m-tower-from-the-categorical-markov-tower.md",
+      "page": "qou-mtwr/"
     },
     {
       "id": "qou-mtx9",
@@ -61082,14 +61097,14 @@
     {
       "id": "qou-n93b",
       "title": "Local Hamiltonian: is tr_M a sum of local projector terms that reproduces the per-generator volumes?",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T22:54:38Z",
-      "updatedAt": "2026-11-29T22:54:38Z",
+      "updatedAt": "2026-11-29T23:49:48Z",
       "preview": "Owner card 2026-11-29 22:50Z (\"b+c lite, then d\"). Follow-on from qou-g2ph. The physics reading is speculative [S] and stays out of proofs.\n\n**Question.** The selection LP and the mass formula use the linear cost tr_M(x). Is there a local Hamiltonian H = Σ_e h_e (a sum of local projectors, one per crossing slot or hinge, e.g. TL idempotents e_i or the Wedderburn projectors of H_2 at each slot) suc",
       "file": "beans/defs/qou-n93b--local-hamiltonian-is-tr-m-a-sum-of-local-projector.md",
       "page": "qou-n93b/"
@@ -86851,7 +86866,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-24T20:49:37Z",
-      "updatedAt": "2026-11-25T16:23:36Z",
+      "updatedAt": "2026-11-30T12:07:23Z",
       "preview": "Found by the 2026-11-24 paper-compute refresh (PR #9395, branch `claude/compute-refresh-2026-11-24`, main `dd5f163edbd`). `computations/probes/probe-d-dressing-is-proton-net.witness.json` was self-stale. Re-running the current producer `computations/probes/probe_d_dressing_is_proton_net.py` (exit 0) writes `allPassed: false`. The refreshed witness was **NOT committed** (owner decision 2026-11-24, ",
       "file": "beans/defs/qou-xj4p--gap-probe-d-dressing-is-proton-net-fails-its-own-a.md",
       "page": "qou-xj4p/"
@@ -98105,8 +98120,8 @@
         "total": 565,
         "closed": 359,
         "open": 206,
-        "inProgress": 2,
-        "todo": 204,
+        "inProgress": 3,
+        "todo": 203,
         "draft": 0,
         "unclassified": 0,
         "share": 0.6353982300884956,
@@ -98135,13 +98150,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 518,
-        "closed": 165,
-        "open": 345,
-        "inProgress": 9,
+        "closed": 166,
+        "open": 344,
+        "inProgress": 8,
         "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3235294117647059,
+        "share": 0.3254901960784314,
         "page": "b9cj/"
       },
       {
@@ -98169,17 +98184,17 @@
         "total": 545,
         "closed": 359,
         "open": 186,
-        "inProgress": 19,
-        "todo": 165,
+        "inProgress": 20,
+        "todo": 164,
         "draft": 2,
         "unclassified": 0,
         "share": 0.6587155963302752,
         "page": "qou-5vkl/"
       }
     ],
-    "orphanOpen": 7,
+    "orphanOpen": 8,
     "openTotal": 1756,
-    "coveredOpen": 1740,
+    "coveredOpen": 1739,
     "duplicateIds": 0
   }
 }

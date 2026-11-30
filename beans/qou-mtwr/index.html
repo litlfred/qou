@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frobenius pairing, characters, q-exponentials, polylogs) (qou-mtwr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mtwr",
+  "dcterms:title": "EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frobenius pairing, characters, q-exponentials, polylogs)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-30T12:10:00Z",
+  "dcterms:modified": "2026-11-30T12:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mtwr--epic-m-tower-from-the-categorical-markov-tower.md"
+  },
+  "dcterms:description": "Owner, 2026-11-30, verbatim: \"We should be able to go from the categorical definition of a mouse [Markov] Tower and look it down through the whataburn [Wedderburn] blocks and what not and the frobenius bearing [pairing] and get something like the mass Tower formula that we have or something akin to it. We just need to make sure that we break up all the operators and figure out the characters that are being represented and keep track of all the explanation [exponentials] and poly logarithms. What do we need to do? What gaps do we need to close?\" Then \"go\" (probes P1-P3 before the principles) and \"dispath multple agens?\" (parallelise).\n\nFronts (one child bean each): F1 P1+A1+A2 (q-base, Jensen shift, vacuum subtraction, p_minus vs shape parameters); F2 P2+A3 (exact 2-slot cumulant on H3 vs z^2 and [2]_q^-2); F3 P3 (grouped vs Borromean R_k invariance); F4 A4 (closures of (s0 s1^-1)^k, volume additivity); F5 Track B.3 (stabilization-invariance audit).\n\nEstablished at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li_2_q_negative_continuation): the code's tower term is -Li_2^q(-x) with symmetric [n]_q, which equals h * ln prod_{m>=0} (1 + x q^{-1-2m}), h = q - q^{-1}. q-step q^{-2}, offset q^{-1}, prefactor h. And mass_from_tower_safe adds |prod V| (a partition function) to sum -Li_2^q (log-partition terms): G2 chart mixing is present in the code.\n\n## Children (interactive sessions; owner, 2026-11-30: \"i want you to use internactive child siblings for research so i can engage directly. not hidden sessions.\")\n- F1 q-base / Jensen / vacuum / p₋: session_01EucfRqDLJjMCwMihFjrrTo\n- F2 H₃ cumulant vs z²: session_01EucfRnegiSH2V7QWZnkPTc (WIP branch claude/mtower-f2_cumulant_h3-wip; draft: Markov cumulant κ = 0, code pair term not connected)\n- F3 presentation invariance: DONE (background agent before the ruling), merged into #10489 at ed803b413. The slot sum S is not a function of the element (ΔS = −0.757 on two words for the same element); Σf(R_k) is a function of the element but not conjugation/Markov invariant. Owner call pending: A/B/C replacement.\n- F4 closures / volume: session_01EucfRmX1LDumvLsf5Mw2j2\n- F5 stabilization audit: session_01EucfRpZ3hPkK4Pyq7Dnf4b\n- F3b (the three slot-sum candidates side by side; owner \"try all...\"): session_01EucfRmdPJPaA1LWfsZ3Gyd"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mtwr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frobenius pairing, characters, q-exponentials, polylogs)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mtwr--epic-m-tower-from-the-categorical-markov-tower.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mtwr--epic-m-tower-from-the-categorical-markov-tower.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mtwr</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-30T12:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-30T12:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner, 2026-11-30, verbatim: "We should be able to go from the categorical definition of a mouse [Markov] Tower and look it down through the whataburn [Wedderburn] blocks and what not and the frobenius bearing [pairing] and get something like the mass Tower formula that we have or something akin to it. We just need to make sure that we break up all the operators and figure out the characters that are being represented and keep track of all the explanation [exponentials] and poly logarithms. What do we need to do? What gaps do we need to close?" Then "go" (probes P1-P3 before the principles) and "dispath multple agens?" (parallelise).</p>
+<p>Fronts (one child bean each): F1 P1+A1+A2 (q-base, Jensen shift, vacuum subtraction, p_minus vs shape parameters); F2 P2+A3 (exact 2-slot cumulant on H3 vs z^2 and [2]_q^-2); F3 P3 (grouped vs Borromean R_k invariance); F4 A4 (closures of (s0 s1^-1)^k, volume additivity); F5 Track B.3 (stabilization-invariance audit).</p>
+<p>Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li_2_q_negative_continuation): the code's tower term is -Li_2^q(-x) with symmetric [n]<em>q, which equals h * ln prod</em>{m>=0} (1 + x q^{-1-2m}), h = q - q^{-1}. q-step q^{-2}, offset q^{-1}, prefactor h. And mass_from_tower_safe adds |prod V| (a partition function) to sum -Li_2^q (log-partition terms): G2 chart mixing is present in the code.</p>
+<h2>Children (interactive sessions; owner, 2026-11-30: "i want you to use internactive child siblings for research so i can engage directly. not hidden sessions.")</h2>
+<ul>
+<li>F1 q-base / Jensen / vacuum / p₋: session_01EucfRqDLJjMCwMihFjrrTo</li>
+<li>F2 H₃ cumulant vs z²: session_01EucfRnegiSH2V7QWZnkPTc (WIP branch claude/mtower-f2_cumulant_h3-wip; draft: Markov cumulant κ = 0, code pair term not connected)</li>
+<li>F3 presentation invariance: DONE (background agent before the ruling), merged into #10489 at ed803b413. The slot sum S is not a function of the element (ΔS = −0.757 on two words for the same element); Σf(R_k) is a function of the element but not conjugation/Markov invariant. Owner call pending: A/B/C replacement.</li>
+<li>F4 closures / volume: session_01EucfRmX1LDumvLsf5Mw2j2</li>
+<li>F5 stabilization audit: session_01EucfRpZ3hPkK4Pyq7Dnf4b</li>
+<li>F3b (the three slot-sum candidates side by side; owner "try all..."): session_01EucfRmdPJPaA1LWfsZ3Gyd</li>
+</ul>
+
+</section>
+</body>
+</html>

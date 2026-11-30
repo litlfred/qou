@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "03cdccaf7f8793f5a647efdc32d692beaac6ea88e81af7595e9e051aad134ca1",
-    "entries": 17063,
-    "bytes": 80186558
+    "sha256": "e7461704b3b6c5b29a121755678601ea6f7e14656b21b2470dcad4408a84240d",
+    "entries": 11924,
+    "bytes": 69356327
   },
   "scopes": [
     {
@@ -18,19 +18,12 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 13181,
-      "bytes": 28413329,
+      "entries": 8487,
+      "bytes": 19110275,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 80834979
+        "bytes": 52274759
       }
-    },
-    {
-      "id": "cat-harness-tools",
-      "kind": "instance",
-      "path": "assets/js/search/cat-harness-tools.json",
-      "entries": 15,
-      "bytes": 6726
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
@@ -51,10 +44,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7675291,
+      "bytes": 7676317,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 22612522
+        "bytes": 22615617
       }
     },
     {
@@ -97,10 +90,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 298,
-      "bytes": 7709101,
+      "bytes": 7710144,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 22805584
+        "bytes": 22807350
       }
     },
     {
@@ -143,10 +136,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7649219,
+      "bytes": 7650245,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 23014687
+        "bytes": 23017843
       }
     },
     {
@@ -189,10 +182,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7657941,
+      "bytes": 7658963,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 22996645
+        "bytes": 22999666
       }
     },
     {
@@ -235,10 +228,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7741842,
+      "bytes": 7742874,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 22622845
+        "bytes": 22624551
       }
     },
     {
@@ -281,10 +274,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7602658,
+      "bytes": 7603675,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 22538268
+        "bytes": 22540874
       }
     },
     {
@@ -312,54 +305,54 @@
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 1696,
-      "bytes": 3021286,
+      "entries": 1271,
+      "bytes": 1535318,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9197700
+        "bytes": 4723932
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 7,
-      "bytes": 2623
+      "entries": 2,
+      "bytes": 477
     },
     {
       "id": "locale-ar",
       "kind": "locale",
       "path": "assets/js/search/locale-ar.json",
       "entries": 6,
-      "bytes": 133970
+      "bytes": 118076
     },
     {
       "id": "locale-es",
       "kind": "locale",
       "path": "assets/js/search/locale-es.json",
       "entries": 6,
-      "bytes": 111997
+      "bytes": 97940
     },
     {
       "id": "locale-fr",
       "kind": "locale",
       "path": "assets/js/search/locale-fr.json",
       "entries": 6,
-      "bytes": 114452
+      "bytes": 100145
     },
     {
       "id": "locale-ru",
       "kind": "locale",
       "path": "assets/js/search/locale-ru.json",
       "entries": 6,
-      "bytes": 158464
+      "bytes": 140505
     },
     {
       "id": "locale-zh",
       "kind": "locale",
       "path": "assets/js/search/locale-zh.json",
       "entries": 6,
-      "bytes": 95824
+      "bytes": 82786
     }
   ],
   "layers": [

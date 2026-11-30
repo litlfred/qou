@@ -1,19 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 91833,
+ "pages": 81211,
  "unresolved": [
-  {
-   "page": "ar/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md"
@@ -896,10 +884,6 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -1337,18 +1321,6 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "beans/1j39/index.html",
@@ -3459,182 +3431,1074 @@
    "href": "../docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../attestations/cat-harness-tools/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/AlgebraicQuantumVolume/"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../lsi/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/NSObstruction/"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../translation-status/cat-harness-tools/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/NeutralAtom/"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness/index.html",
-   "href": "../../lsi/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/NucleonHeckeElement/"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-core/index.html",
-   "href": "../../lsi/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QNavierStokes/"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../health/folio-assistant-sci/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.BringsCoordinateRing/"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../lsi/"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.CategoricalReebDerivation/"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.V_B'/index.html",
-   "href": "../../data/d/QOU.Archimedean.V_B&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.ClassicalLimitFunctor/"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.hbarQ'/index.html",
-   "href": "../../data/d/QOU.Archimedean.hbarQ&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.ClassicalRiemannZeta/"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.t2_11_not_embeddable'/index.html",
-   "href": "../../data/d/QOU.Archimedean.t2_11_not_embeddable&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.LeviFormDefect/"
   },
   {
-   "page": "en/lean/qou/d/QOU.BraidKnot.spin_isometric_pairing'/index.html",
-   "href": "../../data/d/QOU.BraidKnot.spin_isometric_pairing&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.LocalCohomologyGroup/"
   },
   {
-   "page": "en/lean/qou/d/QOU.FluidDynamics.TownsendBiotSavart.V1'/index.html",
-   "href": "../../data/d/QOU.FluidDynamics.TownsendBiotSavart.V1&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.MaximalIdealDefect/"
   },
   {
-   "page": "en/lean/qou/d/QOU.FluidDynamics.TownsendBiotSavart.V2'/index.html",
-   "href": "../../data/d/QOU.FluidDynamics.TownsendBiotSavart.V2&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.RigidDualizingComplex/"
   },
   {
-   "page": "en/lean/qou/d/QOU.InterpolatedDifferential.mk'/index.html",
-   "href": "../../data/d/QOU.InterpolatedDifferential.mk&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.TwoQAdicValuation/"
   },
   {
-   "page": "en/lean/qou/d/QOU.ParticleInteractions.protonChannelSum'/index.html",
-   "href": "../../data/d/QOU.ParticleInteractions.protonChannelSum&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.UnitParticleState/"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.mk/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.mk.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.BetaDecaySkein/"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.q_laplacian/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.q_laplacian.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.HopfDiquark/"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.q_laplacian_vanishes/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.q_laplacian_vanishes.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.InterShellOperator/"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.toReebDecomposition/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.toReebDecomposition.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.LeptonNumber/"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.QAngularMomentum/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRel.k'k/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRel.k&#39;k.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.QEnergy/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRel.kk'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRel.kk&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.chebyshevTorusCoefficients/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.casimir_comm_K'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.casimir_comm_K&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.csGramDetRatio/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'e/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;e.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Archimedean.frobeniusDual/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'f/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;f.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ArchimedeanCondition/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'k/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;k.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidGroupData/"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.kk'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.kk&#39;.jsonld"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.CemeteryGroup/"
   },
   {
-   "page": "en/leitner2005-formal-groups/assets/index.html",
-   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.KnotOperatorEnergy/"
   },
   {
-   "page": "en/leitner2005-formal-groups/index.html",
-   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.LocalShadowOrdering/"
   },
   {
-   "page": "en/pl-knot-topology/assets/index.html",
-   "href": "../export/pl-knot-topology-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.SpinInvolution/"
   },
   {
-   "page": "en/pl-knot-topology/index.html",
-   "href": "export/pl-knot-topology-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.StableAtom/"
   },
   {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.UnstableAtom/"
   },
   {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidKnot.qDimensionLayer/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Braiding.CoulombCharge/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Braiding.CrossingEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Braiding.SkeinBindingLagrangian/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidsAndKnots.ConfinementLevel/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BraidsAndKnots.F_Bor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BundleInitialConditions/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.BundleIsotopyEquiv/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CategoricalPoint/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CategoricalQLieBracket/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CategoricalQReebFlow/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CategoricalReeb/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CategoricalTransferMatrix/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ColorSectorCoords/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.CommutativeQOU/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ContactAffineChart/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.DescentInvolution/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.DirectLimitAlgebra/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ExceptionalDivisor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Experimental.double_slit_q_phase/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.FluidDynamics.qns_unit_layers/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.FrobeniusPairing/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.FundamentalObject/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.HabiroRing.HabiroElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.HabiroRing.QZBicompletionElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.HabiroRing.ZHabiroElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.HadronFibreEmbedding/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.OneDimChannel/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.boundaryPressure/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.quantumEntropy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.quantumTemperature/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.quantumVolume/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Information.thermalEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.LocalizedHadron/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.LocalizedKnot/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Mass.KZConnectionSl2.kzResidue/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.MaximalTorus/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.AssemblyProjector/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.BenzeneBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.CH4Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.CO2Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.COBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.CovalentBond/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.ElectronShell/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.H2Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.MolecularBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.ParabolicHecke/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.StrandPartition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.atomicValence/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.embeddableBinding/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Molecular.waterParts/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ObservableMTC/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.OptimalNF.GSQuotientIdealsI8I9/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Organic.CovalentBond/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Organic.MolecularHopfChain/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Organic.MolecularHopfRing/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Organic.ThreadingLink/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ParticleInteractions.LPConfined/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ParticleInteractions.LPStable/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ParticleInteractions.demandProfile/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ParticleState/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.PoissonObject/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.PvsNPBoundary.computationalBoundary/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.PvsNPBoundary.polynomialObservableSubcategory/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QFlatConnection/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QHeckeEigensheaf/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QHeckeOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QLanglandsDual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QLocalSystem/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QOper/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QPochhammer.partialProduct/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QuantumBlochGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QuantumObservableUniverse.IsQuantumFlat/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.QuantumUniverses.HochschildZero/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.RecursiveBraneTower/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ReebBundle/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.ReebGaugeGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.RigidMonoidalCategory/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.SpatialRealizationFunctor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.StandardModel.GaugeActionGroupoid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.StandardModel.TwistDatum/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.TannakaDual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Torsion.CategoricalMeson/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Torsion.LinkingOperation/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.Torsion.StableNucleus/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.TorusKnotTopChannel.topChannelDecoration/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.VanDerWaals.vdwSymmetricBlock/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.VertexOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.VirtualSubword.IsVirtual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.WedderburnMass.curvatureRank/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.WedderburnMass.heckeResidue/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.WeightDecomposition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.WittVectorLift/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.YekutieliLiftingCondition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.aeonAdjacent/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.aeonBoundary/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.informationTheoreticTime/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.planckTime/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/QOU.snake_identity_left/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/SubstrateLineBundle/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/index.html",
+   "href": "../../../../../en/lean/qou/d/TypedCrossingOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/aeon-adjacency/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.aeonAdjacent/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/aeon-boundary/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.aeonBoundary/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/aether-line-bundle/index.html",
+   "href": "../../../../../../../en/lean/qou/d/SubstrateLineBundle/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/algebraic-quantum-volume/index.html",
+   "href": "../../../../../../../en/lean/qou/d/AlgebraicQuantumVolume/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/archimedean-condition/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ArchimedeanCondition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/atomic-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/NeutralAtom/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/atomic-valence-open-sites/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.atomicValence/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/benzene-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.BenzeneBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/beta-decay-skein/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.BetaDecaySkein/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/boltzmann-constant/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.thermalEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/braid-group/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidGroupData/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/brings-coordinate-ring/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.BringsCoordinateRing/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/bundle-initial-conditions/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BundleInitialConditions/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/bundle-isotopy-equivalence/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BundleIsotopyEquiv/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-meson/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Torsion.CategoricalMeson/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-point/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CategoricalPoint/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-q-lie-bracket/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CategoricalQLieBracket/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-q-reeb-flow/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CategoricalQReebFlow/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-reeb-derivation/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.CategoricalReebDerivation/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-reeb/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CategoricalReeb/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/categorical-transfer-matrix/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CategoricalTransferMatrix/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/cemetery-group/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.CemeteryGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/ch4-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.CH4Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/chebyshev-torus-coefficients/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.chebyshevTorusCoefficients/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/classical-limit-functor/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.ClassicalLimitFunctor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/classical-riemann-zeta/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.ClassicalRiemannZeta/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/co-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.COBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/co2-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.CO2Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/color-sector-coords/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ColorSectorCoords/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/commutative-qou/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.CommutativeQOU/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/computational-boundary/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.PvsNPBoundary.computationalBoundary/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/confinement-level/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidsAndKnots.ConfinementLevel/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/contact-affine-chart/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ContactAffineChart/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/coulomb-charge/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Braiding.CoulombCharge/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/covalent-bond-shared-trefoil/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.CovalentBond/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/covalent-bond-types/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Organic.CovalentBond/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/crossing-energy/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Braiding.CrossingEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/cs-gram-determinant-ratio/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.csGramDetRatio/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/curvature-rank/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.WedderburnMass.curvatureRank/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/demand-profile/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ParticleInteractions.demandProfile/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/descent-involution/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.DescentInvolution/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/direct-limit-algebra/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.DirectLimitAlgebra/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/double-slit-q-phase/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Experimental.double_slit_q_phase/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/electron-shell-braid-capacity/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.ElectronShell/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/embeddable-knot-operator/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.embeddableBinding/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/exact-pairing/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.snake_identity_left/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/exceptional-divisor/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ExceptionalDivisor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/f-bor-borromean-observable/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidsAndKnots.F_Bor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/frobenius-dual-h3/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.frobeniusDual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/frobenius-pairing/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.FrobeniusPairing/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/fundamental-object/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.FundamentalObject/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/gauge-action-groupoid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.StandardModel.GaugeActionGroupoid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/gs-quotient-ideals-i8-i9/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.OptimalNF.GSQuotientIdealsI8I9/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/h2-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.H2Braid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/h2o-molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.waterParts/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/habiro-ring/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.HabiroRing.HabiroElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/hadron-fibre-embedding/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.HadronFibreEmbedding/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/hecke-curvature-2-cocycle/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.WedderburnMass.heckeResidue/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/hochschild-homology/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QuantumUniverses.HochschildZero/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/hopf-diquark/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.HopfDiquark/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/information-theoretic-time/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.informationTheoreticTime/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/inter-shell-operator/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.InterShellOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/knot-operator-energy/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.KnotOperatorEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/kz-connection-sl2/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Mass.KZConnectionSl2.kzResidue/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/lepton-number-categorical/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.LeptonNumber/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/levi-form-defect/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.LeviFormDefect/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/linking-operations/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Torsion.LinkingOperation/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/local-cohomology-group/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.LocalCohomologyGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/local-shadow-ordering/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.LocalShadowOrdering/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/localized-hadron/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.LocalizedHadron/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/localized-knot/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.LocalizedKnot/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/lp-confined/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ParticleInteractions.LPConfined/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/lp-stable/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ParticleInteractions.LPStable/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/maximal-ideal-defect/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.MaximalIdealDefect/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/maximal-torus/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.MaximalTorus/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/molecular-assembly-projector/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.AssemblyProjector/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/molecular-braid/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.MolecularBraid/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/molecular-hopf-chain/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Organic.MolecularHopfChain/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/molecular-hopf-ring/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Organic.MolecularHopfRing/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/molecular-strand-partition/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.StrandPartition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/ns-obstruction/index.html",
+   "href": "../../../../../../../en/lean/qou/d/NSObstruction/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/nucleon-hecke-element/index.html",
+   "href": "../../../../../../../en/lean/qou/d/NucleonHeckeElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/observable-mtc/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ObservableMTC/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/one-dim-qou-channel/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.OneDimChannel/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/parabolic-hecke-subalgebra/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Molecular.ParabolicHecke/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/planck-time/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.planckTime/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/poisson-object/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.PoissonObject/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/polynomial-observable-subcategory/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.PvsNPBoundary.polynomialObservableSubcategory/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-angular-momentum/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.QAngularMomentum/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-dimension-layer/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.qDimensionLayer/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-energy/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Archimedean.QEnergy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-flat-connection/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QFlatConnection/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-hecke-eigensheaf/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QHeckeEigensheaf/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-hecke-operator/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QHeckeOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-langlands-dual/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QLanglandsDual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-local-system/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QLocalSystem/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-navier-stokes/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QNavierStokes/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-oper/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QOper/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/q-pochhammer-partial-product/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QPochhammer.partialProduct/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/qns-unit-layers/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.FluidDynamics.qns_unit_layers/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-bloch-group/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QuantumBlochGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-entropy/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.quantumEntropy/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-flatness/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.QuantumObservableUniverse.IsQuantumFlat/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-pressure/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.boundaryPressure/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-temperature/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.quantumTemperature/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/quantum-volume/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Information.quantumVolume/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/qz-bicompletion/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.HabiroRing.QZBicompletionElement/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/recursive-brane-tower/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.RecursiveBraneTower/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/reeb-bundle/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ReebBundle/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/reeb-gauge-group/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ReebGaugeGroup/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/rigid-dualizing-complex/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.RigidDualizingComplex/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/rigid-monoidal-category/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.RigidMonoidalCategory/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/skein-binding-lagrangian/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Braiding.SkeinBindingLagrangian/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/spatial-realization-functor/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.SpatialRealizationFunctor/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/spin-involution/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.SpinInvolution/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/stable-atom/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.StableAtom/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/stable-nucleus/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Torsion.StableNucleus/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/strand-twist-datum/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.StandardModel.TwistDatum/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/tannaka-dual/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.TannakaDual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/threading-link/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.Organic.ThreadingLink/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/torsion-knot-flow/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.ParticleState/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/torus-knot-top-channel-decoration/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.TorusKnotTopChannel.topChannelDecoration/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/two-q-adic-valuation/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.TwoQAdicValuation/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/typed-crossing-operator/index.html",
+   "href": "../../../../../../../en/lean/qou/d/TypedCrossingOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/unit-particle-state/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.AlgebraicSubstrate.UnitParticleState/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/unstable-atom/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.BraidKnot.UnstableAtom/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/van-der-waals-hopf-channel/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.VanDerWaals.vdwSymmetricBlock/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/vertex-operator/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.VertexOperator/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/virtual-subword/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.VirtualSubword.IsVirtual/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/weight-decomposition/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.WeightDecomposition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/witt-vector-lift/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.WittVectorLift/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/yekutieli-lifting-condition/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.YekutieliLiftingCondition/"
+  },
+  {
+   "page": "en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/z-habiro-ring/index.html",
+   "href": "../../../../../../../en/lean/qou/d/QOU.HabiroRing.ZHabiroElement/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../lean/QOU/MassTheory/BlochWignerMathlibFiller.lean"
   },
   {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/assets/index.html",
-   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/assets/index.html",
-   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/index.html",
-   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/assets/index.html",
-   "href": "../export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/index.html",
-   "href": "export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md"
   },
@@ -4516,10 +5380,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -4957,30 +5817,6 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -5864,10 +6700,6 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -6305,54 +7137,6 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -7236,10 +8020,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -7677,30 +8457,6 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -8584,10 +9340,6 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -9025,22 +9777,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [],
  "content": [],
- "diagrams": 108,
+ "diagrams": 14,
  "inDiagrams": []
 }
