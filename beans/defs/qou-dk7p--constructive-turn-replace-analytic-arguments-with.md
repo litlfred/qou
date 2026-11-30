@@ -40,3 +40,21 @@ Related: knot-volume thread (analytic squeeze), dilog-Bloch thread (algebraic Bl
 
 ## 2026-11-29 — batches S2 (#10286) and S2d (#10291) merged
 S2b (#10292) still open; transcendental-boundary-baseline.json lists 316 modules. Items 1-9 still wait on owner options.
+
+## 2026-11-30 — M_tower findings for the strangler (owner: "add to strangulation epic for cat R the findings... part of divided powers")
+Owner, verbatim: *"categoical R is ***not*** real #'s"*, *"just comm ring"*. "cat R" = the ground commutative ring R of the transcription functor (an R-point of Spec ℤ[q^{±1}, (q−1)^{-1}, (q²+1)^{-1}], `QouUniversalInput R`, see appendix-formalisation-notes/commring-constructivist-trust-boundary), NOT ℝ and not Lawvere cuts. Cuts are only the evaluation layer.
+
+Identities that hold over CommRing R (retarget onto QouUniversalInput R in progress, F8, branch claude/f8-commring-retarget; source: merged f8_lawvere_spectra.lean, #10519/#10524):
+- Tower wraps E(σ₂xσ₂^{±1}) on H₂: eigenvectors 1, σ₁ − z; eigenvalues {1+hz, hz} and {1, 0} — elements of R, needing only (q²+1)^{-1}.
+- (2,1) Hecke matrices have entries in ℤ[q^{±1}]; γγ letter V = σ₁σ₂⁻¹: tr V = −(1+h²), det 1, tr²−4 = (h²−1)(h²+3) — polynomials in h = q − q⁻¹.
+- Eigenvalue as generator (owner: "restate like w/ q-divided powers"): λ = root of the MONIC X² + (1+h²)X + 1 (AdjoinRoot over R); λ-integers [n]_λ ∈ ℤ[h²] (Chebyshev recursion), so λ-divided powers xⁿ/[n]_λ! live in the divided-power (Hurwitz) ring; h_λ = λ − λ⁻¹ with h_λ² = t² − 4 ∈ R is the analogue of h; Kenyon's weight i·tan θ = (λ²−1)/(λ²+1) = h_λ/t — no square root, no field.
+- Tower polylog as divided powers (F13, claude/mtower-f13-pfg, f13_pfg.lean): pexp E(x) = ∏_m(1+xq^{−1−2m}) = Σ_n (x/h)ⁿ/[n]_{q²}! (braided divided-power exponential, Rothe); E(qx)/E(x/q) = 1 + x; f = h·log E; the formal group of f is Ĝm pulled back along φ = E − 1 (Lean fgl_iff_pexp_mul, pexp_mul_iff_gm). Coefficients bar-invariant (c11 = 1/[2], c21 = −1/([2]²[3]), …).
+- Colour measure Σ_k [k+1]/[2]^k = [2]² (F10g/F11c): a geometric-series identity, restatable as an identity of rational functions in R (now stated as HasSum — candidate for the strangler).
+- Formal neighbourhood of q = 1: in ℚ((h)) (and ℚ(ω)[[h]]) V is a deformed 3-cycle, V³ = 1 + O(h²); tan θ ∈ ℚ(√3)[[h]] (F8 F1–F4).
+
+Evaluation layer only (order facts, after R → K):
+- Unit modulus ⟺ h² ≤ 1 ⟺ φ⁻¹ ≤ q ≤ φ (h_sq_le_one_iff_golden); certified at q₀ by rational probes.
+- tan θ as a located cut by bisection: needs K ARCHIMEDEAN, not Coev (in a non-Archimedean order the squeeze fails).
+- Coev push (owner, 2026-11-30, "do as recommend to push coev"): every [Coev E] use → explicit rate (a), finite resolution WithinResolution ε at σ_exp/100 (b), or a named exact-identity conjecture (c). F8, branch claude/coev-push-2026-11-30.
+
+Transcendental-boundary items surfaced today (stay outside R): Faddeev's noncompact dilog / dual-nome corrections e^{−π²/ln q} (F3c, F10f), Kenyon/BdTR edge terms (Lobachevsky, elliptic) — all appear as evaluations of the R-valued pexp at complex fugacity.
