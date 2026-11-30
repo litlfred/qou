@@ -45,7 +45,7 @@ Legend: **R** = CSL entry exists in folio/references; **L** = ingested in librar
 - Fock–Goncharov, Cluster ensembles, quantization and the dilogarithm, Ann. Sci. ÉNS 42 (2009), arXiv:math/0311245. — *
 - Keller, On cluster theory and quantum dilogarithm identities, arXiv:1102.4148. — *
 - Kashaev–Korepanov–Sergeev, Functional tetrahedron equation, TMF 117 (1998), arXiv:solv-int/9801015. —
-- Bazhanov–Mangazeev–Sergeev, Quantum geometry of 3-dimensional lattices, J. Stat. Mech. (2008), arXiv:0801.0149. —
+- Bazhanov–Mangazeev–Sergeev, Quantum geometry of 3-dimensional lattices, J. Stat. Mech. (2008), arXiv:0801.0129. —
 
 ## F. Lattices, Ehrhart, lattice Green functions (F8 S5, Track B.2)
 - Conway–Sloane, Sphere Packings, Lattices and Groups (Springer, 3rd ed. 1999), A₃ = FCC. — *
@@ -53,10 +53,12 @@ Legend: **R** = CSL entry exists in folio/references; **L** = ingested in librar
 - Cox–Little–Schenck, Toric Varieties (AMS 2011). — *
 - Fulton, Introduction to Toric Varieties (Princeton 1993). check (fulton1997 is a different book)
 - Guttmann, Lattice Green's functions in all dimensions, J. Phys. A 43 (2010), arXiv:1004.1435. —
-- Joyce (1971/1994), FCC lattice Green function. R (joyce1982)
-- Bloch–Kerr–Vanhove, Local mirror symmetry and the sunset Feynman integral, ATMP 19 (2015), arXiv:1406.2664. —
+- Joyce (1971/1994), FCC lattice Green function. — (joyce1982 is a different paper, the quandle one)
+- Bloch–Kerr–Vanhove, Local mirror symmetry and the sunset Feynman integral, arXiv:1601.08181. —
 
 ## G. ASEP / blocking measure (#10498 link to −Li₂^q = h ln Ξ)
 - Liggett, Interacting Particle Systems (Springer 1985), blocking measures. — *
 - Borodin–Corwin, Macdonald processes, PTRF 158 (2014). check
 - Kuniba–Maruyama–Okado (six papers, ingested on main 93e5e5930). L
+
+Ingestion status (F12, PR #10514): all 22 uploads identified and ingested as library KG nodes; see the PR for the file → key table. Erratum recorded: Guttmann 2010 v1 p.4 Watson closed forms.
