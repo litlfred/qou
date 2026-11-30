@@ -1,0 +1,59 @@
+== H1: f is the symmetric Jackson primitive of log_Gm(t) = ln(1+t) ==
+symmetric Jackson: J[g](x) = h * sum_m t_m g(t_m), nodes t_m = x q^{-(2m+1)}
+  x=0.3: f=0.280163535240839858147837410003  |f-J|=0.0  |f-code|=1.2659e-66  (-Li2(-x)=0.28007433376)
+  x=1.0: f=0.823051314580334298898792813195  |f-J|=0.0  |f-code|=8.4775e-66  (-Li2(-x)=0.822467033424)
+  x=2.0: f=1.43814272667888284259976550698  |f-J|=0.0  |f-code|=7.3583e-66  (-Li2(-x)=1.43674636688)
+  max residual 8.4775e-66
+  (f(qx)-f(x/q))/h - ln(1+x) at x=0.3: 2.7167e-71
+  (f(qx)-f(x/q))/h - ln(1+x) at x=1.0: -9.0557e-72
+  (f(qx)-f(x/q))/h - ln(1+x) at x=2.0: 1.8111e-71
+  exact coefficients: Jackson int_0^x t^{n-1} d_q t = x^n/[n]_sym, so
+  f = sum_n (-1)^{n+1} x^n / (n [n]_sym)  vs  log_Gm = sum_n (-1)^{n+1} x^n / n
+  h*sum_m q^(-(2m+1)n)/n == 1/(n [n]_sym) for n=1..12: True
+
+== H2: E = prod_m (1 + x q^{-(2m+1)}) is the abelian hol(w) along the framing levels ==
+  one-strand framing factor q^{-n-2w} at n=1, w=m gives q^{-(2m+1)} (F3f R1);
+  transports g_m = (1 + x q^{-(2m+1)}) eta are scalars, so hol is the ordered product.
+  concatenation hol(w1++w2) = hol(w1)*hol(w2[x -> q^(-2|w1|) x]) exact (M,N small): True
+  x=0.3 N=50: |h ln E_N - f| = 8.8239e-6
+  x=0.3 N=200: |h ln E_N - f| = 2.2453e-19
+  x=0.3 N=1000: |h ln E_N - f| = 2.2639e-71
+  x=1.0 N=50: |h ln E_N - f| = 2.9413e-5
+  x=1.0 N=200: |h ln E_N - f| = 7.4845e-19
+  x=1.0 N=1000: |h ln E_N - f| = 1.8111e-71
+  x=2.0 N=50: |h ln E_N - f| = 5.8825e-5
+  x=2.0 N=200: |h ln E_N - f| = 1.4969e-18
+  x=2.0 N=1000: |h ln E_N - f| = 0.0
+
+== H3: E = e_{q^2}(x/h), the corpus divided-power exponential (Q = q^2) ==
+  finite Rothe, N=0..7, exact: True
+  Q^C(n,2) q^-n /(Q;Q)_n at Q=q^-2 == 1/(h^n [n]_{q^2}!)  n=0..12: True
+  equivalently 1/[n]_{q^2}! = q^{-C(n,2)}/[n]_sym!  (Lusztig E^(n) = E^n/[n]_sym!, rescaled by the R-matrix twist q^{-C(n,2)})
+  checked n=0..12: True
+  x=0.3: E=3.81945884065874487049545  |E - e_(q^2)(x/h)| / E = 9.4837e-72  (37 terms)
+           E(qx)/E(x/q) - (1+x) = 7.2445e-71
+  x=1.0: E=51.25989773763044779487881  |E - e_(q^2)(x/h)| / E = 1.809e-70  (42 terms)
+           E(qx)/E(x/q) - (1+x) = 0.0
+  x=2.0: E=971.7329145821451577351205  |E - e_(q^2)(x/h)| / E = 1.8131e-70  (45 terms)
+           E(qx)/E(x/q) - (1+x) = 2.8978e-70
+  braided additive law, normal-ordered U^k V^l with V U = Q U V, exact to degree 8:
+    e(U+V) == e(U) e(V): True   e(U+V) == e(V) e(U): False (first mismatch [(1, 1)])
+
+== H3': is f the logarithm of a q-deformed G_m?  F_f(x,y) = f^{-1}(f(x)+f(y)) ==
+  f (tower): coeff x^1 y^1 = q/(q**2 + 1)   (q->1: 1/2)
+  f (tower): coeff x^2 y^1 = -q**4/((q**2 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1))   (q->1: -1/12)
+  f (tower): coeff x^1 y^2 = -q**4/((q**2 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1))   (q->1: -1/12)
+  ln(1+t) (G_m): coeff x^1 y^1 = 1   (q->1: 1)
+  ln(1+t) (G_m): coeff x^2 y^1 = 0   (q->1: 0)
+  ln(1+t) (G_m): coeff x^1 y^2 = 0   (q->1: 0)
+  G_m has coeff(x y) = 1 and all degree-3 coeffs 0.
+
+VERDICT (details in the .out header of the report):
+  H1 exact (+Lean): f = J[ln(1+t)/t], the unique continuous-at-0 solution of the symmetric
+     q-difference x D_q f = log_Gm(x).
+  H2 exact (+Lean): E_N = ordered product of scalar framing transports; h ln E_N -> f; the
+     hol concatenation law is qPochProd_add. Abelian (scalar) instance only.
+  H3 exact (+Lean finite Rothe): E = e_{q^2}(x/h) with the corpus divided powers;
+     group-like for the braided additive law (corpus q_divided_power_braided_binomial at q^2).
+  H3' refuted-(a): f is not a G_m logarithm; its formal group is a q-deformation of the
+     group with logarithm -Li2(-x), with coeff(xy) = 1/[2]_sym (-> 1/2, G_m has 1).
