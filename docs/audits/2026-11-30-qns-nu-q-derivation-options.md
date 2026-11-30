@@ -69,6 +69,18 @@ integrality excludes ½).
 - q-PV = NT boundary anomaly: would need ⟨𝔖_q⟩ = −coth(ln q), which is the wrong order, or ⟨𝔖_q⟩ = (q²+1)/2. The corpus gives no ⟨𝔖_q⟩, so this is only a testable requirement.
 - All of these are scope (a).
 
+**Mass from B* (owner: "Let B* decide"; PR #10499 memo §9, probe K15):**
+- Route B* has two mass definitions:
+  - m_PV = T_qδt²/δx², from q-PV = NT;
+  - m_N = ℏ_qδt/(2δx²g), from matching ν to Nelson's D.
+- Equating them forces δt = 1/(2g) and m = ℏ_q/(4g²δx²).
+- At δx = 1 the R1 clocks give ℏ_q(q²+1)²/4, ℏ_q q⁴ and ℏ_q/q⁴. **All three tend to ℏ_q; none equals it exactly.**
+- So B* implies **m = ℏ_q at leading order** (`rem:schrodinger-jet-coaction`; = ℏ_q[n]_q at n = 1), **not m = 1**. Then Nelson's D = ℏ_q/(2m) → ½: the ν_phys-sized value (`nuPhys` = 1/(2q) → ½), not ℏ_q/2.
+- **⚠ m = 1 check:**
+  - m = 1 appears only from Nelson matching alone in chart (1, t_P). There m_PV = 1/ℏ_q, so that branch is inconsistent and B* rejects it.
+  - The one unforced input is the lattice spacing δx (m ∝ 1/δx²). δx = ℏ_q^{1/2}/(2g) would give m = 1; it was not chosen, and δx = 1 was used.
+- **Consequence (judgement):** if B* stands, the paper's Q_q coefficient ½ℏ_q² (m = 1) is the inconsistent normalisation, and the q-Schrödinger normalisation is the consistent one. That is evidence against ν_q = ℏ_q/2 *via Nelson*. It is not a proof: δx and the clock remain open.
+
 **Synthesis (judgement).** Across A, B* and C, the **½ has a structural source**:
 - the Taylor ½ (A);
 - the fair coin / symmetric half of the crossing (B*);
