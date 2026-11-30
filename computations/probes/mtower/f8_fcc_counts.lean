@@ -71,6 +71,12 @@ theorem closed_forms_small :
       (10 * R ^ 3 + 15 * R ^ 2 + 11 * R + 3 == 3 * [1, 13, 55, 147].getD R 0) &&
       (20 * R ^ 3 + 12 * R ^ 2 + 4 * R == [0, 36, 216, 660].getD R 0)) = true := by decide
 
+/-- Cross-check with the cited FCC crystal-ball polynomial: `3·G(n) = (2n+1)(5n²+5n+3)`
+(Cited result: conway-sloane1997#display:p2374-fcc, F12 ingest). It is the cuboctahedron count
+above: the FCC graph-distance ball is the cuboctahedron. -/
+theorem crystal_ball_eq (n : ℤ) :
+    (2 * n + 1) * (5 * n ^ 2 + 5 * n + 3) = 10 * n ^ 3 + 15 * n ^ 2 + 11 * n + 3 := by ring
+
 /-- Cuboctahedron coordination deficit, for all `R`: `12A − 2E = 12(3R²+3R+1)`, written with
 `3A = 10R³+15R²+11R+3`. -/
 theorem cub_deficit (R : ℤ) :
