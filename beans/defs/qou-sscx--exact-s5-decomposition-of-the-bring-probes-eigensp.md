@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:11:56Z
-updated_at: 2026-11-30T13:23:02Z
+updated_at: 2026-11-30T13:31:20Z
 parent: qou-qrrb
 ---
 
@@ -18,3 +18,6 @@ Riera-Rodriguez (pjm-v154-n1-p09-s, PDF p.5) gives the S5 action on H1(B,Z) as t
 - Task_ResultRoundTrip: the paper's 'integer representation of S5 = 2·χ₆' becomes trace_twice_chi6 on A, B, AB. A full isomorphism is not formalised.
 - Call_Generalise: bring54_s5_isotypic_probe (5/5) shows the probe map's 8 harmonic 1-cochains are 2·(std⊗sign) = 2·χ₆, matching the paper. It also decomposes every Δ₀ / Δ₂ eigenspace. The Δ₀ λ=2 eigenspace (dim 11) is five ⊕ six, so that degeneracy is not forced by S5.
 - Open: transcribe Ω (p. 182) to identify the harmonic cocycles with the paper's α basis; Lean statement of the character equality on our map.
+
+
+2026-11-30 precision-gates.sh --changed: exit 1. Four gates are red: q0-anchor refill ratchet, raw-float64 ratchet, reference-literal ratchet, mixed mpf/f64 serializer. The full log does not name bring54_s5_isotypic or the Lean file anywhere (grep count 0); the probe is integer/rational and its witness is stamped q0Anchor=independent. The reds come from witnesses already in the tree, not from PR #10504. The audit witnesses the gate run rewrote were restored, not committed.
