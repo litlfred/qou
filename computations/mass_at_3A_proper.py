@@ -1051,6 +1051,63 @@ def markov_trace_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     }
 
 
+def _V_hat_3A_jones_wenzl_exact(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
+                                 include_inter: bool = True,
+                                 verbose: bool = False):
+    """Closed-form jones_wenzl V̂_i, mpf at COMPUTE_DPS (owner 2026-11-30: "fix precision").
+
+    The letters at generator i all lie in the span of {1, σ_i}, so by the Hecke
+    relation σ² = (q − q⁻¹)σ + 1 their product is W_i = α_i·σ_i + β_i·1 (the
+    same scalar recursion the numpy path uses). Under jones_wenzl the weights
+    satisfy Σ_λ w_λ·d_λ = 1 and Σ_λ w_λ·χ_λ(σ_i) = z = q³/(q²+1), so the
+    weighted character sum the numpy path evaluates is the Markov trace
+
+        V̂_i = Σ_λ w_λ·χ_λ(W_i) = α_i·z + β_i,
+
+    and an empty slot (α, β) = (0, 1) gives Σ_λ w_λ·d_λ = 1. Nothing about the
+    formula changes; this only removes the float64 seminormal traces, the float
+    δ, and the 50-digit q of the default word.
+
+    Checked for every n = 3A, A = 1..12 (¹H … ¹²C, p(36) = 17977 shapes) at
+    90 dps, with χ_λ(σ) = q·f^{λ/(2)} − q⁻¹·f^{λ/(1,1)}: |Σ w_λ d_λ − 1| ≤ 1.2e-89
+    and |Σ w_λ χ_λ(σ) − z| ≤ 8.0e-90; that χ formula reproduces the production
+    float64 traces to the float64 floor at n = 3, 6, 9. Against the numpy path,
+    ²H / ⁴He V̂ and B move only at the float64 floor (see the 2026-11-30 note
+    in `binding_3A_tower`).
+
+    The `q` argument of `per_generator_V_hat_3A` was already ignored on this
+    scheme (weights at the default pin, matrices at Q0_PROTON, word at q=None);
+    it is ignored here too. q is the anchor-independent proton pin
+    `qou_substrate.constants.Q_MP`, the one `jones_wenzl_weight` defaults to.
+    """
+    from _precision import COMPUTE_DPS
+    from qou_substrate.constants import Q_MP as _q_mp
+    A = Z + N
+    n_gens = 3 * A - 1
+    with _mpm.workdps(max(_mpm.mp.dps, COMPUTE_DPS)):
+        qx = +_q_mp
+        zx = qx ** 3 / (qx ** 2 + 1)
+        delta = qx - 1 / qx
+        word = atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+                                  include_inter=include_inter, q=qx)
+        word_by_gen: list[list[tuple]] = [[] for _ in range(n_gens)]
+        for (c, d, g) in word:
+            if 0 <= g < n_gens:
+                word_by_gen[g].append((c, d))
+        out = []
+        for i in range(n_gens):
+            a, b = mpf(0), mpf(1)
+            for (c, d) in word_by_gen[i]:
+                a, b = a * c * delta + a * d + b * c, a * c + b * d
+            out.append({"full": a * zx + b, "gen_word": list(word_by_gen[i])})
+    if verbose:
+        print(f"  per-gen V̂ (H_{{{3 * A}}} Markov trace, closed form):")
+        for i, d in enumerate(out):
+            print(f"    gen {i}: V̂ = {_mpm.nstr(d['full'], 7)}  "
+                  f"word = {d['gen_word']}")
+    return out
+
+
 def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                              include_inter: bool = True,
                              weight_scheme: str = "jones_wenzl",  # convention D, owner 2026-11-18
@@ -1063,8 +1120,15 @@ def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                              # of the generator's word, which can exceed the Phi_q pole
                              # cap (1.087779). That is the qou-2tuv pole problem and it
                              # is still open.
-                             verbose: bool = False):
+                             verbose: bool = False,
+                             jw_closed_form: bool = True):
     """Per-generator V̂_i at H_{3A}(q) via the full H_{3A} character sum.
+
+    ``weight_scheme="jones_wenzl"`` (the default) is evaluated in CLOSED FORM,
+    ``V̂_i = α_i·z + β_i`` with ``z = q³/(q²+1)``, in mpf at COMPUTE_DPS — see
+    `_V_hat_3A_jones_wenzl_exact`. ``jw_closed_form=False`` keeps the float64
+    seminormal character sum for that scheme, for audits only. The other
+    weight schemes always take the numpy path, unchanged.
 
     For each generator position i ∈ {0, …, 3A − 2}, the chain-walk
     applies a sequence of (c_k, d_k) factors at position i.  The
@@ -1088,6 +1152,10 @@ def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     A = Z + N
     if A < 1:
         return []
+    if weight_scheme == "jones_wenzl" and jw_closed_form:
+        return _V_hat_3A_jones_wenzl_exact(
+            Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+            include_inter=include_inter, verbose=verbose)
     n_strands = 3 * A
     n_gens = n_strands - 1
 
@@ -1332,15 +1400,32 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     Returns (desc, single, cross, total).
     """
-    from mass_endomorphism import z_mark as _zm
+    # z and every accumulator in mpf at >= COMPUTE_DPS (owner 2026-11-30: "fix
+    # precision"). This used to read the float64 `mass_endomorphism.z_mark` and
+    # seed `desc` / `cross` with Python floats. z is taken from `load_q_50dps`,
+    # the same loader -- and so the same proton q -- `tower_term_li2q` uses
+    # (it equals `mass_endomorphism.z_mark_mp`). Float V̂ inputs from the
+    # non-jones_wenzl schemes still pass through: `mpf(float)` is exact.
+    import mpmath as _mp
+    from _precision import COMPUTE_DPS
+    from _li_2_q_util import load_q_50dps
     _spec = _tower_spec(term, cap_frac)
     n = len(vols)
-    desc = 1.0
+    with _mp.workdps(max(_mp.mp.dps, COMPUTE_DPS)):
+        return _mass_from_tower_safe_body(vols, n, _spec, load_q_50dps()[2],
+                                          cross_mode)
+
+
+def _mass_from_tower_safe_body(vols, n, _spec, _zm, cross_mode):
+    """Body of `mass_from_tower_safe`; runs inside the caller's workdps."""
+    desc = mpf(1)
     for v in vols:
         desc *= v["full"]
     desc = abs(desc)
-    single = sum(_spec(abs(v["full"])) for v in vols)
-    cross = 0.0
+    single = mpf(0)
+    for v in vols:
+        single += _spec(abs(v["full"]))
+    cross = mpf(0)
     if cross_mode == "adjacent":
         for i in range(n - 1):
             cross += _zm * _zm * _spec(
@@ -1404,6 +1489,12 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     else:
         desc_a, sgl_a, cross_a, total_a = mass_from_tower(vols_atom)
         desc_f, sgl_f, cross_f, total_f = mass_from_tower(vols_free)
+    # B in mpf at >= COMPUTE_DPS: E_0 is an mpf CAL pin and the totals are mpf
+    # on the safe path, so form the difference in a context that keeps them.
+    import mpmath as _mp
+    from _precision import COMPUTE_DPS
+    with _mp.workdps(max(_mp.mp.dps, COMPUTE_DPS)):
+        B_MeV = E_0 * (total_f - total_a)
     return {
         "Z": Z, "N": N, "A": Z + N,
         "m_pp": m_pp, "m_pn": m_pn, "m_nn": m_nn,
@@ -1417,7 +1508,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
         "weight_scheme": weight_scheme,
         "cap_frac": cap_frac if use_safe_phi_q else None,
         "cross_mode": cross_mode,
-        "B_MeV": E_0 * (total_f - total_a),
+        "B_MeV": B_MeV,
     }
 
 
