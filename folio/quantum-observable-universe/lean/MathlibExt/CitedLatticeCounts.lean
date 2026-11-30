@@ -426,6 +426,54 @@ theorem cuboctahedronEhrhart_holds : CuboctahedronEhrhart := by
       Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_one]
     linear_combination hq / 3
 
+
+/-! ## The FCC simplex site count, for every `R` -/
+
+/-- Simplex sites `a(1,1,0) + b(1,0,1) + c(0,1,1)`, `a + b + c ≤ R` (F8's `tet`). -/
+def tet (R : ℕ) : List (ℕ × ℕ × ℕ) :=
+  (List.range (R + 1)).flatMap fun a => (List.range (R + 1 - a)).flatMap fun b =>
+    (List.range (R + 1 - a - b)).map fun c => (a + b, a + c, b + c)
+
+theorem tri_sum : ∀ m : ℕ, 2 * ∑ b ∈ range m, (m - b) = m * (m + 1)
+  | 0 => by simp
+  | m + 1 => by
+    rw [sum_range_succ']
+    have := tri_sum m
+    simp only [Nat.sub_zero, show ∀ b, m + 1 - (b + 1) = m - b from fun b => by omega]
+    rw [mul_add, this]; ring
+
+/-- The nested count `Σ_{a<n} Σ_{b<n−a} (n−a−b)` is the tetrahedral number. -/
+theorem tet_sum : ∀ n : ℕ,
+    6 * ∑ a ∈ range n, ∑ b ∈ range (n - a), (n - a - b) = n * (n + 1) * (n + 2)
+  | 0 => by simp
+  | n + 1 => by
+    rw [sum_range_succ']
+    have ih := tet_sum n
+    have ht := tri_sum (n + 1)
+    simp only [Nat.sub_zero, show ∀ a, n + 1 - (a + 1) = n - a from fun a => by omega] at ht ⊢
+    rw [mul_add, ih]
+    linear_combination 3 * ht
+
+/-- **FCC simplex sites for every `R`:** `#tet R = C(R+3, 3)`, i.e. `6 · #tet R = (R+1)(R+2)(R+3)`.
+(F8 had this for `R ≤ 3` by kernel enumeration.) -/
+theorem tet_count_all (R : ℕ) : 6 * (tet R).length = (R + 1) * (R + 2) * (R + 3) := by
+  have h := tet_sum (R + 1)
+  have hlen : (tet R).length = ∑ a ∈ range (R + 1), ∑ b ∈ range (R + 1 - a), (R + 1 - a - b) := by
+    simp only [tet, List.length_flatMap, List.length_map, List.length_range, list_sum_map_range]
+  rw [hlen, h]
+
+theorem tet_count_choose (R : ℕ) : (tet R).length = Nat.choose (R + 3) 3 := by
+  have h := tet_count_all R
+  have hc : 6 * Nat.choose (R + 3) 3 = (R + 1) * (R + 2) * (R + 3) := by
+    have := Nat.choose_mul_factorial_mul_factorial (show 3 ≤ R + 3 by omega)
+    rw [show R + 3 - 3 = R by omega, show Nat.factorial 3 = 6 from rfl] at this
+    have hf : Nat.factorial (R + 3) = (R + 3) * (R + 2) * (R + 1) * Nat.factorial R := by
+      simp [Nat.factorial_succ]; ring
+    rw [hf] at this
+    have hpos := Nat.factorial_pos R
+    nlinarith [this]
+  omega
+
 /-! ## The FCC lattice Green function at `z = 1` (Watson; Guttmann §1.1) -/
 
 /-- FCC structure function `λ(k) = (cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃)/3`. -/

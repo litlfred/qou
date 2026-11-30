@@ -408,12 +408,13 @@
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc3G",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_shell",
     "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all"
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all_unconditional",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cuboctahedronEhrhart_holds"
    ],
    "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Polynomial identities proved; the count for all R proved from CuboctahedronEhrhart (named hypothesis) and kernel values R = 0..3.",
+   "lean_note": "Proved unconditionally for every R (direct count); Ehrhart statement for the cuboctahedron discharged.",
    "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
    "linked_claims": [
     {
