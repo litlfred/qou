@@ -279,6 +279,34 @@ def s9():
     print("  (general n: Lean haarState_jacobiPoly_orthogonal, OqSU2LittleQJacobiBasis.lean:307)")
 
 
+def lead():
+    print("\n== Lead synthesis (1)-(3) ==")
+    S = ssum(lambda m: q ** -(2 * m + 1))
+    print(f"  (1) Tr_M(-1) K = Sum q^-(2m+1) = {e(S, 30)};  1/h = {e(1 / h, 30)};  diff {e(S - 1 / h, 3)}")
+    for x in XS:
+        ratio = ssum(lambda m: mp.log(1 + x * q ** -(2 * m + 1))) / S
+        print(f"      x = {x}: Tr ln(1+xK)/Tr K = {e(ratio)}  f = {e(f_code(x))}  diff {e(ratio - f_code(x), 3)}")
+    print("  (2) dot action w.l = -l - 2: fixed point l = -1 = -rho (Lean dot_action_fixed_iff).")
+    print("      Lowest weight -1 <=> nodes x q^-(2m+1) <=> geometric midpoints <=> symmetric q-derivative;")
+    print("      the right-endpoint (Woronowicz) nodes q^-2k are lowest weight 0 (M(0)).")
+    print("  (3) U(x) = Sum_k ln(1 + x p^k) (dzeta/zeta, unweighted), W(x) = H(ln(1 + x zeta)) (dzeta, Haar):")
+    for x in XS:
+        U = ssum(lambda k: mp.log(1 + x * p ** k))
+        W = H(lambda t: mp.log(1 + x * t))
+        jd = (1 - p) * x * ssum(lambda k: p ** k * mp.log(1 + x * p ** k))   # int_0^x ln(1+t) d_p t
+        jl = (1 - p) * x * ssum(lambda k: p ** k * mp.log(1 + x * p ** k) / (x * p ** k))
+        # Jackson derivative D_p g(x) = (g(x) - g(px))/((1-p) x)
+        Wp = H(lambda t: mp.log(1 + p * x * t))
+        Up = ssum(lambda k: mp.log(1 + p * x * p ** k))
+        dW = (x * W - p * x * Wp) / ((1 - p) * x)
+        dU = ((1 - p) * U - (1 - p) * Up) / ((1 - p) * x)
+        print(f"      x = {x}: x W = {e(jd)} (= int ln(1+t) d_p t, diff {e(x * W - jd, 3)});"
+              f"  (1-p) U = {e(jl)} (= int ln(1+t) d_p t/t, diff {e((1 - p) * U - jl, 3)})")
+        print(f"        D_p[x W] = {e(dW)}   x D_p[(1-p) U] = {e(x * dU)}   ln(1+x) = {e(mp.log(1 + x))}")
+    print("      => both are Jackson antiderivatives of ln(1+x): W against dt (Haar = area measure),")
+    print("         U against dt/t (dilation-invariant). Not Legendre duals. f = symmetric-node U, x -> x/q, times h.")
+
+
 def main():
     print(f"q = {e(q, 25)}  h = {e(h)}  z = {e(z)}  dps = {mp.mp.dps}")
     s1()
@@ -287,6 +315,7 @@ def main():
     best = weyl_control()
     s12(best)
     s9()
+    lead()
 
 
 if __name__ == "__main__":

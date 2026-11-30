@@ -87,3 +87,21 @@ q = 1.109978582751380807591669  h = 0.20906029879563931543  z = 0.61268803714646
 == S9: little q-Jacobi (a = b = 1, base P = q^-2) under H, degrees <= 3 ==
   max |<p_i, p_j>_H|, i != j: 1.21e-294;  norms: 1.0, 0.328546821371, 0.191554688054, 0.131141658319
   (general n: Lean haarState_jacobiPoly_orthogonal, OqSU2LittleQJacobiBasis.lean:307)
+
+== Lead synthesis (1)-(3) ==
+  (1) Tr_M(-1) K = Sum q^-(2m+1) = 4.78330895804143231025950467288;  1/h = 4.78330895804143231025950467288;  diff 0.0
+      x = 0.3: Tr ln(1+xK)/Tr K = 0.28016353524083985815  f = 0.28016353524083985815  diff 1.27e-66
+      x = 1.0: Tr ln(1+xK)/Tr K = 0.8230513145803342989  f = 0.8230513145803342989  diff 8.48e-66
+      x = 2.5: Tr ln(1+xK)/Tr K = 1.700681537955528899  f = 1.700681537955528899  diff 7.47e-66
+  (2) dot action w.l = -l - 2: fixed point l = -1 = -rho (Lean dot_action_fixed_iff).
+      Lowest weight -1 <=> nodes x q^-(2m+1) <=> geometric midpoints <=> symmetric q-derivative;
+      the right-endpoint (Woronowicz) nodes q^-2k are lowest weight 0 (M(0)).
+  (3) U(x) = Sum_k ln(1 + x p^k) (dzeta/zeta, unweighted), W(x) = H(ln(1 + x zeta)) (dzeta, Haar):
+      x = 0.3: x W = 0.044966816899516391121 (= int ln(1+t) d_p t, diff 5.66e-73);  (1-p) U = 0.27824546670074066719 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 0.26236426446749105204   x D_p[(1-p) U] = 0.26236426446749105204   ln(1+x) = 0.26236426446749105204
+      x = 1.0: x W = 0.41782831913646636737 (= int ln(1+t) d_p t, diff 0.0);  (1-p) U = 0.80923433537181403395 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 0.69314718055994530942   x D_p[(1-p) U] = 0.69314718055994530942   ln(1+x) = 0.69314718055994530942
+      x = 2.5: x W = 2.0120418273438617585 (= int ln(1+t) d_p t, diff 0.0);  (1-p) U = 1.6536614024777960222 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 1.2527629684953679957   x D_p[(1-p) U] = 1.2527629684953679957   ln(1+x) = 1.2527629684953679957
+      => both are Jackson antiderivatives of ln(1+x): W against dt (Haar = area measure),
+         U against dt/t (dilation-invariant). Not Legendre duals. f = symmetric-node U, x -> x/q, times h.

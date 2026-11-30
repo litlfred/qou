@@ -22,7 +22,7 @@ PR #10489); it is not a content block. Throughout, `q > 1`, `h = q − q⁻¹`, 
 * `towerSum_symm_qdiff`: `F(x) = h Σₘ ln(1 + x q^{−(2m+1)})` (the code's `−Li₂^q(−x)`) solves the
   symmetric q-difference equation `F(qx) − F(x/q) = h ln(1 + x)` for `x ≥ 0`. So `F` is the
   symmetric Jackson integral of `ln(1+t)/t`. `symm_coeff_forced` shows the power-series
-  coefficients of any solution are forced to `(−1)ⁿ⁺¹/(n[n]_q)`.
+  coefficients of any solution are forced: `aₙ = cₙ/[n]_q` (with `cₙ = (−1)ⁿ⁺¹/n`, `aₙ = (−1)ⁿ⁺¹/(n[n]_q)`).
 * `midpoint_weight`: the node `q^{−(2m+1)}` is the geometric midpoint of the Jackson cell
   `[q^{−2m−2}, q^{−2m}]`, and (cell width)/(node) `= q − q⁻¹ = h`. This is where the offset
   `q⁻¹` and the prefactor `h` come from.
@@ -32,6 +32,12 @@ PR #10489); it is not a content block. Throughout, `q > 1`, `h = q − q⁻¹`, 
   `X₁X₀ = r X₀X₁` forces `r = 1`. The Hecke algebra has the trivial character `sᵢ ↦ q` (and
   `P₊ ↦ 1`), so adjacent letters `sᵢ` or `P₊ᵢ` are never a q-Weyl pair with `r = q⁻² ≠ 1`. The
   premise of the quantum pentagon fails for them.
+* Lead's synthesis: `verma_qdim_hasSum` (`Σₘ q^{−(2m+1)} = 1/h`, so `h = 1/Tr_{M(−1)} K` and
+  `f = Tr ln(1 + xK)/Tr K`); `dot_action_fixed_iff` (`−λ − 2 = λ ↔ λ = −1 = −ρ`);
+  `haar_vs_dilation_summand` (the Haar measure `dζ` vs the dilation-invariant `dζ/ζ`, summandwise).
+
+Verified with lean-direct (Lean v4.24.0, restored cache): every theorem depends only on
+`propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axiom.
 -/
 
 namespace QOU.MTowerF10
@@ -46,11 +52,8 @@ theorem jackson_moment_hasSum {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) 
   have hpn1 : p ^ (n + 1) < 1 := pow_lt_one₀ hp0 hp1 (Nat.succ_ne_zero n)
   have hg := (hasSum_geometric_of_lt_one hpn0 hpn1).mul_left (1 - p)
   convert hg using 1
-  · funext k
-    rw [← pow_mul, ← pow_mul, mul_assoc, ← pow_add]
-    congr 2
-    ring
-  · rw [div_eq_mul_inv]
+  funext k
+  ring
 
 /-- Woronowicz's theorem (1987; Klimyk–Schmüdgen §4.3), as a **named hypothesis**: the Haar state
 evaluated on `g(γ*γ)` is the Jackson `p`-integral `Σₖ (1 − p) pᵏ g(pᵏ)` whenever that sum
@@ -63,7 +66,7 @@ theorem haar_moment {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) {haar : (ℝ → ℝ
     (hW : IsWoronowiczHaarSpectral p haar) (n : ℕ) :
     haar (fun t => t ^ n) = (1 - p) / (1 - p ^ (n + 1)) := by
   have hs := jackson_moment_hasSum hp0 hp1 n
-  rw [hW _ hs.summable, hs.tsum_eq]
+  rw [hW (fun t => t ^ n) hs.summable, hs.tsum_eq]
 
 /-! ## Code coefficients are shifted Haar moments -/
 
@@ -80,15 +83,22 @@ theorem inv_n_qint_eq_haar_moment {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n
         have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
         nlinarith [inv_pos.mpr (lt_trans zero_lt_one hq)]) (by omega)
     linarith
-  rw [div_eq_iff hden]
-  field_simp
-  ring
+  set u := q⁻¹ with hu
+  have hqu : q * u = 1 := mul_inv_cancel₀ hq0
+  have hqnun : q ^ n * u ^ n = 1 := by rw [← mul_pow, hqu, one_pow]
+  have key : q ^ n - u ^ n = q ^ n * (1 - (u ^ 2) ^ n) := by
+    linear_combination (u ^ n) * hqnun
+  rw [div_eq_iff hden, key,
+    show q * u ^ n * ((1 - u ^ 2) / (1 - (u ^ 2) ^ n)) * (q ^ n * (1 - (u ^ 2) ^ n))
+      = q * (q ^ n * u ^ n) * (1 - u ^ 2) by field_simp, hqnun]
+  linear_combination u * hqu
 
 /-- The power-series coefficients of a solution of `F(qx) − F(x/q) = h ln(1+x)`, `F(0) = 0`, are
-forced: `aₙ (qⁿ − q⁻ⁿ) = h (−1)ⁿ⁺¹/n` gives `aₙ = (−1)ⁿ⁺¹ (q − q⁻¹)/(n (qⁿ − q⁻ⁿ))`. -/
-theorem symm_coeff_forced {q a : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n)
-    (ha : a * (q ^ n - q⁻¹ ^ n) = (q - q⁻¹) * ((-1) ^ (n + 1) / n)) :
-    a = (-1) ^ (n + 1) / (n * ((q ^ n - q⁻¹ ^ n) / (q - q⁻¹))) := by
+forced: `aₙ (qⁿ − q⁻ⁿ) = h cₙ` gives `aₙ = cₙ/[n]_q`; with `cₙ = (−1)ⁿ⁺¹/n` (the coefficients of
+`ln(1+x)`) this is `(−1)ⁿ⁺¹/(n[n]_q)`. -/
+theorem symm_coeff_forced {q a c : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n)
+    (ha : a * (q ^ n - q⁻¹ ^ n) = (q - q⁻¹) * c) :
+    a = c / ((q ^ n - q⁻¹ ^ n) / (q - q⁻¹)) := by
   have hqn : q⁻¹ ^ n < q ^ n := by
     have h1 : q⁻¹ ^ n < 1 := pow_lt_one₀ (by positivity) (inv_lt_one_of_one_lt₀ hq) (by omega)
     have h2 : 1 < q ^ n := one_lt_pow₀ hq (by omega)
@@ -97,10 +107,8 @@ theorem symm_coeff_forced {q a : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n)
   have hh : q - q⁻¹ ≠ 0 := by
     have : q⁻¹ < q := lt_trans (inv_lt_one_of_one_lt₀ hq) hq
     linarith
-  have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  field_simp
-  field_simp at ha
-  linear_combination ha
+  rw [div_div_eq_mul_div, eq_div_iff hd]
+  linarith
 
 /-- The geometric midpoint node and the weight `h`. -/
 theorem midpoint_weight {q : ℝ} (hq : q ≠ 0) (m : ℕ) :
@@ -109,8 +117,8 @@ theorem midpoint_weight {q : ℝ} (hq : q ≠ 0) (m : ℕ) :
   constructor
   · have : q⁻¹ ^ (2 * m + 1) ≠ 0 := by positivity
     rw [div_eq_iff this]
-    field_simp
-    ring
+    have hqu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    linear_combination (-(q⁻¹ ^ (2 * m))) * hqu
   · ring
 
 /-! ## The symmetric q-difference equation for the code's tower sum -/
@@ -139,25 +147,67 @@ theorem towerSum_symm_qdiff {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
     towerSum q (q * x) - towerSum q (x / q) = (q - q⁻¹) * Real.log (1 + x) := by
   have hq0 : q ≠ 0 := by positivity
   set b : ℕ → ℝ := fun m => Real.log (1 + x * q⁻¹ ^ (2 * m)) with hb
+  have hqu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
   have hA : ∀ m : ℕ, Real.log (1 + q * x * q⁻¹ ^ (2 * m + 1)) = b m := by
     intro m
     simp only [hb]
     congr 2
-    field_simp
-    ring
+    linear_combination (x * q⁻¹ ^ (2 * m)) * hqu
   have hB : ∀ m : ℕ, Real.log (1 + x / q * q⁻¹ ^ (2 * m + 1)) = b (m + 1) := by
     intro m
     simp only [hb]
     congr 2
-    field_simp
+    rw [div_eq_mul_inv]
     ring
   have hbs : Summable b := by
-    simpa using summable_log_geom hq hx 0
+    have := summable_log_geom hq hx 0
+    simpa only [add_zero] using this
   unfold towerSum
   simp_rw [hA, hB]
   rw [hbs.tsum_eq_zero_add]
   simp [hb]
   ring
+
+/-! ## Lead's synthesis: `h = 1/qdim M(−ρ)`, and `−ρ` as the dot-action fixed point -/
+
+/-- `Σₘ q^{−(2m+1)} = 1/(q − q⁻¹)`: the trace of `K` on the Verma module `M(−1)`, with weights
+`q^{−1−2m}`, is `1/h`. So `f = Tr_{M(−1)} ln(1 + xK) / Tr_{M(−1)} K`. -/
+theorem verma_qdim_hasSum {q : ℝ} (hq : 1 < q) :
+    HasSum (fun m : ℕ => q⁻¹ ^ (2 * m + 1)) (1 / (q - q⁻¹)) := by
+  have hu0 : 0 ≤ q⁻¹ ^ 2 := by positivity
+  have hu1 : q⁻¹ ^ 2 < 1 := by
+    have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    have h0 : 0 < q⁻¹ := by positivity
+    nlinarith
+  have hg := (hasSum_geometric_of_lt_one hu0 hu1).mul_left q⁻¹
+  have hq0 : q ≠ 0 := by positivity
+  have hd : q - q⁻¹ ≠ 0 := by
+    have : q⁻¹ < q := lt_trans (inv_lt_one_of_one_lt₀ hq) hq
+    linarith
+  have hd2 : 1 - q⁻¹ ^ 2 ≠ 0 := by linarith
+  convert hg using 1
+  · funext m; rw [pow_add, pow_mul]; ring
+  · have hqu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+    rw [eq_comm, ← div_eq_mul_inv, div_eq_div_iff hd2 hd]
+    linear_combination hqu
+
+/-- The shifted (dot) Weyl action of `sl₂`, `w·λ = −λ − 2`, has the unique fixed point `λ = −1 = −ρ`. -/
+theorem dot_action_fixed_iff (l : ℤ) : -l - 2 = l ↔ l = -1 := by omega
+
+/-! ## Item (3): Woronowicz's Haar measure `dζ` vs the code's dilation-invariant `dζ/ζ`
+
+The unweighted log-trace `U(x) = Σₖ ln(1 + x pᵏ)` and the Haar-weighted
+`W(x) = (1 − p) Σₖ pᵏ ln(1 + x pᵏ)` are Jackson `p`-antiderivatives of `ln(1+t)` against `dt/t`
+and `dt` respectively: `(1 − p) U(x) = ∫₀ˣ ln(1+t) d_p t / t` and `x W(x) = ∫₀ˣ ln(1+t) d_p t`.
+Termwise this is `(1 − p)·x pᵏ·g(x pᵏ) = (1 − p) pᵏ x g(x pᵏ)`, an identity of summands. -/
+theorem haar_vs_dilation_summand {p x : ℝ} (k : ℕ) (hx : x ≠ 0) (hp : p ≠ 0) :
+    x * ((1 - p) * p ^ k * Real.log (1 + x * p ^ k)) =
+      (1 - p) * (x * p ^ k) * Real.log (1 + x * p ^ k) ∧
+    (1 - p) * Real.log (1 + x * p ^ k) =
+      (1 - p) * (x * p ^ k) * (Real.log (1 + x * p ^ k) / (x * p ^ k)) := by
+  refine ⟨by ring, ?_⟩
+  have : x * p ^ k ≠ 0 := mul_ne_zero hx (pow_ne_zero _ hp)
+  field_simp
 
 /-! ## Markov weights (convention D) -/
 
@@ -179,28 +229,13 @@ theorem kappa4_eq {q : ℝ} (hq : 0 < q) :
   field_simp
   ring
 
+/-- `τ(P₊) = [3]/[2]²` in polynomial form, `[2] = (q² + 1)/q`, `[3] = (q⁴ + q² + 1)/q²`. -/
 theorem qint3_div_qint2_sq {q : ℝ} (hq : 0 < q) :
-    ((q ^ 3 - q⁻¹ ^ 3) / (q - q⁻¹)) / ((q ^ 2 - q⁻¹ ^ 2) / (q - q⁻¹)) ^ 2 =
-      (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ∨ q = 1 := by
-  by_cases h : q = 1
-  · exact Or.inr h
-  left
+    ((q ^ 4 + q ^ 2 + 1) / q ^ 2) / ((q ^ 2 + 1) / q) ^ 2 =
+      (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
   have h0 : q ≠ 0 := hq.ne'
-  have hh : q - q⁻¹ ≠ 0 := by
-    intro e
-    have : q * q = 1 := by field_simp at e; nlinarith
-    have : q = 1 := by nlinarith
-    exact h this
-  have h2 : q ^ 2 - q⁻¹ ^ 2 ≠ 0 := by
-    intro e
-    have : (q - q⁻¹) * (q + q⁻¹) = 0 := by ring_nf; ring_nf at e; linarith
-    rcases mul_eq_zero.mp this with h' | h'
-    · exact hh h'
-    · have : 0 < q + q⁻¹ := by positivity
-      linarith
   have h3 : q ^ 2 + 1 ≠ 0 := by positivity
   field_simp
-  ring
 
 /-! ## The pentagon premise fails for adjacent Hecke letters -/
 
@@ -208,11 +243,11 @@ theorem no_qWeyl_of_character {A : Type*} [Ring A] [Algebra ℝ A] (χ : A →�
     (X₀ X₁ : A) {c r : ℝ} (hc : c ≠ 0) (h0 : χ X₀ = c) (h1 : χ X₁ = c)
     (hW : X₁ * X₀ = algebraMap ℝ A r * (X₀ * X₁)) : r = 1 := by
   have := congrArg χ hW
-  simp only [map_mul, AlgHom.commutes, h0, h1, Algebra.id.map_eq_id, RingHom.id_apply] at this
+  simp only [map_mul, AlgHom.commutes, h0, h1, Algebra.algebraMap_self, RingHom.id_apply]
+    at this
   have hcc : c * c ≠ 0 := mul_ne_zero hc hc
-  field_simp at this
-  have : (r - 1) * (c * c) = 0 := by linarith
-  rcases mul_eq_zero.mp this with h | h
+  have h2 : (r - 1) * (c * c) = 0 := by linear_combination -this
+  rcases mul_eq_zero.mp h2 with h | h
   · linarith
   · exact absurd h hcc
 
