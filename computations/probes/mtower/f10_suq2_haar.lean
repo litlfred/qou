@@ -315,3 +315,105 @@ theorem gas_site_shift {q x : ℝ} (hq : q ≠ 0) (N : ℕ) :
   rw [Finset.prod_range_succ', Finset.prod_congr rfl (fun y _ => hs y), h0, mul_comm]
 
 end QOU.MTowerF10
+
+namespace QOU.MTowerF10
+
+/-! ## F10c: why `M(−ρ)` — bar covariance selects the weight and the symmetric q-integer
+
+`(c)`: on the Verma family `M(λ)` (K-weights `q^{λ−2m}`) the K-normalised log-determinant has
+coefficients `Tr K^n / (n Tr K) = q^{(n−1)(λ+1)}/(n[n]_q)` (`verma_coeff`, with `t = q^λ`). They are
+bar-invariant (`q ↦ q⁻¹`) iff `λ = −1` (`bar_selects_rho`). `(d)`: Markov stabilisation at
+`z_D` forces the def's framing prefactor `q^{−n−2w}` (`stabilisation_forces_framing`), and the
+per-strand exponent `−1` is exactly bar covariance of `(1+q²)ⁿ q^{an}` (`bar_prefactor_iff`).
+`bar_zD`: `bar z_D = z_D − h`, the generator step of `τ_D(bar x) = bar τ_D(x)`. -/
+
+theorem rpow_inj_of_one_lt {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
+  le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
+
+theorem verma_coeff {q t : ℝ} (hq : 1 < q) (ht : 0 < t) (k : ℕ) :
+    t ^ (k + 1) / (1 - (q⁻¹ ^ 2) ^ (k + 1)) / (t / (1 - q⁻¹ ^ 2)) =
+      (t * q) ^ k * ((q - q⁻¹) / (q ^ (k + 1) - q⁻¹ ^ (k + 1))) := by
+  have hq0 : q ≠ 0 := by positivity
+  have hu1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hu0 : 0 < q⁻¹ := by positivity
+  have hA : 1 - (q⁻¹ ^ 2) ^ (k + 1) ≠ 0 := by
+    have : (q⁻¹ ^ 2) ^ (k + 1) < 1 := pow_lt_one₀ (by positivity) (by nlinarith) (by omega)
+    linarith
+  have hB : 1 - q⁻¹ ^ 2 ≠ 0 := by nlinarith
+  have hqnun : q ^ (k + 1) * q⁻¹ ^ (k + 1) = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
+  rw [inv_n_qint_eq_haar_moment hq (by omega : 1 ≤ k + 1)]
+  rw [show (t * q) ^ k * (q * q⁻¹ ^ (k + 1) * ((1 - q⁻¹ ^ 2) / (1 - (q⁻¹ ^ 2) ^ (k + 1))))
+      = t ^ k * (q ^ (k + 1) * q⁻¹ ^ (k + 1)) * ((1 - q⁻¹ ^ 2) / (1 - (q⁻¹ ^ 2) ^ (k + 1))) by ring,
+    hqnun]
+  field_simp
+  ring
+
+/-- Bar invariance of the `n = 2` coefficient `q^{λ+1}/[2]` (`[2]` is bar-invariant) selects `λ = −1`. -/
+theorem bar_selects_rho {q l : ℝ} (hq : 1 < q) :
+    q ^ (-(l + 1)) = q ^ (l + 1) ↔ l = -1 := by
+  constructor
+  · intro h
+    have := rpow_inj_of_one_lt hq h
+    linarith
+  · rintro rfl
+    norm_num
+
+/-- Duplicates the corpus theorem
+`HeckeTemperleyLieb/MarkovZFullBarCondition.lean` `zD_full_bar_covariant` (the cited source;
+convention C fails it, `zC_fails_fullBar`). Kept here only so this probe file is self-contained. -/
+theorem bar_zD {q : ℝ} (hq : 0 < q) :
+    q⁻¹ ^ 3 / (q⁻¹ ^ 2 + 1) = q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) := by
+  have h0 : q ≠ 0 := hq.ne'
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  rw [inv_pow, inv_pow]
+  field_simp
+  ring
+
+/-- Stabilisation data at `z_D`: `(1 + q²) z_D = q³` and `(1 + q²)(z_D − h) = q⁻¹`. -/
+theorem stabilisation_data {q : ℝ} (hq : 0 < q) :
+    (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 3 ∧
+      (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = q⁻¹ := by
+  have h0 : q ≠ 0 := hq.ne'
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  constructor <;> field_simp <;> ring
+
+/-- Invariance of `(1+q²)ⁿ q^{an+bw} τ` under positive (`q^{a+b}·q³ = 1`) and negative
+(`q^{a−b}·q⁻¹ = 1`) stabilisation forces `a = −1`, `b = −2`: the def's `q^{−n−2w}`. -/
+theorem stabilisation_forces_framing {q a b : ℝ} (hq : 1 < q)
+    (hpos : q ^ (a + b) = q ^ (-3 : ℝ)) (hneg : q ^ (a - b) = q ^ (1 : ℝ)) :
+    a = -1 ∧ b = -2 := by
+  have h1 := rpow_inj_of_one_lt hq hpos
+  have h2 := rpow_inj_of_one_lt hq hneg
+  constructor <;> linarith
+
+/-- Bar covariance of the per-strand prefactor: `bar((1+q²) q^a) = (1+q²) q^a` iff `a = −1`, and
+then the prefactor is `[2] = q + q⁻¹`. -/
+theorem bar_prefactor_iff {q a : ℝ} (hq : 1 < q) :
+    (1 + q⁻¹ ^ 2) * q ^ (-a) = (1 + q ^ 2) * q ^ a ↔ a = -1 := by
+  have hq0 : 0 < q := by linarith
+  have hk : 1 + q⁻¹ ^ 2 = q ^ (-2 : ℝ) * (1 + q ^ 2) := by
+    rw [Real.rpow_neg hq0.le, show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    field_simp
+    ring
+  have hpos : 0 < 1 + q ^ 2 := by positivity
+  rw [hk]
+  constructor
+  · intro h
+    have h' : q ^ (-2 - a) = q ^ a := by
+      rw [show (-2 - a) = (-2 : ℝ) + -a by ring, Real.rpow_add hq0]
+      have := h
+      field_simp at this ⊢
+      nlinarith [this]
+    have := rpow_inj_of_one_lt hq h'
+    linarith
+  · rintro rfl
+    have h2 : q ^ (-2 : ℝ) = (q ^ 2)⁻¹ := by
+      rw [Real.rpow_neg hq0.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    rw [neg_neg, Real.rpow_one, Real.rpow_neg_one, h2]
+    field_simp
+
+theorem per_strand_qdim {q : ℝ} (hq : q ≠ 0) : (1 + q ^ 2) * q⁻¹ = q + q⁻¹ := by
+  field_simp
+  ring
+
+end QOU.MTowerF10
