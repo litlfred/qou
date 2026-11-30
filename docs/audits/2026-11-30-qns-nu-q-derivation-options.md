@@ -54,6 +54,22 @@ integrality excludes ½).
    re-expressed. The q-NS equation as written carries **both** −dQ_q and
    ν_qΔ_qv, which would double-count the same term.
 
+## 0a. Status after the parallel routes (2026-11-30 ~12:45Z)
+
+| route | where | result | value | m = 1? |
+|---|---|---|---|---|
+| A: Jackson truncation | PR #10497, `JacksonTruncation.lean` | ν_A = ½ℏ_q·w(1−C). The corpus forward Jackson gives −½(q−1)w (anti-diffusive); the corpus q-connection gives 0. | state-dependent; ℏ_q/2 needs two non-corpus choices | no |
+| B*: crossing as collision | PR #10499, `HeckeStochasticTick.lean`, memo `2026-11-30-qns-nu-q-route-b-star.md` | Scoped negative (a). The corpus's own stochastic crossing (`prop:hecke-markov-transition`, coin p₋ = 1/(q²+1)) is **not** a braid rep. σ/q is a braid rep but is non-embeddable (det = −q⁻² < 0, so an intrinsically discrete tick). Transport number g: R1 Poisson q⁻¹/[2]_q, brickwork 1/(2q²), BGK q²/2. R2 Poisson [2]_q/(2q), brickwork 0, BGK tanh(ln q)/2. | **½ = the fair coin at q = 1** (every R1 value has g(1) = ½); no clock gives ½ identically. τ = δt is not forced. | no. Chart (1,1) gives m = ℏ_q; chart (1, t_P) gives m = 1/ℏ_q, ν ~ ℏ_q·g. Neither is forced. |
+| C: Euclidean Cole–Hopf | this PR, `EuclideanColeHopf.lean` | Exact: Bohm −2μ² ⇔ Burgers ν = μ (lattice form: Gärtner microscopic Cole–Hopf, ASEP session A5). Matches cond-mat/9802013 eqs. (13)–(14). | ν = √(Bohm coeff./2): ℏ_q/2 at the written Q_q | inherits m from Q_q, which is the m = 1 Madelung form: **conditional, not derived** |
+| M: mass | owner: "Let B* decide" | B* bears on M but does not settle it (item 4 of B*). | — | open |
+
+**Synthesis (judgement).** Across A, B* and C, the **½ has a structural source**:
+- the Taylor ½ (A);
+- the fair coin / symmetric half of the crossing (B*);
+- the √ of the Bohm coefficient (C).
+
+The **ℏ_q, the mass and the chart** are not forced by any route. No route derives ν_q = ℏ_q/2 exactly. C reproduces it only *given* the paper's Q_q, which itself assumes m = 1 (§0.1). By the owner's rule (*"it m=1 is result---- warn me"*) this is flagged: **C's ℏ_q/2 rests on m = 1, which is the paper's assumption, not a result.** `qou-0nqs` stays open.
+
 ## 1. Corpus-grep (paths 0–7) for this memo's new surfaces
 
 | path | searched | found |
