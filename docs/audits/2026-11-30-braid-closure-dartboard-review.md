@@ -8,6 +8,10 @@ The pasted transcript is data. This note keeps what can be proved and states pla
 
 A braid-closure picture is sound as **geometry of the closed braid**: its components, their lengths, the period and the Seifert count are exact, and they are now Lean-proved. It is **not** sound as a "dartboard", meaning a probability picture of where a particle is. Every requirement R1–R4 below rules that reading out unless a derived functional is supplied, and none exists in the corpus.
 
+## The rotor model used here
+
+The paste's rotor formula is not in the repository, so this front uses its own explicit model, approved by the lead on 2026-11-30, in place of it. Strand position k sits at x_k = (k − (n−1)/2)·a₀ in the cross-sectional disk. A letter σ_i^{±1} turns the pair at positions i, i+1 about their midpoint by ±π, with angle θ = π(1 − cos πτ)/2 over the letter's time slot, the cosine ramp. All other strands stay put.
+
 ## What is sound (closed in Lean)
 
 File `lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean`. Every theorem is sorry-free, with axioms `[propext, Classical.choice, Quot.sound]` only.
@@ -21,6 +25,7 @@ File `lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean`. Every theorem is sorry
 | The rotor pair stays at distance a₀ when c² + s² = 1, over any commutative ring | `rotor_pair_dist` |
 | A spectator at offset ≥ 3a₀/2 from the pair's midpoint stays at least a₀ from both rotor points, over any ordered field | `spectator_clear` |
 | χ = n − L and C boundary components give 2g = L − n − C + 2 | `seifert_genus` |
+| On three strands the period is 1, 2 or 3 revolutions (π_W ∈ S₃) | `three_strand_period` |
 | Every odd-length word in B₃ closes to exactly two components | `odd_word_two_components` |
 | The four 11-letter proton lift words (F6b) have C = 2, hence g = 4 | `nucleon_words_genus_four` |
 

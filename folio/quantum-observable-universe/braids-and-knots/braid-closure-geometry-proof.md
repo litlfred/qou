@@ -4,4 +4,4 @@
 
 *Item 3.* Euler characteristic counts $n$ disks and $L$ bands. A connected orientable surface with genus $g$ whose border consists of $C$ circles has $\chi = 2 - 2g - C$, and solving gives the formula.
 
-*Item 4.* Each letter contributes one transposition to $\pi_W$, so $\operatorname{sign}\pi_W = (-1)^L$. An odd permutation of three points is a transposition, which has one cycle of length 2 and one fixed point, so $C = 2$. The four eleven-letter lift words recorded for the colour-tower computation are instances: $\chi = -8$ and $g = 4$.
+*Item 4.* Every element of $S_3$ is the identity, a transposition or a 3-cycle, so it satisfies $\sigma^2 = 1$ or $\sigma^3 = 1$, and its order divides $2$ or $3$. Each letter contributes one transposition to $\pi_W$, so $\operatorname{sign}\pi_W = (-1)^L$. An odd permutation of three points is a transposition, which has one cycle of length 2 and one fixed point, so $C = 2$. The four eleven-letter lift words recorded for the colour-tower computation are instances: $\chi = -8$ and $g = 4$.

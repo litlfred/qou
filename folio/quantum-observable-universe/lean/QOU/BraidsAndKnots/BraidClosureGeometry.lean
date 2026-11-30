@@ -22,6 +22,7 @@ is combinatorics or algebra; no topology is formalised.
 * `seifert_genus`: for the surface of `n` disks and `L` bands (Seifert's surface of the closed
   braid, `χ = n − L`) with `C` boundary components, `2 − 2g − C = n − L` gives
   `2g = L − n − C + 2`. That Seifert's algorithm produces this surface is cited, not formalised.
+* `three_strand_period`: on three strands the period is 1, 2 or 3 revolutions.
 * `odd_word_two_components`: every word of odd length in `B₃` closes to exactly two components,
   so its braid Seifert surface has genus `(L − 3)/2`; for `L = 11` this is `4`. The value depends
   only on `L`, not on which nucleon word is taken (`nucleon_words_genus_four`).
@@ -168,5 +169,22 @@ theorem nucleon_words_genus_four :
     simp only [protonWords, List.mem_cons, List.mem_nil_iff, or_false] at hW
     rcases hW with rfl | rfl | rfl | rfl <;> rfl
   refine ⟨hlen, odd_word_two_components W (by rw [hlen]; decide), fun g hg => by linarith⟩
+
+/-- **Three strands: the period is 1, 2 or 3 revolutions.** Every element of `S₃` satisfies
+`σ² = 1` or `σ³ = 1`, so `lcm ℓ_c = orderOf π_W ∈ {1, 2, 3}`. -/
+theorem three_strand_period (W : List (Letter 3)) :
+    (componentLengths W).lcm = 1 ∨ (componentLengths W).lcm = 2 ∨
+      (componentLengths W).lcm = 3 := by
+  rw [lcm_componentLengths]
+  have h : ∀ σ : Perm (Fin 3), σ ^ 2 = 1 ∨ σ ^ 3 = 1 := by decide
+  have hpos : 0 < orderOf (strandPerm W) := orderOf_pos _
+  generalize hk : orderOf (strandPerm W) = k at hpos
+  rcases h (strandPerm W) with h | h
+  · have hd : k ∣ 2 := hk ▸ orderOf_dvd_of_pow_eq_one h
+    have := Nat.le_of_dvd (by norm_num) hd
+    interval_cases k <;> simp_all
+  · have hd : k ∣ 3 := hk ▸ orderOf_dvd_of_pow_eq_one h
+    have := Nat.le_of_dvd (by norm_num) hd
+    interval_cases k <;> simp_all
 
 end QOU.BraidsAndKnots.BraidClosure

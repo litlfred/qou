@@ -11,7 +11,7 @@ export default proof({
       kind: "status",
       date: "2026-11-30",
       body:
-        "Lean by item: 1: `strandPerm`, `componentLengths`, `sum_componentLengths`, `lcm_componentLengths`, `period_iff` (Mathlib `Equiv.Perm.lcm_cycleType`, `Equiv.Perm.partition`); 2: `rotor_pair_dist`, `spectator_clear`; 3: `seifert_genus`; 4: `sign_strandPerm`, `odd_word_two_components`, `nucleon_words_genus_four`.",
+        "Lean by item: 1: `strandPerm`, `componentLengths`, `sum_componentLengths`, `lcm_componentLengths`, `period_iff` (Mathlib `Equiv.Perm.lcm_cycleType`, `Equiv.Perm.partition`); 2: `rotor_pair_dist`, `spectator_clear`; 3: `seifert_genus`; 4: `three_strand_period`, `sign_strandPerm`, `odd_word_two_components`, `nucleon_words_genus_four`.",
     },
   ],
 });
