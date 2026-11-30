@@ -12,7 +12,7 @@
   ],
   "label": "conj:mtower-radial-trace-log",
   "kind": "conjecture",
-  "title": "The slot functional as a trace-log over framed one-strand levels",
+  "title": "The slot functional comes from the framed one-strand levels of the mass identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
     "papers/quantum-observable-universe/blocks/def-mass-identity"

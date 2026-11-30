@@ -12,7 +12,7 @@
   ],
   "label": "prop:mtower-q-base",
   "kind": "proposition",
-  "title": "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the convention-D Markov parameter",
+  "title": "The $q$-base expansion of $\\mathrm{Li}_2^q$ as a symmetric Jackson integral, the radial weights and the convention-D Markov parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower"

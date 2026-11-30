@@ -23,7 +23,7 @@
     "electrical-network",
     "kron-reduction"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Ladder.q_fixed_point",
+  "leanRef": "qou:QOU.MTower.F8.star_defect_eq_mesh",
   "text": "mtower-network-reading.md",
   "provenance": "authored"
 }
