@@ -1,0 +1,7 @@
+The [colour–fidelity mass tower](#def:mass-tower-colour-fidelity) replaces the two-term form of [the mass endomorphism tower conjecture](#conj:mass-endomorphism-tower) in three ways.
+
+1. **No $z^2$ pair term.** In the grouped Markov trace the connected two-slot cumulant vanishes identically. The weight $z^2$ is the disconnected moment, and the connected pair term enters with derived coefficient $1$ ([Markov moves](#prop:mtower-markov-moves)). The old pair term is therefore refuted as a derived term.
+2. **No product term.** The descended term $\lvert\prod_i \hat V_i\rvert$ adds a value of a partition function (a trace) to values of a free energy (the dilogarithm sums). In the new form every term is a free-energy term $f(x_k)$.
+3. **The slot functional acts on conjugation- and Markov-invariant data.** The fidelity ratios $\hat R_k$ come from the colour-$k$ Markov states, which are invariant under conjugation and the framed Markov moves ([framed colour tower](#prop:mtower-framed-colour-tower)). The per-generator volumes $\hat V_i$ are not.
+
+The new form is not yet a working mass formula. Production compute still evaluates the two-term form. On the nuclei tested, truncated at $K \le 4$ colours, the binding of the new form falls one to two orders of magnitude short. Multi-strand fusion is expected to change this and is under study. No value of the new form is adopted as a prediction.
