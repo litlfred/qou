@@ -71,7 +71,7 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
     </bpmn:serviceTask>
 
     <bpmn:serviceTask id="Task_QueryDatabases" name="Query DOI, arXiv, PubMed,&#10;Scholar &amp; data registries">
-      <bpmn:documentation>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates.</bpmn:documentation>
+      <bpmn:documentation>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates. arXiv is fetched from export.arxiv.org (api/query, pdf, src), which cloud sessions can reach; arxiv.org itself is blocked (owner, 2026-11-30).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="evidence-gathering-and-provenance" />
         <cat-harness.processes:bean op="note" />
