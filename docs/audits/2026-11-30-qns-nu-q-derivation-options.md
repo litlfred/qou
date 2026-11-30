@@ -189,7 +189,8 @@ normalisation without a choice. The cost is items (i)–(iv).
   coefficient −2μ² is **exactly** viscous Burgers with ν = μ after
   `w = u − μ∂ log ρ` (C1). The density then obeys a backward diffusion
   (Bernstein two-time structure, L3). With the ½ℏ_q² coefficient, μ = ℏ_q/2 (C3).
-- **Cost:** medium: an n-D, DEC version and a Lean proof of the 1-D identity. **Risk:** medium.
+- **Lean (done, sorry-free):** `QOU/FluidDynamics/EuclideanColeHopf.lean` — `burgers_of_euclidean_madelung` (needs `2 ≠ 0`, `ρ ≠ 0`) and `density_of_shift`, at jet level (chain-rule step not formalised). Matches eqs. (13)–(14) of the ingested cond-mat/9802013.
+- **Cost (remaining):** medium: the n-D / DEC version. **Risk:** medium.
   (i) Real-time sign: fails (C2). (ii) The result says the q-NS equation should
   carry `Q_q` **or** `ν_qΔv`, not both. That is a statement change, owner-gated.
   (iii) It inherits Option M.

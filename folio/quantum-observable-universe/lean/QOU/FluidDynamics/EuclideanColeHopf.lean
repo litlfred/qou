@@ -49,7 +49,8 @@ def wT (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) : K :=
   uT μ r₀ r₁ r₂ r₃ u₀ u₁ - μ * dxLogRhoT r₀ r₁ r₂ u₀ u₁ u₂
 
 /-- **Euclidean Cole–Hopf.** The shifted velocity solves viscous Burgers with `ν = μ`. -/
-theorem burgers_of_euclidean_madelung (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) (h₀ : r₀ ≠ 0) :
+theorem burgers_of_euclidean_madelung (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) (h₀ : r₀ ≠ 0)
+    (h₂ : (2 : K) ≠ 0) :
     wT μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ + w μ r₀ r₁ u₀ * wX μ r₀ r₁ r₂ u₁
       - μ * wXX μ r₀ r₁ r₂ r₃ u₂ = 0 := by
   unfold wT uT bohmJet dxLogRhoT w wX wXX
