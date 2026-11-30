@@ -87,6 +87,7 @@ import HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
 import HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QuantumDilogarithmInfinite
+import QOU.Transcendental.Information.SingleKnotPressure
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
 import QCalculus.ModularDoubleShiftCocycle
