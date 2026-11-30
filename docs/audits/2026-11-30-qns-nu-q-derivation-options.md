@@ -93,6 +93,18 @@ integrality excludes ½).
 - The table's eigenvalues become channel probabilities.
 - O3: β_q = 1/ℏ_q and β = ln q are two different quantities; a notation-collision entry is added, with no rename.
 
+**Carriers for a vector velocity (item (iv); owner rulings "B* vector velocity", "2 3", "Test punctured plane", "Un-park (Rec.)"; closed by "Close as negative (Rec.)")**:
+
+| carrier | PR | result |
+|---|---|---|
+| multi-species U_q(gl_N) lift | #10501 | N−1 exact copies of the 1-D model; the "vector" is in species space; D acts on the osmotic part of w |
+| d-dim lattice of crossings (electrical) | #10499 §10 | the corpus sign is e_i = q − σ_i, δ = +[2]_q, crossing a = −q⁻¹ (only σ is stochastic). On ℤ^d: isotropic g·I_d. **With the velocity as the stirred label, ∂_t⟨j⟩ = p₋Δ⟨j⟩ exactly: ν = D acts on j = ρu** (no streaming, so no advection or pressure term) |
+| surface braids | #10501 | closed surface ⇒ q = 1 forced (ℏ_q = 0); annulus = 1-D ring; DAHA works only at fixed n |
+| punctured plane | #10499 §11 | one puncture = a free reservoir parameter; ≥ 2 punctures ⇒ q = 1; interior punctures are not stochastic for q > 1 |
+| KMO 3-D R / TAZRP | #10501 §12 (sources: library/arxiv-1506.04490v3 … -1604.08304v4) | the 3-D R is stochastic in **no gauge** for q ≠ 0 (Lean `rblock11_no_stochastic_gauge`); every KMO process is 1-D; the 3-D R builds the steady state, not the dynamics |
+
+Net: in every carrier the value is g(q) with g(1) = ½ (the fair coin). There is no exact ℏ_q/2. The implied mass → ℏ_q; **m = 1 is never implied**. Item (iv) is closed as a recorded negative.
+
 **Synthesis (judgement).** Across A, B* and C, the **½ has a structural source**:
 - the Taylor ½ (A);
 - the fair coin / symmetric half of the crossing (B*);

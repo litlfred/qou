@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-electrical-network",
     "papers/quantum-observable-universe/blocks/prop-kron-reduction"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kennelly-stellar-exact"
+  ],
   "cites": [
     "references/kennelly1899",
     "references/curtis-ingerman-morrow1998"

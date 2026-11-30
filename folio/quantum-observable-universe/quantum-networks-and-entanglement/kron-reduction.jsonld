@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electrical-network"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kron-reduction"
+  ],
   "cites": [
     "references/dorfler-bullo2013",
     "references/kennelly1899",

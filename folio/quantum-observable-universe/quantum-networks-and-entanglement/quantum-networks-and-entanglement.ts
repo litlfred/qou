@@ -28,8 +28,11 @@ export default chapter({
       blocks: [
         "electrical-network",
         "kron-reduction",
+        "kron-reduction-proof",
         "kennelly-stellar-exact",
+        "kennelly-stellar-exact-proof",
         "kron-tower-resistance",
+        "kron-tower-resistance-proof",
         "electrical-network-bridge",
       ],
     }),
