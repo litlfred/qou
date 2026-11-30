@@ -228,7 +228,9 @@ for L in range(3, 7):
         gapN = min(sp.re(r) for r in roots)
         gap1 = 1 + qv**-2 - 2 * qv**-1 * sp.cos(sp.pi / L)
         ok &= abs(gapN - sp.N(gap1, 40)) < sp.Float("1e-30", 40)
-report("A4 reflecting ASEP gap is N-independent = (1+q^-2) - 2q^-1 cos(pi/L) (q=2, L<=6, 40 dps)", ok)
+hbar_q = (q - 1) / q  # corpus aether Planck quantum
+ok &= sp.simplify((1 + q**-2 - 2 / q) - hbar_q**2) == 0  # L -> oo gap = (sqrt p - sqrt r)^2 = hbar_q^2
+report("A4 reflecting ASEP gap is N-independent = (1+q^-2) - 2q^-1 cos(pi/L) (q=2, L<=6, 40 dps); L->oo gap = hbar_q^2", ok)
 
 # ---------------------------------------------------------------- A5 duality
 
