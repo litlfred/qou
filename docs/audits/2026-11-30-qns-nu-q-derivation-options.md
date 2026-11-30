@@ -171,6 +171,12 @@ generator. Exact facts (probe C8):
    27, 1988) and De Masi–Presutti–Scacciatelli (*Ann. IHP* 25, 1989); records only, not read.
    At fixed q in 1-D the true transport is KPZ-superdiffusive, so ν is the *bare* viscosity there.
 
+**Cross-links (ASEP session, PR #10498, `computations/asep_hecke_probe.py`, epic `qou-asep`):**
+- On the ASEP state space, the Markov property forces fugacity t = q² = p/r and z = z_D (A2).
+- tr_D is the Bernoulli(ρ_D = q²/(1+q²)) average (A10).
+- In the symmetric gauge the generator is XXZ with Δ = [2]_q/2, so **bare ν = Δ/q** (A8).
+- Schütz/BCS self-duality at k = 1 is Gärtner's microscopic Cole–Hopf (A5): the lattice form of Option C. So B* and C are one structure, the lattice and continuum faces of the same Hecke/ASEP duality.
+
 **What B* commits to:** the crossing σ_i acts as a stochastic two-site update (the
 exclusion representation of H_n), alongside the Markov-trace representation the
 corpus uses for masses.
