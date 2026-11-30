@@ -75,6 +75,15 @@ So no tested braid is covariant: the photon vertex moves along a cone of speed `
 `c_q = 1/(q − 1)`; the two differ by the factor `1 + q⁻¹`. This is an observation about the datum, not a
 proposal: taking `1/(q − q⁻¹)` as the cone speed would replace the corpus's `c_q` to fit, and is not done.
 The ratio is the same for a braid and its powers, because they share an axis in `sl₂(ℝ)`.
+The photon-vertex identity `u² = (q − q⁻¹)² ω²` is proved in Lean (`photonVertex_velocity_sq`).
+
+**Family scan (`sl2r_velocity_family_probe.py`, `sl2r-velocity-family.witness.json`).** All 166
+cyclically reduced, conjugation-distinct even words of length ≤ 6; 23 distinct `g_β = u²/(ω² h²)`.
+Pre-registered V2 holds: none is covariant at `c_q`. **V1 is FALSIFIED as stated** (I predicted every
+word is at rest at `q = 1`, `g_β` finite). Correct statement, measured: all 98 non-pure words have `g_β`
+finite at `q = 1` (velocity `O(h)`, classical rest frame); pure braids map to the identity at `q = 1`, so
+34 have `ω ≡ 0` (purely horizontal), 32 have `g_β` diverging (`u/ω → ∞`, e.g. `σ₁²σ₂⁻²` with
+`u/ω = (q² + q⁻²)/(q − q⁻¹)`), and 2 are finite. Only words on the photon-vertex axis have `g_β = 1`.
 
 ## Scope
 

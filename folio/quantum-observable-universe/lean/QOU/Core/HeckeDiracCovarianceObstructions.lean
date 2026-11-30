@@ -41,6 +41,9 @@ hold whatever datum is chosen. None of them constructs a datum.
 * **M1, the compact real form has the wrong signature.** If the Reeb and horizontal parts are both real
   skew matrices (the compact form `su(2)` of `ex:reeb-su2`), then `tr(ι²), tr(∇²) ≤ 0` and covariance
   forces both to vanish (`compact_form_covariant_trivial`).
+* **M2, the photon vertex moves at `q - q⁻¹`.** On `V_(2,1)` in the orthogonal seminormal form, the
+  skew and symmetric parts of `σ₁σ₂⁻¹` satisfy `u² = (q - q⁻¹)² ω²` (`photonVertex_velocity_sq`,
+  with `photonVertex_sigma2_hecke` for the Hecke quadratic). Covariance would need `q - 1`.
 * **F4, einbein elimination fixes only `m √k`.** If the traced square is `k` times the cone form,
   einbein elimination (`ReebWorldlineSignature.einbein_stationary_value`) gives the worldline
   Lagrangian `-(m t) r` with `k = t²` and cone form `r²`, so the einbein mass `m` and the form's
@@ -207,6 +210,38 @@ theorem reeb_trace_eq_zero_of_central_ad {R A : Type*} [Field R] [Ring A] [Algeb
   rw [adLin_eq_zero_of_central X hX] at hcov
   simp only [LinearMap.zero_comp, LinearMap.comp_zero, add_zero, map_zero] at hcov
   exact reeb_eq_zero_of_horizontal_eq_zero hcov
+
+/-- **M2, photon vertex on `V_(2,1)`.** Orthogonal seminormal form: `σ₁ = diag(q, -q⁻¹)` and
+`σ₂ = [[a, b], [b, h - a]]` with `h = q - q⁻¹`, `a = -1/(q(q²+1))`, `b² = (q⁴+q²+1)/(q²+1)²`. Using
+`σ₂⁻¹ = σ₂ - h` (Hecke quadratic), the photon vertex `M = σ₁σ₂⁻¹` has entries
+`[[q(a - h), q b], [-q⁻¹ b, q⁻¹ a]]`. Its skew part `k = (M₀₁ - M₁₀)/2` and symmetric traceless part
+`p = ((M₀₀ - M₁₁)/2, (M₀₁ + M₁₀)/2)` satisfy `p₁₁² + p₁₂² = h² k²`: the `sl₂(ℝ)` axis velocity is
+exactly `h = q - q⁻¹`, not `1/c_q = q - 1`. -/
+theorem photonVertex_velocity_sq {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hb : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) :
+    let h := q - q⁻¹
+    let a := -1 / (q * (q ^ 2 + 1))
+    let m00 := q * (a - h); let m01 := q * b; let m10 := -(q⁻¹ * b); let m11 := q⁻¹ * a
+    ((m00 - m11) / 2) ^ 2 + ((m01 + m10) / 2) ^ 2 = h ^ 2 * ((m01 - m10) / 2) ^ 2 := by
+  intro h a m00 m01 m10 m11
+  simp only [h, a, m00, m01, m10, m11]
+  have hb' : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1 := by
+    rw [hb]; field_simp
+  field_simp
+  linear_combination (-(q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / 4) * hb'
+
+/-- The `σ₂` of `photonVertex_velocity_sq` satisfies the Hecke quadratic `σ₂² = h σ₂ + 1` (its two
+diagonal entries; the off-diagonal entry `b (a + (h - a)) = h b` is immediate), which is what makes
+`σ₂⁻¹ = σ₂ - h`. -/
+theorem photonVertex_sigma2_hecke {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hb : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) :
+    let h := q - q⁻¹
+    let a := -1 / (q * (q ^ 2 + 1))
+    a ^ 2 + b ^ 2 = h * a + 1 ∧ b ^ 2 + (h - a) ^ 2 = h * (h - a) + 1 := by
+  intro h a
+  simp only [h, a]
+  rw [hb]
+  constructor <;> (field_simp; ring)
 
 end Field
 
