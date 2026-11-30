@@ -279,7 +279,7 @@ def leak_section():
 
 # ---------------------------------------------------------------- S5 (claim register row S5)
 from itertools import product as _prod  # noqa: E402
-from math import comb as _comb  # noqa: E402
+from math import comb as _comb  # noqa: E402  # float64-ok: integer binomial only
 _NN = [v for v in _prod((-1, 0, 1), repeat=3) if sorted(map(abs, v)) == [0, 1, 1]]
 
 
@@ -338,6 +338,25 @@ def s5_section():
                       f"{mp.nstr(Kf / A_ ** 2, 8)} | {mp.nstr(Kc / A_ ** 2, 8)} |")
 
 
+# ---------------------------------------------------------------- C4-gg (lead relay: F2c P4 piece values as the record)
+def c4_gg_section():
+    print("\n== C4-gg: gamma-gamma bond-piece values (F2c P4, 'Piece by piece', 1/r f reading) on the nucleus graph ==")
+    print("  Source: claude/mtower-f2c_gg_bond_links @ eea23ed80, f2c_gg_bond_links_probe.out.txt lines 152-153 (quoted,")
+    print("  not recomputed here). Piece-by-piece makes the mass additive over bond pieces, so the binding on a graph is")
+    print("  Sum_edges b_e: topology enters only through the edge count (no R_eff; b is a mass, not a resistance).")
+    b = {"p": ["0.000188688684304", "0.00286480223396", "0.00789913597748"],
+         "n": ["0.000140678334148", "0.00428786698976", "0.016986218616"]}
+    print("| 4He graph | #edges (into p, into n) | B (E0 units) K=1 | K=2 | K=3 | B MeV K=3 | B_AME MeV |")
+    print("|---|---|---|---|---|---|---|")
+    # chain p-p-n-n: newer nucleon of each bond = p, n, n; K4 on ppnn: 1 pp (into p), 4 pn + 1 nn (into n)
+    for gname, npn in (("chain p-p-n-n", (1, 2)), ("K4", (1, 5))):
+        Bk = [npn[0] * mp.mpf(b["p"][k]) + npn[1] * mp.mpf(b["n"][k]) for k in range(3)]
+        print(f"| {gname} | {npn[0] + npn[1]} ({npn[0]}, {npn[1]}) | " + " | ".join(mp.nstr(x, 6) for x in Bk)
+              + f" | {mp.nstr(E0 * Bk[2], 6)} | 28.296 |")
+    print("  (edge orientation 'into' = the later nucleon in the word order, as in F2c; for K4 the assignment of the pn")
+    print("   edges' orientation is ambiguous, shown with every pn edge 'into n'. Either way B < 0.08 MeV: ~0 binding.)")
+
+
 def main():
     print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  E0 = {mp.nstr(E0, 12)} MeV"
           f"  dps = {mp.mp.dps}\n")
@@ -346,6 +365,7 @@ def main():
     t1_t3()
     leak_section()
     s5_section()
+    c4_gg_section()
 
 
 if __name__ == "__main__":

@@ -96,3 +96,14 @@ q = 1.109978582751380807591669  h = 0.20906029879563931543  f(1) = 0.82305131458
 | cuboct | 2 | 55 | 216 | pp 3.00514 | 0.75128458 | 0.5343284 | 216 | -53.56339029 | 27.777796 | 0.51572349 | 27.537995 |
 | cuboct | 2 | 55 | 216 | pn 3.91409 | 0.9785224 | 0.69594442 | 108 | -8.460348275 | 31.43833219 | 0.67171216 | 35.867294 |
 | cuboct | 2 | 55 | 216 | nn 5.6202 | 1.4050509 | 0.99929993 | 12 | 40.9825322 | 35.23130773 | 0.96450505 | 51.501503 |
+
+== C4-gg: gamma-gamma bond-piece values (F2c P4, 'Piece by piece', 1/r f reading) on the nucleus graph ==
+  Source: claude/mtower-f2c_gg_bond_links @ eea23ed80, f2c_gg_bond_links_probe.out.txt lines 152-153 (quoted,
+  not recomputed here). Piece-by-piece makes the mass additive over bond pieces, so the binding on a graph is
+  Sum_edges b_e: topology enters only through the edge count (no R_eff; b is a mass, not a resistance).
+| 4He graph | #edges (into p, into n) | B (E0 units) K=1 | K=2 | K=3 | B MeV K=3 | B_AME MeV |
+|---|---|---|---|---|---|---|
+| chain p-p-n-n | 3 (1, 2) | 0.000470045 | 0.0114405 | 0.0418716 | 0.0327575 | 28.296 |
+| K4 | 6 (1, 5) | 0.00089208 | 0.0243041 | 0.0928302 | 0.0726242 | 28.296 |
+  (edge orientation 'into' = the later nucleon in the word order, as in F2c; for K4 the assignment of the pn
+   edges' orientation is ambiguous, shown with every pn edge 'into n'. Either way B < 0.08 MeV: ~0 binding.)

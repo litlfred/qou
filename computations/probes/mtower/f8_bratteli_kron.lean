@@ -49,8 +49,6 @@ theorem star_double_sum (s : Finset ι) (w a : ι → R) :
     intro i j; ring
   simp_rw [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
     ← Finset.mul_sum]
-  rw [Finset.sum_comm (f := fun i j => w i * (w j * a j ^ 2))]
-  simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
   ring
 
 end Ring
@@ -72,7 +70,6 @@ theorem star_defect_eq_mesh (s : Finset ι) (w a : ι → K) (hW : ∑ i ∈ s, 
     ring
   rw [e, key]
   field_simp
-  ring
 
 /-- The Kron mesh conductance between two leaves of a star with no prior leaf–leaf edge is the
 corpus `starMesh` entry `c a u · c u b · d⁻¹`. -/
@@ -83,7 +80,7 @@ theorem mesh_eq_starMesh {V : Type*} [Fintype V] [DecidableEq V] (c : V → V �
 /-- The `k = 3` nucleon slot: `(2) ⊂ (3), (2,1)` and `(1,1) ⊂ (2,1)`, with `w₂ = w₃ + w₂₁`,
 `w₁₁ = w₂₁` (trace compatibility). The Pythagoras defect is the Kron mesh energy across
 `(3) ~ (2,1)` through `(2)` plus the off-diagonal GT leakage `w₂₁ (B₁₂² + B₂₁²)`. -/
-theorem slot3_defect (w3 w21 a b11 b12 b21 b22 : K) (h2 : w3 + w21 ≠ 0) (h21 : w21 ≠ 0) :
+theorem slot3_defect (w3 w21 a b11 b12 b21 b22 : K) (h2 : w3 + w21 ≠ 0) :
     (w3 * a ^ 2 + w21 * (b11 ^ 2 + b12 ^ 2 + b21 ^ 2 + b22 ^ 2)) -
       ((w3 + w21) * ((w3 * a + w21 * b11) / (w3 + w21)) ^ 2 + w21 * (w21 * b22 / w21) ^ 2) =
       w3 * w21 / (w3 + w21) * (a - b11) ^ 2 + w21 * (b12 ^ 2 + b21 ^ 2) := by
@@ -106,6 +103,30 @@ theorem unknot_dtn (q : K) (hq : q ≠ 0) :
   rw [this]
   field_simp
   ring
+
+/-- The `k = 3` leakage is a commutator norm: with `s₀ = diag(q, −q⁻¹)` (GT basis) and
+`B = ρ_(2,1)(y)`, `‖[B, s₀]‖²_HS = (q + q⁻¹)² (B₁₂² + B₂₁²)`, so
+`E_off = w₂₁ (B₁₂² + B₂₁²) = w₂₁ ‖[B, s₀]‖² / [2]²`: the leakage measures how far the nucleon fails
+to commute with the `H₂` centre inside the `(2,1)` block. Entries of `[B, s₀]`, row-major:
+`0, B₁₂(−q⁻¹ − q), B₂₁(q + q⁻¹), 0`. -/
+theorem leak_commutator (q b11 b12 b21 b22 : K) :
+    let c11 := b11 * q - q * b11
+    let c12 := b12 * (-q⁻¹) - q * b12
+    let c21 := b21 * q - (-q⁻¹) * b21
+    let c22 := b22 * (-q⁻¹) - (-q⁻¹) * b22
+    c11 ^ 2 + c12 ^ 2 + c21 ^ 2 + c22 ^ 2 = (q + q⁻¹) ^ 2 * (b12 ^ 2 + b21 ^ 2) := by
+  intro c11 c12 c21 c22
+  simp only [c11, c12, c21, c22]
+  ring
+
+/-- T3, rank-one chain transfer: if appending one period (nucleon + bond) multiplies the pairing
+fidelity by the scalar `t` (F3e piece locality, `N_mul_across` / `Z_eq`), then
+`Z_A = Z₀ tᴬ`; the per-period free energy is `ln t` at every `A`, with no eigenvalue problem. -/
+theorem chain_rank_one (Z : ℕ → K) (t : K) (h : ∀ A, Z (A + 1) = Z A * t) (A : ℕ) :
+    Z A = Z 0 * t ^ A := by
+  induction A with
+  | zero => simp
+  | succ A ih => rw [h, ih, pow_succ, mul_assoc]
 
 end Field
 
