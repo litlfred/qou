@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:25:07Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-30T18:09:04Z
 parent: qou-5vkl
 ---
 
@@ -179,3 +179,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - 18:00Z qou-ff5v/qou-e81b: item (iv) closed as a negative by the owner; PR #10501 awaiting review.
 - 17:45Z M_tower lead: #10489 (head after 02d23fde0) requested for merge to main (owner). Live children: F2d, F7 (proof blocks), F8, F9, F10, F11, F12. Audit: docs/audits/2026-11-30-mtower-open-questions.md.
 - 17:50Z qou-ff5v, qou-e81b completed; #10501 merged; follow-up #10512 (L-operator results + closing ruling).
+- 18:50Z site-link debugger (session_01EucfRoMQB5ovb298uxMRvb, for coordinator session_01EucfRmMzrEARLFNgZfhwsQ): links.json unresolved 1678 on 87c387e. qou PR #10516 (draft, branch claude/site-relink-locales): site-extras.py --relink now rewrites translated pages (1650 .md links -> #label) + stale BlochWigner Lean path (1). Platform patches prepared but not pushed (no push access to cat-harness-tools from this session): entity decoding in the link checker (15 Lean `&#39;` links), QA page links only to drawn sections (3). Open: 4 `../../lsi/` links (lsi page not in siteSteps; owner decision), minted-IRI check (v0/references/<key> and Lean data/d/<stem> @ids unserved; IRI-shape decision in core/sci).
