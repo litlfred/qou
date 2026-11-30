@@ -2360,6 +2360,7 @@ import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import MathlibExt.BlochSuslinAndGoncharovB3
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
 import QOU.BringsSurface.LogTraceCharacterisation
+import QOU.QBeta.EigenphaseAlgebraicNoGo
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 import QCalculus.FigureEightRotated3DIndexConvention
 import MathlibExt.HochschildChainComplexAndHKR
