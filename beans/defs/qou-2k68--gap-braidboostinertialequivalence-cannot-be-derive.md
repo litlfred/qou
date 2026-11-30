@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-30T12:11:14Z
+updated_at: 2026-11-30T12:21:48Z
 parent: qou-s028
 ---
 
@@ -54,3 +54,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-30 — re-claimed by interactive session session_01EucfRpTfEzeh6w5EMGiM6Q
 Owner card (chat): Q1 = all of {4: F1–F4 structural lemmas, 1: Bridge A KZ datum, 2: JM Reeb Laplacian + ad_β, 3: Stokes + required C}; 'let me know if issues'. Q2 (meaning of step 2 coefficient, k vs √k) = deferred. Branch claude/hecke-dirac-datum-2026-11-30.
+
+## 2026-11-30 — step (1): three Hecke data excluded, four choice-free facts (draft PR #10496)
+Lean QOU/Core/HeckeDiracCovarianceObstructions.lean (sorry-free, std axioms): F1 the Dirac weights (ħ_q, q⁻¹) lie on the cone (c_q = q⁻¹/ħ_q), so covariance forces τ(𝒟²)=0, clock form k q⁻²(ω²−1); F2 C=0 forces A=0; F3 single-coupling q-dependence allows covariance at no more than one q; F4 einbein fixes only m√k, so step (2) needs an einbein normalisation (owner deferred Q2).
+Probe computations/probes/hecke_dirac_datum/ (exact): route 2 (JM Reeb Laplacian + ad_β) not covariant for 9 braids, both traces; route 3 (Stokes ι²=ρ(β)) needs C=−(q−1)²A, unmatched by ad_β; route 1 (Bridge A KZ, Euler Reeb, horizontal = fibres of t=z₁−z₂) fails at the trivial braid: n=2 no horizontal direction, n=3 B=0 forces w=½ where A,C≥0 (any real shift c; corpus c=½). Pre-registered R3a FALSIFIED for the reg trace (A_reg(β≠1) vanishes at q=1), recorded.
+All scope (a). Step (1) STILL OPEN (Rule 13a: do not close).
