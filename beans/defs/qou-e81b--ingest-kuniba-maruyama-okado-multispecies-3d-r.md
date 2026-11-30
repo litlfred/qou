@@ -1,11 +1,11 @@
 ---
 # qou-e81b
 title: 'Ingest Kuniba-Maruyama-Okado (multispecies TASEP / tetrahedron eq / stochastic R) for nu_q B* (iv) d=3 test'
-status: todo
+status: in-progress
 type: task
 priority: low
 created_at: 2026-11-30T14:20:00Z
-updated_at: 2026-11-30T14:20:00Z
+updated_at: 2026-11-30T17:45:00Z
 parent: qou-ff5v
 ---
 
@@ -21,3 +21,6 @@ No fitting; scope (a)/(b) per corpus-grep-checklist.
 
 ## Source route (relayed by nu_q lead, 2026-11-30 ~13:41Z)
 export.arxiv.org serves PDFs: https://export.arxiv.org/pdf/<id>. Ids: 1506.04490, 1509.09018, 1511.09168, 1602.04574, 1602.00764, 1604.08304. Ingest: cat-harness-tools/scripts/pdf-structure.py <pdf> --outdir library; licence.json by hand from the abs page; PDFs stay out of the repo. Still parked (owner "Park it"); do not start without an owner un-park.
+
+## 17:45Z un-parked (owner "Un-park (Rec.)", relayed) and done on PR #10501 (head acba33ca2)
+Sources read from library/ (#10507). Memo §11 pre-registration, §12 results. T1 n-TAZRP: top classes lump onto 1-species TAZRP, bottom classes do not; T1b 1-TAZRP uniform stationary, J = rho + rho^2 (1-D). T2a 3-D R (3.7) transcription verified (R^2 = 1, q = 0 bijection). T2b pre-registered 2-cycle prediction PARTLY FAILED (negative only for q > 1). T2c (post-registration): block (1,1) diagonal (q, -q), so the 3-D R is stochastic in no gauge for any real q != 0 (Lean KMOThreeDRGauge.lean). T3: no viscosity on u in physical space. Open (scope a): affine combinations a + bR; the 3-D L-operator. Awaiting review.

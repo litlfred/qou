@@ -20,3 +20,6 @@ Owner card tap "Park it" on the KMO sources card. Memo, probe V1-V10 and Lean ar
 
 ## 14:00Z carrier (3) surface-braid / affine-Hecke (owner "2 3", relayed)
 Pre-registered S1-S4 (memo §9). Results (§10): affine = ring, q free, no new number; closed surface forces q = 1 (scope (b), Lean SurfaceBraidMarkovCharacter.lean); DAHA needs an n-dependent frakq; S4 (punctured planar) untested. PR #10501 head 77f8bd673.
+
+## 17:45Z
+KMO un-parked and done (child qou-e81b); S4 was done by the parent (#10499 §11). Item (iv): no carrier tried gives a viscosity on u in physical space. PR #10501 head acba33ca2.
