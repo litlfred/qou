@@ -13,3 +13,10 @@ Owner, 2026-11-30, verbatim: "We should be able to go from the categorical defin
 Fronts (one child bean each): F1 P1+A1+A2 (q-base, Jensen shift, vacuum subtraction, p_minus vs shape parameters); F2 P2+A3 (exact 2-slot cumulant on H3 vs z^2 and [2]_q^-2); F3 P3 (grouped vs Borromean R_k invariance); F4 A4 (closures of (s0 s1^-1)^k, volume additivity); F5 Track B.3 (stabilization-invariance audit).
 
 Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li_2_q_negative_continuation): the code's tower term is -Li_2^q(-x) with symmetric [n]_q, which equals h * ln prod_{m>=0} (1 + x q^{-1-2m}), h = q - q^{-1}. q-step q^{-2}, offset q^{-1}, prefactor h. And mass_from_tower_safe adds |prod V| (a partition function) to sum -Li_2^q (log-partition terms): G2 chart mixing is present in the code.
+
+## Children (interactive sessions; owner, 2026-11-30: "i want you to use internactive child siblings for research so i can engage directly. not hidden sessions.")
+- F1 q-base / Jensen / vacuum / p₋: session_01EucfRqDLJjMCwMihFjrrTo
+- F2 H₃ cumulant vs z²: session_01EucfRnegiSH2V7QWZnkPTc (WIP branch claude/mtower-f2_cumulant_h3-wip; draft: Markov cumulant κ = 0, code pair term not connected)
+- F3 presentation invariance: DONE (background agent before the ruling), merged into #10489 at ed803b413. The slot sum S is not a function of the element (ΔS = −0.757 on two words for the same element); Σf(R_k) is a function of the element but not conjugation/Markov invariant. Owner call pending: A/B/C replacement.
+- F4 closures / volume: session_01EucfRmX1LDumvLsf5Mw2j2
+- F5 stabilization audit: session_01EucfRpZ3hPkK4Pyq7Dnf4b
