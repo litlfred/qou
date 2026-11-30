@@ -1,0 +1,318 @@
+# M_tower consistency audit (front F11), 2026-11-30
+
+Owner, 2026-11-30, verbatim: *"look for inconsitatencies... sources of errors. derive and resolve."*
+Milestone `qou-mfx1`, epic `qou-mfx2`, research PR #10489. Brief:
+`computations/probes/mtower/briefs/f11_consistency_audit.md` (seed list I1–I11).
+
+New artefacts on branch `claude/mtower-f11-consistency`:
+
+- `computations/probes/mtower/f11_consistency_audit_probe.py`, with output in
+  `f11_consistency_audit_probe.out.txt` (mpmath at dps 70, q₀ from `load_q_50dps`, no fitting).
+- `computations/probes/mtower/f11_consistency_audit.lean`: six lemmas, sorry-free, axioms
+  `propext, Classical.choice, Quot.sound`, built with `lean` against the cached Mathlib.
+
+Everything below is probe-level. No paper, production or ruling file was edited. All numbers
+use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f − f(1), E₀ = 0.78233340931 MeV
+(the `E_0_CALIBRATION_MEV` that `binding_3A_tower` uses). AME2020 values are diagnostic only.
+
+## Summary table
+
+| Item | Status | One line |
+|---|---|---|
+| I1 polylog readings | **resolved-Lean** (a = b), **resolved-derived** (c ≠ a) | Verma = symmetric Jackson exactly. Haar has coefficients q^j/(j[j+1]), not 1/(j[j]), and is 0.405 lower at x = 1. Plain Jackson = (1/q)·f(qx). |
+| I2 coexisting forms | **owner-call** (card 1) | On the same nuclei, words and free convention, ²H runs from −0.20 to +1.17 MeV across the forms. The ribbon form does not see the bonds. |
+| I3 cut normalisation | **resolved-derived (negative)** + **owner-call** (card 2) | No convention is both side-free and convergent for single-crossing bonds. The side-free one diverges (unknot tower; nn twist q^{2k}). |
+| I4 bond words | **inconsistency confirmed** + **owner-call** (card 4) | Q1, F1, F3c, F6b and F8 all use the single-crossing letters, which the 2026-11-21 row calls superseded. Only F2c uses V(s)³. The production word is not a braid word. |
+| I5 principle compliance | **resolved-derived** (matrix) + **owner-call** (card 3) | No form passes every principle. The writhe-normalised column depends on how the averaged pn letter is counted. |
+| I6 domain errors | **resolved-derived** | f is real on (−q, ∞) only. f(−1.161) is complex. Production silently uses \|x\|. The 1e7/A column is the clip, not a pole. |
+| I7 numerics | **resolved-Lean** (f ≤ x) + **open** (engine) | The tail after K = 6 is ≤ 5.4e-4 (p) and ≤ 1.3e-4 (n), on observed growth. 1 ppQ needs K ≈ 29, beyond the 2^K cabling engine. The float64 fix is on #10489, not main. |
+| I8 units | **resolved** (MeV table) | Normalised to MeV. The shortfall is not uniform: Q1/AME is 0.26 for ²H and 0.06–0.07 for ⁴He and ¹²C. |
+| I9 free-nucleus convention | **resolved-derived** | Disjoint closure and separate towers agree exactly in the R-chart with g. They differ in every colour tower. `f6b_framed_mass_probe` still uses the superseded disjoint union. |
+| I10 paper vs code | **list for F9** | Six statements of `prop:mass-endomorphism-tower` are false or underived (§I10). |
+| I11 rulings | **8 findings** | Three supersessions are not marked, plus one dangling citation (§I11). |
+
+---
+
+## I1. Polylog readings — resolved-Lean / resolved-derived
+
+Definitions (probe `section_I1`):
+
+- (a) Verma: f(x) = Tr_{M(−1)} ln(1+xK)/qdim M(−1) = h Σ_{m≥0} ln(1 + x q^{−(2m+1)}), with qdim = 1/h (Lean `verma_weights_hasSum`).
+- (b) symmetric Jackson: ∫₀ˣ ln(1+t) d^{sym}_q t / t := h Σ_m x q^{−(2m+1)} · g(x q^{−(2m+1)}), where g(t) = ln(1+t)/t.
+- (c) Haar: (1−q⁻²) Σ_n q^{−2n} ln(1 + x q^{−2n}), the Woronowicz (Jackson base q⁻²) average.
+- (d) plain Jackson: ∫₀ˣ ln(1+t)/t d_{q⁻²}t = (1−q⁻²) Σ_n ln(1 + x q^{−2n}).
+
+**(a) = (b) exactly.** Both vanish at 0 and are continuous there. Both satisfy
+D^{sym}_q F = ln(1+x)/x, where D^{sym}_q F(x) = (F(qx) − F(x/q))/(hx); the terms telescope, and the
+residual is 1e-70 (out:9). A difference G then satisfies G(qx) = G(x/q) and G(0) = 0 and is
+continuous at 0, so G ≡ 0 on x > 0 (Lean `symJackson_unique`). Numerically |(a) − (b)| = 0 and
+|(a) − `tower_term_li2q`| = 8.8e-66 (out:8).
+
+**(c) ≠ (a).** The coefficient of (−1)^{j+1}x^j in (c) is (1−q⁻²)/(j(1−q^{−2(j+1)})) = q^j/(j[j+1])
+(Lean `haar_coeff`; series check 2e-72, out:11). The coefficient in (a) is 1/(j[j]). At j = 1 these
+are q/[2] = 0.552 and 1. At x = 1, (a) − (c) = 0.40522 (out:14). The Haar functional is a different
+object, as the lead's synthesis said.
+
+**(d) = (1/q)·(a)(qx)** exactly (Lean `plainJackson_term`; dev 3e-71). The *plain* Jackson integral
+is therefore the Verma trace at a rescaled argument, not a third object. Any write-up that says
+"Jackson integral" must say *symmetric*: the plain one gives (1/q)f(qx) ≠ f(x).
+
+## I2. Coexisting forms on the same nuclei — owner-call (card 1)
+
+Same nuclei, same production bond letters, same production chain order, free = separate towers,
+in MeV (probe `section_I2_I8`, out tail; the S, Ursell and Q1 columns come from the F1 outputs ×A×E₀
+and are cross-checked).
+
+| nucleus | bonds | AME | S (production `binding_3A_tower` form) | F1 Ursell B_conn | Q1 Σg(1/R_k) | h ln Z (ref) | writhe-norm, e± weighted | writhe-norm, pn = 0 stab. | ribbon whole Σf(1/r), K=6 | ribbon pieces E, K=6 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ²H | pn | 2.2246 | 1.1680 | 0.7360 | 0.4555 | 0.2232 | −0.0009 | 0.4555 | 0.7550 | −0.1989 |
+| ³H | pn,nn | 8.4818 | 2.9992 | 1.3098 | 0.9659 | 0.5055 | −0.0009 | 0.4555 | 1.3536 | −0.9101 |
+| ³He | pp,pn | 7.7180 | 2.5610 | 1.2196 | 0.8579 | 0.4031 | −0.0009 | 0.4555 | 1.1873 | −0.2627 |
+| ⁴He | pp,pn,nn | 28.296 | 4.9334 | 1.6838 | 1.3683 | 0.6855 | −0.0009 | 0.4555 | 1.7523 | −0.9739 |
+| ¹²C | 5pp,pn,5nn | 92.162 | 43.700 | 3.1454 | 5.0197 | 2.5348 | −0.0009 | 0.4555 | 5.3222 | −4.0738 |
+
+Sources: S = f1_qbase out:61–73 (B/A raw) and f3b_low_hadron out:6–12; Ursell = f1_qbase out:61–77;
+Q1 = f1_orientation out:9–19 (reproduced exactly by this probe); ribbon whole reproduces the F6b K=6
+B/A 0.48256 / 0.55996 / 0.56692 (out tail).
+
+Inconsistencies found:
+
+1. **Two different "Σg(1/R) chart" bindings are quoted.** For ²H, F1/F8 quote 0.4555 MeV, the pure
+   slot sum. `f3c_pairing_log_probe.out.txt:17` quotes 1.3358 MeV, which is that slot sum *inside*
+   `binding_3A_tower`, with the production |∏V̂| term (0.435) and the z²-pair cross term (0.445,
+   f3b out:21) still added. The z² pair term is ruled out (rows 10, 12–14 of the 2026-11-30 block).
+   The F3c column is therefore not the ruled object.
+2. **The ribbon whole-nucleus form does not see the bonds.** Its atom term → 0 (¹²C ~1e-9), so
+   B ≈ Z S_p + N S_n, the free nucleons' own tower mass. The ribbon column grows like A, whatever the
+   bond word (row 46 of the block, reopened on orientation).
+3. **The pieces form E is negative for every nucleus** (anti-binding), whereas Q1 is positive for
+   every nucleus.
+4. Of the derivation-respecting forms, only Q1 and h ln Z have B as a pure bond sum. They differ by
+   the chart g(1/R) vs h ln R: 0 < h ln R < −g(1/R) < f(1) (f3c out:28–31).
+
+Which object is carried is an owner call (card 1 below). The rulings currently carry five of them at
+once (§I11).
+
+## I3. Cut normalisation — resolved-derived (negative) + owner-call (card 2)
+
+With single-crossing bonds the exact F6b bond lemma (Lean `f6b_ribbon_bond.lean`) gives
+J^fr(atom) = ∏ J^fr(N_i) · ∏ β_k(l) / [k+1]^{A−1}, with β_k = aθ_k + bθ_k⁻¹ and θ_k = q^{k(k+1)}.
+Piece-by-piece applies f to each piece's own ratio. Because f is nonlinear, the result depends on
+which piece absorbs each 1/[k+1]. Four splits are computed in the probe (`section_I3_I7`), all with
+the same product:
+
+| ²H B/A, 1/r f | K=1 | K=3 | K=6 | K-convergent |
+|---|---|---|---|---|
+| E: later piece takes the cut (bond on later nucleon) | −0.106 | −0.135 | −0.127 | yes |
+| L: earlier piece takes the cut (bond on earlier nucleon) | −0.083 | −0.100 | −0.095 | yes |
+| F2c P4 (bond letter as its own third piece) | −0.515 | −1.242 | — | — |
+| R: every piece reduced (J/[k+1]), unknot counted once per closure | −0.181 | −0.211 | +0.317 | **no** |
+| R0: R with the unknot tower removed | −0.404 | −1.040 | −1.548 | **no** with nn bonds (³H: −4.08 at K=6, still accelerating) |
+
+**Derivation.**
+
+1. The connected sum is commutative (A#B = B#A). A convention that is local (a piece's term depends
+   only on that piece) and symmetric under re-ordering the pieces must use the unknot-normalised
+   value J/[k+1] on every piece. This is because J'(A#B) = J'(A)J'(B) has no side. It must also give
+   the single leftover [k+1] (one per closure in the atom, A of them in the free nucleons) a term of
+   its own. That is convention R. Splitting [k+1] as [k+1]^{1/P} over the P pieces is symmetric but
+   not local.
+2. The unknot term of R is U_K = Σ_{k≤K} t([k]/[k+1]). The ratio [k]/[k+1] tends to 1/q, so U_K ~ K·t(1/q):
+   0.753 per colour for f and −0.0697 for g (out:I3). This **diverges linearly**, and B = (A−1)U_K −
+   Σ_bonds S(β) inherits that divergence.
+3. Dropping the unknot term (R0, vacuum per closure) leaves −Σ_bonds S(β). For an nn bond β_k = θ_k⁻¹,
+   so 1/r_k = θ_k/θ_{k−1} = q^{2k} (Lean `nn_twist_ratio`), and f(q^{2k}) ~ (h/4 ln q)(2k ln q)²
+   grows like k². R0 **diverges** whenever an nn bond is present (pp in the r orientation).
+4. E and L converge only because the nucleon's own ratio, which grows like q^{≈12k}, swamps the cut
+   factor. They differ by 0.03/A on ²H (25 %). Neither is fixed by any lemma in the corpus: the
+   F6b bond lemma fixes the product, not the split.
+
+**Verdict.** The cut convention is not derivable for single-crossing bonds. The one convention the
+symmetries force does not converge. This settles F2c's flagged sign flip: it is an artefact of a
+choice, not of an error. The owner decides what to do with piece-by-piece (card 2). The γγ bond words
+under review in F2d (β ≈ [k+1]) would remove the cut factor almost exactly, so the question may
+dissolve there.
+
+## I4. Bond words — inconsistency confirmed + owner-call (card 4)
+
+- The production atom word (`computations/mass_at_3A_proper.py`, `atom_braid_word_3A`; its docstring
+  says it is misnamed) has single-letter interfaces: pp = σ (d = 0), nn = σ⁻¹ (d = −h), and pn =
+  σ − h(1/2 − δ/4) = (1/2 + δ/4)σ + (1/2 − δ/4)σ⁻¹ with δ = `flavor_split_leading`(q₀), so
+  d/h = −0.4996561 (out:I3). Each nucleon also carries two averaged letters σ − h/2. The object lies
+  in H_n(q), **not** in the image of B_n: it is a 2^{2A+1}-term sum of links, so "the link of the
+  nucleus" does not exist (docstring, PR #5765).
+- **Every M_tower binding except F2c's is computed on these letters**: Q1/F1 (R_pp = 3.0051,
+  R_pn = 3.9141, R_nn = 5.6202 are exactly R(σ), R(averaged pn) and R(σ⁻¹); `f3c_stabilisation`
+  out:1–14), F8 (same constants), F3b/F3c, the F6b ribbon (β from the same d), and production S.
+  F2c is the only probe on the γγ bond V(s)³.
+- The owner-rulings row of 2026-11-21 (`docs/coordination/owner-rulings.md:73`) says: *"Rows computed
+  on the superseded single-crossing bond letters stay as a labelled bond-count diagnostic only."*
+  None of the M_tower outputs carries that label.
+- The "2026-11-15 γγ ruling" cited in the 2026-11-30 rows (owner-rulings.md:329, 350–352) has **no
+  2026-11-15 row** in the ledger. The γγ rows are dated 2026-11-21 and 2026-11-25 (lines 60, 73, 222),
+  plus `qou-model-rulings.md` §photon (V³ = γ(0,0,qh)·γ(0,0,−q⁻¹h)).
+- Separately, the 2026-11-27 mass-table repair (owner-rulings.md:251) uses a T_z-even pp/nn letter
+  z_D − h/2 in the β-decay binding. The tower uses σ / σ⁻¹. There are two pp/nn letter conventions
+  in the codebase, with different scopes.
+
+## I5. Principle compliance matrix — resolved-derived + owner-call (card 3)
+
+✓ = holds (with the proof or check), ✗ = fails (with the evidence), — = not applicable.
+
+| form | Markov wσₙ^±1 (row 8) | framed Markov | conjugation | piece-local bond sum ("piece by piece", row 47) | vacuum-blind | K-convergent | real domain |
+|---|---|---|---|---|---|---|---|
+| S (production) | ✗ F5 out | ✗ | ✗ F3 (per-generator V̂) | ✗ (z² cross pairs) | ✗ raw, ✓ B (F1 Lean `TowerUrsellConnected`) | — | via silent \|·\| |
+| F1 Ursell B_conn | ✗ (inherits V̂) | ✗ | ✗ | ✓ cross = u_ij | ✓ Lean | — | via \|·\| |
+| Q1 Σg(1/R_k) | ✗ (shift c± per move) | ✗ | ✗ (F6: spread 0.236 over 11 cuts) | ✓ (F1 derivation; F3e Lean links 1–2) | ✓ (g) | — | ✓ (1/R ∈ (0,1]) |
+| F6 (c) Σ[D(R/[4]) − D(q³)] | ✓ (F6 Lean) | — | ✗ (spread 0.104) | ✓ | ✓ | — | ✓ |
+| writhe-normalised Σg − e₊c₊ − e₋c₋ | ✓ (`f3c_stabilisation` out:14) | — | ✗ (conjugation leaves e± fixed, so it inherits Q1's spread) | ✓ | ✓ | — | ✓ |
+| h ln Z (ref) | ✗ (ln R± per move) | — | ✓ expected: Z = \|τx\|²/τ(x†x) (F3c P1) is a trace ratio. **Not checked numerically under conjugation** | ✓ (F8 T3: exact rank-one chain) | ✓ | — | ✓ |
+| ribbon whole Σf(1/r_k) | ✗ by design | ✓ (F6b) | ✓ (F6b, 1e-68) | ✗ (bond-blind, §I2) | ✗ | ✓ (tail ≤ 5e-4 at K=6) | ✓ |
+| ribbon pieces | ✗ | ✓ per piece | ✓ per piece | convention-dependent (§I3) | ✗ | E, L yes; R, R0 no | ✓ |
+
+**Writhe count of the averaged pn letter (new).** The Markov-invariance proof covers genuine
+stabilisations σₙ^±1 only. The pn letter is (1/2+δ/4)σ + (1/2−δ/4)σ⁻¹, so its stabilisation count
+is not fixed by the principle. Counted linearly, e± = (0.500344, 0.499656), the normalised pn
+contribution is g(1/R_pn) − e₊c₊ − e₋c₋ = **+0.0011788**: pn also contributes ≈ 0, and the column
+binds −0.0009 MeV per pn bond. Counted as zero stabilisations, it binds 0.4555 MeV per pn bond. The
+2026-11-30 row "only the pn letter binds" (owner-rulings.md:324) silently assumes the second count.
+Owner call (card 3).
+
+**Consequence noted in row 34, not carried into row 8.** Row 34 reads the "Markov moves only"
+principle as *framed* Markov moves for the ribbon chart. Row 8 (owner-rulings.md:310) still states
+unframed invariance, and the ribbon chart fails it by design. Row 8 needs a cross-reference.
+
+## I6. Domain errors — resolved-derived
+
+- f(x) = h Σ ln(1 + x q^{−(2m+1)}) is real-analytic on (−q, ∞), with logarithmic branch points at
+  −q^{2m+1}. The power series Σ(−1)^{j+1}x^j/(j[j]) has radius q; for x ≥ q the product form is its
+  continuation. The "series diverges" entries for ⁴He (f1_qbase out:9–17) are therefore not errors:
+  production uses the product route.
+- **The proton std eigenvalue −1.161 < −q = −1.10998.** f(−1.161) = −2.0414 + 0.6568i, which is
+  complex (out:I6). The functional-calculus column "f(λ)" of the F1/G3 split ("Both side by side",
+  row 6) is undefined for ³H, ⁴He, ⁶Li and above. F1 prints ±inf there (f1_qbase out:28–37), and
+  F6b reports Φ_f defined on 1 of 5 elements (f6b_spectral_slot out:20–22). These should read
+  *undefined (spectrum meets the cut (−∞, −q])*, not ±inf.
+- **Silent |·|.** `tower_term_li2q` returns −Li₂^q(−|x|) (`mass_at_3A_proper.py:1365`). Every probe that
+  calls it on a possibly negative argument gets f(|x|) without warning. In the M_tower probes all
+  arguments that reach it are positive: ratios R_k, r_k and β_k > 0, checked (out:I3, min β_nn = 0.0125
+  at K=6). The |·| therefore never acts there. It does act on V̂ and on the std eigenvalues in S, where
+  it is a modelling choice, not a derivation (§I10).
+- **The 0.98 clip.** The ~1e7/A column of `exact_atom_trace.out.txt` is the historical Φ_q evaluated at
+  the clip 0.98q (Φ_q(0.98q) = 2.66e7). It is (n_clip,atom − n_clip,free)·Φ(cap)/A to within 2–5 %, and
+  it scales by 2.5 under cap 0.98 → 0.99 (f1_qbase out:79–95). It is a clip artefact, not the f-pole,
+  and the Li₂^q route has no pole on x > −q.
+
+## I7. Numerics — resolved-Lean (bound) + open (engine)
+
+- **Tail bound.** f(x) ≤ x for x ≥ 0 (Lean `verma_le_self`: ln(1+y) ≤ y termwise, and
+  h Σ q^{−(2m+1)} = 1). Hence Σ_{k>K} f(1/r_k) ≤ Σ_{k>K} 1/r_k. With the observed growth
+  r_{k+1}/r_k ≥ ρ for k ≥ K, the tail is ≤ (1/r_K)·Σ_{j≥1} ρ^{−j}.
+  - Proton: r_6 = 728.34 and ρ = 3.525, observed (ln ρ/ln q = 12.1, 12.3), so the tail is ≤ 5.4e-4.
+  - Neutron: r_6 = 1414.76 and ρ = 6.52, so the tail is ≤ 1.3e-4.
+
+  This matches the observed K5 → K6 shift of ~1e-3 in B/A. The bound is conditional on ρ_k staying
+  ≥ ρ. That is observed for k ≤ 6, not proved; it needs the q-holonomic recurrence (bean `qou-mtrc`).
+- **Reaching ≤ 1 ppQ** needs K ≈ 29 (proton) and K ≈ 21 (neutron) at that ρ. The F6b engine cables to
+  dimension 2^K, which is infeasible. The fix is a recoupling engine (V_k^{⊗3} through q-6j symbols,
+  blocks of size ≤ k+1, which F3c's closed colour form already has) or the recurrence. **Open.**
+- **The r orientation has no K-limit.** f(r_k) ~ (h/4 ln q) ln² r_k grows like k². Any r-oriented
+  colour column (f6b_tower_variants "orientation r") is truncation-defined. Its K5/K6 values are not
+  approximations of anything, unless the growth division of row 26 is applied.
+- **R0 / bond towers converge slowly**, like q^{−2K} (pn, pp in 1/r): ~166 colours for 1e-15.
+- **float64.** The production M_tower path fix (`7ba29fbda`, branch `claude/mtower-precision-fix`) is in
+  #10489 but **not on main**. Main's `binding_3A_tower` still has the 1.7e-15 float floor (row 7). In the
+  probes, `scripts/probe-float64-guard.py --diff` flags 9 hits in 5 files. Seven are display or
+  Spearman-only (f1_pair_options:86, f3c_pairing_log:103–104, f3d:189, f6b_link_id:50) and can be
+  annotated `# float64-ok`. Two matter: **f2_cumulant_h3:293, 298** recover d/h exact rationals by
+  `nsimplify(float(...), tolerance=1e-12)`, which is a 12-digit recognition, not an exact
+  derivation. They should be recomputed in sympy from the symbolic d.
+
+## I8. Units — resolved
+
+All columns above are in MeV with E₀ = 0.78233340931 MeV stated. Per-nucleon Q1 is 0.23 (²H) to
+0.42 (¹²C) MeV/A, against AME 1.11 to 7.68 MeV/A. The shortfall is **not uniform**:
+
+| nucleus | Q1/AME | S/AME | ribbon/AME |
+|---|---|---|---|
+| ²H | 0.26 | 0.53 | 0.34 |
+| ³H | 0.15 | 0.35 | 0.16 |
+| ³He | 0.14 | 0.33 | 0.15 |
+| ⁴He | 0.06 | 0.17 | 0.06 |
+| ¹²C | 0.07 | 0.47 | 0.06 |
+
+⁴He's extra binding (AME 28.3 MeV) is missed by every form. Every bond-sum form saturates at
+≤ f(1)·E₀ = 0.644 MeV per bond (f3c out:23). No chain or graph topology reaches ⁴He: F8's K₄ gives
+1.73 MeV, refuted-(a) (row 45).
+
+## I9. Free-nucleus convention — resolved-derived
+
+- **R-chart with g.** A cut slot of the disjoint closure has R = 1 (f1_chiral out:39–54, "free 1.0"),
+  and g(1) = 0. So the disjoint closure (`include_inter=False`, H_n) and separate towers give
+  **identical** B, exactly, in Q1, F1, F3c and F8. With f instead of g they differ by f(1) per cut.
+- **Colour towers.** f(ratio of a product) ≠ Σ f(ratios), so the conventions differ.
+  - `f6b_tower_variants`, F2c P4 and this probe use separate towers, as the F2b correction requires.
+  - **`f6b_framed_mass_probe.py:94–100` still uses the disjoint union** (free J = ∏J). Its
+    "(free−atom)/A" rows (out:30–34; ²H 0.92, 1.29, 0.92, −1.16) are on the superseded convention and
+    are not labelled.
+  - F2c P2b prints both conventions ("gg" vs "gg,sep"), and they differ in sign.
+
+## I10. Paper vs code vs derivation — list for F9 (session_01EucfRoSktpBNjJEdXaNnYH)
+
+`folio/quantum-observable-universe/mass-theory/mass-endomorphism-tower.md` (status experimental):
+
+1. **"The weight z² for pairs strictly follows from the Markov-trace factorization"** (l.18): **false.**
+   The grouped Markov 2-slot cumulant is identically 0, and z² is the *disconnected* moment (F2, Lean
+   `markovWeights_two_slot_factor`). The ruled pair term is Ursell-connected with derived coefficient 1
+   (rows 10, 12–16).
+2. **"The descended term \|∏V̂\|"**: underived. No construction gives the absolute value of the product
+   (G2 open).
+3. **f applied to \|V̂\|** (and the code's silent \|·\|, §I6): a choice, not a derivation. The
+   functional-calculus alternative is undefined on the proton std spectrum.
+4. **V̂ by per-generator grouping**: not conjugation-invariant (F3; row 18). The formula is stated for a
+   vortex ϱ, a conjugacy class, so the left side is not well defined from the right.
+5. **Not invariant under Markov moves** (F5; row 8).
+6. **The proof inserts Li₂^q through a chosen flow integral** and does not derive it from hol(w) in
+   def:mass-identity. The gap is recorded as open (row "F3c: record the def → polylog gap as open").
+   The closest derivation is now the Verma-trace reading (I1, a = b), which is still a conjecture at the
+   def level (F3f R2).
+
+Also checked: `braids-and-knots/colour-tower-ladder.md`. Its algebra is correct: the Möbius step
+r ↦ (s+2p) − p²/r, p = 1, s = [2] − 2 = (q−1)²/q, fixed point q. Nothing to fix.
+
+## I11. Rulings consistency (2026-11-30 block, owner-rulings.md:303–369)
+
+1. **"Use Σ f(R_k)" (l.306) is effectively superseded and not marked.** Later rows moved the working
+   object: to Σg(1/R_k), oriented 1/R (l.322, 335), then to the colour tower (l.325), the ribbon chart
+   (l.336) and piece by piece (l.349). `briefs/INTERACTION_CONTRACT.md` item 2 still tells children
+   that "Use Σ f(R_k)" is the current ruling.
+2. **"Divide out growth" (l.328) vs "Ribbon, raw … no stopping rule" (l.336)**: raw supersedes growth
+   division for the ribbon chart. Not marked. Growth division still governs the link chart and the
+   r orientation (§I7).
+3. **"Markov moves only" (l.310) vs "framed Markov moves" (l.336)**: the reading is noted in l.336 but
+   not cross-referenced from l.310.
+4. **"Only the pn letter binds" (l.324)** depends on an unstated writhe count of the averaged letter
+   (§I5, card 3).
+5. **The pair-term rulings (l.312–318) govern S only.** In the working chart Σg(1/R_k), F1 derived that
+   no cross-piece pair term exists (l.317). The "Combine" ruling has no object there. Not marked.
+6. **"Σf(1/R_k)" (l.331) vs "Σg(1/R_k)" (l.322, 335)**: a notation drift. B is identical (equal slot
+   counts), the mass is not.
+7. **The "2026-11-15 γγ ruling" (l.329, 350–352) does not exist as a row** (§I4).
+8. **The 2026-11-21 "superseded single-crossing letters" row (l.73) conflicts in practice** with every
+   2026-11-30 binding table (§I4, card 4).
+
+These are recording issues. The lead (who owns owner-rulings) can mark items 1, 2, 3, 5 and 6 as
+superseded or scoped once the owner confirms. Items 4, 7 and 8 need the cards below.
+
+## Owner cards
+
+See the chat for the full blocks. Defaults on silence keep the status quo, with no content change.
+
+1. **I2: which object is carried for binding?** Options: Q1 Σg(1/R_k) (Recommended) / ribbon whole /
+   all as research columns / writhe-normalised.
+2. **I3: piece-by-piece with single-crossing bonds?** Options: drop it for single-crossing bonds and
+   revisit with the F2d words (Recommended) / adopt split E / R0 plus growth division of β.
+3. **I5: writhe count of the averaged pn letter.** Options: linear count e± = 1/2 ± δ/4 (Recommended) /
+   zero stabilisations / drop the column.
+4. **I4: single-crossing letters.** Options: label every single-crossing result a bond-count
+   diagnostic per 2026-11-21 (Recommended) / read 2026-11-21 as scoped to the ⁴He γγ compute only.
