@@ -15,6 +15,12 @@ K3  Hence the carried chart Sum_k f(1/r_k) is h ln of the spanning-tree count of
     q^{-(2m+1)}, F3f) in parallel with a unit reference edge. (R2 of f3c_ladder_logdet_probe as a
     spanning-tree count; checked on the unknot ladder.)
 
+K4  q -> 1 per rung vs Kenyon's edge term: f_q(x) -> -Li_2(-x), and since Re Li_2(iy) = Li_2(-y^2)/4,
+        -Li_2(-x) = -4 Re Li_2(i sqrt x),   Kenyon K(c) = (2/pi) Ti_2(c) = (2/pi) Im Li_2(i c):
+    the per-rung polylog (real q) and Kenyon's critical edge term are the real and imaginary parts of
+    one dilogarithm Li_2(i sqrt(conductance)). Not equal as functions (different kernels:
+    ln(1+t) vs (2/pi) arctan t).
+
 Run from the repository root:
     python3 computations/probes/mtower/f3c_kenyon_ust_probe.py
 """
@@ -84,6 +90,23 @@ def main():
                 break
             m += 1
     print(f"  h ln(tree count) = {mp.nstr(h * tot, 25)}  Sum f(1/r_k) = {mp.nstr(mp.fsum(f(1 / x) for x in r), 25)}")
+    print("== K4: q -> 1 per rung; real and imaginary parts of Li_2(i sqrt c) ==")
+    w = mp.mpf(0)
+    for x in (mp.mpf("0.3"), mp.mpf(1), mp.mpf("2.5")):
+        w = max(w, abs(-mp.polylog(2, -x) + 4 * mp.re(mp.polylog(2, 1j * mp.sqrt(x)))))
+        w = max(w, abs(Ti2(x) - mp.im(mp.polylog(2, 1j * x))))
+    print(f"  max |-Li2(-x) + 4 Re Li2(i sqrt x)|, |Ti2(c) - Im Li2(ic)| = {mp.nstr(w, 3)}")
+    for j in (2, 3, 4):
+        qq = 1 + mp.mpf(10) ** -j
+        hh = qq - 1 / qq
+        tot = mp.mpf(0); m = 0
+        while True:
+            a = mp.mpf(1) / 3 * qq ** (-(2 * m + 1))
+            tot += mp.log(1 + a)
+            if a < mp.mpf(10) ** -25:
+                break
+            m += 1
+        print(f"  q = 1 + 1e-{j}: f_q(1/r) at r = 3: {mp.nstr(hh * tot, 15)}  vs -Li2(-1/3) = {mp.nstr(-mp.polylog(2, -mp.mpf(1)/3), 15)}")
     print("  reading: Kenyon (critical, 2D isoradial): log-det per edge = Int P_UST(e) d ln c with P = (2/pi) arctan c;"
           " QOU slot (real q): Int h Sum_m P_m d ln x with P_m = Fermi/ASEP occupation x q^-(2m+1)/(1 + x q^-(2m+1)).")
 

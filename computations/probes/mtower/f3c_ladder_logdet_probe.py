@@ -8,9 +8,14 @@ R1  For a colour tower with an order-2 recurrence J_{k+1} = A_k J_k - B_k J_{k-1
     (tridiagonal) matrix diag(A_0..A_{K-1}), off-diagonals sqrt(B_k): the circuit's
     log-determinant is ln J_K = Sum_k ln r_k (r_k = J_k/J_{k-1} = the LDL^T pivots = the
     ladder input resistances). That is the LOG chart, not the polylog.
-R2  The carried polylog chart Sum_k f(1/r_k) = h Sum_k Sum_m ln(1 + q^{-(2m+1)}/r_k)
-    = h ln det(1 + D^{-1} (x) K), D = diag(pivots), K = diag(q^{-(2m+1)}) (the radial Verma
-    operator, F3f/F10). Exact by construction.
+R2  Both orientations (F10d owns the orientation choice; neither is selected here):
+        Sum_k f(1/r_k) = h ln det(1 + D^{-1} (x) K),   Sum_k f(r_k) = h ln det(1 + D (x) K),
+    D = diag(pivots), K = diag(q^{-(2m+1)}) (the radial Verma operator, F3f/F10). Exact by
+    construction. STATUS: a rewriting, not a derivation. The entries of K are derived (F3f: the
+    framing factor q^{-n-2w} at n = 1, w = m), but the tensor coupling of rung pivots to radial
+    levels does not come out of the conditional-expectation tower here. The pivots are positive on
+    all F11b pieces (p, n, G, bond.p/n/G, K <= 4: min r~ = 0.3836), so D^{+-1} (x) K is a passive
+    diagonal (pure shunt) network in both orientations.
 R3  Test whether the spectrum can replace the pivots, i.e. Sum_k f(1/r_k) = Sum_lambda f(1/lambda)
     over eigenvalues lambda of T_K (= h ln det(1 + T_K^{-1} (x) K), a genuine circuit log-det).
     Unknot ladder A_k = [2], B_k = 1 (J_k = [k+1]), K = 1..8.

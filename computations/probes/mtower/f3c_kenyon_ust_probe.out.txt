@@ -10,4 +10,9 @@ q0 = 1.109978582751380807591669  dps (quadrature) = 40
   max |h ln det - f| = 8.48e-66;  max |df/dln x - h Sum P_UST| = 7.24e-71
 == K3: Sum_k f(1/r_k) as a spanning-tree count (unknot ladder, K = 6) ==
   h ln(tree count) = 3.72947745674690444923858  Sum f(1/r_k) = 3.72947745674690444923858
+== K4: q -> 1 per rung; real and imaginary parts of Li_2(i sqrt c) ==
+  max |-Li2(-x) + 4 Re Li2(i sqrt x)|, |Ti2(c) - Im Li2(ic)| = 0.0
+  q = 1 + 1e-2: f_q(1/r) at r = 3: 0.309034100598812  vs -Li2(-1/3) = 0.309033126487808
+  q = 1 + 1e-3: f_q(1/r) at r = 3: 0.309033136316831  vs -Li2(-1/3) = 0.309033126487808
+  q = 1 + 1e-4: f_q(1/r) at r = 3: 0.309033126586187  vs -Li2(-1/3) = 0.309033126487808
   reading: Kenyon (critical, 2D isoradial): log-det per edge = Int P_UST(e) d ln c with P = (2/pi) arctan c; QOU slot (real q): Int h Sum_m P_m d ln x with P_m = Fermi/ASEP occupation x q^-(2m+1)/(1 + x q^-(2m+1)).
