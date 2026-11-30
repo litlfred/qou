@@ -10,9 +10,9 @@ Source list: `docs/audits/2026-11-30-mtower-open-questions.md` (Q1–Q13) plus t
 | MeV scale chosen (Q_β(n), CAL-2; E₀, m_e unscored) | def:mass-tower-colour-fidelity open list (#10538) | qou-6tos (new) |
 | slot-functional choices: (a) levels = one-strand framings, (S2) exclusion / fugacity sign (#10543) | rem:mtower-derivation-gap item 1; conj:mtower-verma-origin note (#10541) | qou-uptl (new) |
 | orientation (v), particle/hole | rem:mtower-derivation-gap item 2 (main) | qou-uptl (may coincide with S2) |
-| Jones–Wenzl general-k bar invariance is prose | prop:mtower-radial-trace-log (#10541) | qou-qqyw (new) |
-| binding paused with negatives (F10j #10537, F10j(b) #10540; audit Q1) | rem:mass-tower-colour-fidelity-vs-endomorphism (#10538) | qou-splp (existing, note appended) |
-| adjacent-chain ratios 2 and 3 by construction (bond count) | rem:mass-tower-colour-fidelity-vs-endomorphism (#10538) | qou-nyo9 (new) |
+| Jones–Wenzl general-k bar invariance is prose (now Lean in F8 #10546, `QOU.MTower.JonesWenzlBar.bar_jw`; cite once merged) | prop:mtower-radial-trace-log (#10541) | qou-qqyw (new; closed by #10546 on merge) |
+| binding under-predicted; derived couplers fail the ratio test (under re-verification); paused (F10j #10537, F10j(b) #10540; audit Q1) | rem:mass-tower-colour-fidelity-vs-endomorphism (#10538) | qou-splp (existing, note appended) |
+| adjacent-chain coupler fixes the binding ratios by the bond count, by construction (#10540 numbers under re-verification) | rem:mass-tower-colour-fidelity-vs-endomorphism (#10538) | qou-nyo9 (new) |
 | flag dependence of the 𝔨⊕𝔭 split | prop:photon-cartan-split (#10535, already in text) | qou-ug27 (new) |
 | missing critical planar graph for the massive Kenyon chain | prop:colour-ladder-massive-kenyon-chain (#10536, F3c; text proposed to the lead, not edited by F9) | qou-mx0b (new) |
 | colour recurrence / tower tail (Q8) | rem:mtower-derivation-gap items (main) | qou-mtrc (existing) |
