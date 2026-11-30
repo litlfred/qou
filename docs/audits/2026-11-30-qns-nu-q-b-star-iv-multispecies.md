@@ -169,7 +169,9 @@ lumpability (V3) is proved here directly and does not depend on any of them.
 
 ## 8. The Kuniba–Maruyama–Okado route (owner card tap, 2026-11-30: "Kuniba–Maruyama–Okado models")
 
-**Source status: none of the KMO papers could be read.** arxiv.org is blocked, the
+**Update (2026-11-30, after un-parking): sources now read** from `library/arxiv-1506.04490v3`, `-1509.09018v1`, `-1511.09168v2`, `-1602.04574v2`, `-1602.00764v1`, `-1604.08304v4` (ingested by the ν_q lead, #10507). Verified: the n-TASEP is on a one-dimensional periodic chain with (α, β) → (β, α) for α > β at uniform rate (1509.09018 §2.1, eq. 2.2), which is exactly the x = 0 case of V10; the 3-D R enters the steady state as Tr(X_{σ1}⋯X_{σL}), "a partition function of a 3D lattice model" built from layer-to-layer transfer matrices (1509.09018 §1, §4), not the dynamics. The n-TAZRP is on a one-dimensional periodic lattice (1511.09168 §1, §2.1). The text below is kept as written before reading.
+
+**Source status (as first written): none of the KMO papers could be read.** arxiv.org is blocked, the
 paper-search tools returned nothing (OpenAlex and Semantic Scholar queries, and an arXiv read of
 1509.09018, all came back empty), and no KMO item is in `library/` or on project storage.
 Everything in this section that is attributed to KMO is from records and memory. It is flagged as
@@ -278,3 +280,32 @@ reach ℏ_q/2. The m = 1 warning rule applies.
 
 **Anti-fit:** n (the particle number) and L (the ring length) were scanned, not chosen. No 𝔮 was picked; S3 reports
 the 𝔮 that a carrier would need, and that it depends on n.
+
+## 11. KMO un-parked: pre-registration (owner "Un-park (Rec.)", relayed; written before any check below)
+
+Sources: the six `library/arxiv-…` entries above. The 3-D R is 1602.04574 eq. (3.7):
+R^{abc}_{ijk} = δ^{a+b}_{i+j} δ^{b+c}_{j+k} Σ_{λ+μ=b} (−1)^λ q^{i(c−j)+(k+1)λ+μ(μ−k)} ((q²)_{c+μ}/(q²)_c) [i μ]_{q²} [j λ]_{q²},
+acting on F⊗F⊗F and conserving i+j and j+k. At q = 0 it is the bijection
+(i, j, k) ↦ (j + (i−k)₊, min(i, k), j + (k−i)₊) (eq. 5.1).
+
+- **T1 (n-TAZRP lumpability).** n-TAZRP (1511.09168 §2.1): from site i+1 with multiset β = (β₁ ≤ … ≤ β_r),
+  the k smallest particles hop to site i, for each k ∈ [1, r], at rate 1. *Prediction:* forgetting the species below
+  k₀ (keeping the class ≥ k₀) is lumpable onto the 1-species TAZRP; forgetting the species above k₀ is not,
+  because the priority goes to the small species. Exact rate check.
+- **T1b (1-species TAZRP hydrodynamics).** *Test:* is the uniform law on each sector of a ring stationary?
+  If it is, the grand-canonical site law is geometric, J(ρ) = E[r(r+1)/2] = ρ + ρ², and J'' ≠ 0, so the model is
+  KPZ-type in 1-D with no finite viscosity. This is a 1-D carrier either way.
+- **T2 (the real d = 3 question).** Can the 3-D R be a stochastic local update on a 3-D lattice?
+  *Invariant (registered now):* for any diagonal gauge (positive or signed) and any nonzero scalar normalisation c,
+  a 2-cycle product R_{xy}R_{yx} keeps its sign. If some 2-cycle product is negative, no gauge and no scaling makes
+  R nonnegative, so it is not stochastic in any gauge. *Test:* compute the conserved blocks (i+j, j+k) ≤ (2, 2)
+  exactly, and look for negative 2-cycle products at rational q ∈ {1/2, 2} and symbolically.
+  *Prediction:* negative products exist for generic q; at q = 0, R is a permutation (a deterministic local
+  update).
+- **T3 (viscosity on u).** Only if T2 leaves a stochastic 3-D update: build its transport. If only q = 0
+  survives, the update is a deterministic, noiseless permutation (a reversible cellular automaton). The B*
+  noise route then gives no diffusion coefficient, and the viscosity on u is not derived. Scope stated at the
+  time.
+
+Success criterion: exact statements, no free number. No q, gauge, chart or m is picked to reach ℏ_q/2.
+The m = 1 warning rule applies.
