@@ -362,7 +362,13 @@ end MarkovTower
 
 /-- **`δ τ(e) = 1` at convention D.** With `e = q − σ`, `δ = [2] = q + q⁻¹` and
 `τ(σ) = z_D = q³/(q²+1)`: `[2] (q − z_D) = 1`. Same normalisation as `glue_sq`,
-`convD_tl_value` in `f3b_jones_gluing.lean`. -/
+`convD_tl_value` in `f3b_jones_gluing.lean`.
+
+Cross-reference (PR #10498, not imported): `QOU.BraidsAndKnots.HeckeASEP` derives this `z_D`
+from exclusion plus the Markov property (`markovPartialTrace_scalar_iff` forces the site weight
+`t = q²`; `markovPartialTrace_zD` gives `q t/(1 + t) = z_D`; remark
+`rem:exclusion-forces-convention-d`). Together with this lemma, the face-gluing normalisation
+`hnorm` holds at the convention that exclusion forces. -/
 theorem markov_norm_convD {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     (q + q⁻¹) * (q - q ^ 3 / (q ^ 2 + 1)) = 1 := by
   field_simp
