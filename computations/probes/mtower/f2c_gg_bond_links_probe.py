@@ -1,0 +1,187 @@
+"""Front F2c (epic qou-mtwr): do the gamma-gamma bond letters link the nucleons?
+
+Owner 2026-11-30, card "What next for the bond words?": "Check gg bond letters (Recommended)".
+F6b proved J_k(nucleus) = J_p^Z J_n^N / [k+1]^(A-1) for SINGLE-CROSSING bonds (connected
+sums), so every link invariant sees pp = pn = nn. This probe swaps in the ruled gg bond.
+
+Pre-registered (posted to the owner before computing; nothing tuned; AME never used):
+  Bond: V(s)^3 = (s_s s_{s+1}^-1)^3 at s = 3j+2 (owner card 1 of 2026-11-25: cheapest
+  passing pure-junction gg word, rulings row 238; site from the 2026-11-22 ruling "a bond
+  enters the newer nucleon").  Cell P (primary): production nucleons p, n of
+  atom_braid_word_3A (F6b's J_p, J_n, sign-weighted lift), nucleon order from that word.
+  Cell G (secondary): gg nucleons V^3 (x) V^3 (p = n), the selected deuteron cell.
+  Colour engine: F6b's framed coloured trace J(terms, n, k) (U_q(sl2), convention D).
+  P1.1 cut at strand s survives; closure = a #_s (bond . b).  Test J_k(full) vs
+       Prod J_k(pieces)/[k+1]^cuts; direct H_6 at colour 1 for 2H, both cells.
+  P1.2 does (bond . b) factor as b # (bond closure)?  Prediction: no.
+       Test J_k(bond . b) [k+1] vs J_k(b) J_k(bond closure), k = 1..3.
+  P1.3 pairwise linking numbers of the bond: prediction 0 (Borromean).
+  P2   colour tower S_K = Sum_{k<=K} f(J_k/J_{k-1}), F6b's atom/free conventions
+       (free = split union, J = Prod J), (free - atom)/A for 2H, 3H, 3He, 4He, K = 1..3;
+       bond factors beta_XY(k) = J_k(bond . Y)/J_k(Y); prediction: depends on Y only.
+
+Run from the repository root:
+    python3 computations/probes/mtower/f2c_gg_bond_links_probe.py [KMAX]
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import f6b_colour_tower_probe as T  # noqa: E402  (F6b engine; sets COMPUTE_DPS)
+import f6b_colored_trace_probe as C  # noqa: E402
+
+mp, X, M = T.mp, T.X, T.M
+q, h = T.q, T.h
+ONE = mp.mpf(1)
+f = M.tower_term_li2q
+KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+
+
+def e(v, d=16):
+    return mp.nstr(v, d)
+
+
+def br(k):
+    return (q ** k - q ** -k) / h
+
+
+SIG = lambda g: (ONE, mp.mpf(0), g)          # sigma_g as a Hecke letter c s + d
+SINV = lambda g: (ONE, -h, g)                # sigma_g^-1 = sigma_g - h
+
+
+def bond(s):
+    return [SIG(s), SINV(s + 1)] * 3          # V(s)^3
+
+
+def shifted(word, m):
+    return [(c, d, g + m) for c, d, g in word]
+
+
+WP = M.atom_braid_word_3A(1, 0, q=q)
+WN = M.atom_braid_word_3A(0, 1, q=q)
+WG = [SIG(0), SINV(1)] * 3                   # gg nucleon V^3 = beta_Bor
+
+
+def flavours(Z, N):
+    w = M.atom_braid_word_3A(Z, N, q=q, include_inter=False)
+    out = []
+    for p in X.pieces(w):
+        s, _ = X.shift(p)
+        key = [(mp.nstr(d / h, 6), g) for _, d, g in s]
+        fp = [(mp.nstr(d / h, 6), g) for _, d, g in WP]
+        fn = [(mp.nstr(d / h, 6), g) for _, d, g in WN]
+        out.append("p" if key == fp else "n" if key == fn else "?")
+    assert "?" not in out
+    return out
+
+
+def nucleus_word(order, cell="P"):
+    w = []
+    for j, fl in enumerate(order):
+        base = WG if cell == "G" else (WP if fl == "p" else WN)
+        if j > 0:
+            w += bond(3 * j - 1)
+        w += shifted(base, 3 * j)
+    return w
+
+
+def Jw(word, k, n=None):
+    s, _ = X.shift(word)
+    n = X.strands(s) if n is None else n
+    return T.J(C.lift(s), n, k)
+
+
+def J_pieces(word, k):
+    ps = X.pieces(word)
+    tot = ONE
+    for p in ps:
+        tot *= Jw(p, k)
+    return tot / br(k + 1) ** (len(ps) - 1), len(ps)
+
+
+def linking_pairs(letters, n):
+    """Sum of crossing signs per pair of strand labels for a braid [(g, sign)] on n strands."""
+    pos = list(range(n))
+    lk = {}
+    for g, sg in letters:
+        a, b = pos[g], pos[g + 1]
+        key = tuple(sorted((a, b)))
+        lk[key] = lk.get(key, 0) + sg
+        pos[g], pos[g + 1] = b, a
+    return lk, pos
+
+
+def main():
+    print(f"q0 = {e(q, 25)}  dps = {mp.mp.dps}  KMAX = {KMAX}")
+    print("\n== P1.3: the bond V(s)^3 as a braid on its 3 strands ==")
+    lk, perm = linking_pairs([(0, 1), (1, -1)] * 3, 3)
+    print(f"  permutation after V^3: {perm} (pure: {perm == [0, 1, 2]});"
+          f" crossing-sign sums per strand pair: {lk} -> pairwise linking numbers "
+          f"{ {k: v / 2 for k, v in lk.items()} }")
+
+    print("\n== P1.1: cut structure; J_k(full) vs Prod J_k(pieces)/[k+1]^cuts ==")
+    for cell in ("P", "G"):
+        w = nucleus_word(["p", "n"], cell)
+        ps = X.pieces(w)
+        print(f"  cell {cell} 2H: pieces (lowest gen, #letters, strands): "
+              f"{[(X.shift(p)[1], len(p), X.strands(X.shift(p)[0])) for p in ps]}")
+        Jd = Jw(w, 1, 6)
+        Jpc, _ = J_pieces(w, 1)
+        print(f"    colour 1: J(full, H_6 direct) = {e(Jd, 22)}  pieces = {e(Jpc, 22)}  dev {e(abs(Jd - Jpc), 3)}")
+
+    print("\n== P1.2: does (bond . b) factor as b # (bond closure)?  J(bond.b)[k+1] vs J(b) J(bond) ==")
+    Jbond = {k: Jw([SIG(0), SINV(1)] * 3, k) for k in range(1, KMAX + 1)}
+    for k in range(1, KMAX + 1):
+        print(f"  k = {k}: J(bond closure = Borromean rings) = {e(Jbond[k], 20)}")
+    piece = {}
+    for nm, base in (("p", WP), ("n", WN), ("G", WG)):
+        bw = bond(0) + shifted(base, 1)       # bond on strands 0..2, nucleon on 1..3
+        for k in range(1, KMAX + 1):
+            Jb = Jw(base, k)
+            Jbb = Jw(bw, k)
+            piece[(nm, k)] = (Jb, Jbb)
+            lhs, rhs = Jbb * br(k + 1), Jb * Jbond[k]
+            print(f"  Y = {nm}, k = {k}: J(Y) = {e(Jb, 16):>22}  J(bond.Y) = {e(Jbb, 16):>22}"
+                  f"  J(bond.Y)[k+1] / (J(Y) J(bond)) = {e(lhs / rhs, 16)}")
+
+    print("\n== P2a: bond factors beta_XY(k) = J_k(bond . Y) / J_k(Y), every ordered pair X-Y ==")
+    for X_, Y in (("p", "p"), ("p", "n"), ("n", "p"), ("n", "n")):
+        w = nucleus_word([X_, Y], "P")
+        vals = []
+        for k in range(1, KMAX + 1):
+            Jfull, npc = J_pieces(w, k)
+            JX, JY = piece[(X_, k)][0], piece[(Y, k)][0]
+            beta = Jfull * br(k + 1) / JX / JY
+            vals.append(beta)
+        print(f"  {X_}{Y}: " + "  ".join(f"k={k}: {e(v, 16)}" for k, v in zip(range(1, KMAX + 1), vals))
+              + f"   (single-crossing bond: beta = 1 exactly, F6b)")
+
+    print("\n== P2b: colour-tower binding (free - atom)/A, F6b conventions, gg bonds V(s)^3 ==")
+    print("  free = split union (Prod J_k), atom = gg-bonded word; S_K = Sum_{k<=K} f(J_k/J_{k-1})")
+    rows = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+    for nm, Z, N in rows:
+        A = Z + N
+        order = flavours(Z, N)
+        for cell in ("P", "G"):
+            wa = nucleus_word(order, cell)
+            Ja = [ONE] + [J_pieces(wa, k)[0] for k in range(1, KMAX + 1)]
+            base = lambda fl: WG if cell == "G" else (WP if fl == "p" else WN)
+            Jf = [ONE] + [mp.fprod(Jw(base(fl), k) for fl in order) for k in range(1, KMAX + 1)]
+            # F6b single-crossing reference: Prod J / [k+1]^(A-1)
+            Js = [ONE] + [Jf[k] / br(k + 1) ** (A - 1) for k in range(1, KMAX + 1)]
+            out = []
+            for lab, Jat in (("gg", Ja), ("1x", Js)):
+                Sa = Sf = mp.mpf(0); row = []
+                for k in range(1, KMAX + 1):
+                    Sa += f(abs(Jat[k] / Jat[k - 1])); Sf += f(abs(Jf[k] / Jf[k - 1]))
+                    row.append((Sf - Sa) / A)
+                out.append((lab, row))
+            print(f"  {nm:>4} [{''.join(order)}] cell {cell}: "
+                  + " | ".join(f"{lab}: " + " ".join(e(v, 10) for v in row) for lab, row in out))
+    print("  (columns K = 1.." + str(KMAX) + "; '1x' = F6b single-crossing connected sum, for comparison;"
+          " cell G has p = n)")
+
+
+if __name__ == "__main__":
+    main()
