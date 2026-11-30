@@ -63,6 +63,12 @@ integrality excludes ½).
 | C: Euclidean Cole–Hopf | this PR, `EuclideanColeHopf.lean` | Exact: Bohm −2μ² ⇔ Burgers ν = μ (lattice form: Gärtner microscopic Cole–Hopf, ASEP session A5). Matches cond-mat/9802013 eqs. (13)–(14). | ν = √(Bohm coeff./2): ℏ_q/2 at the written Q_q | inherits m from Q_q, which is the m = 1 Madelung form: **conditional, not derived** |
 | M: mass | owner: "Let B* decide" | B* bears on M but does not settle it (item 4 of B*). | — | open |
 
+**(q−1)² hunt (owner "do all"; PR #10499 memo §7–§8, candidates pre-registered before evaluation):**
+- Chart factors: none of the six transport numbers g hits its layer's target in any of the four corpus charts.
+- Half-step vs tick: no free factor.
+- q-PV = NT boundary anomaly: would need ⟨𝔖_q⟩ = −coth(ln q), which is the wrong order, or ⟨𝔖_q⟩ = (q²+1)/2. The corpus gives no ⟨𝔖_q⟩, so this is only a testable requirement.
+- All of these are scope (a).
+
 **Synthesis (judgement).** Across A, B* and C, the **½ has a structural source**:
 - the Taylor ½ (A);
 - the fair coin / symmetric half of the crossing (B*);
