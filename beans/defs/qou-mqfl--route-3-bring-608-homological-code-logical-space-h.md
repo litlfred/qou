@@ -1,11 +1,11 @@
 ---
 # qou-mqfl
 title: 'Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-11-25T16:28:32Z
+updated_at: 2026-11-30T12:06:59Z
 parent: qou-qrrb
 ---
 
@@ -13,3 +13,5 @@ Statement: (a) the closed Bring surface code has logical space H_1(Bring; Z2) of
 Process (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its own setting, with its proof as the template; (2) round-trip check of statement and result (hypotheses, quantifiers, arity): equivalent / stronger / weaker / different; (3) the GENERAL real-q0 / QOU statement as a separate declaration, proving general -> paper where possible; (4) stages: conjectured -> attempted (keep the log) -> proved / refuted (a)/(b), with carriers and no sorry-laundering; (5) provenance in the .md and in -- Ref: keys. Done when: a sorry-free Lean declaration or an honest §3b conjecture carrier, plus a content block (.ts/.md/.lean, with .jsonld regenerated) that validates. Library PDFs go to qou-private.
 
 2026-11-25 handover: created, not started. Stage: conjectured. Literature to ingest first is named in the body (PDFs go to qou-private).
+
+2026-11-30: GF(2) ranks of d0 and d1 are 29 and 23, equal to the Q ranks (exact; probe check C8a, witness 12/12), so k = 8 = b1. PR #10492 (draft). The code's logical space and the harmonic modes are both H^1 of the surface (over Z2 and R; universal coefficients, torsion-free H_1). NEXT: Lean proof of the GF(2) ranks via an explicit row-echelon certificate over ZMod 2. Earlier work is on main via #9513.
