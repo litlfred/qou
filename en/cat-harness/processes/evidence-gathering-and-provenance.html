@@ -321,7 +321,7 @@
       <td><a id="step-Task_QueryDatabases"></a><strong>Query DOI, arXiv, PubMed, Scholar &amp; data registries</strong><br /><code class="language-plaintext highlighter-rouge">Task_QueryDatabases</code></td>
       <td>Research &amp; authoring agent</td>
       <td>—</td>
-      <td>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates.</td>
+      <td>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates. arXiv is fetched from export.arxiv.org (api/query, pdf, src), which cloud sessions can reach; arxiv.org itself is blocked (owner, 2026-11-30).</td>
     </tr>
     <tr>
       <td><a id="step-Task_SupplyGatedSource"></a><strong>Drop gated source in uploads/ (optional)</strong><br /><code class="language-plaintext highlighter-rouge">Task_SupplyGatedSource</code></td>
