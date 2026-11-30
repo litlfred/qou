@@ -17,15 +17,36 @@ Milestone qou-mfx1 "Fix the mass formula"; epics qou-mtwr (probes) and qou-mfx2 
 | Precision of the production path | float64 removed from the jones_wenzl M_tower path | done | mass_at_3A_proper.py (precision fix) |
 | Electrical-network chapter | 5 Lean-backed blocks, new chapter "Quantum Networks and Entanglement" | merged to main | PR #10508 |
 
-## Key open questions (ranked)
+## Key open questions, consolidated (18:35Z, after the owner's scale-down)
 
-1. **Binding magnitude.** Every derived form under-binds by an order of magnitude (²H ≈ 0.5–1.3 vs 2.22 MeV; ⁴He ≈ 1–5 vs 28.3 MeV). The ruled γγ bond V(s)³ carries ~0 binding in every chart, because β_k ≈ [k+1] (F2c). Graph topology is not the lever (F8: K₄ ⁴He gives 1.73 MeV). Dense FCC anti-binds by Foster (F8; owner: keep the chain). → F2d is exploring bond-selection options (owner: explore, no adoption, no rule change).
-2. **Conjugation (cut-point) invariance.** Only the linear τ is Markov- and conjugation-invariant on H_n (F6b, refuted-(b) for nonlinear functionals of the whole element). Σf(1/R_k) spreads 0.065 (p) and 0.106 (n) over the 11 cut points. The Kron-only ratio was tested by F8 and is REFUTED-(a): spread 0.243/0.341. Both E_Kron and E_off move with the GT flag, so the leakage does NOT carry all the dependence (F8 correction). Remaining routes: flag-independent central (character) data, i.e. the ribbon colour tower (conjugation-exact, F6b) or F3c characters.
-3. **Which form is carried.** Several ruled or working forms coexist: Q1 Σg(1/R_k); the ribbon colour tower (orientation reopened); piece-by-piece; writhe-normalised; h·ln Z as reference. → F11 consistency audit (I2) makes a single comparison table, then an owner card.
-4. **Cut-normalisation convention** (which side absorbs 1/[k+1]); it flips the sign for single-crossing bonds (F2c). → F11 I3 derives it from the cut lemma if possible.
-5. **Colour-tower tail.** K = 5 vs 6 differ by about 1e-3, far from the 1 ppQ goal. Close it via the ladder fixed point / dominant transfer eigenvalue. → F11 I7; bean qou-mtrc (q-difference recurrence, q-Askey type).
-6. **Why M(−ρ) / symmetric [n]_q from def:mass-identity.** The polylog derivation is conditional on that choice. Is it forced by the bar-involution / Markov structure? (open)
-7. **Is the polylog an electrical log-determinant?** PARTLY ANSWERED (F10b, Lean). f = h·ln det(1 + xJ/q), with J the Jacobi ladder of the SU_q(2) Haar measure (little q-Jacobi a = b = 1). But the ladder has negative shunts in this gauge (not passive, refuted-(a)). The q-difference is NOT one Kron rung (Lean kron_rung_forces_point_mass, refuted-(b)): it is a spectral (Christoffel) step, equal to the one-site shift of the ASEP exclusion gas (Lean gas_site_shift). Open: a passive basis/gauge; route-B* conductances {q⁻¹, q} not matched.
-8. **Paper consistency.** prop:mass-endomorphism-tower asserts a derivation that does not exist; production keeps z² and |∏V̂| (G2). → F9 write-up (proved / conjectured), F11 I10.
-9. **Literature.** 22 uploaded PDFs are being ingested; claims go to the fronts. → F12 (bean qou-mtlb).
-10. **Track B items not started:** B.2 (Wulff clusters; partly covered by F8 S5 as structural only), B.4 (state integral; overlaps the volume-conjecture route), B.5 (minimal-complexity selection; owner call).
+The owner asked (~18:30Z): *"consoldate open q?s ... can scale down # active siblings"*. Each question has at most one active owner. "Parked" means no session is on it and the bean or audit row keeps it.
+
+| # | Question | Status now | Active owner | Next step |
+|---|---|---|---|---|
+| Q1 | **Binding magnitude.** Every derived form under-binds by about 10× (²H ≈ 0.5–1.3 vs 2.22 MeV; ⁴He ≈ 1–5 vs 28.3 MeV). The γγ bond V³ is Borromean (β_k ≈ [k+1]), so it gives ~0 binding. Topology is not the lever (F8); dense FCC anti-binds (Foster). | open | F2d (closing) | 408-word table with descriptors and eigenphases; owner: explore, no rule change |
+| Q2 | **The tower orientation, f(r̃) vs f(1/r̃).** Premise P cannot select (Lean inversion_commutes_bar); orientation = particle/hole choice, and the ln² term is the half-line anomaly (Lean gas_particle_hole); no per-factor bound; the series disc is a convention. | **OPEN (owner "1y")** | F10 (F10e) | probe the paired word x†x (owner); a forced result returns to the owner first |
+| Q3 | **Is the polylog a circuit log-determinant?** f = h ln det(1 + xJ/q) (F10b; J has negative shunts); Σf(1/r_k) = h ln det(1 + D⁻¹⊗K) = h ln(tree count) (F3c R2/K3, a reformulation); the spectrum cannot replace the pivots (R3, refuted); Kenyon's mechanism matches (K1/K2). | partly answered; the derivation is open | F3c | isoradial embedding with angles forced by q: knot-operator eigenphases (L1) and the q-tetrahedron / Faddeev–Volkov star-triangle (L2), with F12's CitedStarTriangle.lean |
+| Q4 | **Spectra over the categorical reals.** The tower's conditional-expectation operators have real spectra; braid-word operators have unit-modulus eigenvalues (the isoradial angles). Proved over ℚ(q) with ℝ (#10488 qou-pdix); the owner wants it redone with Lawvere/Dedekind cuts, no sorry. | open | F8 | cut-valued discriminant sign facts via TarskiSign / the corpus cut type |
+| Q5 | **Premise P and the Verma log-det form** (conj:mtower-verma-origin). Given P, the radial factor is proved (bar_selects_rho, stabilisation_forces_framing); "the radial factor is a K-normalised Verma log-det at all" is assumed. | conjecture | parked | bean under qou-mfx2 |
+| Q6 | **Which form is carried; the colour measure** (uniform Σ_k is ruled, not derived). Q1 Σg(1/R_k) was REVOKED by the owner ("NO I DO NOT WANT"). | open | F11 (closing) | F11 closing list → owner card |
+| Q7 | **Conjugation (cut-point) invariance.** Only the linear τ is Markov- and conjugation-invariant (F6b); the Kron-only ratio is refuted (F8). Route left: central (character) data, i.e. the colour tower. | open | parked | follows Q6 |
+| Q8 | **Colour-tower tail.** K = 5 vs 6 differ by ~1e-3, far from 1 ppQ. Needs K ≈ 29 and a q-6j engine. | open | parked | bean qou-mtrc; the q-6j engine overlaps Q3 L2 |
+| Q9 | **What f's formal group is.** f is not the log of a q-deformed Ĝm (H3′ refuted: the xy coefficient is 1/[2]); f = h ln E with E the braided divided-power exponential (H1–H3, Lean). | open | F13 | closed-form F_f(x,y); braided-additive reading. F13 also owns the float64 witness fix (separate PR). |
+| Q10 | **Ehrhart.** cub_count_all is proved conditional on the named hypothesis CuboctahedronEhrhart; the owner asked for a Lean proof. | open | F12 | direct induction proof for the cuboctahedron and simplex counts; general Ehrhart only if Mathlib has scaffolding |
+| Q11 | **Paper honesty.** Conjectures now: mass-endomorphism-tower, descended-level-zero, pentagon-uv-commutation, per-braid-mass-tower; lepton-bring-surface-h3-3channel in progress. Every claim is marked proved / conditional / conjecture. | in progress | F9 | one combined head → #10489 → coordinator (grant to ~21:15Z) |
+| Q12 | **Literature.** 22 uploaded PDFs plus Kenyon (math-ph/0202018); arXiv is now fetched via export.arxiv.org (PR #10518). | in progress | F12 | #10514, then \cite{fock-goncharov2009} in #10489 |
+| Q13 | **Track B leftovers**: B.2 Wulff clusters, B.4 state integral, B.5 minimal-complexity selection (owner call). | not started | parked | — |
+
+**Closed and no longer open:** the cut-normalisation convention (F11b: in the unframed link chart J̃ = J/[k+1] is multiplicative under connected sum, so the convention disappears); why M(−ρ) (F10c, given P).
+
+## Sibling roster (scale-down, 18:35Z)
+
+Swarm sizing rule (cat-harness `docs/guides/swarm-management.md`): start at 3, above 6 only for disjoint slices.
+
+| Session | Front | State |
+|---|---|---|
+| F1, F4, F5 | q-base / closures / stabilisation audit | archived; branches merged into #10489; F1's orientation question is superseded by Q2 |
+| F6 | ASEP reading (#10498, open) | idle; keep until #10498 merges |
+| F7 | electrical write-up (merged) + KronSchur.lean | finishing KronSchur, then archive |
+| F2d, F11 | Q1, Q6 | closing reports, then archive |
+| F3c, F8, F9, F10, F12, F13 | Q3, Q4, Q11, Q2, Q10/Q12, Q9 | active: six disjoint slices |
