@@ -73,6 +73,8 @@ Checks
       order for an hbar_q^2 anomaly) for gap A, and <S> = (q^2+1)/2 for gap B; the
       corpus supplies no value of <S>.
   K14 P3: tick = 2 crossings leaves D per unit time unchanged.
+  K15 mass (owner "Let B* decide"): equating the q-PV=NT mass with the
+      Nelson-matched mass forces dt = 1/(2g), m = hbar_q/(4 g^2 dx^2).
 """
 import sys
 
@@ -255,6 +257,23 @@ report("K13 P2: required <S> = -coth(ln q) for gap A (diverges ~ -1/hbar_q), = q
 var_half = 2 * g_R1_brick
 ok14 = zero((2 * var_half) / (2 * 2) - g_R1_brick)
 report("K14 P3: tick = 2 crossings leaves D per unit time unchanged (no free factor 2)", ok14)
+
+# ---------------------------------------------------------------- K15: mass from B* (owner "Let B* decide")
+# (i) q-PV=NT mass m_PV = T_q dt^2/dx^2 ; (ii) Nelson-matched mass m_N = hbar_q / (2 nu), nu = (dx^2/dt) g.
+mPV = hbar * dt**2 / dx**2
+mN = hbar * dt / (2 * dx**2 * g)
+dt_star = sp.solve(sp.Eq(mPV, mN), dt)[0]
+ok15 = zero(dt_star - 1 / (2 * g))
+m_star = sp.simplify(mPV.subs(dt, dt_star))
+ok15 &= zero(m_star - hbar / (4 * g**2 * dx**2))
+mR1 = [sp.factor(m_star.subs({g: gg, dx: 1})) for gg in (g_R1_pois, g_R1_brick, g_R1_bgk)]
+ok15 &= zero(mR1[0] - hbar * (q**2 + 1)**2 / 4) and zero(mR1[1] - hbar * q**4) and zero(mR1[2] - hbar / q**4)
+ok15 &= all(zero(sp.limit(mm / hbar, q, 1) - 1) for mm in mR1)
+ok15 &= all(not zero(mm - hbar) and not zero(mm - 1) and not zero(mm - 1 / hbar) for mm in mR1)
+# Nelson matching alone in chart (1, t_P): m_N = 1/(2g) -> 1 at q = 1 (m = 1 branch), but m_PV = 1/hbar_q there
+mN_tP = sp.simplify(mN.subs({dx: 1, dt: tP_}))
+ok15 &= zero(mN_tP - 1 / (2 * g)) and zero(mPV.subs({dx: 1, dt: tP_}) - 1 / hbar)
+report("K15 mass: m_PV = m_Nelson forces dt = 1/(2g), m = hbar_q/(4 g^2 dx^2); R1 at dx=1: hbar_q(q^2+1)^2/4, hbar_q q^4, hbar_q/q^4 (all -> hbar_q, none exact); m=1 only in the inconsistent (1,t_P) branch", ok15)
 
 print()
 print("transport numbers g(q), lone particle, D = (dx^2/dt) g:")

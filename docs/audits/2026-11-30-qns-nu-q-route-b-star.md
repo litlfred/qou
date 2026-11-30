@@ -195,3 +195,41 @@ is reported as scope (a).
 **Hunt outcome:** scope (a) negative for every pre-registered candidate. No content changed. The
 one live lead is the ⟨𝔖⟩ = (q²+1)/2 requirement on the unproved anomaly term of
 `prop:quantum-ideal-gas-law`.
+
+## 9. The mass, as B* decides it (owner: "Let B* decide"; probe K15)
+
+Route B* gives two independent definitions of the mass. Neither is picked by hand.
+
+1. **From q-PV = NT:** c_s² = T_q/m with c_s = δx/δt, so m_PV = T_q δt²/δx².
+2. **From Nelson matching:** set ν = (δx²/δt)·g equal to D = ℏ_q/(2m), so m_N = ℏ_q δt/(2δx² g).
+
+**Requiring m_PV = m_N forces δt = 1/(2g) and m = ℏ_q/(4g²δx²)** (T_q = ℏ_q). With the
+lattice spacing δx = 1, the three R1 clocks give:
+
+| R1 clock | m | at q → 1 |
+|---|---|---|
+| Poisson | ℏ_q(q²+1)²/4 | ℏ_q |
+| brickwork | ℏ_q q⁴ | ℏ_q |
+| BGK | ℏ_q/q⁴ | ℏ_q |
+
+**B*'s answer is m = ℏ_q at leading order, matching `rem:schrodinger-jet-coaction`**
+(ℏ_q[n]_q with n = 1). It is not exact: none of the three equals ℏ_q, 1 or 1/ℏ_q identically.
+The self-consistent δt comes out as 1/(2g) → 1 at q = 1. That is the chart (1, 1) of §4, now
+derived rather than chosen.
+
+**Warning and anti-fit audit (owner: "it m=1 is result---- warn me").** m = 1 appears in
+exactly one branch. Nelson matching *alone*, in the chart (1, t_P), gives m_N = 1/(2g) → 1.
+In that same chart the q-PV = NT mass is m_PV = 1/ℏ_q ≠ 1, so this branch is
+**internally inconsistent**, and B* does not imply m = 1. The choices that led to each value:
+
+| choice | forced? | could it have been tuned to reach ℏ_q/2 or m = 1? |
+|---|---|---|
+| T_q = ℏ_q | corpus (`def:quantum-temperature`) | no |
+| c_s = δx/δt (D1Q2 or nearest-neighbour lattice) | lattice structure | no |
+| δt | forced by consistency, = 1/(2g) | no; m = 1 needs the (1, t_P) chart, which consistency rejects |
+| **δx = 1** | **not forced** | **yes in principle**: m ∝ 1/δx², so δx = ℏ_q^{1/2}/(2g) would give m = 1. It was *not* chosen for that; δx = 1 is the unit spacing of the crossing lattice. |
+| clock (Poisson / brickwork / BGK) | not forced | changes only the O(q−1) factor, not the leading m |
+| reading R1 vs R2 | R2 gives g(1) ∈ {1, 0, 0} | R2 Poisson gives m → ℏ_q/4. R2's other clocks give g(1) = 0 and no finite m. |
+
+**Open:** the lattice spacing δx is the one remaining unforced input. Until the corpus fixes
+δx, B* fixes m only up to the factor 1/δx².
