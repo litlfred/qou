@@ -1,0 +1,2727 @@
+{
+  "$schema": "qa-reports-manifest/v1",
+  "key": "main/06c30aea50ddf0cf233357b7f108df97c94ea149",
+  "source": "06c30aea50ddf0cf233357b7f108df97c94ea149",
+  "written_at": "2026-11-30T12:30:06.996Z",
+  "roots": [
+    "qou/test/results"
+  ],
+  "payloadTree": "85371791670517845c0b60cedc554ba22c642c7b",
+  "files": 240,
+  "bytes": 1966157,
+  "listing": [
+    {
+      "path": "qou/test/results/compute-qa/accuracy-scorecard.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/authors-note-coverage.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "fail": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/float64-padding.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/import-time-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-backend.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-wired.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/module-const.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/mpf-context-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/mpf-float-source.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/never-raises-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/no-free-parameter.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/probe-float64-diff.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/probe-float64-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/pyhecke-tests.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "fail": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/q0-anchor-flip.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/q0-value-drift.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/qou-mass-vendor-drift.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/raw-float64.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "fail": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/staleness-report.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-diff.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-selftest.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa.manifest.json",
+      "schema": "kg-qa-manifest/v1",
+      "axis": "kg"
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/evidence-gathering-and-provenance.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_EvidenceGatheringAndProvenance",
+      "counts": {
+        "pass": 27,
+        "fail": 1,
+        "na": 10,
+        "unknown": 7
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/lean-regenerate-and-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_LeanRegenerateAndDiff",
+      "counts": {
+        "pass": 27,
+        "fail": 1,
+        "na": 10,
+        "unknown": 7
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/witness-refresh.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_WitnessRefresh",
+      "counts": {
+        "pass": 26,
+        "fail": 2,
+        "na": 10,
+        "unknown": 7
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/tools/compute-qa.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_ComputeQA",
+      "counts": {
+        "pass": 25,
+        "fail": 3,
+        "na": 10,
+        "unknown": 7
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/tools/rust-crates-and-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_RustCratesAndValues",
+      "counts": {
+        "pass": 27,
+        "fail": 1,
+        "na": 10,
+        "unknown": 7
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/scenarios/kg.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "graph:kg",
+      "counts": {
+        "pass": 9,
+        "fail": 3,
+        "na": 17,
+        "unknown": 5
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/accuracy-scorecard.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:accuracy-scorecard",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/ask-owner-before-changing.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:ask-owner-before-changing",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bean-coordination.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bean-coordination",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-human-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-human-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-photo-ingestion-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-photo-ingestion-watcher",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-qa.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-qa",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/block-density.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:block-density",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/build-docs.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:build-docs",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/build-pdf.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:build-pdf",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/calibration-and-fitting.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:calibration-and-fitting",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/canonical-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:canonical-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/category-theory.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:category-theory",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/chapter-analysis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:chapter-analysis",
+      "counts": {
+        "pass": 5,
+        "fail": 1,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/chapter-complexity-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:chapter-complexity-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-author.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-author",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-block-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-block-review",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-graph.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-graph",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-validation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-validation",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/continual-progress.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:continual-progress",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/coordinate.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:coordinate",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/corpus-grep-checklist.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:corpus-grep-checklist",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/critical-path-analysis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:critical-path-analysis",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dashboard-low.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dashboard-low",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dashboard-sweep.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dashboard-sweep",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/definition-clarity-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:definition-clarity-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/delivery-summary.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:delivery-summary",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/deployment-auth.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:deployment-auth",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/detangler-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:detangler-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/devils-advocate-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:devils-advocate-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:diff",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dispatch-agent.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dispatch-agent",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dispatch-merge.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dispatch-merge",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/docs-generation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:docs-generation",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/document-intake.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:document-intake",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/editor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:editor",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/epic-continuity-and-stall-handover.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:epic-continuity-and-stall-handover",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/evidence-gathering-and-provenance.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:evidence-gathering-and-provenance",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/exposition-swarm-drain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:exposition-swarm-drain",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/ffi-roundtrip-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:ffi-roundtrip-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/formalizer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:formalizer",
+      "counts": {
+        "pass": 3,
+        "fail": 3,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/glossary-build.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:glossary-build",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/groebner-basis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:groebner-basis",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/html-rendering-qc.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:html-rendering-qc",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/idle-backlog.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:idle-backlog",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-backlog.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-backlog",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-watch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-watch",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/language-trap-agent-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:language-trap-agent-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/latex-build-cache.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:latex-build-cache",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/latex-validation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:latex-validation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-build-fix.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-build-fix",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-build-hygiene.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-build-hygiene",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-completeness-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-completeness-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-environment-setup.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-environment-setup",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-generation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-generation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-mathlibext-curator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-mathlibext-curator",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-proof-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-proof-review",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-proof-vacuity-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-proof-vacuity-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-q-substitution.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-q-substitution",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-substantive-pass.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-substantive-pass",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-substrate-numerics.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-substrate-numerics",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-witness-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-witness-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/markdown-render-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:markdown-render-check",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/md-authoring.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:md-authoring",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-integration-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-style-guide.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-style-guide",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/online-sequence-and-knot-databases.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:online-sequence-and-knot-databases",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/ontologist.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:ontologist",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/paper-importer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:paper-importer",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/paper-relevance-triage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:paper-relevance-triage",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/pending-show.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:pending-show",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/pickup.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:pickup",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/post-merge-rebuild.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:post-merge-rebuild",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/precision-goals.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:precision-goals",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/prepare-merge-auto.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:prepare-merge-auto",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/prepare-merge.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:prepare-merge",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/production-vs-exploratory-discipline.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:production-vs-exploratory-discipline",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-conciseness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-conciseness",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-editor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-editor",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-exposition-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-exposition-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-gap-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-gap-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-narrative-lean-equivalence.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-narrative-lean-equivalence",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-simplifier.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-simplifier",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-status-tracking.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-status-tracking",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-triage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-triage",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proposition-consolidation-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proposition-consolidation-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/q-usage-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:q-usage-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-content-architecture.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-content-architecture",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-environment.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-environment",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-lean-rules.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-lean-rules",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-merge-workflow.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-merge-workflow",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-model-rulings.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-model-rulings",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-notation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-notation",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-qa-gates.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-qa-gates",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-site-and-workflows.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-site-and-workflows",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-skill-routing.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-skill-routing",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-subagents.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-subagents",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/qou-work-plan.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:qou-work-plan",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/readability-editing.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:readability-editing",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/remark-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:remark-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rendering-auditor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rendering-auditor",
+      "counts": {
+        "pass": 1,
+        "fail": 3,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rendering-fixes.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rendering-fixes",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rust-crates-and-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rust-crates-and-values",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/sandbox-egress.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:sandbox-egress",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/scientific-accuracy.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:scientific-accuracy",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/session-intent.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:session-intent",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/simulator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:simulator",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/swarm-sibling-launch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:swarm-sibling-launch",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/symbiotic-interaction.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:symbiotic-interaction",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/test-engineer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:test-engineer",
+      "counts": {
+        "pass": 5,
+        "fail": 1,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/todo-manager.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:todo-manager",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/todo-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:todo-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/verify-local-substrate.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:verify-local-substrate",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/watch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:watch",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/witnessed-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:witnessed-values",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-accuracy-scorecard.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-accuracy-scorecard",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-authors-note-coverage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-authors-note-coverage",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-float64-padding.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-float64-padding",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-import-time-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-import-time-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-backend.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-backend",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-wired.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-wired",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-module-const.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-module-const",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-mpf-context-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-mpf-context-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-mpf-float-source.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-mpf-float-source",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-never-raises-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-never-raises-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-no-free-parameter.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-no-free-parameter",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-probe-float64-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-probe-float64-diff",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-probe-float64-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-probe-float64-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-pyhecke-tests.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-pyhecke-tests",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-q0-anchor-flip.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-q0-anchor-flip",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-q0-value-drift.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-q0-value-drift",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-qou-mass-vendor-drift.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-qou-mass-vendor-drift",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-raw-float64.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-raw-float64",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-staleness-report.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-staleness-report",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-diff",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-selftest.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-selftest",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-borromean-recurrence-crt.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-borromean-recurrence-crt",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-gs-basis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-gs-basis",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-c.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-c",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-jvm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-jvm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-node.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-node",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-wasm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-wasm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-pyhecke-native.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-pyhecke-native",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-clarabel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-clarabel",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-cli.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-cli",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-eval.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-eval",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-values",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-visualizer-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-visualizer-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-visualizer-wasm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-visualizer-wasm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-tools-sync-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-tools-sync-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/lean-regenerate-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:lean-regenerate-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-a-operator-a-operator-extract-at-level.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-a-operator-a-operator-extract-at-level",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-active-set-lr-profile.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-active-set-lr-profile",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-all-nuclides-sdp-admissibility-mp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-all-nuclides-sdp-admissibility-mp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-q-difference-fourier.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-q-difference-fourier",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-seifert-kappa-pairing-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-seifert-kappa-pairing-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-shift-chain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-shift-chain",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-shift-torus.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-shift-torus",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-em-4pi-fixed-point-solve.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-em-4pi-fixed-point-solve",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-em-schwinger-ladder-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-em-schwinger-ladder-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atom-level-wedderburn-tower.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atom-level-wedderburn-tower",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atomic-chirality-residue.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atomic-chirality-residue",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atomic-tr-m-mpfr-50dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atomic-tr-m-mpfr-50dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-audits-brundan-kleshchev-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-audits-brundan-kleshchev-audit",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-audits-dimq-regularisation-schemes-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-audits-dimq-regularisation-schemes-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-b-over-a-evaluator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-b-over-a-evaluator",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-basis-knot-tables.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-basis-knot-tables",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-benzene-assembly-spine.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-benzene-assembly-spine",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-binding-block-multiplicative.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-binding-block-multiplicative",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-binding-depth-stratified-knot-weighted.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-binding-depth-stratified-knot-weighted",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-borromean-axial-coupling.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-borromean-axial-coupling",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-borromean-markov-trace-h-expansion-50dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-borromean-markov-trace-h-expansion-50dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-bring-trefoil-cinquefoil-channel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-bring-trefoil-cinquefoil-channel",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-bring-trilog-zeta5-depth-3.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-bring-trilog-zeta5-depth-3",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-c-k-beta-decay-witness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-c-k-beta-decay-witness",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-isospin-pyhecke.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-isospin-pyhecke",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-mass-table-extended.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-mass-table-extended",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-tr-m-via-branching.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-tr-m-via-branching",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-casimir-d6-qcorrection-structure.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-casimir-d6-qcorrection-structure",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-catalan-binding.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-catalan-binding",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-ch-bond-writhe-lp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-ch-bond-writhe-lp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-charm-mass-tower-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-charm-mass-tower-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chi-convention-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chi-convention-audit",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chi-sym-alt-closed-form.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chi-sym-alt-closed-form",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chirality-avg-content.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chirality-avg-content",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cl-n-l-value-decomposition.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cl-n-l-value-decomposition",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-li-2-q-util.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-li-2-q-util",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/qou-mass-vendor-sync.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:qou-mass-vendor-sync",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/reference-literals-dry-run.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:reference-literals-dry-run",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-bib-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-bib-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-library-sync-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-library-sync-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-pdf-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-pdf-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-propose-from-library.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-propose-from-library",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/witness-refresh-plan.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:witness-refresh-plan",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/lean/lean-build.json",
+      "axis": "lean",
+      "counts": {
+        "fail": 0,
+        "warn": 0,
+        "pass": 4272
+      }
+    },
+    {
+      "path": "qou/test/results/lean/lean-vacuity-axiom-audit.json",
+      "axis": "lean",
+      "counts": {
+        "fail": 12,
+        "warn": 52,
+        "pass": 5778
+      }
+    },
+    {
+      "path": "qou/test/results/rendering/paper.render-qa.json",
+      "schema": "folio-paper-render-qa/v1",
+      "axis": "rendering",
+      "subject": "paper-render:paper",
+      "counts": {
+        "na": 5
+      }
+    },
+    {
+      "path": "qou/test/results/witnesses/colourdisc-fixedratio-comptrace-zeroslope-equidcap-probe.witness.json",
+      "axis": "compute"
+    },
+    {
+      "path": "qou/test/results/witnesses/lambdasum-taupos-pairenergy-c1eval-nobranch-probe.witness.json",
+      "axis": "compute"
+    },
+    {
+      "path": "qou/test/results/witnesses/nzvol-blockself-simplexinv-threestep-meridianshear-probe.witness.json",
+      "axis": "compute"
+    }
+  ]
+}
