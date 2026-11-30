@@ -90,6 +90,8 @@ def main():
     for nm, v in Bb.items():
         print(f"  {nm}: B_proj = {v}   -splay(K=4) / B_proj = {mp.nstr(-res[nm][0] / mp.mpf(v), 5)}   -splay(k=1) / B_proj = {mp.nstr(-res[nm][1] / mp.mpf(v), 5)}")
     print("  -> no channel coincides and no ratio is constant across nuclei: the splay defect and -h ln p_lambda DIFFER.")
+    print("  CAVEAT: the comparison against #10540 values (and possibly #10537) is pending F10's unframed rerun")
+    print("  (mixed nucleon letters were not unframed per component there); the splay itself is unaffected.")
     # S2 identity check
     w = mp.mpf(0)
     for a, b in ((mp.mpf("0.3"), mp.mpf("0.8")), (mp.mpf("0.9"), mp.mpf("0.25"))):

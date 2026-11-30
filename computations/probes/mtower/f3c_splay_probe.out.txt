@@ -33,5 +33,7 @@ splay vs projector binding (F10j(b), PR #10540, R^ chart K = 1, lowest-spin bloc
   3He: B_proj = 1.056491459   -splay(K=4) / B_proj = 2.9058   -splay(k=1) / B_proj = 1.1228
   4He: B_proj = 0.9549081802   -splay(K=4) / B_proj = 4.168   -splay(k=1) / B_proj = 1.6074
   -> no channel coincides and no ratio is constant across nuclei: the splay defect and -h ln p_lambda DIFFER.
+  CAVEAT: the comparison against #10540 values (and possibly #10537) is pending F10's unframed rerun
+  (mixed nucleon letters were not unframed per component there); the splay itself is unaffected.
 
 S2 identity f(ab) - f(a) - f(b) = h ln[E(ab)/(E(a)E(b))]: max dev 3.87e-66
