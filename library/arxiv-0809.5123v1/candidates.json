@@ -399,14 +399,7 @@
    ],
    "needs_lean_proof": false,
    "lean_note": "n = 3 case (A3 coordinator 1,9,9,1) proved; general n not stated.",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
-   "linked_claims": [
-    {
-     "claim": "conway-sloane1997#equation:3.7",
-     "relation": "same-coordinator-polynomial",
-     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
-    }
-   ]
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "proposition",
