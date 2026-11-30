@@ -12,8 +12,8 @@ New artefacts on branch `claude/mtower-f11-consistency`:
   `propext, Classical.choice, Quot.sound`, built with `lean` against the cached Mathlib.
 
 Everything below is probe-level. No paper, production or ruling file was edited. All numbers
-use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f − f(1), E₀ = 0.78233340931 MeV
-(the `E_0_CALIBRATION_MEV` that `binding_3A_tower` uses). AME2020 values are diagnostic only.
+use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f − f(1), Q_β(n) = 0.78233340931 MeV
+(the CAL-2 proxy that `binding_3A_tower` uses under the constant name `E_0_CALIBRATION_MEV`; it is Q_β(n), not the energy scale E₀ = m_e/(q₀(q₀−1)), see `computations/binding_canonical.py` l.240–262; label corrected 2026-11-30, numbers unchanged). AME2020 values are diagnostic only.
 
 ## Summary table
 
@@ -69,7 +69,7 @@ is therefore the Verma trace at a rescaled argument, not a third object. Any wri
 > bond words. Card 1 (Q1 carried) was revoked: no form is carried.
 
 Same nuclei, same production bond letters, same production chain order, free = separate towers,
-in MeV (probe `section_I2_I8`, out tail; the S, Ursell and Q1 columns come from the F1 outputs ×A×E₀
+in MeV (probe `section_I2_I8`, out tail; the S, Ursell and Q1 columns come from the F1 outputs ×A×Q_β(n)
 and are cross-checked).
 
 | nucleus | bonds | AME | S (production `binding_3A_tower` form) | F1 Ursell B_conn | Q1 Σg(1/R_k) | h ln Z (ref) | writhe-norm, e± weighted | writhe-norm, pn = 0 stab. | ribbon whole Σf(1/r), K=6 | ribbon pieces E, K=6 |
@@ -243,7 +243,7 @@ unframed invariance, and the ribbon chart fails it by design. Row 8 needs a cros
 
 ## I8. Units — resolved
 
-All columns above are in MeV with E₀ = 0.78233340931 MeV stated. They are all bond-count diagnostics
+All columns above are in MeV with Q_β(n) = 0.78233340931 MeV stated. They are all bond-count diagnostics
 (card 4). Per-nucleon Q1 is 0.23 (²H) to
 0.42 (¹²C) MeV/A, against AME 1.11 to 7.68 MeV/A. The shortfall is **not uniform**:
 
@@ -256,7 +256,7 @@ All columns above are in MeV with E₀ = 0.78233340931 MeV stated. They are all 
 | ¹²C | 0.07 | 0.47 | 0.06 |
 
 ⁴He's extra binding (AME 28.3 MeV) is missed by every form. Every bond-sum form saturates at
-≤ f(1)·E₀ = 0.644 MeV per bond (f3c out:23). No chain or graph topology reaches ⁴He: F8's K₄ gives
+≤ f(1)·Q_β(n) = 0.644 MeV per bond (f3c out:23). No chain or graph topology reaches ⁴He: F8's K₄ gives
 1.73 MeV, refuted-(a) (row 45).
 
 ## I9. Free-nucleus convention — resolved-derived
