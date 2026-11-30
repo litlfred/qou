@@ -7,6 +7,8 @@ Candidates (each tested as a derivation, never by binding):
   D  quantum dimension w_k = [k+1]           (Plancherel / Verlinde type)
   V  Verma / symmetric-Jackson w_k = h q^-(2k-1), k >= 1 (normalised: Sum = 1), F10's radial measure
   R  bar-invariant summable w_k = 1/[k+1]    (a test case for "bar-invariant AND summable")
+  T  Markov-trace colour measure w_k = tau(P_k)/[2]^2 = [k+1]/[2]^(k+2): the trace's own weight of the
+     colour-k (Jones-Wenzl) sector; Sum_(k>=0) = 1 (Lean trace_measure_hasSum)
 Checks: (a) w-blindness of invariance / extensivity / vacuum; (b) finiteness of vacuum-subtracted masses;
 (c) bar behaviour of w; (d) the exact identity q^-(2k+1) = q^-1 theta_(k-1)/theta_k.
 gamma-gamma bonds (F2c cell P); AME never used.
@@ -35,7 +37,8 @@ def e(v, d=12):
 
 
 W = {"U": lambda k: ONE, "D": lambda k: br(k + 1), "V": lambda k: h * q ** (-(2 * k - 1)),
-     "R": lambda k: 1 / br(k + 1)}
+     "R": lambda k: 1 / br(k + 1),
+     "T": lambda k: br(k + 1) / br(2) ** (k + 2)}
 ORIENT = {"1/r": lambda r: g(1 / r), "r": lambda r: g(r)}
 
 
@@ -47,11 +50,16 @@ def main():
         def wq(k, qq):
             hh = qq - 1 / qq
             return {"U": ONE, "D": (qq ** (k + 1) - qq ** (-(k + 1))) / hh,
-                    "V": hh * qq ** (-(2 * k - 1)), "R": hh / (qq ** (k + 1) - qq ** (-(k + 1)))}[nm]
+                    "V": hh * qq ** (-(2 * k - 1)), "R": hh / (qq ** (k + 1) - qq ** (-(k + 1))),
+                    "T": ((qq ** (k + 1) - qq ** (-(k + 1))) / hh) / (qq + 1 / qq) ** (k + 2)}[nm]
         print(f"  {nm}: " + " ".join(e(wq(k, qi) / wq(k, q), 10) for k in range(1, 5))
               + f"   partial sum Sum_(k<=60) w_k = {e(mp.fsum(w(k) for k in range(1, 61)), 10)}")
-    print("  U, D, R are bar-invariant (ratio 1); V is not (ratio -q^(2(2k-1)) incl. h -> -h).")
-    print("  Sum w_k < oo: V (= 1 exactly, Lean verma_weights_hasSum), R; not U, D.")
+    print("  U, D, R, T are bar-invariant (ratio 1); V is not (ratio -q^(2(2k-1)) incl. h -> -h).")
+    print("  Sum w_k < oo: V (= 1 exactly, Lean verma_weights_hasSum), R, T; not U, D.")
+    tot = mp.fsum(br(k + 1) / br(2) ** k for k in range(0, 2000))
+    print(f"  T check: Sum_(k>=0) [k+1]/[2]^k = {e(tot, 30)}  [2]^2 = {e(br(2) ** 2, 30)}  dev {e(abs(tot - br(2) ** 2), 3)}")
+    print(f"  T = Ocneanu weight of the one-row partition: [3]/[2]^2 = {e(br(3) / br(2) ** 2, 15)} (F8 w2 0.752702113252),"
+          f" [4]/[2]^3 = {e(br(4) / br(2) ** 3, 15)} (F8 w3 0.505404226504)")
 
     print("\n== (d) Verma weight vs colour twist: q^-(2k+1) = q^-1 theta_(k-1)/theta_k, theta_k = q^(k(k+1)) ==")
     print("  max dev k = 1..10: " + e(max(abs(q ** (-(2 * k + 1)) - q ** -1 * B.F2C.theta(k - 1) / B.F2C.theta(k))

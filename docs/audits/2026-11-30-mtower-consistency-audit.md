@@ -441,3 +441,33 @@ exact coincidences for the Verma weight q^{−(2m+1)}:
 The second reading would turn the Verma measure into a colour measure, w on the odd colours k = 2m+1
 with weight h·q^{−k}. That would require the colour sum to run over half-integer spins only, which no
 ruling or derivation supports. Both are leads for a derivation, not derivations, and neither is used.
+
+## F11c explore (owner: *"explore"*, 2026-11-30): the Markov-trace colour measure
+
+A candidate not tested before is the weight the def's own Markov trace gives the colour-k sector,
+**τ(P_k) = [k+1]/[2]^k**. Here P_k is the colour-k Jones–Wenzl projector, and the per-strand factor [2]
+is the def's own (F10c). It reproduces F8's Ocneanu weights exactly: w₂ = [3]/[2]² = 0.752702113252 and
+w₃ = [4]/[2]³ = 0.505404226504 (probe out:12).
+
+- **Finite** (Lean `trace_measure_hasSum`): Σ_{k≥0} [k+1]/[2]^k = [2]² exactly (dev 7e-71). The terms
+  decay like (q²/(q²+1))^k, and the normalised measure is T_k = [k+1]/[2]^{k+2}.
+- **Bar-invariant pointwise**, since [k+1] and [2] are symmetric under q ↔ q⁻¹.
+- **Built from the trace itself**, the same quantum-dimension weighting as step (i), with no new
+  ingredient.
+
+It is the only candidate tested that meets all three derived or principled constraints: finiteness,
+pointwise bar covariance, and coming from def:mass-identity's trace. U and D fail finiteness, V fails
+pointwise bar covariance, and R is not built from the trace.
+
+**It is still not forced.** τ(P_k) weights sectors at *different* tower levels k, and adding them over
+k combines levels uniformly. That is the ruled uniform colour sum (l.325), with each level's term
+weighted by its own sector's trace weight. A fair reading: **the ruled uniform Σ_k becomes finite once
+each colour term carries its Markov-trace weight**, and no growth division is then needed. Whether the
+level combination should be uniform is the remaining choice.
+
+Diagnostic values (K = 4, cell P), not used to select anything:
+
+- 1/r orientation: m(p) = −0.120, m(n) = −0.238; ²H B = 0.085 MeV.
+- r orientation: m(p) = +0.206, m(n) = +0.666; ²H B = −0.337 MeV.
+
+The orientation sign tension (Lean) is unchanged: it holds for every positive measure.
