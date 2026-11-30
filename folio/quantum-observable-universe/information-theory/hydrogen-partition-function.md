@@ -18,9 +18,9 @@ where $z_q^{(\mathrm{vib})} = 1 + O(\hbar_q^2)$. The vanishing writhe suppresses
 
 **$N$-atom gas.** The quantum ideal gas law governs the macro-state:
 $$
-  P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}_q(K_H) \right).
+  P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}^{\mathrm{ex}}_q(K_H) \right).
 $$
-The correction term $\hbar_q^2 \, \mathfrak{S}_q(K_H) / [2]_q$ measures the ratio of the $q$-anomaly energy to the fibre volume. For a hypothetical unknot gas, this correction vanishes, reproducing the exact leading-order law $P_q V_q = N \hbar_q$.
+Here $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. The correction term $\hbar_q^2 \, \mathfrak{S}^{\mathrm{ex}}_q(K_H) / [2]_q$ measures the ratio of the $q$-anomaly energy to the fibre volume. For a hypothetical unknot gas, this correction vanishes, reproducing the exact leading-order law $P_q V_q = N \hbar_q$.
 
 **Simplicity of hydrogen.** Among all atoms $\mathcal{A}(Z, N)$:
 - Hydrogen possesses the simplest knot: one Borromean link paired with one trefoil, yielding composite crossing number $n_K = 13$.
