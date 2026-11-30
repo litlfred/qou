@@ -230,6 +230,35 @@ normalisation without a choice. The cost is items (i)–(iv).
 - **Judgement:** strongest **derivation-shaped** result: an exact identity, not
   an analogy. Pursue in parallel with B.
 
+### Option C: is it only a question of where a term goes? (owner, 2026-11-30: *"is this just a question of where to put a term and doesnt matter too much? (e.g. route C). explain implicaitons"*)
+
+It depends on the sign, and in neither case may the paper keep both terms.
+
+1. **Euclidean sign: yes, it is bookkeeping.** `(ρ, u)` with Bohm coefficient −2μ² and
+   `(ρ, w = u − μ∂log ρ)` with viscosity μ are the **same solutions** in two velocity
+   variables (C1, Lean). Nothing physical changes; you describe the system with either the
+   quantum pressure or the viscosity, not both.
+2. **Real-time sign (Madelung, Schrödinger with J): no, it is not bookkeeping.** The identity
+   fails (C2). The quantum pressure is **dispersive and conservative**: real-time Madelung conserves
+   E = ∫ ½ρ|u|² + ½ℏ_q²|∇√ρ|². Viscosity is **dissipative**: it makes E decrease. They cannot be
+   traded. The corpus q-Schrödinger has J, which suggests real time. `conj:os-reflection-positivity-from-reeb`
+   suggests a Euclidean reading somewhere. The corpus does not decide the sign
+   (and see §4.1, the Δ_q sign).
+3. **The paper keeps both on one velocity v.** In the Euclidean reading that counts one effect
+   twice: an equation with both terms is a *different* equation from either form. In the real-time
+   reading, both may legitimately appear, but then ν_q is an independent coefficient. In that case
+   C supplies no reason for ν_q = ℏ_q/2, beyond the numerical coincidence
+   ν_q² = ½·(Bohm coefficient)/2 (`nelson_consistency`).
+
+**Implications if the Euclidean reading were adopted (all owner-gated, none made):**
+- the q-NS equation keeps one of {−dQ_q, ν_qΔ_qv};
+- the energy inequality and global-regularity statements are about that one form;
+- `conj:regularity-breakdown` Part A (substrate layer, ν_q → 0) becomes the
+  vanishing-quantum-pressure limit, i.e. the classical limit;
+- which field is "the" velocity matters: circulation quantisation 2πℏ_q n
+  (`rem:hamilton-jacobi-phase`) is defined on u = ∇S, not on w;
+- `planck-reynolds` (Re_q = c_qℏ_q/ν_q) and the qns_* probes that use both terms would change.
+
 ### Option D: stochastic variational principle (Inoue–Funaki / Yasue)
 - **Means:** the stochastic least-action principle with the forward derivative gives NS with
   ν = D. Then ν_q = ℏ_q/(2m).
