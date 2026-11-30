@@ -35,6 +35,11 @@ use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f �
 
 ## I1. Polylog readings — resolved-Lean / resolved-derived
 
+Independently confirmed by F10 (`f10_suq2_haar.lean` + probe, merged into #10489 at `af76a2f0c`).
+F10 reaches (a) = (b) in Lean, and (c) as a different Jackson antiderivative (area measure dζ vs
+dilation measure dζ/ζ), not a Legendre dual. The derivation is conditional only on the symmetric
+[n]_q. The lemmas here are a second, independent route to the same result.
+
 Definitions (probe `section_I1`):
 
 - (a) Verma: f(x) = Tr_{M(−1)} ln(1+xK)/qdim M(−1) = h Σ_{m≥0} ln(1 + x q^{−(2m+1)}), with qdim = 1/h (Lean `verma_weights_hasSum`).
@@ -58,6 +63,10 @@ is therefore the Verma trace at a rescaled argument, not a third object. Any wri
 "Jackson integral" must say *symmetric*: the plain one gives (1/q)f(qx) ≠ f(x).
 
 ## I2. Coexisting forms on the same nuclei — owner-call (card 1)
+
+> **BOND-COUNT DIAGNOSTIC (owner card 4, 2026-11-30; ruling 2026-11-21).** Every column in this table
+> is computed on the single-crossing bond letters, so none is a ruled binding until F2d settles the
+> bond words. Q1 is the carried *form* (card 1).
 
 Same nuclei, same production bond letters, same production chain order, free = separate towers,
 in MeV (probe `section_I2_I8`, out tail; the S, Ursell and Q1 columns come from the F1 outputs ×A×E₀
@@ -100,6 +109,9 @@ J^fr(atom) = ∏ J^fr(N_i) · ∏ β_k(l) / [k+1]^{A−1}, with β_k = aθ_k + b
 Piece-by-piece applies f to each piece's own ratio. Because f is nonlinear, the result depends on
 which piece absorbs each 1/[k+1]. Four splits are computed in the probe (`section_I3_I7`), all with
 the same product:
+
+Bond-count diagnostic (single-crossing letters, card 4). Piece-by-piece with single-crossing bonds is
+dropped (card 2).
 
 | ²H B/A, 1/r f | K=1 | K=3 | K=6 | K-convergent |
 |---|---|---|---|---|
@@ -224,13 +236,15 @@ unframed invariance, and the ribbon chart fails it by design. Row 8 needs a cros
   #10489 but **not on main**. Main's `binding_3A_tower` still has the 1.7e-15 float floor (row 7). In the
   probes, `scripts/probe-float64-guard.py --diff` flags 9 hits in 5 files. Seven are display or
   Spearman-only (f1_pair_options:86, f3c_pairing_log:103–104, f3d:189, f6b_link_id:50) and can be
-  annotated `# float64-ok`. Two matter: **f2_cumulant_h3:293, 298** recover d/h exact rationals by
-  `nsimplify(float(...), tolerance=1e-12)`, which is a 12-digit recognition, not an exact
-  derivation. They should be recomputed in sympy from the symbolic d.
+  annotated `# float64-ok`. Two mattered: **f2_cumulant_h3:293, 298** recovered d/h exact rationals by
+  `nsimplify(float(...), tolerance=1e-12)`. FIXED on this branch: d is now matched against the exact
+  candidates r·h, r ∈ {0, −1, −½}, at 1e-40 (candidates are ≥ 0.1h apart; the producer's d carries
+  its 50-dps q). The output is byte-identical, and the float guard is clean on that file.
 
 ## I8. Units — resolved
 
-All columns above are in MeV with E₀ = 0.78233340931 MeV stated. Per-nucleon Q1 is 0.23 (²H) to
+All columns above are in MeV with E₀ = 0.78233340931 MeV stated. They are all bond-count diagnostics
+(card 4). Per-nucleon Q1 is 0.23 (²H) to
 0.42 (¹²C) MeV/A, against AME 1.11 to 7.68 MeV/A. The shortfall is **not uniform**:
 
 | nucleus | Q1/AME | S/AME | ribbon/AME |
@@ -252,12 +266,15 @@ All columns above are in MeV with E₀ = 0.78233340931 MeV stated. Per-nucleon Q
   **identical** B, exactly, in Q1, F1, F3c and F8. With f instead of g they differ by f(1) per cut.
 - **Colour towers.** f(ratio of a product) ≠ Σ f(ratios), so the conventions differ.
   - `f6b_tower_variants`, F2c P4 and this probe use separate towers, as the F2b correction requires.
-  - **`f6b_framed_mass_probe.py:94–100` still uses the disjoint union** (free J = ∏J). Its
-    "(free−atom)/A" rows (out:30–34; ²H 0.92, 1.29, 0.92, −1.16) are on the superseded convention and
-    are not labelled.
+  - **`f6b_framed_mass_probe.py:94–100` used the disjoint union** (free J = ∏J). FIXED on this branch:
+    those rows are now labelled SUPERSEDED, and a "(sep −atom)/A" row with separate towers is added
+    beside them (²H 0.448, 0.377, −1.99, −10.4; this reproduces f6b_tower_variants "ribbon, raw,
+    orientation r").
   - F2c P2b prints both conventions ("gg" vs "gg,sep"), and they differ in sign.
 
 ## I10. Paper vs code vs derivation — list for F9 (session_01EucfRoSktpBNjJEdXaNnYH)
+
+Sent to F9 on 2026-11-30. Cross-check against F9's `f9_claim_table.md` on #10489.
 
 `folio/quantum-observable-universe/mass-theory/mass-endomorphism-tower.md` (status experimental):
 

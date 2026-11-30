@@ -10,6 +10,9 @@ connected-sum lemma plus additivity of the writhe,
   J^fr_k(A . l . B) = J^fr_k(A) J^fr_k(B) / [k+1] * beta_k(l),  beta_k(l) = a theta_k + b theta_k^-1,
 checked directly below. So pp (s): theta_k, nn (s^-1): theta_k^-1, pn: the weighted mean: bonds are SEEN.
 Colour tower Sum_k f(J^fr_k / J^fr_(k-1)) per nucleon and the binding sign, K = 1..KMAX.
+Free-nucleus convention: the "free" rows are the original DISJOINT UNION (one tower on prod J), which the
+F2b correction superseded; they are kept and labelled. The "(sep -atom)/A" rows use SEPARATE nucleon
+towers, Z S_p + N S_n (F11 consistency audit I9, 2026-11-30).
 
 Run from the repository root:
     python3 computations/probes/mtower/f6b_framed_mass_probe.py [KMAX]
@@ -85,6 +88,7 @@ def main():
         print(f"  k = {k}: J^fr(p) = {e(Jp[k], 18):>24}  J^fr(n) = {e(Jn[k], 18):>24}  "
               f"ratios p {e(Jp[k] / Jp[k - 1], 12)}  n {e(Jn[k] / Jn[k - 1], 12)}")
     print(f"  {'nuc':>4} {'tag':>4} | " + " ".join(f"{'S_' + str(k) + '/A':>14}" for k in range(1, KMAX + 1)) + "   bonds")
+    SEP = {}
     for nm, Z, N in (("p", 1, 0), ("n", 0, 1), ("2H", 1, 1), ("4He", 2, 2), ("12C", 6, 6)):
         A_ = Z + N
         w = M.atom_braid_word_3A(Z, N, q=q, include_inter=True)
@@ -105,8 +109,14 @@ def main():
             res[tag] = S
             bl = "".join("+" if abs(d) < 1e-30 else ("-" if abs(d + h) < mp.mpf(10) ** -30 else "a") for c, d in bonds) if tag == "atom" else ""
             print(f"  {nm:>4} {tag:>4} | " + " ".join(f"{e(v / A_, 10):>14}" for v in S) + f"   {bl}")
+        if A_ == 1:
+            SEP[nm] = res["atom"]
         if A_ > 1:
-            print(f"  {nm:>4} (free-atom)/A | " + " ".join(f"{e((b - a) / A_, 10):>14}" for a, b in zip(res['atom'], res['free'])))
+            print(f"  {nm:>4} (free-atom)/A | " + " ".join(f"{e((b - a) / A_, 10):>14}" for a, b in zip(res['atom'], res['free']))
+                  + "   SUPERSEDED: free = disjoint union (one tower on prod J)")
+            sep = [Z * a + N * b for a, b in zip(SEP["p"], SEP["n"])]
+            print(f"  {nm:>4} (sep -atom)/A | " + " ".join(f"{e((b - a) / A_, 10):>14}" for a, b in zip(res['atom'], sep))
+                  + "   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)")
 
 
 if __name__ == "__main__":

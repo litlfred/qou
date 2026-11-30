@@ -289,14 +289,23 @@ if HAVE_CODE:
     # exact word: d / h in {0, -1, -1/2} (sigma - h = sigma^-1); check, then rebuild
     exact_word = []
     dev = mp.mpf(0)
+    # Exact classification (F11 audit I7): match d against the three exact candidates
+    # r h0, r in {0, -1, -1/2}, at working precision -- no float64 nsimplify.
+    _tol = mp.mpf("1e-40")   # the producer word carries d at its 50-dps q (dev 3.9e-50); candidates are 0.1h apart
+
+    def exact_ratio(d):
+        hits = [r for r in (sp.Integer(0), sp.Integer(-1), sp.Rational(-1, 2))
+                if abs(mp.mpf(d) - num(r) * h0) < _tol]
+        assert len(hits) == 1, (d, hits)
+        return hits[0]
+
     for (c, d, g) in word:
-        r = sp.nsimplify(float(mp.mpf(d) / h0), [], tolerance=1e-12)
-        assert mp.mpf(c) == 1 and r in (0, -1, sp.Rational(-1, 2)), (c, d, r)
+        r = exact_ratio(d)
+        assert mp.mpf(c) == 1, (c, d, r)
         dev = max(dev, abs(mp.mpf(d) - num(r) * h0))
         exact_word.append((mp.mpf(1), num(r) * h0, g))
     print("  proton word (A=1): gens", [g for *_, g in word])
-    print("    d/h =", [str(sp.nsimplify(float(mp.mpf(d) / h0), [], tolerance=1e-12))
-                        for _, d, _ in word],
+    print("    d/h =", [str(exact_ratio(d)) for _, d, _ in word],
           "; max|d_code - (d/h) h0| =", mp.nstr(dev, 5))
     # per-generator grouping, as the code does (factors at one generator commute)
     ab = []
