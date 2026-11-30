@@ -190,4 +190,37 @@ theorem finite_measure_converges {w a : ℕ → ℝ} (hw : ∀ k, 0 ≤ w k) (hs
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw k)]
   exact mul_le_mul_of_nonneg_left (ha k) (hw k)
 
+/-! ## F11c (explore): the Markov-trace colour measure
+
+With the def's normalisation (per-strand factor `[2]`), the Markov trace of the colour-`k` Jones–Wenzl
+projector is `τ(P_k) = [k+1] / [2]^k`; for example F8's Ocneanu weights `w₂ = [3]/[2]²` and
+`w₃ = [4]/[2]³`. As a colour measure it is bar-invariant pointwise (`[k+1]` and `[2]` are symmetric in
+`q ↔ q⁻¹`) and finite. Its total mass is exactly `[2]²`. -/
+
+theorem trace_measure_hasSum {q : ℝ} (hq : 1 < q) :
+    HasSum (fun k : ℕ => ((q ^ (k + 1) - (q⁻¹) ^ (k + 1)) / (q - q⁻¹)) / (q + q⁻¹) ^ k)
+      ((q + q⁻¹) ^ 2) := by
+  have hq0 : 0 < q := by linarith
+  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hb : 0 < q + q⁻¹ := by linarith
+  have hh : q - q⁻¹ ≠ 0 := by linarith
+  set b := q + q⁻¹ with hbdef
+  have r1lt : q / b < 1 := by rw [div_lt_one hb]; linarith
+  have r2lt : q⁻¹ / b < 1 := by rw [div_lt_one hb]; linarith
+  have g1 := (hasSum_geometric_of_lt_one (by positivity) r1lt).mul_left (q / (q - q⁻¹))
+  have g2 := (hasSum_geometric_of_lt_one (by positivity) r2lt).mul_left (q⁻¹ / (q - q⁻¹))
+  have hs := g1.sub g2
+  convert hs using 1
+  · funext k
+    rw [div_pow, div_pow, pow_succ, pow_succ]
+    field_simp
+  · have e1 : 1 - q / b ≠ 0 := by linarith
+    have e2 : 1 - q⁻¹ / b ≠ 0 := by linarith
+    have e3 : q ^ 2 - 1 ≠ 0 := by nlinarith
+    have e4 : -1 + q ^ 2 ≠ 0 := by nlinarith
+    rw [hbdef] at e1 e2 ⊢
+    field_simp
+    ring
+
 end QOU.MTower.F11
