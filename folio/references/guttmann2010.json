@@ -1,0 +1,72 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "guttmann2010",
+  "library": {
+    "docId": "arxiv-1004.1435v1",
+    "dir": "library/arxiv-1004.1435v1",
+    "pdf": "library/arxiv-1004.1435v1/arxiv-1004.1435v1.pdf",
+    "stage": "candidates",
+    "pages": 30,
+    "sections": 16,
+    "arxiv": "1004.1435v1"
+  },
+  "type": "article-journal",
+  "title": "Lattice Green functions in all dimensions",
+  "author": [
+    {
+      "family": "Guttmann",
+      "given": "Anthony J."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "43",
+  "page": "305205",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1088/1751-8113/43/30/305205",
+  "URL": "https://arxiv.org/abs/1004.1435",
+  "note": "arXiv:1004.1435v1; journal ref and DOI from arXiv. Uses: eq. (22) (f.c.c. LGF as a squared Heun function), Watson integrals §1.1. ERRATUM: four closed forms on p. 4 of v1 are misprinted; see errata[]. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1004.1435v1.pdf); PDF stays in qou-private. ERRATA: v1 p. 4 prints wrong closed forms for the diamond, b.c.c. and f.c.c. Watson integrals and for the Glasser–Zucker s.c. form; the decimals beside them are right.",
+  "errata": [
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display",
+      "as_printed": "P_diamond = (3/π³)[Γ(1/3)]⁶ ≈ 1.79288",
+      "nature": "wrong prefactor",
+      "qou_uses": "3Γ(1/3)⁶/(2^{8/3}π⁴) = (4/3)P_fcc",
+      "reason": "The printed closed form does not reproduce the decimal printed beside it; the corrected form does.",
+      "evidence": "mpmath 30-digit evaluation, 2026-11-30 (F12 ingest): printed form = 35.764…, corrected = 1.792881577553525728465542",
+      "where_used": "library/arxiv-1004.1435v1 claim display:p4-watson (front F8); no Lean or block yet."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display",
+      "as_printed": "P_bcc = [Γ(1/4)]⁴/(2^{14/3}π⁴) ≈ 1.3932039",
+      "nature": "wrong prefactor (it belongs to the f.c.c. line)",
+      "qou_uses": "Γ(1/4)⁴/(4π³)",
+      "reason": "The printed closed form does not reproduce the decimal printed beside it; the corrected form does.",
+      "evidence": "mpmath 30-digit evaluation, 2026-11-30 (F12 ingest): printed form = 0.0698422…, corrected = 1.393203929685676859184246",
+      "where_used": "library/arxiv-1004.1435v1 claim display:p4-watson (front F8); no Lean or block yet."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display",
+      "as_printed": "P_fcc = (9/(4π³))[Γ(1/3)]⁶ ≈ 1.344661",
+      "nature": "wrong prefactor (it belongs to the b.c.c. line)",
+      "qou_uses": "9Γ(1/3)⁶/(2^{14/3}π⁴)",
+      "reason": "The printed closed form does not reproduce the decimal printed beside it; the corrected form does.",
+      "evidence": "mpmath 30-digit evaluation, 2026-11-30 (F12 ingest): printed form = 26.823…, corrected = 1.344661183165144296349156",
+      "where_used": "library/arxiv-1004.1435v1 claim display:p4-watson (front F8); no Lean or block yet."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display",
+      "as_printed": "P_sc = (√6/(96π³))[Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24)]²",
+      "nature": "wrong denominator and spurious square",
+      "qou_uses": "√6/(32π³)·Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24)",
+      "reason": "The printed closed form does not reproduce the decimal printed beside it; the corrected form does.",
+      "evidence": "mpmath 30-digit evaluation, 2026-11-30 (F12 ingest): printed form = 310.47…, corrected = 1.516386059151978018156012 (= the printed (√3−1)/(32π³)[Γ(1/24)Γ(11/24)]², which is right)",
+      "where_used": "library/arxiv-1004.1435v1 claim display:p4-watson (front F8); no Lean or block yet."
+    }
+  ]
+}

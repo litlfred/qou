@@ -1,0 +1,596 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1103.3475v3",
+ "source": {
+  "file": "arxiv-1103.3475v3.pdf",
+  "sha256": "1f702878e28472dbc677a97dac109805bb9a4cbd2ba558c47ea38176c0831b01",
+  "bytes": 232686,
+  "pages": 15,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1103.3475",
+   "version": "3",
+   "primary_class": "math.RT",
+   "stamp_date": "21 Jan 2016"
+  },
+  "doi": null,
+  "title": "ELECTRICAL NETWORKS AND LIE THEORY",
+  "authors_raw": "THOMAS LAM AND PA VLO PYLYA VSKYY",
+  "title_lines": [
+   "ELECTRICAL NETWORKS AND LIE THEORY"
+  ],
+  "abstract": "We introduce a new class of \u201celectrical\u201d Lie groups. These Lie groups , or more precisely their nonnegative parts, act on the space of planar elect rical networks via com- binatorial operations previously studied by Curtis-Ingerman-Mor row. The corresponding electrical Lie algebras are obtained by deforming the Serre relation s of a semisimple Lie al- gebra in a way suggested by the star-triangle transformation of e lectrical networks. Rather surprisingly, we show that the type A electrical Lie group is isomorphic to the symplectic group. The electrically nonnegative part ( EL2n)\u2265 0 of the electrical Lie group is an ana- logue of the totally nonnegative subsemigroup ( Un)\u2265 0 of the unipotent subgroup of SLn. We establish decomposition and parametrization results for ( EL2n)\u2265 0, paralleling Lusztig\u2019s work in total nonnegativity, and work of Curtis-Ingerman-Morro w and de Verdi` ere-Gitler- Vertigan for networks. Finally, we suggest a generalization of elect rical Lie algebras to all Dynkin types.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20180602022642-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "ELECTRICAL NETWORKS AND LIE THEORY",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "ELECTRICAL NETWORKS AND LIE THEORY",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Electrical networks",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Response matrix",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Planar electrical networks",
+   "page": 3,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Electrically-equivalent transformations of networks",
+   "page": 4,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "The electrical Lie algebra el2n",
+   "page": 5,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "The electrical Lie group EL2n",
+   "page": 6,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Nonnegative part of EL2n",
+   "page": 7,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Action on electrical networks",
+   "page": 8,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Stabilizer",
+   "page": 10,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "Electrical Lie algebras of finite type",
+   "page": 12,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Dimension",
+   "page": 12,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Examples",
+   "page": 13,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Y- transformation of type B",
+   "page": 14,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The operations vi(t) acting on a network N. number t, we de\ufb01ne v2k\u22121(t)(N) to be the electrical network obtained from N by adding a new edge from a new vertex v to k, with weight 1/t, followed by treating k as an interior vertex, and the new vertex v as a boundary vertex (now named k)",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Series-parallel transformations",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "The Y \u2212 \u2206, or star-triangle, transformation",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "",
+   "page": 10,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "10"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1131,
+   "n_words": 175,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1958,
+   "n_words": 302,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-electrical-networks",
+   "number": "2",
+   "title": "Electrical networks",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 2759,
+   "n_words": 449,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-21-response-matrix",
+   "number": "2.1",
+   "title": "Response matrix",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 1289,
+   "n_words": 260,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-22-planar-electrical-networks",
+   "number": "2.2",
+   "title": "Planar electrical networks",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 1515,
+   "n_words": 311,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-23-electrically-equivalent-transformations-of-ne",
+   "number": "2.3",
+   "title": "Electrically-equivalent transformations of networks",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 829,
+   "n_words": 165,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-005-3-the-electrical-lie-algebra-el2n",
+   "number": "3",
+   "title": "The electrical Lie algebra el2n",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 2678,
+   "n_words": 578,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-006-4-the-electrical-lie-group-el2n",
+   "number": "4",
+   "title": "The electrical Lie group EL2n",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1894,
+   "n_words": 368,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-007-41-nonnegative-part-of-el2n",
+   "number": "4.1",
+   "title": "Nonnegative part of EL2n",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 4496,
+   "n_words": 840,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-42-action-on-electrical-networks",
+   "number": "4.2",
+   "title": "Action on electrical networks",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 10,
+   "n_chars": 6111,
+   "n_words": 1228,
+   "label_start": "8",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-009-43-stabilizer",
+   "number": "4.3",
+   "title": "Stabilizer",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 2867,
+   "n_words": 541,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-010-5-electrical-lie-algebras-of-finite-type",
+   "number": "5",
+   "title": "Electrical Lie algebras of finite type",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-011-51-dimension",
+   "number": "5.1",
+   "title": "Dimension",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2928,
+   "n_words": 559,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-012-52-examples",
+   "number": "5.2",
+   "title": "Examples",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 3421,
+   "n_words": 696,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-013-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 1410,
+   "n_words": 211,
+   "label_start": "14",
+   "label_end": "15"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 15,
+  "toc_inferred_entries": 0,
+  "figure_entries": 5,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 15,
+  "chars_total": 35286,
+  "furniture_lines_stripped": 0
+ }
+}
