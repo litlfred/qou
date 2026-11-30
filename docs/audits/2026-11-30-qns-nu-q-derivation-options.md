@@ -1,0 +1,204 @@
+# ν_q = ℏ_q/2: literature, the missing quantum-pressure explanation, and derivation options (bean `qou-0nqs`)
+
+2026-11-30. Research child of coordinator `session_01EucfRmMzrEARLFNgZfhwsQ`.
+Owner, verbatim: *"dispatch sperate agent on ν_q = ℏ_q/2... check lit, come up w/ options."*
+and, during the session: *"explain... that is what is missing. 'quantum-pressure coefficient.'
+we have no formula/explanation for this.... maybe we do w/ q-PV=nRT?"*
+
+Status of `qou-0nqs`: **open** (owner, 2026-11-30, "Keep open"). This memo
+changes no paper content. Exact checks: `computations/qns_nu_q_options_probe.py`
+(sympy, symbolic, no float; C1–C7 all PASS).
+
+Builds on, does not redo: `docs/audits/2026-11-25-qns-literature-formalisation.md`
+(eight-path grep, `nelson_consistency`), `ViscosityRegularityRoutes.lean`
+(positivity leaves ν free; explicit-step stability forces ν = 0; Habiro
+integrality excludes ½).
+
+## 0. Headline
+
+1. **The quantum-pressure coefficient has no derivation in the corpus, and
+   the corpus's own q-Schrödinger equation contradicts it.** This is what the owner
+   pointed at, and it is the crux. `nelson_consistency` ties ν_q = ℏ_q/2 to the coefficient ½ℏ_q² of
+   `Q_q`. That coefficient is the Madelung form at mass **m = 1**
+   (`rem:madelung-fluid`, `rem:hamilton-jacobi-phase`). But the q-Schrödinger
+   equation those blocks claim to split, `rem:schrodinger-jet-coaction`, is
+   `Jℏ_q ι_ξ D_A ψ = (−½ℏ_qΔ_q + V_q)ψ`. Its kinetic coefficient is **½ℏ_q, not
+   ½ℏ_q²**. Madelung-splitting it exactly (probe C7) gives:
+
+   | source | kinetic coeff. a/2 | mass m = ℏ²/a | Bohm coeff. of Q | Nelson D = ℏ/(2m) |
+   |---|---|---|---|---|
+   | `rem:schrodinger-jet-coaction` | ℏ_q/2 | **ℏ_q** | ℏ_q/2 | **½** |
+   | `rem:madelung-fluid` (Q_q as written) | ℏ_q²/2 | **1** | ℏ_q²/2 | **ℏ_q/2** |
+
+   So "ν_q = Nelson D" gives ℏ_q/2 only under the m = 1 normalisation. Under the
+   corpus's own Hamiltonian it gives ½, a **different value** (in that chart).
+   `def:q-energy` supports m ∝ ℏ_q: its translational term `p²ℏ_q/(2[n]_q)` is
+   `P²/(2m)` with `P = ℏ_q p`, `m = ℏ_q[n]_q`, which is m = ℏ_q for one strand.
+   With `P = p` instead, m = [n]_q/ℏ_q. The corpus does not fix which. **Every
+   Nelson-based route to ν_q waits on this normalisation.** Scope (a): the
+   searched blocks fix no m. No claim is made that m cannot be fixed.
+
+2. **q-PV = NT (`prop:quantum-ideal-gas-law`, T_q = ℏ_q) explains the ℏ_q but not
+   the ½ or the m.** Kinetic theory and lattice Boltzmann give
+   `ν = (P/ρ)(τ − ½δt) = (T_q/m)(τ − ½δt)`. With T_q = ℏ_q, a structural link
+   holds: Nelson's `ℏ_q/(2m)` and the kinetic `T_q δt/(2m)` at τ = δt agree
+   **because** T_q = ℏ_q per tick (`def:quantum-temperature`, "temperature is
+   the Reeb tick rate"). This is Option B below. It still needs m and the τ = δt choice.
+
+3. **A derivation-shaped identity exists (Option C), and it changes the
+   equation.** In the Euclidean sign, the Madelung system with Bohm coefficient
+   −2μ² becomes, under Nelson's change of velocity `w = u − μ∂ log ρ`, exactly the viscous
+   Burgers equation with ν = μ (probe C1, 1-D, exact). In the real-time sign no
+   such shift exists (C2). With the corpus coefficient ½ℏ_q² this forces
+   μ = ℏ_q/2 (C3). So ν_q is **not an independent term**: it is the quantum pressure
+   re-expressed. The q-NS equation as written carries **both** −dQ_q and
+   ν_qΔ_qv, which would double-count the same term.
+
+## 1. Corpus-grep (paths 0–7) for this memo's new surfaces
+
+| path | searched | found |
+|---|---|---|
+| 0 `corpus-search.ts --search-text --provenance authored` | Reeb, Fokker-Planck, Lindblad, fluctuation-dissipation, Einstein relation, stochastic mechanics, Brownian, osmotic, categorical Hamiltonian, Crank-Nicolson, midpoint, Jackson derivative | No Fokker–Planck, Lindblad, FDT, Einstein-relation or osmotic block. Stochastic-mechanics chapter: no diffusion constant. `def:q-heat-equation`: ∂_t u = −Δ_q u with t in Planck steps. `def:q-energy`: translational ½. `rem:wigner-2-coefficient-interpretation`: an unrelated "h/2" (isospin midpoint). |
+| 2 `folio/` grep | `diffusion (constant\|coefficient)`, `\hbar_q/2`, `quantum-pressure`, `Madelung`, `PV`, `ideal gas` | The blocks in §0. The q-Schrödinger normalisation is ½ℏ_q. **Name collision:** `{#quantum-pressure}` is the *thermodynamic boundary* pressure of `def:quantum-pressure` (information-theory), but the fluid chapter's Bohm `Q_q` refterms the same id. |
+| 1, 3, 4, 6, 7 | as in the 2026-11-25 table | unchanged: nothing derives ν_q or the Q_q coefficient. |
+| 5 `library/` (INDEX, sections, ocr) | nelson, yasue, guerra, zambrini, lattice boltzmann, fluctuation-dissipation, parisi, kovtun, jackson derivative, q-brownian, minimal length | No source held for any of these. Hits are bibliography lines only. |
+
+Scope (a) throughout: these surfaces carry no derivation. That is not a claim that none exists.
+
+## 2. Literature: where a viscosity or diffusion constant is *derived*
+
+Read this table by **what fixes the number**. Sources were checked as bibliographic records and
+abstracts through web search; arxiv.org is outside this session's network, so
+**no PDF was ingested** (bean `qou-0nqs.ingest` below).
+
+| # | line of work | what fixes ν or D | QOU reading |
+|---|---|---|---|
+| L1 | Nelson stochastic mechanics (Nelson 1966, *Phys. Rev.* 150, 1079; book 1967) | D = ℏ/(2m) is a **postulate** (noise variance ℏ/m); time-symmetric acceleration gives the conservative Schrödinger/Madelung equation. | Gives ℏ_q/2 only at m = 1 (§0.1). In Nelson's theory D is osmotic, not dissipative (2026-11-25). |
+| L2 | **Stochastic variational derivations of NS**: Inoue–Funaki, *CMP* 65 (1979) 83, doi 10.1007/BF01940961; Nakagomi–Yasue–Zambrini, *LMP* 5 (1981) 545, doi 10.1007/BF00408137; Yasue, *J. Funct. Anal.* 51 (1983) 133; later Cipriano–Cruzeiro (*CMP* 275, 2007), Constantin–Iyer (*CPAM* 61, 2008), Eyink (*Physica D* 239, 2010) | Viscosity **equals** the noise diffusion coefficient. The derivation uses the *forward* (not time-symmetric) stochastic derivative. This is the dissipative reading of Nelson that the brief asked for. | ν = D exactly, so ν_q = ℏ_q/(2m). Needs (i) m, (ii) a corpus reason for the forward-only derivative (time asymmetry). Option D. |
+| L3 | Burgers ↔ Euclidean QM / Bernstein processes: Garbaczewski–Kondrat–Olkiewicz, *PRE* 55 (1997) 1401, arXiv cond-mat/9802013; Zambrini's Euclidean QM (survey: Lescot arXiv 0911.2229) | Hopf–Cole: Burgers viscosity = heat-equation diffusion = ℏ/(2m) of the Euclidean Schrödinger equation. | Probe C1 is the 1-D exact form. Option C. |
+| L4 | Quantum Navier–Stokes, Jüngel, *SIAM J. Math. Anal.* 42 (2010) 1025 | Effective velocity `w = u + ν∇log n` trades viscosity against the Bohm coefficient. Existence holds for viscosity < scaled Planck constant (abstract; exact hypothesis unchecked). | Same mechanism as C1 in compressible form. Supports "ν and Q_q are linked, not independent". |
+| L5 | Lattice Boltzmann BGK: Chapman–Enskog gives `ν = c_s²(τ − ½)δt`. The −½ is a **discretisation** term, the second-order truncation of the discrete streaming step (Dellar, *OperatorLB*; arXiv 0810.2344, 1512.02599). | ½ is **structural** (a lattice effect). c_s² = P/ρ = T/m. | With T_q = ℏ_q, m = 1, τ = δt = 1 tick: ν = ℏ_q/2. Option B. |
+| L6 | Kinetic theory / random walk (Einstein–Smoluchowski) | D = ℓ²/(2dδt), ν ~ ⅓ λ v̄; ½ is the **1-D** factor, 1/(2d) in d dimensions. | Step ℏ_q at speed c_q: D = ℏ_q c_q/2 = 1/(2q) = ν_q c_q = `nuPhys` (probe C5). In d = 3 the same walk gives ℏ_q c_q/6, a different value. Option B′. |
+| L7 | Fluctuation–dissipation / Einstein relation D = k_BT/(mγ) | T and the friction γ. | T_q = ℏ_q gives D = ℏ_q/(mγ); ½ needs γ = 2/δt, which is not forced. Subsumed in B. |
+| L8 | KSS: η/s ≥ ℏ/4πk_B (Kovtun–Son–Starinets, hep-th/0405231); kinetic heuristic η/s ~ Eτ ≳ ℏ | Horizon regularity (exact); uncertainty (order of magnitude). | Scope (a): no entropy density for the brane fluid (2026-11-25). Order of magnitude only: ν ~ ℏ_q/m. |
+| L9 | Fluid/gravity: BHMR 0712.2456, BKLS 1101.2451 (in library/) | Horizon or cutoff regularity. | Done 2026-11-25; scope (a). |
+| L10 | q-calculus: Jackson derivative; q-Brownian motion (Bożejko–Kümmerer–Speicher, funct-an/9604010; hep-th/9303141) | q-Gaussian noise is a *non-commutative* deformation; no diffusion constant fixed by q found. | Jackson truncation (probe C4): `D⁻ = ∂ − ½ℏ_q x ∂² + O(ℏ_q²)`. A one-sided q-step carries a ½ℏ_q **numerical viscosity** (modified-equation analysis). Option A. |
+| L11 | Parisi–Wu stochastic quantisation; Lindblad from q-deformation; GUP/minimal-length fluids | Fictitious-time noise normalisation (Parisi–Wu: the "2" in ⟨ηη⟩ = 2δ is a convention); no fixed ν found in the others. | Not pursued: nothing fixes a number. Scope (a). |
+
+## 3. Derivation options for ν_q
+
+The six-part frame is used for each option: what it means, cost, risk, what it commits to, default, blast radius.
+**No option was chosen because it gives ℏ_q/2** (anti-fit). Options A, B′ and C
+can give a **different** value, and each one says so.
+
+### Option M (prerequisite): fix the brane-fluid mass normalisation
+- **Means:** reconcile `rem:schrodinger-jet-coaction` (−½ℏ_qΔ, m = ℏ_q) with
+  `rem:madelung-fluid` (Q = −½ℏ_q²…, m = 1) and `def:q-energy` (m = ℏ_q[n]_q or
+  [n]_q/ℏ_q). Corpus-derived; no new physics.
+- **Cost:** small (3 blocks, one Lean lemma generalising `nelson_consistency`
+  to D = ℏ_q/(2m)). **Risk:** low.
+- **Commits to:** one Schrödinger normalisation across the fluid chapter.
+- **Outcome:** m = 1 ⇒ Nelson D = ℏ_q/2; m = ℏ_q ⇒ D = ½ in that chart.
+- **Default:** the corpus has no ruling on this. Ask the owner before editing (`ask-owner-before-changing`).
+- **Blast radius:** `Q_q` in q-NS, Madelung, Hamilton–Jacobi, q-ns-properties,
+  `nelson_consistency`, and every route below.
+- **Recommendation (judgement): do this first.** Every Nelson route depends on it.
+
+### Option A: q-step truncation (modified equation)
+- **Means:** ν_q is the leading truncation error of the backward Jackson
+  q-difference in the advection term: `v·D⁻v = v∂v − ½ℏ_q x v∂²v + …` (C4). The
+  ½ is the Taylor ½, the ℏ_q is the relative q-step. This is the same mechanism as the
+  LBM −½ (L5).
+- **Cost:** medium. **Risk:** high. The coefficient is `½ℏ_q·(x v)`, which is
+  state-dependent, so ν = ℏ_q/2 needs `x v = 1` in some chart. A symmetric
+  q-difference gives `½(q−1)ℏ_q`, second order, a different value.
+- **Commits to:** a one-sided (upwind, time-oriented) q-difference as the physical
+  derivative.
+- **Default:** none. **Blast radius:** `def:q-navier-stokes`, `def:categorical-q-connection`.
+- **Judgement:** worth one bean. A positive result is a modelling statement
+  (numerical viscosity), not dissipation physics.
+
+### Option B: thermal / q-ideal-gas route (owner's q-PV = NT)
+- **Means:** apply Chapman–Enskog to a BGK kinetic model on the q-tick lattice:
+  `ν = (T_q/m)(τ − ½δt)`. T_q = ℏ_q comes from `def:quantum-temperature` and
+  `prop:quantum-ideal-gas-law` (P/ρ = T_q/m).
+- **Cost:** medium to high: a q-BGK model and its Chapman–Enskog expansion.
+- **Risk:** medium. τ = δt (relax in one tick) is a choice unless the corpus's "temperature is
+  the Reeb tick rate" forces it. The value depends on m (Option M) and on which chart δt = 1 holds in.
+  δt = t_P = 1/ℏ_q gives ν = 1/(2m).
+- **Commits to:** a kinetic (Boltzmann-type) layer under the brane fluid.
+- **Structural plus:** explains *why* Nelson's D and the kinetic ν coincide,
+  ℏ_q/(2m) = T_q δt/(2m) ⇔ T_q δt = ℏ_q. That is the corpus definition.
+- **Default:** none. **Blast radius:** new blocks in information-theory and fluid-dynamics.
+- **Judgement:** the most *explanatory* route, and the one the owner pointed at. Pursue after M.
+
+### Option B′: random walk on the grain (Einstein–Smoluchowski)
+- **Means:** step ℏ_q at speed c_q ⇒ D = ℏ_q c_q/(2d) (C5).
+- **Gives:** d = 1: `1/(2q)` = `nuPhys` exactly. d = 3: one third of that, a **different
+  value**. **Risk:** the ½ is the 1-D factor, so the answer depends on which dimension the
+  Reeb direction counts as. **Judgement:** fold into B as its d-dependence check.
+  No separate bean.
+
+### Option C: Euclidean Nelson / Cole–Hopf (quantum pressure ⇔ viscosity)
+- **Means:** in the Euclidean sign (q > 1 real taken as Euclidean, cf.
+  `conj:os-reflection-positivity-from-reeb`), the Madelung system with Bohm
+  coefficient −2μ² is **exactly** viscous Burgers with ν = μ after
+  `w = u − μ∂ log ρ` (C1). The density then obeys a backward diffusion
+  (Bernstein two-time structure, L3). With the ½ℏ_q² coefficient, μ = ℏ_q/2 (C3).
+- **Cost:** medium: an n-D, DEC version and a Lean proof of the 1-D identity. **Risk:** medium.
+  (i) Real-time sign: fails (C2). (ii) The result says the q-NS equation should
+  carry `Q_q` **or** `ν_qΔv`, not both. That is a statement change, owner-gated.
+  (iii) It inherits Option M.
+- **Commits to:** a Euclidean reading of the q > 1 Reeb direction.
+- **Default:** none. **Blast radius:** large if adopted: the q-NS equation and every
+  probe that uses both terms.
+- **Judgement:** strongest **derivation-shaped** result: an exact identity, not
+  an analogy. Pursue in parallel with B.
+
+### Option D: stochastic variational principle (Inoue–Funaki / Yasue)
+- **Means:** the stochastic least-action principle with the forward derivative gives NS with
+  ν = D. Then ν_q = ℏ_q/(2m).
+- **Cost:** medium (port the 1-D variational statement). **Risk:** the forward-only
+  derivative needs a corpus source of time asymmetry. Candidates: the d_q² ≠ 0 anomaly or the Reeb
+  orientation. None of these is established.
+- **Judgement:** a literature-backed fallback to C. Low priority until M is settled.
+
+### Options table
+
+| opt | value it gives | depends on | cost | risk | recommend (judgement) |
+|---|---|---|---|---|---|
+| M | fixes m: ℏ_q/2 (m=1) or ½ (m=ℏ_q) for every Nelson route | corpus only | S | low | **first** |
+| C | ν = √(Bohm/2) = ℏ_q/2 at the written Q_q; changes the equation (Q **or** ν) | M, Euclidean sign | M | med | **yes, parallel** |
+| B | (T_q/m)(τ−½)δt: ℏ_q/2 at m=1, τ=δt=1 tick | M, τ, chart | M–L | med | **yes, after M** |
+| A | ½ℏ_q·(xv), one-sided q-step | chart with xv=1 | M | high | one probe |
+| D | ℏ_q/(2m) | M, time asymmetry | M | med | later |
+| B′ | 1/(2qd) physical layer | dimension d | S | — | inside B |
+
+## 4. Side observations (no edits made; owner-gated)
+
+1. **Sign of the viscous term.** `def:q-navier-stokes` writes `+½(1−q⁻¹)Δ_q v`
+   with `Δ_q = dδ + δd` (non-negative Hodge Laplacian). `prop` global regularity
+   uses decay `e^{−ν_q[k]_q² t}`, which needs `−ν_qΔ_q v`. The same sign question
+   applies to `Q_q = −½ℏ_q²Δ_q√ρ/√ρ`, whose sign flips relative to Madelung when Δ_q ≥ 0.
+   The sign matters for Option C: the Euclidean and real-time readings differ exactly by this sign.
+2. **Two viscous terms.** The equation has `½ℏ_qΔ_q v` **and**
+   `ρ⁻¹δ_qσ_q` with `σ_q = ℏ_q ρ(d_qv + (d_qv)† − ⅔δ_qv)`. For constant ρ the
+   second is itself a viscous term with coefficient ℏ_q. If both stand, the
+   effective viscosity is not ℏ_q/2.
+3. **q-heat equation.** `∂_t u = −Δ_q u` with t in Planck steps t_P = 1/ℏ_q gives
+   D = ℏ_q = 2ν_q in the Reeb parameter (C6), if "in units of t_P" means t = τ/t_P.
+4. **`#quantum-pressure` collision.** The thermodynamic boundary pressure and
+   the Bohm Q_q share one term id.
+
+## 5. Beans
+
+Siblings of `qou-0nqs` under epic `qou-qrrb`:
+
+| bean | option |
+|---|---|
+| `qou-s7gn` | M: mass normalisation (blocks C, B) |
+| `qou-la5e` | C: Euclidean Cole–Hopf in Lean + DEC |
+| `qou-jvlg` | B/B′: q-BGK Chapman–Enskog from q-PV = NT |
+| `qou-u8n4` | A: Jackson modified-equation probe |
+| `qou-a9s4` | ingest L2–L5 sources (blocked: arxiv.org outside the session network) |
+| `qou-ep3y` | §4 observations, for the owner's decision |
