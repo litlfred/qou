@@ -6,6 +6,7 @@ export default proposition({
   title: "Kron-exact refinements: the Kennelly identity, stellar and series subdivision, and an edge split that is not exact",
   uses: ["def:electrical-network", "prop:kron-reduction"],
   cites: ["kennelly1899", "curtis-ingerman-morrow1998"],
+  proofs: ["prf:kennelly-stellar-exact"],
   tags: ["electrical-network", "kron-reduction", "star-mesh", "kennelly", "refinement"],
   authorNotes: [
     {
