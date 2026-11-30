@@ -75,6 +75,9 @@ Checks
   K14 P3: tick = 2 crossings leaves D per unit time unchanged.
   K15 mass (owner "Let B* decide"): equating the q-PV=NT mass with the
       Nelson-matched mass forces dt = 1/(2g), m = hbar_q/(4 g^2 dx^2).
+  K16-K19 carrier (2), memo §10: loop-value sign (corpus delta = +[2]_q, sigma <-> a = -1/q);
+      only sigma is stochastic; Z^d diffusion is isotropic with the 1-D g; velocity labels
+      carried by stirring give exactly nu = D (Schmidt number 1) on j = rho u.
 """
 import sys
 
@@ -274,6 +277,49 @@ ok15 &= all(not zero(mm - hbar) and not zero(mm - 1) and not zero(mm - 1 / hbar)
 mN_tP = sp.simplify(mN.subs({dx: 1, dt: tP_}))
 ok15 &= zero(mN_tP - 1 / (2 * g)) and zero(mPV.subs({dx: 1, dt: tP_}) - 1 / hbar)
 report("K15 mass: m_PV = m_Nelson forces dt = 1/(2g), m = hbar_q/(4 g^2 dx^2); R1 at dx=1: hbar_q(q^2+1)^2/4, hbar_q q^4, hbar_q/q^4 (all -> hbar_q, none exact); m=1 only in the inconsistent (1,t_P) branch", ok15)
+
+# ---------------------------------------------------------------- K16-K19: carrier (2), memo §10
+# K16 E1: corpus e = q - sigma, e^2 = [2]_q e; sigma = q(1 - q^-1 e), sigma^-1 = q^-1(1 - q e);
+#     a in {-q^-1, -q} are the roots of 1 + [2]_q a + a^2.
+eM = q * sp.eye(4) - sigma
+ok16 = sp.simplify(eM * eM - br2 * eM) == sp.zeros(4, 4)
+ok16 &= sp.simplify(sigma - q * (sp.eye(4) - eM / q)) == sp.zeros(4, 4)
+sig_inv = sigma.inv()
+ok16 &= sp.simplify(sig_inv - (sp.eye(4) - q * eM) / q) == sp.zeros(4, 4)
+aa = sp.Symbol("a")
+ok16 &= set(sp.solve(1 + br2 * aa + aa**2, aa)) == {-q, -1 / q}
+ok16 &= sp.simplify(eM - q * U) == sp.zeros(4, 4)
+report("K16 E1: corpus e=q-sigma, delta=+[2]_q; sigma <-> a=-q^-1, sigma^-1 <-> a=-q (roots of 1+[2]_q a+a^2); e=qU", ok16)
+# K17 E2: 1 + a e = 1 + aq U stochastic iff 0 <= -aq <= 1 (hop prob of 10 is -aq; 01 hop is -aq q^-2)
+Ta = sp.eye(4) + aa * eM
+ok17 = all(zero(sum(Ta[:, j]) - 1) for j in range(4))
+ok17 &= zero(Ta[1, 2] + aa * q) and zero(Ta[2, 2] - (1 + aa * q))
+ok17 &= zero(Ta[2, 2].subs(aa, -1 / q))                      # sigma: hop certain, admissible
+ok17 &= sp.factor(Ta[2, 2].subs(aa, -q).subs(q, 1 + e_)).is_negative   # sigma^-1: stay prob 1-q^2 < 0
+report("K17 E2: 1+a e stochastic iff a in [-1/q, 0]; sigma (a=-1/q) admissible, sigma^-1 (stay 1-q^2<0) not, q>1", ok17)
+# K18 E3: Z^d, Poisson clock, each axis bond carries the same 1-D update: tilt factorises per axis
+dd = sp.Symbol("d", positive=True, integer=True)
+th_ = sp.symbols("theta1:4")
+# lone particle on Z^3, R1: cumulant generating function = sum over axes of 1-D cgf
+cg = sum(pm * (sp.exp(t_) + sp.exp(-t_) - 2) for t_ in th_)
+H = sp.hessian(cg, th_).subs({t_: 0 for t_ in th_})
+ok18 = sp.simplify(H / 2 - pm * sp.eye(3)) == sp.zeros(3, 3)
+report("K18 E3: Z^3 R1 Poisson: diffusion matrix = p_- I_3 (isotropic, same g as 1-D)", ok18)
+# K19 E4: ring of L=4 sites, site states {0, +1, -1} (velocity labels), stirring rate p_- per bond.
+# Generator on f_x(eta) = v(eta_x): L f_x = p_- (f_{x+1} + f_{x-1} - 2 f_x) identically on all 81 configs.
+import itertools
+Lr = 4
+vals = [0, 1, -1]
+ok19 = True
+for eta in itertools.product(vals, repeat=Lr):
+    for x in range(Lr):
+        Lf = 0
+        for b in range(Lr):
+            c = list(eta); c[b], c[(b + 1) % Lr] = c[(b + 1) % Lr], c[b]
+            Lf += pm * (c[x] - eta[x])
+        rhs = pm * (eta[(x + 1) % Lr] + eta[(x - 1) % Lr] - 2 * eta[x])
+        ok19 &= zero(Lf - rhs)
+report("K19 E4: stirring carries velocity labels: d/dt <j_x> = p_- Delta <j_x> exactly (nu = D, Schmidt number 1)", ok19)
 
 print()
 print("transport numbers g(q), lone particle, D = (dx^2/dt) g:")

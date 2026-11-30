@@ -252,3 +252,37 @@ Split: this session does (2). Child `session_01EucfRn1kiBwRDhYd5QQjgD` does (3),
   obeys exactly ∂_t j = p₋ Δ_lattice j. That is, ν = D (Schmidt number 1), acting on j = ρu.
 - **Success criterion:** exact identities only. No parameter is to be chosen to reach ℏ_q/2.
   The mass rule and the m = 1 warning apply.
+
+### 10.2 Results (probe K16–K19, all PASS)
+
+- **E1, sign settled.** The corpus fixes e_i := q − σ_i, with e_i² = [2]_q e_i, so δ = **+[2]_q**.
+  The block is the Jones–Markov/TL factorisation in the braids chapter: "the Temperley–Lieb
+  generator is e_i := q − σ_i … δ = [2]_q". Then σ = q(1 − q⁻¹e) and σ⁻¹ = q⁻¹(1 − q e). The uniform-crossing parameters are
+  a = −q⁻¹ for σ and a = −q for σ⁻¹, the two roots of 1 + [2]_q a + a² (K16). The ν_q lead's "positive
+  conductance {q, q⁻¹} at δ = −[2]_q" is the same statement under e ↦ −e. The negative a in the
+  corpus sign is a **positive** rate: e = qU with U the bond generator, so 1 + a e = 1 − (−aq)U.
+  *Flag:* `MathlibExt/Electrical/NonabelianKron.lean` mentions an "owner's sign convention
+  e′ = −e". No owner-rulings row records it (grep). Owner-gated, not edited.
+- **E2, positivity picks the crossing.** 1 + a e is stochastic iff a ∈ [−q⁻¹, 0] (K17). σ sits on the
+  boundary (its hop is certain). σ⁻¹ has stay probability 1 − q² < 0, so it is **not** a Markov tick
+  for q > 1. A stochastic carrier uses σ only. The Keller–Dykhne σ_eff = √(q·q⁻¹) = 1 for a
+  self-dual σ/σ⁻¹ mixture is therefore an electrical statement with no stochastic reading
+  (literature record only; not computed here). Scope (a).
+- **E3, ℤ^d carrier.** The diffusion matrix is g·(δx²/δt)·I_d, isotropic, with the 1-D g
+  (K18, R1 Poisson, d = 3). There is no new transport number. The 1/(2d) of B′ appears only if
+  one crossing per particle per tick is shared over the axes (§4).
+- **E4, this does act on u.** Give the particles velocity labels and let the crossing stir
+  site contents (R1). Then the momentum density obeys **∂_t⟨j⟩ = p₋ Δ⟨j⟩ exactly** (K19, all
+  81 configurations of a 4-ring with labels {0, ±1}). So ν = D, Schmidt number 1. This is the
+  gas-kinetic mechanism (molecules carry momentum between layers) in exact form. It acts on
+  **j = ρu**, the current, and not only on the osmotic part of w. That differs from the child's
+  multispecies result (D on ρ, so w) because here the species label *is* the velocity.
+  **Limit, scope (a):** labels do not bias motion (no streaming), so this carrier has no
+  advection or pressure term. It supplies the viscous term only.
+- **Value and mass.** ν = (δx²/δt)·g with the same g(q) as §3. g(1) = ½ again (fair coin),
+  and there is no exact ℏ_q/2. The mass is as in §9 (K15): m → ℏ_q at leading order. **m = 1 is
+  not implied**, and no chart or mass of 1 was used.
+
+**Carrier (2) outcome:** a d-dimensional carrier exists, and in its label-transport form its
+viscosity acts on u, with ν = D exactly. The number it gives is the 1-D transport number. It
+adds no new q-dependence and does not close the (q−1)² gap.
