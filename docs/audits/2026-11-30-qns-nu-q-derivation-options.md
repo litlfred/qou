@@ -109,6 +109,28 @@ compute it for any ensemble with more than one configuration.
 - A match at leading order only is reported as such. No ensemble, n or normalisation is
   added after the targets are seen. Any extra one is labelled post hoc.
 
+**Results** (`computations/thermal_action_probe.py`, exact; the self-checks T1 and T2 pass, and T2 confirms
+that the q-antisymmetriser trace vanishes at z = q³/(q²+1), as the corpus states):
+
+| ensemble | ⟨𝔖_q⟩ | q → 1 | vs A = −coth(ln q) | vs B = (q²+1)/2 |
+|---|---|---|---|---|
+| E1 single species K | 𝔖_q(K) = tr_M(ρ(β_K)) (the knot's own trace) | species-dependent | — | — |
+| E2 Boltzmann over T_w, w ∈ S_n, β_q = 1/ℏ_q | → z^{n−1} = (q³/(q²+1))^{n−1}, up to corrections e^{−Δ/ℏ_q}: β_q → ∞ freezes onto the longest word w₀ (least action) | 2^{1−n}: ½, ¼, ⅛ | no | no |
+| E3 uniform over S_n | n=2: (q³+q²+1)/(2(q²+1)); n=3, 4: closed forms in the probe | ¾, ½, 5/16 | no | no |
+
+- **Target A is excluded for every ensemble of positive braids** (judgement plus check). Every tr(T_w)
+  is a ratio of polynomials with positive coefficients in q − 1 (checked for n ≤ 4; in general by induction,
+  since h = q − q⁻¹ > 0 and z > 0). So ⟨𝔖_q⟩ > 0 > −coth(ln q). Scope (b) within positive braids.
+  Negative crossings (inverse words) are not covered.
+- **Target B needs ⟨𝔖⟩ → 1**, i.e. an ensemble dominated by the trivial braid (tr(1) = 1).
+  The corpus weight e^{−𝔖/ℏ_q} favours the *opposite*: maximal crossing and least trace.
+  None of E1–E3 gives B. Scope (a).
+- **Normalisation conflict (flag, owner-gated).** `hydrogen-partition-function` says an unknot gas has *zero*
+  correction, i.e. 𝔖(unknot) = 0 (`rem:q-energy-terms-and-limits`: 𝔖 = tr(ℒ_q), ℒ₁ = 0). But
+  tr_M(1) = 1 under the Jones–Markov normalisation. The corpus uses two zero points for 𝔖_q.
+- **What stays open:** the corpus never says what Conf(U) is for the brane fluid. E2 is the literal
+  reading of Σ_{K∈Conf(U)}. E1 is the reading the hydrogen block uses.
+
 ## 1. Corpus-grep (paths 0–7) for this memo's new surfaces
 
 | path | searched | found |
