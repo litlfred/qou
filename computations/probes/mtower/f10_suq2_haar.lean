@@ -146,7 +146,8 @@ theorem summable_log_geom {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) (j : ℕ) :
 /-- Cited result: arxiv-math-0311245v7#equation:51 (Fock–Goncharov 2009, eqs. (51)–(52)).
 With `s = q⁻¹`, `∏ₘ(1 + x q^{−(2m+1)}) = Ψ_s(x)⁻¹`, and FG (52) `Ψ_s(s²x) = (1 + s x) Ψ_s(x)` is
 this equation (checked numerically to 1e-71 in the probe). Also `f = −h · L₂(−x; q)` with
-`L₂(x; q) = Σ xⁿ/(n(qⁿ − q⁻ⁿ))`. FG normalise by `log q²` (the classical limit); the code uses `h`,
+`L₂(x; q) = Σ xⁿ/(n(qⁿ − q⁻ⁿ))`. FG p. 34 prints `log Ψ = L₂(x; q)`; the correct form is
+`−L₂(−x; q)` (erratum, see `folio/references/fock-goncharov2009.json` errata[]). FG normalise by `log q²` (the classical limit); the code uses `h`,
 and `h/ln q₀² = 1.0018`. The proof here is independent of FG and uses no hypothesis. -/
 theorem towerSum_symm_qdiff {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
     towerSum q (q * x) - towerSum q (x / q) = (q - q⁻¹) * Real.log (1 + x) := by
