@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 Lepton Bring-surface representation: H_3 3-channel Wedderburn
 convention for V̂_ℓ (additive Wedderburn volume).
 
-Ref: [leitner2026] prop:lepton-bring-surface-h3-3channel
+Ref: [leitner2026] conj:lepton-bring-surface-h3-3channel
 Ref: [leitner2026] docs/audits/2026-05-25-lepton-bring-surface-h3-3channel-convention.md
 
 Proves the closed-form algebraic identity:

@@ -1,10 +1,10 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:mass-endomorphism-tower",
+export default conjecture({
+  label: "conj:mass-endomorphism-tower",
   title:
-    "Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$): the mass formula is positive under a genuine norm and bounded dilogarithm",
-  lean: { ref: "qou:QOU.MassEndomorphism.mass_endomorphism_positive",
+    "Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$): a conjectured mass formula, positive under a genuine norm and bounded dilogarithm",
+  lean: { ref: "qou:QOU.MassEndomorphism.MassEndomorphismTowerConj",
     validation: "validated",
   },
   // rem:kashaev-volume-density dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
@@ -23,6 +23,8 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-30", body: "**Conjecture, not proposition (owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; and option 1 \"Minimal correction (Recommended)\" for the false sentence).** REFUTED: (i) that $z^2$ for pairs follows from the Markov-trace factorisation. The grouped two-slot cumulant vanishes identically, so $z^2$ is the disconnected moment, and the connected pair term has coefficient 1 (Lean `QOU.SchurWeyl.MTowerF2.markovWeights_two_slot_factor`, `QOU.MTower.F2Exact.ursell_pair_coefficient_one`). (ii) Invariance: the per-generator $\\hat V_i$ is not conjugation-invariant, so the formula is not well defined on a vortex (a conjugacy class) (F3, `f3_presentation_invariance_probe.out.txt`); it is not invariant under the Markov moves (F5, `f5_stabilization_audit_probe.out.txt`). UNDERIVED: (iii) the descended term $|\\prod \\hat V_i|$; (iv) applying $\\mathrm{Li}_2^q$ to $|\\hat V_i|$ (a choice; the functional-calculus alternative is undefined on the proton's standard-block spectrum); (v) the flow integral by which the derivation sketch introduces $\\mathrm{Li}_2^q$, rather than deriving it from def:mass-identity. Lean carrier: `MassEndomorphismTowerConj` (instance-free class, §3b) and the conditional `mass_pos_of_conj`; `mass_endomorphism_positive` (positivity of the expression under its hypotheses) is unchanged. The boxed formula and the production code are unchanged. Source: F11 audit §I10, `docs/audits/2026-11-30-mtower-consistency-audit.md`." },
+    { kind: "status", date: "2026-11-30", body: "Derivation status (F9, epic qou-mfx2; owner ruling 2026-11-30 \"Record the gap as open\"): $\\mathrm{Li}_2^q$ here is not derived from def:mass-identity. What the Markov tower does derive, and what stays open, is in sec:mtower-derivation-status, ending with rem:mtower-derivation-gap." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mass_endomorphism_positive proves that the three-term mass expression is positive when its $q$-dilogarithm sums are non-positive and the product term is positive; that this expression evaluates the mass of a vortex is not formalised." },
     {
       kind: "refined-framing",

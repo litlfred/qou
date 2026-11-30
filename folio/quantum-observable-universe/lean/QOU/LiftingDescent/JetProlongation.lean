@@ -33,12 +33,12 @@ where:
 
 This decomposition is the categorical scaffold for:
 
-- The **per-level mass tower** (`prop:per-braid-mass-tower`):
+- The **per-level mass tower** (`conj:per-braid-mass-tower`):
   the descended part contributes only at base level
-  (`prop:descended-level-zero`); the transient part carries the
+  (`conj:descended-level-zero`); the transient part carries the
   new contribution at each ascension step.
 - **R7 inter-level pentagon ascension**
-  (`prop:pentagon-uv-commutation`, post-PR-501 reformulation):
+  (`conj:pentagon-uv-commutation`, post-PR-501 reformulation):
   the q-graded operator-lift identity `uv = q·vu`
   modulo `R_q ∈ im τ̂_n` lives on `B_λ^{(n+1)}_trans` and is the
   bridge from level `n` to level `n+1`.
@@ -57,8 +57,8 @@ referenced uniformly.
 - [lem:descent]
 - [def:descent-involution]
 - [prop:descent-eigenspaces]
-- [prop:descended-level-zero]
-- [prop:pentagon-uv-commutation] (inter-level lift)
+- [conj:descended-level-zero]
+- [conj:pentagon-uv-commutation] (inter-level lift)
 - [rem:mass-endomorphism-jet-tower]
 -/
 
@@ -189,7 +189,7 @@ quantum-torus structure, the level-internal product
 `u · v = q · v · u + R_q` where `R_q ∈ im τ̂_n` is the descended
 residual (i.e., is fixed by the descent involution).
 
-This is `prop:pentagon-uv-commutation`'s **inter-level lift**
+This is `conj:pentagon-uv-commutation`'s **inter-level lift**
 content. The level-internal version (single jet level n) is plain
 commutativity in the scalar trace ring; see
 `QOU.BraidKnot.VhatPairCommutationTrace`.
@@ -219,7 +219,7 @@ class InterLevelLift
   is fixed by the descent involution).
 
   This is the Step-3-and-4 content of
-  `prop:pentagon-uv-commutation`'s narrative derivation: braid
+  `conj:pentagon-uv-commutation`'s narrative derivation: braid
   relation + Hecke quadratic + descent splitting on the q-eigenblock.
 
   Stated as the existence of `R_q` with the divisibility-by-descent
@@ -254,7 +254,7 @@ identity simplifies to the pure quantum-torus relation
 `u·v = q·v·u`.
 
 This is the **clean inter-level pentagon** statement that the
-narrative `prop:pentagon-uv-commutation` Step 4 isolates. -/
+narrative `conj:pentagon-uv-commutation` Step 4 isolates. -/
 theorem pentagon_inter_level_on_transient
     (n : ℕ) (i j k : Generator n) (x : EndAlg n)
     (h_transient : ∀ R_q : EndAlg (n + 1),
@@ -264,7 +264,7 @@ theorem pentagon_inter_level_on_transient
       (IL.liftOperator n k x) =
     q • ((IL.liftOperator n k x) *
           ((IL.liftOperator n i x) * (IL.liftOperator n j x))) := by
-  -- Ref: [prop:pentagon-uv-commutation], §"Step 4 — Quantum-torus
+  -- Ref: [conj:pentagon-uv-commutation], §"Step 4 — Quantum-torus
   --   relation on the transient block".
   -- Ref: [leitner2026] docs/audits/2026-05-02-r7-pentagon-trace-vs-operator.md
   obtain ⟨R_q, h_desc, h_eq⟩ := IL.q_graded_commutation n i j k x

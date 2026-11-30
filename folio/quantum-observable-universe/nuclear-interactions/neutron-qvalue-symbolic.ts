@@ -19,7 +19,7 @@ export default proposition({
         "this proposition is stated **\"by construction\"** in " +
         "[`pre-archimedean-derivation-chain.md`](../braids-and-knots/pre-archimedean-derivation-chain.md):391 " +
         "and is **not derived** from the canonical per-braid mass " +
-        "formula ([`prop:per-braid-mass-tower`](../braids-and-knots/per-braid-mass-tower.md)), which uses " +
+        "formula ([`conj:per-braid-mass-tower`](../braids-and-knots/per-braid-mass-tower.md)), which uses " +
         "Markov-trace **weighted** sums (`tr_M(γ)=z`, `tr_M(σ_i)=z²`, " +
         "`tr_M(L_+)=z³`, …) — different from the unweighted `net` " +
         "sum used here. The +0.17% match between this proposition's " +

@@ -546,3 +546,19 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-11-29 — PhotonVertexSiteRule (branch claude/polytope-four-particle-2026-11-29)
 - PhotonVertexCubic had NO olean anywhere; built it into a scratch root (`lean -o`, ~2 min cold) and put that root FIRST on LEAN_PATH (only QOU/ dir there — no shadowing, since no other QOU oleans were on the path). Mathlib-only cone, so no shadow needed.
 - Authoring: after `interval_cases k`, `simp only [show (3=3 ∨ 3=6) by decide, iff_true]` left goal `False`; use `exact iff_of_true (by nlinarith) (by decide)` for the true branches.
+## 2026-11-30 — f6_markov_invariant_rk.lean (branch claude/mtower-f6_markov_invariant_rk), fresh container, repo /home/user/qou
+- TRAP: `/tmp/qou-lean-build-status.json` said `"unavailable" … toolchain present but unusable`; the toolchain was HEALTHY (`by decide` + `#eval` exit 0). Smoke-test, do not trust the status file.
+- BASELINE (2026-11-30): `scripts/lean-cache-restore.sh` from zero oleans: 4m55s wall, exit 0 -> 3697 mathlib + 3465 QOU oleans + gap addon 91643168ca5 + refresh addon bedc1a000a1 (3961 srcsha). Then `scripts/lean-direct-cone.sh QOU.Observations.ElectronRingMassReading -j3`: 6-module cone, 2 rebuilt / 4 up-to-date, 65 s. `scripts/lean-verify.sh <file>` 2.4 s.
+- STABLE: MEMORY.md is ~837 lines, not the 419 the agent prompt states; the compliance line should quote the measured count.
+- Sibling session committed onto the same branch while I worked (8ce829dc2, 0b18aaf01); `git status` changes under you.
+
+## 2026-11-30 — LadderContinuedFraction.lean (MathlibExt.Electrical), branch claude/mtower-f6_markov_invariant_rk
+- STABLE: `MathlibExt/Electrical/*` had NO oleans after restore; `scripts/lean-direct-cone.sh MathlibExt.Electrical.StarMesh` built Kirchhoff/Kron/StarMesh from source, 3 modules, 51 s. MathlibExt modules need no aggregate-import registration (lakefile `globs = ["MathlibExt.+"]`; no Electrical file is in `MathlibExt.lean`).
+- TRAP: v4.24 `field_simp` cannot discharge a denominator it has itself reordered (`p*R + p*s + R*s`) even with a hypothesis in that exact form, and leaves `(p*D⁻¹ + R*D⁻¹)⁻¹` unsimplified. Fix: `mul_inv`/`inv_inv` to flatten, then `linear_combination` with `x * x⁻¹ = 1` facts. Same for `q⁻¹ ^ k` recurrences: `linear_combination (q⁻¹^k - q^k) * (q - q⁻¹)⁻¹ * (q*q⁻¹ = 1)`, no field_simp.
+- TRAP: the caller COMMITTED the file mid-verification (11235d7b4, 13:25:19) and captured my intermediate RED edit. Edit in a scratch copy and write back once green; check `git log -1 -- <file>` before reporting.
+
+## 2026-11-30 — mtower f9 verification (5 in-tree + 8 probes), branch claude/mtower-f9-paper-writeup, 57a85bb06
+- STABLE: container arrived with NO root `.lake` but 7342 mathlib oleans in the PER-PAPER packages tree and 87 MathlibExt oleans; `scripts/lean-direct-env.sh` reads root packages only, so ran `scripts/lean-cache-restore.sh` anyway.
+- BASELINE (2026-11-30): restore 4m37s wall -> 3697 mathlib + 3465 QOU + gap 91643168ca5 + refresh bedc1a000a1. `lean-direct-cone.sh <10 modules> -k -j3`: 33-module cone, 20 built / 13 up-to-date, 82 s.
+- STABLE: all-local-decls axiom sweep in one go: append an `#eval show CommandElabM Unit` looping `env.constants.map₂` with `Lean.collectAxioms` to a scratch COPY; flags sorryAx/ofReduceBool too. Works for probes outside the tree (plain `lean`, no `-o`).
+- STABLE: `QCalculus.lean` and `MathlibExt.lean` roots import NOTHING; those libs are glob-only (`X.+`). "Imported by the root" is false for every module in them yet each is built by `lake build <Lib>`.
