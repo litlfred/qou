@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-30T12:21:48Z
+updated_at: 2026-11-30T17:27:46Z
 parent: qou-s028
 ---
 
@@ -59,3 +59,7 @@ Owner card (chat): Q1 = all of {4: F1–F4 structural lemmas, 1: Bridge A KZ dat
 Lean QOU/Core/HeckeDiracCovarianceObstructions.lean (sorry-free, std axioms): F1 the Dirac weights (ħ_q, q⁻¹) lie on the cone (c_q = q⁻¹/ħ_q), so covariance forces τ(𝒟²)=0, clock form k q⁻²(ω²−1); F2 C=0 forces A=0; F3 single-coupling q-dependence allows covariance at no more than one q; F4 einbein fixes only m√k, so step (2) needs an einbein normalisation (owner deferred Q2).
 Probe computations/probes/hecke_dirac_datum/ (exact): route 2 (JM Reeb Laplacian + ad_β) not covariant for 9 braids, both traces; route 3 (Stokes ι²=ρ(β)) needs C=−(q−1)²A, unmatched by ad_β; route 1 (Bridge A KZ, Euler Reeb, horizontal = fibres of t=z₁−z₂) fails at the trivial braid: n=2 no horizontal direction, n=3 B=0 forces w=½ where A,C≥0 (any real shift c; corpus c=½). Pre-registered R3a FALSIFIED for the reg trace (A_reg(β≠1) vanishes at q=1), recorded.
 All scope (a). Step (1) STILL OPEN (Rule 13a: do not close).
+
+## 2026-11-30 (pm) — F5: the evaluation trace admits no non-degenerate covariant datum (PR #10496, 3b5a84a754c)
+Any Leibniz map kills 1, so under τ f = φ(f 1) (the holonomy-mass trace, any linear φ) every horizontal part has C = 0; covariance then gives k = −C = 0, so the traced square vanishes identically for EVERY Reeb part (covariant_eval_leibniz_degenerate). Scope (b), invariant ∇(1) = 0. Route 3 under the Markov trace is excluded for every horizontal part (stokes_eval_trace_eq_zero_of_covariant).
+Remaining room: a non-evaluation trace (regular/Casimir). There, for generic q every derivation is inner (∇ = ad_X); covariance asks for X(β,q) with Tr(ad_X²) = −(q−1)² tr_reg(β), B = 0. Solving for X = fitting; X = ρ(β) fails; central X gives C = 0 (F2). Owner decision pending (chat 2026-11-30). OPEN.
