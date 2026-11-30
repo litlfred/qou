@@ -202,3 +202,50 @@ standard. It does not rest on the unread papers.
 
 **Parked** (owner card tap "Park it", 2026-11-30); ingestion bean `qou-e81b`. When resumed: ingest the KMO TASEP-tetrahedron paper and the stochastic-R paper (or Kuniba's book,
 Ch. on stochastic models) under `skills/local/document-intake.md`, then test items 1 and 2 exactly.
+
+## 9. Carrier (3), surface braids / affine Hecke: pre-registration
+
+Owner, verbatim, 2026-11-30: *"2 3 --- see recent work on networks and resistance and graphs"*.
+It was recorded on branch `claude/nu-q-rulings-electrical-2026-11-30` and relayed by the parent.
+Split: the parent takes (2), the d-dimensional electrical-network carrier. This child takes (3).
+Written at ~13:50Z, **before** any check below was run.
+
+**Corpus-grep (path 2).** `double affine`, `DAHA`, `Cherednik`, `surface braid`, `elliptic braid`,
+`annular braid`, `B_n(T`: **0 hits** in `folio/quantum-observable-universe` (`.md` and `.lean`).
+`affine Hecke`: one prior-art block (`braids-and-knots/affine-hecke-homology-prior-art.md`,
+Solleveld). `torus braid`: braids *of torus knots*, not braids *on a torus*. Scope (a): the corpus
+has no surface-braid carrier.
+
+**Object.** A Markov carrier on a surface Σ is a representation of the braid group B_n(Σ), or
+of its Hecke quotient, in which each generator acts as a positive scalar times a
+column-stochastic matrix. The crossing is σ = q·T, with T stochastic, as in R2. Loop or
+translation generators act as particle moves.
+
+**Invariant used (registered now).** In such a representation 1ᵀ is a common left eigenvector,
+so g ↦ (its eigenvalue on 1ᵀ) is a homomorphism χ: B_n(Σ) → (ℝ_{>0}, ×), with χ(σ_i) = q. A
+homomorphism to an abelian group kills commutators. So q is constrained by H_1(B_n(Σ)).
+
+Pre-registered checks and predictions:
+
+- **S1 (annulus = affine type Ã).** The ring exclusion representation (σ_0 is the wrap bond, τ the
+  rotation) satisfies τσ_iτ⁻¹ = σ_{i+1} (indices mod L) and the braid relations including σ_0. This is an
+  exact sympy check at L = 3, 4. χ(τ) = 1 and χ(σ) = q impose no constraint on q. *Prediction:* q free; the carrier is a ring,
+  so 1-D; no new transport number (V4 already covers the ring).
+- **S2 (closed surfaces: torus, genus g ≥ 1, and sphere).** A strand pushed around the
+  boundary word of the surface (∏[a_r, b_r] for genus g; trivial for the sphere) equals, up to
+  orientation, the strand encircling the other n − 1 strands: σ_1⋯σ_{n−1}²⋯σ_1. This is a
+  geometric argument; Bellingeri 2004 gives the presentation (record only, not read). So
+  χ(σ)^{±2(n−1)} = 1. Positivity then forces **q = 1**. *Prediction:* any Markov Hecke carrier on a
+  closed surface with n ≥ 2 sits at the symmetric point, the fair coin p₋ = ½, with no
+  asymmetry. This is scope (b), with the invariant being the character χ. The abstract step goes into Lean.
+- **S3 (DAHA = Hecke quotient of the central extension of B_n(T²)).** If the boundary-word relation
+  carries a central element c ↦ 𝔮, the character gives 𝔮·q^{±2(n−1)} = 1. *Prediction:* a positive
+  Markov DAHA carrier needs 𝔮 = q^{∓2(n−1)}, which **depends on n**. A carrier at fixed 𝔮 works for
+  at most one particle number, so it is not a lattice gas with varying density. The exact
+  convention for c is from memory, so this check is limited to the n-dependence.
+- **S4 (planar surfaces with k ≥ 2 boundary circles, i.e. punctured disks).** Loop generators around
+  the punctures leave σ free in H_1, so q is unconstrained. Whether a genuinely 2-D lattice gas
+  arises there is **not tested** in this round (scope (a)).
+
+Success criterion: an exact statement with no free number. No N, chart, clock, m or 𝔮 is picked to
+reach ℏ_q/2. The m = 1 warning rule applies.
