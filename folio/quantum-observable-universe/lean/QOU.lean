@@ -50,7 +50,9 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 -- import Leitner2005
 
 import QOU.Core.Basic
+import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
+import QOU.Core.PhotonConeSpeed
 import QOU.Core.TarskiSign
 import QOU.Core.TarskiSignKashaev
 import QOU.Core.KashaevHermitianCertificate
