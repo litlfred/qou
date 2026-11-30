@@ -320,7 +320,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/e48e9240bc9aac2fe6d80a9d8b9b72b2cde99252}{\texttt{e48e9240b}})}
+\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/a751c1e37ebfabb5c81d9a944b224b37342bda5a}{\texttt{a751c1e37}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -339,7 +339,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/e48e9240bc9aac2fe6d80a9d8b9b72b2cde99252}{\texttt{e48e9240b}})}
+{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/a751c1e37ebfabb5c81d9a944b224b37342bda5a}{\texttt{a751c1e37}})}
 \end{center}
 
 \vspace{0.8em}
@@ -11120,7 +11120,7 @@ Let $c$ be a connected network on $V$ (\hyperref[def:electrical-network]{the def
 \Delta_S\, g = (\Delta h_g)\big|_S \qquad (g \colon S \to K).
 \]
 
-In matrix form this is the Schur complement $L_{SS} - L_{SU}L_{UU}^{-1}L_{US}$ of the Laplacian $L$, with $U = V \setminus S$.
+When $S = V \setminus \{u\}$ it is the Schur complement of the Laplacian $L$ at the pivot $L_{uu}$, and by transitivity (item 4) the reduction onto any $S$ is reached by eliminating one vertex at a time.
 3. \emph{Resistance is kept.} The network $c_S$ is connected and has the same effective resistance as $c$: $R_{c_S}(a,b) = R_c(a,b)$ for $a, b \in S$. Reduction only adds conductance: $c_S(a,b) \ge c(a,b)$.
 4. \emph{Transitivity.} Reducing onto $S$ and then onto $S' \subseteq S$ gives the same network as reducing onto $S'$ directly.
 5. \emph{Star–mesh.} Eliminating one vertex $u$ with $d_u = \sum_{y \ne u} c(u,y) > 0$ gives
@@ -11134,6 +11134,25 @@ If no two vertices outside $S$ are joined and each of them has positive degree, 
 
 The one-vertex step is a polynomial in the conductances and $d_u^{-1}$. It makes sense over any ring in which $d_u$ is invertible, and it commutes with every ring homomorphism. Over a ring $A[[t]]$ of power series this means that eliminating a vertex commutes with truncation modulo $t^{k+1}$ whenever the constant term of $d_u$ is a unit of $A$. Over a noncommutative ring the elimination $L_{ab} - L_{au}\,p\,L_{ub}$, with $p$ a two-sided inverse of the pivot $L_{uu}$, is the block Schur complement. If $L_{uu}$, $L_{vv}$ and the second pivot of one order are invertible, then so is the second pivot of the other order, and eliminating $u$ then $v$ gives the same result as eliminating $v$ then $u$.
 \end{proposition}
+
+\begin{proof}[{Proof of the Kron reduction proposition}]
+  \label{prf:kron-reduction}
+  \blockannot[compiled]{prf:kron-reduction}{MathlibExt.Electrical.Network.kron_effRes}{quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.md}
+  \uses{prop:kron-reduction, def:electrical-network}
+\emph{Item 1.} The map $\varphi \mapsto\allowbreak{} (\varphi\vert _S, (\Delta\varphi)\vert _{V\setminus S})$ is linear from $K^V$ to a space of the same dimension. It is injective: if $\varphi = 0$ on $S$ and $\varphi$ is harmonic off $S$, then $\sum_x \varphi(x)(\Delta\varphi)(x) =\allowbreak{} 0$, which forces $\varphi$ to be constant along every edge, hence constant on the connected network, hence $0$. So it is bijective, which gives existence and uniqueness. The bounds follow from the minimum principle: at a minimum of $h_f$ off $S$, harmonicity makes every neighbour equal to the minimum, and connectedness carries this to $S$.
+
+\emph{Item 2.} Write $h_g =\allowbreak{} \sum_{b \in S} g(b)\,h_{\mathbf{1_b}}$. Then $(\Delta h_g)(a) =\allowbreak{} \sum_b c_S(a,b)\,(g(a) -\allowbreak{} g(b))$, because the $h_{\mathbf 1_b}$ sum to the constant $1$, whose Laplacian is zero. Symmetry of $c_S$ is Green's identity applied to $h_{\mathbf 1_a}$ and $h_{\mathbf 1_b}$. Nonnegativity follows from item 1: $h_{\mathbf 1_b} \ge 0$ vanishes at $a$, so it is minimal there and $(\Delta h_{\mathbf 1_b})(a) \le 0$.
+
+\emph{Item 3.} If $\Delta\varphi =\allowbreak{} \mathbf{1_a} -\allowbreak{} \mathbf{1_b}$ with $a, b \in S$, then $\varphi$ is harmonic off $S$. So $\varphi = h_{\varphi\vert _S}$, and by item 2 $\Delta_S(\varphi\vert _S) =\allowbreak{} \mathbf{1_a} -\allowbreak{} \mathbf{1_b}$ on $S$; the same potential difference gives both resistances. The inequality $c_S \ge c$ comes from $h_{\mathbf 1_b} \ge 0$ off $S$.
+
+\emph{Item 4.} The harmonic extension from $S'$ in $c$, restricted to $S$, is harmonic off $S'$ for $c_S$ by item 2, so it is the harmonic extension in $c_S$. Connectedness of $c_S$ comes from Liouville $\Leftrightarrow$ connected.
+
+\emph{Item 5.} With one interior vertex, harmonicity at $u$ reads $h(u) = d_u^{-1}\sum_y c(u,y)\,h(y)$; substituting this into $(\Delta h)(a)$ gives the formula. When no two interior vertices are joined, each interior value is determined by $S$ alone, so the terms add independently.
+
+\emph{Item 6.} Push the unit current of $c$ forward along $\pi$. It is a flow on $W$ from $\pi a$ to $\pi b$, and on each pair of fibres the Cauchy–Schwarz inequality $(\sum_i \theta_i)^2/\sum_i c_i \le\allowbreak{} \sum_i \theta_i^2/c_i$ bounds its energy by that of the original current. Thomson's principle in $c'$ then gives the inequality.
+
+The ring statements are identities between polynomial expressions: elimination commutes with ring homomorphisms. A power series is a unit when its constant term is. The two orders of elimination agree by the block-inverse (Banachiewicz) identities, read in both orders.
+\end{proof}
 
 \begin{proposition}[{Kron-exact refinements: the Kennelly identity, stellar and series subdivision, and an edge split that is not exact}]
   \label{prop:kennelly-stellar-exact}
@@ -11157,6 +11176,23 @@ So if a new vertex $u$ is joined to $a, b, c$ with conductances $s/y$, $s/z$, $s
 6. \emph{A cell count.} If the new vertices of a step are pairwise non-adjacent, a clique contains at most one of them. If every fine tetrahedron is assigned an old triangle among its faces, and each old triangle is a face of at most two fine tetrahedra, then there are at most twice as many fine tetrahedra as old triangles.
 \end{proposition}
 
+\begin{proof}[{Proof of the Kron-exact refinement proposition}]
+  \label{prf:kennelly-stellar-exact}
+  \blockannot[compiled]{prf:kennelly-stellar-exact}{MathlibExt.Electrical.Network.stellarAll_exact}{quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact-proof.md}
+  \uses{prop:kennelly-stellar-exact, prop:kron-reduction}
+\emph{Item 1.} Since $s/y +\allowbreak{} s/z +\allowbreak{} s/x =\allowbreak{} s(xy +\allowbreak{} yz +\allowbreak{} zx)/(xyz) =\allowbreak{} s^2/(xyz)$, the left side is $(s^2/(yz)) \cdot (xyz/s^2) = x$. The vertex $u$ has positive degree, so the star–mesh formula of \hyperref[prop:kron-reduction]{the reduction proposition}, item 5, adds $c(a,u)\,c(u,b)/d_u = x$ to $c(a,b)$.
+
+\emph{Item 2.} The new vertices $u_t$ are pairwise non-adjacent, so by item 5 of the reduction proposition each adds its own star–mesh term. A star with three legs $3w_t$ contributes $3w_t \cdot 3w_t/(9w_t) = w_t$ to each side of $t$ and nothing to any other pair. Summed over the triangles containing a side, these terms return exactly $\mathrm{share}(a,b)$. Each $u_t$ is joined to a corner of its triangle, which gives connectedness. Resistances are unchanged by item 3 of the reduction proposition.
+
+\emph{Item 3.} A midpoint of degree $2c(x,y)$ contributes $c(x,y)^2/(2c(x,y)) = c(x,y)/2$ between $x$ and $y$, and the two midpoints of the pair restore $c(x,y)$.
+
+\emph{Item 4.} The Schur complement at the centroid of the $5 \times 5$ Laplacian is checked entry by entry over a field: each old edge gets back $w \cdot w/(4w) = w/4$. Positivity of $g - w/4$ is $w < 4g$.
+
+\emph{Item 5.} The eliminated entry is $0 + c(a,p)\,c(p,b)/d_p > 0$.
+
+\emph{Item 6.} Two distinct new vertices in a clique would be adjacent, which contradicts the hypothesis. The count is a fibre count of the face map, with fibres of size at most two.
+\end{proof}
+
 \begin{proposition}[{Towers of networks: effective resistance along Kron-exact towers, and free and wired limits}]
   \label{prop:kron-tower-resistance}
   \blockannot[compiled]{prop:kron-tower-resistance}{MathlibExt.Electrical.KronTower.effRes_tower}{quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance.md}
@@ -11168,6 +11204,19 @@ So if a new vertex $u$ is joined to $a, b, c$ with conductances $s/y$, $s/z$, $s
   \item \emph{Finite Royden decomposition.} On a Liouville network with a nonempty set $S$ of kept vertices, every $\varphi$ is uniquely $\varphi_0 + h$ with $\varphi_0 = 0$ on $S$ and $h$ harmonic off $S$. The two parts are orthogonal for the energy $E(\varphi) =\allowbreak{} \sum_x \varphi(x)(\Delta\varphi)(x)$, so $E(\varphi) = E(\varphi_0) + E(h)$. Hence among all functions with given values on $S$ the harmonic extension has the least energy (the Dirichlet principle). The solutions of $\Delta\varphi = J$ off $S$ are one solution plus a function harmonic off $S$, and such a function is determined by its values on $S$.
 \end{enumerate}
 \end{proposition}
+
+\begin{proof}[{Proof of the network-tower proposition}]
+  \label{prf:kron-tower-resistance}
+  \blockannot[compiled]{prf:kron-tower-resistance}{MathlibExt.Electrical.KronTower.effRes_tower}{quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance-proof.md}
+  \uses{prop:kron-tower-resistance, prop:kron-reduction, prop:kennelly-stellar-exact}
+\emph{Item 1.} An isomorphism of networks preserves the Laplacian, so it preserves the Liouville property and effective resistance. One level is therefore the Kron reduction of the next up to isomorphism, and item 3 of \hyperref[prop:kron-reduction]{the reduction proposition} keeps every resistance between old vertices. Induction on $n$ gives the claim.
+
+\emph{Item 2.} Series subdivision keeps the hypotheses (connected, no loops) and is Kron-exact at each step by \hyperref[prop:kennelly-stellar-exact]{the Kennelly proposition}, item 3. For the stellar rule, each triangle takes at most $c(e)/(2N(e))$ from each of its sides $e$, so a side gives away at most half its conductance. The sides of the refined triangles are again positive, so the step can be repeated, and each step is exact by item 2 of the Kennelly proposition.
+
+\emph{Item 3.} The free level $n$ embeds in the free level $n+1$, and the wired level $n+1$ maps onto the wired level $n$ by collapsing the vertices outside $F_n$. In both cases item 6 of the reduction proposition gives the inequality. The free level $n$ embeds in the wired level $n$, which gives $R^W_n \le R^F_n$; with the monotonicity this extends to all $n, m$. A bounded monotone sequence of rationals defines a cut, and the inequality between the sequences gives the inclusion between the cuts. The real form follows by comparing the cuts with the supremum and the infimum.
+
+\emph{Item 4.} Put $h = h_{\varphi\vert _S}$ and $\varphi_0 = \varphi - h$. Uniqueness is item 1 of the reduction proposition. The cross term $\sum_x \varphi_0(x)(\Delta h)(x)$ vanishes, because $\varphi_0 = 0$ on $S$ and $\Delta h = 0$ off $S$; Green's symmetry then splits the energy. Energy is nonnegative, which gives the Dirichlet principle. Two solutions of $\Delta\varphi = J$ off $S$ differ by a function harmonic off $S$, and that function is fixed by its values on $S$.
+\end{proof}
 
 \phantomsection\label{rem:electrical-network-bridge}%
  \clearpage
