@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes",
+    "version": "published version (page 1)",
+    "document_number": "The Annals of Probability 30(3), 1082–1130",
+    "date": "2002",
+    "publisher": "Institute of Mathematical Statistics (publisher of The Annals of Probability; not printed on the uploaded copy)"
+  },
+  "source": {
+    "file": "litlfred/qou-private@2ec34800a11a:uploads/Download (1).pdf",
+    "sha256": "12bdaa5e3a84c15792325249959b262cf804e261d4a63667f0663bb538ea8516",
+    "bytes": 409277,
+    "mtime": "2026-11-30T22:52:59Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/2ec34800a11a/uploads/Download%20(1).pdf"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner-rulings row 384 (2026-11-30): the copyright card on the six publisher-copyright uploads went unanswered, so its default stands and full text stays out of public qou; structure, claims and licence only. Journal copyright."
+  }
+}
