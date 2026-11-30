@@ -341,7 +341,7 @@ of 1604.08304 eq. (39), with q > 0 and l ≤ min m_i.
   T2c holds for every real q ≠ 0, so that identification does not matter for it.
 - **Mass:** no new constraint, and **m = 1 is not implied**. No chart, clock or normalisation enters T1–T2c.
 
-**Item (iv) overall:** none of the carriers tried gives a viscosity on u in physical space. These are the
+**Item (iv) overall (closed as a recorded negative by owner card tap, 2026-11-30, after §13–§14):** none of the carriers tried gives a viscosity on u in physical space. These are the
 multi-species lift (§0–§7), the closed-surface and affine Hecke carriers (§9–§10), and the KMO TASEP, TAZRP and 3-D R (§11–§12).
 The punctured plane (S4) was done by the parent (#10499 §11).
 
