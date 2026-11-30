@@ -143,6 +143,12 @@ theorem summable_log_geom {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) (j : ℕ) :
         Real.log_le_sub_one_of_pos hpos
     _ = x * q⁻¹ ^ j * (q⁻¹ ^ 2) ^ m := by ring
 
+/-- Cited result: arxiv-math-0311245v7#equation:51 (Fock–Goncharov 2009, eqs. (51)–(52)).
+With `s = q⁻¹`, `∏ₘ(1 + x q^{−(2m+1)}) = Ψ_s(x)⁻¹`, and FG (52) `Ψ_s(s²x) = (1 + s x) Ψ_s(x)` is
+this equation (checked numerically to 1e-71 in the probe). Also `f = −h · L₂(−x; q)` with
+`L₂(x; q) = Σ xⁿ/(n(qⁿ − q⁻ⁿ))`. FG p. 34 prints `log Ψ = L₂(x; q)`; the correct form is
+`−L₂(−x; q)` (erratum, see `folio/references/fock-goncharov2009.json` errata[]). FG normalise by `log q²` (the classical limit); the code uses `h`,
+and `h/ln q₀² = 1.0018`. The proof here is independent of FG and uses no hypothesis. -/
 theorem towerSum_symm_qdiff {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
     towerSum q (q * x) - towerSum q (x / q) = (q - q⁻¹) * Real.log (1 + x) := by
   have hq0 : q ≠ 0 := by positivity
@@ -239,6 +245,10 @@ theorem qint3_div_qint2_sq {q : ℝ} (hq : 0 < q) :
 
 /-! ## The pentagon premise fails for adjacent Hecke letters -/
 
+/-- The pentagon itself is Cited result: arxiv-1102.4148v4#theorem:1.2 (Keller 2011, after
+Faddeev–Kashaev 1994): `y₁y₂ = q y₂y₁ ⇒ E(y₁)E(y₂) = E(y₂)E(q^{−1/2}y₁y₂)E(y₁)`. It is not used
+as a hypothesis here. This theorem shows the premise `y₁y₂ = r y₂y₁`, `r ≠ 1`, fails for adjacent
+Hecke letters. -/
 theorem no_qWeyl_of_character {A : Type*} [Ring A] [Algebra ℝ A] (χ : A →ₐ[ℝ] ℝ)
     (X₀ X₁ : A) {c r : ℝ} (hc : c ≠ 0) (h0 : χ X₀ = c) (h1 : χ X₁ = c)
     (hW : X₁ * X₀ = algebraMap ℝ A r * (X₀ * X₁)) : r = 1 := by
@@ -313,5 +323,107 @@ theorem gas_site_shift {q x : ℝ} (hq : q ≠ 0) (N : ℕ) :
     rw [div_eq_mul_inv]
     linear_combination (x * q⁻¹ ^ (2 * y + 2)) * hqu
   rw [Finset.prod_range_succ', Finset.prod_congr rfl (fun y _ => hs y), h0, mul_comm]
+
+end QOU.MTowerF10
+
+namespace QOU.MTowerF10
+
+/-! ## F10c: why `M(−ρ)` — bar covariance selects the weight and the symmetric q-integer
+
+`(c)`: on the Verma family `M(λ)` (K-weights `q^{λ−2m}`) the K-normalised log-determinant has
+coefficients `Tr K^n / (n Tr K) = q^{(n−1)(λ+1)}/(n[n]_q)` (`verma_coeff`, with `t = q^λ`). They are
+bar-invariant (`q ↦ q⁻¹`) iff `λ = −1` (`bar_selects_rho`). `(d)`: Markov stabilisation at
+`z_D` forces the def's framing prefactor `q^{−n−2w}` (`stabilisation_forces_framing`), and the
+per-strand exponent `−1` is exactly bar covariance of `(1+q²)ⁿ q^{an}` (`bar_prefactor_iff`).
+`bar_zD`: `bar z_D = z_D − h`, the generator step of `τ_D(bar x) = bar τ_D(x)`. -/
+
+theorem rpow_inj_of_one_lt {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
+  le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
+
+theorem verma_coeff {q t : ℝ} (hq : 1 < q) (ht : 0 < t) (k : ℕ) :
+    t ^ (k + 1) / (1 - (q⁻¹ ^ 2) ^ (k + 1)) / (t / (1 - q⁻¹ ^ 2)) =
+      (t * q) ^ k * ((q - q⁻¹) / (q ^ (k + 1) - q⁻¹ ^ (k + 1))) := by
+  have hq0 : q ≠ 0 := by positivity
+  have hu1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hu0 : 0 < q⁻¹ := by positivity
+  have hA : 1 - (q⁻¹ ^ 2) ^ (k + 1) ≠ 0 := by
+    have : (q⁻¹ ^ 2) ^ (k + 1) < 1 := pow_lt_one₀ (by positivity) (by nlinarith) (by omega)
+    linarith
+  have hB : 1 - q⁻¹ ^ 2 ≠ 0 := by nlinarith
+  have hqnun : q ^ (k + 1) * q⁻¹ ^ (k + 1) = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
+  rw [inv_n_qint_eq_haar_moment hq (by omega : 1 ≤ k + 1)]
+  rw [show (t * q) ^ k * (q * q⁻¹ ^ (k + 1) * ((1 - q⁻¹ ^ 2) / (1 - (q⁻¹ ^ 2) ^ (k + 1))))
+      = t ^ k * (q ^ (k + 1) * q⁻¹ ^ (k + 1)) * ((1 - q⁻¹ ^ 2) / (1 - (q⁻¹ ^ 2) ^ (k + 1))) by ring,
+    hqnun]
+  field_simp
+  ring
+
+/-- Bar invariance of the `n = 2` coefficient `q^{λ+1}/[2]` (`[2]` is bar-invariant) selects `λ = −1`. -/
+theorem bar_selects_rho {q l : ℝ} (hq : 1 < q) :
+    q ^ (-(l + 1)) = q ^ (l + 1) ↔ l = -1 := by
+  constructor
+  · intro h
+    have := rpow_inj_of_one_lt hq h
+    linarith
+  · rintro rfl
+    norm_num
+
+/-- Duplicates the corpus theorem
+`HeckeTemperleyLieb/MarkovZFullBarCondition.lean` `zD_full_bar_covariant` (the cited source;
+convention C fails it, `zC_fails_fullBar`). Kept here only so this probe file is self-contained. -/
+theorem bar_zD {q : ℝ} (hq : 0 < q) :
+    q⁻¹ ^ 3 / (q⁻¹ ^ 2 + 1) = q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) := by
+  have h0 : q ≠ 0 := hq.ne'
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  rw [inv_pow, inv_pow]
+  field_simp
+  ring
+
+/-- Stabilisation data at `z_D`: `(1 + q²) z_D = q³` and `(1 + q²)(z_D − h) = q⁻¹`. -/
+theorem stabilisation_data {q : ℝ} (hq : 0 < q) :
+    (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 3 ∧
+      (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = q⁻¹ := by
+  have h0 : q ≠ 0 := hq.ne'
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  constructor <;> field_simp <;> ring
+
+/-- Invariance of `(1+q²)ⁿ q^{an+bw} τ` under positive (`q^{a+b}·q³ = 1`) and negative
+(`q^{a−b}·q⁻¹ = 1`) stabilisation forces `a = −1`, `b = −2`: the def's `q^{−n−2w}`. -/
+theorem stabilisation_forces_framing {q a b : ℝ} (hq : 1 < q)
+    (hpos : q ^ (a + b) = q ^ (-3 : ℝ)) (hneg : q ^ (a - b) = q ^ (1 : ℝ)) :
+    a = -1 ∧ b = -2 := by
+  have h1 := rpow_inj_of_one_lt hq hpos
+  have h2 := rpow_inj_of_one_lt hq hneg
+  constructor <;> linarith
+
+/-- Bar covariance of the per-strand prefactor: `bar((1+q²) q^a) = (1+q²) q^a` iff `a = −1`, and
+then the prefactor is `[2] = q + q⁻¹`. -/
+theorem bar_prefactor_iff {q a : ℝ} (hq : 1 < q) :
+    (1 + q⁻¹ ^ 2) * q ^ (-a) = (1 + q ^ 2) * q ^ a ↔ a = -1 := by
+  have hq0 : 0 < q := by linarith
+  have hk : 1 + q⁻¹ ^ 2 = q ^ (-2 : ℝ) * (1 + q ^ 2) := by
+    rw [Real.rpow_neg hq0.le, show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    field_simp
+    ring
+  have hpos : 0 < 1 + q ^ 2 := by positivity
+  rw [hk]
+  constructor
+  · intro h
+    have h' : q ^ (-2 - a) = q ^ a := by
+      rw [show (-2 - a) = (-2 : ℝ) + -a by ring, Real.rpow_add hq0]
+      have := h
+      field_simp at this ⊢
+      nlinarith [this]
+    have := rpow_inj_of_one_lt hq h'
+    linarith
+  · rintro rfl
+    have h2 : q ^ (-2 : ℝ) = (q ^ 2)⁻¹ := by
+      rw [Real.rpow_neg hq0.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    rw [neg_neg, Real.rpow_one, Real.rpow_neg_one, h2]
+    field_simp
+
+theorem per_strand_qdim {q : ℝ} (hq : q ≠ 0) : (1 + q ^ 2) * q⁻¹ = q + q⁻¹ := by
+  field_simp
+  ring
 
 end QOU.MTowerF10
