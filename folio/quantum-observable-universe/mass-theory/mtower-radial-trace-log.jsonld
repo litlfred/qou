@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-radial-trace-log",
+  "kind": "proposition",
+  "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
+  ],
+  "tags": [
+    "mass-tower",
+    "verma-module",
+    "q-dilogarithm",
+    "jackson-integral"
+  ],
+  "leanRef": "qou:QOU.MTowerF10.towerSum_symm_qdiff",
+  "text": "mtower-radial-trace-log.md",
+  "provenance": "authored"
+}

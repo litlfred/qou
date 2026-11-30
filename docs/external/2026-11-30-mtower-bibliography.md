@@ -26,6 +26,7 @@ Legend: **R** = CSL entry exists in folio/references; **L** = ingested in librar
 - Faddeev–Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994). R
 - Zagier, The dilogarithm function, in Frontiers in Number Theory, Physics and Geometry II (2007). check *
 - Garoufalidis–Lê, The colored Jones function is q-holonomic, Geom. Topol. 9 (2005). R *  (qou-mtrc)
+- Garoufalidis–Lê, Asymptotics of the colored Jones function of a knot, Ann. Math. 173 (2011), arXiv:math/0508100. L (arxiv-math-0508100v6; §8: growth rates of R-matrices and the Lobachevsky function) — linkage: colour-tower growth ↔ Lobachevsky (F3c).
 
 ## D. Coloured traces, framing, volume conjecture (F6b colour tower)
 - Reshetikhin–Turaev, Ribbon graphs and their invariants…, CMP 127 (1990). R, L
@@ -42,10 +43,13 @@ Legend: **R** = CSL entry exists in folio/references; **L** = ingested in librar
 - Lam–Pylyavskyy, Electrical networks and Lie theory, Algebra Number Theory 9 (2015), arXiv:1103.3475. — *
 - Kenyon–Pemantle, Principal minors and rhombus tilings, J. Phys. A 47 (2014), arXiv:1404.1354. —
 - Goncharov–Kenyon, Dimers and cluster integrable systems, Ann. Sci. ÉNS 46 (2013), arXiv:1107.5588. — *
-- Fock–Goncharov, Cluster ensembles, quantization and the dilogarithm, Ann. Sci. ÉNS 42 (2009), arXiv:math/0311245. — *
+- Fock–Goncharov, Cluster ensembles, quantization and the dilogarithm, Ann. Sci. ÉNS 42 (2009), arXiv:math/0311245. L on PR #10514 (library node arxiv-math-0311245v7; eq. (52) = our q-shift; p. 34 erratum recorded) *
 - Keller, On cluster theory and quantum dilogarithm identities, arXiv:1102.4148. — *
 - Kashaev–Korepanov–Sergeev, Functional tetrahedron equation, TMF 117 (1998), arXiv:solv-int/9801015. —
-- Bazhanov–Mangazeev–Sergeev, Quantum geometry of 3-dimensional lattices, J. Stat. Mech. (2008), arXiv:0801.0149. —
+- Bazhanov–Mangazeev–Sergeev, Quantum geometry of 3-dimensional lattices, J. Stat. Mech. (2008), arXiv:0801.0129. L on PR #10514, not formalised * (q-tetrahedron / Faddeev–Volkov leg, F3c L2)
+- Kenyon, The Laplacian and ∂̄ operators on critical planar graphs, Invent. Math. 150 (2002), arXiv:math-ph/0202018. L (library/arxiv-math-ph-0202018v1, ingested by F3c, commit 95f92c2d6; Thm 1.1 at sec-001, proof §7.2 sec-016) * — owner upload. The per-edge term (2/π)Ti₂(tan θ) is the isoradial log-det mechanism (F3c K1/K2/K4). NB: an earlier lead message gave math-ph/0105054 by mistake; 0202018 is the paper.
+- Boutillier–de Tilière–Raschel, The Z-invariant massive Laplacian on isoradial graphs, Invent. Math. 208 (2017) 109–189, arXiv:1504.00792. L (ingested by F3c, commit 2d4e7aa33; licence not stated by the arXiv API) * — NB an earlier id 1504.05176 was wrong (that is "Dimers on Rail Yard Graphs"). (the massive, real-parameter analogue of Kenyon; the natural home of the real-q side per F3c K4)
+- Brune, Synthesis of a finite two-terminal network whose driving-point impedance is a prescribed function of frequency, J. Math. Phys. 10 (1931). — * (positive-real ⇔ passive realisability; complex-geometry lead 1, F3c)
 
 ## F. Lattices, Ehrhart, lattice Green functions (F8 S5, Track B.2)
 - Conway–Sloane, Sphere Packings, Lattices and Groups (Springer, 3rd ed. 1999), A₃ = FCC. — *
@@ -53,10 +57,12 @@ Legend: **R** = CSL entry exists in folio/references; **L** = ingested in librar
 - Cox–Little–Schenck, Toric Varieties (AMS 2011). — *
 - Fulton, Introduction to Toric Varieties (Princeton 1993). check (fulton1997 is a different book)
 - Guttmann, Lattice Green's functions in all dimensions, J. Phys. A 43 (2010), arXiv:1004.1435. —
-- Joyce (1971/1994), FCC lattice Green function. R (joyce1982)
-- Bloch–Kerr–Vanhove, Local mirror symmetry and the sunset Feynman integral, ATMP 19 (2015), arXiv:1406.2664. —
+- Joyce (1971/1994), FCC lattice Green function. — (joyce1982 is a different paper, the quandle one)
+- Bloch–Kerr–Vanhove, Local mirror symmetry and the sunset Feynman integral, arXiv:1601.08181. —
 
 ## G. ASEP / blocking measure (#10498 link to −Li₂^q = h ln Ξ)
 - Liggett, Interacting Particle Systems (Springer 1985), blocking measures. — *
 - Borodin–Corwin, Macdonald processes, PTRF 158 (2014). check
 - Kuniba–Maruyama–Okado (six papers, ingested on main 93e5e5930). L
+
+Ingestion status (F12, PR #10514): all 22 uploads identified and ingested as library KG nodes; see the PR for the file → key table. Erratum recorded: Guttmann 2010 v1 p.4 Watson closed forms.

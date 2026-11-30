@@ -718,7 +718,7 @@
       "src_label": "prop:habiro-precision-ladder-equivalence",
       "src_kind": "proposition",
       "tgt_chapter": "mass-theory",
-      "tgt_label": "prop:mass-endomorphism-tower",
+      "tgt_label": "conj:mass-endomorphism-tower",
       "tgt_kind": "proposition",
       "category": "L-result-callback",
       "severity": "logical",
@@ -2227,7 +2227,7 @@
     },
     {
       "src_chapter": "mass-theory",
-      "src_label": "prop:mass-endomorphism-tower",
+      "src_label": "conj:mass-endomorphism-tower",
       "src_kind": "proposition",
       "tgt_chapter": "observations",
       "tgt_label": "rem:photon-channel-wedderburn-chain",

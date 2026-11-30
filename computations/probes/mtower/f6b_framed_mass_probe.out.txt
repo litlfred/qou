@@ -25,10 +25,13 @@ q0 = 1.109978582751380807591669  dps = 70  KMAX = 4
      n free |    2.317312711    4.351237136    7.761811442    15.49258759   
     2H atom |    2.107914029    4.774295516    11.59822365    28.74022688   a
     2H free |    3.028512502    6.062473292    12.51618966    27.57685135   
-    2H (free-atom)/A |   0.9205984726    1.288177775   0.9179660059   -1.163375524
+    2H (free-atom)/A |   0.9205984726    1.288177775   0.9179660059   -1.163375524   SUPERSEDED: free = disjoint union (one tower on prod J)
+    2H (sep -atom)/A |   0.4480539996   0.3770948293   -1.992585283    -10.3551866   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)
    4He atom |    2.305760441    5.716122999    16.35957377    45.45042421   +a-
    4He free |    4.871765347      9.7542553    21.43578289    50.32306068   
-   4He (free-atom)/A |    2.566004906    4.038132301    5.076209125    4.872636463
+   4He (free-atom)/A |    2.566004906    4.038132301    5.076209125    4.872636463   SUPERSEDED: free = disjoint union (one tower on prod J)
+   4He (sep -atom)/A |    0.250207588  -0.5647326532   -6.753935395   -27.06538394   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)
    12C atom |    4.516488756    12.29547868    39.81107735    118.4948914   +++++a-----
    12C free |    13.51981173    27.07178358    61.01902149    146.5834533   
-   12C (free-atom)/A |     9.00332297     14.7763049    21.20794415    28.08856195
+   12C (free-atom)/A |     9.00332297     14.7763049    21.20794415    28.08856195   SUPERSEDED: free = disjoint union (one tower on prod J)
+   12C (sep -atom)/A |   -1.960520728   -7.144088336   -30.20543898   -100.1098511   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)

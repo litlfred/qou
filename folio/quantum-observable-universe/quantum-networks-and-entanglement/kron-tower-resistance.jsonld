@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kron-tower-resistance"
+  ],
   "cites": [
     "references/lyons-peres2016"
   ],

@@ -3,6 +3,6 @@ Owner, 2026-11-30: "...check updats KG on processes for interacting with author"
 1. Every owner question goes out TWICE: first the full chat block, then a tappable card (AskUserQuestion) with the same labels.
    - The chat block covers: what will differ; identifiers expanded; at most 4 options, each with pros, cons, impact and reversibility; the recommended option first, marked (Recommended); the default on silence.
    - Never ask in prose alone; never make the owner type.
-2. Check docs/coordination/owner-rulings.md before offering options. New since your brief (2026-11-30): "try all" was superseded by "Use Σ f(R_k)" (M_tower slot sum = telescoping conditional-expectation ratios).
+2. Check docs/coordination/owner-rulings.md before offering options; it is the source of truth (later rows supersede earlier ones; latest carried form 2026-11-30: Q1 Σg(1/R_k), single-crossing results are diagnostic only).
 3. Pass this contract on verbatim to anything you spawn.
 4. #10489 stays a draft. Merges are routed by the coordinator.

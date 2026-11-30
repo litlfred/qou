@@ -389,7 +389,7 @@ def main():
             "block previously compared against a hardcoded 1.84% that "
             "mass_endomorphism does not produce, and reported 405.218."
         )
-        .set_content_block("prop:mass-endomorphism-tower")
+        .set_content_block("conj:mass-endomorphism-tower")
         .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_parameter("mpmath_dps", mp.mp.dps)
