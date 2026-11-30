@@ -33,3 +33,8 @@ Production stays on S until the owner rules on a card.
 - F9 paper write-up (proved/conjectured): session_01EucfRoSktpBNjJEdXaNnYH
 - F10 SU_q(2) Haar / pentagon / lattice modes (owner paste triage): session_01EucfRqdHx8qPSVGBwEEdwG; literature bean qou-mtlb
 - F11 consistency audit (owner: 'look for inconsitatencies... derive and resolve'): session_01EucfRqFCR9mhUjMgcLjcYa
+
+## State, 2026-11-30 17:45Z
+- CLOSED (Lean): the polylog origin (F10: symmetric Jackson integral / Tr ln(1+xK)/Tr K on M(−ρ), conditional on the symmetric [n]_q); links 1–2 (F3e); the tower as a Kron network (F8 C1); colour branching (F3c); the ribbon bond lemma (F6b); TowerRatioSign (F1); f2_mass_tower_exact (F2).
+- OPEN: see docs/audits/2026-11-30-mtower-open-questions.md (binding magnitude / the γγ bond ~0; conjugation via a Kron-only ratio (F8 test); carried form (F11); cut convention; colour tail; why M(−ρ)).
+- Merge of #10489 to main requested (owner: "merge to main").
