@@ -30,3 +30,4 @@ Production stays on S until the owner rules on a card.
 - Production stays on S.
 - F7 electrical-network write-up (owner: "1. A short section, recommended."): session_01EucfRn6ANqeegzX4wZKJNu
 - F8 tower as electrical network (default candidates 4+1; owner asked 'conduicitivy ... on tower graph? candidates?'): session_01EucfRmpUoCbNt176pGuE5M
+- F9 paper write-up (proved/conjectured): session_01EucfRoSktpBNjJEdXaNnYH
