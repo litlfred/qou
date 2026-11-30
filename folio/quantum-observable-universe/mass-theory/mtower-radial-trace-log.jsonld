@@ -5,24 +5,24 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-mtower-radial-trace-log",
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:mtower-radial-trace-log",
-  "kind": "conjecture",
-  "title": "The slot functional comes from the framed one-strand levels of the mass identity",
+  "label": "prop:mtower-radial-trace-log",
+  "kind": "proposition",
+  "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/prop-mtower-q-base"
   ],
   "tags": [
     "mass-tower",
     "verma-module",
     "q-dilogarithm",
-    "asep"
+    "jackson-integral"
   ],
+  "leanRef": "qou:QOU.MTowerF10.towerSum_symm_qdiff",
   "text": "mtower-radial-trace-log.md",
   "provenance": "authored"
 }

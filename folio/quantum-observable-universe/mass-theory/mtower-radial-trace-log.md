@@ -1,9 +1,15 @@
-*The radial levels of [the $q$-base proposition](#prop:mtower-q-base) arise from [the mass identity](#def:mass-identity): $K = q^{-(2m+1)}$ is the framing factor $q^{-n-2w}$ of the mass identity at $n = 1$ and writhe $w = m$, and the slot functional of the mass tower is*
+*Let $q > 1$, $h = q - q^{-1}$, $[n]_q$ the symmetric $q$-integer, and $F(x) = h\sum_{m \ge 0}\ln(1 + x\,q^{-(2m+1)}) = -\mathrm{Li}_2^q(-x)$ ([the $q$-base proposition](#prop:mtower-q-base)).*
 
+1. *(Symmetric Jackson integral.) For $x \ge 0$, $F(x) = h\sum_{m\ge 0}\ln(1 + x\,q^{-(2m+1)})$ solves the symmetric $q$-difference equation*
 $$
-  f(x) = \frac{\mathrm{Tr}_{M(-\rho)}\ln(1 + xK)}{\mathrm{Tr}_{M(-\rho)}K} = -\mathrm{Li}_2^q(-x),
+  F(qx) - F(x/q) = h\,\ln(1+x), \qquad F(0) = 0,
+$$
+*so $F$ is the symmetric Jackson integral of $\ln(1+t)/t$. A solution continuous at $0$ is unique, and its power-series coefficients are forced to be $(-1)^{n+1}/(n\,[n]_q)$.*
+2. *(Nodes and weight.) The node $q^{-(2m+1)}$ is the geometric midpoint of the Jackson cell $[q^{-2m-2}, q^{-2m}]$, and (cell width)/(node) $= h$. The exponent $-1$ of the offset is the fixed point of the shifted Weyl action $\lambda \mapsto -\lambda - 2$ of $\mathfrak{sl}_2$, that is $-\rho$.*
+
+3. *(Verma trace-log.) Let $K$ act on the weight spaces $m = 0, 1, 2, \dots$ of the Verma module $M(-\rho)$ of $U_q(\mathfrak{sl}_2)$ by $q^{-(2m+1)}$. Then*
+$$
+  F(x) = \frac{\mathrm{Tr}_{M(-\rho)}\ln(1 + xK)}{\mathrm{Tr}_{M(-\rho)}K}, \qquad h = \frac{1}{\mathrm{Tr}_{M(-\rho)}K}.
 $$
 
-*the logarithm of the grand partition function of the half-line exclusion (ASEP blocking) gas on these levels, normalised by $\mathrm{Tr}\,K$.*
-
-The equality of the two right-hand forms, the prefactor $h = 1/\mathrm{Tr}\,K$, the offset $-\rho$ and the step $q^{-2}$ are proved ([the $q$-base proposition](#prop:mtower-q-base)). For the gas, the symmetric $q$-difference is the one-site shift $\prod_{y\le N}(1 + qx\,q^{-(2y+1)}) = (1+x)\prod_{y<N}(1 + (x/q)\,q^{-(2y+1)})$. The exponents of $K$ coincide with the one-strand framing factors. What is conjectured is that the mass identity produces this functional. The radial levels cannot come from the strand tower: a linear functional of $\prod_i(1 + t_i e)$, with $e$ idempotent, is affine in $\prod_i(1 + t_i) - 1$, so no single Frobenius pairing of the tower produces the product (refuted). Nor is the $q$-difference step a Kron rung of a ladder network: a ladder whose input ratio is $1 + x$ is disconnected at its input node.
+The statement depends on the symmetric $q$-integer: the identification is with the *symmetric* Jackson integral. Two other readings are refuted. The Woronowicz Haar state of $SU_q(2)$ has coefficients $q^j/(j\,[j+1]_q) \ne 1/(j\,[j]_q)$, so it gives a different functional. The plain (non-symmetric) Jackson integral gives $q^{-1}F(qx)$. The quantum pentagon identity cannot be applied to adjacent Hecke letters either: the trivial character $\sigma_i \mapsto q$ forces any $q$-Weyl relation $X_1X_0 = r\,X_0X_1$ between them to have $r = 1$.
