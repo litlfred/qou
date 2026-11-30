@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1744,
+      "count": 1755,
       "unit": "open beans"
     }
   },
@@ -18184,6 +18184,21 @@
       "page": "qou-4r5y/"
     },
     {
+      "id": "qou-4r7y",
+      "title": "q-CLT: truncated cumulant sums converge to the log-mgf of exp(−βS_n)",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "qou-qc3e",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "#10474 proves truncated cumulant sums are affine (kap_affine_sharp); the passage to the full log of the transfer-matrix sum is open.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nConvergence proved or a counterexample given.",
+      "file": "beans/defs/qou-4r7y--q-clt-truncated-cumulant-sums-converge-to-the-lo.md",
+      "page": "qou-4r7y/"
+    },
+    {
       "id": "qou-4rhu",
       "title": "S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch",
       "status": "todo",
@@ -27167,6 +27182,21 @@
       "preview": "## 2026-09-16 — posed (Lean) and solved at A = 2 in closed form\n\nLean: CompositionFeasibilityProgram.lean — CompositionProgram (data B, alphabet L acting on the composite, unit letter), composite, letterDeviation, Feasible := Reading3 on the composite, feasibleSet; proved trM_nonneg_of_reading3, weighted_letterDeviation_ge, feasible_unit_iff, letterDeviation_unit. Probe composition_feasibility_a2_",
       "file": "beans/defs/qou-8r6b--pose-the-composition-feasibility-program-variable.md",
       "page": "qou-8r6b/"
+    },
+    {
+      "id": "qou-8rg5",
+      "title": "Ruling: nucleon labelling and which strands of the newer nucleon a bond lands on",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Nucleon order changes R by −0.057 per extra reused pair, ~25× the genuine graph effect (prism vs K₃,₃ 0.0022). Options include Tait quark-disjoint landing vs the current rule.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nOwner ruling reco",
+      "file": "beans/defs/qou-8rg5--ruling-nucleon-labelling-and-which-strands-of-th.md",
+      "page": "qou-8rg5/"
     },
     {
       "id": "qou-8s7o",
@@ -48117,6 +48147,21 @@
       "page": "qou-hjs8/"
     },
     {
+      "id": "qou-hkab",
+      "title": "Odd-A near-regular bond graphs at A = 5, 7: test the ±3 staggering prediction",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Pre-registered P-C3 (nucleus-3d-probes/PREREG-route-A.md) untested: only even A computed.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nExact traces at A=5,7 and the prediction marked held or failed.",
+      "file": "beans/defs/qou-hkab--odd-a-near-regular-bond-graphs-at-a-5-7-test-the.md",
+      "page": "qou-hkab/"
+    },
+    {
       "id": "qou-hkaq",
       "title": "Cite [jing-liu-2021] at prop:q-hecke-seminormal-character-closure",
       "status": "completed",
@@ -59097,6 +59142,21 @@
       "page": "qou-mdlv/"
     },
     {
+      "id": "qou-mdri",
+      "title": "α_EM: derive the two Dyson-chain fields, the Δ_B3 window and the Form C normalisation",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "#10466 (merged): Form B additivity ⇔ PhotonDysonChain; open fields dressed_is_dyson and insertion_sectors; Δ_B3 = ∫_{q⁻²}^1 Li₂(t)dt/t proved but the window is not derived; Form C coefficient H/(8π) and arm choice (qou-aemx) must be fixed without residuals. [S] 2/(3π) equals the one-loop QED coefficient for one unit-charge Dirac fermion.\n\nSource: thread \"Map the open problems behind the accuracy g",
+      "file": "beans/defs/qou-mdri--em-derive-the-two-dyson-chain-fields-the-b3-wind.md",
+      "page": "qou-mdri/"
+    },
+    {
       "id": "qou-me9q",
       "title": "L4-1a: cell-defect exact representation — N*(masterErr-defect) as sum of per-cell integrals (exact, no estimate)",
       "status": "completed",
@@ -61022,14 +61082,14 @@
     {
       "id": "qou-n93b",
       "title": "Local Hamiltonian: is tr_M a sum of local projector terms that reproduces the per-generator volumes?",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T22:54:38Z",
-      "updatedAt": "2026-11-29T22:54:38Z",
+      "updatedAt": "2026-11-29T23:49:48Z",
       "preview": "Owner card 2026-11-29 22:50Z (\"b+c lite, then d\"). Follow-on from qou-g2ph. The physics reading is speculative [S] and stays out of proofs.\n\n**Question.** The selection LP and the mass formula use the linear cost tr_M(x). Is there a local Hamiltonian H = Σ_e h_e (a sum of local projectors, one per crossing slot or hinge, e.g. TL idempotents e_i or the Wedderburn projectors of H_2 at each slot) suc",
       "file": "beans/defs/qou-n93b--local-hamiltonian-is-tr-m-a-sum-of-local-projector.md",
       "page": "qou-n93b/"
@@ -61078,6 +61138,21 @@
       "preview": "Probe: computations/qbeta/qbeta_extensivity_is_the_failure_probe.py (5/5). Refines qou-imcd / qou-78pt rather than disputing them.\n\n\n## Measured (four atoms, from the committed deciding-test witness)\n\n| atom | A | `Delta_tr` | `Delta_tr/A` | B (MeV) | B/A | deficit/nucleon |\n|---|---|---|---|---|---|---|\n| ²H | 2 | 0.55654466 | 0.27827233 | 2.2246 | 1.112 | 5.11 |\n| ³H | 3 | 0.88853613 | 0.2961787",
       "file": "beans/defs/qou-n9qf--delta-tr-is-extensive-and-at-a4-that-is-the-failur.md",
       "page": "qou-n9qf/"
+    },
+    {
+      "id": "qou-na7x",
+      "title": "Port the one-strand trace law into the qou Lake package",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "BondWordOptions.lean (#10476) carries the one-strand law as a named hypothesis; it is proved in mass-endomorphism/ outside the Lake package.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nThe law is a theorem inside the package and the hypo",
+      "file": "beans/defs/qou-na7x--port-the-one-strand-trace-law-into-the-qou-lake.md",
+      "page": "qou-na7x/"
     },
     {
       "id": "qou-naci",
@@ -63004,6 +63079,21 @@
       "preview": "## W1 re-scope note (2026-07-25, qou-xik5 audit)\n\nInstances ALREADY exist at n=2 (`H2A`) and n=3 (`markovTrace_H3A`) — the\n`observationFrame_*` consumers are non-vacuously served at those levels today.\nW4's real content is n ≥ 4: (i) concrete n=4 — `H4A` Ring/Algebra wrapper\nmirroring `H3A` + `gram_symm` closure via `computations/markov/gen_gram_closure.py`\n→ `MarkovTraceH4Gram` (MarkovTraceH4.lea",
       "file": "beans/defs/qou-o2dk--w4-register-the-general-n-instance-unblock-taufunc.md",
       "page": "qou-o2dk/"
+    },
+    {
+      "id": "qou-o2fv",
+      "title": "Coulomb ρ_A: shape factor and more mirror quartets",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Proved in #10474: (A−1)|c|/ΔB = 1 for a uniform-sphere term at every radius. Comparison at A=9 (only quartet with analogue-state data in repo) gives 1.139, outside 0.5 %. Needs a derived shape factor and more A.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-",
+      "file": "beans/defs/qou-o2fv--coulomb-a-shape-factor-and-more-mirror-quartets.md",
+      "page": "qou-o2fv/"
     },
     {
       "id": "qou-o2ge",
@@ -66353,6 +66443,21 @@
       "page": "qou-pha4/"
     },
     {
+      "id": "qou-phb0",
+      "title": "Derive or retract the count-to-energy maps for isospin weight count and nucleon shells",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "#10474 proves the (N−Z)²/(6A) log shape and the closed-shell identity, but FlavourCountEnergy and the shell energy map are named hypotheses with no instance.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nEach map derived, or the route reco",
+      "file": "beans/defs/qou-phb0--derive-or-retract-the-count-to-energy-maps-for-i.md",
+      "page": "qou-phb0/"
+    },
+    {
       "id": "qou-phir",
       "title": "B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules",
       "status": "todo",
@@ -67089,6 +67194,21 @@
       "preview": "Reached from `qou-hprp`'s revised order, which put\n`prop:crystal-basis-resolves-mass-tower-open-problems` first because its *kind*\nover-claims. Fixing that one block turned out to be the wrong unit of work.\n\n## The one block, first — it is a textbook §3b-cond item-5 defect\n\n```lean\nclass CrystalBasisCorrespondence where\n  reduction_holds : Prop\n  reduction_holds_proof : reduction_holds\n\ntheorem cr",
       "file": "beans/defs/qou-prop3b--157-provable-blocks-sit-downstream-of-a-conjecture.md",
       "page": "qou-prop3b/"
+    },
+    {
+      "id": "qou-prsx",
+      "title": "Lean: two-row seminormal H₆ trace, character closed forms, and the B10 reading-3 threshold",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "The H₆ character closed forms enter #10476 as definitions from an exact ℚ(q) script. Prove them from a seminormal-form trace, then prove the thresholds q>1.107135 / q>1.104128 (Sturm or interval arithmetic). Also ask: do non-trivial γγ bonds fail reading 3 on (1,1.107) at every length?\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbK",
+      "file": "beans/defs/qou-prsx--lean-two-row-seminormal-h-trace-character-closed.md",
+      "page": "qou-prsx/"
     },
     {
       "id": "qou-ps5c",
@@ -73957,6 +74077,21 @@
       "page": "qou-sbfy/"
     },
     {
+      "id": "qou-sbgk",
+      "title": "Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Exact over ℚ(q) (neutron-weak-vertex/ PREREG + results): T(3,5)V³ gives R(1)=0, e⁻V³ 1/4, W* loop 3/4 (unchanged), nucleon⊔electron 3/32; N-strand bound C(N,j)/2^N ≤ 3/8 for N≥3. Also record in ACCURACY.md §3.4. The log cell 2E₀ ln q is element-independent (link qou-91w7).\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDs",
+      "file": "beans/defs/qou-sbgk--lean-weak-vertex-cannot-raise-the-neutron-r-1-ab.md",
+      "page": "qou-sbgk/"
+    },
+    {
       "id": "qou-sbn9",
       "title": "Formalize H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) & d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting",
       "status": "completed",
@@ -77228,6 +77363,21 @@
       "page": "qou-tji8/"
     },
     {
+      "id": "qou-tjsm",
+      "title": "Owner decision: which word is the nuclear bond (V³, non-trivial-at-q=1 rule, σ−h/2, or TL e)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Formalize-first pass done in PR #10476 (BondWordOptions.lean). Proved: L(1)>0 iff the bond permutation is non-trivial. A: V(1)V(2)²V(1)V(2)² is a 3-cycle (drop 2 ln 2), passes reading 3 only for q>1.107135 (q₀ 0.0028 above), two tied words with different r₂. B: V³ admissible, classically vacuum. C: σ−h/2 fails reading 3 for all q>1 with h²≤1/4. D: e=q−σ, L₂=ln[2]_q exactly, passes reading 3 on (1,",
+      "file": "beans/defs/qou-tjsm--owner-decision-which-word-is-the-nuclear-bond-v.md",
+      "page": "qou-tjsm/"
+    },
+    {
       "id": "qou-tjys",
       "title": "hmerge: the A-1 interfaces each merge one cycle pair -- discharge ClassicalTraceFloor's second stated hypothesis",
       "status": "todo",
@@ -77271,6 +77421,21 @@
       "preview": "Done on branch claude/muon-anchor-codata-2022-2026-08-22 (PR #5500), rebased onto cdbdc84af1. 2 conflicts, both witness JSON, resolved by taking main + re-running the producer. mergeable_state dirty -> clean. Found an 11th guard the PR inventory missed: q0_value_drift_audit.py:68 held Q_CANONICAL as a transcribed A literal, so the drift detector could not see its own reference drift and was alread",
       "file": "beans/defs/qou-tk8a--rebase-pr-5500-onto-originmain-and-regenerate-the.md",
       "page": "qou-tk8a/"
+    },
+    {
+      "id": "qou-tkhe",
+      "title": "Surface term for A ≥ 5: contact graph with a raised cap, or an α-cluster inter-quartet bond word",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Shell words, transfer matrix and T3 bond counting are proved to give no A^{2/3} surface term (#10474). Only a contact cap near the close-packing degree, or an α-cluster superstructure (needs an inter-quartet bond word, none exists), remain. Pre-register before any comparison.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uV",
+      "file": "beans/defs/qou-tkhe--surface-term-for-a-5-contact-graph-with-a-raised.md",
+      "page": "qou-tkhe/"
     },
     {
       "id": "qou-tknh",
@@ -84694,6 +84859,21 @@
       "preview": "\\n**Note:** requires texlive environment for LaTeX build",
       "file": "beans/defs/qou-wnry--resolve-56-latex-warnings-missing-references-and-c.md",
       "page": "qou-wnry/"
+    },
+    {
+      "id": "qou-wo2g",
+      "title": "Prove the h⁶ strand-reuse law for T3 bond graphs with a remainder uniform in A",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qdpz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T23:15:00Z",
+      "updatedAt": "2026-11-29T23:15:00Z",
+      "preview": "Exact traces (prism, K₃,₃, all 5 cubic graphs at A=8; nucleus-3d-probes/RESULTS-route-C.md) obey L_A = |E|L₂ − (3/4)P(h⁶+h⁷) + O(h⁸), P = Σ_v C(d_v,2). #10474 proves consequences assuming it (no A^{-1/3} term).\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-2",
+      "file": "beans/defs/qou-wo2g--prove-the-h-strand-reuse-law-for-t3-bond-graphs.md",
+      "page": "qou-wo2g/"
     },
     {
       "id": "qou-wp3h",
@@ -97858,14 +98038,14 @@
         "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
         "status": "in-progress",
         "epics": 0,
-        "total": 21,
+        "total": 22,
         "closed": 4,
-        "open": 17,
+        "open": 18,
         "inProgress": 2,
-        "todo": 15,
+        "todo": 16,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.19047619047619047,
+        "share": 0.18181818181818182,
         "page": "qou-dk7p/"
       },
       {
@@ -97874,14 +98054,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 24,
-        "total": 856,
+        "total": 867,
         "closed": 311,
-        "open": 545,
+        "open": 556,
         "inProgress": 13,
-        "todo": 532,
+        "todo": 543,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3633177570093458,
+        "share": 0.35870818915801617,
         "page": "qou-10v9/"
       },
       {
@@ -97955,13 +98135,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 518,
-        "closed": 165,
-        "open": 345,
-        "inProgress": 9,
+        "closed": 166,
+        "open": 344,
+        "inProgress": 8,
         "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3235294117647059,
+        "share": 0.3254901960784314,
         "page": "b9cj/"
       },
       {
@@ -97998,8 +98178,8 @@
       }
     ],
     "orphanOpen": 7,
-    "openTotal": 1744,
-    "coveredOpen": 1728,
+    "openTotal": 1755,
+    "coveredOpen": 1739,
     "duplicateIds": 0
   }
 }

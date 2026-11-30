@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mdri",
+  "dcterms:title": "α_EM: derive the two Dyson-chain fields, the Δ_B3 window and the Form C normalisation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mdri--em-derive-the-two-dyson-chain-fields-the-b3-wind.md"
+  },
+  "dcterms:description": "#10466 (merged): Form B additivity ⇔ PhotonDysonChain; open fields dressed_is_dyson and insertion_sectors; Δ_B3 = ∫_{q⁻²}^1 Li₂(t)dt/t proved but the window is not derived; Form C coefficient H/(8π) and arm choice (qou-aemx) must be fixed without residuals. [S] 2/(3π) equals the one-loop QED coefficient for one unit-charge Dirac fermion.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nEach field derived or recorded as an irreducible premise."
+}

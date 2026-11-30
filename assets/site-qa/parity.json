@@ -3,30 +3,22 @@
  "outcome": "published-with-shortfall",
  "shortfall": [
   "directories the current root serves and the candidate does not: lean/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "code/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "the theme's side bar (#site-nav)",
-   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 82689,
+  "pages": 81201,
   "counts": {
-   "siteNav": 1,
-   "search": 72001,
-   "navbarRow": 72001,
-   "rail": 74681,
-   "translationMeta": 5739
+   "siteNav": 0,
+   "search": 71249,
+   "navbarRow": 71249,
+   "rail": 73909,
+   "translationMeta": 4987
   },
   "dirs": [
    "ar",
@@ -35,7 +27,6 @@
    "beans",
    "cat-harness",
    "cat-harness-tools",
-   "code",
    "contributing",
    "directory",
    "en",
@@ -69,12 +60,12 @@
   ]
  },
  "candidate": {
-  "pages": 81192,
+  "pages": 81204,
   "counts": {
    "siteNav": 0,
-   "search": 71240,
-   "navbarRow": 71240,
-   "rail": 73900,
+   "search": 71252,
+   "navbarRow": 71252,
+   "rail": 73912,
    "translationMeta": 4981
   },
   "dirs": [
