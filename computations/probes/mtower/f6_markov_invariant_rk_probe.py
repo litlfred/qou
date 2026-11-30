@@ -253,3 +253,28 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def cut_point_table():
+    """Owner question 2026-11-30 ("mass changes depending on where measured? how?"): cutting the
+    closed braid at a different point = cyclic rotation of the word = conjugation by a prefix.
+    Same link, same tau(x); the R-list and every candidate move."""
+    print("\n== ITEM 4: where the closure is cut open (cyclic rotations of the word = conjugations) ==")
+    for nm, Z, N in (("p", 1, 0), ("n", 0, 1)):
+        w = M.atom_braid_word_3A(Z, N, q=q)
+        rows = []
+        for s in range(len(w)):
+            ws = w[s:] + w[:s]
+            x = X.word_elem(ws, 3)
+            R = R_dir(x, 3)
+            rows.append((s, X.tau(x), R, cand_A0(R), cand_c(R)))
+        t0 = rows[0][1]
+        print(f"  {nm}: {len(w)} cut points; max|tau - tau_0| = {mp.nstr(max(abs(r[1] - t0) for r in rows), 3)} (link invariant)")
+        for s, _, R, a0, c_ in rows:
+            print(f"    cut {s:>2}: R = {[mp.nstr(r, 10) for r in R]}  Sum f(R) = {e(a0, 14)}  F_c = {e(c_, 14)}")
+        a = [r[3] for r in rows]; c_ = [r[4] for r in rows]
+        print(f"  {nm}: spread over cut points  Sum f(R): {e(max(a) - min(a), 10)}   F_c: {e(max(c_) - min(c_), 10)}")
+
+
+if __name__ == "__main__":
+    cut_point_table()
