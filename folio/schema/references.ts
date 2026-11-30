@@ -3438,6 +3438,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "beck-robins2015" },
   { id: "conway-sloane1991" },
   { id: "seifert1935" },
+  // Isoradial (critical and massive) Laplacians (F3c, 2026-11-30)
+  { id: "kenyon2002" },
+  { id: "boutillier-detiliere-raschel2017" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
