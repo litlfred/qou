@@ -28,3 +28,4 @@ Production stays on S until the owner rules on a card.
 - Markov moves: F6 (c) F_c invariant (Lean core). Conjugation: open → F6b, character/spectral route.
 - F3d: derive the radial pexp under the polylog assumption, or refute it.
 - Production stays on S.
+- F7 electrical-network write-up (owner: "1. A short section, recommended."): session_01EucfRn6ANqeegzX4wZKJNu
