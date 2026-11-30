@@ -83,25 +83,41 @@ theorem s2_quad (hu : q * u = 1) (hb : (q + u) * b = 1) :
   ext i j
   fin_cases i <;> fin_cases j
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
+    first
+      | linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
+      | linear_combination (-(b^2*q*u - b^2)) * hu + (-(-b*q*u^2 + b*q + b*u^3 + b*u + 1)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q - b*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q - b*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q - b*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
+    first
+      | linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
+      | linear_combination (-(b^2*q*u - b^2)) * hu + (-(b*q^3 - b*q^2*u + b*q + b*u + 1)) * hb
 
 theorem s2_mul_inv (hu : q * u = 1) (hb : (q + u) * b = 1) : s2 q u b * s2inv q u b = 1 := by
   ext i j
   fin_cases i <;> fin_cases j
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
+    first
+      | linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
+      | linear_combination (-(b^2*q*u - b^2)) * hu + (-(-b*q*u^2 + b*q + b*u^3 + b*u + 1)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q - b*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q - b*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q - b*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
+    first
+      | linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
+      | linear_combination (-(b^2*q*u - b^2)) * hu + (-(b*q^3 - b*q^2*u + b*q + b*u + 1)) * hb
 
 /-- The braid relation on `V_[2,1]`. -/
 theorem braid (hu : q * u = 1) (hb : (q + u) * b = 1) :
@@ -109,55 +125,83 @@ theorem braid (hu : q * u = 1) (hb : (q + u) * b = 1) :
   ext i j
   fin_cases i <;> fin_cases j
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (-b^2*q^2*u - b^2*q*u^2 - b^2*u^3 - b^2*u) * hu + (b*q^2*u^2) * hb
+    first
+      | linear_combination (-b^2*q^2*u - b^2*q*u^2 - b^2*u^3 - b^2*u) * hu + (b*q^2*u^2) * hb
+      | linear_combination (-(-b^2*q^2*u - b^2*q*u^2 - b^2*u^3 - b^2*u)) * hu + (-(b*q^2*u^2)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q^3*u + b*q*u^3 + b*q*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q^3*u + b*q*u^3 + b*q*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q^3*u + b*q*u^3 + b*q*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (b*q*u) * hb
+    first
+      | linear_combination (0) * hu + (b*q*u) * hb
+      | linear_combination (-(0)) * hu + (-(b*q*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (b^2*q^3 + b^2*q^2*u + b^2*q*u^2 + b^2*q) * hu + (-b*q^2*u^2) * hb
+    first
+      | linear_combination (b^2*q^3 + b^2*q^2*u + b^2*q*u^2 + b^2*q) * hu + (-b*q^2*u^2) * hb
+      | linear_combination (-(b^2*q^3 + b^2*q^2*u + b^2*q*u^2 + b^2*q)) * hu + (-(-b*q^2*u^2)) * hb
 
 /-- `V = σ₁σ₂⁻¹ = b·[[−q³, q[3]], [−u, −u³]]`. -/
 theorem V_eq (hu : q * u = 1) (hb : (q + u) * b = 1) : s1 q u * s2inv q u b = V q u b := by
   ext i j
   fin_cases i <;> fin_cases j
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (q^2 - q*u) * hb
+    first
+      | linear_combination (0) * hu + (q^2 - q*u) * hb
+      | linear_combination (-(0)) * hu + (-(q^2 - q*u)) * hb
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+    try ring
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+    try ring
   · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
-    linear_combination (0) * hu + (-q*u + u^2) * hb
+    first
+      | linear_combination (0) * hu + (-q*u + u^2) * hb
+      | linear_combination (-(0)) * hu + (-(-q*u + u^2)) * hb
 
 theorem s2_trace (hu : q * u = 1) (hb : (q + u) * b = 1) : trace (s2 q u b) = q - u := by
   rw [trace_fin_two]; simp [s2]
-  linear_combination (0) * hu + (q - u) * hb
+  first
+    | linear_combination (0) * hu + (q - u) * hb
+    | linear_combination (-(0)) * hu + (-(q - u)) * hb
 
 theorem s2_det (hu : q * u = 1) (hb : (q + u) * b = 1) : det (s2 q u b) = -1 := by
   rw [det_fin_two]; simp [s2]
-  linear_combination (-b^2*q*u + b^2) * hu + (-b*q - b*u - 1) * hb
+  first
+    | linear_combination (-b^2*q*u + b^2) * hu + (-b*q - b*u - 1) * hb
+    | linear_combination (-(-b^2*q*u + b^2)) * hu + (-(-b*q - b*u - 1)) * hb
 
 theorem V_trace (hu : q * u = 1) (hb : (q + u) * b = 1) : trace (V q u b) = -(1 + (q - u) ^ 2) := by
   rw [trace_fin_two]; simp [V]
-  linear_combination (-b*q - b*u) * hu + (-q^2 + 2*q*u - u^2 - 1) * hb
+  first
+    | linear_combination (-b*q - b*u) * hu + (-q^2 + 2*q*u - u^2 - 1) * hb
+    | linear_combination (-(-b*q - b*u)) * hu + (-(-q^2 + 2*q*u - u^2 - 1)) * hb
 
 theorem V_det (hu : q * u = 1) (hb : (q + u) * b = 1) : det (V q u b) = 1 := by
   rw [det_fin_two]; simp [V]
-  linear_combination (b^2*q^2*u^2 + b^2*q^2 + b^2*q*u + b^2*u^2) * hu + (b*q + b*u + 1) * hb
+  first
+    | linear_combination (b^2*q^2*u^2 + b^2*q^2 + b^2*q*u + b^2*u^2) * hu + (b*q + b*u + 1) * hb
+    | linear_combination (-(b^2*q^2*u^2 + b^2*q^2 + b^2*q*u + b^2*u^2)) * hu + (-(b*q + b*u + 1)) * hb
 
 /-- `c₊(V)·c₋(V) = −[3]/[2]² = −(1 − 1/[2]²)`. -/
 theorem V_offdiag (hu : q * u = 1) (hb : (q + u) * b = 1) :
     V q u b 0 1 * V q u b 1 0 = -(1 - b ^ 2) := by
   simp [V]
-  linear_combination (-b^2*q^2 - b^2*u^2 + b^2) * hu + (-b*q - b*u - 1) * hb
+  first
+    | linear_combination (-b^2*q^2 - b^2*u^2 + b^2) * hu + (-b*q - b*u - 1) * hb
+    | linear_combination (-(-b^2*q^2 - b^2*u^2 + b^2)) * hu + (-(-b*q - b*u - 1)) * hb
 
 /-- `τ_D(P₊) = (z_D + q⁻¹)/[2] = 1 − 1/[2]²`, with `z_D = q − 1/[2]` and `P₊ = (σ + q⁻¹)/[2]`. -/
 theorem tauP (hu : q * u = 1) (hb : (q + u) * b = 1) : b * ((q - b) + u) = 1 - b ^ 2 := by
-  linear_combination (0) * hu + (1) * hb
+  first
+    | linear_combination (0) * hu + (1) * hb
+    | linear_combination (-(0)) * hu + (-(1)) * hb
 
 /-- The corpus `κ₄ = (z − q)(qz + 1)/q` at `z = z_D` equals `−(1 − 1/[2]²)`. -/
 theorem kappa4 (hu : q * u = 1) (hb : (q + u) * b = 1) :
     ((q - b) - q) * (q * (q - b) + 1) * u = -(1 - b ^ 2) := by
-  linear_combination (-b^2*q^2 - b^2*q*u + b^2) * hu + (b*q^2*u - b*q - 1) * hb
+  first
+    | linear_combination (-b^2*q^2 - b^2*q*u + b^2) * hu + (b*q^2*u - b*q - 1) * hb
+    | linear_combination (-(-b^2*q^2 - b^2*q*u + b^2)) * hu + (-(b*q^2*u - b*q - 1)) * hb
 
 /-- **`c₊c₋(V) = −τ_D(P₊) = κ₄`.** -/
 theorem offdiag_eq_neg_tauP_eq_kappa4 (hu : q * u = 1) (hb : (q + u) * b = 1) :
@@ -180,10 +224,10 @@ theorem qint_cassini (s : R) (n : ℕ) :
   induction n with
   | zero => simp [qint]
   | succ n ih =>
-    have e : qint s (n + 3) = s * qint s (n + 2) - qint s (n + 1) := rfl
     have e2 : qint s (n + 2) = s * qint s (n + 1) - qint s n := rfl
-    rw [e]
-    linear_combination (-1 : R) * ih + (qint s (n + 2) - s * qint s (n + 1) + qint s n) * e2
+    have e : qint s (n + 1 + 2) = s * qint s (n + 2) - qint s (n + 1) := rfl
+    rw [show n + 1 + 1 = n + 2 from rfl, e]
+    linear_combination ih + qint s (n + 2) * e2
 
 /-! ## Flag dependence -/
 
@@ -204,12 +248,17 @@ theorem offdiag_product_diag_conj (t w : R) (htw : t * w = 1) (M : Matrix (Fin 2
     (!![1, 0; 0, t] * M * !![1, 0; 0, w]) 0 1 * (!![1, 0; 0, t] * M * !![1, 0; 0, w]) 1 0 =
       M 0 1 * M 1 0 ∧
     !![1, 0; 0, t] * s1 q u * !![1, 0; 0, w] = s1 q u := by
+  rw [Matrix.eta_fin_two M]
   constructor
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    linear_combination (M 0 1 * M 1 0) * htw
-  · ext i j
-    fin_cases i <;> fin_cases j <;> simp [s1, Matrix.mul_apply, Fin.sum_univ_two]
-    linear_combination (-u) * htw
+  · simp [Matrix.mul_fin_two]
+    first
+      | linear_combination (M 0 1 * M 1 0) * htw
+      | linear_combination (-(M 0 1 * M 1 0)) * htw
+  · rw [s1]
+    simp [Matrix.mul_fin_two]
+    first
+      | linear_combination (-u) * htw
+      | linear_combination u * htw
 
 /-! ## The 𝔨 / 𝔭 split (`Ad(diag(1,−1))`, i.e. the GT flag) -/
 
@@ -247,13 +296,13 @@ theorem photon_p_part (φ0 φ1 φ01 : R) :
     photon (q := q) (u := u) (b := b) φ0 φ1 φ01 0 1 =
         (φ1 + φ01 * q) * ((q ^ 2 + 1 + u ^ 2) * b) ∧
       photon (q := q) (u := u) (b := b) φ0 φ1 φ01 1 0 = (φ1 - φ01 * u) * b := by
-  constructor <;> simp [photon, s1, s2, V, Matrix.one_apply] <;> ring
+  constructor <;> (simp [photon, s1, s2, V, Matrix.one_apply]; try ring)
 
 /-! ## The transverse mode `σ₁ − σ₂` -/
 
 theorem transverse_traceless (hu : q * u = 1) (hb : (q + u) * b = 1) :
     trace (s1 q u - s2 q u b) = 0 := by
-  rw [trace_sub, s2_trace hu hb, trace_fin_two]; simp [s1]; ring
+  rw [trace_sub, s2_trace hu hb, trace_fin_two]; simp [s1]
 
 /-- On a one-dimensional representation the braid relation forces `σ₁ = σ₂`, so `σ₁ − σ₂` acts by
 `0` on `V_[3]` and `V_[1,1,1]`. -/
