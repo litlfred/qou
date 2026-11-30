@@ -155,6 +155,38 @@ that the q-antisymmetriser trace vanishes at z = q³/(q²+1), as the corpus stat
 - **What stays open:** the corpus never says what Conf(U) is for the brane fluid. E2 is the literal
   reading of Σ_{K∈Conf(U)}. E1 is the reading the hydrogen block uses.
 
+## 7. Remote influence and the causal cone (owner, 2026-11-30)
+
+Owner, verbatim:
+- *"i think we may have extensive... like a very remote thing can have impact (pilto wave qou style). just maybe not in observable or very neglible. rapid decay"*
+- *"remote and uncomnnected but they share >= 1 strand in their respoecive affine light cones"*
+- *"causal-light cone"*
+- *"so one of the photons used in their \g\g generaation for each are in entangled /result of prior interaction state"*
+
+Exact results (`computations/remote_influence_probe.py`, R1–R5 PASS; corpus Hecke algebra, tr_M at
+z = q³/(q²+1); causal cone as in `rem:speed-of-light-regimes-lieb-robinson`):
+
+| case | operator level | trace (observable) level |
+|---|---|---|
+| R1 remote, unlinked | — | normalised: no effect. Unnormalised: a factor [2]_q per strand (additive ln[2]_q in ln Z): **extensive, but cancels in every ratio ⟨O⟩** |
+| R3 cones share **exactly one** strand | [T_{j−1}, T_j] ≠ 0: the influence exists | **exactly 0** connected correlation: tr(xy) = tr(x)tr(y) for all 90 tested words and every interleaving (x on strands 1..j, y on j..n) |
+| R5(i) two γγ-generations, one photon each from a prior entangling crossing, photon supports sharing one strand | non-commuting | **exactly 0** |
+| R4/R5(ii) supports share **two** strands | non-commuting | nonzero. Photons: G = −(q⁴+q²+1)(q(q²+1)φ₀+φ₀₁)(q³φ₀₁+(q²+1)φ₁)/(q(q²+1)⁴), a product of an A-factor and a B-factor |
+| R5(iii) the corpus Borromean photons (`prop:borromean-photon-factorisations`: φ₀ = φ₁ = 0, φ₀₁ ∈ {qh, −h/q}) | — | G = −(q⁴+q²+1)q²φ₀₁²/(q²+1)⁴ → **−¾(q−1)²**: quadratically suppressed |
+
+**Reading (judgement):**
+- The owner's picture holds in a sharp form. A remote thing sharing one strand of causal cone *does*
+  act (the operators do not commute, which is what the corpus Lieb–Robinson commutator measures). But the Markov trace, the corpus observable, is
+  **exactly blind** to it.
+- Visible correlation needs an overlap of at least two strands (a shared crossing). Even then it is
+  O(h²) ~ O((q−1)²) for the γγ photons.
+- So "rapid decay" here is not exponential in distance. It is a **cut-off**: zero beyond a one-strand overlap, and
+  second order at a two-strand overlap.
+- Conjecture (the evidence is exact but finite): the one-strand factorisation holds for all n (a
+  commuting-square / conditional-expectation property of the Ocneanu trace); it is Lean-able.
+- **Not done:** a layered vacuum background (brickwork) that makes the cones grow, and with it the
+  distance dependence at a two-strand overlap. The two-layer chain values (R4) oscillate rather than decay at q = 111/100.
+
 ## 1. Corpus-grep (paths 0–7) for this memo's new surfaces
 
 | path | searched | found |
