@@ -174,3 +174,24 @@ Candidates: only corpus-given factors, each with its value set by the corpus and
 
 Success criterion, registered now: an exact identity with no free number. Anything else
 is reported as scope (a).
+
+## 8. The (q−1)² hunt: results (probe K12–K14, all PASS)
+
+- **P1 (chart factors): no hit.** The six g were tested in the four corpus charts:
+  algebraic (1, 1) and (1, t_P); physical (c_q, c_q) and (c_q, c_q t_P). Each was compared
+  with its own layer's target. **No pair is equal.** The coincidence noticed before
+  registration, q·1/(2q²) = 1/(2q), would need δx²/δt = q. No corpus chart has that.
+  Scope (a).
+- **P2 (boundary anomaly): no derivation.** If ν scales by (1 + a), gap A needs
+  ⟨𝔖⟩ = −coth(ln q) = −(q²+1)/(q²−1). That is ≈ −1/ℏ_q, which makes the "ℏ_q²
+  anomaly" first order: the wrong order. Gap B needs ⟨𝔖⟩ = (q²+1)/2 → 1, which is the right
+  order. **The corpus supplies no value of ⟨𝔖⟩**, and the anomaly form itself is stated as
+  expected, not proved. So (q²+1)/2 is recorded as a *testable requirement*: if
+  ⟨𝔖⟩ is ever derived and equals (q²+1)/2, route B* (R1, Poisson clock) gives ν_phys exactly.
+  It is not a result. Scope (a).
+- **P3 (half-step vs tick): no free factor.** Variance and time both double, so D per
+  unit time is unchanged.
+
+**Hunt outcome:** scope (a) negative for every pre-registered candidate. No content changed. The
+one live lead is the ⟨𝔖⟩ = (q²+1)/2 requirement on the unproved anomaly term of
+`prop:quantum-ideal-gas-law`.

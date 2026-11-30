@@ -65,6 +65,14 @@ Checks
       m = T_q dt^2 / dx^2 and nu = (T_q dt / m) g(q). Chart (dx, dt) = (1, 1):
       m = hbar_q (the rem:schrodinger-jet-coaction mass), nu = g(q).
       Chart (1, t_P): m = 1/hbar_q, nu = hbar_q g(q).
+  K12-K14 the pre-registered (q-1)^2 hunt (memo §7-§8):
+  K12 P1: no (g, corpus chart) pair, algebraic or physical, hits its own layer's
+      target; dx^2/dt = q (needed by the noticed q * 1/(2q^2) = 1/(2q)) is in no
+      corpus chart.
+  K13 P2: the boundary anomaly would need <S> = -coth(ln q) (~ -1/hbar_q, wrong
+      order for an hbar_q^2 anomaly) for gap A, and <S> = (q^2+1)/2 for gap B; the
+      corpus supplies no value of <S>.
+  K14 P3: tick = 2 crossings leaves D per unit time unchanged.
 """
 import sys
 
@@ -218,6 +226,35 @@ ok11 &= zero(m_sol.subs({Tq: hbar, dt: 1, dx: 1}) - hbar)
 ok11 &= zero(m_sol.subs({Tq: hbar, dt: tP, dx: 1}) - 1 / hbar)
 ok11 &= zero(nu.subs({dt: tP, dx: 1}) - hbar * g)
 report("K11 c_s^2=T_q/m: m=T_q dt^2/dx^2, nu=(T_q dt/m) g; chart(1,1): m=hbar_q, nu=g; chart(1,t_P): m=1/hbar_q, nu=hbar_q g", ok11)
+
+# ---------------------------------------------------------------- K12-K14: pre-registered (q-1)^2 hunt (memo §7)
+# P1: every corpus chart (dx, dt), algebraic and physical, against its own layer's target.
+cq, tP_ = 1 / (q - 1), q / (q - 1)
+charts = {"alg(1,1)": (1, 1, "alg"), "alg(1,t_P)": (1, tP_, "alg"),
+          "phys(c_q,c_q)": (cq, cq, "phys"), "phys(c_q,c_q t_P)": (cq, cq * tP_, "phys")}
+target = {"alg": hbar / 2, "phys": 1 / (2 * q)}
+gs = {"R1 Poisson": g_R1_pois, "R1 brick": g_R1_brick, "R1 BGK": g_R1_bgk,
+      "R2 Poisson": g_R2_pois, "R2 brick": g_R2_brick, "R2 BGK": g_R2_bgk}
+hits = [(gn, cn) for gn, gg in gs.items() for cn, (ddx, ddt, lay) in charts.items()
+        if zero(ddx**2 / ddt * gg - target[lay])]
+ok12 = hits == []
+ok12 &= zero(tP_ / cq - q)
+# the noticed coincidence q * 1/(2q^2) = 1/(2q) would need dx^2/dt = q; no corpus chart has it
+ok12 &= all(not zero(ddx**2 / ddt - q) for ddx, ddt, _ in charts.values())
+report("K12 P1: no (g, corpus chart) pair hits its layer target; dx^2/dt = q (the noticed coincidence) is in no corpus chart", ok12)
+# P2: required anomaly <S> if nu scales by (1+a), a = hbar^2 <S>/[2]_q
+Sv = sp.Symbol("S")
+a_ = hbar**2 * Sv / br2
+SA = sp.solve(sp.Eq((1 + a_) * g_R2_bgk, hbar / 2), Sv)[0]
+SB = sp.solve(sp.Eq((1 + a_) * g_R1_pois, 1 / (2 * q)), Sv)[0]
+ok13 = zero(SA + (q**2 + 1) / (q**2 - 1)) and zero(SB - q * br2 / 2)
+ok13 &= sp.limit(SA * hbar, q, 1, "+") == -1   # S_A ~ -1/hbar_q: diverges at q -> 1
+ok13 &= sp.limit(SB, q, 1) == 1
+report("K13 P2: required <S> = -coth(ln q) for gap A (diverges ~ -1/hbar_q), = q[2]_q/2 for gap B (-> 1); corpus supplies neither", ok13)
+# P3: half-step vs tick: variance and time both double, D unchanged
+var_half = 2 * g_R1_brick
+ok14 = zero((2 * var_half) / (2 * 2) - g_R1_brick)
+report("K14 P3: tick = 2 crossings leaves D per unit time unchanged (no free factor 2)", ok14)
 
 print()
 print("transport numbers g(q), lone particle, D = (dx^2/dt) g:")
