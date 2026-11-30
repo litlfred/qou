@@ -149,3 +149,28 @@ Gärtner, *Stoch. Proc. Appl.* 27 (1988), and De Masi–Presutti–Scacciatelli,
 (weakly asymmetric exclusion → viscous Burgers). Kingman, *Z. Wahrsch.* 1 (1962)
 (embedding of 2×2 stochastic matrices). Lattice Boltzmann ν = c_s²(τ − ½)δt: see the
 options memo, L5. None of these was read in full here. Bean `qou-a9s4` carries the ingestion.
+
+## 7. The (q−1)² hunt: pre-registration (owner "do all", 2026-11-30 12:46Z)
+
+Written **before** any candidate below was evaluated, at 2026-11-30 ~12:55Z.
+**Disclosure:** one coincidence was noticed before registration. The R1 brickwork value
+1/(2q²) times q equals 1/(2q). P1 is registered so that this is tested in the open, not hidden.
+
+Targets, fixed in advance: the two gaps of §3. (A) R2-BGK tanh(ln q)/2 against ℏ_q/2.
+(B) R1-Poisson 1/(q²+1) against 1/(2q). Plus the requirement that every R1 value
+equals ½ at q = 1 (algebraic chart (1, t_P)).
+
+Candidates: only corpus-given factors, each with its value set by the corpus and not by the target.
+
+- **P1. Chart conversion factors.** The ratio t_P/c_q = q (`def:quantum-temperature`,
+  `def:qns-unit-layers`) and its inverse, applied to all six g. A hit counts only if a
+  corpus chart (δx, δt), algebraic or physical, realises the factor.
+- **P2. Boundary anomaly of q-PV = NT.** P V = N T(1 + a), a = ℏ_q²⟨𝔖⟩/[2]_q
+  (`prop:quantum-ideal-gas-law`, stated as expected, not proved). It enters ν only when m
+  and δt are fixed from outside (route M). Report the ⟨𝔖⟩ that each gap would need, and
+  whether the corpus supplies that value. A required value is **not** a derivation.
+- **P3. Half-step vs full tick.** In the brickwork, one tick is two crossings, so
+  g_tick = 2g_half. This is the only structural integer factor.
+
+Success criterion, registered now: an exact identity with no free number. Anything else
+is reported as scope (a).
