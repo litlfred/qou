@@ -233,3 +233,22 @@ In that same chart the q-PV = NT mass is m_PV = 1/ℏ_q ≠ 1, so this branch is
 
 **Open:** the lattice spacing δx is the one remaining unforced input. Until the corpus fixes
 δx, B* fixes m only up to the factor 1/δx².
+
+## 10. Carrier (2): d-dimensional lattice and electrical carrier (owner: "2 3 --- see recent work on networks and resistance and graphs")
+
+Split: this session does (2). Child `session_01EucfRn1kiBwRDhYd5QQjgD` does (3), the surface-braid / affine-Hecke carrier.
+
+### 10.1 Pre-registration (written before evaluation, 2026-11-30 ~13:40Z)
+
+- **E1, loop-value sign.** Corpus: e_i := q − σ_i with δ = +[2]_q (found by grep; see 10.2). Claim to test:
+  the uniform crossing 1 + a·e has a = −q⁻¹ (σ) and a = −q (σ⁻¹). These are the roots of
+  1 + δa + a² at δ = +[2]_q.
+- **E2, positivity.** In the exclusion representation e = qU (U the bond generator). Claim to test:
+  1 + a·e is stochastic iff a ∈ [−q⁻¹, 0]. Then σ is admissible and σ⁻¹ is not, for q > 1.
+- **E3, homogeneous ℤ^d carrier.** Crossings act on every axis bond. Claim to test: the
+  diffusion matrix is g·(δx²/δt)·I_d, isotropic, with the same g as in 1-D.
+- **E4, momentum by label transport.** Give each particle a velocity label, R1 stirring,
+  Poisson clock. Claim to test: the one-point function of the momentum density j = Σ_x v(η_x)
+  obeys exactly ∂_t j = p₋ Δ_lattice j. That is, ν = D (Schmidt number 1), acting on j = ρu.
+- **Success criterion:** exact identities only. No parameter is to be chosen to reach ℏ_q/2.
+  The mass rule and the m = 1 warning apply.
