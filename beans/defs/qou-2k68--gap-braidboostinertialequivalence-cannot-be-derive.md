@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-30T17:27:46Z
+updated_at: 2026-11-30T17:47:29Z
 parent: qou-s028
 ---
 
@@ -63,3 +63,11 @@ All scope (a). Step (1) STILL OPEN (Rule 13a: do not close).
 ## 2026-11-30 (pm) — F5: the evaluation trace admits no non-degenerate covariant datum (PR #10496, 3b5a84a754c)
 Any Leibniz map kills 1, so under τ f = φ(f 1) (the holonomy-mass trace, any linear φ) every horizontal part has C = 0; covariance then gives k = −C = 0, so the traced square vanishes identically for EVERY Reeb part (covariant_eval_leibniz_degenerate). Scope (b), invariant ∇(1) = 0. Route 3 under the Markov trace is excluded for every horizontal part (stokes_eval_trace_eq_zero_of_covariant).
 Remaining room: a non-evaluation trace (regular/Casimir). There, for generic q every derivation is inner (∇ = ad_X); covariance asks for X(β,q) with Tr(ad_X²) = −(q−1)² tr_reg(β), B = 0. Solving for X = fitting; X = ρ(β) fails; central X gives C = 0 (F2). Owner decision pending (chat 2026-11-30). OPEN.
+
+## 2026-11-30 (eve) — F6, option 1, R1 (M1 + M2), R3 (PR #10496 @ 8075b3d7810)
+Owner cards: (a) '2 question the trace, 1 corpus X regular trace'; (b) 'R1 module + skew Reeb, R3 record route 2b closed'; (c) 'M2 V_(2,1) sl2(R), M1 su(2) sign lemma'. Rows in owner-rulings.md.
+- F6 (Lean): central X ⇒ ad_X = 0 ⇒ under ANY trace covariance forces τ(ι²)=0. Option 1 probe: 5 corpus X × 2 Reeb parts × 9 braids, none covariant; all fail at trivial braid.
+- R3: conjecture block records route 2b closed for data on A (F5, F6).
+- M1 (Lean): compact form su(2) (both parts skew) ⇒ covariance forces A=C=0. Scope (b).
+- M2 (probe): V_(2,1) orthogonal seminormal, X=log ρ(β) Cartan split: B=0; u²/ω² = (q−q⁻¹)² (photon vertex σ1σ2⁻¹ and powers), (q−q⁻¹)²/[3] (σ1σ2); required (q−1)². Not covariant. Observation only: photon vertex moves on a cone of speed 1/(q−q⁻¹), not c_q (factor 1+q⁻¹); NOT adopted (would be fitting c).
+Step (1) STILL OPEN. Rule 13a.
