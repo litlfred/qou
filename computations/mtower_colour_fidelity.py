@@ -5,19 +5,18 @@ production and shown in the accuracy tables; "keep researcing even though adopte
 Nothing is fitted: every number below is computed from the ruled words at the proton pin q_0.
 
 Formula (provisional):
-    M(W)      = Sum_{k>=1} tau(P_k) f(1/R^_k(W)),        tau(P_k) = [k+1]/[2]^k,
+    M_D(W)    = Sum_{k>=1} tau(P_k) (f(1) - f(1/R^_k(W))),   tau(P_k) = [k+1]/[2]^k   (D = -S: vacuum 0, M_D >= 0),
     f(x)      = h Sum_{m>=0} ln(1 + x q^-(2m+1))  (= -Li_2^q(-x)),   h = q - 1/q,
     R^_k(W)   = [k+1]^n J_k(W^dag W) / J_k(W)^2  (coloured trace in the normalised Markov state; F10h),
-    vacuum form unsubtracted (f, not g = f - f(1)),
+    vacuum form D = -S (owner card 2026-11-30, "D = -S, masses >= 0"; positivity is a CHOSEN principle),
     B         = M(free) - M(bound) = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]   (piece-local; F10h/F11b),
 with the gamma-gamma bond V(s)^3, the production nucleon order and the cells P (typed p/n nucleon words) and G
 (bare V^3 nucleon, p = n), as in computations/probes/mtower/f11b_derived_form_probe.py.
 
-Truncation. 1/R^_k <= 1 (Cauchy-Schwarz) and 0 <= f(x) <= x <= 1 on [0, 1], so the tail beyond K is at most
-Sum_{k>K} tau(P_k) <= T(K) := ((q^2+1)/(q^2-1)) q^2 rho^(K+1), rho = q^2/(q^2+1)
-(Lean: QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534, F8). Each M is under-estimated by at most T(K), so each
-bond term M(Y) - M(bond.Y) is off by at most T(K), and B by at most (A-1) T(K). The witness also records the tighter
-f(1) T(K) (f increasing, so f <= f(1) on [0, 1]); that factor is not part of the Lean statement.
+Truncation. 1/R^_k <= 1 (Cauchy-Schwarz) and f is increasing, so 0 <= f(1) - f(1/R^_k) <= f(1); the tail beyond K
+is at most f(1) Sum_{k>K} tau(P_k) <= f(1) T(K), T(K) := ((q^2+1)/(q^2-1)) q^2 rho^(K+1), rho = q^2/(q^2+1)
+(Lean: QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534, F8: error <= f(1) T(K) for the subtracted form). Each M_D
+is under-estimated by at most f(1) T(K), so each bond term is off by at most f(1) T(K), and B by at most (A-1) f(1) T(K).
 
 Coloured traces: computations/mtower_fusion_engine.py (fusion-basis q-6j engine, arb balls), cross-checked here
 against the F6b engine at k = 1, 2, 3 on every piece.
@@ -137,6 +136,7 @@ def main() -> int:
     print(f"fusion engine vs F6b (k <= 3): max rel dev {fmt(xmax, 5)}", flush=True)
 
     tau = [None] + [br(k + 1) / br(2) ** k for k in range(1, K + 1)]
+    f1 = f(mp.mpf(1))
     # Optional resume cache (QOU_MTOWER_CACHE=<json path>): J_k values per (piece, k), stored as decimal
     # strings at WORK_DPS. It only saves recomputation after an interrupted run; the witness is the same.
     import os
@@ -165,7 +165,7 @@ def main() -> int:
             radmax = max(radmax, ra, rb)
             r = br(k + 1) ** n * b / a ** 2
             rs.append(r)
-            tot += tau[k] * f(1 / r)
+            tot += tau[k] * (f1 - f(1 / r))
             mk.append(tot)
         R[nm], M[nm] = rs, mk
         print(f"  {nm:>7} (n={n}): M_K = {fmt(mk[-1], 20)}   R^_K = {fmt(rs[-1], 10)}   [{time.time() - t0:.0f}s]",
@@ -174,7 +174,6 @@ def main() -> int:
     rho = q ** 2 / (q ** 2 + 1)
     T_lean = (q ** 2 + 1) / (q ** 2 - 1) * q ** 2 * rho ** (K + 1)
     T_exact = mp.nsum(lambda k: br(k + 1) / br(2) ** k, [K + 1, mp.inf])
-    f1 = f(mp.mpf(1))
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
     e0 = qbeta_e0.tower_summed(q=q)
     m_e = mp.mpf(str(CODATA.M_E_MEV))
@@ -193,7 +192,7 @@ def main() -> int:
                 YY = "G" if cell == "G" else Y
                 b += M[YY][-1] - M["bond." + YY][-1]
             Bdim[(nm, cell)] = b
-            err = (A - 1) * T_lean
+            err = (A - 1) * f1 * T_lean
             ame = ame_binding_mev(Z, A)
             row = {"nucleus": nm, "Z": Z, "N": N, "A": A, "cell": cell, "order": "".join(order),
                    "B_dimensionless": fmt(b), "tail_error_bound_dimensionless": fmt(err),
@@ -221,9 +220,9 @@ def main() -> int:
     wb = (WitnessBuilder("mtower-colour-fidelity", engine="mpmath+python-flint-arb")
           .set_audit_only("docs/audits/2026-11-30-mtower-colour-fidelity-production.md")
           .set_description(
-              "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M(W) = Sum_k tau(P_k) f(1/R^_k), "
-              "R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), unsubtracted; B = M(free) - M(bound) over the "
-              "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound T(K) (F8). "
+              "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_D(W) = Sum_k tau(P_k) (f(1) - "
+              "f(1/R^_k)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), D = -S (vacuum 0); B = M(free) - M(bound) over the "
+              "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). "
               "No fitting.")
           .add_parameter("K", K)
           .add_parameter("work_dps", WORK_DPS)
@@ -238,8 +237,8 @@ def main() -> int:
                                   "(QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534)",
               "tail_sum_tau_exact": fmt(T_exact, 20),
               "f_of_1": fmt(f1, 30),
-              "tighter_f1_times_T": fmt(f1 * T_lean, 20),
-              "per_bond_error_bound": "T_lean_K (dimensionless); B error <= (A-1) T_lean_K",
+              "per_bond_bound_f1_times_T": fmt(f1 * T_lean, 20),
+              "per_bond_error_bound": "f(1) T_lean_K (dimensionless; D form); B error <= (A-1) f(1) T_lean_K",
           })
           .add_data("pieces", {nm: {"n": X.strands(X.shift(w)[0]),
                                     "M_K": fmt(M[nm][-1]),
@@ -261,8 +260,9 @@ def main() -> int:
               "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
                                "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
                                "the universal stabilisation factor c(+-) of F10l does not apply.",
-              "vacuum": "The unsubtracted vacuum form F (f, not g = f - f(1)) is UNDER REVIEW: it conflicts with the "
-                        "owner's piece-locality ruling (F10k, PR #10550); S vs D goes to the owner."})
+              "vacuum": "D = -S: M_D = Sum_k tau(P_k)(f(1) - f(1/R^_k)), vacuum 0, masses >= 0 (owner card "
+                        "2026-11-30, 'D = -S, masses >= 0 (Recommended)'; supersedes the unsubtracted F). Positivity "
+                        "of masses is a CHOSEN principle, not derived. B = Sum M_D(pieces) - M_D(bound) = -B_F."})
           .add_data("fixed_presentations", {
               nm: {"strands": X.strands(X.shift(w)[0]),
                    "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],

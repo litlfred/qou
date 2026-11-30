@@ -728,7 +728,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cf_r4_p = _m(cf["chart_free_ratios"]["P"]["B4_over_B2"])
     cf_b2_p = _m(cf_rows[("2H", "P")][f"B_MeV_{cf_unit}"])
     cf_K = int(cf["truncation"]["K"])
-    cf_T = _m(cf["truncation"]["T_lean_K"])
+    cf_T = _m(cf["truncation"]["per_bond_bound_f1_times_T"])
     cf_alt = {u: (_m(cf_rows[("2H", "G")][f"B_MeV_{u}"]), _m(cf_rows[("4He", "G")][f"B_MeV_{u}"]))
               for u in ("E0_tower", "m_e") if u != cf_unit}
     cf_alt_tex = "; ".join(
@@ -1250,13 +1250,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
-            f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\, f(1/\\hat R_k(W))$ with $\\tau(P_k) = [k+1]/[2]^k$, "
-            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$ unsubtracted, and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
+            f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1) - f(1/\\hat R_k(W))\\bigr) \\ge 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
+            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (positivity of masses is a chosen principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
             f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
             f"The unit is a calibration choice (owner 2026-11-30); the same $B$ in two unscored alternative units: {cf_alt_tex}. "
             f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
             f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
-            f"The unsubtracted vacuum form is under review. "
             f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
             f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
             f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "

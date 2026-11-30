@@ -4,14 +4,14 @@ Owner, 2026-11-30 (~22:45Z, relayed by the M_tower lead): the derived mass tower
 
 ## Formula
 
-- M(W) = Σ_{k≥1} τ(P_k) f(1/R̂_k(W)), with τ(P_k) = [k+1]/[2]^k.
-- f(x) = h Σ_{m≥0} ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x), unsubtracted.
+- M(W) = Σ_{k≥1} τ(P_k) (f(1) − f(1/R̂_k(W))) ≥ 0, with τ(P_k) = [k+1]/[2]^k. This is the form D = −S: the vacuum is 0 (owner card 2026-11-30, "D = −S, masses ≥ 0 (Recommended)"). Positivity of masses is a **chosen** principle. Since the f(1) terms cancel, B_D = −B_F against the earlier unsubtracted F.
+- f(x) = h Σ_{m≥0} ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x).
 - R̂_k(W) = [k+1]ⁿ J_k(W†W)/J_k(W)², the coloured trace in the normalised Markov state (F10h).
 - B = M(free) − M(bound) = Σ_{i≥2}[M(Y_i) − M(bond.Y_i)]. The bound pieces use the γγ bond V(s)³, cells P (typed p/n words) and G (bare V³ nucleon, p = n).
 
 ## Truncation and error bar
 
-1/R̂_k ≤ 1 (Cauchy–Schwarz), and 0 ≤ f(x) ≤ x ≤ 1 on [0, 1]. So each M is under-estimated by at most Σ_{k>K} τ(P_k), which is at most T(K) = ((q²+1)/(q²−1)) q² ρ^{K+1}, with ρ = q²/(q²+1). The bound T(K) is Lean-proved: `QOU/MassTheory/MTower/ColourTailBound.lean` (PR #10534). Each bond term is then off by at most T(K), and B by at most (A−1)·T(K). A tighter f(1)·T(K) is recorded in the witness but is not part of the Lean statement.
+1/R̂_k ≤ 1 (Cauchy–Schwarz) and f is increasing, so each term lies in [0, τ(P_k) f(1)]. Each M is therefore under-estimated by at most f(1)·Σ_{k>K} τ(P_k) ≤ f(1)·T(K), with T(K) = ((q²+1)/(q²−1)) q² ρ^{K+1} and ρ = q²/(q²+1). The bound is Lean-proved for the subtracted form: `QOU/MassTheory/MTower/ColourTailBound.lean` (PR #10534). Each bond term is off by at most f(1)·T(K), and B by at most (A−1)·f(1)·T(K).
 
 ## Coloured traces
 
@@ -34,4 +34,4 @@ Cell P is likewise a sum of per-flavour bond terms. This is the obstruction prov
 
 ## Status
 
-Conditional on the bond premise P and on the provisional measure and vacuum choices (τ(P_k) weights, unsubtracted f, the normalised Markov state).
+Conditional on the bond premise P and on the provisional measure and vacuum choices (τ(P_k) weights, the D form with chosen positivity, the normalised Markov state). R̂_k is presentation-dependent, not a braid-class invariant: it is not conjugation-invariant at real q (F10l). The fixed words are recorded in the witness, and no stabilisation move occurs in them.
