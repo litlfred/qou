@@ -23,6 +23,6 @@ This form is provisionally adopted for production, with the unsubtracted vacuum 
 3. **The colour weights $w_k$ are a named choice, adopted as a provisional principle.** They are positive and invariant under $q \mapsto q^{-1}$, they lie in the base ring, and their total is finite: $\sum_{k\ge 0} w_k = [2]_q^2$. Of the candidates tested, they are the only ones meeting every derived constraint, but they are not forced. Combining the colour levels with these weights is itself a choice.
 4. **The vacuum convention is provisionally the unsubtracted form; its derivation is open.** The unsubtracted $\mathcal M$ is non-negative. The subtracted form's sign is not forced, and switching between the two flips every binding.
 
-Still to be derived: how the colour levels are combined, the vacuum form, premise P, and the scale in MeV.
+Still to be derived: how the colour levels are combined, the vacuum form, and premise P. The scale in MeV is not derived but chosen: the binding unit is the calibration $Q_\beta(n)$.
 
 With $x_k \in [0,1]$ the series converges absolutely and $0 \le \mathcal M(W) \le [2]_q^2$, because $0 \le f(x) \le x$ for $x \ge 0$.
