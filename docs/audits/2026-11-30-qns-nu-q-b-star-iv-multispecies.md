@@ -309,3 +309,38 @@ acting on F⊗F⊗F and conserving i+j and j+k. At q = 0 it is the bijection
 
 Success criterion: exact statements, no free number. No q, gauge, chart or m is picked to reach ℏ_q/2.
 The m = 1 warning rule applies.
+
+## 12. KMO results (probe T1–T2c, all PASS; Lean `KMOThreeDRGauge.lean`)
+
+- Exact probe: [`computations/qns_nu_q_b_star_kmo_probe.py`](../../computations/qns_nu_q_b_star_kmo_probe.py) (about 1 s).
+- Lean: [`QOU/FluidDynamics/KMOThreeDRGauge.lean`](../../folio/quantum-observable-universe/lean/QOU/FluidDynamics/KMOThreeDRGauge.lean)
+  (`lake env lean`, 0 `sorry`, no axioms): `rblock11_sq`, `gauge_diag`, `rblock11_no_stochastic_gauge`.
+
+| | prediction (§11) | result |
+|---|---|---|
+| **T1** n-TAZRP lumpability | the classes ≥ k₀ lump onto the 1-species model; the classes ≤ k₀ do not | **as predicted** (n = 2, 3; every k₀; site occupancy ≤ 3). The species priority makes the hierarchy one-way: each top-class marginal is exactly the 1-species TAZRP, and the bottom classes are not autonomous. |
+| **T1b** 1-species TAZRP | uniform law stationary; J = ρ + ρ² | **as predicted** (ring L = 3, 4; N ≤ 4). J'' = 2 ≠ 0, so in 1-D the model is expected to be KPZ-type with no finite viscosity, by universality; that step is not proved here. The lattice is 1-D (1511.09168 §1). |
+| **T2a** transcription of (3.7) | — | R² = 1 on every block (i+j, j+k) ≤ (2, 2) (eq. 3.10), and R at q = 0 is the bijection (5.1). |
+| **T2b** 2-cycle sign (pre-registered) | negative for generic q | **partly failed.** R_xy R_yx = (1 − q²)·(positive): negative for q > 1 (the corpus regime) but **positive for 0 < q < 1**. The prediction holds only for q > 1, and this is recorded as it came out. |
+| **T2c** diagonal-entry invariant (**post-registration**, added after T2b) | — | Block (1, 1) is [[q, 1 − q²], [1, −q]]. A diagonal gauge leaves diagonal entries unchanged (Lean `gauge_diag`), and a scalar multiplies them all by c. So the entries q and −q always have opposite signs. **For every real q ≠ 0, no gauge and no normalisation makes the 3-D R nonnegative, so it is stochastic in no gauge** (Lean `rblock11_no_stochastic_gauge`). This is an exact theorem, not a fit, but it was not pre-registered. |
+| **T3** viscosity on u | only if T2 leaves a stochastic 3-D update | **No stochastic 3-D update exists for q ≠ 0.** At q = 0 the 3-D R is a permutation, a deterministic reversible local update. The B* noise route then gives no diffusion coefficient, so **no viscosity on u in physical space is derived.** |
+
+**Verified reading of the sources.** Every KMO stochastic model is on a one-dimensional periodic lattice:
+n-TASEP (1509.09018 §2.1), n-TAZRP (1511.09168 §1), and the U_q(A_n^(1)) stochastic transfer matrices, which are
+row transfer matrices of length L with periodic boundary condition (1604.08304 §3.1). The 3-D R and
+the tetrahedron equation build their **steady states** as 3-D partition functions (layer-to-layer transfer
+matrices). They do not build the dynamics. The U_q(A_n^(1)) chains are stochastic only after the specialisation
+of 1604.08304 eq. (39), with q > 0 and l ≤ min m_i.
+
+**Scope.**
+- T2c is **scope (b)** for the KMO 3-D R itself, under every diagonal gauge and scalar normalisation. The invariant is the
+  sign of the gauge-invariant diagonal entries.
+- **Not covered (scope (a)):** affine combinations a·1 + b·R. For 0 < q < 1 these can be nonnegative on block (1, 1),
+  but they need not satisfy the tetrahedron equation (compare R1's K, which breaks the braid relation; the B* memo's K2).
+  Also not covered: the 3-D L-operator of 1509.09018 §3.2, and KMO's q identified with the corpus q.
+  T2c holds for every real q ≠ 0, so that identification does not matter for it.
+- **Mass:** no new constraint, and **m = 1 is not implied**. No chart, clock or normalisation enters T1–T2c.
+
+**Item (iv) overall:** none of the carriers tried gives a viscosity on u in physical space. These are the
+multi-species lift (§0–§7), the closed-surface and affine Hecke carriers (§9–§10), and the KMO TASEP, TAZRP and 3-D R (§11–§12).
+The punctured plane (S4) was done by the parent (#10499 §11).
