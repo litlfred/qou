@@ -165,3 +165,10 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - 1/2 = fair coin at q=1; hbar_q/2 not exact (scope a). B* mass -> hbar_q at leading order (m=1 branch inconsistent). (q-1)^2 hunt: no hit.
 - Children: (iv) vector velocity session_01EucfRn1kiBwRDhYd5QQjgD; O1-O3 owner-gated drafts session_01EucfRq47BhuccMgVB6T4G3.
 - 13:35Z M_tower lead: F6b merged (ribbon raw colour tower adopted for probes; K=6 converged); bean qou-mtrc (q-difference recurrence) filed; #10489 head after 59270ed2f.
+
+## nu_q B* (iv) child (qou-ff5v), 2026-11-30 ~13:50Z
+- Branch claude/nu-q-b-star-iv-multispecies-2026-11-30 (stacked on #10499). Memo docs/audits/2026-11-30-qns-nu-q-b-star-iv-multispecies.md; probe computations/qns_nu_q_b_star_multispecies_probe.py V1-V9 ALL PASS; Lean QOU/FluidDynamics/HeckeMultispeciesLift.lean.
+- Result: multi-species (U_q(gl_N)) lift = N-1 exact copies of the 1-D model (per-bond lumpability, scope (b) within the class); D = g I isotropic in species space; Euler speeds anisotropic; vector is in species space, not physical space (N->d not forced, scope (a)); no finite viscosity at fixed q>1 (KPZ); fair-coin 1/2 persists; mass: lift adds no constraint, m=1 not implied.
+- Next: parent integrates; no paper content changed.
+
+- 14:05Z owner card tap "Kuniba-Maruyama-Okado models" (pursue a genuinely d-dim velocity via KMO 3-D R); recorded in owner-rulings on PR #10501. KMO sources unreachable from this session (arxiv + search blocked); V10 shows the KMO n-species TASEP (x=0 point) is also N-1 exact copies of 1-D TASEP.
