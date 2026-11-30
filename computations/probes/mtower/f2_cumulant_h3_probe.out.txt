@@ -1,0 +1,62 @@
+
+==============================================================================
+0. Checks: Hecke relation, braid, Markov weights
+==============================================================================
+  S0^2 - h S0 - 1 = 0 : True
+  S1^2 - h S1 - 1 = 0 : True
+  braid S0S1S0 = S1S0S1 : True
+  [S0,S1] != 0 (non-commutative [2,1] block): True
+  tr 1 = 1 ; tr s0 = z ; tr s1 = z ; tr s0s1 = z**2
+
+==============================================================================
+1. Exact factorisation in Q(q, z)[a0,b0,a1,b1]
+==============================================================================
+  tr(X0 X1) - tr X0 tr X1 = 0   (for all z)
+  tr(X1 X0) - tr X0 tr X1 = 0
+  => C2 = ln[trF0 trF1] - ln trF0 - ln trF1 = 0 EXACTLY, all orders.
+
+  Contrast (non-Markov functionals; NOT the code's trace):
+    [2,1] block alone, chi/2: cov(s0,s1) = -(q**4 + 1)/(4*q**2);  kappa = -q*(q**4 + 1)/((q - 1)**3*(q + 1)**3)
+    normalized Plancherel (sum w chi/d): cov(s0,s1) = -(q**12 + 2*q**10 + 2*q**8 + 2*q**4 + 2*q**2 + 1)/(4*q**2*(q**8 + 2*q**6 + 5*q**4 + 2*q**2 + 1));  kappa = -q*(q**12 + 2*q**10 + 2*q**8 + 2*q**4 + 2*q**2 + 1)/((q - 1)**3*(q + 1)**3*(q**8 + 2*q**6 + 5*q**4 + 2*q**2 + 1))
+
+==============================================================================
+2. Numerics at q0 (mpmath, COMPUTE_DPS = 70)
+==============================================================================
+  q0 = 1.10997858275138080759166909561 ; z0 = 0.612688037146465251595829863946
+  jones_wenzl (3),(1^3),(2,1) = ['0.50540422650393080319', '-2.573495032651807956e-72', '0.24729788674803459841']
+  Lean w0,w1,w2               = ['0.50540422650393080319', '0.0', '0.24729788674803459841']
+  max |diff| = 1.9574e-61 (trivial block <-> sigma eigenvalue q in both)
+  check h ln F(0.3) + Li2q(-0.3) = 1.2659e-66
+
+  (a) raw generators W_i = g_i sigma_i:
+    g=(0.01,0.02)  C2 = -1.6979e-72   |[F0,F1]|_[2,1] = 0.0093392149
+    g=(0.1,0.1)  C2 = 4.5278e-72   |[F0,F1]|_[2,1] = 0.53119103
+    g=(0.5,0.3)  C2 = 0.0   |[F0,F1]|_[2,1] = 21.531616
+
+  (b) V-hat-type images W_i = alpha_i sigma_i + beta_i (proton, A=1, H_3):
+    (alpha,beta)_0 = ['1.2024503809', '0.545693506432']  (alpha,beta)_1 = ['-0.318159064701', '1.0883675334']
+    V-hat_0 = 1.2824204700738204813  V-hat_1 = 0.8934352805451920518
+    coupling eps=1: C2 = 0.0   |[F0,F1]|_[2,1] = 51688.974
+    coupling eps=0.1: C2 = -4.5278e-72   |[F0,F1]|_[2,1] = 0.37825658
+    coupling eps=0.01: C2 = -4.5278e-72   |[F0,F1]|_[2,1] = 0.0018958891
+
+==============================================================================
+3. Coefficient comparison (A3)
+==============================================================================
+  derived kappa (Markov cumulant)   = 0   (exact, Q(q,z))
+  z^2 = q^6/(q^2+1)^2               = 0.3753866308623883839993723
+  [2]_q^-2 = q^2/(q^2+1)^2          = 0.2472978867480345984062206
+  ratio z^2 / [2]^-2 = q^4          = 1.51795324981834593754711
+  contrast kappa [[2,1] block alone, chi/2] = -q*(q**4 + 1)/((q - 1)**3*(q + 1)**3) = -223.6679534351367294822882
+  contrast kappa [normalized Plancherel (sum w chi/d)] = -q*(q**12 + 2*q**10 + 2*q**8 + 2*q**4 + 2*q**2 + 1)/((q - 1)**3*(q + 1)**3*(q**8 + 2*q**6 + 5*q**4 + 2*q**2 + 1)) = -105.3775009526906326001682
+
+==============================================================================
+4. Connectedness of the CODE's pair term
+==============================================================================
+  C2 vanishes when W1 = g*1 for ANY trace (F(g) is a scalar): connected.
+  code pair term z^2 f(|V0 * 1|) with identity slot (V-hat_1 = tr 1 = 1):
+    = z^2 * (-Li2q(-|V0|)) = 0.37982005917369346419  != 0  -> NOT connected
+
+VERDICT: kappa = 0 exactly (Markov factorisation, all orders, every z);
+the code's z^2 * f(|V_i V_j|) is not the Markov cumulant of the operator
+q-Pochhammer, and is not connected (survives an identity slot).
