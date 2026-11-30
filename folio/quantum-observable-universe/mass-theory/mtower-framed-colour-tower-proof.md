@@ -1,0 +1,1 @@
+The cut hypotheses give $\tau(X\,l\,Y) = \tau(X)\,\tau(l\,Y) = \tau(X)\,\tau(l)\,\tau(Y)$, and $\tau(l) = a z + b\bar z$. The identity $[2]_q\,(a z + b \bar z) = a q^2 + b q^{-2}$ is a field identity, and the framing powers $[2]_q^{m+n}$ split as $[2]_q^m\,[2]_q^n$. If $q^2 = q^{-2}$ then $q^4 = 1$.

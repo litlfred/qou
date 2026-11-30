@@ -623,6 +623,26 @@ export default chapter({
     }),
 
     section({
+      title: "The Mass Tower from the Markov Tower: What Is Proved and What Is Open",
+      label: "sec:mtower-derivation-status",
+      blocks: [
+        "mtower-slot-ratio",
+        "mtower-pairing-telescope",
+        "mtower-pairing-telescope-proof",
+        "mtower-q-base",
+        "mtower-q-base-proof",
+        "mtower-markov-moves",
+        "mtower-markov-moves-proof",
+        "mtower-framed-colour-tower",
+        "mtower-framed-colour-tower-proof",
+        "mtower-network-reading",
+        "mtower-gamma-gamma-bond",
+        "mtower-radial-trace-log",
+        "mtower-derivation-gap",
+      ],
+    }),
+
+    section({
       title: "Mass–Volume Factorisation and the Crossing-Graded Expansion",
       label: "sec:mass-geometric-face",
       blocks: [
