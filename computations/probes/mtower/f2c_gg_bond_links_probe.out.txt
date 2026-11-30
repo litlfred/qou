@@ -144,3 +144,78 @@ q0 = 1.109978582751380807591669  dps = 70  KMAX = 3
          split: nucleon share (Z S_p + N S_n)/A = 1.732916714 3.505287716 7.136484426   S_atom/A gg = 13.46460909 27.22217546 63.62122003   single = 4.447901147 12.15830346 39.60531452
      12C [ppppppnnnnnn] cell G: gg -23.49780136 -30.7457278 -31.52803146 | single-crossing -9.906429573 -13.02557278 -13.80299392
          split: nucleon share (Z S_p + N S_n)/A = 2.900510309 4.186902108 4.820799185   S_atom/A gg = 26.39831167 34.93262991 36.34883065   single = 12.80693988 17.21247489 18.6237931
+
+== P4: PIECE-BY-PIECE ribbon mass (owner 'Piece by piece'): M = Sum_pieces Sum_k f(t(Jhat_k/Jhat_(k-1))) ==
+  Jhat(piece) = J^fr(piece)/[k+1]^c, c = cut strands shared with an earlier piece (Prod Jhat = J^fr(atom)); free = separate nucleon towers; B/A = (Sum_free - Sum_atom)/A.
+
+  reading 1/r f: per-bond b(Y) and B/A, K = 1..3
+    gg bond into p: b = S(Y) - S(Jhat(bond.Y)) = 0.000188688684304 0.00286480223396 0.00789913597748
+    gg bond into n: b = S(Y) - S(Jhat(bond.Y)) = 0.000140678334148 0.00428786698976 0.016986218616
+    gg bond into G: b = S(Y) - S(Jhat(bond.Y)) = -0.000174849390347 -0.00851902129562 -0.123448639189
+    single-crossing pp s    : b = -S(beta_k) = -0.688764133385 -1.26278880818 -1.73940429493
+    single-crossing nn s^-1 : b = -S(beta_k) = -0.979151997942 -2.13848396097 -3.50429262288
+    single-crossing pn avg  : b = -S(beta_k) = -0.808069627376 -1.5244902112 -2.08053811756
+      2H [pn] cell P (pieces 2): gg B/A 7.033916707e-5 0.002143933495 0.008493109308 | single-crossing -0.5147088661 -0.9406359908 -1.241734993
+      2H [pn] cell G (pieces 2): gg B/A -8.742469517e-5 -0.004259510648 -0.06172431959
+      3H [pnn] cell P (pieces 3): gg B/A 9.37855561e-5 0.002858577993 0.01132414574 | single-crossing -0.7433059449 -1.458845904 -2.130231493
+      3H [pnn] cell G (pieces 3): gg B/A -0.0001165662602 -0.00567934753 -0.08229909279
+     3He [ppn] cell P (pieces 3): gg B/A 0.0001097890062 0.002384223075 0.008295118198 | single-crossing -0.6305217232 -1.130989156 -1.497487523
+     3He [ppn] cell G (pieces 3): gg B/A -0.0001165662602 -0.00567934753 -0.08229909279
+     4He [ppnn] cell P (pieces 4): gg B/A 0.0001175113381 0.002860134053 0.0104678933 | single-crossing -0.7730163181 -1.4720583 -2.099921765
+     4He [ppnn] cell G (pieces 4): gg B/A -0.0001311370428 -0.006389265972 -0.09258647939
+     12C [ppppppnnnnnn] cell P (pieces 12): gg B/A 0.0001489594522 0.003337601092 0.01178441597 | single-crossing -0.9452212861 -1.826339839 -2.67204628
+     12C [ppppppnnnnnn] cell G (pieces 12): gg B/A -0.0001602786078 -0.007809102854 -0.1131612526
+
+  reading 1/r g: per-bond b(Y) and B/A, K = 1..3
+    gg bond into p: b = S(Y) - S(Jhat(bond.Y)) = 0.000188688684304 0.00286480223396 0.00789913597748
+    gg bond into n: b = S(Y) - S(Jhat(bond.Y)) = 0.000140678334148 0.00428786698976 0.016986218616
+    gg bond into G: b = S(Y) - S(Jhat(bond.Y)) = -0.000174849390347 -0.00851902129562 -0.123448639189
+    single-crossing pp s    : b = -S(beta_k) = 0.134287181195 0.383313820979 0.72974964881
+    single-crossing nn s^-1 : b = -S(beta_k) = -0.156100683362 -0.492381331812 -1.03513867914
+    single-crossing pn avg  : b = -S(beta_k) = 0.0149816872043 0.121612417957 0.388615826182
+      2H [pn] cell P (pieces 2): gg B/A 7.033916707e-5 0.002143933495 0.008493109308 | single-crossing -0.1031832088 -0.1175846762 -0.007158021565
+      2H [pn] cell G (pieces 2): gg B/A -8.742469517e-5 -0.004259510648 -0.06172431959
+      3H [pnn] cell P (pieces 3): gg B/A 9.37855561e-5 0.002858577993 0.01132414574 | single-crossing -0.1946050686 -0.3614441516 -0.4841288639
+      3H [pnn] cell G (pieces 3): gg B/A -0.0001165662602 -0.00567934753 -0.08229909279
+     3He [ppn] cell P (pieces 3): gg B/A 0.0001097890062 0.002384223075 0.008295118198 | single-crossing -0.08182084685 -0.03358740325 0.1486151063
+     3He [ppn] cell G (pieces 3): gg B/A -0.0001165662602 -0.00567934753 -0.08229909279
+     4He [ppnn] cell P (pieces 4): gg B/A 0.0001175113381 0.002860134053 0.0104678933 | single-crossing -0.1557278322 -0.237481328 -0.2480563074
+     4He [ppnn] cell G (pieces 4): gg B/A -0.0001311370428 -0.006389265972 -0.09258647939
+     12C [ppppppnnnnnn] cell P (pieces 12): gg B/A 0.0001489594522 0.003337601092 0.01178441597 | single-crossing -0.1907575811 -0.3174124292 -0.4086551646
+     12C [ppppppnnnnnn] cell G (pieces 12): gg B/A -0.0001602786078 -0.007809102854 -0.1131612526
+
+  reading r f: per-bond b(Y) and B/A, K = 1..3
+    gg bond into p: b = S(Y) - S(Jhat(bond.Y)) = -0.00191839895592 -0.0376970551823 -0.294497996128
+    gg bond into n: b = S(Y) - S(Jhat(bond.Y)) = -0.000968188210071 -0.0231397915185 -0.235763317525
+    gg bond into G: b = S(Y) - S(Jhat(bond.Y)) = 0.00332920403007 0.049747555295 0.314940891442
+    single-crossing pp s    : b = -S(beta_k) = -0.979151997942 -2.13848396097 -3.50429262288
+    single-crossing nn s^-1 : b = -S(beta_k) = -0.688764133385 -1.26278880818 -1.73940429493
+    single-crossing pn avg  : b = -S(beta_k) = -0.838270163668 -1.78125823625 -2.97426503686
+      2H [pn] cell P (pieces 2): gg B/A -0.000484094105 -0.01156989576 -0.1178816588 | single-crossing 0.04226576451 -0.1628686652 -0.4657782594
+      2H [pn] cell G (pieces 2): gg B/A 0.001664602015 0.02487377765 0.1574704457
+      3H [pnn] cell P (pieces 3): gg B/A -0.0006454588067 -0.01542652768 -0.157175545 | single-crossing 0.1061896961 -0.04433507762 -0.2094174319
+      3H [pnn] cell G (pieces 3): gg B/A 0.002219469353 0.03316503686 0.2099605943
+     3He [ppn] cell P (pieces 3): gg B/A -0.000962195722 -0.0202789489 -0.1767537712 | single-crossing 0.05897138895 -0.2152957347 -0.6004438229
+     3He [ppn] cell G (pieces 3): gg B/A 0.002219469353 0.03316503686 0.2099605943
+     4He [ppnn] cell P (pieces 4): gg B/A -0.000963693844 -0.02099415955 -0.1915061578 | single-crossing 0.1027379315 -0.1132887766 -0.3745068114
+     4He [ppnn] cell G (pieces 4): gg B/A 0.002496903023 0.03731066647 0.2362056686
+     12C [ppppppnnnnnn] cell P (pieces 12): gg B/A -0.001283427003 -0.02727700209 -0.2405891571 | single-crossing 0.1430527096 -0.08023551757 -0.3136591794
+     12C [ppppppnnnnnn] cell G (pieces 12): gg B/A 0.003051770361 0.04560192569 0.2886958172
+
+  reading r g: per-bond b(Y) and B/A, K = 1..3
+    gg bond into p: b = S(Y) - S(Jhat(bond.Y)) = -0.00191839895592 -0.0376970551823 -0.294497996128
+    gg bond into n: b = S(Y) - S(Jhat(bond.Y)) = -0.000968188210071 -0.0231397915185 -0.235763317525
+    gg bond into G: b = S(Y) - S(Jhat(bond.Y)) = 0.00332920403007 0.049747555295 0.314940891442
+    single-crossing pp s    : b = -S(beta_k) = -0.156100683362 -0.492381331812 -1.03513867914
+    single-crossing nn s^-1 : b = -S(beta_k) = 0.134287181195 0.383313820979 0.72974964881
+    single-crossing pn avg  : b = -S(beta_k) = -0.0152188490877 -0.135155607085 -0.50511109312
+      2H [pn] cell P (pieces 2): gg B/A -0.000484094105 -0.01156989576 -0.1178816588 | single-crossing 0.4537914218 0.6601826494 0.7687987124
+      2H [pn] cell G (pieces 2): gg B/A 0.001664602015 0.02487377765 0.1574704457
+      3H [pnn] cell P (pieces 3): gg B/A -0.0006454588067 -0.01542652768 -0.157175545 | single-crossing 0.6548905725 1.053066675 1.436685197
+      3H [pnn] cell G (pieces 3): gg B/A 0.002219469353 0.03316503686 0.2099605943
+     3He [ppn] cell P (pieces 3): gg B/A -0.000962195722 -0.0202789489 -0.1767537712 | single-crossing 0.6076722653 0.8821060181 1.045658806
+     3He [ppn] cell G (pieces 3): gg B/A 0.002219469353 0.03316503686 0.2099605943
+     4He [ppnn] cell P (pieces 4): gg B/A -0.000963693844 -0.02099415955 -0.1915061578 | single-crossing 0.7200264175 1.121288195 1.477358646
+     4He [ppnn] cell G (pieces 4): gg B/A 0.002496903023 0.03731066647 0.2362056686
+     12C [ppppppnnnnnn] cell P (pieces 12): gg B/A -0.001283427003 -0.02727700209 -0.2405891571 | single-crossing 0.8975164146 1.428691892 1.949731936
+     12C [ppppppnnnnnn] cell G (pieces 12): gg B/A 0.003051770361 0.04560192569 0.2886958172
