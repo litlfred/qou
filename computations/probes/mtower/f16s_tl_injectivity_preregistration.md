@@ -15,7 +15,7 @@ fitting.
 
 ## Hypotheses and decision rules
 
-- **H1 (n = 2, 3; Lean).** The images of the Catalan(n) basis words (n = 2: 1, U₁; n = 3:
+- **H1 (n = 2, 3; Lean).** [Superseded in execution: n = 3 already merged as F12nTL.TL3_faithful (#10708); F20 conventions adopted.]** The images of the Catalan(n) basis words (n = 2: 1, U₁; n = 3:
   1, U₁, U₂, U₁U₂, U₂U₁) are linearly independent over ℝ for every real q > 0. Proof by exhibiting
   matrix entries whose minor is nonzero for q > 0. PROVEN if Lean compiles sorry-free.
 - **H2 (n = 4; exact computation, Lean if it fits).** The 14 words for n = 4: compute the rank of
