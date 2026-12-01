@@ -5,13 +5,8 @@ import { prose } from "../../schema/builders";
 // statement of what's in the paper like formulas for the mass of atoms and
 // descriptions of their Dynamics through [knots] and algebra"). Each key
 // result carries its status; wording from ACCURACY.md and the status blocks.
+// The list is as approved on the owner card of 2026-12-01 ("Use as drafted").
 export default prose({
   label: "sec:introduction-overview-key-results",
   meta: { position: "opening" },
-  uses: [
-    "sec:introduction-philosophical-ramblings",
-    "sec:introduction-physics",
-    "sec:introduction-mathematics",
-    "sec:chapter-overview",
-  ],
 });

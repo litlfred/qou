@@ -13,15 +13,15 @@ import { chapter, section } from "../../schema/builders";
  *                                   their status, and how the introduction
  *                                   is arranged.
  *   0.1  Philosophical Ramblings  — the observations and the motivation
- *                                   (Einstein, Heisenberg, Wigner, Noether)
- *                                   for the axiomatic definitions and the
- *                                   choice of mathematical tools.
+ *                                   (Einstein, Heisenberg, Wigner, Leibniz,
+ *                                   Noether) for the axiomatic definitions
+ *                                   and the choice of mathematical tools;
+ *                                   the whole former Overview opening (owner
+ *                                   card 2026-12-01, "All in ramblings").
  *   0.2  Physics                  — the aether parameter, state space and
  *                                   knots, from structure to numbers,
  *                                   mathematics and measurement.
- *   0.3  Mathematics              — category theory as the language, the
- *                                   central thesis, the relational chain,
- *                                   why not the real numbers.
+ *   0.3  Mathematics              — why not the real numbers.
  *   0.4  Chapter overview         — chapter-by-chapter walkthrough.
  * The former subsection titles are now the titles of their blocks.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
@@ -71,7 +71,6 @@ export default chapter({
       label: "sec:introduction-mathematics",
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
-        "intro-mathematical-language",
         "intro-why-not-the-reals",
       ],
     }),
