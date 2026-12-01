@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-30T22:56:59.440394+00:00",
-  "commitSha": "d8357dddb0d48c91846cd86ba3c1df54197f81df",
+  "computedAt": "2026-12-01T09:27:26.263558+00:00",
+  "commitSha": "9dbbbd68c650226028ed6335595f88208d4e4b25",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "3e334f345325",
-  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
+  "scriptHash": "f34b21f84426",
+  "scriptCommitSha": "f9b0d411112dfa6d1ce571148ebf89c60806fc4d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -152,7 +152,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
+        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -160,7 +160,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
+        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "ka_rows": {
         "status": "Selected",
@@ -184,7 +184,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
         "basis_excerpt": "adopted provisionally",
-        "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit not derived"
+        "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -296,7 +296,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "T^3 weight-trace split on V^3; conditional on C1-C3"
+        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; T^3 weight-trace split on V^3; conditional on C1-C3"
       },
       "v_weak": {
         "status": "Conditional",

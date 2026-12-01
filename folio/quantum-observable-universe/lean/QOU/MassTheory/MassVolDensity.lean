@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QOU.MassTheory.SaddleQShiftOffset
+import QOU.Core.QStep
 
 /-!
 # QOU.Mass.MassVolDensity — Mass = Vol × Density (algebraic core)
@@ -58,8 +59,7 @@ be imported together. -/
 /-! ## §1  The density (Hecke linking weight) and its two algebraic forms -/
 
 /-- The Hecke crossing scale `h = q − q⁻¹`. -/
-noncomputable def h_crossing (q : ℝ) : ℝ := q - q⁻¹
-
+noncomputable def h_crossing (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
 /-- **Density ρ(q)** for the Borromean nucleon 𝓑₃ — the Family-A Hecke
     linking weight, in the manifestly symmetric `q`-power form
 

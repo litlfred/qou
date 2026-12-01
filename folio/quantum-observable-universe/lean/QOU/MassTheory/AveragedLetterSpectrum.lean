@@ -55,14 +55,14 @@ import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import QOU.Core.QStep
 
 namespace QOU.MassTheory
 
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- `h = q − q⁻¹`, the Hecke deformation parameter. -/
-noncomputable def heckeH (q : K) : K := q - q⁻¹
-
+noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- `[2]_q = q + q⁻¹`. -/
 noncomputable def qTwo (q : K) : K := q + q⁻¹
 

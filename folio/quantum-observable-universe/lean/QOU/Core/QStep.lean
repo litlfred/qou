@@ -25,13 +25,13 @@ namespace QOU.Core.QStep
 variable {R : Type*} [CommRing R]
 
 /-- The forward `q`-step `Δ₊ = q - 1`. -/
-def stepFwd (q : R) : R := q - 1
+abbrev stepFwd (q : R) : R := q - 1
 
 /-- The backward `q`-step `Δ₋ = 1 - q⁻¹` (the quantum Planck constant `ℏ_q`). -/
-def stepBwd (qinv : R) : R := 1 - qinv
+abbrev stepBwd (qinv : R) : R := 1 - qinv
 
 /-- The two-sided `q`-step `h = q - q⁻¹`. -/
-def stepTwo (q qinv : R) : R := q - qinv
+abbrev stepTwo (q qinv : R) : R := q - qinv
 
 /-- The symmetric `q`-integer `[n]_q = Σ_{i<n} qⁱ (q⁻¹)^(n-1-i)`. -/
 def qIntSym (q qinv : R) (n : ℕ) : R := ∑ i ∈ Finset.range n, q ^ i * qinv ^ (n - 1 - i)

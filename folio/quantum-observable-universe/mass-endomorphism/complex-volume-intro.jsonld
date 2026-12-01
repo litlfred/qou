@@ -13,5 +13,8 @@
   "label": "sec:complex-volume-intro",
   "kind": "prose",
   "text": "complex-volume-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

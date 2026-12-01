@@ -40,14 +40,14 @@ itself as `ℏ_q² C q²`; such an attempt smuggles in a choice of `L_q`.
 -/
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Module.Basic
+import QOU.Core.QStep
 
 namespace QOU.QBeta
 
 open scoped Topology
 
 /-- `ℏ_q = 1 - q⁻¹`, the substrate deformation parameter (`qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- At `q > 1` the tower ratio `ℏ_q²` is in `[0, 1)`, so the grading converges.
 At the substrate pin `q₀ ≈ 1.11` this gives `ℏ_q² ≈ 0.0098`. -/
 theorem hbarQ_sq_lt_one {q : ℝ} (hq : 1 < q) : hbarQ q ^ 2 < 1 := by

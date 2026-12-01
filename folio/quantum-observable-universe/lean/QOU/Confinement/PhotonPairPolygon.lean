@@ -37,6 +37,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+import QOU.Core.QStep
 
 namespace QOU.Confinement.PhotonPairPolygon
 
@@ -155,8 +156,7 @@ def s0 : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
 def s1 : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
 
 /-- `h = q − q⁻¹`. -/
-def hq : K := q - q⁻¹
-
+def hq : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- `σ₁⁻¹ = σ₁ − h` (from the quadratic relation). -/
 def s1inv : Matrix (Fin 2) (Fin 2) K := s1 q - hq q • 1
 

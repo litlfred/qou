@@ -3,6 +3,7 @@ import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Data.Real.Basic
+import QOU.Core.QStep
 
 /-!
 # QOU.LiftingDescent.H3BraneTowerScaffold
@@ -86,8 +87,7 @@ noncomputable def z_markov : ℝ :=
     `0.209060298795639315430846213129674943859757495263022562533409`
     when `q0` is the literal above. -/
 -- Ref: [leitner2026] §5, eq. Hecke relation
-noncomputable def h_hecke : ℝ := q0 - q0⁻¹
-
+noncomputable def h_hecke : ℝ := QOU.Core.QStep.stepTwo q0 q0⁻¹
 /-- The level-0 module: `A_0 = H_3(q_0)` realised as `ℝ^6` with the
     Hecke-algebra multiplication.  The Python realisation builds this
     via the 6 Coxeter-reduced words of `S_3`; here we declare its
