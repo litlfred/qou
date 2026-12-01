@@ -25,7 +25,7 @@ static u64 Q;
 #else
 static u64 P, Q;
 #endif
-static u64 *qint, *fac, *ifac, *qinv_int;
+static u64 *qint = NULL, *fac = NULL, *ifac = NULL;
 static int NMAX;
 
 static inline u64 mm(u64 a, u64 b) { return (a * b) % P; }
@@ -35,12 +35,13 @@ static u64 qpow(long e) { return e >= 0 ? pw(Q, (u64)e) : pw(inv(Q), (u64)(-e));
 
 static void setup(int kmax) {
     NMAX = 3 * kmax + 6;
+    free(qint); free(fac); free(ifac);
     qint = malloc(sizeof(u64) * (NMAX + 2)); fac = malloc(sizeof(u64) * (NMAX + 2)); ifac = malloc(sizeof(u64) * (NMAX + 2));
     u64 qi = inv(Q), h = (Q + P - qi) % P, hi = inv(h);
     for (int n = 0; n < NMAX + 2; n++) {
         u64 a = qpow(n), b = pw(qi, n);
         qint[n] = mm((a + P - b) % P, hi);
-        if (n >= 1 && qint[n] == 0) { fprintf(stderr, "[%d] = 0 mod P\n", n); exit(2); }
+        if (n >= 1 && qint[n] == 0) { fprintf(stderr, "[%d] = 0 mod P (q = %llu)\n", n, (unsigned long long)Q); exit(2); }
     }
     fac[0] = 1;
     for (int n = 1; n < NMAX + 2; n++) fac[n] = mm(fac[n - 1], qint[n]);
@@ -107,33 +108,9 @@ static int word_mat(int n, const Word *w, const u64 *lam, const u64 *lami, const
     return full;
 }
 
-static Word parse_line(char *line) {
-    Word w; w.len = 0; w.l = malloc(sizeof(Letter) * 256);
-    char *tok = strtok(line, " \t\n");
-    while (tok) { int g, s; if (sscanf(tok, "%d:%d", &g, &s) == 2) { w.l[w.len].g = g; w.l[w.len].s = s; w.len++; } tok = strtok(NULL, " \t\n"); }
-    return w;
-}
-
-int main(int argc, char **argv) {
-    if (argc < 6) { fprintf(stderr, "usage: Q P KMIN KMAX WORDFILE\n"); return 1; }
-    Q = strtoull(argv[1], 0, 10);
-#ifdef PRIME
-    if (strtoull(argv[2], 0, 10) != PRIME) { fprintf(stderr, "binary built for PRIME=%llu\n", (unsigned long long)PRIME); return 1; }
-#else
-    P = strtoull(argv[2], 0, 10);
-#endif
-    int kmin = atoi(argv[3]), kmax = atoi(argv[4]);
-    if (P >= (1ULL << 30)) { fprintf(stderr, "P must be < 2^30\n"); return 1; }
-    FILE *f = fopen(argv[5], "r"); char buf[4096];
-    if (!fgets(buf, sizeof buf, f)) return 1;
-    Word pre = parse_line(buf);
-    Word tails[64]; int nt = 0;
-    while (fgets(buf, sizeof buf, f) && nt < 64) tails[nt++] = parse_line(buf);
-    fclose(f);
-    setup(kmax);
-    int wrpre = 0; for (int x = 0; x < pre.len; x++) wrpre += pre.l[x].s;
-    for (int k = kmin; k <= kmax; k++) {
-        u64 tot[64]; memset(tot, 0, sizeof tot);
+static void compute_k(int k, const Word *pre_, const Word *tails, int nt, u64 *tot) {
+    Word pre = *pre_;
+        memset(tot, 0, sizeof(u64) * 64);
         #pragma omp parallel
         {
             int nmx = k + 1;
@@ -185,6 +162,60 @@ int main(int argc, char **argv) {
             for (int w = 0; w < nt; w++) tot[w] = (tot[w] + loc[w]) % P;
             free(lam); free(lami); free(G2); free(R); free(S1); free(S1i); free(H); free(T); free(Bt); free(Tm); free(D); free(Dh); free(X);
         }
+}
+
+static Word parse_line(char *line) {
+    Word w; w.len = 0; w.l = malloc(sizeof(Letter) * 256);
+    char *tok = strtok(line, " \t\n");
+    while (tok) { int g, s; if (sscanf(tok, "%d:%d", &g, &s) == 2) { w.l[w.len].g = g; w.l[w.len].s = s; w.len++; } tok = strtok(NULL, " \t\n"); }
+    return w;
+}
+
+int main(int argc, char **argv) {
+    if (argc < 6) { fprintf(stderr, "usage: Q P KMIN KMAX WORDFILE\n"); return 1; }
+    /* Q = an integer, or "@FILE" with one q value per line (multi-q mode: output lines "idx k J..."). */
+    u64 *qlist = NULL; int nq = 0;
+    if (argv[1][0] == '@') {
+        FILE *fq = fopen(argv[1] + 1, "r"); unsigned long long v; qlist = malloc(sizeof(u64) * (1 << 22));
+        while (fscanf(fq, "%llu", &v) == 1) qlist[nq++] = v;
+        fclose(fq);
+    } else { Q = strtoull(argv[1], 0, 10); }
+#ifdef PRIME
+    if (strtoull(argv[2], 0, 10) != PRIME) { fprintf(stderr, "binary built for PRIME=%llu\n", (unsigned long long)PRIME); return 1; }
+#else
+    P = strtoull(argv[2], 0, 10);
+#endif
+    int kmin = atoi(argv[3]), kmax = atoi(argv[4]);
+    if (P >= (1ULL << 30)) { fprintf(stderr, "P must be < 2^30\n"); return 1; }
+    FILE *f = fopen(argv[5], "r"); char buf[4096];
+    if (!fgets(buf, sizeof buf, f)) return 1;
+    Word pre = parse_line(buf);
+    Word tails[64]; int nt = 0;
+    while (fgets(buf, sizeof buf, f) && nt < 64) tails[nt++] = parse_line(buf);
+    fclose(f);
+    int wrpre = 0; for (int x = 0; x < pre.len; x++) wrpre += pre.l[x].s;
+    if (qlist) {
+        for (int iq = 0; iq < nq; iq++) {
+            Q = qlist[iq] % P;
+            setup(kmax);
+            for (int k = kmin; k <= kmax; k++) {
+                u64 tot[64];
+                compute_k(k, &pre, tails, nt, tot);
+                printf("%d %d", iq, k);
+                for (int w = 0; w < nt; w++) {
+                    int wr = wrpre; for (int x = 0; x < tails[w].len; x++) wr += tails[w].l[x].s;
+                    printf(" %llu", (unsigned long long)mm(qpow(-(long)k * (k + 1) * wr), tot[w]));
+                }
+                printf("\n");
+            }
+        }
+        fflush(stdout);
+        return 0;
+    }
+    setup(kmax);
+    for (int k = kmin; k <= kmax; k++) {
+        u64 tot[64];
+        compute_k(k, &pre, tails, nt, tot);
         printf("%d", k);
         for (int w = 0; w < nt; w++) {
             int wr = wrpre; for (int x = 0; x < tails[w].len; x++) wr += tails[w].l[x].s;
