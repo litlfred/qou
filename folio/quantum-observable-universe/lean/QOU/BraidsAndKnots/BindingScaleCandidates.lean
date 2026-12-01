@@ -75,6 +75,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import QOU.Core.QStep
 
 namespace QOU.Hecke.BindingScaleCandidates
 
@@ -90,8 +91,7 @@ variable {R : Type*} [Field R]
 def cQ (q : R) : R := 1 / (q - 1)
 
 /-- `ℏ_q = 1 − q⁻¹`, the substrate Planck parameter (`qou-6bla`). -/
-def hbarQ (q : R) : R := 1 - q⁻¹
-
+def hbarQ (q : R) : R := QOU.Core.QStep.stepBwd q⁻¹
 /-- Quantum integer `[2]_q = q + q⁻¹`. -/
 def quantumTwo (q : R) : R := q + q⁻¹
 
@@ -99,8 +99,7 @@ def quantumTwo (q : R) : R := q + q⁻¹
 def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h = q − q⁻¹`. -/
-def heckeH (q : R) : R := q - q⁻¹
-
+def heckeH (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
 /-- p–p interface factor `b_pp = z_D` (a positive crossing is one Markov reduction). -/
 def fPP (q : R) : R := markovZ q
 

@@ -54,6 +54,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import QOU.Core.QStep
 
 -- Declarations here are nested one namespace deeper than the module's
 -- parent so this module and QOU.MassTheory.AveragedLetterSpectrum
@@ -77,8 +78,7 @@ variable {K : Type*} [Field K] [CharZero K]
 noncomputable def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke skein parameter, `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : K) : K := q - q⁻¹
-
+noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The p-p bond factor: a positive crossing contributes `z`. -/
 noncomputable def fPP (q : K) : K := markovZ q
 

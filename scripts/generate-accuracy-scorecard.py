@@ -74,6 +74,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
+    ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -323,6 +324,33 @@ def render_scorecard(root: Path) -> tuple[str, list[str]]:
     return scorecard, errors
 
 
+def _diag_routes_block(dg: dict) -> str:
+    """Unscored diagnostic routes table (F7b). One row per route: verdict, key number, canonical source, Lean.
+    No prose re-explanation (owner ruling #10637: cite the canonical text, do not repeat it)."""
+    lines = [
+        "#### Diagnostic routes for light-nuclear binding (unscored)",
+        "",
+        "Unscored: no value below enters a count. Each row cites its canonical source. "
+        "Witness `computations/mtower-diagnostics.witness.json`.",
+        "",
+        "| Route | PR | Verdict | Key number | Canonical source | Lean |",
+        "|---|---|---|---|---|---|",
+    ]
+    for d in dg["diagnostic_routes"] + dg["side_rows"]:
+        (k, v), = d["numbers"].items()
+        vv = ", ".join(v) if isinstance(v, list) else v
+        lean = d["lean"].replace("folio/quantum-observable-universe/lean/", "")
+        lines.append(f"| {d['route']} | {d['pr']} | {d['verdict']} | {k}: `{vv}` | `{d['canonical']}` | `{lean}` |")
+    return "\n".join(lines)
+
+
+def _diag_dashboard_line(dg: dict) -> str:
+    n = len(dg["diagnostic_routes"])
+    names = "; ".join(d["route"] for d in dg["diagnostic_routes"])
+    return (f"*Diagnostic, unscored.* {n} further routes to light-nuclear binding have been tried and recorded with "
+            f"their verdicts in the full scorecard; all are negative: {names}.")
+
+
 def render_all(root: Path) -> tuple[str, str, list[str]]:
     """Render ACCURACY.md and the authors'-note accuracy-dashboard block.
 
@@ -361,6 +389,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     gg_bond = loaded["computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json"]["data"]
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
+    dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -573,6 +602,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         unit = f" {o['units']}" if o["units"] and o["units"] != "None" else ""
         if o["is_calibration_pin"]:
             b100 = "Anchor (input)"
+        elif rid and _status(rid) == "Selected":
+            # Owner card 2026-12-01 ("Drop 'Beats 100x' (Rec.)"): a Selected row earns no precision credit.
+            b100 = "Not credited (Selected)"
         elif po_key and po_key in po_by_obs:
             b100 = "Yes (`0.20x`)" if po_by_obs[po_key].get("beats_100x_experimental") is True else "No"
         else:
@@ -1156,12 +1188,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** (`~5.8e12 ppQ`) | {_status('hecke_1d_chain')} (1D Q-CLT proxy) |"
         ),
         (
-            f"| **2. Binding Energy** ($A = 2\\text{{--}}4$ & $A \\ge 2$) | 3D $K_A$ plaquette ($A \\le 4$) & 1D Q-CLT ($A \\ge 2$) | "
-            f"`4` ($K_A$) / `{len(nuclide_records)}` (Q-CLT) | `7.13%` ($K_A$) / `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
-            f"`4.96%` ($K_A$) / `{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `3.65e+13` ($K_4$) to `{_fmt_ppq(_median(all_b_rels))}` | "
+            # Owner card 2026-12-01 ("Drop K_A headline (Rec.)"): the selected K_A cell is not a headline; it stays a
+            # scoped, Selected exhibit in Table 3.2a.
+            f"| **2. Binding Energy** ($A \\ge 2$) | 1D Q-CLT ($A \\ge 2$); the $A \\le 4$ models are in Table 3.2a | "
+            f"`{len(nuclide_records)}` (Q-CLT) | `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
+            f"`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
-            f"**Few-body $K_4$ (selected cell)** (`+1.8%` ${{}}^2\\mathrm{{H}}$, `+3.65%` ${{}}^4\\mathrm{{He}}$); **$A \\ge 5$ underbound `~69%`** | "
-            f"**Not at `1 ppQ`** | {_status('ka_rows')} ($K_A$, $A \\le 4$: grid cell nearest AME, Table 3.2a note); Open saturation ($A \\ge 5$) |"
+            f"**$A \\ge 5$ underbound `~69%`**; $A \\le 4$: see Table 3.2a (the $K_A$ rows there start from a selected cell and are not a headline) | "
+            f"**Not at `1 ppQ`** | {_status('hecke_1d_chain')} (1D Q-CLT proxy); Open saturation ($A \\ge 5$) |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -1249,6 +1283,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
+        "DIAG_ROUTES": _diag_routes_block(dg),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
@@ -1417,6 +1452,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 0),
     }
     dashboard = dash_tmpl

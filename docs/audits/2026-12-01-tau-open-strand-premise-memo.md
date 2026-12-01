@@ -124,3 +124,5 @@ Lean: `QOU/StandardModel/KoideFibreDimension.lean` (sorry-free).
   - The pivotal state does not extend to a trace on the fibre side (`pivotalK_tracial_forces`).
   - So Koide is not "uniquely forced among all traces". It is forced once the generation weight is taken on the fibre (post-τ, Vect) side.
   - **The existing structure that could license that** is the paper's layering, in which observables are post-τ (the "Observable / archimedean (post-τ functor)" layer). The question for the owner is whether that existing layering covers the generation norm. If it does, nothing is added and the row can leave Conditional, with dim τ(V) = 2 as its one cited hypothesis. If it does not, the row stays Conditional.
+
+Owner card answer (2026-12-01, on §7): *"Wait for F12 (Recommended)"*. The row stays Conditional until F12m's classification of states shows whether dim τ(V) = 2 is forced.
