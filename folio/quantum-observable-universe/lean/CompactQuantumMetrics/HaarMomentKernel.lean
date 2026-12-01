@@ -1,4 +1,5 @@
 import CompactQuantumMetrics.PickKernelSOS
+import CompactQuantumMetrics.OqSU2HaarState
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -23,11 +24,92 @@ between rational functions of `q`: no series, no limits.
   weight-zero part.
 -/
 
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+namespace QOU.AlgebraicSubstrate.OqSU2
+
+section FieldSpecialization
+
+variable (q : Kˣ)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Field specialization of Woronowicz's Haar moments `h((βγ)^k) = (-q)^k / [k+1]_{q²}`. -/
+noncomputable def haarMoment (k : ℕ) : K := (-(q : K)) ^ k / qSqNum q k
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem qz_eq_zpow (z : ℤ) : qz q z = (q : K) ^ z := by
+  simp [qz, Units.val_zpow_eq_zpow_val]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Modularity of `haarMoment` over a field, deduced directly from the `[CommRing R]` theorem
+`haarMomentUnits_modular` with zero `field_simp`. -/
+theorem haarMoment_modular (hq : ∀ k, qSqNum q k ≠ 0) : IsModularMoments q (haarMoment q) := by
+  let uSq : ℕ → Kˣ := fun k => Units.mk0 (qSqNum q k) (hq k)
+  have heq : haarMoment q = haarMomentUnits q uSq := by
+    ext k
+    simp [haarMoment, haarMomentUnits, uSq, div_eq_mul_inv]
+  rw [heq]
+  exact haarMomentUnits_modular q uSq (fun _ => rfl)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Field specialization of the Haar functional on `O_q(SU(2))`. -/
+noncomputable def haarState : OqSU2 K q →ₗ[K] K := zeroWeightFunctional q (haarMoment q)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_one : haarState q 1 = 1 := by
+  simp [haarState, zeroWeightFunctional_one, haarMoment, qSqNum]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_beta_gamma : haarState q (β q * γ q) = -(q : K) / (1 + (q : K) ^ 2) := by
+  simp [haarState, zeroWeightFunctional_beta_gamma, haarMoment, qSqNum, Finset.sum_range_succ]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_torus (u v : Kˣ) (x : OqSU2 K q) :
+    haarState q (torusScaleAlgHom q u v x) = haarState q x :=
+  zeroWeightFunctional_torus q _ u v x
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_rightTrans_diagChar (u : Kˣ) (x : OqSU2 K q) :
+    haarState q (rightTrans q (diagCharAlgHom q u) x) = haarState q x :=
+  zeroWeightFunctional_rightTrans_diagChar q _ u x
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_leftTrans_diagChar (u : Kˣ) (x : OqSU2 K q) :
+    haarState q (leftTrans q (diagCharAlgHom q u) x) = haarState q x :=
+  zeroWeightFunctional_leftTrans_diagChar q _ u x
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_modular (hq : ∀ k, qSqNum q k ≠ 0) (x y : OqSU2 K q) :
+    haarState q (x * y) = haarState q (y * modularAut q x) :=
+  zeroWeightFunctional_modular q _ (haarMoment_modular q hq) x y
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem haarState_rankOne (hq : 1 + (q : K) ^ 2 ≠ 0) :
+    (1 + (q : K) ^ 2) * haarState q (β q * γ q) = -(q : K) * haarState q 1 ∧
+      (1 + (q : K) ^ 2) * haarState q (α q * δ q) = haarState q 1 ∧
+      (1 + (q : K) ^ 2) * haarState q (δ q * α q) = (q : K) ^ 2 * haarState q 1 := by
+  let u1 : Kˣ := Units.mk0 (1 + (q : K) ^ 2) hq
+  have h1 := haarStateRankOne_rankOne q u1 rfl
+  have hone : haarStateRankOne q u1 1 = haarState q 1 := by rw [h1.1, haarState_one]
+  have hbg : haarStateRankOne q u1 (β q * γ q) = haarState q (β q * γ q) := by
+    simp [haarStateRankOne, zeroWeightFunctional_beta_gamma, haarState_beta_gamma, u1,
+      div_eq_mul_inv]
+  have had : haarStateRankOne q u1 (α q * δ q) = haarState q (α q * δ q) := by
+    rw [det_left' q, map_add, map_add, map_smul, map_smul, hone, hbg]
+  have hda : haarStateRankOne q u1 (δ q * α q) = haarState q (δ q * α q) := by
+    have hd : δ q * α q = 1 + (((q⁻¹ : Kˣ) : K)) • (β q * γ q) := by
+      rw [← rel_det_right q]; abel
+    rw [hd, map_add, map_add, map_smul, map_smul, hone, hbg]
+  rw [← hone, ← hbg, ← had, ← hda]
+  exact h1.2
+
+end FieldSpecialization
+
+end QOU.AlgebraicSubstrate.OqSU2
+
 namespace QOU.AlgebraicSubstrate.HaarKernel
 
 open Finset QOU.AlgebraicSubstrate.PickSOS
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Haar moments `λ_k = (1 - q²) (-q)^k / (1 - q^(2(k+1)))`. -/
 def lamQ (q : K) (k : ℕ) : K := (1 - q ^ 2) * (-q) ^ k / (1 - q ^ (2 * (k + 1)))

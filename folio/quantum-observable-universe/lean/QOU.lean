@@ -56,6 +56,8 @@ import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
 import QOU.Core.QStepIdentities
+import QOU.Core.CharPDenominatorCountermodels
+import MathlibExt.FormalWeierstrassLaurentODE
 import QOU.MassTheory.MTower.KenyonLambdaDividedPower
 import QOU.MassTheory.MTower.ColourTailBound
 import QOU.Core.TarskiSignKashaev
@@ -925,7 +927,7 @@ import QOU.MassTheory.MassEndomorphism
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
 import QOU.BraidsAndKnots.PhiQJSJ
-import QOU.Core.Infra
+import QOU.Transcendental.Core.Infra
 import CompactQuantumMetrics.AlgebraicGnsEmbedding
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Transcendental.QCltNonCommutative
@@ -933,7 +935,9 @@ import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import MathlibExt.RootsOfUnityProduct
 import MathlibExt.GaussianWindowSum
-import MathlibExt.RpowAlgebra
+import QOU.Transcendental.MathlibExt.RpowAlgebra
+import QOU.Transcendental.Nuclear.UnitaryLineNoEnergy
+import QOU.MassTheory.WeierstrassProjection
 import HeckeTemperleyLieb.HnMarkovTrace
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.JonesMobiusDiagonal
