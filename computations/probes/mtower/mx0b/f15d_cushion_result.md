@@ -42,3 +42,42 @@ What would escape, none of it pursued (each would be a new choice under #10604):
 - non-PSD (signed) couplers;
 - a drive other than a fixed current. A fixed voltage gives absorbed energy `V²/R`, convex
   decreasing in `R`; not analysed.
+
+## Addendum: the resistance drop as the mechanism
+
+The owner asked whether the drop in effective resistance is needed "to jump out of local
+minimal". Pre-registration: `f15d_addendum_preregistration.md` (b98e6ed05). Lean:
+`CushionDrives.lean`. No `sorry`; standard axioms only.
+
+- **Current drive (C1), PASS.** The energy released on joining is `I²(R_sep − R_joined) ≥ 0` in
+  both the one-port and the two-port reading. It has the binding sign, and the sign is derived.
+  The release is nondecreasing in the coupling. Lean: `released_current_oneport`,
+  `released_current_twoport`, `released_mono` (from `R_antitone`).
+- **Voltage drive (V2), PASS.** The absorbed power `V²/R` rises on joining, which is the opposite
+  sign. Lean: `absorbed_voltage_rises`.
+- **Voltage ratio (V3), PASS for rank-one couplers.** The steps are:
+  - Sherman–Morrison: `R(y) = R(0) − y(g·M⁻¹e)²/(1 + y g·M⁻¹g)` (`sherman_morrison_R`).
+  - Cauchy–Schwarz: `(g·M⁻¹e)² ≤ (e·M⁻¹e)(g·M⁻¹g)` (`cauchy_schwarz_inv`).
+  - Together these give `Δ_A ≤ (A − 1)Δ_2`, i.e. `≤ 2` and `≤ 3` (`voltage_ratio_rank_one`).
+
+  An exploratory scan had suggested this bound; it ran before the pre-registration and is
+  disclosed there.
+- **Chart mapping (M), structural; not adopted.** The stretch / S chart rules that binding RAISES
+  the bound resistance `R̂`. Rayleigh forces the cushion's `R_eff` DOWN on joining
+  (`cushion_kappa_le_one`). So the cushion matches the opposite orientation, the D-type sign, and
+  `R̂` cannot be the cushion's `R_eff`.
+- **Size.** Under either drive every ratio stays far below AME `12.72`. No unit takes ⁴He to
+  28.3 MeV while ²H stays at 2.22 MeV. The cap here is the cushion's own convexity bound;
+  `cluster_binding_le` belongs to a different chart and is not used.
+- **Barrier reading (B), interpretation, not adopted.** The corpus discussion the owner cites is
+  `docs/audits/2026-11-28-collision-tunnelling-landscape.md` (`CollisionBarrier.lean`): a
+  transition is allowed iff `E ≥ gap` (`allowed_iff_gap_le`), and more energy never forbids one
+  (`allowed_mono`). Read the released energy `E_rel(c)` as the collision energy. Since `E_rel` is
+  monotone in the coupling (`released_mono`), more coupling never forbids a metastable-to-bound
+  transition. The observable is then a transition threshold or allowedness, not the binding
+  energy. `CollisionBarrier`'s heights are integers, so bridging a real `E_rel` to them needs a
+  unit, which is a choice. No observable is derived.
+- **"brings vs/ surface".** Bring's curve `Σ₄` versus a planar surface (the lead's corrected
+  reading). The corpus Bring-volume discussion is
+  `docs/audits/2026-11-29-bring-icosahedral-volume-options.md` ("go up and down to lower levels of
+  q... Expanding outward at the same time as we refine inward").

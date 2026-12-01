@@ -14,7 +14,7 @@ the scan.
 - **Collision barriers.** `docs/audits/2026-11-28-collision-tunnelling-landscape.md` with
   `ToricConicOpt/CollisionBarrier.lean`: a transition is allowed iff `E ≥ gap`
   (`allowed_iff_gap_le`), and more energy never forbids a transition (`allowed_mono`).
-- **"brings vs/ surface".** Read as Bring's surface versus the volume:
+- **"brings vs/ surface".** Read as Bring's curve Σ₄ versus a planar surface (the lead's correction, 13:58Z); the corpus discussion is
   `docs/audits/2026-11-29-bring-icosahedral-volume-options.md`. It quotes the owner: *"go up and
   down to lower levels of q... Expanding outward at the same time as we refine inward"*. The
   lead's alternative, the aether brane (bulk versus surface energy, `qou-model-rulings`), is
