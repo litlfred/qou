@@ -10,6 +10,16 @@ by uniform formulas with no boundary cases (`irrepE_ev`, `irrepF_ev`, `irrepKp_e
 `irrepKm_ev`); `q`-integers are taken on `ℤ` (`qz`, equal to `qIntBal` on `ℕ`). Product vectors
 `tv x y` turn `Δ` into the two factor actions (`kron_mulVec_tv`).
 
+Results, for `j = n + 1 ≥ 1`, any field and `q ≠ 0`, `q − q⁻¹ ≠ 0`:
+
+* columns `colL J m = x_m + q^{m−1−J} y_{m−1}` (highest weight `colL J 0 = x₀`) and
+  `colR J m = [m+1] x_{m+1} − q^{m+1}[J−m] y_m` (highest weight `colR J 0`), with
+  `x_a = v_a ⊗ u₀`, `y_a = v_a ⊗ u₁`, carry `V_{J+1}` and `V_{J−1}` (`col_E_L … col_Km_R`);
+* `cgG_E`, `cgG_F`, `cgG_Kp`, `cgG_Km`: the CG matrix `cgG` intertwines `Δ(X)` on `V_j ⊗ V₁`
+  with `X` on `V_{j+1} ⊕ V_{j−1}`;
+* `cgG_mul_inv`, `cgG_inv_mul`: if `[j+1] ≠ 0`, the explicit `cgGinv` (denominator `[j+1]`, via
+  `qz_split`: `[x+y] = q^y[x] + q^{−x}[y]`) is a two-sided inverse.
+
 No `sorry`, no axiom.
 -/
 
@@ -500,5 +510,108 @@ theorem cgG_Km (n : ℕ) : (TJ hq hq1 (n + 1)).Km * cgG q n = cgG q n * (SG hq h
     show _ = cgG q n *ᵥ (fromBlocks (irrepKm q (n + 2)) 0 0 (irrepKm q n) *ᵥ _)
     rw [fromBlocks_elim_r, irrepKm_ev hq, elim_smul_r, mulVec_smul, cgG_inr]
     push_cast; ring_nf
+
+/-! ### Invertibility: the explicit inverse, denominator `[J+1]` -/
+
+include hq hq1 in
+/-- `[x+y] = q^y [x] + q^{-x} [y]`. -/
+theorem qz_split (x y : ℤ) : q ^ y * qz q x + q ^ (-x) * qz q y = qz q (x + y) := by
+  have hx : q ^ x ≠ 0 := zpow_ne_zero _ hq
+  have hy : q ^ y ≠ 0 := zpow_ne_zero _ hq
+  have h2 : q ^ 2 - 1 ≠ 0 := by
+    intro h; apply hq1
+    rw [show q - q⁻¹ = (q ^ 2 - 1) / q by field_simp, h, zero_div]
+  unfold qz
+  rw [show -(x + y) = -x + -y by ring]
+  simp only [zpow_add₀ hq, zpow_neg]
+  field_simp
+  ring
+
+include hq hq1 in
+theorem x_from_cols (J : ℕ) (a : ℤ) (hD : qz q ((J : ℤ) + 1) ≠ 0) :
+    (qz q ((J : ℤ) + 1))⁻¹ • ((q ^ a * qz q (J + 1 - a)) • colL (q := q) J a +
+      q ^ (a - 1 - J) • colR (q := q) J (a - 1)) = xv J a := by
+  have s := qz_split hq hq1 ((J : ℤ) + 1 - a) a
+  rw [show -((J : ℤ) + 1 - a) = a - 1 - J by ring, show (J : ℤ) + 1 - a + a = J + 1 by ring] at s
+  have hc : (qz q ((J : ℤ) + 1))⁻¹ * (q ^ a * qz q (J + 1 - a) + q ^ (a - 1 - J) * qz q a) = 1 := by
+    rw [s]; exact inv_mul_cancel₀ hD
+  simp only [colL, colR]
+  rw [show a - 1 + 1 = a by ring, show (J : ℤ) - (a - 1) = J + 1 - a by ring]
+  linear_combination (norm := module) hc • xv J a
+
+include hq hq1 in
+theorem y_from_cols (J : ℕ) (a : ℤ) (hD : qz q ((J : ℤ) + 1) ≠ 0) :
+    (qz q ((J : ℤ) + 1))⁻¹ • (qz q (a + 1) • colL (q := q) J (a + 1) - colR (q := q) J a) =
+      yv J a := by
+  have s := qz_split hq hq1 ((J : ℤ) - a) (a + 1)
+  rw [show -((J : ℤ) - a) = a + 1 - 1 - J by ring, show (J : ℤ) - a + (a + 1) = J + 1 by ring] at s
+  have hc : (qz q ((J : ℤ) + 1))⁻¹ *
+      (q ^ (a + 1) * qz q (J - a) + q ^ (a + 1 - 1 - J) * qz q (a + 1)) = 1 := by
+    rw [s]; exact inv_mul_cancel₀ hD
+  simp only [colL, colR]
+  rw [show a + 1 - 1 = a by ring]
+  rw [show a + 1 - 1 = a by ring] at hc
+  linear_combination (norm := module) hc • yv J a
+
+variable (q)
+
+/-- Column of the inverse at `x_a`. -/
+noncomputable def kx (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
+  (qz q (((n + 1 : ℕ) : ℤ) + 1))⁻¹ •
+    ((q ^ a * qz q (((n + 1 : ℕ) : ℤ) + 1 - a)) • Sum.elim (ev (n + 2) a) (0 : Fin (n + 1) → 𝕜) +
+      q ^ (a - 1 - ((n + 1 : ℕ) : ℤ)) • Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n (a - 1)))
+
+/-- Column of the inverse at `y_a`. -/
+noncomputable def ky (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
+  (qz q (((n + 1 : ℕ) : ℤ) + 1))⁻¹ •
+    (qz q (a + 1) • Sum.elim (ev (n + 2) (a + 1)) (0 : Fin (n + 1) → 𝕜) -
+      Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n a))
+
+/-- The inverse CG matrix `V_{n+1} ⊗ V₁ → V_{n+2} ⊕ V_n`. -/
+noncomputable def cgGinv (n : ℕ) : Matrix (Fin (n + 3) ⊕ Fin (n + 1)) (Fin (n + 2) × Fin 2) 𝕜 :=
+  fun c p => if p.2 = 0 then kx q n p.1 c else ky q n p.1 c
+
+variable {q}
+
+theorem single_x (n : ℕ) (a : Fin (n + 2)) :
+    (Pi.single (a, (0 : Fin 2)) (1 : 𝕜) : Fin (n + 2) × Fin 2 → 𝕜) = xv (n + 1) a := by
+  funext p; rcases p with ⟨r, b⟩
+  fin_cases b <;> simp [Pi.single_apply, xv, tv, ev, Prod.ext_iff, Fin.ext_iff, eq_comm]
+
+theorem single_y (n : ℕ) (a : Fin (n + 2)) :
+    (Pi.single (a, (1 : Fin 2)) (1 : 𝕜) : Fin (n + 2) × Fin 2 → 𝕜) = yv (n + 1) a := by
+  funext p; rcases p with ⟨r, b⟩
+  fin_cases b <;> simp [Pi.single_apply, yv, tv, ev, Prod.ext_iff, Fin.ext_iff, eq_comm]
+
+include hq hq1 in
+/-- **S4, invertibility.** `cgG · cgGinv = 1` whenever `[j+1] ≠ 0` (`j = n + 1`). -/
+theorem cgG_mul_inv (n : ℕ) (hD : qz q (((n + 1 : ℕ) : ℤ) + 1) ≠ 0) :
+    cgG q n * cgGinv q n = 1 := by
+  apply ext_of_mulVec_single
+  rintro ⟨a, b⟩
+  rw [← mulVec_mulVec, one_mulVec, mulVec_single_one]
+  fin_cases b
+  · have e : (cgGinv q n).col (a, 0) = kx q n a := by funext c; simp [cgGinv, Matrix.col_apply]
+    simp only [Fin.zero_eta] at e ⊢
+    rw [e, kx, mulVec_smul, mulVec_add, mulVec_smul, mulVec_smul, cgG_inl, cgG_inr, single_x]
+    exact x_from_cols hq hq1 (n + 1) a hD
+  · have e : (cgGinv q n).col (a, 1) = ky q n a := by funext c; simp [cgGinv, Matrix.col_apply]
+    simp only [Fin.mk_one] at e ⊢
+    rw [e, ky, mulVec_smul, mulVec_sub, mulVec_smul, cgG_inl, cgG_inr, single_y]
+    exact y_from_cols hq hq1 (n + 1) a hD
+
+include hq hq1 in
+/-- **S4, invertibility, other side**, by a dimension count `(n+3) + (n+1) = 2(n+2)`. -/
+theorem cgG_inv_mul (n : ℕ) (hD : qz q (((n + 1 : ℕ) : ℤ) + 1) ≠ 0) :
+    cgGinv q n * cgG q n = 1 := by
+  have hc : Fintype.card (Fin (n + 3) ⊕ Fin (n + 1)) = Fintype.card (Fin (n + 2) × Fin 2) := by
+    simp; ring
+  let e := Fintype.equivOfCardEq hc.symm
+  have h1 : (cgG q n).submatrix id e * (cgGinv q n).submatrix e id = 1 := by
+    rw [submatrix_mul_equiv, cgG_mul_inv hq hq1 n hD]; rfl
+  have h2 := mul_eq_one_comm.mp h1
+  rw [← submatrix_mul _ _ _ _ _ Function.bijective_id] at h2
+  have h3 := congrArg (fun M => M.submatrix e.symm e.symm) h2
+  simpa [submatrix_submatrix, submatrix_one_equiv] using h3
 
 end QOU.Mass.QuantumSl2
