@@ -114,6 +114,7 @@ export default chapter({
         "topological-mass-cat-transient",
         "topological-mass-cat-transient-proof",
         "topological-mass-categorical-proof",
+        "drinfeld-kohno-theorem",
         "categorical-mass-markov",
         "kz-connection-sl2",
         "kz-connection-sl2-remark",

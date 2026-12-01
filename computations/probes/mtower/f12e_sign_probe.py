@@ -10,9 +10,13 @@ Run from the repository root:
     python3 computations/probes/mtower/f12e_sign_probe.py
 """
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 mp.mp.dps = 60
-q = mp.mpf("1.1099785827513808")
+q = +Q_MP  # proton pin (registry)
 p, h = q ** -2, q - 1 / q
 NT = 4000
 E = lambda x: mp.fprod(1 + x * q ** (-(2 * m + 1)) for m in range(NT))

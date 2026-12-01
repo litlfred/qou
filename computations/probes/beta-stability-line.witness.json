@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-27T20:50:20.126121+00:00",
-  "commitSha": "159aeed1c57299b64a4f19326efd5c7c0e98a7ac",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-01T14:44:03.555315+00:00",
+  "commitSha": "6291a24ade18182da4b7e464339c1569328ee2ed",
   "assertions": [
     {
       "name": "scored_rows_nonempty",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "beta-stability-line",
   "scriptFile": "beta_stability_line_probe.py",
-  "scriptHash": "6a8367ab50b4",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2e7d91a6fe3d",
+  "scriptCommitSha": "48ca7b105f7412640f8c1f2d0085b91eb495840a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -29,7 +29,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -40,13 +41,16 @@
   },
   "description": "Two-sided beta decay direction and stability line Z*(A) from the mass table's ruled-law masses (pre-registered; AME used only for scoring).",
   "data": {
-    "wired_terms": [],
+    "wired_terms": [
+      "B_twist_MeV",
+      "E_EM_MeV"
+    ],
     "n_scored": 2240,
-    "n_agree": 1009,
-    "beta_minus_side": "1009/1009",
-    "beta_plus_side": "0/1231",
-    "n_isobars_with_line": 0,
-    "mean_abs_dZ": null,
+    "n_agree": 1504,
+    "beta_minus_side": "842/1009",
+    "beta_plus_side": "662/1231",
+    "n_isobars_with_line": 132,
+    "mean_abs_dZ": "2.46212",
     "preview_kappa_MeV": "0.7813992363",
     "preview_direction": "1504/2240",
     "preview_beta_minus_side": "842/1009",
@@ -54,5 +58,7 @@
     "preview_n_isobars_with_line": 132,
     "preview_mean_abs_dZ": "2.46212",
     "preview_mean_signed_dZ": "0.55303"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

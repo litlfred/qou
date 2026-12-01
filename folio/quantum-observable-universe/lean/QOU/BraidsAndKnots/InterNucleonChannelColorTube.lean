@@ -1,7 +1,8 @@
 import QOU.BraidsAndKnots.S5SO3FiberAction
-import QOU.BraidsAndKnots.BringFiberActionInstance
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # QOU.BraidsAndKnots.InterNucleonChannelColorTube — the D6-upstream color-tube channel class
@@ -192,14 +193,23 @@ theorem color_sheets_carry_T1 :
     hopfGenerationSelect 1 = A5Irrep.T₁ := by
   exact ⟨rfl, rfl⟩
 
-/-- **The color-sheet fiber rotation is the icosahedral Reeb phase.**  Under
-    the discharged `bringFiberAction_icosahedral` instance, the T₁ (color
-    sheet) fiber rotation angle is pinned to `arccos((1+√5)/6) = arccos(φ/3)`
-    — the concrete SO(3)-fiber datum over Bring that the conjectural weight
-    tensor `W_{c₁c₂}` must derive from. -/
-theorem colorSheet_fiber_rotation_angle :
-    (bringFiberAction_icosahedral.irrepToRotation A5Irrep.T₁).asSO3.angle
-      = Real.arccos ((1 + Real.sqrt 5) / 6) := rfl
+/-- **Algebraic golden-ratio T₁ Reeb cosine (`qou-dk7p`).**
+    For any field `K` and golden-ratio root `φ : K` satisfying `φ² = φ + 1`,
+    the T₁ (color-sheet) normalized 5-cycle character `c₁ = φ / 3` satisfies the
+    exact quadratic relation `9 c₁² − 3 c₁ − 1 = 0`.  The `ℝ` `arccos` fiber-angle
+    specialisation lives in `QOU.Transcendental.BraidsAndKnots.InterNucleonChannelColorTubeReal`. -/
+def reebCosT1Alg {K : Type*} [Field K] (φ : K) : K := φ / 3
+
+theorem reebCosT1Alg_poly_rel {K : Type*} [Field K] [CharZero K] {φ : K}
+    (hφ : φ ^ 2 = φ + 1) :
+    9 * (reebCosT1Alg φ) ^ 2 - 3 * reebCosT1Alg φ - 1 = 0 := by
+  unfold reebCosT1Alg
+  have h3 : (3 : K) ≠ 0 := by norm_num
+  field_simp
+  calc φ * (9 * φ - 3 ^ 2) - 3 ^ 2
+      = 9 * φ ^ 2 - 9 * φ - 9 := by ring
+    _ = 9 * (φ + 1) - 9 * φ - 9 := by rw [hφ]
+    _ = 3 ^ 2 * 0 := by ring
 
 /-! ## Proton–neutron contact split and linear contraction (`qou-dx1t`) -/
 
@@ -244,7 +254,7 @@ theorem pnContractedOffset_eq_mixedWeightSum_mul
     (W : ColorSheet → ColorSheet → NucleonColorContent → NucleonColorContent → ℚ)
     (x : ℚ) :
     pnContractedOffset W x = pnMixedWeightSum W * x := by
-  simp [pnContractedOffset, pnMixedWeightSum, colorPairs, ColorSheet.allList,
+  simp [pnContractedOffset, pnMixedWeightSum, colorPairs,
     chiralitySign, proton, neutron, NucleonColorContent.flavorAt, QuarkFlavor.conj]
   ring
 
@@ -252,7 +262,7 @@ theorem pnContractedOffset_eq_mixedWeightSum_mul
     `c(W) = 5/9`. -/
 theorem uniform_pnMixedWeightSum :
     pnMixedWeightSum uniformWeight = 5 / 9 := by
-  simp [pnMixedWeightSum, uniformWeight, colorPairs, ColorSheet.allList,
+  simp [pnMixedWeightSum, uniformWeight, colorPairs,
     chiralitySign, proton, neutron, NucleonColorContent.flavorAt, QuarkFlavor.conj]
   norm_num
 

@@ -14,8 +14,9 @@ $$
 $$
 
 *because a closed braid whose word is a product of sub-words on strand sets
-overlapping in one strand is a connected sum, and the Markov trace -- like
-every multiplicative link invariant -- is multiplicative under connected sum,
+overlapping in one strand is [a connected sum](#prop:closed-braid-connected-sum),
+and the Markov trace -- like every multiplicative link invariant -- is
+[multiplicative under connected sum](#prop:connected-sum-multiplicativity),
 not only under the split union of
 [the KS shortcut](#rem:ks-multiplicativity-via-markov). Each interface
 generator carries the single letter $\sigma + d$, whose two-strand trace is*
@@ -147,8 +148,9 @@ whenever $F_1 \neq F_2$ and $P \neq 1$. And the two
 confinement words are different objects: at $q = 1$, where both are elementary,
 the per-generator product is $1/4$ and the Borromean closed form is $1$
 , so the $82\,\%$ gap at $q_0$ is not a deformation
-artefact. The connected-sum multiplicativity itself is taken as input
-(classical, cited below), not proved here. The effect of the reordering on the
+artefact. The connected-sum multiplicativity itself is the classical
+[multiplicativity of the normalised invariants](#prop:connected-sum-multiplicativity),
+taken as input. The effect of the reordering on the
 absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
 measurements.
 
@@ -161,7 +163,7 @@ $\mathrm{tr}_2(\sigma)\,\mathrm{tr}_2(\sigma^{-1}) = 1/[2]_q^2$, hence
 $L_{pp} + L_{nn} = 2\log(q + q^{-1})$; positivity of all three factors for
 $q \ge 1$; and that $-\log$ of a product of positive factors is the sum of the
 $-\log$s. The factorisation of the $H_{3A}$ trace is checked at $A \le 4$ and
-rests on the chain form (verified through $A = 12$) plus the connected-sum
-multiplicativity of the Markov trace, which is classical \cite{birman1974}
-and is cited rather than proved here. Nothing here says which prime closure would carry
+rests on the chain form (verified through $A = 12$) plus the
+[connected-sum multiplicativity](#prop:connected-sum-multiplicativity) of the
+Markov trace, which is classical \cite{birman1974}. Nothing here says which prime closure would carry
 many-body binding, or that one exists in the framework.

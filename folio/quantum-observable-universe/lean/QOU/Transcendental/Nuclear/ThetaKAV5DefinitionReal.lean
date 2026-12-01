@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge
 import QOU.Nuclear.ChannelMeridianIdentification
-import QOU.Nuclear.DeltaLambdaT5Assembly
+import QOU.Transcendental.Nuclear.DeltaLambdaT5Assembly
 import QOU.Nuclear.ThetaRealityBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

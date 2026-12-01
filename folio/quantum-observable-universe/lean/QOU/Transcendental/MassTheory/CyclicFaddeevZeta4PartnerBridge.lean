@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QCalculus.FaddeevPhiFibreBranch
 import QCalculus.CyclicFaddeevZeta4RingBridge
-import QOU.MassTheory.ComplexVolumeZeta4Partner
+import QOU.Transcendental.MassTheory.ComplexVolumeZeta4Partner
 import Mathlib.Tactic.IntervalCases
 
 /-!

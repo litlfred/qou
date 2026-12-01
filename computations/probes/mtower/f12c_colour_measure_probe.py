@@ -8,6 +8,10 @@ Run from the repository root:
 """
 import sympy as sp
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 q = sp.symbols("q", positive=True)
 
@@ -78,7 +82,7 @@ check("E[N] = Sum_(k>=1) tau(P_k) = [2]^2 - 1 = [3]", z(D ** 2 - 1 - br(3)))
 
 print("\n== O2 T2 numeric: law of large numbers of the walk, k_n/n -> (q - q^-1)/(q + q^-1) ==")
 mp.mp.dps = 40
-q0 = mp.mpf("1.1099785827513808")  # proton pin, qou_substrate.constants.Q
+q0 = +Q_MP  # proton pin (registry)
 drift_lim = (q0 - 1 / q0) / (q0 + 1 / q0)
 for kk in (10, 100, 1000):
     pu = (q0 ** (kk + 2) - q0 ** -(kk + 2)) / ((q0 + 1 / q0) * (q0 ** (kk + 1) - q0 ** -(kk + 1)))

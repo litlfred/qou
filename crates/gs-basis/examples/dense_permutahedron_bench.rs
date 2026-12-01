@@ -55,7 +55,7 @@ fn main() {
         }
     }
     println!(
-        "{{\"schema\":\"qou-witness/v1\",\"computation\":\"dense-permutahedron-sweep\",\"engine\":\"rust gs-basis\",\"switch_divisor\":50,\"coefficients\":\"i64, h = q0 = 1\",\"seed\":12345,\"all_identical\":{all_identical},\"rows\":[{}]}}",
+        "{{\"schema\":\"qou-witness/v1\",\"computation\":\"dense-permutahedron-sweep\",\"engine\":\"rust gs-basis\",\"switch_divisor\":50,\"coefficients\":\"i64, h = q0 = 1\",\"seed\":12345,\"q0Anchor\":\"independent\",\"q0AnchorReason\":\"integer timing benchmark at h = q0 = 1; the physical q0 is not read\",\"all_identical\":{all_identical},\"rows\":[{}]}}",
         rows.join(",")
     );
 }

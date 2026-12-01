@@ -1,32 +1,26 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.BraidKnot.QBetaReebSinhParity
 
-**The bar-parity invariant that prunes the Reeb-holonomy candidate class
-for the Q_β c_3 source.**
+**Algebraic Laurent bar-parity invariant that prunes the Reeb-holonomy candidate class
+for the Q_β c_3 source (`qou-dk7p`).**
 
-The Reeb flow `exp(t·R)` on the state bundle 𝒮 is a hyperbolic
-(`SU(1,1)`-type) holonomy whose `cosh`/`sinh` decomposition splits by
-parity under the bar involution `q ↔ q⁻¹`, i.e. under `η ↦ -η` where
-`η = log q`:
+In the algebraic Laurent variable `q` over any characteristic-zero field `K`,
+the `k`-th Reeb holonomy components are `(q^k ± q^{-k}) / 2`, splitting by parity
+under the bar involution `q ↦ q⁻¹`:
 
-  - `cosh(k·η)` is **bar-EVEN**  → sources bar-symmetric c_k (c_2 = -1 ✓);
-  - `sinh(k·η)` is **bar-ODD**   → the only parity-admissible source for
-                                   the first bar-antisymmetric coefficient c_3.
+  - `reebCosh k q = (q^k + q^{-k}) / 2` is **bar-EVEN** (`reebCosh k q⁻¹ = reebCosh k q`)
+    → sources bar-symmetric `c_k` (`c_2 = -1` ✓);
+  - `reebSinh k q = (q^k - q^{-k}) / 2` is **bar-ODD** (`reebSinh k q⁻¹ = -reebSinh k q`)
+    → the only parity-admissible source for the first bar-antisymmetric coefficient `c_3`.
 
-This is the same parity wall that refuted the cos/cosh closed-form avatars
-(PR #1866: even ⇒ c_3 = 0). It is the formalize-first invariant
-(AGENTS.md §3.3) that prunes the Reeb candidate class **before** any
-numerical scan: a c_3 source must be bar-antisymmetric, so among the Reeb
-components only the `sinh` part survives.
-
-The lemmas below are one-line consequences of Mathlib's `Real.cosh_neg`
-and `Real.sinh_neg`. The companion compute
-`qbeta_reeb_sinh_parity_probe.py` runs the (pruned) numerical
-sign + cross-anchor-swing check on the `sinh` component.
+The `ℝ` hyperbolic specialisation `q = exp η` (`Real.cosh`, `Real.sinh`) lives in
+`QOU.Transcendental.BraidsAndKnots.QBetaReebSinhParityReal`.
 
 LaTeX label: `prop:qbeta-reeb-sinh-parity`
 
@@ -38,91 +32,76 @@ LaTeX label: `prop:qbeta-reeb-sinh-parity`
 
 namespace QOU.BraidKnot
 
-/-! The bar involution on the substrate hyperbolic angle: `q ↦ q⁻¹`
-corresponds to `η = log q ↦ -η` (since `q = e^η`). A function `f` of `η`
-is **bar-even** if `f (-η) = f η` and **bar-odd** if `f (-η) = -f η`.
-The two lemmas below establish the parity of the Reeb `cosh`/`sinh`
-components; the split corollary follows. -/
+/-- Algebraic Reeb `cosh` component `(q^k + q^{-k}) / 2` over a field `K`. -/
+def reebCosh {K : Type*} [Field K] (k : ℤ) (q : K) : K :=
+  (q ^ k + q ^ (-k)) / 2
 
-/-- **Reeb cosh component is bar-even.** `cosh(k·η)` is invariant under the
-bar involution `η ↦ -η`, hence sources only bar-symmetric coefficients
-(the c_2 = -1 rung). -/
-theorem reeb_cosh_bar_even (k : ℝ) (η : ℝ) :
-    Real.cosh (k * (-η)) = Real.cosh (k * η) := by
-  rw [mul_neg, Real.cosh_neg]
+/-- Algebraic Reeb `sinh` component `(q^k - q^{-k}) / 2` over a field `K`. -/
+def reebSinh {K : Type*} [Field K] (k : ℤ) (q : K) : K :=
+  (q ^ k - q ^ (-k)) / 2
 
-/-- **Reeb sinh component is bar-odd.** `sinh(k·η)` flips sign under the bar
-involution `η ↦ -η`, making it the only parity-admissible source for a
-bar-antisymmetric coefficient such as c_3. -/
-theorem reeb_sinh_bar_odd (k : ℝ) (η : ℝ) :
-    Real.sinh (k * (-η)) = -Real.sinh (k * η) := by
-  rw [mul_neg, Real.sinh_neg]
+/-- **Reeb cosh component is bar-even.** `(q^k + q^{-k})/2` is invariant under the
+bar involution `q ↦ q⁻¹`, hence sources only bar-symmetric coefficients
+(the `c_2 = -1` rung). -/
+theorem reeb_cosh_bar_even {K : Type*} [Field K] (k : ℤ) (q : K) :
+    reebCosh k q⁻¹ = reebCosh k q := by
+  unfold reebCosh
+  rw [inv_zpow, inv_zpow, ← zpow_neg, ← zpow_neg, neg_neg]
+  ring
+
+/-- **Reeb sinh component is bar-odd.** `(q^k - q^{-k})/2` flips sign under the bar
+involution `q ↦ q⁻¹`, making it the only parity-admissible source for a
+bar-antisymmetric coefficient such as `c_3`. -/
+theorem reeb_sinh_bar_odd {K : Type*} [Field K] (k : ℤ) (q : K) :
+    reebSinh k q⁻¹ = -reebSinh k q := by
+  unfold reebSinh
+  rw [inv_zpow, inv_zpow, ← zpow_neg, ← zpow_neg, neg_neg]
+  ring
 
 /-- **Reeb-holonomy parity split.** Write a Reeb holonomy scalar as
-`H(η) = a · cosh(k·η) + b · sinh(k·η)` (the `cosh`/`sinh` decomposition of
-the hyperbolic flow). Its bar-conjugate `H(-η)` keeps the `cosh` term and
-flips the `sinh` term:
-
-  `H(-η) = a · cosh(k·η) − b · sinh(k·η)`.
-
-Hence the **bar-antisymmetric part** `(H(η) − H(-η))/2 = b · sinh(k·η)` is
-carried entirely by the `sinh` component. A bar-antisymmetric coefficient
-(c_3) can only come from `b · sinh(k·η)` — the cosh part is parity-blocked,
-exactly as the even cos/cosh avatars were (PR #1866). -/
+`H(q) = a · reebCosh k q + b · reebSinh k q`. Its bar-conjugate `H(q⁻¹)` keeps
+the `reebCosh` term and flips the `reebSinh` term, so the **bar-antisymmetric part**
+`(H(q) − H(q⁻¹))/2 = b · reebSinh k q` is carried entirely by the `sinh` component. -/
 theorem reeb_holonomy_bar_antisymmetric_part
-    (a b k η : ℝ) :
-    ((a * Real.cosh (k * η) + b * Real.sinh (k * η))
-       - (a * Real.cosh (k * (-η)) + b * Real.sinh (k * (-η)))) / 2
-      = b * Real.sinh (k * η) := by
+    {K : Type*} [Field K] [CharZero K] (a b : K) (k : ℤ) (q : K) :
+    ((a * reebCosh k q + b * reebSinh k q)
+       - (a * reebCosh k q⁻¹ + b * reebSinh k q⁻¹)) / 2
+      = b * reebSinh k q := by
   rw [reeb_cosh_bar_even, reeb_sinh_bar_odd]
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  field_simp
   ring
 
 /-- **Corollary: a bar-symmetric (cosh-only) Reeb scalar has zero
-bar-antisymmetric part.** Setting `b = 0` in the split above: a pure
-`cosh` Reeb holonomy contributes nothing to c_3 — the formal statement of
-"the cosh/even component cannot source the first bar-antisymmetric
-coefficient." -/
-theorem reeb_cosh_only_no_bar_antisymmetric_part (a k η : ℝ) :
-    ((a * Real.cosh (k * η)) - (a * Real.cosh (k * (-η)))) / 2 = 0 := by
+bar-antisymmetric part.** -/
+theorem reeb_cosh_only_no_bar_antisymmetric_part
+    {K : Type*} [Field K] (a : K) (k : ℤ) (q : K) :
+    ((a * reebCosh k q) - (a * reebCosh k q⁻¹)) / 2 = 0 := by
   rw [reeb_cosh_bar_even]
   ring
 
-/-! ### Phase-series reframe (PR #1871 §3 ↔ the c_k ladder)
+/-! ### Phase-series reframe (PR #1871 §3 ↔ the c_k ladder) -/
 
-PR #1871 derived that the Q_β observables are `cosh`/`sinh` of a single
-hyperbolic phase. At the c_k-ladder level this means
-`Q_β / Q_A = cos(Φ(u))` (cosh of an imaginary fibre phase), with
-`Φ(u) = Φ₁·u + Φ₂·u² + …`. The truncated cosine `1 − Φ²/2` gives the
-order-u² and order-u³ coefficients as exact ring identities, which pin
-the phase coefficients to the (proved) c_2 and the (cal-anchored) c_3.
-The companion compute `qbeta_cosh_phase_series_reframe_probe.py` reads
-off `Φ₁ = √2` (from `c_2 = −1`) and the hand-off target
-`Φ₂ = −c_3/√2`. -/
-
-/-- **Phase ↔ (c_2, c_3) algebraic core.** For the truncated cosine phase
-`P(u) = 1 − (Φ₁u + Φ₂u²)²/2`, the order-u² coefficient is `−Φ₁²/2` and the
-order-u³ coefficient is `−Φ₁·Φ₂` (the rest is the `−Φ₂²/2·u⁴` tail):
-
-  `1 − (Φ₁u + Φ₂u²)²/2 = 1 − (Φ₁²/2)·u² − (Φ₁·Φ₂)·u³ − (Φ₂²/2)·u⁴`.
-
-Reading coefficients: `c_2 = −Φ₁²/2` (⇒ `Φ₁² = 2` from the proved
-`c_2 = −1`) and `c_3 = −Φ₁·Φ₂` (the odd-rung reduction `c_3 = g` of
-PR #1880, with `g = −Φ₁·Φ₂`). One-line `ring` identity. -/
-theorem qbeta_phase_cos_truncation (Φ₁ Φ₂ u : ℝ) :
+/-- **Phase ↔ (c_2, c_3) algebraic core** over any characteristic-zero field `K`:
+`1 − (Φ₁u + Φ₂u²)²/2 = 1 − (Φ₁²/2)·u² − (Φ₁·Φ₂)·u³ − (Φ₂²/2)·u⁴`. -/
+theorem qbeta_phase_cos_truncation {K : Type*} [Field K] [CharZero K] (Φ₁ Φ₂ u : K) :
     1 - (Φ₁ * u + Φ₂ * u ^ 2) ^ 2 / 2
       = 1 - (Φ₁ ^ 2 / 2) * u ^ 2 - (Φ₁ * Φ₂) * u ^ 3 - (Φ₂ ^ 2 / 2) * u ^ 4 := by
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  field_simp
   ring
 
-/-- **`Φ₁² = 2` from `c_2 = −1`.** With the u² coefficient `c_2 = −Φ₁²/2`
-set to the Lean-proved value `−1`, the leading phase coefficient satisfies
-`Φ₁² = 2` — i.e. `Φ₁ = √2` (the fibre `cos(√2·u)` slice; the imaginary
-hyperbolic angle `i√2` of the bar-even `cosh` channel). -/
-theorem qbeta_phase_leading_sq_eq_two (Φ₁ : ℝ) (hc2 : -(Φ₁ ^ 2 / 2) = -1) :
+/-- **`Φ₁² = 2` from `c_2 = −1`** over any characteristic-zero field `K`. -/
+theorem qbeta_phase_leading_sq_eq_two {K : Type*} [Field K] [CharZero K]
+    (Φ₁ : K) (hc2 : -(Φ₁ ^ 2 / 2) = -1) :
     Φ₁ ^ 2 = 2 := by
-  linarith
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  field_simp at hc2
+  exact neg_inj.mp hc2
 
 /-- Subtracting two from the squared leading phase coefficient yields zero when the quadratic coefficient is negative one. -/
-theorem qbeta_phase_leading_sq_sub_two_eq_zero (Φ₁ : ℝ) (hc2 : -(Φ₁ ^ 2 / 2) = -1) :
+theorem qbeta_phase_leading_sq_sub_two_eq_zero {K : Type*} [Field K] [CharZero K]
+    (Φ₁ : K) (hc2 : -(Φ₁ ^ 2 / 2) = -1) :
     Φ₁ ^ 2 - 2 = 0 := by
   rw [qbeta_phase_leading_sq_eq_two Φ₁ hc2, sub_self]
 

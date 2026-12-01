@@ -223,4 +223,28 @@ theorem towerMassD_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 
           (colourWeight_pos hq k).le) hs (hw.summable.mul_right _)
     _ = slotF q 1 * (q + q⁻¹) ^ 2 := by rw [(hw.mul_right _).tsum_eq, mul_comm]
 
+/-- The scored vacuum form **S** (owner ruling 2026-12-01, consistent with the stretch principle):
+`S = Σ_k w_k (f(x_k) − f(1)) ≤ 0`, masses measured downward from the vacuum. `D` (= −S) and the unsubtracted
+`towerMass` are kept as backups. -/
+noncomputable def towerMassS (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  ∑' k : ℕ, colourWeight q k * (slotF q (x k) - slotF q 1)
+
+theorem towerMassS_eq_neg_D (q : ℝ) (x : ℕ → ℝ) : towerMassS q x = -towerMassD q x := by
+  unfold towerMassS towerMassD
+  rw [← tsum_neg]
+  congr 1
+  funext k
+  ring
+
+/-- The vacuum (all fidelities `1`, the unknot) has `S = 0`. -/
+theorem towerMassS_vacuum (q : ℝ) : towerMassS q (fun _ => 1) = 0 := by
+  simp [towerMassS]
+
+/-- With fidelities in `[0, 1]`, `−f(1)·[2]² ≤ S ≤ 0`. -/
+theorem towerMassS_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    -(slotF q 1 * (q + q⁻¹) ^ 2) ≤ towerMassS q x ∧ towerMassS q x ≤ 0 := by
+  rw [towerMassS_eq_neg_D]
+  obtain ⟨h0, h1⟩ := towerMassD_bounds hq hx
+  exact ⟨by linarith, by linarith⟩
+
 end QOU.MTower.ColourFidelity

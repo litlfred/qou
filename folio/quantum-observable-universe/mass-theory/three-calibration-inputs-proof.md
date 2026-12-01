@@ -12,8 +12,7 @@ constrained by:
    $P_{\mathrm{skew}}^{\beta}$); two dimensional proxies ($m_e$, $m_\pi$) pin the
    leptonic mass scale and the meson scale. The hadronic energy scale
    $\mathfrak{E}_0$ is **derived** from $m_e$ and $q_0$; $\mathfrak{Q}_\beta$
-   is the CAL-2 proxy and, once $q_0$ is pinned by $m_\mu/m_e$, a
-   cross-check — neither is an independent input.
+   is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
 
 2. **Precision.** $m_e$ has CODATA precision $2.9 \times 10^{-10}$;
    $m_\mu/m_e$ has $2.2 \times 10^{-8}$ (limited by $m_\mu$); $m_\pi$

@@ -46,7 +46,6 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import HeckeTemperleyLieb.SeminormalV21Trace
-import QOU.Core.QStep
 
 namespace QOU.QBeta.MBetaV21
 
@@ -57,7 +56,8 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- Hecke differential `h(q) = q − q⁻¹`. -/
-def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hq (q : K) : K := q - q⁻¹
+
 /-- The crossing transfer matrix `T(c,d) = !![c·h + d, c; c, d]` of
 `prop:beta-decay-transfer-matrix`. -/
 def betaT (q c d : K) : Matrix (Fin 2) (Fin 2) K := !![c * hq q + d, c; c, d]

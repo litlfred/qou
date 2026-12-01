@@ -221,8 +221,11 @@ def section_I2_I8():
     g = lambda x: fcode(x) - fcode(ONE)
     Rb = {}
     # bond constants: R at the interface slot = R of the single letter on a fresh strand (F1/F8; piece locality)
-    Rb["pp"], Rb["nn"] = mp.mpf("3.0051383063982790699"), mp.mpf("5.6202037307342178868")
-    Rb["pn"] = mp.mpf("3.9140895999309330985")
+    # read from the F8 probe output (f8_tower_network_probe.out.txt, R_pp / R_pn / R_nn lines), not retyped
+    import re as _re
+    _f8 = (HERE / "f8_tower_network_probe.out.txt").read_text()
+    for _k in ("pp", "pn", "nn"):
+        Rb[_k] = mp.mpf(_re.search(rf"^\s*R_{_k} = (\S+)", _f8, _re.M).group(1))
     print("  bond R (F8 out:20-22, 19 digits): " + "  ".join(f"{k} {e(v, 19)}" for k, v in Rb.items()))
     d = M.atom_braid_word_3A(1, 1, q=q, include_inter=True)
     dpn = [L for L in d if L[2] == 2][0][1]

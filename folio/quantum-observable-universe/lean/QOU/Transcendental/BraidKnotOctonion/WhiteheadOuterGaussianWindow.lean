@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
-import MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
 
 /-!
 # Whitehead outer Gaussian model from the 2D (vdV Lemma 2a/2b) model (bean qou-kc8h)

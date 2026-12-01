@@ -14,6 +14,7 @@ export default proposition({
     "prop:t-beta-markov-frobenius-collapse",
     "prop:alpha-em-habiro-bar-involution",
     "rem:markov-trace-inductive-limit",
+    "prop:coloured-jones-q-holonomic",
   ],
   proofs: [
     "prf:q-bessel-c-k-recurrence-cfinite",

@@ -1,0 +1,36 @@
+import { describe, expect, it } from "bun:test";
+import { scanBlock } from "./qa-content-audit";
+
+const cls = (hs: { cls: string }[]) => hs.map((h) => h.cls);
+
+describe("owner 2026-12-01: content-QA criteria", () => {
+  it("Q1 flags agent-voiced titles and leaves plain ones", () => {
+    expect(cls(scanBlock("x", { title: "Why this universe" }))).toEqual(["Q1"]);
+    expect(cls(scanBlock("x", { title: "Why $\\mathrm{Vol}(4_1)$ appears in $m_\\mu/m_e$" }))).toEqual(["Q1"]);
+    expect(cls(scanBlock("x", { title: "Is Bring's surface rigid?" }))).toEqual(["Q1"]);
+    expect(cls(scanBlock("x", { title: "What the fibre functor gives us" }))).toEqual(["Q1"]);
+    expect(cls(scanBlock("x", { title: "The colour ladder is a massive Kenyon chain" }))).toEqual([]);
+  });
+  it("Q2 flags gaps stated in prose", () => {
+    expect(cls(scanBlock("The bound is not proved here.", {}))).toEqual(["Q2"]);
+    expect(cls(scanBlock("The proof is omitted; it is left for future work.", {}))).toEqual(["Q2", "Q2"]);
+    expect(cls(scanBlock("The bound is proved in the next proposition.", {}))).toEqual([]);
+  });
+  it("Q3 flags tier words outside the SKOS vocabularies", () => {
+    expect(cls(scanBlock("This identification is speculative.", {}))).toEqual(["Q3"]);
+    expect(cls(scanBlock("The value is essentially derived.", {}))).toEqual(["Q3"]);
+    expect(cls(scanBlock("The value is derived; the row is conditional.", {}))).toEqual([]);
+  });
+  it("Q4 flags process notes in narrative prose", () => {
+    expect(cls(scanBlock("Per the owner ruling of 2026-11-21, see PR #10641.", {}))).toEqual(["Q4", "Q4", "Q4"]);
+    expect(cls(scanBlock("The ruled Molien measure is used.", {}))).toEqual([]);
+  });
+  it("Q5 flags an undefined specialist term in an introduction, once", () => {
+    expect(cls(scanBlock("The Hecke algebra and the Hecke trace.", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("The :refterm[Hecke algebra]{#hecke} and the Hecke trace.", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("The Hecke algebra.", { intro: false }))).toEqual([]);
+  });
+  it("inline and fenced code are not prose", () => {
+    expect(cls(scanBlock("`not proved here`\n```\nspeculative\n```", {}))).toEqual([]);
+  });
+});

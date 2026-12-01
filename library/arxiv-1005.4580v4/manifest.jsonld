@@ -1,0 +1,67 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1005.4580v4",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1005.4580v4",
+  "contains": [
+    "library/arxiv-1005.4580v4/sections/sec-front-matter",
+    "library/arxiv-1005.4580v4/sections/sec-000",
+    "library/arxiv-1005.4580v4/sections/sec-001",
+    "library/arxiv-1005.4580v4/sections/sec-002",
+    "library/arxiv-1005.4580v4/sections/sec-003",
+    "library/arxiv-1005.4580v4/sections/sec-004",
+    "library/arxiv-1005.4580v4/sections/sec-005",
+    "library/arxiv-1005.4580v4/sections/sec-006",
+    "library/arxiv-1005.4580v4/sections/sec-007",
+    "library/arxiv-1005.4580v4/sections/sec-008",
+    "library/arxiv-1005.4580v4/sections/sec-009",
+    "library/arxiv-1005.4580v4/sections/sec-010",
+    "library/arxiv-1005.4580v4/sections/sec-011",
+    "library/arxiv-1005.4580v4/sections/sec-012",
+    "library/arxiv-1005.4580v4/sections/sec-013",
+    "library/arxiv-1005.4580v4/sections/sec-014",
+    "library/arxiv-1005.4580v4/sections/sec-015",
+    "library/arxiv-1005.4580v4/sections/sec-016",
+    "library/arxiv-1005.4580v4/sections/sec-017",
+    "library/arxiv-1005.4580v4/sections/sec-018",
+    "library/arxiv-1005.4580v4/sections/sec-019",
+    "library/arxiv-1005.4580v4/sections/sec-020",
+    "library/arxiv-1005.4580v4/sections/sec-021",
+    "library/arxiv-1005.4580v4/sections/sec-022",
+    "library/arxiv-1005.4580v4/sections/sec-023",
+    "library/arxiv-1005.4580v4/sections/sec-024"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page (https://export.arxiv.org/abs/1005.4580v4), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/1005.4580v4 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+    "written_by": "F16n ingest (session_01EucfRnGJKhaT2dpdYA3AsQ)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1005.4580v4",
+    "title_source": "slug",
+    "source_file": "1005.4580v4.pdf",
+    "source_sha256": "1005295c08740ce60f81662e92d106f593196e6b2e2292b8134e46d68cba42cf",
+    "pages": 16,
+    "arxiv": {
+      "id": "1005.4580",
+      "version": "4",
+      "primary_class": "math.CO",
+      "stamp_date": "2 Mar 2011"
+    },
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

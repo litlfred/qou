@@ -193,20 +193,10 @@ No further parameters exist because:
 
 ## Comparison with the Standard Model
 
-The Standard Model has **19 free parameters** (6 quark masses,
-3 lepton masses, 3 CKM angles + 1 phase, 3 gauge couplings,
-Higgs mass, Higgs VEV, QCD theta angle).  The QOU framework
-replaces all 19 with **3** (one dimensionless ratio + two
-mass/energy scales), deriving the rest from the topology of
-the Bring surface $\Sigma_4$ and the Iwahori--Hecke algebra
-$H_n(R, q)$.
+The Standard Model has nineteen free parameters if the neutrinos are massless. Adding neutrino masses and lepton mixing raises the count to twenty-six, and twenty-six is the count used throughout this paper ([parameter ledger](#tbl:intro-sm-26-parameters)). Every one of them is an input that the Standard Model does not explain.
 
-The reduction from 19 to 3 is possible because:
-- **Particle content** is topological (from $\chi = -6$), not a
-  free choice
-- **Mass ratios** are knot invariants (from Vol and $\mathrm{tr}_M$),
-  not free parameters
-- **Coupling constants** are $R$-matrix eigenvalues (from $q$),
-  not independent inputs
-- **Mixing angles** are Clebsch--Gordan coefficients of the knot
-  eigenbasis decomposition
+The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic $\chi = -6$ of the Bring surface $\Sigma_4$, so the list of species is not a free choice. Second, mass ratios are knot invariants, built from the hyperbolic volume and the Markov trace $\mathrm{tr}_M$, so a ratio is computed rather than measured. Third, couplings are eigenvalues of the $R$-matrix of the Iwahori--Hecke algebra $H_n(R, q)$, so they are fixed once $q$ is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.
+
+What remains is a single dimensionless ratio and two scales: the three calibration inputs above. How far each of the twenty-six parameters has actually been derived from them is recorded sector by sector in the parameter ledger; several sectors, including quark and lepton mixing, are still open.
+
+This gives the framework a sharp test. Its claim is that three calibrations suffice. Any observable that needs a fourth calibration would falsify it.

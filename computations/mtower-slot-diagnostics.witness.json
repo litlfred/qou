@@ -1,0 +1,598 @@
+{
+  "engine": "mpmath+python-flint+sympy",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-01T14:09:41.705222+00:00",
+  "commitSha": "deb024d902072fe69b4721fc1f2c189ad921fefc",
+  "assertions": [
+    {
+      "name": "V:sum_w_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F11 colour_weight_hasSum; def:mass-tower-colour-fidelity item 3"
+    },
+    {
+      "name": "V:sum_w_numeric",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "same"
+    },
+    {
+      "name": "V:M_S(unknot)",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "Lean vacuum_forced_zero (F10k #10550); owner 2026-12-01 ~09:00Z (scored form S)"
+    },
+    {
+      "name": "V:M_D(unknot)",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "backup form D"
+    },
+    {
+      "name": "V:M_F(unknot)",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "backup form F (open-flags §Backups)"
+    },
+    {
+      "name": "V:S_range_floor",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "def:mass-tower-colour-fidelity"
+    },
+    {
+      "name": "Fr:cumulative_twist",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F12g #10582, Lean level_twist_ratio"
+    },
+    {
+      "name": "Fr:poincare_S_j",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F12g; Lean symmetriser_two"
+    },
+    {
+      "name": "Fr:euler_cable",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F12g (i): the slot is the symmetrised framed one-strand cable"
+    },
+    {
+      "name": "P+:exclusion_positive",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "Lean exclusion_pos (F12e)"
+    },
+    {
+      "name": "P+:bosonic_first_factor",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "Lean bosonic_factor_neg; owner 'Adopt P+'"
+    },
+    {
+      "name": "P+:fB(1)/f(1)",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F17 #10588 row 6"
+    },
+    {
+      "name": "Mo:molien_eq_tau0_plancherel",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F12i #10592; owner 'Extend Molien to the slot'; Lean molien_onerow_three"
+    },
+    {
+      "name": "Ka:kappa_T1_2H",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T1_3H",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T1_3He",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T1_4He",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T2_2H",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T2_3H",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T2_3He",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_T2_4He",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+    },
+    {
+      "name": "Ka:kappa_1_2H_crosscheck",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "unit": "bool",
+      "source": "F3d"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 30,
+  "computation": "mtower-slot-diagnostics",
+  "scriptFile": "mtower_slot_diagnostics.py",
+  "scriptHash": "0545b7937b86",
+  "scriptCommitSha": "8f921edc816c40749497287e89c3ee5585bc706c",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/mtower_slot_diagnostics.py"
+    ],
+    "reproduce": "python3 -u computations/mtower_slot_diagnostics.py"
+  },
+  "description": "M_tower F17w: DIAGNOSTIC, UNSCORED rows computing the derived slot and binding pieces on main: S-form vacuum, framing weights (F12g), P+ exclusion (F12e), Molien = tau_0 Plancherel (F12i), kappa_k cluster ratios (F3d). No fitting; parameter-free given q0. Split with F7b (mtower_diagnostics.py).",
+  "auditOnly": "docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+  "parameters": {
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "K_T1": 20,
+    "K_T2": 6
+  },
+  "data": {
+    "rows": [
+      {
+        "section": "V",
+        "name": "sum_w_exact",
+        "verdict": "DERIVED",
+        "value": "Sum_k [k+1]/[2]^k = [2]^2",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "sympy: 1/((1-q/[2])(1-1/(q[2]))) - [2]^2 == 0",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F11 colour_weight_hasSum; def:mass-tower-colour-fidelity item 3"
+      },
+      {
+        "section": "V",
+        "name": "sum_w_numeric",
+        "verdict": "DERIVED",
+        "value": "9.8182e-91",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "|Sum_(k<600) w_k - [2]^2| < 1e-60",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "same"
+      },
+      {
+        "section": "V",
+        "name": "M_S(unknot)",
+        "verdict": "DERIVED",
+        "value": "0.0",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "x_k(unknot) = 1 for every k, so M_S = M_D = 0 (piece-locality)",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "Lean vacuum_forced_zero (F10k #10550); owner 2026-12-01 ~09:00Z (scored form S)"
+      },
+      {
+        "section": "V",
+        "name": "M_D(unknot)",
+        "verdict": "DERIVED",
+        "value": "0.0",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "= -M_S",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "backup form D"
+      },
+      {
+        "section": "V",
+        "name": "M_F(unknot)",
+        "verdict": "NEGATIVE",
+        "value": "3.32817771070935164259264292627",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "[2]^2 f(1) != 0: the unsubtracted backup F violates piece-locality",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "backup form F (open-flags §Backups)"
+      },
+      {
+        "section": "V",
+        "name": "S_range_floor",
+        "verdict": "DERIVED",
+        "value": "-3.32817771070935164259264292627",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/MassStatesDownstream.lean (colour_weight_sum); computations/probes/mtower/f10k_levels_vacuum.lean (vacuum_forced_zero)",
+        "check": "every S-mass lies in [-[2]^2 f(1), 0] (x_k in (0,1], f increasing)",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "def:mass-tower-colour-fidelity"
+      },
+      {
+        "section": "Fr",
+        "name": "cumulative_twist",
+        "verdict": "DERIVED",
+        "value": "prod_(m<j) K_m = q^(-j^2), j = 0..8",
+        "canonical": "computations/probes/mtower/f12g_framed_slot.lean",
+        "check": "sympy exact",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F12g #10582, Lean level_twist_ratio"
+      },
+      {
+        "section": "Fr",
+        "name": "poincare_S_j",
+        "verdict": "DERIVED",
+        "value": "P_(S_j)(q^2) = q^(j(j-1)/2) [j]!, j = 0..7",
+        "canonical": "computations/probes/mtower/f12g_framed_slot.lean",
+        "check": "sympy: equals prod_m (1 + q^2 + ... + q^(2(m-1)))",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F12g; Lean symmetriser_two"
+      },
+      {
+        "section": "Fr",
+        "name": "euler_cable",
+        "verdict": "DERIVED",
+        "value": "4.1155e-85",
+        "canonical": "computations/probes/mtower/f12g_framed_slot.lean",
+        "check": "exp(f(x)/h) = Sum_j (x/h)^j / P_(S_j)(q^2) at x = 1/3, 1, 5/2; rel < 1e-60",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F12g (i): the slot is the symmetrised framed one-strand cable"
+      },
+      {
+        "section": "P+",
+        "name": "exclusion_positive",
+        "verdict": "DERIVED",
+        "value": "27837307869362.076615",
+        "canonical": "computations/probes/mtower/f12e_slot_statistics.lean",
+        "check": "prod_m (1 + x q^-(2m+1)) > 0 at x = 22.6",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "Lean exclusion_pos (F12e)"
+      },
+      {
+        "section": "P+",
+        "name": "bosonic_first_factor",
+        "verdict": "DERIVED",
+        "value": "-19.360753217399757723",
+        "canonical": "computations/probes/mtower/f12e_slot_statistics.lean",
+        "check": "1 - x/q < 0 at x = 22.6 > q0: the bosonic product changes sign",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "Lean bosonic_factor_neg; owner 'Adopt P+'"
+      },
+      {
+        "section": "P+",
+        "name": "fB(1)/f(1)",
+        "verdict": "DIAGNOSTIC",
+        "value": "1.9152809924089078826",
+        "canonical": "computations/probes/mtower/f12e_slot_statistics.lean",
+        "check": "bosonic backup slot value relative to exclusion (diagnostic)",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F17 #10588 row 6"
+      },
+      {
+        "section": "Mo",
+        "name": "molien_eq_tau0_plancherel",
+        "verdict": "DERIVED",
+        "value": "m_lam = mu_lam, Sum = 1, m_(n) = 1/P_(S_n)(q^2), n <= 7",
+        "canonical": "computations/probes/mtower/f12i_molien_onerow.lean",
+        "check": "sympy exact",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F12i #10592; owner 'Extend Molien to the slot'; Lean molien_onerow_three"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T1_2H",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.34139211383",
+          "3.13618051371",
+          "15.8898809456",
+          "80.7169698324",
+          "88.2002511232",
+          "33.9317964673",
+          "13.3775074572",
+          "7.5832964267",
+          "5.34169135794",
+          "4.07981391941",
+          "3.2101969593",
+          "2.60183180763",
+          "2.23356950282",
+          "2.09797006284",
+          "2.17781395309",
+          "2.44658697501",
+          "2.87457958634",
+          "3.43413537363",
+          "4.10250343469",
+          "4.86265805857"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..20; colours with kappa < 1 (S binds): 0; B_cd(K = 20) = -0.0333858866708",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T1_3H",
+        "verdict": "NEGATIVE",
+        "value": [
+          "2.04442616919",
+          "5.76414954301",
+          "55.8283174337",
+          "371.258010582",
+          "276.021098327",
+          "68.9280450853",
+          "20.7628937814",
+          "11.309326865",
+          "8.92872571316",
+          "8.14061575609",
+          "7.84064215686",
+          "8.0062091124",
+          "9.17745139849",
+          "12.6074458912",
+          "21.1751610495",
+          "41.6951226674",
+          "89.8817315074",
+          "200.45015344",
+          "447.19773886",
+          "982.393323424"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..20; colours with kappa < 1 (S binds): 0; B_cd(K = 20) = -0.00982486273243",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T1_3He",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.66262496383",
+          "2.35289343411",
+          "6.78407012359",
+          "24.7565348142",
+          "18.0752747003",
+          "5.93448553107",
+          "2.53197286382",
+          "1.76068883982",
+          "1.67899219359",
+          "1.8689329075",
+          "2.25465590632",
+          "2.89889413211",
+          "4.03978184903",
+          "6.25694334876",
+          "10.8254273652",
+          "20.4210431866",
+          "40.5001798253",
+          "81.9714150161",
+          "166.330341361",
+          "335.473485616"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..20; colours with kappa < 1 (S binds): 0; B_cd(K = 20) = -0.00823297242684",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T1_4He",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.93614793407",
+          "3.32849987385",
+          "24.6985727178",
+          "180.340723884",
+          "112.952547551",
+          "21.0923493998",
+          "5.46548183019",
+          "2.95262743036",
+          "2.53687853388",
+          "2.66337379427",
+          "3.05614014321",
+          "3.79393222573",
+          "5.34951962806",
+          "9.0979918542",
+          "18.9783521729",
+          "46.4696272928",
+          "124.580836925",
+          "345.345022928",
+          "956.86343293",
+          "2608.1047008"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..20; colours with kappa < 1 (S binds): 0; B_cd(K = 20) = -0.00199002814338",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T2_2H",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.34139211383",
+          "3.13618051371",
+          "15.8898809456",
+          "80.7169698324",
+          "88.2002511232",
+          "33.9317964673"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..6; colours with kappa < 1 (S binds): 0; B_cd(K = 6) = -0.0331954529671",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T2_3H",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.74811563742",
+          "6.02780555004",
+          "83.2932370784",
+          "912.663657625",
+          "1035.26337241",
+          "345.515051012"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..6; colours with kappa < 1 (S binds): 0; B_cd(K = 6) = -0.00759373356642",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T2_3He",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.46968031686",
+          "2.47086600929",
+          "10.0017780027",
+          "58.2319673699",
+          "60.5457893544",
+          "23.8383005154"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..6; colours with kappa < 1 (S binds): 0; B_cd(K = 6) = -0.0062809499323",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_T2_4He",
+        "verdict": "NEGATIVE",
+        "value": [
+          "1.90654824583",
+          "4.65171441781",
+          "51.7322055057",
+          "645.303943103",
+          "594.430375985",
+          "133.176565979"
+        ],
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "k = 1..6; colours with kappa < 1 (S binds): 0; B_cd(K = 6) = -0.00196801840779",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d #10573 (cluster ruling), qou-5a9z block engine"
+      },
+      {
+        "section": "Ka",
+        "name": "kappa_1_2H_crosscheck",
+        "verdict": "DIAGNOSTIC",
+        "value": "1.34139211382601",
+        "canonical": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md",
+        "check": "matches f3d_cluster_kappa (TL route) to 1e-9",
+        "passed": true,
+        "status": "diagnostic-unscored",
+        "source": "F3d"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

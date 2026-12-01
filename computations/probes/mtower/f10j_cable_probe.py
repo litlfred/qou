@@ -19,6 +19,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 import f2c_gg_bond_links_probe as F2C  # noqa: E402  (q0, nucleon words, H_n engine X)
 
 import sympy as sp  # noqa: E402
@@ -26,7 +29,7 @@ import sympy as sp  # noqa: E402
 mp, X, M = F2C.mp, F2C.X, F2C.M
 q, h = F2C.q, F2C.h
 ONE, ZERO = mp.mpf(1), mp.mpf(0)
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "3He": mp.mpf("7.718043"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry, AME2020
 
 
 def e(v, d=12):

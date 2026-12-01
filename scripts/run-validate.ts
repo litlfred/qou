@@ -157,6 +157,41 @@ try {
   process.exit(1);
 }
 
+/**
+ * The committed `references.bib` must be what `references.ts` generates.
+ *
+ * The paper PDF copies the root `references.bib`, so a stale copy turns every
+ * new reference into an undefined citation. On 2026-12-01 the PDF refused to
+ * publish for exactly that reason (#10693): three cited keys were absent from
+ * the committed bib. It could not be regenerated, because parallel sessions had
+ * written colliding ledger positions into the bib attestation store, and the
+ * platform loader refuses a store with duplicate positions. Nothing here noticed
+ * either fact, because `check-references-bib.ts` was not run by any gate.
+ *
+ * So check both: positions first (its message names the repair command), then
+ * bib drift (exit 0 current, 1 drift, 2 could not regenerate).
+ */
+{
+  const run = (cmd: string[]) => {
+    const p = Bun.spawnSync(cmd, { cwd: resolve(import.meta.dir, ".."), stdout: "pipe", stderr: "pipe" });
+    return { code: p.exitCode ?? 2, out: (p.stdout.toString() + p.stderr.toString()).trim() };
+  };
+  const pos = run(["python3", "-I", "scripts/repair-bib-attestation-positions.py"]);
+  if (pos.code !== 0) {
+    console.error("  ✗ bib attestation store has duplicate ledger positions (references.bib cannot be regenerated):");
+    console.error(pos.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    process.exit(1);
+  }
+  const bibSync = run(["bun", "run", "scripts/check-references-bib.ts"]);
+  if (bibSync.code !== 0) {
+    console.error("  ✗ references.bib is not what folio/schema/references.ts generates (the PDF build copies it):");
+    console.error(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    console.error("    fix: bun run scripts/check-references-bib.ts --write");
+    process.exit(1);
+  }
+  console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
+}
+
 const result = await validateObjects(dir, { strict });
 
 // Run subject-matter audience + negative-voice + audit-update warning pass on `dir` (Bean qou-nvqa).

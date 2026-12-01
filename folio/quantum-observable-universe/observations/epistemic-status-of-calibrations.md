@@ -1,6 +1,6 @@
 The three-calibration discipline ([Three-calibration discipline ($m_e$, $m_\mu$, $m_\pi$) aligned to (co)homological data](#def:three-calibration-discipline)) uses $m_e$, $m_\mu/m_e$, and $m_\pi$ as CODATA/PDG inputs. It maps them bijectively to three cohomological data of the Bring Hodge structure $H^1 = 2(W \otimes \mathrm{sgn})$ ([sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)): the $W$-plane scale, the $W$-plane modulus, and the orthogonal $\mathrm{Vol}(\mathrm{Hopf})=0$ :refterm[meson]{#categorical-meson} class. This remark states the epistemic status of each input.
 
-The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. The CAL-2 modulus is most precisely pinned by $m_\mu/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ provides a $0.17\%$ cross-check. CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
+The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. The CAL-2 modulus is most precisely pinned by $m_\mu/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
 
 No fourth calibration or numerological substitution is introduced. The clauses of [Exactly three calibration inputs](#conj:three-calibration-inputs) remain in force.
 
@@ -10,8 +10,8 @@ CAL-1 has two roles:
 
 | Role | Type | Status |
 |---|---|---|
-| Unit of mass (MeV $\leftrightarrow$ natural units) | dimensional convention | **unit choice** |
-| Numerical value $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2}) / \hbar_q^2 \approx 112$ | dimensionless | **cohomologically derived** |
+| Unit of mass (MeV $\leftrightarrow$ natural units) | dimensional convention | :refterm[calibration]{#estimate-status-calibration} (unit) |
+| Numerical value $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2}) / \hbar_q^2 \approx 112$ | dimensionless | :refterm[derived]{#estimate-status-derived} |
 
 The framework requires the conversion factor $m_e(\text{MeV})/m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV. This is a unit choice, not a fundamental constant.
 
@@ -35,7 +35,7 @@ The paragraph above argues that the muon is the *structurally* preferred anchor.
 
 | Layer | Pins $q_0$ on | $q_0$ | Status of $m_\mu$ |
 |---|---|---|---|
-| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- CAL-2 proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | anchor input (on hold); exact *by construction* |
+| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- CAL-2 proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | :refterm[calibration]{#estimate-status-calibration} (on hold); :refterm[by construction]{#estimate-status-by-construction} |
 | Active (Physical-Observations proton pin) | $m_p/m_e$ | $1.1099785827513808\ldots$ | computed, :refterm[conditional]{#estimate-status-conditional} on the muon-ratio relation, :refterm[discrepant]{#estimate-status-discrepant} ($+211.21\;\mathrm{ppb}$, $+9.70\sigma$) |
 
 The two differ by $\approx 11.6$ ppb — the $\mu$–$p$ tension itself. Production compute takes the experimental pin, for one reason: $m_p/m_e$ is known to $0.017$ ppb against the muon ratio's $22$ ppb, so pinning there puts the unavoidable theory residual where it costs least. Anchoring on the muon instead would leave the proton wrong by $\approx 1.4 \times 10^{4}\,\sigma$; anchoring on the proton leaves the muon wrong by $9.5\sigma$. Neither is a free choice, and the arithmetic — not a preference — selects the second.
@@ -53,18 +53,17 @@ CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi
 
 The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$.
 
-- The leading-order $\Delta$ base $\mathfrak{Q}_\beta = |\varepsilon(\Delta)| \cdot \mathfrak{E}_0$ evaluates $\varepsilon$ as the Markov trace at $z = q^3/(q^2+1)$. With the tower-summed $\mathfrak{E}_0$ this gives $0.4491$ MeV, a $-42.59\%$ residual ($0.4447$ MeV with the order-zero $\mathfrak{E}_0$), with the $z = q^3/(q^2+1)$ $c_k$ ladder still open. The scored value applies the $T^3$ weight split of the $z = q^3/(q^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$ and gives $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)). The $\Delta$ value is kept as an unscored comparison.
-- The +0.17% match of the retired Form A ($\varepsilon$ weighting every basis element by $1$, the trace at $z = 1$) is either a truncation residual or an aether artefact. It is kept only as a historical cross-check.
+- Values and status of the reproduction: see [calibration inputs](#rem:calibration-inputs).
 - Higher-order corrections correspond to traces over Khovanov-Rozansky strata.
 
 ## Summary table
 
 | CAL | Pinned quantity | Cohomological derivation candidate | Status |
 |---|---|---|---|
-| CAL-1 | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | **unit-choice + derived** |
-| CAL-2 | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | **proton pin active; $\Delta_{\mu p}$ open** |
-| CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | **genuine input** |
-| *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | **open** |
+| CAL-1 | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | :refterm[calibration]{#estimate-status-calibration} (unit) and :refterm[derived]{#estimate-status-derived} (value) |
+| CAL-2 | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | :refterm[calibration]{#estimate-status-calibration} (proton pin); $\Delta_{\mu p}$ :refterm[open]{#estimate-status-open} |
+| CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | :refterm[calibration]{#estimate-status-calibration} |
+| *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | :refterm[open]{#estimate-status-open} |
 
 ## Scope exclusions
 
@@ -78,4 +77,4 @@ It structuralizes the framework's calibrations.
 
 ## Significance
 
-The framework aims to reduce the Standard Model's 19 free parameters to a single unit choice, a categorically extracted $q_0$, and a derived hadronic residual.
+The framework aims to reduce the Standard Model's 26 free parameters (19 without neutrino masses and mixing) to a single unit choice, a categorically extracted $q_0$, and a derived hadronic residual.

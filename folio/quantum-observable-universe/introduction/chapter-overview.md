@@ -13,7 +13,7 @@ $$
 $$
 In this language the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical **Dirac operator**, which blends the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
 $$
-  \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla.
+  \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla \colon A \to A.
 $$
 At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the **[categorical Lagrangian](#def:categorical-lagrangian)**, an endomorphism of $A$:
 $$
@@ -44,7 +44,7 @@ $$
   \frac{\mathfrak{m}_\mu}{m_e} = \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}}, \qquad \hbar_q = 1 - q^{-1}.
 $$
 
-Active computations fix the :refterm[aether]{#aether} modulus $q_0 \approx 1.10997858$ solely on the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$. The figure-eight relation above is held on hold as an open rederivation target on the two-component link ladder, so evaluating $\mathrm{Vol}(4_1)/\hbar_{q_0}^{2}$ against the measured $m_\mu/m_e$ serves as a forward comparison ($+211.2\;\mathrm{ppb}$, corresponding to an $11.6\;\mathrm{ppb}$ shift in $q_0$; [which pin the numbers use](#rem:epistemic-status-of-calibrations)).
+The :refterm[aether]{#aether} parameter $q_0 \approx 1.10998$ is fixed by the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$. The muon relation above is pending; its status is explained in [the epistemic status of the calibrations](#rem:epistemic-status-of-calibrations).
 
 [*Bring's Surface*](#chap:brings-surface) develops the geometry of the genus-four curve $\Sigma_4$ with $\chi_{\mathrm{eu}} = -6$, first Betti number $b_1 = 8$, hyperbolic Gauss–Bonnet area $12\pi$ under its $(2,4,5)$ tiling, and maximal automorphism group $S_5$. Its colour tubes provide coordinates for spacetime and electromagnetic fields, while embeddable torus knots span the homology basis and saturate at genus four.
 

@@ -11,7 +11,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import QOU.Core.QStep
 
 /-!
 # Categorical Hamiltonian, Phase-Space Legendre Transform, Worldline `E = m c_q²`, and LP Shadow-Price Bridge
@@ -636,7 +635,8 @@ theorem kantorovich_lp_attained_on_min_sector {K : Type*} [Field K] {ι : Type*}
 def planckTickChart {K : Type*} [Field K] (q : K) : K := q / (q - 1)
 
 /-- Per-step Reeb share / quantum Planck constant `ħ_q = 1 - q⁻¹`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
+
 /-- Electronic / hadronic per-tick energy scale `E₀(q) = m_e / (q * (q - 1))`. -/
 def hadronicScaleChart {K : Type*} [Field K] (m_e q : K) : K := m_e / (q * (q - 1))
 

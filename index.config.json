@@ -50,6 +50,8 @@
             "site:export",
             "site:relink",
             "site:accuracy",
+            "site:beans",
+            "site:qa",
             "site:lean",
             "site:realisations",
             "site:papers",
@@ -63,14 +65,14 @@
           ]
         }
       },
-      "_site_comment": "The recipe (cat-harness-tools build-instance-site.ts): site:document writes the Documents landing and one interactive page per paper at en/<slug>/ (folio-assistant-core build-document-site.ts; qou, ugb, leitner2005). The site steps run on the built site: the LaTeX PDF as each paper's export (en/<slug>/export/<slug>-latest.pdf), the accuracy scorecard (/en/accuracy/; no redirect from the old /accuracy/, owner 2026-11-28 \"clean break\"), the work plan (/beans/), the integrated QA panel (/qa/), the Lean library render (/lean/: the stored render for now; owner ruling 2026-11-24 \"2 verso\" moves it to the Verso tool, so it is one declared slot, scripts/site-step.sh lean), the /papers/<slug>/ redirects, and CONTRIBUTING and LICENSE. keep: [papers] because papers/ on gh-pages belongs to paper-pdf.yml (scripts/publish-paper-pdf.sh writes papers/<slug>/<slug>.pdf, .json and .flat.tex there). Without it every root publish replaced the branch and deleted the paper PDF that the README links and the export step reads (from 2026-11-27 22:13Z, the first root publish by this recipe). A kept entry is not overwritten by the build, so the redirects site:papers writes reach gh-pages only for a paper whose papers/<slug>/ is not there yet. coverage is `report` because the work plan and QA writers ship in cat-harness-tools#2511/#2512, not yet on the pinned platform; flip it to `refuse` once they are. links is `report` (owner ruling 2026-11-27: no red gates except JSON-LD KG publication); unresolved links are listed in the run log and fixed after."
+      "_site_comment": "The recipe (cat-harness-tools build-instance-site.ts): site:document writes the Documents landing and one interactive page per paper at en/<slug>/ (folio-assistant-core build-document-site.ts; qou, ugb, leitner2005). The site steps run on the built site: the LaTeX PDF as each paper's export (en/<slug>/export/<slug>-latest.pdf), the accuracy scorecard (/en/accuracy/; no redirect from the old /accuracy/, owner 2026-11-28 \"clean break\"), the work plan (/en/beans/; no redirect from /beans/, owner 2026-12-01 \"clean break\"; read from cat/cat-harness/beans), the integrated QA panel (/en/qa/; no redirect from /qa/, owner 2026-12-01 \"clean break\"; read from cat/cat-harness/qa-reports), the Lean library render (/lean/: the stored render for now; owner ruling 2026-11-24 \"2 verso\" moves it to the Verso tool, so it is one declared slot, scripts/site-step.sh lean), the /papers/<slug>/ redirects, and CONTRIBUTING and LICENSE. keep: [papers] because papers/ on gh-pages belongs to paper-pdf.yml (scripts/publish-paper-pdf.sh writes papers/<slug>/<slug>.pdf, .json and .flat.tex there). Without it every root publish replaced the branch and deleted the paper PDF that the README links and the export step reads (from 2026-11-27 22:13Z, the first root publish by this recipe). A kept entry is not overwritten by the build, so the redirects site:papers writes reach gh-pages only for a paper whose papers/<slug>/ is not there yet. coverage is `report` because the work plan and QA writers ship in cat-harness-tools#2511/#2512, not yet on the pinned platform; flip it to `refuse` once they are. links is `report` (owner ruling 2026-11-27: no red gates except JSON-LD KG publication); unresolved links are listed in the run log and fixed after."
     },
     {
       "name": "folio-assistant-sci",
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
+          "ref": "aab7e4fdf27504e0d7862948b8f9cc65885d4a44",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -94,9 +96,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-30",
-              "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
-              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
+              "on": "2026-12-01",
+              "ref": "aab7e4fdf27504e0d7862948b8f9cc65885d4a44",
+              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2b\", in reply to \"type go here and I'll merge [core#927], re-pin the platform layers in qou, and publish\". Re-pins cat-harness-tools to #2594 (link check decodes entities; QA page links only drawn sections), core to #927 (each bibliography reference served at its IRI, ruling 2A) and sci to #258 (a Lean declaration's IRI is its page, ruling 3A)."
             }
           }
         }
@@ -107,7 +109,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "947d352569c5e7d9c1a5c6b22d59c5ea2501a968",
+          "ref": "bebd361ffc54fdc88925674c6e7cb4a2c1a62558",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,9 +130,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-30",
-              "ref": "947d352569c5e7d9c1a5c6b22d59c5ea2501a968",
-              "evidence": "litlfred 2026-11-30 ~13:15Z, \"merge+repin + 8hrs\" (an 8-hour grant to merge and re-pin), after selecting \"core#926 INDEX.md preamble\" on the merge card: re-pin core to the merged core#926 so qou's landing renders a root INDEX.md as its preamble."
+              "on": "2026-12-01",
+              "ref": "bebd361ffc54fdc88925674c6e7cb4a2c1a62558",
+              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2b\", in reply to \"type go here and I'll merge [core#927], re-pin the platform layers in qou, and publish\". Re-pins cat-harness-tools to #2594 (link check decodes entities; QA page links only drawn sections), core to #927 (each bibliography reference served at its IRI, ruling 2A) and sci to #258 (a Lean declaration's IRI is its page, ruling 3A)."
             }
           }
         }
@@ -169,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
+          "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -187,9 +189,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-30",
-              "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
-              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
+              "on": "2026-12-01",
+              "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
+              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2\" then \"2b\". Re-pins cat-harness-tools to #2595, which implements 1B (value nodes in values.jsonld mint no IRI) and 2B (a doc shell leaves out the host's provenance logs)."
             }
           }
         }

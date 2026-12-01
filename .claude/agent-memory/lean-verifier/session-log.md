@@ -562,3 +562,18 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - BASELINE (2026-11-30): restore 4m37s wall -> 3697 mathlib + 3465 QOU + gap 91643168ca5 + refresh bedc1a000a1. `lean-direct-cone.sh <10 modules> -k -j3`: 33-module cone, 20 built / 13 up-to-date, 82 s.
 - STABLE: all-local-decls axiom sweep in one go: append an `#eval show CommandElabM Unit` looping `env.constants.map₂` with `Lean.collectAxioms` to a scratch COPY; flags sorryAx/ofReduceBool too. Works for probes outside the tree (plain `lean`, no `-o`).
 - STABLE: `QCalculus.lean` and `MathlibExt.lean` roots import NOTHING; those libs are glob-only (`X.+`). "Imported by the root" is false for every module in them yet each is built by `lake build <Lib>`.
+- 2026-12-01 (f10o free-neutron probe): root mathlib 3744 oleans already present, no restore needed.
+  Leaked `/tmp/tmp.O08o4KCZvm` (1.85 GB, 3697 mathlib oleans) also lacks `Mathlib.olean` — re-confirms
+  the aggregator is never cached. Verified via scratch copy with narrowed imports
+  (`BigOperators.Group.Finset` + `Data.Real.Basic` + `Tactic`): EXIT 0, std-3 axioms, 156 s wall (cold oleans).
+
+## 2026-12-01 — f12f_ladder_fuchsian.lean probe (Mathlib.Tactic only)
+- TRAP: root `.lake/` ABSENT, but per-paper `folio/quantum-observable-universe/lean/.lake/packages/mathlib` held **6996** Mathlib oleans (full set, mtime today, written by the SessionStart bg `lake build`, which was mid-run on MathlibExt). `scripts/verify-lean-direct.sh` only globs ROOT `.lake/packages`, so it would find no Mathlib. No 1.7 GB restore needed: set `LEAN_PATH` to each per-paper `.lake/packages/*/.lake/build/lib/lean` and run `lean -DautoImplicit=false -s 65536` directly. 2.9 s wall.
+- Error seen: `field_simp` now closes `a*b = c*d` field goals outright; a trailing `ring` errors `No goals to be solved`.
+
+## 2026-12-01 — mtower F18b/F18c probes (standalone Mathlib-only files)
+- **STABLE** fresh container: `LEAN_CACHE_NO_ADDONS=1 scripts/lean-cache-restore.sh` exit 0 in ~2 min (3698 mathlib + 3465 QOU oleans); LEAN_PATH = every `.lake/packages/*/.lake/build/lib/lean`.
+- **TRAP** `!![…]` needs `import Mathlib.LinearAlgebra.Matrix.Notation` (at mathlib f897ebcf72 there is NO `Mathlib.Data.Matrix.Notation`); without it: `unexpected token ';'; expected ']'` and every later goal shows `sorry () i j`.
+- **TRAP** inside `first | ring | linear_combination …`, `ring` does NOT fail when it can't close the goal (falls back to `ring_nf`, "Try this: ring_nf"), so later alternatives never run. Use `ring1`.
+- **TRAP** entrywise `fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_*]` on 6x6..8x8 triple products exceeds 200000 heartbeats per declaration; `set_option maxHeartbeats 4000000 in` fixed it (8x8: ~110 s).
+- **TRAP** `simp [Matrix.diagonal]` unfolds to `vecHead fun i j => if …`; use `Matrix.diagonal_apply` (+ `Matrix.vecMul, dotProduct`).

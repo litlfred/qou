@@ -1,0 +1,313 @@
+"""Derived colour-fidelity mass tower (PROVISIONAL production form): light-nucleus binding.
+
+Owner, 2026-11-30 (~22:45Z, relayed by the M_tower lead): the derived mass tower is adopted provisionally for
+production and shown in the accuracy tables; "keep researcing even though adopted... it is provisiional".
+Nothing is fitted: every number below is computed from the ruled words at the proton pin q_0.
+
+Formula (provisional):
+    M_S(W)    = Sum_{k>=1} tau(P_k) (f(1/R^_k(W)) - f(1)),   tau(P_k) = [k+1]/[2]^k   (S: vacuum 0, M_S <= 0),
+    f(x)      = h Sum_{m>=0} ln(1 + x q^-(2m+1))  (= -Li_2^q(-x)),   h = q - 1/q,
+    R^_k(W)   = [k+1]^n J_k(W^dag W) / J_k(W)^2  (coloured trace in the normalised Markov state; F10h),
+    vacuum form S (owner ruling 2026-12-01, consistent with the adopted stretch principle; supersedes D of 2026-11-30;
+    D = -S and the unsubtracted F are kept as flagged, unscored backups),
+    B         = M(free) - M(bound) = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]   (piece-local; F10h/F11b),
+with the gamma-gamma bond V(s)^3, the production nucleon order and the cells P (typed p/n nucleon words) and G
+(bare V^3 nucleon, p = n), as in computations/probes/mtower/f11b_derived_form_probe.py.
+
+Truncation. 1/R^_k <= 1 (Cauchy-Schwarz) and f is increasing, so -f(1) <= f(1/R^_k) - f(1) <= 0; the tail beyond K
+is at most f(1) Sum_{k>K} tau(P_k) <= f(1) T(K), T(K) := ((q^2+1)/(q^2-1)) q^2 rho^(K+1), rho = q^2/(q^2+1)
+(Lean: QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534, F8: error <= f(1) T(K) for the subtracted form). Each M_S
+is off by at most f(1) T(K) (all neglected terms have one sign), so each bond term is off by at most f(1) T(K), and B by
+at most (A-1) f(1) T(K).
+
+Coloured traces: computations/mtower_fusion_engine.py (fusion-basis q-6j engine, arb balls), cross-checked here
+against the F6b engine at k = 1, 2, 3 on every piece.
+
+MeV multiplier: Q_beta(n) = m_n - m_p - m_e (codata_2022_source), the same unit F10h/F11b used. The ruled trace-pipeline
+row of ACCURACY.md Table 3.2a uses the tower-summed E_0 (qbeta_e0.tower_summed) instead; the witness carries both,
+and the chart-free ratios B_3/B_2, B_4/B_2 do not depend on the choice. Neither unit is derived (lead, F12 O7).
+
+Run from the repository root:
+    python3 computations/mtower_colour_fidelity.py [K]        (default K = 20)
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from decimal import Decimal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+for _p in (str(HERE), str(HERE / "substrate"), str(HERE / "qbeta"), str(HERE / "probes" / "mtower"),
+           str(REPO / "tools" / "qou-substrate" / "python")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import mpmath as mp  # noqa: E402
+
+WORK_DPS = 90
+OUT_DPS = 40
+
+import f2c_gg_bond_links_probe as F2C  # noqa: E402  (ruled words, bond, cells; F6b engine for the cross-check)
+
+mp.mp.dps = WORK_DPS  # the probe chain sets its own COMPUTE_DPS on import; restore ours
+
+import codata_2022_source as CODATA  # noqa: E402
+import mtower_fusion_engine as E  # noqa: E402
+import qbeta_e0  # noqa: E402
+from flint import arb  # noqa: E402
+from _li_2_q_util import load_q_50dps  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
+X = F2C.X
+K_DEFAULT = 20
+MEV_UNIT = "Q_beta(n)"          # the one place the scorecard's MeV unit is chosen (owner call, F12 O7)
+NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
+AME_PATH = REPO / "computations" / "data" / "ame2020.json"
+
+
+def fmt(v, d=OUT_DPS):
+    return mp.nstr(v, d)
+
+
+def ame_binding_mev(Z: int, A: int) -> mp.mpf:
+    raw = json.loads(AME_PATH.read_text(), parse_float=str)
+    for e in raw["entries"]:
+        if int(e["Z"]) == Z and int(e["A"]) == A:
+            return mp.mpf(str(Decimal(e["binding_energy_per_A_keV"]) * A / Decimal(1000)))
+    raise KeyError((Z, A))
+
+
+def to_mp(a: arb) -> mp.mpf:
+    return mp.mpf(a.mid().str(WORK_DPS, radius=False))
+
+
+def rel_rad(a: arb) -> mp.mpf:
+    return mp.mpf(a.rad().str(5, radius=False)) / abs(to_mp(a))
+
+
+def main() -> int:
+    t0 = time.time()
+    K = int(sys.argv[1]) if len(sys.argv) > 1 else K_DEFAULT
+    q = load_q_50dps()[0]
+    h = q - 1 / q
+    E.set_q(mp.nstr(q, WORK_DPS))
+    H = E.Q() - 1 / E.Q()
+
+    def br(m):
+        return (q ** m - q ** -m) / h
+
+    def f(x):
+        # h Sum_m ln(1 + x q^-(2m+1)); terms below 10^-(WORK_DPS+5) dropped (geometric, ratio q^-2)
+        tot, m, step = mp.mpf(0), 0, q ** -2
+        t = x / q
+        while True:
+            term = mp.log1p(t)
+            tot += term
+            if term < mp.mpf(10) ** (-(WORK_DPS + 5)):
+                break
+            t *= step; m += 1
+        return h * tot
+
+    f_li2 = F2C.M.tower_term_li2q  # -Li_2^q(-x), production definition, for the identity check
+    f_check = max(abs(f(x) - f_li2(x)) for x in (mp.mpf("0.1"), mp.mpf("0.5"), mp.mpf(1)))
+
+    def conv(w):
+        out = []
+        for c, d, g in X.shift(w)[0]:
+            assert abs(c - 1) < mp.mpf(10) ** -60
+            out.append((1, arb(mp.nstr(d, WORK_DPS)), g))
+        return out
+
+    pieces = {"p": F2C.WP, "n": F2C.WN, "G": F2C.WG,
+              "bond.p": F2C.bond(0) + F2C.shifted(F2C.WP, 1),
+              "bond.n": F2C.bond(0) + F2C.shifted(F2C.WN, 1),
+              "bond.G": F2C.bond(0) + F2C.shifted(F2C.WG, 1)}
+
+    # cross-check the fusion engine against F6b (k = 1..3; W^dag W at n = 4 only to k = 2, F6b is slow there)
+    xmax = mp.mpf(0)
+    for nm, w in pieces.items():
+        n = X.strands(X.shift(w)[0])
+        for ww, kmax in ((w, 3), (X.dag(w) + w, 3 if n == 3 else 2)):
+            for k in range(1, kmax + 1):
+                ref = F2C.Jw(ww, k, n)
+                mine = to_mp(E.J_hecke(conv(ww), k, n, H))
+                xmax = max(xmax, abs(mine - ref) / abs(ref))
+    print(f"fusion engine vs F6b (k <= 3): max rel dev {fmt(xmax, 5)}", flush=True)
+
+    tau = [None] + [br(k + 1) / br(2) ** k for k in range(1, K + 1)]
+    f1 = f(mp.mpf(1))
+    # Optional resume cache (QOU_MTOWER_CACHE=<json path>): J_k values per (piece, k), stored as decimal
+    # strings at WORK_DPS. It only saves recomputation after an interrupted run; the witness is the same.
+    import os
+    cache_path = os.environ.get("QOU_MTOWER_CACHE")
+    cache = json.loads(Path(cache_path).read_text()) if cache_path and Path(cache_path).is_file() else {}
+
+    def J_cached(key, cw, k, n):
+        ck = f"{key}|{k}"
+        if ck in cache:
+            v = cache[ck]
+            return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
+        a = E.J_hecke(cw, k, n, H)
+        mid, rr = to_mp(a), rel_rad(a)
+        if cache_path:
+            cache[ck] = {"mid": mp.nstr(mid, WORK_DPS), "relrad": mp.nstr(rr, 5)}
+            Path(cache_path).write_text(json.dumps(cache))
+        return mid, rr
+    R, M, radmax = {}, {}, mp.mpf(0)
+    for nm, w in pieces.items():
+        n = X.strands(X.shift(w)[0])
+        cw, cdw = conv(w), conv(X.dag(w) + w)
+        rs, mk, tot = [], [], mp.mpf(0)
+        for k in range(1, K + 1):
+            a, ra = J_cached(nm + ":W", cw, k, n)
+            b, rb = J_cached(nm + ":WdW", cdw, k, n)
+            radmax = max(radmax, ra, rb)
+            r = br(k + 1) ** n * b / a ** 2
+            rs.append(r)
+            tot += tau[k] * (f(1 / r) - f1)
+            mk.append(tot)
+        R[nm], M[nm] = rs, mk
+        print(f"  {nm:>7} (n={n}): M_K = {fmt(mk[-1], 20)}   R^_K = {fmt(rs[-1], 10)}   [{time.time() - t0:.0f}s]",
+              flush=True)
+
+    rho = q ** 2 / (q ** 2 + 1)
+    T_lean = (q ** 2 + 1) / (q ** 2 - 1) * q ** 2 * rho ** (K + 1)
+    T_exact = mp.nsum(lambda k: br(k + 1) / br(2) ** k, [K + 1, mp.inf])
+    qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
+    e0 = qbeta_e0.tower_summed(q=q)
+    m_e = mp.mpf(str(CODATA.M_E_MEV))
+    # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
+    # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
+    units = {"Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
+
+    cs = ("P", "G")
+    rows, Bdim = [], {}
+    for nm, Z, N in NUCLEI:
+        A = Z + N
+        order = F2C.flavours(Z, N)
+        for cell in cs:
+            b = mp.mpf(0)
+            for Y in order[1:]:
+                YY = "G" if cell == "G" else Y
+                b += M[YY][-1] - M["bond." + YY][-1]
+            Bdim[(nm, cell)] = b
+            err = (A - 1) * f1 * T_lean
+            ame = ame_binding_mev(Z, A)
+            row = {"nucleus": nm, "Z": Z, "N": N, "A": A, "cell": cell, "order": "".join(order),
+                   "B_dimensionless": fmt(b), "tail_error_bound_dimensionless": fmt(err),
+                   "AME_B_MeV": fmt(ame, 12)}
+            for u, val in units.items():
+                row[f"B_MeV_{u}"] = fmt(b * val)
+                row[f"err_MeV_{u}"] = fmt(err * val)
+                row[f"rel_dev_vs_AME_{u}"] = fmt((b * val - ame) / ame, 12)
+            # Unscored backups (owner 2026-11-30, "Keep alternatives as backups in flagged in audit"): D = -S
+            # (vacuum 0, masses >= 0; scored 2026-11-30, superseded 2026-12-01) and the unsubtracted F = Sum tau f.
+            # The f(1) terms cancel in B, so B_F = B_S = -B_D exactly; truncation bounds f(1) T(K) (D) and T(K) (F).
+            row["backup_vacuum_forms"] = {
+                "D_ge_0": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
+                           "tail_error_bound_dimensionless": fmt(err), "role": "unscored backup"},
+                "F_unsubtracted": {"B_dimensionless": fmt(b), "B_MeV_Q_beta(n)": fmt(b * qbeta),
+                                   "tail_error_bound_dimensionless": fmt((A - 1) * T_lean),
+                                   "role": "unscored backup"}}
+            row["scored_vacuum_form"] = "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+            rows.append(row)
+    ratios = {}
+    for cell in cs:
+        b2 = Bdim[("2H", cell)]
+        ratios[cell] = {"B3H_over_B2": fmt(Bdim[("3H", cell)] / b2, 20),
+                        "B3He_over_B2": fmt(Bdim[("3He", cell)] / b2, 20),
+                        "B4_over_B2": fmt(Bdim[("4He", cell)] / b2, 20)}
+    ame_ratios = {"B3H_over_B2": fmt(ame_binding_mev(1, 3) / ame_binding_mev(1, 2), 12),
+                  "B3He_over_B2": fmt(ame_binding_mev(2, 3) / ame_binding_mev(1, 2), 12),
+                  "B4_over_B2": fmt(ame_binding_mev(2, 4) / ame_binding_mev(1, 2), 12)}
+
+    for r in rows:
+        print(f"  {r['nucleus']:>4} {r['cell']}: B = {mp.nstr(mp.mpf(r['B_MeV_Q_beta(n)']), 10)} MeV (Q_beta)"
+              f" +/- {mp.nstr(mp.mpf(r['err_MeV_Q_beta(n)']), 3)}   AME {r['AME_B_MeV']}")
+    print("  ratios:", json.dumps(ratios), " AME:", json.dumps(ame_ratios))
+
+    wb = (WitnessBuilder("mtower-colour-fidelity", engine="mpmath+python-flint-arb")
+          .set_audit_only("docs/audits/2026-11-30-mtower-colour-fidelity-production.md")
+          .set_description(
+              "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - "
+              "f(1)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
+              "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). "
+              "No fitting.")
+          .add_parameter("K", K)
+          .add_parameter("work_dps", WORK_DPS)
+          .add_parameter("arb_prec_bits", 360)
+          .add_parameter("scorecard_mev_unit", MEV_UNIT)
+          .add_parameter("q0", fmt(q, 50))
+          .add_data("units_MeV", {u: fmt(v, 30) for u, v in units.items()})
+          .add_data("truncation", {
+              "K": K, "rho": fmt(rho, 30),
+              "T_lean_K": fmt(T_lean, 20),
+              "T_lean_statement": "Sum_{k>K} tau(P_k) <= ((q^2+1)/(q^2-1)) q^2 rho^(K+1)  "
+                                  "(QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534)",
+              "tail_sum_tau_exact": fmt(T_exact, 20),
+              "f_of_1": fmt(f1, 30),
+              "per_bond_bound_f1_times_T": fmt(f1 * T_lean, 20),
+              "per_bond_error_bound": "f(1) T_lean_K (dimensionless; D form); B error <= (A-1) f(1) T_lean_K",
+          })
+          .add_data("pieces", {nm: {"n": X.strands(X.shift(w)[0]),
+                                    "M_K": fmt(M[nm][-1]),
+                                    "backup_M_F_K": fmt(f1 * mp.fsum(tau[1:]) + M[nm][-1]),
+                                    "backup_M_D_K": fmt(-M[nm][-1]),
+                                    "M_by_K": [fmt(v, 20) for v in M[nm]],
+                                    "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
+          .add_data("rows", rows)
+          .add_data("chart_free_ratios", ratios)
+          .add_data("piece_locality", {
+              "statement": "B is piece-local: B = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]. In cell G every bond is the same "
+                           "piece, so B = (A-1) b(G) and B_3/B_2 = 2, B_4/B_2 = 3 by construction, at every K. The "
+                           "chart-free test fails by construction, not by truncation: a sum of pairwise bond terms "
+                           "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
+              "lean": "QOU.MassTheory.AmeBindingNotPairwise (ame_b3_ne_zero, ame_not_isPairwise)"})
+          .add_data("rulings_2026_11_30", {
+              "presentation_dependence": "The fidelity chart R^_k is presentation-dependent, not a braid-class "
+                                         "invariant: it is not conjugation-invariant at real q (F10l, PR #10551). "
+                                         "Every number here is for the fixed presentations listed in "
+                                         "fixed_presentations.",
+              "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
+                               "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
+                               "the universal stabilisation factor c(+-) of F10l does not apply.",
+              "vacuum": "S scored: M_S = Sum_k tau(P_k)(f(1/R^_k) - f(1)) <= 0, vacuum 0 (owner ruling 2026-12-01, "
+                        "consistent with the adopted stretch principle: binding grows with excess resistance; "
+                        "supersedes D = -S of 2026-11-30). D and the unsubtracted F are flagged, unscored backups. "
+                        "B_S = B_F = -B_D.",
+              "relaxable_assumptions": "Every ruled-but-underived principle used here (the stretch principle, the "
+                                       "vacuum form, the tau(P_k) measure, the normalised Markov state, the bond "
+                                       "premise P, the MeV unit) is a relaxable assumption, not a derived result.",
+              "no_go": "Under cluster decomposition (B a sum of per-bond terms), no choice of sign or unit reaches "
+                       "4He at 28.3 MeV together with 2H (proved, PR #10573)."})
+          .add_data("fixed_presentations", {
+              nm: {"strands": X.strands(X.shift(w)[0]),
+                   "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],
+                   "letter_meaning": "(c, d, g) = c s_g + d in H_n(q); s_g - h = sigma_g^-1"}
+              for nm, w in pieces.items()})
+          .add_data("unit_roles", {"Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
+                                   "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
+                                   "m_e": "unscored alternative (calibration input m_e)"})
+          .add_data("ame_ratios", ame_ratios)
+          .add_data("cell_used_by_ruled_trace_row", "G (bare V^3 nucleon cell, p = n; ACCURACY.md Table 3.2a)")
+          .add_data("cross_checks", {"fusion_vs_f6b_max_rel_dev_k_le_3": fmt(xmax, 5),
+                                     "arb_max_rel_radius": fmt(radmax, 5),
+                                     "f_vs_production_li2q_max_abs_dev": fmt(f_check, 5)}))
+    wb.add_assertion("fusion_engine_matches_f6b_k_le_3", computed=fmt(xmax, 5), expected="0",
+                     tolerance="1e-40", source="F6b colour-tower engine (f6b_colour_tower_probe.J) on all six pieces")
+    wb.add_assertion("arb_radius_negligible", computed=fmt(radmax, 5), expected="0", tolerance="1e-40",
+                     source="python-flint arb ball radii of every J_k, relative")
+    wb.add_assertion("f_equals_production_li2q", computed=fmt(f_check, 5), expected="0", tolerance="1e-40",
+                     source="mass_at_3A_proper.tower_term_li2q = -Li_2^q(-x)")
+    wb.add_assertion("tail_sum_below_lean_bound", computed=1 if T_exact <= T_lean else 0, expected=1, tolerance=0,
+                     source="numerical Sum_{k>K} tau(P_k) vs the Lean bound T(K)")
+    path = wb.save()
+    print(f"wrote {path}  ({time.time() - t0:.0f}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

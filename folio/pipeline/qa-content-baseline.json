@@ -1,0 +1,691 @@
+{
+ "schema": "qa-content-baseline/v1",
+ "note": "Draining ratchet: counts may only go down. Edit only with `qa-content-audit.ts --ratchet --shrink`.",
+ "counts": {
+  "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-centric-table-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-operator-basis-table-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-operator-basis-table.md": {
+   "Q4:repo-artefact": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/complex-volume-sign-placement.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/lepton-word-gauge-ledger.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md": {
+   "Q4:iso-date": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/sm-params-theta-qcd.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/su5-hypercharge-n3-gate.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/bigbang-heatdeath.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/local-infinitesimal-field.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/on-p-modular-hecke.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/spectral-normal-form.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/appendix-surreals/surreal-appendix-intro.md": {
+   "Q3:speculative": 2,
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/appendix-surreals/surreal-speculative-intro.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/braid-closure-physical-reading.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/braid-symmetric-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/braids-and-knots-intro.md": {
+   "Q5:intro-jargon": 6
+  },
+  "folio/quantum-observable-universe/braids-and-knots/categorical-braiding-hecke-eigenbasis-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/braids-and-knots/categorical-braiding-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/enveloping-algebras-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/braids-and-knots/knot-fundamental-groups-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/braids-and-knots/lepton-meson-parallel-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/braids-and-knots/trefoil-knot-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/archimedean-condition-genus-completeness-genus-ideal-characterisation-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/brings-surface/archimedean-condition-genus-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/archimedean-preamble.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/brings-surface/bring-isospectrality-question.md": {
+   "Q1:question-mark": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/cohomological-defect-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/color-elliptic-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/descartes-theorem-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/photon-cartan-split-interpretation.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/braiding-relations-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/climax-volume-mass/mobius-energy-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/eightfold-way/eightfold-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md": {
+   "Q2:not-proved-here": 2
+  },
+  "folio/quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.md": {
+   "Q2:not-proved-here": 3
+  },
+  "folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/intro-ns-obstruction-tower-mtc.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/q-metric-contact-deformation.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/information-theory/boltzmann-constant-motivation.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/information-theory/jet-horizon-remark.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/information-theory/optical-fibre-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/information-theory/phase-transitions-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/information-theory/q-heat-kernel-analysis-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/information-theory/qou-is-ccc-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/information-theory/quantum-ideal-gas-law.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/information-theory/skein-trace-bandwidth-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/information-theory/speed-of-light-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/introduction/chapter-overview.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/introduction/intro-overview-key-results.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md": {
+   "Q1:question-word": 1,
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/introduction/intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/borromean-reidemeister-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/colour-factor-nucleon-blind-remark.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/hadron-algebra-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/interactions-are-pairwise-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/intro-confined-particles-shells.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/intro-confinement-level.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/intro-magic-shells.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/skein-particle-generation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/lifting-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-foundations-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-proof.md": {
+   "Q2:not-proved-here": 2
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence-intro.md": {
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/intro-hecke-chi-closed-forms.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-opener-intro.md": {
+   "Q5:intro-jargon": 9
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.md": {
+   "Q2:not-proved-here": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/archimedean-image-table-table2-data.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/braid-third-order-winding-scope.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/calibration-algebraic-mass-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/canonical-trace-factorises-over-chain.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/centre-cocentre-descent.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/chirality-residue-mass-term-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/complex-volume-ladder-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/confined-knot-binding.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.md": {
+   "Q4:repo-artefact": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/derivation-audit-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.md": {
+   "Q3:speculative": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-convergence-construction-per-partition-k-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-convergence-magic-shells-intro.md": {
+   "Q5:intro-jargon": 6
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-alpha-k-procedure.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-archimedean-realization-kashaev.md": {
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-cyclotomic-depth-3-trilog.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-gs-axiomatic-backing.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-hoefsmit-convergence-atomic.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-kashiwara-jones-quantum-dilog.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-lp-dual-jucys-murphy.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-mutant-jones-bloch-group.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-parity-classification-discrepancy.md": {
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-phi-q-markov-schur-weyl-tower.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-plancherel-alpha-ribbon.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-six-term-crystal-isospin-chirality.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-spectral-sequence-chirality-confinement.md": {
+   "Q5:intro-jargon": 6
+  },
+  "folio/quantum-observable-universe/mass-theory/intro-wenzl-bridge-cyclotomic.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-algebraic-consolidated-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-application-orphan-reconnect-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-formula-derivation-commutative-chirality-vanishes-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-geometric-face-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-open-problems-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-physical-face-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-theory-orphan-reconnect-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mtower-derivation-gap.md": {
+   "Q1:question-word": 1,
+   "Q4:iso-date": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md": {
+   "Q4:iso-date": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/mtower-network-reading.md": {
+   "Q4:iso-date": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/nuclear-binding-beta-stability-intro.md": {
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/mass-theory/parity-classification-discrepancy-partition-sum-proton-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/phi-q-markov-residue-habiro-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/plancherel-knot-factor-mass-tower-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md": {
+   "Q2:not-proved-here": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/qbeta-z-recursion-to-ck-recursion-bridge-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/rem-vol41-from-connector.md": {
+   "Q1:question-word": 1,
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/residue-at-root.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/six-term-crystal-isospin-chirality-option-e-isospin-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/spectral-sequence-chirality-confinement-per-nucleon-shift-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/mass-theory/topological-mass-formula-algebraic-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/mass-theory/transfer-matrix-mass-intro.md": {
+   "Q5:intro-jargon": 9
+  },
+  "folio/quantum-observable-universe/mass-theory/vertex-factorisation-feynman-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/mass-theory/vertex-factorisation-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/wenzl-bridge-cyclotomic-lr-tensor-character-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/measurement-observation/bundle-observation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/measurement-observation/observation-intention-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/models-of-qous/archimedean-encounter-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/models-of-qous/framing-arc-intro.md": {
+   "Q5:intro-jargon": 5
+  },
+  "folio/quantum-observable-universe/molecular-construction/co-computation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/molecular-construction/co2-computation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/molecular-construction/molecular-assembly-projector-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/molecular-construction/molecular-hecke-algebra-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/notation/definition-index.md": {
+   "Q5:intro-jargon": 17
+  },
+  "folio/quantum-observable-universe/notation/notation-sources.md": {
+   "Q1:question-word": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/atomic-braid-mass-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/binding-functional-is-the-log.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/branching-qvalue-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/confinement-selection-confinement-sdp-vs-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/confinement-selection-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/derived-atoms-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/garside-gram-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/gram-weighted-qvalue.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/intro-beta-stability-closure.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/intro-pair-production-anyon.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/nn-isospin-interface-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/particle-interactions-intro.md": {
+   "Q5:intro-jargon": 7
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/skein-binding-lagrangian.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/transfer-beta-decay-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/beta-decay-magic-shells-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/observations/beta-decay-magic-shells-k12-barrier-bypass-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/observations/breit-wheeler-pair-creation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/color-superconductivity-borromean.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/observations/complexity-interpretation-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/double-slit-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/lattice-layout.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/observations/mass-predictions-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/mass-predictions-method-feynman-qou-comparison-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/non-comm-probability-intro.md": {
+   "Q5:intro-jargon": 4
+  },
+  "folio/quantum-observable-universe/observations/observations-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/observations/particle-conjectures-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/observations/virtual-subword-remark.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/archimedean-hartree-crystal-alpha-em-categorical-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/atomic-shells-foundations-skein-finiteness-bound-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/atomic-shells-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/eigenspace-invariance-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/electron-knot-example.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/fundamental-particles-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-fermi.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction-proof.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hydrogen-orbital-tables.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/hydrogen-orbitals.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/intro-archimedean-hartree-crystal.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/intro-em-completeness-gauge-coupling.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/intro-mesons-nucleons.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/intro-pair-production-knot-operators.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/jwst-aeon-initiations-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/predicted-spectra/nuclear-stability-decay-hadron-half-life-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/predicted-spectra/nuclear-stability-decay-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/predicted-spectra/rydberg-content-ladder.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro.md": {
+   "Q5:intro-jargon": 3
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/mutant-jones-bloch-group-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-gl-classical-limit-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-gl-conjecture-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-gl-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-hecke-correspondences-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-local-systems-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/q-opers-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/spectral-trace-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/q-geometric-langlands/weil-bound-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/algebraic-substrate-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/variational-equations-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/vectors-hadrons-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/quantum-universes/qu-consequences-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-universes/qu-structures-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/quantum-universes/quantum-universe-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-universes/quantum-universes-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/quantum-universes/rigid-monoidal-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md": {
+   "Q1:person": 1
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-implications-intro.md": {
+   "Q5:intro-jargon": 2
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/intro-markov-axioms-braid-link.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.md": {
+   "Q2:not-proved-here": 1
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/markov-axioms-braid-link-markov-closure-map-intro.md": {
+   "Q5:intro-jargon": 1
+  },
+  "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics-intro.md": {
+   "Q5:intro-jargon": 2
+  }
+ }
+}

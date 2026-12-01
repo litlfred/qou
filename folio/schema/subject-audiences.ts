@@ -140,6 +140,7 @@ export const QOU_CHAPTER_SUBJECT_AUDIENCES: Readonly<Record<string, readonly Can
   "appendix-standard-model": ["physicist"],
   "appendix-surreals": ["mathematician"],
   "appendix-formalisation-notes": ["software-engineer"],
+  "appendix-classical-results": ["mathematician"],
   notation: ["mathematician", "physicist"],
 };
 

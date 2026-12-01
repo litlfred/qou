@@ -60,9 +60,7 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
 namespace QOU.StandardModel.EwVevGaps
 
 open QOU.QInteger (qIntBal)
-open QOU.Archimedean (gaussBonnetArea bringZeroModeValue)
-open QOU.StandardModel.EwVevDecomposition
-  (EwVevHypotheses carrierRuleZeroMode carrierRule_ew)
+open QOU.Archimedean (gaussBonnetAreaP)
 
 /-! ## Section 1: bar parity of the tree term -/
 
@@ -146,9 +144,9 @@ theorem treeK_strictMono (q : ℝ) (hB : 0 < ewBareCrossingComplexity q)
 
 /-! ## Section 3: a uniform zero-mode counting rule -/
 
-/-- Per-carrier rule: `Z = n · g / Area(Σ_g)` (each carrier contributes `g/Area`,
-i.e. `dim H^{1,0}(Σ_g) / Area`). -/
-noncomputable def perCarrierZeroMode (n g : ℝ) : ℝ := n * g / gaussBonnetArea g
+/-- Symbolic per-carrier rule `Z(p) = n · g / gaussBonnetAreaP p g` over `[Field K] [CharZero K]`. -/
+def perCarrierZeroModeP {K : Type*} [Field K] [CharZero K] (p n g : K) : K :=
+  n * g / gaussBonnetAreaP p g
 
 /-- **Uniqueness among genus-affine rules.** Suppose each carrier of Seifert genus `g_i`
 contributes `a·g_i + b` (then divided by the common area). The EM carriers have genera

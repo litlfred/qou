@@ -1,0 +1,41 @@
+Each named choice below, numbered N1 to N25, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **25** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+
+**Particle words.**
+
+1. **N1**: the four-term [photon](#def:photon).
+2. **N2**: term-by-term neutrality, from which the photon weights $\pm q^{\pm 1}h$ are derived ([photon](#def:photon)).
+3. **N3**: the selection rule under which the Borromean word is [minimal](#thm:borromean-word-minimal).
+4. **N4**: the quark typing of the [proton](#def:categorical-proton) and [neutron](#def:categorical-neutron).
+5. **N5**: the [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$, with the trefoil kept as a backup.
+6. **N6**: the muon word of the [lepton word ledger](#rem:lepton-word-gauge-ledger).
+7. **N7**: the tau as the $T(2,6)$ link class ([lepton word ledger](#rem:lepton-word-gauge-ledger)).
+8. **N8**: the [neutrino](#def:neutrino-knot) as the unknot.
+9. **N9**: the [up quark](#def:up-quark) as an unknot strand.
+10. **N10**: the [down quark](#def:down-quark).
+11. **N11**: the two-nucleon bond of [the two-photon hadron table](#tbl:intro-gg-hadron-highlights).
+12. **N12**: the torus links of the $W$, $Z$ and Higgs bosons ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)).
+
+**States.**
+
+13. **N13**: mass and binding are the Markov trace at $z_D$ ([Markov-trace selection](#prop:markov-trace-frobenius-selection)).
+14. **N14**: the lepton generation weight is taken after $\tau$ ([Koide conjecture](#conj:koide-fibre-generation-weight)).
+15. **N15**: the scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)).
+
+**The mass tower** ([assumed principles](#rem:mtower-assumed-principles), items 1 to 10).
+
+16. **N16**, one-row colour tower (item 1).
+17. **N17**, extensivity (item 2).
+18. **N18**, piece-locality (item 3).
+19. **N19**, cluster decomposition (item 4).
+20. **N20**, positivity of the slot product (item 5).
+21. **N21**, binding unit (item 6).
+22. **N22**, stretch principle (item 7).
+23. **N23**, fixed presentations (item 8).
+24. **N24**, vacuum form (item 9).
+25. **N25**, orientation (item 10).
+
+**Cited premises.** These are published results used as inputs, not choices.
+
+- **Fibre functors.** for $q$ not a root of unity, the fibre functors on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ are classified by non-degenerate bilinear forms \cite{etingof-ostrik2004} \cite{bichon2003}.
+- **Temperley–Lieb.** $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ is the idempotent completion of the Temperley–Lieb category.
+- **Unitary duality.** the unitary fibre functors are those of \cite{bichon-derijdt-vaes2006}, used in [rank two from unitarity](#prop:transcription-fibre-rank-two).
