@@ -15,7 +15,7 @@
   "title": "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/prop-feynman-classical-limit",
+    "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
     "papers/quantum-observable-universe/blocks/prop-photon-threading-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",

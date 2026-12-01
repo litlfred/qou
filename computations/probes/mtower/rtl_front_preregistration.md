@@ -55,3 +55,53 @@ no sorry. It takes about 5.5 min single-threaded.
 Next, n = 4: 16×16 operators and 14 words. The certificate method scales, but compile time grows.
 The general-n route is weight spaces plus a rank argument, after F18's diagrams (step 1) and
 F16's injectivity (step 3).
+
+## Citation scope: what Turaev Ch. XII does and does not supply (lead, from the held copy, 2026-12-01)
+
+Turaev, *Quantum Invariants of Knots and 3-Manifolds* (de Gruyter), Ch. XII. Cited by reference
+only. The book's setting is a commutative ground ring K, a ∈ K invertible, with "generic" defined
+in XII.4.3.
+
+What the book provides:
+- **XII.6.1:** the category V(a). Its objects are finite sequences of colours, and its morphisms
+  are f_V E f_W in the skein modules, with f_j the Jones–Wenzl idempotents. This is the
+  Karoubi-type category of TL with the JW idempotents.
+- **Thm XII.6.6:** V(a) is a ribbon Ab-category for generic a (or a a primitive 4r-th root of
+  unity).
+- **Thm XII.7.4:** for generic a, V(a) is unimodal **semisimple**, with simple objects the f_i.
+
+What the book does **not** provide: the equivalence V(a) ≃ Rep U_q(sl₂).
+- It appears only as a remark after Thm 7.1 (pp. 546–547), for K = ℂ and a a root of unity.
+- That remark is justified by matching multiplicity modules and 6j-symbols (§8.5).
+- Generic q is handled only by "the obvious changes".
+
+Consequence:
+- The R-TL front's Lean route **is the proof** of the U_q identification, not a re-derivation of
+  a cited theorem. That route is: commutant = TL span; all-n injectivity (#10753); surjectivity
+  by dimension (step 4).
+- Turaev XII.6.6 / XII.7.4 are cited only for the skein-category facts (ribbon structure and
+  semisimplicity of V(a)).
+- The same applies to Etingof–Ostrik Thm "turaev1", which relies on the same remark.
+
+## Status (2026-12-01, evening)
+
+| step | status |
+|---|---|
+| (1) diagrams | `HeckeTemperleyLieb.RTL.Diagrams` (#10718, #10763). G-card for all n is proved on F18's branch (port pending); G-assoc is open |
+| (2a) ρ | `HeckeTemperleyLieb.RTL.Rho` (#10763) |
+| (3) injectivity | all n, any field, q ≠ 0 (F16u `TL_injective`, #10753); the restatement for the library `RTL.rho` is pending |
+| (4) surjectivity | n ≤ 3 (#10715); general n via weight spaces is open |
+| (2b, 2c, 5) | open |
+
+## Step (2b) bridge, pre-registered 2026-12-01 (F20)
+
+Claim B: for 0 ≤ i, i + 2 ≤ n, let Uᵢ be the TL diagram with Dyck word
+`true^i ++ [true, false] ++ true^r ++ false^r ++ [true, false] ++ false^i` (r = n − i − 2).
+Then:
+- **B1 (arcs):** `(Uᵢ).arcs` is a permutation of `[cap (i, i+1), cup (i, i+1)] ++ [through (k, k) | k ∉ {i, i+1}]`.
+- **B2 (ρ):** `RTL.rho q Uᵢ x y = cupX q (xᵢ) (xᵢ₊₁) · capE q (yᵢ) (yᵢ₊₁) · [x k = y k for every k ∉ {i, i+1}]`.
+- **B3 (bridge):** with A² = q, the corpus `temperleyLiebOp 𝕜 A (n−2) i` acts on `TensorSpace 𝕜 2 n` as the matrix `RTL.rho q Uᵢ`.
+
+Consequence: F16's `jw_TL` (Jones–Wenzl on the corpus generators, #10775) and the corpus TL relations
+transfer to the library ρ. That is step (2b) on generators; full functoriality on all diagrams follows
+from these together with G-assoc and the Jones normal form.

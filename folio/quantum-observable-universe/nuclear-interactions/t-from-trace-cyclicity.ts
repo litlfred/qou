@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:cpt-d6-d7-d8-closure` and `conj:cpt-orbit-closure-density` from uses: word-reversal invariance is proved unconditionally from trace cyclicity (Lean `markovTrace_timeReversal`); the CPT closure conjectures are downstream context (owner: propagation runs both ways)." },
     {
       kind: "status",
       date: "2026-11-29",
@@ -38,9 +39,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "conj:cpt-d6-d7-d8-closure",
     "def:bar-involution",
-    "conj:cpt-orbit-closure-density",
     "thm:jones-markov-trace",
   ],
   cites: [

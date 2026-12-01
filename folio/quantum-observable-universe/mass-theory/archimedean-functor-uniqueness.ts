@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:archimedean-functor-uniqueness",
+export default conjecture({
+  label: "conj:archimedean-functor-uniqueness",
+  renamedFrom: ["prop:archimedean-functor-uniqueness"],
   title:
     "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
   computation: {
@@ -45,6 +46,7 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:dilogarithm-archimedean-limit` (owner: propagation runs both ways). The statement is conditional on it, and the Lean declaration takes `BlochSuslinUniqueness` but not the `ArchimedeanLimit` class, so it is not a §3b-cond conditional. Flip back when `conj:dilogarithm-archimedean-limit` is proved." },
     {
       kind: "caveat",
       date: "2026-11-29",

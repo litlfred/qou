@@ -9,8 +9,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "conj:wedderburn-bratteli-recursion",
-    "rem:y-lambda-sign-pattern",
   ],
   tags: [
     "alpha-k",
@@ -22,6 +20,8 @@ export default proposition({
     "depth-3-stratum",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:y-lambda-sign-pattern` from uses: the dual-basis table is proved unconditionally (Lean `explicit_alpha_k_h4`); the sign-pattern remark is a downstream observation, not an input, and it carries `conj:alpha-k-derivation-procedure` into the cone (owner: propagation runs both ways)." },
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:wedderburn-bratteli-recursion` from uses: the dual-basis statement holds for every trace and is derived from five explicit representations; the 2026-11-27 note already records the edge as citational." },
     {
       kind: "status",
       date: "2026-11-27",

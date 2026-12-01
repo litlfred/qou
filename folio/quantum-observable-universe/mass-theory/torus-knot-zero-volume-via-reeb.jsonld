@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Torus-knot trajectories have zero hyperbolic volume via Reeb",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-reeb-bundle-complement-equals-volume"
+    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-reeb-bundle-complement-equals-volume",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
   "cites": [
     "references/murakami2004a"
   ],
