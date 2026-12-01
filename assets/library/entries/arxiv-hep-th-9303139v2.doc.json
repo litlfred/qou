@@ -837,12 +837,12 @@
           "heading": false
         },
         {
-          "term": "haar measure",
-          "heading": false
-        },
-        {
           "term": "matrix model",
           "heading": true
+        },
+        {
+          "term": "haar measure",
+          "heading": false
         },
         {
           "term": "infinitesimal norm",

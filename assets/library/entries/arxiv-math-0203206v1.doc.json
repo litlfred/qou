@@ -264,11 +264,11 @@
           "heading": false
         },
         {
-          "term": "tannaka-krein",
+          "term": "quantum groups",
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "tannaka-krein",
           "heading": false
         },
         {
@@ -319,11 +319,11 @@
           "heading": false
         },
         {
-          "term": "unitary corepresentations",
+          "term": "woro",
           "heading": false
         },
         {
-          "term": "woro",
+          "term": "tensor category",
           "heading": false
         },
         {
@@ -331,7 +331,7 @@
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "tensor categories",
           "heading": false
         }
       ],
@@ -667,10 +667,6 @@
           "heading": true
         },
         {
-          "term": "corepresentations",
-          "heading": true
-        },
-        {
           "term": "iota otimes",
           "heading": false
         },
@@ -689,6 +685,10 @@
         {
           "term": "omega otimes",
           "heading": false
+        },
+        {
+          "term": "corepresentations",
+          "heading": true
         }
       ],
       "extract": "We now proceed to establish the correspondence between representations of an aqg $(A,\\Delta)$ and corepresentations of $(\\hat{A},\\hat{\\Delta})$, restricting ourselves to finite dimensional Hilbert spaces. For homomorphisms $\\pi: A\\rightarrow\\mathrm{End}K$ there are two different notions of non-degeneracy which, fortunately, are equivalent for $K$ finite dimensional. ::: lem []{#l-non-deg label=\"l-non-deg\"} Let $A$",

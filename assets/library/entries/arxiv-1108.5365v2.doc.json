@@ -481,11 +481,11 @@
           "heading": false
         },
         {
-          "term": "fundamental corepresentation",
+          "term": "gns description",
           "heading": false
         },
         {
-          "term": "gns description",
+          "term": "fundamental corepresentation",
           "heading": false
         },
         {
@@ -780,11 +780,11 @@
           "heading": false
         },
         {
-          "term": "commutation relations",
+          "term": "fourier transform",
           "heading": false
         },
         {
-          "term": "fourier transform",
+          "term": "commutation relations",
           "heading": false
         },
         {
@@ -1347,12 +1347,12 @@
           "heading": false
         },
         {
-          "term": "gns",
-          "heading": true
-        },
-        {
           "term": "ˆaib sdsdt",
           "heading": false
+        },
+        {
+          "term": "gns",
+          "heading": true
         },
         {
           "term": "e2πis",
@@ -1567,7 +1567,7 @@
           "heading": false
         },
         {
-          "term": "regular corepresentation",
+          "term": "a-s",
           "heading": false
         }
       ],
@@ -2197,6 +2197,10 @@
           "heading": false
         },
         {
+          "term": "quantum teichm",
+          "heading": false
+        },
+        {
           "term": "teichm uller",
           "heading": false
         },
@@ -2218,10 +2222,6 @@
         },
         {
           "term": "modular double",
-          "heading": false
-        },
-        {
-          "term": "kustermans",
           "heading": false
         }
       ],

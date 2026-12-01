@@ -894,8 +894,8 @@
           "heading": true
         },
         {
-          "term": "multiplicativity",
-          "heading": true
+          "term": "reidemeister torsions",
+          "heading": false
         }
       ],
       "extract": "\\label{subsection:multiplicativitylemma} In this section, we briefly review the Multiplicativity Lemma for Reidemeister torsions (with sign). First, we review the notion of \\emph{compatible bases}. Let $0 \\to E' \\xrightarrow{i} E \\xrightarrow{j} E'' \\to 0$ be a short exact sequence of finite dimensional vector spaces and let $s$ denotes a section of $j$. Thus, $i \\oplus s : E' \\oplus E'' \\to E$ is an isomorphism. We",

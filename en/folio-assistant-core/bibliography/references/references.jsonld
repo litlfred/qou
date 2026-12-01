@@ -2655,6 +2655,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0111114"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bichon-derijdt-vaes2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups",
+      "dcterms:creator": [
+        "Bichon, Julien",
+        "De Rijdt, An",
+        "Vaes, Stefaan"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "262",
+      "bibo:pages": "703-728",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0502018"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bieliavsky",
       "@type": [
         "fabio:Work",

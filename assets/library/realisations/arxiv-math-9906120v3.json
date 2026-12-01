@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/JohanssonBesselEdge.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean",
       "line": 61
      },
      "package": "qou",
-     "module": "BraidKnotOctonion.JohanssonBesselEdge",
-     "href": "en/lean/qou/#/m/BraidKnotOctonion.JohanssonBesselEdge/QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39",
+     "module": "QOU.Transcendental.BraidKnotOctonion.JohanssonBesselEdge",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.JohanssonBesselEdge/QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39",
      "description": {
       "layer": "L2",
       "text": "**Johansson, Lemma 3.9** (named hypothesis; the source proves it only by reference to [Wa])."

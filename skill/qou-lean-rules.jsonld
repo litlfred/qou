@@ -10,7 +10,7 @@
       "title": "QOU Lean rules",
       "description": "\"QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene.\"",
       "instructionsPath": "skills/local/qou-lean-rules.md",
-      "instructionLines": 640,
+      "instructionLines": 646,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

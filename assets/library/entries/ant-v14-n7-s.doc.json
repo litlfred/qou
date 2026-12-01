@@ -2869,7 +2869,7 @@
           "heading": false
         },
         {
-          "term": "level",
+          "term": "compact",
           "heading": false
         }
       ],
@@ -3704,11 +3704,11 @@
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "dirichlet l-series",
           "heading": false
         },
         {
-          "term": "dirichlet l-series",
+          "term": "bianchi modular",
           "heading": false
         },
         {

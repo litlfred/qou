@@ -12,34 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.CitedClusterDilog.psiTrunc_shift",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
-      "line": 109
-     },
-     "package": "qou",
-     "module": "MathlibExt.CitedClusterDilog",
-     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.psiTrunc_shift",
-     "description": {
-      "layer": "L2",
-      "text": "**FG (52), finite form:** `(1+qx)·D_N(q²x) = D_N(x)·(1 + q^{2N+1}x)`. As `N → ∞` (`|q| < 1`) the\nlast factor tends to `1` and this is `Ψ_q(q²x) = (1+qx)Ψ_q(x)`."
-     },
-     "usedBy": [
-      {
-       "label": "prop:mtower-radial-trace-log",
-       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.MTowerF10.towerSum_symm_qdiff",
      "keyword": "theorem",
      "status": "proved",
@@ -61,6 +33,34 @@
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
        "how": "formalises",
+       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedClusterDilog.psiTrunc_shift",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+      "line": 109
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedClusterDilog",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.psiTrunc_shift",
+     "description": {
+      "layer": "L2",
+      "text": "**FG (52), finite form:** `(1+qx)·D_N(q²x) = D_N(x)·(1 + q^{2N+1}x)`. As `N → ∞` (`|q| < 1`) the\nlast factor tends to `1` and this is `Ψ_q(q²x) = (1+qx)Ψ_q(x)`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:mtower-radial-trace-log",
+       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
+       "how": "cites",
        "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
       }
      ]

@@ -2927,7 +2927,7 @@
           "heading": false
         },
         {
-          "term": "global dimension",
+          "term": "let mathcal",
           "heading": false
         }
       ],
@@ -3073,12 +3073,12 @@
       "heading": false
     },
     {
-      "term": "weak hopf",
-      "heading": true
-    },
-    {
       "term": "let mathcal",
       "heading": false
+    },
+    {
+      "term": "weak hopf",
+      "heading": true
     },
     {
       "term": "mathcal module",

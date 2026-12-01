@@ -2003,12 +2003,12 @@
           "heading": false
         },
         {
-          "term": "state integral",
-          "heading": true
-        },
-        {
           "term": "hbar big",
           "heading": false
+        },
+        {
+          "term": "state integral",
+          "heading": true
         },
         {
           "term": "frac hbar",

@@ -720,12 +720,12 @@
           "heading": false
         },
         {
-          "term": "α-tantalum",
-          "heading": false
-        },
-        {
           "term": "diffraction",
           "heading": true
+        },
+        {
+          "term": "α-tantalum",
+          "heading": false
         }
       ],
       "extract": "X-ray Diffraction We use XRD to study the crystal structure of our ﬁlms over a much larger area than is feasible with STEM images (Fig. S8). An acquired spectrum of a ﬁlm exhibits a strong peak cor- responding to α-tantalum [110] (33), corroborating STEM images that suggest that our ﬁlms grow uniformly along that direction (Fig. 3A). Additionally, we observe peaks corresponding to sapphire [006] (54) and α-tantalum",

@@ -1439,6 +1439,10 @@
           "heading": true
         },
         {
+          "term": "pxq",
+          "heading": false
+        },
+        {
           "term": "non-zero projections",
           "heading": false
         },
@@ -1453,10 +1457,6 @@
         {
           "term": "ergodic",
           "heading": false
-        },
-        {
-          "term": "deﬁnition",
-          "heading": true
         }
       ],
       "extract": "Deﬁnition of type I factor. The ﬁrst crucial result about factors (remember a factor is a von Neumann algebra with trivial centre) will be the following “ergodic” property. Theorem 4.1.1. If M is a factor and p and q are non-zero projections in M there is an x ∈M with pxq̸ = 0. Moreover x can be chosen to be unitary. Proof. Suppose that for any unitary u ∈M, puq = 0. Then u∗puq = 0 and \u0010 W u∈M u∗pu \u0011 q = 0. But",

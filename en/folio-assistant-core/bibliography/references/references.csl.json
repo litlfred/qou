@@ -4194,6 +4194,36 @@
     "note": "Classifies the fibre functors of $\\mathrm{Rep}(\\mathrm{SL}_q(2))$: for $E \\in \\mathrm{GL}_n(k)$, $n \\ge 2$, with $\\mathrm{tr}(E^{-1}E^{t}) = -q - q^{-1}$, the comodule category of the bilinear-form quantum group $B(E)$ is monoidally equivalent to that of $\\mathcal{O}_q(\\mathrm{SL}_2)$, the fundamental going to an $n$-dimensional comodule. Consumed by the eightfold front-2 result that a fibre functor changes dimensions but not fusion rules (FibreFunctorDimensionNotCategorical.lean; fibre_functor_dimension_not_categorical_probe.py). Added 2026-09-03. Verified 2026-11-24 against the Taylor & Francis publisher record (qou-zx95): Communications in Algebra 31(10) (2003), pp. 4831-4851, DOI 10.1081/AGB-120023135; arXiv preprint math/0111114 (v1, 2001-11-09)."
   },
   {
+    "id": "bichon-derijdt-vaes2006",
+    "type": "article-journal",
+    "title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups",
+    "author": [
+      {
+        "family": "Bichon",
+        "given": "Julien"
+      },
+      {
+        "family": "De Rijdt",
+        "given": "An"
+      },
+      {
+        "family": "Vaes",
+        "given": "Stefaan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "262",
+    "page": "703-728",
+    "URL": "https://arxiv.org/abs/math/0502018"
+  },
+  {
     "id": "bieliavsky",
     "type": "article",
     "title": "The deformation quantizations of the hyperbolic plane",

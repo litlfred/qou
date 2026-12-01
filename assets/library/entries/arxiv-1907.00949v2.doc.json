@@ -694,12 +694,12 @@
           "heading": false
         },
         {
-          "term": "homogeneous",
-          "heading": true
-        },
-        {
           "term": "bi-invariant metric",
           "heading": false
+        },
+        {
+          "term": "homogeneous",
+          "heading": true
         }
       ],
       "extract": "We now recall some basic definitions and facts about homogeneous spaces. Throughout this article, we will use double brackets $\\llbracket x\\rrbracket$ to denote the equivalence class of $x$. ::: definition Let $G$ be a Lie group acting on a smooth manifold $M$ via $\\varphi: G\\times M \\to M$. If the action $\\varphi$ is smooth and transitive, i.e., for any $x,y\\in M$, there is some $a\\in G$ such that $\\varphi(a,x) =",

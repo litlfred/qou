@@ -4,7 +4,6 @@
  },
  "@graph": [
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.deuteron-mass-energy-equivalent-in-mev%20%7C%20precision%3A%207",
    "key": "folio-assistant-sci.library.codata-2022.deuteron-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.deuteron-mass-energy-equivalent-in-mev | precision: 7",
    "state": "resolved",
@@ -22,7 +21,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev%20%7C%20precision%3A%205",
    "key": "folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 5",
    "state": "resolved",
@@ -40,7 +38,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev%20%7C%20precision%3A%206",
    "key": "folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6",
    "state": "resolved",
@@ -60,7 +57,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant",
    "key": "folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant",
    "reference": "folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant",
    "state": "resolved",
@@ -79,7 +75,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.muon-mass-energy-equivalent-in-mev%20%7C%20precision%3A%206",
    "key": "folio-assistant-sci.library.codata-2022.muon-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.muon-mass-energy-equivalent-in-mev | precision: 6",
    "state": "resolved",
@@ -97,7 +92,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "key": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "state": "resolved",
@@ -115,7 +109,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev%20%7C%20precision%3A%206",
    "key": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev | precision: 6",
    "state": "resolved",
@@ -133,7 +126,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "key": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "state": "resolved",
@@ -151,7 +143,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev%20%7C%20precision%3A%204",
    "key": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 4",
    "state": "resolved",
@@ -169,7 +160,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev%20%7C%20precision%3A%205",
    "key": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5",
    "state": "resolved",
@@ -187,7 +177,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "key": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "state": "resolved",
@@ -205,7 +194,6 @@
    }
   },
   {
-   "@id": "values/folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev%20%7C%20precision%3A%206",
    "key": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "reference": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6",
    "state": "resolved",
@@ -225,7 +213,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-4pi-fixed-point-solve.data.CODATA_alpha_inv",
    "key": "qou.computations.alpha-em-4pi-fixed-point-solve.data.CODATA_alpha_inv",
    "reference": "qou.computations.alpha-em-4pi-fixed-point-solve.data.CODATA_alpha_inv",
    "state": "resolved",
@@ -242,7 +229,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-4pi-fixed-point-solve.data.experimental_sigma_ppb",
    "key": "qou.computations.alpha-em-4pi-fixed-point-solve.data.experimental_sigma_ppb",
    "reference": "qou.computations.alpha-em-4pi-fixed-point-solve.data.experimental_sigma_ppb",
    "state": "resolved",
@@ -259,7 +245,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.A_quadratic.residual_ppb%20%7C%20precision%3A%203",
    "key": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.A_quadratic.residual_ppb",
    "reference": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.A_quadratic.residual_ppb | precision: 3",
    "state": "resolved",
@@ -276,7 +261,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.ratio_to_sigma%20%7C%20precision%3A%202",
    "key": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.ratio_to_sigma",
    "reference": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.ratio_to_sigma | precision: 2",
    "state": "resolved",
@@ -293,7 +277,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.residual_ppb%20%7C%20precision%3A%203",
    "key": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.residual_ppb",
    "reference": "qou.computations.alpha-em-4pi-fixed-point-solve.data.forms_solved.B_cubic_schwinger.residual_ppb | precision: 3",
    "state": "resolved",
@@ -310,7 +293,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-form-ladder.data.ladder.muon.additive%20%7C%20precision%3A%2012",
    "key": "qou.computations.alpha-em-form-ladder.data.ladder.muon.additive",
    "reference": "qou.computations.alpha-em-form-ladder.data.ladder.muon.additive | precision: 12",
    "state": "resolved",
@@ -327,7 +309,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-form-ladder.data.ladder.muon.tree%20%7C%20precision%3A%2012",
    "key": "qou.computations.alpha-em-form-ladder.data.ladder.muon.tree",
    "reference": "qou.computations.alpha-em-form-ladder.data.ladder.muon.tree | precision: 12",
    "state": "resolved",
@@ -344,7 +325,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-form-ladder.data.ladder.muon.zero_mode%20%7C%20precision%3A%209",
    "key": "qou.computations.alpha-em-form-ladder.data.ladder.muon.zero_mode",
    "reference": "qou.computations.alpha-em-form-ladder.data.ladder.muon.zero_mode | precision: 9",
    "state": "resolved",
@@ -361,7 +341,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.alpha-em-no-pi-correction-probe.data.correction_alpha_over_4pi%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.alpha-em-no-pi-correction-probe.data.correction_alpha_over_4pi",
    "reference": "qou.computations.alpha-em-no-pi-correction-probe.data.correction_alpha_over_4pi | precision: 3 | scientific",
    "state": "resolved",
@@ -378,7 +357,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
@@ -395,7 +373,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps%20%7C%20precision%3A%2011",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 11",
    "state": "resolved",
@@ -412,7 +389,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps%20%7C%20precision%3A%2017",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
@@ -429,7 +405,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
@@ -446,7 +421,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps%20%7C%20precision%3A%2011",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 11",
    "state": "resolved",
@@ -463,7 +437,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps%20%7C%20precision%3A%2017",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
@@ -480,7 +453,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
@@ -497,7 +469,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps%20%7C%20precision%3A%2011",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps | precision: 11",
    "state": "resolved",
@@ -514,7 +485,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps%20%7C%20precision%3A%2017",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
@@ -531,7 +501,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.3.tr_M_at_q0_50dps%20%7C%20precision%3A%2011",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.3.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.3.tr_M_at_q0_50dps | precision: 11",
    "state": "resolved",
@@ -548,7 +517,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.atomic-tr-m-mpfr-50dps-proton.results.4.tr_M_at_q0_50dps%20%7C%20precision%3A%2011",
    "key": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.4.tr_M_at_q0_50dps",
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.4.tr_M_at_q0_50dps | precision: 11",
    "state": "resolved",
@@ -565,7 +533,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.co-bond-order-active-set.data.observed_D0_CO_eV%20%7C%20precision%3A%204",
    "key": "qou.computations.co-bond-order-active-set.data.observed_D0_CO_eV",
    "reference": "qou.computations.co-bond-order-active-set.data.observed_D0_CO_eV | precision: 4",
    "state": "resolved",
@@ -584,7 +551,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.co-bond-order-active-set.data.sigma_channel_eV%20%7C%20precision%3A%204",
    "key": "qou.computations.co-bond-order-active-set.data.sigma_channel_eV",
    "reference": "qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4",
    "state": "resolved",
@@ -601,7 +567,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.codata-masses.data.m_n_MeV%20%7C%20precision%3A%206",
    "key": "qou.computations.codata-masses.data.m_n_MeV",
    "reference": "qou.computations.codata-masses.data.m_n_MeV | precision: 6",
    "state": "resolved",
@@ -620,7 +585,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.hbond-categorical-action.data.h_squared_hbond_ratio%20%7C%20precision%3A%204",
    "key": "qou.computations.hbond-categorical-action.data.h_squared_hbond_ratio",
    "reference": "qou.computations.hbond-categorical-action.data.h_squared_hbond_ratio | precision: 4",
    "state": "resolved",
@@ -637,7 +601,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.hbond-categorical-action.data.H2O_err_pct%20%7C%20precision%3A%201",
    "key": "qou.computations.hbond-categorical-action.data.H2O_err_pct",
    "reference": "qou.computations.hbond-categorical-action.data.H2O_err_pct | precision: 1",
    "state": "resolved",
@@ -654,7 +617,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.hbond-categorical-action.data.H2O_L_pred_kJmol%20%7C%20precision%3A%201",
    "key": "qou.computations.hbond-categorical-action.data.H2O_L_pred_kJmol",
    "reference": "qou.computations.hbond-categorical-action.data.H2O_L_pred_kJmol | precision: 1",
    "state": "resolved",
@@ -671,7 +633,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.hbond-vdw-sdp.data.sigma1sq_pct_symmetric%20%7C%20precision%3A%201",
    "key": "qou.computations.hbond-vdw-sdp.data.sigma1sq_pct_symmetric",
    "reference": "qou.computations.hbond-vdw-sdp.data.sigma1sq_pct_symmetric | precision: 1",
    "state": "resolved",
@@ -688,7 +649,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.hyperbolic-volumes.data.vol_4_1_decimal_50%20%7C%20precision%3A%206",
    "key": "qou.computations.hyperbolic-volumes.data.vol_4_1_decimal_50",
    "reference": "qou.computations.hyperbolic-volumes.data.vol_4_1_decimal_50 | precision: 6",
    "state": "resolved",
@@ -705,7 +665,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.markov-free-energy-qvalues.decays.0.dF%20%7C%20precision%3A%204",
    "key": "qou.computations.markov-free-energy-qvalues.decays.0.dF",
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.dF | precision: 4",
    "state": "resolved",
@@ -722,7 +681,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau%20%7C%20precision%3A%204",
    "key": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau",
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau | precision: 4",
    "state": "resolved",
@@ -739,7 +697,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.markov-free-energy-qvalues.decays.0.Phi_par%20%7C%20precision%3A%204",
    "key": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_par",
    "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_par | precision: 4",
    "state": "resolved",
@@ -756,7 +713,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.anchors.hbar_q_proton_80dps%20%7C%20precision%3A%205",
    "key": "qou.computations.master-atlas-80dps.data.anchors.hbar_q_proton_80dps",
    "reference": "qou.computations.master-atlas-80dps.data.anchors.hbar_q_proton_80dps | precision: 5",
    "state": "resolved",
@@ -773,7 +729,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.anchors.markov_z_proton_80dps%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.anchors.markov_z_proton_80dps",
    "reference": "qou.computations.master-atlas-80dps.data.anchors.markov_z_proton_80dps | precision: 6",
    "state": "resolved",
@@ -790,7 +745,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.anchors.q0_proton_80dps%20%7C%20precision%3A%2013",
    "key": "qou.computations.master-atlas-80dps.data.anchors.q0_proton_80dps",
    "reference": "qou.computations.master-atlas-80dps.data.anchors.q0_proton_80dps | precision: 13",
    "state": "resolved",
@@ -807,7 +761,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.anchors.vol_4_1_80dps%20%7C%20precision%3A%207",
    "key": "qou.computations.master-atlas-80dps.data.anchors.vol_4_1_80dps",
    "reference": "qou.computations.master-atlas-80dps.data.anchors.vol_4_1_80dps | precision: 7",
    "state": "resolved",
@@ -824,7 +777,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.nuclide_summary.2.B_AME_MeV%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.nuclide_summary.2.B_AME_MeV",
    "reference": "qou.computations.master-atlas-80dps.data.nuclide_summary.2.B_AME_MeV | precision: 4",
    "state": "resolved",
@@ -841,7 +793,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.nuclide_summary.3.B_AME_MeV%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.nuclide_summary.3.B_AME_MeV",
    "reference": "qou.computations.master-atlas-80dps.data.nuclide_summary.3.B_AME_MeV | precision: 4",
    "state": "resolved",
@@ -858,7 +809,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.nuclide_summary.4.B_AME_MeV%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.nuclide_summary.4.B_AME_MeV",
    "reference": "qou.computations.master-atlas-80dps.data.nuclide_summary.4.B_AME_MeV | precision: 4",
    "state": "resolved",
@@ -875,7 +825,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.nuclide_summary.5.B_AME_MeV%20%7C%20precision%3A%205",
    "key": "qou.computations.master-atlas-80dps.data.nuclide_summary.5.B_AME_MeV",
    "reference": "qou.computations.master-atlas-80dps.data.nuclide_summary.5.B_AME_MeV | precision: 5",
    "state": "resolved",
@@ -892,7 +841,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4",
    "state": "resolved",
@@ -909,7 +857,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_e_MeV.pred%20%7C%20precision%3A%205",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_e_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_e_MeV.pred | precision: 5",
    "state": "resolved",
@@ -926,7 +873,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.exp%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.exp",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.exp | precision: 6",
    "state": "resolved",
@@ -943,7 +889,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.pred%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_k_pm_MeV.pred | precision: 6",
    "state": "resolved",
@@ -960,7 +905,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred | precision: 6",
    "state": "resolved",
@@ -977,7 +921,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred%20%7C%20precision%3A%209",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pred | precision: 9",
    "state": "resolved",
@@ -994,7 +937,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pull_exp%20%7C%20precision%3A%203",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pull_exp",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.pull_exp | precision: 3",
    "state": "resolved",
@@ -1011,7 +953,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.rel_ppb%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.rel_ppb",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_mu_MeV.rel_ppb | precision: 4",
    "state": "resolved",
@@ -1028,7 +969,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.exp%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.exp",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.exp | precision: 6",
    "state": "resolved",
@@ -1045,7 +985,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.pred%20%7C%20precision%3A%206",
    "key": "qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.m_pi_pm_MeV.pred | precision: 6",
    "state": "resolved",
@@ -1062,7 +1001,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.exp%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.exp",
    "reference": "qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.exp | precision: 4",
    "state": "resolved",
@@ -1079,7 +1017,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred%20%7C%20precision%3A%204",
    "key": "qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred",
    "reference": "qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred | precision: 4",
    "state": "resolved",
@@ -1096,7 +1033,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.C2H4.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.C2H4.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.C2H4.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1113,7 +1049,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.CH4.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.CH4.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.CH4.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1130,7 +1065,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.CO2.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.CO2.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.CO2.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1147,7 +1081,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.H2O.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.H2O.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.H2O.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1164,7 +1097,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.H2S.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.H2S.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.H2S.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1181,7 +1113,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-angle-master-table.data.table.NH3.predicted_deg%20%7C%20precision%3A%205",
    "key": "qou.computations.molecular-angle-master-table.data.table.NH3.predicted_deg",
    "reference": "qou.computations.molecular-angle-master-table.data.table.NH3.predicted_deg | precision: 5",
    "state": "resolved",
@@ -1198,7 +1129,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-experimental-refs.data.benzene_resonance_kcal%20%7C%20precision%3A%202",
    "key": "qou.computations.molecular-experimental-refs.data.benzene_resonance_kcal",
    "reference": "qou.computations.molecular-experimental-refs.data.benzene_resonance_kcal | precision: 2",
    "state": "resolved",
@@ -1215,7 +1145,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-experimental-refs.data.bond_len_benzene_ang%20%7C%20precision%3A%203",
    "key": "qou.computations.molecular-experimental-refs.data.bond_len_benzene_ang",
    "reference": "qou.computations.molecular-experimental-refs.data.bond_len_benzene_ang | precision: 3",
    "state": "resolved",
@@ -1232,7 +1161,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-experimental-refs.data.bond_len_cc_double_ang%20%7C%20precision%3A%203",
    "key": "qou.computations.molecular-experimental-refs.data.bond_len_cc_double_ang",
    "reference": "qou.computations.molecular-experimental-refs.data.bond_len_cc_double_ang | precision: 3",
    "state": "resolved",
@@ -1249,7 +1177,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-experimental-refs.data.bond_len_cc_single_ang%20%7C%20precision%3A%203",
    "key": "qou.computations.molecular-experimental-refs.data.bond_len_cc_single_ang",
    "reference": "qou.computations.molecular-experimental-refs.data.bond_len_cc_single_ang | precision: 3",
    "state": "resolved",
@@ -1266,7 +1193,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.molecular-experimental-refs.data.d0_co2_double_ev%20%7C%20precision%3A%203",
    "key": "qou.computations.molecular-experimental-refs.data.d0_co2_double_ev",
    "reference": "qou.computations.molecular-experimental-refs.data.d0_co2_double_ev | precision: 3",
    "state": "resolved",
@@ -1284,7 +1210,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct%20%7C%20precision%3A%204",
    "key": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct",
    "reference": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct | precision: 4",
    "state": "resolved",
@@ -1301,7 +1226,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S%20%7C%20precision%3A%204",
    "key": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S",
    "reference": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S | precision: 4",
    "state": "resolved",
@@ -1318,7 +1242,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin%20%7C%20precision%3A%202%20%7C%20scientific",
    "key": "qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin",
    "reference": "qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin | precision: 2 | scientific",
    "state": "resolved",
@@ -1335,7 +1258,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin%20%7C%20precision%3A%202%20%7C%20scientific",
    "key": "qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin",
    "reference": "qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin | precision: 2 | scientific",
    "state": "resolved",
@@ -1352,7 +1274,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str%20%7C%20precision%3A%2010",
    "key": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str",
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 10",
    "state": "resolved",
@@ -1370,7 +1291,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str%20%7C%20precision%3A%206",
    "key": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str",
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 6",
    "state": "resolved",
@@ -1387,7 +1307,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str%20%7C%20precision%3A%207",
    "key": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str",
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 7",
    "state": "resolved",
@@ -1404,7 +1323,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str%20%7C%20precision%3A%205",
    "key": "qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str",
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 5",
    "state": "resolved",
@@ -1421,7 +1339,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str%20%7C%20precision%3A%206",
    "key": "qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str",
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6",
    "state": "resolved",
@@ -1444,7 +1361,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.q%20%7C%20precision%3A%2016",
    "key": "qou.computations.q-pinning-50-digit.derived_50_digit.q",
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 16",
    "state": "resolved",
@@ -1461,7 +1377,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.q%20%7C%20precision%3A%2017",
    "key": "qou.computations.q-pinning-50-digit.derived_50_digit.q",
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17",
    "state": "resolved",
@@ -1478,7 +1393,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.q%20%7C%20precision%3A%206",
    "key": "qou.computations.q-pinning-50-digit.derived_50_digit.q",
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6",
    "state": "resolved",
@@ -1495,7 +1409,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.abs_tr_M_beta_D%20%7C%20precision%3A%2010",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.abs_tr_M_beta_D",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.abs_tr_M_beta_D | precision: 10",
    "state": "resolved",
@@ -1512,7 +1425,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.C_lambda_shell%20%7C%20precision%3A%2010",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.C_lambda_shell",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.C_lambda_shell | precision: 10",
    "state": "resolved",
@@ -1529,7 +1441,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.chi_lambda_on_beta_D%20%7C%20precision%3A%2010",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.chi_lambda_on_beta_D",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.chi_lambda_on_beta_D | precision: 10",
    "state": "resolved",
@@ -1546,7 +1457,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.ratio_computed_over_benchmark",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.ratio_computed_over_benchmark",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.ratio_computed_over_benchmark",
    "state": "resolved",
@@ -1563,7 +1473,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_lambda_shell",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_lambda_shell",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_lambda_shell",
    "state": "resolved",
@@ -1580,7 +1489,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_benchmark_BoverAmp%20%7C%20precision%3A%204",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_benchmark_BoverAmp",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_benchmark_BoverAmp | precision: 4",
    "state": "resolved",
@@ -1597,7 +1505,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_computed",
    "key": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_computed",
    "reference": "qou.computations.sigma-shell-from-beta-chain.data.rows.0.y_target_computed",
    "state": "resolved",
@@ -1614,7 +1521,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.canonical_abs_tr_M%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.canonical_abs_tr_M",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.canonical_abs_tr_M | precision: 10",
    "state": "resolved",
@@ -1631,7 +1537,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.q_hecke_partition_sum%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.q_hecke_partition_sum",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.q_hecke_partition_sum | precision: 10",
    "state": "resolved",
@@ -1648,7 +1553,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.rel_err_vs_canonical%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.rel_err_vs_canonical",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.0.rel_err_vs_canonical | precision: 3 | scientific",
    "state": "resolved",
@@ -1665,7 +1569,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.canonical_abs_tr_M%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.canonical_abs_tr_M",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.canonical_abs_tr_M | precision: 10",
    "state": "resolved",
@@ -1682,7 +1585,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.q_hecke_partition_sum%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.q_hecke_partition_sum",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.q_hecke_partition_sum | precision: 10",
    "state": "resolved",
@@ -1699,7 +1601,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.rel_err_vs_canonical%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.rel_err_vs_canonical",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.1.rel_err_vs_canonical | precision: 3 | scientific",
    "state": "resolved",
@@ -1716,7 +1617,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.canonical_abs_tr_M%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.canonical_abs_tr_M",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.canonical_abs_tr_M | precision: 10",
    "state": "resolved",
@@ -1733,7 +1633,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.q_hecke_partition_sum%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.q_hecke_partition_sum",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.q_hecke_partition_sum | precision: 10",
    "state": "resolved",
@@ -1750,7 +1649,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.rel_err_vs_canonical%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.rel_err_vs_canonical",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.2.rel_err_vs_canonical | precision: 3 | scientific",
    "state": "resolved",
@@ -1767,7 +1665,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.canonical_abs_tr_M%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.canonical_abs_tr_M",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.canonical_abs_tr_M | precision: 10",
    "state": "resolved",
@@ -1784,7 +1681,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.q_hecke_partition_sum%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.q_hecke_partition_sum",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.q_hecke_partition_sum | precision: 10",
    "state": "resolved",
@@ -1801,7 +1697,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.rel_err_vs_canonical%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.rel_err_vs_canonical",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.rel_err_vs_canonical | precision: 3 | scientific",
    "state": "resolved",
@@ -1818,7 +1713,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.canonical_abs_tr_M%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.canonical_abs_tr_M",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.canonical_abs_tr_M | precision: 10",
    "state": "resolved",
@@ -1835,7 +1729,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.q_hecke_partition_sum%20%7C%20precision%3A%2010",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.q_hecke_partition_sum",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.q_hecke_partition_sum | precision: 10",
    "state": "resolved",
@@ -1852,7 +1745,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.rel_err_vs_canonical%20%7C%20precision%3A%203%20%7C%20scientific",
    "key": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.rel_err_vs_canonical",
    "reference": "qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.4.rel_err_vs_canonical | precision: 3 | scientific",
    "state": "resolved",
@@ -1869,7 +1761,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.vdw-pskew-sinh-probe.data.cosh_2lambda%20%7C%20precision%3A%205",
    "key": "qou.computations.vdw-pskew-sinh-probe.data.cosh_2lambda",
    "reference": "qou.computations.vdw-pskew-sinh-probe.data.cosh_2lambda | precision: 5",
    "state": "resolved",
@@ -1886,7 +1777,6 @@
    }
   },
   {
-   "@id": "values/qou.computations.vdw-pskew-sinh-probe.data.vdw_bar_odd_residual%20%7C%20precision%3A%205",
    "key": "qou.computations.vdw-pskew-sinh-probe.data.vdw_bar_odd_residual",
    "reference": "qou.computations.vdw-pskew-sinh-probe.data.vdw_bar_odd_residual | precision: 5",
    "state": "resolved",

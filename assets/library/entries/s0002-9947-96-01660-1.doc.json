@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "dimq",
+          "term": "hom",
           "heading": false
         },
         {
-          "term": "hom",
+          "term": "dimq",
           "heading": false
         },
         {
@@ -982,19 +982,19 @@
           "heading": false
         },
         {
-          "term": "dimq",
-          "heading": false
-        },
-        {
           "term": "quantum analogues",
           "heading": false
         },
         {
-          "term": "j-symbols",
+          "term": "dimq",
           "heading": false
         },
         {
           "term": "state space",
+          "heading": false
+        },
+        {
+          "term": "j-symbols",
           "heading": false
         },
         {
