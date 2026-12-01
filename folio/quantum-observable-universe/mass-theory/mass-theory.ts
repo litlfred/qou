@@ -765,6 +765,7 @@ export default chapter({
           label: "sec:phi-q-lepton-mass-tower",
           blocks: [
             "lepton-mass-tower-canonical",
+            "koide-fibre-generation-weight",
             "lepton-bring-surface-h3-3channel",
             "conj-lepton-tower-h-n-plus-1-branching",
             "conj-atom-braid-exterior-algebra",
