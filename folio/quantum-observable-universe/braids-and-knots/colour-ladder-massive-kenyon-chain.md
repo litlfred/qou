@@ -43,4 +43,8 @@ $$
 $$
 so $\alpha_k + \alpha_{k+1} > \pi/2$. The strip with track directions $2\alpha_k$ therefore turns by $\tau = 2(\alpha_k + \alpha_{k+1}) - \pi > 0$ at every rung, for every $q > 1$, and is never straight. From $[k+1][k+2] - [k][k+3] = [2]$, the angle $\alpha_k$ decreases strictly. From $[k+2] - q^{2}[k] = [2]\,q^{-k}$, $\tan\alpha_k \to q$, so $\tau$ tends to $4\arctan q - \pi = 2\operatorname{gd}\lambda > 0$.
 
-The realising graph depends on the lattice class. A critical triangular strip, with half-angle $\theta_1$ along the row and $\theta_2 + \theta_3 = \pi/2 - \theta_1$ across it, gives $T$ up to scale whenever $2(\tan\theta_2 + \tan\theta_3)/\tan\theta_1 = m^{2}$. This is a one-parameter family, and the square strip of item 5 is its degenerate end $\theta_3 \to 0$. Which lattice class, if any, is singled out is open.
+8. *The lattice class is a choice.* In a critical triangular strip, the half-angle is $\theta_1$ along the row and $\theta_2 + \theta_3 = \pi/2 - \theta_1$ across it. Put $x = \tan\theta_2$ and $y = \tan\theta_3$, so that $\tan\theta_1 = (1 - xy)/(x + y)$. The Dirichlet reduction of the strip is proportional to $T$ exactly when
+$$
+2(x + y)^{2} = m^{2}(1 - xy) .
+$$
+For every $y \ge 0$ with $2y^{2} < m^{2}$ this has exactly one solution $x > 0$. So the critical triangular strips realising $T$ form a one-parameter family. The square strip of item 5, with one cross edge per side, is the end $y = 0$ of the family, and only there is the angle forced. The family has exactly one mirror-symmetric member, $x = y$, given by $x^{2}(8 + m^{2}) = m^{2}$. The chain therefore does not single out a lattice class: a canonical strip needs a chosen criterion. Minimal degree gives the square strip, and mirror symmetry gives the isosceles triangular strip.
