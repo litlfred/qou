@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the chirality residue with measured nuclear binding energies",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term"
+    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term",
   "text": "chirality-residue-mass-term-comparison.md",
   "provenance": "authored"
 }

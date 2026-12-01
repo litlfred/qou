@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:reeb-bundle-complement-equals-volume",
+  interprets: "conj:reeb-bundle-complement-equals-volume",
   label: "rem:torus-knot-zero-volume-via-reeb",
   title: "Torus-knot trajectories have zero hyperbolic volume via Reeb",
   tags: [
@@ -12,6 +12,6 @@ export default remark({
     "3-cycle",
     "reeb-flow",
   ],
-  uses: ["prop:reeb-bundle-complement-equals-volume"],
+  uses: ["conj:reeb-bundle-complement-equals-volume"],
   cites: ["murakami2004a"],
 });

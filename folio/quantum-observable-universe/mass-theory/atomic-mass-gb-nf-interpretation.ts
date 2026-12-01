@@ -21,7 +21,7 @@ export default remark({
     "sec:atomic-braid-mass-foundations",
     "prop:per-nucleon-shift-additive-linearity",
     "thm:wedderburn-mass-formula",
-    "thm:knot-mass-formula-unified",
+    "conj:knot-mass-formula-unified",
   ],
   cites: ["kassel1995", "jones1987"],
   authorNotes: [
