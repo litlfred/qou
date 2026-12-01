@@ -1,0 +1,5 @@
+*Let $(\mathbf C, A, \tau)$ be a quantum observable universe with fundamental object $V$. Then $\tau(V)$ has rank $2$; equivalently, $\tau$ carries the exterior square $\Lambda^2 V$ of the volume constraint to the classical exterior square $\Lambda^2 \tau(V)$, of rank $\binom{N}{2}$ where $N$ is the rank of $\tau(V)$.*
+
+The volume constraint $\Lambda^2 V \cong \mathbf 1$ of [the quantum observable universe](#def:quantum-observable-universe) does not by itself give rank two. Rank is additive, and multiplicative because $\tau$ preserves tensor products, so the ranks $d_k$ of the simple objects $V_k$ satisfy $d_0 = 1$ and $d_1 d_{k+1} = d_{k+2} + d_k$, which determine them from $\delta = d_1$; and for every $\delta$ the complement of $V_2$ in $V \otimes V$ has rank $\delta^2 - (\delta^2 - 1) = 1$. So $\Lambda^2 V \cong \mathbf 1$ holds whatever the rank of $\tau(V)$, and the identification $\binom{N}{2} = 1$, hence $N = 2$, needs the second form of the statement above.
+
+Granting it, the ranks are the classical dimensions, $d_k = k + 1$.

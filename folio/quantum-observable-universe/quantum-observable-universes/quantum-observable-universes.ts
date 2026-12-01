@@ -57,6 +57,7 @@ export default chapter({
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-volume-from-rigidity",
+            "transcription-fibre-rank-two",
             "su2-emergence",
             "su2-emergence-volume-determinant",
             "su2-emergence-volume-determinant-proof",

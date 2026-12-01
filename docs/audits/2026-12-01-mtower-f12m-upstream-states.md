@@ -57,3 +57,15 @@ Quot.sound only; no sorry.
 - The normalisation t(T_w) = δ_{w,1} of the Frobenius form, i.e. the Molien ruling, as the source of τ₀.
 
 No content block is changed by this memo.
+
+## Ruling and placement (2026-12-01)
+
+Owner card answer: "Named open premise (Rec.)". The premise rank τ(V₁) = 2 now has one canonical
+home, `conj:transcription-fibre-rank-two` (quantum-observable-universes chapter, before
+`thm:su2-emergence`; Lean class `TranscriptionFibreRankTwo`, no instance). Linked from:
+`thm:su2-emergence` (hypothesis (1), the dimension-count reading), `conj:koide-fibre-generation-weight`
+item 3, and `rem:mass-roles-as-states` (Koide row). Owner rule #10648.
+
+Not linked, reported instead: `prop:spin-labels` asserts dim τ(V_j) = 2j + 1 as a proposition. That is
+the premise's consequence; making the proposition cite a conjecture would trigger the conjectural-
+propagation rule (a provable block downstream of a conjecture), which is a content decision for the owner.

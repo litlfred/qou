@@ -106,6 +106,23 @@ theorem classical_exterior_pins_two (N : ℕ) (h : N.choose 2 = 1) : N = 2 := by
     have h' : (N + 3).choose 2 = 1 := h
     omega
 
+/-- **`conj:transcription-fibre-rank-two`** (named open premise; owner card 2026-12-01
+"Named open premise (Rec.)"). For the ranks `d k = rank τ(V_k)` of the transcription functor, the
+rank on the fundamental object is 2. The class carries only this hypothesis; the classical
+dimension is derived from it below. No instance is given: the premise is open. -/
+class TranscriptionFibreRankTwo (d : ℕ → ℤ) : Prop where
+  rank_fundamental : d 1 = 2
+
+/-- Conditional on the premise: the ranks of a monoidal fibre functor are the classical dimensions. -/
+theorem classical_dim_of_fibreRankTwo (d : ℕ → ℤ) [h : TranscriptionFibreRankTwo d]
+    (h0 : d 0 = 1) (hCG : ∀ k, d 1 * d (k + 1) = d (k + 2) + d k) : ∀ k, d k = k + 1 :=
+  fibre_state_two d h0 hCG h.rank_fundamental
+
+/-- The premise is not vacuous and not implied by the multiplicative-state axioms: the Chebyshev
+sequence at `δ = 3` is a multiplicative state (`chebyshev_multiplicative`) whose rank on `V₁` is 3. -/
+theorem fibreRankTwo_not_forced : qi (3 : ℤ) (1 + 1) ≠ 2 := by
+  simp [qi]
+
 /-- §4: the pivotal element on the fundamental two-dimensional module. -/
 def pivotalK {K : Type*} [Field K] (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, q⁻¹]
 
