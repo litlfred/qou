@@ -1,5 +1,5 @@
 /-
-R-TL step (1): the Temperley–Lieb category TL(δ) as planar matchings. Pre-registered in
+R-TL step (1) [moved to the library from computations/probes/mtower/rtl_tl_diagrams.lean so that ρ and the injectivity glue can import it]: the Temperley–Lieb category TL(δ) as planar matchings. Pre-registered in
 `rtl_step1_preregistration.md`. Sorry-free; standard axioms.
 
 Encoding. A diagram with `n` bottom and `m` top points is read around the boundary counter-clockwise:
