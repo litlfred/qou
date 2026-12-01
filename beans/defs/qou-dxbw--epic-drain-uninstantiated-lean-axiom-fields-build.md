@@ -10,7 +10,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-11-20T08:12:14Z
+updated_at: 2026-12-01T15:39:14Z
 parent: qou-rtxm
 ---
 
@@ -73,3 +73,5 @@ Zero `sorry` and zero `axiom` in `#print axioms` does **not** certify that a the
 ## 2026-11-20 — W7 (session_01VQDpPfKSC33hwjyKMw3EHV, PR #8541)
 
 Two slices landed for review: M4 (a genuine q-Plancherel instance) and M1 (`Cl_2_DoubleAngle` inhabited). **The scanner and witness this epic cites (`computations/audits/lean_axiom_field_and_mathlib_gap_audit.py`, `…witness.json`) are not on main or on any branch.** So the counts above cannot be reproduced and the per-feature ranking cannot be re-measured. GAP bean `qou-dx7g`.
+
+Progress update (post-merge): Constructive Algebra Package A landed in PR #10734 (70b948354d4f) — retired Formal.lean heckeFormalGenerator_T_relation axiom + 2 opaques, de-opaquified dimLambda & jonesAt, and inhabited 7 [CommRing R] Hecke/Specht/KL carriers (HeckeCarrierInstancesAndFormalDischarge.lean); remaining epic/feature slices stay open.

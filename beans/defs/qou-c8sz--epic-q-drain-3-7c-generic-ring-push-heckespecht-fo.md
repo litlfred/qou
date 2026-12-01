@@ -5,7 +5,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:46Z
-updated_at: 2026-11-23T20:55:46Z
+updated_at: 2026-12-01T15:39:14Z
 parent: qou-hksc
 blocking:
     - qou-xip2
@@ -33,3 +33,5 @@ blocking:
 - Claim individual child beans via `beans update <bean-id> --status in-progress --body-append "Claimed by <branch> (YYYY-MM-DD)"`.
 - Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).
 - Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.
+
+Progress update (post-merge): Constructive Algebra Package A landed in PR #10734 (70b948354d4f) — retired Formal.lean heckeFormalGenerator_T_relation axiom + 2 opaques, de-opaquified dimLambda & jonesAt, and inhabited 7 [CommRing R] Hecke/Specht/KL carriers (HeckeCarrierInstancesAndFormalDischarge.lean); remaining epic/feature slices stay open.

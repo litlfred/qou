@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-11-29T10:25:51Z
+updated_at: 2026-12-01T15:39:15Z
 parent: qou-dk7p
 ---
 
@@ -23,3 +23,5 @@ parent: qou-dk7p
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Progress update (post-merge): Constructive Algebra Package A landed in PR #10734 (70b948354d4f) — retired Formal.lean heckeFormalGenerator_T_relation axiom + 2 opaques, de-opaquified dimLambda & jonesAt, and inhabited 7 [CommRing R] Hecke/Specht/KL carriers (HeckeCarrierInstancesAndFormalDischarge.lean); remaining epic/feature slices stay open.
