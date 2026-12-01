@@ -97,22 +97,6 @@
   "MathlibExt/StrictConcaveOnSegments.lean": [
    "analysis"
   ],
-  "QOU/Confinement/FigureEightVolumeBridge.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Confinement/MostowRigidity.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Confinement/WeakChiralityRootLabel.lean": [
-   "analysis"
-  ],
-  "QOU/Confinement/WedderburnMassFormula.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Confinement/silver_ratio_beta_decay_null.lean": [
-   "analysis",
-   "real-completion"
-  ],
   "QOU/Core/CategoricalHamiltonianLegendre.lean": [
    "analysis",
    "real-completion"
@@ -152,62 +136,6 @@
   "QOU/LiftingDescent/tm_dilogarithm_evaluation.lean": [
    "analysis"
   ],
-  "QOU/Nuclear/DeltaCouplingSubstrateForm.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/E0WeightAllWords.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/FiveTwoCurveDeriv.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/FiveTwoDiscriminant.lean": [
-   "analysis",
-   "real-completion"
-  ],
-  "QOU/Nuclear/FloorRemainderFromDerivedShapeFields.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/HadronChargeLineCoulomb.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LogFormUniqueness.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/LogTraceAdditiveEnergy.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/MBetaV21Spectrum.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/MeromorphicSameOrder.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/N1FactorUniqueness.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/NewtonRealityInvariance.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/NucleonSplitGibbsCoulomb.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/NucleonSplitSingleElement.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/OptionELevelAcceptanceTest.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/PretzelRemainderFromPtolemy.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/StrandWeightSplit.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/TwoChannelTotalBindingFloor.lean": [
-   "transcendental-function"
-  ],
   "QOU/Observations/CasimirEpsilonVacuum.lean": [
    "analysis",
    "transcendental-function"
@@ -243,13 +171,6 @@
   ],
   "QOU/Observations/h2_lp_dual_binding.lean": [
    "transcendental-function"
-  ],
-  "ToricConicOpt/EDMultiplier.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "ToricConicOpt/LagrangianCollisionFlow.lean": [
-   "analysis"
   ]
  }
 }
