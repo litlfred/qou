@@ -169,7 +169,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "d973ff76efa55cca9dfae2b7a84f41dceec3a30c",
+          "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -188,8 +188,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-01",
-              "ref": "d973ff76efa55cca9dfae2b7a84f41dceec3a30c",
-              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2b\", in reply to \"type go here and I'll merge [core#927], re-pin the platform layers in qou, and publish\". Re-pins cat-harness-tools to #2594 (link check decodes entities; QA page links only drawn sections), core to #927 (each bibliography reference served at its IRI, ruling 2A) and sci to #258 (a Lean declaration's IRI is its page, ruling 3A)."
+              "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
+              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2\" then \"2b\". Re-pins cat-harness-tools to #2595, which implements 1B (value nodes in values.jsonld mint no IRI) and 2B (a doc shell leaves out the host's provenance logs)."
             }
           }
         }
