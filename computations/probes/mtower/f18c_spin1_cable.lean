@@ -9,6 +9,7 @@ outside the weight blocks vanishes, so the braid relation is the conjunction of 
   ((q²−1)² − c₂(q²+1)) = 0; with q² ≠ 1 this gives c₂ = (q²−1)²/(q²+1) = q h²/[2], the quasi-R value.
 -/
 import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
@@ -34,7 +35,7 @@ theorem blk0_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A0, B0, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
 
 -- weight block 1: basis indices [1, 3, 9]
 def A1 (q c2 : R) : Matrix (Fin 3) (Fin 3) R :=
@@ -53,7 +54,7 @@ theorem blk1_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A1, B1, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
 
 -- weight block 2: basis indices [2, 4, 6, 10, 12, 18]
 def A2 (q c2 : R) : Matrix (Fin 6) (Fin 6) R :=
@@ -78,7 +79,7 @@ theorem blk2_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A2, B2, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
     | linear_combination ((c2*q^12 + 3*c2*q^10 + 3*c2*q^8 + c2*q^6 - q^12 - 2*q^10 + 2*q^6 + q^4)) * hc
     | linear_combination ((q^12 + q^10 - q^8 - q^6)) * hc
     | linear_combination ((q^14 + q^12 - q^10 - q^8)) * hc
@@ -108,7 +109,7 @@ theorem blk3_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A3, B3, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
     | linear_combination ((q^12 + q^10 - q^8 - q^6)) * hc
     | linear_combination ((-q^12 - q^10 + q^8 + q^6)) * hc
 
@@ -135,7 +136,7 @@ theorem blk4_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A4, B4, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
     | linear_combination ((-c2*q^12 - 3*c2*q^10 - 3*c2*q^8 - c2*q^6 + q^12 + 2*q^10 - 2*q^6 - q^4)) * hc
     | linear_combination ((-q^12 - q^10 + q^8 + q^6)) * hc
     | linear_combination ((-q^14 - q^12 + q^10 + q^8)) * hc
@@ -157,7 +158,7 @@ theorem blk5_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A5, B5, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
 
 -- weight block 6: basis indices [26]
 def A6 (q c2 : R) : Matrix (Fin 1) (Fin 1) R :=
@@ -172,7 +173,7 @@ theorem blk6_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
   fin_cases i <;> fin_cases j <;>
     simp [A6, B6, Matrix.mul_apply, Fin.sum_univ_succ] <;>
     first
-    | ring
+    | ring1
 
 /-- Block 3, entry (4,6): the braid defect there is (q**6*(q - 1)*(q + 1)*(q**2 + 1)**2) · ((q²−1)² − c₂(q²+1)). -/
 theorem c2_forced_entry (q c2 : R)

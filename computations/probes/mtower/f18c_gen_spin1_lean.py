@@ -71,6 +71,7 @@ def main():
              "  ((q²−1)² − c₂(q²+1)) = 0; with q² ≠ 1 this gives c₂ = (q²−1)²/(q²+1) = q h²/[2], the quasi-R value.",
              "-/",
              "import Mathlib.Data.Matrix.Mul",
+             "import Mathlib.LinearAlgebra.Matrix.Notation",
              "import Mathlib.Data.Fin.VecNotation",
              "import Mathlib.Algebra.BigOperators.Fin",
              "import Mathlib.Tactic.Ring",
@@ -105,7 +106,7 @@ def main():
         lines.append(f"-- weight block {s}: basis indices {blk}")
         lines.append(mat(A, f"A{s}"))
         lines.append(mat(B, f"B{s}"))
-        tac = ["ring"] + [f"linear_combination ({lean_expr(-c)}) * hc" for c in sorted(coefs, key=str)]
+        tac = ["ring1"] + [f"linear_combination ({lean_expr(-c)}) * hc" for c in sorted(coefs, key=str)]
         lines.append(f"theorem blk{s}_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :\n"
                      f"    A{s} q c2 * B{s} q c2 * A{s} q c2 = B{s} q c2 * A{s} q c2 * B{s} q c2 := by\n"
                      f"  ext i j\n  fin_cases i <;> fin_cases j <;>\n"
