@@ -5,6 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import QOU.Core.QStep
 
 /-!
 # Eigenvalues of the γγ vertex `σ₀σ₁⁻¹` on the `(2,1)` block of `H₃(q)`
@@ -38,7 +39,7 @@ section Generic
 variable {R : Type*} [Field R]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : R) : R := q - q⁻¹
+def hq (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
 def aq (q : R) : R := hq q / (1 - q ^ 4)
 def aq' (q : R) : R := hq q / (1 - q⁻¹ ^ 4)
 

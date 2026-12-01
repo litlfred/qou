@@ -21,6 +21,7 @@ import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 namespace QOU.BraidKnot.TwoRoutes
 
@@ -32,8 +33,7 @@ noncomputable section
 def h : ℝ := q - 1/q
 
 /-- The substrate Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
-def hbarQ : ℝ := 1 - q⁻¹
-
+def hbarQ : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- Route 1: F_Bor = |tr_M(B₃)| × [3]_q!/q³.
     The substrate identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
 def F_Bor : ℝ := 0 -- |tr_M(borromean, q)| × [3]_q!/q³
