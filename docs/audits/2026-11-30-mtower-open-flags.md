@@ -29,7 +29,7 @@ Owner, verbatim (2026-11-30): *"Keep alternatives as backups in flagged in audit
 | area | backup | ruling / status | why not chosen |
 |---|---|---|---|
 | vacuum form | **F**, unsubtracted Σ_k w_k f(x_k) | owner card "D = −S, masses ≥ 0 (Recommended)" | violates piece-locality: M_F(unknot) = [2]² f(1) ≠ 0 (Lean `vacuum_forced_zero`, F10k #10550) |
-| vacuum form | **S** = Σ_k w_k (f(x_k) − f(1)) | same card | satisfies piece-locality, but every mass is ≤ 0. Positivity (chosen, not derived) selects D = −S. Switching flips every binding (F10i #10532) |
+| vacuum form | **S** = Σ_k w_k (f(x_k) − f(1)), **the bound one** | same card | satisfies piece-locality, but every mass is ≤ 0. Positivity (chosen, not derived) selects D = −S. With bond-by-bond binding, S binds (B_S = B_F > 0), while D gives every nucleus negative binding (B_D = −B_F). The sign of the functional is open (F10i #10532) |
 | binding unit | **E₀** = 4.2275 MeV, tower-summed | owner rulings 2026-11-30 (#10528): unit Q_β(n), CAL-2 | posited, not derived; shown as an unscored alternative in the provisional row |
 | binding unit | **m_e** (CAL-1) | same | a calibration with no derivation for this role; shown unscored |
 | fidelity chart | **dagger σ† = σ⁻¹** (a unitary dagger) | owner on F10l: "Keep, flag presentation-dependent (Recommended)" | not an involution at real q > 1: a linear map with σ† = σ⁻¹ forces h = 0 (Lean `unitary_dagger_obstruction`, #10551); it exists only at \|q\| = 1 with bar on scalars |
