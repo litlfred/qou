@@ -140,9 +140,8 @@ def main() -> int:
     u4 = grab(p, r"^\| 4He \| (?P<U>[\d.]+) \| \S+ \| (?P<MeV>[\d.]+) \|", ("U", "MeV"))
     ud4 = grab(p, r"^\| 4He \| (?P<U>[\d.]+) \| (?P<MeV>[\d.]+) \| [\d.]+ \| [\d.]+ \| (?P<short>[\d.]+) \|", ("U", "MeV", "short"))
     diag.append({"route": "whole-word bound under cluster decomposition", "pr": "#10573",
-                 "verdict": "NEGATIVE: an upper bound for ANY coupler; 4He bounded below AME for both tower signs and both units",
-                 "numbers": {"U_cd_2H_MeV_Qbeta": u2["MeV"], "U_cd_4He_MeV_Qbeta": u4["MeV"],
-                             "U_D_4He_MeV_Qbeta": ud4["MeV"], "AME_over_U_D_4He": ud4["short"]},
+                 "verdict": "NEGATIVE", "canonical": "docs/audits/2026-11-30-mtower-open-questions.md",
+                 "numbers": {"4He AME / upper bound (Q_beta, D)": ud4["short"]},
                  "lean": f"{LEAN}/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)",
                  "source": f"{p.relative_to(REPO)} (sha {sha12(p)})"})
 
@@ -153,9 +152,8 @@ def main() -> int:
     pp = grab(p2, r"^\s+T1: 2H = (?P<b2>\S+)\s+3H/2H (?P<r3>\S+)\s+3He/2H (?P<r3he>\S+)\s+4He/2H (?P<r4>\S+)",
               ("b2", "r3", "r3he", "r4"))
     diag.append({"route": "ports per nucleon and per pair (stretch sign)", "pr": "#10576 (F9c-F9e)",
-                 "verdict": "NEGATIVE (refuted-(b) for 'ports + stretch'): every pairwise coupler anti-binds at every colour",
-                 "numbers": {"per_nucleon_T1_K3_B2_tower": pt["b2"], "per_nucleon_ratios_3H_3He_4He": [pt["r3"], pt["r3he"], pt["r4"]],
-                             "per_pair_T1_B2_tower": pp["b2"], "per_pair_ratios_3H_3He_4He": [pp["r3"], pp["r3he"], pp["r4"]]},
+                 "verdict": "NEGATIVE", "canonical": "computations/probes/mtower/briefs/f9e_port_colours_register.md",
+                 "numbers": {"B(2H) per nucleon, per pair (T1, tower)": [pt["b2"], pp["b2"]]},
                  "lean": "computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)",
                  "source": f"{p.relative_to(REPO)} (sha {sha12(p)}); {p2.relative_to(REPO)} (sha {sha12(p2)})"})
 
@@ -163,17 +161,16 @@ def main() -> int:
     nh = grab(p, r"def chart 1/R\^, lambda = 0\.5: B\(2H\) = (?P<b2>\S+), B\(3H\) = \S+, B\(3He\) = \S+, B\(4He\) = (?P<b4>\S+)\n"
                  r"\s+ratios 3H/2H, 3He/2H, 4He/2H = (?P<r3>\S+), (?P<r3he>\S+), (?P<r4>\S+)", ("b2", "b4", "r3", "r3he", "r4"))
     diag.append({"route": "Nahm multi-slot sum (pentagon / quantum exponential)", "pr": "#10607 (F18)",
-                 "verdict": "NEGATIVE: binds but far short; ratios below AME; lambda < 0 diverges for 4He",
-                 "numbers": {"def_chart_lambda_0.5_B2_tower": nh["b2"], "B4_tower": nh["b4"],
-                             "ratios_3H_3He_4He": [nh["r3"], nh["r3he"], nh["r4"].rstrip()]},
+                 "verdict": "NEGATIVE", "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+                 "numbers": {"4He/2H (lambda = 1/2)": nh["r4"].rstrip()},
                  "lean": "computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)",
                  "source": f"{p.relative_to(REPO)} (sha {sha12(p)})"})
 
     p = PROBES / "mx0b" / "f15c_glued_modes_probe.out.txt"
     gm = grab(p, r"MAX over the pre-registered grid: B3/B2 = (?P<r3>\S+) at .*?;\s+B4/B2 = (?P<r4>\S+) at", ("r3", "r4"))
     diag.append({"route": "glued modes (PSD glue between nucleon modes)", "pr": "#10620 (F15c)",
-                 "verdict": "NEGATIVE (no escape): any positive pairwise glue is sub-pairwise, so B3/B2 <= 3, B4/B2 <= 6",
-                 "numbers": {"grid_max_B3_over_B2": gm["r3"], "grid_max_B4_over_B2": gm["r4"]},
+                 "verdict": "NEGATIVE", "canonical": "computations/probes/mtower/mx0b/logdet_submodular_result.md",
+                 "numbers": {"max 4He/2H over the grid": gm["r4"]},
                  "lean": f"{LEAN}/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)",
                  "source": f"{p.relative_to(REPO)} (sha {sha12(p)})"})
 
@@ -182,9 +179,9 @@ def main() -> int:
                  r"3He/2H (?P<r3he>\S+) \[[^\]]*\]\s+4He/2H (?P<r4>\S+)", ("b2", "r3", "r3he", "r4"))
     r4 = mp.mpf(cb["r4"])
     diag.append({"route": "cable full-twist couplers T1/T2 on the whole nucleus word", "pr": "#10560 (F10j(c))",
-                 "verdict": "NEGATIVE: fails its pre-registered criterion (4He/2H in [6.36, 25.44])"
-                            if not (mp.mpf("6.36") <= r4 <= mp.mpf("25.44")) else "PASSES its pre-registered window",
-                 "numbers": {"T1_K30_D_B2_tower": cb["b2"], "ratios_3H_3He_4He": [cb["r3"], cb["r3he"], cb["r4"]]},
+                 "verdict": "NEGATIVE" if not (mp.mpf("6.36") <= r4 <= mp.mpf("25.44")) else "PASSES",
+                 "canonical": "computations/probes/mtower/briefs/f10j_c_block_register.md",
+                 "numbers": {"4He/2H (T1, K = 30)": cb["r4"]},
                  "lean": "none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)",
                  "source": f"{p.relative_to(REPO)} (sha {sha12(p)})"})
 
@@ -212,6 +209,23 @@ def main() -> int:
                        "f10o2_first_order.lean (leading_gap_pos)", "pr": "#10610, #10619",
                "source": f"{f10o.relative_to(REPO)} (sha {sha12(f10o)})"}
 
+    side_rows = [
+        {"route": "slot constant f(1) (Weber closed form)", "pr": "#10607", "verdict": "DERIVED",
+         "numbers": {"f(1)": fmt(f1, 15)}, "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+         "lean": "none (asserted numerically to e^(-pi^2/ln q))"},
+        {"route": "orientation identity f(x) + f(1/x) (Gaussian)", "pr": "#10607", "verdict": "DERIVED",
+         "numbers": {"max residual": fmt(gauss_max, 3)}, "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+         "lean": "none (asserted numerically to e^(-pi^2/ln q))"},
+        {"route": "q-Koide value Q(q0)", "pr": "#10623", "verdict": "DIAGNOSTIC",
+         "numbers": {"shift from 2/3": fmt((Qk - mp.mpf(2) / 3) / (mp.mpf(2) / 3) * 100, 5) + "%"},
+         "canonical": "docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md",
+         "lean": f"{LEAN}/StandardModel/KoideQVersion.lean (koide_Q, koide_pivotal_split)"},
+        {"route": "neutron heavier than proton (tower)", "pr": "#10610, #10619", "verdict": "DIAGNOSTIC",
+         "numbers": {"Delta D (K = 20, tower)": g20["dnp"]},
+         "canonical": "computations/probes/mtower/f10o_results.md",
+         "lean": "computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos)"},
+    ]
+
     wb = (WitnessBuilder("mtower-diagnostics", engine="mpmath")
           .set_audit_only("docs/audits/2026-12-01-mtower-wiring-diagnostics.md")
           .set_description("M_tower wiring (F7b): the derived slot function, the scored production row as the Markov "
@@ -222,6 +236,7 @@ def main() -> int:
           .add_data("slot_function", slot)
           .add_data("production_row_k0_state", k0)
           .add_data("diagnostic_routes", diag)
+          .add_data("side_rows", side_rows)
           .add_data("q_koide", koide)
           .add_data("neutron_heavier", neutron)
           .add_data("role", "DIAGNOSTIC: nothing here is scored"))

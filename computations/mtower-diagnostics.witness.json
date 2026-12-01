@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T09:41:53.666847+00:00",
-  "commitSha": "76b57ebbaab0a1f5ce3a0d84cd6123a5dbfe0d19",
+  "computedAt": "2026-12-01T09:46:00.480553+00:00",
+  "commitSha": "bc64306377c99657bbd66038cc2ec4d01db7aea3",
   "assertions": [
     {
       "name": "f1_closed_form_within_stated_remainder",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "mtower-diagnostics",
   "scriptFile": "mtower_diagnostics.py",
-  "scriptHash": "fc96ce824606",
-  "scriptCommitSha": "76b57ebbaab0a1f5ce3a0d84cd6123a5dbfe0d19",
+  "scriptHash": "c27aebc632ee",
+  "scriptCommitSha": "bc64306377c99657bbd66038cc2ec4d01db7aea3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -158,12 +158,10 @@
       {
         "route": "whole-word bound under cluster decomposition",
         "pr": "#10573",
-        "verdict": "NEGATIVE: an upper bound for ANY coupler; 4He bounded below AME for both tower signs and both units",
+        "verdict": "NEGATIVE",
+        "canonical": "docs/audits/2026-11-30-mtower-open-questions.md",
         "numbers": {
-          "U_cd_2H_MeV_Qbeta": "0.0387568",
-          "U_cd_4He_MeV_Qbeta": "0.00163543",
-          "U_D_4He_MeV_Qbeta": "1.95821",
-          "AME_over_U_D_4He": "14.45"
+          "4He AME / upper bound (Q_beta, D)": "14.45"
         },
         "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)",
         "source": "computations/probes/mtower/f3d_cluster_upper_probe.out.txt (sha 686de218683a)"
@@ -171,19 +169,12 @@
       {
         "route": "ports per nucleon and per pair (stretch sign)",
         "pr": "#10576 (F9c-F9e)",
-        "verdict": "NEGATIVE (refuted-(b) for 'ports + stretch'): every pairwise coupler anti-binds at every colour",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/briefs/f9e_port_colours_register.md",
         "numbers": {
-          "per_nucleon_T1_K3_B2_tower": "-4.339056",
-          "per_nucleon_ratios_3H_3He_4He": [
-            "1.97403",
-            "1.52708",
-            "2.47058"
-          ],
-          "per_pair_T1_B2_tower": "-0.5854363",
-          "per_pair_ratios_3H_3He_4He": [
-            "3.0999",
-            "2.8355",
-            "5.3231"
+          "B(2H) per nucleon, per pair (T1, tower)": [
+            "-4.339056",
+            "-0.5854363"
           ]
         },
         "lean": "computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)",
@@ -192,15 +183,10 @@
       {
         "route": "Nahm multi-slot sum (pentagon / quantum exponential)",
         "pr": "#10607 (F18)",
-        "verdict": "NEGATIVE: binds but far short; ratios below AME; lambda < 0 diverges for 4He",
+        "verdict": "NEGATIVE",
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
         "numbers": {
-          "def_chart_lambda_0.5_B2_tower": "0.016457775",
-          "B4_tower": "0.087666008",
-          "ratios_3H_3He_4He": [
-            "2.5918",
-            "3.0771",
-            "5.3267"
-          ]
+          "4He/2H (lambda = 1/2)": "5.3267"
         },
         "lean": "computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)",
         "source": "computations/probes/mtower/f18_dilog_routes_probe.out.txt (sha e1da2ab26fe9)"
@@ -208,10 +194,10 @@
       {
         "route": "glued modes (PSD glue between nucleon modes)",
         "pr": "#10620 (F15c)",
-        "verdict": "NEGATIVE (no escape): any positive pairwise glue is sub-pairwise, so B3/B2 <= 3, B4/B2 <= 6",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/mx0b/logdet_submodular_result.md",
         "numbers": {
-          "grid_max_B3_over_B2": "2.99968052459",
-          "grid_max_B4_over_B2": "5.99872232481"
+          "max 4He/2H over the grid": "5.99872232481"
         },
         "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)",
         "source": "computations/probes/mtower/mx0b/f15c_glued_modes_probe.out.txt (sha 9a9b8b6d7478)"
@@ -219,17 +205,55 @@
       {
         "route": "cable full-twist couplers T1/T2 on the whole nucleus word",
         "pr": "#10560 (F10j(c))",
-        "verdict": "NEGATIVE: fails its pre-registered criterion (4He/2H in [6.36, 25.44])",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/briefs/f10j_c_block_register.md",
         "numbers": {
-          "T1_K30_D_B2_tower": "1.989218",
-          "ratios_3H_3He_4He": [
-            "2.11702",
-            "2.03654",
-            "3.17803"
-          ]
+          "4He/2H (T1, K = 30)": "3.17803"
         },
         "lean": "none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)",
         "source": "computations/probes/mtower/f10j_c_block_probe.out.txt (sha 98d61cb26ee7)"
+      }
+    ],
+    "side_rows": [
+      {
+        "route": "slot constant f(1) (Weber closed form)",
+        "pr": "#10607",
+        "verdict": "DERIVED",
+        "numbers": {
+          "f(1)": "0.823051314580334"
+        },
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+        "lean": "none (asserted numerically to e^(-pi^2/ln q))"
+      },
+      {
+        "route": "orientation identity f(x) + f(1/x) (Gaussian)",
+        "pr": "#10607",
+        "verdict": "DERIVED",
+        "numbers": {
+          "max residual": "6.94e-42"
+        },
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+        "lean": "none (asserted numerically to e^(-pi^2/ln q))"
+      },
+      {
+        "route": "q-Koide value Q(q0)",
+        "pr": "#10623",
+        "verdict": "DIAGNOSTIC",
+        "numbers": {
+          "shift from 2/3": "-1.0693%"
+        },
+        "canonical": "docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md",
+        "lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideQVersion.lean (koide_Q, koide_pivotal_split)"
+      },
+      {
+        "route": "neutron heavier than proton (tower)",
+        "pr": "#10610, #10619",
+        "verdict": "DIAGNOSTIC",
+        "numbers": {
+          "Delta D (K = 20, tower)": "0.161700417017326"
+        },
+        "canonical": "computations/probes/mtower/f10o_results.md",
+        "lean": "computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos)"
       }
     ],
     "q_koide": {

@@ -124,17 +124,19 @@ Comparison joins `computations/mass-table-comprehensive.witness.json` (`m_symbol
 
 #### Diagnostic routes for light-nuclear binding (unscored)
 
-These rows record what has been tried beyond the scored rows above. They are **diagnostic and unscored**: no value below enters a count, and each carries the verdict of its own pre-registered test. Ratios are $B_A/B_2$ against AME `3.81` (${}^3\mathrm{H}$), `3.47` (${}^3\mathrm{He}$) and `12.72` (${}^4\mathrm{He}$); tower units are dimensionless.
+Unscored: no value below enters a count. Each row cites its canonical source. Witness `computations/mtower-diagnostics.witness.json`.
 
-| Route | PR | Key numbers | Verdict | Lean |
-|---|---|---|---|---|
-| whole-word bound under cluster decomposition | #10573 | U cd 2H MeV Qbeta `0.0387568`; U cd 4He MeV Qbeta `0.00163543`; U D 4He MeV Qbeta `1.95821`; AME over U D 4He `14.45` | NEGATIVE: an upper bound for ANY coupler; 4He bounded below AME for both tower signs and both units | `QOU/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)` |
-| ports per nucleon and per pair (stretch sign) | #10576 (F9c-F9e) | per nucleon T1 K3 B2 tower `-4.339056`; per nucleon ratios 3H 3He 4He `1.97403, 1.52708, 2.47058`; per pair T1 B2 tower `-0.5854363`; per pair ratios 3H 3He 4He `3.0999, 2.8355, 5.3231` | NEGATIVE (refuted-(b) for 'ports + stretch'): every pairwise coupler anti-binds at every colour | `computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)` |
-| Nahm multi-slot sum (pentagon / quantum exponential) | #10607 (F18) | def chart lambda 0.5 B2 tower `0.016457775`; B4 tower `0.087666008`; ratios 3H 3He 4He `2.5918, 3.0771, 5.3267` | NEGATIVE: binds but far short; ratios below AME; lambda < 0 diverges for 4He | `computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)` |
-| glued modes (PSD glue between nucleon modes) | #10620 (F15c) | grid max B3 over B2 `2.99968052459`; grid max B4 over B2 `5.99872232481` | NEGATIVE (no escape): any positive pairwise glue is sub-pairwise, so B3/B2 <= 3, B4/B2 <= 6 | `QOU/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)` |
-| cable full-twist couplers T1/T2 on the whole nucleus word | #10560 (F10j(c)) | T1 K30 D B2 tower `1.989218`; ratios 3H 3He 4He `2.11702, 2.03654, 3.17803` | NEGATIVE: fails its pre-registered criterion (4He/2H in [6.36, 25.44]) | `none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)` |
-
-*Side quantities (diagnostic).* The slot function $f = -\mathrm{Li}_2^q(-x)$ has the closed-form slot constant $f(1) = h\,(\pi^2/(24\ln q) - \ln q/24)$ = `0.823051314580` (Weber function), and $f(x) + f(1/x) = 2f(1) + h\ln^2 x/(4\ln q)$, both up to $e^{-\pi^2/\ln q} \approx 8\times10^{-42}$. The $q$-Koide value $Q(q) = [2]_q^2/(3[2]_{q^2})$ is `0.65953808` at $q_0$, `-1.07%` from the untwisted $2/3$ (`QOU.StandardModel.KoideQVersion`). The tower makes the neutron heavier than the proton on every colour tested ($\Delta D = $ `0.161700` tower units at $K = 20$); all colours only at first order in $\hbar$. Witness `computations/mtower-diagnostics.witness.json`; note `docs/audits/2026-12-01-mtower-wiring-diagnostics.md`.
+| Route | PR | Verdict | Key number | Canonical source | Lean |
+|---|---|---|---|---|---|
+| whole-word bound under cluster decomposition | #10573 | NEGATIVE | 4He AME / upper bound (Q_beta, D): `14.45` | `docs/audits/2026-11-30-mtower-open-questions.md` | `QOU/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)` |
+| ports per nucleon and per pair (stretch sign) | #10576 (F9c-F9e) | NEGATIVE | B(2H) per nucleon, per pair (T1, tower): `-4.339056, -0.5854363` | `computations/probes/mtower/briefs/f9e_port_colours_register.md` | `computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)` |
+| Nahm multi-slot sum (pentagon / quantum exponential) | #10607 (F18) | NEGATIVE | 4He/2H (lambda = 1/2): `5.3267` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)` |
+| glued modes (PSD glue between nucleon modes) | #10620 (F15c) | NEGATIVE | max 4He/2H over the grid: `5.99872232481` | `computations/probes/mtower/mx0b/logdet_submodular_result.md` | `QOU/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)` |
+| cable full-twist couplers T1/T2 on the whole nucleus word | #10560 (F10j(c)) | NEGATIVE | 4He/2H (T1, K = 30): `3.17803` | `computations/probes/mtower/briefs/f10j_c_block_register.md` | `none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)` |
+| slot constant f(1) (Weber closed form) | #10607 | DERIVED | f(1): `0.823051314580334` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
+| orientation identity f(x) + f(1/x) (Gaussian) | #10607 | DERIVED | max residual: `6.94e-42` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
+| q-Koide value Q(q0) | #10623 | DIAGNOSTIC | shift from 2/3: `-1.0693%` | `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md` | `QOU/StandardModel/KoideQVersion.lean (koide_Q, koide_pivotal_split)` |
+| neutron heavier than proton (tower) | #10610, #10619 | DIAGNOSTIC | Delta D (K = 20, tower): `0.161700417017326` | `computations/probes/mtower/f10o_results.md` | `computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos)` |
 
 #### Table 3.2b: Symbolic 1D Q-CLT Binding Proxy Across Mass-Number Bands ($A \ge 2$)
 
@@ -339,4 +341,4 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `d1a17bc99a50` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `95ec24ad4143` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a (row labels) |
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `d753f7fa6ebc` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
-| [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `2cf0a43177a9` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
+| [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `085a8e089e41` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
