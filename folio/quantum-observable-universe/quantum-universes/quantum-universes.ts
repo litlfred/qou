@@ -102,6 +102,8 @@ export default chapter({
         "positive-definite-dagger-proof",
         "positive-dagger-su2",
         "dagger-notation",
+        "transcription-naturality-and-tannakian-comparison",
+        "transcription-naturality-and-tannakian-comparison-proof",
         "tannaka-krein-overview",
         "axiom-independence",
       ],

@@ -3445,6 +3445,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "eppstein2003" },
   { id: "biggs1993" },
   { id: "ringel-youngs1968" },
+  // ── Functorial semantics, Hopf–Haar duality, quantum reference frames, & braid faithfulness (2026-12-01) ──
+  { id: "lawvere1963" },
+  { id: "lack2004" },
+  { id: "ulbrich1990" },
+  { id: "lyubashenko1995" },
+  { id: "vandaele1998" },
+  { id: "pareigis1971" },
+  { id: "bartlett-rudolph-spekkens2007" },
+  { id: "giacomini-castro-ruiz-brukner2019" },
+  { id: "vanrietvelde-hohn-giroud-castro-ruiz2020" },
+  { id: "toen-vaquie2009" },
+  { id: "bigelow1999" },
+  { id: "cooper-long1997" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

@@ -48,8 +48,8 @@ Retrieved sources MUST enter the Knowledge Graph rather than remaining ephemeral
 
 1. **Bibliography node (`references` KG):**
    - Create `folio/references/<key>.json` (`folio-reference/v1` CSL-JSON) and register `<key>` in `folio/schema/references.ts` (`ORDER`), then regenerate/check `references.bib` (`bun run scripts/check-references-bib.ts`; see [`bib-qa.md`](bib-qa.md)).
-2. **Full-text / dataset intake (`library` KG):**
-   - Place raw PDFs/sources in `uploads/` and ingest into `library/<doc-id>/` (`structure.json`, `sections/*.md`, `candidates.json`) via [`document-intake.md`](document-intake.md), then sync `library` blocks in `folio/references/<key>.json` (`python3 scripts/sync-references-library.py --check`).
+2. **Full-text / dataset intake (`library` KG) & `qou-private` / fair-use rule (owner, 2026-12-01):**
+   - Full non-open-access PDFs go ONLY to `litlfred/qou-private`, NEVER into public `litlfred/qou`! On `litlfred/qou`, place open-access / arXiv PDFs in `uploads/` and ingest into `library/<doc-id>/` (`structure.json`, `sections/*.md`, `candidates.json`) via [`document-intake.md`](document-intake.md), OR under scholarly **fair use** ingest ONLY the directly cited result (`structure.json` + focused section/theorem excerpt + page snapshot around the cited theorem/lemma per [`bib-qa.md`](bib-qa.md)), then sync `library` blocks in `folio/references/<key>.json` (`python3 scripts/sync-references-library.py --check`).
 3. **Source-ledger attestation (`attestations` KG):**
    - Record the join and examination state in `test/attestations/bib-verification/<key>.json` (`source-ledger/v1`, read/written through `cat-harness/schemas/bib-attestations.ts`).
 

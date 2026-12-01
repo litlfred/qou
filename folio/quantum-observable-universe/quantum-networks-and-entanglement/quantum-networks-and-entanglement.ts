@@ -38,5 +38,25 @@ export default chapter({
         "kenyon-angle-divided-powers-proof",
       ],
     }),
+    section({
+      title: "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
+      label: "sec:suq2-circuits-groebner",
+      blocks: [
+        "kron-groebner-elimination",
+        "kron-groebner-elimination-proof",
+        "suq2-kirchhoff-gyrator-right-hand-rule",
+        "suq2-kirchhoff-gyrator-right-hand-rule-proof",
+      ],
+    }),
+    section({
+      title: "Electroweak Cartan projection and the continuum Maxwell limit",
+      label: "sec:maxwell-emergence-cartan-hodge",
+      blocks: [
+        "qem-cartan-line-projection",
+        "qem-cartan-line-projection-proof",
+        "reeb-hodge-continuum-maxwell-limit",
+        "reeb-hodge-continuum-maxwell-limit-proof",
+      ],
+    }),
   ],
 });

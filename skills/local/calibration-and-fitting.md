@@ -83,6 +83,16 @@ are the ones that recur:
 - **A tolerance sized to its own miss.** Already flagged in
   `unified-iterative-correction-proof`: "A bound sized to its own miss is a fit."
 
+### What does NOT count as fitting — Canonical / Appropriate Mathematical Objects (owner directive, 2026-12-01)
+
+> Owner, verbatim (2026-12-01): *"Skill update. It doesn't necessarily count as fitting if a constant is determined from an appropriate mathematical object that 'is natural' Or 'beautiful' which includes some notion of canonicity and fitting for the description of the problem, not contrived"*
+
+Determining a constant, operator, state, or invariant from an **appropriate mathematical object** that is *natural*, *beautiful*, *canonical*, and *suited ("fitting") to the description of the problem — not contrived* does **not** count as empirical fitting:
+
+1. **Domain-intrinsic canonicity:** The object or functional is singled out by a universal property, a classification or uniqueness theorem (e.g. `tracial_eq_smul_trace` singling out the standard module trace $\mathrm{tr}_R$ up to scale on post-$\tau$ matrix algebras, Haar / Molien invariance, Kennelly star–triangle / Dirichlet energy), or maximal geometric/algebraic symmetry (e.g. Bring's $S_5$ genus-4 curve, the Palatini connection–frame functional).
+2. **Layer-appropriate mathematical type:** The construction lives on the mathematical carrier native to that layer of the problem (e.g. closed diagram evaluation $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \to R$ on pre-$\tau$ single-particle links versus canonical module trace $\mathrm{tr}_R$ on post-$\tau$ multi-particle / generation operators).
+3. **Zero contrivance:** Zero tuned continuous parameters, zero per-case dispatches, and zero ad-hoc combinations engineered backward from a target residual. When adopting or reviewing such an object, state its canonical / uniqueness characterization explicitly rather than misclassifying it as an empirical fit.
+
 ### The ranking rule agents get backwards
 
 **Accuracy is not evidence of correctness here, and a more accurate fitted route
