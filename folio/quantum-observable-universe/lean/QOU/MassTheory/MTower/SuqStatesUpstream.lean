@@ -1,55 +1,26 @@
-import QOU.MassTheory.MTower.SuqStates
+import QOU.MassTheory.MTower.ChebyshevStates
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
-# F12m: where the states on the K₀-valued mass come from (upstream, categorical)
+# F12m: where the states on the K₀-valued mass come from (upstream, categorical, `0` `Real.log`)
 
-Owner, 2026-12-01: "push this viewpoint as far as poisisble (up and downstream ... catefgridcal),...
-Scalar masses become states on that ring: "which trace" turns into "which state", each forced by a
-named structural axiom: lean prove all assertions". Classification of all traces is F12n; this file
-derives each state used from a structure of `def:quantum-universe` / `def:quantum-observable-universe`.
-
-## 1. Fibre functor ⇒ a multiplicative state (`fibre_state_forced`)
-The transcription functor τ of a quantum universe is R-linear, faithful and MONOIDAL (item 3 of
-`def:quantum-universe`). Rank of a free module is additive on ⊕ and multiplicative on ⊗, so
-`d_k = rank τ(V_k)` satisfies `d₀ = 1` and the Clebsch–Gordan recursion. We take those two facts as
-the hypotheses (the categorical input) and conclude `d_k = [k+1]_{d₁}` by
-`SuqStates.multiplicative_state_forced`; `d₁ = 2` gives `k + 1` (`fibre_state_two`).
-
-## 2. Every δ is realised (`chebyshev_multiplicative`, `multiplicative_states_iff`)
-For every δ the Chebyshev sequence is a multiplicative state. So multiplicative states are in
-bijection with the value δ = φ[V₁]: nothing in the K₀ product fixes δ.
-
-## 3. What the volume constraint (axiom 5) pins at the level of states (rank two itself: §3a)
-`V₁ ⊗ V₁ = V₂ ⊕ Λ²V₁` with `Λ²V₁ ≅ 𝟙`. For EVERY δ the multiplicative state gives the complement of
-`V₂` in `V₁ ⊗ V₁` the value `δ² − [3]_δ = 1` (`volume_summand_one`). So the categorical
-statement `Λ²V ≅ 𝟙` holds for every δ and does not by itself fix `δ = 2`. The step
-`exteriorSquareDim N = 1 ⇒ N = 2` of `VolumeConstraintForcesFibreTwo.lean` needs the fibre functor to
-send the q-exterior square to the CLASSICAL `Λ²(τ V)` (rank `N(N−1)/2`), which is the bridge that
-file's caveat records as unavailable. We record (`classical_exterior_pins_two`) that WITH that bridge
-the rank is 2, and (`volume_summand_one`) that WITHOUT it every δ passes.
-
-## 4. Pivotal structure ⇒ quantum dimension (`pivotal_trace_V1`)
-On the fundamental `ℂ²` the pivotal element is `K = diag(q, q⁻¹)`; the pivotal (categorical) trace of
-`id_{V₁}` is `tr K = q + q⁻¹ = δ`, and with §1 the state is the quantum dimension (`qdim_bridge`). The
-other pivotal structure `−K` (the ℤ/2 torsor; classification is F12n) gives `δ = −(q + q⁻¹)`.
-At `q = 1`, `tr K = 2`, the classical dimension (`pivotal_trace_V1_at_one`).
-
-## 5. Frobenius structure ⇒ symmetrising trace? Only with a normalisation (`frobenius_gram_det`)
-On `H₂ = span{1, T}` with `T² = (q − q⁻¹)T + 1`, a unital trace `t(T) = z` has Gram determinant
-`1 + (q − q⁻¹)z − z²` in the basis `{1, T}`. The symmetric (left = right) and non-degenerate axioms
-of a symmetric Frobenius form therefore admit a one-parameter family: `z = 0` (τ₀, det 1) AND
-`z = z_D` (det `21/25` at `q = 2`, `frobenius_axioms_admit_zD`). What picks τ₀ is the additional
-normalisation `t(T_w) = δ_{w,1}`, i.e. that `{T_w}` and `{T_{w⁻¹}}` be dual bases
-(`SuqStates.frobenius_h2_iff`). That normalisation is a CHOICE relative to the axioms of
-`def:quantum-universe`; it is the Molien ruling (owner, 2026-09-05; extended to the slot 2026-12-01).
+Pure algebraic & ordered-field core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStatesUpstream.lean`
+(`prop:transcription-fibre-rank-two`), with **zero** `Real.log` and **zero** transcendental imports:
+* `n_le_sum_of_prod_one` is proved purely algebraically over **every** strict ordered commutative
+  ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` via the replacement identity
+  `(1 - x_i)(x_j - 1) > 0 ⟹ x_i + x_j - x_i x_j > 1` (`0` `Real.log`!).
+* `unitary_rank_two`, `even_of_neg_pow_pos`, `q0_qtwo_lt_four`, `classical_dim_of_unitary` hold
+  over any strict ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
 
 No `sorry`, no axiom.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.MTower.SuqStatesUpstream
 
@@ -70,7 +41,6 @@ theorem multiplicative_states_iff {R : Type*} [CommRing R] (φ : ℕ → R) :
   constructor
   · rintro ⟨h0, hCG⟩; exact multiplicative_state_forced φ h0 hCG
   · intro h
-    have h1 : φ 1 = qi (φ 1) (1 + 1) := h 1
     refine ⟨by rw [h 0]; simp [qi], fun k => ?_⟩
     rw [h (k + 1), h (k + 2), h k]
     have := (chebyshev_multiplicative (φ 1)).2 k
@@ -89,8 +59,7 @@ theorem fibre_state_two (d : ℕ → ℤ) (h0 : d 0 = 1)
   rw [fibre_state_forced d h0 hCG k, h1, classical_dim]
   push_cast; ring
 
-/-- §3: for every δ the complement of `V₂` in `V₁ ⊗ V₁` has state value 1, so `Λ²V ≅ 𝟙` holds at the
-level of states for every δ. -/
+/-- §3: for every δ the complement of `V₂` in `V₁ ⊗ V₁` has state value 1. -/
 theorem volume_summand_one {R : Type*} [CommRing R] (δ : R) :
     qi δ 2 * qi δ 2 - qi δ 3 = 1 := by
   simp [qi]
@@ -108,53 +77,190 @@ theorem classical_exterior_pins_two (N : ℕ) (h : N.choose 2 = 1) : N = 2 := by
     have h' : (N + 3).choose 2 = 1 := h
     omega
 
-/-! ### `prop:transcription-fibre-rank-two`: unitarity forces rank two (ported from F20, PR #10667)
+/-! ### `prop:transcription-fibre-rank-two`: pure ordered-ring AM–GM (`0` `Real.log`) -/
 
-Owner ruling 2026-12-01 (relayed by the M_tower lead): rank τ(V₁) = 2 is DERIVED from unitarity
-plus Bichon–De Rijdt–Vaes. By BDV (Comm. Math. Phys. 262 (2006), arXiv math/0502018) the unitary
-fibre functors on Rep SU_q(2) are the A_o(F₁) with F₁F̄₁ = c·1, c < 0 for q > 0, and
-Tr(F₁*F₁) = q + q⁻¹. The eigenvalues of F₁*F₁ are positive with product |det F₁|² = 1, so
-n ≤ q + q⁻¹ (`n_le_sum_of_prod_one`), and c < 0 with c^n = |det F₁|² > 0 forces n even
-(`even_of_neg_pow_pos`). With 2 ≤ n, [2]_q < 4 forces n = 2 (`unitary_rank_two`); q₀ qualifies
-(`q0_qtwo_lt_four`). The BDV classification itself is cited, not formalised. -/
+private theorem prod_lt_one_of_le_one_of_lt_one
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {ι : Type*} [DecidableEq ι] {s : Finset ι} {f : ι → R}
+    (hpos : ∀ i ∈ s, 0 < f i) (hle : ∀ i ∈ s, f i ≤ 1)
+    {i₀ : ι} (hi₀ : i₀ ∈ s) (hlt : f i₀ < 1) :
+    ∏ i ∈ s, f i < 1 := by
+  rw [← Finset.mul_prod_erase s f hi₀]
+  have hrest_pos : 0 < ∏ i ∈ s.erase i₀, f i :=
+    Finset.prod_pos fun i hi => hpos i (Finset.mem_of_mem_erase hi)
+  have hrest_le : ∏ i ∈ s.erase i₀, f i ≤ 1 :=
+    Finset.prod_le_one (fun i hi => (hpos i (Finset.mem_of_mem_erase hi)).le)
+      (fun i hi => hle i (Finset.mem_of_mem_erase hi))
+  calc f i₀ * ∏ i ∈ s.erase i₀, f i
+      < 1 * ∏ i ∈ s.erase i₀, f i := mul_lt_mul_of_pos_right hlt hrest_pos
+    _ = ∏ i ∈ s.erase i₀, f i := one_mul _
+    _ ≤ 1 := hrest_le
 
-/-- AM–GM in the form needed: positive reals with product 1 sum to at least their number. -/
-theorem n_le_sum_of_prod_one {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i)
-    (hp : ∏ i, x i = 1) : (n : ℝ) ≤ ∑ i, x i := by
-  have hlog : ∑ i, Real.log (x i) = 0 := by
-    rw [← Real.log_prod Finset.univ x (fun i _ => (hx i).ne'), hp, Real.log_one]
-  have : ∑ i, Real.log (x i) ≤ ∑ i, (x i - 1) :=
-    Finset.sum_le_sum fun i _ => Real.log_le_sub_one_of_pos (hx i)
-  rw [hlog, Finset.sum_sub_distrib] at this
-  simpa using this
+private theorem one_le_prod_aux
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {ι : Type*} [DecidableEq ι] (s : Finset ι) {f : ι → R}
+    (hle : ∀ i ∈ s, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    have ha1 : 1 ≤ f a := hle a (Finset.mem_insert_self a s)
+    have hs1 : 1 ≤ ∏ i ∈ s, f i := ih fun i hi => hle i (Finset.mem_insert_of_mem hi)
+    exact one_le_mul_of_one_le_of_one_le ha1 hs1
 
-/-- `c < 0` and `c^n > 0` (`c^n = |det F|²`) force `n` even. -/
-theorem even_of_neg_pow_pos {c : ℝ} (hc : c < 0) {n : ℕ} (h : 0 < c ^ n) : Even n := by
+private theorem one_lt_prod_of_one_le_of_one_lt
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {ι : Type*} [DecidableEq ι] {s : Finset ι} {f : ι → R}
+    (hle : ∀ i ∈ s, 1 ≤ f i) {i₀ : ι} (hi₀ : i₀ ∈ s) (hlt : 1 < f i₀) :
+    1 < ∏ i ∈ s, f i := by
+  rw [← Finset.mul_prod_erase s f hi₀]
+  have hrest_le : 1 ≤ ∏ i ∈ s.erase i₀, f i :=
+    one_le_prod_aux (s.erase i₀) fun i hi => hle i (Finset.mem_of_mem_erase hi)
+  have hrest_pos : 0 < ∏ i ∈ s.erase i₀, f i := lt_of_lt_of_le zero_lt_one hrest_le
+  calc (1 : R) ≤ ∏ i ∈ s.erase i₀, f i := hrest_le
+    _ = 1 * ∏ i ∈ s.erase i₀, f i := (one_mul _).symm
+    _ < f i₀ * ∏ i ∈ s.erase i₀, f i := mul_lt_mul_of_pos_right hlt hrest_pos
+
+/-- **Pure Ordered-Ring Product-One AM–GM (`0` `Real.log`):**
+In **any** strict ordered commutative ring `R`, positive elements `x : Fin n → R` with
+product `1` satisfy `(n : R) ≤ ∑ i, x i`. -/
+theorem n_le_sum_of_prod_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {n : ℕ} (x : Fin n → R) (hx : ∀ i, 0 < x i) (hp : ∏ i, x i = 1) :
+    (n : R) ≤ ∑ i, x i := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    rcases m with _ | k
+    · rw [Fin.prod_univ_one] at hp
+      rw [Fin.sum_univ_one, hp, Nat.cast_one]
+    · by_cases hall : ∀ i : Fin (k + 2), x i = 1
+      · have hsum : ∑ i : Fin (k + 2), x i = (k + 2 : R) := by
+          simp [hall]
+        push_cast at hsum ⊢
+        linarith
+      · push_neg at hall
+        obtain ⟨i₀, hi₀⟩ := hall
+        have hex_lt : ∃ i : Fin (k + 2), x i < 1 := by
+          by_contra hge
+          push_neg at hge
+          rcases lt_or_gt_of_ne hi₀ with hlt | hgt
+          · linarith [hge i₀]
+          · have h1 := one_lt_prod_of_one_le_of_one_lt (s := Finset.univ)
+              (fun i _ => hge i) (Finset.mem_univ i₀) hgt
+            linarith
+        have hex_gt : ∃ j : Fin (k + 2), 1 < x j := by
+          by_contra hle
+          push_neg at hle
+          rcases lt_or_gt_of_ne hi₀ with hlt | hgt
+          · have h1 := prod_lt_one_of_le_one_of_lt_one (s := Finset.univ)
+              (fun i _ => hx i) (fun i _ => hle i) (Finset.mem_univ i₀) hlt
+            linarith
+          · linarith [hle i₀]
+        obtain ⟨a, ha⟩ := hex_lt
+        obtain ⟨b, hb⟩ := hex_gt
+        have hab : a ≠ b := by
+          intro heq; subst heq; linarith
+        -- Re-index so `a` and `b` occupy the last two slots via a transposition equivalence
+        let σ₁ : Equiv.Perm (Fin (k + 2)) := Equiv.swap a (Fin.last (k + 1))
+        let b' : Fin (k + 2) := σ₁ b
+        have hb'_ne : b' ≠ Fin.last (k + 1) := by
+          intro h
+          have : σ₁ b = σ₁ a := by simp [b', σ₁, h]
+          exact hab (σ₁.injective this).symm
+        let σ₂ : Equiv.Perm (Fin (k + 2)) :=
+          Equiv.swap b' (Fin.castSucc (Fin.last k))
+        let σ : Equiv.Perm (Fin (k + 2)) := σ₁.trans σ₂
+        let z : Fin (k + 2) → R := fun t => x (σ.symm t)
+        have hz_pos : ∀ t, 0 < z t := fun t => hx _
+        have hz_prod : ∏ t, z t = 1 := by
+          dsimp only [z]
+          exact (Equiv.prod_comp σ.symm x).trans hp
+        have hz_sum : ∑ t, z t = ∑ i, x i := by
+          dsimp only [z]
+          exact Equiv.sum_comp σ.symm x
+        have hza : z (Fin.last (k + 1)) = x a := by
+          have hne1 : Fin.last (k + 1) ≠ b' := hb'_ne.symm
+          have hne2 : Fin.last (k + 1) ≠ Fin.castSucc (Fin.last k) :=
+            (Fin.castSucc_lt_last (Fin.last k)).ne'
+          simp [z, σ, σ₂, σ₁, Equiv.swap_apply_of_ne_of_ne hne1 hne2]
+        have hzb : z (Fin.castSucc (Fin.last k)) = x b := by
+          simp [z, σ, σ₂, b', σ₁]
+        let y : Fin (k + 1) → R := fun j =>
+          if j = Fin.last k then z (Fin.castSucc (Fin.last k)) * z (Fin.last (k + 1))
+          else z (Fin.castSucc j)
+        have hy_pos : ∀ j, 0 < y j := by
+          intro j
+          dsimp [y]
+          split_ifs
+          · exact mul_pos (hz_pos _) (hz_pos _)
+          · exact hz_pos _
+        have hy_prod : ∏ j, y j = 1 := by
+          rw [Fin.prod_univ_castSucc]
+          have hy_last : y (Fin.last k) = z (Fin.castSucc (Fin.last k)) * z (Fin.last (k + 1)) := by
+            simp [y]
+          have hy_init : (∏ i : Fin k, y (Fin.castSucc i)) =
+              ∏ i : Fin k, z (Fin.castSucc (Fin.castSucc i)) := by
+            refine Finset.prod_congr rfl fun i _ => ?_
+            have hne : Fin.castSucc i ≠ Fin.last k := (Fin.castSucc_lt_last i).ne
+            simp [y, hne]
+          rw [hy_last, hy_init, ← mul_assoc]
+          have hz_split : ∏ t : Fin (k + 2), z t =
+              (∏ i : Fin k, z (Fin.castSucc (Fin.castSucc i))) *
+                z (Fin.castSucc (Fin.last k)) * z (Fin.last (k + 1)) := by
+            rw [Fin.prod_univ_castSucc, Fin.prod_univ_castSucc]
+          rwa [← hz_split]
+        have hy_sum : ∑ j, y j =
+            (∑ t, z t) - z (Fin.castSucc (Fin.last k)) - z (Fin.last (k + 1)) +
+              z (Fin.castSucc (Fin.last k)) * z (Fin.last (k + 1)) := by
+          rw [Fin.sum_univ_castSucc]
+          have hy_last : y (Fin.last k) = z (Fin.castSucc (Fin.last k)) * z (Fin.last (k + 1)) := by
+            simp [y]
+          have hy_init : (∑ i : Fin k, y (Fin.castSucc i)) =
+              ∑ i : Fin k, z (Fin.castSucc (Fin.castSucc i)) := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            have hne : Fin.castSucc i ≠ Fin.last k := (Fin.castSucc_lt_last i).ne
+            simp [y, hne]
+          have hz_split : ∑ t : Fin (k + 2), z t =
+              (∑ i : Fin k, z (Fin.castSucc (Fin.castSucc i))) +
+                z (Fin.castSucc (Fin.last k)) + z (Fin.last (k + 1)) := by
+            rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc]
+          rw [hy_last, hy_init, hz_split]
+          ring
+        have hih := ih y hy_pos hy_prod
+        have hgap : 0 < (1 - x a) * (x b - 1) := mul_pos (by linarith) (by linarith)
+        rw [hy_sum, hz_sum, hza, hzb] at hih
+        push_cast at hih ⊢
+        nlinarith
+
+/-- `c < 0` and `c^n > 0` force `n` even over any strict ordered ring. -/
+theorem even_of_neg_pow_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {c : R} (hc : c < 0) {n : ℕ} (h : 0 < c ^ n) : Even n := by
   rcases Nat.even_or_odd n with he | ho
   · exact he
   · exact absurd h (not_lt.2 (Odd.pow_nonpos ho hc.le))
 
-/-- **Unitarity forces rank 2 whenever `[2]_q < 4`.** -/
-theorem unitary_rank_two (n : ℕ) (q : ℝ) (h2 : 2 ≤ n) (he : Even n)
-    (hle : (n : ℝ) ≤ q + q⁻¹) (h4 : q + q⁻¹ < 4) : n = 2 := by
-  have : (n : ℝ) < 4 := lt_of_le_of_lt hle h4
+/-- **Unitarity forces rank 2 whenever `[2]_q < 4` (over any strict ordered field).** -/
+theorem unitary_rank_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (n : ℕ) (q : K) (h2 : 2 ≤ n) (he : Even n)
+    (hle : (n : K) ≤ q + q⁻¹) (h4 : q + q⁻¹ < 4) : n = 2 := by
+  have : (n : K) < 4 := lt_of_le_of_lt hle h4
   have hn : n < 4 := by exact_mod_cast this
   obtain ⟨k, rfl⟩ := he
   omega
 
-theorem q0_qtwo_lt_four : (110998 / 100000 : ℝ) + (110998 / 100000 : ℝ)⁻¹ < 4 := by norm_num
+theorem q0_qtwo_lt_four {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+    (110998 / 100000 : K) + (110998 / 100000 : K)⁻¹ < 4 := by norm_num
 
 /-- With rank two derived, the ranks of the fibre functor are the classical dimensions. -/
-theorem classical_dim_of_unitary (d : ℕ → ℤ) (q : ℝ) (h0 : d 0 = 1)
+theorem classical_dim_of_unitary {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (d : ℕ → ℤ) (q : K) (h0 : d 0 = 1)
     (hCG : ∀ k, d 1 * d (k + 1) = d (k + 2) + d k)
-    (h2 : 2 ≤ (d 1).toNat) (he : Even (d 1).toNat) (hle : ((d 1).toNat : ℝ) ≤ q + q⁻¹)
+    (h2 : 2 ≤ (d 1).toNat) (he : Even (d 1).toNat) (hle : ((d 1).toNat : K) ≤ q + q⁻¹)
     (h4 : q + q⁻¹ < 4) (hpos : 0 ≤ d 1) : ∀ k, d k = k + 1 := by
   have hn := unitary_rank_two _ q h2 he hle h4
   have h1 : d 1 = 2 := by omega
   exact fibre_state_two d h0 hCG h1
 
-/-- The rank is not forced by the multiplicative-state axioms alone: the Chebyshev state at
-`δ = 3` satisfies them (`chebyshev_multiplicative`) with rank 3 on `V₁`. -/
 theorem rank_two_not_from_states_alone : qi (3 : ℤ) (1 + 1) ≠ 2 := by
   simp [qi]
 
@@ -171,15 +277,11 @@ theorem pivotal_trace_V1_neg {K : Type*} [Field K] (q : K) :
 theorem pivotal_trace_V1_at_one {K : Type*} [Field K] : trace (pivotalK (1 : K)) = 2 := by
   rw [pivotal_trace_V1]; norm_num
 
-/-- §5: Gram determinant of a unital trace `t(T) = z` on `H₂` in the basis `{1, T}`,
-using `t(T²) = t((q − q⁻¹)T + 1) = (q − q⁻¹)z + 1`. -/
 def gramDetH2 {K : Type*} [Field K] (q z : K) : K := 1 * ((q - q⁻¹) * z + 1) - z * z
 
 theorem frobenius_gram_det_tau0 {K : Type*} [Field K] (q : K) : gramDetH2 q 0 = 1 := by
   simp [gramDetH2]
 
-/-- §5: the symmetric Frobenius axioms (symmetry is automatic on the commutative `H₂`;
-non-degeneracy) also admit the convention-D trace `z_D = q³/(q²+1)`: at `q = 2`, det = 21/25. -/
 theorem frobenius_axioms_admit_zD :
     gramDetH2 (2 : ℚ) ((2 : ℚ) ^ 3 / ((2 : ℚ) ^ 2 + 1)) = 21 / 25 := by
   norm_num [gramDetH2]

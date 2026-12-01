@@ -1,12 +1,14 @@
 import QOU.Core.QStepIdentities
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Order.Field.GeomSum
+import Mathlib.Algebra.Order.Ring.GeomSum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 /-!
 # An explicit colour-tail bound for the mass formula `M(W) = Σ_k τ(P_k) F(1/R̂_k(W))`
 
-M_tower lead, 2026-11-30: truncating the colour sum at `K` costs at most `Σ_{k>K} τ(P_k)` times a bound
-on `|F|`, because `0 < 1/R̂_k ≤ 1` (Cauchy–Schwarz). No `q-6j` engine, no `Coev`; evaluation layer.
+M_tower lead, 2026-11-30 (`qou-dk7p` §7c split): pure `[Field K]` / `[LinearOrder K]`
+algebraic tail identities and Cauchy truncation bounds (`0` `Real.log`, `0` completeness).
 
 * **Closed form** (`tail_step`, `partial_sum_eq`): with `t = [2] = q + q⁻¹`, `h = q − q⁻¹`, the weights
   `τ_k = [k+1]/t^k` (balanced `[n]`, `QOU.Core.QStepIdentities.bal`) have partial sums
@@ -14,14 +16,9 @@ on `|F|`, because `0 < 1/R̂_k ≤ 1` (Cauchy–Schwarz). No `q-6j` engine, no `
 * **Explicit rate** (`tail_bounds`): for `q > 1`, `0 ≤ T(K) ≤ (t q²/h)(q/t)^{K+1}`, with `q/t < 1`.
 * **Truncation** (`truncation_bound`): if `|F_k| ≤ C` then `|Σ_{K<k≤N} τ_k F_k| ≤ C·T(K)` for every
   `N ≥ K`, uniformly in `N` (a Cauchy bound with no completeness used).
-* **`f ≤ x`** (`dilogq_partial_le`): for the `q`-dilogarithm in its product form
-  `f(x) = h Σ_m ln(1 + x q^{−1−2m})`, every partial sum is `≤ x` on `x ≥ 0`, because `ln(1+y) ≤ y` and
-  `h q⁻¹ Σ_m q^{−2m} ≤ h q⁻¹/(1 − q⁻²) = 1`. So `0 ≤ f ≤ x ≤ 1` on `[0,1]` (`C = 1` for `F = f`), and
-  `−f(1) ≤ g ≤ 0` for `g = f − f(1)` (`C = f(1) ≤ 1`).
-
-At `q₀` (probe `computations/probes/mtower/f8_colour_tail_probe.py`): `q/t = 0.55198…`,
-`Σ τ_k = [2]² = 4.04371…`; relative tail `T(K)/[2]² ≤ 10⁻¹⁵` first at `K = 59`; at `K = 29` it is
-`5.3·10⁻⁸`.
+* **Linear majorant** (`dilogq_linear_majorant_le`): over any ordered field `K`, for `q > 1` and
+  `x ≥ 0`, `(q − q⁻¹) Σ_{m<M} x q⁻¹ (q⁻²)^m ≤ x`. The `Real.log` instantiation `dilogq_partial_le`
+  lives in `QOU/Transcendental/MassTheory/MTower/ColourTailBoundReal.lean`.
 -/
 
 set_option autoImplicit false
@@ -50,7 +47,7 @@ theorem tau_eq {q : K} (hq : q ≠ 0) (hh : q - q⁻¹ ≠ 0) (k : ℕ) :
   unfold tau; rw [bal_eq hq hh, inv_pow]
   congr 2
   · field_simp
-  · congr 1; field_simp
+  · field_simp
 
 /-- One step of the tail: `T(K) − T(K+1) = τ_{K+1}`. -/
 theorem tail_step {q : K} (hq : q ≠ 0) (hh : q - q⁻¹ ≠ 0) (hp : q ^ 2 + 1 ≠ 0) (n : ℕ) :
@@ -150,44 +147,36 @@ theorem truncation_bound {q : K} (hq : 1 < q) (F : ℕ → K) (C : K)
         have := (tail_bounds hq N).1
         nlinarith
 
-end Order
-
-/-! ## `f ≤ x` for the `q`-dilogarithm (product form), every partial sum -/
-
-/-- For `q > 1`, `x ≥ 0` and every `M`: `(q − q⁻¹) Σ_{m<M} ln(1 + x q^{−1−2m}) ≤ x`. -/
-theorem dilogq_partial_le {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) (M : ℕ) :
-    (q - q⁻¹) * ∑ m ∈ range M, Real.log (1 + x * q⁻¹ * (q⁻¹ ^ 2) ^ m) ≤ x := by
+/-- **Ordered-field linear majorant** behind `dilogq_partial_le`: for `q > 1`, `x ≥ 0`,
+and every `M`, `(q − q⁻¹) Σ_{m<M} x q⁻¹ (q⁻²)^m ≤ x` (`0` `Real.log`). -/
+theorem dilogq_linear_majorant_le {q x : K} (hq : 1 < q) (hx : 0 ≤ x) (M : ℕ) :
+    (q - q⁻¹) * ∑ m ∈ range M, (x * q⁻¹ * (q⁻¹ ^ 2) ^ m) ≤ x := by
   have hq0 : 0 < q := by linarith
   have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
   have hqi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hh : 0 < q - q⁻¹ := by linarith
   set r := q⁻¹ ^ 2 with hr
   have hr0 : 0 ≤ r := by positivity
   have hr1 : r < 1 := by rw [hr]; nlinarith
-  have hlog : ∀ m ∈ range M, Real.log (1 + x * q⁻¹ * r ^ m) ≤ x * q⁻¹ * r ^ m := by
-    intro m _
-    have hy : 0 ≤ x * q⁻¹ * r ^ m := by positivity
-    have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < 1 + x * q⁻¹ * r ^ m)
-    linarith
   have hgeom : (∑ m ∈ range M, r ^ m) * (1 - r) ≤ 1 := by
     have := geom_sum_mul_neg r M
     have hrM : 0 ≤ r ^ M := pow_nonneg hr0 M
     linarith
   have hgeom' : ∑ m ∈ range M, r ^ m ≤ 1 / (1 - r) := by
     rw [le_div_iff₀ (by linarith)]; exact hgeom
-  -- (q − q⁻¹) q⁻¹ / (1 − q⁻²) = 1
   have hid : (q - q⁻¹) * q⁻¹ * (1 / (1 - r)) = 1 := by
     have hne : 1 - r ≠ 0 := by linarith
     have e : (q - q⁻¹) * q⁻¹ = 1 - r := by
       rw [hr, sub_mul, mul_inv_cancel₀ hq0.ne']; ring
     rw [e, mul_one_div, div_self hne]
-  calc (q - q⁻¹) * ∑ m ∈ range M, Real.log (1 + x * q⁻¹ * r ^ m)
-      ≤ (q - q⁻¹) * ∑ m ∈ range M, x * q⁻¹ * r ^ m :=
-        mul_le_mul_of_nonneg_left (sum_le_sum hlog) hh.le
-    _ = x * ((q - q⁻¹) * q⁻¹ * ∑ m ∈ range M, r ^ m) := by rw [← mul_sum]; ring
+  calc (q - q⁻¹) * ∑ m ∈ range M, (x * q⁻¹ * r ^ m)
+      = x * ((q - q⁻¹) * q⁻¹ * ∑ m ∈ range M, r ^ m) := by rw [← mul_sum]; ring
     _ ≤ x * ((q - q⁻¹) * q⁻¹ * (1 / (1 - r))) := by
         apply mul_le_mul_of_nonneg_left _ hx
-        exact mul_le_mul_of_nonneg_left hgeom' (by positivity)
+        exact mul_le_mul_of_nonneg_left hgeom' (by
+          have hh : 0 < q - q⁻¹ := by linarith
+          positivity)
     _ = x := by rw [hid, mul_one]
+
+end Order
 
 end QOU.MTower.ColourTailBound
