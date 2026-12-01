@@ -1,0 +1,31 @@
+---
+# qou-ldcp
+title: lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages
+status: todo
+type: bug
+priority: normal
+created_at: 2026-12-01T09:55:01Z
+updated_at: 2026-12-01T09:55:01Z
+---
+
+Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.
+
+## Symptom
+`scripts/lean-direct-cone.sh QOU.MassTheory.MTower.ColourFidelity` failed with
+`unknown module prefix 'Mathlib'`. Search path printed: only
+`folio/quantum-observable-universe/lean/.lake/build/lib/lean` and the toolchain lib.
+
+## Cause
+Lines 42-48 build LEAN_PATH from `$ROOT/.lake/packages/*/.lake/build/lib/lean` and
+`$ROOT/folio/*/lean/.lake/build/lib/lean`. In this container the Mathlib/Batteries/Aesop/Qq
+oleans live under `folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean`
+(the paper Lake workspace), and `$ROOT/.lake/packages` does not exist. So no package dir is added.
+
+## Workaround used
+Set LEAN_PATH by hand from `$LEANDIR/.lake/build/lib/lean` plus
+`$LEANDIR/.lake/packages/*/.lake/build/lib/lean`, then `lean -DautoImplicit=false -s 65536 <f> -o <olean>`.
+
+## Proposed fix (not applied)
+Also glob `$LEANDIR/.lake/packages/*/.lake/build/lib/lean` (dedup). Check `scripts/lean-direct-env.sh`
+and the sweep scripts for the same assumption. Measure before fixing which tree the session-start
+restore populates (root vs paper), since that decides which glob is primary.
