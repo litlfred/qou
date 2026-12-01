@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QIntegerMassFormula launders its conjecture into IsAMEValue.fits_bound, a class with zero instances (qou-tpt6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tpt6",
+  "dcterms:title": "QIntegerMassFormula launders its conjecture into IsAMEValue.fits_bound, a class with zero instances",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-24T19:38:09Z",
+  "dcterms:modified": "2026-08-24T19:38:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpt6--qintegermassformula-launders-its-conjecture-into-i.md"
+  },
+  "dcterms:description": "`QOU/Interactions/QIntegerMassFormula.lean:185`, verified present 2026-08-24.\n\n## The instance\n\n```\nnoncomputable instance canonical : QIntegerMassFormula where\n  f_magic := fun _ => 0\n  tolerance := 1 / 100\n  tolerance_bound := <by norm_num, by norm_num>\n  fits_AME := fun q m_e Z N B_AME inst => inst.fits_bound q m_e\n```\n\n`qou-hjf4` already records the `f_magic := fun _ => 0` half — a degenerate\nmagic-number correction discharging the `[QIntegerMassFormula]` of\n`fits_AME_conditional`. **This bean is the other half, which hjf4 does not\nname**, and it changes the diagnosis.\n\n## Where the conjecture went\n\n`fits_AME` is not discharged by an argument. It is *forwarded* to a field of a\nsecond class:\n\n```\nclass IsAMEValue (Z N : N) (B_AME : R) : Prop where\n  has_nucleon : 1 <= Z + N\n  binding_nonneg : 0 <= B_AME\n  /-- Trivialized bound hypothesis to close sorry -/\n  fits_bound : forall (q m_e : R), exists d : R, |d| <= 1/100 /\\ B_AME = (1 + d) * binding_energy_bw q m_e Z N 0 0\n```\n\n`fits_bound` **is the conjecture**, restated with `f_magic` inlined as `0`, and\nits own docstring says what it is for: *\"Trivialized bound hypothesis to close\nsorry\"*. So the seven-term-fit conjecture is not carried by\n`QIntegerMassFormula` at all. It is carried by the hypothesis class that every\nstatement of the conjecture takes as an instance binder.\n\n## The precise defect: not vacuity, misrepresentation\n\n`grep -rn IsAMEValue` over the corpus returns **five** lines, all in this file,\nand **no instance of `IsAMEValue` anywhere**. Consequences:\n\n- `fits_AME_conditional` is not vacuously true. It is **unsatisfiable as\n  stated** — you cannot apply it, because you cannot produce the `[IsAMEValue Z\n  N B_AME]` it needs, and producing one means proving the conjecture for that\n  nuclide.\n- So the honest reading is that this file states a conjecture *in the antecedent\n  of its own theorem*. The theorem's content is \"if the fit holds, the fit\n  holds\". That is a self-assuming projection (`qou-q407` family) wearing a\n  two-class disguise.\n- The `[QIntegerMassFormula]` binder is doing no work either: it is satisfied\n  unconditionally by the `instance` above.\n\n## Correction to the brief that produced this bean\n\nThe working note said \"13 hypothesis-uses across 6 files\". Measured:\n`[QIntegerMassFormula]` appears as a binder **once** (`fits_AME_conditional`,\nline 175), and `IsAMEValue` **twice** as a binder, both in this file. Nothing\noutside `QOU/Interactions/QIntegerMassFormula.lean` mentions either class. Blast\nradius is one file, which is the good news and the reason to fix it now.\n\n## Disposition (design decision — do not drive-by)\n\nTwo coherent options, and they are not the same paper:\n\n1. **State the conjecture where it lives.** Drop `fits_bound` from `IsAMEValue`,\n   leaving it as what its name says — a predicate identifying a real AME entry\n   (`has_nucleon`, `binding_nonneg`, and a lookup). `QIntegerMassFormula.fits_AME`\n   then has nothing to forward to, and the `instance` must carry a `sorry`\n   marked conjecture per AGENTS.md 3b, which `#print axioms` can see.\n2. **Keep the forwarding but demote the instance** to a `def` and say in its\n   docstring that it discharges the conjecture by assuming it. Cheaper, weaker,\n   and leaves `IsAMEValue` misnamed.\n\nOption 1 is the one that makes `#print axioms` tell the truth. Either way,\n`f_magic := fun _ => 0` (hjf4) still needs a verdict.\n\n\n## Resolved 2026-08-24 — neither option 1 nor 2: the file was not needed\n\nAsked whether we need this at all. Measured, and the answer is no. Deleted\n`QOU/Interactions/QIntegerMassFormula.lean` and dropped its import from\n`QOU.lean`.\n\n**What the measurement found — a second declaration this bean did not know\nabout.** `content/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean`\ndeclares `QOU.Interactions.QIntegerMassFormula` too: **same namespace, same\nclass name**, and it is the honest one.\n\n|  | `lean/QOU/Interactions/…` (deleted) | `content/…/mass-theory/…` (kept) |\n|---|---|---|\n| states `fits_AME` | forwards to `IsAMEValue.fits_bound` | **directly, as the conjecture** |\n| `IsAMEValue` | yes — carries the conjecture in a class named for a lookup | none |\n| instance | `canonical`, with `f_magic := fun _ => 0` | **none** — the conditional is genuinely conditional |\n| compiled | yes | no — `content/*.lean` sit outside `lean/` |\n\nSo the deleted file was the strictly worse of two same-named declarations, and\nthe honest one is the one the content block resolves to:\n`content/…/mass-theory/q-integer-mass-formula.ts` carries\n`lean.ref: \"qou:QOU.Interactions.QIntegerMassFormula\"` and resolves siblings\nfirst.\n\n**Consumers: none.** `grep` over the whole compiled tree for\n`QIntegerMassFormula` / `IsAMEValue` returns, outside the file itself, only the\nroot aggregator's `import` line and three `QOU.Molecular` classes that happen\nto share the name — different namespace, self-contained, no import of this\nmodule. Verified rather than assumed.\n\n**This removes one of `qou-hjf4`'s candidates, and does not close it.**\n`f_magic := fun _ => 0` was in the deleted instance, so that candidate is gone\n— but `hjf4` is a triage of **11** trivially-inhabiting-instance candidates and\nthe other ten are untouched. Noted on that bean rather than claimed here.\n\nDeleting was preferable to either option in this bean. Option 1 (state the\nconjecture with a `sorry` so `#print axioms` sees it) is what the surviving\nsibling already does by supplying no instance at all; re-doing it here would\nhave produced a *third* statement of the same conjecture. Option 2 would have\nkept a misnamed class alive in a file nothing reads.\n\n**Not fixed, and now the residue:** two declarations of the same fully-qualified\nname still existed a moment ago, one compiled and one not. That is a hazard\nworth its own look — the same shape agent-B hit on `CrystalRMatrixSubLemma`,\nand the same shape as `qou-znut`'s three `BorromeanQuark` classes. Whether\n`content/*.lean` siblings should be allowed to shadow compiled module paths is\na platform question, not a QOU one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tpt6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QIntegerMassFormula launders its conjecture into IsAMEValue.fits_bound, a class with zero instances</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpt6--qintegermassformula-launders-its-conjecture-into-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tpt6--qintegermassformula-launders-its-conjecture-into-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tpt6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:38:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:38:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/Interactions/QIntegerMassFormula.lean:185</code>, verified present 2026-08-24.</p>
+<h2>The instance</h2>
+<pre><code>noncomputable instance canonical : QIntegerMassFormula where
+  f_magic := fun _ => 0
+  tolerance := 1 / 100
+  tolerance_bound := &#x3C;by norm_num, by norm_num>
+  fits_AME := fun q m_e Z N B_AME inst => inst.fits_bound q m_e
+</code></pre>
+<p><code>qou-hjf4</code> already records the <code>f_magic := fun _ => 0</code> half — a degenerate
+magic-number correction discharging the <code>[QIntegerMassFormula]</code> of
+<code>fits_AME_conditional</code>. <strong>This bean is the other half, which hjf4 does not
+name</strong>, and it changes the diagnosis.</p>
+<h2>Where the conjecture went</h2>
+<p><code>fits_AME</code> is not discharged by an argument. It is <em>forwarded</em> to a field of a
+second class:</p>
+<pre><code>class IsAMEValue (Z N : N) (B_AME : R) : Prop where
+  has_nucleon : 1 &#x3C;= Z + N
+  binding_nonneg : 0 &#x3C;= B_AME
+  /-- Trivialized bound hypothesis to close sorry -/
+  fits_bound : forall (q m_e : R), exists d : R, |d| &#x3C;= 1/100 /\ B_AME = (1 + d) * binding_energy_bw q m_e Z N 0 0
+</code></pre>
+<p><code>fits_bound</code> <strong>is the conjecture</strong>, restated with <code>f_magic</code> inlined as <code>0</code>, and
+its own docstring says what it is for: <em>"Trivialized bound hypothesis to close
+sorry"</em>. So the seven-term-fit conjecture is not carried by
+<code>QIntegerMassFormula</code> at all. It is carried by the hypothesis class that every
+statement of the conjecture takes as an instance binder.</p>
+<h2>The precise defect: not vacuity, misrepresentation</h2>
+<p><code>grep -rn IsAMEValue</code> over the corpus returns <strong>five</strong> lines, all in this file,
+and <strong>no instance of <code>IsAMEValue</code> anywhere</strong>. Consequences:</p>
+<ul>
+<li><code>fits_AME_conditional</code> is not vacuously true. It is <strong>unsatisfiable as
+stated</strong> — you cannot apply it, because you cannot produce the <code>[IsAMEValue Z N B_AME]</code> it needs, and producing one means proving the conjecture for that
+nuclide.</li>
+<li>So the honest reading is that this file states a conjecture <em>in the antecedent
+of its own theorem</em>. The theorem's content is "if the fit holds, the fit
+holds". That is a self-assuming projection (<code>qou-q407</code> family) wearing a
+two-class disguise.</li>
+<li>The <code>[QIntegerMassFormula]</code> binder is doing no work either: it is satisfied
+unconditionally by the <code>instance</code> above.</li>
+</ul>
+<h2>Correction to the brief that produced this bean</h2>
+<p>The working note said "13 hypothesis-uses across 6 files". Measured:
+<code>[QIntegerMassFormula]</code> appears as a binder <strong>once</strong> (<code>fits_AME_conditional</code>,
+line 175), and <code>IsAMEValue</code> <strong>twice</strong> as a binder, both in this file. Nothing
+outside <code>QOU/Interactions/QIntegerMassFormula.lean</code> mentions either class. Blast
+radius is one file, which is the good news and the reason to fix it now.</p>
+<h2>Disposition (design decision — do not drive-by)</h2>
+<p>Two coherent options, and they are not the same paper:</p>
+<ol>
+<li><strong>State the conjecture where it lives.</strong> Drop <code>fits_bound</code> from <code>IsAMEValue</code>,
+leaving it as what its name says — a predicate identifying a real AME entry
+(<code>has_nucleon</code>, <code>binding_nonneg</code>, and a lookup). <code>QIntegerMassFormula.fits_AME</code>
+then has nothing to forward to, and the <code>instance</code> must carry a <code>sorry</code>
+marked conjecture per AGENTS.md 3b, which <code>#print axioms</code> can see.</li>
+<li><strong>Keep the forwarding but demote the instance</strong> to a <code>def</code> and say in its
+docstring that it discharges the conjecture by assuming it. Cheaper, weaker,
+and leaves <code>IsAMEValue</code> misnamed.</li>
+</ol>
+<p>Option 1 is the one that makes <code>#print axioms</code> tell the truth. Either way,
+<code>f_magic := fun _ => 0</code> (hjf4) still needs a verdict.</p>
+<h2>Resolved 2026-08-24 — neither option 1 nor 2: the file was not needed</h2>
+<p>Asked whether we need this at all. Measured, and the answer is no. Deleted
+<code>QOU/Interactions/QIntegerMassFormula.lean</code> and dropped its import from
+<code>QOU.lean</code>.</p>
+<p><strong>What the measurement found — a second declaration this bean did not know
+about.</strong> <code>content/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean</code>
+declares <code>QOU.Interactions.QIntegerMassFormula</code> too: <strong>same namespace, same
+class name</strong>, and it is the honest one.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>lean/QOU/Interactions/…</code> (deleted)</th>
+<th><code>content/…/mass-theory/…</code> (kept)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>states <code>fits_AME</code></td>
+<td>forwards to <code>IsAMEValue.fits_bound</code></td>
+<td><strong>directly, as the conjecture</strong></td>
+</tr>
+<tr>
+<td><code>IsAMEValue</code></td>
+<td>yes — carries the conjecture in a class named for a lookup</td>
+<td>none</td>
+</tr>
+<tr>
+<td>instance</td>
+<td><code>canonical</code>, with <code>f_magic := fun _ => 0</code></td>
+<td><strong>none</strong> — the conditional is genuinely conditional</td>
+</tr>
+<tr>
+<td>compiled</td>
+<td>yes</td>
+<td>no — <code>content/*.lean</code> sit outside <code>lean/</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the deleted file was the strictly worse of two same-named declarations, and
+the honest one is the one the content block resolves to:
+<code>content/…/mass-theory/q-integer-mass-formula.ts</code> carries
+<code>lean.ref: "qou:QOU.Interactions.QIntegerMassFormula"</code> and resolves siblings
+first.</p>
+<p><strong>Consumers: none.</strong> <code>grep</code> over the whole compiled tree for
+<code>QIntegerMassFormula</code> / <code>IsAMEValue</code> returns, outside the file itself, only the
+root aggregator's <code>import</code> line and three <code>QOU.Molecular</code> classes that happen
+to share the name — different namespace, self-contained, no import of this
+module. Verified rather than assumed.</p>
+<p><strong>This removes one of <code>qou-hjf4</code>'s candidates, and does not close it.</strong>
+<code>f_magic := fun _ => 0</code> was in the deleted instance, so that candidate is gone
+— but <code>hjf4</code> is a triage of <strong>11</strong> trivially-inhabiting-instance candidates and
+the other ten are untouched. Noted on that bean rather than claimed here.</p>
+<p>Deleting was preferable to either option in this bean. Option 1 (state the
+conjecture with a <code>sorry</code> so <code>#print axioms</code> sees it) is what the surviving
+sibling already does by supplying no instance at all; re-doing it here would
+have produced a <em>third</em> statement of the same conjecture. Option 2 would have
+kept a misnamed class alive in a file nothing reads.</p>
+<p><strong>Not fixed, and now the residue:</strong> two declarations of the same fully-qualified
+name still existed a moment ago, one compiled and one not. That is a hazard
+worth its own look — the same shape agent-B hit on <code>CrystalRMatrixSubLemma</code>,
+and the same shape as <code>qou-znut</code>'s three <code>BorromeanQuark</code> classes. Whether
+<code>content/*.lean</code> siblings should be allowed to shadow compiled module paths is
+a platform question, not a QOU one.</p>
+
+</section>
+</body>
+</html>

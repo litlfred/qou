@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NT-T5: bridge — GGM eq-49 as W_q-module vs the proved q-lift kernel; non-diagonal equivalence-or-obstruction via RSZ invariants (continues qou-m3ze after the diagonal-gauge scope-(b) prune) (qou-7q5m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7q5m",
+  "dcterms:title": "NT-T5: bridge — GGM eq-49 as W_q-module vs the proved q-lift kernel; non-diagonal equivalence-or-obstruction via RSZ invariants (continues qou-m3ze after the diagonal-gauge scope-(b) prune)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-20T03:21:57Z",
+  "dcterms:modified": "2026-08-07T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7q5m--nt-t5-bridge-ggm-eq-49-as-w-q-module-vs-the-proved.md"
+  },
+  "dcterms:description": "## Already answered — by an audit dated the same day this bean was filed\n\n[`docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md`](../docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md)\n§5 settles exactly the question in the title, and settles it for **arbitrary\nGL₂ gauge**, not merely the diagonal gauges pruned by `qou-m3ze`:\n\n> **Scope-(b) structural exclusion.** C1 and C2 are **inequivalent as\n> q-difference modules over ℂ((x)) and ℂ({x}), at both local points 0 and ∞**\n> — no gauge `F ∈ GL₂` with formal or convergent Laurent coefficients in\n> `x = q^m` (at either point) maps one to the other.\n\nThe two kernels:\n\n| | operator |\n|---|---|\n| **C1** (proved q-involution / q-Borel form) | `[m+2]_q·b_{m+2} = b_{m+1} + b_m` |\n| **C2** (GGM eq 49, arXiv:2012.00062 p. 14) | `y_{m+1} − (2 − q^m)·y_m + y_{m−1} = 0` |\n\nInvariants cited, both gauge-invariant by construction — which is why they\nreach non-diagonal gauges that the coefficient-matching route could not:\n\n| invariant | C1 | C2 | RSZ authority |\n|---|---|---|---|\n| ∞-slopes | `{½, ½}` | `{−1, +1}` | Thm 2.2.1 (Newton polygon is a module invariant) + Thm 2.2.4 (slope filtration) |\n| exponents at 0 | complex pair, `u² + (q−1)u + (q−1) = 0`, disc `(q−1)(q−5) < 0` for `1 < q < 5` | `{1, 1}` mod `q^ℤ` | §2.2.2.1 (fuchsian classification) |\n\nEither mismatch alone is decisive; there are two independent ones.\n\nThe bean was created 2026-07-20 03:21 as the follow-on to the diagonal prune,\nthe audit landed the same day, and the bean was never closed. Nothing further\nwas required of it — this is the corpus-grep pattern AGENTS.md warns about\n(PRs #1515 / #1532 / #1543), caught on inspection 2026-08-07.\n\n## Independent cross-check from the ∞-side ramification work\n\n`computations/qbeta/c3_w2_c1_ramification_leading_blocks.py` (landed\n2026-08-06, 3/3 assertions) recomputed C1's ∞ Newton polygon from scratch,\nin a separate convention, without consulting this audit. It finds a **single\nedge of slope ½ spanning `i = 0..2`** — i.e. slope ½ with multiplicity 2, the\nmultiset `{½, ½}`. That reproduces the audit's C1 row independently.\n\nIt additionally supplies data the audit did not carry: ramification index\n`d = 2`, and the leading blocks `B₁,₂ = ±√(q−1)/q`. Those sharpen the\nmismatch — C2's integral slopes `{−1,+1}` need no ramification at all, while\nC1 requires index 2. A module needing ramification cannot be gauge-equivalent\nto one that does not.\n\n## Consequence for the c₃ front\n\nThe GGM eq-49 route to C1 is closed, in both directions and under all gauges.\nEffort on the c₃ Stokes front should go to the routes that do not presuppose\nthat identification — `qou-odh5` (extract the two C1 Stokes multipliers via\nq-Borel/theta resummation, ingredients now in hand) and `qou-0e66` (the\nMcPhail–Snyder diagrammatic state-sum route).\n\nThis does **not** touch the separate GGM-as-*source-of-data* beans\n(`qou-bvgw` GGM Stokes dictionary extraction, `qou-8j0d` 4₁ index assembly):\nusing GGM's computed Stokes data as an external anchor is a different claim\nfrom asserting the two modules are equivalent, and only the latter is excluded."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7q5m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NT-T5: bridge — GGM eq-49 as W_q-module vs the proved q-lift kernel; non-diagonal equivalence-or-obstruction via RSZ invariants (continues qou-m3ze after the diagonal-gauge scope-(b) prune)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7q5m--nt-t5-bridge-ggm-eq-49-as-w-q-module-vs-the-proved.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7q5m--nt-t5-bridge-ggm-eq-49-as-w-q-module-vs-the-proved.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7q5m</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-20T03:21:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-07T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Already answered — by an audit dated the same day this bean was filed</h2>
+<p><a href="../docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"><code>docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md</code></a>
+§5 settles exactly the question in the title, and settles it for <strong>arbitrary
+GL₂ gauge</strong>, not merely the diagonal gauges pruned by <code>qou-m3ze</code>:</p>
+<blockquote>
+<p><strong>Scope-(b) structural exclusion.</strong> C1 and C2 are <strong>inequivalent as
+q-difference modules over ℂ((x)) and ℂ({x}), at both local points 0 and ∞</strong>
+— no gauge <code>F ∈ GL₂</code> with formal or convergent Laurent coefficients in
+<code>x = q^m</code> (at either point) maps one to the other.</p>
+</blockquote>
+<p>The two kernels:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1</strong> (proved q-involution / q-Borel form)</td>
+<td><code>[m+2]_q·b_{m+2} = b_{m+1} + b_m</code></td>
+</tr>
+<tr>
+<td><strong>C2</strong> (GGM eq 49, arXiv:2012.00062 p. 14)</td>
+<td><code>y_{m+1} − (2 − q^m)·y_m + y_{m−1} = 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Invariants cited, both gauge-invariant by construction — which is why they
+reach non-diagonal gauges that the coefficient-matching route could not:</p>
+<table>
+<thead>
+<tr>
+<th>invariant</th>
+<th>C1</th>
+<th>C2</th>
+<th>RSZ authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>∞-slopes</td>
+<td><code>{½, ½}</code></td>
+<td><code>{−1, +1}</code></td>
+<td>Thm 2.2.1 (Newton polygon is a module invariant) + Thm 2.2.4 (slope filtration)</td>
+</tr>
+<tr>
+<td>exponents at 0</td>
+<td>complex pair, <code>u² + (q−1)u + (q−1) = 0</code>, disc <code>(q−1)(q−5) &#x3C; 0</code> for <code>1 &#x3C; q &#x3C; 5</code></td>
+<td><code>{1, 1}</code> mod <code>q^ℤ</code></td>
+<td>§2.2.2.1 (fuchsian classification)</td>
+</tr>
+</tbody>
+</table>
+<p>Either mismatch alone is decisive; there are two independent ones.</p>
+<p>The bean was created 2026-07-20 03:21 as the follow-on to the diagonal prune,
+the audit landed the same day, and the bean was never closed. Nothing further
+was required of it — this is the corpus-grep pattern AGENTS.md warns about
+(PRs #1515 / #1532 / #1543), caught on inspection 2026-08-07.</p>
+<h2>Independent cross-check from the ∞-side ramification work</h2>
+<p><code>computations/qbeta/c3_w2_c1_ramification_leading_blocks.py</code> (landed
+2026-08-06, 3/3 assertions) recomputed C1's ∞ Newton polygon from scratch,
+in a separate convention, without consulting this audit. It finds a <strong>single
+edge of slope ½ spanning <code>i = 0..2</code></strong> — i.e. slope ½ with multiplicity 2, the
+multiset <code>{½, ½}</code>. That reproduces the audit's C1 row independently.</p>
+<p>It additionally supplies data the audit did not carry: ramification index
+<code>d = 2</code>, and the leading blocks <code>B₁,₂ = ±√(q−1)/q</code>. Those sharpen the
+mismatch — C2's integral slopes <code>{−1,+1}</code> need no ramification at all, while
+C1 requires index 2. A module needing ramification cannot be gauge-equivalent
+to one that does not.</p>
+<h2>Consequence for the c₃ front</h2>
+<p>The GGM eq-49 route to C1 is closed, in both directions and under all gauges.
+Effort on the c₃ Stokes front should go to the routes that do not presuppose
+that identification — <code>qou-odh5</code> (extract the two C1 Stokes multipliers via
+q-Borel/theta resummation, ingredients now in hand) and <code>qou-0e66</code> (the
+McPhail–Snyder diagrammatic state-sum route).</p>
+<p>This does <strong>not</strong> touch the separate GGM-as-<em>source-of-data</em> beans
+(<code>qou-bvgw</code> GGM Stokes dictionary extraction, <code>qou-8j0d</code> 4₁ index assembly):
+using GGM's computed Stokes data as an external anchor is a different claim
+from asserting the two modules are equivalent, and only the latter is excluded.</p>
+
+</section>
+</body>
+</html>

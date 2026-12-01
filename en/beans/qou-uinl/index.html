@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma) (qou-uinl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uinl",
+  "dcterms:title": "Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T06:17:38Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uinl--mathlib-infra-orbit-quotient-bridge-invariant-func.md"
+  },
+  "dcterms:description": "DONE 2026-09-05, sorry-free, lean-direct exit 0 in 3.0 s, zero warnings, #print\naxioms clean on all four public results.\n\nWHAT IT IS. The combinatorial core of ClassicalTraceFloor's STEP 1 (the Schur-Weyl\nleg), for q = 1 only:\n    #{f : alpha -> beta // f o sigma = f} = (card beta) ^ orbitCount sigma\nAt card beta = 2 that is the 2^c(sigma) step 1 assumes: sigma permuting the factors\nof (C^2)^{tensor n} fixes exactly the basis vectors constant on each cycle, and in\nthe monomial basis that character IS this count.\n\nTHE LOAD-BEARING PIECE is the bridge\n    Fintype.card (Quotient (SameCycle.setoid sigma)) = orbitCount sigma\nbuilt from an explicit equivalence: every orbit is either a FIXED POINT or one of the\nCYCLE FACTORS. That is exactly the split orbitCount is defined by, so the bridge is\nwhat turns orbitCount from cycleType bookkeeping into a genuine count of orbits.\n\nMEASURED MATHLIB GAP. Mathlib HAS Equiv.Perm.SameCycle.setoid and NOTHING relating\nthe quotient to cycleType; no invariant-function count; no permutation character.\nFintype.card_quotient_le is the only quotient-counting lemma in range and an\nINEQUALITY is not what is needed. So the equivalence had to be built.\n\nWHAT IS NOT CLOSED, and do not let this be read as more than it is:\n  * the LINEAR-ALGEBRA WRAPPER -- identifying this count with a trace over an actual\n    tensor power (PiTensorProduct) is a further step, not done here;\n  * QUANTUM Schur-Weyl (q != 1) is untouched. Bean qou-mpq5 scoped that as a\n    multi-week gap (R2c / R2-inst, the Jimbo double-centralizer + Hoefsmit matrix\n    units) and deliberately refused to fake it. That assessment STANDS; this file\n    does not contradict it, because it addresses a different and much smaller claim.\n\nPRIOR-WORK CHECK (corpus-grep path 6 earned its keep). qou-mpq5 exists on\n'prove Schur-Weyl trace = character sum' and says 'Schur-Weyl already anchored at\nq=1 in bean 1ict'. That reference is MISLEADING for formalisation purposes: 1ict is\nan Elliott SU(3) CONTENT/literature anchor, completed, with no Lean. So the q=1\nformalisation was genuinely absent, not duplicated.\n\nSMOKE TESTS in-file (a direction error would otherwise be invisible): sigma = 1 gives\n|beta|^|alpha|; a transposition gives |beta|^(|alpha|-1).\n\n\nTENSOR-POWER WRAPPER (user request 2026-09-05) — staged, and STAGE 2 IS BLOCKED ON A\nMEASURED MATHLIB GAP.\n\nMEASURED: Mathlib/LinearAlgebra/PiTensorProduct.lean contains ZERO occurrences of\n'Basis'. There is no basis for the Pi tensor power anywhere in Mathlib, and no\nfinrank lemma for it either. So a literal 'LinearMap.trace of PiTensorProduct.reindex'\nstatement cannot be written without first CONSTRUCTING that basis, which is itself a\nMathlib-scale contribution (it is presumably why Mathlib lacks it).\n\nWHAT MATHLIB DOES GIVE, and it is the key step:\n  Matrix.trace_permutation : trace (sigma.permMatrix R) = (Function.fixedPoints sigma).ncard\n  PiTensorProduct.reindex (e : iota1 =~ iota2)   -- the action exists, just no basis\n\nSTAGE 1 (doable, is the wrapper's real content): in the concrete free-module model\nV = (kappa -> R), so V^{tensor alpha} = ((alpha -> kappa) -> R), sigma acts on the\nmonomial basis by index precomposition f |-> f o sigma. That is a PERMUTATION MATRIX,\nso trace_permutation gives trace = #fixed points, the fixed points ARE the invariant\nfunctions, and orbitCount_invariant_functions gives (card kappa)^orbitCount sigma.\nA genuine trace theorem, fully proved.\n\nSTAGE 2 (attempt): construct ⨂[R] i : alpha, (kappa -> R) ≃ₗ ((alpha -> kappa) -> R)\nvia PiTensorProduct.lift on the multilinear map v |-> (fun f => prod_i v i (f i)),\nwith inverse g |-> sum_f g f • tprod (single (f i) 1) and PiTensorProduct.induction_on\nfor one direction. This IS the missing basis in the special case needed.\nDO NOT fake stage 2 with a sorry or an axiomatised structure if it does not close.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress 2026-11-17 (Round 66 — PR #8340)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json` (`scriptHash = 0309390e769d`, `scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea`, `HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n- PR: https://github.com/litlfred/qou/pull/8340 (`ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uinl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uinl--mathlib-infra-orbit-quotient-bridge-invariant-func.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uinl--mathlib-infra-orbit-quotient-bridge-invariant-func.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-uinl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T06:17:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>DONE 2026-09-05, sorry-free, lean-direct exit 0 in 3.0 s, zero warnings, #print
+axioms clean on all four public results.</p>
+<p>WHAT IT IS. The combinatorial core of ClassicalTraceFloor's STEP 1 (the Schur-Weyl
+leg), for q = 1 only:
+#{f : alpha -> beta // f o sigma = f} = (card beta) ^ orbitCount sigma
+At card beta = 2 that is the 2^c(sigma) step 1 assumes: sigma permuting the factors
+of (C^2)^{tensor n} fixes exactly the basis vectors constant on each cycle, and in
+the monomial basis that character IS this count.</p>
+<p>THE LOAD-BEARING PIECE is the bridge
+Fintype.card (Quotient (SameCycle.setoid sigma)) = orbitCount sigma
+built from an explicit equivalence: every orbit is either a FIXED POINT or one of the
+CYCLE FACTORS. That is exactly the split orbitCount is defined by, so the bridge is
+what turns orbitCount from cycleType bookkeeping into a genuine count of orbits.</p>
+<p>MEASURED MATHLIB GAP. Mathlib HAS Equiv.Perm.SameCycle.setoid and NOTHING relating
+the quotient to cycleType; no invariant-function count; no permutation character.
+Fintype.card_quotient_le is the only quotient-counting lemma in range and an
+INEQUALITY is not what is needed. So the equivalence had to be built.</p>
+<p>WHAT IS NOT CLOSED, and do not let this be read as more than it is:</p>
+<ul>
+<li>the LINEAR-ALGEBRA WRAPPER -- identifying this count with a trace over an actual
+tensor power (PiTensorProduct) is a further step, not done here;</li>
+<li>QUANTUM Schur-Weyl (q != 1) is untouched. Bean qou-mpq5 scoped that as a
+multi-week gap (R2c / R2-inst, the Jimbo double-centralizer + Hoefsmit matrix
+units) and deliberately refused to fake it. That assessment STANDS; this file
+does not contradict it, because it addresses a different and much smaller claim.</li>
+</ul>
+<p>PRIOR-WORK CHECK (corpus-grep path 6 earned its keep). qou-mpq5 exists on
+'prove Schur-Weyl trace = character sum' and says 'Schur-Weyl already anchored at
+q=1 in bean 1ict'. That reference is MISLEADING for formalisation purposes: 1ict is
+an Elliott SU(3) CONTENT/literature anchor, completed, with no Lean. So the q=1
+formalisation was genuinely absent, not duplicated.</p>
+<p>SMOKE TESTS in-file (a direction error would otherwise be invisible): sigma = 1 gives
+|beta|^|alpha|; a transposition gives |beta|^(|alpha|-1).</p>
+<p>TENSOR-POWER WRAPPER (user request 2026-09-05) — staged, and STAGE 2 IS BLOCKED ON A
+MEASURED MATHLIB GAP.</p>
+<p>MEASURED: Mathlib/LinearAlgebra/PiTensorProduct.lean contains ZERO occurrences of
+'Basis'. There is no basis for the Pi tensor power anywhere in Mathlib, and no
+finrank lemma for it either. So a literal 'LinearMap.trace of PiTensorProduct.reindex'
+statement cannot be written without first CONSTRUCTING that basis, which is itself a
+Mathlib-scale contribution (it is presumably why Mathlib lacks it).</p>
+<p>WHAT MATHLIB DOES GIVE, and it is the key step:
+Matrix.trace_permutation : trace (sigma.permMatrix R) = (Function.fixedPoints sigma).ncard
+PiTensorProduct.reindex (e : iota1 =~ iota2)   -- the action exists, just no basis</p>
+<p>STAGE 1 (doable, is the wrapper's real content): in the concrete free-module model
+V = (kappa -> R), so V^{tensor alpha} = ((alpha -> kappa) -> R), sigma acts on the
+monomial basis by index precomposition f |-> f o sigma. That is a PERMUTATION MATRIX,
+so trace_permutation gives trace = #fixed points, the fixed points ARE the invariant
+functions, and orbitCount_invariant_functions gives (card kappa)^orbitCount sigma.
+A genuine trace theorem, fully proved.</p>
+<p>STAGE 2 (attempt): construct ⨂[R] i : alpha, (kappa -> R) ≃ₗ ((alpha -> kappa) -> R)
+via PiTensorProduct.lift on the multilinear map v |-> (fun f => prod_i v i (f i)),
+with inverse g |-> sum_f g f • tprod (single (f i) 1) and PiTensorProduct.induction_on
+for one direction. This IS the missing basis in the special case needed.
+DO NOT fake stage 2 with a sorry or an axiomatised structure if it does not close.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress 2026-11-17 (Round 66 — PR #8340)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
+<li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json</code> (<code>scriptHash = 0309390e769d</code>, <code>scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea</code>, <code>HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8340">https://github.com/litlfred/qou/pull/8340</a> (<code>ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

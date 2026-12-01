@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar-parity pairs are frame-mismatched: chi at-q0 colour-weighted, at-qinv colour-blind (qou-1oxx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1oxx",
+  "dcterms:title": "Bar-parity pairs are frame-mismatched: chi at-q0 colour-weighted, at-qinv colour-blind",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T07:07:20Z",
+  "dcterms:modified": "2026-08-26T15:45:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1oxx--bar-parity-pairs-are-frame-mismatched-chi-at-q0-co.md"
+  },
+  "dcterms:description": "Found 2026-08-26 while fully discharging `qou-cds4`'s witness line. Third\ninstance of one root pattern: a SIGN-based representation that cannot carry\nthe crossing coefficient `d` (cf. qou-qu2w, qou-iu3m).\n\n## The mismatch\n\n    chi-deuteron-h6-at-q0-50dps      colour-weighted-averaged-crossing  2026-08-10\n    chi-deuteron-h6-at-qinv-50dps    averaged-crossings                 2026-07-18\n    ... and identically for tritium-h9, helium-3-h9, helium-4-h12.\n\nAll FOUR pairs. The q0 side was regenerated colour-weighted and the qinv side\nwas left behind a month earlier.\n\n## Why it matters: a live observable compares across frames\n\nSeven live consumers reference the qinv witnesses, several of them bar-parity\n/ conjugation probes whose entire job is to pair chi(q) against chi(1/q):\n\n    bar_pairing_binding_observable.py          (docstring names both)\n    probes/probe_d_barparity_binding.py:97-99  (loads one of each)\n    probes/probe_d_delta_lambda_terms.py\n    deltalambda/deuteron_conjugation_parity_categorical_probe.py\n    deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py\n\nSo the bar-parity observable is currently built from a colour-weighted q0 and\na colour-blind qinv. Bar-parity feeds Delta_lambda reasoning.\n\n## It is NOT a label bug — the label is honest\n\n`chi_at_q_inv_via_native_mpfr._word_to_signed` maps each crossing to a SIGN:\n\n    |d| ~ 0        -> sgn = +1\n    |d + h0| ~ 0   -> sgn = -1\n    |d + h0/2| ~ 0  OR  |d + h0(1/2 - delta/4)| ~ 0  -> sgn = 0\n\nBoth averaged variants land on sgn=0. The in-file comment records that the\ncolour-weighted one \"used to hit the raise below\" and was added as an accepted\ncase (bean qou-gdtb) — i.e. made not to CRASH, not made REPRESENTABLE. It even\nimports `_pn_delta()` solely to RECOGNISE the weighted crossing and then\ndiscard the distinction.\n\nNote `run_atom` calls `atom_braid_word_3A(Z, N)` — the CANONICAL default — so\nthe word going in is colour-weighted and the representation throws the\nweighting away. The witness's \"averaged-crossings\" label is therefore accurate\nabout the value.\n\n## Severity, bounded\n\nThat path has THREE channels, so it DOES distinguish averaged from plain\nsigma. It collapses only the two AVERAGED variants. The error is the\ncolour-weighting delta — 0.0141 % per p-n interface — NOT the 17 % plain-sigma\ncollapse of qou-qu2w. Real and structural, but small.\n\n## Fix shape\n\nNeeds a d-preserving qinv path, mirroring the qou-qu2w fix (which re-pointed\nat `chi_monotone_transfer.chi_all_lambda`). Not done inline because it moves\nbar-parity numbers that feed Delta_lambda, and because the qinv path currently\nroutes through `pyhecke_native`, so the substitute has to be chosen rather than\nassumed.\n\nCheap first step for whoever takes it: confirm by MEASUREMENT, as with the\nchi-*-at-q0 oracles — recompute one qinv witness under both averaged variants\nand check whether the committed value matches the blind one. If it does, the\ndiagnosis above is confirmed end-to-end rather than read off the source.\n\n\n## 🛑 CORRECTION 2026-08-26 — my prescribed fix was WRONG, measured\n\nThe section above says this is \"the same shape as marshal_to_chi_lambda_braid\"\nand that the fix \"needs a d-preserving qinv path\". **Both are wrong**, and I\nfound out by running the confirmation step this bean itself specified.\n\n`chi_all_lambda` REJECTS the word at 1/q0:\n\n    ValueError: unrecognised crossing (c=1.0, d=-0.10453...)\n\nbecause the word carries `d` pinned NUMERICALLY at q0. Measured, the deuteron\nword's distinct `d` values are:\n\n    0.0              sigma\n   -0.209060298796   sigma^-1        = -h(q0)\n   -0.104530149398   averaged blind  = -h(q0)/2\n   -0.104458247770   averaged wtd    = -h(q0)(1/2 - delta/4)\n\nand at 1/q0 the substrate `h` FLIPS SIGN:\n\n    h(q0)   =  0.209060298796\n    h(1/q0) = -0.209060298796\n\nso `-h(q0)/2 = -0.10453` is not the averaged coefficient at 1/q0 — there it is\n`+0.10453`. A value-preserving re-evaluation is therefore IMPOSSIBLE: carrying\n`d` across the bar is not conservative, it is wrong.\n\n**So the sign/type representation is NECESSARY, not a defect.** To evaluate chi\nat 1/q0 you must know the crossing TYPE and REBUILD `d` there. That is exactly\nwhat `_word_to_signed` does, and it is the right design.\n\n### The actual defect is narrower\n\nThe type vocabulary has only THREE slots (sigma / sigma^-1 / averaged), so the\ntwo averaged variants have nowhere to go and are merged. The fix is a FOURTH\nslot — `averaged_weighted` — plus rebuilding `d` at 1/q0 per type. Much\nsmaller than a rewrite, and it does not touch the representation choice.\n\n### Severity re-confirmed from the same measurement\n\nThe deuteron word contains FOUR blind averaged crossings (intra-nucleon, two\nper nucleon — colour-blind by definition, nothing to weight) and ONE weighted\ncrossing (the single p-n interface). The 3-slot collapse therefore loses\nexactly the p-n weighting on one crossing, which is the 0.0141 % figure\nalready stated. Consistent.\n\n### Lesson\n\nI wrote a fix prescription from reading the source and it was wrong in the\ndirection that would have caused work: \"preserve d\" is the OPPOSITE of correct\nacross the bar involution. The cheap confirmation step was in the bean because\nI did not trust the reading — and it earned its place on the first run.\n\n\n## 🛑 SECOND CORRECTION 2026-08-26 — the FOURTH-SLOT prescription is also\n## questionable, for an independent reason: the canonical convention is NOT\n## bar-invariant\n\nThe correction above narrowed the fix to \"a fourth type slot\n(`averaged_weighted`) + rebuild `d` at 1/q0 per type\". That still carries an\nunstated premise: that the q0 side and the qinv side OUGHT to be in the same\np-n frame. Sibling work landed on `main` (bean `qou-cblw`, commit `a4b7cb4f39`)\nthat makes the premise doubtful.\n\nA sibling bean is not a primary source (AGENTS.md states this explicitly), so I\nverified every identity symbolically myself rather than relaying them. All five\nconfirmed, with `z` the Markov parameter, `h = q - 1/q`, and\n`delta = (q-1)^2 (1 - q^-4)/3` the flavour split:\n\n    bar(z) - (z - h)                         = 0\n        -> f_pp and f_nn ARE bar-conjugates of one another\n\n    f_strict - (f_pp + bar(f_pp))/2          = 0\n        -> the strict/colour-BLIND form IS the bar-symmetriser, by construction\n\n    bar(delta) + q^2 * delta                 = 0\n        -> bar(delta) = -q^2 delta, i.e. delta is bar-MIXED (neither even nor odd)\n\n    bar(f_strict) - f_strict                 = 0\n        -> the colour-BLIND form IS bar-invariant\n\n    bar(f_canon) - f_canon = (q-1)^5 (q+1)^3 (q^2+1) / (12 q^5)\n        -> the colour-WEIGHTED (canonical, R3) form is NOT bar-invariant\n        at the proton pin: 1.66849e-5   (sibling's claimed 1.67e-05 ✓)\n\n### What this does to the prescription\n\n`f_canon = w_p f_pp + w_n f_nn` with `w = 1/2 +- delta/4` is a weighted mean of\ntwo bar-conjugates. It is bar-invariant only if the weights are bar-invariant,\nand `delta` is bar-MIXED, so it is not. The strict form is exactly the\nequal-weight case, which IS the symmetriser.\n\nSo for a probe whose entire job is to pair `chi(q)` against `chi(1/q)`, the\ncolour-BLIND `qinv` witness may be the RIGHT object, not a stale one: the\nbar-parity statement is a statement about the bar-symmetric form. Making both\nsides colour-weighted — what this bean prescribes — would put a\nnon-bar-invariant quantity on both sides of a bar-parity test and change what\nthe test measures by 1.67e-5, which is COMPARABLE to the 0.0141% p-n weighting\nthis bean set out to restore.\n\n### Re-scoped: this is now a QUESTION, not a defect with a known fix\n\nThe measured frame mismatch is real and still stands as a finding. What is no\nlonger established is that closing it means \"make the qinv side colour-weighted\".\nTwo dispositions are now live, and they are NOT the same for every consumer:\n\n  (a) The bar-parity / conjugation probes (`bar_pairing_binding_observable.py`,\n      `probes/probe_d_barparity_binding.py`,\n      `deltalambda/deuteron_conjugation_parity_categorical_probe.py`,\n      `deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py`)\n      may WANT the colour-blind form on BOTH sides — in which case the defect\n      is on the q0 side, the opposite end from where this bean pointed.\n\n  (b) Consumers that want the canonical (R3) observable want colour-weighted on\n      both sides and must accept that `bar` moves it by 1.67e-5.\n\nDeciding between them is a question about what the bar-parity observable is FOR,\nwhich is upstream of this bean and is the subject of `qou-cblw`. Do not\nimplement the fourth slot as a mechanical fix until that is settled — the\nimplementation is cheap, but it would silently pick (b) for consumers that need\n(a).\n\n### Lesson (second time in one bean)\n\nBoth of my prescriptions here were written from reading source and both were\nwrong. The first assumed `d` could be carried across the bar; the second assumed\nboth sides should be in the canonical frame. In each case the error was an\nUNSTATED premise about the bar involution, not a misreading of the code.\n\n\n## ✅ OWNER DECISION 2026-08-26 — and THREE more corrections from re-measuring\n\nOwner picked, from a four-way question: **(1) match the qinv side to the\ncanonical convention**, **(3) emit BOTH frames and let consumers pick**, and\n**(4) fix the false label + provenance**. Option (2), matching everything to\ncolour-blind, was not chosen.\n\nBefore implementing I re-measured on `main`, and three things in the sections\nabove are **wrong**. All three were written from reading source.\n\n### C1. The mechanism ALREADY EXISTS — on the other side of the pair\n\nBoth corrections above argue about how to represent the colour weighting.\nNeither noticed that `chi_at_q0_via_hoefsmit_mpfr.py:325` already solved it:\n\n    avg_shifts: list[str] = []          # per-crossing, \"\" meaning \"h/2 here\"\n    ...\n    rust_out = _rust_chi_all(n, word_signed, q_str, dps,\n                             None if not any(avg_shifts) else avg_shifts)\n\nand the kernel signature is\n\n    #[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None))]\n\nThe qinv driver called the **four-argument** form\n(`chi_at_q_inv_via_native_mpfr.py:141`), so it silently took the kernel default\n`h(q)/2` — the colour-blind average. The fix is one argument, not a redesign.\n\n**So the \"fourth type slot\" prescription was wrong in SHAPE too** — the third\ncorrection to the same fix. The mechanism is a **continuous per-crossing shift\nstring**, not a discrete enum slot. A fourth slot would have re-implemented,\nin a worse form, something the kernel already accepts.\n\n### C2. The blast radius is SMALLER than this bean claims\n\nThe section above lists five bar-parity consumers. Measured, only **two** load\nthe *bound* pair:\n\n    probes/probe_d_barparity_binding.py       chi-deuteron-h6-at-q0 + -at-qinv\n    probes/probe_d_delta_lambda_terms.py      same\n\nThe two `deltalambda/` conjugation probes use the **free** deuteron\n(`chi-deuteron-free-h6-at-{q0,qinv}-50dps`), and BOTH sides of that pair\nmeasure `averaged-crossings` — matched, and correctly so: a free word has no\np-n interface, so there is nothing to weight. They were never affected.\n\n### C3. The qinv label was never MEASURED — it was inferred from the filename\n\n    \"convention\": \"averaged-crossings\",\n    \"convention_inferred_by\": \"chi_convention_audit.py --fix\n                               (computation-id:/^chi-(?!.*-free-).*-at-qinv-50dps$/)\"\n\nalongside `\"q0Anchor\": \"ambiguous\"` and `\"scriptCommitSha\": \"unknown\"`. The\nlabel is a fact about the **path**, not about the numbers. It happens to be\ncorrect; nothing in the witness established that. This is what option (4)\nfixes — and note the `at-q0` side had the identical disease and was cured the\nsame way (`chi_at_q0_via_hoefsmit_mpfr.py:164`, \"Derive the convention label\nfrom the word instead of asserting it\").\n\n### Measured: exactly ONE weighted crossing per atom\n\n    deuteron  23 factors   11 sigma / 7 sigma^-1 / 4 averaged-blind / 1 weighted\n    tritium   35 factors   16 / 12 / 6 / 1\n    helium-3  35 factors   18 / 10 / 6 / 1\n    helium-4  47 factors   23 / 15 / 8 / 1\n\nwhich confirms the 0.0141 %-per-interface severity stated above, and confirms\nthe intra-nucleon averaged crossings are colour-blind by construction.\n\n### The shift must be REBUILT at the target, and here is why, numerically\n\n    h(1/q0)/2                    = -0.104530149397819658\n    h(1/q0)*(1/2 - delta(1/q0)/4) = -0.104618735975170679\n    h(q0)/2                      = +0.104530149397819658   <- SIGN FLIPPED\n\n`delta` is evaluated **at the target q** via `flavor_split_leading(q)`, which\ntakes q as an argument and is exact at whatever precision it is handed — never\n`_avg_color_delta()`, which is pinned at q0. The blind/weighted gap is\n`8.86e-05` at `1/q0` against `7.19e-05` at `q0`: **not symmetric**, exactly as\n`bar(delta) = -q^2 delta` predicts.\n\n### What ships\n\n  * `chi-{atom}-h{n}-at-qinv-50dps`                  colour-blind, UNCHANGED\n    values and UNCHANGED computation-id, so no existing consumer moves.\n  * `chi-{atom}-h{n}-at-qinv-50dps-colour-weighted`  canonical (R3), NEW.\n\nNeither is \"the stale one\". The colour-blind frame is a coherent object and is\narguably the right one for a bar-parity question, since it IS the\nbar-symmetriser and IS bar-invariant. What was wrong was pairing it against a\ncolour-weighted `at-q0` **without saying so**.\n\n\n## Reproducibility envelope, and why it is NOT sibling `qou-569e` (2026-08-26)\n\nRegenerating these witnesses shows LAST-DIGIT movement. Measured, so it is not\nre-derived or mistaken for a regression:\n\n    within one process   three consecutive kernel calls BIT-IDENTICAL\n    4-arg vs 5-arg-None  BIT-IDENTICAL (deuteron 11/11, helium-3 30/30) --\n                         the avg_shifts argument added here is NOT a cause\n    across processes     the 50th (last serialised) digit CAN move: tritium\n                         (3,3,2,1) matched main on one run and differed by\n                         1.42e-50 on the next, same code, same container\n    vs origin/main       an environment delta ALSO applies: main's committed\n                         witnesses record mpmath 1.3.0 / pyhecke_native_build\n                         c7ea7ebb0d76c4e2; this container is mpmath 1.4.1 /\n                         c85ef99ee89ce1c3\n\nLargest observed 4.34e-50 relative (helium-4, 4 of 77 partitions), ~35 orders\nbelow the L1 target of 1e-15.\n\n**Do NOT restate \"byte-identical\" as a property of this producer.** I reported\nit for D/T/3He and it then failed on a re-run of the same code. It was luck.\n\n### Distinct from sibling bean `qou-569e` -- do not merge the two\n\n`qou-569e` (landed on main 2026-08-26) reports that two committed witnesses do\nnot reproduce on a clean `main` worktree, one by **23 %**, and attributes it to\nIMPORT-CONE drift. That is a different phenomenon from this one at every level:\n\n    qou-569e   23 % value move        import-cone drift   a real number changed\n    here       ~1e-50 digit movement  serialisation floor  no value changed\n\nA reader who sees \"witnesses do not reproduce\" in both could reasonably collapse\nthem. They should not be collapsed: one is a corpus-integrity problem, the other\nis the last printed digit of a 50-dps serialisation.\n\n### This branch is NOT exposed to the qou-569e drift -- checked, not assumed\n\n`qou-569e` names `fbc0858af` (chi_lambda_braid symbolic_q now returns) as the\nprobable cause. Verified here:\n\n  * `fbc0858af` is ALREADY an ancestor of this branch's HEAD, so these\n    witnesses were built with it, not before it.\n  * this producer references neither `chi_lambda_braid` nor `symbolic_q`.\n  * of the 20 commits main is ahead by, NONE touch any module in this\n    producer's import cone (`mass_at_3A_proper`, `canonical_braid_crossings`,\n    `_li_2_q_util`, `q_parameter`, `_precision`, `witness_base`, `tools/pyhecke`).\n\nSo merging main in cannot invalidate what was generated here.\n\n\n## ✅ MERGED 2026-08-26 — PR #5830, rebase-merge 7a5f6bf240\n\nAll four atoms ship both frames. Verification at merge (no CI exists; the\nagent's own verification IS the gate, per AGENTS.md rule 10):\n\n    precision-gates.sh --changed   GATES_EXIT=0, no RED\n                                   (was RED: raw-float64 ratchet -- drained)\n    raw-float64 ratchet, direct    exit 0, 0 NEW dirty, 0 REGRESSED\n    chi_convention_audit           exit 0, ok 36 / mismatch 2\n                                   (clean main is 32/2; the 2 are pre-existing)\n    probe_d_barparity_binding      exit 0, 2/2, 5.859e-04, Sum a^odd 1.13e-72\n    probe_d_delta_lambda_terms     exit 0, 2/2, rel 2 = 5.859e-04\n\nBoth probes reported values IDENTICAL before and after a rebase across 31 of\nmain's commits -- the practical confirmation of the import-cone check above.\n\nCopilot did not enqueue (get_check_runs total_count 0). That is n=6 for bean\nqou-gwe9, whose measurement is n=5.\n\n**What remains open: ** --  does\nnot cover the  family, so the widened PRODUCER_CONVENTION\nacceptance is not backed by an independent measurement. Found by auditing my\nown change. Not a regression from this work; a gap this work exposed.\n\n\n(The line above lost three identifiers to shell backtick-expansion when it was\nappended. Restated intact:)\n\n**What remains open: `qou-awwk`** — `chi_convention_from_values_audit` does not\ncover the `-at-qinv-` family, so the widened `PRODUCER_CONVENTION` acceptance in\n`chi_convention_audit` is not backed by an independent measurement. Found by\nauditing my own change rather than the corpus. Not a regression from this work;\na gap this work exposed and named."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1oxx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bar-parity pairs are frame-mismatched: chi at-q0 colour-weighted, at-qinv colour-blind</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1oxx--bar-parity-pairs-are-frame-mismatched-chi-at-q0-co.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1oxx--bar-parity-pairs-are-frame-mismatched-chi-at-q0-co.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1oxx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T07:07:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T15:45:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-26 while fully discharging <code>qou-cds4</code>'s witness line. Third
+instance of one root pattern: a SIGN-based representation that cannot carry
+the crossing coefficient <code>d</code> (cf. qou-qu2w, qou-iu3m).</p>
+<h2>The mismatch</h2>
+<pre><code>chi-deuteron-h6-at-q0-50dps      colour-weighted-averaged-crossing  2026-08-10
+chi-deuteron-h6-at-qinv-50dps    averaged-crossings                 2026-07-18
+... and identically for tritium-h9, helium-3-h9, helium-4-h12.
+</code></pre>
+<p>All FOUR pairs. The q0 side was regenerated colour-weighted and the qinv side
+was left behind a month earlier.</p>
+<h2>Why it matters: a live observable compares across frames</h2>
+<p>Seven live consumers reference the qinv witnesses, several of them bar-parity
+/ conjugation probes whose entire job is to pair chi(q) against chi(1/q):</p>
+<pre><code>bar_pairing_binding_observable.py          (docstring names both)
+probes/probe_d_barparity_binding.py:97-99  (loads one of each)
+probes/probe_d_delta_lambda_terms.py
+deltalambda/deuteron_conjugation_parity_categorical_probe.py
+deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py
+</code></pre>
+<p>So the bar-parity observable is currently built from a colour-weighted q0 and
+a colour-blind qinv. Bar-parity feeds Delta_lambda reasoning.</p>
+<h2>It is NOT a label bug — the label is honest</h2>
+<p><code>chi_at_q_inv_via_native_mpfr._word_to_signed</code> maps each crossing to a SIGN:</p>
+<pre><code>|d| ~ 0        -> sgn = +1
+|d + h0| ~ 0   -> sgn = -1
+|d + h0/2| ~ 0  OR  |d + h0(1/2 - delta/4)| ~ 0  -> sgn = 0
+</code></pre>
+<p>Both averaged variants land on sgn=0. The in-file comment records that the
+colour-weighted one "used to hit the raise below" and was added as an accepted
+case (bean qou-gdtb) — i.e. made not to CRASH, not made REPRESENTABLE. It even
+imports <code>_pn_delta()</code> solely to RECOGNISE the weighted crossing and then
+discard the distinction.</p>
+<p>Note <code>run_atom</code> calls <code>atom_braid_word_3A(Z, N)</code> — the CANONICAL default — so
+the word going in is colour-weighted and the representation throws the
+weighting away. The witness's "averaged-crossings" label is therefore accurate
+about the value.</p>
+<h2>Severity, bounded</h2>
+<p>That path has THREE channels, so it DOES distinguish averaged from plain
+sigma. It collapses only the two AVERAGED variants. The error is the
+colour-weighting delta — 0.0141 % per p-n interface — NOT the 17 % plain-sigma
+collapse of qou-qu2w. Real and structural, but small.</p>
+<h2>Fix shape</h2>
+<p>Needs a d-preserving qinv path, mirroring the qou-qu2w fix (which re-pointed
+at <code>chi_monotone_transfer.chi_all_lambda</code>). Not done inline because it moves
+bar-parity numbers that feed Delta_lambda, and because the qinv path currently
+routes through <code>pyhecke_native</code>, so the substitute has to be chosen rather than
+assumed.</p>
+<p>Cheap first step for whoever takes it: confirm by MEASUREMENT, as with the
+chi-*-at-q0 oracles — recompute one qinv witness under both averaged variants
+and check whether the committed value matches the blind one. If it does, the
+diagnosis above is confirmed end-to-end rather than read off the source.</p>
+<h2>🛑 CORRECTION 2026-08-26 — my prescribed fix was WRONG, measured</h2>
+<p>The section above says this is "the same shape as marshal_to_chi_lambda_braid"
+and that the fix "needs a d-preserving qinv path". <strong>Both are wrong</strong>, and I
+found out by running the confirmation step this bean itself specified.</p>
+<p><code>chi_all_lambda</code> REJECTS the word at 1/q0:</p>
+<pre><code>ValueError: unrecognised crossing (c=1.0, d=-0.10453...)
+</code></pre>
+<p>because the word carries <code>d</code> pinned NUMERICALLY at q0. Measured, the deuteron
+word's distinct <code>d</code> values are:</p>
+<pre><code>0.0              sigma
+</code></pre>
+<p>-0.209060298796   sigma^-1        = -h(q0)
+-0.104530149398   averaged blind  = -h(q0)/2
+-0.104458247770   averaged wtd    = -h(q0)(1/2 - delta/4)</p>
+<p>and at 1/q0 the substrate <code>h</code> FLIPS SIGN:</p>
+<pre><code>h(q0)   =  0.209060298796
+h(1/q0) = -0.209060298796
+</code></pre>
+<p>so <code>-h(q0)/2 = -0.10453</code> is not the averaged coefficient at 1/q0 — there it is
+<code>+0.10453</code>. A value-preserving re-evaluation is therefore IMPOSSIBLE: carrying
+<code>d</code> across the bar is not conservative, it is wrong.</p>
+<p><strong>So the sign/type representation is NECESSARY, not a defect.</strong> To evaluate chi
+at 1/q0 you must know the crossing TYPE and REBUILD <code>d</code> there. That is exactly
+what <code>_word_to_signed</code> does, and it is the right design.</p>
+<h3>The actual defect is narrower</h3>
+<p>The type vocabulary has only THREE slots (sigma / sigma^-1 / averaged), so the
+two averaged variants have nowhere to go and are merged. The fix is a FOURTH
+slot — <code>averaged_weighted</code> — plus rebuilding <code>d</code> at 1/q0 per type. Much
+smaller than a rewrite, and it does not touch the representation choice.</p>
+<h3>Severity re-confirmed from the same measurement</h3>
+<p>The deuteron word contains FOUR blind averaged crossings (intra-nucleon, two
+per nucleon — colour-blind by definition, nothing to weight) and ONE weighted
+crossing (the single p-n interface). The 3-slot collapse therefore loses
+exactly the p-n weighting on one crossing, which is the 0.0141 % figure
+already stated. Consistent.</p>
+<h3>Lesson</h3>
+<p>I wrote a fix prescription from reading the source and it was wrong in the
+direction that would have caused work: "preserve d" is the OPPOSITE of correct
+across the bar involution. The cheap confirmation step was in the bean because
+I did not trust the reading — and it earned its place on the first run.</p>
+<h2>🛑 SECOND CORRECTION 2026-08-26 — the FOURTH-SLOT prescription is also</h2>
+<h2>questionable, for an independent reason: the canonical convention is NOT</h2>
+<h2>bar-invariant</h2>
+<p>The correction above narrowed the fix to "a fourth type slot
+(<code>averaged_weighted</code>) + rebuild <code>d</code> at 1/q0 per type". That still carries an
+unstated premise: that the q0 side and the qinv side OUGHT to be in the same
+p-n frame. Sibling work landed on <code>main</code> (bean <code>qou-cblw</code>, commit <code>a4b7cb4f39</code>)
+that makes the premise doubtful.</p>
+<p>A sibling bean is not a primary source (AGENTS.md states this explicitly), so I
+verified every identity symbolically myself rather than relaying them. All five
+confirmed, with <code>z</code> the Markov parameter, <code>h = q - 1/q</code>, and
+<code>delta = (q-1)^2 (1 - q^-4)/3</code> the flavour split:</p>
+<pre><code>bar(z) - (z - h)                         = 0
+    -> f_pp and f_nn ARE bar-conjugates of one another
+
+f_strict - (f_pp + bar(f_pp))/2          = 0
+    -> the strict/colour-BLIND form IS the bar-symmetriser, by construction
+
+bar(delta) + q^2 * delta                 = 0
+    -> bar(delta) = -q^2 delta, i.e. delta is bar-MIXED (neither even nor odd)
+
+bar(f_strict) - f_strict                 = 0
+    -> the colour-BLIND form IS bar-invariant
+
+bar(f_canon) - f_canon = (q-1)^5 (q+1)^3 (q^2+1) / (12 q^5)
+    -> the colour-WEIGHTED (canonical, R3) form is NOT bar-invariant
+    at the proton pin: 1.66849e-5   (sibling's claimed 1.67e-05 ✓)
+</code></pre>
+<h3>What this does to the prescription</h3>
+<p><code>f_canon = w_p f_pp + w_n f_nn</code> with <code>w = 1/2 +- delta/4</code> is a weighted mean of
+two bar-conjugates. It is bar-invariant only if the weights are bar-invariant,
+and <code>delta</code> is bar-MIXED, so it is not. The strict form is exactly the
+equal-weight case, which IS the symmetriser.</p>
+<p>So for a probe whose entire job is to pair <code>chi(q)</code> against <code>chi(1/q)</code>, the
+colour-BLIND <code>qinv</code> witness may be the RIGHT object, not a stale one: the
+bar-parity statement is a statement about the bar-symmetric form. Making both
+sides colour-weighted — what this bean prescribes — would put a
+non-bar-invariant quantity on both sides of a bar-parity test and change what
+the test measures by 1.67e-5, which is COMPARABLE to the 0.0141% p-n weighting
+this bean set out to restore.</p>
+<h3>Re-scoped: this is now a QUESTION, not a defect with a known fix</h3>
+<p>The measured frame mismatch is real and still stands as a finding. What is no
+longer established is that closing it means "make the qinv side colour-weighted".
+Two dispositions are now live, and they are NOT the same for every consumer:</p>
+<p>(a) The bar-parity / conjugation probes (<code>bar_pairing_binding_observable.py</code>,
+<code>probes/probe_d_barparity_binding.py</code>,
+<code>deltalambda/deuteron_conjugation_parity_categorical_probe.py</code>,
+<code>deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py</code>)
+may WANT the colour-blind form on BOTH sides — in which case the defect
+is on the q0 side, the opposite end from where this bean pointed.</p>
+<p>(b) Consumers that want the canonical (R3) observable want colour-weighted on
+both sides and must accept that <code>bar</code> moves it by 1.67e-5.</p>
+<p>Deciding between them is a question about what the bar-parity observable is FOR,
+which is upstream of this bean and is the subject of <code>qou-cblw</code>. Do not
+implement the fourth slot as a mechanical fix until that is settled — the
+implementation is cheap, but it would silently pick (b) for consumers that need
+(a).</p>
+<h3>Lesson (second time in one bean)</h3>
+<p>Both of my prescriptions here were written from reading source and both were
+wrong. The first assumed <code>d</code> could be carried across the bar; the second assumed
+both sides should be in the canonical frame. In each case the error was an
+UNSTATED premise about the bar involution, not a misreading of the code.</p>
+<h2>✅ OWNER DECISION 2026-08-26 — and THREE more corrections from re-measuring</h2>
+<p>Owner picked, from a four-way question: <strong>(1) match the qinv side to the
+canonical convention</strong>, <strong>(3) emit BOTH frames and let consumers pick</strong>, and
+<strong>(4) fix the false label + provenance</strong>. Option (2), matching everything to
+colour-blind, was not chosen.</p>
+<p>Before implementing I re-measured on <code>main</code>, and three things in the sections
+above are <strong>wrong</strong>. All three were written from reading source.</p>
+<h3>C1. The mechanism ALREADY EXISTS — on the other side of the pair</h3>
+<p>Both corrections above argue about how to represent the colour weighting.
+Neither noticed that <code>chi_at_q0_via_hoefsmit_mpfr.py:325</code> already solved it:</p>
+<pre><code>avg_shifts: list[str] = []          # per-crossing, "" meaning "h/2 here"
+...
+rust_out = _rust_chi_all(n, word_signed, q_str, dps,
+                         None if not any(avg_shifts) else avg_shifts)
+</code></pre>
+<p>and the kernel signature is</p>
+<pre><code>#[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None))]
+</code></pre>
+<p>The qinv driver called the <strong>four-argument</strong> form
+(<code>chi_at_q_inv_via_native_mpfr.py:141</code>), so it silently took the kernel default
+<code>h(q)/2</code> — the colour-blind average. The fix is one argument, not a redesign.</p>
+<p><strong>So the "fourth type slot" prescription was wrong in SHAPE too</strong> — the third
+correction to the same fix. The mechanism is a <strong>continuous per-crossing shift
+string</strong>, not a discrete enum slot. A fourth slot would have re-implemented,
+in a worse form, something the kernel already accepts.</p>
+<h3>C2. The blast radius is SMALLER than this bean claims</h3>
+<p>The section above lists five bar-parity consumers. Measured, only <strong>two</strong> load
+the <em>bound</em> pair:</p>
+<pre><code>probes/probe_d_barparity_binding.py       chi-deuteron-h6-at-q0 + -at-qinv
+probes/probe_d_delta_lambda_terms.py      same
+</code></pre>
+<p>The two <code>deltalambda/</code> conjugation probes use the <strong>free</strong> deuteron
+(<code>chi-deuteron-free-h6-at-{q0,qinv}-50dps</code>), and BOTH sides of that pair
+measure <code>averaged-crossings</code> — matched, and correctly so: a free word has no
+p-n interface, so there is nothing to weight. They were never affected.</p>
+<h3>C3. The qinv label was never MEASURED — it was inferred from the filename</h3>
+<pre><code>"convention": "averaged-crossings",
+"convention_inferred_by": "chi_convention_audit.py --fix
+                           (computation-id:/^chi-(?!.*-free-).*-at-qinv-50dps$/)"
+</code></pre>
+<p>alongside <code>"q0Anchor": "ambiguous"</code> and <code>"scriptCommitSha": "unknown"</code>. The
+label is a fact about the <strong>path</strong>, not about the numbers. It happens to be
+correct; nothing in the witness established that. This is what option (4)
+fixes — and note the <code>at-q0</code> side had the identical disease and was cured the
+same way (<code>chi_at_q0_via_hoefsmit_mpfr.py:164</code>, "Derive the convention label
+from the word instead of asserting it").</p>
+<h3>Measured: exactly ONE weighted crossing per atom</h3>
+<pre><code>deuteron  23 factors   11 sigma / 7 sigma^-1 / 4 averaged-blind / 1 weighted
+tritium   35 factors   16 / 12 / 6 / 1
+helium-3  35 factors   18 / 10 / 6 / 1
+helium-4  47 factors   23 / 15 / 8 / 1
+</code></pre>
+<p>which confirms the 0.0141 %-per-interface severity stated above, and confirms
+the intra-nucleon averaged crossings are colour-blind by construction.</p>
+<h3>The shift must be REBUILT at the target, and here is why, numerically</h3>
+<pre><code>h(1/q0)/2                    = -0.104530149397819658
+h(1/q0)*(1/2 - delta(1/q0)/4) = -0.104618735975170679
+h(q0)/2                      = +0.104530149397819658   &#x3C;- SIGN FLIPPED
+</code></pre>
+<p><code>delta</code> is evaluated <strong>at the target q</strong> via <code>flavor_split_leading(q)</code>, which
+takes q as an argument and is exact at whatever precision it is handed — never
+<code>_avg_color_delta()</code>, which is pinned at q0. The blind/weighted gap is
+<code>8.86e-05</code> at <code>1/q0</code> against <code>7.19e-05</code> at <code>q0</code>: <strong>not symmetric</strong>, exactly as
+<code>bar(delta) = -q^2 delta</code> predicts.</p>
+<h3>What ships</h3>
+<ul>
+<li><code>chi-{atom}-h{n}-at-qinv-50dps</code>                  colour-blind, UNCHANGED
+values and UNCHANGED computation-id, so no existing consumer moves.</li>
+<li><code>chi-{atom}-h{n}-at-qinv-50dps-colour-weighted</code>  canonical (R3), NEW.</li>
+</ul>
+<p>Neither is "the stale one". The colour-blind frame is a coherent object and is
+arguably the right one for a bar-parity question, since it IS the
+bar-symmetriser and IS bar-invariant. What was wrong was pairing it against a
+colour-weighted <code>at-q0</code> <strong>without saying so</strong>.</p>
+<h2>Reproducibility envelope, and why it is NOT sibling <code>qou-569e</code> (2026-08-26)</h2>
+<p>Regenerating these witnesses shows LAST-DIGIT movement. Measured, so it is not
+re-derived or mistaken for a regression:</p>
+<pre><code>within one process   three consecutive kernel calls BIT-IDENTICAL
+4-arg vs 5-arg-None  BIT-IDENTICAL (deuteron 11/11, helium-3 30/30) --
+                     the avg_shifts argument added here is NOT a cause
+across processes     the 50th (last serialised) digit CAN move: tritium
+                     (3,3,2,1) matched main on one run and differed by
+                     1.42e-50 on the next, same code, same container
+vs origin/main       an environment delta ALSO applies: main's committed
+                     witnesses record mpmath 1.3.0 / pyhecke_native_build
+                     c7ea7ebb0d76c4e2; this container is mpmath 1.4.1 /
+                     c85ef99ee89ce1c3
+</code></pre>
+<p>Largest observed 4.34e-50 relative (helium-4, 4 of 77 partitions), ~35 orders
+below the L1 target of 1e-15.</p>
+<p><strong>Do NOT restate "byte-identical" as a property of this producer.</strong> I reported
+it for D/T/3He and it then failed on a re-run of the same code. It was luck.</p>
+<h3>Distinct from sibling bean <code>qou-569e</code> -- do not merge the two</h3>
+<p><code>qou-569e</code> (landed on main 2026-08-26) reports that two committed witnesses do
+not reproduce on a clean <code>main</code> worktree, one by <strong>23 %</strong>, and attributes it to
+IMPORT-CONE drift. That is a different phenomenon from this one at every level:</p>
+<pre><code>qou-569e   23 % value move        import-cone drift   a real number changed
+here       ~1e-50 digit movement  serialisation floor  no value changed
+</code></pre>
+<p>A reader who sees "witnesses do not reproduce" in both could reasonably collapse
+them. They should not be collapsed: one is a corpus-integrity problem, the other
+is the last printed digit of a 50-dps serialisation.</p>
+<h3>This branch is NOT exposed to the qou-569e drift -- checked, not assumed</h3>
+<p><code>qou-569e</code> names <code>fbc0858af</code> (chi_lambda_braid symbolic_q now returns) as the
+probable cause. Verified here:</p>
+<ul>
+<li><code>fbc0858af</code> is ALREADY an ancestor of this branch's HEAD, so these
+witnesses were built with it, not before it.</li>
+<li>this producer references neither <code>chi_lambda_braid</code> nor <code>symbolic_q</code>.</li>
+<li>of the 20 commits main is ahead by, NONE touch any module in this
+producer's import cone (<code>mass_at_3A_proper</code>, <code>canonical_braid_crossings</code>,
+<code>_li_2_q_util</code>, <code>q_parameter</code>, <code>_precision</code>, <code>witness_base</code>, <code>tools/pyhecke</code>).</li>
+</ul>
+<p>So merging main in cannot invalidate what was generated here.</p>
+<h2>✅ MERGED 2026-08-26 — PR #5830, rebase-merge 7a5f6bf240</h2>
+<p>All four atoms ship both frames. Verification at merge (no CI exists; the
+agent's own verification IS the gate, per AGENTS.md rule 10):</p>
+<pre><code>precision-gates.sh --changed   GATES_EXIT=0, no RED
+                               (was RED: raw-float64 ratchet -- drained)
+raw-float64 ratchet, direct    exit 0, 0 NEW dirty, 0 REGRESSED
+chi_convention_audit           exit 0, ok 36 / mismatch 2
+                               (clean main is 32/2; the 2 are pre-existing)
+probe_d_barparity_binding      exit 0, 2/2, 5.859e-04, Sum a^odd 1.13e-72
+probe_d_delta_lambda_terms     exit 0, 2/2, rel 2 = 5.859e-04
+</code></pre>
+<p>Both probes reported values IDENTICAL before and after a rebase across 31 of
+main's commits -- the practical confirmation of the import-cone check above.</p>
+<p>Copilot did not enqueue (get_check_runs total_count 0). That is n=6 for bean
+qou-gwe9, whose measurement is n=5.</p>
+<p>**What remains open: ** --  does
+not cover the  family, so the widened PRODUCER_CONVENTION
+acceptance is not backed by an independent measurement. Found by auditing my
+own change. Not a regression from this work; a gap this work exposed.</p>
+<p>(The line above lost three identifiers to shell backtick-expansion when it was
+appended. Restated intact:)</p>
+<p><strong>What remains open: <code>qou-awwk</code></strong> — <code>chi_convention_from_values_audit</code> does not
+cover the <code>-at-qinv-</code> family, so the widened <code>PRODUCER_CONVENTION</code> acceptance in
+<code>chi_convention_audit</code> is not backed by an independent measurement. Found by
+auditing my own change rather than the corpus. Not a regression from this work;
+a gap this work exposed and named.</p>
+
+</section>
+</body>
+</html>

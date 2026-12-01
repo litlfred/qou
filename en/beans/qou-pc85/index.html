@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EM-linking route 2: the MUTUAL O'Hara channel is integrable WITHOUT O'Hara's theorem — no diagonal singularity, so bounded+measurable suffices (qou-o6ml) (qou-pc85)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pc85",
+  "dcterms:title": "EM-linking route 2: the MUTUAL O'Hara channel is integrable WITHOUT O'Hara's theorem — no diagonal singularity, so bounded+measurable suffices (qou-o6ml)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T09:22:10Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pc85--em-linking-route-2-the-mutual-ohara-channel-is-int.md"
+  },
+  "dcterms:description": "## LANDED (PR #7284) — the prune, and it is sorry-free\n\nThe mutual O'Hara channel is integrable WITHOUT O'Hara's theorem.\n\nWHY IT LOOKED EXPENSIVE: the DIAGONAL. On one component, as s -> t the ambient\ndistance goes to zero and 1/|gamma(s)-gamma(t)|^2 blows up; that the intrinsic\nsubtraction still leaves something finite IS O'Hara's theorem -- analysis, not\ninfrastructure.\n\nWHY IT IS NOT: qou-o6ml owns only the pairwise/linking channel (the self term is\nqou-bn8e's by that bean's own split), and the mutual integrand has NO DIAGONAL --\nLinkEmbedding.disjoint says distinct components never meet. So the singular\nbehaviour that makes O'Hara hard never arises in the channel this bean needs, and\nthe mutual term is integrable by the ordinary route: bounded + measurable on a\nfinite-measure domain.\n\nPROVED (6 decls, all [propext, Classical.choice, Quot.sound], no sorryAx):\n  mutualIntegrand_le_of_uniformSeparation    the 1/delta^2 bound\n  mutualIntegrand_nonneg_of_ne               the lower half\n  disjoint_not_imp_uniformSeparation         THE GUARD -- see below\n  mutualIntegrand_intervalIntegrable         the Mathlib conclusion\n  innerPairEnergy_nonneg / _le               a real intervalIntegral, bound carried\n\nTHE GUARD IS THE LOAD-BEARING ONE. A concrete two-component link, disjoint\neverywhere and uniformly separated nowhere, proving `disjoint` does NOT give the\nbound. Without it a later reader could \"simplify\" HasUniformSeparation away by\nappealing to disjoint, and every bound in the file would silently go vacuous --\nexactly the failure mode that produced four vacuous declarations in\nQOU.MobiusEnergy before 2026-08-30.\n\nASSUMED, visible: the uniform gap (automatic for disjoint COMPACT components;\nthis is where compactness enters) and measurability of sep. Neither is the\nconclusion in disguise.\n\nNOT CLAIMED: the self/diagonal channel (still needs O'Hara, is qou-bn8e's), and\nNOTHING about reproducing kappa(A) -- PR #7080 retired that gate. This is\nadmissibility, not confirmation.\n\n## ENVIRONMENT TRAPS (cost most of the pass; next agent should not re-pay)\n\n1. THE CACHED OLEAN IS OLDER THAN THE SOURCE. QOU/MobiusEnergy.olean is dated\n   Aug 8 and predates the 2026-08-30 roast fix, so it has no LinkEmbedding and no\n   ambientDist. A naive lean-direct run reports \"unknown identifier\n   LinkEmbedding\" + a spurious `sorry` warning -- errors describing the SNAPSHOT,\n   not the file. AGENTS.md's snapshot trap, running in the OLDER direction.\n2. TWO MATHLIB TREES. Root workspace: 3469 oleans incl. Geometry/Manifold and\n   MeasureTheory/Integral/IntervalIntegral. Paper tree: 1902, neither. LEAN_PATH\n   must put ROOT first or every QOU import dies on a \"missing\" manifold olean\n   that is in fact present. scripts/lean-shadow-verify.sh auto-detects the PAPER\n   tree and hits this.\n3. LEAN DOES NOT FALL THROUGH. It commits to the first LEAN_PATH root containing\n   a QOU/ dir. So a shadow must be a hardlinked copy of the WHOLE QOU tree\n   (cp -al, no disk cost) with the stale module UNLINKED before rebuild. Verified\n   by inode that nothing writes through into the real cache.\n\nWorking recipe: cp -al root QOU tree to shadow; rm the stale module; rebuild it\nwith LEAN_PATH=shadow:rootpackages:rootbuild (ABSOLUTE paths); then compile.\nMobiusEnergy rebuilds from source in 5.2 s.\n\n## ALL THREE STRUCTURAL GATES NOW HAVE LEAN (2026-09-13, PR #7284)\n\n  even in mu-bar_123      PROVED, and overshot — the channel is BLIND to it.\n                          innerPairEnergy_reverse is a real change of variables:\n                          the exchange that sends mu-bar -> -mu-bar leaves the\n                          energy unchanged. So it is not the odd functional\n                          odd_symmetric_functional_vanishes annihilates.\n  nonzero at lk = 0       PROVED as the two-sided bracket [1/D^2, 1/delta^2],\n                          both endpoints positive, both from distances alone.\n                          I deliberately did NOT state \"positive even when\n                          lk = 0\" — in this encoding LinkEmbedding carries no\n                          linking data, so that reads as content while being\n                          true by vacuity: the exact dressed-up tautology the\n                          MobiusEnergy roast found four of.\n  O2 / zero-mean          PROVED — but EARNED, not the freebie I claimed. See\n                          the correction on qou-o6ml: the mutual channel is\n                          UNSUBTRACTED and strictly positive, i.e. in coth's\n                          excluded position. Cleared by #7080's closure: zero\n                          mean forces the subtraction to be the kernel's own\n                          mean, so it is determined not chosen.\n\n12 declarations total, every one [propext, Classical.choice, Quot.sound], no\nsorryAx. lean-direct exit 0, zero warnings.\n\nWHAT ROUTE (2) IS NOW BLOCKED ON, and it is not infrastructure. The functional\nexists, is finite, and clears every structural gate the corpus has. What it\nlacks is a DISCRIMINATING OBSERVABLE: #7080 retired kappa(A), and the three\ngates are pass/fail admissibility tests that many candidates would also pass —\nclearing them is not evidence for route (2) over any other orientation-blind\ncandidate. Naming an observable that separates candidates is the open item.\n\n\n## MEASURE GAP FOUND AND CLOSED (push c73206b124, PR #7284)\n\nFound while answering the author's question about route 2's SHAPE, not by a\ndetector. The gap was in work already pushed on this bean.\n\nTHE GAP. Sections 1-5 stated O2 (zero-mean clearance) against the FLAT\nparameter measure ds dt. The O'Hara integrand the mutual term is taken from\ncarries ARCLENGTH weights |gamma'(s)||gamma'(t)|. Those agree only under\nconstant-speed parametrisation, and LinkEmbedding carries no derivative data\n-- nothing in the structure supplies it. \"Zero mean\" is a statement ABOUT A\nMEASURE, so section 5's clearance was silently assuming a parametrisation the\ncarrier does not have. Not cosmetic.\n\nTHE REPAIR, and the first instinct was WRONG. I proposed writing the\nconstant-speed condition into a docstring and scoping section 5 to it. That\nmakes the assumption visible without making it go away -- and a visible\nassumption gets quoted as if established. Removed it instead.\n\nSection 6 restates O2 against an ARBITRARY density w:\n  weightedPairMean  = (int f*w) / (int w)\n  zeroMeanMutualKernelW_integral_zero : int (f - mean)*w = 0\n    hyps: IntervalIntegrable w, IntervalIntegrable (f*w), (int w) != 0\n  weightedPairMean_one : w = 1 recovers section 5 exactly\n\nw is a bare function, so integrability AND non-degeneracy are explicit\nhypotheses -- they cannot be derived from anything LinkEmbedding holds, and\nassuming otherwise is what produced the gap. Arclength is now one instance of\nw, not a special case that had to hold.\n\nNOT A NEW PARAMETER. The subtraction constant is still FORCED -- it is the\nkernel's own w-mean, same shape as c_0 = <coth>_M in #7080. The measure the\nmean is taken against changed; nothing became free. Anti-fit position of the\narc untouched.\n\nVERIFIED: lean -DautoImplicit=false -s 65536 exit 0 against the real import\ncone (restored cache + hardlinked shadow, no lake build). #print axioms on ALL\nNINE decls in the file: [propext, Classical.choice, Quot.sound]. No sorryAx.\n\nBEAN STAYS OPEN. The three gates (even in mubar_123, nonzero at lk = 0, O2)\nare ADMISSIBILITY tests -- many candidate kernels pass all three. Route 2\nstill needs a DISCRIMINATING observable. That is the author's call and is\ndeliberately not chosen here.\n\n\n## THE LIBRARY HOLDS NO KNOT-ENERGY SOURCE (corpus-grep path 5, both tiers)\n\nRan path 5 on this arc's own subject matter while merging main up. Result is\na clean negative, and the first pass reported the OPPOSITE.\n\nSCOPE OF THE CLAIM (per the negatives rule): measured the LIBRARY SURFACE --\nlibrary/*/sections/, library/*/ocr/, and INDEX.md -- not the literature.\nO'Hara 1991, Freedman-He-Wang 1994 and Doyle-Schramm exist; this corpus does\nnot hold them. \"We have not ingested it\" and \"it does not exist\" are\ndifferent claims and only the first was measured.\n\nSTRICT GREP (word-boundary O'Hara, Mobius energy, energy of knots, knot\nenergies, ropelength, self-repulsive energ) across BOTH tiers: ZERO\ndocuments. INDEX.md: zero rows. uploads/ queue: 1 PDF, the astro-ph\nr-process one, nothing pending on this subject.\n\nTHE FIRST PASS SAID EIGHT, AND ALL EIGHT WERE FALSE. The alternation had a\nbare unanchored `ohara`, which matched four separate SURNAMES:\n  Manoharan   arxiv-hep-th-9811173v1\n  Shinohara   arxiv-2501.00914v2, m4-24, arxiv-2602.15276v1\n  Nohara      arxiv-1006.1099v3\n  Iohara      arxiv-2404.03933v2\nThe seventh (arxiv-0705.1468v1) matched a real string \"knot energy\" in\n\"Knots in the Skyrme-Faddeev model\" -- SOLITON energy, a different object,\nso a true string match and a subject false positive. The eighth matched\nnothing on re-check.\n\nNEW BLIND-SPOT CLASS, OPPOSITE DIRECTION TO ALL 35 CATALOGUED ROWS. Every\nrow in docs/audits/2026-08-15-detector-blindness-taxonomy.md is a detector\nMISSING something, and the failure mode is a false all-clear. This is a\ndetector OVER-matching, and its failure mode is a false COVERED: an agent\nrunning my first grep concludes \"eight documents cover knot energy, path 5\nis satisfied\" and stops. That is worse than a miss, because a miss leaves\nyou looking and this does not. Substring surnames are the mechanism and\nthey are not rare -- four distinct ones in eight hits.\n\nWHY IT MATTERS TO THE ARC, three ways:\n\n1. qou-bn8e (the self/diagonal channel) GENUINELY NEEDS O'Hara's theorem,\n   and the corpus does not hold the paper proving it. That is a gap in the\n   arc, not in this bean.\n2. It raises the value of this PR's section 1 prune. The mutual channel\n   needing no O'Hara result is not merely an economy -- it is the only part\n   of route 2 that can proceed at all without an unheld source.\n3. It is a candidate ANSWER to the discriminating-observable blocker rather\n   than more of the blocker. The knot-energy literature carries exactly the\n   discriminating properties route 2 lacks: Mobius invariance, the\n   Freedman-He-Wang crossing bound E(K) >= 2*pi*c(K) + 4, minimiser\n   existence. Nothing in the corpus separates candidate kernels partly\n   because the corpus holds nothing that would.\n\nNOT ACTED ON. Ingest is owner-gated (main's own log: \"ingest the 7 remaining\nuploads (owner-approved)\") and is neither a precision fix nor corpus-derived,\nso it falls under the 2026-09-07 ask-first rule. Reported, not done.\n\n\n## 🟩 The library NOW HOLDS the knot-energy literature — 11 sources, incl. O'Hara's original\n\nThis bean's own path-5 finding — *\"the library holds NO knot-energy source, and my\nfirst grep said the opposite\"* — was **true as measured, and the sources were on\ndisk the whole time**, one directory away from where path 5 looks.\n\nThey were in **`uploads/`**, the incoming queue. AGENTS.md: *\"corpus-grep path 5\nsearches `library/` only, so anything still in `uploads/` is invisible to it — an\nun-ingested paper will not be found by any 'has the corpus got this?' check,\nwhich is exactly how a held source gets re-derived.\"* That is this bean, exactly.\n\nIngested 2026-09-13 (`pdf-structure.py` → `migrate-uploads-to-library.py --apply`\n→ `summarize-library.py --apply`), 14 ok / 0 failed:\n\n| doc-id | work |\n|---|---|\n| `1-s20-0040938391900102-main` | **O'Hara, _Energy of a Knot_, Topology 1991** — the primary |\n| `arxiv-1111.6782v2` | Blatt & Reiter, *Stationary Points of O'Hara's Knot Energies* |\n| `arxiv-1202.5426v2` | *Hard analysis meets critical knots* — stationary points of the Möbius energy |\n| `arxiv-1308.2499v1` | Blatt & Reiter, *Towards a regularity theory for integral Menger curvature* |\n| `arxiv-1904.13129v1` | Vorderobermeier, *regularity of critical points for O'Hara's knot energies* |\n| `arxiv-1905.06064v1` | Blatt, Reiter & Schikorra, *On O'Hara knot energies I: regularity for critical knots* |\n| `arxiv-1908.11677v1` | Kawakami, *Variational formulae and estimates of O'Hara's knot energies* |\n| `arxiv-2103.07383v1` | Steenebrügge, *Analyticity of critical points of the generalized integral Menger curvature* |\n| `arxiv-2208.12678v4` | Lipton & Nair, *Stationary curves under the Möbius–Plateau energy* |\n| `arxiv-2505.02719v2` | Freches, Schumacher, Steenebrügge et al., *Palais–Smale condition in geometric knot theory* |\n| `arxiv-2512.02998v1` | Blatt, Gilsbach, Reiter et al., *Stability of knot equivalence at low regularity, symmetric critical knots* |\n\nMeasured on the same greps, before → after:\n\n```\ntier 1 (INDEX.md) knot-energy rows        0  ->  4\ndocuments mentioning O'Hara (tier 3)           14\nO'Hara's own paper greppable                   yes\n```\n\n## What this changes for this arc, and what it does NOT\n\n**Does not** retract or confirm anything here. The O2 gate, the mutual-channel\nretraction (`b6f0259fe`), the arbitrary-density proof (`bbacee7d9`) and the\norientation-blindness result (`a5694110b`) all stand on their own Lean and are\nuntouched by what the library holds.\n\n**Does** mean the next pass on this arc can run path 5 for real. In particular\n`1905.06064v1` (regularity for critical knots) and `2505.02719v2` (Palais–Smale)\nare on exactly the variational question the O2 gate sits in, and **none of them\nhad been read** when the gate was argued — they could not be.\n\nSo: **re-run path 5 before the next \"this is open\" or \"no theorem exists\"\ndeclaration on this arc.** The three tiers are cheap now\n(`grep -i <topic> library/INDEX.md`, then `summary.json`, then\n`grep -rln <topic> library/<doc-id>/sections/`).\n\n## Caution, so the next agent does not over-read this\n\nThese are **ingested, not read**. `structure.json` + `sections/` make them\ngreppable; nobody has adjudicated whether any of them supplies the O'Hara\ntheorem the mutual channel was said not to need. Holding a source and having\nchecked it are different claims — that distinction is what `qou-pc85` was\noriginally about.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8306, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-13: \"lean(qou-pc85): close the two proofs — verified sorry-free against the library SOURCE\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pc85/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EM-linking route 2: the MUTUAL O'Hara channel is integrable WITHOUT O'Hara's theorem — no diagonal singularity, so bounded+measurable suffices (qou-o6ml)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pc85--em-linking-route-2-the-mutual-ohara-channel-is-int.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pc85--em-linking-route-2-the-mutual-ohara-channel-is-int.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pc85</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T09:22:10Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>LANDED (PR #7284) — the prune, and it is sorry-free</h2>
+<p>The mutual O'Hara channel is integrable WITHOUT O'Hara's theorem.</p>
+<p>WHY IT LOOKED EXPENSIVE: the DIAGONAL. On one component, as s -> t the ambient
+distance goes to zero and 1/|gamma(s)-gamma(t)|^2 blows up; that the intrinsic
+subtraction still leaves something finite IS O'Hara's theorem -- analysis, not
+infrastructure.</p>
+<p>WHY IT IS NOT: qou-o6ml owns only the pairwise/linking channel (the self term is
+qou-bn8e's by that bean's own split), and the mutual integrand has NO DIAGONAL --
+LinkEmbedding.disjoint says distinct components never meet. So the singular
+behaviour that makes O'Hara hard never arises in the channel this bean needs, and
+the mutual term is integrable by the ordinary route: bounded + measurable on a
+finite-measure domain.</p>
+<p>PROVED (6 decls, all [propext, Classical.choice, Quot.sound], no sorryAx):
+mutualIntegrand_le_of_uniformSeparation    the 1/delta^2 bound
+mutualIntegrand_nonneg_of_ne               the lower half
+disjoint_not_imp_uniformSeparation         THE GUARD -- see below
+mutualIntegrand_intervalIntegrable         the Mathlib conclusion
+innerPairEnergy_nonneg / _le               a real intervalIntegral, bound carried</p>
+<p>THE GUARD IS THE LOAD-BEARING ONE. A concrete two-component link, disjoint
+everywhere and uniformly separated nowhere, proving <code>disjoint</code> does NOT give the
+bound. Without it a later reader could "simplify" HasUniformSeparation away by
+appealing to disjoint, and every bound in the file would silently go vacuous --
+exactly the failure mode that produced four vacuous declarations in
+QOU.MobiusEnergy before 2026-08-30.</p>
+<p>ASSUMED, visible: the uniform gap (automatic for disjoint COMPACT components;
+this is where compactness enters) and measurability of sep. Neither is the
+conclusion in disguise.</p>
+<p>NOT CLAIMED: the self/diagonal channel (still needs O'Hara, is qou-bn8e's), and
+NOTHING about reproducing kappa(A) -- PR #7080 retired that gate. This is
+admissibility, not confirmation.</p>
+<h2>ENVIRONMENT TRAPS (cost most of the pass; next agent should not re-pay)</h2>
+<ol>
+<li>THE CACHED OLEAN IS OLDER THAN THE SOURCE. QOU/MobiusEnergy.olean is dated
+Aug 8 and predates the 2026-08-30 roast fix, so it has no LinkEmbedding and no
+ambientDist. A naive lean-direct run reports "unknown identifier
+LinkEmbedding" + a spurious <code>sorry</code> warning -- errors describing the SNAPSHOT,
+not the file. AGENTS.md's snapshot trap, running in the OLDER direction.</li>
+<li>TWO MATHLIB TREES. Root workspace: 3469 oleans incl. Geometry/Manifold and
+MeasureTheory/Integral/IntervalIntegral. Paper tree: 1902, neither. LEAN_PATH
+must put ROOT first or every QOU import dies on a "missing" manifold olean
+that is in fact present. scripts/lean-shadow-verify.sh auto-detects the PAPER
+tree and hits this.</li>
+<li>LEAN DOES NOT FALL THROUGH. It commits to the first LEAN_PATH root containing
+a QOU/ dir. So a shadow must be a hardlinked copy of the WHOLE QOU tree
+(cp -al, no disk cost) with the stale module UNLINKED before rebuild. Verified
+by inode that nothing writes through into the real cache.</li>
+</ol>
+<p>Working recipe: cp -al root QOU tree to shadow; rm the stale module; rebuild it
+with LEAN_PATH=shadow:rootpackages:rootbuild (ABSOLUTE paths); then compile.
+MobiusEnergy rebuilds from source in 5.2 s.</p>
+<h2>ALL THREE STRUCTURAL GATES NOW HAVE LEAN (2026-09-13, PR #7284)</h2>
+<p>even in mu-bar_123      PROVED, and overshot — the channel is BLIND to it.
+innerPairEnergy_reverse is a real change of variables:
+the exchange that sends mu-bar -> -mu-bar leaves the
+energy unchanged. So it is not the odd functional
+odd_symmetric_functional_vanishes annihilates.
+nonzero at lk = 0       PROVED as the two-sided bracket [1/D^2, 1/delta^2],
+both endpoints positive, both from distances alone.
+I deliberately did NOT state "positive even when
+lk = 0" — in this encoding LinkEmbedding carries no
+linking data, so that reads as content while being
+true by vacuity: the exact dressed-up tautology the
+MobiusEnergy roast found four of.
+O2 / zero-mean          PROVED — but EARNED, not the freebie I claimed. See
+the correction on qou-o6ml: the mutual channel is
+UNSUBTRACTED and strictly positive, i.e. in coth's
+excluded position. Cleared by #7080's closure: zero
+mean forces the subtraction to be the kernel's own
+mean, so it is determined not chosen.</p>
+<p>12 declarations total, every one [propext, Classical.choice, Quot.sound], no
+sorryAx. lean-direct exit 0, zero warnings.</p>
+<p>WHAT ROUTE (2) IS NOW BLOCKED ON, and it is not infrastructure. The functional
+exists, is finite, and clears every structural gate the corpus has. What it
+lacks is a DISCRIMINATING OBSERVABLE: #7080 retired kappa(A), and the three
+gates are pass/fail admissibility tests that many candidates would also pass —
+clearing them is not evidence for route (2) over any other orientation-blind
+candidate. Naming an observable that separates candidates is the open item.</p>
+<h2>MEASURE GAP FOUND AND CLOSED (push c73206b124, PR #7284)</h2>
+<p>Found while answering the author's question about route 2's SHAPE, not by a
+detector. The gap was in work already pushed on this bean.</p>
+<p>THE GAP. Sections 1-5 stated O2 (zero-mean clearance) against the FLAT
+parameter measure ds dt. The O'Hara integrand the mutual term is taken from
+carries ARCLENGTH weights |gamma'(s)||gamma'(t)|. Those agree only under
+constant-speed parametrisation, and LinkEmbedding carries no derivative data
+-- nothing in the structure supplies it. "Zero mean" is a statement ABOUT A
+MEASURE, so section 5's clearance was silently assuming a parametrisation the
+carrier does not have. Not cosmetic.</p>
+<p>THE REPAIR, and the first instinct was WRONG. I proposed writing the
+constant-speed condition into a docstring and scoping section 5 to it. That
+makes the assumption visible without making it go away -- and a visible
+assumption gets quoted as if established. Removed it instead.</p>
+<p>Section 6 restates O2 against an ARBITRARY density w:
+weightedPairMean  = (int f*w) / (int w)
+zeroMeanMutualKernelW_integral_zero : int (f - mean)<em>w = 0
+hyps: IntervalIntegrable w, IntervalIntegrable (f</em>w), (int w) != 0
+weightedPairMean_one : w = 1 recovers section 5 exactly</p>
+<p>w is a bare function, so integrability AND non-degeneracy are explicit
+hypotheses -- they cannot be derived from anything LinkEmbedding holds, and
+assuming otherwise is what produced the gap. Arclength is now one instance of
+w, not a special case that had to hold.</p>
+<p>NOT A NEW PARAMETER. The subtraction constant is still FORCED -- it is the
+kernel's own w-mean, same shape as c_0 = _M in #7080. The measure the
+mean is taken against changed; nothing became free. Anti-fit position of the
+arc untouched.</p>
+<p>VERIFIED: lean -DautoImplicit=false -s 65536 exit 0 against the real import
+cone (restored cache + hardlinked shadow, no lake build). #print axioms on ALL
+NINE decls in the file: [propext, Classical.choice, Quot.sound]. No sorryAx.</p>
+<p>BEAN STAYS OPEN. The three gates (even in mubar_123, nonzero at lk = 0, O2)
+are ADMISSIBILITY tests -- many candidate kernels pass all three. Route 2
+still needs a DISCRIMINATING observable. That is the author's call and is
+deliberately not chosen here.</p>
+<h2>THE LIBRARY HOLDS NO KNOT-ENERGY SOURCE (corpus-grep path 5, both tiers)</h2>
+<p>Ran path 5 on this arc's own subject matter while merging main up. Result is
+a clean negative, and the first pass reported the OPPOSITE.</p>
+<p>SCOPE OF THE CLAIM (per the negatives rule): measured the LIBRARY SURFACE --
+library/<em>/sections/, library/</em>/ocr/, and INDEX.md -- not the literature.
+O'Hara 1991, Freedman-He-Wang 1994 and Doyle-Schramm exist; this corpus does
+not hold them. "We have not ingested it" and "it does not exist" are
+different claims and only the first was measured.</p>
+<p>STRICT GREP (word-boundary O'Hara, Mobius energy, energy of knots, knot
+energies, ropelength, self-repulsive energ) across BOTH tiers: ZERO
+documents. INDEX.md: zero rows. uploads/ queue: 1 PDF, the astro-ph
+r-process one, nothing pending on this subject.</p>
+<p>THE FIRST PASS SAID EIGHT, AND ALL EIGHT WERE FALSE. The alternation had a
+bare unanchored <code>ohara</code>, which matched four separate SURNAMES:
+Manoharan   arxiv-hep-th-9811173v1
+Shinohara   arxiv-2501.00914v2, m4-24, arxiv-2602.15276v1
+Nohara      arxiv-1006.1099v3
+Iohara      arxiv-2404.03933v2
+The seventh (arxiv-0705.1468v1) matched a real string "knot energy" in
+"Knots in the Skyrme-Faddeev model" -- SOLITON energy, a different object,
+so a true string match and a subject false positive. The eighth matched
+nothing on re-check.</p>
+<p>NEW BLIND-SPOT CLASS, OPPOSITE DIRECTION TO ALL 35 CATALOGUED ROWS. Every
+row in docs/audits/2026-08-15-detector-blindness-taxonomy.md is a detector
+MISSING something, and the failure mode is a false all-clear. This is a
+detector OVER-matching, and its failure mode is a false COVERED: an agent
+running my first grep concludes "eight documents cover knot energy, path 5
+is satisfied" and stops. That is worse than a miss, because a miss leaves
+you looking and this does not. Substring surnames are the mechanism and
+they are not rare -- four distinct ones in eight hits.</p>
+<p>WHY IT MATTERS TO THE ARC, three ways:</p>
+<ol>
+<li>qou-bn8e (the self/diagonal channel) GENUINELY NEEDS O'Hara's theorem,
+and the corpus does not hold the paper proving it. That is a gap in the
+arc, not in this bean.</li>
+<li>It raises the value of this PR's section 1 prune. The mutual channel
+needing no O'Hara result is not merely an economy -- it is the only part
+of route 2 that can proceed at all without an unheld source.</li>
+<li>It is a candidate ANSWER to the discriminating-observable blocker rather
+than more of the blocker. The knot-energy literature carries exactly the
+discriminating properties route 2 lacks: Mobius invariance, the
+Freedman-He-Wang crossing bound E(K) >= 2<em>pi</em>c(K) + 4, minimiser
+existence. Nothing in the corpus separates candidate kernels partly
+because the corpus holds nothing that would.</li>
+</ol>
+<p>NOT ACTED ON. Ingest is owner-gated (main's own log: "ingest the 7 remaining
+uploads (owner-approved)") and is neither a precision fix nor corpus-derived,
+so it falls under the 2026-09-07 ask-first rule. Reported, not done.</p>
+<h2>🟩 The library NOW HOLDS the knot-energy literature — 11 sources, incl. O'Hara's original</h2>
+<p>This bean's own path-5 finding — <em>"the library holds NO knot-energy source, and my
+first grep said the opposite"</em> — was <strong>true as measured, and the sources were on
+disk the whole time</strong>, one directory away from where path 5 looks.</p>
+<p>They were in <strong><code>uploads/</code></strong>, the incoming queue. AGENTS.md: <em>"corpus-grep path 5
+searches <code>library/</code> only, so anything still in <code>uploads/</code> is invisible to it — an
+un-ingested paper will not be found by any 'has the corpus got this?' check,
+which is exactly how a held source gets re-derived."</em> That is this bean, exactly.</p>
+<p>Ingested 2026-09-13 (<code>pdf-structure.py</code> → <code>migrate-uploads-to-library.py --apply</code>
+→ <code>summarize-library.py --apply</code>), 14 ok / 0 failed:</p>
+<table>
+<thead>
+<tr>
+<th>doc-id</th>
+<th>work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1-s20-0040938391900102-main</code></td>
+<td><strong>O'Hara, <em>Energy of a Knot</em>, Topology 1991</strong> — the primary</td>
+</tr>
+<tr>
+<td><code>arxiv-1111.6782v2</code></td>
+<td>Blatt &#x26; Reiter, <em>Stationary Points of O'Hara's Knot Energies</em></td>
+</tr>
+<tr>
+<td><code>arxiv-1202.5426v2</code></td>
+<td><em>Hard analysis meets critical knots</em> — stationary points of the Möbius energy</td>
+</tr>
+<tr>
+<td><code>arxiv-1308.2499v1</code></td>
+<td>Blatt &#x26; Reiter, <em>Towards a regularity theory for integral Menger curvature</em></td>
+</tr>
+<tr>
+<td><code>arxiv-1904.13129v1</code></td>
+<td>Vorderobermeier, <em>regularity of critical points for O'Hara's knot energies</em></td>
+</tr>
+<tr>
+<td><code>arxiv-1905.06064v1</code></td>
+<td>Blatt, Reiter &#x26; Schikorra, <em>On O'Hara knot energies I: regularity for critical knots</em></td>
+</tr>
+<tr>
+<td><code>arxiv-1908.11677v1</code></td>
+<td>Kawakami, <em>Variational formulae and estimates of O'Hara's knot energies</em></td>
+</tr>
+<tr>
+<td><code>arxiv-2103.07383v1</code></td>
+<td>Steenebrügge, <em>Analyticity of critical points of the generalized integral Menger curvature</em></td>
+</tr>
+<tr>
+<td><code>arxiv-2208.12678v4</code></td>
+<td>Lipton &#x26; Nair, <em>Stationary curves under the Möbius–Plateau energy</em></td>
+</tr>
+<tr>
+<td><code>arxiv-2505.02719v2</code></td>
+<td>Freches, Schumacher, Steenebrügge et al., <em>Palais–Smale condition in geometric knot theory</em></td>
+</tr>
+<tr>
+<td><code>arxiv-2512.02998v1</code></td>
+<td>Blatt, Gilsbach, Reiter et al., <em>Stability of knot equivalence at low regularity, symmetric critical knots</em></td>
+</tr>
+</tbody>
+</table>
+<p>Measured on the same greps, before → after:</p>
+<pre><code>tier 1 (INDEX.md) knot-energy rows        0  ->  4
+documents mentioning O'Hara (tier 3)           14
+O'Hara's own paper greppable                   yes
+</code></pre>
+<h2>What this changes for this arc, and what it does NOT</h2>
+<p><strong>Does not</strong> retract or confirm anything here. The O2 gate, the mutual-channel
+retraction (<code>b6f0259fe</code>), the arbitrary-density proof (<code>bbacee7d9</code>) and the
+orientation-blindness result (<code>a5694110b</code>) all stand on their own Lean and are
+untouched by what the library holds.</p>
+<p><strong>Does</strong> mean the next pass on this arc can run path 5 for real. In particular
+<code>1905.06064v1</code> (regularity for critical knots) and <code>2505.02719v2</code> (Palais–Smale)
+are on exactly the variational question the O2 gate sits in, and <strong>none of them
+had been read</strong> when the gate was argued — they could not be.</p>
+<p>So: <strong>re-run path 5 before the next "this is open" or "no theorem exists"
+declaration on this arc.</strong> The three tiers are cheap now
+(<code>grep -i &#x3C;topic> library/INDEX.md</code>, then <code>summary.json</code>, then
+<code>grep -rln &#x3C;topic> library/&#x3C;doc-id>/sections/</code>).</p>
+<h2>Caution, so the next agent does not over-read this</h2>
+<p>These are <strong>ingested, not read</strong>. <code>structure.json</code> + <code>sections/</code> make them
+greppable; nobody has adjudicated whether any of them supplies the O'Hara
+theorem the mutual channel was said not to need. Holding a source and having
+checked it are different claims — that distinction is what <code>qou-pc85</code> was
+originally about.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8306, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "lean(qou-pc85): close the two proofs — verified sorry-free against the library SOURCE"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+</section>
+</body>
+</html>

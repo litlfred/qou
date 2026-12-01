@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere (qou-ng5n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ng5n",
+  "dcterms:title": "qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T04:05:58Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ng5n--qou-9ugp-remaining-surface-is-83-compute-candidate.md"
+  },
+  "dcterms:description": "## Measured 2026-09-04 with a committed, self-tested tool\n\nDo not quote this; re-run it. `computations/audits/retired_pin_live_code_audit.py`\n(`--selftest` 8/8) over `computations tools scripts`:\n\n    files containing the string  : 209   (what grep reports)\n    ...with it in LIVE CODE      :  97   (grep over-counts 2.15x)\n      COMPUTE    83      <- candidates\n      UNCLEAR     2\n      REFERENCE  12\n\n    COMPUTE by directory:\n      computations                                  35\n      computations/qbeta                            29\n      computations/audits                            9\n      computations/substrate                         6\n      computations/habiro                            2\n      computations/hecke                             1\n      computations/markov                            1\n      tools/qou-substrate/python/qou_substrate       1\n\n## The correction\n\nA 2026-09-04 check-in recorded the remaining surface as **\"48 producers, NOT the\n137 a grep reports — grep over-counts ~3x. Breakdown: qbeta 31, audits 11,\nsubstrate 6.\"**\n\nTwo things are wrong with it, and the second is the costly one.\n\n**The over-count factor is 2.15x, not ~3x** (209 -> 97). Minor.\n\n**The 48 is THREE DIRECTORIES, read as the whole tree.** qbeta, audits and\nsubstrate together are 44 of the 83 COMPUTE candidates. The other 39 —\n**35 of them in `computations/` TOP LEVEL**, plus habiro, hecke, markov and\n`qou_substrate` itself — appear in no reported figure at all. An agent working\nfrom 48 drains three directories, reports the tranche complete, and leaves\n~39 files still binding the retired pin as a number.\n\nSame failure shape as the \"31 producers COMPLETE\" correction earlier in this\narc: a scoped count inherited and re-reported as a total. The defence is that\nthe tool is committed and prints its own scope line, so the next reader can see\nwhat was and was not scanned.\n\n## COMPUTE is a CANDIDATE list, and that is calibrated rather than asserted\n\nHand-checked 4 files: **3 true positives**, each literally\n`q = mp.mpf(\"1.1099785955573347...\")` — `gap_a4_numeric_search`,\n`lever1_gevrey_order_pin`, `binding_wn_derive_or_refute`. **1 false positive**:\n`muon_pin_three_values_probe`, which carries the pin inside an assertion DETAIL\nSTRING and is legitimately about the three muon values.\n\nThe tool now requires the literal to PARSE as a number, which is what separates\n`mp.mpf(\"1.10997...\")` from prose containing a number; that case is pinned in\nthe selftest. Several `audits/` entries will still be legitimate for the same\nreason — confirm one at a time, do not sweep.\n\n## Not yet drained\n\nNothing in this bean is fixed. It is the measurement plus the tool. The drain\norder that follows the risk is: `computations/` top level (35, largest and\nentirely unreported), then qbeta (29), then the rest.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ng5n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ng5n--qou-9ugp-remaining-surface-is-83-compute-candidate.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ng5n--qou-9ugp-remaining-surface-is-83-compute-candidate.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ng5n</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T04:05:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-04 with a committed, self-tested tool</h2>
+<p>Do not quote this; re-run it. <code>computations/audits/retired_pin_live_code_audit.py</code>
+(<code>--selftest</code> 8/8) over <code>computations tools scripts</code>:</p>
+<pre><code>files containing the string  : 209   (what grep reports)
+...with it in LIVE CODE      :  97   (grep over-counts 2.15x)
+  COMPUTE    83      &#x3C;- candidates
+  UNCLEAR     2
+  REFERENCE  12
+
+COMPUTE by directory:
+  computations                                  35
+  computations/qbeta                            29
+  computations/audits                            9
+  computations/substrate                         6
+  computations/habiro                            2
+  computations/hecke                             1
+  computations/markov                            1
+  tools/qou-substrate/python/qou_substrate       1
+</code></pre>
+<h2>The correction</h2>
+<p>A 2026-09-04 check-in recorded the remaining surface as <strong>"48 producers, NOT the
+137 a grep reports — grep over-counts ~3x. Breakdown: qbeta 31, audits 11,
+substrate 6."</strong></p>
+<p>Two things are wrong with it, and the second is the costly one.</p>
+<p><strong>The over-count factor is 2.15x, not ~3x</strong> (209 -> 97). Minor.</p>
+<p><strong>The 48 is THREE DIRECTORIES, read as the whole tree.</strong> qbeta, audits and
+substrate together are 44 of the 83 COMPUTE candidates. The other 39 —
+<strong>35 of them in <code>computations/</code> TOP LEVEL</strong>, plus habiro, hecke, markov and
+<code>qou_substrate</code> itself — appear in no reported figure at all. An agent working
+from 48 drains three directories, reports the tranche complete, and leaves
+~39 files still binding the retired pin as a number.</p>
+<p>Same failure shape as the "31 producers COMPLETE" correction earlier in this
+arc: a scoped count inherited and re-reported as a total. The defence is that
+the tool is committed and prints its own scope line, so the next reader can see
+what was and was not scanned.</p>
+<h2>COMPUTE is a CANDIDATE list, and that is calibrated rather than asserted</h2>
+<p>Hand-checked 4 files: <strong>3 true positives</strong>, each literally
+<code>q = mp.mpf("1.1099785955573347...")</code> — <code>gap_a4_numeric_search</code>,
+<code>lever1_gevrey_order_pin</code>, <code>binding_wn_derive_or_refute</code>. <strong>1 false positive</strong>:
+<code>muon_pin_three_values_probe</code>, which carries the pin inside an assertion DETAIL
+STRING and is legitimately about the three muon values.</p>
+<p>The tool now requires the literal to PARSE as a number, which is what separates
+<code>mp.mpf("1.10997...")</code> from prose containing a number; that case is pinned in
+the selftest. Several <code>audits/</code> entries will still be legitimate for the same
+reason — confirm one at a time, do not sweep.</p>
+<h2>Not yet drained</h2>
+<p>Nothing in this bean is fixed. It is the measurement plus the tool. The drain
+order that follows the risk is: <code>computations/</code> top level (35, largest and
+entirely unreported), then qbeta (29), then the rest.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

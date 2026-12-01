@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nlbj",
+  "dcterms:title": "Recursive computation and wiring for c_k (k >= 4) via Habiro equation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T19:12:42Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nlbj--recursive-computation-and-wiring-for-c-k-k-4-via-h.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: SUPERSEDED.** Superseded by qou-cds1 and pruned by qou-rwhj: c_{k≥4} cannot be validated against one datum, and wiring a C-frame ladder is forbidden. Any recursion for c_k has to come from a D-frame ladder that does not yet exist.\n\nEvidence: Body is empty. c_k for k ≥ 4 has zero reliable digits against a single scalar datum (red-team audit `docs/audits/2026-08-16-ck-ladder-red-team.md`; qou-rwhj). The C-frame ladder is non-canonical. On the ruled base the ladder form is excluded (cds1 row).\n\nStatus: `todo` → `scrapped`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

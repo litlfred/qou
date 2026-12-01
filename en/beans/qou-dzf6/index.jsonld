@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dzf6",
+  "dcterms:title": "Sharpen the level-map degree bound from linear 2n+3m to QUADRATIC (full Pochhammer product divides)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T11:28:06Z",
+  "dcterms:modified": "2026-07-26T11:31:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dzf6--sharpen-the-level-map-degree-bound-from-linear-2n3.md"
+  },
+  "dcterms:description": ""
+}

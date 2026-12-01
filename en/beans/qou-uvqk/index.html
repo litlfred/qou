@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVE(lean): cauchyMul_order — theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGev [cited ramis-sauloy-zhang2013] (qou-uvqk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uvqk",
+  "dcterms:title": "PROVE(lean): cauchyMul_order — theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGev [cited ramis-sauloy-zhang2013]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:06Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u2al/",
+    "dcterms:identifier": "qou-u2al",
+    "dcterms:title": "PROVE(lean) queue (P2.RES)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uvqk--provelean-cauchymul-order-theorem-cauchymul-order.md"
+  },
+  "dcterms:description": "**File:** `QOU/Mathlib/QGevreyOrder.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Mathlib/QGevreyOrder.lean\n\n### `cauchyMul_order`  —  line 268  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGevreyOrder q t b) (hq : 1 < q) : IsQGevreyOrder q (cauchyEnvelope s t) (cauchyMul a b) `\n- **Cited:** `[ramis-sauloy-zhang2013]`\n  - [ramis-sauloy-zhang2013] Ramis, Sauloy, Zhang (2013), *Local analytic classification of q-difference equations* — https://arxiv.org/abs/0903.0853\n- **Tractability:** Gevrey order of a Cauchy product cauchyMul_order; repo-internal envelope estimate. Overlaps PR #4140.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n## Progress Update (PR #8224)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8224` at `9725d15463b70fb5b273b6c495db79723640032c`).\n- **Lean Formalization**: `QOU.QBeta.FaddeevHalvesSelectionAndQGevreyCauchyEnvelope.q_gevrey_cauchy_mul_quadratic_envelope_identity` (Exact completion of the square for the q-Gevrey Cauchy convolution exponent with harmonic-mean lower envelope s*t/(s+t).)\n- **80-dps Witness**: `computations/probes/faddeev-halves-selection-and-q-gevrey-cauchy-envelope.witness.json` (`scriptHash: cea527e5468d`, `scriptCommitSha: 9d85aecf9640ed04a9fa33fe94c3662500eae503`).\n\n\n## 2026-11-21T12:40:00Z — alien-calculus drain (thread \"Build the q-native alien calculus\")\n\n**Done on main; closing.** `QOU.Mathlib.QGevreyOrder.cauchyMul_order` is proved sorry-free on main 2ae54ab401: re-verified here with lean-direct (exit 0), `#print axioms` = [propext, Classical.choice, Quot.sound]. Note the statement this bean quotes is FALSE as written: main proves `cauchyMul_order_unhypothesised_false` and `cauchyMul_order_noCancellation_insufficient` (b ≡ 0 counterexample). The proved theorem adds NoCancellation and everywhere-nonzero factors, which the two refutations show are necessary, so this is a correction of the statement, not a weakening. The batch PR #8224 cited above is not needed for this. Superseded-premise check: none."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uvqk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PROVE(lean): cauchyMul_order — theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGev [cited ramis-sauloy-zhang2013]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uvqk--provelean-cauchymul-order-theorem-cauchymul-order.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uvqk--provelean-cauchymul-order-theorem-cauchymul-order.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-uvqk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-u2al/">PROVE(lean) queue (P2.RES)</a> <code>qou-u2al</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T23:31:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>File:</strong> <code>QOU/Mathlib/QGevreyOrder.lean</code> (QOU)  ·  1 cited sorry(s)
+<strong>GitHub:</strong> <a href="https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Mathlib/QGevreyOrder.lean">https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Mathlib/QGevreyOrder.lean</a></p>
+<h3><code>cauchyMul_order</code>  —  line 268  ·  tier <strong>P</strong> (repo-infra-dependent)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem cauchyMul_order {q s t : ℝ} {a b : ℕ → K} (ha : IsQGevreyOrder q s a) (hb : IsQGevreyOrder q t b) (hq : 1 &#x3C; q) : IsQGevreyOrder q (cauchyEnvelope s t) (cauchyMul a b) </code></li>
+<li><strong>Cited:</strong> <code>[ramis-sauloy-zhang2013]</code>
+<ul>
+<li>[ramis-sauloy-zhang2013] Ramis, Sauloy, Zhang (2013), <em>Local analytic classification of q-difference equations</em> — <a href="https://arxiv.org/abs/0903.0853">https://arxiv.org/abs/0903.0853</a></li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> Gevrey order of a Cauchy product cauchyMul_order; repo-internal envelope estimate. Overlaps PR #4140.</li>
+<li><strong>Next step:</strong> Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.</li>
+</ul>
+<h2>Progress Update (PR #8224)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8224</code> at <code>9725d15463b70fb5b273b6c495db79723640032c</code>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.FaddeevHalvesSelectionAndQGevreyCauchyEnvelope.q_gevrey_cauchy_mul_quadratic_envelope_identity</code> (Exact completion of the square for the q-Gevrey Cauchy convolution exponent with harmonic-mean lower envelope s*t/(s+t).)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/faddeev-halves-selection-and-q-gevrey-cauchy-envelope.witness.json</code> (<code>scriptHash: cea527e5468d</code>, <code>scriptCommitSha: 9d85aecf9640ed04a9fa33fe94c3662500eae503</code>).</li>
+</ul>
+<h2>2026-11-21T12:40:00Z — alien-calculus drain (thread "Build the q-native alien calculus")</h2>
+<p><strong>Done on main; closing.</strong> <code>QOU.Mathlib.QGevreyOrder.cauchyMul_order</code> is proved sorry-free on main 2ae54ab401: re-verified here with lean-direct (exit 0), <code>#print axioms</code> = [propext, Classical.choice, Quot.sound]. Note the statement this bean quotes is FALSE as written: main proves <code>cauchyMul_order_unhypothesised_false</code> and <code>cauchyMul_order_noCancellation_insufficient</code> (b ≡ 0 counterexample). The proved theorem adds NoCancellation and everywhere-nonzero factors, which the two refutations show are necessary, so this is a correction of the statement, not a weakening. The batch PR #8224 cited above is not needed for this. Superseded-premise check: none.</p>
+
+</section>
+</body>
+</html>

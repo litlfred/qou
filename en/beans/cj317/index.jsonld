@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cj317",
+  "dcterms:title": "Conjecture carrier: QCollatz (QCollatz.lean) — §3b, famous-open (aspirational §3b encoding)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T13:20:00Z",
+  "dcterms:modified": "2026-11-29T10:23:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz14/",
+    "dcterms:identifier": "qcz14",
+    "dcterms:title": "TIER B: achievable q-Collatz-on-QOU Lean formalization gaps"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cj317--conjecture-qcollatz.md"
+  },
+  "dcterms:description": "§3b conjecture-class Lean carrier `instance : QCollatz := sorry` at folio/quantum-observable-universe/lean/QOU/AppendixSurreals/QCollatz.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: famous-open (aspirational §3b encoding). Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.\n\n\n## 2026-11-18 — Round 67 PR #8429 (`claude/round67-devacuify-6qbv-b9cj`)\n\n- PR: https://github.com/litlfred/qou/pull/8429 (`309fbd8f12dcf4d789f3437e4bedf0425965e331`, C1 `202ce0a6f5124bc5df548850fb8706709c33eae1`)\n- Probe: `computations/probes/round67_devacuify_6qbv_b9cj_probe.py` (`scriptHash = scriptSha256 = 33016f917e977bd9e4a22e14e192b44ea617b7cd335221741598e8aee1a1a640`, `dps = 80`, `allPassed = true`)\n- Directory-mode static audits: `0 CRITICAL, 0 major, 0 advisory` across all 6 scripts; `0` `sorry` and `0` `axiom`.\n\n\n## 2026-11-21T12:09:57Z — location corrected; supersession check (bean drain, pnp-collatz sibling, https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3)\n\nSuperseded-premise check (owner request 2026-11-21): rests on none of the superseded premises; pure algebra over ℤ[q^{±1}].\n\nThe body's carrier description is stale. On main `2ae54ab40` there is **no** `instance : QCollatz := sorry`. `AppendixSurreals/QCollatz.lean:84` declares `class QCollatz (Skein : Type u) [CommRing Skein]`, and no instance exists. **Read its docstring's vacuity banner (bean `qou-dx7g`, 2026-11-20):** `pos` is a free field, so `pos := fun _ => False` satisfies the class; as written the class does not state the conjecture. Pinning it needs `Skein := LaurentPolynomial ℤ` and `pos` defined as the actual cone. That refactor touches ~15 consumers and is owner-gated.\n\nRelated progress this session: a sorry-free classification of **all** periodic orbits of the Skein–Collatz map on ℤ[q^{±1}] is in progress (`AppendixSurreals/collatz_cycle_classification.lean`, bean `qcz8`). It addresses the cycle half of the conjecture, not `reaches_cycle`.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. QCollatz famous-open. The cycle classification (#8846, merged 2026-11-21) settles cycles on Z[q^+-1] only; convergence stays open.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: categorical Wick rotation — consolidate + Lean the i↦-i braiding-flip / Laplace-Fourier collapse (qou-ud3o)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ud3o",
+  "dcterms:title": "GAP: categorical Wick rotation — consolidate + Lean the i↦-i braiding-flip / Laplace-Fourier collapse",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T18:14:05Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-20sx/",
+    "dcterms:identifier": "qou-20sx",
+    "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-jsx5/",
+      "dcterms:identifier": "qou-jsx5",
+      "dcterms:title": "DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ud3o--gap-categorical-wick-rotation-consolidate-lean-the.md"
+  },
+  "dcterms:description": "## Question (owner, 2026-08-02)\n\nWhere is Wick rotation in QOU, how do we use it, and can we define it\n*categorically*?\n\n## Corpus state (grep done — it is PARTIALLY there already)\n\n- [`intro-q-resolvent-wick.md`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/quantum-observable-universes/intro-q-resolvent-wick.md):\n  the categorical Wick rotation **collapses the Laplace and Fourier\n  transforms into a single grouplike pairing** against\n  $\\exp_q \\in G(\\mathcal{H}_q)$ evaluated at $s$ (Laplace) or $i\\xi$\n  (Fourier). The $q$-resolvent $R_q(s)=(s+\\widehat{\\Delta_q})^{-1}$ is\n  the categorical Laplace transform of the $q$-heat semigroup.\n- [`i-as-braiding-orientation.md`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/quantum-observable-universes/i-as-braiding-orientation.md):\n  **$i$ = braiding orientation** $c_{V,V}$ vs $c_{V,V}^{-1}$. Wick\n  $t\\mapsto it$ (Laplace half-plane → Fourier half-plane) flips under\n  $i\\mapsto -i$, i.e. it **is** the crossing-orientation flip\n  $c_{V,V}\\leftrightarrow c_{V,V}^{-1}$. Arrow of time = positive\n  crossing = forward time in the Hecke basis ordering.\n- `categorical-fourier-transform.lean` / `-unique.lean`,\n  `reeb-u1-chart-swap.ts`, `reeb-u1-five-roles.*` are the Reeb/$U(1)$\n  chart-swap machinery that hosts the rotation.\n\nSo the categorical definition already exists in prose. What is **not**\nyet done is a single tight, Lean-proved statement.\n\n## Attack options / status\n\n1. **Consolidate** the scattered prose (`intro-q-resolvent-wick`,\n   `i-as-braiding-orientation`, `categorical-fourier-transform`) into one\n   `def:categorical-wick-rotation` block that states: the Wick rotation\n   is the involution $i\\mapsto -i$ on the braiding, equivalently the\n   analytic continuation $s\\mapsto i\\xi$ that identifies the $q$-Laplace\n   and $q$-Fourier grouplike pairings. **[near-term, mechanical]**\n2. **Lean-prove the collapse**: the two pairings against $\\exp_q$ agree\n   under $s=i\\xi$ (the \"single grouplike pairing\" claim). Likely a\n   `categorical_fourier_transform`-adjacent lemma. **[medium]**\n3. **Tie to the substrate→archimedean wall**: Wick rotation is exactly\n   the map from the categorical/fibre level (formal $q$, $\\mathrm{Im}\\,q$\n   free) to the archimedean level ($\\mathrm{Im}\\,q_0=0$). Document that\n   the rotation is *where* the two-level convention (AGENTS.md\n   \"Im(q) at fibre vs observable level\") is realised. **[medium]**\n4. **Use it**: the Euclidean↔Lorentzian bridge needed by the\n   lattice-QCD-emergence bean (partition function ↔ path integral) is\n   this same rotation. Cross-ref that bean.\n\n## Anti-guessing note\nDo NOT re-declare \"Wick rotation is open\" — it is categorically defined\nin prose. The open item is the *Lean* statement + consolidation, not the\nconcept.\n\n## 🔥 Roast (2026-08-02) — verdict: PROBABLE, strongest of the batch\n\nAdversarial check: is \"collapse Laplace+Fourier into one grouplike pairing\"\na *derivation* or a re-label? The load-bearing mathematical content of any\nWick rotation is that the analytic continuation $s\\mapsto i\\xi$ **exists and\nis unique**. In QOU that reduces to a single checkable fact:\n\n> **$\\exp_q$ must be entire in its argument** (infinite radius of\n> convergence). Then $s\\mapsto e^{-s\\widehat\\Delta_q}$ (Euclidean/heat) and\n> $\\xi\\mapsto e^{-i\\xi\\widehat\\Delta_q}$ (Lorentzian/Schrödinger) are the\n> SAME grouplike element evaluated on the real vs imaginary axis, and the\n> continuation is automatic.\n\nFor the $q>1$ exponential, $[n]_q!$ grows super-geometrically ⇒ $\\exp_q$ is\nentire. At $q_0\\approx1.11>1$ this holds. So the collapse is **not**\ncircular — it is a genuine consequence of entirety + the grouplike property.\n\n- The \"$i$ = braiding orientation\" statement is a correct *interpretation*\n  but is NOT the load-bearing lemma; do not oversell it as the derivation.\n- **Concrete Lean target** (tractable, near-term): `exp_q_entire` (radius of\n  convergence $=\\infty$ for $q_0>1$) ⇒ `q_wick_continuation` (the two\n  pairings agree under $s=i\\xi$). This is the honest core of the bean.\n- Downstream payoff: this same $R_q(s)=(s+\\widehat\\Delta_q)^{-1}$ resolvent\n  is what the virtual-particle bean (`qou-apma`) needs for resonance widths,\n  and the Euclidean↔Lorentzian bridge the lattice bean (`qou-jsx5`) needs.\n  So closing this unblocks two siblings.\n\nVerdict: **tractable, probable, high-leverage.** Prioritise over alpha_S.\n\n## ✅ PROVED (2026-08-02) — the load-bearing lemma is now sorry-free Lean\n\n`QOU.QExp.qExpTerm_summable` in\n[`QExpEntire.lean`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/QExpEntire.lean):\n\n> For `q > 1` (substrate regime, q₀≈1.11), the q-exponential series\n> `∑ xⁿ / [n]_q!` is **Summable for every `x : ℂ`** — i.e. exp_q is entire.\n\nProof: balanced q-integer `[n+1]_q ≥ qⁿ` (drop the positive tail) ⇒\n`[n]_q! > 0` and grows; ratio test `‖aₙ₊₁‖/‖aₙ‖ = ‖x‖/[n+1]_q → 0`\n(`summable_of_ratio_norm_eventually_le`, r=1/2, since `qⁿ→∞`).\nAxiom-clean: `[propext, Classical.choice, Quot.sound]` only; lean-direct\nexit 0. Wired into `QOU.lean`.\n\nThis is the honest, falsifiable core of the Wick rotation: it makes the\nsingle grouplike function defined on ALL of ℂ, so the continuation from\nthe real (Laplace) axis to the imaginary (Fourier) axis is legitimate.\nThe identity `F(ξ)=L(iξ)` itself remains definitional (do not dress it as\na theorem — that was the trap the existing `CategoricalFourier.fromLaplace`\nfell into).\n\n**Remaining (medium):** consolidate the scattered prose into one\n`prop:q-exp-entire` content-block triple citing this lemma; optionally a\n`Continuous (qExp q)` corollary. The analytic gate is closed.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Progress Note (2026-11-16)\n- Formalized categorical Wick rotation involution (`wickInverse (wickForward p) = p`, `wickForward (wickInverse p) = p`) and `q`-factorial degree bound in `QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean` (`categorical_wick_rotation_and_qexp_degree_certificate`) + 50-dps `exp_q(i*xi)` Laplace-Fourier continuation check in `atomicity_sp2_electroweak_and_partition_unification_probe.py` (PR `litlfred/qou#8172`, head `89a2a31a65a0d7dbf47567c813f9c48b755fae24`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ud3o/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: categorical Wick rotation — consolidate + Lean the i↦-i braiding-flip / Laplace-Fourier collapse</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ud3o--gap-categorical-wick-rotation-consolidate-lean-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ud3o--gap-categorical-wick-rotation-consolidate-lean-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ud3o</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-jsx5/">DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity</a> <code>qou-jsx5</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T18:14:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Question (owner, 2026-08-02)</h2>
+<p>Where is Wick rotation in QOU, how do we use it, and can we define it
+<em>categorically</em>?</p>
+<h2>Corpus state (grep done — it is PARTIALLY there already)</h2>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/quantum-observable-universes/intro-q-resolvent-wick.md"><code>intro-q-resolvent-wick.md</code></a>:
+the categorical Wick rotation <strong>collapses the Laplace and Fourier
+transforms into a single grouplike pairing</strong> against
+$\exp_q \in G(\mathcal{H}_q)$ evaluated at $s$ (Laplace) or $i\xi$
+(Fourier). The $q$-resolvent $R_q(s)=(s+\widehat{\Delta_q})^{-1}$ is
+the categorical Laplace transform of the $q$-heat semigroup.</li>
+<li><a href="https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/quantum-observable-universes/i-as-braiding-orientation.md"><code>i-as-braiding-orientation.md</code></a>:
+<strong>$i$ = braiding orientation</strong> $c_{V,V}$ vs $c_{V,V}^{-1}$. Wick
+$t\mapsto it$ (Laplace half-plane → Fourier half-plane) flips under
+$i\mapsto -i$, i.e. it <strong>is</strong> the crossing-orientation flip
+$c_{V,V}\leftrightarrow c_{V,V}^{-1}$. Arrow of time = positive
+crossing = forward time in the Hecke basis ordering.</li>
+<li><code>categorical-fourier-transform.lean</code> / <code>-unique.lean</code>,
+<code>reeb-u1-chart-swap.ts</code>, <code>reeb-u1-five-roles.*</code> are the Reeb/$U(1)$
+chart-swap machinery that hosts the rotation.</li>
+</ul>
+<p>So the categorical definition already exists in prose. What is <strong>not</strong>
+yet done is a single tight, Lean-proved statement.</p>
+<h2>Attack options / status</h2>
+<ol>
+<li><strong>Consolidate</strong> the scattered prose (<code>intro-q-resolvent-wick</code>,
+<code>i-as-braiding-orientation</code>, <code>categorical-fourier-transform</code>) into one
+<code>def:categorical-wick-rotation</code> block that states: the Wick rotation
+is the involution $i\mapsto -i$ on the braiding, equivalently the
+analytic continuation $s\mapsto i\xi$ that identifies the $q$-Laplace
+and $q$-Fourier grouplike pairings. <strong>[near-term, mechanical]</strong></li>
+<li><strong>Lean-prove the collapse</strong>: the two pairings against $\exp_q$ agree
+under $s=i\xi$ (the "single grouplike pairing" claim). Likely a
+<code>categorical_fourier_transform</code>-adjacent lemma. <strong>[medium]</strong></li>
+<li><strong>Tie to the substrate→archimedean wall</strong>: Wick rotation is exactly
+the map from the categorical/fibre level (formal $q$, $\mathrm{Im},q$
+free) to the archimedean level ($\mathrm{Im},q_0=0$). Document that
+the rotation is <em>where</em> the two-level convention (AGENTS.md
+"Im(q) at fibre vs observable level") is realised. <strong>[medium]</strong></li>
+<li><strong>Use it</strong>: the Euclidean↔Lorentzian bridge needed by the
+lattice-QCD-emergence bean (partition function ↔ path integral) is
+this same rotation. Cross-ref that bean.</li>
+</ol>
+<h2>Anti-guessing note</h2>
+<p>Do NOT re-declare "Wick rotation is open" — it is categorically defined
+in prose. The open item is the <em>Lean</em> statement + consolidation, not the
+concept.</p>
+<h2>🔥 Roast (2026-08-02) — verdict: PROBABLE, strongest of the batch</h2>
+<p>Adversarial check: is "collapse Laplace+Fourier into one grouplike pairing"
+a <em>derivation</em> or a re-label? The load-bearing mathematical content of any
+Wick rotation is that the analytic continuation $s\mapsto i\xi$ <strong>exists and
+is unique</strong>. In QOU that reduces to a single checkable fact:</p>
+<blockquote>
+<p><strong>$\exp_q$ must be entire in its argument</strong> (infinite radius of
+convergence). Then $s\mapsto e^{-s\widehat\Delta_q}$ (Euclidean/heat) and
+$\xi\mapsto e^{-i\xi\widehat\Delta_q}$ (Lorentzian/Schrödinger) are the
+SAME grouplike element evaluated on the real vs imaginary axis, and the
+continuation is automatic.</p>
+</blockquote>
+<p>For the $q>1$ exponential, $[n]_q!$ grows super-geometrically ⇒ $\exp_q$ is
+entire. At $q_0\approx1.11>1$ this holds. So the collapse is <strong>not</strong>
+circular — it is a genuine consequence of entirety + the grouplike property.</p>
+<ul>
+<li>The "$i$ = braiding orientation" statement is a correct <em>interpretation</em>
+but is NOT the load-bearing lemma; do not oversell it as the derivation.</li>
+<li><strong>Concrete Lean target</strong> (tractable, near-term): <code>exp_q_entire</code> (radius of
+convergence $=\infty$ for $q_0>1$) ⇒ <code>q_wick_continuation</code> (the two
+pairings agree under $s=i\xi$). This is the honest core of the bean.</li>
+<li>Downstream payoff: this same $R_q(s)=(s+\widehat\Delta_q)^{-1}$ resolvent
+is what the virtual-particle bean (<code>qou-apma</code>) needs for resonance widths,
+and the Euclidean↔Lorentzian bridge the lattice bean (<code>qou-jsx5</code>) needs.
+So closing this unblocks two siblings.</li>
+</ul>
+<p>Verdict: <strong>tractable, probable, high-leverage.</strong> Prioritise over alpha_S.</p>
+<h2>✅ PROVED (2026-08-02) — the load-bearing lemma is now sorry-free Lean</h2>
+<p><code>QOU.QExp.qExpTerm_summable</code> in
+<a href="https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/QExpEntire.lean"><code>QExpEntire.lean</code></a>:</p>
+<blockquote>
+<p>For <code>q > 1</code> (substrate regime, q₀≈1.11), the q-exponential series
+<code>∑ xⁿ / [n]_q!</code> is <strong>Summable for every <code>x : ℂ</code></strong> — i.e. exp_q is entire.</p>
+</blockquote>
+<p>Proof: balanced q-integer <code>[n+1]_q ≥ qⁿ</code> (drop the positive tail) ⇒
+<code>[n]_q! > 0</code> and grows; ratio test <code>‖aₙ₊₁‖/‖aₙ‖ = ‖x‖/[n+1]_q → 0</code>
+(<code>summable_of_ratio_norm_eventually_le</code>, r=1/2, since <code>qⁿ→∞</code>).
+Axiom-clean: <code>[propext, Classical.choice, Quot.sound]</code> only; lean-direct
+exit 0. Wired into <code>QOU.lean</code>.</p>
+<p>This is the honest, falsifiable core of the Wick rotation: it makes the
+single grouplike function defined on ALL of ℂ, so the continuation from
+the real (Laplace) axis to the imaginary (Fourier) axis is legitimate.
+The identity <code>F(ξ)=L(iξ)</code> itself remains definitional (do not dress it as
+a theorem — that was the trap the existing <code>CategoricalFourier.fromLaplace</code>
+fell into).</p>
+<p><strong>Remaining (medium):</strong> consolidate the scattered prose into one
+<code>prop:q-exp-entire</code> content-block triple citing this lemma; optionally a
+<code>Continuous (qExp q)</code> corollary. The analytic gate is closed.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — reparented under qou-20sx</h2>
+<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <code>qou-20sx</code>, the electroweak front's node, instead of directly under the epic <code>qou-8lxd</code>. Only the parent changed. Status, scope and body are untouched.</p>
+<h2>Progress Note (2026-11-16)</h2>
+<ul>
+<li>Formalized categorical Wick rotation involution (<code>wickInverse (wickForward p) = p</code>, <code>wickForward (wickInverse p) = p</code>) and <code>q</code>-factorial degree bound in <code>QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean</code> (<code>categorical_wick_rotation_and_qexp_degree_certificate</code>) + 50-dps <code>exp_q(i*xi)</code> Laplace-Fourier continuation check in <code>atomicity_sp2_electroweak_and_partition_unification_probe.py</code> (PR <code>litlfred/qou#8172</code>, head <code>89a2a31a65a0d7dbf47567c813f9c48b755fae24</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

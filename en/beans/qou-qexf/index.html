@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-RH: BOTH axioms in explicit-formula.lean prove False — not merely assumed (qou-qexf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qexf",
+  "dcterms:title": "q-RH: BOTH axioms in explicit-formula.lean prove False — not merely assumed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T17:00:00Z",
+  "dcterms:modified": "2026-08-29T17:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qexf--explicit-formula-axiom-caption-overreaches.md"
+  },
+  "dcterms:description": "`q-geometric-langlands/explicit-formula.lean`. `thm:explicit-formula` is\n`explicit_formula_axiom` restated as a theorem — the entire identity assumed,\nnothing derived:\n\n```\nψ_q(X) = X − Σ_ρ X^ρ/[ρ]_q − ln_q(2πΩ_q) − ½ ln_q(1 − X^{−2})\n```\n\nUnder Strict Lean Discipline §7 this is the named pattern: an `axiom` consumed\ndownstream is not a proof of its statement.\n\n## The specific defect is the caption, not the axiom\n\nAssuming a hard analytic input is a legitimate disposition. What is not is the\ncaption: *\"External theorem (Rosen 2002 Ch 5 Thm 5.12; Weil 1948;\nReshetikhin–Turaev 1991).\"* Rosen Thm 5.12 is the explicit formula for the zeta\nfunction of a **curve over 𝔽_q**. The identity above is its **q-deformation** —\n`[ρ]_q`, `ln_q`, and the `Ω_q` term are the framework's own constructions and\nappear in none of the three cited works. The citation makes an assumed\nframework claim read as a settled classical one.\n\nThis is `qou-rhax`'s finding in milder form (*\"the caption attributes it to a\npaper that does not say it … the citation is what makes the axiom look\nload-bearing rather than arbitrary\"*), and its sibling `qou-hwax` is the same\nfamily. Three in one chapter cluster.\n\n## Disposition\n\nSplit it. The classical explicit formula for a curve over 𝔽_q **can** be cited\nto Rosen honestly; state that one with its real citation. State the\nq-deformation separately, cited to `[manuscript]`, and — since it is the\nframework's own claim and is not proved — as a `conjecture` carrier per §3b\nrather than an axiom, or as a hypothesis class in the `IsWeilZeta` style if a\ndownstream result is to be made conditional on it.\n\n`qLog_tendsto_log_axiom` in the same file is a second assumed analytic fact. It\nis honestly cited to `[manuscript]` and is a much smaller item, but it is\nprobably provable from Mathlib (`Real.log` continuity plus L'Hôpital at `q → 1⁺`)\nand would be a clean win.\n\n**Corpus-grep run (all six paths):** no derivation of the q-explicit formula\nexists. 7 audit hits are mass-theory or the rhax audit; 6 `computations/` hits\nare λ-scale / h4-drivers / figure-eight; 3 `library/INDEX.md` hits are\nReidemeister torsion, holonomy R-matrix, Ohtsuki. The item is open.\n\n---\n\n## UPGRADED AND RESOLVED 2026-08-29 — I under-called this bean\n\nThe bean above says the axiom is \"assumed, not derived\" and that the *defect is\nthe caption, not the axiom*. **That was wrong, and wrong in the safe direction.**\nBoth axioms in the file prove `False`. Machine-checked, `#print axioms` on each\n`False` reporting exactly its own axiom plus Lean's three.\n\n### `explicit_formula_axiom` — the `qou-hwax` shape again\n\nIt quantified over `ideals` and `spectrum` **independently**. The geometric side\nis determined by `ideals`, the spectral side by `spectrum`, and nothing tied\nthem together — so the identity was asserted for every unrelated pair. With no\nideals, no spectrum and `Ω_q = 1/(2π)` (killing the `ln_q(2πΩ_q)` term), the left\nside is `0` and the right side is `2 − ½·ln_q(3/4) > 2`.\n\nThird instance of one shape in this arc: **a claim asserted for every inhabitant\nof a domain wider than the claim's subject.** `qou-hwax` was a structure lacking\nits theorem's hypotheses; this is a pair of lists that are not the two faces of\none geometry.\n\n### `qLog_tendsto_log_axiom` — false on its own definition\n\nCaptioned *\"External theorem (L'Hôpital, renormalised q-log limit)\"*. But\n`qLog q x = log x / log q` and `log q → 0⁺` as `q → 1⁺`, so for `x ≠ 1` it\n**diverges**; it does not converge to `log x`. The refutation multiplies by\n`log q → 0`: since `qLog q 2 · log q` is identically `log 2`, the claimed limit\nforces `log 2 = 0`.\n\nThis one needed no exotic instantiation — it contradicts the definition three\nlines above it. The word *renormalised* in the caption was pointing at the true\nfact (`qLog q x · log q = log x`, no limit), and what genuinely tends to `log x`\nis the Tsallis q-logarithm `(x^{1−q} − 1)/(1−q)`, a different function. If the\nframework needs the classical `q → 1` degeneration it needs that definition.\n\n## Disposition — the file now has zero live axioms and zero sorries\n\n- `qLog_mul_log` — the true renormalisation identity. **Proved.**\n- `not_qLog_tendsto_log` — the limit claim refuted. **Proved**, per Strict Lean\n  Discipline §10 (report honest negatives) rather than left as a caveat.\n- `QZetaDatum` — bundles the ideals, spectrum and constants of *one* geometry.\n  The bundling is the fix: it makes the false universal quantification\n  unstatable.\n- `QExplicitFormula (D : QZetaDatum)` — §3b conjecture class, **no instance**.\n- `explicit_formula` — conditional on that class.\n- `not_qExplicitFormula_empty` — the counterexample kept as a **theorem**, so the\n  universal form cannot be reinstated without tripping over it.\n\nCitation withdrawn: Rosen Thm 5.12 and Weil are the classical explicit formula\nover `𝔽_q`, which is theirs; the q-deformation is the framework's, now\n`[manuscript]`. Same disposition `qou-rhax` required.\n\n**Verification.** `lean`-direct exit 0 (one pre-existing unused-variable\nwarning); `#print axioms` clean on all five declarations; the withdrawn axiom\nname resolves to `Unknown constant`, confirming it survives only as prose in the\ndocstring. `run-validate` exit 0 `✓ Valid`, 13 issues all pre-existing elsewhere.\nRender-QA battery clean on the `.md`.\n\n## Left open deliberately — a kind question, not a defect\n\nThe block is still kind `theorem` (`thm:explicit-formula`) while its content is\nan unproved conjecture and its Lean is a projection of a no-instance class —\ndegenerate under §3b-cond item 5. Demotion to `conj:explicit-formula` is the\nhonest disposition. Not done here because it renames a label cited by\n`rem:yekutieli-quantum-li` and `rem:unitary-stability` and carried in the\ngenerated definition index; recorded in the block's `authorNotes` and put to the\nowner. Both consumers are remarks, so no provable-kind block would become\ndownstream-of-conjecture — the demotion is contained."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qexf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q-RH: BOTH axioms in explicit-formula.lean prove False — not merely assumed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qexf--explicit-formula-axiom-caption-overreaches.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qexf--explicit-formula-axiom-caption-overreaches.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qexf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T17:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T17:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>q-geometric-langlands/explicit-formula.lean</code>. <code>thm:explicit-formula</code> is
+<code>explicit_formula_axiom</code> restated as a theorem — the entire identity assumed,
+nothing derived:</p>
+<pre><code>ψ_q(X) = X − Σ_ρ X^ρ/[ρ]_q − ln_q(2πΩ_q) − ½ ln_q(1 − X^{−2})
+</code></pre>
+<p>Under Strict Lean Discipline §7 this is the named pattern: an <code>axiom</code> consumed
+downstream is not a proof of its statement.</p>
+<h2>The specific defect is the caption, not the axiom</h2>
+<p>Assuming a hard analytic input is a legitimate disposition. What is not is the
+caption: <em>"External theorem (Rosen 2002 Ch 5 Thm 5.12; Weil 1948;
+Reshetikhin–Turaev 1991)."</em> Rosen Thm 5.12 is the explicit formula for the zeta
+function of a <strong>curve over 𝔽_q</strong>. The identity above is its <strong>q-deformation</strong> —
+<code>[ρ]_q</code>, <code>ln_q</code>, and the <code>Ω_q</code> term are the framework's own constructions and
+appear in none of the three cited works. The citation makes an assumed
+framework claim read as a settled classical one.</p>
+<p>This is <code>qou-rhax</code>'s finding in milder form (<em>"the caption attributes it to a
+paper that does not say it … the citation is what makes the axiom look
+load-bearing rather than arbitrary"</em>), and its sibling <code>qou-hwax</code> is the same
+family. Three in one chapter cluster.</p>
+<h2>Disposition</h2>
+<p>Split it. The classical explicit formula for a curve over 𝔽_q <strong>can</strong> be cited
+to Rosen honestly; state that one with its real citation. State the
+q-deformation separately, cited to <code>[manuscript]</code>, and — since it is the
+framework's own claim and is not proved — as a <code>conjecture</code> carrier per §3b
+rather than an axiom, or as a hypothesis class in the <code>IsWeilZeta</code> style if a
+downstream result is to be made conditional on it.</p>
+<p><code>qLog_tendsto_log_axiom</code> in the same file is a second assumed analytic fact. It
+is honestly cited to <code>[manuscript]</code> and is a much smaller item, but it is
+probably provable from Mathlib (<code>Real.log</code> continuity plus L'Hôpital at <code>q → 1⁺</code>)
+and would be a clean win.</p>
+<p><strong>Corpus-grep run (all six paths):</strong> no derivation of the q-explicit formula
+exists. 7 audit hits are mass-theory or the rhax audit; 6 <code>computations/</code> hits
+are λ-scale / h4-drivers / figure-eight; 3 <code>library/INDEX.md</code> hits are
+Reidemeister torsion, holonomy R-matrix, Ohtsuki. The item is open.</p>
+<hr>
+<h2>UPGRADED AND RESOLVED 2026-08-29 — I under-called this bean</h2>
+<p>The bean above says the axiom is "assumed, not derived" and that the <em>defect is
+the caption, not the axiom</em>. <strong>That was wrong, and wrong in the safe direction.</strong>
+Both axioms in the file prove <code>False</code>. Machine-checked, <code>#print axioms</code> on each
+<code>False</code> reporting exactly its own axiom plus Lean's three.</p>
+<h3><code>explicit_formula_axiom</code> — the <code>qou-hwax</code> shape again</h3>
+<p>It quantified over <code>ideals</code> and <code>spectrum</code> <strong>independently</strong>. The geometric side
+is determined by <code>ideals</code>, the spectral side by <code>spectrum</code>, and nothing tied
+them together — so the identity was asserted for every unrelated pair. With no
+ideals, no spectrum and <code>Ω_q = 1/(2π)</code> (killing the <code>ln_q(2πΩ_q)</code> term), the left
+side is <code>0</code> and the right side is <code>2 − ½·ln_q(3/4) > 2</code>.</p>
+<p>Third instance of one shape in this arc: <strong>a claim asserted for every inhabitant
+of a domain wider than the claim's subject.</strong> <code>qou-hwax</code> was a structure lacking
+its theorem's hypotheses; this is a pair of lists that are not the two faces of
+one geometry.</p>
+<h3><code>qLog_tendsto_log_axiom</code> — false on its own definition</h3>
+<p>Captioned <em>"External theorem (L'Hôpital, renormalised q-log limit)"</em>. But
+<code>qLog q x = log x / log q</code> and <code>log q → 0⁺</code> as <code>q → 1⁺</code>, so for <code>x ≠ 1</code> it
+<strong>diverges</strong>; it does not converge to <code>log x</code>. The refutation multiplies by
+<code>log q → 0</code>: since <code>qLog q 2 · log q</code> is identically <code>log 2</code>, the claimed limit
+forces <code>log 2 = 0</code>.</p>
+<p>This one needed no exotic instantiation — it contradicts the definition three
+lines above it. The word <em>renormalised</em> in the caption was pointing at the true
+fact (<code>qLog q x · log q = log x</code>, no limit), and what genuinely tends to <code>log x</code>
+is the Tsallis q-logarithm <code>(x^{1−q} − 1)/(1−q)</code>, a different function. If the
+framework needs the classical <code>q → 1</code> degeneration it needs that definition.</p>
+<h2>Disposition — the file now has zero live axioms and zero sorries</h2>
+<ul>
+<li><code>qLog_mul_log</code> — the true renormalisation identity. <strong>Proved.</strong></li>
+<li><code>not_qLog_tendsto_log</code> — the limit claim refuted. <strong>Proved</strong>, per Strict Lean
+Discipline §10 (report honest negatives) rather than left as a caveat.</li>
+<li><code>QZetaDatum</code> — bundles the ideals, spectrum and constants of <em>one</em> geometry.
+The bundling is the fix: it makes the false universal quantification
+unstatable.</li>
+<li><code>QExplicitFormula (D : QZetaDatum)</code> — §3b conjecture class, <strong>no instance</strong>.</li>
+<li><code>explicit_formula</code> — conditional on that class.</li>
+<li><code>not_qExplicitFormula_empty</code> — the counterexample kept as a <strong>theorem</strong>, so the
+universal form cannot be reinstated without tripping over it.</li>
+</ul>
+<p>Citation withdrawn: Rosen Thm 5.12 and Weil are the classical explicit formula
+over <code>𝔽_q</code>, which is theirs; the q-deformation is the framework's, now
+<code>[manuscript]</code>. Same disposition <code>qou-rhax</code> required.</p>
+<p><strong>Verification.</strong> <code>lean</code>-direct exit 0 (one pre-existing unused-variable
+warning); <code>#print axioms</code> clean on all five declarations; the withdrawn axiom
+name resolves to <code>Unknown constant</code>, confirming it survives only as prose in the
+docstring. <code>run-validate</code> exit 0 <code>✓ Valid</code>, 13 issues all pre-existing elsewhere.
+Render-QA battery clean on the <code>.md</code>.</p>
+<h2>Left open deliberately — a kind question, not a defect</h2>
+<p>The block is still kind <code>theorem</code> (<code>thm:explicit-formula</code>) while its content is
+an unproved conjecture and its Lean is a projection of a no-instance class —
+degenerate under §3b-cond item 5. Demotion to <code>conj:explicit-formula</code> is the
+honest disposition. Not done here because it renames a label cited by
+<code>rem:yekutieli-quantum-li</code> and <code>rem:unitary-stability</code> and carried in the
+generated definition index; recorded in the block's <code>authorNotes</code> and put to the
+owner. Both consumers are remarks, so no provable-kind block would become
+downstream-of-conjecture — the demotion is contained.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>markov_trace_axiomatic_multi_atom cross-check diverges 15.4% from a 2026-07-05 witness (qou-pdfx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pdfx",
+  "dcterms:title": "markov_trace_axiomatic_multi_atom cross-check diverges 15.4% from a 2026-07-05 witness",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T10:15:33Z",
+  "dcterms:modified": "2026-09-07T10:01:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pdfx--markov-trace-axiomatic-multi-atom-cross-check-dive.md"
+  },
+  "dcterms:description": "Surfaced by the qou-hu1f regeneration pass. Pre-existing: fails identically under both intra orderings, so NOT a consequence of the 2026-09-05 ruling.\n\n## Measured\n\n    atomic_proton_full (stored witness)   1.6331533774490543\n    multi-atom recursive (computed now)   1.88431946725\n    relative |Δ|                          0.153792      ← 15.4 %\n\n`markov-trace-atomic-proton-full.witness.json` is dated **2026-07-05** and\ncarries `1.6331533774490543`. The recursive path computes `1.88431946725`,\nwhich is the value `markov-trace-recursive.witness.json` also carries and which\n`prop:markov-trace-recursive-reducer` publishes as `tr_M(σ₁⁷σ₂⁴) = 1.884319…`.\n\nSo **two of three agree and the 2026-07-05 witness is the outlier.** That is the\nshape of a stale artefact, not of a live disagreement — but it is not proven,\nand the probe currently reports the divergence as its own failure rather than as\nthe stored value being old.\n\n## NOT the intra-ordering ruling\n\nConfirmed by running the producer with `intra_order` forced to each value:\n`char_fast_cross_check_ok` fails **identically under grouped and borromean**.\nExit code alone was misleading here — a raw-float64 gate fires under both, so\nthe failure had to be compared at *assertion* level to see that.\n\n## Also carried by this producer\n\n`⚠ raw-float64: 8 raw float64 field(s) would enter the witness` —\n`.assertions[*].computed/expected/tolerance` and\n`.atoms.{proton,neutron}.m_MeV_codata`. Separate hygiene defect, same file.\n\n- [x] Establish whether `markov-trace-atomic-proton-full.witness.json` is stale.\n- [x] Drain the 8 raw-float64 witness fields.\n\n---\n\n## Summary of Changes (2026-09-07) — stale, and the \"cross-check\" was never one\n\n### The witness was stale, provably\n\nIts own provenance says so: it records `scriptHash: d3e38be9191d`; the producer\nnow hashes to `ac8a24dafeee`. Not a timestamp argument — the **functional form**\nchanged. The stored symbolic value carries half-integer powers,\n\n    (2*q**(41/2) + 4*q**(39/2) - … ) / (q**13 + 3*q**12 + 3*q**11 + q**10)\n\nand the live one is a Laurent polynomial in q² over `q**7*(q**2+1)**2`. That is\nthe convention C → D migration, and the witness predates it.\n\nRegenerated: **1.88431946725497502509…**, agreeing with\n`markov-trace-recursive.witness.json` (`1.884319467254975`) and with\n`prop:markov-trace-recursive-reducer` to every digit the latter carries. Three\nlive paths agree. `1.6331533774490543` was the outlier, as the bean suspected.\n\n### The remaining failure was not a cross-check at all\n\nRegenerating did NOT clear `matches_char_fast`. Reading it:\n\n    char_fast_ref = 1.6334          # a literal\n    ratio_to_charfast = val_at_q0 / char_fast_ref\n\nThere is **no `char_fast` function in the live tree** — the only\nimplementations are under `computations/_deprecated/`. So this compared a\ncomputed convention-D value against a transcribed convention-C decimal, and\n1.6334 is the same stale number the witness carried. The \"15.4 % divergence\"\nwas one defect reported twice.\n\n`markov_trace_recursive.py` had already diagnosed the identical constant and\nsays it best:\n\n> Checking a migrated value against a frozen pre-migration decimal is worse\n> than not checking it, because the disagreement it reports is really agreement\n> with the wrong thing.\n\nSo the assertion is **removed, not re-tuned**, following that precedent, and its\nabsence is recorded in the witness as\n`cross_check: \"none — the only available reference was a frozen convention-C\ndecimal\"`. The ratio is still printed, labelled as historical.\n\n### Replaced with a check that has content\n\nAn assertion-free witness would be a weaker artefact, so the slot now carries a\n**live structural** check with no external reference:\n`convention_d_form_has_no_half_integer_q_powers`. That is precisely the property\nthe migration turns on — the superseded form carried `q**(41/2)` — it is\ncomputable here, and it fails loudly if a √q atom is ever reintroduced. Passes.\n\n### raw-float64 drained at the source, not stringified\n\nThe gate's instruction is to carry mpmath and serialise with `fmt`, not to\nstringify a float. `Q_MP` (the exact 50-digit mpf) was being `float()`-ed before\nany arithmetic, so the substrate precision was gone before the values were\nrecorded. Now the whole chain stays in mpmath at `set_compute_dps()` and is\nserialised with `fmt`:\n\n    tr_M_proton_at_q0     1.88431946725497502509029472310815626347249744177148556611060\n    rho_p_codata          974.438004175215075372613460349834371486956088579552847143258\n\nZero raw float64 fields remain in the witness; 1/1 assertion passes."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pdfx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>markov_trace_axiomatic_multi_atom cross-check diverges 15.4% from a 2026-07-05 witness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pdfx--markov-trace-axiomatic-multi-atom-cross-check-dive.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pdfx--markov-trace-axiomatic-multi-atom-cross-check-dive.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pdfx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T10:15:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T10:01:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced by the qou-hu1f regeneration pass. Pre-existing: fails identically under both intra orderings, so NOT a consequence of the 2026-09-05 ruling.</p>
+<h2>Measured</h2>
+<pre><code>atomic_proton_full (stored witness)   1.6331533774490543
+multi-atom recursive (computed now)   1.88431946725
+relative |Δ|                          0.153792      ← 15.4 %
+</code></pre>
+<p><code>markov-trace-atomic-proton-full.witness.json</code> is dated <strong>2026-07-05</strong> and
+carries <code>1.6331533774490543</code>. The recursive path computes <code>1.88431946725</code>,
+which is the value <code>markov-trace-recursive.witness.json</code> also carries and which
+<code>prop:markov-trace-recursive-reducer</code> publishes as <code>tr_M(σ₁⁷σ₂⁴) = 1.884319…</code>.</p>
+<p>So <strong>two of three agree and the 2026-07-05 witness is the outlier.</strong> That is the
+shape of a stale artefact, not of a live disagreement — but it is not proven,
+and the probe currently reports the divergence as its own failure rather than as
+the stored value being old.</p>
+<h2>NOT the intra-ordering ruling</h2>
+<p>Confirmed by running the producer with <code>intra_order</code> forced to each value:
+<code>char_fast_cross_check_ok</code> fails <strong>identically under grouped and borromean</strong>.
+Exit code alone was misleading here — a raw-float64 gate fires under both, so
+the failure had to be compared at <em>assertion</em> level to see that.</p>
+<h2>Also carried by this producer</h2>
+<p><code>⚠ raw-float64: 8 raw float64 field(s) would enter the witness</code> —
+<code>.assertions[*].computed/expected/tolerance</code> and
+<code>.atoms.{proton,neutron}.m_MeV_codata</code>. Separate hygiene defect, same file.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Establish whether <code>markov-trace-atomic-proton-full.witness.json</code> is stale.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Drain the 8 raw-float64 witness fields.</li>
+</ul>
+<hr>
+<h2>Summary of Changes (2026-09-07) — stale, and the "cross-check" was never one</h2>
+<h3>The witness was stale, provably</h3>
+<p>Its own provenance says so: it records <code>scriptHash: d3e38be9191d</code>; the producer
+now hashes to <code>ac8a24dafeee</code>. Not a timestamp argument — the <strong>functional form</strong>
+changed. The stored symbolic value carries half-integer powers,</p>
+<pre><code>(2*q**(41/2) + 4*q**(39/2) - … ) / (q**13 + 3*q**12 + 3*q**11 + q**10)
+</code></pre>
+<p>and the live one is a Laurent polynomial in q² over <code>q**7*(q**2+1)**2</code>. That is
+the convention C → D migration, and the witness predates it.</p>
+<p>Regenerated: <strong>1.88431946725497502509…</strong>, agreeing with
+<code>markov-trace-recursive.witness.json</code> (<code>1.884319467254975</code>) and with
+<code>prop:markov-trace-recursive-reducer</code> to every digit the latter carries. Three
+live paths agree. <code>1.6331533774490543</code> was the outlier, as the bean suspected.</p>
+<h3>The remaining failure was not a cross-check at all</h3>
+<p>Regenerating did NOT clear <code>matches_char_fast</code>. Reading it:</p>
+<pre><code>char_fast_ref = 1.6334          # a literal
+ratio_to_charfast = val_at_q0 / char_fast_ref
+</code></pre>
+<p>There is <strong>no <code>char_fast</code> function in the live tree</strong> — the only
+implementations are under <code>computations/_deprecated/</code>. So this compared a
+computed convention-D value against a transcribed convention-C decimal, and
+1.6334 is the same stale number the witness carried. The "15.4 % divergence"
+was one defect reported twice.</p>
+<p><code>markov_trace_recursive.py</code> had already diagnosed the identical constant and
+says it best:</p>
+<blockquote>
+<p>Checking a migrated value against a frozen pre-migration decimal is worse
+than not checking it, because the disagreement it reports is really agreement
+with the wrong thing.</p>
+</blockquote>
+<p>So the assertion is <strong>removed, not re-tuned</strong>, following that precedent, and its
+absence is recorded in the witness as
+<code>cross_check: "none — the only available reference was a frozen convention-C decimal"</code>. The ratio is still printed, labelled as historical.</p>
+<h3>Replaced with a check that has content</h3>
+<p>An assertion-free witness would be a weaker artefact, so the slot now carries a
+<strong>live structural</strong> check with no external reference:
+<code>convention_d_form_has_no_half_integer_q_powers</code>. That is precisely the property
+the migration turns on — the superseded form carried <code>q**(41/2)</code> — it is
+computable here, and it fails loudly if a √q atom is ever reintroduced. Passes.</p>
+<h3>raw-float64 drained at the source, not stringified</h3>
+<p>The gate's instruction is to carry mpmath and serialise with <code>fmt</code>, not to
+stringify a float. <code>Q_MP</code> (the exact 50-digit mpf) was being <code>float()</code>-ed before
+any arithmetic, so the substrate precision was gone before the values were
+recorded. Now the whole chain stays in mpmath at <code>set_compute_dps()</code> and is
+serialised with <code>fmt</code>:</p>
+<pre><code>tr_M_proton_at_q0     1.88431946725497502509029472310815626347249744177148556611060
+rho_p_codata          974.438004175215075372613460349834371486956088579552847143258
+</code></pre>
+<p>Zero raw float64 fields remain in the witness; 1/1 assertion passes.</p>
+
+</section>
+</body>
+</html>

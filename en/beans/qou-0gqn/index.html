@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it (qou-0gqn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0gqn",
+  "dcterms:title": "STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T20:29:47Z",
+  "dcterms:modified": "2026-11-29T10:25:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0gqn--stale-canonical-with-proper-towerwitnessjson-does.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-28 on branch `claude/witnessbuilder-provenance-migration-2026-08-28`.\nFound incidentally: the file was swept into a migration commit by a sample re-run\nand had to be reverted, which is how the delta surfaced.\n\n## What was measured\n\n`computations/canonical-with-proper-tower.witness.json` as committed (timestamp\n`2026-06-14T01:35:07Z`) does not reproduce from today's tree. Committed vs a\nfresh run on `main`+this branch, all 16 result rows:\n\n    field                    committed        fresh          rel move\n    m_atom_per_irrep_total   6.30 .. 30.75    3.56 .. 19.88  0.35 - 0.45\n    m_free_per_irrep_total   8.40 .. 49.53    4.96 .. 33.13  0.33 - 0.43\n    E_0_MeV_per_cat          243.5284428      6.788428e-05   1.00\n    E_0_MeV_per_cat (mode2)  249.4029733      1.200143e-04   1.00\n    B_MeV                    510 .. 6218      9.5e-5 .. 2.8e-3\n\n## The B_MeV collapse is entirely E_0's\n\n`B_MeV = (m_free - m_atom) * E_0` holds in both files:\n\n    committed  (8.396533659 - 6.302378037) * 243.5284428 = 509.986   (matches)\n    fresh      (4.964617151 - 3.561992542) * 6.788428e-05 = 9.5216e-5 (matches)\n\nSo there are two independent moves, not one:\n\n  1. the per-irrep mass totals moved ~40 % -- consistent in sign and rough\n     magnitude across every row;\n  2. `E_0_MeV_per_cat`, a single scalar shared by all rows within a `pair_mode`,\n     collapsed by **3.587e6** (243.5284428 -> 6.788428e-05) and by **2.078e6**\n     in the other mode. A clean 6-order collapse of one shared scalar reads like\n     a unit or normalisation change upstream, not accumulated drift.\n\nThe fresh run also serialises these as `_precision.fmt` STRINGS where the\ncommitted file has float64 numbers, i.e. the NO-FLOAT64 discipline has since\nreached this producer's cone. That is a separate, expected change and is not\nthe cause of either move.\n\n## Scope -- what this does NOT establish\n\nscope-(a). This says the committed artifact does not reproduce. It does **not**\nsay which set of numbers is right, and both look wrong on their face: a light\nnucleus does not have a 4573 MeV binding energy (committed) and does not have a\n9.5e-5 MeV one (fresh). This is an exploratory tower probe, not production\ncompute, so \"neither is a physical binding energy\" is not itself news -- the\nfinding is that the file's own numbers are no longer derivable from its own\nproducer.\n\nI did NOT bisect the cause. `E_0` is the thing to chase first, because it is one\nscalar and it carries the whole B_MeV story.\n\n## Relation to qou-wlaf\n\nSame class, different artifact. `qou-wlaf` is\n`probes/gram-norm-binding-probe.witness.json` failing its own cross-check\nassertion by seven orders. This is a second instance in the same population\n(June-era binding witnesses that stopped reproducing), which is weak evidence\nthat the population is larger than the two known members -- but only weak: two\nis two, and I have not swept for more.\n\n## Next step\n\n1. Locate what sets `E_0_MeV_per_cat` in the producer and diff that expression\n   against its June version (`git log -p` on the producer since 2026-06-14).\n2. Decide whether this probe is still wanted at all before regenerating it -- a\n   regenerated exploratory witness that nothing consumes is churn, and the\n   committed one at least records what was believed in June.\n\n\n---\n\n## DIAGNOSED 2026-08-29 — PR #5940, branch `claude/tower-e0-collapse-2026-08-29`\n\nProbe: `computations/probes/tower_e0_pole_conditioning_probe.py` (5/5 pass).\n\n### Root cause\n\n`phi_q_safe` clamps to `cap_frac * q` to hold its argument off the pole at\n`|z| = q`. With `cap_frac = 0.98` and `q = 1.1099785828` the cap is **1.0877790**.\nThe proton's canonical `V_hat = [0.66295, 1.06463]`, and the larger entry is\n**95.91 % of q — BELOW the cap**. The clamp never fires; Phi_q is evaluated\nessentially at its singularity and returns **7.81e6** for that one generator,\nagainst the ~3.85 total the June witness implies.\n\nThe cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders\nabove the June total — so it relocates the blow-up rather than removing it.\nAcross the whole band it declares safe, `[0.90, cap]`, Phi_q spans a factor 303.\n\n### The point is ill-conditioned\n\nA **0.188 % change in V_hat moves Phi_q by 9.06 %** — a **48x** relative-error\namplification, inherited whole by `E_0 = M_P / Phi_q`. Recomputed in mpmath at\n50 dps, not through the float64 function under test.\n\n### Causes EXCLUDED (checked, not assumed)\n\n1. **`8cf5569648`, the Lean towerTerm swap — NOT the cause.** It deliberately\n   pins the calibration to `term=\"phi_q\"`, and `_tower_spec` threads `cap_frac`\n   faithfully. The calibration uses the same function June used.\n2. **Caches — not the cause.** `_E0_PI_CACHE` / `_E0_TOWER_CACHE` are both keyed\n   by `pair_mode`.\n3. **`full` == `adjacent` today is CORRECT, not a defect.** The calibration is\n   A=1, one generator, so there are no pairs and `pair_mode` is a no-op by\n   construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing\n   that wants explaining.\n\n### The V_hat moved too\n\nReproducing June's total via Phi_q needs `V_hat = 0.14317` (12.90 % of q), 7.4x\nsmaller than today's 1.06463. `tower_term_li2q` on today's V_hat gives\n`E_0 = 649.44`. **Neither current term at today's V_hat reproduces the witness.**\n\n### Still open\n\n* **Which commit moved V_hat.** Bisect not done. `23b9c4f5ba perf(qou-9ohz): the\n  A>=3 V_hat is a scalar collapse` is a candidate but is scoped to A>=3 and the\n  calibration is A=1, so it is not an obvious fit.\n* **Whether Phi_q is the right form for the mass context at all.** Tightening\n  `cap_frac` does not obviously help — it only moves where the clamp bites, and\n  the clamped value is itself 7 orders from the target. `tower_term_li2q` gives\n  a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug\n  fix, and I have not made it.\n\n### Method note\n\nMy first draft claimed \"0.09 % -> 9.1 %, ~100x\". That compared a two-sided Phi_q\nchange against a one-sided V_hat window and doubled the factor. The probe's own\nthreshold (`amp > 50`) failed at 48.24 and forced the correction. Recorded in the\nmodule docstring so the wrong figure cannot be re-derived from an old draft.\n\n\n---\n\n## DIAGNOSED 2026-08-29 — PR #5940, branch `claude/tower-e0-collapse-2026-08-29`\n\nProbe: `computations/probes/tower_e0_pole_conditioning_probe.py` (5/5 pass).\n\n### Root cause\n\n`phi_q_safe` clamps to `cap_frac * q` to hold its argument off the pole at\n`|z| = q`. With `cap_frac = 0.98` and `q = 1.1099785828` the cap is **1.0877790**.\nThe proton's canonical `V_hat = [0.66295, 1.06463]`, and the larger entry is\n**95.91 % of q — BELOW the cap**. The clamp never fires; Phi_q is evaluated\nessentially at its singularity and returns **7.81e6** for that one generator,\nagainst the ~3.85 total the June witness implies.\n\nThe cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders\nabove the June total — so it relocates the blow-up rather than removing it.\nAcross the whole band it declares safe, `[0.90, cap]`, Phi_q spans a factor 303.\n\n### The point is ill-conditioned\n\nA **0.188 % change in V_hat moves Phi_q by 9.06 %** — a **48x** relative-error\namplification, inherited whole by `E_0 = M_P / Phi_q`. Recomputed in mpmath at\n50 dps, not through the float64 function under test.\n\n### Causes EXCLUDED (checked, not assumed)\n\n1. **`8cf5569648`, the Lean towerTerm swap — NOT the cause.** It deliberately\n   pins the calibration to `term=\"phi_q\"`, and `_tower_spec` threads `cap_frac`\n   faithfully. The calibration uses the same function June used.\n2. **Caches — not the cause.** `_E0_PI_CACHE` / `_E0_TOWER_CACHE` are both keyed\n   by `pair_mode`.\n3. **`full` == `adjacent` today is CORRECT, not a defect.** The calibration is\n   A=1, one generator, so there are no pairs and `pair_mode` is a no-op by\n   construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing\n   that wants explaining.\n\n### The V_hat moved too\n\nReproducing June's total via Phi_q needs `V_hat = 0.14317` (12.90 % of q), 7.4x\nsmaller than today's 1.06463. `tower_term_li2q` on today's V_hat gives\n`E_0 = 649.44`. **Neither current term at today's V_hat reproduces the witness.**\n\n### Still open\n\n* **Which commit moved V_hat.** Bisect not done. `23b9c4f5ba perf(qou-9ohz): the\n  A>=3 V_hat is a scalar collapse` is a candidate but is scoped to A>=3 and the\n  calibration is A=1, so it is not an obvious fit.\n* **Whether Phi_q is the right form for the mass context at all.** Tightening\n  `cap_frac` does not obviously help — it only moves where the clamp bites, and\n  the clamped value is itself 7 orders from the target. `tower_term_li2q` gives\n  a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug\n  fix, and I have not made it.\n\n### Method note\n\nMy first draft claimed \"0.09 % -> 9.1 %, ~100x\". That compared a two-sided Phi_q\nchange against a one-sided V_hat window and doubled the factor. The probe's own\nthreshold (`amp > 50`) failed at 48.24 and forced the correction. Recorded in the\nmodule docstring so the wrong figure cannot be re-derived from an old draft.\n\n\n---\n\n## DIAGNOSED 2026-08-29 — PR #5940, branch `claude/tower-e0-collapse-2026-08-29`\n\nProbe: `computations/probes/tower_e0_pole_conditioning_probe.py` (5/5 pass).\n\n### Root cause\n\n`phi_q_safe` clamps to `cap_frac * q` to hold its argument off the pole at\n`|z| = q`. With `cap_frac = 0.98` and `q = 1.1099785828` the cap is **1.0877790**.\nThe proton's canonical `V_hat = [0.66295, 1.06463]`, and the larger entry is\n**95.91 % of q — BELOW the cap**. The clamp never fires; Phi_q is evaluated\nessentially at its singularity and returns **7.81e6** for that one generator,\nagainst the ~3.85 total the June witness implies.\n\nThe cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders\nabove the June total — so it relocates the blow-up rather than removing it.\nAcross the whole band it declares safe, `[0.90, cap]`, Phi_q spans a factor 303.\n\n### The point is ill-conditioned\n\nA **0.188 % change in V_hat moves Phi_q by 9.06 %** — a **48x** relative-error\namplification, inherited whole by `E_0 = M_P / Phi_q`. Recomputed in mpmath at\n50 dps, not through the float64 function under test.\n\n### Causes EXCLUDED (checked, not assumed)\n\n1. **`8cf5569648`, the Lean towerTerm swap — NOT the cause.** It deliberately\n   pins the calibration to `term=\"phi_q\"`, and `_tower_spec` threads `cap_frac`\n   faithfully. The calibration uses the same function June used.\n2. **Caches — not the cause.** `_E0_PI_CACHE` / `_E0_TOWER_CACHE` are both keyed\n   by `pair_mode`.\n3. **`full` == `adjacent` today is CORRECT, not a defect.** The calibration is\n   A=1, one generator, so there are no pairs and `pair_mode` is a no-op by\n   construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing\n   that wants explaining.\n\n### The V_hat moved too\n\nReproducing June's total via Phi_q needs `V_hat = 0.14317` (12.90 % of q), 7.4x\nsmaller than today's 1.06463. `tower_term_li2q` on today's V_hat gives\n`E_0 = 649.44`. **Neither current term at today's V_hat reproduces the witness.**\n\n### Still open\n\n* **Which commit moved V_hat.** Bisect not done. `23b9c4f5ba perf(qou-9ohz): the\n  A>=3 V_hat is a scalar collapse` is a candidate but is scoped to A>=3 and the\n  calibration is A=1, so it is not an obvious fit.\n* **Whether Phi_q is the right form for the mass context at all.** Tightening\n  `cap_frac` does not obviously help — it only moves where the clamp bites, and\n  the clamped value is itself 7 orders from the target. `tower_term_li2q` gives\n  a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug\n  fix, and I have not made it.\n\n### Method note\n\nMy first draft claimed \"0.09 % -> 9.1 %, ~100x\". That compared a two-sided Phi_q\nchange against a one-sided V_hat window and doubled the factor. The probe's own\nthreshold (`amp > 50`) failed at 48.24 and forced the correction. Recorded in the\nmodule docstring so the wrong figure cannot be re-derived from an old draft.\n\n- **Round 91 (`https://github.com/litlfred/qou/pull/8413`, head `1d95d75db1b41a96e3b4987d5771f9fd945187c9`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0gqn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0gqn--stale-canonical-with-proper-towerwitnessjson-does.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0gqn--stale-canonical-with-proper-towerwitnessjson-does.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0gqn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T20:29:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-08-28 on branch <code>claude/witnessbuilder-provenance-migration-2026-08-28</code>.
+Found incidentally: the file was swept into a migration commit by a sample re-run
+and had to be reverted, which is how the delta surfaced.</p>
+<h2>What was measured</h2>
+<p><code>computations/canonical-with-proper-tower.witness.json</code> as committed (timestamp
+<code>2026-06-14T01:35:07Z</code>) does not reproduce from today's tree. Committed vs a
+fresh run on <code>main</code>+this branch, all 16 result rows:</p>
+<pre><code>field                    committed        fresh          rel move
+m_atom_per_irrep_total   6.30 .. 30.75    3.56 .. 19.88  0.35 - 0.45
+m_free_per_irrep_total   8.40 .. 49.53    4.96 .. 33.13  0.33 - 0.43
+E_0_MeV_per_cat          243.5284428      6.788428e-05   1.00
+E_0_MeV_per_cat (mode2)  249.4029733      1.200143e-04   1.00
+B_MeV                    510 .. 6218      9.5e-5 .. 2.8e-3
+</code></pre>
+<h2>The B_MeV collapse is entirely E_0's</h2>
+<p><code>B_MeV = (m_free - m_atom) * E_0</code> holds in both files:</p>
+<pre><code>committed  (8.396533659 - 6.302378037) * 243.5284428 = 509.986   (matches)
+fresh      (4.964617151 - 3.561992542) * 6.788428e-05 = 9.5216e-5 (matches)
+</code></pre>
+<p>So there are two independent moves, not one:</p>
+<ol>
+<li>the per-irrep mass totals moved ~40 % -- consistent in sign and rough
+magnitude across every row;</li>
+<li><code>E_0_MeV_per_cat</code>, a single scalar shared by all rows within a <code>pair_mode</code>,
+collapsed by <strong>3.587e6</strong> (243.5284428 -> 6.788428e-05) and by <strong>2.078e6</strong>
+in the other mode. A clean 6-order collapse of one shared scalar reads like
+a unit or normalisation change upstream, not accumulated drift.</li>
+</ol>
+<p>The fresh run also serialises these as <code>_precision.fmt</code> STRINGS where the
+committed file has float64 numbers, i.e. the NO-FLOAT64 discipline has since
+reached this producer's cone. That is a separate, expected change and is not
+the cause of either move.</p>
+<h2>Scope -- what this does NOT establish</h2>
+<p>scope-(a). This says the committed artifact does not reproduce. It does <strong>not</strong>
+say which set of numbers is right, and both look wrong on their face: a light
+nucleus does not have a 4573 MeV binding energy (committed) and does not have a
+9.5e-5 MeV one (fresh). This is an exploratory tower probe, not production
+compute, so "neither is a physical binding energy" is not itself news -- the
+finding is that the file's own numbers are no longer derivable from its own
+producer.</p>
+<p>I did NOT bisect the cause. <code>E_0</code> is the thing to chase first, because it is one
+scalar and it carries the whole B_MeV story.</p>
+<h2>Relation to qou-wlaf</h2>
+<p>Same class, different artifact. <code>qou-wlaf</code> is
+<code>probes/gram-norm-binding-probe.witness.json</code> failing its own cross-check
+assertion by seven orders. This is a second instance in the same population
+(June-era binding witnesses that stopped reproducing), which is weak evidence
+that the population is larger than the two known members -- but only weak: two
+is two, and I have not swept for more.</p>
+<h2>Next step</h2>
+<ol>
+<li>Locate what sets <code>E_0_MeV_per_cat</code> in the producer and diff that expression
+against its June version (<code>git log -p</code> on the producer since 2026-06-14).</li>
+<li>Decide whether this probe is still wanted at all before regenerating it -- a
+regenerated exploratory witness that nothing consumes is churn, and the
+committed one at least records what was believed in June.</li>
+</ol>
+<hr>
+<h2>DIAGNOSED 2026-08-29 — PR #5940, branch <code>claude/tower-e0-collapse-2026-08-29</code></h2>
+<p>Probe: <code>computations/probes/tower_e0_pole_conditioning_probe.py</code> (5/5 pass).</p>
+<h3>Root cause</h3>
+<p><code>phi_q_safe</code> clamps to <code>cap_frac * q</code> to hold its argument off the pole at
+<code>|z| = q</code>. With <code>cap_frac = 0.98</code> and <code>q = 1.1099785828</code> the cap is <strong>1.0877790</strong>.
+The proton's canonical <code>V_hat = [0.66295, 1.06463]</code>, and the larger entry is
+<strong>95.91 % of q — BELOW the cap</strong>. The clamp never fires; Phi_q is evaluated
+essentially at its singularity and returns <strong>7.81e6</strong> for that one generator,
+against the ~3.85 total the June witness implies.</p>
+<p>The cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders
+above the June total — so it relocates the blow-up rather than removing it.
+Across the whole band it declares safe, <code>[0.90, cap]</code>, Phi_q spans a factor 303.</p>
+<h3>The point is ill-conditioned</h3>
+<p>A <strong>0.188 % change in V_hat moves Phi_q by 9.06 %</strong> — a <strong>48x</strong> relative-error
+amplification, inherited whole by <code>E_0 = M_P / Phi_q</code>. Recomputed in mpmath at
+50 dps, not through the float64 function under test.</p>
+<h3>Causes EXCLUDED (checked, not assumed)</h3>
+<ol>
+<li><strong><code>8cf5569648</code>, the Lean towerTerm swap — NOT the cause.</strong> It deliberately
+pins the calibration to <code>term="phi_q"</code>, and <code>_tower_spec</code> threads <code>cap_frac</code>
+faithfully. The calibration uses the same function June used.</li>
+<li><strong>Caches — not the cause.</strong> <code>_E0_PI_CACHE</code> / <code>_E0_TOWER_CACHE</code> are both keyed
+by <code>pair_mode</code>.</li>
+<li><strong><code>full</code> == <code>adjacent</code> today is CORRECT, not a defect.</strong> The calibration is
+A=1, one generator, so there are no pairs and <code>pair_mode</code> is a no-op by
+construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing
+that wants explaining.</li>
+</ol>
+<h3>The V_hat moved too</h3>
+<p>Reproducing June's total via Phi_q needs <code>V_hat = 0.14317</code> (12.90 % of q), 7.4x
+smaller than today's 1.06463. <code>tower_term_li2q</code> on today's V_hat gives
+<code>E_0 = 649.44</code>. <strong>Neither current term at today's V_hat reproduces the witness.</strong></p>
+<h3>Still open</h3>
+<ul>
+<li><strong>Which commit moved V_hat.</strong> Bisect not done. <code>23b9c4f5ba perf(qou-9ohz): the A>=3 V_hat is a scalar collapse</code> is a candidate but is scoped to A>=3 and the
+calibration is A=1, so it is not an obvious fit.</li>
+<li><strong>Whether Phi_q is the right form for the mass context at all.</strong> Tightening
+<code>cap_frac</code> does not obviously help — it only moves where the clamp bites, and
+the clamped value is itself 7 orders from the target. <code>tower_term_li2q</code> gives
+a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug
+fix, and I have not made it.</li>
+</ul>
+<h3>Method note</h3>
+<p>My first draft claimed "0.09 % -> 9.1 %, ~100x". That compared a two-sided Phi_q
+change against a one-sided V_hat window and doubled the factor. The probe's own
+threshold (<code>amp > 50</code>) failed at 48.24 and forced the correction. Recorded in the
+module docstring so the wrong figure cannot be re-derived from an old draft.</p>
+<hr>
+<h2>DIAGNOSED 2026-08-29 — PR #5940, branch <code>claude/tower-e0-collapse-2026-08-29</code></h2>
+<p>Probe: <code>computations/probes/tower_e0_pole_conditioning_probe.py</code> (5/5 pass).</p>
+<h3>Root cause</h3>
+<p><code>phi_q_safe</code> clamps to <code>cap_frac * q</code> to hold its argument off the pole at
+<code>|z| = q</code>. With <code>cap_frac = 0.98</code> and <code>q = 1.1099785828</code> the cap is <strong>1.0877790</strong>.
+The proton's canonical <code>V_hat = [0.66295, 1.06463]</code>, and the larger entry is
+<strong>95.91 % of q — BELOW the cap</strong>. The clamp never fires; Phi_q is evaluated
+essentially at its singularity and returns <strong>7.81e6</strong> for that one generator,
+against the ~3.85 total the June witness implies.</p>
+<p>The cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders
+above the June total — so it relocates the blow-up rather than removing it.
+Across the whole band it declares safe, <code>[0.90, cap]</code>, Phi_q spans a factor 303.</p>
+<h3>The point is ill-conditioned</h3>
+<p>A <strong>0.188 % change in V_hat moves Phi_q by 9.06 %</strong> — a <strong>48x</strong> relative-error
+amplification, inherited whole by <code>E_0 = M_P / Phi_q</code>. Recomputed in mpmath at
+50 dps, not through the float64 function under test.</p>
+<h3>Causes EXCLUDED (checked, not assumed)</h3>
+<ol>
+<li><strong><code>8cf5569648</code>, the Lean towerTerm swap — NOT the cause.</strong> It deliberately
+pins the calibration to <code>term="phi_q"</code>, and <code>_tower_spec</code> threads <code>cap_frac</code>
+faithfully. The calibration uses the same function June used.</li>
+<li><strong>Caches — not the cause.</strong> <code>_E0_PI_CACHE</code> / <code>_E0_TOWER_CACHE</code> are both keyed
+by <code>pair_mode</code>.</li>
+<li><strong><code>full</code> == <code>adjacent</code> today is CORRECT, not a defect.</strong> The calibration is
+A=1, one generator, so there are no pairs and <code>pair_mode</code> is a no-op by
+construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing
+that wants explaining.</li>
+</ol>
+<h3>The V_hat moved too</h3>
+<p>Reproducing June's total via Phi_q needs <code>V_hat = 0.14317</code> (12.90 % of q), 7.4x
+smaller than today's 1.06463. <code>tower_term_li2q</code> on today's V_hat gives
+<code>E_0 = 649.44</code>. <strong>Neither current term at today's V_hat reproduces the witness.</strong></p>
+<h3>Still open</h3>
+<ul>
+<li><strong>Which commit moved V_hat.</strong> Bisect not done. <code>23b9c4f5ba perf(qou-9ohz): the A>=3 V_hat is a scalar collapse</code> is a candidate but is scoped to A>=3 and the
+calibration is A=1, so it is not an obvious fit.</li>
+<li><strong>Whether Phi_q is the right form for the mass context at all.</strong> Tightening
+<code>cap_frac</code> does not obviously help — it only moves where the clamp bites, and
+the clamped value is itself 7 orders from the target. <code>tower_term_li2q</code> gives
+a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug
+fix, and I have not made it.</li>
+</ul>
+<h3>Method note</h3>
+<p>My first draft claimed "0.09 % -> 9.1 %, ~100x". That compared a two-sided Phi_q
+change against a one-sided V_hat window and doubled the factor. The probe's own
+threshold (<code>amp > 50</code>) failed at 48.24 and forced the correction. Recorded in the
+module docstring so the wrong figure cannot be re-derived from an old draft.</p>
+<hr>
+<h2>DIAGNOSED 2026-08-29 — PR #5940, branch <code>claude/tower-e0-collapse-2026-08-29</code></h2>
+<p>Probe: <code>computations/probes/tower_e0_pole_conditioning_probe.py</code> (5/5 pass).</p>
+<h3>Root cause</h3>
+<p><code>phi_q_safe</code> clamps to <code>cap_frac * q</code> to hold its argument off the pole at
+<code>|z| = q</code>. With <code>cap_frac = 0.98</code> and <code>q = 1.1099785828</code> the cap is <strong>1.0877790</strong>.
+The proton's canonical <code>V_hat = [0.66295, 1.06463]</code>, and the larger entry is
+<strong>95.91 % of q — BELOW the cap</strong>. The clamp never fires; Phi_q is evaluated
+essentially at its singularity and returns <strong>7.81e6</strong> for that one generator,
+against the ~3.85 total the June witness implies.</p>
+<p>The cap does not regularise this. It bounds Phi_q at 2.66e7 — still seven orders
+above the June total — so it relocates the blow-up rather than removing it.
+Across the whole band it declares safe, <code>[0.90, cap]</code>, Phi_q spans a factor 303.</p>
+<h3>The point is ill-conditioned</h3>
+<p>A <strong>0.188 % change in V_hat moves Phi_q by 9.06 %</strong> — a <strong>48x</strong> relative-error
+amplification, inherited whole by <code>E_0 = M_P / Phi_q</code>. Recomputed in mpmath at
+50 dps, not through the float64 function under test.</p>
+<h3>Causes EXCLUDED (checked, not assumed)</h3>
+<ol>
+<li><strong><code>8cf5569648</code>, the Lean towerTerm swap — NOT the cause.</strong> It deliberately
+pins the calibration to <code>term="phi_q"</code>, and <code>_tower_spec</code> threads <code>cap_frac</code>
+faithfully. The calibration uses the same function June used.</li>
+<li><strong>Caches — not the cause.</strong> <code>_E0_PI_CACHE</code> / <code>_E0_TOWER_CACHE</code> are both keyed
+by <code>pair_mode</code>.</li>
+<li><strong><code>full</code> == <code>adjacent</code> today is CORRECT, not a defect.</strong> The calibration is
+A=1, one generator, so there are no pairs and <code>pair_mode</code> is a no-op by
+construction. June's two DISTINCT values (243.5284 / 249.4030) are the thing
+that wants explaining.</li>
+</ol>
+<h3>The V_hat moved too</h3>
+<p>Reproducing June's total via Phi_q needs <code>V_hat = 0.14317</code> (12.90 % of q), 7.4x
+smaller than today's 1.06463. <code>tower_term_li2q</code> on today's V_hat gives
+<code>E_0 = 649.44</code>. <strong>Neither current term at today's V_hat reproduces the witness.</strong></p>
+<h3>Still open</h3>
+<ul>
+<li><strong>Which commit moved V_hat.</strong> Bisect not done. <code>23b9c4f5ba perf(qou-9ohz): the A>=3 V_hat is a scalar collapse</code> is a candidate but is scoped to A>=3 and the
+calibration is A=1, so it is not an obvious fit.</li>
+<li><strong>Whether Phi_q is the right form for the mass context at all.</strong> Tightening
+<code>cap_frac</code> does not obviously help — it only moves where the clamp bites, and
+the clamped value is itself 7 orders from the target. <code>tower_term_li2q</code> gives
+a sane 1.44 on the same V_hat. That is a design call for the owner, not a bug
+fix, and I have not made it.</li>
+</ul>
+<h3>Method note</h3>
+<p>My first draft claimed "0.09 % -> 9.1 %, ~100x". That compared a two-sided Phi_q
+change against a one-sided V_hat window and doubled the factor. The probe's own
+threshold (<code>amp > 50</code>) failed at 48.24 and forced the correction. Recorded in the
+module docstring so the wrong figure cannot be re-derived from an old draft.</p>
+<ul>
+<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

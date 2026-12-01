@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The linear-minus-concave-deficit class cannot be excluded by three points: it is convexity restated (qou-pohg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pohg",
+  "dcterms:title": "The linear-minus-concave-deficit class cannot be excluded by three points: it is convexity restated",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T10:42:12Z",
+  "dcterms:modified": "2026-09-04T10:59:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pohg--the-linear-minus-concave-deficit-class-cannot-be-e.md"
+  },
+  "dcterms:description": "## Result\n\n**The proposed exclusion route in `qou-zy94` cannot succeed.** Two independent\nreasons; the first is decisive and the second is a direct refutation of the\nhypothesis as stated.\n\n### 1. Definitional — the class is convexity restated\n\n`QOU/MassTheory/ConcaveDeficitNonExclusion.lean` (9 declarations, sorry-free,\n`lean`-direct exit 0, `#print axioms` = `[propext, Classical.choice, Quot.sound]`\non all nine, generic `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`).\n\nSubtracting the data from a line negates every secant slope\n(`deficit_secant₀/₁/₂`: the deficit's slopes are `c − s_j`). Hence\n\n* `deficit_concave_iff_convex` — `ψ := c·x − Φ` is concave through the origin\n  **iff** `Φ` is convex through the origin, **for every `c`**, no hypothesis;\n* `deficit_increasing_of_gt_secant₂` — and strictly increasing once `c` clears\n  the largest secant slope.\n\nSo `exists_concaveDeficit_of_convex`: every convex-through-the-origin dataset\n**is** a linear term minus a strictly increasing concave deficit, for an open ray\nof `c` — not a lucky witness. `concaveDeficit_class_not_excludable` states it in\nthe form the follow-up needs: class membership *follows from* the convexity the\nsame three points establish, so no three-point test can rule the class out.\n\nNumerically (`computations/probes/concave_deficit_non_exclusion_probe.py`, 5/5,\nexact `Fraction`): `det3(x, ψ, Φ)` — the very filter `AggregatorFamilyExclusions`\nuses — is **exactly 0** for every data-derived `ψ`, at `c ∈ {6.731918, 7, 8, 10,\n1000}`. The column is by construction a combination of the other two.\n\n### 2. Analytic — the monotone-exponent hypothesis is false on the class\n\nExplicit member `Φ(x) = 1.02·x − 100·(1 − e^{−x/100})`: convex through the\norigin, concave increasing deficit, `Φ(x)/x → c` bounded (so compatible with\n`CoordinationSaturation`), and secant exponents **1.302995541 → 1.503565786**,\ni.e. **increasing** — the same direction the data goes.\n\nThe hypothesis is true for `ψ(x) = x^s`, where it was read off. It does not\nsurvive the class.\n\n## Why this does not contradict the five shape exclusions\n\n`not_realizable_of_det3_ne_zero` excludes a **two-parameter** family with `ψ`\nfixed **in advance** — three points, two parameters, one residual. Here `ψ` is a\nfree *shape*, chosen after the data, so there is no residual left to fail. **The\nfive shape exclusions are about parameter counting, not about the concave-deficit\nstructure**, and they all still stand. Do not read this as reopening them.\n\n## What this does NOT establish\n\n* Nothing about which `ψ` is right. A fixed shape is still testable by `det3`.\n* The exponential member carries **three** parameters on three points — the same\n  underdetermined regime the sibling probe's SEMF caveat describes. Exhibiting it\n  refutes the monotonicity hypothesis; it is **not** evidence that it fits.\n* Three points are three points. The standing recommendation in `qou-82mc` /\n  `qou-zy94` — extend the grid past `A = 4` with a **derived** bond set — is\n  what would change any of this, and this result raises its priority: it is now\n  the only thing that can make the class testable at all.\n\n## Related\n\n`qou-zy94` (the two zero-fit filters and the proposed follow-up), `qou-82mc`\n(the convexity dichotomy), `qou-brng` (linking-vs-self-energy amplitude).\n\n\n## 🛑 CORRECTION to my own \"What this does NOT establish\" above — extending the grid does NOT make the class testable\n\nThe last bullet above reads: *\"Three points are three points … extend the grid past\n`A = 4` … is what would change any of this, and this result raises its priority: it\nis now the only thing that can make the class testable at all.\"*\n\n**That is wrong, and the same one-line argument I had just proved shows why.**\nNothing in the three-point statement depends on there being three points: the\nslopes of `c·x − f` are `c − s_j` on a grid of **any** size. Formalized as\n`deficitFun_antitone_iff_monotone` and `concaveDeficit_not_excludable_on_any_grid`\n(general `n`, `Fin (n+1)` grid, sorry-free, `lean`-direct exit 0) — the file is now\n13 declarations.\n\n**So no amount of extra data can exclude the class.** It was never testable at any\n`n`, because membership is discrete convexity plus a bounded-slope condition, which\nis what the data itself establishes.\n\nWhat a fourth point **does** buy is real and unchanged from `qou-82mc` / `qou-zy94`:\ntesting **fixed** shapes with more residuals, and locating the convex→concave turn\nthat saturation requires and that three interior points provably cannot see. Those\nremain worth doing. They are just not a route to this class.\n\nRecorded rather than edited in place: the wrong recommendation is exactly the kind\nthat gets quoted onward, and one of the two is the finding."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pohg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The linear-minus-concave-deficit class cannot be excluded by three points: it is convexity restated</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pohg--the-linear-minus-concave-deficit-class-cannot-be-e.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pohg--the-linear-minus-concave-deficit-class-cannot-be-e.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pohg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T10:42:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T10:59:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result</h2>
+<p><strong>The proposed exclusion route in <code>qou-zy94</code> cannot succeed.</strong> Two independent
+reasons; the first is decisive and the second is a direct refutation of the
+hypothesis as stated.</p>
+<h3>1. Definitional — the class is convexity restated</h3>
+<p><code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code> (9 declarations, sorry-free,
+<code>lean</code>-direct exit 0, <code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code>
+on all nine, generic <code>[Field R] [LinearOrder R] [IsStrictOrderedRing R]</code>).</p>
+<p>Subtracting the data from a line negates every secant slope
+(<code>deficit_secant₀/₁/₂</code>: the deficit's slopes are <code>c − s_j</code>). Hence</p>
+<ul>
+<li><code>deficit_concave_iff_convex</code> — <code>ψ := c·x − Φ</code> is concave through the origin
+<strong>iff</strong> <code>Φ</code> is convex through the origin, <strong>for every <code>c</code></strong>, no hypothesis;</li>
+<li><code>deficit_increasing_of_gt_secant₂</code> — and strictly increasing once <code>c</code> clears
+the largest secant slope.</li>
+</ul>
+<p>So <code>exists_concaveDeficit_of_convex</code>: every convex-through-the-origin dataset
+<strong>is</strong> a linear term minus a strictly increasing concave deficit, for an open ray
+of <code>c</code> — not a lucky witness. <code>concaveDeficit_class_not_excludable</code> states it in
+the form the follow-up needs: class membership <em>follows from</em> the convexity the
+same three points establish, so no three-point test can rule the class out.</p>
+<p>Numerically (<code>computations/probes/concave_deficit_non_exclusion_probe.py</code>, 5/5,
+exact <code>Fraction</code>): <code>det3(x, ψ, Φ)</code> — the very filter <code>AggregatorFamilyExclusions</code>
+uses — is <strong>exactly 0</strong> for every data-derived <code>ψ</code>, at <code>c ∈ {6.731918, 7, 8, 10, 1000}</code>. The column is by construction a combination of the other two.</p>
+<h3>2. Analytic — the monotone-exponent hypothesis is false on the class</h3>
+<p>Explicit member <code>Φ(x) = 1.02·x − 100·(1 − e^{−x/100})</code>: convex through the
+origin, concave increasing deficit, <code>Φ(x)/x → c</code> bounded (so compatible with
+<code>CoordinationSaturation</code>), and secant exponents <strong>1.302995541 → 1.503565786</strong>,
+i.e. <strong>increasing</strong> — the same direction the data goes.</p>
+<p>The hypothesis is true for <code>ψ(x) = x^s</code>, where it was read off. It does not
+survive the class.</p>
+<h2>Why this does not contradict the five shape exclusions</h2>
+<p><code>not_realizable_of_det3_ne_zero</code> excludes a <strong>two-parameter</strong> family with <code>ψ</code>
+fixed <strong>in advance</strong> — three points, two parameters, one residual. Here <code>ψ</code> is a
+free <em>shape</em>, chosen after the data, so there is no residual left to fail. <strong>The
+five shape exclusions are about parameter counting, not about the concave-deficit
+structure</strong>, and they all still stand. Do not read this as reopening them.</p>
+<h2>What this does NOT establish</h2>
+<ul>
+<li>Nothing about which <code>ψ</code> is right. A fixed shape is still testable by <code>det3</code>.</li>
+<li>The exponential member carries <strong>three</strong> parameters on three points — the same
+underdetermined regime the sibling probe's SEMF caveat describes. Exhibiting it
+refutes the monotonicity hypothesis; it is <strong>not</strong> evidence that it fits.</li>
+<li>Three points are three points. The standing recommendation in <code>qou-82mc</code> /
+<code>qou-zy94</code> — extend the grid past <code>A = 4</code> with a <strong>derived</strong> bond set — is
+what would change any of this, and this result raises its priority: it is now
+the only thing that can make the class testable at all.</li>
+</ul>
+<h2>Related</h2>
+<p><code>qou-zy94</code> (the two zero-fit filters and the proposed follow-up), <code>qou-82mc</code>
+(the convexity dichotomy), <code>qou-brng</code> (linking-vs-self-energy amplitude).</p>
+<h2>🛑 CORRECTION to my own "What this does NOT establish" above — extending the grid does NOT make the class testable</h2>
+<p>The last bullet above reads: <em>"Three points are three points … extend the grid past
+<code>A = 4</code> … is what would change any of this, and this result raises its priority: it
+is now the only thing that can make the class testable at all."</em></p>
+<p><strong>That is wrong, and the same one-line argument I had just proved shows why.</strong>
+Nothing in the three-point statement depends on there being three points: the
+slopes of <code>c·x − f</code> are <code>c − s_j</code> on a grid of <strong>any</strong> size. Formalized as
+<code>deficitFun_antitone_iff_monotone</code> and <code>concaveDeficit_not_excludable_on_any_grid</code>
+(general <code>n</code>, <code>Fin (n+1)</code> grid, sorry-free, <code>lean</code>-direct exit 0) — the file is now
+13 declarations.</p>
+<p><strong>So no amount of extra data can exclude the class.</strong> It was never testable at any
+<code>n</code>, because membership is discrete convexity plus a bounded-slope condition, which
+is what the data itself establishes.</p>
+<p>What a fourth point <strong>does</strong> buy is real and unchanged from <code>qou-82mc</code> / <code>qou-zy94</code>:
+testing <strong>fixed</strong> shapes with more residuals, and locating the convex→concave turn
+that saturation requires and that three interior points provably cannot see. Those
+remain worth doing. They are just not a route to this class.</p>
+<p>Recorded rather than edited in place: the wrong recommendation is exactly the kind
+that gets quoted onward, and one of the two is the finding.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mbar",
+  "dcterms:title": "GAP: Inv R_q -- braiding eigenvalue + q-ext-deriv written over a field, ground ring is now Z[q,q^-1]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T22:44:34Z",
+  "dcterms:modified": "2026-08-18T20:58:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mbar--gap-inv-r-q-braiding-eigenvalue-q-ext-deriv-writte.md"
+  },
+  "dcterms:description": "Found by the ch1+ch2 elaboration sweep (qou-n4jv), 2026-08-17.\nAudit: docs/audits/2026-08-17-ch1-ch2-lean-sibling-elaboration-sweep.md (F1).\n\nR_q = LaurentPolynomial Z has NO Inv instance. Two files write x⁻¹ over it\nand therefore do not elaborate:\n  * quantum-observable-universes/braiding-eigenvalue-extraction.lean\n      BraidingEigenvalueData.anti_eq_neg_inv : lamAnti = -(lamSym)⁻¹   (line ~159)\n      hecke_polynomial_roots  (uses bed.q⁻¹)\n  * quantum-observable-universes/categorical-q-ext-deriv.lean  (line ~78)\n\nRoot cause, not a typo: braiding-eigenvalue-extraction's own docstring says\n'the rest is pure algebra over R (proved here without sorry)'. It was written\nover a field; the ground ring later became Z[q,q⁻¹]. In R_q the element q IS\ninvertible but a general element is not, and there is no ⁻¹ operation to write.\n\nWhy not patched inline: re-expressing the claims CHANGES WHAT IS STATED, so it\nis a content decision, not a repair. Candidate routes:\n  (a) state multiplicatively -- det_constraint (lamSym * lamAnti = -1) is\n      already a field of the structure and carries the same information;\n      drop anti_eq_neg_inv or restate it as lamSym * (-lamAnti) = 1;\n  (b) carry IsUnit lamSym + its inverse as explicit data;\n  (c) work over a localisation / Laurent field of fractions -- but that\n      reintroduces exactly the field assumption the corpus is trying to shed.\nPrefer (a): it needs no new hypotheses and matches the 'invertible, not\nnonzero' discipline the corpus already uses over rings.\n\nNOTE the lamSym/lamAnti names: these were λ_sym/λ_anti and collided with the\nleft-unitor notation λ_ (MonoidalCategory is opened). Renamed in 39f5f944.\nDo not rename them back."
+}

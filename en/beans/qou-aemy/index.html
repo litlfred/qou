@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge (qou-aemy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aemy",
+  "dcterms:title": "Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T07:07:51Z",
+  "dcterms:modified": "2026-08-10T08:20:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aemy--session-pick-up-stalled-agent-4884-pr-4884-prepare.md"
+  },
+  "dcterms:description": "Merged as `5cc389cfe5` (rebase-merge, 25 commits, branch preserved).\n\nThe authoring session stalled after the `qou-frch` commit with everything\npushed, so the science needed no change. The pickup found two genuine\ndefects; both are recorded here because both are recurring classes, not\none-offs.\n\n**1. A new library module was orphaned from the build graph.**\n`QOU.Archimedean.TowerHeightAttack` — 316 lines, 9 declarations, the whole\nof the PR's §2 — was imported by *nothing*. `lake build QOU` would never\nhave compiled it, so no later break in it could be caught. It type-checks\nstandalone, which is exactly why per-file `lean`-direct exit 0 hid the gap.\n\nGeneralisable lesson: **a per-file `lean`-direct pass does not prove a\nmodule is reachable.** Grep for importers as a separate step. This same\ndirectory-scoped-`git add` slip is recorded three times in that branch's\nown commit messages, and PR #4846 is triaging 795 unbuilt modules — so the\ncheck belongs in the routine, not in one agent's habits.\n\n**2. The stale-olean trap fires again after any rebase.**\nThe `lake-cache` branch was seeded 2026-08-07; `HyperbolicVolumeTranscendence`\nchanged 08-09 and the rebase moved across 381 further commits. Verifying\nagainst that cache would have repeated the exact error the authoring session\nhad already caught and documented mid-run.\n\nWhat worked: rebuild the import cone **from source** into a fresh olean dir.\nThe 118-module aggregator cone built clean, which additionally closed the\none verification checkbox the authoring session had left open (`QOU.Archimedean`\nwas only ever blocked by the cache predating `PauliWitness.lean`).\n\nCost note for whoever does this next: `PauliWitness/Witness12B` alone takes\n~30 min at 99% CPU, and the SessionStart `lean-build-bg.sh` hook races you\nfor cores — it respawns after `pkill`. It writes to a *different* mathlib\ntree (`content/.../lean/.lake/packages/mathlib`) than `lean-verify.sh` reads\n(`/home/user/qou/.lake/packages/mathlib`), so it does not corrupt results,\nonly slows them. That hook also errors on main: `lean-build-bg.sh: line 177:\nmathlib_local_available: command not found`.\n\n**Left open deliberately** (named in the PR, not absorbed): `qou-5wuz`\n(neither new witness records `q0Anchor`; `Q0_ANCHOR_MISSING` +2),\n`check-sidecars` P30 (both new producers bypass `WitnessBuilder` ⇒\n`PROV_MISSING`), and `qou-oflu` (the inherited `kappa-shell8` float64\noffender, still the only thing holding §4b red repo-wide).\n\n**Not obtained:** a Copilot review. Requested, nothing within the 15-minute\ncap. Merged on agent verification per the skill's timeout rule — stated\nrather than implied, since CI is `workflow_dispatch`-only and this PR\ncarried zero check runs."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-aemy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aemy--session-pick-up-stalled-agent-4884-pr-4884-prepare.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aemy--session-pick-up-stalled-agent-4884-pr-4884-prepare.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-aemy</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-9n6z/">PR #4884: merge (rebase-merge) after gate + reviews</a> <code>qou-9n6z</code></li><li><a href="../qou-f0dj/">PR #4884: request Copilot review + resolve comments</a> <code>qou-f0dj</code></li><li><a href="../qou-hz0e/">PR #4884: rebase 21 commits onto main (381 commits behind)</a> <code>qou-hz0e</code></li><li><a href="../qou-rok2/">PR #4884: verification gate — precision-gates, check-sidecars, lean-direct</a> <code>qou-rok2</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T07:07:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T08:20:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Merged as <code>5cc389cfe5</code> (rebase-merge, 25 commits, branch preserved).</p>
+<p>The authoring session stalled after the <code>qou-frch</code> commit with everything
+pushed, so the science needed no change. The pickup found two genuine
+defects; both are recorded here because both are recurring classes, not
+one-offs.</p>
+<p><strong>1. A new library module was orphaned from the build graph.</strong>
+<code>QOU.Archimedean.TowerHeightAttack</code> — 316 lines, 9 declarations, the whole
+of the PR's §2 — was imported by <em>nothing</em>. <code>lake build QOU</code> would never
+have compiled it, so no later break in it could be caught. It type-checks
+standalone, which is exactly why per-file <code>lean</code>-direct exit 0 hid the gap.</p>
+<p>Generalisable lesson: <strong>a per-file <code>lean</code>-direct pass does not prove a
+module is reachable.</strong> Grep for importers as a separate step. This same
+directory-scoped-<code>git add</code> slip is recorded three times in that branch's
+own commit messages, and PR #4846 is triaging 795 unbuilt modules — so the
+check belongs in the routine, not in one agent's habits.</p>
+<p><strong>2. The stale-olean trap fires again after any rebase.</strong>
+The <code>lake-cache</code> branch was seeded 2026-08-07; <code>HyperbolicVolumeTranscendence</code>
+changed 08-09 and the rebase moved across 381 further commits. Verifying
+against that cache would have repeated the exact error the authoring session
+had already caught and documented mid-run.</p>
+<p>What worked: rebuild the import cone <strong>from source</strong> into a fresh olean dir.
+The 118-module aggregator cone built clean, which additionally closed the
+one verification checkbox the authoring session had left open (<code>QOU.Archimedean</code>
+was only ever blocked by the cache predating <code>PauliWitness.lean</code>).</p>
+<p>Cost note for whoever does this next: <code>PauliWitness/Witness12B</code> alone takes
+~30 min at 99% CPU, and the SessionStart <code>lean-build-bg.sh</code> hook races you
+for cores — it respawns after <code>pkill</code>. It writes to a <em>different</em> mathlib
+tree (<code>content/.../lean/.lake/packages/mathlib</code>) than <code>lean-verify.sh</code> reads
+(<code>/home/user/qou/.lake/packages/mathlib</code>), so it does not corrupt results,
+only slows them. That hook also errors on main: <code>lean-build-bg.sh: line 177: mathlib_local_available: command not found</code>.</p>
+<p><strong>Left open deliberately</strong> (named in the PR, not absorbed): <code>qou-5wuz</code>
+(neither new witness records <code>q0Anchor</code>; <code>Q0_ANCHOR_MISSING</code> +2),
+<code>check-sidecars</code> P30 (both new producers bypass <code>WitnessBuilder</code> ⇒
+<code>PROV_MISSING</code>), and <code>qou-oflu</code> (the inherited <code>kappa-shell8</code> float64
+offender, still the only thing holding §4b red repo-wide).</p>
+<p><strong>Not obtained:</strong> a Copilot review. Requested, nothing within the 15-minute
+cap. Merged on agent verification per the skill's timeout rule — stated
+rather than implied, since CI is <code>workflow_dispatch</code>-only and this PR
+carried zero check runs.</p>
+
+</section>
+</body>
+</html>

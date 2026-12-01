@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages (qou-ldcp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ldcp",
+  "dcterms:title": "lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-01T09:55:01Z",
+  "dcterms:modified": "2026-12-01T09:55:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md"
+  },
+  "dcterms:description": "Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.\n\n## Symptom\n`scripts/lean-direct-cone.sh QOU.MassTheory.MTower.ColourFidelity` failed with\n`unknown module prefix 'Mathlib'`. Search path printed: only\n`folio/quantum-observable-universe/lean/.lake/build/lib/lean` and the toolchain lib.\n\n## Cause\nLines 42-48 build LEAN_PATH from `$ROOT/.lake/packages/*/.lake/build/lib/lean` and\n`$ROOT/folio/*/lean/.lake/build/lib/lean`. In this container the Mathlib/Batteries/Aesop/Qq\noleans live under `folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean`\n(the paper Lake workspace), and `$ROOT/.lake/packages` does not exist. So no package dir is added.\n\n## Workaround used\nSet LEAN_PATH by hand from `$LEANDIR/.lake/build/lib/lean` plus\n`$LEANDIR/.lake/packages/*/.lake/build/lib/lean`, then `lean -DautoImplicit=false -s 65536 <f> -o <olean>`.\n\n## Proposed fix (not applied)\nAlso glob `$LEANDIR/.lake/packages/*/.lake/build/lib/lean` (dedup). Check `scripts/lean-direct-env.sh`\nand the sweep scripts for the same assumption. Measure before fixing which tree the session-start\nrestore populates (root vs paper), since that decides which glob is primary."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ldcp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ldcp</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-12-01T09:55:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-12-01T09:55:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.</p>
+<h2>Symptom</h2>
+<p><code>scripts/lean-direct-cone.sh QOU.MassTheory.MTower.ColourFidelity</code> failed with
+<code>unknown module prefix 'Mathlib'</code>. Search path printed: only
+<code>folio/quantum-observable-universe/lean/.lake/build/lib/lean</code> and the toolchain lib.</p>
+<h2>Cause</h2>
+<p>Lines 42-48 build LEAN_PATH from <code>$ROOT/.lake/packages/*/.lake/build/lib/lean</code> and
+<code>$ROOT/folio/*/lean/.lake/build/lib/lean</code>. In this container the Mathlib/Batteries/Aesop/Qq
+oleans live under <code>folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean</code>
+(the paper Lake workspace), and <code>$ROOT/.lake/packages</code> does not exist. So no package dir is added.</p>
+<h2>Workaround used</h2>
+<p>Set LEAN_PATH by hand from <code>$LEANDIR/.lake/build/lib/lean</code> plus
+<code>$LEANDIR/.lake/packages/*/.lake/build/lib/lean</code>, then <code>lean -DautoImplicit=false -s 65536 &#x3C;f> -o &#x3C;olean></code>.</p>
+<h2>Proposed fix (not applied)</h2>
+<p>Also glob <code>$LEANDIR/.lake/packages/*/.lake/build/lib/lean</code> (dedup). Check <code>scripts/lean-direct-env.sh</code>
+and the sweep scripts for the same assumption. Measure before fixing which tree the session-start
+restore populates (root vs paper), since that decides which glob is primary.</p>
+
+</section>
+</body>
+</html>

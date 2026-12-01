@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other (qou-vvv4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vvv4",
+  "dcterms:title": "The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:42:14Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vvv4--the-hadronic-melt-is-recorded-at-three-different-p.md"
+  },
+  "dcterms:description": "## Measured 2026-08-30 — the mechanism, and what it does to the melt\n\nPR #6270. Probe `computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py` (19/19),\nLean `QOU/Hecke/WedderburnWeightDegeneracy{,Real}.lean` (13 theorems, sorry-free, axioms clean).\n\n**The Gram determinant IS the Wedderburn product.** Measured, not assumed:\n\n    det G(u) / (y_(3) * y_(2,1)^4 * y_(1^3))|_{z=z_C}\n      = -(u^4+1)^2 (u^2-u+1)^6 (u^2+u+1)^6 (u^4-u^2+1)^6 / u^28\n\nno positive real zero, no positive real pole. So on u>0 every degeneracy of the\ncorpus Gram is a weight vanishing, and the recorded factorisation is explained:\n`(u^3+u-1)^5` is `z_C = q` (kills y_(2,1) at d^2=4, plus y_(1^3) at 1);\n`(u^3+u^2+1)^5` is `z_C = -1/q` (y_(2,1) at 4, plus y_(3) at 1). Multiplicity 5\nis d^2 bookkeeping — 5 of the 6 dimensions of the regular representation.\n\n**Under convention D there is no degeneracy at any real q.**\n`y_(2,1)(z_D) = q^2/(q^2+1)^2 > 0`; `y_(1^3)(z_D) = 0` identically (the D\nradical, = `gramMatrixD_det_eq_zero`); `y_(3)(z_D) = (q^4+1)/(q^2+1)^2`; sum = 1.\nScope-(b) with the invariant cited. Scope-(a) for \"no hadronic melt\" generally —\nthis excludes the Wedderburn/Gram route only.\n\n**The two sibling blocks disagree, and the theorem block is the right one.**\n`spectrahedral-phase-collapse-melt.md` says threshold `q = psi ~ 1.4655` and\n\"heated past\"; the theorem + its sorry-free Lean give `u = 1/psi` with\n`u = sqrt(q)`, so `q = 1/psi^2 ~ 0.4656`, and the melt hypothesis is\n`u^3+u-1 < 0`, i.e. BELOW. Measured: y_(2,1)(z_C) < 0 for u < 1/psi, > 0 above,\n= 0.2809 at the proton pin. NOT FIXED — needs an author decision about what the\nmelt block was trying to say. No `content/` touched.\n\n**Three \"supergolden\" points, not one.** `u = 1/psi` (Gram, convention C);\n`q = psi` (z_D = 1, tr_M collapses onto the counit); `u = -psi` (detFactor4,\noutside the regime). I hypothesised the first two were the same point and\nchecked; they are not. Recorded as refuted rather than dropped.\n\n**Strengthening of an existing corpus claim.** `qbeta-counit-closed-form.md`\nsays the trivial loop value \"is never attained on the substrate\" — about q_0.\nMeasured: `z_C = u/(u^2+1) <= 1/2` for ALL u>0, so under C eps = tr_M is\nunreachable at EVERY q.\n\n**Cross-check gained for free:** the derived `y_(1^3)(z)` reproduces the\n2026-08-26 audit's form exactly, though that audit solved for it from the\ndescent condition and this solves the character-table system.\n\n### Wrong turns, recorded\n\n1. First det-vs-Wedderburn run declared `u` without `positive=True`, so\n   `sqrt(u^2)` never simplified and the ratio came back carrying spurious\n   `(u^3+u-1)^5` and `(u-1)` — it LOOKED like the prediction had failed.\n2. Started from the hypothesis that `z_D = 1` (q = psi) was the same point as\n   the Gram collapse (u = 1/psi). It is not; refuted before it was written down.\n\n### Still open\n\n- The melt block's location + direction: author decision, untouched here.\n- Whether any convention-D transition exists by a NON-Wedderburn mechanism\n  (SDP feasibility boundary not driven by weight vanishing, higher-n block,\n  archimedean bound). Nothing here bears on it.\n\n\n## 2026-08-30 — the melt block IS corrected (owner authorised)\n\nOwner said \"work the block correction\". Done in `3b5dc46a30`, PR #6270.\n\nCorrecting the number alone was NOT sufficient, and that is the finding:\n\n- The block implied a monotone ladder (molecules ~1.045/1.17, then nucleons).\n  The molecular thresholds are ABOVE q_0 = 1.10998; the corrected hadronic one\n  is BELOW it, at 1/psi^2 = 0.4656. Opposite directions in q. The block now\n  says so explicitly instead of implying one sequence.\n- Under convention C there is NO Gram degeneracy above the substrate at all —\n  the parent says it outright. Grepped: this block was the ONLY place in the\n  corpus asserting a q > q_0 hadronic threshold. So \"dissolution by heating\"\n  had nothing behind it and could not be repaired by renumbering.\n- Gain: it stops contradicting `rem:deconfinement-golden-threshold` too\n  (q_gold = 1/phi^2 = 0.382, also below q_0). Corrected, the two are ordered\n  0.4656 then 0.382 as q descends — the hierarchy the block's title promises.\n  Added as a `uses` edge.\n- Added a Scope paragraph: convention-C only; under D the (2,1) weight is\n  q^2/(q^2+1)^2 > 0 for all real q, so the degeneracy has no canonical\n  counterpart. Fixing the number does not make the block canonical.\n\n**No temperature verb used.** The q-to-T orientation is genuinely unsettled —\nbeaned separately as `qou-re90` — so \"cooled past\" would have picked a side.\n\n**Left alone deliberately:** the molecular thresholds 1.045 / 1.17. No source\nfor them anywhere in `content/` or `computations/`; the Lean marks that claim\nDEFERRED and mis-cites it to the parent block when it lives here. They carry\nthe same u-vs-q risk that caused this defect. Not mine to guess at.\n\nVerification: pipeline render exit 0; `run-validate` exit 0 \"Valid\" with the new\ncross-ref RESOLVING (absent from the undefined-xref warning); qa-sweep 0/0/0\nwith all 8 mechanical criteria refreshed at 0 findings; grep battery + expository\npass clean.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Implementation & Witness Progress (PR #8261)\n- Branch: `qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4` (`215564fea0bbd17193637e08e9f87df6e0ac73b7`), PR: `litlfred/qou#8261`\n- Lean 4 module: `folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean` (0 sorry, 0 axioms, 0 vacuity findings)\n- Probe & witness: `computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py` -> `computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json` (`allPassed: true`, `scriptHash: 6d6a6f5a2d13`, `scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vvv4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vvv4--the-hadronic-melt-is-recorded-at-three-different-p.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vvv4--the-hadronic-melt-is-recorded-at-three-different-p.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vvv4</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:42:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-08-30 — the mechanism, and what it does to the melt</h2>
+<p>PR #6270. Probe <code>computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py</code> (19/19),
+Lean <code>QOU/Hecke/WedderburnWeightDegeneracy{,Real}.lean</code> (13 theorems, sorry-free, axioms clean).</p>
+<p><strong>The Gram determinant IS the Wedderburn product.</strong> Measured, not assumed:</p>
+<pre><code>det G(u) / (y_(3) * y_(2,1)^4 * y_(1^3))|_{z=z_C}
+  = -(u^4+1)^2 (u^2-u+1)^6 (u^2+u+1)^6 (u^4-u^2+1)^6 / u^28
+</code></pre>
+<p>no positive real zero, no positive real pole. So on u>0 every degeneracy of the
+corpus Gram is a weight vanishing, and the recorded factorisation is explained:
+<code>(u^3+u-1)^5</code> is <code>z_C = q</code> (kills y_(2,1) at d^2=4, plus y_(1^3) at 1);
+<code>(u^3+u^2+1)^5</code> is <code>z_C = -1/q</code> (y_(2,1) at 4, plus y_(3) at 1). Multiplicity 5
+is d^2 bookkeeping — 5 of the 6 dimensions of the regular representation.</p>
+<p><strong>Under convention D there is no degeneracy at any real q.</strong>
+<code>y_(2,1)(z_D) = q^2/(q^2+1)^2 > 0</code>; <code>y_(1^3)(z_D) = 0</code> identically (the D
+radical, = <code>gramMatrixD_det_eq_zero</code>); <code>y_(3)(z_D) = (q^4+1)/(q^2+1)^2</code>; sum = 1.
+Scope-(b) with the invariant cited. Scope-(a) for "no hadronic melt" generally —
+this excludes the Wedderburn/Gram route only.</p>
+<p><strong>The two sibling blocks disagree, and the theorem block is the right one.</strong>
+<code>spectrahedral-phase-collapse-melt.md</code> says threshold <code>q = psi ~ 1.4655</code> and
+"heated past"; the theorem + its sorry-free Lean give <code>u = 1/psi</code> with
+<code>u = sqrt(q)</code>, so <code>q = 1/psi^2 ~ 0.4656</code>, and the melt hypothesis is
+<code>u^3+u-1 &#x3C; 0</code>, i.e. BELOW. Measured: y_(2,1)(z_C) &#x3C; 0 for u &#x3C; 1/psi, > 0 above,
+= 0.2809 at the proton pin. NOT FIXED — needs an author decision about what the
+melt block was trying to say. No <code>content/</code> touched.</p>
+<p><strong>Three "supergolden" points, not one.</strong> <code>u = 1/psi</code> (Gram, convention C);
+<code>q = psi</code> (z_D = 1, tr_M collapses onto the counit); <code>u = -psi</code> (detFactor4,
+outside the regime). I hypothesised the first two were the same point and
+checked; they are not. Recorded as refuted rather than dropped.</p>
+<p><strong>Strengthening of an existing corpus claim.</strong> <code>qbeta-counit-closed-form.md</code>
+says the trivial loop value "is never attained on the substrate" — about q_0.
+Measured: <code>z_C = u/(u^2+1) &#x3C;= 1/2</code> for ALL u>0, so under C eps = tr_M is
+unreachable at EVERY q.</p>
+<p><strong>Cross-check gained for free:</strong> the derived <code>y_(1^3)(z)</code> reproduces the
+2026-08-26 audit's form exactly, though that audit solved for it from the
+descent condition and this solves the character-table system.</p>
+<h3>Wrong turns, recorded</h3>
+<ol>
+<li>First det-vs-Wedderburn run declared <code>u</code> without <code>positive=True</code>, so
+<code>sqrt(u^2)</code> never simplified and the ratio came back carrying spurious
+<code>(u^3+u-1)^5</code> and <code>(u-1)</code> — it LOOKED like the prediction had failed.</li>
+<li>Started from the hypothesis that <code>z_D = 1</code> (q = psi) was the same point as
+the Gram collapse (u = 1/psi). It is not; refuted before it was written down.</li>
+</ol>
+<h3>Still open</h3>
+<ul>
+<li>The melt block's location + direction: author decision, untouched here.</li>
+<li>Whether any convention-D transition exists by a NON-Wedderburn mechanism
+(SDP feasibility boundary not driven by weight vanishing, higher-n block,
+archimedean bound). Nothing here bears on it.</li>
+</ul>
+<h2>2026-08-30 — the melt block IS corrected (owner authorised)</h2>
+<p>Owner said "work the block correction". Done in <code>3b5dc46a30</code>, PR #6270.</p>
+<p>Correcting the number alone was NOT sufficient, and that is the finding:</p>
+<ul>
+<li>The block implied a monotone ladder (molecules ~1.045/1.17, then nucleons).
+The molecular thresholds are ABOVE q_0 = 1.10998; the corrected hadronic one
+is BELOW it, at 1/psi^2 = 0.4656. Opposite directions in q. The block now
+says so explicitly instead of implying one sequence.</li>
+<li>Under convention C there is NO Gram degeneracy above the substrate at all —
+the parent says it outright. Grepped: this block was the ONLY place in the
+corpus asserting a q > q_0 hadronic threshold. So "dissolution by heating"
+had nothing behind it and could not be repaired by renumbering.</li>
+<li>Gain: it stops contradicting <code>rem:deconfinement-golden-threshold</code> too
+(q_gold = 1/phi^2 = 0.382, also below q_0). Corrected, the two are ordered
+0.4656 then 0.382 as q descends — the hierarchy the block's title promises.
+Added as a <code>uses</code> edge.</li>
+<li>Added a Scope paragraph: convention-C only; under D the (2,1) weight is
+q^2/(q^2+1)^2 > 0 for all real q, so the degeneracy has no canonical
+counterpart. Fixing the number does not make the block canonical.</li>
+</ul>
+<p><strong>No temperature verb used.</strong> The q-to-T orientation is genuinely unsettled —
+beaned separately as <code>qou-re90</code> — so "cooled past" would have picked a side.</p>
+<p><strong>Left alone deliberately:</strong> the molecular thresholds 1.045 / 1.17. No source
+for them anywhere in <code>content/</code> or <code>computations/</code>; the Lean marks that claim
+DEFERRED and mis-cites it to the parent block when it lives here. They carry
+the same u-vs-q risk that caused this defect. Not mine to guess at.</p>
+<p>Verification: pipeline render exit 0; <code>run-validate</code> exit 0 "Valid" with the new
+cross-ref RESOLVING (absent from the undefined-xref warning); qa-sweep 0/0/0
+with all 8 mechanical criteria refreshed at 0 findings; grep battery + expository
+pass clean.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Implementation &#x26; Witness Progress (PR #8261)</h2>
+<ul>
+<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code>), PR: <code>litlfred/qou#8261</code></li>
+<li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
+<li>Probe &#x26; witness: <code>computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py</code> -> <code>computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: 6d6a6f5a2d13</code>, <code>scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

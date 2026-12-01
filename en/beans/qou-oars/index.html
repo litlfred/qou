@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agy: fetch and ingest open-access sources on how quantum resonance happens (Dyatlov-Zworski, Zworski survey, Kuchment, Joannopoulos et al., Jensen-Nenciu) (qou-oars)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oars",
+  "dcterms:title": "Agy: fetch and ingest open-access sources on how quantum resonance happens (Dyatlov-Zworski, Zworski survey, Kuchment, Joannopoulos et al., Jensen-Nenciu)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T20:50:00Z",
+  "dcterms:modified": "2026-11-28T21:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oars--agy-ingest-oa-quantum-resonance-sources.md"
+  },
+  "dcterms:description": "**For agy.** Owner request 2026-11-28: \"What do we need from the on how quantum resonance happens?\" then \"Bean it up for anti-gravity retrieve and ingest\". List supplied by the thread \"Prove coherent q-tower structure survives collisions\", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.\n\n## Papers\n- [x] **S. Dyatlov, M. Zworski**, *Mathematical Theory of Scattering Resonances*, AMS GSM 200 (2019). No key yet. The authors host a free draft: start at https://math.mit.edu/~dyatlov/res/ (URL given by the collisions thread, not verified from here; take the final draft PDF linked there). Resonances as poles of the meromorphically continued resolvent: the mathematician's definition.\n- [x] **M. Zworski**, *Mathematical study of scattering resonances*, Bull. Math. Sci. 7 (2017). No key yet. OA: https://arxiv.org/abs/1609.03550 . Short survey of the same theory; the fallback if the book draft is gone.\n- [x] **P. Kuchment**, *An overview of periodic elliptic operators*, Bull. AMS 53 (2016) 343-414. No key yet. OA: https://arxiv.org/abs/1510.00971 . Floquet-Bloch theory, band structure for periodic (crystal) operators.\n- [x] **J. D. Joannopoulos, S. G. Johnson, J. N. Winn, R. D. Meade**, *Photonic Crystals: Molding the Flow of Light*, 2nd ed. (Princeton 2008). No key yet. Free PDF from the authors: http://ab-initio.mit.edu/book/ . A photon on a periodic lattice, band gaps.\n- [x] **A. Jensen, G. Nenciu**, *On the Fermi golden rule: degenerate eigenvalues*. No key yet. The arXiv id math-ph/0605009 could not be confirmed; the paper is free on mp_arc as preprint 06-157: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157 (and the Aalborg repository, https://vbn.aau.dk/en/publications/on-the-fermi-golden-rule-degenerate-eigenvalues ). Their companion *Fermi golden rule, threshold, resonance, exponential decay* is mp_arc 05-148: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148 . Rigorous golden rule. Use the journal version's citation once found.\n\n## No open-access copy (cite only, not filed)\n- G. Breit, E. Wigner, *Capture of slow neutrons*, Phys. Rev. 49 (1936) 519.\n- M. Kashiwara, *On crystal bases of the q-analogue of universal enveloping algebras*, Duke Math. J. 63 (1991) 465.\n\n## Already held (skip)\n`arxiv-math-9806163v1` (weights of Markov traces), `arxiv-0911.4494v2` (geometry of Markov traces), `arxiv-2604.05244v1` (Floquet sidebands).\n\n## How to ingest (each paper)\n1. Download the PDF from the OA link above (never a paywalled copy, never a shadow-library mirror). Prefer the newest arXiv version; record the version.\n2. Put it in `library/<doc-id>/` (arXiv: `library/arxiv-<id>v<N>/`, matching the existing `arxiv-2012.00062v3` layout), then run the library intake pipeline (skill `document-intake`, which delegates arXiv papers to `paper-importer`): folio-assistant `pdf-structure.py` + `extract-candidates.py`, then `python3 scripts/summarize-library.py --apply` so `library/INDEX.md` gets its row.\n3. Add a `library` block (`docId`, `dir`, `pdf`, `arxiv` where it has one) to the paper's `folio/references/<key>.json`, creating the reference entry if the key below says \"no key yet\".\n4. Tick the paper here, and leave a one-line note on the consuming work item or PR named in its row.\n5. One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.\n\nWhy Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see `qou-agth`, `qou-cb98`), so the fetch cannot be done there. Owner ruling 2026-11-21 (`docs/coordination/owner-rulings.md`): resource-limited work goes to a work item for Antigravity.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:35:00Z)\n- **Holder:** Sibling 14 (`8b8d6ac5`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`\n- **Branch:** `claude/library-ingest-oars-quantum-resonance-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10172 (6 open-access quantum resonance sources) (`81a92c378583ef1c1dd14d500b6419dfffa3c964`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-oars/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Agy: fetch and ingest open-access sources on how quantum resonance happens (Dyatlov-Zworski, Zworski survey, Kuchment, Joannopoulos et al., Jensen-Nenciu)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oars--agy-ingest-oa-quantum-resonance-sources.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oars--agy-ingest-oa-quantum-resonance-sources.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oars</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-28T20:50:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:55:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>For agy.</strong> Owner request 2026-11-28: "What do we need from the on how quantum resonance happens?" then "Bean it up for anti-gravity retrieve and ingest". List supplied by the thread "Prove coherent q-tower structure survives collisions", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.</p>
+<h2>Papers</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>S. Dyatlov, M. Zworski</strong>, <em>Mathematical Theory of Scattering Resonances</em>, AMS GSM 200 (2019). No key yet. The authors host a free draft: start at <a href="https://math.mit.edu/~dyatlov/res/">https://math.mit.edu/~dyatlov/res/</a> (URL given by the collisions thread, not verified from here; take the final draft PDF linked there). Resonances as poles of the meromorphically continued resolvent: the mathematician's definition.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>M. Zworski</strong>, <em>Mathematical study of scattering resonances</em>, Bull. Math. Sci. 7 (2017). No key yet. OA: <a href="https://arxiv.org/abs/1609.03550">https://arxiv.org/abs/1609.03550</a> . Short survey of the same theory; the fallback if the book draft is gone.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>P. Kuchment</strong>, <em>An overview of periodic elliptic operators</em>, Bull. AMS 53 (2016) 343-414. No key yet. OA: <a href="https://arxiv.org/abs/1510.00971">https://arxiv.org/abs/1510.00971</a> . Floquet-Bloch theory, band structure for periodic (crystal) operators.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>J. D. Joannopoulos, S. G. Johnson, J. N. Winn, R. D. Meade</strong>, <em>Photonic Crystals: Molding the Flow of Light</em>, 2nd ed. (Princeton 2008). No key yet. Free PDF from the authors: <a href="http://ab-initio.mit.edu/book/">http://ab-initio.mit.edu/book/</a> . A photon on a periodic lattice, band gaps.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>A. Jensen, G. Nenciu</strong>, <em>On the Fermi golden rule: degenerate eigenvalues</em>. No key yet. The arXiv id math-ph/0605009 could not be confirmed; the paper is free on mp_arc as preprint 06-157: <a href="https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157">https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157</a> (and the Aalborg repository, <a href="https://vbn.aau.dk/en/publications/on-the-fermi-golden-rule-degenerate-eigenvalues">https://vbn.aau.dk/en/publications/on-the-fermi-golden-rule-degenerate-eigenvalues</a> ). Their companion <em>Fermi golden rule, threshold, resonance, exponential decay</em> is mp_arc 05-148: <a href="https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148">https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148</a> . Rigorous golden rule. Use the journal version's citation once found.</li>
+</ul>
+<h2>No open-access copy (cite only, not filed)</h2>
+<ul>
+<li>G. Breit, E. Wigner, <em>Capture of slow neutrons</em>, Phys. Rev. 49 (1936) 519.</li>
+<li>M. Kashiwara, <em>On crystal bases of the q-analogue of universal enveloping algebras</em>, Duke Math. J. 63 (1991) 465.</li>
+</ul>
+<h2>Already held (skip)</h2>
+<p><code>arxiv-math-9806163v1</code> (weights of Markov traces), <code>arxiv-0911.4494v2</code> (geometry of Markov traces), <code>arxiv-2604.05244v1</code> (Floquet sidebands).</p>
+<h2>How to ingest (each paper)</h2>
+<ol>
+<li>Download the PDF from the OA link above (never a paywalled copy, never a shadow-library mirror). Prefer the newest arXiv version; record the version.</li>
+<li>Put it in <code>library/&#x3C;doc-id>/</code> (arXiv: <code>library/arxiv-&#x3C;id>v&#x3C;N>/</code>, matching the existing <code>arxiv-2012.00062v3</code> layout), then run the library intake pipeline (skill <code>document-intake</code>, which delegates arXiv papers to <code>paper-importer</code>): folio-assistant <code>pdf-structure.py</code> + <code>extract-candidates.py</code>, then <code>python3 scripts/summarize-library.py --apply</code> so <code>library/INDEX.md</code> gets its row.</li>
+<li>Add a <code>library</code> block (<code>docId</code>, <code>dir</code>, <code>pdf</code>, <code>arxiv</code> where it has one) to the paper's <code>folio/references/&#x3C;key>.json</code>, creating the reference entry if the key below says "no key yet".</li>
+<li>Tick the paper here, and leave a one-line note on the consuming work item or PR named in its row.</li>
+<li>One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.</li>
+</ol>
+<p>Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see <code>qou-agth</code>, <code>qou-cb98</code>), so the fetch cannot be done there. Owner ruling 2026-11-21 (<code>docs/coordination/owner-rulings.md</code>): resource-limited work goes to a work item for Antigravity.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:35:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 14 (<code>8b8d6ac5</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes</code></li>
+<li><strong>Branch:</strong> <code>claude/library-ingest-oars-quantum-resonance-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10172 (6 open-access quantum resonance sources) (<code>81a92c378583ef1c1dd14d500b6419dfffa3c964</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

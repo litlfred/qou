@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retire the opaque wedderburnEmbed: delete it, and repoint every surface that called it opaque (qou-kp2z)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kp2z",
+  "dcterms:title": "Retire the opaque wedderburnEmbed: delete it, and repoint every surface that called it opaque",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T17:12:41Z",
+  "dcterms:modified": "2026-09-26T11:03:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kp2z--retire-the-opaque-wedderburnembed-delete-it-and-re.md"
+  },
+  "dcterms:description": "Follow-up to `qou-usol`, which built `wedderburnEmbedOf` but left the `opaque`\nit replaced standing. `opaque` is not free notation: it is irreducible *and* it\nreports in `#print axioms`, so the declaration stood as a fourth standing axiom\nin the Hecke layer for as long as it existed.\n\n## What was measured before touching anything\n\nOn merged `main` at `7e75622`, comment-stripped scan of every non-`.lake` Lean\nsource: **zero** term-level uses of `wedderburnEmbed`. The sole occurrence was\nthe declaration itself. `scripts/lean-axiom-guard.py` never names it, so there\nwas no allow-list entry to retire. The axiom was being paid for by nobody —\nthe cheapest case to remove, and the easiest to leave standing forever.\n\nA second thing fell out of that scan. `MarkovTrace.lean`'s module doc\nadvertised `wenzlBridge` as\n`markovTrace n (wedderburnEmbed x) = Σ_λ y_λ(q_0) · trace (x λ)`. The theorem\nis `markovTraceOnWedderburn x = Σ_λ y_λ(q_0) · trace (x λ) := rfl` — an\nunfolding lemma whose left-hand side *is* that sum by definition. The doc\ndescribed a materially stronger statement (relating `markovTrace` on the global\nmatrix algebra to the block sum) that is proved nowhere. Corrected in place.\n\n## What this changed, and what it did not\n\nDeleted the `opaque` and repointed seven surfaces: the two Lean prose sites in\n`MarkovTrace.lean`, the module doc and open-port note in `Wedderburn.lean`, the\nintro and docstring in `WedderburnConstruction.lean`, the `QOU.lean`\nregistration comment, `docs/audits/2026-08-21-wedderburn-instance-artin-scoping.md`,\nand the reader-facing block `unified-iterative-correction-proof.md`.\n\nThe block is the one that mattered. `qou-qb7p` gave **three** reasons the\n`(2,1)` clause could not be discharged; two are now retired (opaque,\nfourth-axiom) and **one is untouched**: the constructed map has the same type\n`⊕_λ M_{f^λ} → M_{n!}`, assembling blocks into one matrix rather than splitting\none block's scalar `C_{(2,1)}` into three coefficients. Building the map\nchanged its *status*, not its *direction* or *arity*. The clause therefore\nremains an open obligation, and the block now says which reason survived —\na reader must not read \"the embedding was built\" as \"the clause was\ndischarged\".\n\n`qbeta_wedderburn_bridge_probe.py` asserted the opaque *exists*\n(`src.count(\"opaque wedderburnEmbed\") == 1`), so deleting it would have taken\nthat gate red. Inverted rather than deleted: it now measures the new state,\nretains the two retired facts as dated history, and keeps the shape objection\nas the fact carrying the conclusion. Its scan was also hardened — the old\nbacktick filter counted every doc mention as a use, including the retirement\nnote itself; it now strips Lean comments properly, which is the only version\nthat would actually catch a real use.\n\n## Gates\n\n- `lean`-direct exit 0 on `Wedderburn.lean` and `WedderburnConstruction.lean`.\n- `lean-direct-cone.sh QOU.HeckeAlgebra.Wedderburn` — 7 modules, 0 errors.\n- Axiom footprints of `wenzlBridge`, `markovTraceOnWedderburn` and\n  `markovTrace_zero` **identical** to the pre-deletion baseline. That was the\n  named falsifier: had any footprint or elaboration moved, something did consume\n  the opaque and the change would have had to be a migration. It did not fire.\n- `qbeta_wedderburn_bridge_probe.py` 9/9; `probe-float64-guard.py --diff` clean\n  (1 of 8 changed files in scope); `lean-orphan-audit.ts --diff` clean.\n\n## Not verified, and why\n\n`MarkovTrace.lean` cannot be recompiled by `lean`-direct against the restored\nolean snapshot: 21 errors, all \"already been declared\". The cause is snapshot\nstaleness, not a source defect — `JonesMarkovWenzl.olean` is dated 2026-07-02\nand was built when that module still imported `MarkovTrace`; the source (last\nchanged 2026-08-26, `22013eb256`) no longer does, and a BFS over source imports\nfinds no cycle. My edits there are comment-only and provably inert: the\nline/column-normalised error set is byte-identical, 21 messages before and\nafter. Same class as the `seminormalDim_pos'` staleness hit during `qou-usol`.\n\n## Correction to PR #6848\n\nThat PR's body said \"Two doc-comment references remain (both in\n`MarkovTrace.lean`)\". Wrong — stated from memory rather than from a grep.\nThere were seven non-bean surfaces, one of which was a live gate. An agent\ntrusting that sentence would have shipped a red probe."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kp2z/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Retire the opaque wedderburnEmbed: delete it, and repoint every surface that called it opaque</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kp2z--retire-the-opaque-wedderburnembed-delete-it-and-re.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kp2z--retire-the-opaque-wedderburnembed-delete-it-and-re.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kp2z</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T17:12:41Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-up to <code>qou-usol</code>, which built <code>wedderburnEmbedOf</code> but left the <code>opaque</code>
+it replaced standing. <code>opaque</code> is not free notation: it is irreducible <em>and</em> it
+reports in <code>#print axioms</code>, so the declaration stood as a fourth standing axiom
+in the Hecke layer for as long as it existed.</p>
+<h2>What was measured before touching anything</h2>
+<p>On merged <code>main</code> at <code>7e75622</code>, comment-stripped scan of every non-<code>.lake</code> Lean
+source: <strong>zero</strong> term-level uses of <code>wedderburnEmbed</code>. The sole occurrence was
+the declaration itself. <code>scripts/lean-axiom-guard.py</code> never names it, so there
+was no allow-list entry to retire. The axiom was being paid for by nobody —
+the cheapest case to remove, and the easiest to leave standing forever.</p>
+<p>A second thing fell out of that scan. <code>MarkovTrace.lean</code>'s module doc
+advertised <code>wenzlBridge</code> as
+<code>markovTrace n (wedderburnEmbed x) = Σ_λ y_λ(q_0) · trace (x λ)</code>. The theorem
+is <code>markovTraceOnWedderburn x = Σ_λ y_λ(q_0) · trace (x λ) := rfl</code> — an
+unfolding lemma whose left-hand side <em>is</em> that sum by definition. The doc
+described a materially stronger statement (relating <code>markovTrace</code> on the global
+matrix algebra to the block sum) that is proved nowhere. Corrected in place.</p>
+<h2>What this changed, and what it did not</h2>
+<p>Deleted the <code>opaque</code> and repointed seven surfaces: the two Lean prose sites in
+<code>MarkovTrace.lean</code>, the module doc and open-port note in <code>Wedderburn.lean</code>, the
+intro and docstring in <code>WedderburnConstruction.lean</code>, the <code>QOU.lean</code>
+registration comment, <code>docs/audits/2026-08-21-wedderburn-instance-artin-scoping.md</code>,
+and the reader-facing block <code>unified-iterative-correction-proof.md</code>.</p>
+<p>The block is the one that mattered. <code>qou-qb7p</code> gave <strong>three</strong> reasons the
+<code>(2,1)</code> clause could not be discharged; two are now retired (opaque,
+fourth-axiom) and <strong>one is untouched</strong>: the constructed map has the same type
+<code>⊕_λ M_{f^λ} → M_{n!}</code>, assembling blocks into one matrix rather than splitting
+one block's scalar <code>C_{(2,1)}</code> into three coefficients. Building the map
+changed its <em>status</em>, not its <em>direction</em> or <em>arity</em>. The clause therefore
+remains an open obligation, and the block now says which reason survived —
+a reader must not read "the embedding was built" as "the clause was
+discharged".</p>
+<p><code>qbeta_wedderburn_bridge_probe.py</code> asserted the opaque <em>exists</em>
+(<code>src.count("opaque wedderburnEmbed") == 1</code>), so deleting it would have taken
+that gate red. Inverted rather than deleted: it now measures the new state,
+retains the two retired facts as dated history, and keeps the shape objection
+as the fact carrying the conclusion. Its scan was also hardened — the old
+backtick filter counted every doc mention as a use, including the retirement
+note itself; it now strips Lean comments properly, which is the only version
+that would actually catch a real use.</p>
+<h2>Gates</h2>
+<ul>
+<li><code>lean</code>-direct exit 0 on <code>Wedderburn.lean</code> and <code>WedderburnConstruction.lean</code>.</li>
+<li><code>lean-direct-cone.sh QOU.HeckeAlgebra.Wedderburn</code> — 7 modules, 0 errors.</li>
+<li>Axiom footprints of <code>wenzlBridge</code>, <code>markovTraceOnWedderburn</code> and
+<code>markovTrace_zero</code> <strong>identical</strong> to the pre-deletion baseline. That was the
+named falsifier: had any footprint or elaboration moved, something did consume
+the opaque and the change would have had to be a migration. It did not fire.</li>
+<li><code>qbeta_wedderburn_bridge_probe.py</code> 9/9; <code>probe-float64-guard.py --diff</code> clean
+(1 of 8 changed files in scope); <code>lean-orphan-audit.ts --diff</code> clean.</li>
+</ul>
+<h2>Not verified, and why</h2>
+<p><code>MarkovTrace.lean</code> cannot be recompiled by <code>lean</code>-direct against the restored
+olean snapshot: 21 errors, all "already been declared". The cause is snapshot
+staleness, not a source defect — <code>JonesMarkovWenzl.olean</code> is dated 2026-07-02
+and was built when that module still imported <code>MarkovTrace</code>; the source (last
+changed 2026-08-26, <code>22013eb256</code>) no longer does, and a BFS over source imports
+finds no cycle. My edits there are comment-only and provably inert: the
+line/column-normalised error set is byte-identical, 21 messages before and
+after. Same class as the <code>seminormalDim_pos'</code> staleness hit during <code>qou-usol</code>.</p>
+<h2>Correction to PR #6848</h2>
+<p>That PR's body said "Two doc-comment references remain (both in
+<code>MarkovTrace.lean</code>)". Wrong — stated from memory rather than from a grep.
+There were seven non-bean surfaces, one of which was a live gate. An agent
+trusting that sentence would have shipped a red probe.</p>
+
+</section>
+</body>
+</html>

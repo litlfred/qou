@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wgyz",
+  "dcterms:title": "SF10: complex-amplitude (Sabra) phase probe — does phase decorrelation help or hurt the per-amplitude modulus bounds? (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T03:53:59Z",
+  "dcterms:modified": "2026-08-15T04:08:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wgyz--sf10-complex-amplitude-sabra-phase-probe-does-phas.md"
+  },
+  "dcterms:description": ""
+}

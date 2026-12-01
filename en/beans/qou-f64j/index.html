@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DONE — the diagnosis was WRONG. Complex literals were already covered; CALL ARGUMENTS were not, and the guard reported CLEAN on seven of them (qou-f64j)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f64j",
+  "dcterms:title": "DONE — the diagnosis was WRONG. Complex literals were already covered; CALL ARGUMENTS were not, and the guard reported CLEAN on seven of them",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T17:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f64j--the-float64-guard-misses-complex-literals-like-1j.md"
+  },
+  "dcterms:description": "## ✅ DONE 2026-08-10 — and this bean's own diagnosis was wrong\n\nFix on **#4777**, which owns the guard (`2f8631197f`); this bean and the probe\nrepair are on #4701. Measured in place on the gates branch at `c9078fbcb7`,\nagainst `origin/main` **`1b8b30758b`**.\n\n**D1 was already implemented.** `visit_Constant` has a `complex` branch: `0.1j`\nis flagged, `1j` / `2j` / `0.25j` are allowed because they are *exactly\nrepresentable* — a documented decision, not an oversight. This bean's headline\nwas **false** by the time it was read. Checking before fixing is what caught it.\n\n**What was actually missing is bigger**, and it is the failure the guard exists\nto prevent, committed by the guard itself: a lossy float literal handed to a\n**call** was in neither the `arithmetic` nor the `constructor` context, so it was\ndropped. A file with seven such entry points reported **clean**:\n\n```\nsqrt(0.1)   findroot(f, 0.1)   quad(f, [0, 0.1])   complex(0.1, 0)\n```\n\nTwo rules added — `float-call-arg` (any call argument, walking container\nliterals; tolerance comparisons stay exempt) and `complex-call` (`complex(...)`,\nthe exact analogue of `float(...)` one type up).\n\n### D2 — the backlog jump, attributed\n\n| version | hits | files |\n|---|---|---|\n| baseline `c9078fbcb7` | 17,607 | 2,192 |\n| `+ float-call-arg` | 18,779 | 2,239 |\n| `+ complex-call` | **19,114** | **2,244** |\n\n**+1,507 hits in +52 files**; +1,172/+47 from the call-argument rule, +335/+5 from\n`complex(...)`. The gate is `--diff`-scoped, so the backlog blocks nothing.\n\n### ⚠⚠ The new rule earned its keep on its FIRST run, in this lane's own probe\n\n`qbeta_5two_route29_root_structure_probe.py` used\n`complex(t), complex(y2), complex(y3)` and then compared against a stated\ntolerance of `1e-20`. **Binary64 resolves ~1e-16**, so the check read as 1e-20\nand was in fact \"do these agree to float64\". Removing the rounding made G6 fail\nat 147 of 699 points, with a worst discrepancy of **2.65** — not noise.\n\nAnd the failure was *also* not a mathematical error. Sorting on `(re, im)` is\nunstable exactly there: the conjugate pair has equal real parts in exact\narithmetic, `polyroots` returns them differing at ~1e-40, and the sort then\norders by that noise and can invert the pair, mis-pairing `a+bi` with `a−bi` for\na difference of `2|Im y| ≈ 2.6`. **The float64 rounding had been hiding the\nfragility** by making the two real parts bit-identical, so the tie-break fell to\n`im` consistently in both lists.\n\nRepaired by matching **nearest-neighbour in both directions** instead of by\nsorting. G6 passes at working precision. Two lessons, both worth keeping:\n\n* a tolerance below the precision of the values being compared is not a\n  tolerance, it is decoration;\n* removing a float64 downgrade can expose a *fragile comparison* rather than a\n  wrong answer — and the fragile comparison was the real defect.\n\n### D3 — sibling classes, checked rather than guessed\n\n| class | status |\n|---|---|\n| `complex(...)` calls | ✅ now flagged |\n| `math` / `numpy` / `cmath` / `statistics` / `scipy` imports | already flagged |\n| `**0.1` on an `mpf` | already flagged (`float-in-arithmetic`); `**0.5` correctly allowed, dyadic |\n| lossy float inside a list/dict passed to a call | ✅ now flagged (walked) |\n| `round()` on an `mpf` | left alone — mpmath's `__round__` returns an `mpf`, so it is not an entry point |\n\nNo false positives: clean on both branches' diffs and on Routes 36–39, and the\nfour control paths (clean / dirty / missing / empty) all still behave.\n\n## What\n\n`scripts/probe-float64-guard.py` (PR #4777) flags `float(...)` calls, float\nliterals feeding `mpf` arithmetic, and `round()` on an `mpf`. It does **not**\nflag Python **complex literals** — `1j`, `2j`, `0.5j` — which are float64\nentry points exactly as much as `1.0` is.\n\nFound 2026-08-08 during `/prepare-merge` on\n`computations/probes/qbeta_5two_route19_transport_repaired_probe.py`, which\ncontained **seven** float64 entry points. The gate reported **one**:\n\n```\nline 89   round(float(im(prev - s) / (2*pi)))      <- FLAGGED\nline 85   exp(1j * ph)                             <- missed\nline 89   2j * pi * ...                            <- missed\nlines 103, 120, 135, 145, 147, 174   exp(1j * ...) <- missed\n```\n\n## Why it matters, and why it is only priority medium\n\n`1j` is **exactly representable** in binary64, so `1j * ph` promotes to `mpc`\nwith no precision loss for that factor — which is why the Route 19 witness was\n**bit-identical** after the fix (36 fields, 0 changed). The class is mostly\nbenign in practice.\n\nIt is not benign in principle, and the gate's value is precisely that a reader\nshould not have to reason about which literals happen to be exact:\n\n* `0.1j` is **not** exact. Nothing in the current ruleset would catch it.\n* `2j * pi` mixes a float64 literal with an `mpf` — the product is `mpc`, but\n  the written form invites `2j * 3.14159...` in the next edit.\n* A gate that catches 1 of 7 entry points in a file, and reports **clean** on\n  the other 6, is a smaller version of the failure this whole gate exists to\n  prevent: **reporting a pass for something it did not check.**\n\nThat last point is why this is worth a bean rather than a shrug.\n\n## Attack vectors\n\n### D1 — Add `ast.Constant` complex detection to the existing Finder\nThe guard already walks the AST. A complex literal is `ast.Constant` with\n`isinstance(node.value, complex)`. Flag it with the same message shape as the\nfloat-literal rule, suggesting `mpc(0, 1)` / `mpc(re, im)`. **~5 lines**, same\nplace as the existing float-literal rule. This is the whole fix.\n\n### D2 — Decide the annotation story before turning it on\nThere are ~3200 Python files under `computations/`. Turning D1 on will add hits\nto the measured backlog (currently 17596 in 2186 files at `origin/main`\n`ee66f30102`). Since the gate is `--diff`-scoped, that does **not** block work —\nbut the survey number will jump and should be re-quoted with its base sha, per\n`qou-mfst`'s format rule. Measure before and after and say which part of the\njump is the new rule.\n\n### D3 — Check for sibling classes while in there\nWorth one pass for other unflagged entry points: `complex(...)` calls,\n`math.*` functions (`math.log` vs `mpmath.log`), `numpy` scalars, and `**0.5`\n(float exponent) on an `mpf`. Do **not** guess which exist — grep for them and\nreport the counts, then decide.\n\n## Do this first\n\nD1 plus the D2 measurement, in one change. It is small, and the honest framing\nin the PR should be that the gate previously reported clean on files containing\nthis class — including one of this lane's own probes.\n\n## Refs\n\n* `qou-f64g` (parent — the gate itself), `qou-brkp`\n* Gate: `scripts/probe-float64-guard.py`, PR #4777\n* Found in: `computations/probes/qbeta_5two_route19_transport_repaired_probe.py`,\n  fixed on PR #4701 (witness bit-identical, so a hardening not a correction)\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-f64j/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DONE — the diagnosis was WRONG. Complex literals were already covered; CALL ARGUMENTS were not, and the guard reported CLEAN on seven of them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f64j--the-float64-guard-misses-complex-literals-like-1j.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f64j--the-float64-guard-misses-complex-literals-like-1j.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f64j</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T17:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>✅ DONE 2026-08-10 — and this bean's own diagnosis was wrong</h2>
+<p>Fix on <strong>#4777</strong>, which owns the guard (<code>2f8631197f</code>); this bean and the probe
+repair are on #4701. Measured in place on the gates branch at <code>c9078fbcb7</code>,
+against <code>origin/main</code> <strong><code>1b8b30758b</code></strong>.</p>
+<p><strong>D1 was already implemented.</strong> <code>visit_Constant</code> has a <code>complex</code> branch: <code>0.1j</code>
+is flagged, <code>1j</code> / <code>2j</code> / <code>0.25j</code> are allowed because they are <em>exactly
+representable</em> — a documented decision, not an oversight. This bean's headline
+was <strong>false</strong> by the time it was read. Checking before fixing is what caught it.</p>
+<p><strong>What was actually missing is bigger</strong>, and it is the failure the guard exists
+to prevent, committed by the guard itself: a lossy float literal handed to a
+<strong>call</strong> was in neither the <code>arithmetic</code> nor the <code>constructor</code> context, so it was
+dropped. A file with seven such entry points reported <strong>clean</strong>:</p>
+<pre><code>sqrt(0.1)   findroot(f, 0.1)   quad(f, [0, 0.1])   complex(0.1, 0)
+</code></pre>
+<p>Two rules added — <code>float-call-arg</code> (any call argument, walking container
+literals; tolerance comparisons stay exempt) and <code>complex-call</code> (<code>complex(...)</code>,
+the exact analogue of <code>float(...)</code> one type up).</p>
+<h3>D2 — the backlog jump, attributed</h3>
+<table>
+<thead>
+<tr>
+<th>version</th>
+<th>hits</th>
+<th>files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline <code>c9078fbcb7</code></td>
+<td>17,607</td>
+<td>2,192</td>
+</tr>
+<tr>
+<td><code>+ float-call-arg</code></td>
+<td>18,779</td>
+<td>2,239</td>
+</tr>
+<tr>
+<td><code>+ complex-call</code></td>
+<td><strong>19,114</strong></td>
+<td><strong>2,244</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>+1,507 hits in +52 files</strong>; +1,172/+47 from the call-argument rule, +335/+5 from
+<code>complex(...)</code>. The gate is <code>--diff</code>-scoped, so the backlog blocks nothing.</p>
+<h3>⚠⚠ The new rule earned its keep on its FIRST run, in this lane's own probe</h3>
+<p><code>qbeta_5two_route29_root_structure_probe.py</code> used
+<code>complex(t), complex(y2), complex(y3)</code> and then compared against a stated
+tolerance of <code>1e-20</code>. <strong>Binary64 resolves ~1e-16</strong>, so the check read as 1e-20
+and was in fact "do these agree to float64". Removing the rounding made G6 fail
+at 147 of 699 points, with a worst discrepancy of <strong>2.65</strong> — not noise.</p>
+<p>And the failure was <em>also</em> not a mathematical error. Sorting on <code>(re, im)</code> is
+unstable exactly there: the conjugate pair has equal real parts in exact
+arithmetic, <code>polyroots</code> returns them differing at ~1e-40, and the sort then
+orders by that noise and can invert the pair, mis-pairing <code>a+bi</code> with <code>a−bi</code> for
+a difference of <code>2|Im y| ≈ 2.6</code>. <strong>The float64 rounding had been hiding the
+fragility</strong> by making the two real parts bit-identical, so the tie-break fell to
+<code>im</code> consistently in both lists.</p>
+<p>Repaired by matching <strong>nearest-neighbour in both directions</strong> instead of by
+sorting. G6 passes at working precision. Two lessons, both worth keeping:</p>
+<ul>
+<li>a tolerance below the precision of the values being compared is not a
+tolerance, it is decoration;</li>
+<li>removing a float64 downgrade can expose a <em>fragile comparison</em> rather than a
+wrong answer — and the fragile comparison was the real defect.</li>
+</ul>
+<h3>D3 — sibling classes, checked rather than guessed</h3>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>complex(...)</code> calls</td>
+<td>✅ now flagged</td>
+</tr>
+<tr>
+<td><code>math</code> / <code>numpy</code> / <code>cmath</code> / <code>statistics</code> / <code>scipy</code> imports</td>
+<td>already flagged</td>
+</tr>
+<tr>
+<td><code>**0.1</code> on an <code>mpf</code></td>
+<td>already flagged (<code>float-in-arithmetic</code>); <code>**0.5</code> correctly allowed, dyadic</td>
+</tr>
+<tr>
+<td>lossy float inside a list/dict passed to a call</td>
+<td>✅ now flagged (walked)</td>
+</tr>
+<tr>
+<td><code>round()</code> on an <code>mpf</code></td>
+<td>left alone — mpmath's <code>__round__</code> returns an <code>mpf</code>, so it is not an entry point</td>
+</tr>
+</tbody>
+</table>
+<p>No false positives: clean on both branches' diffs and on Routes 36–39, and the
+four control paths (clean / dirty / missing / empty) all still behave.</p>
+<h2>What</h2>
+<p><code>scripts/probe-float64-guard.py</code> (PR #4777) flags <code>float(...)</code> calls, float
+literals feeding <code>mpf</code> arithmetic, and <code>round()</code> on an <code>mpf</code>. It does <strong>not</strong>
+flag Python <strong>complex literals</strong> — <code>1j</code>, <code>2j</code>, <code>0.5j</code> — which are float64
+entry points exactly as much as <code>1.0</code> is.</p>
+<p>Found 2026-08-08 during <code>/prepare-merge</code> on
+<code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code>, which
+contained <strong>seven</strong> float64 entry points. The gate reported <strong>one</strong>:</p>
+<pre><code>line 89   round(float(im(prev - s) / (2*pi)))      &#x3C;- FLAGGED
+line 85   exp(1j * ph)                             &#x3C;- missed
+line 89   2j * pi * ...                            &#x3C;- missed
+lines 103, 120, 135, 145, 147, 174   exp(1j * ...) &#x3C;- missed
+</code></pre>
+<h2>Why it matters, and why it is only priority medium</h2>
+<p><code>1j</code> is <strong>exactly representable</strong> in binary64, so <code>1j * ph</code> promotes to <code>mpc</code>
+with no precision loss for that factor — which is why the Route 19 witness was
+<strong>bit-identical</strong> after the fix (36 fields, 0 changed). The class is mostly
+benign in practice.</p>
+<p>It is not benign in principle, and the gate's value is precisely that a reader
+should not have to reason about which literals happen to be exact:</p>
+<ul>
+<li><code>0.1j</code> is <strong>not</strong> exact. Nothing in the current ruleset would catch it.</li>
+<li><code>2j * pi</code> mixes a float64 literal with an <code>mpf</code> — the product is <code>mpc</code>, but
+the written form invites <code>2j * 3.14159...</code> in the next edit.</li>
+<li>A gate that catches 1 of 7 entry points in a file, and reports <strong>clean</strong> on
+the other 6, is a smaller version of the failure this whole gate exists to
+prevent: <strong>reporting a pass for something it did not check.</strong></li>
+</ul>
+<p>That last point is why this is worth a bean rather than a shrug.</p>
+<h2>Attack vectors</h2>
+<h3>D1 — Add <code>ast.Constant</code> complex detection to the existing Finder</h3>
+<p>The guard already walks the AST. A complex literal is <code>ast.Constant</code> with
+<code>isinstance(node.value, complex)</code>. Flag it with the same message shape as the
+float-literal rule, suggesting <code>mpc(0, 1)</code> / <code>mpc(re, im)</code>. <strong>~5 lines</strong>, same
+place as the existing float-literal rule. This is the whole fix.</p>
+<h3>D2 — Decide the annotation story before turning it on</h3>
+<p>There are ~3200 Python files under <code>computations/</code>. Turning D1 on will add hits
+to the measured backlog (currently 17596 in 2186 files at <code>origin/main</code>
+<code>ee66f30102</code>). Since the gate is <code>--diff</code>-scoped, that does <strong>not</strong> block work —
+but the survey number will jump and should be re-quoted with its base sha, per
+<code>qou-mfst</code>'s format rule. Measure before and after and say which part of the
+jump is the new rule.</p>
+<h3>D3 — Check for sibling classes while in there</h3>
+<p>Worth one pass for other unflagged entry points: <code>complex(...)</code> calls,
+<code>math.*</code> functions (<code>math.log</code> vs <code>mpmath.log</code>), <code>numpy</code> scalars, and <code>**0.5</code>
+(float exponent) on an <code>mpf</code>. Do <strong>not</strong> guess which exist — grep for them and
+report the counts, then decide.</p>
+<h2>Do this first</h2>
+<p>D1 plus the D2 measurement, in one change. It is small, and the honest framing
+in the PR should be that the gate previously reported clean on files containing
+this class — including one of this lane's own probes.</p>
+<h2>Refs</h2>
+<ul>
+<li><code>qou-f64g</code> (parent — the gate itself), <code>qou-brkp</code></li>
+<li>Gate: <code>scripts/probe-float64-guard.py</code>, PR #4777</li>
+<li>Found in: <code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code>,
+fixed on PR #4701 (witness bit-identical, so a hardening not a correction)</li>
+</ul>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+
+</section>
+</body>
+</html>

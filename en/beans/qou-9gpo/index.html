@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVE(lean): confinement_frobenius_reciprocity — theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : [cited bertsimas1997,manuscript] (qou-9gpo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9gpo",
+  "dcterms:title": "PROVE(lean): confinement_frobenius_reciprocity — theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : [cited bertsimas1997,manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:07Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-l2vh/",
+    "dcterms:identifier": "qou-l2vh",
+    "dcterms:title": "PROVE(lean) queue (P1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9gpo--provelean-confinement-frobenius-reciprocity-theore.md"
+  },
+  "dcterms:description": "**File:** `QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean\n\n### `confinement_frobenius_reciprocity`  —  line 107  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : (∀ O : ctx.Observable, ctx.physExp O = ∑ i ∈ ctx.A_star, ∑ j ∈ ctx.A_star, ctx.u_star i * ctx.Ginv i j * ctx.pairing O j) ∧ (∃ i : Fin ctx.d, ctx.x_star i ≠ 0) ∧ 0 < ctx.y_0_star ∧ ctx.A_star.Nonempty ∧ (∀ i :`\n- **Cited:** `[bertsimas1997]`, `[manuscript]`, `[bertsimas1997]`\n  - [bertsimas1997] Bertsimas, Tsitsiklis (1997), *Introduction to Linear Optimization* — (no DOI/URL)\n  - [manuscript] quantum-observable-universe/particle-interactions/confinement-frobenius-reciprocity.md\n- **Tractability:** physExp = Σ shadow-price·Ginv·pairing + nonempty active set; LP duality (active set = positive duals) Mathlib lacks.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n\n## RE-TRIAGED 2026-08-31 — NOT INFRA-BLOCKED — the class carries the conclusion\n\nThe `Next step` line above (\"Infra-blocked: needs Mathlib theory that does not exist. Track\nupstream\") is one verdict that was stamped on fourteen beans in six seconds, and is wrong here.\nFull audit: `docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md`.\n\n`confinement_frobenius_reciprocity`'s proof is\n`<ctx.reciprocity, ctx.primal_nontrivial, ctx.y_0_star_pos, ctx.A_star_nonempty, ...>` --\nsix conjuncts, six class fields, the first of which is literally named `reciprocity`. That is\nAGENTS.md section-3b-cond rule 5's conclusion-carrier, not a missing LP-duality library.\n\nBelongs to the qou-z9ws self-assuming drain. Note it is MISSED by\nscripts/lean-self-assuming-audit.py: that tool needs the whole proof term to be a single\nidentifier, so a conjunctive `<...>` of projections never matches.\n\nThe original text is kept above, not deleted: the Tractability line is per-item and is accurate;\nonly the Next-step verdict is being corrected.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-9gpo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PROVE(lean): confinement_frobenius_reciprocity — theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : [cited bertsimas1997,manuscript]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9gpo--provelean-confinement-frobenius-reciprocity-theore.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9gpo--provelean-confinement-frobenius-reciprocity-theore.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9gpo</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <code>qou-l2vh</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T23:31:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>File:</strong> <code>QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean</code> (QOU)  ·  1 cited sorry(s)
+<strong>GitHub:</strong> <a href="https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean">https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/ParticleInteractions/confinement_frobenius_reciprocity.lean</a></p>
+<h3><code>confinement_frobenius_reciprocity</code>  —  line 107  ·  tier <strong>B</strong> (infra-blocked / open-conjecture)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : (∀ O : ctx.Observable, ctx.physExp O = ∑ i ∈ ctx.A_star, ∑ j ∈ ctx.A_star, ctx.u_star i * ctx.Ginv i j * ctx.pairing O j) ∧ (∃ i : Fin ctx.d, ctx.x_star i ≠ 0) ∧ 0 &#x3C; ctx.y_0_star ∧ ctx.A_star.Nonempty ∧ (∀ i :</code></li>
+<li><strong>Cited:</strong> <code>[bertsimas1997]</code>, <code>[manuscript]</code>, <code>[bertsimas1997]</code>
+<ul>
+<li>[bertsimas1997] Bertsimas, Tsitsiklis (1997), <em>Introduction to Linear Optimization</em> — (no DOI/URL)</li>
+<li>[manuscript] quantum-observable-universe/particle-interactions/confinement-frobenius-reciprocity.md</li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> physExp = Σ shadow-price·Ginv·pairing + nonempty active set; LP duality (active set = positive duals) Mathlib lacks.</li>
+<li><strong>Next step:</strong> Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.</li>
+</ul>
+<h2>RE-TRIAGED 2026-08-31 — NOT INFRA-BLOCKED — the class carries the conclusion</h2>
+<p>The <code>Next step</code> line above ("Infra-blocked: needs Mathlib theory that does not exist. Track
+upstream") is one verdict that was stamped on fourteen beans in six seconds, and is wrong here.
+Full audit: <code>docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md</code>.</p>
+<p><code>confinement_frobenius_reciprocity</code>'s proof is
+<code>&#x3C;ctx.reciprocity, ctx.primal_nontrivial, ctx.y_0_star_pos, ctx.A_star_nonempty, ...></code> --
+six conjuncts, six class fields, the first of which is literally named <code>reciprocity</code>. That is
+AGENTS.md section-3b-cond rule 5's conclusion-carrier, not a missing LP-duality library.</p>
+<p>Belongs to the qou-z9ws self-assuming drain. Note it is MISSED by
+scripts/lean-self-assuming-audit.py: that tool needs the whole proof term to be a single
+identifier, so a conjunctive <code>&#x3C;...></code> of projections never matches.</p>
+<p>The original text is kept above, not deleted: the Tractability line is per-item and is accurate;
+only the Next-step verdict is being corrected.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

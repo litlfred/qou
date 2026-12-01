@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The chain bond set is FORCED by the 3-strands-per-nucleon layout, not chosen (qou-gwr9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gwr9",
+  "dcterms:title": "The chain bond set is FORCED by the 3-strands-per-nucleon layout, not chosen",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T04:14:33Z",
+  "dcterms:modified": "2026-08-31T04:15:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gwr9--the-chain-bond-set-is-forced-by-the-3-strands-per.md"
+  },
+  "dcterms:description": "## Proved and measured (branch `claude/nf-bonds-are-counts-not-graph-2026-08-31`, PR #6346)\n\nFollows `qou-zryq`, which showed the NF word's inter-nucleon block encodes a bond\nCOUNT rather than a graph. This asks the same question of the *other* word, the\none that does have strand geometry — and the answer is sharper.\n\n**Measured** (`computations/bridge_generator_index_probe.py`, exit 0):\ndiffing `atom_braid_word_3A(include_inter=False)` against `(=True)` gives the\nbridge generators directly off the producer:\n\n    2H  [2]                          4He [2,5,8]\n    3H  [2,5]                        6Li [2,5,8,11,14]\n    12C [2,5,8,11,14,17,20,23,26,29,32]\n\nExactly `3k+2` for `k = 0…A−2`, exactly `A−1` of them, on all 8 nuclei tried.\n\n**Proved** (`QOU.Mass.StrandLayoutForcesChain`, `lean`-direct exit 0, five\ndeclarations, `#print axioms` shows only `propext` / `Classical.choice` /\n`Quot.sound` — no `sorryAx`; registered in `QOU.lean`):\n\n    crossesBlocks_iff                     block m ≠ block (m+1)  ↔  m % 3 = 2\n    adjacent_of_crosses                   m % 3 = 2  →  block (m+1) = block m + 1\n    no_single_generator_joins_nonadjacent  i ≠ j  →  j = i + 1\n    bridge_crosses, bridge_joins_consecutive   (the producer's 3k+2 instantiated)\n\nwith `block m = m / 3`, the nucleon owning strand `m` under the layout in which\nnucleon `k` owns strands `3k, 3k+1, 3k+2`.\n\n**So the chain is FORCED, not chosen.** A single generator `σ_m` joins two\ndifferent nucleons only when `m % 3 = 2`, and then only *consecutive* ones. A\nnon-adjacent bond is not a different edge set one could equally have written — it\nis not a single crossing at all, and would need a word transporting strands past\neach other, which the producer does not write and which would not sit at a\nMarkov-removable position the same way.\n\n**The consequence worth carrying.** The layout is a **linear order on nucleons**.\nSo the chain bond set and the nucleon-ordering convention are the *same*\nunlicensed choice, not two independent ones — which merges this arc's bond-set\nquestion into `qou-48is`, where that ordering is measured to move `tr_M` by\nO(10 %) at `A ≥ 3`.\n\nCombined with `qou-zryq`, the two live \"bond sets\" are now both explained and\nneither is a free modelling choice: the NF word's `C(A,2)` is a repeated scalar\nfactor with no strand assignment, and the 3A word's `A−1` is forced by the strand\nlayout. Comparing them as competing coordination hypotheses was a category error.\n\n**Scope (a).** Pure ℕ arithmetic about `m ↦ m / 3`; says nothing about which bond\nset the physics wants."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gwr9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The chain bond set is FORCED by the 3-strands-per-nucleon layout, not chosen</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gwr9--the-chain-bond-set-is-forced-by-the-3-strands-per.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gwr9--the-chain-bond-set-is-forced-by-the-3-strands-per.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gwr9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T04:14:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T04:15:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Proved and measured (branch <code>claude/nf-bonds-are-counts-not-graph-2026-08-31</code>, PR #6346)</h2>
+<p>Follows <code>qou-zryq</code>, which showed the NF word's inter-nucleon block encodes a bond
+COUNT rather than a graph. This asks the same question of the <em>other</em> word, the
+one that does have strand geometry — and the answer is sharper.</p>
+<p><strong>Measured</strong> (<code>computations/bridge_generator_index_probe.py</code>, exit 0):
+diffing <code>atom_braid_word_3A(include_inter=False)</code> against <code>(=True)</code> gives the
+bridge generators directly off the producer:</p>
+<pre><code>2H  [2]                          4He [2,5,8]
+3H  [2,5]                        6Li [2,5,8,11,14]
+12C [2,5,8,11,14,17,20,23,26,29,32]
+</code></pre>
+<p>Exactly <code>3k+2</code> for <code>k = 0…A−2</code>, exactly <code>A−1</code> of them, on all 8 nuclei tried.</p>
+<p><strong>Proved</strong> (<code>QOU.Mass.StrandLayoutForcesChain</code>, <code>lean</code>-direct exit 0, five
+declarations, <code>#print axioms</code> shows only <code>propext</code> / <code>Classical.choice</code> /
+<code>Quot.sound</code> — no <code>sorryAx</code>; registered in <code>QOU.lean</code>):</p>
+<pre><code>crossesBlocks_iff                     block m ≠ block (m+1)  ↔  m % 3 = 2
+adjacent_of_crosses                   m % 3 = 2  →  block (m+1) = block m + 1
+no_single_generator_joins_nonadjacent  i ≠ j  →  j = i + 1
+bridge_crosses, bridge_joins_consecutive   (the producer's 3k+2 instantiated)
+</code></pre>
+<p>with <code>block m = m / 3</code>, the nucleon owning strand <code>m</code> under the layout in which
+nucleon <code>k</code> owns strands <code>3k, 3k+1, 3k+2</code>.</p>
+<p><strong>So the chain is FORCED, not chosen.</strong> A single generator <code>σ_m</code> joins two
+different nucleons only when <code>m % 3 = 2</code>, and then only <em>consecutive</em> ones. A
+non-adjacent bond is not a different edge set one could equally have written — it
+is not a single crossing at all, and would need a word transporting strands past
+each other, which the producer does not write and which would not sit at a
+Markov-removable position the same way.</p>
+<p><strong>The consequence worth carrying.</strong> The layout is a <strong>linear order on nucleons</strong>.
+So the chain bond set and the nucleon-ordering convention are the <em>same</em>
+unlicensed choice, not two independent ones — which merges this arc's bond-set
+question into <code>qou-48is</code>, where that ordering is measured to move <code>tr_M</code> by
+O(10 %) at <code>A ≥ 3</code>.</p>
+<p>Combined with <code>qou-zryq</code>, the two live "bond sets" are now both explained and
+neither is a free modelling choice: the NF word's <code>C(A,2)</code> is a repeated scalar
+factor with no strand assignment, and the 3A word's <code>A−1</code> is forced by the strand
+layout. Comparing them as competing coordination hypotheses was a category error.</p>
+<p><strong>Scope (a).</strong> Pure ℕ arithmetic about <code>m ↦ m / 3</code>; says nothing about which bond
+set the physics wants.</p>
+
+</section>
+</body>
+</html>

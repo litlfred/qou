@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library QOU.SubstrateParameter never made the §7c split its own block and siblings made — 22 files, 85 field sites, carries q0 (qou-6ome)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6ome",
+  "dcterms:title": "Library QOU.SubstrateParameter never made the §7c split its own block and siblings made — 22 files, 85 field sites, carries q0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T12:48:18Z",
+  "dcterms:modified": "2026-08-23T21:53:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ome--library-qousubstrateparameter-never-made-the-7c-sp.md"
+  },
+  "dcterms:description": "## The gap\n\nSurfaced while characterising option 3 of [`qou-u87j`](qou-u87j--43-content-block-lean-siblings-redefine-a-library.md)\n(mirror drift). Two of that bean's 46 drifted pairs are this one object, and it\nis the case that showed the whole \"resync the mirrors\" plan needed rethinking.\n\nThree statements of the same structure, and the library is the odd one out:\n\n| where | shape |\n|---|---|\n| **block** `substrate-parameter.md` | \"The **substrate parameter** $q \\in \\mathrm{End}(\\mathbf{1})$\" — categorical. No ordering, no `q ≥ 1`, no ℝ. |\n| **siblings** `quantum-observable-universes/substrate-parameter.lean:72`, `quantum-gauge-group.lean:44` | `structure SubstrateParameter (M) where field : M → R_q` — categorical, one field. Archimedean properties moved to a separate `ArchimedeanSubstrateField`. |\n| **library** `lean/QOU/QuantumObservableUniverse/SubstrateParameter.lean:23` | `field : M → ℝ`, `field_pos`, `field_ge_one`, `not_root_of_unity` — single-layer, wholly archimedean. |\n\nThe siblings say why, in their own docstring:\n\n> the archimedean properties (`q(p) > 0`, `q(p) ≥ 1`, not a root of unity) live\n> on `ArchimedeanSubstrateField` below, **after the substrate→archimedean wall\n> (AGENTS.md §7c)**.\n\nSo the §7c migration reached the block and the siblings and **never reached the\nlibrary**. The block is the authority and the library disagrees with it.\n\n## Why no gate caught it\n\n`check-wall-side` and `check-base-ring` both **PASS** on the library file.\nThat is correct behaviour and worth understanding before trusting either:\nthey fire on a file that *mixes* algebraic and archimedean regimes. A file that\nis **wholly** on the wrong side of the wall is not mixed, so it passes.\n\n> Passing the wall gate means \"not mixed\". It does not mean \"on the right side\n> of the wall\".\n\nThat is a real hole in §7c enforcement, and it is not specific to this file.\nWorth its own thought: a checker that compares a declaration's regime against\nits **block's** stated regime would catch it; nothing does that today.\n\n## Blast radius — measured, not estimated\n\n- **22 library files** mention `SubstrateParameter`.\n- **85 field-access sites** (`.field`, `.field_pos`, `.field_ge_one`, `.not_root_of_unity`).\n- It carries **q₀**. Every mass number in the corpus is downstream, so this\n  needs a numerical no-change check, not just a green build.\n\nHeaviest consumers: `Elaboration.lean` (10), `AppendixSurreals/collatz_substrate_link.lean`\n(10), `PhotonThreading.lean` (9), `MathConstants.lean` (8), `InformationTheory.lean` (7),\n`QuantumObservableUniverse/Propositions.lean` (6), `GaugeFieldFluidDynamics.lean` (6).\n\n## Shape of the fix\n\nThe same split already done for `MassIdentity` → `ArchimedeanMassIdentity`\n(PR #5458), on a much larger object:\n\n1. `SubstrateParameter M` — categorical core, `field : M → R_q` (or a generic\n   `{R : Type*} [CommRing R]`), matching the block and the siblings.\n2. `ArchimedeanSubstrateField M` — `field : M → ℝ` plus the classicality bound,\n   with `field_pos` and the rest derived where they can be rather than posited.\n   The siblings already derive positivity from `field_ge_one`; the library\n   posits both.\n3. Move every archimedean consumer onto layer 2. `quantumPlanckConstant` and\n   its two lemmas are the obvious first ones — they consume `field_ge_one` and\n   `field_pos` directly.\n\n**The tie between the layers is the part to get right, not to assume.**\n[`qou-mt7r`](qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md)\nreaches the same design need from a different direction — an\narchimedean-evaluation (τ) field carrying `eval q = q_real` as its law — and\nsays the thing worth repeating here: *positing the coherence without the functor\nwould be assumption dressed as structure.* Whatever τ this split introduces\nshould be the one `qou-mt7r` needs, not a second parallel mechanism.\n\n## Related, and deliberately not merged into\n\n- [`qou-u87j`](qou-u87j--43-content-block-lean-siblings-redefine-a-library.md) —\n  parent finding (mirror drift). This is 2 of its 46, and its largest case.\n- [`qou-mt7r`](qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md) —\n  untied `q_real` in `MarkovTraceContext` descendants. Different structure\n  family, same missing τ.\n- `qreal` — closed into `qou-mt7r`; kept for its corrected file list.\n\n## Not started\n\nDeliberately. This is a q₀-adjacent refactor of the most load-bearing object in\nthe corpus; it wants its own branch and a numerical no-change check, and it\nshould not be started at the tail of a session doing something else.\n\n## Done 2026-08-23 — the split landed, and survived the merge of `main`\n\nCommit `44b9b23448`, verified again after merging 659 commits of `main`\n(`3e2d1e3c51`).\n\n| layer | what it is |\n|---|---|\n| `SubstrateParameter M` | categorical: `field : M → QOU.GroundRing.R_q`, matching `def:substrate-parameter` |\n| `ArchimedeanSubstrateField M` | the former structure, renamed — `M → ℝ` with the order axioms |\n\nThe archimedean layer keeps every field it had, so the ~85 field sites across\n22 modules kept working: the rename is about which side of the §7c wall the\n*name* advertises, not about weakening what is assumed. 20 library modules now\ncarry `ArchimedeanSubstrateField`.\n\nOne field became a theorem rather than surviving the rename.\n`ArchimedeanSubstrateField.field_pos` was a fourth field beside\n`field_ge_one`, and `0 < q` follows from `1 ≤ q` by transitivity with `0 < 1` —\nso it was a redundant axiom, which is exactly what the co-located sibling had\nalready avoided. Kept under the same name, so every `sp.field_pos p` call site\nreads identically: dot notation resolves to the theorem exactly as it resolved\nto the field.\n\n### Why the two gates never caught this\n\n`check-wall-side` and `check-base-ring` both **PASS** on a file that is\n*wholly* archimedean, because they fire on files that **mix** regimes. Passing\nthe wall gate means \"not mixed\", not \"on the right side of the wall\". That is\nthe general lesson, not a quirk of this bean.\n\n### The precautions this bean asked for, and what came of them\n\n- *\"Wants a numerical no-change check\"* — **withdrawn as unnecessary, not\n  skipped.** `QOU.SubstrateParameter` has no Python touchpoint; nothing in\n  `computations/` reads it, so there is no number for the refactor to move.\n- *\"Wants its own branch\"* — it did not get one. Recorded as a deviation.\n- *\"The tie between the layers is the part to get right\"* — **not built, and\n  still owed.** There is no τ carrying `eval q = q_real` between the two\n  layers. `qou-mt7r` still needs it, and it should be the same τ, not a second\n  parallel mechanism. That is the honest residue of this bean and the reason\n  the split is a rename plus a wall, not yet a coherent two-layer theory.\n\n### Verification\n\n`lean-direct-cone.sh --all`: `err=0` through 2071 of 2084 modules on the merged\ntree, with all 24 modules touching `ArchimedeanSubstrateField`,\n`QOU.GroundRingCore` or `CategoricalQExtDeriv` freshly rebuilt after the merge.\nChecked by olean-newer-than-source per module rather than inferred from the\naggregate, because the build had planned its work list before the merge was\nredone."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6ome/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Library QOU.SubstrateParameter never made the §7c split its own block and siblings made — 22 files, 85 field sites, carries q0</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ome--library-qousubstrateparameter-never-made-the-7c-sp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6ome--library-qousubstrateparameter-never-made-the-7c-sp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6ome</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T12:48:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T21:53:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap</h2>
+<p>Surfaced while characterising option 3 of <a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a>
+(mirror drift). Two of that bean's 46 drifted pairs are this one object, and it
+is the case that showed the whole "resync the mirrors" plan needed rethinking.</p>
+<p>Three statements of the same structure, and the library is the odd one out:</p>
+<table>
+<thead>
+<tr>
+<th>where</th>
+<th>shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>block</strong> <code>substrate-parameter.md</code></td>
+<td>"The <strong>substrate parameter</strong> $q \in \mathrm{End}(\mathbf{1})$" — categorical. No ordering, no <code>q ≥ 1</code>, no ℝ.</td>
+</tr>
+<tr>
+<td><strong>siblings</strong> <code>quantum-observable-universes/substrate-parameter.lean:72</code>, <code>quantum-gauge-group.lean:44</code></td>
+<td><code>structure SubstrateParameter (M) where field : M → R_q</code> — categorical, one field. Archimedean properties moved to a separate <code>ArchimedeanSubstrateField</code>.</td>
+</tr>
+<tr>
+<td><strong>library</strong> <code>lean/QOU/QuantumObservableUniverse/SubstrateParameter.lean:23</code></td>
+<td><code>field : M → ℝ</code>, <code>field_pos</code>, <code>field_ge_one</code>, <code>not_root_of_unity</code> — single-layer, wholly archimedean.</td>
+</tr>
+</tbody>
+</table>
+<p>The siblings say why, in their own docstring:</p>
+<blockquote>
+<p>the archimedean properties (<code>q(p) > 0</code>, <code>q(p) ≥ 1</code>, not a root of unity) live
+on <code>ArchimedeanSubstrateField</code> below, <strong>after the substrate→archimedean wall
+(AGENTS.md §7c)</strong>.</p>
+</blockquote>
+<p>So the §7c migration reached the block and the siblings and <strong>never reached the
+library</strong>. The block is the authority and the library disagrees with it.</p>
+<h2>Why no gate caught it</h2>
+<p><code>check-wall-side</code> and <code>check-base-ring</code> both <strong>PASS</strong> on the library file.
+That is correct behaviour and worth understanding before trusting either:
+they fire on a file that <em>mixes</em> algebraic and archimedean regimes. A file that
+is <strong>wholly</strong> on the wrong side of the wall is not mixed, so it passes.</p>
+<blockquote>
+<p>Passing the wall gate means "not mixed". It does not mean "on the right side
+of the wall".</p>
+</blockquote>
+<p>That is a real hole in §7c enforcement, and it is not specific to this file.
+Worth its own thought: a checker that compares a declaration's regime against
+its <strong>block's</strong> stated regime would catch it; nothing does that today.</p>
+<h2>Blast radius — measured, not estimated</h2>
+<ul>
+<li><strong>22 library files</strong> mention <code>SubstrateParameter</code>.</li>
+<li><strong>85 field-access sites</strong> (<code>.field</code>, <code>.field_pos</code>, <code>.field_ge_one</code>, <code>.not_root_of_unity</code>).</li>
+<li>It carries <strong>q₀</strong>. Every mass number in the corpus is downstream, so this
+needs a numerical no-change check, not just a green build.</li>
+</ul>
+<p>Heaviest consumers: <code>Elaboration.lean</code> (10), <code>AppendixSurreals/collatz_substrate_link.lean</code>
+(10), <code>PhotonThreading.lean</code> (9), <code>MathConstants.lean</code> (8), <code>InformationTheory.lean</code> (7),
+<code>QuantumObservableUniverse/Propositions.lean</code> (6), <code>GaugeFieldFluidDynamics.lean</code> (6).</p>
+<h2>Shape of the fix</h2>
+<p>The same split already done for <code>MassIdentity</code> → <code>ArchimedeanMassIdentity</code>
+(PR #5458), on a much larger object:</p>
+<ol>
+<li><code>SubstrateParameter M</code> — categorical core, <code>field : M → R_q</code> (or a generic
+<code>{R : Type*} [CommRing R]</code>), matching the block and the siblings.</li>
+<li><code>ArchimedeanSubstrateField M</code> — <code>field : M → ℝ</code> plus the classicality bound,
+with <code>field_pos</code> and the rest derived where they can be rather than posited.
+The siblings already derive positivity from <code>field_ge_one</code>; the library
+posits both.</li>
+<li>Move every archimedean consumer onto layer 2. <code>quantumPlanckConstant</code> and
+its two lemmas are the obvious first ones — they consume <code>field_ge_one</code> and
+<code>field_pos</code> directly.</li>
+</ol>
+<p><strong>The tie between the layers is the part to get right, not to assume.</strong>
+<a href="qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"><code>qou-mt7r</code></a>
+reaches the same design need from a different direction — an
+archimedean-evaluation (τ) field carrying <code>eval q = q_real</code> as its law — and
+says the thing worth repeating here: <em>positing the coherence without the functor
+would be assumption dressed as structure.</em> Whatever τ this split introduces
+should be the one <code>qou-mt7r</code> needs, not a second parallel mechanism.</p>
+<h2>Related, and deliberately not merged into</h2>
+<ul>
+<li><a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a> —
+parent finding (mirror drift). This is 2 of its 46, and its largest case.</li>
+<li><a href="qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"><code>qou-mt7r</code></a> —
+untied <code>q_real</code> in <code>MarkovTraceContext</code> descendants. Different structure
+family, same missing τ.</li>
+<li><code>qreal</code> — closed into <code>qou-mt7r</code>; kept for its corrected file list.</li>
+</ul>
+<h2>Not started</h2>
+<p>Deliberately. This is a q₀-adjacent refactor of the most load-bearing object in
+the corpus; it wants its own branch and a numerical no-change check, and it
+should not be started at the tail of a session doing something else.</p>
+<h2>Done 2026-08-23 — the split landed, and survived the merge of <code>main</code></h2>
+<p>Commit <code>44b9b23448</code>, verified again after merging 659 commits of <code>main</code>
+(<code>3e2d1e3c51</code>).</p>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SubstrateParameter M</code></td>
+<td>categorical: <code>field : M → QOU.GroundRing.R_q</code>, matching <code>def:substrate-parameter</code></td>
+</tr>
+<tr>
+<td><code>ArchimedeanSubstrateField M</code></td>
+<td>the former structure, renamed — <code>M → ℝ</code> with the order axioms</td>
+</tr>
+</tbody>
+</table>
+<p>The archimedean layer keeps every field it had, so the ~85 field sites across
+22 modules kept working: the rename is about which side of the §7c wall the
+<em>name</em> advertises, not about weakening what is assumed. 20 library modules now
+carry <code>ArchimedeanSubstrateField</code>.</p>
+<p>One field became a theorem rather than surviving the rename.
+<code>ArchimedeanSubstrateField.field_pos</code> was a fourth field beside
+<code>field_ge_one</code>, and <code>0 &#x3C; q</code> follows from <code>1 ≤ q</code> by transitivity with <code>0 &#x3C; 1</code> —
+so it was a redundant axiom, which is exactly what the co-located sibling had
+already avoided. Kept under the same name, so every <code>sp.field_pos p</code> call site
+reads identically: dot notation resolves to the theorem exactly as it resolved
+to the field.</p>
+<h3>Why the two gates never caught this</h3>
+<p><code>check-wall-side</code> and <code>check-base-ring</code> both <strong>PASS</strong> on a file that is
+<em>wholly</em> archimedean, because they fire on files that <strong>mix</strong> regimes. Passing
+the wall gate means "not mixed", not "on the right side of the wall". That is
+the general lesson, not a quirk of this bean.</p>
+<h3>The precautions this bean asked for, and what came of them</h3>
+<ul>
+<li><em>"Wants a numerical no-change check"</em> — <strong>withdrawn as unnecessary, not
+skipped.</strong> <code>QOU.SubstrateParameter</code> has no Python touchpoint; nothing in
+<code>computations/</code> reads it, so there is no number for the refactor to move.</li>
+<li><em>"Wants its own branch"</em> — it did not get one. Recorded as a deviation.</li>
+<li><em>"The tie between the layers is the part to get right"</em> — <strong>not built, and
+still owed.</strong> There is no τ carrying <code>eval q = q_real</code> between the two
+layers. <code>qou-mt7r</code> still needs it, and it should be the same τ, not a second
+parallel mechanism. That is the honest residue of this bean and the reason
+the split is a rename plus a wall, not yet a coherent two-layer theory.</li>
+</ul>
+<h3>Verification</h3>
+<p><code>lean-direct-cone.sh --all</code>: <code>err=0</code> through 2071 of 2084 modules on the merged
+tree, with all 24 modules touching <code>ArchimedeanSubstrateField</code>,
+<code>QOU.GroundRingCore</code> or <code>CategoricalQExtDeriv</code> freshly rebuilt after the merge.
+Checked by olean-newer-than-source per module rather than inferred from the
+aggregate, because the build had planned its work list before the merge was
+redone.</p>
+
+</section>
+</body>
+</html>

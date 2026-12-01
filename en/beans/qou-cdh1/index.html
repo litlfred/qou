@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H1 (hygiene): register the 2026-08-15 ruling in the trace-convention registry (qou-cdh1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cdh1",
+  "dcterms:title": "H1 (hygiene): register the 2026-08-15 ruling in the trace-convention registry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-15T00:00:00Z",
+  "dcterms:modified": "2026-08-16T02:19:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdh1--h1-register-the-2026-08-15-ruling-in-the-trace-con.md"
+  },
+  "dcterms:description": "Parent: `qou-cdx1`. Audit:\n[`2026-08-15-owner-ruling-convention-d-proton-color.md`](../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md).\n\n**Must land first.** It is what makes every later tranche's convention\nunambiguous.\n\n## Edits\n\n`docs/coordination/trace-convention-registry.json`:\n\n- `channels.qbeta-decay.definitional_convention`: `null` → `\"D\"`\n- `channels.qbeta-decay.production_convention`: `\"C\"` → `\"D\"` **as the target**;\n  keep the current `production_source` text describing the live C state until\n  `qou-cds1` actually moves it, or the registry will lie about the code.\n- `channels.qbeta-decay.status`: `\"disputed\"` → `\"agreed\"`\n- `channels.qbeta-decay.open_item`: repoint from `qou-b3nk` to `qou-cds1`\n  (the re-derivation), with a `resolution` block naming the owner ruling\n- `blocked_migrations[0].owner_decision_required`: `true` → `false`, with the\n  ruling recorded — **and a note that the ruling answers the convention\n  question, not the singularity** (that is `qou-cds2`)\n- `meta`: add the 2026-08-15 ruling alongside 2026-08-09\n\n`docs/coordination/ck-dk-canonical-registry.md`: supersession pointer on §9g\n(and §9h's cross-reference). **Do not edit §9g's measured table** — those\nnumbers are correct measurements of the C→D sensitivity and stay.\n\n## Why \"production: D as target\" and not just \"D\"\n\nThe registry's value is that it describes what the code *does*. Flipping\n`production_convention` to D while `qbeta_utils.py::markov_parameter` still\nreturns `z_C` would make the R9 evaluator disagree with the registry — and that\nevaluator exists precisely to assert the C-state mechanically. Either move the\ncode first (`qou-cds1`) or record the target explicitly.\n\n## Verification\n\nRegistry validator (`kernel_constraints_registry_validate.py --lint-docs\n--strict`) plus the R9 evaluator on `qbeta_utils.markov_parameter`.\n\n\n---\n\n## Done 2026-08-16 — with one deliberate deviation\n\nAll edits landed. **Deviation: `status` is `agreed-migration-pending`, not\n`agreed`.** The bean asks for `status: \"agreed\"` *and* for\n`production_convention` to keep describing the live C state — and `R8` makes\nthose two mutually impossible (`definitional != production ⟹ status MUST be\n\"disputed\"`). Recording the settlement therefore forced a choice between lying\nabout the code and losing the ruling. Added a third status for the question the\nvocabulary could not ask: `\"disputed\"` answers *which convention is right*;\n`\"agreed-migration-pending\"` answers *the owner settled it and the code has not\nmoved*. It requires strictly more evidence than `\"disputed\"` did — a\n`resolution` block naming the ruling and its date, plus\n`production_convention_target == definitional_convention` — so it cannot be used\nto quiet a live dispute. Regression cases `RC8`/`RC9`/`RC10` pin all three\nguarantees and all three fire.\n\n- `definitional_convention` null → `\"D\"`; `definitional_source` records the\n  ruling and that `qou-b3nk` is superseded **as a status, not as analysis**\n- `production_convention` stays `\"C\"` (fact) + `production_convention_target: \"D\"`\n  + a note explaining why flipping it early would contradict R9\n- `open_item` repointed `qou-b3nk` → `qou-cds1`; `resolution` block added,\n  carrying the `decayLadder_zC_threeRow_ne_zero` scope note (re-derive, not\n  re-evaluate; `c₃ ≈ −974` is a sensitivity measurement, not a proposed value)\n- `blocked_migrations[0].owner_decision_required` → answered, in\n  `resolved_migrations` where the row now lives — **plus a `premise_correction`**\n  (see `qou-cdh2` / `qou-cds2`, both annotated: the audit's \"gram.py::z stays C\"\n  premise was already false at its own commit)\n- `meta.owner_rulings` records 2026-08-09 and 2026-08-15\n- `ck-dk-canonical-registry.md`: supersession banner on §9g, scope note on §9h.\n  **Measured C→D sensitivity table untouched**, as instructed.\n\n**Verification.** `trace_convention_registry_validate.py --selftest`: PASS,\n0 errors, 23 warnings, RC1/2/3/8/9/10 all caught. `R9` confirms\n`qbeta_utils.markov_parameter` is C by evaluation (|d| = 1.9e-51) while the\nregistry records D as settled — they disagree on purpose and say so.\nProducer 44/44, witness 16/16, substitution 23/23.\n`kernel_constraints_registry_validate.py --lint-docs --strict` reports\n**22 rows, 0 errors, 9 warnings → FAIL — byte-identical on `origin/main`**\n(verified in a detached worktree). Pre-existing and unrelated to §9g/§9h; not\nintroduced and not fixed here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cdh1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>H1 (hygiene): register the 2026-08-15 ruling in the trace-convention registry</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdh1--h1-register-the-2026-08-15-ruling-in-the-trace-con.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cdh1--h1-register-the-2026-08-15-ruling-in-the-trace-con.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cdh1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T02:19:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-cdx1</code>. Audit:
+<a href="../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"><code>2026-08-15-owner-ruling-convention-d-proton-color.md</code></a>.</p>
+<p><strong>Must land first.</strong> It is what makes every later tranche's convention
+unambiguous.</p>
+<h2>Edits</h2>
+<p><code>docs/coordination/trace-convention-registry.json</code>:</p>
+<ul>
+<li><code>channels.qbeta-decay.definitional_convention</code>: <code>null</code> → <code>"D"</code></li>
+<li><code>channels.qbeta-decay.production_convention</code>: <code>"C"</code> → <code>"D"</code> <strong>as the target</strong>;
+keep the current <code>production_source</code> text describing the live C state until
+<code>qou-cds1</code> actually moves it, or the registry will lie about the code.</li>
+<li><code>channels.qbeta-decay.status</code>: <code>"disputed"</code> → <code>"agreed"</code></li>
+<li><code>channels.qbeta-decay.open_item</code>: repoint from <code>qou-b3nk</code> to <code>qou-cds1</code>
+(the re-derivation), with a <code>resolution</code> block naming the owner ruling</li>
+<li><code>blocked_migrations[0].owner_decision_required</code>: <code>true</code> → <code>false</code>, with the
+ruling recorded — <strong>and a note that the ruling answers the convention
+question, not the singularity</strong> (that is <code>qou-cds2</code>)</li>
+<li><code>meta</code>: add the 2026-08-15 ruling alongside 2026-08-09</li>
+</ul>
+<p><code>docs/coordination/ck-dk-canonical-registry.md</code>: supersession pointer on §9g
+(and §9h's cross-reference). <strong>Do not edit §9g's measured table</strong> — those
+numbers are correct measurements of the C→D sensitivity and stay.</p>
+<h2>Why "production: D as target" and not just "D"</h2>
+<p>The registry's value is that it describes what the code <em>does</em>. Flipping
+<code>production_convention</code> to D while <code>qbeta_utils.py::markov_parameter</code> still
+returns <code>z_C</code> would make the R9 evaluator disagree with the registry — and that
+evaluator exists precisely to assert the C-state mechanically. Either move the
+code first (<code>qou-cds1</code>) or record the target explicitly.</p>
+<h2>Verification</h2>
+<p>Registry validator (<code>kernel_constraints_registry_validate.py --lint-docs --strict</code>) plus the R9 evaluator on <code>qbeta_utils.markov_parameter</code>.</p>
+<hr>
+<h2>Done 2026-08-16 — with one deliberate deviation</h2>
+<p>All edits landed. <strong>Deviation: <code>status</code> is <code>agreed-migration-pending</code>, not
+<code>agreed</code>.</strong> The bean asks for <code>status: "agreed"</code> <em>and</em> for
+<code>production_convention</code> to keep describing the live C state — and <code>R8</code> makes
+those two mutually impossible (<code>definitional != production ⟹ status MUST be "disputed"</code>). Recording the settlement therefore forced a choice between lying
+about the code and losing the ruling. Added a third status for the question the
+vocabulary could not ask: <code>"disputed"</code> answers <em>which convention is right</em>;
+<code>"agreed-migration-pending"</code> answers <em>the owner settled it and the code has not
+moved</em>. It requires strictly more evidence than <code>"disputed"</code> did — a
+<code>resolution</code> block naming the ruling and its date, plus
+<code>production_convention_target == definitional_convention</code> — so it cannot be used
+to quiet a live dispute. Regression cases <code>RC8</code>/<code>RC9</code>/<code>RC10</code> pin all three
+guarantees and all three fire.</p>
+<ul>
+<li><code>definitional_convention</code> null → <code>"D"</code>; <code>definitional_source</code> records the
+ruling and that <code>qou-b3nk</code> is superseded <strong>as a status, not as analysis</strong></li>
+<li><code>production_convention</code> stays <code>"C"</code> (fact) + <code>production_convention_target: "D"</code>
+<ul>
+<li>a note explaining why flipping it early would contradict R9</li>
+</ul>
+</li>
+<li><code>open_item</code> repointed <code>qou-b3nk</code> → <code>qou-cds1</code>; <code>resolution</code> block added,
+carrying the <code>decayLadder_zC_threeRow_ne_zero</code> scope note (re-derive, not
+re-evaluate; <code>c₃ ≈ −974</code> is a sensitivity measurement, not a proposed value)</li>
+<li><code>blocked_migrations[0].owner_decision_required</code> → answered, in
+<code>resolved_migrations</code> where the row now lives — <strong>plus a <code>premise_correction</code></strong>
+(see <code>qou-cdh2</code> / <code>qou-cds2</code>, both annotated: the audit's "gram.py::z stays C"
+premise was already false at its own commit)</li>
+<li><code>meta.owner_rulings</code> records 2026-08-09 and 2026-08-15</li>
+<li><code>ck-dk-canonical-registry.md</code>: supersession banner on §9g, scope note on §9h.
+<strong>Measured C→D sensitivity table untouched</strong>, as instructed.</li>
+</ul>
+<p><strong>Verification.</strong> <code>trace_convention_registry_validate.py --selftest</code>: PASS,
+0 errors, 23 warnings, RC1/2/3/8/9/10 all caught. <code>R9</code> confirms
+<code>qbeta_utils.markov_parameter</code> is C by evaluation (|d| = 1.9e-51) while the
+registry records D as settled — they disagree on purpose and say so.
+Producer 44/44, witness 16/16, substitution 23/23.
+<code>kernel_constraints_registry_validate.py --lint-docs --strict</code> reports
+<strong>22 rows, 0 errors, 9 warnings → FAIL — byte-identical on <code>origin/main</code></strong>
+(verified in a detached worktree). Pre-existing and unrelated to §9g/§9h; not
+introduced and not fixed here.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e (qou-nxvg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nxvg",
+  "dcterms:title": "GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-11T06:45:00Z",
+  "dcterms:modified": "2026-11-29T10:26:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxvg--gap-derive-the-coulomb-and-asymmetry-q-integer-ass.md"
+  },
+  "dcterms:description": "Successor of `qou-opjb` (closed 2026-10-11 on owner pick 1: its two defects, the\np*(A) / n_pred(p) display and the SEMF-fitted c = 0.01497, are fixed). What\nremains is the derivation of the two coefficients that now fix\nc = lambda_C / (2 a_asym) ~= 0.0145158337 in `prop:neutron-prediction-comparison`\nand `prop:beta-stability`.\n\nThe assignments are stated in `conj:q-integer-mass-formula` (Ch 11 §8) and in\n`mass-formula-regime-switching-table1-data`; the Lean (`QOU/Interactions/QIntegerMassFormula.lean`)\nonly defines them (`def lambda_C`, `def a_asym`) and proves `a_asym = (3/2) lambda_V`\nby `ring`. `qou-orjl` (completed) showed neither is a q-hook product.\n\n## Corpus search, 2026-10-11 (what exists)\n\n1. `computations/DERIVATION-STATUS.md` rows 3-4 label Coulomb `[2,1] pp excess`\n   and Asymmetry `[2,1] h^1 Casimir` as **DERIVED**. No artifact in docs/, folio/,\n   computations/ or beans/ carries a derivation under either label: the string\n   \"h¹ Casimir\" occurs only in that table row. The label disagrees with the block\n   (which calls the assignments stated) and with `qou-orjl`.\n2. `prop:eigenvalue-product-expansion` (Lean `QOU.BraidKnot.eigenvalue_product_expansion`, no `sorry` in the file) gives the\n   only derived isospin-quadratic term in the corpus:\n   ln|Lambda_sym| = l2 A^2/4 + l T A - l T - l2 T^2, with l = ln q, l2 = ln([2]_q/2),\n   T = |Z-N|/2. Its T^2 term is -l2 (Z-N)^2/4: no 1/A, and l2 = 0.0054336 at the\n   proton q0. It is not of the SEMF asymmetry form a_A (N-Z)^2/A and does not\n   produce 3[2]_q[7]_q.\n3. The same proof derives a [c+1]_q factor (the middle Markov-trace term\n   sum_{j=0}^{c} q^{c-2j}/2 = [c+1]_q/2) and identifies [7]_q for the Borromean\n   braid (c = 6). That supports the [7]_q in lambda_V and a_asym, if accepted. It\n   does not explain the prefactor 3 (vs 2 in lambda_V), and the same mechanism\n   would give [7]_q, not [6]_q, for a Coulomb term on the same 6-crossing braid.\n\nValues at the proton q0 (mp.dps 30): [2] = 2.0108969, [6] = 6.3880866,\n[7] = 7.6253420; lambda_C = 0.68244 MeV, a_asym = 23.50663 MeV, lambda_V = 15.67109 MeV.\n\n## Open\n\n- A derivation of the prefactor 3 in a_asym, and of [6]_q (rather than [7]_q) with\n  the factor (q - 1/q) in lambda_C, from the corpus's own constructions.\n- Whether `DERIVATION-STATUS.md` rows 3-4 should say \"stated\" instead of \"DERIVED\"\n  (owner decision; not edited).\n\n## 2026-10-11 — derivation attempt (owner: \"can we derive?\") and a normalisation conflict\n\nNo derivation of the prefactor 3 or of (q - 1/q)[6]_q was found beyond the search above.\n`DERIVATION-STATUS.md` rows 3-4 now say STATED (owner pick 1).\n\nFound while trying: the corpus uses TWO normalisations of the asymmetry term with the same\na_asym = 3[2]_q[7]_q m_e.\n- Seven-term formula: `binding_energy_bw` in `QOU/Interactions/QIntegerMassFormula.lean`\n  (line 108), `bw_chirality_isotopes.py` (line 108), `unified_low_isotope_predictor.py`\n  (line 242) and DERIVATION-STATUS row 4 all use - a_asym (N-Z)^2/(4A).\n- `prop:beta-stability` and the blocks reconciled to it on 2026-10-11 use a_A (A-2p)^2/A\n  = a_A (N-Z)^2/A, which gives c = lambda_C/(2 a_asym) = 0.0145158.\nMinimising lambda_C Z^2/A^{1/3} + a_asym (A-2Z)^2/(4A) instead gives Z* = A/(2 + c' A^{2/3})\nwith c' = lambda_C/a_asym = 0.0290317, i.e. twice c. Diagnostic only (accuracy does not decide\nthis): Z* at A = 56, 120, 208, 238 is 25.3, 51.0, 82.9, 93.1 with c and 23.1, 44.3, 68.9, 76.4\nwith c', against 26, 50, 82, 92. Owner decision on which normalisation is canonical.\n\n## 2026-10-11 — owner pick 3 (leave both, record); derivation check via the channel product\n\nOwner kept both normalisations recorded. Checked whether `prop:eigenvalue-product-expansion`\n(sorry-free) fixes one. It gives ln|Lambda_sym| = l (n_pp - n_nn) + l2 n_pn with n_pn = ZN =\nA^2/4 - T^2, T = (Z-N)/2 (re-verified with sympy). This scales as A^2, so it is not an energy\nuntil it is normalised, and no block in the corpus maps ln|Lambda_sym| to a binding energy\n(its only consumer is its own proof block). IF it is divided by A (a choice, not derived):\nln|Lambda_sym|/A = l2 A/4 - l2 (N-Z)^2/(4A) + l T (A-1)/A.\nThat has exactly the seven-term shape (N-Z)^2/(4A), but with asymmetry/volume ratio\nl2 / (l2/4) = 4, against the stated a_asym/lambda_V = 3/2, and it carries a term l T odd in\nZ - N that the seven-term formula lacks. So: shape suggested under an unjustified normalisation,\ncoefficient not reproduced. Still open.\n\n\n---\n\n# 2026-10-11 — Does the channel product map to a binding energy? (owner option 1)\n\nShort answer: **no route in the corpus, and the obvious one is already\nexcluded.** Recorded as a scope-(a) negative for this construction alone.\n\n1. **The corpus's step-7 functional is not ln|Lambda_sym|.** The map\n   trace -> MeV is `S = -alpha * sum_{bonds} log mu_e`, summed over the\n   chain's `A-1` interfaces (`binding_functional_extensivity_prune_probe.py`,\n   bean `qou-y0mc`). `Lambda_sym` is a product over **all** pairs:\n   `ln|Lambda| = l(n_pp - n_nn) + l2*n_pn` with `n_pn = ZN`, which is\n   complete-graph coordination.\n2. **Taken unnormalised it is the excluded complete-graph law.**\n   `QOU.Mass.CoordinationSaturation.complete_graph_no_saturation`\n   (sorry-free): `B/A ~ eps*(A-1)/2`, unbounded.\n3. **Dividing by A is not forced anywhere.** It is a Kac/mean-field\n   rescaling (pair strength ~ 1/A). The corpus already labels the\n   `(N-Z)^2/A` power as needing \"a well-mixed assignment, which is a\n   mean-field model and is labelled as one\", with the canonical segregated\n   layout giving no symmetry term at all\n   (`docs/audits/2026-09-05-binding-law-arc-synthesis.md` section 6a).\n4. **Even granting /A, the ratio is fixed by counting and matches neither\n   formula.** `ln|Lambda|/A = (l2/4)[A - (N-Z)^2/A] + l*T(A-1)/A`, so\n   volume : asymmetry = 1 : 1 per `(N-Z)^2/A`, for every q. The corpus\n   coefficients give 3/2 (beta-stability normalisation, `(N-Z)^2/A`) and\n   3/8 (seven-term, `(N-Z)^2/(4A)`). The q-dependence also differs:\n   `ln([2]_q/2)` against `[2]_q[7]_q`. So the channel product does not\n   settle the normalisation conflict.\n5. **The one derived 1/A route in the corpus is the Wigner term**,\n   `-Delta_W T(T+1)/A` from the (2,2) self-conjugate shadow price\n   (`unified-iterative-correction-proof.md`); `qou-a5jk`/`qou-w06d` cap it\n   at k = 4 and leave open whether (2,2) alone reproduces it. Note\n   `T(T+1)/A ~ (N-Z)^2/(4A)` is the seven-term normalisation's shape. Not\n   assessed further here.\n\nStays todo: lambda_C and a_asym remain stated, not derived.\n\n\n---\n\n# 2026-10-11 (later) — The Wigner lead does not derive a_asym (owner option 1)\n\nThe corpus carries **three inequivalent Wigner coefficients**, at proton q0\n(mp.dps 30):\n\n    prop:wigner-np-pairing        Delta_(2,2) = m_e [3]_q [2]_q^2     6.2893 MeV\n    prop:wigner-coefficient-deriv [5]_q! m_e                          67.1008 MeV\n    prop:wigner-2-coefficient     C_(2,2) = w h/2, w = dim_q^2/[4]_q! 0.017357 (dimensionless)\n\nwith `dim_q(2,2) = 2.04371`, `w_(2,2) = 0.166049`. Against\n`a_asym = 3[2]_q[7]_q m_e = 23.5066` and `a_asym/4 = 5.8767`, **none\nmatches**, and the q-forms differ (`[3][2]^2`, `[5]!`, versus `[2][7]`).\nCloseness of 6.29 to 5.88 is not evidence (no-fitting rule).\n\nShape: `T(T+1)/A = (N-Z)^2/(4A) + |N-Z|/(2A)`, so a Wigner term contains the\nseven-term asymmetry shape plus a linear cusp. But the seven-term formula keeps\nasymmetry (term 4) and Wigner (term 9) as separate terms, so identifying them\nwould double-count. The lead does not settle the normalisation conflict.\n\nSide finding, not acted on: the `[5]_q!` block puts the Wigner scale at level\nk = 5, where (qou-a5jk / qou-w06d, sorry-free) no self-conjugate shape has\nl <= 2, so under convention D a level-5 self-conjugate shadow price is zero.\nIts proof asserts the k = 5 scale and cites agreement with a fitted 68.9 MeV.\n\n## Progress Update (Round 55 — PR #8185)\n- [x] Formalized non-vacuous Lean 4 theorems (`0` `sorry`, `0` vacuity advisories across all 6 static audits) in `folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean` and wired into `QOU.lean`.\n- [x] Added 50-dps `mpmath` probe `computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py` and 2-commit stamped witness `computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json` (`scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd`, `HEAD: ea791bb906663eb37105b3486abd6e07818699ed`).\n- [x] Opened `litlfred/qou#8185` (status kept at `in-progress` per no-unilateral-closure policy).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nxvg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxvg--gap-derive-the-coulomb-and-asymmetry-q-integer-ass.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nxvg--gap-derive-the-coulomb-and-asymmetry-q-integer-ass.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nxvg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-11T06:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Successor of <code>qou-opjb</code> (closed 2026-10-11 on owner pick 1: its two defects, the
+p*(A) / n_pred(p) display and the SEMF-fitted c = 0.01497, are fixed). What
+remains is the derivation of the two coefficients that now fix
+c = lambda_C / (2 a_asym) ~= 0.0145158337 in <code>prop:neutron-prediction-comparison</code>
+and <code>prop:beta-stability</code>.</p>
+<p>The assignments are stated in <code>conj:q-integer-mass-formula</code> (Ch 11 §8) and in
+<code>mass-formula-regime-switching-table1-data</code>; the Lean (<code>QOU/Interactions/QIntegerMassFormula.lean</code>)
+only defines them (<code>def lambda_C</code>, <code>def a_asym</code>) and proves <code>a_asym = (3/2) lambda_V</code>
+by <code>ring</code>. <code>qou-orjl</code> (completed) showed neither is a q-hook product.</p>
+<h2>Corpus search, 2026-10-11 (what exists)</h2>
+<ol>
+<li><code>computations/DERIVATION-STATUS.md</code> rows 3-4 label Coulomb <code>[2,1] pp excess</code>
+and Asymmetry <code>[2,1] h^1 Casimir</code> as <strong>DERIVED</strong>. No artifact in docs/, folio/,
+computations/ or beans/ carries a derivation under either label: the string
+"h¹ Casimir" occurs only in that table row. The label disagrees with the block
+(which calls the assignments stated) and with <code>qou-orjl</code>.</li>
+<li><code>prop:eigenvalue-product-expansion</code> (Lean <code>QOU.BraidKnot.eigenvalue_product_expansion</code>, no <code>sorry</code> in the file) gives the
+only derived isospin-quadratic term in the corpus:
+ln|Lambda_sym| = l2 A^2/4 + l T A - l T - l2 T^2, with l = ln q, l2 = ln([2]_q/2),
+T = |Z-N|/2. Its T^2 term is -l2 (Z-N)^2/4: no 1/A, and l2 = 0.0054336 at the
+proton q0. It is not of the SEMF asymmetry form a_A (N-Z)^2/A and does not
+produce 3[2]_q[7]_q.</li>
+<li>The same proof derives a [c+1]<em>q factor (the middle Markov-trace term
+sum</em>{j=0}^{c} q^{c-2j}/2 = [c+1]_q/2) and identifies [7]_q for the Borromean
+braid (c = 6). That supports the [7]_q in lambda_V and a_asym, if accepted. It
+does not explain the prefactor 3 (vs 2 in lambda_V), and the same mechanism
+would give [7]_q, not [6]_q, for a Coulomb term on the same 6-crossing braid.</li>
+</ol>
+<p>Values at the proton q0 (mp.dps 30): [2] = 2.0108969, [6] = 6.3880866,
+[7] = 7.6253420; lambda_C = 0.68244 MeV, a_asym = 23.50663 MeV, lambda_V = 15.67109 MeV.</p>
+<h2>Open</h2>
+<ul>
+<li>A derivation of the prefactor 3 in a_asym, and of [6]_q (rather than [7]_q) with
+the factor (q - 1/q) in lambda_C, from the corpus's own constructions.</li>
+<li>Whether <code>DERIVATION-STATUS.md</code> rows 3-4 should say "stated" instead of "DERIVED"
+(owner decision; not edited).</li>
+</ul>
+<h2>2026-10-11 — derivation attempt (owner: "can we derive?") and a normalisation conflict</h2>
+<p>No derivation of the prefactor 3 or of (q - 1/q)[6]_q was found beyond the search above.
+<code>DERIVATION-STATUS.md</code> rows 3-4 now say STATED (owner pick 1).</p>
+<p>Found while trying: the corpus uses TWO normalisations of the asymmetry term with the same
+a_asym = 3[2]_q[7]_q m_e.</p>
+<ul>
+<li>Seven-term formula: <code>binding_energy_bw</code> in <code>QOU/Interactions/QIntegerMassFormula.lean</code>
+(line 108), <code>bw_chirality_isotopes.py</code> (line 108), <code>unified_low_isotope_predictor.py</code>
+(line 242) and DERIVATION-STATUS row 4 all use - a_asym (N-Z)^2/(4A).</li>
+<li><code>prop:beta-stability</code> and the blocks reconciled to it on 2026-10-11 use a_A (A-2p)^2/A
+= a_A (N-Z)^2/A, which gives c = lambda_C/(2 a_asym) = 0.0145158.
+Minimising lambda_C Z^2/A^{1/3} + a_asym (A-2Z)^2/(4A) instead gives Z* = A/(2 + c' A^{2/3})
+with c' = lambda_C/a_asym = 0.0290317, i.e. twice c. Diagnostic only (accuracy does not decide
+this): Z* at A = 56, 120, 208, 238 is 25.3, 51.0, 82.9, 93.1 with c and 23.1, 44.3, 68.9, 76.4
+with c', against 26, 50, 82, 92. Owner decision on which normalisation is canonical.</li>
+</ul>
+<h2>2026-10-11 — owner pick 3 (leave both, record); derivation check via the channel product</h2>
+<p>Owner kept both normalisations recorded. Checked whether <code>prop:eigenvalue-product-expansion</code>
+(sorry-free) fixes one. It gives ln|Lambda_sym| = l (n_pp - n_nn) + l2 n_pn with n_pn = ZN =
+A^2/4 - T^2, T = (Z-N)/2 (re-verified with sympy). This scales as A^2, so it is not an energy
+until it is normalised, and no block in the corpus maps ln|Lambda_sym| to a binding energy
+(its only consumer is its own proof block). IF it is divided by A (a choice, not derived):
+ln|Lambda_sym|/A = l2 A/4 - l2 (N-Z)^2/(4A) + l T (A-1)/A.
+That has exactly the seven-term shape (N-Z)^2/(4A), but with asymmetry/volume ratio
+l2 / (l2/4) = 4, against the stated a_asym/lambda_V = 3/2, and it carries a term l T odd in
+Z - N that the seven-term formula lacks. So: shape suggested under an unjustified normalisation,
+coefficient not reproduced. Still open.</p>
+<hr>
+<h1>2026-10-11 — Does the channel product map to a binding energy? (owner option 1)</h1>
+<p>Short answer: <strong>no route in the corpus, and the obvious one is already
+excluded.</strong> Recorded as a scope-(a) negative for this construction alone.</p>
+<ol>
+<li><strong>The corpus's step-7 functional is not ln|Lambda_sym|.</strong> The map
+trace -> MeV is <code>S = -alpha * sum_{bonds} log mu_e</code>, summed over the
+chain's <code>A-1</code> interfaces (<code>binding_functional_extensivity_prune_probe.py</code>,
+bean <code>qou-y0mc</code>). <code>Lambda_sym</code> is a product over <strong>all</strong> pairs:
+<code>ln|Lambda| = l(n_pp - n_nn) + l2*n_pn</code> with <code>n_pn = ZN</code>, which is
+complete-graph coordination.</li>
+<li><strong>Taken unnormalised it is the excluded complete-graph law.</strong>
+<code>QOU.Mass.CoordinationSaturation.complete_graph_no_saturation</code>
+(sorry-free): <code>B/A ~ eps*(A-1)/2</code>, unbounded.</li>
+<li><strong>Dividing by A is not forced anywhere.</strong> It is a Kac/mean-field
+rescaling (pair strength ~ 1/A). The corpus already labels the
+<code>(N-Z)^2/A</code> power as needing "a well-mixed assignment, which is a
+mean-field model and is labelled as one", with the canonical segregated
+layout giving no symmetry term at all
+(<code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code> section 6a).</li>
+<li><strong>Even granting /A, the ratio is fixed by counting and matches neither
+formula.</strong> <code>ln|Lambda|/A = (l2/4)[A - (N-Z)^2/A] + l*T(A-1)/A</code>, so
+volume : asymmetry = 1 : 1 per <code>(N-Z)^2/A</code>, for every q. The corpus
+coefficients give 3/2 (beta-stability normalisation, <code>(N-Z)^2/A</code>) and
+3/8 (seven-term, <code>(N-Z)^2/(4A)</code>). The q-dependence also differs:
+<code>ln([2]_q/2)</code> against <code>[2]_q[7]_q</code>. So the channel product does not
+settle the normalisation conflict.</li>
+<li><strong>The one derived 1/A route in the corpus is the Wigner term</strong>,
+<code>-Delta_W T(T+1)/A</code> from the (2,2) self-conjugate shadow price
+(<code>unified-iterative-correction-proof.md</code>); <code>qou-a5jk</code>/<code>qou-w06d</code> cap it
+at k = 4 and leave open whether (2,2) alone reproduces it. Note
+<code>T(T+1)/A ~ (N-Z)^2/(4A)</code> is the seven-term normalisation's shape. Not
+assessed further here.</li>
+</ol>
+<p>Stays todo: lambda_C and a_asym remain stated, not derived.</p>
+<hr>
+<h1>2026-10-11 (later) — The Wigner lead does not derive a_asym (owner option 1)</h1>
+<p>The corpus carries <strong>three inequivalent Wigner coefficients</strong>, at proton q0
+(mp.dps 30):</p>
+<pre><code>prop:wigner-np-pairing        Delta_(2,2) = m_e [3]_q [2]_q^2     6.2893 MeV
+prop:wigner-coefficient-deriv [5]_q! m_e                          67.1008 MeV
+prop:wigner-2-coefficient     C_(2,2) = w h/2, w = dim_q^2/[4]_q! 0.017357 (dimensionless)
+</code></pre>
+<p>with <code>dim_q(2,2) = 2.04371</code>, <code>w_(2,2) = 0.166049</code>. Against
+<code>a_asym = 3[2]_q[7]_q m_e = 23.5066</code> and <code>a_asym/4 = 5.8767</code>, <strong>none
+matches</strong>, and the q-forms differ (<code>[3][2]^2</code>, <code>[5]!</code>, versus <code>[2][7]</code>).
+Closeness of 6.29 to 5.88 is not evidence (no-fitting rule).</p>
+<p>Shape: <code>T(T+1)/A = (N-Z)^2/(4A) + |N-Z|/(2A)</code>, so a Wigner term contains the
+seven-term asymmetry shape plus a linear cusp. But the seven-term formula keeps
+asymmetry (term 4) and Wigner (term 9) as separate terms, so identifying them
+would double-count. The lead does not settle the normalisation conflict.</p>
+<p>Side finding, not acted on: the <code>[5]_q!</code> block puts the Wigner scale at level
+k = 5, where (qou-a5jk / qou-w06d, sorry-free) no self-conjugate shape has
+l &#x3C;= 2, so under convention D a level-5 self-conjugate shadow price is zero.
+Its proof asserts the k = 5 scale and cites agreement with a fitted 68.9 MeV.</p>
+<h2>Progress Update (Round 55 — PR #8185)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized non-vacuous Lean 4 theorems (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 6 static audits) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean</code> and wired into <code>QOU.lean</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py</code> and 2-commit stamped witness <code>computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json</code> (<code>scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd</code>, <code>HEAD: ea791bb906663eb37105b3486abd6e07818699ed</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened <code>litlfred/qou#8185</code> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

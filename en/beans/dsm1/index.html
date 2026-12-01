@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: docstring-claims-a-sorry queue — DRAINED (13 → 1, and that 1 is a known FP) (dsm1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "dsm1",
+  "dcterms:title": "GAP: docstring-claims-a-sorry queue — DRAINED (13 → 1, and that 1 is a known FP)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T21:00:00Z",
+  "dcterms:modified": "2026-08-08T21:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dsm1--gap-13-declarations-whose-docstring-claims-a-sorry-the-body-lacks.md"
+  },
+  "dcterms:description": "Queue produced by the new `proof-docstring-sorry-mismatch` detector\n(`content/pipeline/lean-vacuity-axiom-audit.ts`), added the same day. Each entry\nis a **candidate**; the legit-vs-genuine call is an agent's, per the ledger.\n\n## Why the detector exists\n\n`detectSelfAssuming` gates on the projected **field name** (`CONCLUSION_FIELD`:\n`claim_`, `_holds`, `_eq`, …). A class field named outside that convention is\ninvisible to it however plainly it posits the conclusion. Two live cases found by\nhand on 2026-08-08 were missed for exactly that reason, both named `*_ident`:\n`confinement_categorical` (`exact ctx.confinement_ident`) and\n`nucleon_ordering_factorization` (`exact ctx.factorization_ident`). Both are now\nfixed; the detector fires on both pre-fix versions, which is how it was validated.\n\nThe new criterion reads only the doc block and the body, so no naming choice can\ndodge it.\n\n## The queue — 9 on `main` @ 2026-08-09 (was 13 when first run)\n\n| file (under `content/quantum-observable-universe/lean/`) | declaration |\n|---|---|\n| `QOU/AlgebraicSubstrate/JointGaloisBraidFigure8.lean:134` | `kappa_commutes_bar` |\n| `QOU/AlgebraicSubstrate/qou_obstruction_reduction.lean:90` | `kappa_vanishes_iff_chi` |\n| `QOU/BraidKnot/OVTopAssembly.lean:203` | `identityB_general` |\n| `QOU/BraidsKnots/mobius_frobenius_kernel.lean:78` | `mobius_frobenius_kernel` |\n| `QOU/BraidsKnots/nsi_q_deformed_kernel.lean:159` | `nsi_q_kernel_identification` |\n| `QOU/BraidsKnots/skein_mass_from_linking.lean:93` | `skein_mass_from_linking` |\n| `QOU/Interactions/ConfinementSDP.lean:141` | `ConfinementSDP` |\n| `QOU/Molecular/shell_filling_rule.lean:145` | `shell_filling_rule` |\n| `QOU/ParticleInteractions/mass_categorical_descent.lean:75` | `mass_categorical_descent` |\n\n**Four dropped between the first run and the rebase** — `volume_perturbation`,\n`markov_identification`, `four_term_pair_nucleon`, `neutron_proton_splitting` —\nfixed on `main` by other sessions in the intervening ~78 commits.\n\n`volume_perturbation` was one of the three I had confirmed by reading, and it was\nresolved independently. That is corroboration of the verdict, not a false\npositive retracted.\n\n**This list is a snapshot and will go stale the same way.** Re-run the detector\nrather than working from this table:\n\n```\nbun run content/pipeline/lean-vacuity-axiom-audit.ts content/quantum-observable-universe/lean\n```\n\n## Three were spot-checked; all three were true positives\n\nTwo of them assert the **precise opposite** of their own code:\n\n- **`volume_perturbation`** — *\"Stated with `sorry` + citation per AGENTS.md §1a\n  disposition 2 — **no conclusion field on the class hands this back**.\"* The body\n  is `exact ctx.volume_perturbation_claim`, and the class field is commented\n  `(conclusion)`.\n- **`shell_filling_rule`** — *\"the unproved ones carry honest `sorry`s in their\n  named sub-theorems …, **not projected conclusion fields**.\"* Both named\n  sub-theorems are `exact ctx.inner_shells_fill` and `exact ctx.hund_rule`, and\n  neither carries a `sorry`.\n- **`kappa_vanishes_iff_chi`** — *\"inherits that lemma's single honest `sorry`.\"*\n  `qou_obstruction_reduction.lean` contains **no `sorry` in code at all**; the\n  cited `obstruction_trace_gap` is `exact ⟨ctx.kappa0_eq_chi_A,\n  ctx.phi_1_image_eq_chi_A⟩`.\n\nThe remaining entries are **unread**. Do not assume they follow the same pattern.\n\n## This one touches live work\n\n`collatz_contact_boundary` derives `obstruction_removable_of_even_chi` through\n`kappa_vanishes_iff_chi`, so its own docstring's *\"derived from the universal\nobstruction-reduction … no independent assumption\"* bottoms out in an assumed\nclass field rather than a proof. The §7c base-ring port of that file (same PR) is\nunaffected — it was about the coefficient ring — but the **derivation** claim\nshould be re-scoped when this bean is worked.\n\n## Do NOT soften the regex\n\nThe obvious refinement — skip when the doc delegates the `sorry` to a sub-theorem\nor an inherited lemma (\"in their named sub-theorems\", \"inherits … `sorry`\") —\nwould have suppressed **two of the three confirmed true positives**. Delegation is\nprecisely where the claim goes unchecked. Keep it high-recall; keep the call with\nthe agent.\n\n## Honest disposition per item (AGENTS.md §1a)\n\n1. **Prove it** — discharge the goal.\n2. **Queue it** — delete the conclusion-bearing class field and restore a real\n   `sorry` + `-- Ref:`, so the docstring becomes true. This is what was done for\n   `confinement_categorical` and `nucleon_ordering_factorization`.\n3. **Fix the prose** — if the projection is a legitimate §3b-cond composition,\n   the docstring is simply wrong and should stop claiming a `sorry`.\n\nWhichever is chosen, the outcome is that the prose and `#print axioms` agree.\n\n---\n\n## DRAINED 2026-08-09 — 13 → 1\n\n**Eight fixed** by the honest disposition (delete the conclusion-bearing class\nfield, restore a real `sorry` + `-- Ref:`, so prose and `#print axioms` agree):\n\n| declaration | field deleted |\n|---|---|\n| `kappa_commutes_bar` | `kappa_commutes_bar_field` |\n| `mobius_frobenius_kernel` | `classical_limit` |\n| `nsi_q_kernel_identification` | `kernel_ident` (its doc said \"conclusion\") |\n| `skein_mass_from_linking` | `skein_mass_ident` |\n| `mass_categorical_descent` | `descent_ident` |\n| `obstruction_trace_gap` | `kappa0_eq_chi_A`, `phi_1_image_eq_chi_A` |\n| `shell_filling_inner_shells` / `_hund_rule` / `_lp_strong_duality` | `inner_shells_fill`, `hund_rule`, `lp_strong_duality` |\n| `ConfinementSDP` | `HasConfinementSDPData.strong_duality` |\n\nFour more were fixed on `main` by other sessions while this ran\n(`volume_perturbation` — via an explicit `Revert \"prove volume_perturbation via\ncontext enrichment\"` — plus `markov_identification`, `four_term_pair_nucleon`,\n`neutron_proton_splitting`).\n\n## The detector was refined by what the drain taught, not by taste\n\nThe first version deliberately did **not** exempt delegated `sorry`s, because\nfive declarations delegated in exactly that language while the delegated-to\ndeclaration had no `sorry` either.\n\nAfter the drain, the three survivors were all cases where the delegation had\nbecome **true**. So the exemption is now gated on *evidence*, not wording:\n`DOC_DELEGATES_SORRY` (wording) **and** `fileHasSorryCode` (a real `sorry`\nsomewhere in the file, read from comment-free bodies). Wording alone never\nexempts.\n\nRegression-tested: the two founding cases (`confinement_categorical`,\n`nucleon_ordering_factorization`) still fire **CRITICAL** against their pre-fix\nsources. Recall on the defect class is unchanged.\n\n## Known residual false positive — `identityB_general`\n\n`OVTopAssembly.lean:203` still reports CRITICAL. Its docstring truthfully places\nthe `sorry`s in \"the bricks\", which are in **other files**, and the exemption's\nevidence check is file-local. Fixing it properly means resolving the delegation\ntarget across the import cone — a real improvement, not attempted here, because\na cross-file `sorry` search is a different (and much more expensive) query than\nthe one this detector is built on.\n\n**Do not silence it by widening the wording rule.** That is the mistake the\ndrain already disproved.\n\n## Also found, not mine, not fixed\n\n`QOU/SkeinResolutionObstruction.lean:41` does not compile **on `main`** —\n`Invalid field 'obstruction_class'`, a field that exists in no version of\n`QouObstructionReductionContext`. Confirmed pre-existing by stashing and\nrebuilding against clean `main`. Unrelated to this bean; filed here so it is not\nlost."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/dsm1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: docstring-claims-a-sorry queue — DRAINED (13 → 1, and that 1 is a known FP)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dsm1--gap-13-declarations-whose-docstring-claims-a-sorry-the-body-lacks.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/dsm1--gap-13-declarations-whose-docstring-claims-a-sorry-the-body-lacks.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>dsm1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T21:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T21:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Queue produced by the new <code>proof-docstring-sorry-mismatch</code> detector
+(<code>content/pipeline/lean-vacuity-axiom-audit.ts</code>), added the same day. Each entry
+is a <strong>candidate</strong>; the legit-vs-genuine call is an agent's, per the ledger.</p>
+<h2>Why the detector exists</h2>
+<p><code>detectSelfAssuming</code> gates on the projected <strong>field name</strong> (<code>CONCLUSION_FIELD</code>:
+<code>claim_</code>, <code>_holds</code>, <code>_eq</code>, …). A class field named outside that convention is
+invisible to it however plainly it posits the conclusion. Two live cases found by
+hand on 2026-08-08 were missed for exactly that reason, both named <code>*_ident</code>:
+<code>confinement_categorical</code> (<code>exact ctx.confinement_ident</code>) and
+<code>nucleon_ordering_factorization</code> (<code>exact ctx.factorization_ident</code>). Both are now
+fixed; the detector fires on both pre-fix versions, which is how it was validated.</p>
+<p>The new criterion reads only the doc block and the body, so no naming choice can
+dodge it.</p>
+<h2>The queue — 9 on <code>main</code> @ 2026-08-09 (was 13 when first run)</h2>
+<table>
+<thead>
+<tr>
+<th>file (under <code>content/quantum-observable-universe/lean/</code>)</th>
+<th>declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/AlgebraicSubstrate/JointGaloisBraidFigure8.lean:134</code></td>
+<td><code>kappa_commutes_bar</code></td>
+</tr>
+<tr>
+<td><code>QOU/AlgebraicSubstrate/qou_obstruction_reduction.lean:90</code></td>
+<td><code>kappa_vanishes_iff_chi</code></td>
+</tr>
+<tr>
+<td><code>QOU/BraidKnot/OVTopAssembly.lean:203</code></td>
+<td><code>identityB_general</code></td>
+</tr>
+<tr>
+<td><code>QOU/BraidsKnots/mobius_frobenius_kernel.lean:78</code></td>
+<td><code>mobius_frobenius_kernel</code></td>
+</tr>
+<tr>
+<td><code>QOU/BraidsKnots/nsi_q_deformed_kernel.lean:159</code></td>
+<td><code>nsi_q_kernel_identification</code></td>
+</tr>
+<tr>
+<td><code>QOU/BraidsKnots/skein_mass_from_linking.lean:93</code></td>
+<td><code>skein_mass_from_linking</code></td>
+</tr>
+<tr>
+<td><code>QOU/Interactions/ConfinementSDP.lean:141</code></td>
+<td><code>ConfinementSDP</code></td>
+</tr>
+<tr>
+<td><code>QOU/Molecular/shell_filling_rule.lean:145</code></td>
+<td><code>shell_filling_rule</code></td>
+</tr>
+<tr>
+<td><code>QOU/ParticleInteractions/mass_categorical_descent.lean:75</code></td>
+<td><code>mass_categorical_descent</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four dropped between the first run and the rebase</strong> — <code>volume_perturbation</code>,
+<code>markov_identification</code>, <code>four_term_pair_nucleon</code>, <code>neutron_proton_splitting</code> —
+fixed on <code>main</code> by other sessions in the intervening ~78 commits.</p>
+<p><code>volume_perturbation</code> was one of the three I had confirmed by reading, and it was
+resolved independently. That is corroboration of the verdict, not a false
+positive retracted.</p>
+<p><strong>This list is a snapshot and will go stale the same way.</strong> Re-run the detector
+rather than working from this table:</p>
+<pre><code>bun run content/pipeline/lean-vacuity-axiom-audit.ts content/quantum-observable-universe/lean
+</code></pre>
+<h2>Three were spot-checked; all three were true positives</h2>
+<p>Two of them assert the <strong>precise opposite</strong> of their own code:</p>
+<ul>
+<li><strong><code>volume_perturbation</code></strong> — <em>"Stated with <code>sorry</code> + citation per AGENTS.md §1a
+disposition 2 — <strong>no conclusion field on the class hands this back</strong>."</em> The body
+is <code>exact ctx.volume_perturbation_claim</code>, and the class field is commented
+<code>(conclusion)</code>.</li>
+<li><strong><code>shell_filling_rule</code></strong> — <em>"the unproved ones carry honest <code>sorry</code>s in their
+named sub-theorems …, <strong>not projected conclusion fields</strong>."</em> Both named
+sub-theorems are <code>exact ctx.inner_shells_fill</code> and <code>exact ctx.hund_rule</code>, and
+neither carries a <code>sorry</code>.</li>
+<li><strong><code>kappa_vanishes_iff_chi</code></strong> — <em>"inherits that lemma's single honest <code>sorry</code>."</em>
+<code>qou_obstruction_reduction.lean</code> contains <strong>no <code>sorry</code> in code at all</strong>; the
+cited <code>obstruction_trace_gap</code> is <code>exact ⟨ctx.kappa0_eq_chi_A, ctx.phi_1_image_eq_chi_A⟩</code>.</li>
+</ul>
+<p>The remaining entries are <strong>unread</strong>. Do not assume they follow the same pattern.</p>
+<h2>This one touches live work</h2>
+<p><code>collatz_contact_boundary</code> derives <code>obstruction_removable_of_even_chi</code> through
+<code>kappa_vanishes_iff_chi</code>, so its own docstring's <em>"derived from the universal
+obstruction-reduction … no independent assumption"</em> bottoms out in an assumed
+class field rather than a proof. The §7c base-ring port of that file (same PR) is
+unaffected — it was about the coefficient ring — but the <strong>derivation</strong> claim
+should be re-scoped when this bean is worked.</p>
+<h2>Do NOT soften the regex</h2>
+<p>The obvious refinement — skip when the doc delegates the <code>sorry</code> to a sub-theorem
+or an inherited lemma ("in their named sub-theorems", "inherits … <code>sorry</code>") —
+would have suppressed <strong>two of the three confirmed true positives</strong>. Delegation is
+precisely where the claim goes unchecked. Keep it high-recall; keep the call with
+the agent.</p>
+<h2>Honest disposition per item (AGENTS.md §1a)</h2>
+<ol>
+<li><strong>Prove it</strong> — discharge the goal.</li>
+<li><strong>Queue it</strong> — delete the conclusion-bearing class field and restore a real
+<code>sorry</code> + <code>-- Ref:</code>, so the docstring becomes true. This is what was done for
+<code>confinement_categorical</code> and <code>nucleon_ordering_factorization</code>.</li>
+<li><strong>Fix the prose</strong> — if the projection is a legitimate §3b-cond composition,
+the docstring is simply wrong and should stop claiming a <code>sorry</code>.</li>
+</ol>
+<p>Whichever is chosen, the outcome is that the prose and <code>#print axioms</code> agree.</p>
+<hr>
+<h2>DRAINED 2026-08-09 — 13 → 1</h2>
+<p><strong>Eight fixed</strong> by the honest disposition (delete the conclusion-bearing class
+field, restore a real <code>sorry</code> + <code>-- Ref:</code>, so prose and <code>#print axioms</code> agree):</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>field deleted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kappa_commutes_bar</code></td>
+<td><code>kappa_commutes_bar_field</code></td>
+</tr>
+<tr>
+<td><code>mobius_frobenius_kernel</code></td>
+<td><code>classical_limit</code></td>
+</tr>
+<tr>
+<td><code>nsi_q_kernel_identification</code></td>
+<td><code>kernel_ident</code> (its doc said "conclusion")</td>
+</tr>
+<tr>
+<td><code>skein_mass_from_linking</code></td>
+<td><code>skein_mass_ident</code></td>
+</tr>
+<tr>
+<td><code>mass_categorical_descent</code></td>
+<td><code>descent_ident</code></td>
+</tr>
+<tr>
+<td><code>obstruction_trace_gap</code></td>
+<td><code>kappa0_eq_chi_A</code>, <code>phi_1_image_eq_chi_A</code></td>
+</tr>
+<tr>
+<td><code>shell_filling_inner_shells</code> / <code>_hund_rule</code> / <code>_lp_strong_duality</code></td>
+<td><code>inner_shells_fill</code>, <code>hund_rule</code>, <code>lp_strong_duality</code></td>
+</tr>
+<tr>
+<td><code>ConfinementSDP</code></td>
+<td><code>HasConfinementSDPData.strong_duality</code></td>
+</tr>
+</tbody>
+</table>
+<p>Four more were fixed on <code>main</code> by other sessions while this ran
+(<code>volume_perturbation</code> — via an explicit <code>Revert "prove volume_perturbation via context enrichment"</code> — plus <code>markov_identification</code>, <code>four_term_pair_nucleon</code>,
+<code>neutron_proton_splitting</code>).</p>
+<h2>The detector was refined by what the drain taught, not by taste</h2>
+<p>The first version deliberately did <strong>not</strong> exempt delegated <code>sorry</code>s, because
+five declarations delegated in exactly that language while the delegated-to
+declaration had no <code>sorry</code> either.</p>
+<p>After the drain, the three survivors were all cases where the delegation had
+become <strong>true</strong>. So the exemption is now gated on <em>evidence</em>, not wording:
+<code>DOC_DELEGATES_SORRY</code> (wording) <strong>and</strong> <code>fileHasSorryCode</code> (a real <code>sorry</code>
+somewhere in the file, read from comment-free bodies). Wording alone never
+exempts.</p>
+<p>Regression-tested: the two founding cases (<code>confinement_categorical</code>,
+<code>nucleon_ordering_factorization</code>) still fire <strong>CRITICAL</strong> against their pre-fix
+sources. Recall on the defect class is unchanged.</p>
+<h2>Known residual false positive — <code>identityB_general</code></h2>
+<p><code>OVTopAssembly.lean:203</code> still reports CRITICAL. Its docstring truthfully places
+the <code>sorry</code>s in "the bricks", which are in <strong>other files</strong>, and the exemption's
+evidence check is file-local. Fixing it properly means resolving the delegation
+target across the import cone — a real improvement, not attempted here, because
+a cross-file <code>sorry</code> search is a different (and much more expensive) query than
+the one this detector is built on.</p>
+<p><strong>Do not silence it by widening the wording rule.</strong> That is the mistake the
+drain already disproved.</p>
+<h2>Also found, not mine, not fixed</h2>
+<p><code>QOU/SkeinResolutionObstruction.lean:41</code> does not compile <strong>on <code>main</code></strong> —
+<code>Invalid field 'obstruction_class'</code>, a field that exists in no version of
+<code>QouObstructionReductionContext</code>. Confirmed pre-existing by stashing and
+rebuilding against clean <code>main</code>. Unrelated to this bean; filed here so it is not
+lost.</p>
+
+</section>
+</body>
+</html>

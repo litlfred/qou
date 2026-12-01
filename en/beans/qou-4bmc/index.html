@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWNER RULING: historical convention-C material is deprecated and leaves the corpus; audit-only (qou-4bmc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4bmc",
+  "dcterms:title": "OWNER RULING: historical convention-C material is deprecated and leaves the corpus; audit-only",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T19:33:50Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4bmc--owner-ruling-historical-convention-c-material-is-d.md"
+  },
+  "dcterms:description": "## The ruling (owner, 2026-08-10)\n\n> *\"if historical it should be deprecated and left alone. shouldnt be in\n> corpus. only audit\"*\n\nConvention-C material that is retained **because it is history** does not get\nkept in place with a clarifying rename or a `convention: C` label. It is\n**deprecated, moved out of the live corpus, and left alone**. The only thing\nthat may reference it afterwards is an audit.\n\nThis supersedes the \"minimum repair: rename it\" recommendation recorded in\n`qou-ng7j`, which was mine and was wrong.\n\n## Why it matters more than it looks — `binding_k_enumerator.py`\n\nThe obvious reading is that this concerns stale fields. For that producer it\ndoes not: **the historical convention-C value is its ranking criterion.** From\nits own docstring:\n\n> ranking by joint Wedderburn-PSD-feasibility + **Markov-trace match against the\n> historical `T_w(𝔥)`**\n>\n> Score by Markov-trace match: `tr_M(constituent_product · K)` at `H_{3A}`\n> should agree with **the historical `tr_M(T_w(𝔥))`** at `H_{n_braid}` modulo\n> Markov stabilization.\n\nand the stabilization uses convention C's `z` (line 150,\n`1/(q^{1/2} + q^{-1/2})`), applied at line 351 as\n`historical_markov_at_braid * z ** (n_0 − n_braid)`.\n\nSo the producer **selects the canonical binding operator K by agreement with\nconvention-C numbers**, in live compute, and publishes\n`historical_markov_at_braid` + `stabilization_z = 0.4993203341836945` into\n`binding-k-enumerator.witness.json` for three atoms. Under convention D that\nranking measures agreement with history, not with the current convention.\n\nThat is materially worse than a stale field: a stale number is wrong data, this\nis a wrong *selection criterion*, and the thing it selects is a canonical\nobject (Issue #604 deliverable 3).\n\n## The decision this forces — needs the owner, not me\n\nThe ruling is unambiguous about the material. It does not by itself say what\nhappens to a producer whose *scoring function* is the historical material.\nThree coherent outcomes:\n\n1. **Re-reference it.** Keep the enumerator, replace the historical\n   convention-C target with the convention-D `tr_M` of the same object. The\n   search is still meaningful; only the target moves. Requires a D-convention\n   `T_w(𝔥)` to exist.\n2. **Deprecate the producer.** If the historical `T_w(𝔥)` *is* the reference —\n   i.e. the enumerator exists to reproduce a historical identification — then\n   under the ruling the whole producer is history and moves to `_deprecated/`,\n   along with its witness.\n3. **Split it.** Keep the PSD-feasibility enumeration (convention-independent)\n   in the corpus; move the historical Markov-trace scoring into an audit.\n\nI have not applied any of these. Deleting or retiring an Issue #604 deliverable\non my own reading of a one-line ruling is exactly the kind of scope call that\nshould be confirmed, and option 1 depends on a convention-D `T_w` I have not\nestablished exists.\n\n## Others in scope of the same ruling\n\n- `y-lambda-jones-markov-witness.json`, `y-lambda-sdp-witness.json`,\n  `y-lambda-wenzl-bridge-numeric-witness.json` — producers already in\n  `_deprecated/`, witnesses still live in `computations/`. Straightforwardly\n  covered: the witnesses follow their producers out.\n- `audits/weight-factor-audit` C8 criterion — evaluates the convention-C `z`\n  **on purpose**, and is an audit, so it is explicitly fine where it is.\n- `bond-extensivity-equal-weight`'s stored `f_bond.pp = 0.4993203341836944` —\n  a stored, non-recomputed value equal to `z_C`; needs classifying as history\n  or as a live number before it can be sorted.\n\n## Close condition\n\nNo live (non-`_deprecated/`, non-audit) producer or witness carries\nconvention-C material retained for historical reasons; the\n`binding_k_enumerator` question is answered by the owner and applied; and the\nthree `y-lambda-*` witnesses have followed their deprecated producers.\n\n## Applied: `binding_k_enumerator` (owner chose option 2)\n\nProducer and witness moved to `computations/_deprecated/`. Nothing imported the\nmodule — all four apparent consumers referenced it in **comments and\ndocstrings** only, and an earlier grep matched that prose and overstated the\nblast radius. Work list dropped 45 → 43 witnesses; future cascades no longer\nburn 3600 s timing it out.\n\n**Retiring the producer did not retire its output.** The K it selected is\nalready a literal in live compute:\n\n- `gap_a1_binding_k_sdp_feasibility.py:288` — *\"only K = σ_3^2 is taken from\n  binding_k_enumerator.py\"*\n- `multiterm_cost_deuteron_hopf_probe.py:36` — *\"From\n  binding-k-enumerator.witness.json for K = [3, 3]\"*\n\nSo a canonical object selected by a convention-C ranking is still in the corpus,\nnow with its provenance deprecated out from under it. Deciding whether\n`K = σ_3²` survives convention D is a separate question from deprecating the\nthing that chose it, and it is not answered by this move.\n\n## NOT applied: the three `y-lambda-*` witnesses — they are not clear-cut\n\nI said these were straightforward (producers already in `_deprecated/`, so the\nwitnesses follow). **They are not.** `y-lambda-jones-markov-witness.json` has\nlive consumers, including *paper content*:\n\n| consumer | kind |\n|---|---|\n| `computations/binding_a3plus_joint_ji_combiner.py` | live producer |\n| `mass-theory/alpha-k-derivation-procedure-proof.md` | content block |\n| `mass-theory/wedderburn-bratteli-recursion.lean` | content block sibling |\n| `mass-theory/wedderburn-bratteli-recursion-proof.md` | content block |\n\nMoving it breaks content references, which is a different order of change from\nretiring an unused producer. The other two were not checked — the sweep timed\nout — so their status is unknown, not clear.\n\nThis is the same shape as `qou-rohl` (a convention-C witness with no producer\nfeeding six live consumers): **a witness whose producer is deprecated is not\nthereby unused.** The ruling says history leaves the corpus; it does not say\nwhat to do when the corpus is still reading it. That needs answering per\nwitness, with the content blocks in scope.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nThe owner ruling that historical convention-C material is deprecated and\nleaves the corpus, audit-only. A ruling to be ENACTED, not a site to measure.\nLive until the material moves.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8419, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4bmc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>OWNER RULING: historical convention-C material is deprecated and leaves the corpus; audit-only</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4bmc--owner-ruling-historical-convention-c-material-is-d.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4bmc--owner-ruling-historical-convention-c-material-is-d.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4bmc</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T19:33:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The ruling (owner, 2026-08-10)</h2>
+<blockquote>
+<p><em>"if historical it should be deprecated and left alone. shouldnt be in
+corpus. only audit"</em></p>
+</blockquote>
+<p>Convention-C material that is retained <strong>because it is history</strong> does not get
+kept in place with a clarifying rename or a <code>convention: C</code> label. It is
+<strong>deprecated, moved out of the live corpus, and left alone</strong>. The only thing
+that may reference it afterwards is an audit.</p>
+<p>This supersedes the "minimum repair: rename it" recommendation recorded in
+<code>qou-ng7j</code>, which was mine and was wrong.</p>
+<h2>Why it matters more than it looks — <code>binding_k_enumerator.py</code></h2>
+<p>The obvious reading is that this concerns stale fields. For that producer it
+does not: <strong>the historical convention-C value is its ranking criterion.</strong> From
+its own docstring:</p>
+<blockquote>
+<p>ranking by joint Wedderburn-PSD-feasibility + <strong>Markov-trace match against the
+historical <code>T_w(𝔥)</code></strong></p>
+<p>Score by Markov-trace match: <code>tr_M(constituent_product · K)</code> at <code>H_{3A}</code>
+should agree with <strong>the historical <code>tr_M(T_w(𝔥))</code></strong> at <code>H_{n_braid}</code> modulo
+Markov stabilization.</p>
+</blockquote>
+<p>and the stabilization uses convention C's <code>z</code> (line 150,
+<code>1/(q^{1/2} + q^{-1/2})</code>), applied at line 351 as
+<code>historical_markov_at_braid * z ** (n_0 − n_braid)</code>.</p>
+<p>So the producer <strong>selects the canonical binding operator K by agreement with
+convention-C numbers</strong>, in live compute, and publishes
+<code>historical_markov_at_braid</code> + <code>stabilization_z = 0.4993203341836945</code> into
+<code>binding-k-enumerator.witness.json</code> for three atoms. Under convention D that
+ranking measures agreement with history, not with the current convention.</p>
+<p>That is materially worse than a stale field: a stale number is wrong data, this
+is a wrong <em>selection criterion</em>, and the thing it selects is a canonical
+object (Issue #604 deliverable 3).</p>
+<h2>The decision this forces — needs the owner, not me</h2>
+<p>The ruling is unambiguous about the material. It does not by itself say what
+happens to a producer whose <em>scoring function</em> is the historical material.
+Three coherent outcomes:</p>
+<ol>
+<li><strong>Re-reference it.</strong> Keep the enumerator, replace the historical
+convention-C target with the convention-D <code>tr_M</code> of the same object. The
+search is still meaningful; only the target moves. Requires a D-convention
+<code>T_w(𝔥)</code> to exist.</li>
+<li><strong>Deprecate the producer.</strong> If the historical <code>T_w(𝔥)</code> <em>is</em> the reference —
+i.e. the enumerator exists to reproduce a historical identification — then
+under the ruling the whole producer is history and moves to <code>_deprecated/</code>,
+along with its witness.</li>
+<li><strong>Split it.</strong> Keep the PSD-feasibility enumeration (convention-independent)
+in the corpus; move the historical Markov-trace scoring into an audit.</li>
+</ol>
+<p>I have not applied any of these. Deleting or retiring an Issue #604 deliverable
+on my own reading of a one-line ruling is exactly the kind of scope call that
+should be confirmed, and option 1 depends on a convention-D <code>T_w</code> I have not
+established exists.</p>
+<h2>Others in scope of the same ruling</h2>
+<ul>
+<li><code>y-lambda-jones-markov-witness.json</code>, <code>y-lambda-sdp-witness.json</code>,
+<code>y-lambda-wenzl-bridge-numeric-witness.json</code> — producers already in
+<code>_deprecated/</code>, witnesses still live in <code>computations/</code>. Straightforwardly
+covered: the witnesses follow their producers out.</li>
+<li><code>audits/weight-factor-audit</code> C8 criterion — evaluates the convention-C <code>z</code>
+<strong>on purpose</strong>, and is an audit, so it is explicitly fine where it is.</li>
+<li><code>bond-extensivity-equal-weight</code>'s stored <code>f_bond.pp = 0.4993203341836944</code> —
+a stored, non-recomputed value equal to <code>z_C</code>; needs classifying as history
+or as a live number before it can be sorted.</li>
+</ul>
+<h2>Close condition</h2>
+<p>No live (non-<code>_deprecated/</code>, non-audit) producer or witness carries
+convention-C material retained for historical reasons; the
+<code>binding_k_enumerator</code> question is answered by the owner and applied; and the
+three <code>y-lambda-*</code> witnesses have followed their deprecated producers.</p>
+<h2>Applied: <code>binding_k_enumerator</code> (owner chose option 2)</h2>
+<p>Producer and witness moved to <code>computations/_deprecated/</code>. Nothing imported the
+module — all four apparent consumers referenced it in <strong>comments and
+docstrings</strong> only, and an earlier grep matched that prose and overstated the
+blast radius. Work list dropped 45 → 43 witnesses; future cascades no longer
+burn 3600 s timing it out.</p>
+<p><strong>Retiring the producer did not retire its output.</strong> The K it selected is
+already a literal in live compute:</p>
+<ul>
+<li><code>gap_a1_binding_k_sdp_feasibility.py:288</code> — <em>"only K = σ_3^2 is taken from
+binding_k_enumerator.py"</em></li>
+<li><code>multiterm_cost_deuteron_hopf_probe.py:36</code> — <em>"From
+binding-k-enumerator.witness.json for K = [3, 3]"</em></li>
+</ul>
+<p>So a canonical object selected by a convention-C ranking is still in the corpus,
+now with its provenance deprecated out from under it. Deciding whether
+<code>K = σ_3²</code> survives convention D is a separate question from deprecating the
+thing that chose it, and it is not answered by this move.</p>
+<h2>NOT applied: the three <code>y-lambda-*</code> witnesses — they are not clear-cut</h2>
+<p>I said these were straightforward (producers already in <code>_deprecated/</code>, so the
+witnesses follow). <strong>They are not.</strong> <code>y-lambda-jones-markov-witness.json</code> has
+live consumers, including <em>paper content</em>:</p>
+<table>
+<thead>
+<tr>
+<th>consumer</th>
+<th>kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/binding_a3plus_joint_ji_combiner.py</code></td>
+<td>live producer</td>
+</tr>
+<tr>
+<td><code>mass-theory/alpha-k-derivation-procedure-proof.md</code></td>
+<td>content block</td>
+</tr>
+<tr>
+<td><code>mass-theory/wedderburn-bratteli-recursion.lean</code></td>
+<td>content block sibling</td>
+</tr>
+<tr>
+<td><code>mass-theory/wedderburn-bratteli-recursion-proof.md</code></td>
+<td>content block</td>
+</tr>
+</tbody>
+</table>
+<p>Moving it breaks content references, which is a different order of change from
+retiring an unused producer. The other two were not checked — the sweep timed
+out — so their status is unknown, not clear.</p>
+<p>This is the same shape as <code>qou-rohl</code> (a convention-C witness with no producer
+feeding six live consumers): <strong>a witness whose producer is deprecated is not
+thereby unused.</strong> The ruling says history leaves the corpus; it does not say
+what to do when the corpus is still reading it. That needs answering per
+witness, with the content blocks in scope.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>The owner ruling that historical convention-C material is deprecated and
+leaves the corpus, audit-only. A ruling to be ENACTED, not a site to measure.
+Live until the material moves.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8419, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

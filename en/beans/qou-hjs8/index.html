@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>theta_res^2 vs PDG e+/e- mass split: is the 72x overshoot real or higher-order? (qou-hjs8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hjs8",
+  "dcterms:title": "theta_res^2 vs PDG e+/e- mass split: is the 72x overshoot real or higher-order?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T12:24:19Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hjs8--theta-res2-vs-pdg-ee-mass-split-is-the-72x-oversho.md"
+  },
+  "dcterms:description": "CORRECTED 2026-09-07 before any durable use. Three fixes to the 72x claim: (1) normalisation — delta_CP is (a-b)/(a+b), PDG bounds (a-b)/avg = 2(a-b)/(a+b), so 144x not 72x; (2) the coefficient is NOT unknown — chi^(2,1) = -(h^2+1) has fractional theta^2 sensitivity [h0^2 + [2]_q^2]/|chi| = 3.9162481 exactly (verified at theta = 1e-3,1e-4,1e-5), giving 282x; (3) THE REAL WEAKNESS — delta_CP is defined on CROSSING ENERGY S_c, not mass. complex-chirality-rotation.md asserts it 'matches electron-positron mass equality' but does not derive it. Comparing a crossing-energy asymmetry to a PDG mass bound is a quantity conflation (da-arity-conflation). Scope (a). To settle: extend m(K) to complex q and compute (m+ - m-)/m_avg directly.\n\n\n---\n\n## ANSWERED 2026-09-13 (issue #7278) — the question is ill-posed: delta_CP does not depend on theta\n\nThe bean asks whether the theta_res^2 overshoot is real or higher-order, and\nproposed to settle it by extending m(K) to complex q. Measured exactly in\nsympy: **there is no theta^2 to be an overshoot of.**\n\n**The mirror inverts the MODULUS, not a phase.** prop:antiparticle-crossing-\nreversal item 2 fixes it with no room to guess:\nE_cross(H^sigma) = -E_cross(H)|_{q <-> q^-1}. So for the trefoil\nsigma_1^3, def:crossing-energy gives S_c(T) = 3q and the proposition gives\nS_c(T^sigma) = -3/q. With q = r e^{i theta} the moduli are 3r and 3/r, so\n\n    delta_CP = (r^2 - 1)/(r^2 + 1) = tanh(ln|q|),   d/d(theta) = 0 identically\n\nAt the proton pin: **0.103963710052410145676652858536**. theta cancels because a\nratio of MODULI cannot see a pure phase; what survives is the substrate's own\nq <-> q^-1 asymmetry, present at theta = 0.\n\n### Three sources, three incompatible orders for one symbol\n\n| source | order in theta | value |\n|---|---|---|\n| conj:complex-chirality-rotation, as stated | O(theta^2) | -- |\n| the same block's item 1, taken literally | identically 0 | 0, all orders |\n| def:crossing-energy + prop:antiparticle-crossing-reversal | O(theta^0) | tanh(ln q0) |\n| conj:cp-violation-spectral-form | O(theta^1) | sin(6 theta)/r^6 -> 6 theta/r^6 |\n\ncp-violation-spectral-form cites complex-chirality-rotation as its dependency,\nso the disagreement is between a block and the block it rests on.\n\n**Row 2 needs no definition at all.** Item 1 says the particle carries\ne^{+i n_c theta} and the mirror e^{-i n_c theta}. A pure phase has modulus 1,\nso both moduli are equal and delta_CP = 0 exactly -- contradicting the same\nblock's own O(theta^2), whatever E_cross turns out to be.\n\n**Item 1's exponent is also wrong for the definition it cites.** E_cross is a\nSUM of degree-(+-1) terms, so an all-positive braid carries e^{i theta}, not\ne^{i n_c theta} -- the exponent is the degree, +-1, never the crossing number.\nA mixed-sign braid n_+ q - n_- q^-1 is inhomogeneous and carries no pure phase\nat all. Checked at (n_+, n_-) = (3,0), (2,1), (1,2), (0,3).\n\n### The mass question the bean actually asked\n\nm(K) = m_e Vol(K) rho(K) / hbar_q^2. Under the mirror, Vol(K^sigma) = Vol(K)\n(hyperbolic volume is mirror-invariant -- a theorem, not an assumption of this\nframework) and hbar_q has no K-dependence, so only rho moves:\n\n    (m+ - m-)/m_avg = (rho(q) - rho(1/q)) / (rho(q) + rho(1/q))\n\n-- the same q <-> 1/q structure, again with NO theta in it. So the e+/e- mass\nequality, if it holds, holds because **rho is bar-even**, NOT because delta_CP\nis O(theta^2). The block cites the wrong mechanism.\n\n### What is NOT closed (bean stays open per AGENTS.md §13a)\n\n* **Is rho bar-even?** This is now the whole mass question, and it is not\n  touched here. prop:antiparticle-crossing-reversal item 4 asserts\n  m_top(H^sigma) = m_top(H); that is sound for the Vol factor and UNPROVED for\n  the rho factor.\n* **Which of the three readings the author intends.** An authoring decision,\n  not a measurement. All three are recorded; none is picked, and no content\n  block is edited.\n* **Whether a genuinely theta-dependent CP discriminant exists.** Scope (a)\n  throughout: this refutes the stated theta-dependence of these blocks and\n  rules out no ingredient.\n\n### Do not repeat\n\nThe 1.3e7 ratio against the PDG e+/e- bound is what follows IF one accepts the\nblock's identification of delta_CP with a mass asymmetry -- which is exactly\nthe conflation this bean already flagged. Quote it with that conditional\nattached, never as a framework prediction of a 10.4% mass asymmetry.\n\n**Artifacts.** computations/cp/delta_cp_theta_order_and_mass_asymmetry_probe.py\n(exact sympy, one mpmath mpf at 60 dps, no float64, rc 0);\nQOU/Observations/CrossingDiscriminantThetaFree.lean (5 theorems, sorry-free,\nlean-direct exit 0 with zero warnings).\n\n\n---\n\n## 2026-09-13 — the theta-dependence is live in TWO content blocks, not one\n\nCorpus-grepped `Sakharov` across `content/ docs/ computations/`: the claim\nthis bean refutes sits in **two** blocks on `main`, and neither was corrected\nwhen `crossingDisc_norm_theta_free` landed (`7ecbd74fc6`).\n\n1. `observations/cosmological-chirality-flip.md` — \"This meets Sakharov's\n   conditions: ... 2. Complex phase $\\theta$ supplies CP violation.\"\n2. `observations/cp-violation-evidence.md` lines 18-23 and 27 — the whole\n   \"QOU interpretation\" section: \"CP violation stems from a residual phase\n   $\\theta_{res}$\", \"$\\delta_{CP} \\sim O(\\theta_{res}^2)$ for single-crossing\",\n   \"$\\delta_{CP} \\sim n_c\\theta_{res}$ for multi-crossing\".\n\n**Block 2 is the quantitative one and its arithmetic is measurable.** Line 27:\n*\"If $\\theta_{res} \\sim \\tanh(\\ln q)\\cdot\\alpha_{EM}$, then\n$\\delta_{CP} \\sim 10^{-3}$. This matches kaon systems.\"* The theorem says\n$\\tanh(\\ln q)$ **is** the discriminant, with no $\\alpha_{EM}$ factor:\n\n| | value |\n|---|---|\n| block: $\\tanh(\\ln q_0)\\cdot\\alpha_{EM}$ | 7.58659846145e-4 |\n| theorem: $\\tanh(\\ln q_0)$ | 0.103963710052 |\n| factor | 137.035999178 = $1/\\alpha_{EM}$ |\n\nSo the block's own kaon comparison ($K_L\\to\\pi\\pi$, 2e-3) goes from 0.379x to\n**52.0x**. The match it claims is lost by exactly $1/\\alpha_{EM}$.\n\n**And hjs8's discriminant is already published, by a second route.** The corpus\ncarries $E_{asym}/E_{sym} = \\tanh(\\ln q)$ at $n_-=0$ for **every** $n_+$\n(`prop:crossing-energy-decomposition` item 4; `coulomb-charge.md:25` with the\ngeneral $(n_++n_-)/(n_+-n_-)$ multiplicity; Lean `em_strong_ratio_tanh`,\n`QOU.Braiding.coulomb_strong_ratio_q_rational`). The trefoil $\\sigma_1^3$ is a\npositive braid, so this bean's $\\delta_{CP}$ **is** that ratio identity. Worth\nciting when the blocks are fixed — it makes the correction a pointer to\nexisting corpus rather than a new claim.\n\nProbe: `computations/barparity/cp_theta_defect_and_two_asymmetries_probe.py`\n(all assertions pass). **No content block edited** — which of the three\nreadings the author intends is an authoring decision, so this bean stays open.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Progress Checklist (Round 56 — PR #8192)\n- [x] Non-vacuous Lean 4 formalization in `QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning` (`0` `sorry`, `0` vacuity audit findings)\n- [x] 50-dps `mpmath` probe `computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py` and stamped witness `computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json` (`allPassed: true`, `scriptHash: d2a06f0c494a`, `scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874`)\n- [x] Opened PR `litlfred/qou#8192` (`82fe2aa092fb7be41555f2084a2891bcea71c295`)\n- [ ] Awaiting merge and final closure verification\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-14: \"beans(qou-hjs8, qou-fi93): the theta claim is live in two blocks, and fi93's search is closed negatively\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hjs8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>theta_res^2 vs PDG e+/e- mass split: is the 72x overshoot real or higher-order?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hjs8--theta-res2-vs-pdg-ee-mass-split-is-the-72x-oversho.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hjs8--theta-res2-vs-pdg-ee-mass-split-is-the-72x-oversho.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hjs8</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T12:24:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>CORRECTED 2026-09-07 before any durable use. Three fixes to the 72x claim: (1) normalisation — delta_CP is (a-b)/(a+b), PDG bounds (a-b)/avg = 2(a-b)/(a+b), so 144x not 72x; (2) the coefficient is NOT unknown — chi^(2,1) = -(h^2+1) has fractional theta^2 sensitivity [h0^2 + [2]_q^2]/|chi| = 3.9162481 exactly (verified at theta = 1e-3,1e-4,1e-5), giving 282x; (3) THE REAL WEAKNESS — delta_CP is defined on CROSSING ENERGY S_c, not mass. complex-chirality-rotation.md asserts it 'matches electron-positron mass equality' but does not derive it. Comparing a crossing-energy asymmetry to a PDG mass bound is a quantity conflation (da-arity-conflation). Scope (a). To settle: extend m(K) to complex q and compute (m+ - m-)/m_avg directly.</p>
+<hr>
+<h2>ANSWERED 2026-09-13 (issue #7278) — the question is ill-posed: delta_CP does not depend on theta</h2>
+<p>The bean asks whether the theta_res^2 overshoot is real or higher-order, and
+proposed to settle it by extending m(K) to complex q. Measured exactly in
+sympy: <strong>there is no theta^2 to be an overshoot of.</strong></p>
+<p><strong>The mirror inverts the MODULUS, not a phase.</strong> prop:antiparticle-crossing-
+reversal item 2 fixes it with no room to guess:
+E_cross(H^sigma) = -E_cross(H)|_{q &#x3C;-> q^-1}. So for the trefoil
+sigma_1^3, def:crossing-energy gives S_c(T) = 3q and the proposition gives
+S_c(T^sigma) = -3/q. With q = r e^{i theta} the moduli are 3r and 3/r, so</p>
+<pre><code>delta_CP = (r^2 - 1)/(r^2 + 1) = tanh(ln|q|),   d/d(theta) = 0 identically
+</code></pre>
+<p>At the proton pin: <strong>0.103963710052410145676652858536</strong>. theta cancels because a
+ratio of MODULI cannot see a pure phase; what survives is the substrate's own
+q &#x3C;-> q^-1 asymmetry, present at theta = 0.</p>
+<h3>Three sources, three incompatible orders for one symbol</h3>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>order in theta</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conj:complex-chirality-rotation, as stated</td>
+<td>O(theta^2)</td>
+<td>--</td>
+</tr>
+<tr>
+<td>the same block's item 1, taken literally</td>
+<td>identically 0</td>
+<td>0, all orders</td>
+</tr>
+<tr>
+<td>def:crossing-energy + prop:antiparticle-crossing-reversal</td>
+<td>O(theta^0)</td>
+<td>tanh(ln q0)</td>
+</tr>
+<tr>
+<td>conj:cp-violation-spectral-form</td>
+<td>O(theta^1)</td>
+<td>sin(6 theta)/r^6 -> 6 theta/r^6</td>
+</tr>
+</tbody>
+</table>
+<p>cp-violation-spectral-form cites complex-chirality-rotation as its dependency,
+so the disagreement is between a block and the block it rests on.</p>
+<p><strong>Row 2 needs no definition at all.</strong> Item 1 says the particle carries
+e^{+i n_c theta} and the mirror e^{-i n_c theta}. A pure phase has modulus 1,
+so both moduli are equal and delta_CP = 0 exactly -- contradicting the same
+block's own O(theta^2), whatever E_cross turns out to be.</p>
+<p><strong>Item 1's exponent is also wrong for the definition it cites.</strong> E_cross is a
+SUM of degree-(+-1) terms, so an all-positive braid carries e^{i theta}, not
+e^{i n_c theta} -- the exponent is the degree, +-1, never the crossing number.
+A mixed-sign braid n_+ q - n_- q^-1 is inhomogeneous and carries no pure phase
+at all. Checked at (n_+, n_-) = (3,0), (2,1), (1,2), (0,3).</p>
+<h3>The mass question the bean actually asked</h3>
+<p>m(K) = m_e Vol(K) rho(K) / hbar_q^2. Under the mirror, Vol(K^sigma) = Vol(K)
+(hyperbolic volume is mirror-invariant -- a theorem, not an assumption of this
+framework) and hbar_q has no K-dependence, so only rho moves:</p>
+<pre><code>(m+ - m-)/m_avg = (rho(q) - rho(1/q)) / (rho(q) + rho(1/q))
+</code></pre>
+<p>-- the same q &#x3C;-> 1/q structure, again with NO theta in it. So the e+/e- mass
+equality, if it holds, holds because <strong>rho is bar-even</strong>, NOT because delta_CP
+is O(theta^2). The block cites the wrong mechanism.</p>
+<h3>What is NOT closed (bean stays open per AGENTS.md §13a)</h3>
+<ul>
+<li><strong>Is rho bar-even?</strong> This is now the whole mass question, and it is not
+touched here. prop:antiparticle-crossing-reversal item 4 asserts
+m_top(H^sigma) = m_top(H); that is sound for the Vol factor and UNPROVED for
+the rho factor.</li>
+<li><strong>Which of the three readings the author intends.</strong> An authoring decision,
+not a measurement. All three are recorded; none is picked, and no content
+block is edited.</li>
+<li><strong>Whether a genuinely theta-dependent CP discriminant exists.</strong> Scope (a)
+throughout: this refutes the stated theta-dependence of these blocks and
+rules out no ingredient.</li>
+</ul>
+<h3>Do not repeat</h3>
+<p>The 1.3e7 ratio against the PDG e+/e- bound is what follows IF one accepts the
+block's identification of delta_CP with a mass asymmetry -- which is exactly
+the conflation this bean already flagged. Quote it with that conditional
+attached, never as a framework prediction of a 10.4% mass asymmetry.</p>
+<p><strong>Artifacts.</strong> computations/cp/delta_cp_theta_order_and_mass_asymmetry_probe.py
+(exact sympy, one mpmath mpf at 60 dps, no float64, rc 0);
+QOU/Observations/CrossingDiscriminantThetaFree.lean (5 theorems, sorry-free,
+lean-direct exit 0 with zero warnings).</p>
+<hr>
+<h2>2026-09-13 — the theta-dependence is live in TWO content blocks, not one</h2>
+<p>Corpus-grepped <code>Sakharov</code> across <code>content/ docs/ computations/</code>: the claim
+this bean refutes sits in <strong>two</strong> blocks on <code>main</code>, and neither was corrected
+when <code>crossingDisc_norm_theta_free</code> landed (<code>7ecbd74fc6</code>).</p>
+<ol>
+<li><code>observations/cosmological-chirality-flip.md</code> — "This meets Sakharov's
+conditions: ... 2. Complex phase $\theta$ supplies CP violation."</li>
+<li><code>observations/cp-violation-evidence.md</code> lines 18-23 and 27 — the whole
+"QOU interpretation" section: "CP violation stems from a residual phase
+$\theta_{res}$", "$\delta_{CP} \sim O(\theta_{res}^2)$ for single-crossing",
+"$\delta_{CP} \sim n_c\theta_{res}$ for multi-crossing".</li>
+</ol>
+<p><strong>Block 2 is the quantitative one and its arithmetic is measurable.</strong> Line 27:
+<em>"If $\theta_{res} \sim \tanh(\ln q)\cdot\alpha_{EM}$, then
+$\delta_{CP} \sim 10^{-3}$. This matches kaon systems."</em> The theorem says
+$\tanh(\ln q)$ <strong>is</strong> the discriminant, with no $\alpha_{EM}$ factor:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block: $\tanh(\ln q_0)\cdot\alpha_{EM}$</td>
+<td>7.58659846145e-4</td>
+</tr>
+<tr>
+<td>theorem: $\tanh(\ln q_0)$</td>
+<td>0.103963710052</td>
+</tr>
+<tr>
+<td>factor</td>
+<td>137.035999178 = $1/\alpha_{EM}$</td>
+</tr>
+</tbody>
+</table>
+<p>So the block's own kaon comparison ($K_L\to\pi\pi$, 2e-3) goes from 0.379x to
+<strong>52.0x</strong>. The match it claims is lost by exactly $1/\alpha_{EM}$.</p>
+<p><strong>And hjs8's discriminant is already published, by a second route.</strong> The corpus
+carries $E_{asym}/E_{sym} = \tanh(\ln q)$ at $n_-=0$ for <strong>every</strong> $n_+$
+(<code>prop:crossing-energy-decomposition</code> item 4; <code>coulomb-charge.md:25</code> with the
+general $(n_++n_-)/(n_+-n_-)$ multiplicity; Lean <code>em_strong_ratio_tanh</code>,
+<code>QOU.Braiding.coulomb_strong_ratio_q_rational</code>). The trefoil $\sigma_1^3$ is a
+positive braid, so this bean's $\delta_{CP}$ <strong>is</strong> that ratio identity. Worth
+citing when the blocks are fixed — it makes the correction a pointer to
+existing corpus rather than a new claim.</p>
+<p>Probe: <code>computations/barparity/cp_theta_defect_and_two_asymmetries_probe.py</code>
+(all assertions pass). <strong>No content block edited</strong> — which of the three
+readings the author intends is an authoring decision, so this bean stays open.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress Checklist (Round 56 — PR #8192)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <code>litlfred/qou#8192</code> (<code>82fe2aa092fb7be41555f2084a2891bcea71c295</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-14: "beans(qou-hjs8, qou-fi93): the theta claim is live in two blocks, and fi93's search is closed negatively"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+</section>
+</body>
+</html>

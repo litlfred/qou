@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qzxs",
+  "dcterms:title": "Fix backwards torsion↔BQP mapping in conj:qou-p-neq-np; restate w/ JVW+AJL cited landscape; separate chippable kernel",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T20:06:09Z",
+  "dcterms:modified": "2026-07-18T20:07:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qzxs--fix-backwards-torsionbqp-mapping-in-conjqou-p-neq.md"
+  },
+  "dcterms:description": ""
+}

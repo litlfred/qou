@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o3cv",
+  "dcterms:title": "Formalize bar-grade selection rule (ι-odd antisym off-diagonal ⇒ chirality; amphichiral ⇒ ω=0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T19:18:27Z",
+  "dcterms:modified": "2026-07-25T19:26:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o3cv--formalize-bar-grade-selection-rule-%CE%B9-odd-antisym.md"
+  },
+  "dcterms:description": ""
+}

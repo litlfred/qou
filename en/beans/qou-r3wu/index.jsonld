@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r3wu",
+  "dcterms:title": "FIX: genus-from-hecke-completeness claims rank 5 at g=4; measured rank 4, structurally — and it carries a non-circularity assertion",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T06:16:40Z",
+  "dcterms:modified": "2026-09-15T07:02:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r3wu--fix-genus-from-hecke-completeness-claims-rank-5-at.md"
+  },
+  "dcterms:description": ""
+}

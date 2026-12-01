@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASURED: the proton re-pin moves binding by 128 ppb; the binding error is 21-226% — R2 cannot be the cause (qou-fdjp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fdjp",
+  "dcterms:title": "MEASURED: the proton re-pin moves binding by 128 ppb; the binding error is 21-226% — R2 cannot be the cause",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:38:29Z",
+  "dcterms:modified": "2026-11-27T14:18:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fdjp--measured-the-proton-re-pin-moves-binding-by-128-pp.md"
+  },
+  "dcterms:description": "## The arithmetic (measured 2026-08-25, PR #5765)\n\nEvery binding column in `mass_binding_dashboard.py` scales LINEARLY in\n`alpha = E_0 = m_e / (q_0 (q_0 - 1))`. So the pin question reduces to: how much\ndoes `E_0` move between the two pins?\n\nComputed at 50 dps, `m_e = 0.51099895069 MeV`:\n\n| pin | q_0 | E_0 |\n|---|---|---|\n| proton (`qou_substrate.constants.Q`) | 1.1099785827513808 | **4.185981363 MeV** |\n| muon (`q-pinning-50-digit.witness.json`) | 1.10997859555733471989976322048322502665620840878015368660798114614493 | **4.185980828 MeV** |\n\nRelative difference: **127.978 ppb**.\n\n## Consequence\n\nThe live binding errors are 21% (2H) to 226% (4He). The pin moves them by\n1.28e-7 (0.0000128%). The ratio is\n\n    2.26 / 1.28e-7  ~=  1.8e7\n\n**Seven orders of magnitude.** The proton re-pin (owner ruling R2) therefore\nCANNOT be a cause of the mass/binding error, at any isotope, by any amount that\nmatters. This is not an estimate - `alpha` enters linearly, so the bound is exact.\n\n## What this does and does not settle\n\n- **R2 (proton pin) is ruled out as an error source** for binding. Migrating the\n  pin is still correct-by-directive and still matters for ppb-scale observables\n  (m_n at +501 ppb, the mu-p tension) - but it is NOT the mass/binding story.\n- **R3 (colour weighting) is bounded small too**, from the dashboard's own\n  Colour-weighting table: the chirality term is +0.00 to +0.56 MeV against a\n  2-20 MeV residual, and `B_sym` vs `B_qCLT_fac` agree to ~1-2%. So it is at most\n  a few percent of the gap, and it is ALREADY applied in the live run.\n- **R1 (convention C -> D) is the ONLY staleness axis left that could be O(1)**,\n  because `z` enters `tr_M` itself and hence the bond values `L_pp/L_pn/L_nn`.\n  Its magnitude on this cone is NOT yet measured. That measurement is the\n  highest-leverage remaining item on the staleness side.\n\n## Scope (per the AGENTS.md (a)/(b) rule)\nThis is a scope-(b) STRUCTURAL exclusion for R2, not a scope-(a) negative: the\ninvariant cited is that `alpha` enters every binding form linearly, so a 128 ppb\nshift in `alpha` cannot produce a >1% change in any of them. R3's bound is\nscope-(a) (measured on the current forms, not proved).\n\n\n## Progress Update (PR #8219)\n- [x] Pure Lean 4 formalization wired into `QOU.lean` (`ThermodynamicTemperatureAndRepinBound.lean`, `SiteVsBondVolumeFactorTwo.lean`, `TwoDimensionalInterfaceCollapseAndOrdering.lean`, `WritheSignOppositionEndpointSplit.lean`; 0 `sorry`, 0 vacuity advisories across all 6 static audits)\n- [x] 50-dps `mpmath` probe (`computations/probes/kt_repin_octahedron_interface_writhe_probe.py`) and stamped witness (`computations/probes/kt-repin-octahedron-interface-writhe-probe.witness.json`, 0 raw `float64` fields)\n- [ ] Awaiting adversarial review and Merge Manager merge of PR #8219 (`ready: 0004396c02a14ba756cc43c66855073b0a08f82d`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8219, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fdjp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MEASURED: the proton re-pin moves binding by 128 ppb; the binding error is 21-226% — R2 cannot be the cause</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fdjp--measured-the-proton-re-pin-moves-binding-by-128-pp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fdjp--measured-the-proton-re-pin-moves-binding-by-128-pp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fdjp</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T16:38:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:31Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The arithmetic (measured 2026-08-25, PR #5765)</h2>
+<p>Every binding column in <code>mass_binding_dashboard.py</code> scales LINEARLY in
+<code>alpha = E_0 = m_e / (q_0 (q_0 - 1))</code>. So the pin question reduces to: how much
+does <code>E_0</code> move between the two pins?</p>
+<p>Computed at 50 dps, <code>m_e = 0.51099895069 MeV</code>:</p>
+<table>
+<thead>
+<tr>
+<th>pin</th>
+<th>q_0</th>
+<th>E_0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton (<code>qou_substrate.constants.Q</code>)</td>
+<td>1.1099785827513808</td>
+<td><strong>4.185981363 MeV</strong></td>
+</tr>
+<tr>
+<td>muon (<code>q-pinning-50-digit.witness.json</code>)</td>
+<td>1.10997859555733471989976322048322502665620840878015368660798114614493</td>
+<td><strong>4.185980828 MeV</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Relative difference: <strong>127.978 ppb</strong>.</p>
+<h2>Consequence</h2>
+<p>The live binding errors are 21% (2H) to 226% (4He). The pin moves them by
+1.28e-7 (0.0000128%). The ratio is</p>
+<pre><code>2.26 / 1.28e-7  ~=  1.8e7
+</code></pre>
+<p><strong>Seven orders of magnitude.</strong> The proton re-pin (owner ruling R2) therefore
+CANNOT be a cause of the mass/binding error, at any isotope, by any amount that
+matters. This is not an estimate - <code>alpha</code> enters linearly, so the bound is exact.</p>
+<h2>What this does and does not settle</h2>
+<ul>
+<li><strong>R2 (proton pin) is ruled out as an error source</strong> for binding. Migrating the
+pin is still correct-by-directive and still matters for ppb-scale observables
+(m_n at +501 ppb, the mu-p tension) - but it is NOT the mass/binding story.</li>
+<li><strong>R3 (colour weighting) is bounded small too</strong>, from the dashboard's own
+Colour-weighting table: the chirality term is +0.00 to +0.56 MeV against a
+2-20 MeV residual, and <code>B_sym</code> vs <code>B_qCLT_fac</code> agree to ~1-2%. So it is at most
+a few percent of the gap, and it is ALREADY applied in the live run.</li>
+<li><strong>R1 (convention C -> D) is the ONLY staleness axis left that could be O(1)</strong>,
+because <code>z</code> enters <code>tr_M</code> itself and hence the bond values <code>L_pp/L_pn/L_nn</code>.
+Its magnitude on this cone is NOT yet measured. That measurement is the
+highest-leverage remaining item on the staleness side.</li>
+</ul>
+<h2>Scope (per the AGENTS.md (a)/(b) rule)</h2>
+<p>This is a scope-(b) STRUCTURAL exclusion for R2, not a scope-(a) negative: the
+invariant cited is that <code>alpha</code> enters every binding form linearly, so a 128 ppb
+shift in <code>alpha</code> cannot produce a >1% change in any of them. R3's bound is
+scope-(a) (measured on the current forms, not proved).</p>
+<h2>Progress Update (PR #8219)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>ThermodynamicTemperatureAndRepinBound.lean</code>, <code>SiteVsBondVolumeFactorTwo.lean</code>, <code>TwoDimensionalInterfaceCollapseAndOrdering.lean</code>, <code>WritheSignOppositionEndpointSplit.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe (<code>computations/probes/kt_repin_octahedron_interface_writhe_probe.py</code>) and stamped witness (<code>computations/probes/kt-repin-octahedron-interface-writhe-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8219 (<code>ready: 0004396c02a14ba756cc43c66855073b0a08f82d</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8219, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

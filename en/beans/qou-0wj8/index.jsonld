@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0wj8",
+  "dcterms:title": "Session: qb8f close-out — two-S collision, q*/h* glyph split, Phi_b scale is muon-only",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:13:03Z",
+  "dcterms:modified": "2026-10-04T15:15:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0wj8--session-qb8f-close-out-two-s-collision-qh-glyph-sp.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qneo",
+  "dcterms:title": "GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T08:31:01Z",
+  "dcterms:modified": "2026-11-22T21:54:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-qpj9/",
+      "dcterms:identifier": "qou-qpj9",
+      "dcterms:title": "GAP: define canonical meson flux-tube threading braid (J/ψ underived)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qneo--gap-m-s-m-c-nt-separates-sc-the-mass-needs-the-con.md"
+  },
+  "dcterms:description": "Per-term bean for the strange and charm masses (session qou-ggdk, bean qou-bsu0). Under the observable-vs-rendering reframing (#4602) these are scheme quantities; the honest targets are the charmed/strange hadron observables (m_D, J/ψ, η_c, kaons). Supersedes qou-dnm1 (premise void: no third flavour grade is missing, `orderedContent_injective`); qou-2udt, qou-tdrd, qou-mesont3 are done. Gate: qou-qpj9 (4-C) only — NOT 4-A (PR #5770). Owner convention ruling still owed on the b↔μ / c↔τ pairing (qou-ypl2).\n\n## 🔥 Roast (2026-09-03)\n\n(i) Needs a canonical, parameter-free map from the ordered content (−κ_q̄, +κ_q) to a hyperbolic braid at H₃(q) (Obstruction A, `qou-qpj9`), then ONE joint check on m_D and J/ψ + η_c.\n(ii) Excluded: Y-junction 3→2 reduction (B₂ abelian ⇒ Vol = 0; scope-b, `MesonFluxTubeReduction.lean`); any symmetric function of the (n,T₃) multiset (`mass_from_graded_content_cannot_separate`) — but the ordered content is injective, so no grade is missing; charm continuant tower, composite volume, Frobenius block ratio O(1) vs O(100) (scope-a, `charm-*` witnesses); the proton family misses J/ψ at every winding (#4608).\n(iii) Trap: picking a braid whose Vol lands 1865 or 3097 MeV (4 % of 196 simple braids sit in the band); \"find the missing invariant\".\n(iv) Next: derive the map. Untried corpus lead: Giambrone Cor 1.1 bounds Vol by the colored-Jones stable coefficient, and the framework computes colored Jones as Markov traces. Not near-term.\n(v) Forecast: no derived m_D before the map; the map is a research project.\nTower status [reading: qou-ggdk]: ORDER-ZERO-ONLY — T₃ is a per-crossing sign and the mass would be a leading volume; the colored-Jones-as-Markov-trace lead (J_L(q) = tr_M(ρ(β_L)) over all partitions) is the full-tower formulation, unattempted.\n\n## Implementation Note (PR #8229)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}

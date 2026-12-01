@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dt01",
+  "dcterms:title": "STILL LIVE (re-opened; ml1i was bulk-closed by hygiene sweep 43a8ec43): the deuteron binding check against the DERIVED color-tube W. Of ml1i's two tests only (2) is genuinely moot — test (1) was never run.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T15:05:00Z",
+  "dcterms:modified": "2026-11-27T14:18:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dt01--live-deuteron-check-vs-derived-color-tube-w.md"
+  },
+  "dcterms:description": "## Why this is re-opened\n\nBean `qou-ml1i` was marked `completed` by the beans-hygiene sweep `43a8ec43`\n(\"42 more beans drained via PR status\"). That sweep was right about half of it\nand wrong about the other half.\n\n### (2) MOOT — correctly retired\n\nThe queued test was: *\"does the derived `W` regularise the ν_SDP indefinite\nGram? a negative would be evidence against `ρ_F = ν_SDP`.\"*\n\nThat evidence arrived by a **stronger route** while this branch was idle. The\nsibling audit\n[`2026-08-02-rho-f-cap-no-derived-origin.md`](../docs/audits/2026-08-02-rho-f-cap-no-derived-origin.md)\nfinds `ρ_F(⁴He) = 1.889` — **not an integer**.\n\n`ν_SDP` is by definition a **multiplicity** (the dimension of a saturating\nprojection in the Wedderburn decomposition), hence an integer. A non-integer\n`ρ_F` therefore **refutes** `ρ_F = ν_SDP` outright, rather than merely leaving it\nunderived as the 2026-06-21 audit had it. Do **not** run test (2) for that\npurpose — the question it was designed to answer is settled.\n\n### (1) LIVE — never run, and it matters\n\nThe deuteron binding check against the derived weight tensor\n`W_A : W_H = [1]_q : [5]_q`. Explicit tensors are already computed and committed\nin [`computations/color_tube_derived_W_explicit.py`](../computations/color_tube_derived_W_explicit.py):\n\n| channel | `W(same-color)` | `W(diff-color)` |\n|---|---|---|\n| `I=1` (pp, nn, pn_sym) | `0` | `1/6` |\n| `I=0` (deuteron) | `0.165485393155` | `0.083923970089` |\n\n**Blocker:** needs the per-block Markov trace with the refined generator\n(`pyhecke_native`), which was unavailable in the sandbox where `W` was derived.\nRunnable as-is on a machine with the engine — the tensors above are its inputs.\n\n## Why skipping it forfeits something real\n\nThe deuteron binding was **deliberately excluded** from the whole derivation\nchain (`8 → 2 → 1 → 0` free parameters; PRs #4506, #4510) precisely so it would\nremain an **independent check**. Had the A/H mix been fixed against it, the check\nwould have been circular and the result a fit. Not running it forfeits the only\nnon-circular test the chain was designed to earn.\n\n**Anti-fit (standing):** if the check misses, report the miss as a scope-(a)\nfinding. Do **not** re-tune the mix.\n\n## Corroboration worth noting\n\nThe chain's one named assumption — weighting isotypic summands by **quantum**\nrather than classical dimension — is independently supported by commit\n`e0b42a8e`: the Ocneanu/Markov trace parameter **is** the fibre's quantum\ndimension (`[N]_q` for an `N`-dimensional fibre). Different route\n(subfactor/Ocneanu vs the Clebsch–Gordan side used here), same principle.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bump .folio-assistant-pin off df28d02 — and the target is moving ~80 commits/hour (qou-8321)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8321",
+  "dcterms:title": "Bump .folio-assistant-pin off df28d02 — and the target is moving ~80 commits/hour",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-26T11:20:29Z",
+  "dcterms:modified": "2026-10-04T16:34:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8321--bump-folio-assistant-pin-off-df28d02-and-the-targe.md"
+  },
+  "dcterms:description": "**Owner-gated. `qou-ty42` records this as step 5, \"NOT DONE — owner's call\".\nNothing here changes that; this story records what the bump now involves.**\n\n## The target is moving fast enough to matter\n\nMeasured this session, roughly one hour apart:\n\n```\ne53bba80284   (first measurement)\n42ccfb38b63   (second)      -> 80 commits\n```\n\nThe pin is `df28d02` (2026-09-07), so it is now **~19 days and several hundred\ncommits behind**. Two consequences:\n\n1. **Pick a sha and hold it.** \"Bump to main\" is not a reviewable instruction at\n   this velocity — the sha that gets reviewed will not be the sha that lands.\n   Name the exact sha in `.folio-assistant-pin` and in the commit message.\n2. **Any plan written against main goes stale in hours.** This epic's own\n   `qou-yf1y` had to be corrected mid-session for exactly that: a sibling reading\n   said the declaration was folded into the config, and 80 commits later it is a\n   separate `<name>.json`.\n\n## The pin file's own rule, which binds this commit\n\nFrom `.folio-assistant-pin`'s header:\n\n> When you bump it, state the before/after issue counts in the commit message —\n> a change in count is a platform behaviour change and should be looked at, not\n> absorbed silently.\n\n**Both counts must be taken at the SAME corpus commit**, which the last bump's\nnote is explicit about. The 2026-09-07 bump recorded `428ca5c → 6 lines / \"9\nissue(s)\"` against `df28d02 → 3 lines / \"3 issue(s)\"`, and explained the delta\n(three `Unknown field` warnings clearing because four block schemas began\nextending `BlockBaseSchema`). That is the standard to meet.\n\nCurrent baseline at the pin, measured 2026-09-26: `run-validate\ncontent/quantum-observable-universe` → **2 issue(s)** (a bibliography info line +\n`lem:piece-a-corner-removal-obligation` with no Lean declaration).\n\n## Prerequisites, and one of them is a hard blocker\n\n- **`qou-yf1y` MUST land first.** After the bump, `findDeclarationFile` decides\n  what an instance is, and `harness.json` fails its test (stem `harness` ≠ name\n  `qou`). Bump without it and qou has **no discoverable instance**.\n- **`qou-pwp9` should land first.** `build.yml` calls the platform at `@main`,\n  which bypasses the pin entirely — bumping the pin while that line stands\n  improves nothing for the published build.\n- `qou-utbr` and `qou-yqko` are independent of the bump and can land either side.\n\n## The layout probe already handles both worlds\n\n`setup-folio-assistant.sh` probes for `cat-harness/schemas/types.ts` and points\nthe symlink at whichever root holds the platform, so qou works against the\npre-split and split layouts. This session's run reported `platform layout:\npre-split (clone root)`. So the bump is not a cliff — but note the same script\n**silently declines to move a dirty clone and still exits 0** (`qou-ty1p`), which\nis precisely how a bump can appear to have happened and not have.\n\n## Not started.\n\n\n\n## Added 2026-09-26 — this bump now OWNS one deletion\n\n`qou-yf1y` has landed `qou.json` + `qou.config.json` and deliberately left\n`folio.config.json` in place, because at the pin it is the only config the platform reads.\n\n**So the bump commit must also `git rm folio.config.json`.** Doing it earlier leaves the\nfolio unconfigured with no error — `profile-check.ts` reports `undetermined` and runs\nevery criterion including the paper adapter's LaTeX-shaped axes. Doing it later leaves two\nconfigs that can disagree.\n\nAlso note `qaAxes` is now set in **both** files. At the pin it is a no-op (measured:\n`archimedean-wall` is not an axis there); after the bump the `qou.config.json` copy is the\nlive one.\n\n\n---\n\n## 2026-09-27 — THE BUMP LANDED. This bean's title and its \"Not started\" are both false, and the bump turned on six QA criteria nobody has verified.\n\nFound while doing repo-separation prep. Three corrections and one live finding.\n\n### Correction 1 — the pin is not `df28d02`\n\n| claim here | ground truth |\n|---|---|\n| title: *\"Bump `.folio-assistant-pin` off `df28d02`\"* | `.folio-assistant-pin` last line: **`37a36ce9296b95a9ad4862d51dc496ac44053143`** |\n| §*\"## Not started.\"* (line 75) | `1ea9676d3f` — *\"pin(qou-8321): bump the platform df28d02 -> 37a36ce, and re-point the 77 files the restructure moved\"* |\n| — | `bash scripts/folio-pin-coupling-check.sh` → `ok: platform pin coupled — both declare 37a36ce9296` |\n\n### Correction 2 — the `git rm folio.config.json` this bean requires did NOT happen\n\nLine 84: *\"**So the bump commit must also `git rm folio.config.json`.** Doing it\nearlier leaves the folio unconfigured.\"* Measured: `folio.config.json` **is still\npresent**. The commit that was supposed to carry the deletion landed without it.\n\n**Not deleting it here.** Two independent gates: `qou-n4r9` records that *\"the\nruling that `folio.config.json` must not be deleted holds until `qou-yf1y`\"* (still\n`in-progress`), and that file's own comment defers the question to `qou-w5av`.\n§🟥 ASK THE OWNER applies on top. Recorded, not acted on.\n\n### 🛑 Correction 3, and it is the one that matters — both config files say \"inert at the pin\", and at the CURRENT pin they are LIVE\n\n`qou.config.json:29` and `qou.json:19` each carry a `_platform_scope_comment`\nmeasured **2026-09-26 at `df28d02`**:\n\n> *\"the PINNED platform df28d02 has no `resolveHarnessConfigPath` and reads\n> `folio.config.json` (src/index.ts:94), so **THIS FILE IS INERT AT THE PIN**\"*\n\nAnd `qou.config.json:30`, on the `qaAxes` key:\n\n> *\"Measured at df28d02: the string `archimedean-wall` occurs EXACTLY ONCE in\n> `content/pipeline/qa-criteria-registry.ts`, and it is part of a criterion ID …\n> **not an axis name**. … So this key is a **NO-OP at the pin** and becomes\n> load-bearing only after the bump.\"*\n\n**The bump happened.** Measured at `37a36ce`:\n\n| | `df28d02` (what the comments measured) | `37a36ce` (the live pin) |\n|---|---|---|\n| `resolveHarnessConfigPath` | absent | **present** — `cat-harness/schemas/harness-config.ts:501` |\n| `archimedean-wall` in `qa-criteria-registry.ts` | 1 occurrence, a criterion **id** | **16 occurrences**, and a real **axis** |\n| the axis gate | does not exist | `folioOptionalAxes().includes(\"archimedean-wall\")` gates `FRAMEWORK` at **:2503** and `WALL` at **:2508** |\n\nSo `qaAxes: [\"archimedean-wall\"]` is **no longer a no-op**. On the comment's own\nlist, that registers six criteria plus their watcher buckets:\n`framework-canonical`, `wall-side-correct`, `wall-side-statement`,\n`wall-side-proof`, `wall-base-ring-minimal`, `detangler-archimedean-wall`.\n\n**The conclusion is robust to which config is read.** Whether the platform now\nresolves `qou.config.json` (stem == instance name) or still `folio.config.json`,\n**both files set the same `qaAxes`**, so the axis is on either way. I did not\nsettle which one is read, and it does not change this.\n\n### What is NOT established\n\n- **Whether the six criteria have actually produced verdicts since the bump.** No\n  sidecar sweep was run. \"The axis is registered\" and \"criteria have run\" are\n  different claims and only the first is measured.\n- Whether turning them on is *wanted*. The comment calls it the deliberate opt-in\n  for this folio's mathematics, so presumably yes — but it happened as a side\n  effect of a pin bump rather than as a decision, and nothing reported it.\n- Whether `q-usage` should also be listed. The same comment leaves that explicitly\n  open and calls it an owner call.\n\n### Status\n\nStays **todo**, and the title should be re-read as *\"finish what the bump left\nbehind\"*: the `folio.config.json` deletion (gated), the two stale scope comments,\nand a verification pass on the six newly-live criteria. The bump itself is done.\n\n## Measured 2026-09-27 — nothing \"turned on\", and one of the six CANNOT: the pin bump changed no verdict\n\nThe item this bean left open — *\"whether the six criteria have actually produced\nverdicts since the bump\"* — is now measured across all **3653** `.qa.json`\nsidecars on this branch. The answer corrects the framing of the entry above.\n\n### They were already live, for months\n\n| criterion | automated? | entries | verdicts | `reviewed_at` range |\n|---|---|---:|---|---|\n| `framework-canonical` | yes — `checkFrameworkCanonical` | 3577 | 3574 pass / **3 fail** | 2026-07-13 .. 2026-09-15 |\n| `wall-side-correct` | yes — `checkWallSide` | 3577 | 1296 pass / 2274 n/a / **7 fail** | 2026-07-07 .. 2026-09-26 |\n| `wall-base-ring-minimal` | yes — `checkBaseRingMinimal` | 3588 | 1245 pass / 2279 n/a / **64 warn** | 2026-07-13 .. 2026-09-26 |\n| `wall-side-statement` | **no** — agent-adjudicated | 603 | 582 pass / 1 warn / 20 n/a | 2026-06-13 .. 2026-09-03 |\n| `wall-side-proof` | **no** — agent-adjudicated | 393 | 372 pass / **18 fail** / 3 n/a | 2026-06-13 .. 2026-08-23 |\n| `detangler-archimedean-wall` | yes, but a **stub** | 3577 | **3577 n/a, nothing else, ever** | 2026-07-13 .. 2026-09-26 |\n\nThe earliest verdict is **2026-06-13**, three months before the bump. So\n\"six newly-live criteria\" and \"turned on as a side effect of a pin bump\" are\n**wrong**: five of the six had been producing verdicts continuously, and the\nbump moved no verdict at all.\n\n### 🛑 And `qou.config.json:30` was RIGHT — my correction of it was the error\n\nThat comment says `archimedean-wall` is *\"a NO-OP at the pin\"*. The entry above\ntreats that as stale. It is not, for the criterion it names. At the **live** pin\n`37a36ce`, `cat-harness/content/pipeline/qa-checkers-extended.ts:1856`:\n\n```ts\nexport function checkDetanglerArchimedeanWall(\n  _tsPath: string | undefined,\n  _leanPath: string | undefined,\n): CheckerResult {\n  // TODO: parse the chapter directory + classify Lean files as\n  // archimedean / generic-R / mixed; verify the chapter's expected\n  // wall side per the chapter-ts metadata. n/a until wired.\n  return { result: \"n/a\", hits: [] };\n}\n```\n\nBoth parameters are underscore-prefixed and unread; the body is an\nunconditional `n/a`. **3577 of 3577 `n/a` is exactly that function's output** —\n2274 annotated *\"block has no .lean sibling\"* by the harness and **1303 with no\nnote at all**, i.e. blocks that DO have a `.lean` and still get `n/a`, because\nthe checker never looks. It is a no-op in the platform source, not behind an\naxis gate, so no config change of any kind can make it fire.\n\n**What my measurement got right and what it got wrong.** The axis facts hold —\n`resolveHarnessConfigPath` exists at `harness-config.ts:501`, `archimedean-wall`\noccurs 16 times and is a real axis, and `folioOptionalAxes()` gates `FRAMEWORK`\nat `:2503` and `WALL` at `:2508`. What was wrong was the **inference**: from\n\"the axis registers these criteria\" to \"these criteria began producing\nverdicts\". Registered ≠ ran — the exact distinction this bean itself flagged as\nunmeasured one paragraph earlier, and then reasoned past.\n\n### The live findings, with freshness, since they are the actionable part\n\nFreshness = every key of the entry's `field_hash` still matches the sidecar's\ncurrent `source_hashes`. A stale verdict adjudicates a block version that no\nlonger exists.\n\n| criterion | fail/warn | FRESH | stale | entry freshness overall |\n|---|---:|---:|---:|---|\n| `framework-canonical` | 3 fail | **3** | 0 | 3077 fresh / 500 stale |\n| `wall-side-correct` | 7 fail | **6** | 1 | 3240 fresh / 337 stale |\n| `wall-base-ring-minimal` | 64 warn | **60** | 4 | 3376 fresh / 212 stale |\n| `wall-side-proof` | 18 fail | **0** | **18** | 58 fresh / 263 stale / 72 no-field-hash |\n| `wall-side-statement` | 1 warn | — | — | 154 fresh / 366 stale / 83 no-field-hash |\n\nThe three fresh `framework-canonical` fails: `information-theory/skein-filtration-trichotomy`,\n`notation/notation-collisions`, `notation/notation-register-table4-data`.\n\nThe six fresh `wall-side-correct` fails: `appendix-qvalues/fivetwo-discriminant-vanishes`,\n`appendix-qvalues/fivetwo-envelope-transport`,\n`knots-particles-confinement/unstable-atom-decay-channel`,\n`mass-theory/descended-level-zero`, `mass-theory/poincare-lefschetz-borromean`,\n`stochastic-mechanics/macroscopic-stability-equivalence`.\n\n**`wall-side-proof` is the one to read carefully: 18 fails and NOT ONE is\nfresh.** They are dated 2026-06-28 / 2026-07-07 and say *\"Lean proof contains\ncompilation errors\"* (10), *\"sorry placeholder\"* (5), *\"Missing proof\"* / *\"no\ncorresponding proof block\"* (2), *\"lean file not found\"* (1) — against blocks\nwhose Lean has moved in the three months since. Because the criterion is\n`automated: false`, **nothing re-runs it**; a sweep cannot refresh it and only an\nagent adjudicating the block can. So \"18 failing proofs\" is not a current\ncorpus state and must not be quoted as one — it is 18 unrefreshed records, over\nhalf of them plausibly already fixed by the Lean work that landed since.\n\n### What I did NOT do, deliberately\n\nNo sidecar was refreshed and no finding was fixed. Draining 3 + 6 + 60 fresh\nfindings across five chapters, or re-adjudicating 18 stale `wall-side-proof`\nrecords, is a corpus-wide pass in files I was not sent to, which §🟥 ASK THE\nOWNER puts behind a decision. Measuring is not changing; this entry is the\nmeasurement.\n\n### Status\n\nStays **todo**. The open items narrow to three, of which only the first is new:\n\n1. **`detangler-archimedean-wall` is a stub with 3577 records and zero\n   information** — worth its own bean upstream (the TODO is in the platform, not\n   here), and worth *not* counting as a live wall gate anywhere in qou's docs.\n2. The `folio.config.json` deletion — still gated (`qou-n4r9` / `qou-w5av`).\n3. `qou.config.json:29` / `qou.json:19`'s *\"INERT AT THE PIN\"* comments — stale\n   as to `resolveHarnessConfigPath`, and **`:30` is not stale**, per above.\n\n\n## Summary of Changes (2026-09-30)\nBumped 37a36ce -> 378a100 in #7491 (merged, e339aced), with the pin and build.yml in one commit. run-validate: 4 -> 4 issues, the same lines, once run-validate.ts and preload-registry.ts import configureLeanPackages from cat-harness/content/pipeline/lean-formal-ref. Without that import it was 21 (17 false 'requires Lean formalization'). A follow-up bump to the folio-assistant#1620 merge rides with #7490's follow-up PR.\n\n\n\n## Summary of Changes\n\nDone 2026-10-04 on branch claude/s1-platform-pin-2026-10-04: platform pin cb194b1 -> 26c5d37 (platform main) in .folio-assistant-pin and build.yml; qou.json declares needs [folio-assistant-sci], repository and canonicalUrl, and drops the retired dependents key; qou.config.json re-points adapterModule to folio-assistant-sci and authors the dependency edge; folio.config.json removed; setup-folio-assistant.sh fetches the pinned SHA and initialises submodules. run-validate 4 -> 5 issues (same 4 + qa-reports notice); check-instance-graph clean; no content file changed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8321/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bump .folio-assistant-pin off df28d02 — and the target is moving ~80 commits/hour</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8321--bump-folio-assistant-pin-off-df28d02-and-the-targe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8321--bump-folio-assistant-pin-off-df28d02-and-the-targe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8321</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T11:20:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T16:34:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Owner-gated. <code>qou-ty42</code> records this as step 5, "NOT DONE — owner's call".
+Nothing here changes that; this story records what the bump now involves.</strong></p>
+<h2>The target is moving fast enough to matter</h2>
+<p>Measured this session, roughly one hour apart:</p>
+<pre><code>e53bba80284   (first measurement)
+42ccfb38b63   (second)      -> 80 commits
+</code></pre>
+<p>The pin is <code>df28d02</code> (2026-09-07), so it is now <strong>~19 days and several hundred
+commits behind</strong>. Two consequences:</p>
+<ol>
+<li><strong>Pick a sha and hold it.</strong> "Bump to main" is not a reviewable instruction at
+this velocity — the sha that gets reviewed will not be the sha that lands.
+Name the exact sha in <code>.folio-assistant-pin</code> and in the commit message.</li>
+<li><strong>Any plan written against main goes stale in hours.</strong> This epic's own
+<code>qou-yf1y</code> had to be corrected mid-session for exactly that: a sibling reading
+said the declaration was folded into the config, and 80 commits later it is a
+separate <code>&#x3C;name>.json</code>.</li>
+</ol>
+<h2>The pin file's own rule, which binds this commit</h2>
+<p>From <code>.folio-assistant-pin</code>'s header:</p>
+<blockquote>
+<p>When you bump it, state the before/after issue counts in the commit message —
+a change in count is a platform behaviour change and should be looked at, not
+absorbed silently.</p>
+</blockquote>
+<p><strong>Both counts must be taken at the SAME corpus commit</strong>, which the last bump's
+note is explicit about. The 2026-09-07 bump recorded <code>428ca5c → 6 lines / "9 issue(s)"</code> against <code>df28d02 → 3 lines / "3 issue(s)"</code>, and explained the delta
+(three <code>Unknown field</code> warnings clearing because four block schemas began
+extending <code>BlockBaseSchema</code>). That is the standard to meet.</p>
+<p>Current baseline at the pin, measured 2026-09-26: <code>run-validate content/quantum-observable-universe</code> → <strong>2 issue(s)</strong> (a bibliography info line +
+<code>lem:piece-a-corner-removal-obligation</code> with no Lean declaration).</p>
+<h2>Prerequisites, and one of them is a hard blocker</h2>
+<ul>
+<li><strong><code>qou-yf1y</code> MUST land first.</strong> After the bump, <code>findDeclarationFile</code> decides
+what an instance is, and <code>harness.json</code> fails its test (stem <code>harness</code> ≠ name
+<code>qou</code>). Bump without it and qou has <strong>no discoverable instance</strong>.</li>
+<li><strong><code>qou-pwp9</code> should land first.</strong> <code>build.yml</code> calls the platform at <code>@main</code>,
+which bypasses the pin entirely — bumping the pin while that line stands
+improves nothing for the published build.</li>
+<li><code>qou-utbr</code> and <code>qou-yqko</code> are independent of the bump and can land either side.</li>
+</ul>
+<h2>The layout probe already handles both worlds</h2>
+<p><code>setup-folio-assistant.sh</code> probes for <code>cat-harness/schemas/types.ts</code> and points
+the symlink at whichever root holds the platform, so qou works against the
+pre-split and split layouts. This session's run reported <code>platform layout: pre-split (clone root)</code>. So the bump is not a cliff — but note the same script
+<strong>silently declines to move a dirty clone and still exits 0</strong> (<code>qou-ty1p</code>), which
+is precisely how a bump can appear to have happened and not have.</p>
+<h2>Not started.</h2>
+<h2>Added 2026-09-26 — this bump now OWNS one deletion</h2>
+<p><code>qou-yf1y</code> has landed <code>qou.json</code> + <code>qou.config.json</code> and deliberately left
+<code>folio.config.json</code> in place, because at the pin it is the only config the platform reads.</p>
+<p><strong>So the bump commit must also <code>git rm folio.config.json</code>.</strong> Doing it earlier leaves the
+folio unconfigured with no error — <code>profile-check.ts</code> reports <code>undetermined</code> and runs
+every criterion including the paper adapter's LaTeX-shaped axes. Doing it later leaves two
+configs that can disagree.</p>
+<p>Also note <code>qaAxes</code> is now set in <strong>both</strong> files. At the pin it is a no-op (measured:
+<code>archimedean-wall</code> is not an axis there); after the bump the <code>qou.config.json</code> copy is the
+live one.</p>
+<hr>
+<h2>2026-09-27 — THE BUMP LANDED. This bean's title and its "Not started" are both false, and the bump turned on six QA criteria nobody has verified.</h2>
+<p>Found while doing repo-separation prep. Three corrections and one live finding.</p>
+<h3>Correction 1 — the pin is not <code>df28d02</code></h3>
+<table>
+<thead>
+<tr>
+<th>claim here</th>
+<th>ground truth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title: <em>"Bump <code>.folio-assistant-pin</code> off <code>df28d02</code>"</em></td>
+<td><code>.folio-assistant-pin</code> last line: <strong><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></strong></td>
+</tr>
+<tr>
+<td>§<em>"## Not started."</em> (line 75)</td>
+<td><code>1ea9676d3f</code> — <em>"pin(qou-8321): bump the platform df28d02 -> 37a36ce, and re-point the 77 files the restructure moved"</em></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>bash scripts/folio-pin-coupling-check.sh</code> → <code>ok: platform pin coupled — both declare 37a36ce9296</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Correction 2 — the <code>git rm folio.config.json</code> this bean requires did NOT happen</h3>
+<p>Line 84: <em>"<strong>So the bump commit must also <code>git rm folio.config.json</code>.</strong> Doing it
+earlier leaves the folio unconfigured."</em> Measured: <code>folio.config.json</code> <strong>is still
+present</strong>. The commit that was supposed to carry the deletion landed without it.</p>
+<p><strong>Not deleting it here.</strong> Two independent gates: <code>qou-n4r9</code> records that <em>"the
+ruling that <code>folio.config.json</code> must not be deleted holds until <code>qou-yf1y</code>"</em> (still
+<code>in-progress</code>), and that file's own comment defers the question to <code>qou-w5av</code>.
+§🟥 ASK THE OWNER applies on top. Recorded, not acted on.</p>
+<h3>🛑 Correction 3, and it is the one that matters — both config files say "inert at the pin", and at the CURRENT pin they are LIVE</h3>
+<p><code>qou.config.json:29</code> and <code>qou.json:19</code> each carry a <code>_platform_scope_comment</code>
+measured <strong>2026-09-26 at <code>df28d02</code></strong>:</p>
+<blockquote>
+<p><em>"the PINNED platform df28d02 has no <code>resolveHarnessConfigPath</code> and reads
+<code>folio.config.json</code> (src/index.ts:94), so <strong>THIS FILE IS INERT AT THE PIN</strong>"</em></p>
+</blockquote>
+<p>And <code>qou.config.json:30</code>, on the <code>qaAxes</code> key:</p>
+<blockquote>
+<p><em>"Measured at df28d02: the string <code>archimedean-wall</code> occurs EXACTLY ONCE in
+<code>content/pipeline/qa-criteria-registry.ts</code>, and it is part of a criterion ID …
+<strong>not an axis name</strong>. … So this key is a <strong>NO-OP at the pin</strong> and becomes
+load-bearing only after the bump."</em></p>
+</blockquote>
+<p><strong>The bump happened.</strong> Measured at <code>37a36ce</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>df28d02</code> (what the comments measured)</th>
+<th><code>37a36ce</code> (the live pin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolveHarnessConfigPath</code></td>
+<td>absent</td>
+<td><strong>present</strong> — <code>cat-harness/schemas/harness-config.ts:501</code></td>
+</tr>
+<tr>
+<td><code>archimedean-wall</code> in <code>qa-criteria-registry.ts</code></td>
+<td>1 occurrence, a criterion <strong>id</strong></td>
+<td><strong>16 occurrences</strong>, and a real <strong>axis</strong></td>
+</tr>
+<tr>
+<td>the axis gate</td>
+<td>does not exist</td>
+<td><code>folioOptionalAxes().includes("archimedean-wall")</code> gates <code>FRAMEWORK</code> at <strong>:2503</strong> and <code>WALL</code> at <strong>:2508</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>qaAxes: ["archimedean-wall"]</code> is <strong>no longer a no-op</strong>. On the comment's own
+list, that registers six criteria plus their watcher buckets:
+<code>framework-canonical</code>, <code>wall-side-correct</code>, <code>wall-side-statement</code>,
+<code>wall-side-proof</code>, <code>wall-base-ring-minimal</code>, <code>detangler-archimedean-wall</code>.</p>
+<p><strong>The conclusion is robust to which config is read.</strong> Whether the platform now
+resolves <code>qou.config.json</code> (stem == instance name) or still <code>folio.config.json</code>,
+<strong>both files set the same <code>qaAxes</code></strong>, so the axis is on either way. I did not
+settle which one is read, and it does not change this.</p>
+<h3>What is NOT established</h3>
+<ul>
+<li><strong>Whether the six criteria have actually produced verdicts since the bump.</strong> No
+sidecar sweep was run. "The axis is registered" and "criteria have run" are
+different claims and only the first is measured.</li>
+<li>Whether turning them on is <em>wanted</em>. The comment calls it the deliberate opt-in
+for this folio's mathematics, so presumably yes — but it happened as a side
+effect of a pin bump rather than as a decision, and nothing reported it.</li>
+<li>Whether <code>q-usage</code> should also be listed. The same comment leaves that explicitly
+open and calls it an owner call.</li>
+</ul>
+<h3>Status</h3>
+<p>Stays <strong>todo</strong>, and the title should be re-read as <em>"finish what the bump left
+behind"</em>: the <code>folio.config.json</code> deletion (gated), the two stale scope comments,
+and a verification pass on the six newly-live criteria. The bump itself is done.</p>
+<h2>Measured 2026-09-27 — nothing "turned on", and one of the six CANNOT: the pin bump changed no verdict</h2>
+<p>The item this bean left open — <em>"whether the six criteria have actually produced
+verdicts since the bump"</em> — is now measured across all <strong>3653</strong> <code>.qa.json</code>
+sidecars on this branch. The answer corrects the framing of the entry above.</p>
+<h3>They were already live, for months</h3>
+<table>
+<thead>
+<tr>
+<th>criterion</th>
+<th>automated?</th>
+<th align="right">entries</th>
+<th>verdicts</th>
+<th><code>reviewed_at</code> range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>framework-canonical</code></td>
+<td>yes — <code>checkFrameworkCanonical</code></td>
+<td align="right">3577</td>
+<td>3574 pass / <strong>3 fail</strong></td>
+<td>2026-07-13 .. 2026-09-15</td>
+</tr>
+<tr>
+<td><code>wall-side-correct</code></td>
+<td>yes — <code>checkWallSide</code></td>
+<td align="right">3577</td>
+<td>1296 pass / 2274 n/a / <strong>7 fail</strong></td>
+<td>2026-07-07 .. 2026-09-26</td>
+</tr>
+<tr>
+<td><code>wall-base-ring-minimal</code></td>
+<td>yes — <code>checkBaseRingMinimal</code></td>
+<td align="right">3588</td>
+<td>1245 pass / 2279 n/a / <strong>64 warn</strong></td>
+<td>2026-07-13 .. 2026-09-26</td>
+</tr>
+<tr>
+<td><code>wall-side-statement</code></td>
+<td><strong>no</strong> — agent-adjudicated</td>
+<td align="right">603</td>
+<td>582 pass / 1 warn / 20 n/a</td>
+<td>2026-06-13 .. 2026-09-03</td>
+</tr>
+<tr>
+<td><code>wall-side-proof</code></td>
+<td><strong>no</strong> — agent-adjudicated</td>
+<td align="right">393</td>
+<td>372 pass / <strong>18 fail</strong> / 3 n/a</td>
+<td>2026-06-13 .. 2026-08-23</td>
+</tr>
+<tr>
+<td><code>detangler-archimedean-wall</code></td>
+<td>yes, but a <strong>stub</strong></td>
+<td align="right">3577</td>
+<td><strong>3577 n/a, nothing else, ever</strong></td>
+<td>2026-07-13 .. 2026-09-26</td>
+</tr>
+</tbody>
+</table>
+<p>The earliest verdict is <strong>2026-06-13</strong>, three months before the bump. So
+"six newly-live criteria" and "turned on as a side effect of a pin bump" are
+<strong>wrong</strong>: five of the six had been producing verdicts continuously, and the
+bump moved no verdict at all.</p>
+<h3>🛑 And <code>qou.config.json:30</code> was RIGHT — my correction of it was the error</h3>
+<p>That comment says <code>archimedean-wall</code> is <em>"a NO-OP at the pin"</em>. The entry above
+treats that as stale. It is not, for the criterion it names. At the <strong>live</strong> pin
+<code>37a36ce</code>, <code>cat-harness/content/pipeline/qa-checkers-extended.ts:1856</code>:</p>
+<pre><code class="language-ts">export function checkDetanglerArchimedeanWall(
+  _tsPath: string | undefined,
+  _leanPath: string | undefined,
+): CheckerResult {
+  // TODO: parse the chapter directory + classify Lean files as
+  // archimedean / generic-R / mixed; verify the chapter's expected
+  // wall side per the chapter-ts metadata. n/a until wired.
+  return { result: "n/a", hits: [] };
+}
+</code></pre>
+<p>Both parameters are underscore-prefixed and unread; the body is an
+unconditional <code>n/a</code>. <strong>3577 of 3577 <code>n/a</code> is exactly that function's output</strong> —
+2274 annotated <em>"block has no .lean sibling"</em> by the harness and <strong>1303 with no
+note at all</strong>, i.e. blocks that DO have a <code>.lean</code> and still get <code>n/a</code>, because
+the checker never looks. It is a no-op in the platform source, not behind an
+axis gate, so no config change of any kind can make it fire.</p>
+<p><strong>What my measurement got right and what it got wrong.</strong> The axis facts hold —
+<code>resolveHarnessConfigPath</code> exists at <code>harness-config.ts:501</code>, <code>archimedean-wall</code>
+occurs 16 times and is a real axis, and <code>folioOptionalAxes()</code> gates <code>FRAMEWORK</code>
+at <code>:2503</code> and <code>WALL</code> at <code>:2508</code>. What was wrong was the <strong>inference</strong>: from
+"the axis registers these criteria" to "these criteria began producing
+verdicts". Registered ≠ ran — the exact distinction this bean itself flagged as
+unmeasured one paragraph earlier, and then reasoned past.</p>
+<h3>The live findings, with freshness, since they are the actionable part</h3>
+<p>Freshness = every key of the entry's <code>field_hash</code> still matches the sidecar's
+current <code>source_hashes</code>. A stale verdict adjudicates a block version that no
+longer exists.</p>
+<table>
+<thead>
+<tr>
+<th>criterion</th>
+<th align="right">fail/warn</th>
+<th align="right">FRESH</th>
+<th align="right">stale</th>
+<th>entry freshness overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>framework-canonical</code></td>
+<td align="right">3 fail</td>
+<td align="right"><strong>3</strong></td>
+<td align="right">0</td>
+<td>3077 fresh / 500 stale</td>
+</tr>
+<tr>
+<td><code>wall-side-correct</code></td>
+<td align="right">7 fail</td>
+<td align="right"><strong>6</strong></td>
+<td align="right">1</td>
+<td>3240 fresh / 337 stale</td>
+</tr>
+<tr>
+<td><code>wall-base-ring-minimal</code></td>
+<td align="right">64 warn</td>
+<td align="right"><strong>60</strong></td>
+<td align="right">4</td>
+<td>3376 fresh / 212 stale</td>
+</tr>
+<tr>
+<td><code>wall-side-proof</code></td>
+<td align="right">18 fail</td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>18</strong></td>
+<td>58 fresh / 263 stale / 72 no-field-hash</td>
+</tr>
+<tr>
+<td><code>wall-side-statement</code></td>
+<td align="right">1 warn</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>154 fresh / 366 stale / 83 no-field-hash</td>
+</tr>
+</tbody>
+</table>
+<p>The three fresh <code>framework-canonical</code> fails: <code>information-theory/skein-filtration-trichotomy</code>,
+<code>notation/notation-collisions</code>, <code>notation/notation-register-table4-data</code>.</p>
+<p>The six fresh <code>wall-side-correct</code> fails: <code>appendix-qvalues/fivetwo-discriminant-vanishes</code>,
+<code>appendix-qvalues/fivetwo-envelope-transport</code>,
+<code>knots-particles-confinement/unstable-atom-decay-channel</code>,
+<code>mass-theory/descended-level-zero</code>, <code>mass-theory/poincare-lefschetz-borromean</code>,
+<code>stochastic-mechanics/macroscopic-stability-equivalence</code>.</p>
+<p><strong><code>wall-side-proof</code> is the one to read carefully: 18 fails and NOT ONE is
+fresh.</strong> They are dated 2026-06-28 / 2026-07-07 and say <em>"Lean proof contains
+compilation errors"</em> (10), <em>"sorry placeholder"</em> (5), <em>"Missing proof"</em> / <em>"no
+corresponding proof block"</em> (2), <em>"lean file not found"</em> (1) — against blocks
+whose Lean has moved in the three months since. Because the criterion is
+<code>automated: false</code>, <strong>nothing re-runs it</strong>; a sweep cannot refresh it and only an
+agent adjudicating the block can. So "18 failing proofs" is not a current
+corpus state and must not be quoted as one — it is 18 unrefreshed records, over
+half of them plausibly already fixed by the Lean work that landed since.</p>
+<h3>What I did NOT do, deliberately</h3>
+<p>No sidecar was refreshed and no finding was fixed. Draining 3 + 6 + 60 fresh
+findings across five chapters, or re-adjudicating 18 stale <code>wall-side-proof</code>
+records, is a corpus-wide pass in files I was not sent to, which §🟥 ASK THE
+OWNER puts behind a decision. Measuring is not changing; this entry is the
+measurement.</p>
+<h3>Status</h3>
+<p>Stays <strong>todo</strong>. The open items narrow to three, of which only the first is new:</p>
+<ol>
+<li><strong><code>detangler-archimedean-wall</code> is a stub with 3577 records and zero
+information</strong> — worth its own bean upstream (the TODO is in the platform, not
+here), and worth <em>not</em> counting as a live wall gate anywhere in qou's docs.</li>
+<li>The <code>folio.config.json</code> deletion — still gated (<code>qou-n4r9</code> / <code>qou-w5av</code>).</li>
+<li><code>qou.config.json:29</code> / <code>qou.json:19</code>'s <em>"INERT AT THE PIN"</em> comments — stale
+as to <code>resolveHarnessConfigPath</code>, and <strong><code>:30</code> is not stale</strong>, per above.</li>
+</ol>
+<h2>Summary of Changes (2026-09-30)</h2>
+<p>Bumped 37a36ce -> 378a100 in #7491 (merged, e339aced), with the pin and build.yml in one commit. run-validate: 4 -> 4 issues, the same lines, once run-validate.ts and preload-registry.ts import configureLeanPackages from cat-harness/content/pipeline/lean-formal-ref. Without that import it was 21 (17 false 'requires Lean formalization'). A follow-up bump to the folio-assistant#1620 merge rides with #7490's follow-up PR.</p>
+<h2>Summary of Changes</h2>
+<p>Done 2026-10-04 on branch claude/s1-platform-pin-2026-10-04: platform pin cb194b1 -> 26c5d37 (platform main) in .folio-assistant-pin and build.yml; qou.json declares needs [folio-assistant-sci], repository and canonicalUrl, and drops the retired dependents key; qou.config.json re-points adapterModule to folio-assistant-sci and authors the dependency edge; folio.config.json removed; setup-folio-assistant.sh fetches the pinned SHA and initialises submodules. run-validate 4 -> 5 issues (same 4 + qa-reports notice); check-instance-graph clean; no content file changed.</p>
+
+</section>
+</body>
+</html>

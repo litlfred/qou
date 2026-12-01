@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F4 derive R(q,x) from the BindingEigenfunctionTwoTier target, not by tuning (qou-o37w)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o37w",
+  "dcterms:title": "F4 derive R(q,x) from the BindingEigenfunctionTwoTier target, not by tuning",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:37:39Z",
+  "dcterms:modified": "2026-08-26T04:13:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o37w--f4-derive-rqx-from-the-bindingeigenfunctiontwotier.md"
+  },
+  "dcterms:description": "## RESULT (2026-08-26): scope-(b) exclusion + the missing structure named\n\n**Deliverable: a NEGATIVE on a named sub-family, with the invariant cited —\nplus, in the same argument, the exact statement of what is missing.**\nR(q,x) was not derived and was not extracted. Nothing was tuned or fitted.\n\n### Where the gap actually was\nThe 2026-07-20 audit §4 already excluded a scalar kernel on the RAW carrier\n(Gevrey growth; `no_bounded_depth_first_order_kernel`, sorry-free) and §5\nexplicitly RE-TARGETED the conjecture at the q-Borel/Gevrey-normalized carrier\n`b_n = f_n/[n]_q!`, saying \"the obstruction vanishes\" there and predicting\ndepth d = 2. That carrier provably satisfies `[m+2]_q b_{m+2} = b_{m+1} + b_m`\n(`qlift_normalized_kernel_exists`, sorry-free) = the operator\n`L_K = (q^2 x - 1)s^2 - (q-1)s - (q-1)` named by\nconj:qdifference-kernel-prolongation-symbol. Whether THAT admits a scalar\nkernel was the live question. It does not.\n\n### The proof\nA scalar kernel is a first-order right factor `s - a` of L_K, i.e. a rational\nsolution of `(q^2x-1)a(qx)a(x) - (q-1)a(x) - (q-1) = 0`. Cleared, the three\nterms have degrees 1+2p, p+u, 2u (p = deg P, u = deg Q). The first is\nodd-shaped and the third even, so 1+2p = 2u is impossible over Z; a two-line\ncase split gives that the maximum is attained EXACTLY ONCE for every (p,u),\nand a lone top-degree term cannot cancel. No coprimality needed. Holds for\nevery field K and every q != 0, 1.\n\nThis parity IS the Newton-slope invariant: L_K is pure isoclinic of slope 1/2\nat infinity, rank-1 q-difference modules have INTEGER slope, and slopes are\nadditive on sub-/quotient modules. It is the SAME invariant, with the same\ncitation ([rsz2013] Thm 2.2.1(i), 2.2.4), that the block's existing scope note\nuses to separate K from the Stokes carrier G — pushed one step further.\nCorroborated by van der Put-Reversat's E(r,d,b) normal form for pure modules\nof non-integral slope d/r (irreducible when rank = r; here r = 2 = rank K),\nheld in-corpus at library/crmath-2011-349-19-20-1037-0/.\n\n### Under-determination, as an exact count\nWith R unconstrained the kernel coefficients and body terms are in BIJECTION\n(one new r_k per body order, both directions explicit). So the ansatz\nconstrains nothing, and \"rho*A is an output of the recursion\" is false unless\nR is independently pinned: the recursion transfers the unknown, it does not\nremove it. ALL content lives in the finiteness of the Laurent window — which\nthe exclusion shows the scalar form cannot have.\n\n### What is missing (the sharp statement)\n- The kernel must be a 2x2 MATRIX A(q,x) on (G, sigma G), not a scalar. The\n  carrier and the depth-2 prediction both SURVIVE; \"depth 2\" means RANK 2.\n  A rank-2 tau-image is a first-order two-component system — which is what\n  \"Dirac-type\" already asks for, so this is the natural reading, not a patch.\n- A scalar kernel returns ONLY after a degree-2 RAMIFIED base change\n  (adjoining q^(1/2), x^(1/2)), where slope 1/2 becomes the integer 1. It then\n  relates HALF-shifts: even and odd body orders separately. That ramification\n  is the missing structure.\n\n### One downstream claim FALSIFIED\nConsequence 2 of conj:qdifference-kernel-prolongation-symbol — \"determines\nevery body term from the deuteron base case\" — is wrong by exactly one initial\ncondition. Rank 2 needs TWO base cases, so the n=3 three-body term is an\nindependent input, not an output. Converges with qou-hh9q (n=3 not forced, one\nfree parameter) from a different direction.\n\n### Artifacts\n- content/quantum-observable-universe/lean/QOU/Mass/BindingScalarKernelParityExclusion.lean\n  sorry-free; lean-direct exit 0; #print axioms clean on all 5 declarations.\n- computations/probes/binding_qdiff_scalar_kernel_parity_exclusion_probe.py\n  5/5. Exact sympy over Q(q) + Fraction/mpmath 220 dps. No float64. No witness.\n- Scope notes in the 3 affected .md blocks; render-latex.ts exit 0 on all three.\n\n### Honest notes\n- The Lean + probe were swept into a sibling's commit fdace2404d by a\n  concurrent `git add -A` on this shared branch. Content verified byte-identical\n  to my final sorry-free version; history not rewritten (shared branch).\n- precision-gates.sh --changed reports RED on the raw-float64 ratchet, but with\n  NEW dirty 0 / REGRESSED 0 — pre-existing baseline state, not from this change\n  (this probe emits no witness).\n- The da-* / expo-* sidecar criteria on the 3 blocks are at needs-agent, which\n  a script cannot clear. Left honestly as such."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-o37w/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>F4 derive R(q,x) from the BindingEigenfunctionTwoTier target, not by tuning</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o37w--f4-derive-rqx-from-the-bindingeigenfunctiontwotier.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-o37w--f4-derive-rqx-from-the-bindingeigenfunctiontwotier.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-o37w</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T03:37:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T04:13:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESULT (2026-08-26): scope-(b) exclusion + the missing structure named</h2>
+<p><strong>Deliverable: a NEGATIVE on a named sub-family, with the invariant cited —
+plus, in the same argument, the exact statement of what is missing.</strong>
+R(q,x) was not derived and was not extracted. Nothing was tuned or fitted.</p>
+<h3>Where the gap actually was</h3>
+<p>The 2026-07-20 audit §4 already excluded a scalar kernel on the RAW carrier
+(Gevrey growth; <code>no_bounded_depth_first_order_kernel</code>, sorry-free) and §5
+explicitly RE-TARGETED the conjecture at the q-Borel/Gevrey-normalized carrier
+<code>b_n = f_n/[n]_q!</code>, saying "the obstruction vanishes" there and predicting
+depth d = 2. That carrier provably satisfies <code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code>
+(<code>qlift_normalized_kernel_exists</code>, sorry-free) = the operator
+<code>L_K = (q^2 x - 1)s^2 - (q-1)s - (q-1)</code> named by
+conj:qdifference-kernel-prolongation-symbol. Whether THAT admits a scalar
+kernel was the live question. It does not.</p>
+<h3>The proof</h3>
+<p>A scalar kernel is a first-order right factor <code>s - a</code> of L_K, i.e. a rational
+solution of <code>(q^2x-1)a(qx)a(x) - (q-1)a(x) - (q-1) = 0</code>. Cleared, the three
+terms have degrees 1+2p, p+u, 2u (p = deg P, u = deg Q). The first is
+odd-shaped and the third even, so 1+2p = 2u is impossible over Z; a two-line
+case split gives that the maximum is attained EXACTLY ONCE for every (p,u),
+and a lone top-degree term cannot cancel. No coprimality needed. Holds for
+every field K and every q != 0, 1.</p>
+<p>This parity IS the Newton-slope invariant: L_K is pure isoclinic of slope 1/2
+at infinity, rank-1 q-difference modules have INTEGER slope, and slopes are
+additive on sub-/quotient modules. It is the SAME invariant, with the same
+citation ([rsz2013] Thm 2.2.1(i), 2.2.4), that the block's existing scope note
+uses to separate K from the Stokes carrier G — pushed one step further.
+Corroborated by van der Put-Reversat's E(r,d,b) normal form for pure modules
+of non-integral slope d/r (irreducible when rank = r; here r = 2 = rank K),
+held in-corpus at library/crmath-2011-349-19-20-1037-0/.</p>
+<h3>Under-determination, as an exact count</h3>
+<p>With R unconstrained the kernel coefficients and body terms are in BIJECTION
+(one new r_k per body order, both directions explicit). So the ansatz
+constrains nothing, and "rho*A is an output of the recursion" is false unless
+R is independently pinned: the recursion transfers the unknown, it does not
+remove it. ALL content lives in the finiteness of the Laurent window — which
+the exclusion shows the scalar form cannot have.</p>
+<h3>What is missing (the sharp statement)</h3>
+<ul>
+<li>The kernel must be a 2x2 MATRIX A(q,x) on (G, sigma G), not a scalar. The
+carrier and the depth-2 prediction both SURVIVE; "depth 2" means RANK 2.
+A rank-2 tau-image is a first-order two-component system — which is what
+"Dirac-type" already asks for, so this is the natural reading, not a patch.</li>
+<li>A scalar kernel returns ONLY after a degree-2 RAMIFIED base change
+(adjoining q^(1/2), x^(1/2)), where slope 1/2 becomes the integer 1. It then
+relates HALF-shifts: even and odd body orders separately. That ramification
+is the missing structure.</li>
+</ul>
+<h3>One downstream claim FALSIFIED</h3>
+<p>Consequence 2 of conj:qdifference-kernel-prolongation-symbol — "determines
+every body term from the deuteron base case" — is wrong by exactly one initial
+condition. Rank 2 needs TWO base cases, so the n=3 three-body term is an
+independent input, not an output. Converges with qou-hh9q (n=3 not forced, one
+free parameter) from a different direction.</p>
+<h3>Artifacts</h3>
+<ul>
+<li>content/quantum-observable-universe/lean/QOU/Mass/BindingScalarKernelParityExclusion.lean
+sorry-free; lean-direct exit 0; #print axioms clean on all 5 declarations.</li>
+<li>computations/probes/binding_qdiff_scalar_kernel_parity_exclusion_probe.py
+5/5. Exact sympy over Q(q) + Fraction/mpmath 220 dps. No float64. No witness.</li>
+<li>Scope notes in the 3 affected .md blocks; render-latex.ts exit 0 on all three.</li>
+</ul>
+<h3>Honest notes</h3>
+<ul>
+<li>The Lean + probe were swept into a sibling's commit fdace2404d by a
+concurrent <code>git add -A</code> on this shared branch. Content verified byte-identical
+to my final sorry-free version; history not rewritten (shared branch).</li>
+<li>precision-gates.sh --changed reports RED on the raw-float64 ratchet, but with
+NEW dirty 0 / REGRESSED 0 — pre-existing baseline state, not from this change
+(this probe emits no witness).</li>
+<li>The da-* / expo-* sidecar criteria on the 3 blocks are at needs-agent, which
+a script cannot clear. Left honestly as such.</li>
+</ul>
+
+</section>
+</body>
+</html>

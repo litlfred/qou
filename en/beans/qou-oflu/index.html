@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAIN (inherited, blocks every PR's 4b gate): raw-float64 NEW on cross-check-trM-1ppb.witness.json (tolerance_1ppQ_exact_methods, tolerance_peel_float_check); float64-padding on nastokes-multigen-cluster-additivity 835, threerow-qcross-trend 126, nastokes-orbit-symmetric-readout 98, alpha-k-jones-markov-h12 91, threerow-crossing-a-dependence 82. Fix at producer, never baseline (qou-oflu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oflu",
+  "dcterms:title": "DRAIN (inherited, blocks every PR's 4b gate): raw-float64 NEW on cross-check-trM-1ppb.witness.json (tolerance_1ppQ_exact_methods, tolerance_peel_float_check); float64-padding on nastokes-multigen-cluster-additivity 835, threerow-qcross-trend 126, nastokes-orbit-symmetric-readout 98, alpha-k-jones-markov-h12 91, threerow-crossing-a-dependence 82. Fix at producer, never baseline",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:46:37Z",
+  "dcterms:modified": "2026-08-10T19:37:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oflu--drain-inherited-blocks-every-prs-4b-gate-raw-float.md"
+  },
+  "dcterms:description": "DRAIN (inherited, blocks every PR's §4b gate): the raw-float64 ratchet was red\non main and every open PR inherited it. Fix at the producer, never baseline.\n\n## Closed — but mostly by other agents\n\nThe three NEW dirty witnesses measured on `e162c74c` were\n`kappa-shell8-excess-convention` (25), `charm-composite-volume` (15) and\n`charm-mass-tower` (10). Note this **corrects the list this bean was opened\nwith**: the float64-*padding* offenders it named (nastokes-multigen 835,\nthreerow-qcross 126, …) were already NEW 0, and `cross-check-trM-1ppb` was not\namong the current offenders either.\n\n`NEW dirty` is now **0**. Three agents converged on it within a few hours:\n\n| witness | drained by |\n|---|---|\n| kappa-shell8 | main `7733a5ed` (six kappa witnesses at once) |\n| charm-mass-tower | main `a4ffc29bf` |\n| charm-composite-volume | main `a4ffc29bf` |\n\nMy own drains of all three were written and then superseded mid-rebase. That\noverlap was not wasted: `a4ffc29bf` independently found the *same* defect I had\nin charm-mass-tower — the truncated `q0 = 1.10998` — which is two agents\nreaching one wrong literal from different directions.\n\n## What the drains left behind — PR #4945\n\nString-construction stops the float64; it does not make a rounded literal\naccurate. Both surviving defects were hand-typed constants wrapped in `mpf`:\n\n  kappa-shell8     `mp.mpf(\"0.51099895000\")` — CODATA m_e truncated to 9 s.f.\n                   → `codata_constants.M_E_MEV` = 0.51099895069\n  charm-composite  `mpf(\"938.272\")` → `M_P_MEV_VALIDATION`\n\nOnly m_e moves anything measurable: kappa −1.07042412344526659 →\n−1.07042412489065622, **1.35e-9** relative. Attribution measured, not assumed —\nf64 arithmetic vs mpf on the *same* inputs is 5.06e-16, so the arithmetic was\nnever the problem. This is the hidden-CODATA-literal class (`qou-46ke`) reached\nfrom the float64 side.\n\n## Two findings that outlive this bean\n\n1. **A witness whose producer cannot reproduce it passed the ratchet.** At\n   `eab6edc0` the kappa producer raised\n   `TypeError: unsupported format string passed to mpf.__format__` before its\n   `json.dump` — making the constants mpf broke `print(f\"{k:.7f}\")`. So the\n   committed witness could not have been that script's output. Verified by\n   running main verbatim, not inferred. A later commit fixed the crash. The\n   general hole stands: **the ratchet reads witnesses and never runs\n   producers**, so \"drained\" and \"reproducible\" are independent properties and\n   only one of them is checked.\n\n2. **A drain can move a number from one gate's red to the other's.** After\n   `7733a5ed`, the float64-padding ratchet went NEW 0 → **35**, all in\n   `kappa-coulomb-reconciliation` and `kappa-mirror-split-shell-test`. The\n   values written are exact binary64 expansions padded to 50 decimals\n   (`1.43996521992482051643946761032566428184509277343750…` for a number that\n   is really `1.4399652199248205`). Raw-float64 green, padding red, same\n   numbers. Belongs to that arc; recorded here so it is not lost.\n\n## Still red, owned elsewhere\n\n`a-K-via-lp-dual-full` 395 → 867 (raw-float64 REGRESSED 1), inherited from\n`1086edca`. #4929 independently confirmed it is not a precision regression —\nmore LP rows solve — and draining it needs a breaking corpus-wide contract\nchange. `qou-ftuv` / #4929 carry it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-oflu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DRAIN (inherited, blocks every PR's 4b gate): raw-float64 NEW on cross-check-trM-1ppb.witness.json (tolerance_1ppQ_exact_methods, tolerance_peel_float_check); float64-padding on nastokes-multigen-cluster-additivity 835, threerow-qcross-trend 126, nastokes-orbit-symmetric-readout 98, alpha-k-jones-markov-h12 91, threerow-crossing-a-dependence 82. Fix at producer, never baseline</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oflu--drain-inherited-blocks-every-prs-4b-gate-raw-float.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oflu--drain-inherited-blocks-every-prs-4b-gate-raw-float.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oflu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T02:46:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T19:37:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>DRAIN (inherited, blocks every PR's §4b gate): the raw-float64 ratchet was red
+on main and every open PR inherited it. Fix at the producer, never baseline.</p>
+<h2>Closed — but mostly by other agents</h2>
+<p>The three NEW dirty witnesses measured on <code>e162c74c</code> were
+<code>kappa-shell8-excess-convention</code> (25), <code>charm-composite-volume</code> (15) and
+<code>charm-mass-tower</code> (10). Note this <strong>corrects the list this bean was opened
+with</strong>: the float64-<em>padding</em> offenders it named (nastokes-multigen 835,
+threerow-qcross 126, …) were already NEW 0, and <code>cross-check-trM-1ppb</code> was not
+among the current offenders either.</p>
+<p><code>NEW dirty</code> is now <strong>0</strong>. Three agents converged on it within a few hours:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>drained by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kappa-shell8</td>
+<td>main <code>7733a5ed</code> (six kappa witnesses at once)</td>
+</tr>
+<tr>
+<td>charm-mass-tower</td>
+<td>main <code>a4ffc29bf</code></td>
+</tr>
+<tr>
+<td>charm-composite-volume</td>
+<td>main <code>a4ffc29bf</code></td>
+</tr>
+</tbody>
+</table>
+<p>My own drains of all three were written and then superseded mid-rebase. That
+overlap was not wasted: <code>a4ffc29bf</code> independently found the <em>same</em> defect I had
+in charm-mass-tower — the truncated <code>q0 = 1.10998</code> — which is two agents
+reaching one wrong literal from different directions.</p>
+<h2>What the drains left behind — PR #4945</h2>
+<p>String-construction stops the float64; it does not make a rounded literal
+accurate. Both surviving defects were hand-typed constants wrapped in <code>mpf</code>:</p>
+<p>kappa-shell8     <code>mp.mpf("0.51099895000")</code> — CODATA m_e truncated to 9 s.f.
+→ <code>codata_constants.M_E_MEV</code> = 0.51099895069
+charm-composite  <code>mpf("938.272")</code> → <code>M_P_MEV_VALIDATION</code></p>
+<p>Only m_e moves anything measurable: kappa −1.07042412344526659 →
+−1.07042412489065622, <strong>1.35e-9</strong> relative. Attribution measured, not assumed —
+f64 arithmetic vs mpf on the <em>same</em> inputs is 5.06e-16, so the arithmetic was
+never the problem. This is the hidden-CODATA-literal class (<code>qou-46ke</code>) reached
+from the float64 side.</p>
+<h2>Two findings that outlive this bean</h2>
+<ol>
+<li>
+<p><strong>A witness whose producer cannot reproduce it passed the ratchet.</strong> At
+<code>eab6edc0</code> the kappa producer raised
+<code>TypeError: unsupported format string passed to mpf.__format__</code> before its
+<code>json.dump</code> — making the constants mpf broke <code>print(f"{k:.7f}")</code>. So the
+committed witness could not have been that script's output. Verified by
+running main verbatim, not inferred. A later commit fixed the crash. The
+general hole stands: <strong>the ratchet reads witnesses and never runs
+producers</strong>, so "drained" and "reproducible" are independent properties and
+only one of them is checked.</p>
+</li>
+<li>
+<p><strong>A drain can move a number from one gate's red to the other's.</strong> After
+<code>7733a5ed</code>, the float64-padding ratchet went NEW 0 → <strong>35</strong>, all in
+<code>kappa-coulomb-reconciliation</code> and <code>kappa-mirror-split-shell-test</code>. The
+values written are exact binary64 expansions padded to 50 decimals
+(<code>1.43996521992482051643946761032566428184509277343750…</code> for a number that
+is really <code>1.4399652199248205</code>). Raw-float64 green, padding red, same
+numbers. Belongs to that arc; recorded here so it is not lost.</p>
+</li>
+</ol>
+<h2>Still red, owned elsewhere</h2>
+<p><code>a-K-via-lp-dual-full</code> 395 → 867 (raw-float64 REGRESSED 1), inherited from
+<code>1086edca</code>. #4929 independently confirmed it is not a precision regression —
+more LP rows solve — and draining it needs a breaking corpus-wide contract
+change. <code>qou-ftuv</code> / #4929 carry it.</p>
+
+</section>
+</body>
+</html>

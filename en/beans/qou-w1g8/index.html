@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QU axiom 4 Lean field omits idempotent orthogonality + completeness (needs Preadditive) (qou-w1g8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w1g8",
+  "dcterms:title": "QU axiom 4 Lean field omits idempotent orthogonality + completeness (needs Preadditive)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:23:28Z",
+  "dcterms:modified": "2026-09-05T19:43:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w1g8--qu-axiom-4-lean-field-omits-idempotent-orthogonali.md"
+  },
+  "dcterms:description": "## What is and is not encoded\n\n`QuantumUniverse.blocks/centralIdem/frobWeight/dimQ` (landed #5021) encodes:\nfinitely many blocks, an idempotent endomorphism per block, non-vanishing\nFrobenius weight and quantum dimension.\n\nIt does NOT encode mutual orthogonality of the idempotents\n(`b ≠ b' → p_b ≫ p_b' = 0`) or completeness of their sum (`Σ p_b = 𝟙`).\n`QuantumUniverse` carries neither prerequisite, but **the two gaps cost\ndifferently** and should not be worked as one:\n\n| gap | needs | cost |\n|---|---|---|\n| orthogonality `p_b ≫ p_b' = 0` | `HasZeroMorphisms` — a zero morphism, nothing more | cheap |\n| completeness `Σ p_b = 𝟙` | `Preadditive` — `AddCommGroup (X ⟶ Y)` for the finite sum | needs the decision below |\n\nOrthogonality is addable on its own and is the larger share of what\n\"semisimple\" is doing here. (Caught by Copilot on #5047; the first draft of\nthis bean, and the Lean docstrings merged in #5021, conflated the two.)\n\nSo the field as written is satisfied by a structure with idempotents that\noverlap and do not span. That is weaker than \"semisimple\" and the docstring says\nso, but the gap is real: the axiom's NAME promises Wedderburn and its TYPE\ndelivers less.\n\n## The fix has a prerequisite\nAdding `[Preadditive C]` to `QuantumUniverse` is the obvious route and is a\nbigger decision than this bean — it changes what a quantum universe is, and the\npaper's `R`-linear phrasing may already imply it (check `def:rigid-monoidal-category`\n§\"We say C is R-linear ...\"). Do not add the instance without deciding that\nquestion first.\n\n## Cheap half DONE (2026-08-15)\n\n`centralIdem_orthogonal : ∀ b b', b ≠ b' → p_b ≫ p_b' = 0` added to all three\nsynced copies, with `[zeroInst : HasZeroMorphisms C]` as the enabling instance\nfield. `lean`-direct exit 0 on each; no `sorry`.\n\nThis was the half Copilot's review on #5047 unblocked — the original bean text\nclaimed both halves were gated on the `Preadditive` decision, which was wrong\nand would have left the valuable half unclaimed.\n\n## Remaining: completeness only\n\n`Σ p_b = 𝟙` still not encoded. It needs `Preadditive` (`AddCommGroup (X ⟶ Y)`\nfor the finite sum), which changes what a quantum universe *is*. Prerequisite\nquestion unchanged: does the paper's `R`-linear phrasing already imply it?\nSee `def:rigid-monoidal-category` §\"We say **C** is *R*-linear …\". Do not add\nthe instance without settling that.\n\nNote the axiom is now meaningfully stronger than it was: with orthogonality,\nthe blocks genuinely do not mix. What is missing is only that they *span*.\n\nQUEUED-BLOCKED 2026-08-15 (session qou-pq8k): blocked on owner's Preadditive decision per the originating discussion. Not dispatched.\n\n\nCAVEAT ANSWERED 2026-08-16 (bean qou-btq3): 'will existing instances still\ntypecheck under Preadditive/Linear' has no force — there are NO constructions of\nQuantumUniverse. Existence is an axiom; QuantumObservableUniverse's is a cited\nsorry. Both absorb a new structure field for free, with no proof obligation and\nno checker firing. So the decision is not about breakage, it is about\nstrengthening an axiomatised existence claim silently. Also recorded there: the\nstructure ALREADY leans on k-linearity it does not carry (frobWeight/dimQ land\nin k 'via the standard identification of End(1) with the ground ring of a\nk-linear category'), so the gap is load-bearing today, independent of the\ncompleteness question.\n\n\n## 2026-08-16 — the prerequisite question is ANSWERED, and it is `Linear`, not `Preadditive`\n\nThis bean has been blocked since 2026-08-15 on: *\"does the paper's `R`-linear\nphrasing already imply it? See `def:rigid-monoidal-category` §'We say **C** is\n*R*-linear …'. Do not add the instance without settling that.\"*\n\nRead it. `rigid-monoidal-category.md`:\n\n> We say **C** is *R-linear* for a commutative ring $R$ [without quasi-zeros]\n> if **every hom-set is an $R$-module and composition is $R$-bilinear**.\n\nMathlib, `CategoryTheory/Linear/Basic.lean:43`:\n\n    class Linear (R : Type w) [Semiring R] (C : Type u) [Category.{v} C]\n        [Preadditive C] where\n      homModule : ∀ X Y : C, Module R (X ⟶ Y)\n      smul_comp : ...   -- composition is R-bilinear\n      comp_smul : ...\n\nThat is the same sentence. So **yes, the paper's phrasing implies it**, and\n`quantum-universe.md:3` applies it directly — *\"an `R`-linear braided monoidal\ncategory **C**\"*.\n\n### The framing \"Preadditive vs Linear\" is wrong — they are a stack, not rivals\n\n`Linear R C` takes `[Preadditive C]` as a **prerequisite instance**. There is no\nchoice between them: picking `Linear` gives `Preadditive` for free, and picking\n`Preadditive` alone lands strictly *below* what the paper states. Since the whole\npoint of this bean is that the Lean under-encodes the axiom, stopping at\n`Preadditive` would repeat the defect one level up.\n\n### The larger finding: `k` is not connected to `C` at all\n\nMeasured over the structure body (lines 133–228 of `CategoricalFoundations.lean`),\n`k` occurs in the **type** at exactly two places:\n\n    frobWeight : blocks → k\n    dimQ       : blocks → k\n\nplus the binder `(k : Type*) [Field k]`. There is no `Linear k C`, no\n`Module k _`, nothing relating `k` to `C`. So a model may take `k = ℚ` and `C`\nanything, with `frobWeight` an arbitrary function into ℚ.\n\nTwo docstrings assert linearity the types do not carry:\n\n1. `frobWeight`/`dimQ` \"land in `k` **via the standard identification of\n   `End(𝟙)` with the ground ring of a `k`-linear category**\" — there is no\n   `k`-linear structure, so this identification is prose only.\n2. `fibreFunctor` — \"An exact faithful **`k`-linear** monoidal functor\",\n   typed `Functor C (Type*)`. Not exactness, not faithfulness, not\n   `k`-linearity, not monoidality; and the paper says `τ : C → Vect_R`.\n\nThis reframes the decision. `[Field k]` has survived not because it is right but\nbecause it is **inert** — it constrains nothing, so nothing has ever failed\nagainst it. Cf. `qou-btq3`: nothing constructs `QuantumUniverse` either.\n\n### The `End(𝟙) ≅ R` step is a second, separate assumption\n\n`Linear R C` supplies a ring map `R → End(𝟙_C)` (`r ↦ r • 𝟙`). It does **not**\nsupply an iso — that needs 𝟙 simple / the category connected. So landing block\ndata in `R` rather than in `End(𝟙_C)` presumes something beyond `R`-linearity.\nTwo honest designs:\n\n- **(a)** `frobWeight : blocks → End(𝟙_C)` — canonical, no extra hypothesis.\n- **(b)** `frobWeight : blocks → R` plus an explicit `unitEndEquiv : R ≃+* End(𝟙_C)`.\n\nThe current code is (b) **with the equiv missing**, which is the unstated axiom.\n\n### Composes with the `IsUnit` finding on `qou-omuz`\n\nUnder `[CommRing R]` the prose's *\"invertible in R\"* is `IsUnit`, not `≠ 0`\n(2 ≠ 0 in ℤ, 2 not a unit). So the target shape for axiom 4 is\n`dimQ_isUnit : ∀ b, IsUnit (dimQ b)` — in `R` under design (b), or in the ring\n`End(𝟙_C)` under (a).\n\n### Recommendation (NOT applied — owner's call)\n\n`[CommRing R] [Preadditive C] [Linear R C]`, `IsUnit` in place of `≠ 0`, and the\n`End(𝟙) ≅ R` identification made an explicit field. Then `Σ p_b = 𝟙` — the\nremaining half of this bean — is expressible.\n\n**The risk to name before doing it** (from `qou-btq3`): existence of a\n`QuantumUniverse` is an `axiom`, and `QuantumObservableUniverse`'s is a cited\n`sorry`. Both absorb new structure fields **for free**. So this strengthens an\naxiomatised existence claim with no proof obligation and no checker firing — it\nis not a refactor, it is asserting more. That is exactly why it is the owner's\ndecision and not an idle-drain.\n\n\n## The prerequisite question has an answer, and it is in the paper (measured 2026-09-05)\n\nThis bean holds the completeness half (`Σ p_b = 𝟙`) behind a question it states\nas *\"does the paper's R-linear phrasing already imply it? … Do not add the\ninstance without settling that.\"* Settled, by reading the two blocks it names:\n\n1. **`def:quantum-universe` item 1 ASSERTS it.** *\"an $R$-linear braided\n   [monoidal category](#def:rigid-monoidal-category) $\\mathbf{C}$ over a\n   commutative ring $R$\"*. So $R$-linearity is an **axiom of every quantum\n   universe**, not merely a predicate the corpus defines somewhere. This is the\n   discriminator: a defined-but-unasserted predicate would leave the question\n   genuinely open, and it is not one.\n2. **`def:rigid-monoidal-category:31` DEFINES it as Preadditive plus an\n   $R$-action.** *\"We say $\\mathbf{C}$ is $R$-linear for a commutative ring $R$\n   … if every hom-set is an $R$-module and composition is $R$-bilinear.\"* An\n   $R$-module is in particular an `AddCommGroup`; $R$-bilinear composition is in\n   particular biadditive. That is Mathlib's `Preadditive` verbatim — and\n   `CategoryTheory.Linear R C` is *declared* `[Preadditive C]`, so the\n   implication is the library's own, not an argument of mine.\n\n**So adding `[Preadditive C]` to the Lean `QuantumUniverse` does not change what\na quantum universe IS.** The Lean is currently *weaker* than the paper; the fix\nis claim-**alignment**, not a claim change, and the caveat this bean raised\nagainst it does not apply.\n\nReclassifying accordingly: this is agent-actionable Lean work under the paper's\nexisting axiom, not an owner ruling. It stays open as *work*, and comes off the\nowner-gated queue.\n\nWhat is still true and worth keeping: the two gaps cost differently\n(orthogonality needed only `HasZeroMorphisms` and is DONE), and the axiom's name\nstill promises more than its type delivers until completeness lands.\n\n\n## ✅ DONE ON MAIN — and my own note above (\"still open as work\") was wrong\n\nChecked the tree rather than the bean, and this is fully landed. All four\n`QuantumUniverse` carriers now have it:\n\n- `quantum-universes/quantum-universe.lean`\n- `quantum-observable-universes/quantum-observable-universe.lean`\n- `lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean`\n- `lean/QOU/QuantumObservableUniverse/TrivialWitness.lean` (field **and** its\n  instance, so the completeness axiom is discharged by a witness rather than\n  merely stated)\n\nWhat is in the class now:\n\n```lean\n[preInst : @CategoryTheory.Preadditive C catInst]\n[linInst : @CategoryTheory.Linear R _ C catInst preInst]\n…\ncentralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0\ncentralIdem_complete   : ∑ b, centralIdem b = 𝟙 frobHopf.obj\nfrobWeight_isUnit      : ∀ b, IsUnit (frobWeight b)\n```\n\n`Preadditive` **replaces** the bare `HasZeroMorphisms` rather than sitting\nbeside it — the docstring records why, and it is a real hazard: two\n`HasZeroMorphisms` instances on `C` would have made `p_b ≫ p_b' = 0`\nambiguous. `frobWeight_isUnit` also took this bean's other recommendation,\n`IsUnit` over `≠ 0`, with the reason stated (they differ over a ring — `2 ≠ 0`\nin `ℤ` and `2` is not a unit; they coincide only over a field, which is why\n`≠ 0` survived while the base ring was one).\n\nThe completeness docstring cites this bean by name and states the gap in this\nbean's own terms: *\"This is the field the axiom's NAME promised and its TYPE\ndid not deliver.\"*\n\n**🛑 My reclassification note directly above is wrong and is retracted.** It\nsaid *\"Off the owner-gated queue, still open as agent work.\"* The first clause\nstands — the `Preadditive` prerequisite really was answered by\n`def:quantum-universe` axiom 1, and this bean really did not need an owner\nruling. The second clause was asserted without looking at the tree, on a bean\nwhose own last update was 2026-08-16. Landed 2026-08-29. Closing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-w1g8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QU axiom 4 Lean field omits idempotent orthogonality + completeness (needs Preadditive)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w1g8--qu-axiom-4-lean-field-omits-idempotent-orthogonali.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-w1g8--qu-axiom-4-lean-field-omits-idempotent-orthogonali.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-w1g8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T00:23:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T19:43:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is and is not encoded</h2>
+<p><code>QuantumUniverse.blocks/centralIdem/frobWeight/dimQ</code> (landed #5021) encodes:
+finitely many blocks, an idempotent endomorphism per block, non-vanishing
+Frobenius weight and quantum dimension.</p>
+<p>It does NOT encode mutual orthogonality of the idempotents
+(<code>b ≠ b' → p_b ≫ p_b' = 0</code>) or completeness of their sum (<code>Σ p_b = 𝟙</code>).
+<code>QuantumUniverse</code> carries neither prerequisite, but <strong>the two gaps cost
+differently</strong> and should not be worked as one:</p>
+<table>
+<thead>
+<tr>
+<th>gap</th>
+<th>needs</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orthogonality <code>p_b ≫ p_b' = 0</code></td>
+<td><code>HasZeroMorphisms</code> — a zero morphism, nothing more</td>
+<td>cheap</td>
+</tr>
+<tr>
+<td>completeness <code>Σ p_b = 𝟙</code></td>
+<td><code>Preadditive</code> — <code>AddCommGroup (X ⟶ Y)</code> for the finite sum</td>
+<td>needs the decision below</td>
+</tr>
+</tbody>
+</table>
+<p>Orthogonality is addable on its own and is the larger share of what
+"semisimple" is doing here. (Caught by Copilot on #5047; the first draft of
+this bean, and the Lean docstrings merged in #5021, conflated the two.)</p>
+<p>So the field as written is satisfied by a structure with idempotents that
+overlap and do not span. That is weaker than "semisimple" and the docstring says
+so, but the gap is real: the axiom's NAME promises Wedderburn and its TYPE
+delivers less.</p>
+<h2>The fix has a prerequisite</h2>
+<p>Adding <code>[Preadditive C]</code> to <code>QuantumUniverse</code> is the obvious route and is a
+bigger decision than this bean — it changes what a quantum universe is, and the
+paper's <code>R</code>-linear phrasing may already imply it (check <code>def:rigid-monoidal-category</code>
+§"We say C is R-linear ..."). Do not add the instance without deciding that
+question first.</p>
+<h2>Cheap half DONE (2026-08-15)</h2>
+<p><code>centralIdem_orthogonal : ∀ b b', b ≠ b' → p_b ≫ p_b' = 0</code> added to all three
+synced copies, with <code>[zeroInst : HasZeroMorphisms C]</code> as the enabling instance
+field. <code>lean</code>-direct exit 0 on each; no <code>sorry</code>.</p>
+<p>This was the half Copilot's review on #5047 unblocked — the original bean text
+claimed both halves were gated on the <code>Preadditive</code> decision, which was wrong
+and would have left the valuable half unclaimed.</p>
+<h2>Remaining: completeness only</h2>
+<p><code>Σ p_b = 𝟙</code> still not encoded. It needs <code>Preadditive</code> (<code>AddCommGroup (X ⟶ Y)</code>
+for the finite sum), which changes what a quantum universe <em>is</em>. Prerequisite
+question unchanged: does the paper's <code>R</code>-linear phrasing already imply it?
+See <code>def:rigid-monoidal-category</code> §"We say <strong>C</strong> is <em>R</em>-linear …". Do not add
+the instance without settling that.</p>
+<p>Note the axiom is now meaningfully stronger than it was: with orthogonality,
+the blocks genuinely do not mix. What is missing is only that they <em>span</em>.</p>
+<p>QUEUED-BLOCKED 2026-08-15 (session qou-pq8k): blocked on owner's Preadditive decision per the originating discussion. Not dispatched.</p>
+<p>CAVEAT ANSWERED 2026-08-16 (bean qou-btq3): 'will existing instances still
+typecheck under Preadditive/Linear' has no force — there are NO constructions of
+QuantumUniverse. Existence is an axiom; QuantumObservableUniverse's is a cited
+sorry. Both absorb a new structure field for free, with no proof obligation and
+no checker firing. So the decision is not about breakage, it is about
+strengthening an axiomatised existence claim silently. Also recorded there: the
+structure ALREADY leans on k-linearity it does not carry (frobWeight/dimQ land
+in k 'via the standard identification of End(1) with the ground ring of a
+k-linear category'), so the gap is load-bearing today, independent of the
+completeness question.</p>
+<h2>2026-08-16 — the prerequisite question is ANSWERED, and it is <code>Linear</code>, not <code>Preadditive</code></h2>
+<p>This bean has been blocked since 2026-08-15 on: <em>"does the paper's <code>R</code>-linear
+phrasing already imply it? See <code>def:rigid-monoidal-category</code> §'We say <strong>C</strong> is
+<em>R</em>-linear …'. Do not add the instance without settling that."</em></p>
+<p>Read it. <code>rigid-monoidal-category.md</code>:</p>
+<blockquote>
+<p>We say <strong>C</strong> is <em>R-linear</em> for a commutative ring $R$ [without quasi-zeros]
+if <strong>every hom-set is an $R$-module and composition is $R$-bilinear</strong>.</p>
+</blockquote>
+<p>Mathlib, <code>CategoryTheory/Linear/Basic.lean:43</code>:</p>
+<pre><code>class Linear (R : Type w) [Semiring R] (C : Type u) [Category.{v} C]
+    [Preadditive C] where
+  homModule : ∀ X Y : C, Module R (X ⟶ Y)
+  smul_comp : ...   -- composition is R-bilinear
+  comp_smul : ...
+</code></pre>
+<p>That is the same sentence. So <strong>yes, the paper's phrasing implies it</strong>, and
+<code>quantum-universe.md:3</code> applies it directly — <em>"an <code>R</code>-linear braided monoidal
+category <strong>C</strong>"</em>.</p>
+<h3>The framing "Preadditive vs Linear" is wrong — they are a stack, not rivals</h3>
+<p><code>Linear R C</code> takes <code>[Preadditive C]</code> as a <strong>prerequisite instance</strong>. There is no
+choice between them: picking <code>Linear</code> gives <code>Preadditive</code> for free, and picking
+<code>Preadditive</code> alone lands strictly <em>below</em> what the paper states. Since the whole
+point of this bean is that the Lean under-encodes the axiom, stopping at
+<code>Preadditive</code> would repeat the defect one level up.</p>
+<h3>The larger finding: <code>k</code> is not connected to <code>C</code> at all</h3>
+<p>Measured over the structure body (lines 133–228 of <code>CategoricalFoundations.lean</code>),
+<code>k</code> occurs in the <strong>type</strong> at exactly two places:</p>
+<pre><code>frobWeight : blocks → k
+dimQ       : blocks → k
+</code></pre>
+<p>plus the binder <code>(k : Type*) [Field k]</code>. There is no <code>Linear k C</code>, no
+<code>Module k _</code>, nothing relating <code>k</code> to <code>C</code>. So a model may take <code>k = ℚ</code> and <code>C</code>
+anything, with <code>frobWeight</code> an arbitrary function into ℚ.</p>
+<p>Two docstrings assert linearity the types do not carry:</p>
+<ol>
+<li><code>frobWeight</code>/<code>dimQ</code> "land in <code>k</code> <strong>via the standard identification of
+<code>End(𝟙)</code> with the ground ring of a <code>k</code>-linear category</strong>" — there is no
+<code>k</code>-linear structure, so this identification is prose only.</li>
+<li><code>fibreFunctor</code> — "An exact faithful <strong><code>k</code>-linear</strong> monoidal functor",
+typed <code>Functor C (Type*)</code>. Not exactness, not faithfulness, not
+<code>k</code>-linearity, not monoidality; and the paper says <code>τ : C → Vect_R</code>.</li>
+</ol>
+<p>This reframes the decision. <code>[Field k]</code> has survived not because it is right but
+because it is <strong>inert</strong> — it constrains nothing, so nothing has ever failed
+against it. Cf. <code>qou-btq3</code>: nothing constructs <code>QuantumUniverse</code> either.</p>
+<h3>The <code>End(𝟙) ≅ R</code> step is a second, separate assumption</h3>
+<p><code>Linear R C</code> supplies a ring map <code>R → End(𝟙_C)</code> (<code>r ↦ r • 𝟙</code>). It does <strong>not</strong>
+supply an iso — that needs 𝟙 simple / the category connected. So landing block
+data in <code>R</code> rather than in <code>End(𝟙_C)</code> presumes something beyond <code>R</code>-linearity.
+Two honest designs:</p>
+<ul>
+<li><strong>(a)</strong> <code>frobWeight : blocks → End(𝟙_C)</code> — canonical, no extra hypothesis.</li>
+<li><strong>(b)</strong> <code>frobWeight : blocks → R</code> plus an explicit <code>unitEndEquiv : R ≃+* End(𝟙_C)</code>.</li>
+</ul>
+<p>The current code is (b) <strong>with the equiv missing</strong>, which is the unstated axiom.</p>
+<h3>Composes with the <code>IsUnit</code> finding on <code>qou-omuz</code></h3>
+<p>Under <code>[CommRing R]</code> the prose's <em>"invertible in R"</em> is <code>IsUnit</code>, not <code>≠ 0</code>
+(2 ≠ 0 in ℤ, 2 not a unit). So the target shape for axiom 4 is
+<code>dimQ_isUnit : ∀ b, IsUnit (dimQ b)</code> — in <code>R</code> under design (b), or in the ring
+<code>End(𝟙_C)</code> under (a).</p>
+<h3>Recommendation (NOT applied — owner's call)</h3>
+<p><code>[CommRing R] [Preadditive C] [Linear R C]</code>, <code>IsUnit</code> in place of <code>≠ 0</code>, and the
+<code>End(𝟙) ≅ R</code> identification made an explicit field. Then <code>Σ p_b = 𝟙</code> — the
+remaining half of this bean — is expressible.</p>
+<p><strong>The risk to name before doing it</strong> (from <code>qou-btq3</code>): existence of a
+<code>QuantumUniverse</code> is an <code>axiom</code>, and <code>QuantumObservableUniverse</code>'s is a cited
+<code>sorry</code>. Both absorb new structure fields <strong>for free</strong>. So this strengthens an
+axiomatised existence claim with no proof obligation and no checker firing — it
+is not a refactor, it is asserting more. That is exactly why it is the owner's
+decision and not an idle-drain.</p>
+<h2>The prerequisite question has an answer, and it is in the paper (measured 2026-09-05)</h2>
+<p>This bean holds the completeness half (<code>Σ p_b = 𝟙</code>) behind a question it states
+as <em>"does the paper's R-linear phrasing already imply it? … Do not add the
+instance without settling that."</em> Settled, by reading the two blocks it names:</p>
+<ol>
+<li><strong><code>def:quantum-universe</code> item 1 ASSERTS it.</strong> <em>"an $R$-linear braided
+<a href="#def:rigid-monoidal-category">monoidal category</a> $\mathbf{C}$ over a
+commutative ring $R$"</em>. So $R$-linearity is an <strong>axiom of every quantum
+universe</strong>, not merely a predicate the corpus defines somewhere. This is the
+discriminator: a defined-but-unasserted predicate would leave the question
+genuinely open, and it is not one.</li>
+<li><strong><code>def:rigid-monoidal-category:31</code> DEFINES it as Preadditive plus an
+$R$-action.</strong> <em>"We say $\mathbf{C}$ is $R$-linear for a commutative ring $R$
+… if every hom-set is an $R$-module and composition is $R$-bilinear."</em> An
+$R$-module is in particular an <code>AddCommGroup</code>; $R$-bilinear composition is in
+particular biadditive. That is Mathlib's <code>Preadditive</code> verbatim — and
+<code>CategoryTheory.Linear R C</code> is <em>declared</em> <code>[Preadditive C]</code>, so the
+implication is the library's own, not an argument of mine.</li>
+</ol>
+<p><strong>So adding <code>[Preadditive C]</code> to the Lean <code>QuantumUniverse</code> does not change what
+a quantum universe IS.</strong> The Lean is currently <em>weaker</em> than the paper; the fix
+is claim-<strong>alignment</strong>, not a claim change, and the caveat this bean raised
+against it does not apply.</p>
+<p>Reclassifying accordingly: this is agent-actionable Lean work under the paper's
+existing axiom, not an owner ruling. It stays open as <em>work</em>, and comes off the
+owner-gated queue.</p>
+<p>What is still true and worth keeping: the two gaps cost differently
+(orthogonality needed only <code>HasZeroMorphisms</code> and is DONE), and the axiom's name
+still promises more than its type delivers until completeness lands.</p>
+<h2>✅ DONE ON MAIN — and my own note above ("still open as work") was wrong</h2>
+<p>Checked the tree rather than the bean, and this is fully landed. All four
+<code>QuantumUniverse</code> carriers now have it:</p>
+<ul>
+<li><code>quantum-universes/quantum-universe.lean</code></li>
+<li><code>quantum-observable-universes/quantum-observable-universe.lean</code></li>
+<li><code>lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean</code></li>
+<li><code>lean/QOU/QuantumObservableUniverse/TrivialWitness.lean</code> (field <strong>and</strong> its
+instance, so the completeness axiom is discharged by a witness rather than
+merely stated)</li>
+</ul>
+<p>What is in the class now:</p>
+<pre><code class="language-lean">[preInst : @CategoryTheory.Preadditive C catInst]
+[linInst : @CategoryTheory.Linear R _ C catInst preInst]
+…
+centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
+centralIdem_complete   : ∑ b, centralIdem b = 𝟙 frobHopf.obj
+frobWeight_isUnit      : ∀ b, IsUnit (frobWeight b)
+</code></pre>
+<p><code>Preadditive</code> <strong>replaces</strong> the bare <code>HasZeroMorphisms</code> rather than sitting
+beside it — the docstring records why, and it is a real hazard: two
+<code>HasZeroMorphisms</code> instances on <code>C</code> would have made <code>p_b ≫ p_b' = 0</code>
+ambiguous. <code>frobWeight_isUnit</code> also took this bean's other recommendation,
+<code>IsUnit</code> over <code>≠ 0</code>, with the reason stated (they differ over a ring — <code>2 ≠ 0</code>
+in <code>ℤ</code> and <code>2</code> is not a unit; they coincide only over a field, which is why
+<code>≠ 0</code> survived while the base ring was one).</p>
+<p>The completeness docstring cites this bean by name and states the gap in this
+bean's own terms: <em>"This is the field the axiom's NAME promised and its TYPE
+did not deliver."</em></p>
+<p><strong>🛑 My reclassification note directly above is wrong and is retracted.</strong> It
+said <em>"Off the owner-gated queue, still open as agent work."</em> The first clause
+stands — the <code>Preadditive</code> prerequisite really was answered by
+<code>def:quantum-universe</code> axiom 1, and this bean really did not need an owner
+ruling. The second clause was asserted without looking at the tree, on a bean
+whose own last update was 2026-08-16. Landed 2026-08-29. Closing.</p>
+
+</section>
+</body>
+</html>

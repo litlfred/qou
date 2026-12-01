@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check-sidecars: two pre-existing gate items (authors-note sidecar unreachable; canonical-mass guard false positive) (qou-zjfs)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zjfs",
+  "dcterms:title": "check-sidecars: two pre-existing gate items (authors-note sidecar unreachable; canonical-mass guard false positive)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:04:40Z",
+  "dcterms:modified": "2026-10-04T15:16:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zjfs--check-sidecars-two-pre-existing-gate-items-authors.md"
+  },
+  "dcterms:description": "Found while running `scripts/check-sidecars.sh` as the pre-commit preflight on\nPR #5538. **Neither item is caused by that branch**; both are recorded here so\nthe gate's ⚠ is explained rather than ignored.\n\n## 1. CORRECTED — the documented sidecar-staleness test is 86 % false positive\n\n**My first two write-ups of this item were wrong. Both are retracted here.**\n\n*First claim (wrong):* \"`check-sidecars.sh` flagged the sidecar as stale.\"\nIt does not compute hashes for a content block at all. It greps for criterion\nnames in a fixed family (`q-usage-*`, `wall-side-correct`, `one-voice-*`,\n`da-*`, `*-integrity`, `remark-*`), prints `<none cached>` when that regex\nmisses, and prints the `→ qa-sweep` line **unconditionally** for every changed\nblock. `<none cached>` is informational, not a verdict.\n\n*Second claim (wrong):* \"`qa-sweep` cannot enumerate label-less `prose()`\nblocks.\" Refuted by timestamps: **12 of 25** stale label-less sidecars were\nwritten *after* their `.md` last changed and still record a mismatched hash.\nThe sweep reaches them fine.\n\n*What is actually true* — measured on `notation-register`, then corpus-wide:\n\n    source_hashes.ts      = raw .ts bytes                    MATCHES\n    source_hashes.md      = e927608180e0                     matches nothing\n    per-criterion field_hash.md = cd6f0a9d492b = raw .md     MATCHES (current)\n\nThe **per-criterion `field_hash` is live and correct**; the **top-level\n`source_hashes.md` is never refreshed** when criteria are re-run. The `ts` one\nlooks right only because the `.ts` rarely changes. Sidecars in this state show\n`field_hash` sets containing *both* the stale top hash and the current one — the\nsweep appends per-criterion entries without rewriting the header.\n\n**Corpus-wide, over the 3612 blocks with both a `.qa.json` and a `.md`:**\n\n| measure | count |\n|---|---|\n| top-level `source_hashes.md` stale | **376** |\n| per-criterion `field_hash.md` stale | **51** |\n| both stale (genuinely unswept) | 51 |\n| top stale, criteria fresh — **false positive** | **325** |\n\nSo **86 % of apparent sidecar staleness needs no work**, and the real backlog is\n51 blocks, not 376.\n\n**Why this costs real budget.** AGENTS.md §\"Refresh stale sidecars + witnesses\"\ntells agents to key staleness on `source_hashes.{md,ts,lean}` and caps the idle\npass at ≤ 10 sidecars. An agent following that spends its whole budget on blocks\nwhose cached verdicts are already current. This is the same failure mode AGENTS.md\nalready documents one field over for `witness.scriptCommitSha` — *\"two false\npositives and zero true positives ... it spent the idle-pass witness budget on\nproducer re-runs that fix nothing.\"*\n\n**Fix belongs upstream, not here.** Either `qa-sweep` should rewrite\n`source_hashes` when it rewrites criteria (it lives in `litlfred/folio-assistant`),\nor AGENTS.md should key the documented staleness test on `field_hash` instead.\nOwner call which; do not hand-edit sidecars either way.\n\n## 2. canonical-mass status guard: false positive\n\n    computations/binding_hbarq_rung_forward_test.py:30\n    mass: m_p/(m_e·Vol(𝓑₃)) = ρ_p/ℏ_q² ≈ 258  (ρ_p = linking_weight ≈ 2.53, O(1))\n\nThe guard looks for a **deprecated absolute-mass status figure** (966 / 406 /\n2.89 % / −57 %). This line cites none of them: it is a *ratio* inside an\nexplicit ℏ_q→0 **scaling** argument (\"the mass multiplier is O(1/ℏ_q²) while\nthe binding multiplier is O(1)\"), not a claim about `m_p`'s live accuracy. The\nguard is matching the `m_p/(m_e·Vol(𝓑₃))` shape.\n\nPer the guard's own message this wants an `ALLOWLIST_SUBSTR` entry. Left alone\non #5538: unrelated domain (mass/binding vs Specht/RSK), someone else's file,\nand a one-line allowlist edit belongs with whoever owns that guard's tuning.\n\n\n## 3. RETRACTED (2026-08-23) — the drain is safe; this was an off-pin clone\n\n**Everything in this section is withdrawn.** It reported that a per-block\n`qa-sweep` degrades verdicts and can erase findings, and told agents not to drain\nsidecars here. That is wrong.\n\nThe cause was the platform clone sitting at `c396c1f`, **65 commits behind the\npin** `e1030e8` — `qa-sweep` dirties the clone on every run, which makes\n`setup-folio-assistant.sh` silently skip its checkout step forever. Re-tested at\nthe pin, `physics-names-knot-operations` gives **0 verdict changes** and keeps its\nrecorded major.\n\nThe drain then ran for real: **45 blocks, 4 verdict changes**, every one\nenumerated and accounted for (PR #5553) — two *new* findings surfaced, two cleared\nby legitimate re-evaluation against content that had moved. Not the 39 changes\nthis section reported.\n\nRoot cause and the guard that now catches it: bean `qou-a5p6` / PR #5549\n(`report_off_ref` warns when the clone is not at the pin).\n\n**§1 and §2 above are unaffected** — §1's 376/51/325 measurement is computed from\ncommitted `.qa.json` bytes, independent of clone version, and it is what made the\n45-block drain correctly targetable.\n\nThe original text follows, kept because the reasoning is the record of how it went\nwrong.\n\n### (retracted) A per-block `qa-sweep` in this environment is LOSSY\n\nAttempted the ≤ 10-sidecar idle drain against the 51 (from §1's corrected count).\nIt worked mechanically — 10 blocks swept, all criterion-fresh afterwards, and\n`source_hashes.md` refreshed too — **and the diff was not safe to commit.**\nDiscarded; nothing pushed.\n\nDiffed all 9 changed sidecars against `origin/main`: **39 verdict changes**, none\nof them the harmless hash/timestamp refresh the policy contemplates.\n\n| change | count | why it matters |\n|---|---|---|\n| `detangler-*` `pass` → **`n/a`** | 36 (4 criteria × 9 blocks) | the detangler checkers produce **no verdict** in this container — a single-block sweep evidently cannot supply the graph/chapter context they need |\n| `detangler-no-forward-ref` **`fail`/major → `n/a`** | 1 (`physics-names-knot-operations`) | **erases a recorded major finding** and replaces it with \"not applicable\" |\n| `q-usage-narrative-chapter-mismatch` `pass` → `warn` | 3 | new warnings, uninvestigated |\n\nThe middle row is the stopper. A `chore(qa-sweep)` commit that reads as routine\nwould have quietly turned a red into a non-verdict — the audit-dodging shape\nAGENTS.md §1a forbids, arrived at by tooling rather than intent.\n\n**Consequence for the idle policy.** AGENTS.md §0b tells an idle agent to refresh\n≤ 10 stale sidecars per pass. In *this* environment that instruction is unsafe:\nthe refresh degrades every `detangler-*` criterion to `n/a` and can drop findings.\nEither the drain needs an environment where the detangler checkers run, or the\nsweep needs to preserve a criterion it cannot evaluate instead of overwriting it\nwith `n/a`.\n\nThis also retroactively explains why reverting the incidental `intro.qa.json`\nrewrite earlier was right — same 556-line diff, same degradation, undiagnosed at\nthe time.\n\n**Bonus correction to §1.** The pilot showed `qa-sweep` *does* rewrite\n`source_hashes.md` when it actually runs on a block. So §1's \"the top-level hash\nis never refreshed\" is too strong — what is measured is the *state* (376 top-stale\nvs 51 criterion-stale, 325 false positives); the mechanism is not established, and\nI am not going to guess at it a fourth time.\n\n**Also measured, and it partly un-retracts §1's second retraction:** direct\nper-block targeting **is** a no-op for label-less `prose()` blocks — confirmed on\ntwo (`blocks: 0`), against `blocks: 1` for a labelled sibling. Of the 51, **45 are\nlabelled** (directly targetable) and **5 are label-less**. So the enumeration gap\nis real; what was wrong was calling it the cause of the 325.\n\n\n## Re-measured 2026-08-29 (main +3323 commits)\n\n3614 blocks · **330** top-level stale · **23** criterion-level stale · **307** false positives.\nWas 3612 / 376 / 51 / 325. Real backlog 51 -> 23; false-positive rate **86 % -> 93 %** — the finding\nis stronger. See [docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md](docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md) §4.\n\n\n---\n\n## 2026-08-30 — a THIRD mechanism, and it is in the 51, not the 325\n\nFound while running `check-sidecars.sh` as the pre-commit preflight on the 5₂-bridge\ninequality branch, which regenerates `authors-note.md` via the sanctioned\n`scripts/refresh-authors-note.ts`.\n\n**This bean's own correction applies to me first: I rediscovered its \"documented refresh\ndoes not work\" claim and was about to file it as new.** The false-positive analysis above\nis right and I am not disputing it. What follows is a case it does **not** cover.\n\n**Measured.** `folio/quantum-observable-universe/introduction/` holds three blocks —\n`intro`, `chapter-overview`, `authors-note`, all three listed in `introduction.ts`'s\n`sections[].blocks[]`. A full dry-run enumerates **one**:\n\n    bun run folio-assistant/content/pipeline/qa-sweep.ts \\\n        folio/quantum-observable-universe/introduction --dry-run\n    → criteria: 96, blocks: 1\n\n96 criteria, so this is **not** a criterion-applicability filter — it is enumeration.\nRepeated with `--only wall-side-correct`: `blocks: 1`, and the only sidecar written is\n`intro.qa.json`. `authors-note.qa.json` is never touched, on any invocation.\n\n**And this one is genuinely stale, by this bean's own test.** After the refresh:\n\n    per-criterion field_hash.md   5966b92b5b16   ← the live, correct field\n    live sha256(authors-note.md)  99791415bc65   ← mismatched\n\nSo it is in the **51 genuinely-unswept**, not the 325 false positives — and no documented\ninvocation can reach it. The block-stem form that `check-sidecars.sh` prints\n(`… qa-sweep.ts <dir>/authors-note`) reports `blocks: 0`, **exits 0**, and writes nothing;\nthe directory form skips the block. Both read as success.\n\n**Do NOT \"fix\" it by deleting the criterion entry**, which is what AGENTS.md\n§\"Refresh stale sidecars\" prescribes. I tried that. The sweep cannot repopulate what it\ndoes not enumerate, so the entry simply vanishes and the block goes from stale-verdict to\nno-verdict — strictly worse. Restored from HEAD; the sidecar on that branch is committed\nunchanged and stale, with the reason stated in the PR rather than papered over.\n\n**Why it recurs rather than sitting still:** `authors-note.md` is *generated*. Every\nLean-coverage drift regenerates it, and `check-sidecars.sh` then tells the next agent to\nrun a command that cannot help. `qou-ece6` and `qou-rz8m` are the coverage-drift side of\nthe same loop.\n\n**Open:** why the enumerator stops at one block in this chapter. Not established here —\ncandidates are the `prose()` builder emitting no label (`authors-note.ts` is a bare\n`export default prose()`), and the chapter manifest walk. `intro` is *also* `prose`, which\nweakens the first candidate; do not assume it before measuring.\n\n\n---\n\n## 2026-08-30 (later) — the DIRECTORY form works, and its blast radius is 57 sidecars\n\nMeasured on `folio/quantum-observable-universe/observations/` while fixing one block\n(#6280). Completes the picture from the entry above, which established that neither\ndocumented invocation refreshes `authors-note`.\n\nFor **`building-block-knots`**, a block the enumerator *does* reach:\n\n- The **block-stem** form that `check-sidecars.sh` prints —\n  `qa-sweep.ts …/observations/building-block-knots` — is the same silent no-op recorded\n  above: `blocks: 0`, exit 0, nothing written.\n- The **directory** form does refresh it correctly (the `lean` and `lean_statement` hashes\n  and `reviewed_sha` all update) — **and swept 56 other blocks in the same pass**, marking\n  dozens `needs-agent` on the `da-*` criteria. 57 sidecars modified for a one-file change.\n\nSo the two documented invocations are, respectively, a **silent no-op** and a **blunt\ninstrument**, and there is no documented way to refresh exactly one block. I reverted the 56\nand committed only the one — but an agent following `check-sidecars.sh`'s printed command\ngets nothing, and an agent reaching for the directory form under the AGENTS.md \"≤ 10 sidecars\nper idle pass\" cap blows through it 5.7× in a single invocation without noticing.\n\n**Practical guidance until this is fixed:** run the directory form, then revert everything\nexcept the block you meant to touch (`git checkout -- <dir>` after copying your file and its\nsidecar aside). Ugly, but it is the only route that both refreshes and stays in scope.\n\nNote this does **not** contradict the `authors-note` finding above: that block is not\nenumerated at all, so neither form reaches it. Two distinct failures — unreachable blocks,\nand no single-block granularity for the reachable ones.\n\n\n**Correction to the figure one entry up: the blast radius is not 57, it is criteria-dependent.**\nSame directory, same block, two invocations minutes apart:\n\n    --only da-false-claim,da-overclaim,wall-side-correct,one-voice-audit   ->  57 blocks\n    --only wall-side-correct                                              -> 258 blocks\n\nSo the narrower criteria set swept FEWER blocks, which is the opposite of the obvious\nguess and means the enumeration is not simply \"every block in the directory\". Quoting a\nsingle number for the blast radius is wrong; quote the invocation with it. Either way the\nconclusion stands and gets stronger — both are far past the AGENTS.md ≤ 10 sidecars/idle-pass\ncap (5.7× and 25.8×), and neither is a way to refresh one block.\n\nI recorded 57 as though it were the directory's size. It is not: `observations/` holds\nenough blocks for the 258 figure, so the 57-run was the one being selective, by a rule I\nhave not identified."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zjfs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>check-sidecars: two pre-existing gate items (authors-note sidecar unreachable; canonical-mass guard false positive)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zjfs--check-sidecars-two-pre-existing-gate-items-authors.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zjfs--check-sidecars-two-pre-existing-gate-items-authors.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zjfs</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T13:04:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:16:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while running <code>scripts/check-sidecars.sh</code> as the pre-commit preflight on
+PR #5538. <strong>Neither item is caused by that branch</strong>; both are recorded here so
+the gate's ⚠ is explained rather than ignored.</p>
+<h2>1. CORRECTED — the documented sidecar-staleness test is 86 % false positive</h2>
+<p><strong>My first two write-ups of this item were wrong. Both are retracted here.</strong></p>
+<p><em>First claim (wrong):</em> "<code>check-sidecars.sh</code> flagged the sidecar as stale."
+It does not compute hashes for a content block at all. It greps for criterion
+names in a fixed family (<code>q-usage-*</code>, <code>wall-side-correct</code>, <code>one-voice-*</code>,
+<code>da-*</code>, <code>*-integrity</code>, <code>remark-*</code>), prints <code>&#x3C;none cached></code> when that regex
+misses, and prints the <code>→ qa-sweep</code> line <strong>unconditionally</strong> for every changed
+block. <code>&#x3C;none cached></code> is informational, not a verdict.</p>
+<p><em>Second claim (wrong):</em> "<code>qa-sweep</code> cannot enumerate label-less <code>prose()</code>
+blocks." Refuted by timestamps: <strong>12 of 25</strong> stale label-less sidecars were
+written <em>after</em> their <code>.md</code> last changed and still record a mismatched hash.
+The sweep reaches them fine.</p>
+<p><em>What is actually true</em> — measured on <code>notation-register</code>, then corpus-wide:</p>
+<pre><code>source_hashes.ts      = raw .ts bytes                    MATCHES
+source_hashes.md      = e927608180e0                     matches nothing
+per-criterion field_hash.md = cd6f0a9d492b = raw .md     MATCHES (current)
+</code></pre>
+<p>The <strong>per-criterion <code>field_hash</code> is live and correct</strong>; the <strong>top-level
+<code>source_hashes.md</code> is never refreshed</strong> when criteria are re-run. The <code>ts</code> one
+looks right only because the <code>.ts</code> rarely changes. Sidecars in this state show
+<code>field_hash</code> sets containing <em>both</em> the stale top hash and the current one — the
+sweep appends per-criterion entries without rewriting the header.</p>
+<p><strong>Corpus-wide, over the 3612 blocks with both a <code>.qa.json</code> and a <code>.md</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>measure</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>top-level <code>source_hashes.md</code> stale</td>
+<td><strong>376</strong></td>
+</tr>
+<tr>
+<td>per-criterion <code>field_hash.md</code> stale</td>
+<td><strong>51</strong></td>
+</tr>
+<tr>
+<td>both stale (genuinely unswept)</td>
+<td>51</td>
+</tr>
+<tr>
+<td>top stale, criteria fresh — <strong>false positive</strong></td>
+<td><strong>325</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>86 % of apparent sidecar staleness needs no work</strong>, and the real backlog is
+51 blocks, not 376.</p>
+<p><strong>Why this costs real budget.</strong> AGENTS.md §"Refresh stale sidecars + witnesses"
+tells agents to key staleness on <code>source_hashes.{md,ts,lean}</code> and caps the idle
+pass at ≤ 10 sidecars. An agent following that spends its whole budget on blocks
+whose cached verdicts are already current. This is the same failure mode AGENTS.md
+already documents one field over for <code>witness.scriptCommitSha</code> — <em>"two false
+positives and zero true positives ... it spent the idle-pass witness budget on
+producer re-runs that fix nothing."</em></p>
+<p><strong>Fix belongs upstream, not here.</strong> Either <code>qa-sweep</code> should rewrite
+<code>source_hashes</code> when it rewrites criteria (it lives in <code>litlfred/folio-assistant</code>),
+or AGENTS.md should key the documented staleness test on <code>field_hash</code> instead.
+Owner call which; do not hand-edit sidecars either way.</p>
+<h2>2. canonical-mass status guard: false positive</h2>
+<pre><code>computations/binding_hbarq_rung_forward_test.py:30
+mass: m_p/(m_e·Vol(𝓑₃)) = ρ_p/ℏ_q² ≈ 258  (ρ_p = linking_weight ≈ 2.53, O(1))
+</code></pre>
+<p>The guard looks for a <strong>deprecated absolute-mass status figure</strong> (966 / 406 /
+2.89 % / −57 %). This line cites none of them: it is a <em>ratio</em> inside an
+explicit ℏ_q→0 <strong>scaling</strong> argument ("the mass multiplier is O(1/ℏ_q²) while
+the binding multiplier is O(1)"), not a claim about <code>m_p</code>'s live accuracy. The
+guard is matching the <code>m_p/(m_e·Vol(𝓑₃))</code> shape.</p>
+<p>Per the guard's own message this wants an <code>ALLOWLIST_SUBSTR</code> entry. Left alone
+on #5538: unrelated domain (mass/binding vs Specht/RSK), someone else's file,
+and a one-line allowlist edit belongs with whoever owns that guard's tuning.</p>
+<h2>3. RETRACTED (2026-08-23) — the drain is safe; this was an off-pin clone</h2>
+<p><strong>Everything in this section is withdrawn.</strong> It reported that a per-block
+<code>qa-sweep</code> degrades verdicts and can erase findings, and told agents not to drain
+sidecars here. That is wrong.</p>
+<p>The cause was the platform clone sitting at <code>c396c1f</code>, <strong>65 commits behind the
+pin</strong> <code>e1030e8</code> — <code>qa-sweep</code> dirties the clone on every run, which makes
+<code>setup-folio-assistant.sh</code> silently skip its checkout step forever. Re-tested at
+the pin, <code>physics-names-knot-operations</code> gives <strong>0 verdict changes</strong> and keeps its
+recorded major.</p>
+<p>The drain then ran for real: <strong>45 blocks, 4 verdict changes</strong>, every one
+enumerated and accounted for (PR #5553) — two <em>new</em> findings surfaced, two cleared
+by legitimate re-evaluation against content that had moved. Not the 39 changes
+this section reported.</p>
+<p>Root cause and the guard that now catches it: bean <code>qou-a5p6</code> / PR #5549
+(<code>report_off_ref</code> warns when the clone is not at the pin).</p>
+<p><strong>§1 and §2 above are unaffected</strong> — §1's 376/51/325 measurement is computed from
+committed <code>.qa.json</code> bytes, independent of clone version, and it is what made the
+45-block drain correctly targetable.</p>
+<p>The original text follows, kept because the reasoning is the record of how it went
+wrong.</p>
+<h3>(retracted) A per-block <code>qa-sweep</code> in this environment is LOSSY</h3>
+<p>Attempted the ≤ 10-sidecar idle drain against the 51 (from §1's corrected count).
+It worked mechanically — 10 blocks swept, all criterion-fresh afterwards, and
+<code>source_hashes.md</code> refreshed too — <strong>and the diff was not safe to commit.</strong>
+Discarded; nothing pushed.</p>
+<p>Diffed all 9 changed sidecars against <code>origin/main</code>: <strong>39 verdict changes</strong>, none
+of them the harmless hash/timestamp refresh the policy contemplates.</p>
+<table>
+<thead>
+<tr>
+<th>change</th>
+<th>count</th>
+<th>why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detangler-*</code> <code>pass</code> → <strong><code>n/a</code></strong></td>
+<td>36 (4 criteria × 9 blocks)</td>
+<td>the detangler checkers produce <strong>no verdict</strong> in this container — a single-block sweep evidently cannot supply the graph/chapter context they need</td>
+</tr>
+<tr>
+<td><code>detangler-no-forward-ref</code> <strong><code>fail</code>/major → <code>n/a</code></strong></td>
+<td>1 (<code>physics-names-knot-operations</code>)</td>
+<td><strong>erases a recorded major finding</strong> and replaces it with "not applicable"</td>
+</tr>
+<tr>
+<td><code>q-usage-narrative-chapter-mismatch</code> <code>pass</code> → <code>warn</code></td>
+<td>3</td>
+<td>new warnings, uninvestigated</td>
+</tr>
+</tbody>
+</table>
+<p>The middle row is the stopper. A <code>chore(qa-sweep)</code> commit that reads as routine
+would have quietly turned a red into a non-verdict — the audit-dodging shape
+AGENTS.md §1a forbids, arrived at by tooling rather than intent.</p>
+<p><strong>Consequence for the idle policy.</strong> AGENTS.md §0b tells an idle agent to refresh
+≤ 10 stale sidecars per pass. In <em>this</em> environment that instruction is unsafe:
+the refresh degrades every <code>detangler-*</code> criterion to <code>n/a</code> and can drop findings.
+Either the drain needs an environment where the detangler checkers run, or the
+sweep needs to preserve a criterion it cannot evaluate instead of overwriting it
+with <code>n/a</code>.</p>
+<p>This also retroactively explains why reverting the incidental <code>intro.qa.json</code>
+rewrite earlier was right — same 556-line diff, same degradation, undiagnosed at
+the time.</p>
+<p><strong>Bonus correction to §1.</strong> The pilot showed <code>qa-sweep</code> <em>does</em> rewrite
+<code>source_hashes.md</code> when it actually runs on a block. So §1's "the top-level hash
+is never refreshed" is too strong — what is measured is the <em>state</em> (376 top-stale
+vs 51 criterion-stale, 325 false positives); the mechanism is not established, and
+I am not going to guess at it a fourth time.</p>
+<p><strong>Also measured, and it partly un-retracts §1's second retraction:</strong> direct
+per-block targeting <strong>is</strong> a no-op for label-less <code>prose()</code> blocks — confirmed on
+two (<code>blocks: 0</code>), against <code>blocks: 1</code> for a labelled sibling. Of the 51, <strong>45 are
+labelled</strong> (directly targetable) and <strong>5 are label-less</strong>. So the enumeration gap
+is real; what was wrong was calling it the cause of the 325.</p>
+<h2>Re-measured 2026-08-29 (main +3323 commits)</h2>
+<p>3614 blocks · <strong>330</strong> top-level stale · <strong>23</strong> criterion-level stale · <strong>307</strong> false positives.
+Was 3612 / 376 / 51 / 325. Real backlog 51 -> 23; false-positive rate <strong>86 % -> 93 %</strong> — the finding
+is stronger. See <a href="docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md">docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md</a> §4.</p>
+<hr>
+<h2>2026-08-30 — a THIRD mechanism, and it is in the 51, not the 325</h2>
+<p>Found while running <code>check-sidecars.sh</code> as the pre-commit preflight on the 5₂-bridge
+inequality branch, which regenerates <code>authors-note.md</code> via the sanctioned
+<code>scripts/refresh-authors-note.ts</code>.</p>
+<p><strong>This bean's own correction applies to me first: I rediscovered its "documented refresh
+does not work" claim and was about to file it as new.</strong> The false-positive analysis above
+is right and I am not disputing it. What follows is a case it does <strong>not</strong> cover.</p>
+<p><strong>Measured.</strong> <code>folio/quantum-observable-universe/introduction/</code> holds three blocks —
+<code>intro</code>, <code>chapter-overview</code>, <code>authors-note</code>, all three listed in <code>introduction.ts</code>'s
+<code>sections[].blocks[]</code>. A full dry-run enumerates <strong>one</strong>:</p>
+<pre><code>bun run folio-assistant/content/pipeline/qa-sweep.ts \
+    folio/quantum-observable-universe/introduction --dry-run
+→ criteria: 96, blocks: 1
+</code></pre>
+<p>96 criteria, so this is <strong>not</strong> a criterion-applicability filter — it is enumeration.
+Repeated with <code>--only wall-side-correct</code>: <code>blocks: 1</code>, and the only sidecar written is
+<code>intro.qa.json</code>. <code>authors-note.qa.json</code> is never touched, on any invocation.</p>
+<p><strong>And this one is genuinely stale, by this bean's own test.</strong> After the refresh:</p>
+<pre><code>per-criterion field_hash.md   5966b92b5b16   ← the live, correct field
+live sha256(authors-note.md)  99791415bc65   ← mismatched
+</code></pre>
+<p>So it is in the <strong>51 genuinely-unswept</strong>, not the 325 false positives — and no documented
+invocation can reach it. The block-stem form that <code>check-sidecars.sh</code> prints
+(<code>… qa-sweep.ts &#x3C;dir>/authors-note</code>) reports <code>blocks: 0</code>, <strong>exits 0</strong>, and writes nothing;
+the directory form skips the block. Both read as success.</p>
+<p><strong>Do NOT "fix" it by deleting the criterion entry</strong>, which is what AGENTS.md
+§"Refresh stale sidecars" prescribes. I tried that. The sweep cannot repopulate what it
+does not enumerate, so the entry simply vanishes and the block goes from stale-verdict to
+no-verdict — strictly worse. Restored from HEAD; the sidecar on that branch is committed
+unchanged and stale, with the reason stated in the PR rather than papered over.</p>
+<p><strong>Why it recurs rather than sitting still:</strong> <code>authors-note.md</code> is <em>generated</em>. Every
+Lean-coverage drift regenerates it, and <code>check-sidecars.sh</code> then tells the next agent to
+run a command that cannot help. <code>qou-ece6</code> and <code>qou-rz8m</code> are the coverage-drift side of
+the same loop.</p>
+<p><strong>Open:</strong> why the enumerator stops at one block in this chapter. Not established here —
+candidates are the <code>prose()</code> builder emitting no label (<code>authors-note.ts</code> is a bare
+<code>export default prose()</code>), and the chapter manifest walk. <code>intro</code> is <em>also</em> <code>prose</code>, which
+weakens the first candidate; do not assume it before measuring.</p>
+<hr>
+<h2>2026-08-30 (later) — the DIRECTORY form works, and its blast radius is 57 sidecars</h2>
+<p>Measured on <code>folio/quantum-observable-universe/observations/</code> while fixing one block
+(#6280). Completes the picture from the entry above, which established that neither
+documented invocation refreshes <code>authors-note</code>.</p>
+<p>For <strong><code>building-block-knots</code></strong>, a block the enumerator <em>does</em> reach:</p>
+<ul>
+<li>The <strong>block-stem</strong> form that <code>check-sidecars.sh</code> prints —
+<code>qa-sweep.ts …/observations/building-block-knots</code> — is the same silent no-op recorded
+above: <code>blocks: 0</code>, exit 0, nothing written.</li>
+<li>The <strong>directory</strong> form does refresh it correctly (the <code>lean</code> and <code>lean_statement</code> hashes
+and <code>reviewed_sha</code> all update) — <strong>and swept 56 other blocks in the same pass</strong>, marking
+dozens <code>needs-agent</code> on the <code>da-*</code> criteria. 57 sidecars modified for a one-file change.</li>
+</ul>
+<p>So the two documented invocations are, respectively, a <strong>silent no-op</strong> and a <strong>blunt
+instrument</strong>, and there is no documented way to refresh exactly one block. I reverted the 56
+and committed only the one — but an agent following <code>check-sidecars.sh</code>'s printed command
+gets nothing, and an agent reaching for the directory form under the AGENTS.md "≤ 10 sidecars
+per idle pass" cap blows through it 5.7× in a single invocation without noticing.</p>
+<p><strong>Practical guidance until this is fixed:</strong> run the directory form, then revert everything
+except the block you meant to touch (<code>git checkout -- &#x3C;dir></code> after copying your file and its
+sidecar aside). Ugly, but it is the only route that both refreshes and stays in scope.</p>
+<p>Note this does <strong>not</strong> contradict the <code>authors-note</code> finding above: that block is not
+enumerated at all, so neither form reaches it. Two distinct failures — unreachable blocks,
+and no single-block granularity for the reachable ones.</p>
+<p><strong>Correction to the figure one entry up: the blast radius is not 57, it is criteria-dependent.</strong>
+Same directory, same block, two invocations minutes apart:</p>
+<pre><code>--only da-false-claim,da-overclaim,wall-side-correct,one-voice-audit   ->  57 blocks
+--only wall-side-correct                                              -> 258 blocks
+</code></pre>
+<p>So the narrower criteria set swept FEWER blocks, which is the opposite of the obvious
+guess and means the enumeration is not simply "every block in the directory". Quoting a
+single number for the blast radius is wrong; quote the invocation with it. Either way the
+conclusion stands and gets stronger — both are far past the AGENTS.md ≤ 10 sidecars/idle-pass
+cap (5.7× and 25.8×), and neither is a way to refresh one block.</p>
+<p>I recorded 57 as though it were the directory's size. It is not: <code>observations/</code> holds
+enough blocks for the 258 figure, so the 57-run was the one being selective, by a rule I
+have not identified.</p>
+
+</section>
+</body>
+</html>

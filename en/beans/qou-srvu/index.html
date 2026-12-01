@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true (qou-srvu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-srvu",
+  "dcterms:title": "GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T09:45:49Z",
+  "dcterms:modified": "2026-11-29T10:25:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-srvu--gap-470-of-2501-witnesses-on-main-carry-zero-asser.md"
+  },
+  "dcterms:description": "Surfaced while draining `qou-3e5m`, and this bean exists because **that drain\nmakes it worse**.\n\n## The measurement\n\n    origin/main : 2501 witnesses\n                   470 with ZERO assertions  (19 %)\n                   470 of those report allPassed = true  (100 %)\n\nA witness with no assertions is indistinguishable from a passing one to every\nconsumer that reads `allPassed`. \"All zero of them passed\" is vacuously true and\nsemantically misleading.\n\n## Why the existing detector cannot see it\n\n`computations/audits/self_fulfilling_assertion_audit.py` scans `add_assertion`\nCALL SITES. A producer that never calls it has no site to scan, so a\nzero-assertion witness is invisible to the tool built to catch assertions that\ncannot fail — the limiting case of exactly that defect. This is the same shape\nas taxonomy row 18 (calling-form blindness): the detector keys on the presence\nof a construct, so absence of the construct is its blind spot.\n\n## The drain contributes to it — measured, not hypothetical\n\nTwo producers went to zero assertions on the `qou-3e5m` branch, both correctly:\n\n- `casimir_q_factorial_probe` 1 -> 0. Its only assertion was a self-comparison\n  on a count that is **0**; a `> 0` flag would have asserted an OPEN conjecture\n  (sub-problem 3 of `conj:casimir-epsilon-vacuum`) and failed on correct\n  behaviour.\n- `intermediate_knot_detection` 2 -> 0. Its assertions compared a knot LABEL to\n  itself; a per-atom `cos_sim > 0.7` threshold would fail on 5 of 7 atoms that\n  legitimately sit below the bar.\n\nBoth demotions are right on their own terms. Together they show the tension:\n**honestly removing a fake assertion can leave a witness asserting nothing**,\nand nothing currently notices.\n\n## What would close it\n\n1. A detector over `computations/**/*.witness.json` flagging\n   `len(assertions) == 0`, agent-triaged like the vacuity ledger — some\n   producers are genuinely pure data emitters and that is fine, provided it is\n   RECORDED as a deliberate choice rather than a silent state.\n2. Decide what `allPassed` should be on an empty list. `true` is the current\n   behaviour and is the misleading one; `null` would be honest and would break\n   consumers that assume a boolean. That is an owner call, not an agent one.\n3. The deeper fix is the same missing constructor the `qou-3e5m` triage doc\n   names: `WitnessBuilder` has no way to say \"this run measured X and X is a\n   result, not a check\", so an author with nothing falsifiable to assert either\n   writes a fake assertion or writes none.\n\nNot started. Recorded now because the number is measured and because the drain\nthat produced it is in flight.\n\n\n## 2026-08-30 — detector landed; the number in the entry above is WRONG twice\n\nRe-measured on current `main` (3280 witnesses, up from the 2501 I first\ncounted). The figure \"470 of 2501, all reporting allPassed=true\" is wrong in\nboth directions:\n\n| category | count | verdict |\n|---|---|---|\n| has assertions | 2045 | fine |\n| no `assertions` key, **no `allPassed` claim** | **756** | **NOT a defect** |\n| asserts nothing **AND** claims `allPassed: true` | **478** | the defect |\n| — of those, under `_deprecated/` | 58 | ignore |\n| — **LIVE** | **420** | |\n\n**The defect is not \"has no assertions\" — it is \"claims green while asserting\nnothing\".** Those are different states and conflating them inflates the count\n2.8x. 756 witnesses are pure data emitters making no claim, so there is nothing\nfor them to be wrong about. I nearly reported 1235.\n\n## Landed\n\n`computations/audits/vacuous_green_witness_audit.py` + committed baseline.\nRatchet shape: the list may shrink, never grow; NEW entries exit 1.\n\nIts selftest pins the **narrowing**, per taxonomy row 22's own lesson — the\nassumption most likely to be wrong is that \"no assertions\" is one state, so the\nno-key-claims-green vs no-key-claims-nothing pair is the fixture that matters.\nEight cases including `allPassed: \"true\"` as a **string**, which must NOT count\n(a truthy test would over-report).\n\n## Still open — and it is an OWNER call, not an agent one\n\nDraining an entry means one of two things, and only the first is safe for an\nagent to do case by case:\n\n1. **Give the witness a real assertion** — good where one exists.\n2. **Drop the `allPassed` claim** — but `allPassed` is set by\n   `WitnessBuilder.save()`, so what it should be for an empty assertion list is\n   one decision affecting all 420 at once, and it changes what every consumer\n   reading that field sees.\n\n**Explicitly NOT a third option: inventing an assertion to justify the claim.**\nThat is this defect re-introduced, and this branch has a worked case of why —\n`casimir_q_factorial_probe` lost its only assertion *because* asserting it\nwould have encoded an open conjecture (sub-problem 3 of\n`conj:casimir-epsilon-vacuum`) and failed on correct behaviour.\n\nTwo entries this branch added (`casimir_q_factorial_probe`,\n`intermediate_knot_detection`) are deliberately left in the baseline pending\nthat decision.\n\n\n## 🛑 SAME DAY — this is NOT new, and the \"owner call\" I was about to raise is SETTLED\n\nCaught by corpus-grep path 3 one step before putting a question to the author\nthat the corpus had already answered.\n\n**`scripts/check-computation-status.py` already classifies this exact shape**\nand calls it **vacuous** — `allPassed: true` over an empty assertions array,\nwhere `all([]) is True` means the witness reports everything passed having\ntested nothing. Bean **`qou-vfy1`**, measured 2026-08-22: of 221 blocks marked\n`status: \"verified\"`, **43 were vacuous**. It ships a `--strict-unbacked` flag.\n\n**And the fix I was about to propose is already investigated and WITHDRAWN.**\nMaking `WitnessBuilder` emit `allPassed: null` for an empty assertion list was\nrejected under `qou-vfy1` on measurement: about a dozen producers hand-roll\n`return 0 if wit[\"allPassed\"] else 1`, and `None` is falsy, so it converts a\nsilent false positive into a **loud false negative**. Do not re-propose it.\nThat checker reads `len(assertions)` directly and needs no schema or producer\nchange.\n\n### What this bean still adds — a different population, not a duplicate\n\n`check-computation-status.py` walks content blocks, so it only sees a witness\nthat some block CITES while claiming `verified`. That is the consequential\nsubset and the right thing to gate a paper on. It cannot see a vacuous witness\nno block cites, or one cited by a block with any other status.\n\n    qou-vfy1  :  43 vacuous of  221 `verified` BLOCKS    (consequential subset)\n    qou-srvu  : 420 vacuous of 3280 WITNESSES on main    (superset)\n\nSo the detector landed here is the wider hygiene net, and it **ratchets** —\ncount may fall, never rise — which the block-level checker does not do. Both\nare now cross-referenced in each other's terms in the new script's docstring.\n\n**Division of labour:** `check-computation-status.py --strict-unbacked` gates\nwhat a paper CLAIMS; `vacuous_green_witness_audit.py` stops the population\ngrowing.\n\n**No owner question is outstanding on this bean.** The `allPassed` semantics\nquestion is closed by `qou-vfy1`. What remains is ordinary draining, one\nwitness at a time, and the two entries this branch added stay in the baseline\nas legitimate cases (`casimir_q_factorial_probe` lost its only assertion\nBECAUSE asserting it would have encoded an open conjecture).\n\n\n## The drain is a contributor, but a SMALL one — measured\n\nMy entries above imply the `qou-3e5m` / `qou-26f2` drain is a significant\ndriver of this population. Measured, it is not.\n\nOf the 420 live vacuous-green witnesses, a producer could be located by name\nfor **185**. Of those 185, **7 cite `qou-26f2` or `qou-3e5m`** — so the drain\ncampaign accounts for roughly 4 % of what is locatable, and the population\noverwhelmingly **predates** it. (235 producers were not locatable by the\nfilename heuristic and are unmeasured, not counted as either.)\n\n### The worked example is a sibling's, and it is better evidence than mine\n\n`computations/audits/braid_encoding_audit.py`. A sibling removed three\n`add_assertion(computed=True, expected=True)` calls under `qou-26f2` and\nrecorded what they documented as **data**, with this reasoning in the source:\n\n> *\"they passed by construction and contributed to `allPassed` without checking\n> anything ... Each documents a finding this audit made by reading; none of the\n> three is a computation this script performs, so the remedy is to record them\n> as findings rather than dress them as checks.\"*\n\nThat disposition is exactly right. And the witness it produces has\n`assertions: 0` and `allPassed: true`.\n\n**So a correctly-drained producer lands in this population by default**, because\n`allPassed` is emitted regardless of whether anything was asserted. It is not\nthat the drain is careless — it is that the two mechanisms are independent, and\nnothing connects \"I removed the fake check\" to \"so stop claiming green\".\n\nThis is the sharpest statement of the gap: **the defect is not created by bad\ndrains, it is created by `save()` emitting a verdict for a run that reached no\nverdict.** `qou-vfy1` already measured the consequential subset and withdrew\nthe `allPassed: null` fix for a good reason (~12 producers hand-roll\n`return 0 if wit[\"allPassed\"] else 1`, and `None` is falsy). So the remedy has\nto be something else — a per-witness opt-out, a separate field, or leaving the\ndetection to the two audits and never gating on `allPassed` for an empty list.\nNot proposed here; recorded so the next attempt starts from the constraint\nrather than rediscovering it.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-srvu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-srvu--gap-470-of-2501-witnesses-on-main-carry-zero-asser.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-srvu--gap-470-of-2501-witnesses-on-main-carry-zero-asser.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-srvu</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T09:45:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced while draining <code>qou-3e5m</code>, and this bean exists because <strong>that drain
+makes it worse</strong>.</p>
+<h2>The measurement</h2>
+<pre><code>origin/main : 2501 witnesses
+               470 with ZERO assertions  (19 %)
+               470 of those report allPassed = true  (100 %)
+</code></pre>
+<p>A witness with no assertions is indistinguishable from a passing one to every
+consumer that reads <code>allPassed</code>. "All zero of them passed" is vacuously true and
+semantically misleading.</p>
+<h2>Why the existing detector cannot see it</h2>
+<p><code>computations/audits/self_fulfilling_assertion_audit.py</code> scans <code>add_assertion</code>
+CALL SITES. A producer that never calls it has no site to scan, so a
+zero-assertion witness is invisible to the tool built to catch assertions that
+cannot fail — the limiting case of exactly that defect. This is the same shape
+as taxonomy row 18 (calling-form blindness): the detector keys on the presence
+of a construct, so absence of the construct is its blind spot.</p>
+<h2>The drain contributes to it — measured, not hypothetical</h2>
+<p>Two producers went to zero assertions on the <code>qou-3e5m</code> branch, both correctly:</p>
+<ul>
+<li><code>casimir_q_factorial_probe</code> 1 -> 0. Its only assertion was a self-comparison
+on a count that is <strong>0</strong>; a <code>> 0</code> flag would have asserted an OPEN conjecture
+(sub-problem 3 of <code>conj:casimir-epsilon-vacuum</code>) and failed on correct
+behaviour.</li>
+<li><code>intermediate_knot_detection</code> 2 -> 0. Its assertions compared a knot LABEL to
+itself; a per-atom <code>cos_sim > 0.7</code> threshold would fail on 5 of 7 atoms that
+legitimately sit below the bar.</li>
+</ul>
+<p>Both demotions are right on their own terms. Together they show the tension:
+<strong>honestly removing a fake assertion can leave a witness asserting nothing</strong>,
+and nothing currently notices.</p>
+<h2>What would close it</h2>
+<ol>
+<li>A detector over <code>computations/**/*.witness.json</code> flagging
+<code>len(assertions) == 0</code>, agent-triaged like the vacuity ledger — some
+producers are genuinely pure data emitters and that is fine, provided it is
+RECORDED as a deliberate choice rather than a silent state.</li>
+<li>Decide what <code>allPassed</code> should be on an empty list. <code>true</code> is the current
+behaviour and is the misleading one; <code>null</code> would be honest and would break
+consumers that assume a boolean. That is an owner call, not an agent one.</li>
+<li>The deeper fix is the same missing constructor the <code>qou-3e5m</code> triage doc
+names: <code>WitnessBuilder</code> has no way to say "this run measured X and X is a
+result, not a check", so an author with nothing falsifiable to assert either
+writes a fake assertion or writes none.</li>
+</ol>
+<p>Not started. Recorded now because the number is measured and because the drain
+that produced it is in flight.</p>
+<h2>2026-08-30 — detector landed; the number in the entry above is WRONG twice</h2>
+<p>Re-measured on current <code>main</code> (3280 witnesses, up from the 2501 I first
+counted). The figure "470 of 2501, all reporting allPassed=true" is wrong in
+both directions:</p>
+<table>
+<thead>
+<tr>
+<th>category</th>
+<th>count</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>has assertions</td>
+<td>2045</td>
+<td>fine</td>
+</tr>
+<tr>
+<td>no <code>assertions</code> key, <strong>no <code>allPassed</code> claim</strong></td>
+<td><strong>756</strong></td>
+<td><strong>NOT a defect</strong></td>
+</tr>
+<tr>
+<td>asserts nothing <strong>AND</strong> claims <code>allPassed: true</code></td>
+<td><strong>478</strong></td>
+<td>the defect</td>
+</tr>
+<tr>
+<td>— of those, under <code>_deprecated/</code></td>
+<td>58</td>
+<td>ignore</td>
+</tr>
+<tr>
+<td>— <strong>LIVE</strong></td>
+<td><strong>420</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The defect is not "has no assertions" — it is "claims green while asserting
+nothing".</strong> Those are different states and conflating them inflates the count
+2.8x. 756 witnesses are pure data emitters making no claim, so there is nothing
+for them to be wrong about. I nearly reported 1235.</p>
+<h2>Landed</h2>
+<p><code>computations/audits/vacuous_green_witness_audit.py</code> + committed baseline.
+Ratchet shape: the list may shrink, never grow; NEW entries exit 1.</p>
+<p>Its selftest pins the <strong>narrowing</strong>, per taxonomy row 22's own lesson — the
+assumption most likely to be wrong is that "no assertions" is one state, so the
+no-key-claims-green vs no-key-claims-nothing pair is the fixture that matters.
+Eight cases including <code>allPassed: "true"</code> as a <strong>string</strong>, which must NOT count
+(a truthy test would over-report).</p>
+<h2>Still open — and it is an OWNER call, not an agent one</h2>
+<p>Draining an entry means one of two things, and only the first is safe for an
+agent to do case by case:</p>
+<ol>
+<li><strong>Give the witness a real assertion</strong> — good where one exists.</li>
+<li><strong>Drop the <code>allPassed</code> claim</strong> — but <code>allPassed</code> is set by
+<code>WitnessBuilder.save()</code>, so what it should be for an empty assertion list is
+one decision affecting all 420 at once, and it changes what every consumer
+reading that field sees.</li>
+</ol>
+<p><strong>Explicitly NOT a third option: inventing an assertion to justify the claim.</strong>
+That is this defect re-introduced, and this branch has a worked case of why —
+<code>casimir_q_factorial_probe</code> lost its only assertion <em>because</em> asserting it
+would have encoded an open conjecture (sub-problem 3 of
+<code>conj:casimir-epsilon-vacuum</code>) and failed on correct behaviour.</p>
+<p>Two entries this branch added (<code>casimir_q_factorial_probe</code>,
+<code>intermediate_knot_detection</code>) are deliberately left in the baseline pending
+that decision.</p>
+<h2>🛑 SAME DAY — this is NOT new, and the "owner call" I was about to raise is SETTLED</h2>
+<p>Caught by corpus-grep path 3 one step before putting a question to the author
+that the corpus had already answered.</p>
+<p><strong><code>scripts/check-computation-status.py</code> already classifies this exact shape</strong>
+and calls it <strong>vacuous</strong> — <code>allPassed: true</code> over an empty assertions array,
+where <code>all([]) is True</code> means the witness reports everything passed having
+tested nothing. Bean <strong><code>qou-vfy1</code></strong>, measured 2026-08-22: of 221 blocks marked
+<code>status: "verified"</code>, <strong>43 were vacuous</strong>. It ships a <code>--strict-unbacked</code> flag.</p>
+<p><strong>And the fix I was about to propose is already investigated and WITHDRAWN.</strong>
+Making <code>WitnessBuilder</code> emit <code>allPassed: null</code> for an empty assertion list was
+rejected under <code>qou-vfy1</code> on measurement: about a dozen producers hand-roll
+<code>return 0 if wit["allPassed"] else 1</code>, and <code>None</code> is falsy, so it converts a
+silent false positive into a <strong>loud false negative</strong>. Do not re-propose it.
+That checker reads <code>len(assertions)</code> directly and needs no schema or producer
+change.</p>
+<h3>What this bean still adds — a different population, not a duplicate</h3>
+<p><code>check-computation-status.py</code> walks content blocks, so it only sees a witness
+that some block CITES while claiming <code>verified</code>. That is the consequential
+subset and the right thing to gate a paper on. It cannot see a vacuous witness
+no block cites, or one cited by a block with any other status.</p>
+<pre><code>qou-vfy1  :  43 vacuous of  221 `verified` BLOCKS    (consequential subset)
+qou-srvu  : 420 vacuous of 3280 WITNESSES on main    (superset)
+</code></pre>
+<p>So the detector landed here is the wider hygiene net, and it <strong>ratchets</strong> —
+count may fall, never rise — which the block-level checker does not do. Both
+are now cross-referenced in each other's terms in the new script's docstring.</p>
+<p><strong>Division of labour:</strong> <code>check-computation-status.py --strict-unbacked</code> gates
+what a paper CLAIMS; <code>vacuous_green_witness_audit.py</code> stops the population
+growing.</p>
+<p><strong>No owner question is outstanding on this bean.</strong> The <code>allPassed</code> semantics
+question is closed by <code>qou-vfy1</code>. What remains is ordinary draining, one
+witness at a time, and the two entries this branch added stay in the baseline
+as legitimate cases (<code>casimir_q_factorial_probe</code> lost its only assertion
+BECAUSE asserting it would have encoded an open conjecture).</p>
+<h2>The drain is a contributor, but a SMALL one — measured</h2>
+<p>My entries above imply the <code>qou-3e5m</code> / <code>qou-26f2</code> drain is a significant
+driver of this population. Measured, it is not.</p>
+<p>Of the 420 live vacuous-green witnesses, a producer could be located by name
+for <strong>185</strong>. Of those 185, <strong>7 cite <code>qou-26f2</code> or <code>qou-3e5m</code></strong> — so the drain
+campaign accounts for roughly 4 % of what is locatable, and the population
+overwhelmingly <strong>predates</strong> it. (235 producers were not locatable by the
+filename heuristic and are unmeasured, not counted as either.)</p>
+<h3>The worked example is a sibling's, and it is better evidence than mine</h3>
+<p><code>computations/audits/braid_encoding_audit.py</code>. A sibling removed three
+<code>add_assertion(computed=True, expected=True)</code> calls under <code>qou-26f2</code> and
+recorded what they documented as <strong>data</strong>, with this reasoning in the source:</p>
+<blockquote>
+<p><em>"they passed by construction and contributed to <code>allPassed</code> without checking
+anything ... Each documents a finding this audit made by reading; none of the
+three is a computation this script performs, so the remedy is to record them
+as findings rather than dress them as checks."</em></p>
+</blockquote>
+<p>That disposition is exactly right. And the witness it produces has
+<code>assertions: 0</code> and <code>allPassed: true</code>.</p>
+<p><strong>So a correctly-drained producer lands in this population by default</strong>, because
+<code>allPassed</code> is emitted regardless of whether anything was asserted. It is not
+that the drain is careless — it is that the two mechanisms are independent, and
+nothing connects "I removed the fake check" to "so stop claiming green".</p>
+<p>This is the sharpest statement of the gap: <strong>the defect is not created by bad
+drains, it is created by <code>save()</code> emitting a verdict for a run that reached no
+verdict.</strong> <code>qou-vfy1</code> already measured the consequential subset and withdrew
+the <code>allPassed: null</code> fix for a good reason (~12 producers hand-roll
+<code>return 0 if wit["allPassed"] else 1</code>, and <code>None</code> is falsy). So the remedy has
+to be something else — a per-witness opt-out, a separate field, or leaving the
+detection to the two audits and never gating on <code>allPassed</code> for an empty list.
+Not proposed here; recorded so the next attempt starts from the constraint
+rather than rediscovering it.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

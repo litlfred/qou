@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ) (qou-x09d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x09d",
+  "dcterms:title": "GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T20:00:00Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x08k/",
+    "dcterms:identifier": "qou-x08k",
+    "dcterms:title": "Session 2026-11-27: close the gaps in the eightfold-way and Standard Model derivation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x09d--derive-exterior-antisymmetry-open-gaps.md"
+  },
+  "dcterms:description": "Owner 2026-11-27: \"What is the justification for these axioms physically? Where are they coming from?\" / \"Are these something derivable as we derived q?\" — tapped \"Yes, derive it\".\n\nDone (branch claude/derive-exterior-antisymmetry-2026-11-27, QOU/Core/ExteriorAntisymmetryDerivation.lean, sorry-free; audit docs/audits/2026-11-27-deriving-exterior-antisymmetry.md):\n- balancing fixes c on Λ²V ≅ 1 only up to sign (s²c² = 1);\n- Hecke value −q⁻¹ forces θ_V = ±q (not q^½);\n- a Z/3 grading or grouplikes cannot move c²t (rebraid invariance);\n- Λ²W ≅ Wᘁ + ribbon gives c²t = 1.\n\nOpen (keep this bean open until the math closes):\n1. The sign c = −s⁻¹ on Λ²V is not derived (symmetric quotient satisfies the axioms).\n2. The Hecke relation on all of V⊗V does not follow (spin-1 Rep_q(SL2) counterexample, paper level). Try the pivotal partial-trace route θ_V = λ₊(d − 1/d) + λ₋/d.\n3. Λ²W ≅ Wᘁ is a hypothesis; would follow from a perfect wedge pairing.\n4. Multi-fibre groupoid not examined as a source of the Z/3.\n5. Corpus defect: braiding-eigenvalue-extraction asserts λ₊λ₋ = −1, which is the GL_q normalisation, inconsistent with Λ²V ≅ 1 in Rep_q(SL2). Not edited.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)\n- **Holder:** Sibling 1 (`487a37fa`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`\n- **Branch:** `claude/drain-x09d-exterior-pivotal-wedge-duality-20261128`\n\n## Progress Update (2026-11-28)\n- Landed `ExteriorPivotalWedgeDuality.lean` via PR #10196 (`2ad9df42f6fa89d95145eac132153fad04e5b7dd`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-x09d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x09d--derive-exterior-antisymmetry-open-gaps.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x09d--derive-exterior-antisymmetry-open-gaps.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x09d</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-x08k/">Session 2026-11-27: close the gaps in the eightfold-way and Standard Model derivation</a> <code>qou-x08k</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-27T20:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner 2026-11-27: "What is the justification for these axioms physically? Where are they coming from?" / "Are these something derivable as we derived q?" — tapped "Yes, derive it".</p>
+<p>Done (branch claude/derive-exterior-antisymmetry-2026-11-27, QOU/Core/ExteriorAntisymmetryDerivation.lean, sorry-free; audit docs/audits/2026-11-27-deriving-exterior-antisymmetry.md):</p>
+<ul>
+<li>balancing fixes c on Λ²V ≅ 1 only up to sign (s²c² = 1);</li>
+<li>Hecke value −q⁻¹ forces θ_V = ±q (not q^½);</li>
+<li>a Z/3 grading or grouplikes cannot move c²t (rebraid invariance);</li>
+<li>Λ²W ≅ Wᘁ + ribbon gives c²t = 1.</li>
+</ul>
+<p>Open (keep this bean open until the math closes):</p>
+<ol>
+<li>The sign c = −s⁻¹ on Λ²V is not derived (symmetric quotient satisfies the axioms).</li>
+<li>The Hecke relation on all of V⊗V does not follow (spin-1 Rep_q(SL2) counterexample, paper level). Try the pivotal partial-trace route θ_V = λ₊(d − 1/d) + λ₋/d.</li>
+<li>Λ²W ≅ Wᘁ is a hypothesis; would follow from a perfect wedge pairing.</li>
+<li>Multi-fibre groupoid not examined as a source of the Z/3.</li>
+<li>Corpus defect: braiding-eigenvalue-extraction asserts λ₊λ₋ = −1, which is the GL_q normalisation, inconsistent with Λ²V ≅ 1 in Rep_q(SL2). Not edited.</li>
+</ol>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:00:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 1 (<code>487a37fa</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws1-precision</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-x09d-exterior-pivotal-wedge-duality-20261128</code></li>
+</ul>
+<h2>Progress Update (2026-11-28)</h2>
+<ul>
+<li>Landed <code>ExteriorPivotalWedgeDuality.lean</code> via PR #10196 (<code>2ad9df42f6fa89d95145eac132153fad04e5b7dd</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

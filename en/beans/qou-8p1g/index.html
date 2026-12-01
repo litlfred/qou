@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-8p1x/g: tetraplectic reaches SU(2), not SU(3) — and that SU(2) is already spent (qou-8p1g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8p1g",
+  "dcterms:title": "qou-8p1x/g: tetraplectic reaches SU(2), not SU(3) — and that SU(2) is already spent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T12:40:00Z",
+  "dcterms:modified": "2026-10-10T14:48:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1g--tetraplectic-supplies-su2-not-su3.md"
+  },
+  "dcterms:description": "Parent: `qou-8p1x`. Assessment of the tetraplectic / quaternionic layer\n(`bring_tetraplectic.md`, `foth2002`, `fothleitner2003`, `BringCone.lean`,\n`QuaternionicElectroweak.lean`) as a route to colour.\n\n**This layer is real, in-corpus, the owner's own paper, and Lean-formalised\nsorry-free.** None of that is in question. The question is only whether it\nproduces a 3-dimensional fibre. Three findings, increasing in severity.\n\n## 1. At `m = 1` the tetraplectic condition is vacuous\n\n`bring_tetraplectic.md` §1 says it itself: a tetraplectic structure on a\n`4m`-manifold is a closed 4-form with `Omega^m` non-degenerate, but the Bring\ncone `C(B)` is a **real 4-manifold**, so `m = 1`, every 4-form is closed\nautomatically, and *\"the tetraplectic requirement reduces to a nowhere-vanishing\nvolume form\"*.\n\nSo the current instantiation uses the **name** and none of the **content**.\nFoth's machinery — tri-momentum maps, the `Omega^m` non-degeneracy — only bites\nat `m >= 2`, i.e. real dimension `>= 8`. Nothing that distinguishes tetraplectic\ngeometry from \"pick a measure\" is in play on the Bring cone.\n\n## 2. Its output is `SU(2)`\n\n§4: the 3-dimensional radial boundary carries a **3-Sasakian** structure — an\n`SU(2)` triad of contact forms and Reeb fields, with\n`[M_i, M_j] = 2 M_k` proved sorry-free in `BringCone.lean`\n(`reeb_twist_ij`/`jk`/`ki`). That bracket is `su(2)`.\n\n**The \"3\" here is the wrong 3.** Three Reeb fields is `dim su(2) = 3`, the\n*adjoint* of `SU(2)`. Colour needs a 3-dimensional *fundamental* of `SU(3)`.\nConflating those is the classic error and must not be made.\n\n## 3. That `SU(2)` is already double-booked\n\n`QuaternionicElectroweak.lean` already allocates exactly this structure to the\n**electroweak** sector: the quaternion's 4 real d.o.f. = 2 complex = an `SU(2)`\ndoublet, with `su2L`/`su2R` unit-quaternion actions, `su2L_su2R_commute`, and\n`u1Y` inside `SU(2)`. Reusing the same Reeb triad for colour would double-book\nit.\n\n## Verdict\n\nAs instantiated, tetraplectic supplies the `SU(2)` the framework **already\nhas** — it is the `dim V = 2` side of the gap, not the fix for it — and that\n`SU(2)` is spent. This is not a refutation of tetraplectic geometry; it is a\nstatement that this layer is not where colour comes from.\n\n## What would change the verdict\n\nGo to `m >= 2` (real dim `>= 8`), where the tetraplectic condition has content.\nFoth's quaternionic flag manifolds live there. Concretely: does any quaternionic\nflag manifold in the framework's reach carry a *three*-fold structure that is\nnot merely the `SU(2)` triad? `Sp(3)/Sp(1)^3` has real dimension\n`21 - 9 = 12 = 4 * 3`, so `m = 3`, with `S_3` permuting three quaternionic\nlines. Whether that `S_3` on three lines yields `SU(3)` rather than\n`Sp(1)^3 : S_3` is the question, and it is **not** obviously yes — do not\nassume it.\n\nNote also `qou-8p1f`: the 4-form route out of this layer to `Spin(7)/G_2/SU(3)`\nis separately excluded by a dimension count.\n\n## 2026-08-24 — the three findings are now IN the paper, and the bean stays open\n\n`bring_tetraplectic.md` was incorporated into `brings-surface/`\n(bean `qou-wy6d`). All three findings above ride on the new blocks as\n`authorNotes` rather than living only here:\n\n* finding 1 (`m = 1` is vacuous) -> `def:bring-cone-tetraplectic-structure`,\n  which states in its own prose that `d(Omega) = 0` is automatic and the\n  requirement reduces to a nowhere-vanishing volume form;\n* findings 2 and 3 (adjoint-not-fundamental; already spent on electroweak) ->\n  `rem:tetraplectic-su2-gauge-reading`, whose body says the triad is\n  `dim su(2) = 3` and not a three-dimensional fundamental, so this layer is not\n  a source of colour.\n\nNOT closing. The verdict is recorded; the open question is unchanged and\nuntouched — go to `m >= 2` (real dimension `>= 8`), where the tetraplectic\ncondition has content, and settle whether any quaternionic flag manifold in\nreach carries a three-fold structure that is not the `SU(2)` triad.\n`Sp(3)/Sp(1)^3` is the concrete candidate named above.\n\n\n---\n\n## 2026-08-24 — the open question is CLOSED: the S_3 does not yield SU(3)\n\n\"What would change the verdict\" above asked whether going to `m >= 2` helps,\nand named `Sp(3)/Sp(1)^3` — real dimension `21 - 9 = 12 = 4 * 3`, so `m = 3`,\nwith `S_3` permuting three quaternionic lines — with the instruction *\"it is\nNOT obviously yes — do not assume it.\"*\n\nIt is no. `computations/quaternionic_flag_su3_exclusion.py` (exact integers\nand highest-weight combinatorics; 23/23 assertions;\n`q0Anchor: independent`).\n\n### The part of the proposal that was right\n\nThe `m = 1` vacuity IS escaped. `dim Sp(n)/Sp(1)^n = 2n(n-1) = 4·C(n,2)`\nexactly, so the full quaternionic flag is tetraplectic with `m = C(n,2)`, and\n`m >= 2` from `n >= 3`. At `n = 3`, `m = 3`. The tangent space really does\nsplit into `C(n,2)` quaternionic lines `H_ij`, one per unordered pair, with\n`(q_i, q_j)` acting by `x -> q_i x conj(q_j)`; and `N(Sp(1)^n)/Sp(1)^n = S_n`\nreally does permute them. At `n = 3` all six permutations of `{1,2,3}` induce\ndistinct permutations of `{12, 13, 23}` — the action on the lines is faithful.\nSo finding 1 of this bean is answered on its own terms: at `m = 3` the\ncondition has content, and the three lines with their `S_3` are real.\n\n### Why it still does not reach SU(3)\n\n**Every Lie-algebra homomorphism `su(3) -> su(2)^k` is zero, for every `k`.**\nCompose with the projection to factor `i`: its kernel is an ideal of `su(3)`,\nwhich is simple, so the kernel is `0` or everything, and `0` would embed an\n8-dimensional algebra in a 3-dimensional one. Every projection vanishes, so\nthe map does. `SU(3)` is connected, so it lands in the identity component\n`Sp(1)^3` of `Sp(1)^3 : S_3` — and there is nothing there for it.\n\n**The naive dimension count does NOT decide this, and it is worth saying so.**\n`dim su(2)^3 = 9 > 8 = dim su(3)`, so counting dimensions on the *product*\npermits an embedding. Simplicity is what excludes it. This is unlike\n`qou-8p1f`, where a dimension count was the whole argument.\n\n**A stronger form, independent of what one names the structure group.** Any\n`SU(3)` preserving the decomposition into three quaternionic lines is trivial.\nIt cannot permute them — that would be a continuous map from a connected group\nto the finite `S_3` — so it preserves each line, and each action is then\n`SU(3) -> GL(4, R)`, which is trivial because **`SU(3)` has no nontrivial real\nrepresentation below dimension 6**: its real-irreducible dimensions run\n1, 6, 8, 12, ... (the **3** is of complex type, so its realification is 6; the\nadjoint **8** is the smallest of real type). Nothing acts on one quaternionic\nline `H = R^4`.\n\n### The equivocation, one level up\n\nThis bean already caught the error once: *three Reeb fields is\n`dim su(2) = 3`, the **adjoint**, not a 3-dimensional **fundamental** of\n`SU(3)`.* The `m >= 2` proposal reproduces it with the permutation\nrepresentation standing in for the fundamental. The \"three\" of the `S_3` is a\nthree-element **set** carrying a **finite** group; colour needs a\nthree-dimensional complex **vector space** carrying a **connected** one. A\ncontinuous homomorphism from a connected group to a finite group is constant,\nso the `S_n` on the lines admits no connected enhancement at all — it can\nnever carry gauge bosons, whatever `n` is.\n\n### Enlarging `n` does not help, and here is exactly why\n\n`SU(3) < U(3) < Sp(3)`, so a partial flag\n`Sp(n)/(Sp(n_1) x ... x Sp(n_k))` admits `SU(3)` in its isotropy iff some\n`n_i >= 3`. But the permutation group only permutes blocks of **equal** size.\nSo having an `S_3` on three blocks AND an `SU(3)` inside a block needs three\nblocks of size `>= 3`, i.e. `n >= 9`: the smallest is `Sp(9)/Sp(3)^3`, real\ndimension `171 - 63 = 108 = 4 * 27`. And even there the `SU(3)` is a **chosen\nreduction of one `Sp(3)` factor** — it has nothing to do with the `S_3`\npermuting the factors, and the tetraplectic condition does not supply it.\n\nThe same is true of the cleanest case where a genuine fundamental *does*\nappear: `HP^3 = Sp(4)/(Sp(3) x Sp(1))`, real dimension 12, whose tangent\n`H^3 = C^3 + C^3·j` restricts to `SU(3) < Sp(3)` as **3 + conj(3)**. That is a\nreal fundamental — obtained by *reducing* `Sp(3)·Sp(1)` to `SU(3)`, which is\nassuming colour, not deriving it. Consistent; not a derivation.\n\n### Verdict\n\n**Scope-(b)** for the claim tested — \"the `S_3` on three quaternionic lines\nyields `SU(3)`\" — licensed by simplicity of `su(3)` together with its real-\nrepresentation dimensions.\n\nRoute #5 on the `qou-8p1x` scoreboard moves from *\"does not reach SU(3) as\ninstantiated\"* to **\"does not reach SU(3), and going to `m >= 2` does not\nchange that\"**. The escape the bean left open is closed.\n\n**Not excluded:** quaternionic geometry generally; `SU(3)` obtained by\nreducing an `Sp(3)` isotropy factor (consistent, but an assumption of colour);\nand every route that does not run through the line decomposition.\n\n### Literature\n\nNone needed for the exclusion, and none added. The argument is simplicity of\n`su(3)` plus the Weyl dimension formula and reality type — all of it in\n`[fulton-harris1991]`, already in `references.ts` and already cited elsewhere\nin the corpus. `[foth2002]` and `[fothleitner2003]` remain the sources for the\ntetraplectic and Reeb-triad side and are cited on the new\n`brings-surface` blocks (bean `qou-wy6d`).\n\nLiterature *would* be needed to pursue the constructive half — the\nquaternionic-Kähler side, where holonomy `Sp(n)·Sp(1)` and Berger's list are\nthe relevant machinery, and where one would have to argue that a reduction to\n`SU(3)` is forced rather than chosen. The standard references there are Besse\n(*Einstein Manifolds*, ch. 14) and Salamon (*Quaternionic Kähler manifolds*,\nInvent. Math. 67, 1982), and **neither is in `references.ts`**. Flagging\nrather than adding: nothing in the corpus cites them yet, and registering a\nreference for an argument nobody is making would be inventory, not provenance.\n\n### Not made into content\n\nKept as a bean plus a probe, matching `qou-8p1f`. This is an assessment of a\nroute, and per `qou-cauj` that register does not belong in the paper. If the\nowner wants the exclusion in the paper it would be a `remark` in\n`brings-surface` interpreting `rem:tetraplectic-su2-gauge-reading` — an\nauthoring call, deliberately not taken here.\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-10-10: re-closed under the 2026-09-08 note's own condition\n\nThe 2026-09-08 reopen says *\"Re-close it when the work its body names is actually\ndone.\"* It is done, and was done before the reopen. The sweep matched the \"NOT closing\"\nparagraph of the first 2026-08-24 section (\"the open question is unchanged … go to\n`m >= 2`\"). The section immediately after it, headed **\"the open question is CLOSED:\nthe S_3 does not yield SU(3)\"**, answers exactly that question with a scope-(b)\nexclusion. It cites the invariant (`su(3)` is simple, and SU(3) has no real\nrepresentation below dimension 6) and a witness:\n`computations/quaternionic-flag-su3-exclusion.witness.json`, 23 of 23 assertions,\n`allPassed: true`, re-read 2026-10-10.\n\nSo the body no longer asserts its own openness. The \"self-contradiction\" the sweep\ndetected was between `status` and a superseded paragraph, not the current one. Rule 13a\nis respected: what this bean leaves open is listed as **other routes** (\"not excluded:\nquaternionic geometry generally; SU(3) by reducing an Sp(3) isotropy factor; every\nroute not through the line decomposition\"), and those live on `qou-8p1x` and\n`qou-ni4b`, which stay open. The one remaining item is optional authoring: whether to\nput the exclusion in the paper as a `remark`. That is an owner call and does not need\nthis bean open.\n\nNote for `qou-7sin`: this is a false positive of its discriminator. The sweep reads the\nbody's openness claims without checking whether a later section supersedes them."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8p1g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-8p1x/g: tetraplectic reaches SU(2), not SU(3) — and that SU(2) is already spent</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1g--tetraplectic-supplies-su2-not-su3.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8p1g--tetraplectic-supplies-su2-not-su3.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8p1g</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T12:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T14:48:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-8p1x</code>. Assessment of the tetraplectic / quaternionic layer
+(<code>bring_tetraplectic.md</code>, <code>foth2002</code>, <code>fothleitner2003</code>, <code>BringCone.lean</code>,
+<code>QuaternionicElectroweak.lean</code>) as a route to colour.</p>
+<p><strong>This layer is real, in-corpus, the owner's own paper, and Lean-formalised
+sorry-free.</strong> None of that is in question. The question is only whether it
+produces a 3-dimensional fibre. Three findings, increasing in severity.</p>
+<h2>1. At <code>m = 1</code> the tetraplectic condition is vacuous</h2>
+<p><code>bring_tetraplectic.md</code> §1 says it itself: a tetraplectic structure on a
+<code>4m</code>-manifold is a closed 4-form with <code>Omega^m</code> non-degenerate, but the Bring
+cone <code>C(B)</code> is a <strong>real 4-manifold</strong>, so <code>m = 1</code>, every 4-form is closed
+automatically, and <em>"the tetraplectic requirement reduces to a nowhere-vanishing
+volume form"</em>.</p>
+<p>So the current instantiation uses the <strong>name</strong> and none of the <strong>content</strong>.
+Foth's machinery — tri-momentum maps, the <code>Omega^m</code> non-degeneracy — only bites
+at <code>m >= 2</code>, i.e. real dimension <code>>= 8</code>. Nothing that distinguishes tetraplectic
+geometry from "pick a measure" is in play on the Bring cone.</p>
+<h2>2. Its output is <code>SU(2)</code></h2>
+<p>§4: the 3-dimensional radial boundary carries a <strong>3-Sasakian</strong> structure — an
+<code>SU(2)</code> triad of contact forms and Reeb fields, with
+<code>[M_i, M_j] = 2 M_k</code> proved sorry-free in <code>BringCone.lean</code>
+(<code>reeb_twist_ij</code>/<code>jk</code>/<code>ki</code>). That bracket is <code>su(2)</code>.</p>
+<p><strong>The "3" here is the wrong 3.</strong> Three Reeb fields is <code>dim su(2) = 3</code>, the
+<em>adjoint</em> of <code>SU(2)</code>. Colour needs a 3-dimensional <em>fundamental</em> of <code>SU(3)</code>.
+Conflating those is the classic error and must not be made.</p>
+<h2>3. That <code>SU(2)</code> is already double-booked</h2>
+<p><code>QuaternionicElectroweak.lean</code> already allocates exactly this structure to the
+<strong>electroweak</strong> sector: the quaternion's 4 real d.o.f. = 2 complex = an <code>SU(2)</code>
+doublet, with <code>su2L</code>/<code>su2R</code> unit-quaternion actions, <code>su2L_su2R_commute</code>, and
+<code>u1Y</code> inside <code>SU(2)</code>. Reusing the same Reeb triad for colour would double-book
+it.</p>
+<h2>Verdict</h2>
+<p>As instantiated, tetraplectic supplies the <code>SU(2)</code> the framework <strong>already
+has</strong> — it is the <code>dim V = 2</code> side of the gap, not the fix for it — and that
+<code>SU(2)</code> is spent. This is not a refutation of tetraplectic geometry; it is a
+statement that this layer is not where colour comes from.</p>
+<h2>What would change the verdict</h2>
+<p>Go to <code>m >= 2</code> (real dim <code>>= 8</code>), where the tetraplectic condition has content.
+Foth's quaternionic flag manifolds live there. Concretely: does any quaternionic
+flag manifold in the framework's reach carry a <em>three</em>-fold structure that is
+not merely the <code>SU(2)</code> triad? <code>Sp(3)/Sp(1)^3</code> has real dimension
+<code>21 - 9 = 12 = 4 * 3</code>, so <code>m = 3</code>, with <code>S_3</code> permuting three quaternionic
+lines. Whether that <code>S_3</code> on three lines yields <code>SU(3)</code> rather than
+<code>Sp(1)^3 : S_3</code> is the question, and it is <strong>not</strong> obviously yes — do not
+assume it.</p>
+<p>Note also <code>qou-8p1f</code>: the 4-form route out of this layer to <code>Spin(7)/G_2/SU(3)</code>
+is separately excluded by a dimension count.</p>
+<h2>2026-08-24 — the three findings are now IN the paper, and the bean stays open</h2>
+<p><code>bring_tetraplectic.md</code> was incorporated into <code>brings-surface/</code>
+(bean <code>qou-wy6d</code>). All three findings above ride on the new blocks as
+<code>authorNotes</code> rather than living only here:</p>
+<ul>
+<li>finding 1 (<code>m = 1</code> is vacuous) -> <code>def:bring-cone-tetraplectic-structure</code>,
+which states in its own prose that <code>d(Omega) = 0</code> is automatic and the
+requirement reduces to a nowhere-vanishing volume form;</li>
+<li>findings 2 and 3 (adjoint-not-fundamental; already spent on electroweak) ->
+<code>rem:tetraplectic-su2-gauge-reading</code>, whose body says the triad is
+<code>dim su(2) = 3</code> and not a three-dimensional fundamental, so this layer is not
+a source of colour.</li>
+</ul>
+<p>NOT closing. The verdict is recorded; the open question is unchanged and
+untouched — go to <code>m >= 2</code> (real dimension <code>>= 8</code>), where the tetraplectic
+condition has content, and settle whether any quaternionic flag manifold in
+reach carries a three-fold structure that is not the <code>SU(2)</code> triad.
+<code>Sp(3)/Sp(1)^3</code> is the concrete candidate named above.</p>
+<hr>
+<h2>2026-08-24 — the open question is CLOSED: the S_3 does not yield SU(3)</h2>
+<p>"What would change the verdict" above asked whether going to <code>m >= 2</code> helps,
+and named <code>Sp(3)/Sp(1)^3</code> — real dimension <code>21 - 9 = 12 = 4 * 3</code>, so <code>m = 3</code>,
+with <code>S_3</code> permuting three quaternionic lines — with the instruction <em>"it is
+NOT obviously yes — do not assume it."</em></p>
+<p>It is no. <code>computations/quaternionic_flag_su3_exclusion.py</code> (exact integers
+and highest-weight combinatorics; 23/23 assertions;
+<code>q0Anchor: independent</code>).</p>
+<h3>The part of the proposal that was right</h3>
+<p>The <code>m = 1</code> vacuity IS escaped. <code>dim Sp(n)/Sp(1)^n = 2n(n-1) = 4·C(n,2)</code>
+exactly, so the full quaternionic flag is tetraplectic with <code>m = C(n,2)</code>, and
+<code>m >= 2</code> from <code>n >= 3</code>. At <code>n = 3</code>, <code>m = 3</code>. The tangent space really does
+split into <code>C(n,2)</code> quaternionic lines <code>H_ij</code>, one per unordered pair, with
+<code>(q_i, q_j)</code> acting by <code>x -> q_i x conj(q_j)</code>; and <code>N(Sp(1)^n)/Sp(1)^n = S_n</code>
+really does permute them. At <code>n = 3</code> all six permutations of <code>{1,2,3}</code> induce
+distinct permutations of <code>{12, 13, 23}</code> — the action on the lines is faithful.
+So finding 1 of this bean is answered on its own terms: at <code>m = 3</code> the
+condition has content, and the three lines with their <code>S_3</code> are real.</p>
+<h3>Why it still does not reach SU(3)</h3>
+<p><strong>Every Lie-algebra homomorphism <code>su(3) -> su(2)^k</code> is zero, for every <code>k</code>.</strong>
+Compose with the projection to factor <code>i</code>: its kernel is an ideal of <code>su(3)</code>,
+which is simple, so the kernel is <code>0</code> or everything, and <code>0</code> would embed an
+8-dimensional algebra in a 3-dimensional one. Every projection vanishes, so
+the map does. <code>SU(3)</code> is connected, so it lands in the identity component
+<code>Sp(1)^3</code> of <code>Sp(1)^3 : S_3</code> — and there is nothing there for it.</p>
+<p><strong>The naive dimension count does NOT decide this, and it is worth saying so.</strong>
+<code>dim su(2)^3 = 9 > 8 = dim su(3)</code>, so counting dimensions on the <em>product</em>
+permits an embedding. Simplicity is what excludes it. This is unlike
+<code>qou-8p1f</code>, where a dimension count was the whole argument.</p>
+<p><strong>A stronger form, independent of what one names the structure group.</strong> Any
+<code>SU(3)</code> preserving the decomposition into three quaternionic lines is trivial.
+It cannot permute them — that would be a continuous map from a connected group
+to the finite <code>S_3</code> — so it preserves each line, and each action is then
+<code>SU(3) -> GL(4, R)</code>, which is trivial because <strong><code>SU(3)</code> has no nontrivial real
+representation below dimension 6</strong>: its real-irreducible dimensions run
+1, 6, 8, 12, ... (the <strong>3</strong> is of complex type, so its realification is 6; the
+adjoint <strong>8</strong> is the smallest of real type). Nothing acts on one quaternionic
+line <code>H = R^4</code>.</p>
+<h3>The equivocation, one level up</h3>
+<p>This bean already caught the error once: <em>three Reeb fields is
+<code>dim su(2) = 3</code>, the <strong>adjoint</strong>, not a 3-dimensional <strong>fundamental</strong> of
+<code>SU(3)</code>.</em> The <code>m >= 2</code> proposal reproduces it with the permutation
+representation standing in for the fundamental. The "three" of the <code>S_3</code> is a
+three-element <strong>set</strong> carrying a <strong>finite</strong> group; colour needs a
+three-dimensional complex <strong>vector space</strong> carrying a <strong>connected</strong> one. A
+continuous homomorphism from a connected group to a finite group is constant,
+so the <code>S_n</code> on the lines admits no connected enhancement at all — it can
+never carry gauge bosons, whatever <code>n</code> is.</p>
+<h3>Enlarging <code>n</code> does not help, and here is exactly why</h3>
+<p><code>SU(3) &#x3C; U(3) &#x3C; Sp(3)</code>, so a partial flag
+<code>Sp(n)/(Sp(n_1) x ... x Sp(n_k))</code> admits <code>SU(3)</code> in its isotropy iff some
+<code>n_i >= 3</code>. But the permutation group only permutes blocks of <strong>equal</strong> size.
+So having an <code>S_3</code> on three blocks AND an <code>SU(3)</code> inside a block needs three
+blocks of size <code>>= 3</code>, i.e. <code>n >= 9</code>: the smallest is <code>Sp(9)/Sp(3)^3</code>, real
+dimension <code>171 - 63 = 108 = 4 * 27</code>. And even there the <code>SU(3)</code> is a <strong>chosen
+reduction of one <code>Sp(3)</code> factor</strong> — it has nothing to do with the <code>S_3</code>
+permuting the factors, and the tetraplectic condition does not supply it.</p>
+<p>The same is true of the cleanest case where a genuine fundamental <em>does</em>
+appear: <code>HP^3 = Sp(4)/(Sp(3) x Sp(1))</code>, real dimension 12, whose tangent
+<code>H^3 = C^3 + C^3·j</code> restricts to <code>SU(3) &#x3C; Sp(3)</code> as <strong>3 + conj(3)</strong>. That is a
+real fundamental — obtained by <em>reducing</em> <code>Sp(3)·Sp(1)</code> to <code>SU(3)</code>, which is
+assuming colour, not deriving it. Consistent; not a derivation.</p>
+<h3>Verdict</h3>
+<p><strong>Scope-(b)</strong> for the claim tested — "the <code>S_3</code> on three quaternionic lines
+yields <code>SU(3)</code>" — licensed by simplicity of <code>su(3)</code> together with its real-
+representation dimensions.</p>
+<p>Route #5 on the <code>qou-8p1x</code> scoreboard moves from <em>"does not reach SU(3) as
+instantiated"</em> to <strong>"does not reach SU(3), and going to <code>m >= 2</code> does not
+change that"</strong>. The escape the bean left open is closed.</p>
+<p><strong>Not excluded:</strong> quaternionic geometry generally; <code>SU(3)</code> obtained by
+reducing an <code>Sp(3)</code> isotropy factor (consistent, but an assumption of colour);
+and every route that does not run through the line decomposition.</p>
+<h3>Literature</h3>
+<p>None needed for the exclusion, and none added. The argument is simplicity of
+<code>su(3)</code> plus the Weyl dimension formula and reality type — all of it in
+<code>[fulton-harris1991]</code>, already in <code>references.ts</code> and already cited elsewhere
+in the corpus. <code>[foth2002]</code> and <code>[fothleitner2003]</code> remain the sources for the
+tetraplectic and Reeb-triad side and are cited on the new
+<code>brings-surface</code> blocks (bean <code>qou-wy6d</code>).</p>
+<p>Literature <em>would</em> be needed to pursue the constructive half — the
+quaternionic-Kähler side, where holonomy <code>Sp(n)·Sp(1)</code> and Berger's list are
+the relevant machinery, and where one would have to argue that a reduction to
+<code>SU(3)</code> is forced rather than chosen. The standard references there are Besse
+(<em>Einstein Manifolds</em>, ch. 14) and Salamon (<em>Quaternionic Kähler manifolds</em>,
+Invent. Math. 67, 1982), and <strong>neither is in <code>references.ts</code></strong>. Flagging
+rather than adding: nothing in the corpus cites them yet, and registering a
+reference for an argument nobody is making would be inventory, not provenance.</p>
+<h3>Not made into content</h3>
+<p>Kept as a bean plus a probe, matching <code>qou-8p1f</code>. This is an assessment of a
+route, and per <code>qou-cauj</code> that register does not belong in the paper. If the
+owner wants the exclusion in the paper it would be a <code>remark</code> in
+<code>brings-surface</code> interpreting <code>rem:tetraplectic-su2-gauge-reading</code> — an
+authoring call, deliberately not taken here.</p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10: re-closed under the 2026-09-08 note's own condition</h2>
+<p>The 2026-09-08 reopen says <em>"Re-close it when the work its body names is actually
+done."</em> It is done, and was done before the reopen. The sweep matched the "NOT closing"
+paragraph of the first 2026-08-24 section ("the open question is unchanged … go to
+<code>m >= 2</code>"). The section immediately after it, headed <strong>"the open question is CLOSED:
+the S_3 does not yield SU(3)"</strong>, answers exactly that question with a scope-(b)
+exclusion. It cites the invariant (<code>su(3)</code> is simple, and SU(3) has no real
+representation below dimension 6) and a witness:
+<code>computations/quaternionic-flag-su3-exclusion.witness.json</code>, 23 of 23 assertions,
+<code>allPassed: true</code>, re-read 2026-10-10.</p>
+<p>So the body no longer asserts its own openness. The "self-contradiction" the sweep
+detected was between <code>status</code> and a superseded paragraph, not the current one. Rule 13a
+is respected: what this bean leaves open is listed as <strong>other routes</strong> ("not excluded:
+quaternionic geometry generally; SU(3) by reducing an Sp(3) isotropy factor; every
+route not through the line decomposition"), and those live on <code>qou-8p1x</code> and
+<code>qou-ni4b</code>, which stay open. The one remaining item is optional authoring: whether to
+put the exclusion in the paper as a <code>remark</code>. That is an owner call and does not need
+this bean open.</p>
+<p>Note for <code>qou-7sin</code>: this is a false positive of its discriminator. The sweep reads the
+body's openness claims without checking whether a later section supersedes them.</p>
+
+</section>
+</body>
+</html>

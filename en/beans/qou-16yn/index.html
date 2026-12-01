@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIN IS BROKEN: 70ae502091 gutted the deuteron chi witness 2h ago -- consumer crashes, values match nothing (qou-16yn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-16yn",
+  "dcterms:title": "MAIN IS BROKEN: 70ae502091 gutted the deuteron chi witness 2h ago -- consumer crashes, values match nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T20:28:09Z",
+  "dcterms:modified": "2026-11-24T13:03:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-16yn--main-is-broken-70ae502091-gutted-the-deuteron-chi.md"
+  },
+  "dcterms:description": "Found 2026-09-05 ~20:30 by rebasing `qou-49vn`'s work onto current `main` and\nre-running its probe, which had passed 11/11 an hour earlier and now dies at\n`KeyError: 'tr_M_at_q0'`.\n\n## The breakage\n\n`70ae502091` (2026-09-05 **18:09**, *\"drain(qou-psjm): route 372 AME/CODATA\nliterals to the registry across 178 files\"*, 290 files, 7537 deletions) replaced\n`computations/chi-deuteron-h6-at-q0-50dps.witness.json` with a much thinner\nobject.\n\n**Top-level keys lost (8):** `tr_M_at_q0`, `Z`, `N`, `convention`, `producer`,\n`description`, `engineVersion`, `q_0_50dps`. Added: `_provenance`, `kind`,\n`q_str`, `scriptFile`.\n\n**Per-partition keys lost (4 of 6):** `dim`, `y_lambda`, `contribution`,\n`compute_time_sec`. Each entry is now just `{partition, chi_lambda}`.\n\n**The real consumer crashes on `main`:**\n\n    $ python3 computations/option_e_multi_isotope_delta_lambda_probe_v3.py\n    File \".../option_e_multi_isotope_delta_lambda_probe_v3.py\", line 65, in parse_rows\n        \"dim\": int(entry[\"dim\"])\n    KeyError: 'dim'\n\nIt would also have failed at line 129, `mpf(tr_M_data[\"tr_M_at_q0\"])`.\n\n**Its two siblings are intact.** `chi-tritium-h9-at-q0-50dps` and\n`chi-helium-3-h9-at-q0-50dps` still carry `tr_M_at_q0`, `dim`, `y_lambda` and\n`chi_lambda`. Only the deuteron was replaced — so this is not a deliberate\nschema migration; it is one file.\n\n## First in that file's history\n\nMeasured along HEAD's own ancestry, not a single-parent diff (`main` carries a\nmerge, and the naive `70ae502091^` diff disagrees with HEAD for the siblings):\n\n| commit | date | `tr_M_at_q0` |\n|---|---|---|\n| `70ae502091` | 09-05 18:09 | **LOST** |\n| `7e4d1aa6d0` | 08-10 18:22 | `0.5751722439177718708265…` |\n| `98f4ea6595` | 08-10 15:36 | `0.3883571411977909894164…` |\n| `efcaf79ed2` | 08-08 19:29 | `0.3883571411977909894164…` |\n| `362beea471` | 08-08 14:59 | `0.3883571225623528401603…` |\n| `4ba18f437c` | 08-08 14:04 | `0.3883571225623528401603…` |\n\nThe field had been present continuously since at least 2026-08-08.\n\n## 🛑 The replacement values match NOTHING we can name\n\nThe new `chi_lambda` are **not** the previous committed values and **not** the\nRust kernel's. Measured across all 11 partitions:\n\n    matches the Rust kernel               2 / 11\n    matches the previous committed values 0 / 11\n\n**I nearly reported this as \"the commit swapped in the Rust values\"**, on the\nstrength of λ=(6,) alone matching Rust to 29 digits. Checking all eleven refuted\nit. A single-value match is not an identification — that is the fourth time in\nthis session the same shortcut nearly became a claim.\n\nSo the provenance of the numbers now on `main` for the deuteron χ is\n**unestablished**, which is worse than either candidate.\n\n## Two smaller casualties in the same commit\n\n`deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json` lost `q0Value`;\n`probes/qbeta-sdeformed-leading-bound.witness.json` lost `q0AnchorReason`.\n\n## What I did NOT do\n\n**Nothing.** No revert, no regeneration, no witness restored. The deuteron χ is\nthe exact quantity `qou-49vn` is adjudicating (colour-weighted `0.1519683392…`\nvs colour-blind `0.1519468395…` vs the superseded cache `0.5751722439…`), and\nrestoring any version of it picks a side in an open question. This bean reports;\nit does not fix.\n\n## Suggested handling\n\n1. **Ask `qou-psjm`'s author what wrote that file.** The commit's subject is\n   about routing AME/CODATA *literals* to a registry; gutting one χ witness's\n   schema is not obviously in scope, so this looks like collateral rather than\n   intent.\n2. **Restore from `7e4d1aa6d0`** as the minimal un-break if the answer is\n   \"collateral\" — it puts the consumer back on the value `main` carried for\n   three weeks, and leaves `qou-49vn`'s question exactly as open as it was.\n3. Do **not** regenerate it from a producer until `qou-49vn` settles which\n   kernel is canonical.\n\n- **Round 91 (`https://github.com/litlfred/qou/pull/8413`, head `1d95d75db1b41a96e3b4987d5771f9fd945187c9`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): computations/chi-deuteron-h6-at-q0-50dps.witness.json restored with full top-level (tr_M_at_q0, N, Z, convention, producer, description, engineVersion, q_0_50dps) and per-partition (dim, y_lambda, contribution, compute_time_sec) schema (dc12b128ccc)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-16yn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MAIN IS BROKEN: 70ae502091 gutted the deuteron chi witness 2h ago -- consumer crashes, values match nothing</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-16yn--main-is-broken-70ae502091-gutted-the-deuteron-chi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-16yn--main-is-broken-70ae502091-gutted-the-deuteron-chi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-16yn</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T20:28:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-05 ~20:30 by rebasing <code>qou-49vn</code>'s work onto current <code>main</code> and
+re-running its probe, which had passed 11/11 an hour earlier and now dies at
+<code>KeyError: 'tr_M_at_q0'</code>.</p>
+<h2>The breakage</h2>
+<p><code>70ae502091</code> (2026-09-05 <strong>18:09</strong>, <em>"drain(qou-psjm): route 372 AME/CODATA
+literals to the registry across 178 files"</em>, 290 files, 7537 deletions) replaced
+<code>computations/chi-deuteron-h6-at-q0-50dps.witness.json</code> with a much thinner
+object.</p>
+<p><strong>Top-level keys lost (8):</strong> <code>tr_M_at_q0</code>, <code>Z</code>, <code>N</code>, <code>convention</code>, <code>producer</code>,
+<code>description</code>, <code>engineVersion</code>, <code>q_0_50dps</code>. Added: <code>_provenance</code>, <code>kind</code>,
+<code>q_str</code>, <code>scriptFile</code>.</p>
+<p><strong>Per-partition keys lost (4 of 6):</strong> <code>dim</code>, <code>y_lambda</code>, <code>contribution</code>,
+<code>compute_time_sec</code>. Each entry is now just <code>{partition, chi_lambda}</code>.</p>
+<p><strong>The real consumer crashes on <code>main</code>:</strong></p>
+<pre><code>$ python3 computations/option_e_multi_isotope_delta_lambda_probe_v3.py
+File ".../option_e_multi_isotope_delta_lambda_probe_v3.py", line 65, in parse_rows
+    "dim": int(entry["dim"])
+KeyError: 'dim'
+</code></pre>
+<p>It would also have failed at line 129, <code>mpf(tr_M_data["tr_M_at_q0"])</code>.</p>
+<p><strong>Its two siblings are intact.</strong> <code>chi-tritium-h9-at-q0-50dps</code> and
+<code>chi-helium-3-h9-at-q0-50dps</code> still carry <code>tr_M_at_q0</code>, <code>dim</code>, <code>y_lambda</code> and
+<code>chi_lambda</code>. Only the deuteron was replaced — so this is not a deliberate
+schema migration; it is one file.</p>
+<h2>First in that file's history</h2>
+<p>Measured along HEAD's own ancestry, not a single-parent diff (<code>main</code> carries a
+merge, and the naive <code>70ae502091^</code> diff disagrees with HEAD for the siblings):</p>
+<table>
+<thead>
+<tr>
+<th>commit</th>
+<th>date</th>
+<th><code>tr_M_at_q0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>70ae502091</code></td>
+<td>09-05 18:09</td>
+<td><strong>LOST</strong></td>
+</tr>
+<tr>
+<td><code>7e4d1aa6d0</code></td>
+<td>08-10 18:22</td>
+<td><code>0.5751722439177718708265…</code></td>
+</tr>
+<tr>
+<td><code>98f4ea6595</code></td>
+<td>08-10 15:36</td>
+<td><code>0.3883571411977909894164…</code></td>
+</tr>
+<tr>
+<td><code>efcaf79ed2</code></td>
+<td>08-08 19:29</td>
+<td><code>0.3883571411977909894164…</code></td>
+</tr>
+<tr>
+<td><code>362beea471</code></td>
+<td>08-08 14:59</td>
+<td><code>0.3883571225623528401603…</code></td>
+</tr>
+<tr>
+<td><code>4ba18f437c</code></td>
+<td>08-08 14:04</td>
+<td><code>0.3883571225623528401603…</code></td>
+</tr>
+</tbody>
+</table>
+<p>The field had been present continuously since at least 2026-08-08.</p>
+<h2>🛑 The replacement values match NOTHING we can name</h2>
+<p>The new <code>chi_lambda</code> are <strong>not</strong> the previous committed values and <strong>not</strong> the
+Rust kernel's. Measured across all 11 partitions:</p>
+<pre><code>matches the Rust kernel               2 / 11
+matches the previous committed values 0 / 11
+</code></pre>
+<p><strong>I nearly reported this as "the commit swapped in the Rust values"</strong>, on the
+strength of λ=(6,) alone matching Rust to 29 digits. Checking all eleven refuted
+it. A single-value match is not an identification — that is the fourth time in
+this session the same shortcut nearly became a claim.</p>
+<p>So the provenance of the numbers now on <code>main</code> for the deuteron χ is
+<strong>unestablished</strong>, which is worse than either candidate.</p>
+<h2>Two smaller casualties in the same commit</h2>
+<p><code>deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json</code> lost <code>q0Value</code>;
+<code>probes/qbeta-sdeformed-leading-bound.witness.json</code> lost <code>q0AnchorReason</code>.</p>
+<h2>What I did NOT do</h2>
+<p><strong>Nothing.</strong> No revert, no regeneration, no witness restored. The deuteron χ is
+the exact quantity <code>qou-49vn</code> is adjudicating (colour-weighted <code>0.1519683392…</code>
+vs colour-blind <code>0.1519468395…</code> vs the superseded cache <code>0.5751722439…</code>), and
+restoring any version of it picks a side in an open question. This bean reports;
+it does not fix.</p>
+<h2>Suggested handling</h2>
+<ol>
+<li><strong>Ask <code>qou-psjm</code>'s author what wrote that file.</strong> The commit's subject is
+about routing AME/CODATA <em>literals</em> to a registry; gutting one χ witness's
+schema is not obviously in scope, so this looks like collateral rather than
+intent.</li>
+<li><strong>Restore from <code>7e4d1aa6d0</code></strong> as the minimal un-break if the answer is
+"collateral" — it puts the consumer back on the value <code>main</code> carried for
+three weeks, and leaves <code>qou-49vn</code>'s question exactly as open as it was.</li>
+<li>Do <strong>not</strong> regenerate it from a producer until <code>qou-49vn</code> settles which
+kernel is canonical.</li>
+</ol>
+<ul>
+<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): computations/chi-deuteron-h6-at-q0-50dps.witness.json restored with full top-level (tr_M_at_q0, N, Z, convention, producer, description, engineVersion, q_0_50dps) and per-partition (dim, y_lambda, contribution, compute_time_sec) schema (dc12b128ccc).</p>
+
+</section>
+</body>
+</html>

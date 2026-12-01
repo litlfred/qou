@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 3 candidate (parent: qnnq): braid word → cusp winding via the Rademacher symbol (Ghys modular knots). For geodesics on the modular orbifold, the cusp winding of the closed geodesic attached to a word in ⟨L,R⟩ (≅ B₃ up to center) IS the Rademacher function of the conjugacy class — an explicit combinatorial word→integer winding map, exactly the shape Layer 3 needs. Probe: compute Rademacher/linking data for the 4₁ and Borromean braid words and compare against the T4-inverted ϑ (does ϑ/(√3/2 ln q₀) track a Rademacher-type quasimorphism rather than an integer?). Lean: Rademacher symbol on words in two generators is finitary — formalizable. (qou-rdmr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rdmr",
+  "dcterms:title": "Layer 3 candidate (parent: qnnq): braid word → cusp winding via the Rademacher symbol (Ghys modular knots). For geodesics on the modular orbifold, the cusp winding of the closed geodesic attached to a word in ⟨L,R⟩ (≅ B₃ up to center) IS the Rademacher function of the conjugacy class — an explicit combinatorial word→integer winding map, exactly the shape Layer 3 needs. Probe: compute Rademacher/linking data for the 4₁ and Borromean braid words and compare against the T4-inverted ϑ (does ϑ/(√3/2 ln q₀) track a Rademacher-type quasimorphism rather than an integer?). Lean: Rademacher symbol on words in two generators is finitary — formalizable.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T19:30:00Z",
+  "dcterms:modified": "2026-11-29T12:30:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rdmr--layer-3-braid-word-to-winding-rademacher-ghys.md"
+  },
+  "dcterms:description": "Literature anchors:\n- Ghys, \"Knots and dynamics\" (ICM 2006) — B₃ = π₁(unit tangent bundle of modular orbifold); linking of modular knot with trefoil = Rademacher invariant.\n- Duke–Imamoglu–Tóth, \"Modular cocycles and linking numbers\" (DMJ 2017).\n- \"Linking numbers of modular knots\" (arXiv 2211.05957, Geom. Topol. 29, 2025) — cusp winding of a closed geodesic computed by the Rademacher symbol.\n\nWhy it fits: a quasimorphism (not a homomorphism) explains a braid-word-determined quantity that is nearly-but-not-exactly additive and lands OFF the integer lattice after conjugation-averaging — consistent with the observed non-integer ϑ. This is the only route that directly attacks the word → (m,ℓ) map rather than the geometry side.\n\n\n---\n\n## 2026-08-01 RESOLVED — scope-(a) refutation (PR #4513)\n\n**Verdict: the Rademacher symbol is NOT the source of ϑ_K.**\n\nBoth corpus anchors are (σ₁σ₂⁻¹)ⁿ closures — 4₁ at n=2, Borromean 𝔹₃ at n=3 —\nso their SL(2,ℤ) images are (RL)ⁿ. An RL-balanced word has Φ = n − n = 0.\nConfirmed three independent ways (exact-Fraction Dedekind sums, RL-word count,\nhomogeneity). Φ vanishes for BOTH knots: predicts ϑ = 0 against 0.0589/0.2032,\nand cannot even DISTINGUISH the anchors — the minimum any word→ϑ map must do.\n\nUpgraded to an **A-free** refutation by the qou-qnnq constraint curve: at\nϑ_μ = 0 the curve forces ϑ_p = 0.23551, so Φ ≡ 0 is off it regardless of A_ω.\n\n**Scope (a), not (b):** the Ghys word→winding programme is NOT refuted. The\nbraid word does carry independent information (the binary precondition passed —\nthe two anchors are two different words); Φ is simply not the functional that\nextracts it. A different quasimorphism, or the full linking datum rather than\nits Rademacher shadow, remains open.\n\n**Two corrections to this bean as originally written:**\n1. It said to \"compare against the T4-inverted ϑ\". Those are A_ω-conditioned;\n   FITTING to them is circular (`circ-derived-used-as-input`). The probe\n   predicts from the braid word alone, then compares.\n2. The anchors are 4₁ (muon) and 𝔹₃ (proton), not both 4₁.\n\nProbe: computations/probes/qbeta_rdmr_rademacher_winding_probe.py\nNote:  docs/scope/2026-08-01-theta-independent-routes.md §1\n\n**2026-11-29 note (lean-verifier, PR #10319).** The line above, \"A different\nquasimorphism ... remains open\", is stale for every **homogeneous,\nconjugation-invariant** quasimorphism. `QOU/Observations/ConnectorObstructions.lean`\nproves at the B₃ level, sorry-free with only the standard axioms:\n`homogeneous_vanish_of_isConj_inv` (any conjugation-invariant homogeneous function into a\n2-torsion-free abelian group vanishes on any element conjugate to its inverse),\n`V_pow_isConj_inv` ((σ₀σ₁⁻¹)ⁿ is conjugate to its inverse in B₃ via σ₀²σ₁, so both\nanchors, 4₁ at n=2 and 𝔹₃ at n=3, are covered) and `g_isConj_g_inv` (μe⁻¹ is too). The\ncombined statement is `homogeneous_vanish_V_pow_and_g`. So no such quasimorphism can\nproduce a nonzero ϑ on these words, and none can separate them, and μe⁻¹ is excluded the\nsame way. This generalises the SL(2,ℤ) Rademacher case\n(`RademacherReversible.rademacher_eq_zero_of_homogeneous`, qou-aspz). What remains open:\ninhomogeneous quasimorphisms (bounded-defect but not homogeneous), functions that are not\nconjugation invariant, and the full linking datum rather than a class function.\nScope (a). The bean's status is left as it was."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rdmr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Layer 3 candidate (parent: qnnq): braid word → cusp winding via the Rademacher symbol (Ghys modular knots). For geodesics on the modular orbifold, the cusp winding of the closed geodesic attached to a word in ⟨L,R⟩ (≅ B₃ up to center) IS the Rademacher function of the conjugacy class — an explicit combinatorial word→integer winding map, exactly the shape Layer 3 needs. Probe: compute Rademacher/linking data for the 4₁ and Borromean braid words and compare against the T4-inverted ϑ (does ϑ/(√3/2 ln q₀) track a Rademacher-type quasimorphism rather than an integer?). Lean: Rademacher symbol on words in two generators is finitary — formalizable.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rdmr--layer-3-braid-word-to-winding-rademacher-ghys.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rdmr--layer-3-braid-word-to-winding-rademacher-ghys.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rdmr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-31T19:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T12:30:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Literature anchors:</p>
+<ul>
+<li>Ghys, "Knots and dynamics" (ICM 2006) — B₃ = π₁(unit tangent bundle of modular orbifold); linking of modular knot with trefoil = Rademacher invariant.</li>
+<li>Duke–Imamoglu–Tóth, "Modular cocycles and linking numbers" (DMJ 2017).</li>
+<li>"Linking numbers of modular knots" (arXiv 2211.05957, Geom. Topol. 29, 2025) — cusp winding of a closed geodesic computed by the Rademacher symbol.</li>
+</ul>
+<p>Why it fits: a quasimorphism (not a homomorphism) explains a braid-word-determined quantity that is nearly-but-not-exactly additive and lands OFF the integer lattice after conjugation-averaging — consistent with the observed non-integer ϑ. This is the only route that directly attacks the word → (m,ℓ) map rather than the geometry side.</p>
+<hr>
+<h2>2026-08-01 RESOLVED — scope-(a) refutation (PR #4513)</h2>
+<p><strong>Verdict: the Rademacher symbol is NOT the source of ϑ_K.</strong></p>
+<p>Both corpus anchors are (σ₁σ₂⁻¹)ⁿ closures — 4₁ at n=2, Borromean 𝔹₃ at n=3 —
+so their SL(2,ℤ) images are (RL)ⁿ. An RL-balanced word has Φ = n − n = 0.
+Confirmed three independent ways (exact-Fraction Dedekind sums, RL-word count,
+homogeneity). Φ vanishes for BOTH knots: predicts ϑ = 0 against 0.0589/0.2032,
+and cannot even DISTINGUISH the anchors — the minimum any word→ϑ map must do.</p>
+<p>Upgraded to an <strong>A-free</strong> refutation by the qou-qnnq constraint curve: at
+ϑ_μ = 0 the curve forces ϑ_p = 0.23551, so Φ ≡ 0 is off it regardless of A_ω.</p>
+<p><strong>Scope (a), not (b):</strong> the Ghys word→winding programme is NOT refuted. The
+braid word does carry independent information (the binary precondition passed —
+the two anchors are two different words); Φ is simply not the functional that
+extracts it. A different quasimorphism, or the full linking datum rather than
+its Rademacher shadow, remains open.</p>
+<p><strong>Two corrections to this bean as originally written:</strong></p>
+<ol>
+<li>It said to "compare against the T4-inverted ϑ". Those are A_ω-conditioned;
+FITTING to them is circular (<code>circ-derived-used-as-input</code>). The probe
+predicts from the braid word alone, then compares.</li>
+<li>The anchors are 4₁ (muon) and 𝔹₃ (proton), not both 4₁.</li>
+</ol>
+<p>Probe: computations/probes/qbeta_rdmr_rademacher_winding_probe.py
+Note:  docs/scope/2026-08-01-theta-independent-routes.md §1</p>
+<p><strong>2026-11-29 note (lean-verifier, PR #10319).</strong> The line above, "A different
+quasimorphism ... remains open", is stale for every <strong>homogeneous,
+conjugation-invariant</strong> quasimorphism. <code>QOU/Observations/ConnectorObstructions.lean</code>
+proves at the B₃ level, sorry-free with only the standard axioms:
+<code>homogeneous_vanish_of_isConj_inv</code> (any conjugation-invariant homogeneous function into a
+2-torsion-free abelian group vanishes on any element conjugate to its inverse),
+<code>V_pow_isConj_inv</code> ((σ₀σ₁⁻¹)ⁿ is conjugate to its inverse in B₃ via σ₀²σ₁, so both
+anchors, 4₁ at n=2 and 𝔹₃ at n=3, are covered) and <code>g_isConj_g_inv</code> (μe⁻¹ is too). The
+combined statement is <code>homogeneous_vanish_V_pow_and_g</code>. So no such quasimorphism can
+produce a nonzero ϑ on these words, and none can separate them, and μe⁻¹ is excluded the
+same way. This generalises the SL(2,ℤ) Rademacher case
+(<code>RademacherReversible.rademacher_eq_zero_of_homogeneous</code>, qou-aspz). What remains open:
+inhomogeneous quasimorphisms (bounded-defect but not homogeneous), functions that are not
+conjugation invariant, and the full linking datum rather than a class function.
+Scope (a). The bean's status is left as it was.</p>
+
+</section>
+</body>
+</html>

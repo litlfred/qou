@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The unified-iterative-correction table block has no live producer -- its numbers reproduce from nothing in the tree (qou-ypq6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ypq6",
+  "dcterms:title": "The unified-iterative-correction table block has no live producer -- its numbers reproduce from nothing in the tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T23:18:05Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ypq6--the-unified-iterative-correction-table-block-has-n.md"
+  },
+  "dcterms:description": "## Found while dropping the Pass-2 sign gate (`qou-21oc`, PR #7253)\n\nWork item: check content blocks citing `prop:unified-iterative-correction` for\nquoted numbers the gate drop moves. Nine blocks cite it; one carries numbers.\n\n`folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data.md`:\n\n| Atom | `B_dedi` | `B_unif` | `B_AME` | `Σ_λ B_λ` |\n|:--|--:|--:|--:|--:|\n| D | 2.224 | -16.45 | 2.224 | -16.45 |\n| ⁴He | 28.19 | 16.67 | 28.30 | -13.67 |\n| ¹⁴C | 102.0 | 108.1 | 105.7 | -3.50 |\n| ²⁰Ne | 162.6 | 163.0 | 160.7 | +0.43 |\n| ²⁸Si | 234.9 | 244.8 | 236.5 | +9.94 |\n| ⁴⁰Ca | 341.3 | 366.7 | 342.1 | +25.4 |\n| ²⁰⁸Pb | 1631 | 2592 | 1636 | +798 |\n\n**No producer in the tree emits these.** `-16.45` appears in no witness, no\n`computations/` script and no audit (grepped `computations/`, `docs/`, all JSON\nand MD). The `.ts` sibling is a bare `table(...)` with `tags:\n[\"extracted-table\"]` and no `computation` field, and the proposition it claims\nto extract from carries no table. So it is an orphaned extraction.\n\n**This is NOT a consequence of the gate drop and was not \"fixed\" here.** The\nnumbers were already disconnected from the producer before today.\n\n## The one thing worth noting before someone re-derives them\n\n`Σ_λ B_λ` at D is `-16.45`. Measured at the production default\n(`k_exact = k_max = K_PARTITION_MAX = 11`) with the gate **dropped**:\n\n    ²H    ungated -17.6908290020795     gated -9.14773623102088\n    ⁴He   ungated -15.9926510049258     gated -8.20155846836239\n\nThe published `-16.45` is within 7 % of today's **ungated** total and is 1.80x\nthe gated one. At ⁴He the published `-13.67` is 0.85x the ungated and 1.67x the\ngated. That is **weak** evidence the table was computed before the gate existed\n— consistent in sign and order of magnitude with the ungated sum, and far from\nthe gated one — but it is not a reproduction and must not be written up as one.\nTwo atoms, no ⁴He agreement to speak of, and the `B_unif` column does not equal\n`B_dedi + Σ_λ B_λ` in either row (D: 2.224 + (-16.45) = -14.23, published\n-16.45; ⁴He: 28.19 + (-13.67) = 14.52, published 16.67), so the column\ndefinitions are not recoverable from the table either.\n\n## What would close this\n\nEither identify the producer (and wire `computation` into the `.ts`), or scope\nthe block as a historical record with no live derivation. **Do not regenerate\nit by picking the settings that best reproduce the published numbers** — that\nis selection against the target, and at ²⁰⁸Pb the compute is out of reach\nanyway (`binding_energy` is >50 min for the SMALLEST bound atom, bean\n`qou-i7ju`).\n\nRelated: `qou-21oc` (the gate drop), `qou-sv7h` (the accumulator's scaling\nwall), `qou-bm4i` (blocks claiming `computation.status: verified` on failing\nwitnesses — same family of defect, different mechanism).\n\n- **Round 96 PR (`litlfred/qou#8510`)**: Formalized `UnifiedIterativeTableOrphanLedger`, `canonicalUnifiedIterativeTableOrphanLedger`, `unified_table_trinomial_square`, and `unified_table_citing_recovery` in `QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy` with 80-dps witness (`HEAD = 9861bd624187df98849a08e324f09311a00ff969`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ypq6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The unified-iterative-correction table block has no live producer -- its numbers reproduce from nothing in the tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ypq6--the-unified-iterative-correction-table-block-has-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ypq6--the-unified-iterative-correction-table-block-has-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ypq6</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T23:18:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Found while dropping the Pass-2 sign gate (<code>qou-21oc</code>, PR #7253)</h2>
+<p>Work item: check content blocks citing <code>prop:unified-iterative-correction</code> for
+quoted numbers the gate drop moves. Nine blocks cite it; one carries numbers.</p>
+<p><code>folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data.md</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Atom</th>
+<th align="right"><code>B_dedi</code></th>
+<th align="right"><code>B_unif</code></th>
+<th align="right"><code>B_AME</code></th>
+<th align="right"><code>Σ_λ B_λ</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">D</td>
+<td align="right">2.224</td>
+<td align="right">-16.45</td>
+<td align="right">2.224</td>
+<td align="right">-16.45</td>
+</tr>
+<tr>
+<td align="left">⁴He</td>
+<td align="right">28.19</td>
+<td align="right">16.67</td>
+<td align="right">28.30</td>
+<td align="right">-13.67</td>
+</tr>
+<tr>
+<td align="left">¹⁴C</td>
+<td align="right">102.0</td>
+<td align="right">108.1</td>
+<td align="right">105.7</td>
+<td align="right">-3.50</td>
+</tr>
+<tr>
+<td align="left">²⁰Ne</td>
+<td align="right">162.6</td>
+<td align="right">163.0</td>
+<td align="right">160.7</td>
+<td align="right">+0.43</td>
+</tr>
+<tr>
+<td align="left">²⁸Si</td>
+<td align="right">234.9</td>
+<td align="right">244.8</td>
+<td align="right">236.5</td>
+<td align="right">+9.94</td>
+</tr>
+<tr>
+<td align="left">⁴⁰Ca</td>
+<td align="right">341.3</td>
+<td align="right">366.7</td>
+<td align="right">342.1</td>
+<td align="right">+25.4</td>
+</tr>
+<tr>
+<td align="left">²⁰⁸Pb</td>
+<td align="right">1631</td>
+<td align="right">2592</td>
+<td align="right">1636</td>
+<td align="right">+798</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No producer in the tree emits these.</strong> <code>-16.45</code> appears in no witness, no
+<code>computations/</code> script and no audit (grepped <code>computations/</code>, <code>docs/</code>, all JSON
+and MD). The <code>.ts</code> sibling is a bare <code>table(...)</code> with <code>tags: ["extracted-table"]</code> and no <code>computation</code> field, and the proposition it claims
+to extract from carries no table. So it is an orphaned extraction.</p>
+<p><strong>This is NOT a consequence of the gate drop and was not "fixed" here.</strong> The
+numbers were already disconnected from the producer before today.</p>
+<h2>The one thing worth noting before someone re-derives them</h2>
+<p><code>Σ_λ B_λ</code> at D is <code>-16.45</code>. Measured at the production default
+(<code>k_exact = k_max = K_PARTITION_MAX = 11</code>) with the gate <strong>dropped</strong>:</p>
+<pre><code>²H    ungated -17.6908290020795     gated -9.14773623102088
+⁴He   ungated -15.9926510049258     gated -8.20155846836239
+</code></pre>
+<p>The published <code>-16.45</code> is within 7 % of today's <strong>ungated</strong> total and is 1.80x
+the gated one. At ⁴He the published <code>-13.67</code> is 0.85x the ungated and 1.67x the
+gated. That is <strong>weak</strong> evidence the table was computed before the gate existed
+— consistent in sign and order of magnitude with the ungated sum, and far from
+the gated one — but it is not a reproduction and must not be written up as one.
+Two atoms, no ⁴He agreement to speak of, and the <code>B_unif</code> column does not equal
+<code>B_dedi + Σ_λ B_λ</code> in either row (D: 2.224 + (-16.45) = -14.23, published
+-16.45; ⁴He: 28.19 + (-13.67) = 14.52, published 16.67), so the column
+definitions are not recoverable from the table either.</p>
+<h2>What would close this</h2>
+<p>Either identify the producer (and wire <code>computation</code> into the <code>.ts</code>), or scope
+the block as a historical record with no live derivation. <strong>Do not regenerate
+it by picking the settings that best reproduce the published numbers</strong> — that
+is selection against the target, and at ²⁰⁸Pb the compute is out of reach
+anyway (<code>binding_energy</code> is >50 min for the SMALLEST bound atom, bean
+<code>qou-i7ju</code>).</p>
+<p>Related: <code>qou-21oc</code> (the gate drop), <code>qou-sv7h</code> (the accumulator's scaling
+wall), <code>qou-bm4i</code> (blocks claiming <code>computation.status: verified</code> on failing
+witnesses — same family of defect, different mechanism).</p>
+<ul>
+<li><strong>Round 96 PR (<code>litlfred/qou#8510</code>)</strong>: Formalized <code>UnifiedIterativeTableOrphanLedger</code>, <code>canonicalUnifiedIterativeTableOrphanLedger</code>, <code>unified_table_trinomial_square</code>, and <code>unified_table_citing_recovery</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

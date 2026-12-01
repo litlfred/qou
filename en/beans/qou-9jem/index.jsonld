@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9jem",
+  "dcterms:title": "Registry pin: swing = 11.54ppb mu-p tension x dc3/dq (circular) — add ck-dk registry note so no session re-targets the swing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T01:10:20Z",
+  "dcterms:modified": "2026-08-15T02:52:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9jem--registry-pin-swing-1154ppb-mu-p-tension-x-dc3dq-ci.md"
+  },
+  "dcterms:description": ""
+}

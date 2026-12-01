@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binding channel taxonomy: 7 live channels, 3 extensive+additive, the shipped one is neither (qou-ge9f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ge9f",
+  "dcterms:title": "Binding channel taxonomy: 7 live channels, 3 extensive+additive, the shipped one is neither",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T04:26:46Z",
+  "dcterms:modified": "2026-08-31T04:50:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ge9f--binding-channel-taxonomy-7-live-channels-3-extensi.md"
+  },
+  "dcterms:description": "## The full taxonomy (branch `claude/binding-channel-taxonomy-2026-08-31`)\n\nOwner: *\"explore all options\"*. Enumerated by grepping `computations/` for the\nARTEFACT CLASS (\"what computes a binding?\") rather than for a mechanism — the\nthing I had not done, and which is why three earlier findings were re-derivations.\n\n**Seven live channels.** Scored on STRUCTURE, not on AME agreement (choosing the\nchannel nearest the data is the fit this arc exists to avoid; the AME column is\nprinted and explicitly not fed into any verdict).\n\n| # | channel | source | extensive | additive/bond |\n|---|---|---|---|---|\n| 1 | `Q_β(\\|tr_f\\|−\\|tr_a\\|)` observe-early | `binding_canonical` **(ships)** | **no** | **no** |\n| 2 | `Q_β Σ_λ y_λ(θ_f−θ_a)` angle | `binding_canonical`, self-REFUTED | — | no (over *partitions*) |\n| 3 | `E₀ log(tr_f/tr_a)` | `log_ratio_binding_prototype`, `derived_bond_graph_binding` | **YES** | **YES** |\n| 4 | `(E₀/2) Σ log(1/(f·f̄))` bar-norm | `derived_bond_graph_binding` | **YES** | **YES** |\n| 5 | `Σ_chain E₀(tr_f−tr_a)_pair` | `derive_binding_chain_cooperative` | **YES** | **YES** |\n| 6 | `m_e Vol(K_bind) Δtr` | `binding_link_volumes` | — | needs Vol, =0 for D |\n| 7 | `ρ_F m_e A Vol(𝓑)` magic-A | `magic_A_formula` (deprecation-cand.) | trivially | says nothing |\n\n**Extensivity tested exactly**, not by threshold: `B` affine in `A` ⟺ second\nfinite difference vanishes. On the grid `A = 8,16,24,32,40`:\n\n    ch3, ch4   2nd diff / 1st diff  =  7.31e-51     -> exactly affine\n    ch5                             =  4.69e-51     -> exactly affine\n    ch1                             =  0.390        -> NOT\n\nA first version of this probe used a \"spread over the tail < 2 %\" rule and called\nch3 non-extensive — wrong, because `B/A = c(A−1)/A` is still 2.5 % short of its\nlimit at A=40. The threshold contradicted the exact measurement I already had in\n#6332; replaced by the finite-difference test.\n\n**3 and 4 collapse together.** 2.8488631 vs 2.8488779 at A=40 (5e-6 apart),\nconverging, because under convention D the bar involution EXCHANGES pp and nn, so\non an N=Z chain the symmetrisation is nearly a no-op. **So seven channels reduce\nto two distinct extensive candidates: the log family and the pairwise sum.**\n\n## The answer to the channel question\n\nIt was not an independent question. The chain is FORCED by the strand layout\n(`qou-gwr9`); on the chain the additive channels are *exactly* affine, hence\nsaturate; and `complete_graph_no_saturation` only ever bit on the additive family\nin the first place. The shipped channel is outside that family entirely.\n\nWhat is left open is the **magnitude** — 2–3× on the log family — which is the\n`qou-brng` gap as it always was, now with the channel ambiguity removed.\n\n## Corrections carried in the probe docstring\n\nTwo of my earlier \"findings\" were corpus re-derivations, recorded there rather\nthan quietly dropped: #6332's Channel-2 result is stated verbatim in\n`log_ratio_binding_prototype`'s docstring; #6346 Part 2's measurement is stated in\n`derive_binding_chain_cooperative`'s. What survives as new is the\n`CoordinationSaturation` arity connection, the `A* = 2/ln c` prediction, and the\nLean proof that the chain is forced rather than merely observed.\n\n\n## Follow-up: my \"all-pairs estimate is a type-mix artefact\" conjecture is REFUTED\n\nAfter #6364 refreshed `log_ratio_binding_prototype`'s stale witness, its all-pairs\nrange came out **0.61–1.63×** of AME — the only range in the arc straddling 1. I\nflagged it as probably an artefact: the extrapolation `E₀·L·C(A,2)/(A−1)` takes\n`L` measured on the **chain** and rescales by the complete graph's bond count,\nwhile the two bond sets have very different type mixes (at A=6 N=Z: chain\n`(2,1,2)` vs complete `(3,9,3)`) and the per-bond energies spread by a factor\n**1.85**.\n\n**Measured against the true all-pairs sum `C(Z,2)ε_pp + ZN·ε_pn + C(N,2)ε_nn`,\nthe extrapolation is accurate to within 5.1 % on every nucleus D…¹⁶O**, and exact\non the deuteron. Conjecture refuted.\n\n**Why it survives, and it is structural not luck.** `ε_pn = 2.8332` sits 3.1 %\nbelow the arithmetic mean of `ε_pp` and `ε_nn` (2.9242), so the mean per-bond\nenergy is nearly mix-independent. That near-equality is forced: the bond factors\nsatisfy `f_pn = (f_pp + f_nn)/2 + hδ/4` **exactly** (verified, residual 1.3e-51 —\nrounding order at 50 dps), so `f_pn` is the arithmetic mean of the other two. With\n`ε = −E₀ log f`, comparing `ε_pn` to `(ε_pp+ε_nn)/2` compares log-of-mean to\nmean-of-logs; by Jensen the first is larger, so `ε_pn ≤ mean` **necessarily** —\nthe *sign* of the gap is forced — and the gap is small because `f_pp/f_nn = 1.518`\nis close to 1.\n\n**What this does NOT rescue.** #6346's objection is untouched: the complete graph\nis not *expressible* in the 3A word, since a single generator joins only\nconsecutive nucleons (`StrandLayoutForcesChain`). So the all-pairs number is an\narithmetically faithful evaluation of a bond set the word cannot write. The\nextrapolation is sound; what it extrapolates *to* is unrealised. That makes the\n0.61–1.63× range **more** interesting than I said, and no more realised.\n\nProbe: `computations/allpairs_extrapolation_fidelity_probe.py`.\n\nOne output defect of my own, fixed before commit: the identity check printed two\nidentical-looking 20-digit numbers followed by `identical: False`, because a bare\n`==` at 50 dps catches rounding order. Replaced with the difference (1.3e-51) and\nan explicit tolerance."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ge9f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Binding channel taxonomy: 7 live channels, 3 extensive+additive, the shipped one is neither</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ge9f--binding-channel-taxonomy-7-live-channels-3-extensi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ge9f--binding-channel-taxonomy-7-live-channels-3-extensi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ge9f</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T04:26:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T04:50:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The full taxonomy (branch <code>claude/binding-channel-taxonomy-2026-08-31</code>)</h2>
+<p>Owner: <em>"explore all options"</em>. Enumerated by grepping <code>computations/</code> for the
+ARTEFACT CLASS ("what computes a binding?") rather than for a mechanism — the
+thing I had not done, and which is why three earlier findings were re-derivations.</p>
+<p><strong>Seven live channels.</strong> Scored on STRUCTURE, not on AME agreement (choosing the
+channel nearest the data is the fit this arc exists to avoid; the AME column is
+printed and explicitly not fed into any verdict).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>channel</th>
+<th>source</th>
+<th>extensive</th>
+<th>additive/bond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Q_β(|tr_f|−|tr_a|)</code> observe-early</td>
+<td><code>binding_canonical</code> <strong>(ships)</strong></td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Q_β Σ_λ y_λ(θ_f−θ_a)</code> angle</td>
+<td><code>binding_canonical</code>, self-REFUTED</td>
+<td>—</td>
+<td>no (over <em>partitions</em>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>E₀ log(tr_f/tr_a)</code></td>
+<td><code>log_ratio_binding_prototype</code>, <code>derived_bond_graph_binding</code></td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>(E₀/2) Σ log(1/(f·f̄))</code> bar-norm</td>
+<td><code>derived_bond_graph_binding</code></td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Σ_chain E₀(tr_f−tr_a)_pair</code></td>
+<td><code>derive_binding_chain_cooperative</code></td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>m_e Vol(K_bind) Δtr</code></td>
+<td><code>binding_link_volumes</code></td>
+<td>—</td>
+<td>needs Vol, =0 for D</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>ρ_F m_e A Vol(𝓑)</code> magic-A</td>
+<td><code>magic_A_formula</code> (deprecation-cand.)</td>
+<td>trivially</td>
+<td>says nothing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extensivity tested exactly</strong>, not by threshold: <code>B</code> affine in <code>A</code> ⟺ second
+finite difference vanishes. On the grid <code>A = 8,16,24,32,40</code>:</p>
+<pre><code>ch3, ch4   2nd diff / 1st diff  =  7.31e-51     -> exactly affine
+ch5                             =  4.69e-51     -> exactly affine
+ch1                             =  0.390        -> NOT
+</code></pre>
+<p>A first version of this probe used a "spread over the tail &#x3C; 2 %" rule and called
+ch3 non-extensive — wrong, because <code>B/A = c(A−1)/A</code> is still 2.5 % short of its
+limit at A=40. The threshold contradicted the exact measurement I already had in
+#6332; replaced by the finite-difference test.</p>
+<p><strong>3 and 4 collapse together.</strong> 2.8488631 vs 2.8488779 at A=40 (5e-6 apart),
+converging, because under convention D the bar involution EXCHANGES pp and nn, so
+on an N=Z chain the symmetrisation is nearly a no-op. <strong>So seven channels reduce
+to two distinct extensive candidates: the log family and the pairwise sum.</strong></p>
+<h2>The answer to the channel question</h2>
+<p>It was not an independent question. The chain is FORCED by the strand layout
+(<code>qou-gwr9</code>); on the chain the additive channels are <em>exactly</em> affine, hence
+saturate; and <code>complete_graph_no_saturation</code> only ever bit on the additive family
+in the first place. The shipped channel is outside that family entirely.</p>
+<p>What is left open is the <strong>magnitude</strong> — 2–3× on the log family — which is the
+<code>qou-brng</code> gap as it always was, now with the channel ambiguity removed.</p>
+<h2>Corrections carried in the probe docstring</h2>
+<p>Two of my earlier "findings" were corpus re-derivations, recorded there rather
+than quietly dropped: #6332's Channel-2 result is stated verbatim in
+<code>log_ratio_binding_prototype</code>'s docstring; #6346 Part 2's measurement is stated in
+<code>derive_binding_chain_cooperative</code>'s. What survives as new is the
+<code>CoordinationSaturation</code> arity connection, the <code>A* = 2/ln c</code> prediction, and the
+Lean proof that the chain is forced rather than merely observed.</p>
+<h2>Follow-up: my "all-pairs estimate is a type-mix artefact" conjecture is REFUTED</h2>
+<p>After #6364 refreshed <code>log_ratio_binding_prototype</code>'s stale witness, its all-pairs
+range came out <strong>0.61–1.63×</strong> of AME — the only range in the arc straddling 1. I
+flagged it as probably an artefact: the extrapolation <code>E₀·L·C(A,2)/(A−1)</code> takes
+<code>L</code> measured on the <strong>chain</strong> and rescales by the complete graph's bond count,
+while the two bond sets have very different type mixes (at A=6 N=Z: chain
+<code>(2,1,2)</code> vs complete <code>(3,9,3)</code>) and the per-bond energies spread by a factor
+<strong>1.85</strong>.</p>
+<p><strong>Measured against the true all-pairs sum <code>C(Z,2)ε_pp + ZN·ε_pn + C(N,2)ε_nn</code>,
+the extrapolation is accurate to within 5.1 % on every nucleus D…¹⁶O</strong>, and exact
+on the deuteron. Conjecture refuted.</p>
+<p><strong>Why it survives, and it is structural not luck.</strong> <code>ε_pn = 2.8332</code> sits 3.1 %
+below the arithmetic mean of <code>ε_pp</code> and <code>ε_nn</code> (2.9242), so the mean per-bond
+energy is nearly mix-independent. That near-equality is forced: the bond factors
+satisfy <code>f_pn = (f_pp + f_nn)/2 + hδ/4</code> <strong>exactly</strong> (verified, residual 1.3e-51 —
+rounding order at 50 dps), so <code>f_pn</code> is the arithmetic mean of the other two. With
+<code>ε = −E₀ log f</code>, comparing <code>ε_pn</code> to <code>(ε_pp+ε_nn)/2</code> compares log-of-mean to
+mean-of-logs; by Jensen the first is larger, so <code>ε_pn ≤ mean</code> <strong>necessarily</strong> —
+the <em>sign</em> of the gap is forced — and the gap is small because <code>f_pp/f_nn = 1.518</code>
+is close to 1.</p>
+<p><strong>What this does NOT rescue.</strong> #6346's objection is untouched: the complete graph
+is not <em>expressible</em> in the 3A word, since a single generator joins only
+consecutive nucleons (<code>StrandLayoutForcesChain</code>). So the all-pairs number is an
+arithmetically faithful evaluation of a bond set the word cannot write. The
+extrapolation is sound; what it extrapolates <em>to</em> is unrealised. That makes the
+0.61–1.63× range <strong>more</strong> interesting than I said, and no more realised.</p>
+<p>Probe: <code>computations/allpairs_extrapolation_fidelity_probe.py</code>.</p>
+<p>One output defect of my own, fixed before commit: the identity check printed two
+identical-looking 20-digit numbers followed by <code>identical: False</code>, because a bare
+<code>==</code> at 50 dps catches rounding order. Replaced with the difference (1.3e-51) and
+an explicit tolerance.</p>
+
+</section>
+</body>
+</html>

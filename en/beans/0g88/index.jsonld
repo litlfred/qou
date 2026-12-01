@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "0g88",
+  "dcterms:title": "LP-dual: option_b_proton_mass_full_chain.py missing active_set dual field (flagged by lp_dual_witness_validator)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T06:38:41Z",
+  "dcterms:modified": "2026-06-28T06:43:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/0g88--lp-dual-option-b-proton-mass-full-chainpy-missing.md"
+  },
+  "dcterms:description": ""
+}

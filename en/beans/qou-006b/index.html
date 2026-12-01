@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring's surface is not identified (qou-006b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-006b",
+  "dcterms:title": "GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring's surface is not identified",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T09:08:30Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-006b--gap-bringzeromodeblochclass-quantifies-over-the-op.md"
+  },
+  "dcterms:description": "Advisory from the SM-surface Lean sweep (bean qou-08zf, 2026-09-03); not changed. lean/QOU/Archimedean/EmCouplingBringZeroMode.lean imports QOU.Archimedean.BlochWignerUnitCircle, where BlochWigner_unit_circle is declared \"noncomputable opaque (_θ : ℝ) : ℝ\" — an unconstrained function. The conjecture class BringZeroModeBlochClass has a single field, ∃ θ, BlochWigner_unit_circle θ = 2/(3π), which is therefore unfalsifiable as stated; against the Clausen definition in BlochWignerMathlibFiller it would be true by the intermediate value theorem (2/(3π) ≈ 0.212 lies in the range of Cl₂), which is not the open claim either. The open claim is the identification of the specific Bloch-group class [Z] from the Yekutieli triple on {T(2,9), T(3,5)} whose τ_arch-image is 2/(3π).\n\nNEXT HONEST STEP: pin the field to the group-homology pairing the file's own docstring describes (pairing the Euler/volume class with the fundamental 2-cycle of Bring's surface), or carry the angle θ as an explicit parameter of the class with the identification as the field. No instance exists; none should be added. Recorded as an advisory entry in docs/audits/lean-vacuity-review-ledger.json.\n\n\n## Triaged 2026-10-10 — OPEN Lean work, not mechanical; tagged `8f-open`\n\nRead as part of working the `8f-lean` front. The bean's \"NEXT HONEST STEP\" is to\nrestructure a conjecture class — pin the field to the group-homology pairing its\nown docstring describes, or carry the angle as an explicit class parameter. That\nis formalisation, not a repair, and it needs a judgement about what the claim\nasserts.\n\n**The trap it documents is worth restating**, because it is the reason this\ncannot be closed by making the Lean compile: the single field\n`exists θ, BlochWigner_unit_circle θ = 2/(3π)` is **unfalsifiable as stated**,\nsince `BlochWigner_unit_circle` is `noncomputable opaque (_θ : ℝ) : ℝ` — an\nunconstrained function. Against the real Clausen definition it would instead be\n**true by the intermediate value theorem** (`2/(3π) ≈ 0.212` lies in the range of\n`Cl₂`). Neither reading is the open claim, which is the identification of the\nspecific Bloch-group class from the Yekutieli triple on `{T(2,9), T(3,5)}`.\n\nSo a green Lean file here would mean nothing either way. The bean's instruction\nstands: **no instance exists; none should be added.**\n\n\n\n## 2026-11-15, PR #7946 (issue #7942)\n\nThe owner chose to give `BlochWigner_unit_circle` its documented body `Cl_2`, so the field is now **true by IVT** (`bringZeroModeBlochClass_holds`, sorry-free, standard axioms), exactly as this bean predicted. Per this bean's triage it is a **named theorem, not a global instance** (commit 6ff8649b54), so `[BringZeroModeBlochClass]` on `bring_zero_mode_additive_form` is not discharged silently. The angle-rationality sharpening is `BringZeroModeRootOfUnityClass` (no instance). **The open claim, the Bloch-class identification on {T(2,9), T(3,5)}, is untouched; this bean stays open.** The class should eventually be restated to carry that identification.\n\n\n\n## 2026-11-15 analysis (thread on #7942; not yet acted on, owner card pending)\n(1) Restate: the real claim is a Bloch-group element xi = sum n_i [z_i], z_i algebraic (Q(zeta_15)), with sum n_i D(z_i) = 2/(3pi); falsifiable and stateable in Lean now. (2) T(2,9), T(3,5) are torus knots: Seifert fibred, simplicial volume 0, so by |vol rho| <= v3 ||M|| every Bloch class from them has D = 0 (scope (b), cited invariant). (3) For algebraic z_i, D(z_i) is a period, so the identity would make 1/pi a rational multiple of a period; Kontsevich-Zagier predicts not. Expected outcome: false; unconditional proof is a transcendence problem, out of reach. Keep open.\n\n\n\n## 2026-11-15, owner chose 'restate + record negative' (PR #7946, commit dc49a51dd9)\nField is now: exists finite s in C, n : C -> Z, all z algebraic with Im z > 0, sum n z * BlochWigner_lob z = 2/(3pi). Cocycle condition not imposed. No instance. Negative recorded in the docstring (period conjecture; torus knots give D = 0). Stays OPEN: the claim is now falsifiable but neither proved nor refuted.\n\n## Implementation Note (PR #8221)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean` and `computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py` (witness `computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json`, `3849d3633186444056f013bfbcda743be84b0a9c`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8221, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-006b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring's surface is not identified</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-006b--gap-bringzeromodeblochclass-quantifies-over-the-op.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-006b--gap-bringzeromodeblochclass-quantifies-over-the-op.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-006b</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T09:08:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Advisory from the SM-surface Lean sweep (bean qou-08zf, 2026-09-03); not changed. lean/QOU/Archimedean/EmCouplingBringZeroMode.lean imports QOU.Archimedean.BlochWignerUnitCircle, where BlochWigner_unit_circle is declared "noncomputable opaque (_θ : ℝ) : ℝ" — an unconstrained function. The conjecture class BringZeroModeBlochClass has a single field, ∃ θ, BlochWigner_unit_circle θ = 2/(3π), which is therefore unfalsifiable as stated; against the Clausen definition in BlochWignerMathlibFiller it would be true by the intermediate value theorem (2/(3π) ≈ 0.212 lies in the range of Cl₂), which is not the open claim either. The open claim is the identification of the specific Bloch-group class [Z] from the Yekutieli triple on {T(2,9), T(3,5)} whose τ_arch-image is 2/(3π).</p>
+<p>NEXT HONEST STEP: pin the field to the group-homology pairing the file's own docstring describes (pairing the Euler/volume class with the fundamental 2-cycle of Bring's surface), or carry the angle θ as an explicit parameter of the class with the identification as the field. No instance exists; none should be added. Recorded as an advisory entry in docs/audits/lean-vacuity-review-ledger.json.</p>
+<h2>Triaged 2026-10-10 — OPEN Lean work, not mechanical; tagged <code>8f-open</code></h2>
+<p>Read as part of working the <code>8f-lean</code> front. The bean's "NEXT HONEST STEP" is to
+restructure a conjecture class — pin the field to the group-homology pairing its
+own docstring describes, or carry the angle as an explicit class parameter. That
+is formalisation, not a repair, and it needs a judgement about what the claim
+asserts.</p>
+<p><strong>The trap it documents is worth restating</strong>, because it is the reason this
+cannot be closed by making the Lean compile: the single field
+<code>exists θ, BlochWigner_unit_circle θ = 2/(3π)</code> is <strong>unfalsifiable as stated</strong>,
+since <code>BlochWigner_unit_circle</code> is <code>noncomputable opaque (_θ : ℝ) : ℝ</code> — an
+unconstrained function. Against the real Clausen definition it would instead be
+<strong>true by the intermediate value theorem</strong> (<code>2/(3π) ≈ 0.212</code> lies in the range of
+<code>Cl₂</code>). Neither reading is the open claim, which is the identification of the
+specific Bloch-group class from the Yekutieli triple on <code>{T(2,9), T(3,5)}</code>.</p>
+<p>So a green Lean file here would mean nothing either way. The bean's instruction
+stands: <strong>no instance exists; none should be added.</strong></p>
+<h2>2026-11-15, PR #7946 (issue #7942)</h2>
+<p>The owner chose to give <code>BlochWigner_unit_circle</code> its documented body <code>Cl_2</code>, so the field is now <strong>true by IVT</strong> (<code>bringZeroModeBlochClass_holds</code>, sorry-free, standard axioms), exactly as this bean predicted. Per this bean's triage it is a <strong>named theorem, not a global instance</strong> (commit 6ff8649b54), so <code>[BringZeroModeBlochClass]</code> on <code>bring_zero_mode_additive_form</code> is not discharged silently. The angle-rationality sharpening is <code>BringZeroModeRootOfUnityClass</code> (no instance). <strong>The open claim, the Bloch-class identification on {T(2,9), T(3,5)}, is untouched; this bean stays open.</strong> The class should eventually be restated to carry that identification.</p>
+<h2>2026-11-15 analysis (thread on #7942; not yet acted on, owner card pending)</h2>
+<p>(1) Restate: the real claim is a Bloch-group element xi = sum n_i [z_i], z_i algebraic (Q(zeta_15)), with sum n_i D(z_i) = 2/(3pi); falsifiable and stateable in Lean now. (2) T(2,9), T(3,5) are torus knots: Seifert fibred, simplicial volume 0, so by |vol rho| &#x3C;= v3 ||M|| every Bloch class from them has D = 0 (scope (b), cited invariant). (3) For algebraic z_i, D(z_i) is a period, so the identity would make 1/pi a rational multiple of a period; Kontsevich-Zagier predicts not. Expected outcome: false; unconditional proof is a transcendence problem, out of reach. Keep open.</p>
+<h2>2026-11-15, owner chose 'restate + record negative' (PR #7946, commit dc49a51dd9)</h2>
+<p>Field is now: exists finite s in C, n : C -> Z, all z algebraic with Im z > 0, sum n z * BlochWigner_lob z = 2/(3pi). Cocycle condition not imposed. No instance. Negative recorded in the docstring (period conjecture; torus knots give D = 0). Stays OPEN: the claim is now falsifiable but neither proved nor refuted.</p>
+<h2>Implementation Note (PR #8221)</h2>
+<ul>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean</code> and <code>computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py</code> (witness <code>computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json</code>, <code>3849d3633186444056f013bfbcda743be84b0a9c</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8221, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

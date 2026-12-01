@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>287 root-level ad-hoc QA writers bypass qa-agent-entry.ts and emit no field_hash (qou-pwut)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pwut",
+  "dcterms:title": "287 root-level ad-hoc QA writers bypass qa-agent-entry.ts and emit no field_hash",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T06:14:19Z",
+  "dcterms:modified": "2026-11-29T10:09:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pwut--287-root-level-ad-hoc-qa-writers-bypass-qa-agent-e.md"
+  },
+  "dcterms:description": "## What\n\n`content/pipeline/qa-agent-entry.ts` is the documented, canonical writer for\nagent QA verdicts. It has **one caller in the whole repo** — a line in\n`.claude/skills/local/language-trap-agent-audit.md`.\n\nMeanwhile **287 tracked, root-level ad-hoc Python scripts** (`review_next_*.py`,\n`review_batch*.py`, `run_qa.py`, `info_seq*.py`) write QA entries directly:\n\n- **none of the 287 emits `field_hash`** — they write `reviewed_sha` only;\n- **none of the 287 handles `evidence` at all** (`grep -l '\"evidence\"'` → 0).\n\nThey are the source of the 301 `unhashed` empty-evidence entries measured in\n`qou-zsu6`.\n\n## Why unhashed is worse than stale\n\nAn entry with no `field_hash` is neither live nor stale — it can never be\nresolved to a block version, so no consumer can decide whether it still\napplies. And `qa-agent-drain-queue.ts:74` gates on\n`e.field_hash?.md === curmd`, so such an entry **never suppresses the drain\nqueue**: its block is re-reviewed indefinitely, appending yet another entry\neach pass. That is a plausible mechanism for the duplicate-verdict problem\ntracked separately in `qou-supr`.\n\n## Consequence for the guard in PR #5745\n\nThe evidence guard lands on `qa-agent-entry.ts` and is correct, but it only\ncovers the minority path. If the `da-*` adjudication (94% of the live backlog)\nruns through the ad-hoc scripts rather than the canonical writer, the guard\nwill not stop new empty verdicts. **Establishing which writer the `da-*` path\nactually uses is the next step, and it gates whether the guard is sufficient.**\n\n## OPEN\n\n1. Determine the writer behind the live `da-*` verdicts.\n2. Decide the 287: delete as scratch debris, or consolidate onto the canonical\n   writer. They are tracked in git, so this needs a call, not a cleanup.\n\n## Limit\n\nShallow clone (51 commits) — `git log` shows all 287 first appearing in the\ngraft commit `454abeb9`, which is an artifact of the boundary, NOT evidence\nthey landed together. `git fetch --deepen` times out against this remote. No\nclaim is made about when or how they landed.\n\n\n---\n\n**Correction (same session):** the `unhashed` 301 tracked here are, like the\nrest, **misfiled rather than silent** — they record their reason under\n`notes`. See the retraction on `qou-zsu6`. The two defects this bean names\nare unaffected and stand on their own: the 287 scripts emit **no `field_hash`**\n(so their entries are permanently unadjudicable and never suppress the drain\nqueue), and they bypass the canonical writer entirely.\n\nAlso corrected: this bean previously said the live `da-*` verdicts might come\nfrom these scripts, making the PR #5745 guard insufficient. **They do not.**\nLive entries require a `field_hash`, which these scripts never emit. The live\nverdicts come from a *third* writer (`local/qa-agent-drain`) that emits\n`field_hash`, `verdict`, `referee_argument` and `agent_model` — none of which\n`qa-agent-entry.ts` writes either. So there are **three** writer families, not\ntwo, and identifying the third one's source is the open task.\n\n---\n\n## ANSWER to OPEN 1 — the `da-*` writer, measured 2026-08-29 (bean `qou-aemx` tranche)\n\nOPEN 1 asked: *\"Determine the writer behind the live `da-*` verdicts\"*, and noted\nit *\"gates whether the guard is sufficient\"*. Measured across all **3,617**\n`content/**/*.qa.json` sidecars, **279,830** criterion entries:\n\n| reviewer.kind | carries `field_hash` | count |\n|---|---|---|\n| `script` | yes | **179,959** — all of them |\n| `agent` | yes | 46,450 |\n| `agent` | **no** | **53,293** |\n\nSo the schema supports it and 46,450 agent verdicts do record it — **this is a\nproducer defect, not a schema or conceptual limit.** Three reviewer ids account\nfor 99.2 % of the gap:\n\n| `reviewer.id` | with `field_hash` | without |\n|---|---|---|\n| `local/qa-agent-drain` | 2,242 | **39,655** |\n| `local/qa-agent-drain-heuristic` | 10 | **10,245** |\n| `local/branch-jargon-sweep` | 0 | **2,967** |\n| `one-voice-audit` | 6,719 | **0** ✓ |\n| `agent:pq_*` (per-block agents) | all | **0** ✓ |\n\n**The answer to OPEN 1: the `da-*` path is `local/qa-agent-drain` and\n`local/qa-agent-drain-heuristic`** — *not* the 287 root-level ad-hoc scripts this\nbean tracks, and *not* `qa-agent-entry.ts`. All 13 `da-*` criteria sit at ~2,577\nunhashed entries each, i.e. essentially every block's devils-advocate verdicts.\n\n**Consequence, which is the thing OPEN 1 was gating: the PR #5745 evidence guard\nis NOT sufficient.** It lands on `qa-agent-entry.ts`, and the `da-*` adjudication\ndoes not go through it. Fixing the `da-*` path means fixing the two drain writers\n(or routing them through the canonical entry point), which is a different change\nfrom deciding the 287.\n\n**Scope note — do not merge these two numbers.** This bean's `301 unhashed` is the\n*empty-evidence* population from `qou-zsu6`. The 53,293 here is every agent entry\nlacking `field_hash`, a superset measured on a different axis. They are not the\nsame count and neither supersedes the other.\n\n### Worked instance of the consequence\n\nFound by walking into it rather than by looking for it. On\n`predicted-spectra/em-coupling-chern-simons`, the criterion\n**`da-lean-narrative-divergence`** — defined in the registry as *\"Lean proves\nsomething weaker/different/vacuously-implied vs the .md claim\n(proof-statement-integrity)\"*, i.e. exactly the defect that block turned out to\nhave — carries two `pass` verdicts from `local/qa-agent-drain`, dated 2026-07-07\n(*\"Looks good. Heuristically verified.\"*) and 2026-07-13 (*\"Reviewed\ninteractively. Content is sound.\"*). Neither carries a `field_hash`.\n\nThose verdicts survived the block's `.md` correction in August **and** a `.lean`\nedit made in this tranche: re-running `qa-sweep` updated the sidecar's top-level\n`source_hashes.lean` and re-ran every `script` criterion, and left\n`da-lean-narrative-divergence` **untouched** — verified, the criterion does not\nappear in the sidecar diff at all.\n\nSo the gate for this defect class exists and is correctly scoped; what fails is\nits **staleness model**. An agent verdict pinned to a commit sha rather than to\nthe content it reviewed stays green through arbitrary later edits to that\ncontent.\n\n### Adjacent defect found while measuring the above — and it is NOT the same one\n\nReading `qa-agent-entry.ts` to confirm the canonical path, its `field_hash` was\nbuilt from `.md` and `.ts` only — **no `.lean`** — and `qa-agent-drain-queue.ts:74`\ngates on `e.field_hash?.md === curmd`, i.e. `.md` alone. The obvious reading is\nthat even correctly-written verdicts about the Lean can never go stale on a\n`.lean` edit, which would make this a corpus-scale problem.\n\n**Measured, it is not.** On Lean-reading criteria, agent verdicts carrying a\n`field_hash` on blocks that have a `.lean`:\n\n| | count |\n|---|---|\n| already record the `lean` key | **114** |\n| do not | **4** (all `proof-statement-integrity`) |\n\nA **latent** bug with 4 live instances. Fixed anyway (one conditional spread plus\na `leanPath` declaration, verified behaviourally in both branches), but it must\nnot be cited as an explanation for anything.\n\n**Two false trails, recorded so they are not re-walked:**\n\n1. *\"40,646 agent entries carry a `field_hash` with no `lean` key.\"* True and\n   misleading — **31,935** of those blocks have **no `.lean` sibling**, so the\n   key is legitimately absent. Real population 9,056, and nearly all of that is\n   `trap-*` criteria that read only `.md` prose and do not need it. Hence 4.\n2. *\"This explains the em-coupling incident.\"* It does not. Those\n   `da-lean-narrative-divergence` verdicts carry **no `field_hash` at all** —\n   they are `local/qa-agent-drain` output, i.e. **this bean's** defect. Two\n   adjacent defects with one mechanism each; conflating them would have\n   mis-attributed both and left the real one unfixed.\n\nThe `qa-agent-drain` / `-heuristic` writers remain unfixed and remain the live\nissue for the `da-*` path.\n\n---\n\n## BOTH OPEN ITEMS ARE NOW CLOSED — and the writers were already fixed (2026-08-29)\n\nCame back to fix the `qa-agent-drain` / `-heuristic` writers on owner\ninstruction. Measured before changing anything: **there is nothing left to fix.**\n\n**OPEN 2 — \"Decide the 287: delete as scratch debris, or consolidate.\"**\n**Already decided: deleted.** Commit `9ddf0ad9c0`, *\"remove 316 unreferenced\nroot-level ad-hoc QA scratch scripts\"*. `find` over the whole tree for\n`review_next_*.py`, `review_batch*.py`, `run_qa.py`, `info_seq*.py` returns **0**.\n\n**OPEN 1's writers — already correct.** Only **three** files in the tree write an\nagent verdict into a sidecar, and every one of them hashes all three siblings:\n\n| writer | reviewer id | `field_hash` |\n|---|---|---|\n| `scripts/reaudit_verdict.py` | `local/qa-agent-drain` | `field_hash()` over md/ts/lean ✓ |\n| `scripts/reaudit-proof-deterministic.py` | `local/qa-agent-drain` | `current_field_hash()` ✓ |\n| `scripts/reaudit-da-compile-claims.py` | `local/reaudit-da-compile-claims` | `field_hash()` ✓ |\n| `content/pipeline/qa-agent-entry.ts` | (caller-supplied) | fixed in #5946 ✓ |\n\n**No file in the tree stamps `local/qa-agent-drain-heuristic` at all** — its\n10,245 entries come from a writer that no longer exists.\n\nSo the **53,293 unhashed entries are historical residue** from writers already\nfixed or deleted. This bean's premise — that the 287 are the live source — was\ntrue when written and is no longer.\n\n### What was actually missing, and is now fixed\n\n**Nothing PREVENTED the class returning.** The sibling guard test\n(`qa-agent-entry.guard.test.ts`, PR #5745) pins `evidence` only, and `field_hash`\nis absent from the schema's `required` list — so the next writer added could\nreintroduce the whole thing in silence, exactly as it arose the first time.\n\nAdded `content/pipeline/qa-agent-entry.fieldhash.test.ts`: five tests, each\npinned to a defect that actually occurred, including that the hash **tracks\ncontent** rather than mere existence (a frozen digest would satisfy every other\nassertion and pin nothing).\n\n**Mutation-tested** — a guard never seen to fail is not a guard. Reverting the\nwriter to each historical defect:\n\n| mutation | result |\n|---|---|\n| drop `field_hash` entirely (the `qa-agent-drain` defect) | 0 pass / 5 fail |\n| drop the `.lean` spread (the pre-#5946 defect) | 3 pass / 2 fail |\n| emit `lean` unconditionally (present-but-empty) | 3 pass / 2 fail |\n| writer restored | **5 pass / 0 fail** |\n\n### Still open, and it is not this bean's\n\n**The 53,293 existing unhashed entries.** They cannot be repaired by hashing them\nnow — the hash would record *today's* content, asserting that a July verdict\nreviewed an August block, which is worse than leaving them unresolvable.\nInvalidating them instead would force re-review of essentially every `da-*`\nverdict in the corpus. That is a scope decision for the author, not a cleanup.\n\n**One piece of debris survived the purge:** `run_agy.sh` writes unhashed\n`milnor-editor` verdicts (the 41 in the measurement) and clobbers whole\nsidecars. It is hardcoded to `/Users/litlfred/space_cats/qou/...` and cannot run\nanywhere in this repo, so it is inert. Deleting it is `qou-gljq`'s call.\n\n---\n\n## ARCHAEOLOGY, on full history — and they were never producers (2026-08-29)\n\nOwner asked: we cannot have live content without producers; why were the\noriginals deleted, what must be restored, or do we not need the witnesses?\n\n**First, a correction to this bean's own recorded limit.** It says *\"Shallow\nclone (51 commits) … `git fetch --deepen` times out against this remote.\"* Both\nhalves are stale. `--deepen=2000` took **20 s** (19 grafts → 2) and\n`--unshallow` took **4 min** (shallow file gone, 31,381 commits). The archaeology\nbelow was impossible when this bean was written and is routine now.\n\n**Two false attributions I nearly published**, recorded because the tell is\nreusable. Blaming the largest sidecar-touching commit gave `230cdd1136`\n(*\"decorating the Gram cannot break the confinement-LP degeneracy\"*, 3,592\nsidecars **A**dded) and then, after one deepen, `635c73ad4d` (*\"4_1 gluing\"*,\n3,297 added). **Both are shallow graft points** — at a graft the parent is\nunresolvable, so every file reads as an addition. The tell both times was an\nimplausible `A` count (the second was 25,599 files, i.e. the whole tree).\n**At a graft boundary, `--name-status` is meaningless.**\n\n**The real origin, on full history.** `-S` on the entry's own timestamp rather\nthan on the criterion name (the criterion dates to 2026-05-28 and is not the\nsame question):\n\n    e62336dabc1  2026-07-07  chore(qa-sweep): heuristic agentic redo for\n                             proof criteria (full replace)\n\nSelf-describing and honest: a **heuristic agentic redo**, **full replace**.\n\n**Why the writers were deleted:** `9ddf0ad9c0`, 2026-08-25 — *\"Option 3 of the\nthree the author picked, **approved explicitly**.\"* Recorded reasoning: 0 of 316\nreferenced anywhere; **286 distinct hashes across 316 files**; hardcoded\n`/Users/litlfred/...` paths; none emits `field_hash`.\n\n### They were serializers, not producers — so there is nothing to restore\n\n286 distinct hashes over 316 files is not one tool run 316 times; it is 316\nbespoke throwaways. Each took a verdict **an agent had already reached** and\nwrote it to JSON. A witness producer *derives* a value and re-running it\nregenerates that value; these *transcribed a judgement*. Restoring them would\nrestore the ability to **write** verdicts, not to **reproduce these ones**.\n\n**And a QA agent verdict is not a witness.** There is no producer even in\nprinciple — the \"producer\" was a model session in July. This document already\nsays so under `prepare-merge-auto`: *\"An agent verdict has no producer —\n`qa-sweep` regenerates script candidates and never a judgement.\"* So the answer\nto *\"do we not need the witnesses?\"* is: **there are none to need.** The\nreproducibility frame does not apply to this artifact class.\n\n### The concern is right but displaced — and largely already handled\n\nThe real defect is not the missing producer. It is that these entries carry **no\n`field_hash`**, so nothing records *which version of the block* was judged.\n\n**But that already fails safe, verified in code, not taken from a commit\nmessage.** [`qa-agent-drain-queue.ts:72-75`](../content/pipeline/qa-agent-drain-queue.ts)\ncomputes `fresh` as `e.field_hash?.md === curmd`. A missing hash is `undefined`,\nnever equal, so the criterion lands in `need` and the block is queued.\n\n**Every affected block is therefore ALREADY queued for re-review.** The\nunhashed entries suppress nothing.\n\n### Measured scale\n\n| | |\n|---|---|\n| blocks affected | **3,389** of 3,617 sidecars (94 %) |\n| distinct criteria | 31 |\n| cosmetic (`trap-`/`voice-`/`milnor-`/`expo-`) | 8,655 |\n| **substantive** (`da-`/`proof-`/`q-usage-`) | **44,638** |\n| location | **100 % live content, 0 in `_deprecated/`** |\n\n### So the only live question\n\nNot restoration, and not re-queueing — both are already settled. It is whether\nthe stale text should be **removed** from the sidecars, since a human or agent\nreading a `.qa.json` sees `\"result\": \"pass\"` with a confident note and no\nindication it adjudicates nothing. The drain queue knows; a reader does not.\nThat is the author's call and nothing here presumes it.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-29: \"beans(qou-pwut): both OPEN items closed — the writers were already fixed, the guard was what was missing\"). The work may be partly or fully done. Read the bean before you close it.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Both OPEN items closed in the body and verified: 0 root-level review_next_*/review_batch*/run_qa.py files; guard test folio/pipeline/qa-agent-entry.fieldhash.test.ts on main.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pwut/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>287 root-level ad-hoc QA writers bypass qa-agent-entry.ts and emit no field_hash</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pwut--287-root-level-ad-hoc-qa-writers-bypass-qa-agent-e.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pwut--287-root-level-ad-hoc-qa-writers-bypass-qa-agent-e.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pwut</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T06:14:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:09:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p><code>content/pipeline/qa-agent-entry.ts</code> is the documented, canonical writer for
+agent QA verdicts. It has <strong>one caller in the whole repo</strong> — a line in
+<code>.claude/skills/local/language-trap-agent-audit.md</code>.</p>
+<p>Meanwhile <strong>287 tracked, root-level ad-hoc Python scripts</strong> (<code>review_next_*.py</code>,
+<code>review_batch*.py</code>, <code>run_qa.py</code>, <code>info_seq*.py</code>) write QA entries directly:</p>
+<ul>
+<li><strong>none of the 287 emits <code>field_hash</code></strong> — they write <code>reviewed_sha</code> only;</li>
+<li><strong>none of the 287 handles <code>evidence</code> at all</strong> (<code>grep -l '"evidence"'</code> → 0).</li>
+</ul>
+<p>They are the source of the 301 <code>unhashed</code> empty-evidence entries measured in
+<code>qou-zsu6</code>.</p>
+<h2>Why unhashed is worse than stale</h2>
+<p>An entry with no <code>field_hash</code> is neither live nor stale — it can never be
+resolved to a block version, so no consumer can decide whether it still
+applies. And <code>qa-agent-drain-queue.ts:74</code> gates on
+<code>e.field_hash?.md === curmd</code>, so such an entry <strong>never suppresses the drain
+queue</strong>: its block is re-reviewed indefinitely, appending yet another entry
+each pass. That is a plausible mechanism for the duplicate-verdict problem
+tracked separately in <code>qou-supr</code>.</p>
+<h2>Consequence for the guard in PR #5745</h2>
+<p>The evidence guard lands on <code>qa-agent-entry.ts</code> and is correct, but it only
+covers the minority path. If the <code>da-*</code> adjudication (94% of the live backlog)
+runs through the ad-hoc scripts rather than the canonical writer, the guard
+will not stop new empty verdicts. <strong>Establishing which writer the <code>da-*</code> path
+actually uses is the next step, and it gates whether the guard is sufficient.</strong></p>
+<h2>OPEN</h2>
+<ol>
+<li>Determine the writer behind the live <code>da-*</code> verdicts.</li>
+<li>Decide the 287: delete as scratch debris, or consolidate onto the canonical
+writer. They are tracked in git, so this needs a call, not a cleanup.</li>
+</ol>
+<h2>Limit</h2>
+<p>Shallow clone (51 commits) — <code>git log</code> shows all 287 first appearing in the
+graft commit <code>454abeb9</code>, which is an artifact of the boundary, NOT evidence
+they landed together. <code>git fetch --deepen</code> times out against this remote. No
+claim is made about when or how they landed.</p>
+<hr>
+<p><strong>Correction (same session):</strong> the <code>unhashed</code> 301 tracked here are, like the
+rest, <strong>misfiled rather than silent</strong> — they record their reason under
+<code>notes</code>. See the retraction on <code>qou-zsu6</code>. The two defects this bean names
+are unaffected and stand on their own: the 287 scripts emit <strong>no <code>field_hash</code></strong>
+(so their entries are permanently unadjudicable and never suppress the drain
+queue), and they bypass the canonical writer entirely.</p>
+<p>Also corrected: this bean previously said the live <code>da-*</code> verdicts might come
+from these scripts, making the PR #5745 guard insufficient. <strong>They do not.</strong>
+Live entries require a <code>field_hash</code>, which these scripts never emit. The live
+verdicts come from a <em>third</em> writer (<code>local/qa-agent-drain</code>) that emits
+<code>field_hash</code>, <code>verdict</code>, <code>referee_argument</code> and <code>agent_model</code> — none of which
+<code>qa-agent-entry.ts</code> writes either. So there are <strong>three</strong> writer families, not
+two, and identifying the third one's source is the open task.</p>
+<hr>
+<h2>ANSWER to OPEN 1 — the <code>da-*</code> writer, measured 2026-08-29 (bean <code>qou-aemx</code> tranche)</h2>
+<p>OPEN 1 asked: <em>"Determine the writer behind the live <code>da-*</code> verdicts"</em>, and noted
+it <em>"gates whether the guard is sufficient"</em>. Measured across all <strong>3,617</strong>
+<code>content/**/*.qa.json</code> sidecars, <strong>279,830</strong> criterion entries:</p>
+<table>
+<thead>
+<tr>
+<th>reviewer.kind</th>
+<th>carries <code>field_hash</code></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td>yes</td>
+<td><strong>179,959</strong> — all of them</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>yes</td>
+<td>46,450</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td><strong>no</strong></td>
+<td><strong>53,293</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the schema supports it and 46,450 agent verdicts do record it — <strong>this is a
+producer defect, not a schema or conceptual limit.</strong> Three reviewer ids account
+for 99.2 % of the gap:</p>
+<table>
+<thead>
+<tr>
+<th><code>reviewer.id</code></th>
+<th>with <code>field_hash</code></th>
+<th>without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local/qa-agent-drain</code></td>
+<td>2,242</td>
+<td><strong>39,655</strong></td>
+</tr>
+<tr>
+<td><code>local/qa-agent-drain-heuristic</code></td>
+<td>10</td>
+<td><strong>10,245</strong></td>
+</tr>
+<tr>
+<td><code>local/branch-jargon-sweep</code></td>
+<td>0</td>
+<td><strong>2,967</strong></td>
+</tr>
+<tr>
+<td><code>one-voice-audit</code></td>
+<td>6,719</td>
+<td><strong>0</strong> ✓</td>
+</tr>
+<tr>
+<td><code>agent:pq_*</code> (per-block agents)</td>
+<td>all</td>
+<td><strong>0</strong> ✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The answer to OPEN 1: the <code>da-*</code> path is <code>local/qa-agent-drain</code> and
+<code>local/qa-agent-drain-heuristic</code></strong> — <em>not</em> the 287 root-level ad-hoc scripts this
+bean tracks, and <em>not</em> <code>qa-agent-entry.ts</code>. All 13 <code>da-*</code> criteria sit at ~2,577
+unhashed entries each, i.e. essentially every block's devils-advocate verdicts.</p>
+<p><strong>Consequence, which is the thing OPEN 1 was gating: the PR #5745 evidence guard
+is NOT sufficient.</strong> It lands on <code>qa-agent-entry.ts</code>, and the <code>da-*</code> adjudication
+does not go through it. Fixing the <code>da-*</code> path means fixing the two drain writers
+(or routing them through the canonical entry point), which is a different change
+from deciding the 287.</p>
+<p><strong>Scope note — do not merge these two numbers.</strong> This bean's <code>301 unhashed</code> is the
+<em>empty-evidence</em> population from <code>qou-zsu6</code>. The 53,293 here is every agent entry
+lacking <code>field_hash</code>, a superset measured on a different axis. They are not the
+same count and neither supersedes the other.</p>
+<h3>Worked instance of the consequence</h3>
+<p>Found by walking into it rather than by looking for it. On
+<code>predicted-spectra/em-coupling-chern-simons</code>, the criterion
+<strong><code>da-lean-narrative-divergence</code></strong> — defined in the registry as <em>"Lean proves
+something weaker/different/vacuously-implied vs the .md claim
+(proof-statement-integrity)"</em>, i.e. exactly the defect that block turned out to
+have — carries two <code>pass</code> verdicts from <code>local/qa-agent-drain</code>, dated 2026-07-07
+(<em>"Looks good. Heuristically verified."</em>) and 2026-07-13 (<em>"Reviewed
+interactively. Content is sound."</em>). Neither carries a <code>field_hash</code>.</p>
+<p>Those verdicts survived the block's <code>.md</code> correction in August <strong>and</strong> a <code>.lean</code>
+edit made in this tranche: re-running <code>qa-sweep</code> updated the sidecar's top-level
+<code>source_hashes.lean</code> and re-ran every <code>script</code> criterion, and left
+<code>da-lean-narrative-divergence</code> <strong>untouched</strong> — verified, the criterion does not
+appear in the sidecar diff at all.</p>
+<p>So the gate for this defect class exists and is correctly scoped; what fails is
+its <strong>staleness model</strong>. An agent verdict pinned to a commit sha rather than to
+the content it reviewed stays green through arbitrary later edits to that
+content.</p>
+<h3>Adjacent defect found while measuring the above — and it is NOT the same one</h3>
+<p>Reading <code>qa-agent-entry.ts</code> to confirm the canonical path, its <code>field_hash</code> was
+built from <code>.md</code> and <code>.ts</code> only — <strong>no <code>.lean</code></strong> — and <code>qa-agent-drain-queue.ts:74</code>
+gates on <code>e.field_hash?.md === curmd</code>, i.e. <code>.md</code> alone. The obvious reading is
+that even correctly-written verdicts about the Lean can never go stale on a
+<code>.lean</code> edit, which would make this a corpus-scale problem.</p>
+<p><strong>Measured, it is not.</strong> On Lean-reading criteria, agent verdicts carrying a
+<code>field_hash</code> on blocks that have a <code>.lean</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>already record the <code>lean</code> key</td>
+<td><strong>114</strong></td>
+</tr>
+<tr>
+<td>do not</td>
+<td><strong>4</strong> (all <code>proof-statement-integrity</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>latent</strong> bug with 4 live instances. Fixed anyway (one conditional spread plus
+a <code>leanPath</code> declaration, verified behaviourally in both branches), but it must
+not be cited as an explanation for anything.</p>
+<p><strong>Two false trails, recorded so they are not re-walked:</strong></p>
+<ol>
+<li><em>"40,646 agent entries carry a <code>field_hash</code> with no <code>lean</code> key."</em> True and
+misleading — <strong>31,935</strong> of those blocks have <strong>no <code>.lean</code> sibling</strong>, so the
+key is legitimately absent. Real population 9,056, and nearly all of that is
+<code>trap-*</code> criteria that read only <code>.md</code> prose and do not need it. Hence 4.</li>
+<li><em>"This explains the em-coupling incident."</em> It does not. Those
+<code>da-lean-narrative-divergence</code> verdicts carry <strong>no <code>field_hash</code> at all</strong> —
+they are <code>local/qa-agent-drain</code> output, i.e. <strong>this bean's</strong> defect. Two
+adjacent defects with one mechanism each; conflating them would have
+mis-attributed both and left the real one unfixed.</li>
+</ol>
+<p>The <code>qa-agent-drain</code> / <code>-heuristic</code> writers remain unfixed and remain the live
+issue for the <code>da-*</code> path.</p>
+<hr>
+<h2>BOTH OPEN ITEMS ARE NOW CLOSED — and the writers were already fixed (2026-08-29)</h2>
+<p>Came back to fix the <code>qa-agent-drain</code> / <code>-heuristic</code> writers on owner
+instruction. Measured before changing anything: <strong>there is nothing left to fix.</strong></p>
+<p><strong>OPEN 2 — "Decide the 287: delete as scratch debris, or consolidate."</strong>
+<strong>Already decided: deleted.</strong> Commit <code>9ddf0ad9c0</code>, <em>"remove 316 unreferenced
+root-level ad-hoc QA scratch scripts"</em>. <code>find</code> over the whole tree for
+<code>review_next_*.py</code>, <code>review_batch*.py</code>, <code>run_qa.py</code>, <code>info_seq*.py</code> returns <strong>0</strong>.</p>
+<p><strong>OPEN 1's writers — already correct.</strong> Only <strong>three</strong> files in the tree write an
+agent verdict into a sidecar, and every one of them hashes all three siblings:</p>
+<table>
+<thead>
+<tr>
+<th>writer</th>
+<th>reviewer id</th>
+<th><code>field_hash</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/reaudit_verdict.py</code></td>
+<td><code>local/qa-agent-drain</code></td>
+<td><code>field_hash()</code> over md/ts/lean ✓</td>
+</tr>
+<tr>
+<td><code>scripts/reaudit-proof-deterministic.py</code></td>
+<td><code>local/qa-agent-drain</code></td>
+<td><code>current_field_hash()</code> ✓</td>
+</tr>
+<tr>
+<td><code>scripts/reaudit-da-compile-claims.py</code></td>
+<td><code>local/reaudit-da-compile-claims</code></td>
+<td><code>field_hash()</code> ✓</td>
+</tr>
+<tr>
+<td><code>content/pipeline/qa-agent-entry.ts</code></td>
+<td>(caller-supplied)</td>
+<td>fixed in #5946 ✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No file in the tree stamps <code>local/qa-agent-drain-heuristic</code> at all</strong> — its
+10,245 entries come from a writer that no longer exists.</p>
+<p>So the <strong>53,293 unhashed entries are historical residue</strong> from writers already
+fixed or deleted. This bean's premise — that the 287 are the live source — was
+true when written and is no longer.</p>
+<h3>What was actually missing, and is now fixed</h3>
+<p><strong>Nothing PREVENTED the class returning.</strong> The sibling guard test
+(<code>qa-agent-entry.guard.test.ts</code>, PR #5745) pins <code>evidence</code> only, and <code>field_hash</code>
+is absent from the schema's <code>required</code> list — so the next writer added could
+reintroduce the whole thing in silence, exactly as it arose the first time.</p>
+<p>Added <code>content/pipeline/qa-agent-entry.fieldhash.test.ts</code>: five tests, each
+pinned to a defect that actually occurred, including that the hash <strong>tracks
+content</strong> rather than mere existence (a frozen digest would satisfy every other
+assertion and pin nothing).</p>
+<p><strong>Mutation-tested</strong> — a guard never seen to fail is not a guard. Reverting the
+writer to each historical defect:</p>
+<table>
+<thead>
+<tr>
+<th>mutation</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drop <code>field_hash</code> entirely (the <code>qa-agent-drain</code> defect)</td>
+<td>0 pass / 5 fail</td>
+</tr>
+<tr>
+<td>drop the <code>.lean</code> spread (the pre-#5946 defect)</td>
+<td>3 pass / 2 fail</td>
+</tr>
+<tr>
+<td>emit <code>lean</code> unconditionally (present-but-empty)</td>
+<td>3 pass / 2 fail</td>
+</tr>
+<tr>
+<td>writer restored</td>
+<td><strong>5 pass / 0 fail</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Still open, and it is not this bean's</h3>
+<p><strong>The 53,293 existing unhashed entries.</strong> They cannot be repaired by hashing them
+now — the hash would record <em>today's</em> content, asserting that a July verdict
+reviewed an August block, which is worse than leaving them unresolvable.
+Invalidating them instead would force re-review of essentially every <code>da-*</code>
+verdict in the corpus. That is a scope decision for the author, not a cleanup.</p>
+<p><strong>One piece of debris survived the purge:</strong> <code>run_agy.sh</code> writes unhashed
+<code>milnor-editor</code> verdicts (the 41 in the measurement) and clobbers whole
+sidecars. It is hardcoded to <code>/Users/litlfred/space_cats/qou/...</code> and cannot run
+anywhere in this repo, so it is inert. Deleting it is <code>qou-gljq</code>'s call.</p>
+<hr>
+<h2>ARCHAEOLOGY, on full history — and they were never producers (2026-08-29)</h2>
+<p>Owner asked: we cannot have live content without producers; why were the
+originals deleted, what must be restored, or do we not need the witnesses?</p>
+<p><strong>First, a correction to this bean's own recorded limit.</strong> It says <em>"Shallow
+clone (51 commits) … <code>git fetch --deepen</code> times out against this remote."</em> Both
+halves are stale. <code>--deepen=2000</code> took <strong>20 s</strong> (19 grafts → 2) and
+<code>--unshallow</code> took <strong>4 min</strong> (shallow file gone, 31,381 commits). The archaeology
+below was impossible when this bean was written and is routine now.</p>
+<p><strong>Two false attributions I nearly published</strong>, recorded because the tell is
+reusable. Blaming the largest sidecar-touching commit gave <code>230cdd1136</code>
+(<em>"decorating the Gram cannot break the confinement-LP degeneracy"</em>, 3,592
+sidecars <strong>A</strong>dded) and then, after one deepen, <code>635c73ad4d</code> (<em>"4_1 gluing"</em>,
+3,297 added). <strong>Both are shallow graft points</strong> — at a graft the parent is
+unresolvable, so every file reads as an addition. The tell both times was an
+implausible <code>A</code> count (the second was 25,599 files, i.e. the whole tree).
+<strong>At a graft boundary, <code>--name-status</code> is meaningless.</strong></p>
+<p><strong>The real origin, on full history.</strong> <code>-S</code> on the entry's own timestamp rather
+than on the criterion name (the criterion dates to 2026-05-28 and is not the
+same question):</p>
+<pre><code>e62336dabc1  2026-07-07  chore(qa-sweep): heuristic agentic redo for
+                         proof criteria (full replace)
+</code></pre>
+<p>Self-describing and honest: a <strong>heuristic agentic redo</strong>, <strong>full replace</strong>.</p>
+<p><strong>Why the writers were deleted:</strong> <code>9ddf0ad9c0</code>, 2026-08-25 — <em>"Option 3 of the
+three the author picked, <strong>approved explicitly</strong>."</em> Recorded reasoning: 0 of 316
+referenced anywhere; <strong>286 distinct hashes across 316 files</strong>; hardcoded
+<code>/Users/litlfred/...</code> paths; none emits <code>field_hash</code>.</p>
+<h3>They were serializers, not producers — so there is nothing to restore</h3>
+<p>286 distinct hashes over 316 files is not one tool run 316 times; it is 316
+bespoke throwaways. Each took a verdict <strong>an agent had already reached</strong> and
+wrote it to JSON. A witness producer <em>derives</em> a value and re-running it
+regenerates that value; these <em>transcribed a judgement</em>. Restoring them would
+restore the ability to <strong>write</strong> verdicts, not to <strong>reproduce these ones</strong>.</p>
+<p><strong>And a QA agent verdict is not a witness.</strong> There is no producer even in
+principle — the "producer" was a model session in July. This document already
+says so under <code>prepare-merge-auto</code>: <em>"An agent verdict has no producer —
+<code>qa-sweep</code> regenerates script candidates and never a judgement."</em> So the answer
+to <em>"do we not need the witnesses?"</em> is: <strong>there are none to need.</strong> The
+reproducibility frame does not apply to this artifact class.</p>
+<h3>The concern is right but displaced — and largely already handled</h3>
+<p>The real defect is not the missing producer. It is that these entries carry <strong>no
+<code>field_hash</code></strong>, so nothing records <em>which version of the block</em> was judged.</p>
+<p><strong>But that already fails safe, verified in code, not taken from a commit
+message.</strong> <a href="../content/pipeline/qa-agent-drain-queue.ts"><code>qa-agent-drain-queue.ts:72-75</code></a>
+computes <code>fresh</code> as <code>e.field_hash?.md === curmd</code>. A missing hash is <code>undefined</code>,
+never equal, so the criterion lands in <code>need</code> and the block is queued.</p>
+<p><strong>Every affected block is therefore ALREADY queued for re-review.</strong> The
+unhashed entries suppress nothing.</p>
+<h3>Measured scale</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks affected</td>
+<td><strong>3,389</strong> of 3,617 sidecars (94 %)</td>
+</tr>
+<tr>
+<td>distinct criteria</td>
+<td>31</td>
+</tr>
+<tr>
+<td>cosmetic (<code>trap-</code>/<code>voice-</code>/<code>milnor-</code>/<code>expo-</code>)</td>
+<td>8,655</td>
+</tr>
+<tr>
+<td><strong>substantive</strong> (<code>da-</code>/<code>proof-</code>/<code>q-usage-</code>)</td>
+<td><strong>44,638</strong></td>
+</tr>
+<tr>
+<td>location</td>
+<td><strong>100 % live content, 0 in <code>_deprecated/</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h3>So the only live question</h3>
+<p>Not restoration, and not re-queueing — both are already settled. It is whether
+the stale text should be <strong>removed</strong> from the sidecars, since a human or agent
+reading a <code>.qa.json</code> sees <code>"result": "pass"</code> with a confident note and no
+indication it adjudicates nothing. The drain queue knows; a reader does not.
+That is the author's call and nothing here presumes it.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "beans(qou-pwut): both OPEN items closed — the writers were already fixed, the guard was what was missing"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): Both OPEN items closed in the body and verified: 0 root-level review_next_<em>/review_batch</em>/run_qa.py files; guard test folio/pipeline/qa-agent-entry.fieldhash.test.ts on main.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

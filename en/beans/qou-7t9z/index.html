@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library doc-id mis-stamp: arxiv-2111.06645/ holds 2304.09377v2.pdf — two different works whose dirs differ only by a v3 suffix (qou-7t9z)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7t9z",
+  "dcterms:title": "Library doc-id mis-stamp: arxiv-2111.06645/ holds 2304.09377v2.pdf — two different works whose dirs differ only by a v3 suffix",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T09:03:34Z",
+  "dcterms:modified": "2026-11-24T13:43:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7t9z--library-doc-id-mis-stamp-arxiv-211106645-holds-230.md"
+  },
+  "dcterms:description": "Found 2026-09-07 during the corpus-grep for `qou-17mq`. Verified directly\nagainst the committed tree, not taken on report.\n\nTwo **different works** sit in directories whose names differ only by a `v3`\nsuffix, which reads as a version pair and is not one:\n\n| dir | PDF it holds | actual arXiv | `structure.json` stamp | title | pp |\n|---|---|---|---|---|---|\n| `library/arxiv-2111.06645/` | `2304.09377v2.pdf` | **2304.09377** | `id: 2111.06645, version: None` ❌ | *Knots and Their Related q-Series* | 39 |\n| `library/arxiv-2111.06645v3/` | `2111.06645v3.pdf` | 2111.06645v3 | `id: 2111.06645, version: 3` ✓ | *Knots, Perturbative Series and Quantum Modularity* | 87 |\n\nThe defect is confined to the **directory name** of the 39-page paper, its\n`structure.json` arXiv stamp, and the `library.arxiv: \"2111.06645\"` field that\nrepeats it (`content/schema/references.ts:6704`). Its bibliographic fields are\ncorrect — DOI `10.3842/SIGMA.2023.082`, `URL .../abs/2304.09377`\n(`references.ts:6718`) — and each `references.ts` entry points at its own\ndirectory, so **nothing resolves to the wrong paper today**. This is a\nprovenance defect, not a live mis-citation.\n\n## Why it matters for corpus-grep path 5\n\nA hit in one of these directories is easily read as a hit in the other. This\nis the INVERSE of the duplicate trap AGENTS.md already documents — that one\nwarns that *two hits on one work are not two sources*; here **one doc-id\nspelling covers two works**. Neither directory is `duplicate_of`-marked and\nneither is in `docs/audits/library-duplicate-ledger.json`, correctly, because\nthey are not duplicates. So no existing guard sees this.\n\nBoth are live sources on the knot side: the 87-page one is where the\n\"only their product is canonically defined\" precedent cited in\n`docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md`\ncomes from.\n\n## Fix\n\nRename `library/arxiv-2111.06645/` to `library/arxiv-2304.09377v2/`, correct\nits `structure.json` metadata.arxiv stamp, and update\n`references.ts:6698-6704` (`docId`, `dir`, `pdf`, `library.arxiv`). Mechanical\nand low-risk; no content block cites the directory path directly.\n\n## Detection shape worth generalising\n\nThe stamp is derived from page-1 text (`pdf-structure.py` prefers the arXiv\nmargin stamp over DocInfo, deliberately and for good reasons). This document\npresumably carries a stale or cited stamp on its first page. A cheap guard:\nassert that `metadata.arxiv.id` is consistent with the PDF **filename** where\nthe filename itself looks like an arXiv id, and flag the mismatch rather than\nsilently preferring one. Nothing in the corpus checks this.\n\nClosed post-merge: landed on origin/main in PR #9342 (74429fd5f00)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7t9z/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Library doc-id mis-stamp: arxiv-2111.06645/ holds 2304.09377v2.pdf — two different works whose dirs differ only by a v3 suffix</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7t9z--library-doc-id-mis-stamp-arxiv-211106645-holds-230.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7t9z--library-doc-id-mis-stamp-arxiv-211106645-holds-230.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7t9z</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T09:03:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:43:46Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-07 during the corpus-grep for <code>qou-17mq</code>. Verified directly
+against the committed tree, not taken on report.</p>
+<p>Two <strong>different works</strong> sit in directories whose names differ only by a <code>v3</code>
+suffix, which reads as a version pair and is not one:</p>
+<table>
+<thead>
+<tr>
+<th>dir</th>
+<th>PDF it holds</th>
+<th>actual arXiv</th>
+<th><code>structure.json</code> stamp</th>
+<th>title</th>
+<th>pp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>library/arxiv-2111.06645/</code></td>
+<td><code>2304.09377v2.pdf</code></td>
+<td><strong>2304.09377</strong></td>
+<td><code>id: 2111.06645, version: None</code> ❌</td>
+<td><em>Knots and Their Related q-Series</em></td>
+<td>39</td>
+</tr>
+<tr>
+<td><code>library/arxiv-2111.06645v3/</code></td>
+<td><code>2111.06645v3.pdf</code></td>
+<td>2111.06645v3</td>
+<td><code>id: 2111.06645, version: 3</code> ✓</td>
+<td><em>Knots, Perturbative Series and Quantum Modularity</em></td>
+<td>87</td>
+</tr>
+</tbody>
+</table>
+<p>The defect is confined to the <strong>directory name</strong> of the 39-page paper, its
+<code>structure.json</code> arXiv stamp, and the <code>library.arxiv: "2111.06645"</code> field that
+repeats it (<code>content/schema/references.ts:6704</code>). Its bibliographic fields are
+correct — DOI <code>10.3842/SIGMA.2023.082</code>, <code>URL .../abs/2304.09377</code>
+(<code>references.ts:6718</code>) — and each <code>references.ts</code> entry points at its own
+directory, so <strong>nothing resolves to the wrong paper today</strong>. This is a
+provenance defect, not a live mis-citation.</p>
+<h2>Why it matters for corpus-grep path 5</h2>
+<p>A hit in one of these directories is easily read as a hit in the other. This
+is the INVERSE of the duplicate trap AGENTS.md already documents — that one
+warns that <em>two hits on one work are not two sources</em>; here <strong>one doc-id
+spelling covers two works</strong>. Neither directory is <code>duplicate_of</code>-marked and
+neither is in <code>docs/audits/library-duplicate-ledger.json</code>, correctly, because
+they are not duplicates. So no existing guard sees this.</p>
+<p>Both are live sources on the knot side: the 87-page one is where the
+"only their product is canonically defined" precedent cited in
+<code>docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md</code>
+comes from.</p>
+<h2>Fix</h2>
+<p>Rename <code>library/arxiv-2111.06645/</code> to <code>library/arxiv-2304.09377v2/</code>, correct
+its <code>structure.json</code> metadata.arxiv stamp, and update
+<code>references.ts:6698-6704</code> (<code>docId</code>, <code>dir</code>, <code>pdf</code>, <code>library.arxiv</code>). Mechanical
+and low-risk; no content block cites the directory path directly.</p>
+<h2>Detection shape worth generalising</h2>
+<p>The stamp is derived from page-1 text (<code>pdf-structure.py</code> prefers the arXiv
+margin stamp over DocInfo, deliberately and for good reasons). This document
+presumably carries a stale or cited stamp on its first page. A cheap guard:
+assert that <code>metadata.arxiv.id</code> is consistent with the PDF <strong>filename</strong> where
+the filename itself looks like an arXiv id, and flag the mismatch rather than
+silently preferring one. Nothing in the corpus checks this.</p>
+<p>Closed post-merge: landed on origin/main in PR #9342 (74429fd5f00).</p>
+
+</section>
+</body>
+</html>

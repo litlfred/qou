@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh &amp; guard atomic witness writes (qou-lz8f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lz8f",
+  "dcterms:title": "Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh & guard atomic witness writes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-13T17:29:26Z",
+  "dcterms:modified": "2026-11-29T10:25:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lz8f--a-producer-that-cannot-serialize-an-mpf-destroys-i.md"
+  },
+  "dcterms:description": "## The defect, measured\n\n`computations/binding_ladder_catalog.py` on `main`:\n\n    $ python3 binding_ladder_catalog.py\n    TypeError: Object of type mpf is not JSON serializable\n    exit 1\n    witness: 7352 bytes -> 491 bytes\n\nIt dies at `\"B_AME_MeV\"` on the first isotope. **The failure is destructive,\nnot merely unsuccessful**, and that is the property that makes this class\nworth its own bean: the corpus witness idiom is\n\n    with open(out_path, \"w\") as fp:\n        json.dump(out, fp, indent=2)\n\nand `open(..., \"w\")` **truncates the file before `json.dump` can raise**. So\nevery run of a producer in this state deletes 93 % of its own recorded output.\n\nFIXED for this producer (PR #7318, commit `a12aee299b0`): carry `mpf` end to\nend, serialize via `_precision.fmt` — which the file had imported and never\nused. 114 raw-float64 fields drained to 0 as a side effect.\n\n## Nobody wrote this bug — it arrives from upstream\n\nTwo *correct* precision fixes made the values `mpf` and neither re-ran the\nconsumer:\n\n| commit | change | effect here |\n|---|---|---|\n| `70ae502091a` (`qou-psjm`, 2026-09-05) | 372 AME/CODATA literals -> registry, 178 files | **fatal** — line 152 `\"B_AME_MeV\": B_AME` had no cast |\n| `2b74577a65d` (`qou-ckbv`, 2026-08-30) | volume registry -> `mpf` | absorbed by line 154's `float(leading)` |\n\n## Why this is NOT covered by qou-geqa, and what that says\n\n`qou-geqa` (\"24 producers on main cannot complete\") ran a\n`PYTHONPATH`-equipped runner, corrected 14 crashes down to 2 real defects, and\nrecorded **\"count closes at 0 outstanding\"** on **2026-08-24**.\n`binding_ladder_catalog` is not named in it — correctly, because it did not\nbreak until **2026-09-05**.\n\n**So the class REFILLS.** A crash census is a photograph, and every\nmpf-lifting pass that does not re-run its consumers takes a new one out of\ndate. Same shape as `qou-ldwx` (\"main's inherited ratchet red is a RECURRING\nsource, not one file\"). A closed count here means *drained on that date*, never\n*fixed*.\n\n## The detector, and the false-alarm flood it started as\n\n[`computations/audits/mpf_json_encoder_audit.py`](computations/audits/mpf_json_encoder_audit.py),\ncommit `26b8dea2e51`.\n\n**Static by necessity — this is the load-bearing constraint.** You cannot\nscreen for the bug by running the candidates, because running them is what\ndoes the damage.\n\n**First attempt was useless and the module docstring records it.** Keying \"can\nhold an mpf\" on `import mpmath` flagged essentially every producer in the tree.\nThat is a false-alarm flood, and it ends a search as effectively as a false\nall-clear — it is the over-matching twin of the detector-blindness taxonomy's\nrow 40.\n\nThe fix was to target the regression **vector** rather than the capability:\n\n    196   python files touched by 70ae502091a + 2b74577a65d\n     38   of those, serializing via json.dump* with NO default=\n\n38 is tractable, and it contains `binding_ladder_catalog` — the case\nindependently proved broken, which is the only calibration the filter has.\n\n`default=str` is the corpus's existing escape hatch and is why sibling\nproducers with identical imports survive; `adjacent_vs_full_probe` is the\nworked example (`json.dumps(witness, indent=2, default=str)`).\n\n## What is NOT established\n\n**A candidate is not a proof.** The `mpf` must actually reach the dumped\nobject, which depends on control flow the audit does not follow. Of the 38,\nexactly **1 is confirmed** (this one). The other 37 are unverified.\n\nThe audit is also scoped to the two named commits. A producer broken by some\n*third* mpf-lifting pass is outside its filter and this bean does not claim\notherwise.\n\n## Next\n\nVerify the 37, one at a time, using the protocol in the docstring:\n\n    cp <witness> /tmp/backup.json       # or rely on git being clean\n    python3 <producer>                  # observe\n    git checkout -- computations/       # restore EVERYTHING, not one file --\n                                        # producers write sibling witnesses\n\nBudget the run: some are long-compute, and a timeout is not a verdict.\nClassify honestly as CONFIRMED / clean / undecided-on-timeout.\n\nConsider also whether the real fix is upstream of all 38: a shared\n`json.dump(..., default=fmt)` helper, so an mpf lift can never again reach a\nproducer that cannot write it. That is a design change and an owner call, not\nan idle-pass action.\n\n\n## VERIFIED 2026-09-13 — all 37 run; 4 more are broken, 29 are clean\n\nRan every candidate with a 75 s timeout and `git checkout -- computations/`\nafter **each** run. The harness refuses to start on a dirty tree, and its\nguard fired for real once (a leftover from a run whose restore could not\ncomplete). Final tree: CLEAN.\n\n    29  clean\n     4  CONFIRMED-BROKEN      <- destroying their own witness on every run\n     3  TIMEOUT (undecided)\n     1  exit 77 (by design)\n\n**The 4 confirmed:**\n\n    computations/binding_bring_enhancement_compare.py\n    computations/deltalambda/deltalambda_extensivity_gap_synthesis_probe.py\n    computations/probes/he3_brane_tower_structural_gap.py\n    computations/sweeps/low_isotope_binding_sweep.py     <- FIXED, 029254b6492\n\nPlus `binding_ladder_catalog` already fixed, so **5 broken out of 38\ncandidates — a 13 % hit rate** for the static filter. Stated as the filter's\nprecision, not as a success rate.\n\n**Two entries I first recorded as `other-crash` were MY CONTAINER, not their\ncode.** `option_e_canonical_reeb_v5` and `option_e_deuteron_delta_lambda_probe_v2`\ndied on `OSError: [Errno 28] No space left on device`; the session was at\n**1.2 MB free**. Both re-run **clean** after cleanup. Recorded because\n\"crashed under measurement\" and \"is broken\" are different claims and only one\nof them was true.\n\n*(The disk itself: 5.52 GiB of git `tmp_pack_*` garbage from a single\ninterrupted fetch on Sep 5, which `git count-objects` labels garbage outright.\nRemoving it took 1.2 MB -> 5.7 GB. Unrelated to this bean but it is what the\ntwo false crashes were.)*\n\n**3 undecided, and a timeout is not a verdict:** `canonical_tower`,\n`mass_at_3A_proper`, `q_beta_complex_q_test1_phaseA` all exceeded 75 s. Re-run\nwith a real budget before calling them either way.\n\n**`hyperbolic_volume_literal_audit` exits 77 by design** — an audit reporting\nfindings through its exit code. Not a defect; AGENTS.md's \"a non-zero exit is\nnot a defect\" case.\n\n## What the low_isotope_binding_sweep fix showed, which generalises\n\nIts `M_E_MEV = float(_M_E_MEV_MP)` carried the comment *\"coerced to float for\njson-serialisable arithmetic in this script\"*. **The workaround for\nmpf-unserialisability was to put the COMPUTE on float64** — and it is what\nleft the producer defenceless when a second mpf arrived without the same\ncoercion.\n\nSo this bean's class has a companion: not only \"producers that crash on mpf\",\nbut **\"producers that were downcast to avoid crashing on mpf\"**. The second\ngroup does not crash, is invisible to this audit, and is quietly computing at\nf64. Measured on the one case: the coercion moved `M_E_MEV` by **exactly 0.0**,\nso it was buying nothing even on its own terms.\n\nThat is an argument for the shared-serializer fix at the top of this bean —\na `json.dump(..., default=fmt)` helper would remove the incentive for both\ngroups. Still an owner call.\n\n\n## 2026-09-13, later — all 4 fixed; the class is closed at 5 of 38\n\n    binding_ladder_catalog                     114 -> 0    a12aee299b0\n    sweeps/low_isotope_binding_sweep           102 -> 21   029254b6492\n    probes/he3_brane_tower_structural_gap        5 -> 0    5e2726c3c39\n    binding_bring_enhancement_compare           39 -> 27   5e2726c3c39\n    deltalambda/..._extensivity_gap_synthesis  SOURCE ONLY 5e2726c3c39\n\nEvery move in the four regenerated witnesses is the AME registry value\nagainst the old hand-typed literal (8.99e-8 to 4.10e-7), reaching them for\nthe first time because their producers had been crashing. No verdict moves.\n\n## Two mechanics worth carrying forward\n\n**`isinstance(o, mp.mpf)` is not portable across these producers.**\n`deltalambda_extensivity_gap_synthesis_probe` does `from mpmath import mp,\nmpf, fabs`, where `mp` is mpmath's CONTEXT object, not the module. The test\nthere has to be the directly-imported `mpf`. Two of the four import the\nmodule and one does not, so a copy-pasted `_ser` would have been silently\nwrong in exactly one place.\n\n**A producer can have more than one dump site, and the fatal one may not be\nthe write.** `he3_brane_tower_structural_gap` also does\n`print(\"structural diagnosis:\", json.dumps(structural, ...))`, holding the\nsame mpf, which dies BEFORE the witness write is reached.\n\n## The one I did NOT regenerate, and why\n\n`deltalambda_extensivity_gap_synthesis`'s regenerated witness moves\n`B_base_MeV` for tritium **1.2648 -> 0.3209 (4x)**, `mu_ext_target`\n6.71 -> 26.43, `err_pct` -85.1 -> -96.2.\n\n**Not the fix.** The producer diff is one import, one `_ser` and one call\nsite; zero arithmetic. Its own line 138 already does `float(B_base)`, so\n`_ser` touches only `B_AME_MeV` there -- 2 fields.\n\nIt is **9 days of import-cone drift**: last written 2026-09-04 by\n`831980f1ce6` (\"the nine y_lambda consumers re-run\"), broken by\n`70ae502091a` the next day, and the y_lambda chain has moved since --\n`qou-za3q`'s Wenzl ruling landed on main this morning. Propagating a 4x move\nin a published Delta_lambda magnitude belongs to that arc, not to an idle\npass. Source fix landed; witness left as recorded.\n\n**Whoever picks that up: check it against the Wenzl ruling first**, since\nAGENTS.md now records that re-weighting with the real Wenzl bridge FLIPS the\nsign of P_total at A=3 and A=4.\n\n## Separate defect found in that file, NOT fixed (Delta_lambda arc)\n\nIts numerology-guard **print is hardcoded** --\n\n    \"4He doubly-magic needs the largest, 9.31; 3He the smallest, 3.29\"\n\n-- against the table the same run computes, **8.19 / 26.43 / 19.19 / 28.80**.\nNot a rounding difference; the prose asserts a *non-monotone ordering claim*\n(\"3He the smallest\") that its own numbers no longer support. Same class as\nthe convention-C `c_k` analysis script whose hardcoded prose disagreed with\nits computed table by six orders of magnitude.\n\n## Final population accounting\n\n    38  candidates from the regression vector\n     5  CONFIRMED broken (13 % filter precision) -- ALL FIXED\n    29  clean\n     3  undecided on a 75 s timeout: canonical_tower, mass_at_3A_proper,\n        q_beta_complex_q_test1_phaseA -- a timeout is not a verdict\n     1  exit 77 by design (hyperbolic_volume_literal_audit reports findings\n        through its exit code)\n\n**The audit is scoped to two commits and this bean does not claim more.** A\nproducer broken by some third mpf-lifting pass is outside the filter. The\nstanding recommendation is unchanged and still an owner call: a shared\n`json.dump(..., default=fmt)` helper would close the class rather than its\ncurrent members, and would also remove the incentive for the *companion*\nclass -- producers DOWNCAST to avoid the crash, which do not fail, are\ninvisible here, and quietly compute at f64.\n\n\n## 2026-09-14 — a SIXTH broken producer, and it is a DIFFERENT class\n\n`brane_tower_isospin_diagnosis` exits 1 in 3.2 s with\n`TypeError: unhashable type: 'dict'` at\n`phi_vals = [float(Phi_q(v)) for v in vols]`.\n\n**This bean's audit cannot see it, correctly.** The five here die at\n`json.dump`; this one dies **before writing** — 0 files touched, so it is\n**non-destructive**. `mpf_json_encoder_audit` keys on serialization and this\nis a *call-signature* failure, so the miss is a scope boundary, not a blind\nspot.\n\n**Same half-done shape as everything else in this arc, though.**\n`atom_per_generator_volumes` used to return a bare scalar per generator and\nnow returns a dict (`std`/`sym`/`alt`/`full`, values as decimal strings).\n`abs_mpf` in that same file was adapted —\n\n    x = v[\"full\"] if isinstance(v, dict) else v\n\n— and the line that uses it, `abs_vols = [...]`, is *immediately above* the\nline that passes the raw dict to `Phi_q`. **One line adapted, its neighbour\nnot.** Fixed in `ce2eef20bf1` by factoring the unwrap into `scalar_mpf()` so\nthe two callers cannot drift apart again; `full` is not a choice I made, it\nis the one `abs_mpf` already made.\n\n**Its witness is NOT regenerated** — a re-run moves `phi_q_per_gen` by up to\n**rel 23.92** and `sum_phi_q` by 14.47 across 90 fields, because the witness\npredates the API change entirely. Those numbers are the *subject* of the\ndocument (the −737 MeV Φ_q pathology), so restating them belongs to the\nΦ_q / Li_2^q migration arc.\n\n## The class the audit CAN see is unchanged: still 5, still all fixed\n\nNothing new found in that class. What this adds is the boundary: **\"a\nproducer broken by an upstream change\" is strictly larger than \"a producer\nthat cannot serialize an mpf\"**, and the second is the only part with a\ndetector. The general population is producers that have not been run since\nsomething upstream of them changed shape — signature, return type, or\nvalue — and the only screen that finds those is running them.\n\nWhich this session has been doing one at a time, as screen step (d) of the\ndrain: baseline the unmodified producer BEFORE editing. That step has now\nproduced four separate findings it was not looking for (`adjacent-vs-full`'s\n270-field drift, `deltalambda_extensivity`'s 4×, this one's 24×, and this\ncrash). **It is the highest-yield step in the screen and it costs one run.**\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-9nnz`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n\n## Round 48 Execution Update (2026-11-16, PR #8161)\n\n- **PR:** https://github.com/litlfred/qou/pull/8161 (`38bc15fe7214bb6951d6acb18fa8c8d7d32d5225`)\n- **Action taken:**\n  - Updated `computations/audits/mpf_json_encoder_audit.py` so `_analyse_source` recognises sanitizer-wrapped payloads (`json.dumps(_ser(witness), ...)` / `json.dump(_ser(wit), ...)`, the repair idiom across the 5 confirmed producers in `qou-lz8f`), excludes `.claude`/`.lake` worktrees, and supports `--self-test` / `--selftest`.\n- **Status:** Kept `in-progress` pending PR #8161 merge and owner review.\n\n\n## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)\n- **Landed on `origin/main`:** All 5 confirmed witness-destroying producers among the 38 static candidates (`a12aee299b0`, `5b9a15d6e67`, `6c9fbbfb64b`, `41d3d523391`) plus `brane_tower_isospin_diagnosis.py` (`47d61f4b857`) are fixed on `origin/main`, and `computations/audits/mpf_json_encoder_audit.py` is committed.\n- **Surviving open sub-problem:** Land the `_ser(...)` sanitizer recognizer + `--self-test` in `computations/audits/mpf_json_encoder_audit.py` (open PR `#8161`), wire it into `scripts/precision-gates.sh`, and route raw `open(out, 'w') + json.dump` callers through atomic write-then-rename so serialization errors cannot truncate committed witnesses.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-lz8f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh &amp; guard atomic witness writes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lz8f--a-producer-that-cannot-serialize-an-mpf-destroys-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lz8f--a-producer-that-cannot-serialize-an-mpf-destroys-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lz8f</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T17:29:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect, measured</h2>
+<p><code>computations/binding_ladder_catalog.py</code> on <code>main</code>:</p>
+<pre><code>$ python3 binding_ladder_catalog.py
+TypeError: Object of type mpf is not JSON serializable
+exit 1
+witness: 7352 bytes -> 491 bytes
+</code></pre>
+<p>It dies at <code>"B_AME_MeV"</code> on the first isotope. <strong>The failure is destructive,
+not merely unsuccessful</strong>, and that is the property that makes this class
+worth its own bean: the corpus witness idiom is</p>
+<pre><code>with open(out_path, "w") as fp:
+    json.dump(out, fp, indent=2)
+</code></pre>
+<p>and <code>open(..., "w")</code> <strong>truncates the file before <code>json.dump</code> can raise</strong>. So
+every run of a producer in this state deletes 93 % of its own recorded output.</p>
+<p>FIXED for this producer (PR #7318, commit <code>a12aee299b0</code>): carry <code>mpf</code> end to
+end, serialize via <code>_precision.fmt</code> — which the file had imported and never
+used. 114 raw-float64 fields drained to 0 as a side effect.</p>
+<h2>Nobody wrote this bug — it arrives from upstream</h2>
+<p>Two <em>correct</em> precision fixes made the values <code>mpf</code> and neither re-ran the
+consumer:</p>
+<table>
+<thead>
+<tr>
+<th>commit</th>
+<th>change</th>
+<th>effect here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>70ae502091a</code> (<code>qou-psjm</code>, 2026-09-05)</td>
+<td>372 AME/CODATA literals -> registry, 178 files</td>
+<td><strong>fatal</strong> — line 152 <code>"B_AME_MeV": B_AME</code> had no cast</td>
+</tr>
+<tr>
+<td><code>2b74577a65d</code> (<code>qou-ckbv</code>, 2026-08-30)</td>
+<td>volume registry -> <code>mpf</code></td>
+<td>absorbed by line 154's <code>float(leading)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Why this is NOT covered by qou-geqa, and what that says</h2>
+<p><code>qou-geqa</code> ("24 producers on main cannot complete") ran a
+<code>PYTHONPATH</code>-equipped runner, corrected 14 crashes down to 2 real defects, and
+recorded <strong>"count closes at 0 outstanding"</strong> on <strong>2026-08-24</strong>.
+<code>binding_ladder_catalog</code> is not named in it — correctly, because it did not
+break until <strong>2026-09-05</strong>.</p>
+<p><strong>So the class REFILLS.</strong> A crash census is a photograph, and every
+mpf-lifting pass that does not re-run its consumers takes a new one out of
+date. Same shape as <code>qou-ldwx</code> ("main's inherited ratchet red is a RECURRING
+source, not one file"). A closed count here means <em>drained on that date</em>, never
+<em>fixed</em>.</p>
+<h2>The detector, and the false-alarm flood it started as</h2>
+<p><a href="computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a>,
+commit <code>26b8dea2e51</code>.</p>
+<p><strong>Static by necessity — this is the load-bearing constraint.</strong> You cannot
+screen for the bug by running the candidates, because running them is what
+does the damage.</p>
+<p><strong>First attempt was useless and the module docstring records it.</strong> Keying "can
+hold an mpf" on <code>import mpmath</code> flagged essentially every producer in the tree.
+That is a false-alarm flood, and it ends a search as effectively as a false
+all-clear — it is the over-matching twin of the detector-blindness taxonomy's
+row 40.</p>
+<p>The fix was to target the regression <strong>vector</strong> rather than the capability:</p>
+<pre><code>196   python files touched by 70ae502091a + 2b74577a65d
+ 38   of those, serializing via json.dump* with NO default=
+</code></pre>
+<p>38 is tractable, and it contains <code>binding_ladder_catalog</code> — the case
+independently proved broken, which is the only calibration the filter has.</p>
+<p><code>default=str</code> is the corpus's existing escape hatch and is why sibling
+producers with identical imports survive; <code>adjacent_vs_full_probe</code> is the
+worked example (<code>json.dumps(witness, indent=2, default=str)</code>).</p>
+<h2>What is NOT established</h2>
+<p><strong>A candidate is not a proof.</strong> The <code>mpf</code> must actually reach the dumped
+object, which depends on control flow the audit does not follow. Of the 38,
+exactly <strong>1 is confirmed</strong> (this one). The other 37 are unverified.</p>
+<p>The audit is also scoped to the two named commits. A producer broken by some
+<em>third</em> mpf-lifting pass is outside its filter and this bean does not claim
+otherwise.</p>
+<h2>Next</h2>
+<p>Verify the 37, one at a time, using the protocol in the docstring:</p>
+<pre><code>cp &#x3C;witness> /tmp/backup.json       # or rely on git being clean
+python3 &#x3C;producer>                  # observe
+git checkout -- computations/       # restore EVERYTHING, not one file --
+                                    # producers write sibling witnesses
+</code></pre>
+<p>Budget the run: some are long-compute, and a timeout is not a verdict.
+Classify honestly as CONFIRMED / clean / undecided-on-timeout.</p>
+<p>Consider also whether the real fix is upstream of all 38: a shared
+<code>json.dump(..., default=fmt)</code> helper, so an mpf lift can never again reach a
+producer that cannot write it. That is a design change and an owner call, not
+an idle-pass action.</p>
+<h2>VERIFIED 2026-09-13 — all 37 run; 4 more are broken, 29 are clean</h2>
+<p>Ran every candidate with a 75 s timeout and <code>git checkout -- computations/</code>
+after <strong>each</strong> run. The harness refuses to start on a dirty tree, and its
+guard fired for real once (a leftover from a run whose restore could not
+complete). Final tree: CLEAN.</p>
+<pre><code>29  clean
+ 4  CONFIRMED-BROKEN      &#x3C;- destroying their own witness on every run
+ 3  TIMEOUT (undecided)
+ 1  exit 77 (by design)
+</code></pre>
+<p><strong>The 4 confirmed:</strong></p>
+<pre><code>computations/binding_bring_enhancement_compare.py
+computations/deltalambda/deltalambda_extensivity_gap_synthesis_probe.py
+computations/probes/he3_brane_tower_structural_gap.py
+computations/sweeps/low_isotope_binding_sweep.py     &#x3C;- FIXED, 029254b6492
+</code></pre>
+<p>Plus <code>binding_ladder_catalog</code> already fixed, so <strong>5 broken out of 38
+candidates — a 13 % hit rate</strong> for the static filter. Stated as the filter's
+precision, not as a success rate.</p>
+<p><strong>Two entries I first recorded as <code>other-crash</code> were MY CONTAINER, not their
+code.</strong> <code>option_e_canonical_reeb_v5</code> and <code>option_e_deuteron_delta_lambda_probe_v2</code>
+died on <code>OSError: [Errno 28] No space left on device</code>; the session was at
+<strong>1.2 MB free</strong>. Both re-run <strong>clean</strong> after cleanup. Recorded because
+"crashed under measurement" and "is broken" are different claims and only one
+of them was true.</p>
+<p><em>(The disk itself: 5.52 GiB of git <code>tmp_pack_*</code> garbage from a single
+interrupted fetch on Sep 5, which <code>git count-objects</code> labels garbage outright.
+Removing it took 1.2 MB -> 5.7 GB. Unrelated to this bean but it is what the
+two false crashes were.)</em></p>
+<p><strong>3 undecided, and a timeout is not a verdict:</strong> <code>canonical_tower</code>,
+<code>mass_at_3A_proper</code>, <code>q_beta_complex_q_test1_phaseA</code> all exceeded 75 s. Re-run
+with a real budget before calling them either way.</p>
+<p><strong><code>hyperbolic_volume_literal_audit</code> exits 77 by design</strong> — an audit reporting
+findings through its exit code. Not a defect; AGENTS.md's "a non-zero exit is
+not a defect" case.</p>
+<h2>What the low_isotope_binding_sweep fix showed, which generalises</h2>
+<p>Its <code>M_E_MEV = float(_M_E_MEV_MP)</code> carried the comment <em>"coerced to float for
+json-serialisable arithmetic in this script"</em>. <strong>The workaround for
+mpf-unserialisability was to put the COMPUTE on float64</strong> — and it is what
+left the producer defenceless when a second mpf arrived without the same
+coercion.</p>
+<p>So this bean's class has a companion: not only "producers that crash on mpf",
+but <strong>"producers that were downcast to avoid crashing on mpf"</strong>. The second
+group does not crash, is invisible to this audit, and is quietly computing at
+f64. Measured on the one case: the coercion moved <code>M_E_MEV</code> by <strong>exactly 0.0</strong>,
+so it was buying nothing even on its own terms.</p>
+<p>That is an argument for the shared-serializer fix at the top of this bean —
+a <code>json.dump(..., default=fmt)</code> helper would remove the incentive for both
+groups. Still an owner call.</p>
+<h2>2026-09-13, later — all 4 fixed; the class is closed at 5 of 38</h2>
+<pre><code>binding_ladder_catalog                     114 -> 0    a12aee299b0
+sweeps/low_isotope_binding_sweep           102 -> 21   029254b6492
+probes/he3_brane_tower_structural_gap        5 -> 0    5e2726c3c39
+binding_bring_enhancement_compare           39 -> 27   5e2726c3c39
+deltalambda/..._extensivity_gap_synthesis  SOURCE ONLY 5e2726c3c39
+</code></pre>
+<p>Every move in the four regenerated witnesses is the AME registry value
+against the old hand-typed literal (8.99e-8 to 4.10e-7), reaching them for
+the first time because their producers had been crashing. No verdict moves.</p>
+<h2>Two mechanics worth carrying forward</h2>
+<p><strong><code>isinstance(o, mp.mpf)</code> is not portable across these producers.</strong>
+<code>deltalambda_extensivity_gap_synthesis_probe</code> does <code>from mpmath import mp, mpf, fabs</code>, where <code>mp</code> is mpmath's CONTEXT object, not the module. The test
+there has to be the directly-imported <code>mpf</code>. Two of the four import the
+module and one does not, so a copy-pasted <code>_ser</code> would have been silently
+wrong in exactly one place.</p>
+<p><strong>A producer can have more than one dump site, and the fatal one may not be
+the write.</strong> <code>he3_brane_tower_structural_gap</code> also does
+<code>print("structural diagnosis:", json.dumps(structural, ...))</code>, holding the
+same mpf, which dies BEFORE the witness write is reached.</p>
+<h2>The one I did NOT regenerate, and why</h2>
+<p><code>deltalambda_extensivity_gap_synthesis</code>'s regenerated witness moves
+<code>B_base_MeV</code> for tritium <strong>1.2648 -> 0.3209 (4x)</strong>, <code>mu_ext_target</code>
+6.71 -> 26.43, <code>err_pct</code> -85.1 -> -96.2.</p>
+<p><strong>Not the fix.</strong> The producer diff is one import, one <code>_ser</code> and one call
+site; zero arithmetic. Its own line 138 already does <code>float(B_base)</code>, so
+<code>_ser</code> touches only <code>B_AME_MeV</code> there -- 2 fields.</p>
+<p>It is <strong>9 days of import-cone drift</strong>: last written 2026-09-04 by
+<code>831980f1ce6</code> ("the nine y_lambda consumers re-run"), broken by
+<code>70ae502091a</code> the next day, and the y_lambda chain has moved since --
+<code>qou-za3q</code>'s Wenzl ruling landed on main this morning. Propagating a 4x move
+in a published Delta_lambda magnitude belongs to that arc, not to an idle
+pass. Source fix landed; witness left as recorded.</p>
+<p><strong>Whoever picks that up: check it against the Wenzl ruling first</strong>, since
+AGENTS.md now records that re-weighting with the real Wenzl bridge FLIPS the
+sign of P_total at A=3 and A=4.</p>
+<h2>Separate defect found in that file, NOT fixed (Delta_lambda arc)</h2>
+<p>Its numerology-guard <strong>print is hardcoded</strong> --</p>
+<pre><code>"4He doubly-magic needs the largest, 9.31; 3He the smallest, 3.29"
+</code></pre>
+<p>-- against the table the same run computes, <strong>8.19 / 26.43 / 19.19 / 28.80</strong>.
+Not a rounding difference; the prose asserts a <em>non-monotone ordering claim</em>
+("3He the smallest") that its own numbers no longer support. Same class as
+the convention-C <code>c_k</code> analysis script whose hardcoded prose disagreed with
+its computed table by six orders of magnitude.</p>
+<h2>Final population accounting</h2>
+<pre><code>38  candidates from the regression vector
+ 5  CONFIRMED broken (13 % filter precision) -- ALL FIXED
+29  clean
+ 3  undecided on a 75 s timeout: canonical_tower, mass_at_3A_proper,
+    q_beta_complex_q_test1_phaseA -- a timeout is not a verdict
+ 1  exit 77 by design (hyperbolic_volume_literal_audit reports findings
+    through its exit code)
+</code></pre>
+<p><strong>The audit is scoped to two commits and this bean does not claim more.</strong> A
+producer broken by some third mpf-lifting pass is outside the filter. The
+standing recommendation is unchanged and still an owner call: a shared
+<code>json.dump(..., default=fmt)</code> helper would close the class rather than its
+current members, and would also remove the incentive for the <em>companion</em>
+class -- producers DOWNCAST to avoid the crash, which do not fail, are
+invisible here, and quietly compute at f64.</p>
+<h2>2026-09-14 — a SIXTH broken producer, and it is a DIFFERENT class</h2>
+<p><code>brane_tower_isospin_diagnosis</code> exits 1 in 3.2 s with
+<code>TypeError: unhashable type: 'dict'</code> at
+<code>phi_vals = [float(Phi_q(v)) for v in vols]</code>.</p>
+<p><strong>This bean's audit cannot see it, correctly.</strong> The five here die at
+<code>json.dump</code>; this one dies <strong>before writing</strong> — 0 files touched, so it is
+<strong>non-destructive</strong>. <code>mpf_json_encoder_audit</code> keys on serialization and this
+is a <em>call-signature</em> failure, so the miss is a scope boundary, not a blind
+spot.</p>
+<p><strong>Same half-done shape as everything else in this arc, though.</strong>
+<code>atom_per_generator_volumes</code> used to return a bare scalar per generator and
+now returns a dict (<code>std</code>/<code>sym</code>/<code>alt</code>/<code>full</code>, values as decimal strings).
+<code>abs_mpf</code> in that same file was adapted —</p>
+<pre><code>x = v["full"] if isinstance(v, dict) else v
+</code></pre>
+<p>— and the line that uses it, <code>abs_vols = [...]</code>, is <em>immediately above</em> the
+line that passes the raw dict to <code>Phi_q</code>. <strong>One line adapted, its neighbour
+not.</strong> Fixed in <code>ce2eef20bf1</code> by factoring the unwrap into <code>scalar_mpf()</code> so
+the two callers cannot drift apart again; <code>full</code> is not a choice I made, it
+is the one <code>abs_mpf</code> already made.</p>
+<p><strong>Its witness is NOT regenerated</strong> — a re-run moves <code>phi_q_per_gen</code> by up to
+<strong>rel 23.92</strong> and <code>sum_phi_q</code> by 14.47 across 90 fields, because the witness
+predates the API change entirely. Those numbers are the <em>subject</em> of the
+document (the −737 MeV Φ_q pathology), so restating them belongs to the
+Φ_q / Li_2^q migration arc.</p>
+<h2>The class the audit CAN see is unchanged: still 5, still all fixed</h2>
+<p>Nothing new found in that class. What this adds is the boundary: <strong>"a
+producer broken by an upstream change" is strictly larger than "a producer
+that cannot serialize an mpf"</strong>, and the second is the only part with a
+detector. The general population is producers that have not been run since
+something upstream of them changed shape — signature, return type, or
+value — and the only screen that finds those is running them.</p>
+<p>Which this session has been doing one at a time, as screen step (d) of the
+drain: baseline the unmodified producer BEFORE editing. That step has now
+produced four separate findings it was not looking for (<code>adjacent-vs-full</code>'s
+270-field drift, <code>deltalambda_extensivity</code>'s 4×, this one's 24×, and this
+crash). <strong>It is the highest-yield step in the screen and it costs one run.</strong></p>
+<h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
+<p>Parent <code>(none)</code> → <code>qou-9nnz</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>Action taken:</strong>
+<ul>
+<li>Updated <code>computations/audits/mpf_json_encoder_audit.py</code> so <code>_analyse_source</code> recognises sanitizer-wrapped payloads (<code>json.dumps(_ser(witness), ...)</code> / <code>json.dump(_ser(wit), ...)</code>, the repair idiom across the 5 confirmed producers in <code>qou-lz8f</code>), excludes <code>.claude</code>/<code>.lake</code> worktrees, and supports <code>--self-test</code> / <code>--selftest</code>.</li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+</ul>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<ul>
+<li><strong>Landed on <code>origin/main</code>:</strong> All 5 confirmed witness-destroying producers among the 38 static candidates (<code>a12aee299b0</code>, <code>5b9a15d6e67</code>, <code>6c9fbbfb64b</code>, <code>41d3d523391</code>) plus <code>brane_tower_isospin_diagnosis.py</code> (<code>47d61f4b857</code>) are fixed on <code>origin/main</code>, and <code>computations/audits/mpf_json_encoder_audit.py</code> is committed.</li>
+<li><strong>Surviving open sub-problem:</strong> Land the <code>_ser(...)</code> sanitizer recognizer + <code>--self-test</code> in <code>computations/audits/mpf_json_encoder_audit.py</code> (open PR <code>#8161</code>), wire it into <code>scripts/precision-gates.sh</code>, and route raw <code>open(out, 'w') + json.dump</code> callers through atomic write-then-rename so serialization errors cannot truncate committed witnesses.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

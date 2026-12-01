@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o0z5",
+  "dcterms:title": "[SKILLS2 S12] Write the 21 qou overlays",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:51Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7vh1/",
+    "dcterms:identifier": "qou-7vh1",
+    "dcterms:title": "Migration: skills, processes, rulings and agent guidance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o0z5--skills2-s12-4-s12-write-the-21-qou-overlays-each-b.md"
+  },
+  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S12. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n4. S12 Write the 21 qou overlays. Each becomes `qou/<name>` with a base pointer, holding only qou data and examples. Done when: the union of base and overlay covers every line of the old qou copy (a line-coverage check), with zero math text changed. Size L. Depends on S11 and GAP-1.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}

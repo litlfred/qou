@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying (qou-4w5b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4w5b",
+  "dcterms:title": "GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T09:09:13Z",
+  "dcterms:modified": "2026-10-04T15:20:38Z",
+  "dcterms:requires": [
+    {
+      "@id": "../qou-md01/",
+      "dcterms:identifier": "qou-md01",
+      "dcterms:title": "TRAP: merge endpoint 500s DETERMINISTICALLY when rebase-merging a branch that carries merge commits — not the retryable 5xx of qou-4w5b"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4w5b--create-pull-request-500s-with-a-long-body-create-s.md"
+  },
+  "dcterms:description": "## Measured 2026-09-13, opening #7281\n\n`mcp__github__create_pull_request` against `litlfred/qou` returned a server error\n**three times in a row** when called with a long `body`, and succeeded instantly\nwith a short one. Same head branch, same title, same base, same session, within\nabout two minutes.\n\n| attempt | body | result |\n|---|---|---|\n| 1 | ~4.4 KB (tables, em-dashes, blob URLs, emoji) | `500` |\n| 2 | ~4.2 KB (same, blob URLs stripped) | `502 Server Error` |\n| 3 | ~3.9 KB (same, unicode arrows -> ASCII) | `500` |\n| 4 | **95 bytes**, one plain sentence | **created — #7281** |\n| 5 | `update_pull_request` with attempt-3's body verbatim | **applied** |\n\n`list_pull_requests` after each failure returned `[]`, so the failures were\ngenuine no-ops, not partial successes — unlike the rule-8a undraft case, where a\nrate-limit error can accompany a title/body write that DID land. Check anyway\nbefore re-sending; do not assume from this row.\n\n## The workaround, which is solid whatever the cause\n\n**Create with a one-line stub body, then `update_pull_request` with the real\nbody.** Attempt 5 proves the update path takes content the create path refused,\nso nothing is lost — the PR ends up with the full body either way, one extra\ncall. This is NOT close-and-reopen and does not touch the GraphQL limiter.\n\n## 🛑 What is NOT established — do not quote this as \"long bodies fail\"\n\n**Size and content are confounded and this did not separate them.** Attempts\n1-3 share most of their prose; attempt 4 is 95 bytes of *entirely different*\ntext. So \"the create path chokes above some body size\" and \"a specific\ncharacter or construct present in all three and absent from the fourth\" are\nboth consistent with every observation here. I did not bisect.\n\nWhat would separate them, if it recurs and is worth the calls: create a throwaway\nPR with 4 KB of a single repeated ASCII character. Fails -> size. Succeeds ->\ncontent, and then bisect attempt 3.\n\nAlso unestablished: whether this is GitHub, the MCP github server, or the agent\nproxy. `curl \"$HTTPS_PROXY/__agentproxy/status\"` showed recent relay failures\nonly for `lakecache.blob.core.windows.net` (403 CONNECT, the Lean cache), none\nfor `api.github.com` — which is evidence against the proxy but not proof, since\na relayed 500 need not register as a relay failure.\n\n## Why it is worth a bean\n\nThe ALWAYS-PR rule puts a `create_pull_request` call at the start of every work\ntranche, and this repo's PR bodies are long by convention — the four-part frame\nAGENTS.md asks for does not fit in 95 bytes. So an agent hitting this meets it at\nthe moment it is least equipped to diagnose it, and the obvious readings are both\nwrong: it is not rate limiting (rule 8a is about the *undraft* GraphQL path and\nsays every REST path keeps working — create is REST and this IS a create), and\nretrying verbatim does not clear it (three attempts, ~2 min apart).\n\n\n## 🛑 CORRECTED within the hour — the create-vs-update split is WRONG, and it was mine\n\nThe section above says *\"the update path takes content the create path refused\"*\nand builds the whole workaround on that. **`update_pull_request` then failed the\nsame way**, on the very next long body I sent it:\n\n    PATCH /repos/litlfred/qou/pulls/7281 -> 502 Server Error\n\nConfirmed a genuine no-op by re-reading the PR — the body was unchanged. Then it\n**succeeded on a plain retry** with a body of the same order.\n\nFull series, both endpoints, one session, ~10 minutes:\n\n| # | call | body | result |\n|---|---|---|---|\n| 1 | create | ~4.4 KB | 500 |\n| 2 | create | ~4.2 KB | 502 |\n| 3 | create | ~3.9 KB | 500 |\n| 4 | create | **95 B** | **ok** |\n| 5 | update | ~4.2 KB | **ok** |\n| 6 | update | ~5.5 KB | 502 |\n| 7 | update | ~5.4 KB | **ok** |\n\n### What the corrected series actually supports\n\n**It is INTERMITTENT, and the endpoint is not the variable.** Rows 6 and 7 are the\nsame endpoint with near-identical bodies, minutes apart, one failing and one not.\nAny rule of the form \"endpoint X fails / endpoint Y works\" is refuted by rows 5-7\nalone.\n\n**Size is not a clean threshold either.** Row 3 failed at 3.9 KB while row 5\nsucceeded at 4.2 KB, so there is no single byte count separating pass from fail. A\nweak size *correlation* survives — every failure is above 3.9 KB and the only\nsub-KB call passed — but that is one data point at the small end, and with\nintermittency in play it may be luck rather than mechanism.\n\n**So I have not established a cause, and the earlier entry claimed a pattern from\ntwo points.** Rows 4 and 5 were read as \"create is broken, update is fine\". Row 6\nis the same call as row 5 and it failed. Two points are a line through anything.\n\n### The workaround that survives the correction\n\n**Retry.** It is intermittent, so the same call spaced out does land — row 7 is row\n6 retried. Creating with a stub body still helps, because it gets the PR *open*\n(the ALWAYS-PR artifact) on a call small enough to have never failed here, after\nwhich the body is a retryable edit rather than a blocker.\n\n**Always re-read before re-sending.** Every failure here was a true no-op, verified\nby `list_pull_requests` / `pull_request_read`. That is NOT guaranteed — AGENTS.md\nrule 8a records a sibling measuring `update_pull_request` returning an error while\nthe title and body writes **landed anyway**. Checking is one call and prevents a\ndouble write.\n\n### Still not established\n\nWhether this is GitHub, the MCP github server, or the agent proxy.\n`curl \"$HTTPS_PROXY/__agentproxy/status\"` showed recent relay failures only for\n`lakecache.blob.core.windows.net` (403 CONNECT, the Lean cache) and none for\n`api.github.com` — evidence against the proxy, not proof, since a relayed 5xx need\nnot register as a relay failure. The bisect proposed above (4 KB of one repeated\nASCII character) is now much weaker as a test: against an intermittent fault a\nsingle pass or fail decides nothing, and it would need repetition to say anything.\n\n\n## 🛑 SECOND correction, ~20 min later — a 5xx CAN accompany a mutation that SUCCEEDED\n\nThe correction above says *\"every failure here was a true no-op, verified by\n`list_pull_requests` / `pull_request_read`\"*, and treats the AGENTS.md rule-8a\npartial-success warning as a hazard this bean had not itself observed. **It has\nnow observed it.**\n\n    merge_pull_request(7281, merge_method=\"rebase\")\n      -> PUT /repos/litlfred/qou/pulls/7281/merge : 502 Server Error\n\n    pull_request_read(7281)  ->  \"merged\": true,\n                                 \"merged_at\": \"2026-09-13T09:33:21Z\",\n                                 \"merged_by\": \"litlfred\"\n\n`origin/main` confirms it independently: `79b86e3747`, `0f91a772bb`, `f8ea82f3ac`\nlanded as a clean 3-commit rebase, and\n`QOU/Mass/ProductionChainBondProduct.lean` is present at `origin/main`.\n\n### What this changes\n\n**The no-op property is NOT a property of this fault.** Rows 1-3 and 6 were\ngenuine no-ops; this one was a full success reported as a server error. So the\nfault surface is now: *create*, *update* and *merge*, intermittently, with the\nerror carrying **no information about whether the write happened**.\n\n**Retry-without-checking is therefore unsafe, not merely untidy.** On a merge a\nblind retry is harmless (the second call 405s on an already-merged PR). On\n`add_issue_comment` it would double-post. On `update_pull_request` it would\nre-apply a body — usually harmless, but \"usually\" is doing work there.\n\n### The rule, in its final form\n\n**Never infer from a 5xx that nothing happened. Re-read the resource, then decide.**\nThat is one REST call, it was already the bean's advice for a different reason,\nand it is the only step here that is correct under both outcomes. It is what\nprevented a blind merge-retry on this very call.\n\nRunning tally, one session, ~30 minutes, three endpoints:\n\n| # | call | body | HTTP | actually happened? |\n|---|---|---|---|---|\n| 1 | create | ~4.4 KB | 500 | no |\n| 2 | create | ~4.2 KB | 502 | no |\n| 3 | create | ~3.9 KB | 500 | no |\n| 4 | create | 95 B | 201 | yes |\n| 5 | update | ~4.2 KB | 200 | yes |\n| 6 | update | ~5.5 KB | 502 | **no** |\n| 7 | update | ~5.4 KB | 200 | yes |\n| 8 | **merge** | n/a | **502** | **YES** |\n\nRow 8 also kills the size story outright for anyone still entertaining it: a\nmerge request carries no body at all.\n---\n\n## INDEPENDENT CONFIRMATION 2026-09-13, opening #7280 (session 01QdzbDV, ~09:0x)\n\nSame defect, same hour, different session and different PR — reached before\nseeing this bean, so this is a genuine second observation rather than an echo.\nIt **agrees with every conclusion above**, including the one the title\ncorrects: update 5xxs on a long body too.\n\n| attempt | call | body | result |\n|---|---|---|---|\n| 1 | `create_pull_request` | ~6 KB, em-dash in TITLE, `draft: false` | `500` |\n| 2 | `create_pull_request` | same | `500` |\n| 3 | `create_pull_request` | **46 bytes**, em-dash in title, `draft: false` | `500` |\n| 4 | `create_pull_request` | 13 bytes, **ASCII title**, no `draft` field | **created — #7280** |\n| 5 | `update_pull_request` | ~6 KB | `500` |\n| 6 | `update_pull_request` | ~6 KB, retried verbatim | `500` |\n| 7 | `update_pull_request` | **~1.5 KB** | **applied** |\n| 8 | `add_issue_comment` | ~5 KB, same prose that 5xx'd as a body | **posted** |\n\n**What this adds to the rows above.**\n\n* **A bracketing pair on ONE PR.** #7280 accepted ~1.5 KB and rejected ~6 KB\n  minutes apart, so the size dependence is visible without varying the PR,\n  the branch or the session. That is the cleanest form of the observation\n  here.\n* **`add_issue_comment` is unaffected.** ~5 KB of the *same prose* that 5xx'd\n  as a PR body posted as a comment first try, and four more comments of\n  similar size followed. So the failure is specific to the pull-request body\n  field, not to the content or to the client.\n* **`request_copilot_review` also 5xx'd twice, then succeeded** on the third\n  try with no change of any kind. That endpoint carries no body at all, which\n  is evidence the 5xx is **partly time-varying** and not purely a function of\n  body size — a caveat neither of our runs can separate.\n\n**One thing I could NOT isolate, recorded so nobody quotes a cause.** My\nattempt 3 changed *two* things at once against attempt 4 — the em-dash in the\ntitle and the explicit `draft` field — so my create-side failures do not\ndiscriminate between them, and a 46-byte body failing while a 13-byte body\nsucceeded is more likely the time-variation above than a size effect. The\nrows above are the better create-side evidence; mine is the better\nupdate-side and comment-side evidence.\n\n**Same verification discipline, independently.** `list_pull_requests` after\neach create failure returned `[]`, and `pull_request_read` after the first\nupdate failure showed the body unchanged — so all of mine were genuine\nno-ops too. Two sessions, same check, same answer.\n\n**Practical upshot, unchanged:** open with a short body, fill it in with a\nsecond call, and put anything long in a comment.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] f-a cat-harness/skills/conduct/conduct-core/retry-backoff.md + src/core/retry.ts cover 5xx re-read-before-retry"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4w5b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4w5b--create-pull-request-500s-with-a-long-body-create-s.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4w5b--create-pull-request-500s-with-a-long-body-create-s.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4w5b</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-md01/">TRAP: merge endpoint 500s DETERMINISTICALLY when rebase-merging a branch that carries merge commits — not the retryable 5xx of qou-4w5b</a> <code>qou-md01</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T09:09:13Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:20:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-13, opening #7281</h2>
+<p><code>mcp__github__create_pull_request</code> against <code>litlfred/qou</code> returned a server error
+<strong>three times in a row</strong> when called with a long <code>body</code>, and succeeded instantly
+with a short one. Same head branch, same title, same base, same session, within
+about two minutes.</p>
+<table>
+<thead>
+<tr>
+<th>attempt</th>
+<th>body</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>~4.4 KB (tables, em-dashes, blob URLs, emoji)</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>~4.2 KB (same, blob URLs stripped)</td>
+<td><code>502 Server Error</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>~3.9 KB (same, unicode arrows -> ASCII)</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>95 bytes</strong>, one plain sentence</td>
+<td><strong>created — #7281</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>update_pull_request</code> with attempt-3's body verbatim</td>
+<td><strong>applied</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>list_pull_requests</code> after each failure returned <code>[]</code>, so the failures were
+genuine no-ops, not partial successes — unlike the rule-8a undraft case, where a
+rate-limit error can accompany a title/body write that DID land. Check anyway
+before re-sending; do not assume from this row.</p>
+<h2>The workaround, which is solid whatever the cause</h2>
+<p><strong>Create with a one-line stub body, then <code>update_pull_request</code> with the real
+body.</strong> Attempt 5 proves the update path takes content the create path refused,
+so nothing is lost — the PR ends up with the full body either way, one extra
+call. This is NOT close-and-reopen and does not touch the GraphQL limiter.</p>
+<h2>🛑 What is NOT established — do not quote this as "long bodies fail"</h2>
+<p><strong>Size and content are confounded and this did not separate them.</strong> Attempts
+1-3 share most of their prose; attempt 4 is 95 bytes of <em>entirely different</em>
+text. So "the create path chokes above some body size" and "a specific
+character or construct present in all three and absent from the fourth" are
+both consistent with every observation here. I did not bisect.</p>
+<p>What would separate them, if it recurs and is worth the calls: create a throwaway
+PR with 4 KB of a single repeated ASCII character. Fails -> size. Succeeds ->
+content, and then bisect attempt 3.</p>
+<p>Also unestablished: whether this is GitHub, the MCP github server, or the agent
+proxy. <code>curl "$HTTPS_PROXY/__agentproxy/status"</code> showed recent relay failures
+only for <code>lakecache.blob.core.windows.net</code> (403 CONNECT, the Lean cache), none
+for <code>api.github.com</code> — which is evidence against the proxy but not proof, since
+a relayed 500 need not register as a relay failure.</p>
+<h2>Why it is worth a bean</h2>
+<p>The ALWAYS-PR rule puts a <code>create_pull_request</code> call at the start of every work
+tranche, and this repo's PR bodies are long by convention — the four-part frame
+AGENTS.md asks for does not fit in 95 bytes. So an agent hitting this meets it at
+the moment it is least equipped to diagnose it, and the obvious readings are both
+wrong: it is not rate limiting (rule 8a is about the <em>undraft</em> GraphQL path and
+says every REST path keeps working — create is REST and this IS a create), and
+retrying verbatim does not clear it (three attempts, ~2 min apart).</p>
+<h2>🛑 CORRECTED within the hour — the create-vs-update split is WRONG, and it was mine</h2>
+<p>The section above says <em>"the update path takes content the create path refused"</em>
+and builds the whole workaround on that. <strong><code>update_pull_request</code> then failed the
+same way</strong>, on the very next long body I sent it:</p>
+<pre><code>PATCH /repos/litlfred/qou/pulls/7281 -> 502 Server Error
+</code></pre>
+<p>Confirmed a genuine no-op by re-reading the PR — the body was unchanged. Then it
+<strong>succeeded on a plain retry</strong> with a body of the same order.</p>
+<p>Full series, both endpoints, one session, ~10 minutes:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>call</th>
+<th>body</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>create</td>
+<td>~4.4 KB</td>
+<td>500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>create</td>
+<td>~4.2 KB</td>
+<td>502</td>
+</tr>
+<tr>
+<td>3</td>
+<td>create</td>
+<td>~3.9 KB</td>
+<td>500</td>
+</tr>
+<tr>
+<td>4</td>
+<td>create</td>
+<td><strong>95 B</strong></td>
+<td><strong>ok</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>update</td>
+<td>~4.2 KB</td>
+<td><strong>ok</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>update</td>
+<td>~5.5 KB</td>
+<td>502</td>
+</tr>
+<tr>
+<td>7</td>
+<td>update</td>
+<td>~5.4 KB</td>
+<td><strong>ok</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>What the corrected series actually supports</h3>
+<p><strong>It is INTERMITTENT, and the endpoint is not the variable.</strong> Rows 6 and 7 are the
+same endpoint with near-identical bodies, minutes apart, one failing and one not.
+Any rule of the form "endpoint X fails / endpoint Y works" is refuted by rows 5-7
+alone.</p>
+<p><strong>Size is not a clean threshold either.</strong> Row 3 failed at 3.9 KB while row 5
+succeeded at 4.2 KB, so there is no single byte count separating pass from fail. A
+weak size <em>correlation</em> survives — every failure is above 3.9 KB and the only
+sub-KB call passed — but that is one data point at the small end, and with
+intermittency in play it may be luck rather than mechanism.</p>
+<p><strong>So I have not established a cause, and the earlier entry claimed a pattern from
+two points.</strong> Rows 4 and 5 were read as "create is broken, update is fine". Row 6
+is the same call as row 5 and it failed. Two points are a line through anything.</p>
+<h3>The workaround that survives the correction</h3>
+<p><strong>Retry.</strong> It is intermittent, so the same call spaced out does land — row 7 is row
+6 retried. Creating with a stub body still helps, because it gets the PR <em>open</em>
+(the ALWAYS-PR artifact) on a call small enough to have never failed here, after
+which the body is a retryable edit rather than a blocker.</p>
+<p><strong>Always re-read before re-sending.</strong> Every failure here was a true no-op, verified
+by <code>list_pull_requests</code> / <code>pull_request_read</code>. That is NOT guaranteed — AGENTS.md
+rule 8a records a sibling measuring <code>update_pull_request</code> returning an error while
+the title and body writes <strong>landed anyway</strong>. Checking is one call and prevents a
+double write.</p>
+<h3>Still not established</h3>
+<p>Whether this is GitHub, the MCP github server, or the agent proxy.
+<code>curl "$HTTPS_PROXY/__agentproxy/status"</code> showed recent relay failures only for
+<code>lakecache.blob.core.windows.net</code> (403 CONNECT, the Lean cache) and none for
+<code>api.github.com</code> — evidence against the proxy, not proof, since a relayed 5xx need
+not register as a relay failure. The bisect proposed above (4 KB of one repeated
+ASCII character) is now much weaker as a test: against an intermittent fault a
+single pass or fail decides nothing, and it would need repetition to say anything.</p>
+<h2>🛑 SECOND correction, ~20 min later — a 5xx CAN accompany a mutation that SUCCEEDED</h2>
+<p>The correction above says <em>"every failure here was a true no-op, verified by
+<code>list_pull_requests</code> / <code>pull_request_read</code>"</em>, and treats the AGENTS.md rule-8a
+partial-success warning as a hazard this bean had not itself observed. <strong>It has
+now observed it.</strong></p>
+<pre><code>merge_pull_request(7281, merge_method="rebase")
+  -> PUT /repos/litlfred/qou/pulls/7281/merge : 502 Server Error
+
+pull_request_read(7281)  ->  "merged": true,
+                             "merged_at": "2026-09-13T09:33:21Z",
+                             "merged_by": "litlfred"
+</code></pre>
+<p><code>origin/main</code> confirms it independently: <code>79b86e3747</code>, <code>0f91a772bb</code>, <code>f8ea82f3ac</code>
+landed as a clean 3-commit rebase, and
+<code>QOU/Mass/ProductionChainBondProduct.lean</code> is present at <code>origin/main</code>.</p>
+<h3>What this changes</h3>
+<p><strong>The no-op property is NOT a property of this fault.</strong> Rows 1-3 and 6 were
+genuine no-ops; this one was a full success reported as a server error. So the
+fault surface is now: <em>create</em>, <em>update</em> and <em>merge</em>, intermittently, with the
+error carrying <strong>no information about whether the write happened</strong>.</p>
+<p><strong>Retry-without-checking is therefore unsafe, not merely untidy.</strong> On a merge a
+blind retry is harmless (the second call 405s on an already-merged PR). On
+<code>add_issue_comment</code> it would double-post. On <code>update_pull_request</code> it would
+re-apply a body — usually harmless, but "usually" is doing work there.</p>
+<h3>The rule, in its final form</h3>
+<p><strong>Never infer from a 5xx that nothing happened. Re-read the resource, then decide.</strong>
+That is one REST call, it was already the bean's advice for a different reason,
+and it is the only step here that is correct under both outcomes. It is what
+prevented a blind merge-retry on this very call.</p>
+<p>Running tally, one session, ~30 minutes, three endpoints:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>call</th>
+<th>body</th>
+<th>HTTP</th>
+<th>actually happened?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>create</td>
+<td>~4.4 KB</td>
+<td>500</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2</td>
+<td>create</td>
+<td>~4.2 KB</td>
+<td>502</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>create</td>
+<td>~3.9 KB</td>
+<td>500</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>create</td>
+<td>95 B</td>
+<td>201</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>update</td>
+<td>~4.2 KB</td>
+<td>200</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>update</td>
+<td>~5.5 KB</td>
+<td>502</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>update</td>
+<td>~5.4 KB</td>
+<td>200</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>merge</strong></td>
+<td>n/a</td>
+<td><strong>502</strong></td>
+<td><strong>YES</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Row 8 also kills the size story outright for anyone still entertaining it: a
+merge request carries no body at all.</h2>
+<h2>INDEPENDENT CONFIRMATION 2026-09-13, opening #7280 (session 01QdzbDV, ~09:0x)</h2>
+<p>Same defect, same hour, different session and different PR — reached before
+seeing this bean, so this is a genuine second observation rather than an echo.
+It <strong>agrees with every conclusion above</strong>, including the one the title
+corrects: update 5xxs on a long body too.</p>
+<table>
+<thead>
+<tr>
+<th>attempt</th>
+<th>call</th>
+<th>body</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>create_pull_request</code></td>
+<td>~6 KB, em-dash in TITLE, <code>draft: false</code></td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>create_pull_request</code></td>
+<td>same</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>create_pull_request</code></td>
+<td><strong>46 bytes</strong>, em-dash in title, <code>draft: false</code></td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>create_pull_request</code></td>
+<td>13 bytes, <strong>ASCII title</strong>, no <code>draft</code> field</td>
+<td><strong>created — #7280</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>update_pull_request</code></td>
+<td>~6 KB</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>update_pull_request</code></td>
+<td>~6 KB, retried verbatim</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>update_pull_request</code></td>
+<td><strong>~1.5 KB</strong></td>
+<td><strong>applied</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>add_issue_comment</code></td>
+<td>~5 KB, same prose that 5xx'd as a body</td>
+<td><strong>posted</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this adds to the rows above.</strong></p>
+<ul>
+<li><strong>A bracketing pair on ONE PR.</strong> #7280 accepted ~1.5 KB and rejected ~6 KB
+minutes apart, so the size dependence is visible without varying the PR,
+the branch or the session. That is the cleanest form of the observation
+here.</li>
+<li><strong><code>add_issue_comment</code> is unaffected.</strong> ~5 KB of the <em>same prose</em> that 5xx'd
+as a PR body posted as a comment first try, and four more comments of
+similar size followed. So the failure is specific to the pull-request body
+field, not to the content or to the client.</li>
+<li><strong><code>request_copilot_review</code> also 5xx'd twice, then succeeded</strong> on the third
+try with no change of any kind. That endpoint carries no body at all, which
+is evidence the 5xx is <strong>partly time-varying</strong> and not purely a function of
+body size — a caveat neither of our runs can separate.</li>
+</ul>
+<p><strong>One thing I could NOT isolate, recorded so nobody quotes a cause.</strong> My
+attempt 3 changed <em>two</em> things at once against attempt 4 — the em-dash in the
+title and the explicit <code>draft</code> field — so my create-side failures do not
+discriminate between them, and a 46-byte body failing while a 13-byte body
+succeeded is more likely the time-variation above than a size effect. The
+rows above are the better create-side evidence; mine is the better
+update-side and comment-side evidence.</p>
+<p><strong>Same verification discipline, independently.</strong> <code>list_pull_requests</code> after
+each create failure returned <code>[]</code>, and <code>pull_request_read</code> after the first
+update failure showed the body unchanged — so all of mine were genuine
+no-ops too. Two sessions, same check, same answer.</p>
+<p><strong>Practical upshot, unchanged:</strong> open with a short body, fill it in with a
+second call, and put anything long in a comment.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] f-a cat-harness/skills/conduct/conduct-core/retry-backoff.md + src/core/retry.ts cover 5xx re-read-before-retry</p>
+
+</section>
+</body>
+</html>

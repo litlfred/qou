@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave C1: Algebraic, Hecke, Discrete CPT, &amp; Horizon-Pole Conjecture Discharges (18 blocks) (qou-cj01)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cj01",
+  "dcterms:title": "Wave C1: Algebraic, Hecke, Discrete CPT, & Horizon-Pole Conjecture Discharges (18 blocks)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cj90/",
+    "dcterms:identifier": "qou-cj90",
+    "dcterms:title": "Epic: Attack QOU-Internal Structural & Physical Bridge Conjectures (~110 blocks across Waves C1-C7)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cj01--wave-c1-algebraic-hecke-discrete-cpt-horizon-pole-co.md"
+  },
+  "dcterms:description": "Attack and discharge/prove the 18 algebraic, Hecke, crystal, CPT, and horizon-pole conjectures: `conj:lqg-entropy-qdim-partition-pole`, `conj:explicit-central-idempotent`, `conj:brunnian-property-of-borromean`, `conj:quantum-langlands-dual`, `conj:p-from-braid-mirror`, `conj:t-from-trace-cyclicity`, `conj:c-from-color-flavor-swap`, `conj:cpt-d6-d7-d8-closure`, `conj:type-b-folding-cpt`, `conj:symmetric-crystal-pair-production`, `conj:reverse-limit-q-to-infinity`, `conj:lusztig-canonical-basis-q-eq-1`, `conj:kazhdan-lusztig-classical-limit`, `conj:graded-baer-star-Hq`, `conj:block-multiplicativity-v-free`, `conj:reidemeister-mass-invariance`, `conj:categorical-linking-operation`, `conj:cyclotomic-boundary-at-keystone`.\n\n## 2026-11-27 — `conj:quantum-langlands-dual`: type-A algebra content proved for every n (PR #9760)\n\nNew library file `HeckeTemperleyLieb/HeckeLanglandsDual.lean` on `QOU.Hecke.IwahoriHecke K q n`, any commutative ring with `q` a unit: `rescaleEquiv` (H_n(q⁻¹) ≃ₐ H_n(q), T_i ↦ −q⁻¹T_i), `inverseEquiv` (T_i ↦ T_i⁻¹), the involution `theta` (T_i ↦ (q−1) − T_i) = rescale ∘ inverse⁻¹, `theta_ne_refl` (≠ id when q ≠ −1, via index/sign characters), `not_algHom_of_inverts_param` (distinct from bar). lean-direct exit 0, no warnings, axioms [propext, Quot.sound]. Previously only H_3. The conjecture itself stays open: item 2 (reverse limit q → ∞) and item 3 (non-simply-laced folding) are untouched."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cj01/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Wave C1: Algebraic, Hecke, Discrete CPT, &amp; Horizon-Pole Conjecture Discharges (18 blocks)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cj01--wave-c1-algebraic-hecke-discrete-cpt-horizon-pole-co.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cj01--wave-c1-algebraic-hecke-discrete-cpt-horizon-pole-co.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cj01</code></td></tr>
+<tr><th scope="row">Status</th><td>open</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cj90/">Epic: Attack QOU-Internal Structural &amp; Physical Bridge Conjectures (~110 blocks across Waves C1-C7)</a> <code>qou-cj90</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T19:55:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-19T19:55:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Attack and discharge/prove the 18 algebraic, Hecke, crystal, CPT, and horizon-pole conjectures: <code>conj:lqg-entropy-qdim-partition-pole</code>, <code>conj:explicit-central-idempotent</code>, <code>conj:brunnian-property-of-borromean</code>, <code>conj:quantum-langlands-dual</code>, <code>conj:p-from-braid-mirror</code>, <code>conj:t-from-trace-cyclicity</code>, <code>conj:c-from-color-flavor-swap</code>, <code>conj:cpt-d6-d7-d8-closure</code>, <code>conj:type-b-folding-cpt</code>, <code>conj:symmetric-crystal-pair-production</code>, <code>conj:reverse-limit-q-to-infinity</code>, <code>conj:lusztig-canonical-basis-q-eq-1</code>, <code>conj:kazhdan-lusztig-classical-limit</code>, <code>conj:graded-baer-star-Hq</code>, <code>conj:block-multiplicativity-v-free</code>, <code>conj:reidemeister-mass-invariance</code>, <code>conj:categorical-linking-operation</code>, <code>conj:cyclotomic-boundary-at-keystone</code>.</p>
+<h2>2026-11-27 — <code>conj:quantum-langlands-dual</code>: type-A algebra content proved for every n (PR #9760)</h2>
+<p>New library file <code>HeckeTemperleyLieb/HeckeLanglandsDual.lean</code> on <code>QOU.Hecke.IwahoriHecke K q n</code>, any commutative ring with <code>q</code> a unit: <code>rescaleEquiv</code> (H_n(q⁻¹) ≃ₐ H_n(q), T_i ↦ −q⁻¹T_i), <code>inverseEquiv</code> (T_i ↦ T_i⁻¹), the involution <code>theta</code> (T_i ↦ (q−1) − T_i) = rescale ∘ inverse⁻¹, <code>theta_ne_refl</code> (≠ id when q ≠ −1, via index/sign characters), <code>not_algHom_of_inverts_param</code> (distinct from bar). lean-direct exit 0, no warnings, axioms [propext, Quot.sound]. Previously only H_3. The conjecture itself stays open: item 2 (reverse limit q → ∞) and item 3 (non-simply-laced folding) are untouched.</p>
+
+</section>
+</body>
+</html>

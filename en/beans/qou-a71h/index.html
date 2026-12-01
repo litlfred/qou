@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frobenius-gram-delta-lambda witness is 93% stale on main, and it is NOT the pin, the y_lambda, or the native extension (qou-a71h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a71h",
+  "dcterms:title": "frobenius-gram-delta-lambda witness is 93% stale on main, and it is NOT the pin, the y_lambda, or the native extension",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T03:50:09Z",
+  "dcterms:modified": "2026-11-24T15:24:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a71h--frobenius-gram-delta-lambda-witness-is-93-stale-on.md"
+  },
+  "dcterms:description": "## The move\n\n`computations/frobenius-gram-delta-lambda.witness.json`, field\n`result.per_isotope.3He.variants[\"frob  Σ y·‖ρa‖²·dχ\"].S`:\n\n    committed on main   -842.1174706      abs_miss 827.014\n    every fresh run     -436.2405707      abs_miss 421.137     (-48.2 %)\n\nFound by re-running the producer as a downstream consumer of the y_λ re-derivation\n(bean qou-9ugp item (a)); the producer source is UNMODIFIED on this branch.\n\n## Five candidates excluded BY MEASUREMENT, not by argument\n\n| candidate | test | result |\n|---|---|---|\n| the y_λ re-derivation (item (a)) | restored the 5 witnesses from `852e64fb4e^`, re-ran | **-436.2405707** — unchanged |\n| origin/main's y_λ (moved since) | restored h9 + h12 from `origin/main`, re-ran | **-436.2405707** — unchanged |\n| the q₀ pin | probe reads y_λ from file; both versions above span the pin change | unchanged |\n| `pyhecke_native` present vs absent | `find_spec` meta-path block, **self-tested to confirm the block fired** | **-436.2405707** — unchanged |\n| its χ input | `atom-chi-rust-3he.witness.json` is byte-identical to `origin/main` | not the cause |\n| its D-leg input | `rho-k-h3a-lp-dual.witness.json` byte-identical to `origin/main` | not the cause |\n\nNote the first native-block attempt was a NO-OP: it used the legacy\n`find_module`, which Python 3.11 ignores. It reported \"unchanged\" and would have\nbeen read as evidence. The second used `find_spec` **and imported the module to\nprove the block fired before trusting the run**. A negative from a blocker you\nhave not proved is active is not a negative.\n\n## So it is import-cone drift, and it is pre-existing\n\nEvery INPUT is byte-identical to `origin/main`; the producer is unmodified; the\nanswer still cannot be reproduced. What changed is inside the probe's own compute\npath (the `‖ρa‖²` Frobenius Gram), in code the file-local `git diff` cannot see —\nthe class AGENTS.md records for `binding_canonical` (`tr_M_atom` 0.388 -> 0.575,\n48 %, from a source-stable producer whose callee moved).\n\nSame class as the 9.3e-7 drift found the same day in\n`deltalambda-binding-cross-isotope`, three orders of magnitude larger.\n\n## Why it matters\n\n`abs_miss` is the probe's headline: how far the Frobenius-Gram Δ_λ variant sits\nfrom the AME target. 827 -> 421 halves the reported miss. Anything citing this\nwitness's ³He miss is citing a number the current tree does not produce. The\nprobe wires nothing, so nothing downstream moves — but it is an input to the\nΔ_λ magnitude discussion, which is the arc's one real open problem.\n\n## Not chased further here\n\nBisecting the cone is a separate task; this branch's scope is the q₀ drain. The\nfresh witness is committed because it is what the tree computes — leaving the\nstale one would be preferring an unreproducible number.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClosed post-merge: landed on origin/main in PR #9354 (e2ef7af524a)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a71h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>frobenius-gram-delta-lambda witness is 93% stale on main, and it is NOT the pin, the y_lambda, or the native extension</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a71h--frobenius-gram-delta-lambda-witness-is-93-stale-on.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a71h--frobenius-gram-delta-lambda-witness-is-93-stale-on.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a71h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T03:50:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T15:24:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The move</h2>
+<p><code>computations/frobenius-gram-delta-lambda.witness.json</code>, field
+<code>result.per_isotope.3He.variants["frob  Σ y·‖ρa‖²·dχ"].S</code>:</p>
+<pre><code>committed on main   -842.1174706      abs_miss 827.014
+every fresh run     -436.2405707      abs_miss 421.137     (-48.2 %)
+</code></pre>
+<p>Found by re-running the producer as a downstream consumer of the y_λ re-derivation
+(bean qou-9ugp item (a)); the producer source is UNMODIFIED on this branch.</p>
+<h2>Five candidates excluded BY MEASUREMENT, not by argument</h2>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>test</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the y_λ re-derivation (item (a))</td>
+<td>restored the 5 witnesses from <code>852e64fb4e^</code>, re-ran</td>
+<td><strong>-436.2405707</strong> — unchanged</td>
+</tr>
+<tr>
+<td>origin/main's y_λ (moved since)</td>
+<td>restored h9 + h12 from <code>origin/main</code>, re-ran</td>
+<td><strong>-436.2405707</strong> — unchanged</td>
+</tr>
+<tr>
+<td>the q₀ pin</td>
+<td>probe reads y_λ from file; both versions above span the pin change</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td><code>pyhecke_native</code> present vs absent</td>
+<td><code>find_spec</code> meta-path block, <strong>self-tested to confirm the block fired</strong></td>
+<td><strong>-436.2405707</strong> — unchanged</td>
+</tr>
+<tr>
+<td>its χ input</td>
+<td><code>atom-chi-rust-3he.witness.json</code> is byte-identical to <code>origin/main</code></td>
+<td>not the cause</td>
+</tr>
+<tr>
+<td>its D-leg input</td>
+<td><code>rho-k-h3a-lp-dual.witness.json</code> byte-identical to <code>origin/main</code></td>
+<td>not the cause</td>
+</tr>
+</tbody>
+</table>
+<p>Note the first native-block attempt was a NO-OP: it used the legacy
+<code>find_module</code>, which Python 3.11 ignores. It reported "unchanged" and would have
+been read as evidence. The second used <code>find_spec</code> <strong>and imported the module to
+prove the block fired before trusting the run</strong>. A negative from a blocker you
+have not proved is active is not a negative.</p>
+<h2>So it is import-cone drift, and it is pre-existing</h2>
+<p>Every INPUT is byte-identical to <code>origin/main</code>; the producer is unmodified; the
+answer still cannot be reproduced. What changed is inside the probe's own compute
+path (the <code>‖ρa‖²</code> Frobenius Gram), in code the file-local <code>git diff</code> cannot see —
+the class AGENTS.md records for <code>binding_canonical</code> (<code>tr_M_atom</code> 0.388 -> 0.575,
+48 %, from a source-stable producer whose callee moved).</p>
+<p>Same class as the 9.3e-7 drift found the same day in
+<code>deltalambda-binding-cross-isotope</code>, three orders of magnitude larger.</p>
+<h2>Why it matters</h2>
+<p><code>abs_miss</code> is the probe's headline: how far the Frobenius-Gram Δ_λ variant sits
+from the AME target. 827 -> 421 halves the reported miss. Anything citing this
+witness's ³He miss is citing a number the current tree does not produce. The
+probe wires nothing, so nothing downstream moves — but it is an input to the
+Δ_λ magnitude discussion, which is the arc's one real open problem.</p>
+<h2>Not chased further here</h2>
+<p>Bisecting the cone is a separate task; this branch's scope is the q₀ drain. The
+fresh witness is committed because it is what the tree computes — leaving the
+stale one would be preferring an unreproducible number.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Closed post-merge: landed on origin/main in PR #9354 (e2ef7af524a).</p>
+
+</section>
+</body>
+</html>

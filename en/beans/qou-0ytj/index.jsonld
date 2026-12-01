@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ytj",
+  "dcterms:title": "W8: wire t5(tau0)=-10 gate as q0->tau dictionary validator (+A4 X0(50) Hecke gates)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:53:20Z",
+  "dcterms:modified": "2026-07-24T20:45:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ytj--w8-wire-t5tau0-10-gate-as-q0-tau-dictionary-valida.md"
+  },
+  "dcterms:description": ""
+}

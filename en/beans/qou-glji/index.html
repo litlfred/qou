@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the surface exponent in B/A = a - b*A^(-p) measure the coordination graph's dimension, and what does the AME chart say about the production chain's p = 1? (qou-glji)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-glji",
+  "dcterms:title": "Does the surface exponent in B/A = a - b*A^(-p) measure the coordination graph's dimension, and what does the AME chart say about the production chain's p = 1?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T07:44:21Z",
+  "dcterms:modified": "2026-09-05T08:10:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glji--the-surface-exponent-measures-the-coordination-gra.md"
+  },
+  "dcterms:description": "## Resolved 2026-09-05 — chain REJECTED, inverse-dimension reading NOT established\n\nLean `QOU/Mass/SurfaceExponentIsDimension.lean` (sorry-free, 7 decls axiom-clean) + probe\n`computations/probes/surface_exponent_is_dimension_probe.py` (19/19). Audit:\n`docs/audits/2026-09-05-surface-exponent-is-dimension.md`.\n\n**Positive, robust.** The production braid word's coordination graph is the path P_A (two\nendpoints of bond-degree 1, interior degree 2, A_surf = 2 constant), so it is the p = 1 member of\n`a - b*A^(-p)`. Profiling p against 2548 AME nuclides with Coulomb/asymmetry/pairing carried\nseparately: RSS(1) = 147.0 against RSS(p*) = 38.2, p = 1 outside the 1 %-RSS interval, and no\nanalysis variant's p* exceeds 0.583. **The production chain cannot supply the surface term**, and\nthe obstruction is dimensional, not a matter of tuning eps, k or k'.\n\n**Negative against my own reading, and it is the finding worth carrying.** A pre-registered\nexpectation that the analysis variants would agree FAILED. All five constrain p (1 %-RSS widths\n0.062 .. 0.134) and they disagree anyway: p* = 0.364 (d = 2.75) on all nuclides against 0.582\n(d = 1.72) at A >= 40, with **disjoint** intervals [0.331, 0.397] vs [0.542, 0.624]. So no single\npower-law exponent describes the whole chart. Genericity by qou-rav3's method: 17.66 % of the\nwindow [0, 2], against 67.9 % for qou-kqdn's ratio and 73.7 % for qou-rav3's k — far less generic,\nbut not a clean one-number measurement. **Do not quote d = 2.75 as a measured dimension.**\n\n**Scoping owed to prior work (path 0 was unavailable — grep-open, not graph-open).** The chain's\nA^(-1) SCALING is a corpus fact predating this:\n`QOU.MassTheory.ChainBindingNoSaturationPeak.chainPerNucleon_eq_hyperbola` proves B/A = c1 + c2/A\nby `ring`. New here is the derivation from the boundary DEGREE; the corpus carries the same deficit\nonly as a bond count. `QOU.Mass.AffineCountIsNotASurfaceTerm` reaches the same exclusion for affine\ncounts by an independent scope-(b) route, and A-1 is affine. Bean qou-7e67's \"not dimension\"\nnegative is on the RADIUS exponent over A <= 4 and does not transfer.\n\n**Sharpest objection, met in the Lean:** the corpus's only derived 3-D coordination object is the\ndeltahedron contact graph with E = 3A - 6 — still affine, so also A^(-1). A convex deltahedron is\nd = 3 with every nucleon on the boundary, i.e. no bulk, which is exactly where A_surf ~ c*A^((d-1)/d)\nfails.\n\n## Next (my judgement, overrule freely)\n\nAvenue 2 is sharpened differently from #6761. It asked \"what fixes 1 - k'/k?\"; the prior question is\nnow **\"what edge set has a bulk at all?\"** — both derived candidates on main (A-1 and 3A-6) are\naffine and both give A^(-1), and an affine count can never be a surface term. Deciding whether the\nsubstrate emits any non-affine coordination object is decidable by a proved invariant rather than by\na fit, and a negative would close Avenue 2 outright."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-glji/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Does the surface exponent in B/A = a - b*A^(-p) measure the coordination graph's dimension, and what does the AME chart say about the production chain's p = 1?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glji--the-surface-exponent-measures-the-coordination-gra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-glji--the-surface-exponent-measures-the-coordination-gra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-glji</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T07:44:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T08:10:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Resolved 2026-09-05 — chain REJECTED, inverse-dimension reading NOT established</h2>
+<p>Lean <code>QOU/Mass/SurfaceExponentIsDimension.lean</code> (sorry-free, 7 decls axiom-clean) + probe
+<code>computations/probes/surface_exponent_is_dimension_probe.py</code> (19/19). Audit:
+<code>docs/audits/2026-09-05-surface-exponent-is-dimension.md</code>.</p>
+<p><strong>Positive, robust.</strong> The production braid word's coordination graph is the path P_A (two
+endpoints of bond-degree 1, interior degree 2, A_surf = 2 constant), so it is the p = 1 member of
+<code>a - b*A^(-p)</code>. Profiling p against 2548 AME nuclides with Coulomb/asymmetry/pairing carried
+separately: RSS(1) = 147.0 against RSS(p*) = 38.2, p = 1 outside the 1 %-RSS interval, and no
+analysis variant's p* exceeds 0.583. <strong>The production chain cannot supply the surface term</strong>, and
+the obstruction is dimensional, not a matter of tuning eps, k or k'.</p>
+<p><strong>Negative against my own reading, and it is the finding worth carrying.</strong> A pre-registered
+expectation that the analysis variants would agree FAILED. All five constrain p (1 %-RSS widths
+0.062 .. 0.134) and they disagree anyway: p* = 0.364 (d = 2.75) on all nuclides against 0.582
+(d = 1.72) at A >= 40, with <strong>disjoint</strong> intervals [0.331, 0.397] vs [0.542, 0.624]. So no single
+power-law exponent describes the whole chart. Genericity by qou-rav3's method: 17.66 % of the
+window [0, 2], against 67.9 % for qou-kqdn's ratio and 73.7 % for qou-rav3's k — far less generic,
+but not a clean one-number measurement. <strong>Do not quote d = 2.75 as a measured dimension.</strong></p>
+<p><strong>Scoping owed to prior work (path 0 was unavailable — grep-open, not graph-open).</strong> The chain's
+A^(-1) SCALING is a corpus fact predating this:
+<code>QOU.MassTheory.ChainBindingNoSaturationPeak.chainPerNucleon_eq_hyperbola</code> proves B/A = c1 + c2/A
+by <code>ring</code>. New here is the derivation from the boundary DEGREE; the corpus carries the same deficit
+only as a bond count. <code>QOU.Mass.AffineCountIsNotASurfaceTerm</code> reaches the same exclusion for affine
+counts by an independent scope-(b) route, and A-1 is affine. Bean qou-7e67's "not dimension"
+negative is on the RADIUS exponent over A &#x3C;= 4 and does not transfer.</p>
+<p><strong>Sharpest objection, met in the Lean:</strong> the corpus's only derived 3-D coordination object is the
+deltahedron contact graph with E = 3A - 6 — still affine, so also A^(-1). A convex deltahedron is
+d = 3 with every nucleon on the boundary, i.e. no bulk, which is exactly where A_surf ~ c*A^((d-1)/d)
+fails.</p>
+<h2>Next (my judgement, overrule freely)</h2>
+<p>Avenue 2 is sharpened differently from #6761. It asked "what fixes 1 - k'/k?"; the prior question is
+now <strong>"what edge set has a bulk at all?"</strong> — both derived candidates on main (A-1 and 3A-6) are
+affine and both give A^(-1), and an affine count can never be a surface term. Deciding whether the
+substrate emits any non-affine coordination object is decidable by a proved invariant rather than by
+a fit, and a negative would close Avenue 2 outright.</p>
+
+</section>
+</body>
+</html>

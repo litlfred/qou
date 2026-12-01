@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass (qou-q0lp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0lp",
+  "dcterms:title": "q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:55:00Z",
+  "dcterms:modified": "2026-11-29T10:25:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0lp--q0-lean-recentring-and-the-deferred-content-sites.md"
+  },
+  "dcterms:description": "The 2026-08-21 legibility + prose pass (option 3 + 2 of\n[`docs/audits/2026-08-21-three-reconciliations.md`](../docs/audits/2026-08-21-three-reconciliations.md))\nrelabelled 22 `(50 dps)` sites, corrected 13 mis-rounded prose values and\none digit transposition. What it deliberately did not touch:\n\n## 1. The Lean layer — the bulk of the problem\n\n`1.1097` appears **110 times in `.lean`**, **79 of them inside statements**\nrather than comments:\n\n```lean\nq_approx : |q - 1.1097| < 0.001\ncfl_gap 1.1097 > 2 ∧ cfl_gap 1.1097 < 2.1 := by\ndiquark_binding_per_baryon 1.1097 < 4 := by\n```\n\nNone of these is false — `|1.10998 − 1.1097| = 0.00028`, so the slack\nabsorbs the error — but each discharges at a point that is not the\nsubstrate. Re-pointing them changes proof obligations, so it needs a\nworking Lean build; the container that found this could not build Lean.\n\nDo it as one pass with the build available, not opportunistically: the\nstatements are load-bearing for the observations chapter, and a half-done\nre-centring leaves the corpus with three centres instead of two.\n\n## 2. Content sites held back, and why\n\n- **`observations/local-substrate-q.md`** — `q|_U = 1.1097 ± 0.001` has a\n  `.lean` sibling carrying the same numbers. Fixing the prose alone would\n  desync the pair, so it belongs with item 1.\n- **`unital-groebner-bases/.../jet-stratified-reduction.md`** — its\n  `q = 1.1097` is keyed on by\n  [`content/pipeline/witness-substitution-audit.ts`](../content/pipeline/witness-substitution-audit.ts)\n  (lines 439, 846), which names the literal and the 29 witnesses carrying\n  it. Change the two together or the audit's cover computation goes stale.\n- **Five `mass-theory` blocks** still carrying `(50 dps)` on the 16-digit\n  muon value (`mass-tower-coefficient-stratification-proof`,\n  `frobenius-gram-matrix-context`, `exterior-square-borromean-proof`,\n  `derived-mass-formula-light-isotopes-proof`, `-context`). Skipped only\n  because audit agents held those files at the time; a mechanical follow-up.\n\n## 3. An open question for the owner, not a defect\n\n`appendix-qvalues/proton-mass-substrate-identity-derivation` is a\n**production identity** whose q₀ digits (`…97859555`) identify the *muon*\npin, while the standing directive makes the proton pin the compute default.\nThe transposition in it is fixed and the pin is now labelled, so the text is\nno longer misleading — but whether a production identity should evaluate at\nthe ideal-layer pin is a layer question, and the block does not say.\n\n## Why the label, not the value, was the reported harm\n\n`1.109978595554181` is **not** a corrupt string: it is the CAL-2 solution\nfor CODATA-2018 `m_μ/m_e`, verified here as `1.1099785955541805753…`, and\nit sits 0.0028 ppb from the current muon pin against 11.53 ppb for the\nproton pin — the μ–p substrate tension itself. Its defect was always\npresentational: 16 digits labelled \"(50 dps)\", with no statement of which\npin it is. That is what the pass fixed.\n\n## Progress Update (2026-11-16, PR #8188)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/CodataTruncationAndQ0AnchorRecentering.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/codata_truncation_and_q0_anchor_recentering_probe.py` and stamped witness `computations/probes/codata-truncation-and-q0-anchor-recentering.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 4f0055fd85b9bb82232f9b87ef757139e895bd6d`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8188`](https://github.com/litlfred/qou/pull/8188) (`548ed6acbe88e5772065a0fdb4d623f3472d3430`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q0lp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0lp--q0-lean-recentring-and-the-deferred-content-sites.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q0lp--q0-lean-recentring-and-the-deferred-content-sites.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q0lp</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:55:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The 2026-08-21 legibility + prose pass (option 3 + 2 of
+<a href="../docs/audits/2026-08-21-three-reconciliations.md"><code>docs/audits/2026-08-21-three-reconciliations.md</code></a>)
+relabelled 22 <code>(50 dps)</code> sites, corrected 13 mis-rounded prose values and
+one digit transposition. What it deliberately did not touch:</p>
+<h2>1. The Lean layer — the bulk of the problem</h2>
+<p><code>1.1097</code> appears <strong>110 times in <code>.lean</code></strong>, <strong>79 of them inside statements</strong>
+rather than comments:</p>
+<pre><code class="language-lean">q_approx : |q - 1.1097| &#x3C; 0.001
+cfl_gap 1.1097 > 2 ∧ cfl_gap 1.1097 &#x3C; 2.1 := by
+diquark_binding_per_baryon 1.1097 &#x3C; 4 := by
+</code></pre>
+<p>None of these is false — <code>|1.10998 − 1.1097| = 0.00028</code>, so the slack
+absorbs the error — but each discharges at a point that is not the
+substrate. Re-pointing them changes proof obligations, so it needs a
+working Lean build; the container that found this could not build Lean.</p>
+<p>Do it as one pass with the build available, not opportunistically: the
+statements are load-bearing for the observations chapter, and a half-done
+re-centring leaves the corpus with three centres instead of two.</p>
+<h2>2. Content sites held back, and why</h2>
+<ul>
+<li><strong><code>observations/local-substrate-q.md</code></strong> — <code>q|_U = 1.1097 ± 0.001</code> has a
+<code>.lean</code> sibling carrying the same numbers. Fixing the prose alone would
+desync the pair, so it belongs with item 1.</li>
+<li><strong><code>unital-groebner-bases/.../jet-stratified-reduction.md</code></strong> — its
+<code>q = 1.1097</code> is keyed on by
+<a href="../content/pipeline/witness-substitution-audit.ts"><code>content/pipeline/witness-substitution-audit.ts</code></a>
+(lines 439, 846), which names the literal and the 29 witnesses carrying
+it. Change the two together or the audit's cover computation goes stale.</li>
+<li><strong>Five <code>mass-theory</code> blocks</strong> still carrying <code>(50 dps)</code> on the 16-digit
+muon value (<code>mass-tower-coefficient-stratification-proof</code>,
+<code>frobenius-gram-matrix-context</code>, <code>exterior-square-borromean-proof</code>,
+<code>derived-mass-formula-light-isotopes-proof</code>, <code>-context</code>). Skipped only
+because audit agents held those files at the time; a mechanical follow-up.</li>
+</ul>
+<h2>3. An open question for the owner, not a defect</h2>
+<p><code>appendix-qvalues/proton-mass-substrate-identity-derivation</code> is a
+<strong>production identity</strong> whose q₀ digits (<code>…97859555</code>) identify the <em>muon</em>
+pin, while the standing directive makes the proton pin the compute default.
+The transposition in it is fixed and the pin is now labelled, so the text is
+no longer misleading — but whether a production identity should evaluate at
+the ideal-layer pin is a layer question, and the block does not say.</p>
+<h2>Why the label, not the value, was the reported harm</h2>
+<p><code>1.109978595554181</code> is <strong>not</strong> a corrupt string: it is the CAL-2 solution
+for CODATA-2018 <code>m_μ/m_e</code>, verified here as <code>1.1099785955541805753…</code>, and
+it sits 0.0028 ppb from the current muon pin against 11.53 ppb for the
+proton pin — the μ–p substrate tension itself. Its defect was always
+presentational: 16 digits labelled "(50 dps)", with no statement of which
+pin it is. That is what the pass fixed.</p>
+<h2>Progress Update (2026-11-16, PR #8188)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/CodataTruncationAndQ0AnchorRecentering.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/codata_truncation_and_q0_anchor_recentering_probe.py</code> and stamped witness <code>computations/probes/codata-truncation-and-q0-anchor-recentering.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 4f0055fd85b9bb82232f9b87ef757139e895bd6d</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8188"><code>litlfred/qou#8188</code></a> (<code>548ed6acbe88e5772065a0fdb4d623f3472d3430</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

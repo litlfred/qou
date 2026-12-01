@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bzry",
+  "dcterms:title": "Counit/canonical-integral Δ_λ binding — vortex sign + He4 systematics",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T14:00:38Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bzry--counitcanonical-integral-%CE%B4-%CE%BB-binding-vortex-sign.md"
+  },
+  "dcterms:description": ""
+}

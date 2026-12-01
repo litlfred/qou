@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setup-folio-assistant.sh links folio-assistant to cat-harness/, but all 46 importers expect the clone root (qou-msp2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-msp2",
+  "dcterms:title": "setup-folio-assistant.sh links folio-assistant to cat-harness/, but all 46 importers expect the clone root",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-29T21:12:50Z",
+  "dcterms:modified": "2026-09-29T21:39:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-msp2--setup-folio-assistantsh-links-folio-assistant-to-c.md"
+  },
+  "dcterms:description": "**Measured 2026-09-29 on main `32cb188c0`, platform pin `37a36ce92`.**\n\n`scripts/setup-folio-assistant.sh` detects the split platform layout and\nlinks `folio-assistant` → `<clone>/cat-harness` (`PLATFORM_ABS`, line 193).\nBut every qou file that imports the platform spells the path with\n`cat-harness/` inside it:\n\n    folio-assistant/cat-harness/<x>   46 files (.ts/.py/.sh)\n    folio-assistant/<x>                0 files\n\nSo under the link the script creates, each of those resolves to\n`<clone>/cat-harness/cat-harness/<x>`, which does not exist. Example:\n`bun run scripts/run-validate.ts` fails on its first platform import.\n\n**Found while verifying PR #7485.** `run-validate` could only run after\nre-linking by hand: `ln -sfn <clone> folio-assistant`. Its output was then\nidentical on branch and main, so the pointer, not the corpus, is at fault.\n`precision-gates.sh` does not import the platform, which is why it ran green\nunder either link and did not reveal this.\n\n**Probable cause.** The 2026-09-26 pin bump (see `.folio-assistant-pin`)\nre-pointed 77 files to `folio-assistant/cat-harness/<x>`. The setup script's\nsplit-layout branch predates that and links one level too deep.\n\n**Fix options, to check before choosing:**\n1. Link to the clone root (`PLATFORM_ABS=\"$CLONE_ABS\"`). One line; all 46\n   resolve. The pre-split bibliography-bridge branch keys off\n   `PLATFORM_ABS = CLONE_ABS`, so check that it is not triggered wrongly.\n2. Keep the link and strip `cat-harness/` from the 46 importers. Larger,\n   and it reverses the pin-bump commit's convention.\n\n**Done when:** a fresh `scripts/setup-folio-assistant.sh`, followed by\n`bun run scripts/run-validate.ts folio/quantum-observable-universe`, runs\nwith no manual re-link.\n\n\n--------\n\n## Summary of Changes (2026-09-29): option 1, link to the clone root\n\n**`scripts/setup-folio-assistant.sh`** links `folio-assistant` → the clone\nROOT in both layouts. The layout is still detected, but it is kept in\n`PLATFORM_SPLIT` and no longer inferred from the link target. That matters\nbecause the pre-split bibliography bridge was guarded by\n`PLATFORM_ABS = CLONE_ABS`, which would have become true on a split clone\ntoo and minted stray `folio/schema/` and `schemas/` directories there. It is\nnow guarded by `PLATFORM_SPLIT = 0`. A pre-split clone gets a warning, since\nqou no longer has importers for that layout.\n\n**The other convention, measured before choosing.** The bean said \"0 files\"\nuse `folio-assistant/<x>`. That was a blind count: its pattern could not see\n`../folio-assistant/scripts/…`. Recounted over all live code, CI and config,\n**7 sites** went through the link in the old form. All 7 moved to\n`folio-assistant/cat-harness/<x>`, and each target exists at pin `37a36ce92`:\n- `scripts/refresh-authors-note.ts` import. This is what the\n  `witness-staleness` CI job runs.\n- `.github/workflows/lake-cache-refresh.yml` `lake-cache.sh` candidate.\n- `deploy/provision.sh` `ui` copy.\n- 4 printed help commands, for `pdf-structure.py` and `pdf-ocr.py`.\n\nAlso moved: `deploy/update-server.sh` `../folio-assistant/ui`. That is the\nsibling clone path, not the link, but the same split left it pointing at\nnothing. `kg-vocabulary-gate.yml` already tried both forms. Its comment is\ncorrected, and the current form now comes first; the old one stays for\ncheckouts linked by the previous script.\n\n**Verified with a fresh setup (the done-when test)** against a pinned clone:\n- The link resolves to `../<clone>`.\n- On a split clone the bridge is correctly skipped, and the platform clone is\n  left untouched: 0 dirty files, no stray directories.\n- `run-validate.ts folio/quantum-observable-universe` passes: exit 0,\n  \"4 issue(s)\", the same as `main`.\n- `refresh-authors-note.ts --check` passes: exit 0.\n- `lake-cache.sh`, `gen-block-jsonld.ts` and `ui` all resolve.\n- Every unique `folio-assistant/cat-harness/…` path (35) resolves, with 1\n  exception below. The two `.js` ones are the ESM form of `.ts` files that exist.\n\n**Calibrated.** `main`'s script against the same clone links `cat-harness/`,\nand `run-validate` then exits 1 with `Cannot find module\n'../folio-assistant/cat-harness/content/pipeline/value-registry-di'`. Re-running\nthe fixed script over that old link repairs it, and `run-validate` passes.\n\n**Found and deliberately left:** `computations/m_tau_complex_volume_search.py`\nand `m_tau_knot_prediction.py` write `\"$schema\":\n\"../../folio-assistant/cat-harness/schemas/witness.schema.json\"`. No such file\nexists anywhere in the platform, under either link. It is dead on `main`\ntoo, and it is a JSON Schema hint, not an import. qou's own copy is\n`tools/hecke-engine/schemas/witness.schema.json`. Separate from this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-msp2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>setup-folio-assistant.sh links folio-assistant to cat-harness/, but all 46 importers expect the clone root</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-msp2--setup-folio-assistantsh-links-folio-assistant-to-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-msp2--setup-folio-assistantsh-links-folio-assistant-to-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-msp2</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-29T21:12:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-29T21:39:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-29 on main <code>32cb188c0</code>, platform pin <code>37a36ce92</code>.</strong></p>
+<p><code>scripts/setup-folio-assistant.sh</code> detects the split platform layout and
+links <code>folio-assistant</code> → <code>&#x3C;clone>/cat-harness</code> (<code>PLATFORM_ABS</code>, line 193).
+But every qou file that imports the platform spells the path with
+<code>cat-harness/</code> inside it:</p>
+<pre><code>folio-assistant/cat-harness/&#x3C;x>   46 files (.ts/.py/.sh)
+folio-assistant/&#x3C;x>                0 files
+</code></pre>
+<p>So under the link the script creates, each of those resolves to
+<code>&#x3C;clone>/cat-harness/cat-harness/&#x3C;x></code>, which does not exist. Example:
+<code>bun run scripts/run-validate.ts</code> fails on its first platform import.</p>
+<p><strong>Found while verifying PR #7485.</strong> <code>run-validate</code> could only run after
+re-linking by hand: <code>ln -sfn &#x3C;clone> folio-assistant</code>. Its output was then
+identical on branch and main, so the pointer, not the corpus, is at fault.
+<code>precision-gates.sh</code> does not import the platform, which is why it ran green
+under either link and did not reveal this.</p>
+<p><strong>Probable cause.</strong> The 2026-09-26 pin bump (see <code>.folio-assistant-pin</code>)
+re-pointed 77 files to <code>folio-assistant/cat-harness/&#x3C;x></code>. The setup script's
+split-layout branch predates that and links one level too deep.</p>
+<p><strong>Fix options, to check before choosing:</strong></p>
+<ol>
+<li>Link to the clone root (<code>PLATFORM_ABS="$CLONE_ABS"</code>). One line; all 46
+resolve. The pre-split bibliography-bridge branch keys off
+<code>PLATFORM_ABS = CLONE_ABS</code>, so check that it is not triggered wrongly.</li>
+<li>Keep the link and strip <code>cat-harness/</code> from the 46 importers. Larger,
+and it reverses the pin-bump commit's convention.</li>
+</ol>
+<p><strong>Done when:</strong> a fresh <code>scripts/setup-folio-assistant.sh</code>, followed by
+<code>bun run scripts/run-validate.ts folio/quantum-observable-universe</code>, runs
+with no manual re-link.</p>
+<hr>
+<h2>Summary of Changes (2026-09-29): option 1, link to the clone root</h2>
+<p><strong><code>scripts/setup-folio-assistant.sh</code></strong> links <code>folio-assistant</code> → the clone
+ROOT in both layouts. The layout is still detected, but it is kept in
+<code>PLATFORM_SPLIT</code> and no longer inferred from the link target. That matters
+because the pre-split bibliography bridge was guarded by
+<code>PLATFORM_ABS = CLONE_ABS</code>, which would have become true on a split clone
+too and minted stray <code>folio/schema/</code> and <code>schemas/</code> directories there. It is
+now guarded by <code>PLATFORM_SPLIT = 0</code>. A pre-split clone gets a warning, since
+qou no longer has importers for that layout.</p>
+<p><strong>The other convention, measured before choosing.</strong> The bean said "0 files"
+use <code>folio-assistant/&#x3C;x></code>. That was a blind count: its pattern could not see
+<code>../folio-assistant/scripts/…</code>. Recounted over all live code, CI and config,
+<strong>7 sites</strong> went through the link in the old form. All 7 moved to
+<code>folio-assistant/cat-harness/&#x3C;x></code>, and each target exists at pin <code>37a36ce92</code>:</p>
+<ul>
+<li><code>scripts/refresh-authors-note.ts</code> import. This is what the
+<code>witness-staleness</code> CI job runs.</li>
+<li><code>.github/workflows/lake-cache-refresh.yml</code> <code>lake-cache.sh</code> candidate.</li>
+<li><code>deploy/provision.sh</code> <code>ui</code> copy.</li>
+<li>4 printed help commands, for <code>pdf-structure.py</code> and <code>pdf-ocr.py</code>.</li>
+</ul>
+<p>Also moved: <code>deploy/update-server.sh</code> <code>../folio-assistant/ui</code>. That is the
+sibling clone path, not the link, but the same split left it pointing at
+nothing. <code>kg-vocabulary-gate.yml</code> already tried both forms. Its comment is
+corrected, and the current form now comes first; the old one stays for
+checkouts linked by the previous script.</p>
+<p><strong>Verified with a fresh setup (the done-when test)</strong> against a pinned clone:</p>
+<ul>
+<li>The link resolves to <code>../&#x3C;clone></code>.</li>
+<li>On a split clone the bridge is correctly skipped, and the platform clone is
+left untouched: 0 dirty files, no stray directories.</li>
+<li><code>run-validate.ts folio/quantum-observable-universe</code> passes: exit 0,
+"4 issue(s)", the same as <code>main</code>.</li>
+<li><code>refresh-authors-note.ts --check</code> passes: exit 0.</li>
+<li><code>lake-cache.sh</code>, <code>gen-block-jsonld.ts</code> and <code>ui</code> all resolve.</li>
+<li>Every unique <code>folio-assistant/cat-harness/…</code> path (35) resolves, with 1
+exception below. The two <code>.js</code> ones are the ESM form of <code>.ts</code> files that exist.</li>
+</ul>
+<p><strong>Calibrated.</strong> <code>main</code>'s script against the same clone links <code>cat-harness/</code>,
+and <code>run-validate</code> then exits 1 with <code>Cannot find module '../folio-assistant/cat-harness/content/pipeline/value-registry-di'</code>. Re-running
+the fixed script over that old link repairs it, and <code>run-validate</code> passes.</p>
+<p><strong>Found and deliberately left:</strong> <code>computations/m_tau_complex_volume_search.py</code>
+and <code>m_tau_knot_prediction.py</code> write <code>"$schema": "../../folio-assistant/cat-harness/schemas/witness.schema.json"</code>. No such file
+exists anywhere in the platform, under either link. It is dead on <code>main</code>
+too, and it is a JSON Schema hint, not an import. qou's own copy is
+<code>tools/hecke-engine/schemas/witness.schema.json</code>. Separate from this bean.</p>
+
+</section>
+</body>
+</html>

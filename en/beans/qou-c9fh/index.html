@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE: is CS(Hopf link complement) nonzero? Decides the deuteron complex-volume resolution (qou-c9fh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c9fh",
+  "dcterms:title": "GATE: is CS(Hopf link complement) nonzero? Decides the deuteron complex-volume resolution",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T09:39:35Z",
+  "dcterms:modified": "2026-11-22T21:52:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c9fh--gate-is-cshopf-link-complement-nonzero-decides-the.md"
+  },
+  "dcterms:description": "## Round 73 Progress (`litlfred/qou#8257`)\n- **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicRecurrenceAndHopfCSBrick.lean` (`hopf_link_chern_simons_pairing_nonzero_criterion`)\n- **Summary**: Proved polarization identity `2 * u1 * u2 = ((u1 + u2)^2 - (u1 - u2)^2) / 2`, symmetry, and strict non-vanishing `2 * u1 * u2 != 0` whenever `u1 != 0` and `u2 != 0` for the Hopf link Chern-Simons torsion pairing.\n- **80-dps Probe & Witness**: `computations/probes/habiro_cyclotomic_recurrence_and_hopf_cs_brick_probe.py` -> `computations/probes/habiro-cyclotomic-recurrence-and-hopf-cs-brick.witness.json` (`scriptCommitSha: aee44290d86add18624df3d3bce0a730246dc422`, PR head `eb8e68feba9367aa951532accb9ea1ab3a723c3a`)\n- **PR**: https://github.com/litlfred/qou/pulls (`status: in-progress` pending merge)\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\n**Answered: the complex volume of the Hopf-link complement is 0, so the gate closes negative.** `S³ ∖ Hopf ≅ T² × (0,1)`, `π₁ = ℤ²`. (A) A boundary-parabolic representation sends a generator to a nontrivial unipotent `U_b`; its centraliser in `SL₂` is `±P` (proved: `commute_unipotent_iff`, `eq_pm_unipotent_of_commute`), so `ρ` factors through `±P`, and the fundamental class in `H₃(SL₂ℂ, P)` comes from `H₃(P, P) = 0`: `Vol + i·CS = 0`. (B) For any representation, a flat connection on `T² × I` is gauge-equivalent to a pullback from `T²`, and the Chern–Simons 3-form of a pullback from a 2-dimensional base vanishes pointwise (proved: `alternating_three_eq_zero_of_finrank_two`, `pullback_alternating_three_eq_zero`), so `CS = 0` with the product boundary trivialisation. `Vol = 0` for every representation by Gromov–Thurston (simplicial volume of a Seifert-fibred manifold is 0). Scope (b), structural, with those invariants; the topological steps are cited (Garoufalidis–Thurston–Zickert 2011 §4.1, §6.1, §7; Gromov 1982), the algebraic ones are proved in `QOU/Archimedean/HopfLinkComplexVolume.lean` (commit `0e203a4cb` on branch `claude/volume-conjecture-bean-drain-2026-11-22`; sorry-free, axioms [propext, Classical.choice, Quot.sound], lean-direct exit 0; PR pending owner approval; audit `docs/audits/2026-11-22-hopf-link-complement-complex-volume.md`). Consequence, per the gate's own wording in `docs/audits/2026-08-07-two-row-projection-is-the-pairwise-cap.md` §4: the \"deuteron carried on the CS axis\" resolution dies; a nonzero value could only come from a hand-picked boundary trivialisation, i.e. a convention chosen to fit. No physical quantity is used in the argument. Bean stays in-progress until the PR merges.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: ALREADY-DONE.** ALREADY-DONE in substance: answered 0 (structural, scope b) in docs/audits/2026-11-22-hopf-link-complement-complex-volume.md and QOU/Archimedean/HopfLinkComplexVolume.lean on branch claude/volume-conjecture-bean-drain-2026-11-22, PR awaiting owner card. On review it is consistent with Ruling A (2026-08-29: deuteron binding is not a hyperbolic-volume term); the result adds that the CS axis is empty too. Complete once the PR merges.\n\n## 2026-11-22 — merged\nPR #9141 merged to main (3a1a9e87e). Gate answered: CS(Hopf complement) = 0, structural (scope b); HopfLinkComplexVolume.lean + audit on main."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c9fh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GATE: is CS(Hopf link complement) nonzero? Decides the deuteron complex-volume resolution</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c9fh--gate-is-cshopf-link-complement-nonzero-decides-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c9fh--gate-is-cshopf-link-complement-nonzero-decides-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-c9fh</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T09:39:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:52:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Round 73 Progress (<code>litlfred/qou#8257</code>)</h2>
+<ul>
+<li><strong>Lean module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicRecurrenceAndHopfCSBrick.lean</code> (<code>hopf_link_chern_simons_pairing_nonzero_criterion</code>)</li>
+<li><strong>Summary</strong>: Proved polarization identity <code>2 * u1 * u2 = ((u1 + u2)^2 - (u1 - u2)^2) / 2</code>, symmetry, and strict non-vanishing <code>2 * u1 * u2 != 0</code> whenever <code>u1 != 0</code> and <code>u2 != 0</code> for the Hopf link Chern-Simons torsion pairing.</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/habiro_cyclotomic_recurrence_and_hopf_cs_brick_probe.py</code> -> <code>computations/probes/habiro-cyclotomic-recurrence-and-hopf-cs-brick.witness.json</code> (<code>scriptCommitSha: aee44290d86add18624df3d3bce0a730246dc422</code>, PR head <code>eb8e68feba9367aa951532accb9ea1ab3a723c3a</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pulls">https://github.com/litlfred/qou/pulls</a> (<code>status: in-progress</code> pending merge)</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p><strong>Answered: the complex volume of the Hopf-link complement is 0, so the gate closes negative.</strong> <code>S³ ∖ Hopf ≅ T² × (0,1)</code>, <code>π₁ = ℤ²</code>. (A) A boundary-parabolic representation sends a generator to a nontrivial unipotent <code>U_b</code>; its centraliser in <code>SL₂</code> is <code>±P</code> (proved: <code>commute_unipotent_iff</code>, <code>eq_pm_unipotent_of_commute</code>), so <code>ρ</code> factors through <code>±P</code>, and the fundamental class in <code>H₃(SL₂ℂ, P)</code> comes from <code>H₃(P, P) = 0</code>: <code>Vol + i·CS = 0</code>. (B) For any representation, a flat connection on <code>T² × I</code> is gauge-equivalent to a pullback from <code>T²</code>, and the Chern–Simons 3-form of a pullback from a 2-dimensional base vanishes pointwise (proved: <code>alternating_three_eq_zero_of_finrank_two</code>, <code>pullback_alternating_three_eq_zero</code>), so <code>CS = 0</code> with the product boundary trivialisation. <code>Vol = 0</code> for every representation by Gromov–Thurston (simplicial volume of a Seifert-fibred manifold is 0). Scope (b), structural, with those invariants; the topological steps are cited (Garoufalidis–Thurston–Zickert 2011 §4.1, §6.1, §7; Gromov 1982), the algebraic ones are proved in <code>QOU/Archimedean/HopfLinkComplexVolume.lean</code> (commit <code>0e203a4cb</code> on branch <code>claude/volume-conjecture-bean-drain-2026-11-22</code>; sorry-free, axioms [propext, Classical.choice, Quot.sound], lean-direct exit 0; PR pending owner approval; audit <code>docs/audits/2026-11-22-hopf-link-complement-complex-volume.md</code>). Consequence, per the gate's own wording in <code>docs/audits/2026-08-07-two-row-projection-is-the-pairwise-cap.md</code> §4: the "deuteron carried on the CS axis" resolution dies; a nonzero value could only come from a hand-picked boundary trivialisation, i.e. a convention chosen to fit. No physical quantity is used in the argument. Bean stays in-progress until the PR merges.</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: ALREADY-DONE.</strong> ALREADY-DONE in substance: answered 0 (structural, scope b) in docs/audits/2026-11-22-hopf-link-complement-complex-volume.md and QOU/Archimedean/HopfLinkComplexVolume.lean on branch claude/volume-conjecture-bean-drain-2026-11-22, PR awaiting owner card. On review it is consistent with Ruling A (2026-08-29: deuteron binding is not a hyperbolic-volume term); the result adds that the CS axis is empty too. Complete once the PR merges.</p>
+<h2>2026-11-22 — merged</h2>
+<p>PR #9141 merged to main (3a1a9e87e). Gate answered: CS(Hopf complement) = 0, structural (scope b); HopfLinkComplexVolume.lean + audit on main.</p>
+
+</section>
+</body>
+</html>

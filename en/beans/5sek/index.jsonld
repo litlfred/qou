@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "5sek",
+  "dcterms:title": "wall-side: re-encode conj-rho-k content-bearing + implement Li2^q/Markov infra (open, no instance)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-05T23:22:55Z",
+  "dcterms:modified": "2026-07-05T23:34:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../lpjc/",
+    "dcterms:identifier": "lpjc",
+    "dcterms:title": "Session: wall-side R+generic-R §7c cleanup (13 blocks + checker broaden)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/5sek--wall-side-re-encode-conj-rho-k-content-bearing-imp.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-dw20 convergence (B): (2π/N)log S_{n*,k*} → 4·clausen(π/2) at saddle n*≈N/2,k*≈N/4 — Riemann-sum→integral, adapt FigureEightVolumeSaddle E5c to the shifted+doubled integrand 2log sin(π(k+j)/N)−log sin(πj/N) (uses landed integral_le_sum_log_sin/_falling). MULTI-SESSION. (qou-1gkf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1gkf",
+  "dcterms:title": "qou-dw20 convergence (B): (2π/N)log S_{n*,k*} → 4·clausen(π/2) at saddle n*≈N/2,k*≈N/4 — Riemann-sum→integral, adapt FigureEightVolumeSaddle E5c to the shifted+doubled integrand 2log sin(π(k+j)/N)−log sin(πj/N) (uses landed integral_le_sum_log_sin/_falling). MULTI-SESSION.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T08:33:15Z",
+  "dcterms:modified": "2026-11-22T21:33:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1gkf--qou-dw20-convergence-b-2%CF%80nlog-s-nk-4clausen%CF%802-at.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Round 83 Execution Note (2026-11-17T10:23:09Z)\n\n- **Status**: `in-progress` (PR awaiting merge; no unilateral closure).\n- **PR**: [`litlfred/qou#8301`](https://github.com/litlfred/qou/pull/8301) (`feat/qou-b9cj-1gkf-gz37-ips1-ized-m1nz`, HEAD `8def28bdd6676a091a84204c0314f39da9ee6d5c`).\n- **Lean Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/GaroufalidisZagierS3BlockAndFiveTwoDiscBrick.lean` (wired into `QOU.lean`, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).\n- **80-dps Probe & Witness**: `computations/probes/garoufalidis_zagier_s3_block_and_five_two_disc_brick_probe.py` & `computations/probes/garoufalidis-zagier-s3-block-and-five-two-disc-brick.witness.json` (`scriptCommitSha = d726ce17152d0bdd416fbd50d86ba08930c726e7`, `scriptHash = 1b13751c9d60`, `outputHash = 36c8353af8986ccd33f16fae6cef94ba4dab83e96f5a0e688d772b07b9d32e72`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8301, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-07: \"chore(beans): qou-kvvu completed (catalanG bridge verified); qou-1gkf lower-envelope progress\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nRe-scope, no status change. The analytic content is on `main` and unconditional: `WhiteheadSaddleClausen.whitehead_vc_innerSum_half` (inner sum at `⌊N/2⌋` → 4G). What this bean still literally asks is a port to the class `WhiteheadVolumeConjectureLimit`, which uses index `(N−1)/2`; for even `N` that is `N/2 − 1`, a different sequence, and the file itself calls it a placeholder link. Porting buys little: that class is about the inner sum, not `J_N(W)`. The mathematically live gap is the phased outer sum (`VdVWhiteheadLemma4`, epic `qou-u1b5`). Suggest: replace the placeholder index by `N/2` and instantiate the class from `whitehead_vc_innerSum_half` (a short Lean change), then close this bean; left for a Lean-capable pass because it edits a theorem statement.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1gkf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-dw20 convergence (B): (2π/N)log S_{n*,k*} → 4·clausen(π/2) at saddle n*≈N/2,k*≈N/4 — Riemann-sum→integral, adapt FigureEightVolumeSaddle E5c to the shifted+doubled integrand 2log sin(π(k+j)/N)−log sin(πj/N) (uses landed integral_le_sum_log_sin/_falling). MULTI-SESSION.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1gkf--qou-dw20-convergence-b-2%CF%80nlog-s-nk-4clausen%CF%802-at.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1gkf--qou-dw20-convergence-b-2%CF%80nlog-s-nk-4clausen%CF%802-at.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1gkf</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T08:33:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:33:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 83 Execution Note (2026-11-17T10:23:09Z)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8301"><code>litlfred/qou#8301</code></a> (<code>feat/qou-b9cj-1gkf-gz37-ips1-ized-m1nz</code>, HEAD <code>8def28bdd6676a091a84204c0314f39da9ee6d5c</code>).</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/GaroufalidisZagierS3BlockAndFiveTwoDiscBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/garoufalidis_zagier_s3_block_and_five_two_disc_brick_probe.py</code> &#x26; <code>computations/probes/garoufalidis-zagier-s3-block-and-five-two-disc-brick.witness.json</code> (<code>scriptCommitSha = d726ce17152d0bdd416fbd50d86ba08930c726e7</code>, <code>scriptHash = 1b13751c9d60</code>, <code>outputHash = 36c8353af8986ccd33f16fae6cef94ba4dab83e96f5a0e688d772b07b9d32e72</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8301, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-07: "chore(beans): qou-kvvu completed (catalanG bridge verified); qou-1gkf lower-envelope progress"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>Re-scope, no status change. The analytic content is on <code>main</code> and unconditional: <code>WhiteheadSaddleClausen.whitehead_vc_innerSum_half</code> (inner sum at <code>⌊N/2⌋</code> → 4G). What this bean still literally asks is a port to the class <code>WhiteheadVolumeConjectureLimit</code>, which uses index <code>(N−1)/2</code>; for even <code>N</code> that is <code>N/2 − 1</code>, a different sequence, and the file itself calls it a placeholder link. Porting buys little: that class is about the inner sum, not <code>J_N(W)</code>. The mathematically live gap is the phased outer sum (<code>VdVWhiteheadLemma4</code>, epic <code>qou-u1b5</code>). Suggest: replace the placeholder index by <code>N/2</code> and instantiate the class from <code>whitehead_vc_innerSum_half</code> (a short Lean change), then close this bean; left for a Lean-capable pass because it edits a theorem statement.</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
+
+</section>
+</body>
+</html>

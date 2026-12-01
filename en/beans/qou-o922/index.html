@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: two lever1 producers flip muon-&gt;proton and drop q0Anchor on re-run (qou-po7i, measured) (qou-o922)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o922",
+  "dcterms:title": "GAP: two lever1 producers flip muon->proton and drop q0Anchor on re-run (qou-po7i, measured)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T22:13:38Z",
+  "dcterms:modified": "2026-11-29T10:24:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o922--gap-two-lever1-producers-flip-muon-proton-and-drop.md"
+  },
+  "dcterms:description": "Measured 2026-08-21 while fixing the wrap_legacy `computation` clobber (PR #5436).\nA concrete, end-to-end instance of bean qou-po7i's argv[0] finding.\n\n## The two producers\n\n  computations/substrate/lever1_binding_core_characterization.py\n  computations/substrate/lever1_binding_habiro_single_element_test.py\n\nNeither is listed in computations/q0_anchor_manifest.json.\n\n## What re-running them does\n\nBoth LOSE `q0Anchor` + `q0Value`. The second also flips its physics input:\n\n    params.q0   1.10997859555733 (muon)  ->  1.10997858275138 (proton)\n\nMechanism, both halves of it:\n\n1. `q_parameter` resolves the anchor from the argv[0] stem. No manifest entry\n   => falls through to the PROTON default. The committed witness was written\n   under MUON, so the input silently changes.\n2. `WitnessBuilder.build()` stamps `q0Anchor` only when\n   `q0_anchor_is_declared(script_path)` is true, which is False for an\n   unlisted producer. So the label that would have made the flip visible is\n   dropped in the SAME step.\n\nThat second half is what makes it dangerous: the pin changes and the audit\ntrail for the pin change disappears together. The anchor audit then reports\nQ0_ANCHOR_MISSING -- \"pre-backfill; not a failure\" -- for a witness whose pin\njust moved 11.5 ppb.\n\n## Not fixed in #5436, deliberately\n\n#5436 regenerates four other producers affected by the clobber; these two were\nREVERTED rather than committed, because landing their regenerated witnesses\nwould commit a silent muon->proton flip inside a PR about a provenance key.\n\n## Next step\n\nDecide the intended pin for each, add a manifest entry under `ideal_muon` or\n`physical_proton`, THEN re-run. Do not re-run first -- the run is what destroys\nthe evidence of which pin was intended.\n\nWorth checking whether the pattern is wider: any producer that (a) is absent\nfrom the manifest and (b) has a committed witness carrying a muon `q0Value` is\na candidate for the same silent flip on its next re-run. That intersection has\nnot been measured.\n\n\n---\n\n## MEASURED 2026-08-21 — it is 49, and my first number was wrong by 3.8x\n\n`computations/audits/undeclared_muon_pin_flip_risk_audit.py` (2/2, ratcheted at\n49, --strict verified to fire).\n\n**49 witnesses / 49 distinct producers** assert `q0Anchor: muon` with the muon\n`q0Value` while their producer is absent from `q0_anchor_manifest.json` — so\neach would resolve to the PROTON default on re-run, and drop the label in the\nsame step. Bounded and drainable, not the sweep the ~2384 undeclared producers\nimplied.\n\n**Correction to my own first pass.** I blob-searched the whole witness JSON for\nthe muon 14-char prefix and got 185, of which I reported 130 as carrying no\n`q0Anchor` label. Both figures are artifacts: most hits are a muon value in a\nDATA field (a cross-anchor comparison, a recorded reference), which is not a\npin claim. Keying on `q0Value` specifically gives 49, and the count of\nwitnesses carrying the muon `q0Value` with no label is **0**, not 130. Do not\nquote 185 or 130.\n\n**Not wired into precision-gates.sh** — red-on-arrival at 49, and a gate red on\narrival gets skipped, which is how a checker goes quiet. Wire it at 0.\n\n**Drain order stays as recorded above:** manifest entry FIRST, then re-run. For\nan unlisted producer the committed muon `q0Value` is the only surviving record\nof intent, and the re-run is what destroys it.\n\n\n## Drain feasibility, sampled 2026-08-21 — and a THIRD detector-blindness slip\n\nAsked whether the intended pin is recoverable from source, so the drain can be\nscoped. Answer: **about half, cheaply; the rest need per-producer work.**\n\n    of the 49 at-risk producers\n      q0 accessor in the file itself   18\n      only via a ONE-HOP import         7      => 25 resolvable\n      still unresolved at one hop      24\n\n**The slip, recorded because it is the third today.** My first pass grepped\neach producer for `q_muon_at|q_at\\(|q_parameter.Q|...` and found ZERO signals in\n5 of 8 sampled, which I was about to report as \"intent is not recoverable\".\nChecking one concretely — `a_operator/cyclic_intertwiner_verify.py` — it reads\n\n    q = aoa.q0_mp(dps)\n\ni.e. through a module alias, a spelling my regex did not carry. The absence was\nin the DETECTOR, not the producers. This is exactly the taxonomy AGENTS.md\nalready documents for convention-C detection (thirteen distinct blind\nspellings, four found by detectors written to catch the previous blind spot),\nand it is the same error as the 185-vs-49 over-count and the\n`computation`-clobber \"PROSE_LOST = 0\" earlier in this session. In all three I\nmeasured the container rather than the claim.\n\nThe 25/24 split above uses an accessor set discovered from the tree rather than\nguessed, so treat it as a floor: further spellings would move producers from\n`unresolved` into `resolvable`, never the other way.\n\n**Sub-class worth separating before draining.** `compute_audit_scan` and\n`derivation_chain_validator` sit in the unresolved set and are AUDITS — they may\nnot compute at a pin at all, in which case their `muon` label is wrong and the\nright fix is `independent` (with a reason), not a manifest entry. Do not\nmass-assign manifest entries; sort audits from computes first.\n\n\n## The 49 are NOT homogeneous — and for part of them re-running is a FIX\n\nChecked the audit-vs-compute sub-class concretely rather than by heuristic.\n\n**`compute_audit_scan` carries a FALSE muon label.** AST-checked: **zero**\nq0-ish identifiers used as code. Its only `q0` mention is inside a STRING\nLITERAL — advice text (\"numerical evalf at q0. Add `simplify=False`\") emitted\nby a static source scanner. Non-stdlib imports are `_path_bridge` and\n`witness_base`, nothing else. It never computes with q0 in any form. Yet\n`compute-audit-scan.witness.json` asserts\n\n    q0Anchor: muon\n    q0Value:  1.10997859555733471989...\n\nThat is a false claim of the strongest kind the vocabulary makes — it asserts\nthe producer computed at a specific pin. `derivation_chain_validator` is the\nsame shape but milder: it does `mpf` arithmetic, over AUTHORED digits read from\nchain JSON (`mpf(str(target_value_raw))`), not over a substrate pin.\n\n**Consequence, and it inverts the disposition for this subset.** For these\nproducers re-running does not damage anything — it DROPS a false `q0Anchor`,\nwhich is a correction. The blanket rule recorded above (\"declare the manifest\nentry FIRST, then re-run\") is right for the producers that genuinely compute at\nthe muon pin (the lever1 case) and WRONG here: adding a manifest entry would\npromote a false claim into a declared one.\n\nSo the 49 splits at least three ways:\n\n  (i)   genuinely computes at the muon pin, undeclared  -> real flip risk;\n                                                           declare, then re-run\n  (ii)  never computes with q0, carries a false muon label -> re-run to clear\n                                                           it, or set\n                                                           `independent` with a\n                                                           reason\n  (iii) unresolved -> needs the per-producer look, and per the note above\n                      \"unresolved\" is a statement about my detector, not the\n                      producer\n\n**Do not drain this bean as one sweep.** Sort into (i)/(ii)/(iii) first. The\nsort is the cheap gate and it changes the ACTION, not just the ordering.\n\nNot yet measured: how many of the 49 fall in (ii). Two confirmed by hand.\n\n\n## Class (ii) is at least 4 — and the sort turns out NOT to be automatable\n\nAST-based (identifiers used as CODE, so a q0 mention inside a string literal or\ndocstring does not count — that is what made `compute_audit_scan` look\nq0-using to a grep), file plus one hop into local imports:\n\n    at-risk producers                          49\n      q0 identifier used as code (self/1hop)   45\n      NO q0 identifier as code -> class (ii)    4\n\n    computations/audits/fitted_labelled_canonical_audit.py\n    computations/compute_audit_scan.py\n    computations/habiro/habiro_interpolate_cross_validator.py\n    computations/qbeta/qbeta_fsc_g_pattern_comparison.py\n\nSo class (ii) is SMALL. It does not warrant separate corpus-wide treatment; it\nis a four-item cleanup. That answers the question of whether the false-label\nclass needed its own arc: it does not.\n\n**But 4 is a LOWER BOUND, and the reason matters.**\n`derivation_chain_validator` has **NO** q0 identifier of its own — AST-checked,\n`self: NONE`. It landed in the 45 purely because it IMPORTS a module that\ncontains a q0 accessor. Importing a module that mentions q0 is not using q0, so\nthe one-hop rule OVER-ATTRIBUTES. I had hand-read that producer as class (ii)\none turn earlier (it does `mpf` arithmetic over AUTHORED digits from chain\nJSON, never over a pin) and the detector disagreed with the hand-read — the\ndetector is wrong here, not the hand-read.\n\n**Consequence: the (i)/(ii)/(iii) sort cannot be automated.** The two available\nrules fail in OPPOSITE directions —\n\n  * file-local grep      UNDER-counts (misses `aoa.q0_mp(dps)`, a module alias)\n  * one-hop AST          OVER-counts (an import is not a use)\n\n— so neither can produce the sort, and a hybrid inherits both errors. This is\nthe fourth detector-calibration slip of the session and the first in the\nover-inclusive direction; the earlier three all under-counted. The honest\nconclusion is that the 49 need 49 reads, or at minimum 49 confirmations of a\nmachine proposal, exactly as the `library-find-duplicates` proposals are\nadjudicated rather than trusted.\n\nBudget it as hand work, not a sweep. The audit script remains the right\nartifact: it holds the register and ratchets it, and makes no claim about which\nclass an entry is in.\n\n\n## DRAIN STARTED 2026-08-22 — 49 -> 47 (PR #5457)\n\nTwo class-(ii) producers dispositioned `independent`:\n`fitted_labelled_canonical_audit`, `compute_audit_scan`.\n\n**The disposition is the OPPOSITE of this bean's blanket rule, and that is the\npoint.** \"Declare the manifest entry FIRST, then re-run\" is right for class (i);\nfor class (ii) a manifest entry would promote a FALSE claim into a declared one.\nThe honest label is `independent` + reason.\n\n**Proved empirically, superseding the AST method.** Static \"zero q0 identifiers\nas code\" is necessary but not sufficient — a module alias defeats it (that is\nhow `aoa.q0_mp(dps)` slipped past). The decisive test: run under BOTH anchors\nand diff. For both producers the ONLY differing non-ephemeral leaves are\n`q0Anchor` and `q0Value` themselves; every substantive field is byte-identical.\nUse this test for the remaining 47, not the AST heuristic.\n\n**A library bug was in the way, found by the first step.** `save()` carried the\nold muon `q0Value` forward onto the new `independent` label — manufacturing the\nexact Q0_FLIP contradiction the declaration exists to avoid. Corpus blast radius\n0 today, but it would have fired on EVERY subsequent class-(ii) disposition.\nFixed in the same PR.\n\n**Gap between the two audits, recorded.** Both these witnesses end in a suffix\n`q0_anchor_consistency_audit` exempts (`-audit.`, `-scan.`), so its flip check\nnever ran on them — `Q0_FLIP` read 0 while two live contradictions sat on disk.\nThe risk register scans them; the anchor audit does not. Not reconciled here.\n\n**Ratchet lowered 49 -> 47.** Baselines drain, never grow — a stale-high\nbaseline is slack the gate will not notice being taken back up. Re-verified it\nstill fires at 46.\n\n## The three NOT dispositioned, each a different case\n\n  derivation_chain_validator          EXITS 2 under the proton anchor — it DOES\n                                      depend on the pin, indirectly. Not (ii).\n  habiro_interpolate_cross_validator  byte-identical INCLUDING q0Anchor, so it\n                                      is already declared. Different state.\n  qbeta_fsc_g_pattern_comparison      witness not resolvable from its emit site.\n\n## Remaining: 47\n\nStill needs per-producer reads; the sort is not automatable (the two available\nrules fail in opposite directions, recorded above). But the both-anchor diff\nabove is a much better per-producer TEST than anything tried so far — it decides\nclass (ii) membership definitively in one run, without reading the source.\n\n\n## 2026-08-22 (cont.) — 47 -> 40, and the method I recorded above is WRONG\n\n**RETRACT the both-anchor diff test recorded in the previous entry.** I called it\n\"the reusable part\" and \"definitive in one run\". It is confounded and it nearly\nlanded eight false dispositions.\n\n**Why.** The LABEL always tracks QOU_Q0_ANCHOR, because the builder reads the\nenv var. The PAYLOAD only tracks it if the producer reaches q0 by a route that\nenv var actually controls. So a \"label-only\" diff conflates\n\n    (a) the producer does not depend on the pin       <- class (ii)\n    (b) the producer does not respond to the ENV VAR  <- says nothing at all\n\nRun over all 47 it returned 16 members. Eight of them changed SUBSTANTIVELY on a\nplain re-run — alpha_q0 / alpha_eff_q0 / Q_N2_q0_MeV, z_q0, the Frobenius Gram\neigenvalues, z_markov. Physics. Those producers DO depend on the pin.\n\n**THE CORRECT TEST:** run with NO env var — the default invocation, which is what\nany future re-run does — and diff against the COMMITTED witness. Class (ii) iff\nnothing but the label fields move. This compares the real before/after instead of\ntwo artificial states, and it is what caught the confound.\n\nSeven survive and are dispositioned `independent` (PR #5457):\nchirality_topology_binding_probe, probe_he4_magic_baryeven_prune,\nlambda_scale_substrate_probe, qbeta_c3_rung_structure_analysis,\nqbeta_habiro_f_from_shape_collapse, qbeta_rung1_div25_framing_squared_test,\nz2bn_tau_derivation_probe.\n\n**Also retract:** lever1_binding_core_characterization is NOT class (ii) — its\nbare re-run moves computationDetail and the upstream witness hashes. Its partner\nlever1_binding_habiro_single_element_test remains a genuine flip. Still two\ndifferent cases, just not the two I assigned them.\n\nRatchet 47 -> 40, re-verified firing at 39.\n\n## Running tally of method errors on this bean — five now\n\n  1. blob-search over the witness JSON            over-counted 185 vs 49\n  2. file-local grep for q0 identifiers            under-counted (module alias)\n  3. one-hop AST                                   over-counted (import != use)\n  4. AST \"zero q0 identifiers as code\"             necessary, not sufficient\n  5. both-anchor env-var diff                      confounded (label vs payload)\n\nEvery one failed in a DIFFERENT direction, and each was caught only by measuring\nthe thing itself rather than a proxy for it. That is the standing lesson for the\nremaining 40: the only trustworthy test touches the real committed state under\nthe real default invocation. Budget accordingly -- it is one re-run per producer,\nnot a static scan.\n\n\n## 2026-08-22 (cont.) — the drain's CHEAP PHASE IS OVER at 40\n\nRan the corrected test (bare re-run, baseline from `git show HEAD:`) across all\n40 remaining. Result:\n\n    class (ii) label-only    1     <- and it is an AUDIT, freshness-confounded\n    depends on the pin      19\n    slow (>240s)             2\n    unresolved              14     <- witness not resolvable from emit site\n    error                    4\n\n**Essentially no more cheap wins.** The 19 that depend are genuine: their diffs\nland in `/data/proton_anchor/...` and `/data/muon_anchor/...` — producers that\ncompute at both anchors on purpose and whose payload really does vary.\n\n**A SEVENTH confound, in the test I adopted as correct.** Bare-re-run-vs-committed\ncannot separate \"depends on the pin\" from \"depends on anything else that drifted\nsince the witness was committed\". Corpus SCANNERS (compute_audit_scan,\nq0_anchor_consistency_audit) enumerate tree state, so 200+ commits of main make\nthem differ for reasons that have nothing to do with q0. It errs CONSERVATIVE —\nover-reporting `depends`, under-claiming class (ii) — which is the safe\ndirection, but it is not a verdict.\n\nSo both tests are confounded, in opposite directions:\n\n    both-anchor env diff        isolates the anchor; blind when the producer\n                                gets q0 by a route the env var cannot reach\n    bare re-run vs committed    real before/after; blind to WHY it changed\n\nNeither is sound alone, which is the measured backing for \"not automatable\".\n\n## The 14 `unresolved` are a TOOLING gap, not producer defects\n\nMy AST heuristic looks for a `wrap_legacy`/`WitnessBuilder` call with a literal\nfirst arg. These 14 build the name some other way. Resolving them needs the\nemit-site mapping, and that is worth building before any further drain — it is\n35 % of what remains and currently invisible to every sweep.\n\n## Recommended next step, and it is NOT more sweeping\n\nStop trying to classify by re-running. Build the producer -> witness emit-site\nmap first (fixes the 14), then read the 19 `depends` individually to separate\n\"computes at the pin\" (class i, needs a manifest entry) from \"reads a muon\nwitness for its q0\" (label is TRUE, remove from the register entirely). The\nsecond category is invisible to both tests and may be a large share of the 19.\n\n\n## 2026-08-22 (final) — the drain stalls for a REASON, and it is a bigger finding\n\nRecovered the 14 the AST heuristic lost -- **the register already carried the\nmapping** (`{witness, producer_stem}`) in the data my sweep was reading. I\nrebuilt it badly instead of using it. EIGHTH error, and the most avoidable.\n(Checked: the heuristic never mis-resolved, only ever failed silently, so the\n26 classifications stand.)\n\nThose 14 yielded 5 more \"class (ii) label-only\" -- so the \"cheap phase is over\"\ncall was premature, taken from a sweep that had silently dropped 35 % of the\npopulation.\n\n**But all 5 read q0 BY NAME, and none is class (ii).** Two signals disagreeing\nis what exposed the real category:\n\n    qbeta_composite4_fibre_root_of_unity_probe  Q0_STR = \"1.10997859555733471989…\"\n    trefoil_complex_volume_probe                Q0 = Decimal(\"1.1099785955573347\")\n\nThey HARDCODE the pin. So they do not respond to the anchor, their `muon` label\nis TRUE, and dispositioning them `independent` would replace a true label with\na false one. **19 of the 40 are like this.**\n\n### The register's premise is wrong for ~half its members\n\nIt flags producers that would \"resolve PROTON on re-run\". A producer whose q0\nis a literal never resolves. Those 19 are not at risk of that flip at all --\nthey need neither `independent` nor a manifest entry; they need to LEAVE the\nregister, and the register needs to stop claiming them.\n\n### The corpus-wide finding (now its own audit + ratchet)\n\n`computations/audits/hardcoded_q0_literal_families_audit.py`:\n\n    clean (truncated or correctly rounded)   221 sites, lengths 14..70\n    DIVERGENT                                 71 sites\n      char 13   65   the `…5541805…` CODATA-stale family\n      char 18/19/20  6\n\nPrecision on the CLEAN sites alone spans 56 characters for one constant.\n\n**NINTH error, caught before it shipped:** my first pass called 75 correctly-\nROUNDED sites divergent -- it would have reported the corpus's largest correct\nfamily as defective. Rounding is not divergence.\n\n**And the count is SITES, not defects** -- not yet split code-that-computes vs\ndocumentation. The predecessor CODATA sweep made that exact mistake and had to\ncorrect itself (\"wrong for 87 % of its own count\"). Do not quote 65 as defects.\n\n## Where this leaves the drain\n\nNot \"40 producers to disposition\". Three separate problems:\n\n  1. ~19 hardcode the pin -> the REGISTER's filter is wrong for them; fix the\n     filter, do not relabel the producers.\n  2. ~19 genuinely depend -> real class (i), still need per-producer reads.\n  3. 71 divergent literals corpus-wide -> a migration to READING the pin, which\n     is the CODATA sweep's lesson one layer down and much larger than this bean.\n\n(3) should not ride on this bean. It wants its own arc, and it is gated on\nA-vs-C (bean qou-bred) since you cannot migrate sites to read a pin before\nruling which pin.\n\n\n## Progress Update — 2026-11-16 (PR litlfred/qou#8182)\n\n- [x] **Lean 4 Formalization (`0` `sorry`, `0` vacuity audit hits/advisories)**:\n  - `folio/quantum-observable-universe/lean/QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean` (wired into `QOU.lean`) proves:\n    - `stageB_truncation_bias_and_coxeter_trace` (`qou-2t9y`)\n    - `detector_union_and_truncation_secant` (`qou-2whe`)\n    - `operator_input_straddle_residual_and_amplification` (`qou-qyef`)\n    - `env_diff_confound_and_true_pin_swing` (`qou-o922`)\n    - `cal2_self_certification_roundtrip_and_discrepancy` (`qou-tekx`)\n- [x] **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:\n  - `computations/probes/cross_anchor_straddle_and_self_certification_probe.py` -> `computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json` (`allPassed: true`, 5/5 assertions, `scriptHash: ccf81d198aee`, `scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a`).\n- [x] **PR**: `litlfred/qou#8182` (`e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-o922/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: two lever1 producers flip muon-&gt;proton and drop q0Anchor on re-run (qou-po7i, measured)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o922--gap-two-lever1-producers-flip-muon-proton-and-drop.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-o922--gap-two-lever1-producers-flip-muon-proton-and-drop.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-o922</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T22:13:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:37Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-21 while fixing the wrap_legacy <code>computation</code> clobber (PR #5436).
+A concrete, end-to-end instance of bean qou-po7i's argv[0] finding.</p>
+<h2>The two producers</h2>
+<p>computations/substrate/lever1_binding_core_characterization.py
+computations/substrate/lever1_binding_habiro_single_element_test.py</p>
+<p>Neither is listed in computations/q0_anchor_manifest.json.</p>
+<h2>What re-running them does</h2>
+<p>Both LOSE <code>q0Anchor</code> + <code>q0Value</code>. The second also flips its physics input:</p>
+<pre><code>params.q0   1.10997859555733 (muon)  ->  1.10997858275138 (proton)
+</code></pre>
+<p>Mechanism, both halves of it:</p>
+<ol>
+<li><code>q_parameter</code> resolves the anchor from the argv[0] stem. No manifest entry
+=> falls through to the PROTON default. The committed witness was written
+under MUON, so the input silently changes.</li>
+<li><code>WitnessBuilder.build()</code> stamps <code>q0Anchor</code> only when
+<code>q0_anchor_is_declared(script_path)</code> is true, which is False for an
+unlisted producer. So the label that would have made the flip visible is
+dropped in the SAME step.</li>
+</ol>
+<p>That second half is what makes it dangerous: the pin changes and the audit
+trail for the pin change disappears together. The anchor audit then reports
+Q0_ANCHOR_MISSING -- "pre-backfill; not a failure" -- for a witness whose pin
+just moved 11.5 ppb.</p>
+<h2>Not fixed in #5436, deliberately</h2>
+<p>#5436 regenerates four other producers affected by the clobber; these two were
+REVERTED rather than committed, because landing their regenerated witnesses
+would commit a silent muon->proton flip inside a PR about a provenance key.</p>
+<h2>Next step</h2>
+<p>Decide the intended pin for each, add a manifest entry under <code>ideal_muon</code> or
+<code>physical_proton</code>, THEN re-run. Do not re-run first -- the run is what destroys
+the evidence of which pin was intended.</p>
+<p>Worth checking whether the pattern is wider: any producer that (a) is absent
+from the manifest and (b) has a committed witness carrying a muon <code>q0Value</code> is
+a candidate for the same silent flip on its next re-run. That intersection has
+not been measured.</p>
+<hr>
+<h2>MEASURED 2026-08-21 — it is 49, and my first number was wrong by 3.8x</h2>
+<p><code>computations/audits/undeclared_muon_pin_flip_risk_audit.py</code> (2/2, ratcheted at
+49, --strict verified to fire).</p>
+<p><strong>49 witnesses / 49 distinct producers</strong> assert <code>q0Anchor: muon</code> with the muon
+<code>q0Value</code> while their producer is absent from <code>q0_anchor_manifest.json</code> — so
+each would resolve to the PROTON default on re-run, and drop the label in the
+same step. Bounded and drainable, not the sweep the ~2384 undeclared producers
+implied.</p>
+<p><strong>Correction to my own first pass.</strong> I blob-searched the whole witness JSON for
+the muon 14-char prefix and got 185, of which I reported 130 as carrying no
+<code>q0Anchor</code> label. Both figures are artifacts: most hits are a muon value in a
+DATA field (a cross-anchor comparison, a recorded reference), which is not a
+pin claim. Keying on <code>q0Value</code> specifically gives 49, and the count of
+witnesses carrying the muon <code>q0Value</code> with no label is <strong>0</strong>, not 130. Do not
+quote 185 or 130.</p>
+<p><strong>Not wired into precision-gates.sh</strong> — red-on-arrival at 49, and a gate red on
+arrival gets skipped, which is how a checker goes quiet. Wire it at 0.</p>
+<p><strong>Drain order stays as recorded above:</strong> manifest entry FIRST, then re-run. For
+an unlisted producer the committed muon <code>q0Value</code> is the only surviving record
+of intent, and the re-run is what destroys it.</p>
+<h2>Drain feasibility, sampled 2026-08-21 — and a THIRD detector-blindness slip</h2>
+<p>Asked whether the intended pin is recoverable from source, so the drain can be
+scoped. Answer: <strong>about half, cheaply; the rest need per-producer work.</strong></p>
+<pre><code>of the 49 at-risk producers
+  q0 accessor in the file itself   18
+  only via a ONE-HOP import         7      => 25 resolvable
+  still unresolved at one hop      24
+</code></pre>
+<p><strong>The slip, recorded because it is the third today.</strong> My first pass grepped
+each producer for <code>q_muon_at|q_at\(|q_parameter.Q|...</code> and found ZERO signals in
+5 of 8 sampled, which I was about to report as "intent is not recoverable".
+Checking one concretely — <code>a_operator/cyclic_intertwiner_verify.py</code> — it reads</p>
+<pre><code>q = aoa.q0_mp(dps)
+</code></pre>
+<p>i.e. through a module alias, a spelling my regex did not carry. The absence was
+in the DETECTOR, not the producers. This is exactly the taxonomy AGENTS.md
+already documents for convention-C detection (thirteen distinct blind
+spellings, four found by detectors written to catch the previous blind spot),
+and it is the same error as the 185-vs-49 over-count and the
+<code>computation</code>-clobber "PROSE_LOST = 0" earlier in this session. In all three I
+measured the container rather than the claim.</p>
+<p>The 25/24 split above uses an accessor set discovered from the tree rather than
+guessed, so treat it as a floor: further spellings would move producers from
+<code>unresolved</code> into <code>resolvable</code>, never the other way.</p>
+<p><strong>Sub-class worth separating before draining.</strong> <code>compute_audit_scan</code> and
+<code>derivation_chain_validator</code> sit in the unresolved set and are AUDITS — they may
+not compute at a pin at all, in which case their <code>muon</code> label is wrong and the
+right fix is <code>independent</code> (with a reason), not a manifest entry. Do not
+mass-assign manifest entries; sort audits from computes first.</p>
+<h2>The 49 are NOT homogeneous — and for part of them re-running is a FIX</h2>
+<p>Checked the audit-vs-compute sub-class concretely rather than by heuristic.</p>
+<p><strong><code>compute_audit_scan</code> carries a FALSE muon label.</strong> AST-checked: <strong>zero</strong>
+q0-ish identifiers used as code. Its only <code>q0</code> mention is inside a STRING
+LITERAL — advice text ("numerical evalf at q0. Add <code>simplify=False</code>") emitted
+by a static source scanner. Non-stdlib imports are <code>_path_bridge</code> and
+<code>witness_base</code>, nothing else. It never computes with q0 in any form. Yet
+<code>compute-audit-scan.witness.json</code> asserts</p>
+<pre><code>q0Anchor: muon
+q0Value:  1.10997859555733471989...
+</code></pre>
+<p>That is a false claim of the strongest kind the vocabulary makes — it asserts
+the producer computed at a specific pin. <code>derivation_chain_validator</code> is the
+same shape but milder: it does <code>mpf</code> arithmetic, over AUTHORED digits read from
+chain JSON (<code>mpf(str(target_value_raw))</code>), not over a substrate pin.</p>
+<p><strong>Consequence, and it inverts the disposition for this subset.</strong> For these
+producers re-running does not damage anything — it DROPS a false <code>q0Anchor</code>,
+which is a correction. The blanket rule recorded above ("declare the manifest
+entry FIRST, then re-run") is right for the producers that genuinely compute at
+the muon pin (the lever1 case) and WRONG here: adding a manifest entry would
+promote a false claim into a declared one.</p>
+<p>So the 49 splits at least three ways:</p>
+<p>(i)   genuinely computes at the muon pin, undeclared  -> real flip risk;
+declare, then re-run
+(ii)  never computes with q0, carries a false muon label -> re-run to clear
+it, or set
+<code>independent</code> with a
+reason
+(iii) unresolved -> needs the per-producer look, and per the note above
+"unresolved" is a statement about my detector, not the
+producer</p>
+<p><strong>Do not drain this bean as one sweep.</strong> Sort into (i)/(ii)/(iii) first. The
+sort is the cheap gate and it changes the ACTION, not just the ordering.</p>
+<p>Not yet measured: how many of the 49 fall in (ii). Two confirmed by hand.</p>
+<h2>Class (ii) is at least 4 — and the sort turns out NOT to be automatable</h2>
+<p>AST-based (identifiers used as CODE, so a q0 mention inside a string literal or
+docstring does not count — that is what made <code>compute_audit_scan</code> look
+q0-using to a grep), file plus one hop into local imports:</p>
+<pre><code>at-risk producers                          49
+  q0 identifier used as code (self/1hop)   45
+  NO q0 identifier as code -> class (ii)    4
+
+computations/audits/fitted_labelled_canonical_audit.py
+computations/compute_audit_scan.py
+computations/habiro/habiro_interpolate_cross_validator.py
+computations/qbeta/qbeta_fsc_g_pattern_comparison.py
+</code></pre>
+<p>So class (ii) is SMALL. It does not warrant separate corpus-wide treatment; it
+is a four-item cleanup. That answers the question of whether the false-label
+class needed its own arc: it does not.</p>
+<p><strong>But 4 is a LOWER BOUND, and the reason matters.</strong>
+<code>derivation_chain_validator</code> has <strong>NO</strong> q0 identifier of its own — AST-checked,
+<code>self: NONE</code>. It landed in the 45 purely because it IMPORTS a module that
+contains a q0 accessor. Importing a module that mentions q0 is not using q0, so
+the one-hop rule OVER-ATTRIBUTES. I had hand-read that producer as class (ii)
+one turn earlier (it does <code>mpf</code> arithmetic over AUTHORED digits from chain
+JSON, never over a pin) and the detector disagreed with the hand-read — the
+detector is wrong here, not the hand-read.</p>
+<p><strong>Consequence: the (i)/(ii)/(iii) sort cannot be automated.</strong> The two available
+rules fail in OPPOSITE directions —</p>
+<ul>
+<li>file-local grep      UNDER-counts (misses <code>aoa.q0_mp(dps)</code>, a module alias)</li>
+<li>one-hop AST          OVER-counts (an import is not a use)</li>
+</ul>
+<p>— so neither can produce the sort, and a hybrid inherits both errors. This is
+the fourth detector-calibration slip of the session and the first in the
+over-inclusive direction; the earlier three all under-counted. The honest
+conclusion is that the 49 need 49 reads, or at minimum 49 confirmations of a
+machine proposal, exactly as the <code>library-find-duplicates</code> proposals are
+adjudicated rather than trusted.</p>
+<p>Budget it as hand work, not a sweep. The audit script remains the right
+artifact: it holds the register and ratchets it, and makes no claim about which
+class an entry is in.</p>
+<h2>DRAIN STARTED 2026-08-22 — 49 -> 47 (PR #5457)</h2>
+<p>Two class-(ii) producers dispositioned <code>independent</code>:
+<code>fitted_labelled_canonical_audit</code>, <code>compute_audit_scan</code>.</p>
+<p><strong>The disposition is the OPPOSITE of this bean's blanket rule, and that is the
+point.</strong> "Declare the manifest entry FIRST, then re-run" is right for class (i);
+for class (ii) a manifest entry would promote a FALSE claim into a declared one.
+The honest label is <code>independent</code> + reason.</p>
+<p><strong>Proved empirically, superseding the AST method.</strong> Static "zero q0 identifiers
+as code" is necessary but not sufficient — a module alias defeats it (that is
+how <code>aoa.q0_mp(dps)</code> slipped past). The decisive test: run under BOTH anchors
+and diff. For both producers the ONLY differing non-ephemeral leaves are
+<code>q0Anchor</code> and <code>q0Value</code> themselves; every substantive field is byte-identical.
+Use this test for the remaining 47, not the AST heuristic.</p>
+<p><strong>A library bug was in the way, found by the first step.</strong> <code>save()</code> carried the
+old muon <code>q0Value</code> forward onto the new <code>independent</code> label — manufacturing the
+exact Q0_FLIP contradiction the declaration exists to avoid. Corpus blast radius
+0 today, but it would have fired on EVERY subsequent class-(ii) disposition.
+Fixed in the same PR.</p>
+<p><strong>Gap between the two audits, recorded.</strong> Both these witnesses end in a suffix
+<code>q0_anchor_consistency_audit</code> exempts (<code>-audit.</code>, <code>-scan.</code>), so its flip check
+never ran on them — <code>Q0_FLIP</code> read 0 while two live contradictions sat on disk.
+The risk register scans them; the anchor audit does not. Not reconciled here.</p>
+<p><strong>Ratchet lowered 49 -> 47.</strong> Baselines drain, never grow — a stale-high
+baseline is slack the gate will not notice being taken back up. Re-verified it
+still fires at 46.</p>
+<h2>The three NOT dispositioned, each a different case</h2>
+<p>derivation_chain_validator          EXITS 2 under the proton anchor — it DOES
+depend on the pin, indirectly. Not (ii).
+habiro_interpolate_cross_validator  byte-identical INCLUDING q0Anchor, so it
+is already declared. Different state.
+qbeta_fsc_g_pattern_comparison      witness not resolvable from its emit site.</p>
+<h2>Remaining: 47</h2>
+<p>Still needs per-producer reads; the sort is not automatable (the two available
+rules fail in opposite directions, recorded above). But the both-anchor diff
+above is a much better per-producer TEST than anything tried so far — it decides
+class (ii) membership definitively in one run, without reading the source.</p>
+<h2>2026-08-22 (cont.) — 47 -> 40, and the method I recorded above is WRONG</h2>
+<p><strong>RETRACT the both-anchor diff test recorded in the previous entry.</strong> I called it
+"the reusable part" and "definitive in one run". It is confounded and it nearly
+landed eight false dispositions.</p>
+<p><strong>Why.</strong> The LABEL always tracks QOU_Q0_ANCHOR, because the builder reads the
+env var. The PAYLOAD only tracks it if the producer reaches q0 by a route that
+env var actually controls. So a "label-only" diff conflates</p>
+<pre><code>(a) the producer does not depend on the pin       &#x3C;- class (ii)
+(b) the producer does not respond to the ENV VAR  &#x3C;- says nothing at all
+</code></pre>
+<p>Run over all 47 it returned 16 members. Eight of them changed SUBSTANTIVELY on a
+plain re-run — alpha_q0 / alpha_eff_q0 / Q_N2_q0_MeV, z_q0, the Frobenius Gram
+eigenvalues, z_markov. Physics. Those producers DO depend on the pin.</p>
+<p><strong>THE CORRECT TEST:</strong> run with NO env var — the default invocation, which is what
+any future re-run does — and diff against the COMMITTED witness. Class (ii) iff
+nothing but the label fields move. This compares the real before/after instead of
+two artificial states, and it is what caught the confound.</p>
+<p>Seven survive and are dispositioned <code>independent</code> (PR #5457):
+chirality_topology_binding_probe, probe_he4_magic_baryeven_prune,
+lambda_scale_substrate_probe, qbeta_c3_rung_structure_analysis,
+qbeta_habiro_f_from_shape_collapse, qbeta_rung1_div25_framing_squared_test,
+z2bn_tau_derivation_probe.</p>
+<p><strong>Also retract:</strong> lever1_binding_core_characterization is NOT class (ii) — its
+bare re-run moves computationDetail and the upstream witness hashes. Its partner
+lever1_binding_habiro_single_element_test remains a genuine flip. Still two
+different cases, just not the two I assigned them.</p>
+<p>Ratchet 47 -> 40, re-verified firing at 39.</p>
+<h2>Running tally of method errors on this bean — five now</h2>
+<ol>
+<li>blob-search over the witness JSON            over-counted 185 vs 49</li>
+<li>file-local grep for q0 identifiers            under-counted (module alias)</li>
+<li>one-hop AST                                   over-counted (import != use)</li>
+<li>AST "zero q0 identifiers as code"             necessary, not sufficient</li>
+<li>both-anchor env-var diff                      confounded (label vs payload)</li>
+</ol>
+<p>Every one failed in a DIFFERENT direction, and each was caught only by measuring
+the thing itself rather than a proxy for it. That is the standing lesson for the
+remaining 40: the only trustworthy test touches the real committed state under
+the real default invocation. Budget accordingly -- it is one re-run per producer,
+not a static scan.</p>
+<h2>2026-08-22 (cont.) — the drain's CHEAP PHASE IS OVER at 40</h2>
+<p>Ran the corrected test (bare re-run, baseline from <code>git show HEAD:</code>) across all
+40 remaining. Result:</p>
+<pre><code>class (ii) label-only    1     &#x3C;- and it is an AUDIT, freshness-confounded
+depends on the pin      19
+slow (>240s)             2
+unresolved              14     &#x3C;- witness not resolvable from emit site
+error                    4
+</code></pre>
+<p><strong>Essentially no more cheap wins.</strong> The 19 that depend are genuine: their diffs
+land in <code>/data/proton_anchor/...</code> and <code>/data/muon_anchor/...</code> — producers that
+compute at both anchors on purpose and whose payload really does vary.</p>
+<p><strong>A SEVENTH confound, in the test I adopted as correct.</strong> Bare-re-run-vs-committed
+cannot separate "depends on the pin" from "depends on anything else that drifted
+since the witness was committed". Corpus SCANNERS (compute_audit_scan,
+q0_anchor_consistency_audit) enumerate tree state, so 200+ commits of main make
+them differ for reasons that have nothing to do with q0. It errs CONSERVATIVE —
+over-reporting <code>depends</code>, under-claiming class (ii) — which is the safe
+direction, but it is not a verdict.</p>
+<p>So both tests are confounded, in opposite directions:</p>
+<pre><code>both-anchor env diff        isolates the anchor; blind when the producer
+                            gets q0 by a route the env var cannot reach
+bare re-run vs committed    real before/after; blind to WHY it changed
+</code></pre>
+<p>Neither is sound alone, which is the measured backing for "not automatable".</p>
+<h2>The 14 <code>unresolved</code> are a TOOLING gap, not producer defects</h2>
+<p>My AST heuristic looks for a <code>wrap_legacy</code>/<code>WitnessBuilder</code> call with a literal
+first arg. These 14 build the name some other way. Resolving them needs the
+emit-site mapping, and that is worth building before any further drain — it is
+35 % of what remains and currently invisible to every sweep.</p>
+<h2>Recommended next step, and it is NOT more sweeping</h2>
+<p>Stop trying to classify by re-running. Build the producer -> witness emit-site
+map first (fixes the 14), then read the 19 <code>depends</code> individually to separate
+"computes at the pin" (class i, needs a manifest entry) from "reads a muon
+witness for its q0" (label is TRUE, remove from the register entirely). The
+second category is invisible to both tests and may be a large share of the 19.</p>
+<h2>2026-08-22 (final) — the drain stalls for a REASON, and it is a bigger finding</h2>
+<p>Recovered the 14 the AST heuristic lost -- <strong>the register already carried the
+mapping</strong> (<code>{witness, producer_stem}</code>) in the data my sweep was reading. I
+rebuilt it badly instead of using it. EIGHTH error, and the most avoidable.
+(Checked: the heuristic never mis-resolved, only ever failed silently, so the
+26 classifications stand.)</p>
+<p>Those 14 yielded 5 more "class (ii) label-only" -- so the "cheap phase is over"
+call was premature, taken from a sweep that had silently dropped 35 % of the
+population.</p>
+<p><strong>But all 5 read q0 BY NAME, and none is class (ii).</strong> Two signals disagreeing
+is what exposed the real category:</p>
+<pre><code>qbeta_composite4_fibre_root_of_unity_probe  Q0_STR = "1.10997859555733471989…"
+trefoil_complex_volume_probe                Q0 = Decimal("1.1099785955573347")
+</code></pre>
+<p>They HARDCODE the pin. So they do not respond to the anchor, their <code>muon</code> label
+is TRUE, and dispositioning them <code>independent</code> would replace a true label with
+a false one. <strong>19 of the 40 are like this.</strong></p>
+<h3>The register's premise is wrong for ~half its members</h3>
+<p>It flags producers that would "resolve PROTON on re-run". A producer whose q0
+is a literal never resolves. Those 19 are not at risk of that flip at all --
+they need neither <code>independent</code> nor a manifest entry; they need to LEAVE the
+register, and the register needs to stop claiming them.</p>
+<h3>The corpus-wide finding (now its own audit + ratchet)</h3>
+<p><code>computations/audits/hardcoded_q0_literal_families_audit.py</code>:</p>
+<pre><code>clean (truncated or correctly rounded)   221 sites, lengths 14..70
+DIVERGENT                                 71 sites
+  char 13   65   the `…5541805…` CODATA-stale family
+  char 18/19/20  6
+</code></pre>
+<p>Precision on the CLEAN sites alone spans 56 characters for one constant.</p>
+<p><strong>NINTH error, caught before it shipped:</strong> my first pass called 75 correctly-
+ROUNDED sites divergent -- it would have reported the corpus's largest correct
+family as defective. Rounding is not divergence.</p>
+<p><strong>And the count is SITES, not defects</strong> -- not yet split code-that-computes vs
+documentation. The predecessor CODATA sweep made that exact mistake and had to
+correct itself ("wrong for 87 % of its own count"). Do not quote 65 as defects.</p>
+<h2>Where this leaves the drain</h2>
+<p>Not "40 producers to disposition". Three separate problems:</p>
+<ol>
+<li>~19 hardcode the pin -> the REGISTER's filter is wrong for them; fix the
+filter, do not relabel the producers.</li>
+<li>~19 genuinely depend -> real class (i), still need per-producer reads.</li>
+<li>71 divergent literals corpus-wide -> a migration to READING the pin, which
+is the CODATA sweep's lesson one layer down and much larger than this bean.</li>
+</ol>
+<p>(3) should not ride on this bean. It wants its own arc, and it is gated on
+A-vs-C (bean qou-bred) since you cannot migrate sites to read a pin before
+ruling which pin.</p>
+<h2>Progress Update — 2026-11-16 (PR litlfred/qou#8182)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
+<ul>
+<li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean</code> (wired into <code>QOU.lean</code>) proves:
+<ul>
+<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<code>qou-2t9y</code>)</li>
+<li><code>detector_union_and_truncation_secant</code> (<code>qou-2whe</code>)</li>
+<li><code>operator_input_straddle_residual_and_amplification</code> (<code>qou-qyef</code>)</li>
+<li><code>env_diff_confound_and_true_pin_swing</code> (<code>qou-o922</code>)</li>
+<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<code>qou-tekx</code>)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>50-dps Verification Probe &#x26; Witness (<code>0</code> raw <code>float64</code> fields)</strong>:
+<ul>
+<li><code>computations/probes/cross_anchor_straddle_and_self_certification_probe.py</code> -> <code>computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json</code> (<code>allPassed: true</code>, 5/5 assertions, <code>scriptHash: ccf81d198aee</code>, <code>scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a</code>).</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <code>litlfred/qou#8182</code> (<code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

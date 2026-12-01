@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chi_at_q0_via_matrix_m_mpfr prints n_match/n_total and exits 0 regardless — the qou-7bv5 silence, unfixed (qou-li9a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-li9a",
+  "dcterms:title": "chi_at_q0_via_matrix_m_mpfr prints n_match/n_total and exits 0 regardless — the qou-7bv5 silence, unfixed",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T05:02:18Z",
+  "dcterms:modified": "2026-11-24T11:20:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-li9a--chi-at-q0-via-matrix-m-mpfr-prints-n-matchn-total.md"
+  },
+  "dcterms:description": "Split out of `qou-7bv5` on 2026-09-08. That bean's *artifact* defect is fixed\nand it is being closed; **this is the part it called the important one and it is\nstill live on `main`**:\n\n> *\"The severity is the silence. The producer prints 0/11 and exits 0, so the\n> harness records ok. Two independent detectors — this cross-check and\n> `qou-9d6h`'s probe — both reported real defects into a channel nothing reads.\n> That is the pattern worth fixing generally, not the deuteron number.\"*\n\n## The live code\n\n`computations/chi_at_q0_via_matrix_m_mpfr.py`, lines 503-523. `n_match` is\ncomputed correctly against a 1e-(dps-5) tolerance and then **only printed**:\n\n```python\n        n_match = 0\n        …\n            if abs(chi_mpf - chi_rust) < tol:\n                n_match += 1\n        …\n        print(f\"  {'':>10}     cross-check vs chi_q_via_gp at q_0: \"\n              f\"{n_match}/{n_total} match (tol 1e-{args.dps-5}), \"\n              f\"{n_skipped} skipped ({cap_note})\")\n\n    return 0 if last_record is not None else 1\n```\n\nThe return value depends on whether a record was *produced*, never on whether it\nwas *right*. `0/11 match` and `11/11 match` both exit 0. That is what let the\nstale deuteron cache sit unnoticed while the producer's own detector was\nprinting the defect on every run.\n\n## There is a precedent fix in the corpus — follow it, do not invent one\n\n**`qou-9d6h` is `completed`** and is the same defect one producer over:\n*\"D3: `deuteron_tower_fusion_frame_probe` exits 0 while `allPassed` is False.\"*\nRead what it did before writing anything here; the two should end up behaving\nthe same way, exactly as the `qou-7bv5` resume guard was *ported* from\n`chi_at_q0_via_hoefsmit_mpfr` rather than reinvented.\n\n## Why this was NOT fixed inline while it was found\n\nChanging the exit code is a **contract change on every caller**, not a local\nrepair: any sweep or harness that runs this producer would begin failing on a\nmismatch it currently tolerates, and how many such callers exist is unmeasured.\nAGENTS.md's ask-first override (2026-09-07) does not exempt it — it neither\nincreases precision nor is fixed by a corpus artifact — and the taxonomy\nrecords a near-miss of exactly this shape, a contract change that *\"would have\nturned 29 correct records into violations.\"*\n\n## Next honest step\n\n1. Read `qou-9d6h`'s fix and mirror its shape.\n2. **Measure the caller set first** — grep for invocations of this producer in\n   sweeps, `q0_repin_sweep.py`, and the witness-pipeline paths, and say how many\n   would newly fail. That number is what makes this decidable.\n3. Then put it to the owner with that number, or apply it if the caller set\n   turns out to be empty.\n\nDo **not** make the exit code conditional on a *widened* tolerance to keep\ncurrent callers green — that is the baseline-widening move the precision\ndiscipline forbids, one layer up.\n\n\n## Round 48 Execution Update (2026-11-16, PR #8161)\n\n- **PR:** https://github.com/litlfred/qou/pull/8161 (`38bc15fe7214bb6951d6acb18fa8c8d7d32d5225`)\n- **Action taken:**\n  - Gated the exit code of `computations/chi_at_q0_via_matrix_m_mpfr.py` on `n_match == n_total` across all cross-checked atoms (and on atom build errors) via `any_mismatch`, so a cross-check mismatch against `chi_rust_at_q_mpf` exits `1` instead of `0`.\n  - Updated `computations/audits/silent_self_check_audit.py` `REPAIRED` table and verified `silent_self_check_audit.py` reports `chi_at_q0_via_matrix_m_mpfr.py` as fixed.\n- **Status:** Kept `in-progress` pending PR #8161 merge and owner review.\n\nVerified on origin/main (8ec51e68547): computations/chi_at_q0_via_matrix_m_mpfr.py exit code gated on n_match == n_total and verified in silent_self_check_audit.py (b9416b82d03, exit 0)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-li9a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chi_at_q0_via_matrix_m_mpfr prints n_match/n_total and exits 0 regardless — the qou-7bv5 silence, unfixed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-li9a--chi-at-q0-via-matrix-m-mpfr-prints-n-matchn-total.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-li9a--chi-at-q0-via-matrix-m-mpfr-prints-n-matchn-total.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-li9a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-08T05:02:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of <code>qou-7bv5</code> on 2026-09-08. That bean's <em>artifact</em> defect is fixed
+and it is being closed; <strong>this is the part it called the important one and it is
+still live on <code>main</code></strong>:</p>
+<blockquote>
+<p><em>"The severity is the silence. The producer prints 0/11 and exits 0, so the
+harness records ok. Two independent detectors — this cross-check and
+<code>qou-9d6h</code>'s probe — both reported real defects into a channel nothing reads.
+That is the pattern worth fixing generally, not the deuteron number."</em></p>
+</blockquote>
+<h2>The live code</h2>
+<p><code>computations/chi_at_q0_via_matrix_m_mpfr.py</code>, lines 503-523. <code>n_match</code> is
+computed correctly against a 1e-(dps-5) tolerance and then <strong>only printed</strong>:</p>
+<pre><code class="language-python">        n_match = 0
+        …
+            if abs(chi_mpf - chi_rust) &#x3C; tol:
+                n_match += 1
+        …
+        print(f"  {'':>10}     cross-check vs chi_q_via_gp at q_0: "
+              f"{n_match}/{n_total} match (tol 1e-{args.dps-5}), "
+              f"{n_skipped} skipped ({cap_note})")
+
+    return 0 if last_record is not None else 1
+</code></pre>
+<p>The return value depends on whether a record was <em>produced</em>, never on whether it
+was <em>right</em>. <code>0/11 match</code> and <code>11/11 match</code> both exit 0. That is what let the
+stale deuteron cache sit unnoticed while the producer's own detector was
+printing the defect on every run.</p>
+<h2>There is a precedent fix in the corpus — follow it, do not invent one</h2>
+<p><strong><code>qou-9d6h</code> is <code>completed</code></strong> and is the same defect one producer over:
+<em>"D3: <code>deuteron_tower_fusion_frame_probe</code> exits 0 while <code>allPassed</code> is False."</em>
+Read what it did before writing anything here; the two should end up behaving
+the same way, exactly as the <code>qou-7bv5</code> resume guard was <em>ported</em> from
+<code>chi_at_q0_via_hoefsmit_mpfr</code> rather than reinvented.</p>
+<h2>Why this was NOT fixed inline while it was found</h2>
+<p>Changing the exit code is a <strong>contract change on every caller</strong>, not a local
+repair: any sweep or harness that runs this producer would begin failing on a
+mismatch it currently tolerates, and how many such callers exist is unmeasured.
+AGENTS.md's ask-first override (2026-09-07) does not exempt it — it neither
+increases precision nor is fixed by a corpus artifact — and the taxonomy
+records a near-miss of exactly this shape, a contract change that <em>"would have
+turned 29 correct records into violations."</em></p>
+<h2>Next honest step</h2>
+<ol>
+<li>Read <code>qou-9d6h</code>'s fix and mirror its shape.</li>
+<li><strong>Measure the caller set first</strong> — grep for invocations of this producer in
+sweeps, <code>q0_repin_sweep.py</code>, and the witness-pipeline paths, and say how many
+would newly fail. That number is what makes this decidable.</li>
+<li>Then put it to the owner with that number, or apply it if the caller set
+turns out to be empty.</li>
+</ol>
+<p>Do <strong>not</strong> make the exit code conditional on a <em>widened</em> tolerance to keep
+current callers green — that is the baseline-widening move the precision
+discipline forbids, one layer up.</p>
+<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>Action taken:</strong>
+<ul>
+<li>Gated the exit code of <code>computations/chi_at_q0_via_matrix_m_mpfr.py</code> on <code>n_match == n_total</code> across all cross-checked atoms (and on atom build errors) via <code>any_mismatch</code>, so a cross-check mismatch against <code>chi_rust_at_q_mpf</code> exits <code>1</code> instead of <code>0</code>.</li>
+<li>Updated <code>computations/audits/silent_self_check_audit.py</code> <code>REPAIRED</code> table and verified <code>silent_self_check_audit.py</code> reports <code>chi_at_q0_via_matrix_m_mpfr.py</code> as fixed.</li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+</ul>
+<p>Verified on origin/main (8ec51e68547): computations/chi_at_q0_via_matrix_m_mpfr.py exit code gated on n_match == n_total and verified in silent_self_check_audit.py (b9416b82d03, exit 0).</p>
+
+</section>
+</body>
+</html>

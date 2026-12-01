@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nyij",
+  "dcterms:title": "Conjecture: HyperbolicVolumeIndependence (algebraic independence)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:49:54Z",
+  "dcterms:modified": "2026-10-04T15:18:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nyij--conjecture-hyperbolicvolumeindependence-algebraic.md"
+  },
+  "dcterms:description": "QOU/Archimedean/HyperbolicVolumeIndependence.lean: algebraic independence over Q of Vol(4_1), Vol(5_2), Vol(B_3). Open number theory conjecture.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-cfxs` (work-plan reorganisation 2026-10-04). Evidence: HyperbolicVolumeIndependence.lean, open number theory [B]\nContent is untouched; only this work item is closed."
+}

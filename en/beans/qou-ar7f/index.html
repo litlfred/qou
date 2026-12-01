@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def (qou-ar7f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ar7f",
+  "dcterms:title": "Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T13:45:21Z",
+  "dcterms:modified": "2026-11-29T10:24:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ar7f--prop-field-drain-re-scoped-the-heckealgebra-trio-a.md"
+  },
+  "dcterms:description": "Measured 2026-09-03 while draining the `Prop`-valued-field category the cited-not-proved audit added (#6491). The drain is **not** 96 independent reshapes, and `QOU/Mathlib/HeckeAlgebra.lean` — which has four of them, i.e. the Hecke representation theory the mass derivation runs through — is the worked case.\n\n## What the four carriers actually are\n\n| carrier | inhabited? | states its claim? | disposition |\n|---|---|---|---|\n| `StandardYoungCount` | was no → **yes** | was no → **yes** | **DONE** (#6491): field restated as `∑_λ (dim λ)² = n!`, inhabited from `dimSYT` + `RSKBridge.RSK_substrate_proved`. Had ZERO consumers, so free. |\n| `WenzlBridge` | no | no | shadow — see below |\n| `MarkovTrace` | yes | no | shadow — see below |\n| `WedderburnDecomposition` | yes (`triv_wedderburn`) | no | shadow — see below |\n\nThe bottom two are the worst combination and the class-count alone misses them: **an instance exists, so downstream code resolves the class happily, and it asserts nothing.**\n\n## The three are SHADOWS of a concrete development, not reshape targets\n\nThere are two `WedderburnDecomposition`s, in two namespaces:\n\n* `QOU.HeckeAlgebra.WedderburnDecomposition` — `abbrev … : Type` (`Wedderburn.lean:68`), a concrete indexed family of matrices. No `Prop`-valued fields. Real.\n* `QOU.Mathlib.HeckeAlgebra.WedderburnDecomposition` — the `class` with `blocks_sum_to_one : Prop` etc.\n\nThe concrete development (`QOU.HeckeAlgebra.MarkovTrace`) uses the **concrete** one. Only **3 files** import `QOU.Mathlib.HeckeAlgebra`, and one of them (`Mathlib/Summary.lean`) is red on main anyway (established in `qou-fngs`). So the abstract trio has essentially no traffic.\n\n**Consequence for the drain:** reshaping `WenzlBridge` is not even expressible without first reshaping `MarkovTrace` and `WedderburnDecomposition`, because its statement needs their fields — the three form a dependency chain, and `StandardYoungCount` was the only leaf. Re-pointing consumers at the concrete development and retiring the shadows is the cheaper and more honest move, but it is an owner call about what that abstract bundle is for, so it is NOT done here.\n\n## The genuine gap is the AXIOMS, not the Prop fields\n\n`wenzlBridge` (`MarkovTrace.lean:283`) is proved `rfl`, because `markovTraceOnWedderburn` is **defined** as exactly the sum it equates to:\n\n```\nnoncomputable def markovTraceOnWedderburn (x) : ℝ :=\n    ∑ lam ∈ partitions_as_finset n, JonesMarkovCoefficient lam QSubstrate.q_0 * (x lam).trace\n\n@[simp] theorem wenzlBridge (x) : markovTraceOnWedderburn x = ∑ … := rfl\n```\n\nSo the \"Wenzl bridge (categorical identity)\" is **true by definition, not derived** — its own docstring calls the def \"(axiomatised)\". The `AGENTS.md` §\"Defined residual ≠ derived decomposition\" trap, one file over: a `def` written with `:=` and then reasoned about as though it were *the* categorical identity.\n\nWhat is genuinely unproved is that this def agrees with the **actual** Markov trace `markovTrace : HeckeElement n → ℝ`, and that is carried by real axioms already in the audit's 21: `markovTrace_linear`, `MarkovTrace_markov_axiom` (`HeckeAlgebra/MarkovTrace.lean:169`), `markov_trace_unique_axiom` (`Hecke/MarkovTrace.lean:125`).\n\n`wenzlBridge` being `@[simp]` is harmless as a rewrite. What is not harmless is the docstring presenting it as \"the categorical content that the Python compute layer implements\" — a reader can take it as establishing the identity, and it establishes that the def is the def.\n\n## Next, in priority order\n\n1. **Owner call:** retire the `QOU.Mathlib.HeckeAlgebra` abstract trio, or re-point it at the concrete development. Cheap either way (3 importers, one already red); not an agent decision.\n2. **The real work:** the three Markov-trace axioms above. That is where \"cited and not Lean proved\" actually sits for this axis.\n3. The other 92 `Prop`-valued fields — re-triage with the same question first, since this case suggests many are shadows rather than reshape targets.\n\n## Method note\n\nThis is the **fifth** \"it already exists elsewhere / X is not needed\" of the session (after RSK for the branching identity, spectral-sequence theory for the collapse, Goursat for Cauchy, and the SYT count \"when it lands\"), and the **fourth** namespace collision (`rskBurnsideHolds` ×2, `RSK_substrate_proved`'s prefix, `MarkovTrace`'s 123 false consumers, and now `WedderburnDecomposition`). Both are worth checking first, by reflex, on anything in this corpus that looks blocked or looks like a fresh build.\n\n\n## 2026-09-03 — the 11 HeckeAlgebra Prop fields are NOT part of the defect population\n\nMeasured on `origin/main` with `scripts/lean-cited-not-proved-audit.py --kind\nprop-field`, after adding a `consumed` / `unconsumed` discriminator (PR #6543).\n\nI have twice told the author that the 39 self-nominating `Prop` fields were a\nqueue, and that 11 of them were blocked on this bean's owner decision. **Both\nhalves were wrong.** The corpus splits:\n\n| | count |\n|---|---|\n| `Prop` fields total | 95 |\n| parameterised (legitimate) | 56 |\n| self-nominating | 39 |\n| — **consumed** (a proof term projects the witness) — the defect | **24** |\n| — unconsumed (an open input carried as an input) | 15 |\n\n**All 11 of this bean's `QOU/Mathlib/HeckeAlgebra.lean` fields are\n`unconsumed`.** Nothing projects `markov_axiom`, `blocks_sum_to_one`,\n`bridge_identity`, `hecke_relation`, … into a conclusion. They are the honest\n§3b conjecture-class pattern: an open input declared as an input.\n\nSo this bean's decision — retire the shadow trio, or re-point it — stands\nentirely on its own merits (three carriers duplicating a concrete\n`QOU.HeckeAlgebra` development that the real code actually uses). It is **not**\nblocking 11 Prop-field defects, because there are none there. Nothing about the\nProp-field work waits on this bean, and this bean gains no urgency from it.\n\nThe discriminator came from a false positive on\n`QOU/BraidKnot/BringWPlaneMonodromy.lean`, which is exemplary: its\n`is_seifert_gauss_manin : Prop` is a deliberately-abstract geometric\nidentification, and the file's theorem derives from the content-bearing\n`unimodular` field via a proved lemma, explicitly not from the witness. Its own\ndocstring says so.\n\nRecorded here rather than acted on: no change to the trio, no change to the\nrecommendation (still **retire**).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ar7f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ar7f--prop-field-drain-re-scoped-the-heckealgebra-trio-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ar7f--prop-field-drain-re-scoped-the-heckealgebra-trio-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ar7f</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T13:45:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-09-03 while draining the <code>Prop</code>-valued-field category the cited-not-proved audit added (#6491). The drain is <strong>not</strong> 96 independent reshapes, and <code>QOU/Mathlib/HeckeAlgebra.lean</code> — which has four of them, i.e. the Hecke representation theory the mass derivation runs through — is the worked case.</p>
+<h2>What the four carriers actually are</h2>
+<table>
+<thead>
+<tr>
+<th>carrier</th>
+<th>inhabited?</th>
+<th>states its claim?</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StandardYoungCount</code></td>
+<td>was no → <strong>yes</strong></td>
+<td>was no → <strong>yes</strong></td>
+<td><strong>DONE</strong> (#6491): field restated as <code>∑_λ (dim λ)² = n!</code>, inhabited from <code>dimSYT</code> + <code>RSKBridge.RSK_substrate_proved</code>. Had ZERO consumers, so free.</td>
+</tr>
+<tr>
+<td><code>WenzlBridge</code></td>
+<td>no</td>
+<td>no</td>
+<td>shadow — see below</td>
+</tr>
+<tr>
+<td><code>MarkovTrace</code></td>
+<td>yes</td>
+<td>no</td>
+<td>shadow — see below</td>
+</tr>
+<tr>
+<td><code>WedderburnDecomposition</code></td>
+<td>yes (<code>triv_wedderburn</code>)</td>
+<td>no</td>
+<td>shadow — see below</td>
+</tr>
+</tbody>
+</table>
+<p>The bottom two are the worst combination and the class-count alone misses them: <strong>an instance exists, so downstream code resolves the class happily, and it asserts nothing.</strong></p>
+<h2>The three are SHADOWS of a concrete development, not reshape targets</h2>
+<p>There are two <code>WedderburnDecomposition</code>s, in two namespaces:</p>
+<ul>
+<li><code>QOU.HeckeAlgebra.WedderburnDecomposition</code> — <code>abbrev … : Type</code> (<code>Wedderburn.lean:68</code>), a concrete indexed family of matrices. No <code>Prop</code>-valued fields. Real.</li>
+<li><code>QOU.Mathlib.HeckeAlgebra.WedderburnDecomposition</code> — the <code>class</code> with <code>blocks_sum_to_one : Prop</code> etc.</li>
+</ul>
+<p>The concrete development (<code>QOU.HeckeAlgebra.MarkovTrace</code>) uses the <strong>concrete</strong> one. Only <strong>3 files</strong> import <code>QOU.Mathlib.HeckeAlgebra</code>, and one of them (<code>Mathlib/Summary.lean</code>) is red on main anyway (established in <code>qou-fngs</code>). So the abstract trio has essentially no traffic.</p>
+<p><strong>Consequence for the drain:</strong> reshaping <code>WenzlBridge</code> is not even expressible without first reshaping <code>MarkovTrace</code> and <code>WedderburnDecomposition</code>, because its statement needs their fields — the three form a dependency chain, and <code>StandardYoungCount</code> was the only leaf. Re-pointing consumers at the concrete development and retiring the shadows is the cheaper and more honest move, but it is an owner call about what that abstract bundle is for, so it is NOT done here.</p>
+<h2>The genuine gap is the AXIOMS, not the Prop fields</h2>
+<p><code>wenzlBridge</code> (<code>MarkovTrace.lean:283</code>) is proved <code>rfl</code>, because <code>markovTraceOnWedderburn</code> is <strong>defined</strong> as exactly the sum it equates to:</p>
+<pre><code>noncomputable def markovTraceOnWedderburn (x) : ℝ :=
+    ∑ lam ∈ partitions_as_finset n, JonesMarkovCoefficient lam QSubstrate.q_0 * (x lam).trace
+
+@[simp] theorem wenzlBridge (x) : markovTraceOnWedderburn x = ∑ … := rfl
+</code></pre>
+<p>So the "Wenzl bridge (categorical identity)" is <strong>true by definition, not derived</strong> — its own docstring calls the def "(axiomatised)". The <code>AGENTS.md</code> §"Defined residual ≠ derived decomposition" trap, one file over: a <code>def</code> written with <code>:=</code> and then reasoned about as though it were <em>the</em> categorical identity.</p>
+<p>What is genuinely unproved is that this def agrees with the <strong>actual</strong> Markov trace <code>markovTrace : HeckeElement n → ℝ</code>, and that is carried by real axioms already in the audit's 21: <code>markovTrace_linear</code>, <code>MarkovTrace_markov_axiom</code> (<code>HeckeAlgebra/MarkovTrace.lean:169</code>), <code>markov_trace_unique_axiom</code> (<code>Hecke/MarkovTrace.lean:125</code>).</p>
+<p><code>wenzlBridge</code> being <code>@[simp]</code> is harmless as a rewrite. What is not harmless is the docstring presenting it as "the categorical content that the Python compute layer implements" — a reader can take it as establishing the identity, and it establishes that the def is the def.</p>
+<h2>Next, in priority order</h2>
+<ol>
+<li><strong>Owner call:</strong> retire the <code>QOU.Mathlib.HeckeAlgebra</code> abstract trio, or re-point it at the concrete development. Cheap either way (3 importers, one already red); not an agent decision.</li>
+<li><strong>The real work:</strong> the three Markov-trace axioms above. That is where "cited and not Lean proved" actually sits for this axis.</li>
+<li>The other 92 <code>Prop</code>-valued fields — re-triage with the same question first, since this case suggests many are shadows rather than reshape targets.</li>
+</ol>
+<h2>Method note</h2>
+<p>This is the <strong>fifth</strong> "it already exists elsewhere / X is not needed" of the session (after RSK for the branching identity, spectral-sequence theory for the collapse, Goursat for Cauchy, and the SYT count "when it lands"), and the <strong>fourth</strong> namespace collision (<code>rskBurnsideHolds</code> ×2, <code>RSK_substrate_proved</code>'s prefix, <code>MarkovTrace</code>'s 123 false consumers, and now <code>WedderburnDecomposition</code>). Both are worth checking first, by reflex, on anything in this corpus that looks blocked or looks like a fresh build.</p>
+<h2>2026-09-03 — the 11 HeckeAlgebra Prop fields are NOT part of the defect population</h2>
+<p>Measured on <code>origin/main</code> with <code>scripts/lean-cited-not-proved-audit.py --kind prop-field</code>, after adding a <code>consumed</code> / <code>unconsumed</code> discriminator (PR #6543).</p>
+<p>I have twice told the author that the 39 self-nominating <code>Prop</code> fields were a
+queue, and that 11 of them were blocked on this bean's owner decision. <strong>Both
+halves were wrong.</strong> The corpus splits:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Prop</code> fields total</td>
+<td>95</td>
+</tr>
+<tr>
+<td>parameterised (legitimate)</td>
+<td>56</td>
+</tr>
+<tr>
+<td>self-nominating</td>
+<td>39</td>
+</tr>
+<tr>
+<td>— <strong>consumed</strong> (a proof term projects the witness) — the defect</td>
+<td><strong>24</strong></td>
+</tr>
+<tr>
+<td>— unconsumed (an open input carried as an input)</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All 11 of this bean's <code>QOU/Mathlib/HeckeAlgebra.lean</code> fields are
+<code>unconsumed</code>.</strong> Nothing projects <code>markov_axiom</code>, <code>blocks_sum_to_one</code>,
+<code>bridge_identity</code>, <code>hecke_relation</code>, … into a conclusion. They are the honest
+§3b conjecture-class pattern: an open input declared as an input.</p>
+<p>So this bean's decision — retire the shadow trio, or re-point it — stands
+entirely on its own merits (three carriers duplicating a concrete
+<code>QOU.HeckeAlgebra</code> development that the real code actually uses). It is <strong>not</strong>
+blocking 11 Prop-field defects, because there are none there. Nothing about the
+Prop-field work waits on this bean, and this bean gains no urgency from it.</p>
+<p>The discriminator came from a false positive on
+<code>QOU/BraidKnot/BringWPlaneMonodromy.lean</code>, which is exemplary: its
+<code>is_seifert_gauss_manin : Prop</code> is a deliberately-abstract geometric
+identification, and the file's theorem derives from the content-bearing
+<code>unimodular</code> field via a proved lemma, explicitly not from the witness. Its own
+docstring says so.</p>
+<p>Recorded here rather than acted on: no change to the trio, no change to the
+recommendation (still <strong>retire</strong>).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

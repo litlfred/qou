@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate qbeta_utils.chi_block_21 to the canonical borromean form (qou-ox7y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ox7y",
+  "dcterms:title": "Migrate qbeta_utils.chi_block_21 to the canonical borromean form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T08:08:28Z",
+  "dcterms:modified": "2026-11-15T13:30:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ox7y--migrate-qbeta-utilschi-block-21-to-the-canonical-b.md"
+  },
+  "dcterms:description": "Follow-on from `qou-eddc`, which swapped `chi_block_21` in Lean. `qbeta_utils`\nis the numeric mirror of that file and was still returning the grouped form, so\nthe two disagreed — and `qbeta_utils.delta_tau_M_surrogate` named the Lean\n`delta_tau_M_surrogate` as its canonical source while contradicting it.\n\n## Scoping it first\n\n91 files import `qbeta_utils`; only four reach the affected functions, and two\nof those only mention them in prose:\n\n| site | reaches | action |\n|---|---|---|\n| `qbeta_utils.delta_tau_M_canonical_explicit` | yes | pass `intra_order` through |\n| `qbeta_delta_tau_M_canonical_explicit_instance.py` | yes | re-run |\n| `qbeta_reeb_tower_jacobi_anger.py` | yes | fix + re-run (below) |\n| `qbeta_fmap_power_class_prune.py` | comment only | none |\n| `qbeta_hecke_mn_character_engine_probe.py` | docstring only | none |\n\n## Done\n\n`chi_block_21`, `delta_tau_M_surrogate` and `delta_tau_M_canonical_explicit`\nnow take `intra_order`, defaulting to `\"borromean\"`, with `\"grouped\"` retained\nand a hard `ValueError` on anything else. Checked at two pins in both frames\nthat the closed form equals the y_λ-weighted block sum to < 1e-45, and that\nthe borromean value at the proton pin agrees with the sympy path in\n`qbeta_c3_multiblock_recursion_attack.py` to every digit printed.\n\n### The Reeb-tower probe broke, correctly, and came back stronger\n\n`qbeta_reeb_tower_jacobi_anger.py` raised `PolynomialError` immediately: its\n`sinh_order_coeffs` multiplied by a hardcoded `q**5` because \"powers run\n|k| ≤ 5 for the H₃ β-characters\", which was true only of the grouped frame.\nFailing loudly was the right behaviour. Fixed by reading the shift off the\nexpression instead of hardcoding a wider literal, which would just move the\nwall.\n\nWhat came out is a genuine strengthening, not a repair:\n\n    χ_(3)     orders [3,5]           (unchanged)\n    χ_(2,1)   orders [1,3,5,7,9]     (was [1,3])\n    χ_(1,1,1) orders [3,5]           (unchanged)\n\n- The **parity claim survives to order 9** — every bar-odd block still has\n  only odd sinh-orders. It did not have to; four new orders could each have\n  broken it.\n- χ_(2,1) now carries five orders **on its own**, so the single-x Bessel\n  falsification runs on the ordering-dependent block directly. In the grouped\n  frame no single block had three orders, so any (amplitude, x) fitted each\n  block exactly and only the unit-weighted sum was falsifiable. Added as a\n  second check; it fails at residual 1.478, alongside the sum's 1.404.\n\nThe verdict is unchanged in substance and now rests on a strictly stronger\ntest.\n\n### Provenance, not just numbers\n\nRe-running `qbeta_delta_tau_M_canonical_explicit_instance.py` first produced a\nwitness with a **weaker** environment block — `pyhecke_native` and\n`pyhecke_native_build` dropped, because the module was not installed in this\ncontainer. The gate flagged it and says to install rather than commit the\nweaker record. `tools/pyhecke-native/target/wheels/` already held a matching\ncp311 wheel; installing it restored both fields (build hash differs, being this\ncontainer's build of the same 0.9.0). Worth knowing for the next session: that\nwheel is in-tree and `pip install --no-index` is enough.\n\n### Paper-facing blocks\n\n`qbeta-per-block-chi-closed-forms.md` and\n`qbeta-delta-tau-surrogate-taylor-coefficients.md` both stated the grouped\nforms, so they had begun to contradict the Lean they cite. Both restated. The\nTaylor table's \"formal proof deferred\" column is now wrong in the good\ndirection — every order 0..7 is proved sorry-free — and says so, with the\ngrouped-frame coefficients kept alongside so the two frames stay comparable.\n\n### The content-block Lean sibling builds after all\n\n`qbeta-per-block-chi-closed-forms.lean` compiles at 0 errors here, contradicting\n`qou-lsib`'s \"content-block Lean siblings do not build\". It was migrated and\nre-verified rather than left to diverge. Its scope is much smaller than the\nlibrary twin's — it stops at order 1 plus a note — so the swap was four edits.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — pointer\n\nTracked under carrier M5 (qou-eddc) of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The migration landed in f1291a048a and both affected probes reproduce on main. The bean was reset to todo only by the 2026-10-04 claim sweep, not because work was outstanding.\n\nEvidence: Commit `f1291a048a` (2026-09-07) is on main. `computations/qbeta/qbeta_utils.py:49/133/184`: `chi_block_21`, `delta_tau_M_surrogate` and `delta_tau_M_canonical_explicit` all take `intra_order=\"borromean\"` and raise `ValueError` on anything else. Re-ran `qbeta_reeb_tower_jacobi_anger.py` (exit 0, `allPassed=True`, χ_(2,1) odd orders to 9 as claimed) and `qbeta_delta_tau_M_canonical_explicit_instance.py` (exit 0, 2/2, witness unchanged). The Lean sibling is at `folio/…/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean`.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## Closed 2026-11-15 (owner tap, bean triage)\n\nStatus set to `completed`: the 2026-10-10 re-audit verdict was DONE, and on `main` (`0d4e4a005e`) `computations/qbeta/qbeta_utils.py::chi_block_21` defaults to the canonical `borromean` form (landed in `f1291a048a`).\n\n## 2026-11-15 closed (owner card, E3 bean triage)\n\nVerified done against main 0d4e4a005: Migration landed (f1291a048a); intra_order=\"borromean\" is live in computations/qbeta/qbeta_utils.py; re-verified 2026-10-10 and again today. Not an open conjecture."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ox7y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Migrate qbeta_utils.chi_block_21 to the canonical borromean form</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ox7y--migrate-qbeta-utilschi-block-21-to-the-canonical-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ox7y--migrate-qbeta-utilschi-block-21-to-the-canonical-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ox7y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T08:08:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:30:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-on from <code>qou-eddc</code>, which swapped <code>chi_block_21</code> in Lean. <code>qbeta_utils</code>
+is the numeric mirror of that file and was still returning the grouped form, so
+the two disagreed — and <code>qbeta_utils.delta_tau_M_surrogate</code> named the Lean
+<code>delta_tau_M_surrogate</code> as its canonical source while contradicting it.</p>
+<h2>Scoping it first</h2>
+<p>91 files import <code>qbeta_utils</code>; only four reach the affected functions, and two
+of those only mention them in prose:</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>reaches</th>
+<th>action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qbeta_utils.delta_tau_M_canonical_explicit</code></td>
+<td>yes</td>
+<td>pass <code>intra_order</code> through</td>
+</tr>
+<tr>
+<td><code>qbeta_delta_tau_M_canonical_explicit_instance.py</code></td>
+<td>yes</td>
+<td>re-run</td>
+</tr>
+<tr>
+<td><code>qbeta_reeb_tower_jacobi_anger.py</code></td>
+<td>yes</td>
+<td>fix + re-run (below)</td>
+</tr>
+<tr>
+<td><code>qbeta_fmap_power_class_prune.py</code></td>
+<td>comment only</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>qbeta_hecke_mn_character_engine_probe.py</code></td>
+<td>docstring only</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2>Done</h2>
+<p><code>chi_block_21</code>, <code>delta_tau_M_surrogate</code> and <code>delta_tau_M_canonical_explicit</code>
+now take <code>intra_order</code>, defaulting to <code>"borromean"</code>, with <code>"grouped"</code> retained
+and a hard <code>ValueError</code> on anything else. Checked at two pins in both frames
+that the closed form equals the y_λ-weighted block sum to &#x3C; 1e-45, and that
+the borromean value at the proton pin agrees with the sympy path in
+<code>qbeta_c3_multiblock_recursion_attack.py</code> to every digit printed.</p>
+<h3>The Reeb-tower probe broke, correctly, and came back stronger</h3>
+<p><code>qbeta_reeb_tower_jacobi_anger.py</code> raised <code>PolynomialError</code> immediately: its
+<code>sinh_order_coeffs</code> multiplied by a hardcoded <code>q**5</code> because "powers run
+|k| ≤ 5 for the H₃ β-characters", which was true only of the grouped frame.
+Failing loudly was the right behaviour. Fixed by reading the shift off the
+expression instead of hardcoding a wider literal, which would just move the
+wall.</p>
+<p>What came out is a genuine strengthening, not a repair:</p>
+<pre><code>χ_(3)     orders [3,5]           (unchanged)
+χ_(2,1)   orders [1,3,5,7,9]     (was [1,3])
+χ_(1,1,1) orders [3,5]           (unchanged)
+</code></pre>
+<ul>
+<li>The <strong>parity claim survives to order 9</strong> — every bar-odd block still has
+only odd sinh-orders. It did not have to; four new orders could each have
+broken it.</li>
+<li>χ_(2,1) now carries five orders <strong>on its own</strong>, so the single-x Bessel
+falsification runs on the ordering-dependent block directly. In the grouped
+frame no single block had three orders, so any (amplitude, x) fitted each
+block exactly and only the unit-weighted sum was falsifiable. Added as a
+second check; it fails at residual 1.478, alongside the sum's 1.404.</li>
+</ul>
+<p>The verdict is unchanged in substance and now rests on a strictly stronger
+test.</p>
+<h3>Provenance, not just numbers</h3>
+<p>Re-running <code>qbeta_delta_tau_M_canonical_explicit_instance.py</code> first produced a
+witness with a <strong>weaker</strong> environment block — <code>pyhecke_native</code> and
+<code>pyhecke_native_build</code> dropped, because the module was not installed in this
+container. The gate flagged it and says to install rather than commit the
+weaker record. <code>tools/pyhecke-native/target/wheels/</code> already held a matching
+cp311 wheel; installing it restored both fields (build hash differs, being this
+container's build of the same 0.9.0). Worth knowing for the next session: that
+wheel is in-tree and <code>pip install --no-index</code> is enough.</p>
+<h3>Paper-facing blocks</h3>
+<p><code>qbeta-per-block-chi-closed-forms.md</code> and
+<code>qbeta-delta-tau-surrogate-taylor-coefficients.md</code> both stated the grouped
+forms, so they had begun to contradict the Lean they cite. Both restated. The
+Taylor table's "formal proof deferred" column is now wrong in the good
+direction — every order 0..7 is proved sorry-free — and says so, with the
+grouped-frame coefficients kept alongside so the two frames stay comparable.</p>
+<h3>The content-block Lean sibling builds after all</h3>
+<p><code>qbeta-per-block-chi-closed-forms.lean</code> compiles at 0 errors here, contradicting
+<code>qou-lsib</code>'s "content-block Lean siblings do not build". It was migrated and
+re-verified rather than left to diverge. Its scope is much smaller than the
+library twin's — it stops at order 1 plus a note — so the swap was four edits.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — pointer</h2>
+<p>Tracked under carrier M5 (qou-eddc) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DONE.</strong> The migration landed in f1291a048a and both affected probes reproduce on main. The bean was reset to todo only by the 2026-10-04 claim sweep, not because work was outstanding.</p>
+<p>Evidence: Commit <code>f1291a048a</code> (2026-09-07) is on main. <code>computations/qbeta/qbeta_utils.py:49/133/184</code>: <code>chi_block_21</code>, <code>delta_tau_M_surrogate</code> and <code>delta_tau_M_canonical_explicit</code> all take <code>intra_order="borromean"</code> and raise <code>ValueError</code> on anything else. Re-ran <code>qbeta_reeb_tower_jacobi_anger.py</code> (exit 0, <code>allPassed=True</code>, χ_(2,1) odd orders to 9 as claimed) and <code>qbeta_delta_tau_M_canonical_explicit_instance.py</code> (exit 0, 2/2, witness unchanged). The Lean sibling is at <code>folio/…/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean</code>.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Closed 2026-11-15 (owner tap, bean triage)</h2>
+<p>Status set to <code>completed</code>: the 2026-10-10 re-audit verdict was DONE, and on <code>main</code> (<code>0d4e4a005e</code>) <code>computations/qbeta/qbeta_utils.py::chi_block_21</code> defaults to the canonical <code>borromean</code> form (landed in <code>f1291a048a</code>).</p>
+<h2>2026-11-15 closed (owner card, E3 bean triage)</h2>
+<p>Verified done against main 0d4e4a005: Migration landed (f1291a048a); intra_order="borromean" is live in computations/qbeta/qbeta_utils.py; re-verified 2026-10-10 and again today. Not an open conjecture.</p>
+
+</section>
+</body>
+</html>

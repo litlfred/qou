@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: is res!=0 =&gt; P!=NP a THEOREM or an ASSUMPTION in the corpus? (the fulcrum) (qou-2yrn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2yrn",
+  "dcterms:title": "AUDIT: is res!=0 => P!=NP a THEOREM or an ASSUMPTION in the corpus? (the fulcrum)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-08-07T17:28:53Z",
+  "dcterms:modified": "2026-08-19T14:01:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2yrn--audit-is-res0-pnp-a-theorem-or-an-assumption-in-th.md"
+  },
+  "dcterms:description": "The whole residue-probe program (A1/A2/C3/C4) is downstream of the implication res!=0 => P!=NP. If that implication is itself a conjecture class / axiom / hand-wave rather than a proved theorem, then computing res!=0 proves NOTHING about P vs NP -- the program is circular. Corpus-grep checklist: docs/audits, content/, computations/, coordination ledgers. Determine: is the implication (a) Lean-proved, (b) a no-instance conjecture class (honest-open), or (c) silently assumed/laundered downstream. Highest-value item in the attack list.\n\n\n## VERDICT 2026-08-19: **(b) honest-open conjecture class.** Not laundered, not circular.\n\nThe implication `res ≠ 0 ⟹ P≠NP` is carried as an **instance-free Lean class**, and the\ncorpus says so consistently at every layer. All four corpus-grep paths run.\n\n| layer | finding |\n|---|---|\n| Lean carrier | `class QouPNeqNp (decisionCost) (residual) : Prop` with one field `faithful : residual ≠ 0 → PNeqNPInQOU decisionCost`. **No instance exists anywhere** in `content/`, `computations/` or `docs/`. 0 real sorries. |\n| Lean consumers | `qou_implies_p_neq_np` takes `[Q : QouPNeqNp decisionCost r]`; `qou_implies_p_neq_np_at_chi` takes `[QouPNeqNp decisionCost chiResidual]`. Hypothesis visible in the signature, so no `#print axioms` archaeology is needed to see the conditioning. Downstream (`JetHorizonScaffold.separation_of_blocked`, `JetHorizonTransfer.transfer`) are further *class fields*, not instances. |\n| `computations/` | **zero** hits for any P≠NP claim. The compute layer makes no complexity claim at all. |\n| `docs/audits/` | `2026-08-01-pneqnp-in-qou-two-axis-wall-inventory.md` names `res ≠ 0 ⟹ P≠NP` as \"the single open link\" and states outright: *\"The value of the program is the localization, not a proof.\"* |\n| content block | `conj:qou-p-neq-np` is kind `conjecture`, opens by disclaiming the unconditional Clay problem, and states \"The conjecture's entire open content therefore lives in items 1–2 (faithfulness of the residue for the decision boundary), not in the non-vanishing.\" |\n\nThe prior laundering was real but is **already fixed**: PR #4687 (bean `qou-ex7j`, which\nnames this audit as its motivation) removed a fabricated `⟨0, rfl⟩` instance and a named\n`axiom conj_qou_p_neq_np_faithful`, and concretized `PNeqNPInQOU` from an opaque nullary\n`Prop` to `¬ FamilyPolyBounded decisionCost`.\n\n### The circularity worry, answered precisely — and it inverts\n\nThis bean feared that computing `res ≠ 0` would prove nothing because the implication is\nassumed. The real situation is sharper: **`res ≠ 0` is discharged definitionally and does\nno work whatsoever.** `chiResidual` is a `def … : ℝ := -6` — a literal — and\n`chiResidual_ne_zero` closes by `norm_num`. So the residue-probe program cannot be\ncircular *via that leg*, because that leg is not an input to anything; 100 % of the\ncontent sits in the un-instantiated `faithful`.\n\nThe corpus already anticipates the stronger version of the worry and forecloses it:\n`ObstructionGenericity` proves sorry-free that a nonzero polynomial obstruction has a\ncofinite non-vanishing locus, so a concrete `χ(A) ≠ 0` at generic `q₀` is Zariski-open —\n*generically true, hence easy* — and therefore cannot discharge the conjecture without\ncollapsing the claimed equivalence. `PNeqNpEquivalence.equivalence_collapse` machine-checks\nthat asserting the equivalence is exactly asserting P≠NP.\n\nThe two-axis inventory adds the structural reason no residue-style probe can ever close\nit: `CocenterTraceFactor.not_trace_of_separates_commutator` proves any decision separator\nis a **non-trace**, and `χ = −6` is a `K₀` invariant — on the magnitude axis, the wrong\nside of the wall.\n\n### Defect found and fixed (the actual deliverable)\n\nThe verdict is clean, but the audit surfaced three **stale artifacts still instructing\nagents to rebuild the removed instance** — an attractive nuisance, since doing so is\nexactly the laundering #4687 undid:\n\n1. `docs/coordination/cited-sorry-formalization-catalog.md` row for\n   `instance:QouPNeqNp` at `QouPNeqNp.lean:111` — indexes a `sorry` that no longer\n   exists, in a catalog whose standing instruction is \"prove it\". Struck through with a\n   DO-NOT-PROVE warning (not deleted, so a future cataloguing pass does not re-mint it).\n   Header total left at 80 and flagged as a known-high snapshot rather than silently\n   decremented to a number nobody re-measured.\n2. Bean `qou-b7j7`, titled *\"PROVE(lean): instance:QouPNeqNp — noncomputable instance :\n   QouPNeqNp chiResidual where faithful\"* — **scrapped and retitled**\n   `RETIRED — DO NOT PROVE`.\n3. Bean `cj2b6` — its located shape (`instance : QouPNeqNp := sorry` at line 75) is\n   stale; corrected. Its do-not-fabricate warning is right and it is now the primary live\n   tracker for the conjecture.\n\n### Scope note\n\nThis bean asked a status question and it is answered; it does **not** close the\nconjecture, which remains open and correctly labelled everywhere I looked."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-2yrn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>AUDIT: is res!=0 =&gt; P!=NP a THEOREM or an ASSUMPTION in the corpus? (the fulcrum)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2yrn--audit-is-res0-pnp-a-theorem-or-an-assumption-in-th.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2yrn--audit-is-res0-pnp-a-theorem-or-an-assumption-in-th.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2yrn</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>critical</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T17:28:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-19T14:01:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The whole residue-probe program (A1/A2/C3/C4) is downstream of the implication res!=0 => P!=NP. If that implication is itself a conjecture class / axiom / hand-wave rather than a proved theorem, then computing res!=0 proves NOTHING about P vs NP -- the program is circular. Corpus-grep checklist: docs/audits, content/, computations/, coordination ledgers. Determine: is the implication (a) Lean-proved, (b) a no-instance conjecture class (honest-open), or (c) silently assumed/laundered downstream. Highest-value item in the attack list.</p>
+<h2>VERDICT 2026-08-19: <strong>(b) honest-open conjecture class.</strong> Not laundered, not circular.</h2>
+<p>The implication <code>res ≠ 0 ⟹ P≠NP</code> is carried as an <strong>instance-free Lean class</strong>, and the
+corpus says so consistently at every layer. All four corpus-grep paths run.</p>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean carrier</td>
+<td><code>class QouPNeqNp (decisionCost) (residual) : Prop</code> with one field <code>faithful : residual ≠ 0 → PNeqNPInQOU decisionCost</code>. <strong>No instance exists anywhere</strong> in <code>content/</code>, <code>computations/</code> or <code>docs/</code>. 0 real sorries.</td>
+</tr>
+<tr>
+<td>Lean consumers</td>
+<td><code>qou_implies_p_neq_np</code> takes <code>[Q : QouPNeqNp decisionCost r]</code>; <code>qou_implies_p_neq_np_at_chi</code> takes <code>[QouPNeqNp decisionCost chiResidual]</code>. Hypothesis visible in the signature, so no <code>#print axioms</code> archaeology is needed to see the conditioning. Downstream (<code>JetHorizonScaffold.separation_of_blocked</code>, <code>JetHorizonTransfer.transfer</code>) are further <em>class fields</em>, not instances.</td>
+</tr>
+<tr>
+<td><code>computations/</code></td>
+<td><strong>zero</strong> hits for any P≠NP claim. The compute layer makes no complexity claim at all.</td>
+</tr>
+<tr>
+<td><code>docs/audits/</code></td>
+<td><code>2026-08-01-pneqnp-in-qou-two-axis-wall-inventory.md</code> names <code>res ≠ 0 ⟹ P≠NP</code> as "the single open link" and states outright: <em>"The value of the program is the localization, not a proof."</em></td>
+</tr>
+<tr>
+<td>content block</td>
+<td><code>conj:qou-p-neq-np</code> is kind <code>conjecture</code>, opens by disclaiming the unconditional Clay problem, and states "The conjecture's entire open content therefore lives in items 1–2 (faithfulness of the residue for the decision boundary), not in the non-vanishing."</td>
+</tr>
+</tbody>
+</table>
+<p>The prior laundering was real but is <strong>already fixed</strong>: PR #4687 (bean <code>qou-ex7j</code>, which
+names this audit as its motivation) removed a fabricated <code>⟨0, rfl⟩</code> instance and a named
+<code>axiom conj_qou_p_neq_np_faithful</code>, and concretized <code>PNeqNPInQOU</code> from an opaque nullary
+<code>Prop</code> to <code>¬ FamilyPolyBounded decisionCost</code>.</p>
+<h3>The circularity worry, answered precisely — and it inverts</h3>
+<p>This bean feared that computing <code>res ≠ 0</code> would prove nothing because the implication is
+assumed. The real situation is sharper: <strong><code>res ≠ 0</code> is discharged definitionally and does
+no work whatsoever.</strong> <code>chiResidual</code> is a <code>def … : ℝ := -6</code> — a literal — and
+<code>chiResidual_ne_zero</code> closes by <code>norm_num</code>. So the residue-probe program cannot be
+circular <em>via that leg</em>, because that leg is not an input to anything; 100 % of the
+content sits in the un-instantiated <code>faithful</code>.</p>
+<p>The corpus already anticipates the stronger version of the worry and forecloses it:
+<code>ObstructionGenericity</code> proves sorry-free that a nonzero polynomial obstruction has a
+cofinite non-vanishing locus, so a concrete <code>χ(A) ≠ 0</code> at generic <code>q₀</code> is Zariski-open —
+<em>generically true, hence easy</em> — and therefore cannot discharge the conjecture without
+collapsing the claimed equivalence. <code>PNeqNpEquivalence.equivalence_collapse</code> machine-checks
+that asserting the equivalence is exactly asserting P≠NP.</p>
+<p>The two-axis inventory adds the structural reason no residue-style probe can ever close
+it: <code>CocenterTraceFactor.not_trace_of_separates_commutator</code> proves any decision separator
+is a <strong>non-trace</strong>, and <code>χ = −6</code> is a <code>K₀</code> invariant — on the magnitude axis, the wrong
+side of the wall.</p>
+<h3>Defect found and fixed (the actual deliverable)</h3>
+<p>The verdict is clean, but the audit surfaced three <strong>stale artifacts still instructing
+agents to rebuild the removed instance</strong> — an attractive nuisance, since doing so is
+exactly the laundering #4687 undid:</p>
+<ol>
+<li><code>docs/coordination/cited-sorry-formalization-catalog.md</code> row for
+<code>instance:QouPNeqNp</code> at <code>QouPNeqNp.lean:111</code> — indexes a <code>sorry</code> that no longer
+exists, in a catalog whose standing instruction is "prove it". Struck through with a
+DO-NOT-PROVE warning (not deleted, so a future cataloguing pass does not re-mint it).
+Header total left at 80 and flagged as a known-high snapshot rather than silently
+decremented to a number nobody re-measured.</li>
+<li>Bean <code>qou-b7j7</code>, titled <em>"PROVE(lean): instance:QouPNeqNp — noncomputable instance :
+QouPNeqNp chiResidual where faithful"</em> — <strong>scrapped and retitled</strong>
+<code>RETIRED — DO NOT PROVE</code>.</li>
+<li>Bean <code>cj2b6</code> — its located shape (<code>instance : QouPNeqNp := sorry</code> at line 75) is
+stale; corrected. Its do-not-fabricate warning is right and it is now the primary live
+tracker for the conjecture.</li>
+</ol>
+<h3>Scope note</h3>
+<p>This bean asked a status question and it is answered; it does <strong>not</strong> close the
+conjecture, which remains open and correctly labelled everywhere I looked.</p>
+
+</section>
+</body>
+</html>

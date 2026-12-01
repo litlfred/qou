@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 committed probes import build_hoefsmit_mpfr from an untracked scratch module; the canonical Hoefsmit builder is not in the repo (qou-ti1n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ti1n",
+  "dcterms:title": "10 committed probes import build_hoefsmit_mpfr from an untracked scratch module; the canonical Hoefsmit builder is not in the repo",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T08:24:39Z",
+  "dcterms:modified": "2026-08-24T08:29:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ti1n--10-committed-probes-import-build-hoefsmit-mpfr-fro.md"
+  },
+  "dcterms:description": "## What was wrong\n\nTen committed probes under `computations/probes/` did\n\n    from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr\n\nand that module is **not in the repository**. It lived in one of the five\nroot-level agent-scratch dirs untracked by `0763606e4f`, so every one of those\nprobes has been unrunnable in a fresh clone ever since — their committed\nwitnesses could not be reproduced by anyone. Found while re-running producers\nfor the q₀ migration: 10 of 24 failures were this single `ModuleNotFoundError`.\n\n`hoefsmit_seminormal_form_probe.py` states the stakes itself: *\"A failure here\nwould invalidate every probe that uses canonical Hoefsmit downstream (the\nentire H_n cluster of PR #818 and beyond).\"* The gate for the cluster could\nnot run.\n\nThe repo already knew about the **class**: `producer-importability-audit`\nrecords *\"72 producers cannot import a module that lives in this repo … Each\none owns at least one committed witness that cannot be regenerated, so no\nstaleness check can ever fire on it\"* — and closes **\"Reported, not fixed.\"**\nThis closes the `probe_staircase_ew_k3_categorical` slice, 10 of the 72.\n\n## Fix\n\n`computations/hecke/hoefsmit_mpfr.py` — `build_hoefsmit_mpfr(shape, q)`, an\nmpmath transcription of `_hoefsmit_build` from the live symbolic builder\n`hecke_character_symbolic.py`. Not a guess: `_selftest` builds symbolically in\na sympy Symbol, substitutes q₀, and compares entrywise on every λ ⊢ n for\nn = 2..6.\n\n    4166 entries agree with the symbolic builder at 40 dps\n    worst relative difference 2.64e-40   (the precision floor)\n\nThree of the ten then failed on a display-only bug — `f\"{mpf:.2e}\"`, which\nmpmath does not support — in their summary prints. The math had completed.\nWrapped in `float()`, matching each file's own idiom on adjacent lines.\n\n## Measured\n\nAll ten run, **28 assertions, all passing** — quadratic relation, braid\nrelation, character closure, Markov transitions, amphicheirality. Those are\nindependent of the entrywise check: they verify the generators really are\nHoefsmit, not merely that two implementations agree.\n\nThe regenerated witnesses differ from the committed ones in two ways, both\nexpected:\n\n1. **q₀ moved.** `q_0_50dps` 1.10997859555418… → 1.10997858275138…: these\n   stems are not in `ideal_muon`, so they resolve to the proton pin, and the\n   old witnesses carried the superseded muon value. Dependent values move at\n   the 9th digit (`chi_21_single` −0.9106773300 → −0.9106773503), which is\n   exactly the muon-proton separation.\n2. **Every relation residue improved by ~20 orders of magnitude.**\n\n```\nmax_hecke_quadratic_residue    5.35e-51 -> 3.62e-71\nmax_braid_relation_residue     2.67e-51 -> 1.81e-71\nmax_residue_across_tests       1.60e-50 -> 7.24e-71\nmax_1d_character_residue       3.21e-50 -> 8.15e-71\nmax_self_conj_residue          7.48e-50 -> 2.03e-69\n```\n\nThe residues are the direct measure of \"are these really Hoefsmit generators\".\nBuilding in mpf rather than substituting into a cancelled rational and\nevaluating through sympy's float path is what buys those twenty orders — which\nalso says something about what the lost module was doing.\n\nOne entry looked alarming in a first pass — `chi_33_h6_residue` 5.35e-51 →\n7.2445… — and was a **display truncation in my own diff tool**, which cut the\nstring at 44 characters and dropped the `e-71`. The real value is\n7.244543263061369894…e-71, in line with every other residue, and now carried\nas a 50-dps string rather than a float."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ti1n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>10 committed probes import build_hoefsmit_mpfr from an untracked scratch module; the canonical Hoefsmit builder is not in the repo</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ti1n--10-committed-probes-import-build-hoefsmit-mpfr-fro.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ti1n--10-committed-probes-import-build-hoefsmit-mpfr-fro.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ti1n</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T08:24:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T08:29:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was wrong</h2>
+<p>Ten committed probes under <code>computations/probes/</code> did</p>
+<pre><code>from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr
+</code></pre>
+<p>and that module is <strong>not in the repository</strong>. It lived in one of the five
+root-level agent-scratch dirs untracked by <code>0763606e4f</code>, so every one of those
+probes has been unrunnable in a fresh clone ever since — their committed
+witnesses could not be reproduced by anyone. Found while re-running producers
+for the q₀ migration: 10 of 24 failures were this single <code>ModuleNotFoundError</code>.</p>
+<p><code>hoefsmit_seminormal_form_probe.py</code> states the stakes itself: <em>"A failure here
+would invalidate every probe that uses canonical Hoefsmit downstream (the
+entire H_n cluster of PR #818 and beyond)."</em> The gate for the cluster could
+not run.</p>
+<p>The repo already knew about the <strong>class</strong>: <code>producer-importability-audit</code>
+records <em>"72 producers cannot import a module that lives in this repo … Each
+one owns at least one committed witness that cannot be regenerated, so no
+staleness check can ever fire on it"</em> — and closes <strong>"Reported, not fixed."</strong>
+This closes the <code>probe_staircase_ew_k3_categorical</code> slice, 10 of the 72.</p>
+<h2>Fix</h2>
+<p><code>computations/hecke/hoefsmit_mpfr.py</code> — <code>build_hoefsmit_mpfr(shape, q)</code>, an
+mpmath transcription of <code>_hoefsmit_build</code> from the live symbolic builder
+<code>hecke_character_symbolic.py</code>. Not a guess: <code>_selftest</code> builds symbolically in
+a sympy Symbol, substitutes q₀, and compares entrywise on every λ ⊢ n for
+n = 2..6.</p>
+<pre><code>4166 entries agree with the symbolic builder at 40 dps
+worst relative difference 2.64e-40   (the precision floor)
+</code></pre>
+<p>Three of the ten then failed on a display-only bug — <code>f"{mpf:.2e}"</code>, which
+mpmath does not support — in their summary prints. The math had completed.
+Wrapped in <code>float()</code>, matching each file's own idiom on adjacent lines.</p>
+<h2>Measured</h2>
+<p>All ten run, <strong>28 assertions, all passing</strong> — quadratic relation, braid
+relation, character closure, Markov transitions, amphicheirality. Those are
+independent of the entrywise check: they verify the generators really are
+Hoefsmit, not merely that two implementations agree.</p>
+<p>The regenerated witnesses differ from the committed ones in two ways, both
+expected:</p>
+<ol>
+<li><strong>q₀ moved.</strong> <code>q_0_50dps</code> 1.10997859555418… → 1.10997858275138…: these
+stems are not in <code>ideal_muon</code>, so they resolve to the proton pin, and the
+old witnesses carried the superseded muon value. Dependent values move at
+the 9th digit (<code>chi_21_single</code> −0.9106773300 → −0.9106773503), which is
+exactly the muon-proton separation.</li>
+<li><strong>Every relation residue improved by ~20 orders of magnitude.</strong></li>
+</ol>
+<pre><code>max_hecke_quadratic_residue    5.35e-51 -> 3.62e-71
+max_braid_relation_residue     2.67e-51 -> 1.81e-71
+max_residue_across_tests       1.60e-50 -> 7.24e-71
+max_1d_character_residue       3.21e-50 -> 8.15e-71
+max_self_conj_residue          7.48e-50 -> 2.03e-69
+</code></pre>
+<p>The residues are the direct measure of "are these really Hoefsmit generators".
+Building in mpf rather than substituting into a cancelled rational and
+evaluating through sympy's float path is what buys those twenty orders — which
+also says something about what the lost module was doing.</p>
+<p>One entry looked alarming in a first pass — <code>chi_33_h6_residue</code> 5.35e-51 →
+7.2445… — and was a <strong>display truncation in my own diff tool</strong>, which cut the
+string at 44 characters and dropped the <code>e-71</code>. The real value is
+7.244543263061369894…e-71, in line with every other residue, and now carried
+as a 50-dps string rather than a float.</p>
+
+</section>
+</body>
+</html>

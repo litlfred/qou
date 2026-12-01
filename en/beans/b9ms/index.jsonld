@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "b9ms",
+  "dcterms:title": "9b binding-side Lean formalization campaign — prove everything tractable around Step 9b",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T11:15:00Z",
+  "dcterms:modified": "2026-11-24T11:22:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/b9ms--9b-binding-side-lean-formalization-campaign-prove-ev.md"
+  },
+  "dcterms:description": "Formalize + prove sorry-free every agent-tractable (T) structural Lean gap around the canonical Step 9 (binding) frontier. Owner directive 2026-07-05: 'formalize and prove everything around 9b'. Refutations do NOT need Lean (audit doc only) unless needed as a lemma for another proof. Children: b9q1 b9z8 b9c3 b9cw b9lp b9pi b9tc b9sp b9ra. The one open scientific gate (W_λ / s5-so3 keystone / Δ_λ magnitude closure) stays OWNER-GATED and out of scope.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 82 Progress (PR #8389)\n- Branch: `feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1`\n- Commit 1 (code + probe): `9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21`\n- Commit 2 (witness): `4a084d4105014f8457a64297f35613ebb0f95d6b` (`scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355`)\n\nVerified on origin/main (8ec51e68547): all 9 child beans (b9c3, b9cw, b9lp, b9pi, b9q1, b9ra, b9sp, b9tc, b9z8) are completed/scrapped and all in-scope deliverables are landed on origin/main."
+}

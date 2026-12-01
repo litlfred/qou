@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two content-referenced simulator pages do not exist in either tree (qou-bvp0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bvp0",
+  "dcterms:title": "Two content-referenced simulator pages do not exist in either tree",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-26T10:38:50Z",
+  "dcterms:modified": "2026-11-19T16:48:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bvp0--two-content-referenced-simulator-pages-do-not-exis.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26.** Two simulator pages are referenced from content blocks\nand exist in **neither** `qou/simulators/` nor the platform clone's copy.\n\n| page | in `qou/simulators/` | in platform clone | content files referencing it |\n|---|---|---|---|\n| `descent_rate_probe.html` | **no** | **no** | 2 |\n| `multi_level_jet_sum.html` | **no** | **no** | 2 |\n\nMethod: every `[a-z_]+\\.html` token in `content/**/*.ts`, intersected against\n`ls simulators/`. Find the referrers with\n`grep -rl 'descent_rate_probe.html' content/`.\n\n## Correction to my own first pass, recorded because it inverted the finding\n\nI first grepped `kind: *\"simulator\"` across `content/` and got **0 files**, and\nwas one step from reporting \"no content block references any simulator at all\".\nThat pattern is simply wrong: the real spellings are `sim:` (16 files) and\n`simulator:` (5 files). Simulators ARE wired in; the defect is two missing files,\nnot an unwired subsystem. A zero from a grep is a statement about the grep until\nthe pattern is checked against a known positive.\n\n## Scope\n\nThe other nine referenced pages resolve. `double_slit.html` and `empty.html`\nexist but are referenced by nothing — not a defect, noted so a later sweep does\nnot \"fix\" them by deletion without asking.\n\n## What is NOT claimed\n\nWhether these two pages were deleted, renamed, or never written is **unknown** —\nno git archaeology was done. That determines the fix (restore vs re-point the\nreference vs drop the block's simulator field) and it is the first thing to\nmeasure. No fix is proposed here.\n\n## Git archaeology & owner ruling (2026-11-15, `Q-N4R9-1 = 2`)\n\n- **Git archaeology (`git log --all -- \"*descent_rate_probe*\" \"*multi_level_jet_sum*\"`):**\n  - Neither `simulators/descent_rate_probe.html` nor `simulators/multi_level_jet_sum.html` has **ever** existed in git history.\n  - Both simulator blocks (`folio/quantum-observable-universe/lifting-and-descent/descent-rate-probe-sim.ts` and `folio/quantum-observable-universe/lifting-and-descent/multi-level-jet-sum-sim.ts`, referenced by `descent-rate-probe.ts` and `multi-level-jet-sum.ts`) were introduced in commit `114b24ba5b` (`2026-06-14`, *\"feat(content): migrate lifting-and-descent (Ch 10) to TypeScript schema\"*) explicitly tagged `\"todo-html\"` with comments noting *\"Simulator HTML not yet built; tagged 'todo-html'\"*.\n  - `scripts/run-validate.ts` surfaces both as intentional deferred warnings (`⚠ Simulator asset deferred: ... Tagged todo-html, so this is an intended stub`).\n- **Owner ruling (`Q-N4R9-1 = 2`, 2026-11-15):** Keep the 2 simulator blocks as `\"todo-html\"` deferred stubs until the HTML simulators are authored; kept `status: in-progress` on this bean to track the deferred HTML assets.\n\n\n\n## Completed (2026-11-19)\nCompleted: built and validated `simulators/descent_rate_probe.html` and `simulators/multi_level_jet_sum.html` (`run-validate.ts` reports `0` deferred simulator warnings across all `3,635` blocks)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bvp0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two content-referenced simulator pages do not exist in either tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bvp0--two-content-referenced-simulator-pages-do-not-exis.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bvp0--two-content-referenced-simulator-pages-do-not-exis.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bvp0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T10:38:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-19T16:48:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-26.</strong> Two simulator pages are referenced from content blocks
+and exist in <strong>neither</strong> <code>qou/simulators/</code> nor the platform clone's copy.</p>
+<table>
+<thead>
+<tr>
+<th>page</th>
+<th>in <code>qou/simulators/</code></th>
+<th>in platform clone</th>
+<th>content files referencing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>descent_rate_probe.html</code></td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>multi_level_jet_sum.html</code></td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Method: every <code>[a-z_]+\.html</code> token in <code>content/**/*.ts</code>, intersected against
+<code>ls simulators/</code>. Find the referrers with
+<code>grep -rl 'descent_rate_probe.html' content/</code>.</p>
+<h2>Correction to my own first pass, recorded because it inverted the finding</h2>
+<p>I first grepped <code>kind: *"simulator"</code> across <code>content/</code> and got <strong>0 files</strong>, and
+was one step from reporting "no content block references any simulator at all".
+That pattern is simply wrong: the real spellings are <code>sim:</code> (16 files) and
+<code>simulator:</code> (5 files). Simulators ARE wired in; the defect is two missing files,
+not an unwired subsystem. A zero from a grep is a statement about the grep until
+the pattern is checked against a known positive.</p>
+<h2>Scope</h2>
+<p>The other nine referenced pages resolve. <code>double_slit.html</code> and <code>empty.html</code>
+exist but are referenced by nothing — not a defect, noted so a later sweep does
+not "fix" them by deletion without asking.</p>
+<h2>What is NOT claimed</h2>
+<p>Whether these two pages were deleted, renamed, or never written is <strong>unknown</strong> —
+no git archaeology was done. That determines the fix (restore vs re-point the
+reference vs drop the block's simulator field) and it is the first thing to
+measure. No fix is proposed here.</p>
+<h2>Git archaeology &#x26; owner ruling (2026-11-15, <code>Q-N4R9-1 = 2</code>)</h2>
+<ul>
+<li><strong>Git archaeology (<code>git log --all -- "*descent_rate_probe*" "*multi_level_jet_sum*"</code>):</strong>
+<ul>
+<li>Neither <code>simulators/descent_rate_probe.html</code> nor <code>simulators/multi_level_jet_sum.html</code> has <strong>ever</strong> existed in git history.</li>
+<li>Both simulator blocks (<code>folio/quantum-observable-universe/lifting-and-descent/descent-rate-probe-sim.ts</code> and <code>folio/quantum-observable-universe/lifting-and-descent/multi-level-jet-sum-sim.ts</code>, referenced by <code>descent-rate-probe.ts</code> and <code>multi-level-jet-sum.ts</code>) were introduced in commit <code>114b24ba5b</code> (<code>2026-06-14</code>, <em>"feat(content): migrate lifting-and-descent (Ch 10) to TypeScript schema"</em>) explicitly tagged <code>"todo-html"</code> with comments noting <em>"Simulator HTML not yet built; tagged 'todo-html'"</em>.</li>
+<li><code>scripts/run-validate.ts</code> surfaces both as intentional deferred warnings (<code>⚠ Simulator asset deferred: ... Tagged todo-html, so this is an intended stub</code>).</li>
+</ul>
+</li>
+<li><strong>Owner ruling (<code>Q-N4R9-1 = 2</code>, 2026-11-15):</strong> Keep the 2 simulator blocks as <code>"todo-html"</code> deferred stubs until the HTML simulators are authored; kept <code>status: in-progress</code> on this bean to track the deferred HTML assets.</li>
+</ul>
+<h2>Completed (2026-11-19)</h2>
+<p>Completed: built and validated <code>simulators/descent_rate_probe.html</code> and <code>simulators/multi_level_jet_sum.html</code> (<code>run-validate.ts</code> reports <code>0</code> deferred simulator warnings across all <code>3,635</code> blocks).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUDGEMENT: BorromeanQuark.canonical defines topological_mass to be the formula it then asserts (qou-znut)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-znut",
+  "dcterms:title": "JUDGEMENT: BorromeanQuark.canonical defines topological_mass to be the formula it then asserts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:39:26Z",
+  "dcterms:modified": "2026-08-24T19:39:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-znut--judgement-borromeanquarkcanonical-defines-topologi.md"
+  },
+  "dcterms:description": "`QOU/Archimedean/BorromeanQuark.lean:114-126`, verified present 2026-08-24.\n**Filed as a judgement call, not a confirmed defect** — the file argues the\nother side and the argument is not stupid. Both readings below; pick one and\nwrite the verdict into the docstring either way.\n\n## The object\n\n```\nclass BorromeanQuark where\n  topological_mass : R -> R\n  volume_calibrates_mass :\n    forall q : R, q > 1 -> topological_mass q = borromean_volume / (1 - 1/q)^2\n\ninstance canonical : BorromeanQuark where\n  topological_mass := fun q => borromean_volume / (1 - 1/q)^2\n  volume_calibrates_mass := fun _ _ => rfl\n```\n\n## Reading A — this is definitional laundering\n\nThe data field is *defined* to be the right-hand side of the propositional\nfield, so `volume_calibrates_mass` closes by `rfl`. The class asserts that some\nmass functional agrees with a volume formula; the instance answers by declaring\nthe functional to be that formula. Nothing connects the *physical* baryon mass\nto `borromean_volume`. And it is an unguarded `instance`, so\n`baryon_mass_from_volume` — stated as a 3b-cond conditional theorem — is\nunconditional.\n\n## Reading B — the file's own defence, which is pre-emptive\n\nThe instance docstring anticipates exactly this objection:\n\n> **Faithful instance.** Defines `topological_mass` literally as the\n> topological-volume formula ..., so `volume_calibrates_mass` closes by `rfl`.\n> **This is genuine content — the mass-calibration identity holds definitionally\n> — not a vacuous discharge.**\n\nAnd the class docstring already concedes the harder half: exhibiting a\n`BorromeanBaryon` value \"is trivially possible and does not establish that the\nphysical nucleon is one\", and that identification \"stays an **open** conjectural\ninterpretation in the narrative\". A former `is_baryon_realisation` field was\nremoved for being a self-assuming projection.\n\nReading B is coherent: if `topological_mass` is *by definition* the topological\nquantity, then the class is a naming device and the conjecture lives entirely in\nthe narrative identification with physical mass — which the file says, in\nwriting, is open.\n\n## What tips it, in my read\n\nThe class name and the theorem name are what a reader takes away, and they both\nsay *mass*. `baryon_mass_from_volume` reads as a derivation of baryon mass from\nhyperbolic volume; it is a rewriting of a definition. If Reading B is the\nintent, the honest shape is a plain `def` and a `theorem ... := rfl`, with no\nclass and no instance binder — a definition does not need a typeclass to be\nresolved everywhere. Keeping the class *is* the claim that there was a\nhypothesis to discharge.\n\n## A correction to the note that produced this bean\n\nThat note said \"13 hypothesis-uses\". There are **three distinct classes named\n`BorromeanQuark`** in the corpus, in three namespaces, and the count conflated\nthem:\n\n| declaration | fields | consumers |\n|---|---|---|\n| `QOU/Archimedean/BorromeanQuark.lean:114` (**this bean**) | `topological_mass`, `volume_calibrates_mass` | `baryon_mass_from_volume`, same file only |\n| `QOU/ParticleInteractions/neutron_qvalue_symbolic.lean:39` | different | 3 theorems there + 3 in `QOU/Mass/DeuteronBindingDressing.lean` |\n| `QOU/Conjectures/ShellTransitionKnot.lean:70` | `crossingNumber`, `crossingNumber_eq = 3` | `ShellTransitionKnot` |\n\nSo this instance's blast radius is **one theorem in its own file**, which makes\nthe fix cheap whichever reading wins. The name collision is itself worth a\nseparate look — the third one has the same one-model shape as\n`SubstrateWidthRule` (`qou-2y13`).\n\nRelated but distinct: `qou-kx92` covers `[BorromeanQuark] : True := trivial`\nconditional theorems in `reidemeister-mass-invariance.lean` and\n`hoefsmit-scattering-pipeline.lean`. Not this instance.\n\n**Detector note:** `checkNoVacuousInstanceData` does not and cannot flag this —\nthe data value is a genuine formula. See `folio-assistant-ilbh`.\n\n\n## Resolved 2026-08-24 — Reading B, and the code now matches it\n\nOwner's verdict: **B, definitional.** Recorded and implemented.\n\nImplementing B means removing the class, not annotating it. B's content is that\n`topological_mass` never was an independent functional that had to be shown to\nagree with a volume formula — it *is* the formula, and there was no hypothesis\nto discharge. A typeclass whose instance is the only possible one asserts the\nopposite: that something was discharged. So under B the class is not merely\nredundant, it is the one part of the file that misstates the situation.\n\n`def baryon_mass` was already present at line 63 and already *was* the\ndefinition. What existed on top of it was a `class` restating it as a field\nplus an assertion, and an unguarded `instance` supplying the assertion's own\nright-hand side as that field's value.\n\n**Now:**\n\n    theorem baryon_mass_from_volume (q : R) (hq : q > 1) :\n        baryon_mass q hq = borromean_volume / (1 - 1/q)^2 :=\n      rfl\n\nNo class, no instance, no binder. `#print axioms` → `[propext,\nClassical.choice, Quot.sound]`, no `sorryAx`. Cone compiles, `ok=1`.\n\nThe docstring carries the verdict and the reasoning, so the next reader meets\nthe decision rather than re-deriving the objection. It also states explicitly\nwhat is **not** claimed and never was: that the physical nucleon mass is\n`borromean_volume / (1 - 1/q)^2`. That is `conj:borromean-quark`, it lives in\nthe narrative, and no declaration in this file asserts it — which is exactly\nwhat the old class docstring already conceded.\n\n**Blast radius, confirmed empty.** The only importer of\n`QOU.Archimedean.BorromeanQuark` is the root aggregator. The three\n`[BorromeanQuark]` theorems in `QOU/Mass/DeuteronBindingDressing.lean` bind\n`QOU.ParticleInteractions.BorromeanQuark` — a different class with `q`, `h`,\n`m_e`, `net_p` fields — and that file imports only\n`QOU.ParticleInteractions.neutron_qvalue_symbolic`. Verified, not assumed.\n\nStill open and untouched, as this bean said: the name collision itself (three\ndistinct classes called `BorromeanQuark` in three namespaces), and `qou-kx92`\n(`[BorromeanQuark] : True := trivial` conditionals elsewhere)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-znut/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>JUDGEMENT: BorromeanQuark.canonical defines topological_mass to be the formula it then asserts</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-znut--judgement-borromeanquarkcanonical-defines-topologi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-znut--judgement-borromeanquarkcanonical-defines-topologi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-znut</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:39:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:39:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/Archimedean/BorromeanQuark.lean:114-126</code>, verified present 2026-08-24.
+<strong>Filed as a judgement call, not a confirmed defect</strong> — the file argues the
+other side and the argument is not stupid. Both readings below; pick one and
+write the verdict into the docstring either way.</p>
+<h2>The object</h2>
+<pre><code>class BorromeanQuark where
+  topological_mass : R -> R
+  volume_calibrates_mass :
+    forall q : R, q > 1 -> topological_mass q = borromean_volume / (1 - 1/q)^2
+
+instance canonical : BorromeanQuark where
+  topological_mass := fun q => borromean_volume / (1 - 1/q)^2
+  volume_calibrates_mass := fun _ _ => rfl
+</code></pre>
+<h2>Reading A — this is definitional laundering</h2>
+<p>The data field is <em>defined</em> to be the right-hand side of the propositional
+field, so <code>volume_calibrates_mass</code> closes by <code>rfl</code>. The class asserts that some
+mass functional agrees with a volume formula; the instance answers by declaring
+the functional to be that formula. Nothing connects the <em>physical</em> baryon mass
+to <code>borromean_volume</code>. And it is an unguarded <code>instance</code>, so
+<code>baryon_mass_from_volume</code> — stated as a 3b-cond conditional theorem — is
+unconditional.</p>
+<h2>Reading B — the file's own defence, which is pre-emptive</h2>
+<p>The instance docstring anticipates exactly this objection:</p>
+<blockquote>
+<p><strong>Faithful instance.</strong> Defines <code>topological_mass</code> literally as the
+topological-volume formula ..., so <code>volume_calibrates_mass</code> closes by <code>rfl</code>.
+<strong>This is genuine content — the mass-calibration identity holds definitionally
+— not a vacuous discharge.</strong></p>
+</blockquote>
+<p>And the class docstring already concedes the harder half: exhibiting a
+<code>BorromeanBaryon</code> value "is trivially possible and does not establish that the
+physical nucleon is one", and that identification "stays an <strong>open</strong> conjectural
+interpretation in the narrative". A former <code>is_baryon_realisation</code> field was
+removed for being a self-assuming projection.</p>
+<p>Reading B is coherent: if <code>topological_mass</code> is <em>by definition</em> the topological
+quantity, then the class is a naming device and the conjecture lives entirely in
+the narrative identification with physical mass — which the file says, in
+writing, is open.</p>
+<h2>What tips it, in my read</h2>
+<p>The class name and the theorem name are what a reader takes away, and they both
+say <em>mass</em>. <code>baryon_mass_from_volume</code> reads as a derivation of baryon mass from
+hyperbolic volume; it is a rewriting of a definition. If Reading B is the
+intent, the honest shape is a plain <code>def</code> and a <code>theorem ... := rfl</code>, with no
+class and no instance binder — a definition does not need a typeclass to be
+resolved everywhere. Keeping the class <em>is</em> the claim that there was a
+hypothesis to discharge.</p>
+<h2>A correction to the note that produced this bean</h2>
+<p>That note said "13 hypothesis-uses". There are <strong>three distinct classes named
+<code>BorromeanQuark</code></strong> in the corpus, in three namespaces, and the count conflated
+them:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>fields</th>
+<th>consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/Archimedean/BorromeanQuark.lean:114</code> (<strong>this bean</strong>)</td>
+<td><code>topological_mass</code>, <code>volume_calibrates_mass</code></td>
+<td><code>baryon_mass_from_volume</code>, same file only</td>
+</tr>
+<tr>
+<td><code>QOU/ParticleInteractions/neutron_qvalue_symbolic.lean:39</code></td>
+<td>different</td>
+<td>3 theorems there + 3 in <code>QOU/Mass/DeuteronBindingDressing.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU/Conjectures/ShellTransitionKnot.lean:70</code></td>
+<td><code>crossingNumber</code>, <code>crossingNumber_eq = 3</code></td>
+<td><code>ShellTransitionKnot</code></td>
+</tr>
+</tbody>
+</table>
+<p>So this instance's blast radius is <strong>one theorem in its own file</strong>, which makes
+the fix cheap whichever reading wins. The name collision is itself worth a
+separate look — the third one has the same one-model shape as
+<code>SubstrateWidthRule</code> (<code>qou-2y13</code>).</p>
+<p>Related but distinct: <code>qou-kx92</code> covers <code>[BorromeanQuark] : True := trivial</code>
+conditional theorems in <code>reidemeister-mass-invariance.lean</code> and
+<code>hoefsmit-scattering-pipeline.lean</code>. Not this instance.</p>
+<p><strong>Detector note:</strong> <code>checkNoVacuousInstanceData</code> does not and cannot flag this —
+the data value is a genuine formula. See <code>folio-assistant-ilbh</code>.</p>
+<h2>Resolved 2026-08-24 — Reading B, and the code now matches it</h2>
+<p>Owner's verdict: <strong>B, definitional.</strong> Recorded and implemented.</p>
+<p>Implementing B means removing the class, not annotating it. B's content is that
+<code>topological_mass</code> never was an independent functional that had to be shown to
+agree with a volume formula — it <em>is</em> the formula, and there was no hypothesis
+to discharge. A typeclass whose instance is the only possible one asserts the
+opposite: that something was discharged. So under B the class is not merely
+redundant, it is the one part of the file that misstates the situation.</p>
+<p><code>def baryon_mass</code> was already present at line 63 and already <em>was</em> the
+definition. What existed on top of it was a <code>class</code> restating it as a field
+plus an assertion, and an unguarded <code>instance</code> supplying the assertion's own
+right-hand side as that field's value.</p>
+<p><strong>Now:</strong></p>
+<pre><code>theorem baryon_mass_from_volume (q : R) (hq : q > 1) :
+    baryon_mass q hq = borromean_volume / (1 - 1/q)^2 :=
+  rfl
+</code></pre>
+<p>No class, no instance, no binder. <code>#print axioms</code> → <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>. Cone compiles, <code>ok=1</code>.</p>
+<p>The docstring carries the verdict and the reasoning, so the next reader meets
+the decision rather than re-deriving the objection. It also states explicitly
+what is <strong>not</strong> claimed and never was: that the physical nucleon mass is
+<code>borromean_volume / (1 - 1/q)^2</code>. That is <code>conj:borromean-quark</code>, it lives in
+the narrative, and no declaration in this file asserts it — which is exactly
+what the old class docstring already conceded.</p>
+<p><strong>Blast radius, confirmed empty.</strong> The only importer of
+<code>QOU.Archimedean.BorromeanQuark</code> is the root aggregator. The three
+<code>[BorromeanQuark]</code> theorems in <code>QOU/Mass/DeuteronBindingDressing.lean</code> bind
+<code>QOU.ParticleInteractions.BorromeanQuark</code> — a different class with <code>q</code>, <code>h</code>,
+<code>m_e</code>, <code>net_p</code> fields — and that file imports only
+<code>QOU.ParticleInteractions.neutron_qvalue_symbolic</code>. Verified, not assumed.</p>
+<p>Still open and untouched, as this bean said: the name collision itself (three
+distinct classes called <code>BorromeanQuark</code> in three namespaces), and <code>qou-kx92</code>
+(<code>[BorromeanQuark] : True := trivial</code> conditionals elsewhere).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0z4i",
+  "dcterms:title": "GAP: AGENTS.md L1 row states 65/50 dps; live default is 70/60",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:21:27Z",
+  "dcterms:modified": "2026-11-15T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0z4i--gap-agentsmd-l1-row-states-6550-dps-live-default-i.md"
+  },
+  "dcterms:description": "Measured 2026-08-30 on branch claude/srvu-drain-a-2026-08-30, no QOU_* env\nvars set:\n\n    python3 -c \"import qou_substrate.precision as P; print(P.COMPUTE_DPS, P.OUTPUT_DPS, P.PRECISION_GUARD)\"\n    -> 70 60 10\n\nAGENTS.md, table under \"Precision goals (STRICT)\", L1 row, still reads:\n\n    met -- `_precision.py` default is 65 dps compute / 50 dps serialization\n    (10^-50 absolute truncation)\n\nLive is 70 dps compute / 60 dps serialization / 1e-60 truncation. All three\nnumbers in that parenthetical are stale.\n\nNOT a regression: the change is strictly a tightening, and it is visible in\nwitness diffs as `precisionMetadata` 65/50/15/1e-50 -> 70/60/10/1e-60 when an\nold producer is re-run. Recomputed values agree with the committed ones over\ntheir entire shared prefix, so no recorded result is invalidated -- only the\ndocumented figure is wrong.\n\nSurfaced by re-running two producers under bean qou-srvu:\n  computations/cyclotomic_depth3_dimension_pslq.py   (witness dated 2026-05-11)\n  computations/bring_trilog_zeta5_depth_3.py         (witness dated 2026-05-29)\n\nNot edited in that PR because AGENTS.md is contested across sibling branches\nand a one-line doc fix there would conflict with four concurrent srvu agents.\n\n## Still live, and it cost a PR body (2026-09-06)\n\nRe-measured today, unchanged: `COMPUTE_DPS 70 OUTPUT_DPS 60 GUARD 10`.\n\nConcrete cost of leaving the AGENTS.md row stale: PR #6937 (window transfer\nspeedup, merged) states \"65 dps\" twice in its body and names \"the 50-dps\nfloor\" as the target of the one remaining optimisation lever. Both came from\nreading the stale L1 row rather than the module. The wall-clock measurements\nin that PR are unaffected, but the *size of the unexplored lever* is\nunderstated: 70 -> 60 is more headroom than 65 -> 50.\n\nThis is the second documented instance of the stale row propagating into a\ndurable artifact. It is a three-number edit to one table row.\n\n## DRAINED — PR #6945 (2026-09-06)\n\nFour sites, all fixed. The population is much smaller than the symptom count,\nand recording that is the point:\n\n| | count |\n|---|---|\n| files matching `65 dps` / `50 dps` | ~60 |\n| **actual defects (a claim about the live DEFAULT)** | **4** |\n\nThe ~56 non-defects are 'computed at 50 dps' describing a SPECIFIC\ncomputation — correct, and it STAYS correct, because 50 is the floor and the\ndefault moved above it. Plus filenames (`atomic_tr_m_mpfr_50dps.py`),\ndeliberate explicit `mp.dps` settings, and dated audit records.\n\nThe four:\n- `AGENTS.md` L1 row\n- `docs/precision-goals.md` (the code block AND the prose beneath it)\n- `content/.../appendix-mass-binding-algorithms/mba-sidecar-witness-json-pipeline.md`\n- `content/.../appendix-mass-binding-algorithms/mba-step08-jet-prefix.md`\n\nThe last two matter most: that appendix is the maintenance contract AGENTS.md\nrequires to stay in sync with the actual compute, and a docs-only sweep would\nnot have reached them.\n\nEach site now carries the measuring command rather than only a number, and the\nAGENTS.md row names the retired figures explicitly so the next agent who finds\n65/50 in a dated audit doc does not 'correct' it back.\n\n## Closed 2026-11-15 (owner tap, precision epic triage)\n\nAGENTS.md §L1 row now states 70 dps compute / 60 dps serialization, names 65/50 as retired, and carries the measuring command (AGENTS.md line 2587 at 0d4e4a005). The four sites this bean named are fixed."
+}

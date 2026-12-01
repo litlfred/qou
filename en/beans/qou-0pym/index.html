@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: muon magnitude of SDeformedVolume channel — boost-rapidity factor c=√A≈1.43 (qou-0pym)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0pym",
+  "dcterms:title": "GAP: muon magnitude of SDeformedVolume channel — boost-rapidity factor c=√A≈1.43",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:34:46Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pym--gap-muon-magnitude-of-sdeformedvolume-channel-even.md"
+  },
+  "dcterms:description": "Deriving `S = Q_β/E₀` (Subgoal-2) via the SDeformedVolume channel\n`S = Im 𝔙₄₁(u(q₀))` decouples into two orthogonal open pieces (audit\n`docs/audits/2026-08-01-derive-S-Qbeta-E0-leading-bound-decoupling.md`):\n\n- **proton sign flip** ← the spin/imaginary part of `u(q₀)` (bean `qou-fook`);\n- **muon magnitude** ← THIS gap.\n\n**Proved bound (this pass, sorry-free):**\n`FigureEightComplexVolume.imV₄₁_le_cuspModulus_reSq` — `Im 𝔙₄₁(u) ≤ κ·(Re u)²`\n(since `Im²u ≥ 0`, `κ = √3/4 > 0`). So the spin part can only *decrease*\n`Im 𝔙₄₁`; the muon deficit (`S_μ = 2.054 × κ(ln q₀)²`) is UNREACHABLE by any\nreal spin (`imV₄₁_leading_unreachable_of_lt`) ⇒ it must be a `Re u` enhancement.\n\n**Convergence with sibling #4515 (survivor `qou-iyj5`).** PR #4515 reached the\nsame `A ≈ 2.05` gap from the exact figure-eight CS integral and sharpened it:\nthe deficit is the boost-rapidity factor `c = √A ≈ 1.4305`, i.e. the effective\nrapidity is `√2.05·ln q₀` not the meridian rapidity `ln q₀`. The `O(u⁴)` NZ tail\nis EXCLUDED as the source by #4508 (radius of convergence `0.96 ≫ u = 0.104`).\nThis bean's `imV₄₁_le_cuspModulus_reSq` is the Lean backing for #4515's\n\"spin only decreases `Im 𝔙₄₁`\" claim.\n\n**Next honest step (open, do NOT fit):** derive `c = √A ≈ 1.43` — the `O(1)`\nboost-rapidity enhancement — from the substrate geometry (why `√2.05·ln q₀`?).\nA `c` obtained by inverting `S_μ` is a fit and may not be wired as canonical\n(anti-laundering). Coordinate on `qou-iyj5` (sibling #4515).\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DUPLICATE.** Duplicate of qou-yh67. Note also that its A=2.054 rests on the superseded CODATA-2018 muon S_leak and on a central value whose CAL-3 uncertainty (±1.262, qbeta-c3-barodd-sleak.witness.json) is 126x the value.\n\nEvidence: Same gap as yh67 (`c=√A≈1.43`), and yh67 is the declared successor of qou-iyj5, which 0pym says to coordinate on. A=2.054 uses the superseded CODATA-2018 `S_mu=0.00968298`. Witness `S_uncertainty.muon=1.262` gives sigma_A ≈ 268. The cited Lean (`imV₄₁_le_cuspModulus_reSq`, `imV₄₁_leading_unreachable_of_lt`, FigureEightComplexVolume.lean:252,265) is sorry-free but is algebra on the defined quadratic `V₄₁`.\n\nStatus: `todo` → `scrapped`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0pym/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: muon magnitude of SDeformedVolume channel — boost-rapidity factor c=√A≈1.43</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pym--gap-muon-magnitude-of-sdeformedvolume-channel-even.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0pym--gap-muon-magnitude-of-sdeformedvolume-channel-even.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0pym</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T23:34:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T08:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Deriving <code>S = Q_β/E₀</code> (Subgoal-2) via the SDeformedVolume channel
+<code>S = Im 𝔙₄₁(u(q₀))</code> decouples into two orthogonal open pieces (audit
+<code>docs/audits/2026-08-01-derive-S-Qbeta-E0-leading-bound-decoupling.md</code>):</p>
+<ul>
+<li><strong>proton sign flip</strong> ← the spin/imaginary part of <code>u(q₀)</code> (bean <code>qou-fook</code>);</li>
+<li><strong>muon magnitude</strong> ← THIS gap.</li>
+</ul>
+<p><strong>Proved bound (this pass, sorry-free):</strong>
+<code>FigureEightComplexVolume.imV₄₁_le_cuspModulus_reSq</code> — <code>Im 𝔙₄₁(u) ≤ κ·(Re u)²</code>
+(since <code>Im²u ≥ 0</code>, <code>κ = √3/4 > 0</code>). So the spin part can only <em>decrease</em>
+<code>Im 𝔙₄₁</code>; the muon deficit (<code>S_μ = 2.054 × κ(ln q₀)²</code>) is UNREACHABLE by any
+real spin (<code>imV₄₁_leading_unreachable_of_lt</code>) ⇒ it must be a <code>Re u</code> enhancement.</p>
+<p><strong>Convergence with sibling #4515 (survivor <code>qou-iyj5</code>).</strong> PR #4515 reached the
+same <code>A ≈ 2.05</code> gap from the exact figure-eight CS integral and sharpened it:
+the deficit is the boost-rapidity factor <code>c = √A ≈ 1.4305</code>, i.e. the effective
+rapidity is <code>√2.05·ln q₀</code> not the meridian rapidity <code>ln q₀</code>. The <code>O(u⁴)</code> NZ tail
+is EXCLUDED as the source by #4508 (radius of convergence <code>0.96 ≫ u = 0.104</code>).
+This bean's <code>imV₄₁_le_cuspModulus_reSq</code> is the Lean backing for #4515's
+"spin only decreases <code>Im 𝔙₄₁</code>" claim.</p>
+<p><strong>Next honest step (open, do NOT fit):</strong> derive <code>c = √A ≈ 1.43</code> — the <code>O(1)</code>
+boost-rapidity enhancement — from the substrate geometry (why <code>√2.05·ln q₀</code>?).
+A <code>c</code> obtained by inverting <code>S_μ</code> is a fit and may not be wired as canonical
+(anti-laundering). Coordinate on <code>qou-iyj5</code> (sibling #4515).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DUPLICATE.</strong> Duplicate of qou-yh67. Note also that its A=2.054 rests on the superseded CODATA-2018 muon S_leak and on a central value whose CAL-3 uncertainty (±1.262, qbeta-c3-barodd-sleak.witness.json) is 126x the value.</p>
+<p>Evidence: Same gap as yh67 (<code>c=√A≈1.43</code>), and yh67 is the declared successor of qou-iyj5, which 0pym says to coordinate on. A=2.054 uses the superseded CODATA-2018 <code>S_mu=0.00968298</code>. Witness <code>S_uncertainty.muon=1.262</code> gives sigma_A ≈ 268. The cited Lean (<code>imV₄₁_le_cuspModulus_reSq</code>, <code>imV₄₁_leading_unreachable_of_lt</code>, FigureEightComplexVolume.lean:252,265) is sorry-free but is algebra on the defined quadratic <code>V₄₁</code>.</p>
+<p>Status: <code>todo</code> → <code>scrapped</code>.
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+</section>
+</body>
+</html>

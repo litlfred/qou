@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3 (qou-hq3m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hq3m",
+  "dcterms:title": "Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T18:40:00Z",
+  "dcterms:modified": "2026-08-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8mtd/",
+    "dcterms:identifier": "qou-8mtd",
+    "dcterms:title": "Define the volume of a topological 3-manifold and connect it to the triangulation volume"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hq3m--hyperbolic-3-manifold-quotient-volume-mathlib-infra.md"
+  },
+  "dcterms:description": "Child of `qou-8mtd`, taking its open half: \"hyperbolic 3-manifolds in Mathlib,\nMostow rigidity, Thurston hyperbolisation — add needed Mathlib infra.\"\n\n## What the corpus ALREADY has (measured, not assumed)\n\n`qou-8mtd`'s framing — and the header I wrote for `ManifoldVolumeBridge` — says\nMathlib has no hyperbolic 3-manifolds. True of Mathlib. **Badly misleading about\nthis corpus**, which carries a substantial `QOU/Archimedean/` hyperbolic layer:\n\n| module | state |\n|---|---|\n| `HyperbolicVolumeMeasure` | `upperHalfSpace`, `hypDensity = 1/z³`, `hypVolume`, **0 sorries** |\n| `IdealTetrahedronRegion` | chimney regions, **0 sorries** |\n| `TotallyGeodesicFaces` | vertical planes + hemispheres totally geodesic, **0 sorries** |\n| `HyperbolicMetric` | `dH` path metric, `IsDHIsometry`, 3 sorries |\n| `MostowIdealTetVolume` | 7 sorries |\n| `IdealTriangulation` | shape triple `param_prod = -1`, `param_im_pos`, `volume_rotate` — all proved |\n\nSo the ideal-tetrahedron and volume-density sides are largely DONE. Anyone\nstarting here from `qou-8mtd`'s wording would rebuild a lot of it.\n\n## The actual gap\n\nThere is a measure on H³ and there are individual isometries. There is **no\ngroup acting, no discrete subgroup, and no quotient.** That is the whole\ndistance between \"we have H³\" and \"we have a hyperbolic 3-manifold\":\n\n    H³  --(Γ acts, discrete, free)-->  H³/Γ  =  the manifold\n\nand it is why `MostowRigidity.volume` has to be an *entered literal* and why\n`HyperbolicVolumeBridge.vol` has to be an assumed field. Neither has anything to\nattach to.\n\n## The target, and why it is provable rather than assumable\n\nMathlib has `MeasureTheory.IsAddFundamentalDomain.measure_eq`: two fundamental\ndomains for a countable group acting by measure-preserving maps have equal\nmeasure. Its hypotheses are exactly `[AddGroup G] [AddAction G α]\n[MeasurableVAdd G α] [VAddInvariantMeasure G α μ] [Countable G]`.\n\nAnd the corpus already proves the hard input: `hypVolume_add_left` says\n`hypVolume ((v + ·) ⁻¹' s) = hypVolume s` whenever `v 2 = 0` — which IS the\n`VAddInvariantMeasure` condition for horizontal translations.\n\nSo the volume of the quotient can be **derived** rather than posited:\n\n1. `horizontal : AddSubgroup (Fin 3 → ℝ)` — the zero-height vectors.\n2. `VAddInvariantMeasure Γ (Fin 3 → ℝ) hypVolume` for `Γ ≤ horizontal`,\n   proved from `hypVolume_add_left`. **This is the content.**\n3. The quotient volume, well-defined: any two fundamental domains agree.\n\nThat gives \"the volume of a hyperbolic 3-manifold\" an actual referent in at\nleast one genuine case, instead of a class field.\n\n## What this will NOT do\n\nMostow rigidity and Thurston hyperbolisation stay open, and no route here\ntouches them. A horizontal-translation quotient is a real hyperbolic 3-manifold\nbut a very special one (a cusp); it is not a knot complement, and nothing here\nmakes `Vol(4_1)` computable. The point is to replace *assumed* volume with\n*derived* volume in one honest case, and to leave the general bridge conditional\nexactly as it is.\n\n\n---\n\n## DONE 2026-08-29 — landed, sorry-free\n\n`QOU/Archimedean/HyperbolicQuotient.lean`, 19 declarations, all\n`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`, all pinned in the axiom\nguard and verified against freshly-rebuilt oleans.\n\nThe load-bearing result is `vaddInvariantMeasure`: a horizontal translation group\n**preserves hyperbolic volume**, discharged by the corpus's own `hypVolume_add_left`\nrather than assumed. That is what makes the quotient volume *derived*. Alongside it:\nthe action is on H³ and not merely on ℝ³ (`vadd_mem_upperHalfSpace`), it is **free**\n(`eq_zero_of_vadd_eq`) which is what makes the quotient a manifold rather than an\norbifold, and the quotient volume is **well defined**\n(`hypVolume_eq_of_isAddFundamentalDomain`).\n\n**A fundamental domain is exhibited** (`isAddFundamentalDomain_slab`), deliberately.\n§4 is a statement about fundamental domains and would be worth nothing over an empty\nhypothesis — the exact trap the sibling `ManifoldVolumeBridge` fell into, where the\nclass admitted `Realises := fun _ _ => False` and every theorem held vacuously.\nExhibiting the model is the only way to know. The unit slab is proved to be one, with\n`Int.floor_eq_iff` supplying the unique representative.\n\n### Two overclaims of my own, caught before commit\n\n1. **`H³/ℤ` is NOT a cusp.** A cusp cross-section is a torus and needs a **rank-2**\n   lattice; the exhibited one is rank 1. `isHorizontal_closure` is therefore stated for\n   a general generating set, so a rank-2 group satisfies §1–§4 — but only rank 1 gets a\n   fundamental domain here.\n2. **The volume is not computed.** §4/§6 establish it is WELL DEFINED (every\n   fundamental domain gives the same element of `ℝ≥0∞`), which is weaker than knowing\n   which element. `∫ dz/z³` diverges at `z → 0` so the slab is *expected* to have\n   volume `⊤` — **not proved**.\n\n### Still open (follow-ups, not blockers)\n\n- `hypVolume slab = ⊤` — the divergence, unproved.\n- A rank-2 fundamental domain, giving an actual cusp.\n- Finite-volume quotients, which need truncation and are where a *number* would appear.\n\nMostow rigidity and Thurston hyperbolisation are untouched, and nothing here is a step\ntoward either.\n\n---\n\n## 2026-08-29 — TWO CORRECTIONS to my own claims, both caught by the author\n\nBoth appear in PR #6056's body and in my end-of-turn reports, so they need naming here.\n\n### 1. \"Nothing here makes `Vol(4₁)` computable\" — WRONG\n\nMeasured on main. The corpus has the figure-eight volume **exactly, and sorry-free**:\n\n| declaration | file | state |\n|---|---|---|\n| `VOL_4_1 := 2 * Cl_2 (π/3)` | `Knot/FigureEightVolume.lean:88` | exact constant |\n| `figureEightTriangulation : IdealTriangulation 2` | `Knot/FigureEightTriangulation.lean:97` | 2 regular ideal tets |\n| `figureEightTriangulation_volume` | same, **0 sorries** | `= VOL_4_1`, proved |\n| `edge_zero` / `edge_one` | same | gluing equations, proved |\n| `Cl_2_pi_div_three_pos` | `Knot/Clausen.lean:490` | `0 < Cl₂(π/3)` |\n\nSo the 4₁ analogue of `FiveTwoVolumeConstant` already existed, and the constant is a\nclosed form, not a decimal.\n\n**What I should have said**, and it is much narrower: nothing connects the *knot\ncomplement as a topological object* to `figureEightTriangulation`. The proved statement\nis \"this triangulation of two regular ideal tetrahedra has volume `2·Cl₂(π/3)`\" — not\n\"the complement `S³ ∖ 4₁` has that volume\". That step is Thurston. The number was never\nthe gap; the identification was.\n\nNote also there is **no knot 4₂** — 4₁ is the only 4-crossing knot. The knot with the\nfull exact treatment in `FiveTwoVolumeConstant.lean` is **5₂**.\n\n### 2. \"There is no group acting\" — TOO BROAD\n\nMeasured: **8 files** carry `MulAction`/`AddAction` (`BraidKnot/Specht`,\n`SpechtIrreducible`, `HeckeBoundedSeminormalWeight`, `QBeta/MarkovTraceQuotient`,\n`Substrate/ColorAntisymmetric`, `BraidsAndKnots/ClosureComponentsSignInvariant`,\n`BringsSurface/OctonionInvariantObstruction`, `MathlibExt/RegularHom`), and\n`MobiusEnergy.lean` discusses a `PSL(2,ℂ)` Möbius action.\n\nThe claim is true only **scoped to ℍ³**: of the 10 files touching\n`upperHalfSpace`/`upperH`, exactly one carries an action, and it is\n`Archimedean/HyperbolicQuotient.lean` — the one added by this bean. Stated without that\nscope it reads as \"this corpus has no group actions\", which is false and would mislead\nanyone auditing the representation-theory side.\n\n### The lesson worth keeping\n\nBoth errors have the same shape as the `ManifoldVolumeBridge` vacuity trap they sit\nbeside: **a claim about absence that was never measured.** \"Mathlib has no hyperbolic\n3-manifolds\" is a fact about Mathlib that I carried across into a claim about this\ncorpus without running the corpus-grep, which is the very checklist AGENTS.md gates\n\"open\" declarations on. The checklist is not only for declaring items open — it applies\nto any assertion that the corpus *lacks* something."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hq3m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hq3m--hyperbolic-3-manifold-quotient-volume-mathlib-infra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hq3m--hyperbolic-3-manifold-quotient-volume-mathlib-infra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hq3m</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8mtd/">Define the volume of a topological 3-manifold and connect it to the triangulation volume</a> <code>qou-8mtd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T18:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T18:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Child of <code>qou-8mtd</code>, taking its open half: "hyperbolic 3-manifolds in Mathlib,
+Mostow rigidity, Thurston hyperbolisation — add needed Mathlib infra."</p>
+<h2>What the corpus ALREADY has (measured, not assumed)</h2>
+<p><code>qou-8mtd</code>'s framing — and the header I wrote for <code>ManifoldVolumeBridge</code> — says
+Mathlib has no hyperbolic 3-manifolds. True of Mathlib. <strong>Badly misleading about
+this corpus</strong>, which carries a substantial <code>QOU/Archimedean/</code> hyperbolic layer:</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HyperbolicVolumeMeasure</code></td>
+<td><code>upperHalfSpace</code>, <code>hypDensity = 1/z³</code>, <code>hypVolume</code>, <strong>0 sorries</strong></td>
+</tr>
+<tr>
+<td><code>IdealTetrahedronRegion</code></td>
+<td>chimney regions, <strong>0 sorries</strong></td>
+</tr>
+<tr>
+<td><code>TotallyGeodesicFaces</code></td>
+<td>vertical planes + hemispheres totally geodesic, <strong>0 sorries</strong></td>
+</tr>
+<tr>
+<td><code>HyperbolicMetric</code></td>
+<td><code>dH</code> path metric, <code>IsDHIsometry</code>, 3 sorries</td>
+</tr>
+<tr>
+<td><code>MostowIdealTetVolume</code></td>
+<td>7 sorries</td>
+</tr>
+<tr>
+<td><code>IdealTriangulation</code></td>
+<td>shape triple <code>param_prod = -1</code>, <code>param_im_pos</code>, <code>volume_rotate</code> — all proved</td>
+</tr>
+</tbody>
+</table>
+<p>So the ideal-tetrahedron and volume-density sides are largely DONE. Anyone
+starting here from <code>qou-8mtd</code>'s wording would rebuild a lot of it.</p>
+<h2>The actual gap</h2>
+<p>There is a measure on H³ and there are individual isometries. There is <strong>no
+group acting, no discrete subgroup, and no quotient.</strong> That is the whole
+distance between "we have H³" and "we have a hyperbolic 3-manifold":</p>
+<pre><code>H³  --(Γ acts, discrete, free)-->  H³/Γ  =  the manifold
+</code></pre>
+<p>and it is why <code>MostowRigidity.volume</code> has to be an <em>entered literal</em> and why
+<code>HyperbolicVolumeBridge.vol</code> has to be an assumed field. Neither has anything to
+attach to.</p>
+<h2>The target, and why it is provable rather than assumable</h2>
+<p>Mathlib has <code>MeasureTheory.IsAddFundamentalDomain.measure_eq</code>: two fundamental
+domains for a countable group acting by measure-preserving maps have equal
+measure. Its hypotheses are exactly <code>[AddGroup G] [AddAction G α] [MeasurableVAdd G α] [VAddInvariantMeasure G α μ] [Countable G]</code>.</p>
+<p>And the corpus already proves the hard input: <code>hypVolume_add_left</code> says
+<code>hypVolume ((v + ·) ⁻¹' s) = hypVolume s</code> whenever <code>v 2 = 0</code> — which IS the
+<code>VAddInvariantMeasure</code> condition for horizontal translations.</p>
+<p>So the volume of the quotient can be <strong>derived</strong> rather than posited:</p>
+<ol>
+<li><code>horizontal : AddSubgroup (Fin 3 → ℝ)</code> — the zero-height vectors.</li>
+<li><code>VAddInvariantMeasure Γ (Fin 3 → ℝ) hypVolume</code> for <code>Γ ≤ horizontal</code>,
+proved from <code>hypVolume_add_left</code>. <strong>This is the content.</strong></li>
+<li>The quotient volume, well-defined: any two fundamental domains agree.</li>
+</ol>
+<p>That gives "the volume of a hyperbolic 3-manifold" an actual referent in at
+least one genuine case, instead of a class field.</p>
+<h2>What this will NOT do</h2>
+<p>Mostow rigidity and Thurston hyperbolisation stay open, and no route here
+touches them. A horizontal-translation quotient is a real hyperbolic 3-manifold
+but a very special one (a cusp); it is not a knot complement, and nothing here
+makes <code>Vol(4_1)</code> computable. The point is to replace <em>assumed</em> volume with
+<em>derived</em> volume in one honest case, and to leave the general bridge conditional
+exactly as it is.</p>
+<hr>
+<h2>DONE 2026-08-29 — landed, sorry-free</h2>
+<p><code>QOU/Archimedean/HyperbolicQuotient.lean</code>, 19 declarations, all
+<code>[propext, Classical.choice, Quot.sound]</code>, zero <code>sorryAx</code>, all pinned in the axiom
+guard and verified against freshly-rebuilt oleans.</p>
+<p>The load-bearing result is <code>vaddInvariantMeasure</code>: a horizontal translation group
+<strong>preserves hyperbolic volume</strong>, discharged by the corpus's own <code>hypVolume_add_left</code>
+rather than assumed. That is what makes the quotient volume <em>derived</em>. Alongside it:
+the action is on H³ and not merely on ℝ³ (<code>vadd_mem_upperHalfSpace</code>), it is <strong>free</strong>
+(<code>eq_zero_of_vadd_eq</code>) which is what makes the quotient a manifold rather than an
+orbifold, and the quotient volume is <strong>well defined</strong>
+(<code>hypVolume_eq_of_isAddFundamentalDomain</code>).</p>
+<p><strong>A fundamental domain is exhibited</strong> (<code>isAddFundamentalDomain_slab</code>), deliberately.
+§4 is a statement about fundamental domains and would be worth nothing over an empty
+hypothesis — the exact trap the sibling <code>ManifoldVolumeBridge</code> fell into, where the
+class admitted <code>Realises := fun _ _ => False</code> and every theorem held vacuously.
+Exhibiting the model is the only way to know. The unit slab is proved to be one, with
+<code>Int.floor_eq_iff</code> supplying the unique representative.</p>
+<h3>Two overclaims of my own, caught before commit</h3>
+<ol>
+<li><strong><code>H³/ℤ</code> is NOT a cusp.</strong> A cusp cross-section is a torus and needs a <strong>rank-2</strong>
+lattice; the exhibited one is rank 1. <code>isHorizontal_closure</code> is therefore stated for
+a general generating set, so a rank-2 group satisfies §1–§4 — but only rank 1 gets a
+fundamental domain here.</li>
+<li><strong>The volume is not computed.</strong> §4/§6 establish it is WELL DEFINED (every
+fundamental domain gives the same element of <code>ℝ≥0∞</code>), which is weaker than knowing
+which element. <code>∫ dz/z³</code> diverges at <code>z → 0</code> so the slab is <em>expected</em> to have
+volume <code>⊤</code> — <strong>not proved</strong>.</li>
+</ol>
+<h3>Still open (follow-ups, not blockers)</h3>
+<ul>
+<li><code>hypVolume slab = ⊤</code> — the divergence, unproved.</li>
+<li>A rank-2 fundamental domain, giving an actual cusp.</li>
+<li>Finite-volume quotients, which need truncation and are where a <em>number</em> would appear.</li>
+</ul>
+<p>Mostow rigidity and Thurston hyperbolisation are untouched, and nothing here is a step
+toward either.</p>
+<hr>
+<h2>2026-08-29 — TWO CORRECTIONS to my own claims, both caught by the author</h2>
+<p>Both appear in PR #6056's body and in my end-of-turn reports, so they need naming here.</p>
+<h3>1. "Nothing here makes <code>Vol(4₁)</code> computable" — WRONG</h3>
+<p>Measured on main. The corpus has the figure-eight volume <strong>exactly, and sorry-free</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VOL_4_1 := 2 * Cl_2 (π/3)</code></td>
+<td><code>Knot/FigureEightVolume.lean:88</code></td>
+<td>exact constant</td>
+</tr>
+<tr>
+<td><code>figureEightTriangulation : IdealTriangulation 2</code></td>
+<td><code>Knot/FigureEightTriangulation.lean:97</code></td>
+<td>2 regular ideal tets</td>
+</tr>
+<tr>
+<td><code>figureEightTriangulation_volume</code></td>
+<td>same, <strong>0 sorries</strong></td>
+<td><code>= VOL_4_1</code>, proved</td>
+</tr>
+<tr>
+<td><code>edge_zero</code> / <code>edge_one</code></td>
+<td>same</td>
+<td>gluing equations, proved</td>
+</tr>
+<tr>
+<td><code>Cl_2_pi_div_three_pos</code></td>
+<td><code>Knot/Clausen.lean:490</code></td>
+<td><code>0 &#x3C; Cl₂(π/3)</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the 4₁ analogue of <code>FiveTwoVolumeConstant</code> already existed, and the constant is a
+closed form, not a decimal.</p>
+<p><strong>What I should have said</strong>, and it is much narrower: nothing connects the <em>knot
+complement as a topological object</em> to <code>figureEightTriangulation</code>. The proved statement
+is "this triangulation of two regular ideal tetrahedra has volume <code>2·Cl₂(π/3)</code>" — not
+"the complement <code>S³ ∖ 4₁</code> has that volume". That step is Thurston. The number was never
+the gap; the identification was.</p>
+<p>Note also there is <strong>no knot 4₂</strong> — 4₁ is the only 4-crossing knot. The knot with the
+full exact treatment in <code>FiveTwoVolumeConstant.lean</code> is <strong>5₂</strong>.</p>
+<h3>2. "There is no group acting" — TOO BROAD</h3>
+<p>Measured: <strong>8 files</strong> carry <code>MulAction</code>/<code>AddAction</code> (<code>BraidKnot/Specht</code>,
+<code>SpechtIrreducible</code>, <code>HeckeBoundedSeminormalWeight</code>, <code>QBeta/MarkovTraceQuotient</code>,
+<code>Substrate/ColorAntisymmetric</code>, <code>BraidsAndKnots/ClosureComponentsSignInvariant</code>,
+<code>BringsSurface/OctonionInvariantObstruction</code>, <code>MathlibExt/RegularHom</code>), and
+<code>MobiusEnergy.lean</code> discusses a <code>PSL(2,ℂ)</code> Möbius action.</p>
+<p>The claim is true only <strong>scoped to ℍ³</strong>: of the 10 files touching
+<code>upperHalfSpace</code>/<code>upperH</code>, exactly one carries an action, and it is
+<code>Archimedean/HyperbolicQuotient.lean</code> — the one added by this bean. Stated without that
+scope it reads as "this corpus has no group actions", which is false and would mislead
+anyone auditing the representation-theory side.</p>
+<h3>The lesson worth keeping</h3>
+<p>Both errors have the same shape as the <code>ManifoldVolumeBridge</code> vacuity trap they sit
+beside: <strong>a claim about absence that was never measured.</strong> "Mathlib has no hyperbolic
+3-manifolds" is a fact about Mathlib that I carried across into a claim about this
+corpus without running the corpus-grep, which is the very checklist AGENTS.md gates
+"open" declarations on. The checklist is not only for declaring items open — it applies
+to any assertion that the corpus <em>lacks</em> something.</p>
+
+</section>
+</body>
+</html>

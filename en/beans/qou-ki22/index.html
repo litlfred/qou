@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N1 [H_4(q) Full-Twist &amp; Inductive Groebner-Shirshov Compute + Lean]: H_4(q) Delta_4^2 Singlet Cell, Transfer-Matrix Reduction &amp; Light/Medium Nuclear Compute (^2H..^40Ca) (qou-ki22)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ki22",
+  "dcterms:title": "N1 [H_4(q) Full-Twist & Inductive Groebner-Shirshov Compute + Lean]: H_4(q) Delta_4^2 Singlet Cell, Transfer-Matrix Reduction & Light/Medium Nuclear Compute (^2H..^40Ca)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T09:36:33Z",
+  "dcterms:modified": "2026-11-19T12:46:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8ffl/",
+    "dcterms:identifier": "qou-8ffl",
+    "dcterms:title": "EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute & Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) & Retirement of alpha_cluster_recursion.py"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ki22--n1-h-4q-full-twist-inductive-groebner-shirshov-com.md"
+  },
+  "dcterms:description": "Parent Epic: `qou-8ffl`. Cross-links: `qou-v2om`, `qou-n0so`, `qou-xsmr`.\n\n## Scope (Lane N1 — Active)\n\n1. **Lean 4 Formalization (`folio/quantum-observable-universe/lean/QOU/Nuclear/H4FullTwistAlphaCellAndGroebnerBridge.lean`):**\n   - Formalize the 5 partitions of `4` (`(4)`, `(3,1)`, `(2,2)`, `(2,1^2)`, `(1^4)`), their SYT dimensions `(1, 3, 2, 3, 1)` (`sum d_lambda^2 = 24 = 4!`), Young-diagram content sums `(+6, +2, 0, -2, -6)`, transpose conjugation duality, and Wigner-`SU(4)` `(4) <-> (1^4)` antisymmetrization pairing.\n   - Construct explicit Laurent-polynomial Specht matrix representations for all 5 blocks of `H_4(q)`, prove all Hecke quadratic and braid relations and all 25 Markov conjugacy-class characters, and prove by matrix multiplication that the 4-strand full twist `Delta_4^2 = (T_1 T_2 T_3)^4` acts centrally on each block by scalar `q^(2 * kappa_lambda)` = `(q^12, q^4, 1, q^-4, q^-12)` (and `Delta_4^-2` by `(q^-12, q^-4, 1, q^4, q^12)`).\n   - Prove exact closed-form rational expressions in `Q(q)` for the Convention-D 2-row full-twist traces `tr_D(Delta_4^+-2)` and Casimir `<2 kappa>_D = 12(q^4 + 1)/(q^2 + 1)^2`, and for the GPMT-completed `>= 3`-row full-twist traces and Casimir `<-2 kappa>_{GPMT,>=3}` combining `dMod211(q) < 0` and `dMod1111(q) > 0`.\n   - Prove the inductive transfer-matrix Hecke reduction `C^2 = h C + 1 => C^k = a_k(h) C + b_k(h)` (`tm-general-form`, `periodic-table-demand-conjecture.md:51`), general `(c,d)` crossing transfer-matrix product compression, `X_nn = C - h` inverse quadratic, achiral `X_gg^2 = ((q^2+1)^2 / (4 q^2)) * 1` collapse, and `O(A^2)` block-ordered `markov_peel` factorization.\n2. **80-dps Compute Probe (`computations/probes/h4_fulltwist_alpha_and_carbon12_groebner_probe.py` + `.witness.json`):**\n   - Evaluate at 80 dps at both `q_0` and `q_2t` (with `q0Anchor: \"comparison\"`) across `^2H, ^3H, ^3He, ^4He, ^6Li, ^8Be, ^12C, ^16O, ^24Mg, ^40Ca`:\n     * (a) 1-crossing pair trace (`alpha_simplex` baseline),\n     * (b) Multi-crossing `H_4(Delta_4^+-2)` full-twist + GPMT `alpha`-cell energy + inter-cell transfer-matrix couplings (testing `^8Be` vs `2 * ^4He` threshold stability with Coulomb, and reporting `B(^12C)` & `M(^12C)`),\n     * (c) Exact 80-dps `H_12(q)` 2-row Ocneanu + GPMT derivative comparison (`alpha_k_jones_markov_h12` upgrade without float64) and why `L1` stopped at `A <= 6`.\n\n\n\n## Completed (Checkpoint 4 — 2026-11-19)\n- Formalized `folio/quantum-observable-universe/lean/QOU/Nuclear/H4FullTwistAlphaCellAndGroebnerBridge.lean` (`0 sorry`, `0 axiom`, wired into `QOU.lean`) and `QOU/Nuclear/BallManifoldTriangulationAndSurfaceScaling.lean`.\n- Generated 80-dps zero-float64 probes and witnesses: `computations/probes/h4_fulltwist_alpha_and_carbon12_groebner_probe.py` (`h4-fulltwist-alpha-and-carbon12-groebner.witness.json`, `scriptHash: 7daa156ec83a`) and `computations/probes/nuclear_3d_ball_manifold_triangulation_probe.py` (`nuclear-3d-ball-manifold-triangulation.witness.json`, `scriptHash: 835eb55fb324`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ki22/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>N1 [H_4(q) Full-Twist &amp; Inductive Groebner-Shirshov Compute + Lean]: H_4(q) Delta_4^2 Singlet Cell, Transfer-Matrix Reduction &amp; Light/Medium Nuclear Compute (^2H..^40Ca)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ki22--n1-h-4q-full-twist-inductive-groebner-shirshov-com.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ki22--n1-h-4q-full-twist-inductive-groebner-shirshov-com.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ki22</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8ffl/">EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute &amp; Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) &amp; Retirement of alpha_cluster_recursion.py</a> <code>qou-8ffl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T09:36:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-19T12:46:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent Epic: <code>qou-8ffl</code>. Cross-links: <code>qou-v2om</code>, <code>qou-n0so</code>, <code>qou-xsmr</code>.</p>
+<h2>Scope (Lane N1 — Active)</h2>
+<ol>
+<li><strong>Lean 4 Formalization (<code>folio/quantum-observable-universe/lean/QOU/Nuclear/H4FullTwistAlphaCellAndGroebnerBridge.lean</code>):</strong>
+<ul>
+<li>Formalize the 5 partitions of <code>4</code> (<code>(4)</code>, <code>(3,1)</code>, <code>(2,2)</code>, <code>(2,1^2)</code>, <code>(1^4)</code>), their SYT dimensions <code>(1, 3, 2, 3, 1)</code> (<code>sum d_lambda^2 = 24 = 4!</code>), Young-diagram content sums <code>(+6, +2, 0, -2, -6)</code>, transpose conjugation duality, and Wigner-<code>SU(4)</code> <code>(4) &#x3C;-> (1^4)</code> antisymmetrization pairing.</li>
+<li>Construct explicit Laurent-polynomial Specht matrix representations for all 5 blocks of <code>H_4(q)</code>, prove all Hecke quadratic and braid relations and all 25 Markov conjugacy-class characters, and prove by matrix multiplication that the 4-strand full twist <code>Delta_4^2 = (T_1 T_2 T_3)^4</code> acts centrally on each block by scalar <code>q^(2 * kappa_lambda)</code> = <code>(q^12, q^4, 1, q^-4, q^-12)</code> (and <code>Delta_4^-2</code> by <code>(q^-12, q^-4, 1, q^4, q^12)</code>).</li>
+<li>Prove exact closed-form rational expressions in <code>Q(q)</code> for the Convention-D 2-row full-twist traces <code>tr_D(Delta_4^+-2)</code> and Casimir <code>&#x3C;2 kappa>_D = 12(q^4 + 1)/(q^2 + 1)^2</code>, and for the GPMT-completed <code>>= 3</code>-row full-twist traces and Casimir <code>&#x3C;-2 kappa>_{GPMT,>=3}</code> combining <code>dMod211(q) &#x3C; 0</code> and <code>dMod1111(q) > 0</code>.</li>
+<li>Prove the inductive transfer-matrix Hecke reduction <code>C^2 = h C + 1 => C^k = a_k(h) C + b_k(h)</code> (<code>tm-general-form</code>, <code>periodic-table-demand-conjecture.md:51</code>), general <code>(c,d)</code> crossing transfer-matrix product compression, <code>X_nn = C - h</code> inverse quadratic, achiral <code>X_gg^2 = ((q^2+1)^2 / (4 q^2)) * 1</code> collapse, and <code>O(A^2)</code> block-ordered <code>markov_peel</code> factorization.</li>
+</ul>
+</li>
+<li><strong>80-dps Compute Probe (<code>computations/probes/h4_fulltwist_alpha_and_carbon12_groebner_probe.py</code> + <code>.witness.json</code>):</strong>
+<ul>
+<li>Evaluate at 80 dps at both <code>q_0</code> and <code>q_2t</code> (with <code>q0Anchor: "comparison"</code>) across <code>^2H, ^3H, ^3He, ^4He, ^6Li, ^8Be, ^12C, ^16O, ^24Mg, ^40Ca</code>:
+<ul>
+<li>(a) 1-crossing pair trace (<code>alpha_simplex</code> baseline),</li>
+<li>(b) Multi-crossing <code>H_4(Delta_4^+-2)</code> full-twist + GPMT <code>alpha</code>-cell energy + inter-cell transfer-matrix couplings (testing <code>^8Be</code> vs <code>2 * ^4He</code> threshold stability with Coulomb, and reporting <code>B(^12C)</code> &#x26; <code>M(^12C)</code>),</li>
+<li>(c) Exact 80-dps <code>H_12(q)</code> 2-row Ocneanu + GPMT derivative comparison (<code>alpha_k_jones_markov_h12</code> upgrade without float64) and why <code>L1</code> stopped at <code>A &#x3C;= 6</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h2>Completed (Checkpoint 4 — 2026-11-19)</h2>
+<ul>
+<li>Formalized <code>folio/quantum-observable-universe/lean/QOU/Nuclear/H4FullTwistAlphaCellAndGroebnerBridge.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, wired into <code>QOU.lean</code>) and <code>QOU/Nuclear/BallManifoldTriangulationAndSurfaceScaling.lean</code>.</li>
+<li>Generated 80-dps zero-float64 probes and witnesses: <code>computations/probes/h4_fulltwist_alpha_and_carbon12_groebner_probe.py</code> (<code>h4-fulltwist-alpha-and-carbon12-groebner.witness.json</code>, <code>scriptHash: 7daa156ec83a</code>) and <code>computations/probes/nuclear_3d_ball_manifold_triangulation_probe.py</code> (<code>nuclear-3d-ball-manifold-triangulation.witness.json</code>, <code>scriptHash: 835eb55fb324</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

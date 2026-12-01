@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "q4e3",
+  "dcterms:title": "Create wigner-su4-alpha-cluster-probe audit block",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T11:57:00Z",
+  "dcterms:modified": "2026-06-29T11:59:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/q4e3--create-wigner-su4-alpha-cluster-probe-audit-block.md"
+  },
+  "dcterms:description": ""
+}

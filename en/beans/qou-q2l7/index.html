@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derive the weak-vertex coupling normalisation from the Jones-Markov relation (qou-q2l7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q2l7",
+  "dcterms:title": "Derive the weak-vertex coupling normalisation from the Jones-Markov relation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-05T07:21:24Z",
+  "dcterms:modified": "2026-09-05T09:07:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q2l7--derive-the-weak-vertex-coupling-normalisation-from.md"
+  },
+  "dcterms:description": "## Result — the normalisation is the Jones–Markov relation, and it is DERIVED\n\n`qou-pfh7` (#6735) excluded the family `c·(W − W(1))·bridge` and left the\nnormalisation open. It is not a constant to be found: it is the framing-and-rank\nfactor of the Jones–Markov relation.\n\n**The rule.** For `β ∈ B_n` with exponent sum `e`,\n`tr_M(closure β) = q^{2e}·V(q^{−2})/[2]_q^{n−1}` — framing `q^{2e}` (writhe\ncorrection in `t = q^{−2}`) and rank `[2]_q^{n−1}` (`tr_M 1 = 1` on `H_n`), both\nread off the braid word. Verified against `markov_trace_canonical` (convention D)\non **eight** torus knots at `n = 2,3,4,5`, incl. the mirror pairs T(3,4)/T(4,3)\nand T(3,5)/T(5,3). For the weak vertex (`n = 3`, `e = 10`):\n`W·[2]_q² = q¹² + q⁸ − 1 = q²⁰·J`, `J := V_{T(3,5)}(q^{−2})`.\n\n**Why the free constant is gone.** `V_K(1) = 1` and `V′_K(1) = 0` for every knot,\nso `J − 1` is the canonically-normalised deviation — offset and vanishing order\nare topological. `W − W(1)` failed because `W(1) = 1/4` is the Markov rank factor\n`[2]_1² = 4` showing through, i.e. a normalisation artefact, not an invariant.\n\n**The coupling is a product of two q-differences.** `J − 1 = −h₄h₆/q¹⁰` exactly,\n`h_k := q^k − q^{−k}`; exponents 4 and 6 are the Jones exponents of T(3,5),\n`q^{−10}` the framing. `h_k′(1) = 2k`, so second-order vanishing is a\n*consequence* of two q-differences (not something a bridge arranges), leading\ncoefficient `−(2·4)(2·6) = −96`, `J″(1) = −192`. The rate's own coupling is the\nsame shape at half scale: `s² = h_{1/2}²`, leading coefficient 1.\n\n**The ratio, exactly — no limit, no derivative.** With `G_n(q) = 1+q+⋯+q^{n−1}`:\n`q²⁰(J−1) = −(q⁸−1)(q¹²−1) = −(q−1)²G₈G₁₂` and `q·s² = (q−1)²`, so\n`(J−1)/s² = −G₈(q)G₁₂(q)/q¹⁹` — `−96` at `q=1` (`= −8·12`), `−39.9856` at 11/10,\n`−37.0915` at `q₀`, `−5.7214` at 3/2, `−1.9917` at 2. Order, leading coefficient\nAND running come off one rational function; the whole Lean stays over a generic\nfield, so the earlier `hasDerivAt` route was never necessary.\n\n## What it settles\n\n- The **order** of `qou-ix74`'s `1.19e4` substitution factor:\n  `96² < |W(q₀)|²/s(q₀)⁴ < 2·96²`, machine-checked both ways. Good to a factor\n  of two and **no better** — the upper bound is the honest limit, not decoration.\n- **No rescaling constant exists, and now we know why**: `couplingRatio` is a\n  non-constant rational function; the framing `q^{−19}` and the larger exponents\n  suppress it. That explains `qou-pfh7` rather than repairing it.\n\n## Honest limit — read before citing\n\n`s² = h_{1/2}²` is a **formal half-scale analogue, not a Jones deviation**: its\nexponents are `½`, and a Jones exponent is an integer, so no knot's `V − 1`\nequals `s²`. The shape match is exact; the *identification* is not, and nothing\nhere supplies one. The `qou-ix74` negative stands.\n\n## Still open (the live remainder)\n\nWhether the β-decay rate's `s²` *should* be the half-scale q-difference at all —\ni.e. whether the rate formula's construction picks out a specific exponent pair\nthe way the trace's does. That is a question about the **rate's** derivation, not\nthe trace's. The three untested shapes from `qou-pfh7` are unaffected: a ratio\nagainst another trace, a bar-parity component, a Jones-normalised object of a\ndifferent knot.\n\n## Artefacts\n\n- Producer `computations/markov/weak_vertex_jones_markov_normalisation.py` — 13/13\n- Witness `computations/weak-vertex-jones-markov-normalisation.witness.json`\n- Lean `QOU/Braiding/WeakVertexJonesMarkov.lean` (generic, 14 decls) +\n  `WeakVertexJonesMarkovArchimedean.lean` (ℝ, 2 anchor envelopes) — split per\n  §7c; `lean`-direct exit 0, `#print axioms` clean on all 16, zero `sorry`\n- Audit `docs/audits/2026-09-05-weak-vertex-jones-markov-derivation.md`\n- PR #6765\n\n## Carried forward\n\nThe §7c MIXED flag is still latent in `WeakVertexT35TraceClosedForm.lean`\n(`weakVertexTrace_near_q0`) and `WeakVertexSubstitutionScale.lean` (the two\n`substitutionRateFactor` envelopes) — `check-sidecars.sh` only inspects *changed*\nfiles. Mechanical split, no mathematical content; deliberately not done here.\nAlso on `qou-pfh7`.\n\n## Withdrawn: the \"within a factor of two\" bracket (2026-09-05, same day)\n\nThe order claim was first stated as `96² < |W(q₀)|²/s(q₀)⁴ < 2·96²` and defended\nin the PR body as \"the honest limit, not a decoration\". **Withdrawn.** The `2` is\nround only because the measurement fits under it — nothing derives it. The\n🟥 NO FITTING, EXCEPT CAL-1/2/3 directive (owner, 2026-09-05), which landed on\n`main` while this branch was open, names exactly this: *\"a tolerance sized to its\nown miss is a fit\"*, and *\"selection against the target\"* covers a discrete choice\neven with no continuous parameter tuned.\n\nReplaced by the ratio the window was hiding:\n\n    |W(q₀)|²/s(q₀)⁴ / 96²  =  1.2885679138…\n\nLean `substitutionRateFactor_overshoot_of_leading_square` brackets that measured\nnumber to three decimals; the witness carries it as\n`order_of_substitution_factor.overshoot_measured_over_derived`. The derivation is\nunchanged — only the reporting, and the number that was rounded away is now\nattackable.\n\n\n## 🛑 RETRACTED the same day: the \"order derived\" claim (bean qou-xql6)\n\nThis bean claimed the *order* of the substitution factor was **derived** — first\n`96² < |W|²/s⁴ < 2·96²`, then the measured overshoot `1.2885679138`. **Both are\nwithdrawn, and this is a retraction, not a re-scoping.**\n\n**(i) Category error.** `−96` is the classical value of `(J−1)/s²`, whose\n*numerator* vanishes (`J(1) = 1`, since `V_K(1) = 1` for every knot). The\nsubstitution factor's numerator does not: `W(1) = 1/4` is the Markov rank factor.\nSo `|W|²/s^k → +∞` as `q → 1` for every `k ≥ 1` — no leading constant exists, and\nthere was nothing for `−96` to be the order of.\n\n**(ii) Wrong power.** `sSq` is already `s²`; the rate carries `s²` once. The factor\nis `129.405107404`, not `11875.44`.\n\n**Everything mathematical in this bean survives** and is re-verified in\n`beta_rate_skein_power_audit.py` (9/9): the Jones–Markov relation on eight torus\nknots, `J − 1 = −h₄h₆/q¹⁰`, `(J−1)/s² = −G₈G₁₂/q¹⁹`, `couplingRatio(1) = −96`.\nOnly the bridge from `−96` to the decay rate is gone.\n\n**The lesson.** This bean's last act was to withdraw a \"within a factor of two\"\nwindow for being chosen against the target, and replace it with a measured ratio.\nThat improved how the number was *reported* and did nothing to check whether it\nwas the *right* number. It was not."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q2l7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Derive the weak-vertex coupling normalisation from the Jones-Markov relation</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q2l7--derive-the-weak-vertex-coupling-normalisation-from.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q2l7--derive-the-weak-vertex-coupling-normalisation-from.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q2l7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T07:21:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:07:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result — the normalisation is the Jones–Markov relation, and it is DERIVED</h2>
+<p><code>qou-pfh7</code> (#6735) excluded the family <code>c·(W − W(1))·bridge</code> and left the
+normalisation open. It is not a constant to be found: it is the framing-and-rank
+factor of the Jones–Markov relation.</p>
+<p><strong>The rule.</strong> For <code>β ∈ B_n</code> with exponent sum <code>e</code>,
+<code>tr_M(closure β) = q^{2e}·V(q^{−2})/[2]_q^{n−1}</code> — framing <code>q^{2e}</code> (writhe
+correction in <code>t = q^{−2}</code>) and rank <code>[2]_q^{n−1}</code> (<code>tr_M 1 = 1</code> on <code>H_n</code>), both
+read off the braid word. Verified against <code>markov_trace_canonical</code> (convention D)
+on <strong>eight</strong> torus knots at <code>n = 2,3,4,5</code>, incl. the mirror pairs T(3,4)/T(4,3)
+and T(3,5)/T(5,3). For the weak vertex (<code>n = 3</code>, <code>e = 10</code>):
+<code>W·[2]_q² = q¹² + q⁸ − 1 = q²⁰·J</code>, <code>J := V_{T(3,5)}(q^{−2})</code>.</p>
+<p><strong>Why the free constant is gone.</strong> <code>V_K(1) = 1</code> and <code>V′_K(1) = 0</code> for every knot,
+so <code>J − 1</code> is the canonically-normalised deviation — offset and vanishing order
+are topological. <code>W − W(1)</code> failed because <code>W(1) = 1/4</code> is the Markov rank factor
+<code>[2]_1² = 4</code> showing through, i.e. a normalisation artefact, not an invariant.</p>
+<p><strong>The coupling is a product of two q-differences.</strong> <code>J − 1 = −h₄h₆/q¹⁰</code> exactly,
+<code>h_k := q^k − q^{−k}</code>; exponents 4 and 6 are the Jones exponents of T(3,5),
+<code>q^{−10}</code> the framing. <code>h_k′(1) = 2k</code>, so second-order vanishing is a
+<em>consequence</em> of two q-differences (not something a bridge arranges), leading
+coefficient <code>−(2·4)(2·6) = −96</code>, <code>J″(1) = −192</code>. The rate's own coupling is the
+same shape at half scale: <code>s² = h_{1/2}²</code>, leading coefficient 1.</p>
+<p><strong>The ratio, exactly — no limit, no derivative.</strong> With <code>G_n(q) = 1+q+⋯+q^{n−1}</code>:
+<code>q²⁰(J−1) = −(q⁸−1)(q¹²−1) = −(q−1)²G₈G₁₂</code> and <code>q·s² = (q−1)²</code>, so
+<code>(J−1)/s² = −G₈(q)G₁₂(q)/q¹⁹</code> — <code>−96</code> at <code>q=1</code> (<code>= −8·12</code>), <code>−39.9856</code> at 11/10,
+<code>−37.0915</code> at <code>q₀</code>, <code>−5.7214</code> at 3/2, <code>−1.9917</code> at 2. Order, leading coefficient
+AND running come off one rational function; the whole Lean stays over a generic
+field, so the earlier <code>hasDerivAt</code> route was never necessary.</p>
+<h2>What it settles</h2>
+<ul>
+<li>The <strong>order</strong> of <code>qou-ix74</code>'s <code>1.19e4</code> substitution factor:
+<code>96² &#x3C; |W(q₀)|²/s(q₀)⁴ &#x3C; 2·96²</code>, machine-checked both ways. Good to a factor
+of two and <strong>no better</strong> — the upper bound is the honest limit, not decoration.</li>
+<li><strong>No rescaling constant exists, and now we know why</strong>: <code>couplingRatio</code> is a
+non-constant rational function; the framing <code>q^{−19}</code> and the larger exponents
+suppress it. That explains <code>qou-pfh7</code> rather than repairing it.</li>
+</ul>
+<h2>Honest limit — read before citing</h2>
+<p><code>s² = h_{1/2}²</code> is a <strong>formal half-scale analogue, not a Jones deviation</strong>: its
+exponents are <code>½</code>, and a Jones exponent is an integer, so no knot's <code>V − 1</code>
+equals <code>s²</code>. The shape match is exact; the <em>identification</em> is not, and nothing
+here supplies one. The <code>qou-ix74</code> negative stands.</p>
+<h2>Still open (the live remainder)</h2>
+<p>Whether the β-decay rate's <code>s²</code> <em>should</em> be the half-scale q-difference at all —
+i.e. whether the rate formula's construction picks out a specific exponent pair
+the way the trace's does. That is a question about the <strong>rate's</strong> derivation, not
+the trace's. The three untested shapes from <code>qou-pfh7</code> are unaffected: a ratio
+against another trace, a bar-parity component, a Jones-normalised object of a
+different knot.</p>
+<h2>Artefacts</h2>
+<ul>
+<li>Producer <code>computations/markov/weak_vertex_jones_markov_normalisation.py</code> — 13/13</li>
+<li>Witness <code>computations/weak-vertex-jones-markov-normalisation.witness.json</code></li>
+<li>Lean <code>QOU/Braiding/WeakVertexJonesMarkov.lean</code> (generic, 14 decls) +
+<code>WeakVertexJonesMarkovArchimedean.lean</code> (ℝ, 2 anchor envelopes) — split per
+§7c; <code>lean</code>-direct exit 0, <code>#print axioms</code> clean on all 16, zero <code>sorry</code></li>
+<li>Audit <code>docs/audits/2026-09-05-weak-vertex-jones-markov-derivation.md</code></li>
+<li>PR #6765</li>
+</ul>
+<h2>Carried forward</h2>
+<p>The §7c MIXED flag is still latent in <code>WeakVertexT35TraceClosedForm.lean</code>
+(<code>weakVertexTrace_near_q0</code>) and <code>WeakVertexSubstitutionScale.lean</code> (the two
+<code>substitutionRateFactor</code> envelopes) — <code>check-sidecars.sh</code> only inspects <em>changed</em>
+files. Mechanical split, no mathematical content; deliberately not done here.
+Also on <code>qou-pfh7</code>.</p>
+<h2>Withdrawn: the "within a factor of two" bracket (2026-09-05, same day)</h2>
+<p>The order claim was first stated as <code>96² &#x3C; |W(q₀)|²/s(q₀)⁴ &#x3C; 2·96²</code> and defended
+in the PR body as "the honest limit, not a decoration". <strong>Withdrawn.</strong> The <code>2</code> is
+round only because the measurement fits under it — nothing derives it. The
+🟥 NO FITTING, EXCEPT CAL-1/2/3 directive (owner, 2026-09-05), which landed on
+<code>main</code> while this branch was open, names exactly this: <em>"a tolerance sized to its
+own miss is a fit"</em>, and <em>"selection against the target"</em> covers a discrete choice
+even with no continuous parameter tuned.</p>
+<p>Replaced by the ratio the window was hiding:</p>
+<pre><code>|W(q₀)|²/s(q₀)⁴ / 96²  =  1.2885679138…
+</code></pre>
+<p>Lean <code>substitutionRateFactor_overshoot_of_leading_square</code> brackets that measured
+number to three decimals; the witness carries it as
+<code>order_of_substitution_factor.overshoot_measured_over_derived</code>. The derivation is
+unchanged — only the reporting, and the number that was rounded away is now
+attackable.</p>
+<h2>🛑 RETRACTED the same day: the "order derived" claim (bean qou-xql6)</h2>
+<p>This bean claimed the <em>order</em> of the substitution factor was <strong>derived</strong> — first
+<code>96² &#x3C; |W|²/s⁴ &#x3C; 2·96²</code>, then the measured overshoot <code>1.2885679138</code>. <strong>Both are
+withdrawn, and this is a retraction, not a re-scoping.</strong></p>
+<p><strong>(i) Category error.</strong> <code>−96</code> is the classical value of <code>(J−1)/s²</code>, whose
+<em>numerator</em> vanishes (<code>J(1) = 1</code>, since <code>V_K(1) = 1</code> for every knot). The
+substitution factor's numerator does not: <code>W(1) = 1/4</code> is the Markov rank factor.
+So <code>|W|²/s^k → +∞</code> as <code>q → 1</code> for every <code>k ≥ 1</code> — no leading constant exists, and
+there was nothing for <code>−96</code> to be the order of.</p>
+<p><strong>(ii) Wrong power.</strong> <code>sSq</code> is already <code>s²</code>; the rate carries <code>s²</code> once. The factor
+is <code>129.405107404</code>, not <code>11875.44</code>.</p>
+<p><strong>Everything mathematical in this bean survives</strong> and is re-verified in
+<code>beta_rate_skein_power_audit.py</code> (9/9): the Jones–Markov relation on eight torus
+knots, <code>J − 1 = −h₄h₆/q¹⁰</code>, <code>(J−1)/s² = −G₈G₁₂/q¹⁹</code>, <code>couplingRatio(1) = −96</code>.
+Only the bridge from <code>−96</code> to the decay rate is gone.</p>
+<p><strong>The lesson.</strong> This bean's last act was to withdraw a "within a factor of two"
+window for being chosen against the target, and replace it with a measured ratio.
+That improved how the number was <em>reported</em> and did nothing to check whether it
+was the <em>right</em> number. It was not.</p>
+
+</section>
+</body>
+</html>

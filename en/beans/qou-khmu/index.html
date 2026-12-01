@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain) (qou-khmu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-khmu",
+  "dcterms:title": "GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khmu--gap-g2-lift-the-a5-s5-action-from-the-fibre-cp1-to.md"
+  },
+  "dcterms:description": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.\n\n**Statement.** The corpus has A5 (and the EM involution in S5 \\ A5) acting on the fibre P(V) ≅ CP¹ (`klein-bring-icosahedral-bridge`), not on the base curve M0. The genus-4 chain needs a faithful A5 action on M0, extending to S5.\n\n**What is proved downstream.** Granted the lift and G3, the genus is 4 and χ = -6. This is sorry-free on main: `IrreducibleH1ForcesGenusFour`, `A5NoSixDim`, `RiemannHurwitzCellular`, `GenusFourFromGermStabilisers`, `GenusFourFromEquivariantMap`.\n\n**Constraint (NO FITTING).** Every order-5 structure in the corpus is downstream of Bring (audit §2 item 4, qou-qhcr sessions of 2026-09-15). The lift must not be chosen because it yields 4.\n\n**Open; do not close** (AGENTS.md §13a).\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Nothing landed on the fibre-to-base lift. Critical note: the anti-fit constraint in the body is the binding one; any lift chosen because it yields genus 4 is selection against the target. Open; stays open.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-6qbv`: old parent `qou-qhcr` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)\n\nPR #9726 shows the chain needs, besides the cell structure, only G2 plus either (G3 + S₅) or the least-hyperbolic selection principle. So G2 is now the one structural input common to every route. Not attempted; still open.\n\n## 2026-11-27 (χ = −6 chain thread, second pass): two explicit lifts, and what they do not decide\nA lift of the A₅ action from the fibre P(V) ≅ ℂP¹ to a base curve is the same thing as an **A₅-equivariant branched cover M₀ → ℂP¹**, branched over a union of A₅-orbits (sizes 12, 20, 30, 60). Two classical ones:\n- **Degree 2 over the 12-orbit** (icosahedron vertices): y² = f₁₂(x₀, x₁), Klein's degree-12 icosahedral form, in P(1,1,6). The binary icosahedral group acts on (x₀, x₁); −1 acts trivially in P(1,1,6), so A₅ acts. χ = 2·2 − 12 = −8, **genus 5** (hyperelliptic, Aut ⊇ A₅ × ℤ/2). This is the g = 5 member of the G3 window {4, 5}; S₅ removes it.\n- **Degree 3 over the 12-orbit**: radial projection of the great dodecahedron {5, 5/2} (density 3, Coxeter *Regular Polytopes*). Each of the 12 vertices has a pentagram vertex figure, so local degree 2 there: R = 12, χ = 3·2 − 12 = −6, **genus 4**, A₅-quotient signature (0; 2,5,5). This is Bring's curve (the great dodecahedron is a regular map of type {5,5} on it, cf. PR #9726's probe).\n**Scope (a) negative:** \"lift with the least covering degree\" selects degree 2 and genus 5, **not** Bring. So minimal degree is not the principle; degree 3 is what Bring needs, and nothing found forces 3. Not formalised (needs branched covers of ℂP¹). G2 stays open.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:15:00Z)\n- **Holder:** Sibling 7 (`d24ec6e1`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`\n- **Branch:** `claude/drain-khmu-icosahedral-branched-covers-20261128`\n\n## Progress Update (2026-11-28)\n- Landed `QOU/BringsSurface/IcosahedralBranchedCoversG2.lean` (901 lines, `0 sorry`, `0 Real.*`) via PR #10203; GAP G2 remains open per AGENTS.md §13a (`2e59200c899f5b5af67f046f4d763dbe6c45cd63`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-khmu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khmu--gap-g2-lift-the-a5-s5-action-from-the-fibre-cp1-to.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-khmu--gap-g2-lift-the-a5-s5-action-from-the-fibre-cp1-to.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-khmu</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T07:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in <code>docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md</code> §3 and had no bean.</p>
+<p><strong>Statement.</strong> The corpus has A5 (and the EM involution in S5 \ A5) acting on the fibre P(V) ≅ CP¹ (<code>klein-bring-icosahedral-bridge</code>), not on the base curve M0. The genus-4 chain needs a faithful A5 action on M0, extending to S5.</p>
+<p><strong>What is proved downstream.</strong> Granted the lift and G3, the genus is 4 and χ = -6. This is sorry-free on main: <code>IrreducibleH1ForcesGenusFour</code>, <code>A5NoSixDim</code>, <code>RiemannHurwitzCellular</code>, <code>GenusFourFromGermStabilisers</code>, <code>GenusFourFromEquivariantMap</code>.</p>
+<p><strong>Constraint (NO FITTING).</strong> Every order-5 structure in the corpus is downstream of Bring (audit §2 item 4, qou-qhcr sessions of 2026-09-15). The lift must not be chosen because it yields 4.</p>
+<p><strong>Open; do not close</strong> (AGENTS.md §13a).</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Nothing landed on the fibre-to-base lift. Critical note: the anti-fit constraint in the body is the binding one; any lift chosen because it yields genus 4 is selection against the target. Open; stays open.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-6qbv</code>: old parent <code>qou-qhcr</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
+<p>PR #9726 shows the chain needs, besides the cell structure, only G2 plus either (G3 + S₅) or the least-hyperbolic selection principle. So G2 is now the one structural input common to every route. Not attempted; still open.</p>
+<h2>2026-11-27 (χ = −6 chain thread, second pass): two explicit lifts, and what they do not decide</h2>
+<p>A lift of the A₅ action from the fibre P(V) ≅ ℂP¹ to a base curve is the same thing as an <strong>A₅-equivariant branched cover M₀ → ℂP¹</strong>, branched over a union of A₅-orbits (sizes 12, 20, 30, 60). Two classical ones:</p>
+<ul>
+<li><strong>Degree 2 over the 12-orbit</strong> (icosahedron vertices): y² = f₁₂(x₀, x₁), Klein's degree-12 icosahedral form, in P(1,1,6). The binary icosahedral group acts on (x₀, x₁); −1 acts trivially in P(1,1,6), so A₅ acts. χ = 2·2 − 12 = −8, <strong>genus 5</strong> (hyperelliptic, Aut ⊇ A₅ × ℤ/2). This is the g = 5 member of the G3 window {4, 5}; S₅ removes it.</li>
+<li><strong>Degree 3 over the 12-orbit</strong>: radial projection of the great dodecahedron {5, 5/2} (density 3, Coxeter <em>Regular Polytopes</em>). Each of the 12 vertices has a pentagram vertex figure, so local degree 2 there: R = 12, χ = 3·2 − 12 = −6, <strong>genus 4</strong>, A₅-quotient signature (0; 2,5,5). This is Bring's curve (the great dodecahedron is a regular map of type {5,5} on it, cf. PR #9726's probe).
+<strong>Scope (a) negative:</strong> "lift with the least covering degree" selects degree 2 and genus 5, <strong>not</strong> Bring. So minimal degree is not the principle; degree 3 is what Bring needs, and nothing found forces 3. Not formalised (needs branched covers of ℂP¹). G2 stays open.</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:15:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 7 (<code>d24ec6e1</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-khmu-icosahedral-branched-covers-20261128</code></li>
+</ul>
+<h2>Progress Update (2026-11-28)</h2>
+<ul>
+<li>Landed <code>QOU/BringsSurface/IcosahedralBranchedCoversG2.lean</code> (901 lines, <code>0 sorry</code>, <code>0 Real.*</code>) via PR #10203; GAP G2 remains open per AGENTS.md §13a (<code>2e59200c899f5b5af67f046f4d763dbe6c45cd63</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

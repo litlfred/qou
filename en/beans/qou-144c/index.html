@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four beans carry off-vocabulary types: research, parent, child (qou-144c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-144c",
+  "dcterms:title": "Four beans carry off-vocabulary types: research, parent, child",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-09-26T10:52:11Z",
+  "dcterms:modified": "2026-09-26T11:08:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w3yy/",
+    "dcterms:identifier": "qou-w3yy",
+    "dcterms:title": "EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-144c--four-beans-carry-off-vocabulary-types-research-par.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26.** Four beans carry types outside the CLI's vocabulary\n(`milestone, epic, bug, feature, task`):\n\n| id | type | status | what it is |\n|---|---|---|---|\n| `qou-rsrg` | `research` | todo | \"SEPARATE LANE (not a dependency): resurgence / Stokes…\" |\n| `miga` | `parent` | completed | Folio-Assistant Infrastructure Migration (Parent) |\n| `mig1` | `child` | completed | Package References & Routing |\n| `mig2` | `child` | completed | GitHub Workflows & Final Cleanup |\n\n## These are two different stories\n\n`miga`/`mig1`/`mig2` are a **hand-rolled hierarchy predating `--parent`** — the\ntypes literally spell \"parent\" and \"child\". All three are `completed`, so the\ncorrect shape is `miga` → `epic` with `mig1`/`mig2` as `task` children via\n`--parent`. Low risk: nothing open depends on them.\n\n`qou-rsrg` is different — `research` is a type someone wanted and the CLI does\nnot have. The nearest legal type is `task` (or `feature` if it is an umbrella).\nNote the title already says \"SEPARATE LANE\", so the *intent* was to mark it as\nnot-a-dependency, which a type cannot express; a **tag** can.\n\n## Cost and risk\n\nFour `beans update --type` calls. Derived-from-corpus (the CLI's `--help` fixes\nthe vocabulary). The only judgement is `qou-rsrg`'s replacement type, and since\nit is `todo` and tracks open research, **rule 13a** means its status must not\nchange while the research is open — only its type.\n\n\n\n## FIXED 2026-09-26\n`miga` → `epic`; `mig1`/`mig2` → `task` with `--parent miga`; `qou-rsrg`\n`research` → `task`. Its **status is deliberately untouched** — it tracks open\nresearch and rule 13a forbids closing such a bean. Verified: off-vocabulary type\ncount 4 → **0**."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-144c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Four beans carry off-vocabulary types: research, parent, child</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-144c--four-beans-carry-off-vocabulary-types-research-par.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-144c--four-beans-carry-off-vocabulary-types-research-par.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-144c</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <code>qou-w3yy</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T10:52:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:08:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-26.</strong> Four beans carry types outside the CLI's vocabulary
+(<code>milestone, epic, bug, feature, task</code>):</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>type</th>
+<th>status</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qou-rsrg</code></td>
+<td><code>research</code></td>
+<td>todo</td>
+<td>"SEPARATE LANE (not a dependency): resurgence / Stokes…"</td>
+</tr>
+<tr>
+<td><code>miga</code></td>
+<td><code>parent</code></td>
+<td>completed</td>
+<td>Folio-Assistant Infrastructure Migration (Parent)</td>
+</tr>
+<tr>
+<td><code>mig1</code></td>
+<td><code>child</code></td>
+<td>completed</td>
+<td>Package References &#x26; Routing</td>
+</tr>
+<tr>
+<td><code>mig2</code></td>
+<td><code>child</code></td>
+<td>completed</td>
+<td>GitHub Workflows &#x26; Final Cleanup</td>
+</tr>
+</tbody>
+</table>
+<h2>These are two different stories</h2>
+<p><code>miga</code>/<code>mig1</code>/<code>mig2</code> are a <strong>hand-rolled hierarchy predating <code>--parent</code></strong> — the
+types literally spell "parent" and "child". All three are <code>completed</code>, so the
+correct shape is <code>miga</code> → <code>epic</code> with <code>mig1</code>/<code>mig2</code> as <code>task</code> children via
+<code>--parent</code>. Low risk: nothing open depends on them.</p>
+<p><code>qou-rsrg</code> is different — <code>research</code> is a type someone wanted and the CLI does
+not have. The nearest legal type is <code>task</code> (or <code>feature</code> if it is an umbrella).
+Note the title already says "SEPARATE LANE", so the <em>intent</em> was to mark it as
+not-a-dependency, which a type cannot express; a <strong>tag</strong> can.</p>
+<h2>Cost and risk</h2>
+<p>Four <code>beans update --type</code> calls. Derived-from-corpus (the CLI's <code>--help</code> fixes
+the vocabulary). The only judgement is <code>qou-rsrg</code>'s replacement type, and since
+it is <code>todo</code> and tracks open research, <strong>rule 13a</strong> means its status must not
+change while the research is open — only its type.</p>
+<h2>FIXED 2026-09-26</h2>
+<p><code>miga</code> → <code>epic</code>; <code>mig1</code>/<code>mig2</code> → <code>task</code> with <code>--parent miga</code>; <code>qou-rsrg</code>
+<code>research</code> → <code>task</code>. Its <strong>status is deliberately untouched</strong> — it tracks open
+research and rule 13a forbids closing such a bean. Verified: off-vocabulary type
+count 4 → <strong>0</strong>.</p>
+
+</section>
+</body>
+</html>

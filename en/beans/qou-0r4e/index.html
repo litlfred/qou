@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify #5761's 18 axiom-guard entries by proof term — build the 30-module cone (qou-0r4e)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0r4e",
+  "dcterms:title": "Verify #5761's 18 axiom-guard entries by proof term — build the 30-module cone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T19:03:35Z",
+  "dcterms:modified": "2026-08-25T19:19:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0r4e--verify-5761s-18-axiom-guard-entries-by-proof-term.md"
+  },
+  "dcterms:description": "## RESULT 2026-08-25 — all 27 entries verified clean; one real guard bug found\n\n**Verdict: main's #5761 entries were accurate.** One batch run over exactly\nthose entries (`--registry`, so `missing` detection is live): **27/27 `clean`,\nrc=0, zero regressions, zero promotions.** Build cost was 30 modules / 260 s,\nall exit 0 — far cheaper than the \"16 further modules\" I had guessed.\n\n**Two of my own figures were wrong:**\n- \"16 further modules\" — it is 33 in the cone, 30 needing a build, and #5761\n  added FIVE module groups (Rivin, KummerRadial, IdealTriangulation,\n  HyperrealLimitTransfer, FiveTwoComplexPentagon), not just IdealTriangulation.\n- \"8/11 registry modules verifiable\" — wrong, that counted only ABSENT oleans.\n  With staleness it is **6/11**; the backlog is 70 builds (21 absent + 49\n  present-but-stale), not 21.\n\n## The real find: a primed declaration was UNVERIFIABLE by this gate\n\n`#print axioms` wraps names in single quotes and does not escape a prime, so\n`tendstoReal_le_of_eventuallyLE'` prints with TWO closing quotes:\n\n    'QOU...tendstoReal_le_of_eventuallyLE'' depends on axioms: [...]\n\nThe parser's `'([^']+)'` stopped at the prime and matched nothing. That\ndeclaration could not be verified at all — the one thing a sorryAx gate must\nnever do. It also fails *quietly* on a single-entry filter: `found` is empty\nand the exit-2 \"no output parsed\" path reads as an environment problem rather\nthan a declaration the gate cannot see. (In a mixed batch `missing` would have\ncaught it, so the blast radius was narrow — but nonzero.)\n\nFixed by confining the name to one line (`^'([^\\n]+)'`, `re.M`) so it\nbacktracks to the quote actually followed by \" depends on axioms:\". Added\n`--selftest` over five output shapes; **verified it FAILS on the old regex**,\nso it is a regression test rather than a tautology."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0r4e/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Verify #5761's 18 axiom-guard entries by proof term — build the 30-module cone</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0r4e--verify-5761s-18-axiom-guard-entries-by-proof-term.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0r4e--verify-5761s-18-axiom-guard-entries-by-proof-term.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0r4e</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T19:03:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T19:19:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESULT 2026-08-25 — all 27 entries verified clean; one real guard bug found</h2>
+<p><strong>Verdict: main's #5761 entries were accurate.</strong> One batch run over exactly
+those entries (<code>--registry</code>, so <code>missing</code> detection is live): <strong>27/27 <code>clean</code>,
+rc=0, zero regressions, zero promotions.</strong> Build cost was 30 modules / 260 s,
+all exit 0 — far cheaper than the "16 further modules" I had guessed.</p>
+<p><strong>Two of my own figures were wrong:</strong></p>
+<ul>
+<li>"16 further modules" — it is 33 in the cone, 30 needing a build, and #5761
+added FIVE module groups (Rivin, KummerRadial, IdealTriangulation,
+HyperrealLimitTransfer, FiveTwoComplexPentagon), not just IdealTriangulation.</li>
+<li>"8/11 registry modules verifiable" — wrong, that counted only ABSENT oleans.
+With staleness it is <strong>6/11</strong>; the backlog is 70 builds (21 absent + 49
+present-but-stale), not 21.</li>
+</ul>
+<h2>The real find: a primed declaration was UNVERIFIABLE by this gate</h2>
+<p><code>#print axioms</code> wraps names in single quotes and does not escape a prime, so
+<code>tendstoReal_le_of_eventuallyLE'</code> prints with TWO closing quotes:</p>
+<pre><code>'QOU...tendstoReal_le_of_eventuallyLE'' depends on axioms: [...]
+</code></pre>
+<p>The parser's <code>'([^']+)'</code> stopped at the prime and matched nothing. That
+declaration could not be verified at all — the one thing a sorryAx gate must
+never do. It also fails <em>quietly</em> on a single-entry filter: <code>found</code> is empty
+and the exit-2 "no output parsed" path reads as an environment problem rather
+than a declaration the gate cannot see. (In a mixed batch <code>missing</code> would have
+caught it, so the blast radius was narrow — but nonzero.)</p>
+<p>Fixed by confining the name to one line (<code>^'([^\n]+)'</code>, <code>re.M</code>) so it
+backtracks to the quote actually followed by " depends on axioms:". Added
+<code>--selftest</code> over five output shapes; <strong>verified it FAILS on the old regex</strong>,
+so it is a regression test rather than a tautology.</p>
+
+</section>
+</body>
+</html>

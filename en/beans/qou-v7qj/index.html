@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: is the radical quotient the right repair for the convention-D operator-selection LP? (qou-v7qj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v7qj",
+  "dcterms:title": "GAP: is the radical quotient the right repair for the convention-D operator-selection LP?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T21:23:19Z",
+  "dcterms:modified": "2026-11-29T10:26:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v7qj--gap-is-the-radical-quotient-the-right-repair-for-t.md"
+  },
+  "dcterms:description": "## Where this comes from\n\n`qou-pb1w` is closed. Its last result: the convention-D operator-selection LP,\nrun on the `H₃(q)/rad` quotient, selects a canonical parameter-free direction\n`Φ*` — and **no element of the coset `Φ* + span(v)` is a nonzero scalar\nmultiple of a braid image.** Proved symbolically over `ℚ(q)`, not searched.\nProbe: `computations/meson/operator_selection_lattice_symbolic.py`; audit:\n`docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md`.\n\nThe exclusion is scope (b) with the invariant named — every braid word of\nexponent sum `e` sits at `χ_sym = qᵉ`, `det ρ_std = (−1)ᵉ`, `χ_alt = (−1/q)ᵉ`\nin the Wedderburn decomposition `H₃(q) ≅ ℚ(q) ⊕ M₂(ℚ(q)) ⊕ ℚ(q)`, hence\nsatisfies `χ_sym·χ_alt = det ρ_std` identically, and `Φ*`'s coset does not.\n\n## The open question, stated sharply\n\n**The two facts are the same fact, and that is what needs explaining.**\n\n- The radical `v` (`vᵢ = (−1/q)^{ℓ(wᵢ)}`, the q-antisymmetriser) is what makes\n  the convention-D Gram singular. Quotienting by it is the repair that turns a\n  degenerate LP — unbounded in a direction neither the constraints (`Gv = 0`)\n  nor the objective (`t·v ≈ −4.4e-16`) can see — into a finite optimum with a\n  non-degenerate active set.\n- `χ_alt(x) = v·x` **exactly**. So the quotient condition `v·x = 0` **is** the\n  vanishing of the alternating character.\n\nSo the repair for LP degeneracy is, verbatim, the condition that forbids the\nanswer from being a braid. That is not a coincidence to note and move past —\nit is the whole content of Obstruction A under convention D.\n\n## What would count as progress\n\nAny one of these, in rough order of how cheap it is to settle:\n\n1. **Is the quotient the right repair at all?** It is one way to fix an\n   unbounded polyhedron. Alternatives that do not annihilate `χ_alt`: a\n   different normalisation in place of `Σx = 1`; bounding via a norm rather\n   than a linear condition; keeping the full space and regularising the\n   objective. Each gives a different `Φ*` with, in general, `χ_alt ≠ 0`.\n2. **Is the objective right?** `primal_obj = 0` and `y₀* = 0` at every target\n   — the minimum-action operator is trace-free and the dual certificate is\n   trivial, so `n_target` is a pure scale rather than a selector. A program\n   whose dual carries no information is weak evidence that the program is the\n   intended one.\n3. **Should the LP select a braid at all?** Possibly the honest reading is\n   that it selects an algebra element and the braid is recovered downstream by\n   a different map. If so, say it explicitly in `prop:operator-selection-lp`,\n   because the current framing invites the braid reading.\n4. **Does convention C behave differently here?** Under C the Gram is\n   non-singular (`det = −0.1892`, cond 34), so there is no radical, no\n   quotient, and no forced `χ_alt = 0`. That does **not** reopen C — the owner\n   ruling of 2026-08-15 is not up for renegotiation — but the contrast\n   localises exactly what D's singularity costs, and is cheap to measure.\n\n## What is NOT open\n\n- **Integrality.** `Ψ = D·Φ* = (−q³, −q⁴, N, −q⁵, qN, −q⁶)` with\n  `N = q⁶+q²+1` and `D(q) = (q+1)(q⁶−q⁵−q³+q²+1)`: every entry a polynomial\n  with integer coefficients. `Φ*` **is** in the `ℤ[q,q⁻¹]`-lattice up to one\n  scale, so no integrality argument forbids it. That candidate obstruction was\n  tested and does not fire.\n- **Whether `G⁻¹` blocks this.** It does not, twice over: the LP uses `G` only\n  as `Gx ≥ 0`, and `G_PINV` exists and is owner-approved. Both of my earlier\n  \"blocked\" claims were wrong and are retracted in the audit.\n\n## Discipline note\n\nThe exclusion above is a **structural** (b) result, resting on a proved\ninvariant, not on a search coming back empty. Do not weaken it to \"we could\nnot find a braid\". Equally, do not read it as refuting the framework: it says\nthe convention-D LP on the quotient selects an algebra element that no braid\nrealises, which relocates Obstruction A rather than closing off the program.\n\n## 2026-08-24 — ANSWERED, and the question was wrong\n\nThis bean asked whether the radical quotient is the right repair. That framing\nput the blame on convention D and the radical. **Both are innocent.** Two\ncorrections, in order of importance.\n\n### The obstruction is RANK, not `χ_alt`\n\nThe bean (and the merged Obstruction A audit) lead with `χ_alt(Ψ) = 0` and the\nobservation that this *is* the quotient condition `v·x = 0`. True, but it is the\n**gauge-dependent** half — it only kills the single point `s = 0` of the coset.\n\nMeasured: `rank ρ_std(Φ*) = 1`, not 2 — the optimum is **singular in the\nstandard 2-dimensional block**. A braid image has rank 2 (verified as a control\non `NF(σ₀σ₁)`), since braids are units in `H₃(q)` (`σ⁻¹ = σ − h`). And\n`ρ_std(v) = 0`, so the whole gauge orbit shares that rank. That is what\n`F(s) = −s³·(…)` was saying: the vanishing `s¹` coefficient **is**\n`det ρ_std(Ψ) = 0`.\n\n### The cause is the objective, and it has nothing to do with convention D\n\n`b₁ = 𝟏`, so `G[1][j] = tr_M(𝟏·b_j) = t_j`: the first row of the Gram matrix\n**is** the objective vector, and the Frobenius constraint at `i = 1` is\n`t·x ≥ 0`. The LP minimises `t·x` subject to `t·x ≥ 0`, so **the optimum is\nidentically 0** — for every `n`, every `q`, every convention. `y₀* = 0` follows\nby strong duality. The argmin is a positive-dimensional face (≥ 6 vertices at\n`n = 3`, in mirror pairs), and `NF(𝓑₃)` — the corpus's claimed optimizer — is\nfeasible but **not** optimal, at objective `0.9986`.\n\nSo the trace-free optimum, the trivial dual and the rank-1 degeneracy are one\nfact, not three: a linear program whose objective duplicates a constraint lands\non a degenerate face, and the returned vertex is the solver's pivoting rule.\n\n**Retracted:** this bean's claim that the LP \"selects a canonical parameter-free\ndirection\". It does not; that direction is one vertex of six.\n\nFull analysis:\n`docs/audits/2026-08-24-operator-selection-lp-objective-defect.md`.\nProbe: `computations/meson/operator_selection_lp_objective_audit.py`.\n\n### What is still open, restated\n\nNot \"is the quotient the right repair\" but: **what objective was intended?**\n`prop:operator-selection-lp` has been corrected to state the degeneracy, and\ndeliberately does not propose a replacement — choosing one is a decision about\nthe physics. The one numerical hint, recorded as a hypothesis only because it\nmay be circular: `tr_M(𝓑₃) = 0.998562` and `Σ NF(𝓑₃) = 0.999601` are both ≈ 1\nand `n_target ≈ 1.000` for the proton, which is consistent with the intended\nconstraint having been `t·x = n_target` rather than `Σx = n_target` with `t·x`\nminimised — and equally consistent with `n_target` having been picked as ≈ 1.\n\n\n## 2026-08-25 — ANSWERED from the literature: the selection principle exists\n\nBirman–Menasco, *Studying links via closed braids III* (Pacific J. Math. **161**,\n1993), ingested as `library/pjm-v161-n1-p02-p/` in #5707 and unread until now.\n\n**Classification Theorem (Version I):** a link represented by a closed 3-braid\nadmits a **unique conjugacy class** of 3-braid representatives, except for\n(i) the unknot (3 classes), (ii) `(2,k)` torus links with `k ≠ ±1` (2 classes),\n(iii) links admitting braid-preserving flypes (≤ 2 classes). And the conjugacy\nproblem in `B₃` has algorithmic solutions *\"each yielding unique normal forms\nfor conjugacy classes\"*.\n\nSo: **link type → conjugacy class → canonical word**, all determined, none of it\noptimization. That is the non-invariant data my class-function obstruction\nshowed no invariant could supply — and it comes from topological input, not from\na program.\n\n`𝓑₃ = (σ₀σ₁⁻¹)³` checks clean against all three exceptions (Brunnian, not a\ntorus link, and every exponent is `±1` where the flype family needs `|·| ≥ 2`),\nso **the Borromean link determines its conjugacy class uniquely**.\n\n**Consequence for Obstruction A:** the corpus's meson braid `𝔐 = (σ₀σ₁)²σ₁σ₀`\ncloses to T(2,5), which is exception (ii). It therefore does **not** have a\nunique 3-braid representative — two conjugacy classes. Any argument treating\n\"the meson braid\" as determined by its closure is under-specified for this link\nspecifically, and that is a known ambiguity rather than a corpus defect.\n\nScope: braid index 3 only. Birman–Menasco are explicit that the pathologies of\npapers III–V obstruct generalisation to higher index.\n\nFull analysis: `docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md`.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nIs the radical quotient the right repair for the convention-D operator-\nselection LP? Open mathematics downstream of D, not a C site. Live.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## Round 77 Progress (2026-11-17T12:34:08Z)\n- Advanced in PR `litlfred/qou#8342` (branch `feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1`, head `5cf054672f4eaf9dc177beab1666e1bca45dbc19`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-v7qj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: is the radical quotient the right repair for the convention-D operator-selection LP?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v7qj--gap-is-the-radical-quotient-the-right-repair-for-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v7qj--gap-is-the-radical-quotient-the-right-repair-for-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v7qj</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T21:23:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Where this comes from</h2>
+<p><code>qou-pb1w</code> is closed. Its last result: the convention-D operator-selection LP,
+run on the <code>H₃(q)/rad</code> quotient, selects a canonical parameter-free direction
+<code>Φ*</code> — and <strong>no element of the coset <code>Φ* + span(v)</code> is a nonzero scalar
+multiple of a braid image.</strong> Proved symbolically over <code>ℚ(q)</code>, not searched.
+Probe: <code>computations/meson/operator_selection_lattice_symbolic.py</code>; audit:
+<code>docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md</code>.</p>
+<p>The exclusion is scope (b) with the invariant named — every braid word of
+exponent sum <code>e</code> sits at <code>χ_sym = qᵉ</code>, <code>det ρ_std = (−1)ᵉ</code>, <code>χ_alt = (−1/q)ᵉ</code>
+in the Wedderburn decomposition <code>H₃(q) ≅ ℚ(q) ⊕ M₂(ℚ(q)) ⊕ ℚ(q)</code>, hence
+satisfies <code>χ_sym·χ_alt = det ρ_std</code> identically, and <code>Φ*</code>'s coset does not.</p>
+<h2>The open question, stated sharply</h2>
+<p><strong>The two facts are the same fact, and that is what needs explaining.</strong></p>
+<ul>
+<li>The radical <code>v</code> (<code>vᵢ = (−1/q)^{ℓ(wᵢ)}</code>, the q-antisymmetriser) is what makes
+the convention-D Gram singular. Quotienting by it is the repair that turns a
+degenerate LP — unbounded in a direction neither the constraints (<code>Gv = 0</code>)
+nor the objective (<code>t·v ≈ −4.4e-16</code>) can see — into a finite optimum with a
+non-degenerate active set.</li>
+<li><code>χ_alt(x) = v·x</code> <strong>exactly</strong>. So the quotient condition <code>v·x = 0</code> <strong>is</strong> the
+vanishing of the alternating character.</li>
+</ul>
+<p>So the repair for LP degeneracy is, verbatim, the condition that forbids the
+answer from being a braid. That is not a coincidence to note and move past —
+it is the whole content of Obstruction A under convention D.</p>
+<h2>What would count as progress</h2>
+<p>Any one of these, in rough order of how cheap it is to settle:</p>
+<ol>
+<li><strong>Is the quotient the right repair at all?</strong> It is one way to fix an
+unbounded polyhedron. Alternatives that do not annihilate <code>χ_alt</code>: a
+different normalisation in place of <code>Σx = 1</code>; bounding via a norm rather
+than a linear condition; keeping the full space and regularising the
+objective. Each gives a different <code>Φ*</code> with, in general, <code>χ_alt ≠ 0</code>.</li>
+<li><strong>Is the objective right?</strong> <code>primal_obj = 0</code> and <code>y₀* = 0</code> at every target
+— the minimum-action operator is trace-free and the dual certificate is
+trivial, so <code>n_target</code> is a pure scale rather than a selector. A program
+whose dual carries no information is weak evidence that the program is the
+intended one.</li>
+<li><strong>Should the LP select a braid at all?</strong> Possibly the honest reading is
+that it selects an algebra element and the braid is recovered downstream by
+a different map. If so, say it explicitly in <code>prop:operator-selection-lp</code>,
+because the current framing invites the braid reading.</li>
+<li><strong>Does convention C behave differently here?</strong> Under C the Gram is
+non-singular (<code>det = −0.1892</code>, cond 34), so there is no radical, no
+quotient, and no forced <code>χ_alt = 0</code>. That does <strong>not</strong> reopen C — the owner
+ruling of 2026-08-15 is not up for renegotiation — but the contrast
+localises exactly what D's singularity costs, and is cheap to measure.</li>
+</ol>
+<h2>What is NOT open</h2>
+<ul>
+<li><strong>Integrality.</strong> <code>Ψ = D·Φ* = (−q³, −q⁴, N, −q⁵, qN, −q⁶)</code> with
+<code>N = q⁶+q²+1</code> and <code>D(q) = (q+1)(q⁶−q⁵−q³+q²+1)</code>: every entry a polynomial
+with integer coefficients. <code>Φ*</code> <strong>is</strong> in the <code>ℤ[q,q⁻¹]</code>-lattice up to one
+scale, so no integrality argument forbids it. That candidate obstruction was
+tested and does not fire.</li>
+<li><strong>Whether <code>G⁻¹</code> blocks this.</strong> It does not, twice over: the LP uses <code>G</code> only
+as <code>Gx ≥ 0</code>, and <code>G_PINV</code> exists and is owner-approved. Both of my earlier
+"blocked" claims were wrong and are retracted in the audit.</li>
+</ul>
+<h2>Discipline note</h2>
+<p>The exclusion above is a <strong>structural</strong> (b) result, resting on a proved
+invariant, not on a search coming back empty. Do not weaken it to "we could
+not find a braid". Equally, do not read it as refuting the framework: it says
+the convention-D LP on the quotient selects an algebra element that no braid
+realises, which relocates Obstruction A rather than closing off the program.</p>
+<h2>2026-08-24 — ANSWERED, and the question was wrong</h2>
+<p>This bean asked whether the radical quotient is the right repair. That framing
+put the blame on convention D and the radical. <strong>Both are innocent.</strong> Two
+corrections, in order of importance.</p>
+<h3>The obstruction is RANK, not <code>χ_alt</code></h3>
+<p>The bean (and the merged Obstruction A audit) lead with <code>χ_alt(Ψ) = 0</code> and the
+observation that this <em>is</em> the quotient condition <code>v·x = 0</code>. True, but it is the
+<strong>gauge-dependent</strong> half — it only kills the single point <code>s = 0</code> of the coset.</p>
+<p>Measured: <code>rank ρ_std(Φ*) = 1</code>, not 2 — the optimum is <strong>singular in the
+standard 2-dimensional block</strong>. A braid image has rank 2 (verified as a control
+on <code>NF(σ₀σ₁)</code>), since braids are units in <code>H₃(q)</code> (<code>σ⁻¹ = σ − h</code>). And
+<code>ρ_std(v) = 0</code>, so the whole gauge orbit shares that rank. That is what
+<code>F(s) = −s³·(…)</code> was saying: the vanishing <code>s¹</code> coefficient <strong>is</strong>
+<code>det ρ_std(Ψ) = 0</code>.</p>
+<h3>The cause is the objective, and it has nothing to do with convention D</h3>
+<p><code>b₁ = 𝟏</code>, so <code>G[1][j] = tr_M(𝟏·b_j) = t_j</code>: the first row of the Gram matrix
+<strong>is</strong> the objective vector, and the Frobenius constraint at <code>i = 1</code> is
+<code>t·x ≥ 0</code>. The LP minimises <code>t·x</code> subject to <code>t·x ≥ 0</code>, so <strong>the optimum is
+identically 0</strong> — for every <code>n</code>, every <code>q</code>, every convention. <code>y₀* = 0</code> follows
+by strong duality. The argmin is a positive-dimensional face (≥ 6 vertices at
+<code>n = 3</code>, in mirror pairs), and <code>NF(𝓑₃)</code> — the corpus's claimed optimizer — is
+feasible but <strong>not</strong> optimal, at objective <code>0.9986</code>.</p>
+<p>So the trace-free optimum, the trivial dual and the rank-1 degeneracy are one
+fact, not three: a linear program whose objective duplicates a constraint lands
+on a degenerate face, and the returned vertex is the solver's pivoting rule.</p>
+<p><strong>Retracted:</strong> this bean's claim that the LP "selects a canonical parameter-free
+direction". It does not; that direction is one vertex of six.</p>
+<p>Full analysis:
+<code>docs/audits/2026-08-24-operator-selection-lp-objective-defect.md</code>.
+Probe: <code>computations/meson/operator_selection_lp_objective_audit.py</code>.</p>
+<h3>What is still open, restated</h3>
+<p>Not "is the quotient the right repair" but: <strong>what objective was intended?</strong>
+<code>prop:operator-selection-lp</code> has been corrected to state the degeneracy, and
+deliberately does not propose a replacement — choosing one is a decision about
+the physics. The one numerical hint, recorded as a hypothesis only because it
+may be circular: <code>tr_M(𝓑₃) = 0.998562</code> and <code>Σ NF(𝓑₃) = 0.999601</code> are both ≈ 1
+and <code>n_target ≈ 1.000</code> for the proton, which is consistent with the intended
+constraint having been <code>t·x = n_target</code> rather than <code>Σx = n_target</code> with <code>t·x</code>
+minimised — and equally consistent with <code>n_target</code> having been picked as ≈ 1.</p>
+<h2>2026-08-25 — ANSWERED from the literature: the selection principle exists</h2>
+<p>Birman–Menasco, <em>Studying links via closed braids III</em> (Pacific J. Math. <strong>161</strong>,
+1993), ingested as <code>library/pjm-v161-n1-p02-p/</code> in #5707 and unread until now.</p>
+<p><strong>Classification Theorem (Version I):</strong> a link represented by a closed 3-braid
+admits a <strong>unique conjugacy class</strong> of 3-braid representatives, except for
+(i) the unknot (3 classes), (ii) <code>(2,k)</code> torus links with <code>k ≠ ±1</code> (2 classes),
+(iii) links admitting braid-preserving flypes (≤ 2 classes). And the conjugacy
+problem in <code>B₃</code> has algorithmic solutions <em>"each yielding unique normal forms
+for conjugacy classes"</em>.</p>
+<p>So: <strong>link type → conjugacy class → canonical word</strong>, all determined, none of it
+optimization. That is the non-invariant data my class-function obstruction
+showed no invariant could supply — and it comes from topological input, not from
+a program.</p>
+<p><code>𝓑₃ = (σ₀σ₁⁻¹)³</code> checks clean against all three exceptions (Brunnian, not a
+torus link, and every exponent is <code>±1</code> where the flype family needs <code>|·| ≥ 2</code>),
+so <strong>the Borromean link determines its conjugacy class uniquely</strong>.</p>
+<p><strong>Consequence for Obstruction A:</strong> the corpus's meson braid <code>𝔐 = (σ₀σ₁)²σ₁σ₀</code>
+closes to T(2,5), which is exception (ii). It therefore does <strong>not</strong> have a
+unique 3-braid representative — two conjugacy classes. Any argument treating
+"the meson braid" as determined by its closure is under-specified for this link
+specifically, and that is a known ambiguity rather than a corpus defect.</p>
+<p>Scope: braid index 3 only. Birman–Menasco are explicit that the pathologies of
+papers III–V obstruct generalisation to higher index.</p>
+<p>Full analysis: <code>docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md</code>.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Is the radical quotient the right repair for the convention-D operator-
+selection LP? Open mathematics downstream of D, not a C site. Live.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>Round 77 Progress (2026-11-17T12:34:08Z)</h2>
+<ul>
+<li>Advanced in PR <code>litlfred/qou#8342</code> (branch <code>feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1</code>, head <code>5cf054672f4eaf9dc177beab1666e1bca45dbc19</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

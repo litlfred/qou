@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Close Eightfold Way &amp; Standard Model Formalization Gaps (U-Spin/Coleman-Glashow/Lambda-Sigma0, H4 GPMT Cumulants, SYT sRow3 Derivation, Octonion SU(3) 1+3 Split) (qou-rgj8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rgj8",
+  "dcterms:title": "EPIC: Close Eightfold Way & Standard Model Formalization Gaps (U-Spin/Coleman-Glashow/Lambda-Sigma0, H4 GPMT Cumulants, SYT sRow3 Derivation, Octonion SU(3) 1+3 Split)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-18T22:15:26Z",
+  "dcterms:modified": "2026-12-01T14:59:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rgj8--epic-close-eightfold-way-standard-model-formalizat.md"
+  },
+  "dcterms:description": "Master epic for closing the remaining formalization gaps identified in the Eightfold Way & Standard Model audits: (1) Eightfold Way U-Spin Charge Invariance, Coleman-Glashow Microscopic Operator Realization, and Lambda-Sigma^0 e_{(2,1)} Sub-Projector Decomposition (QOU/Eightfold/USpinColemanGlashowLambdaSigma.lean); (2) H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) & d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting (QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean); (3) First-Principles SYT Hook-Length & Springer Sign Derivation of the >=3-Row Stratum Table sRow3 (QOU/MassTheory/ThreeRowSpringerSYTDerivation.lean); (4) Octonionic Colour SU(3) Le-Stable 1+3 Splitting & 6D Colour Triplet Restriction (QOU/StandardModel/OctonionColourTripletSplitting.lean); (5) Independent Adversarial Red-Team & Vacuity Audit + Compute Probe & Manuscript Sync.\n\n\n\n## Completed (2026-11-19)\nCompleted and pushed in Checkpoints 1–4 + Wave-5A (`USpinColemanGlashowLambdaSigma.lean`, `H4GPMTModifiedDimensionCumulants.lean`, `ThreeRowSpringerSYTDerivation.lean`, `OctonionColourTripletSplitting.lean`, `BringPushforwardAndGaugeGroupUnification.lean` — all Red-Team PASS, `0 sorry, 0 axiom`).\n\n## Reopened (owner instruction 2026-11-20, via W12)\nThis bean was set to completed by local commits on `cat/cat-harness/beans` (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, `litlfred@fenugreek.home`, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.\nPartly backed: 4 of the 5 files named in the resolution are on main (`USpinColemanGlashowLambdaSigma.lean`, `H4GPMTModifiedDimensionCumulants.lean`, `ThreeRowSpringerSYTDerivation.lean`, `OctonionColourTripletSplitting.lean`); `BringPushforwardAndGaugeGroupUnification.lean` is not (that is qou-txc1's deliverable).\n\n\n## 2026-11-22 — coordination pass (thread \"Coordinate the L2 1-ppQ derivation plan\")\n\nPlan, gap list and applicability review: /mnt/project-files/l2-1ppq-coordination/2026-11-22-l2-1ppq-coordination-plan.md (to be committed to docs/coordination/ if the owner approves a PR).\n\nWhere we are (main 46c74c318):\n- p–n: m_p = m_n at q = 1 proved for every braid-built functional (FlipSymmetryAtOne); pp = nn at generic q for within-nucleon braids (Q(q) at n = 6; Lean for the full-twist core in progress, #9123); no Coulomb pair term from Hecke insertions between blocks (α + β = 1 identity, #9103/#9125); charge lives on hadron lines, strand U(1) phase obstructed; colour moves no number (#9107). Numbers (cmp): strong O(h) arm +0.171 MeV, EM α·S −2.30 MeV on the facade, vs 1.293. Structure proved, magnitude not.\n- Q_β: ruled γγ cell 0.3254 MeV (−58 %); Lean bound R ≤ 3/4 ⇒ cell ≤ 0.383 MeV; missing factor must survive at q = 1. Half-life: two-term 𝒲 in Lean, no number (c_em, μ₀ underived).\n- Binding A ≤ 4: every γγ chain unbinds (Lean); A = 3 exact locality and product rule to (1 − z²)h⁶ (#9144 merged). keV-scale, wrong sign.\n- Canonical chain: steps 3 axioms removed (proved false); step 2 Bridge A is circular (hL assumes the conclusion), HeckeMonodromy has only a toy instance, colour cubic needs Bridge A restated; step 5 T_β needs a TwistedPSDTrace instance; step 6 /q³ asserted, k = 2 not found, muon carrier asserted, 𝔈 → MeV open; a false axiom proton_mass_from_substrate_axiom sits in knots-particles-confinement/categorical-proton.lean (outside the build).\nRanked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carrier (qou-91w7, qou-6gf9); (3) proton normaliser; (4) two-term trace from the Lagrangian (c_em); (5) Hecke positivity/unification and axiom deletion.\nApplicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner.\n\nClosed post-merge: landed on origin/main in PR #10281 (e013507a94f)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rgj8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Close Eightfold Way &amp; Standard Model Formalization Gaps (U-Spin/Coleman-Glashow/Lambda-Sigma0, H4 GPMT Cumulants, SYT sRow3 Derivation, Octonion SU(3) 1+3 Split)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rgj8--epic-close-eightfold-way-standard-model-formalizat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rgj8--epic-close-eightfold-way-standard-model-formalizat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rgj8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>critical</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-0uga/">Physics scope (SM / eightfold way)</a> <code>qou-0uga</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-hkgd/">Formalize Octonionic Colour SU(3) Le-Stable 1+3 Splitting (C + C^3) &amp; 6D Colour Triplet Restriction</a> <code>qou-hkgd</code></li><li><a href="../qou-jkmh/">Close sRow3 Derivation Seam: Prove &gt;=3-Row Signed Springer-Dimension Table from Frame-Robinson-Thrall Hook-Length dimHLF &amp; nStatList in Lean</a> <code>qou-jkmh</code></li><li><a href="../qou-krgl/">Adversarial Audit &amp; Compute/Manuscript Sync for Eightfold Way &amp; Standard Model Gap Closures</a> <code>qou-krgl</code></li><li><a href="../qou-pwz4/">Formalize Eightfold Way U-Spin Charge Invariance, Microscopic Coleman-Glashow Borromean V3 QED Identity, &amp; Lambda-Sigma0 e_{(2,1)} Sub-Projector Resolution</a> <code>qou-pwz4</code></li><li><a href="../qou-sbn9/">Formalize H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) &amp; d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting</a> <code>qou-sbn9</code></li><li><a href="../qou-xsmr/">General-K H_K(q) GPMT Modified Quantum Dimension Generating Function &amp; Mayer/Ursell Cluster Resummation</a> <code>qou-xsmr</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-18T22:15:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-12-01T14:59:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Master epic for closing the remaining formalization gaps identified in the Eightfold Way &#x26; Standard Model audits: (1) Eightfold Way U-Spin Charge Invariance, Coleman-Glashow Microscopic Operator Realization, and Lambda-Sigma^0 e_{(2,1)} Sub-Projector Decomposition (QOU/Eightfold/USpinColemanGlashowLambdaSigma.lean); (2) H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) &#x26; d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting (QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean); (3) First-Principles SYT Hook-Length &#x26; Springer Sign Derivation of the >=3-Row Stratum Table sRow3 (QOU/MassTheory/ThreeRowSpringerSYTDerivation.lean); (4) Octonionic Colour SU(3) Le-Stable 1+3 Splitting &#x26; 6D Colour Triplet Restriction (QOU/StandardModel/OctonionColourTripletSplitting.lean); (5) Independent Adversarial Red-Team &#x26; Vacuity Audit + Compute Probe &#x26; Manuscript Sync.</p>
+<h2>Completed (2026-11-19)</h2>
+<p>Completed and pushed in Checkpoints 1–4 + Wave-5A (<code>USpinColemanGlashowLambdaSigma.lean</code>, <code>H4GPMTModifiedDimensionCumulants.lean</code>, <code>ThreeRowSpringerSYTDerivation.lean</code>, <code>OctonionColourTripletSplitting.lean</code>, <code>BringPushforwardAndGaugeGroupUnification.lean</code> — all Red-Team PASS, <code>0 sorry, 0 axiom</code>).</p>
+<h2>Reopened (owner instruction 2026-11-20, via W12)</h2>
+<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.
+Partly backed: 4 of the 5 files named in the resolution are on main (<code>USpinColemanGlashowLambdaSigma.lean</code>, <code>H4GPMTModifiedDimensionCumulants.lean</code>, <code>ThreeRowSpringerSYTDerivation.lean</code>, <code>OctonionColourTripletSplitting.lean</code>); <code>BringPushforwardAndGaugeGroupUnification.lean</code> is not (that is qou-txc1's deliverable).</p>
+<h2>2026-11-22 — coordination pass (thread "Coordinate the L2 1-ppQ derivation plan")</h2>
+<p>Plan, gap list and applicability review: /mnt/project-files/l2-1ppq-coordination/2026-11-22-l2-1ppq-coordination-plan.md (to be committed to docs/coordination/ if the owner approves a PR).</p>
+<p>Where we are (main 46c74c318):</p>
+<ul>
+<li>p–n: m_p = m_n at q = 1 proved for every braid-built functional (FlipSymmetryAtOne); pp = nn at generic q for within-nucleon braids (Q(q) at n = 6; Lean for the full-twist core in progress, #9123); no Coulomb pair term from Hecke insertions between blocks (α + β = 1 identity, #9103/#9125); charge lives on hadron lines, strand U(1) phase obstructed; colour moves no number (#9107). Numbers (cmp): strong O(h) arm +0.171 MeV, EM α·S −2.30 MeV on the facade, vs 1.293. Structure proved, magnitude not.</li>
+<li>Q_β: ruled γγ cell 0.3254 MeV (−58 %); Lean bound R ≤ 3/4 ⇒ cell ≤ 0.383 MeV; missing factor must survive at q = 1. Half-life: two-term 𝒲 in Lean, no number (c_em, μ₀ underived).</li>
+<li>Binding A ≤ 4: every γγ chain unbinds (Lean); A = 3 exact locality and product rule to (1 − z²)h⁶ (#9144 merged). keV-scale, wrong sign.</li>
+<li>Canonical chain: steps 3 axioms removed (proved false); step 2 Bridge A is circular (hL assumes the conclusion), HeckeMonodromy has only a toy instance, colour cubic needs Bridge A restated; step 5 T_β needs a TwistedPSDTrace instance; step 6 /q³ asserted, k = 2 not found, muon carrier asserted, 𝔈 → MeV open; a false axiom proton_mass_from_substrate_axiom sits in knots-particles-confinement/categorical-proton.lean (outside the build).
+Ranked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carrier (qou-91w7, qou-6gf9); (3) proton normaliser; (4) two-term trace from the Lagrangian (c_em); (5) Hecke positivity/unification and axiom deletion.
+Applicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner.</li>
+</ul>
+<p>Closed post-merge: landed on origin/main in PR #10281 (e013507a94f).</p>
+
+</section>
+</body>
+</html>

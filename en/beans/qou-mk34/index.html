@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected) (qou-mk34)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mk34",
+  "dcterms:title": "GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T08:13:33Z",
+  "dcterms:modified": "2026-11-28T10:56:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mk34--gap-derive-the-meson-fusion-pair-3-4-for-m-km-pi.md"
+  },
+  "dcterms:description": "**Open, by six-path corpus-grep 2026-11-20** (audit docs/audits/2026-11-20-mk-mpi-derivation-status.md §2, PR #8529).\n\nWhat is proved (QOU.BraidKnot.MesonFusionIndexSelection, sorry-free, generic CommRing):\n- qCG_unnormalised_general: [m]_q[m+d]_q = sum_{k<m}[d+1+2k]_q for all m,d. The credited\n  meson_qCG_3x4 is its m=3,d=1 instance (meson_qCG_3x4_is_family_instance), so the Lean credit on\n  the strong core carries no selection information.\n- scanPair_four_not_dictionary_index: 4 is not a quark torus-knot index (all odd) nor a meson\n  total crossing (6,8,10) of the lepton-meson dictionary; kaon constituents are (3,5). Scope (b)\n  for the index reading only.\n\nMeasured (computations/meson/mk_mpi_derivation_status_probe.py, 70 dps, proton q0): core alone\n-101553.36 ppb (385.26x miss); in {[a][b]: a<=b<=12} (3,4) ranks 1/78 at 203.10 ppm, runner-up\n(2,6) at 26742 ppm; local gap 7.61 %, chance-within-deviation ~0.53 %. Dictionary-indexed\nreadings miss by 27-89 %.\n\nWhat would close it: a definition of K and pi as Hecke/Wedderburn objects (strands, partitions,\nquark content s vs u/d) from which [3]_q[4]_q follows without reference to PDG. Choosing another\npair because it fits better is forbidden (selection against target). Until closed, the row\nm_K/m_pi is not parameter-free regardless of the alpha_em sorry.\n\n**2026-11-27 (compute-accuracy C5, PR #9449, branch claude/mk-mpi-status-2026-11-27).** Still open; label **Selected**.\nNew Lean `QOU.EightfoldWay.MesonRatioSelectionStatus` (generic Field, sorry-free): every function of the pion/kaon\nclasp words agrees at q = 1 (`clasp_reading_pion_eq_kaon`), so no polynomial ratio N/D with N(1) = D(1) != 0 equals\n[3]_q[4]_q as an identity in q (`unit_ratio_reading_ne_p34`). Scope (b), invariant = q=1 odd-clasp collapse vs\n[3]_1[4]_1 = 12. Does NOT exclude a chosen channel (dim_q(V2 x Sym2 W3*) = [3][4], 2026-11-24); choosing it is the\npremise this bean asks to derive. Audit docs/audits/2026-11-27-mk-mpi-selection-status.md.\n\n## 2026-11-27 — option 2 (channel choice), PR #9477\n\nChannel choice does NOT select `[3][4]`. The `sl₂ × sl₃` isotypes of classical dim 12 are exactly five. The four coloured ones (`V₂⊗6̄`, `V₂⊗6`, `V₄⊗3̄`, `V₄⊗3`) all have `dim_q = [3][4]`. The colourless `V₁₂` has `[12]`. Lean: `MesonTwelveDimChannels` (sorry-free). Remaining premise: classical multiplicity 12 and a coloured channel. Still Selected. Open: derive 12 (or `[3][4]`) from a definition of K and π. The quark labels (3,3)/(3,5) supply no map to 12 in the corpus.\n\n## 2026-11-27: Hecke-object route (PR #9502)\n\nCarl took the recommended route. The result is a negative of scope (a), and the row stays Selected.\n\n- **Clasp-word traces.** On the clasp words, every block trace and every Markov trace gives a kaon/pion ratio of 1 at q=1.\n- **Label embeddings.** `MesonLabelEmbeddings.lean` tries four ways for the quark labels to enter. Their ratios are 1 (clasp exponents), 5/3 (colour dimensions), 4/3 (strand count) and 56 (Hecke dimension). None is 12.\n- **General exclusion.** `classical_ratio_ne_p34` rules out any reading whose classical ratio is not 12.\n- **Where 12 does appear.** Only as the product of the half-sums, 3·4. That is the post-hoc V₃⊗V₄ reading.\n\nStill open: a definition of K and π in which the labels enter additively, are halved, and are then multiplied. A card for the alternatives is posted in the thread.\n\n- 2026-11-27 (PR #9502, second commit): `no_meson_total_ratio_twelve`: for labels in {3,5,7}, no ratio of label sums (max 14/6) and no ratio of label products (max 49/9) between two mesons is 12. Still open: the additive/halved/multiplied reading.\n\nClosed post-merge: landed on `origin/main` in PR #9502 (`32c51829a9dc6887adc237c6d5c4eb243331cda5`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-mk34/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mk34--gap-derive-the-meson-fusion-pair-3-4-for-m-km-pi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mk34--gap-derive-the-meson-fusion-pair-3-4-for-m-km-pi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mk34</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-20T08:13:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T10:56:30Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Open, by six-path corpus-grep 2026-11-20</strong> (audit docs/audits/2026-11-20-mk-mpi-derivation-status.md §2, PR #8529).</p>
+<p>What is proved (QOU.BraidKnot.MesonFusionIndexSelection, sorry-free, generic CommRing):</p>
+<ul>
+<li>qCG_unnormalised_general: [m]_q[m+d]<em>q = sum</em>{k&#x3C;m}[d+1+2k]_q for all m,d. The credited
+meson_qCG_3x4 is its m=3,d=1 instance (meson_qCG_3x4_is_family_instance), so the Lean credit on
+the strong core carries no selection information.</li>
+<li>scanPair_four_not_dictionary_index: 4 is not a quark torus-knot index (all odd) nor a meson
+total crossing (6,8,10) of the lepton-meson dictionary; kaon constituents are (3,5). Scope (b)
+for the index reading only.</li>
+</ul>
+<p>Measured (computations/meson/mk_mpi_derivation_status_probe.py, 70 dps, proton q0): core alone
+-101553.36 ppb (385.26x miss); in {[a][b]: a&#x3C;=b&#x3C;=12} (3,4) ranks 1/78 at 203.10 ppm, runner-up
+(2,6) at 26742 ppm; local gap 7.61 %, chance-within-deviation ~0.53 %. Dictionary-indexed
+readings miss by 27-89 %.</p>
+<p>What would close it: a definition of K and pi as Hecke/Wedderburn objects (strands, partitions,
+quark content s vs u/d) from which [3]_q[4]_q follows without reference to PDG. Choosing another
+pair because it fits better is forbidden (selection against target). Until closed, the row
+m_K/m_pi is not parameter-free regardless of the alpha_em sorry.</p>
+<p><strong>2026-11-27 (compute-accuracy C5, PR #9449, branch claude/mk-mpi-status-2026-11-27).</strong> Still open; label <strong>Selected</strong>.
+New Lean <code>QOU.EightfoldWay.MesonRatioSelectionStatus</code> (generic Field, sorry-free): every function of the pion/kaon
+clasp words agrees at q = 1 (<code>clasp_reading_pion_eq_kaon</code>), so no polynomial ratio N/D with N(1) = D(1) != 0 equals
+[3]_q[4]_q as an identity in q (<code>unit_ratio_reading_ne_p34</code>). Scope (b), invariant = q=1 odd-clasp collapse vs
+[3]_1[4]_1 = 12. Does NOT exclude a chosen channel (dim_q(V2 x Sym2 W3*) = [3][4], 2026-11-24); choosing it is the
+premise this bean asks to derive. Audit docs/audits/2026-11-27-mk-mpi-selection-status.md.</p>
+<h2>2026-11-27 — option 2 (channel choice), PR #9477</h2>
+<p>Channel choice does NOT select <code>[3][4]</code>. The <code>sl₂ × sl₃</code> isotypes of classical dim 12 are exactly five. The four coloured ones (<code>V₂⊗6̄</code>, <code>V₂⊗6</code>, <code>V₄⊗3̄</code>, <code>V₄⊗3</code>) all have <code>dim_q = [3][4]</code>. The colourless <code>V₁₂</code> has <code>[12]</code>. Lean: <code>MesonTwelveDimChannels</code> (sorry-free). Remaining premise: classical multiplicity 12 and a coloured channel. Still Selected. Open: derive 12 (or <code>[3][4]</code>) from a definition of K and π. The quark labels (3,3)/(3,5) supply no map to 12 in the corpus.</p>
+<h2>2026-11-27: Hecke-object route (PR #9502)</h2>
+<p>Carl took the recommended route. The result is a negative of scope (a), and the row stays Selected.</p>
+<ul>
+<li><strong>Clasp-word traces.</strong> On the clasp words, every block trace and every Markov trace gives a kaon/pion ratio of 1 at q=1.</li>
+<li><strong>Label embeddings.</strong> <code>MesonLabelEmbeddings.lean</code> tries four ways for the quark labels to enter. Their ratios are 1 (clasp exponents), 5/3 (colour dimensions), 4/3 (strand count) and 56 (Hecke dimension). None is 12.</li>
+<li><strong>General exclusion.</strong> <code>classical_ratio_ne_p34</code> rules out any reading whose classical ratio is not 12.</li>
+<li><strong>Where 12 does appear.</strong> Only as the product of the half-sums, 3·4. That is the post-hoc V₃⊗V₄ reading.</li>
+</ul>
+<p>Still open: a definition of K and π in which the labels enter additively, are halved, and are then multiplied. A card for the alternatives is posted in the thread.</p>
+<ul>
+<li>2026-11-27 (PR #9502, second commit): <code>no_meson_total_ratio_twelve</code>: for labels in {3,5,7}, no ratio of label sums (max 14/6) and no ratio of label products (max 49/9) between two mesons is 12. Still open: the additive/halved/multiplied reading.</li>
+</ul>
+<p>Closed post-merge: landed on <code>origin/main</code> in PR #9502 (<code>32c51829a9dc6887adc237c6d5c4eb243331cda5</code>).</p>
+
+</section>
+</body>
+</html>

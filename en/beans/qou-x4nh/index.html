@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 [Part I Foundations Drain]: Fix All L1-L4 Lean, Voice &amp; Anachronism Leaks in Ch 1 (quantum-universes) &amp; Ch 2 (quantum-observable-universes) (qou-x4nh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x4nh",
+  "dcterms:title": "V2 [Part I Foundations Drain]: Fix All L1-L4 Lean, Voice & Anachronism Leaks in Ch 1 (quantum-universes) & Ch 2 (quantum-observable-universes)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:35:24Z",
+  "dcterms:modified": "2026-11-20T17:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d4kh/",
+    "dcterms:identifier": "qou-d4kh",
+    "dcterms:title": "EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice & Part I Reading-Order Anachronisms Across Monograph"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4nh--v2-part-i-foundations-drain-fix-all-l1-l4-lean-voi.md"
+  },
+  "dcterms:description": "## Scope: Chapters 1 & 2 (`100` hits in Ch 1 + `109` hits in Ch 2 = `209` hits)\n\nSource witness: `computations/audits/monograph-lean-and-voice-leak-audit.witness.json`\n\n### 1. Class L1 (`lean-prose-mention`) & Class L2 (`lean-ident-in-prose`) in Chapters 1 & 2\n\n- **Chapter 1 (`quantum-universes` — `4` L1 hits, `10` L2 hits):**\n  - `quantum-universes/quantum-universe.md:38`: Remove `` — `QOU.AlgebraicSubstrate.IsQGeneric` — ``, `\"discharges the axiom-4 fields\"`, and `` `def:quantum-universe`, which stays at `CommRing` `` (and relocate/reframe the premature substrate-parameter paragraphs on lines 28–38 to Chapter 2 §7/§9).\n  - `quantum-universes/hochschild-homology.md:19`: Remove `\"and it is the part of the definition that the Lean sibling carries: `HochschildZero R A` is the cocenter, `hochschildClass_mul_comm` is the identity $[ab] = [ba]$, and `traceOnHochschildZero` is the factorisation.\"` (state the mathematical cocenter and trace factorization directly without naming the Lean sibling or declarations).\n  - `quantum-universes/chern-character.md:31`: Replace `\"This is the statement proved in the Lean carrier (`dimQK0_eq_evDimQ_chernCharacter`). Its content is a separation of roles:\"` with direct mathematical prose (`\"This factorisation separates two roles:\"`).\n  - `quantum-universes/su2-characters-and-quantum-dimension.md:17`: Replace `\"The Lean sibling proves the three identities: `su2Character_one` ($\\mathrm{ch}(V_n)(1) = n+1$), `su2Character_mul_q_sub` ($(q - q^{-1})\\,\\mathrm{ch}(V_n)(q) = q^{n+1} - q^{-(n+1)}$), and `su2Character_fundamental`.\"` with direct mathematical statement of the three character identities.\n- **Chapter 2 (`quantum-observable-universes` — `3` L1 hits, `17` L2 hits):**\n  - `quantum-observable-universes/quantum-observable-universe.md:33-34`: Replace `\"Both rows are proved formally (`exteriorSquareDim_ne_zero_iff`, `exteriorSquareDim_eq_one_iff`).\"` with direct mathematical statement (`\"Both dimension equivalences follow from $\\dim \\Lambda^2 V = \\binom{N}{2}$.\"`).\n  - `quantum-observable-universes/su2-emergence.md:22-24`: Remove the `## Lean structure` section (`[`SU2EmergenceRankForced.lean`](...)`, `` `QOU.su2_emergence_rank_forced` ``, `` `QOU.mem_specialUnitary_of_unitary_of_det_one` ``, `` `QOU.su2_emergence_rank_hypothesis_is_load_bearing` ``, `` `QOU.BraidsAndKnots.exteriorSquareDim_eq_one_iff` ``, `` `QOU.su2_emergence_combined` ``); keep any needed provenance in `su2-emergence.ts` `authorNotes` / `lean`.\n  - `quantum-observable-universes/pawlowski-leitner-basis-construction.md:1`: Replace raw backtick `` `prop:pawlowski-leitner-basis` `` with a proper markdown link `[Pawlowski–Leitner basis](#prop:pawlowski-leitner-basis)`.\n  - `quantum-observable-universes/q-dilogarithm-pentagon-associator.md:7,15,17`: Replace raw backticked block links `` [`def:q-dilogarithm`](q-dilogarithm.md) ``, `` [`prop:dilog-pentagon-is-associator`](dilog-pentagon-is-associator.md) ``, and `` `prop:phi-q-aj-machinery-identification` `` with standard `#label` cross-references.\n  - `quantum-observable-universes/dilog-pentagon-is-associator.md:9,15,16,18-20`: Replace raw backticked block links `` [`prop:q-dilogarithm-exists`](...) `` and `` [`rem:q-dilogarithm-pentagon-associator`](...) ``, remove `` (`QOU.BringsSurface.PentagonTwist.assoc_pentagon`) ``, and remove the `## Lean structure` section (lines 18–20).\n\n### 2. Class L3 (`first-second-person` — `22` hits in Ch 1, `67` hits in Ch 2)\n\n- Rewrite all `22` first-person occurrences (`We`, `we`, `us`) across `18` files in `quantum-universes/` (including `quantum-universe-axiom-motivation.md:5`, `axiom-independence.md:3`, `quantum-universes-intro.md:19`, `scheme-notation.md:17`, `rigid-monoidal-intro.md:1,5`, `rigid-monoidal-category.md:31`, `tau-notation.md:1`, `frobenius-pairing-su2.md:1,19`, `quantum-universe-su2.md:1`, `fundamental-object-explication.md:1`, `qu-consequences-intro.md:1`, `frobenius-relation-su2.md:1`, `positive-definite-dagger-proof.md:9`, `positive-dagger-su2.md:1`, `qu-structures-intro.md:1`, `categorical-connection-unique-proof.md:1`, `categorical-connection-su2.md:1`, `poisson-object.md:1`) and all `67` occurrences (`We`, `we`, `our`, `us`) across `50` files in `quantum-observable-universes/` into third-person Milnor voice.\n\n### 3. Class L4 (`chapter-order-anachronism` — `64` hits in Ch 1, `22` hits in Ch 2)\n\n- **L4a (Premature $q$ / $[n]_q$ / $\\Phi_d(q)$ / Hecke / $\\mathrm{SU}_q(2)$ / `\"archimedean wall\"` in Chapter 1 before Ch 2 §7 `sec:substrate-parameter`):**\n  - Relocate or reframe `quantum-universes/quantum-universe.md:28-38` (`**On the substrate parameter.**` and `**This is a choice of instance...**`), remove premature `\"on the Hecke basis of A\"` in `quantum-universe.md:8` (or define the braiding ordering intrinsically on $A$), replace premature $\\dim_q$ / $[n]_q$ / $\\mathrm{SU}_q(2)$ in Chapter 1 blocks with the intrinsic categorical trace dimension $\\dim_{\\mathbf{C}}(\\lambda) := \\mathrm{tr}(\\mathrm{id}_{V_\\lambda}) \\in R$ until $q$ is extracted from the braiding in Chapter 2 Section 7 (`sec:substrate-parameter`).\n- **L4b (Forward cross-reference links `](#label)` in Chapters 1 & 2):**\n  - Resolve forward links such as `quantum-universe.md:4` (`[Frobenius–Hopf algebra](#def:frobenius-hopf-substrate)` pointing to Ch 2 §9), `quantum-universe-axiom-motivation.md:23` and `axiom-independence.md:9` (`#thm:frobenius-codim-universal` in `mass-theory`), and intra-chapter forward links in `quantum-universes` and `quantum-observable-universes`.\n\n\n\n## Completed (2026-11-19)\n- Drained all L1, L2, L3, and L4a leaks in `quantum-universes/` (`0 L1, 0 L2, 0 L3, 0 L4a`) and all L1, L2, and L3 leaks in `quantum-observable-universes/` (`0 L1, 0 L2, 0 L3`).\n\n## 2026-11-20 — REOPENED by W14 (https://claude.ai/code/session_01VQDpPgB5vPb2GEcGuZ9xxN): the completion is not on main\nMeasured on main 917b69399: Ch 1 (`quantum-universes`) still has L1 4 / L2 10 / L3 22 / L4 48; Ch 2 has L1 3 / L2 17 / L3 67 / L4 20 (`voice-leak-audit.ts`). `frobenius-hopf-substrate.*` is not in `quantum-universes/`; `SemisimpleBlockData` occurs nowhere in `lean/QOU`. No branch dated 2026-11-18..20 or PR carrying the work was found. The work may sit in an unpushed container; if it is pushed, re-close.\n\n## 2026-11-20 — claimed by W14b (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws)\nOwner ruling 2026-11-20 ~15:10 Paris (#8526 comment 7041693067) approved W14 option 2. Stalled-claim check: the bean was `todo` with no backing branch; nothing to take over. Work on branch `claude/voice-leak-part1-drain-2026-11-20`, PR #8577. Scope excludes V0's Lean refactor and the `frobenius-hopf-substrate` move.\n\n## 2026-11-20 — W14b result: DUPLICATE, withdrawn (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws)\nW14b's PR #8577 duplicated W14's #8563 (opened earlier, live owner answer). #8577 is withdrawn to draft. Its one distinct contribution: Ch 1 L4 48 -> 10 and Ch 2 L4 21 -> 0 (premature q and forward links resolved; cyclotomic ring moved to new Ch 2 remark rem:q-generic-ground-ring). Owner choice on porting it after #8563: #8526 comment 7042945374. The 10 Ch 1 dim_q hits: ask #8526 comment 7042582001 (default: leave for V0 qou-ig2d). The W14b in-progress claim above is released; W14 (#8563) owns this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-x4nh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>V2 [Part I Foundations Drain]: Fix All L1-L4 Lean, Voice &amp; Anachronism Leaks in Ch 1 (quantum-universes) &amp; Ch 2 (quantum-observable-universes)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4nh--v2-part-i-foundations-drain-fix-all-l1-l4-lean-voi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x4nh--v2-part-i-foundations-drain-fix-all-l1-l4-lean-voi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x4nh</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <code>qou-d4kh</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:35:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T17:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope: Chapters 1 &#x26; 2 (<code>100</code> hits in Ch 1 + <code>109</code> hits in Ch 2 = <code>209</code> hits)</h2>
+<p>Source witness: <code>computations/audits/monograph-lean-and-voice-leak-audit.witness.json</code></p>
+<h3>1. Class L1 (<code>lean-prose-mention</code>) &#x26; Class L2 (<code>lean-ident-in-prose</code>) in Chapters 1 &#x26; 2</h3>
+<ul>
+<li><strong>Chapter 1 (<code>quantum-universes</code> — <code>4</code> L1 hits, <code>10</code> L2 hits):</strong>
+<ul>
+<li><code>quantum-universes/quantum-universe.md:38</code>: Remove <code>— `QOU.AlgebraicSubstrate.IsQGeneric` —</code>, <code>"discharges the axiom-4 fields"</code>, and <code>`def:quantum-universe`, which stays at `CommRing`</code> (and relocate/reframe the premature substrate-parameter paragraphs on lines 28–38 to Chapter 2 §7/§9).</li>
+<li><code>quantum-universes/hochschild-homology.md:19</code>: Remove <code>"and it is the part of the definition that the Lean sibling carries: </code>HochschildZero R A<code>is the cocenter,</code>hochschildClass_mul_comm<code>is the identity $[ab] = [ba]$, and</code>traceOnHochschildZero<code> is the factorisation."</code> (state the mathematical cocenter and trace factorization directly without naming the Lean sibling or declarations).</li>
+<li><code>quantum-universes/chern-character.md:31</code>: Replace <code>"This is the statement proved in the Lean carrier (</code>dimQK0_eq_evDimQ_chernCharacter<code>). Its content is a separation of roles:"</code> with direct mathematical prose (<code>"This factorisation separates two roles:"</code>).</li>
+<li><code>quantum-universes/su2-characters-and-quantum-dimension.md:17</code>: Replace <code>"The Lean sibling proves the three identities: </code>su2Character_one<code>($\mathrm{ch}(V_n)(1) = n+1$),</code>su2Character_mul_q_sub<code>($(q - q^{-1})\,\mathrm{ch}(V_n)(q) = q^{n+1} - q^{-(n+1)}$), and</code>su2Character_fundamental<code>."</code> with direct mathematical statement of the three character identities.</li>
+</ul>
+</li>
+<li><strong>Chapter 2 (<code>quantum-observable-universes</code> — <code>3</code> L1 hits, <code>17</code> L2 hits):</strong>
+<ul>
+<li><code>quantum-observable-universes/quantum-observable-universe.md:33-34</code>: Replace <code>"Both rows are proved formally (</code>exteriorSquareDim_ne_zero_iff<code>, </code>exteriorSquareDim_eq_one_iff<code>)."</code> with direct mathematical statement (<code>"Both dimension equivalences follow from $\dim \Lambda^2 V = \binom{N}{2}$."</code>).</li>
+<li><code>quantum-observable-universes/su2-emergence.md:22-24</code>: Remove the <code>## Lean structure</code> section (<code>[</code>SU2EmergenceRankForced.lean<code>](...)</code>, <code>`QOU.su2_emergence_rank_forced`</code>, <code>`QOU.mem_specialUnitary_of_unitary_of_det_one`</code>, <code>`QOU.su2_emergence_rank_hypothesis_is_load_bearing`</code>, <code>`QOU.BraidsAndKnots.exteriorSquareDim_eq_one_iff`</code>, <code>`QOU.su2_emergence_combined`</code>); keep any needed provenance in <code>su2-emergence.ts</code> <code>authorNotes</code> / <code>lean</code>.</li>
+<li><code>quantum-observable-universes/pawlowski-leitner-basis-construction.md:1</code>: Replace raw backtick <code>`prop:pawlowski-leitner-basis`</code> with a proper markdown link <code>[Pawlowski–Leitner basis](#prop:pawlowski-leitner-basis)</code>.</li>
+<li><code>quantum-observable-universes/q-dilogarithm-pentagon-associator.md:7,15,17</code>: Replace raw backticked block links <code>[`def:q-dilogarithm`](q-dilogarithm.md)</code>, <code>[`prop:dilog-pentagon-is-associator`](dilog-pentagon-is-associator.md)</code>, and <code>`prop:phi-q-aj-machinery-identification`</code> with standard <code>#label</code> cross-references.</li>
+<li><code>quantum-observable-universes/dilog-pentagon-is-associator.md:9,15,16,18-20</code>: Replace raw backticked block links <code>[`prop:q-dilogarithm-exists`](...)</code> and <code>[`rem:q-dilogarithm-pentagon-associator`](...)</code>, remove <code>(`QOU.BringsSurface.PentagonTwist.assoc_pentagon`)</code>, and remove the <code>## Lean structure</code> section (lines 18–20).</li>
+</ul>
+</li>
+</ul>
+<h3>2. Class L3 (<code>first-second-person</code> — <code>22</code> hits in Ch 1, <code>67</code> hits in Ch 2)</h3>
+<ul>
+<li>Rewrite all <code>22</code> first-person occurrences (<code>We</code>, <code>we</code>, <code>us</code>) across <code>18</code> files in <code>quantum-universes/</code> (including <code>quantum-universe-axiom-motivation.md:5</code>, <code>axiom-independence.md:3</code>, <code>quantum-universes-intro.md:19</code>, <code>scheme-notation.md:17</code>, <code>rigid-monoidal-intro.md:1,5</code>, <code>rigid-monoidal-category.md:31</code>, <code>tau-notation.md:1</code>, <code>frobenius-pairing-su2.md:1,19</code>, <code>quantum-universe-su2.md:1</code>, <code>fundamental-object-explication.md:1</code>, <code>qu-consequences-intro.md:1</code>, <code>frobenius-relation-su2.md:1</code>, <code>positive-definite-dagger-proof.md:9</code>, <code>positive-dagger-su2.md:1</code>, <code>qu-structures-intro.md:1</code>, <code>categorical-connection-unique-proof.md:1</code>, <code>categorical-connection-su2.md:1</code>, <code>poisson-object.md:1</code>) and all <code>67</code> occurrences (<code>We</code>, <code>we</code>, <code>our</code>, <code>us</code>) across <code>50</code> files in <code>quantum-observable-universes/</code> into third-person Milnor voice.</li>
+</ul>
+<h3>3. Class L4 (<code>chapter-order-anachronism</code> — <code>64</code> hits in Ch 1, <code>22</code> hits in Ch 2)</h3>
+<ul>
+<li><strong>L4a (Premature $q$ / $[n]_q$ / $\Phi_d(q)$ / Hecke / $\mathrm{SU}_q(2)$ / <code>"archimedean wall"</code> in Chapter 1 before Ch 2 §7 <code>sec:substrate-parameter</code>):</strong>
+<ul>
+<li>Relocate or reframe <code>quantum-universes/quantum-universe.md:28-38</code> (<code>**On the substrate parameter.**</code> and <code>**This is a choice of instance...**</code>), remove premature <code>"on the Hecke basis of A"</code> in <code>quantum-universe.md:8</code> (or define the braiding ordering intrinsically on $A$), replace premature $\dim_q$ / $[n]<em>q$ / $\mathrm{SU}<em>q(2)$ in Chapter 1 blocks with the intrinsic categorical trace dimension $\dim</em>{\mathbf{C}}(\lambda) := \mathrm{tr}(\mathrm{id}</em>{V_\lambda}) \in R$ until $q$ is extracted from the braiding in Chapter 2 Section 7 (<code>sec:substrate-parameter</code>).</li>
+</ul>
+</li>
+<li><strong>L4b (Forward cross-reference links <code>](#label)</code> in Chapters 1 &#x26; 2):</strong>
+<ul>
+<li>Resolve forward links such as <code>quantum-universe.md:4</code> (<code>[Frobenius–Hopf algebra](#def:frobenius-hopf-substrate)</code> pointing to Ch 2 §9), <code>quantum-universe-axiom-motivation.md:23</code> and <code>axiom-independence.md:9</code> (<code>#thm:frobenius-codim-universal</code> in <code>mass-theory</code>), and intra-chapter forward links in <code>quantum-universes</code> and <code>quantum-observable-universes</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>Completed (2026-11-19)</h2>
+<ul>
+<li>Drained all L1, L2, L3, and L4a leaks in <code>quantum-universes/</code> (<code>0 L1, 0 L2, 0 L3, 0 L4a</code>) and all L1, L2, and L3 leaks in <code>quantum-observable-universes/</code> (<code>0 L1, 0 L2, 0 L3</code>).</li>
+</ul>
+<h2>2026-11-20 — REOPENED by W14 (<a href="https://claude.ai/code/session_01VQDpPgB5vPb2GEcGuZ9xxN">https://claude.ai/code/session_01VQDpPgB5vPb2GEcGuZ9xxN</a>): the completion is not on main</h2>
+<p>Measured on main 917b69399: Ch 1 (<code>quantum-universes</code>) still has L1 4 / L2 10 / L3 22 / L4 48; Ch 2 has L1 3 / L2 17 / L3 67 / L4 20 (<code>voice-leak-audit.ts</code>). <code>frobenius-hopf-substrate.*</code> is not in <code>quantum-universes/</code>; <code>SemisimpleBlockData</code> occurs nowhere in <code>lean/QOU</code>. No branch dated 2026-11-18..20 or PR carrying the work was found. The work may sit in an unpushed container; if it is pushed, re-close.</p>
+<h2>2026-11-20 — claimed by W14b (<a href="https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws">https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws</a>)</h2>
+<p>Owner ruling 2026-11-20 ~15:10 Paris (#8526 comment 7041693067) approved W14 option 2. Stalled-claim check: the bean was <code>todo</code> with no backing branch; nothing to take over. Work on branch <code>claude/voice-leak-part1-drain-2026-11-20</code>, PR #8577. Scope excludes V0's Lean refactor and the <code>frobenius-hopf-substrate</code> move.</p>
+<h2>2026-11-20 — W14b result: DUPLICATE, withdrawn (<a href="https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws">https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws</a>)</h2>
+<p>W14b's PR #8577 duplicated W14's #8563 (opened earlier, live owner answer). #8577 is withdrawn to draft. Its one distinct contribution: Ch 1 L4 48 -> 10 and Ch 2 L4 21 -> 0 (premature q and forward links resolved; cyclotomic ring moved to new Ch 2 remark rem:q-generic-ground-ring). Owner choice on porting it after #8563: #8526 comment 7042945374. The 10 Ch 1 dim_q hits: ask #8526 comment 7042582001 (default: leave for V0 qou-ig2d). The W14b in-progress claim above is released; W14 (#8563) owns this bean.</p>
+
+</section>
+</body>
+</html>

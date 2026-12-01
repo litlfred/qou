@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8cwi",
+  "dcterms:title": "PROVE(lean): Borel-Carathéodory inequality — Mathlib v4.24.0 gap, PI-5 prerequisite",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T03:30:00Z",
+  "dcterms:modified": "2026-08-08T03:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v4if/",
+    "dcterms:identifier": "qou-v4if",
+    "dcterms:title": "PROVE(lean): HadamardFactorization.lean — 3 cited sorries [cited manuscript]"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8cwi--borel-caratheodory-inequality-mathlib-gap.md"
+  },
+  "dcterms:description": "## Why\n\nPI-5 of `QOU.Mathlib.HadamardFactorization` needs to bound the modulus of a\nbranch of `log f` from a bound on its real part: the growth hypothesis\n`‖f z‖ ≤ A exp(C‖z‖^rho)` controls `Re log f = log‖f‖` and says nothing about\n`|log f|`, which is what the polynomial-degree bound on `g` needs. That trade —\nreal part in, modulus out — is Borel-Carathéodory.\n\n## Done\n\n`content/quantum-observable-universe/lean/QOU/Mathlib/BorelCaratheodory.lean`.\nSorry-free; `#print axioms` = [propext, Classical.choice, Quot.sound] on all\nthree declarations. Wired into QOU.lean.\n\n    norm_le_norm_two_mul_sub   Re w <= M, 0 < M  =>  ‖w‖ <= ‖2M - w‖\n    two_mul_sub_ne_zero        2M - w /= 0 under the same hypotheses\n    norm_le_of_re_le           ‖f z‖ <= 2 M r / (R - r) for ‖z‖ <= r < R\n\nTwo deviations from the textbook, both recorded in the file:\n\n  * the Möbius INVERSION is avoided. From `g(2M - f) = f` alone,\n    ‖f‖ = ‖g‖‖2M - f‖ <= ‖g‖(2M + ‖f‖), and rearranging with ‖g‖ < 1 gives the\n    bound. No `f = 2Mg/(1+g)`, no division by `1 + g`.\n  * Mathlib's Schwarz lemma wants an OPEN target ball, i.e. a STRICT bound, but\n    `Re f <= M` only gives `‖g‖ <= 1`. Rather than strengthen the hypothesis,\n    apply Schwarz at radius `1 + eps` for every eps > 0 and pass to the limit.\n\n## ROAST\n\n**\"It's vacuous.\"** No. A non-vacuity witness is in the file: `f = id`, `R = 1`,\n`M = 1`, `r = 1/2`, all hypotheses discharged, conclusion non-trivial.\n\n**\"`hr : 0 <= r` was unused — that smells like a vacuous regime.\"** Correct\ninstinct, and it was checked rather than waved off. The hypothesis is unused\nbecause for `r < 0` the hypothesis `‖z‖ <= r` is unsatisfiable, so the statement\nis vacuous exactly there and nowhere else. `hr` was removed; the theorem is\nmarginally stronger without it. SURVIVES.\n\n**\"Does it actually serve PI-5?\"** PARTIALLY — and this is the real hit. The\nclassical statement hypothesises `Re f <= M` on the CIRCLE `‖z‖ = R` and\nupgrades to the ball by the maximum principle FOR HARMONIC FUNCTIONS. This\nversion hypothesises the bound on the whole BALL. For the Hadamard application\nthat is fine, because the growth bound `‖F z‖ <= A exp(C‖z‖^rho)` is a ball\nbound to begin with — `log‖F‖ <= log A + C‖z‖^rho` holds everywhere, not just on\na circle. But a caller holding only a circle bound CANNOT use this lemma, and\nwould need the harmonic maximum principle, which was not checked for in Mathlib.\nRecorded in the file's SCOPE paragraph. SURVIVES for its intended use; does not\ngeneralise.\n\n**\"The `f 0 = 0` hypothesis is a real restriction.\"** True. The general form\ncarries an extra `(R+r)/(R-r)·|f 0|` term. Not proved here. Callers who need\n`f 0 /= 0` must subtract `f 0` first, which is exactly what the Hadamard\nargument does anyway. Flagged, not hidden.\n\n**\"2M is a magic constant.\"** It is not magic: `Re w <= M` says precisely that\n`w` is at least as close to `0` as to `2M`, which is why `w/(2M-w)` lands in the\nclosed unit disc. That geometric content is the docstring of\n`norm_le_norm_two_mul_sub`."
+}

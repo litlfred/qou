@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-mass vendored _internal has no sync tooling: 15 hand-copied files, canonical_braid_crossings confirmed stale (qou-a0j7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a0j7",
+  "dcterms:title": "qou-mass vendored _internal has no sync tooling: 15 hand-copied files, canonical_braid_crossings confirmed stale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T14:18:01Z",
+  "dcterms:modified": "2026-11-21T17:58:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a0j7--qou-mass-vendored-internal-has-no-sync-tooling-15.md"
+  },
+  "dcterms:description": "## The finding\n\n`qou-mass/src/qou_mass/_internal/` holds **15 hand-copied files** from\n`computations/`. There is no sync script, no drift check, and no recorded\nprovenance for any of them. It is a snapshot that nothing keeps current.\n\nOne of them is confirmed stale. `canonical_braid_crossings.py` is the\n**pre-fix** file verbatim — the narrow `{0, -h, -h/2}` vocabulary, no\n`classify_crossing`, no `d_for_ctype`:\n\n    vendored has classify_crossing   : False\n    vendored has d_for_ctype         : False\n    vendored has averaged_weighted   : False\n    vendored has sign_for_ctype      : False\n    vendored has CTYPES              : False\n\nThis is the seventh instance of *a private copy cannot learn what the\ncanonical one learns*, and the only one that ships to PyPI.\n\n*(Revised 2026-08-15.)* This paragraph originally read \"the published package\nraises on any word carrying a p-n interface — deuteron and up — the same way\n`canonical_tr_m_via_rust` did before `qou-8zjd`\". Both halves were wrong: it\nraises on **every** input, proton included, and for an unrelated reason\n(`ModuleNotFoundError`, missing vendored deps — see the correction below), not\nbecause of the narrow vocabulary. The stale vocabulary is real but currently\nunreachable.\n\n## Why it was not fixed alongside qou-8zjd\n\nNot a copy job, and the decision is not the agent's to make.\n\n**Missing dependencies.** The fixed module needs `flavor_split_leading`\n(`_li_2_q_util`) for δ and `atom_braid_word_3A` (`mass_at_3A_proper`) for the\ntriples. Neither is vendored, nor is `hecke_core` or `_path_bridge`:\n\n    _li_2_q_util.py      : False\n    mass_at_3A_proper.py : False\n    hecke_core.py        : False\n    _path_bridge.py      : False\n\n**~~It changes published numbers.~~** ⚠ **RETRACTED — see the 2026-08-15\ncorrection below.** This paragraph originally asserted, in the present tense,\nthat syncing \"makes `qou-mass` compute the colour-weighted p-n interface\n`-h(1/2 - δ/4)` where today it computes the colour-blind `-h/2` — a 6.88e-4\nshift ... for every `Z >= 1, N >= 1` nuclide.\"\n\nIt computes neither. The vendored path raises `ModuleNotFoundError` on every\ninput, so there is no current output for a sync to shift. The 6.88e-4 figure\nwould apply only **conditionally** — *if* the vendor were completed (P3) and\nthe path became runnable *and* the classifier were left stale. As a statement\nabout today's package it is simply false.\n\n## The decision needed\n\n1. **Does `qou-mass` ship the colour-weighted convention?** If yes, vendor\n   the four missing deps and sync. If no, the package should *say* it is\n   colour-blind rather than raise. Note this is conditional on P3 landing\n   first: until the path is runnable at all, neither answer changes any\n   number the package currently reports, because it reports none.\n2. **What replaces hand-copying?** A sync script with a drift check in CI, or\n   a real dependency on `qou-substrate` / `pyhecke` instead of a snapshot.\n   Whichever — 15 files with no provenance will drift again, and the next\n   drift will be found the same way this one was: by accident.\n\nUntil then the package is alpha (`v0.1.0a1`) with one in-repo importer, so\nthe blast radius is small — but the staleness is real and is now recorded\nrather than latent.\n\n## CORRECTION (2026-08-15): there is no output to change — it cannot run\n\nI twice described this as an owner decision because \"syncing would change what\nthe published facade reports by 6.88e-4 for every `Z >= 1, N >= 1` nuclide.\"\n**That was wrong.** Measured:\n\n    import qou_mass                                    -> OK\n    vendored atom_canonical_crossings(1,1)  [deuteron] -> ModuleNotFoundError: mass_at_3A_proper\n    vendored atom_canonical_crossings(1,0)  [proton]   -> ModuleNotFoundError: mass_at_3A_proper\n\nIt fails for **every** input, proton included — not just the words carrying a\np-n interface. There is no 6.88e-4 shift to weigh because there is no output.\nThe stale classifier inside it is unreachable.\n\nThe package already knows this. `api.py` says so in two places:\n\n    line 319:  \"path which is P3 work (vendoring the canonical_braid_crossings\n                ...)\"\n    line 342:  \"Live computation via canonical_braid_crossings has deep deps\"\n\nSo the vendored `canonical_braid_crossings.py` is a **partial, aspirational\nvendor for a path the package documents as unfinished**, not a live component\nserving wrong numbers. `mass_at_3A_proper` is not vendored, and neither is\n`_li_2_q_util` (which the fixed classifier needs for δ), so a straight sync is\nnot possible either — it would import two more absent modules.\n\n### Revised disposition\n\nNot \"sync it and change the numbers\", and not an owner call on output. The\nreal options are:\n\n1. **Leave it, documented** — it is dead code behind a documented-as-P3 path.\n   Cheapest, and honest, provided the staleness is recorded where the next\n   person doing P3 will see it.\n2. **Finish the vendor** — pull in `mass_at_3A_proper` + `_li_2_q_util` +\n   their transitive deps, then sync. That is the P3 work itself, not a fix\n   to it.\n3. **Delete the partial vendor** — remove a file nothing can call, so P3\n   starts from the canonical source rather than a stale snapshot.\n\nThe systemic finding in the original entry **stands**: 15 hand-copied files\nwith no sync tooling and no provenance. That is still real and still wants\naddressing. What changes is the urgency and the framing of this one file —\nit is not shipping wrong physics, it is unreachable.\n\n**Lesson for my own reporting:** I asserted a specific numerical consequence\n(6.88e-4, every mixed nuclide) for a code path I had never executed. The\ngrep showed a stale classifier and I inferred the rest. One import would have\ncorrected it, and I escalated to the owner twice instead.\n\nIn-progress in Round 98 PR litlfred/qou#8442.\n\n2026-11-21 (lean-build-red drain, issue #8817): sync tooling exists (scripts/sync-qou-mass-vendor.py), so the systemic finding is fixed. --check on main 1ec5ab23d9 reports 4 drifted: cal-3-q-beta.witness.json, codata-2022-validation-masses.witness.json, canonical_braid_crossings, experimental_constants. Running --apply changes packaged data, so it waits on the owner. Kept open.\n\n2026-11-21 (PR #8885): ran sync-qou-mass-vendor.py --apply on the owner's go; --check is clean. Closes when #8885 merges.\n\n2026-11-21: PR #8885 merged as 6731f98cf1 (owner approval). Closing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a0j7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-mass vendored _internal has no sync tooling: 15 hand-copied files, canonical_braid_crossings confirmed stale</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a0j7--qou-mass-vendored-internal-has-no-sync-tooling-15.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a0j7--qou-mass-vendored-internal-has-no-sync-tooling-15.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a0j7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-04T14:18:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T17:58:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding</h2>
+<p><code>qou-mass/src/qou_mass/_internal/</code> holds <strong>15 hand-copied files</strong> from
+<code>computations/</code>. There is no sync script, no drift check, and no recorded
+provenance for any of them. It is a snapshot that nothing keeps current.</p>
+<p>One of them is confirmed stale. <code>canonical_braid_crossings.py</code> is the
+<strong>pre-fix</strong> file verbatim — the narrow <code>{0, -h, -h/2}</code> vocabulary, no
+<code>classify_crossing</code>, no <code>d_for_ctype</code>:</p>
+<pre><code>vendored has classify_crossing   : False
+vendored has d_for_ctype         : False
+vendored has averaged_weighted   : False
+vendored has sign_for_ctype      : False
+vendored has CTYPES              : False
+</code></pre>
+<p>This is the seventh instance of <em>a private copy cannot learn what the
+canonical one learns</em>, and the only one that ships to PyPI.</p>
+<p><em>(Revised 2026-08-15.)</em> This paragraph originally read "the published package
+raises on any word carrying a p-n interface — deuteron and up — the same way
+<code>canonical_tr_m_via_rust</code> did before <code>qou-8zjd</code>". Both halves were wrong: it
+raises on <strong>every</strong> input, proton included, and for an unrelated reason
+(<code>ModuleNotFoundError</code>, missing vendored deps — see the correction below), not
+because of the narrow vocabulary. The stale vocabulary is real but currently
+unreachable.</p>
+<h2>Why it was not fixed alongside qou-8zjd</h2>
+<p>Not a copy job, and the decision is not the agent's to make.</p>
+<p><strong>Missing dependencies.</strong> The fixed module needs <code>flavor_split_leading</code>
+(<code>_li_2_q_util</code>) for δ and <code>atom_braid_word_3A</code> (<code>mass_at_3A_proper</code>) for the
+triples. Neither is vendored, nor is <code>hecke_core</code> or <code>_path_bridge</code>:</p>
+<pre><code>_li_2_q_util.py      : False
+mass_at_3A_proper.py : False
+hecke_core.py        : False
+_path_bridge.py      : False
+</code></pre>
+<p><strong><del>It changes published numbers.</del></strong> ⚠ <strong>RETRACTED — see the 2026-08-15
+correction below.</strong> This paragraph originally asserted, in the present tense,
+that syncing "makes <code>qou-mass</code> compute the colour-weighted p-n interface
+<code>-h(1/2 - δ/4)</code> where today it computes the colour-blind <code>-h/2</code> — a 6.88e-4
+shift ... for every <code>Z >= 1, N >= 1</code> nuclide."</p>
+<p>It computes neither. The vendored path raises <code>ModuleNotFoundError</code> on every
+input, so there is no current output for a sync to shift. The 6.88e-4 figure
+would apply only <strong>conditionally</strong> — <em>if</em> the vendor were completed (P3) and
+the path became runnable <em>and</em> the classifier were left stale. As a statement
+about today's package it is simply false.</p>
+<h2>The decision needed</h2>
+<ol>
+<li><strong>Does <code>qou-mass</code> ship the colour-weighted convention?</strong> If yes, vendor
+the four missing deps and sync. If no, the package should <em>say</em> it is
+colour-blind rather than raise. Note this is conditional on P3 landing
+first: until the path is runnable at all, neither answer changes any
+number the package currently reports, because it reports none.</li>
+<li><strong>What replaces hand-copying?</strong> A sync script with a drift check in CI, or
+a real dependency on <code>qou-substrate</code> / <code>pyhecke</code> instead of a snapshot.
+Whichever — 15 files with no provenance will drift again, and the next
+drift will be found the same way this one was: by accident.</li>
+</ol>
+<p>Until then the package is alpha (<code>v0.1.0a1</code>) with one in-repo importer, so
+the blast radius is small — but the staleness is real and is now recorded
+rather than latent.</p>
+<h2>CORRECTION (2026-08-15): there is no output to change — it cannot run</h2>
+<p>I twice described this as an owner decision because "syncing would change what
+the published facade reports by 6.88e-4 for every <code>Z >= 1, N >= 1</code> nuclide."
+<strong>That was wrong.</strong> Measured:</p>
+<pre><code>import qou_mass                                    -> OK
+vendored atom_canonical_crossings(1,1)  [deuteron] -> ModuleNotFoundError: mass_at_3A_proper
+vendored atom_canonical_crossings(1,0)  [proton]   -> ModuleNotFoundError: mass_at_3A_proper
+</code></pre>
+<p>It fails for <strong>every</strong> input, proton included — not just the words carrying a
+p-n interface. There is no 6.88e-4 shift to weigh because there is no output.
+The stale classifier inside it is unreachable.</p>
+<p>The package already knows this. <code>api.py</code> says so in two places:</p>
+<pre><code>line 319:  "path which is P3 work (vendoring the canonical_braid_crossings
+            ...)"
+line 342:  "Live computation via canonical_braid_crossings has deep deps"
+</code></pre>
+<p>So the vendored <code>canonical_braid_crossings.py</code> is a <strong>partial, aspirational
+vendor for a path the package documents as unfinished</strong>, not a live component
+serving wrong numbers. <code>mass_at_3A_proper</code> is not vendored, and neither is
+<code>_li_2_q_util</code> (which the fixed classifier needs for δ), so a straight sync is
+not possible either — it would import two more absent modules.</p>
+<h3>Revised disposition</h3>
+<p>Not "sync it and change the numbers", and not an owner call on output. The
+real options are:</p>
+<ol>
+<li><strong>Leave it, documented</strong> — it is dead code behind a documented-as-P3 path.
+Cheapest, and honest, provided the staleness is recorded where the next
+person doing P3 will see it.</li>
+<li><strong>Finish the vendor</strong> — pull in <code>mass_at_3A_proper</code> + <code>_li_2_q_util</code> +
+their transitive deps, then sync. That is the P3 work itself, not a fix
+to it.</li>
+<li><strong>Delete the partial vendor</strong> — remove a file nothing can call, so P3
+starts from the canonical source rather than a stale snapshot.</li>
+</ol>
+<p>The systemic finding in the original entry <strong>stands</strong>: 15 hand-copied files
+with no sync tooling and no provenance. That is still real and still wants
+addressing. What changes is the urgency and the framing of this one file —
+it is not shipping wrong physics, it is unreachable.</p>
+<p><strong>Lesson for my own reporting:</strong> I asserted a specific numerical consequence
+(6.88e-4, every mixed nuclide) for a code path I had never executed. The
+grep showed a stale classifier and I inferred the rest. One import would have
+corrected it, and I escalated to the owner twice instead.</p>
+<p>In-progress in Round 98 PR litlfred/qou#8442.</p>
+<p>2026-11-21 (lean-build-red drain, issue #8817): sync tooling exists (scripts/sync-qou-mass-vendor.py), so the systemic finding is fixed. --check on main 1ec5ab23d9 reports 4 drifted: cal-3-q-beta.witness.json, codata-2022-validation-masses.witness.json, canonical_braid_crossings, experimental_constants. Running --apply changes packaged data, so it waits on the owner. Kept open.</p>
+<p>2026-11-21 (PR #8885): ran sync-qou-mass-vendor.py --apply on the owner's go; --check is clean. Closes when #8885 merges.</p>
+<p>2026-11-21: PR #8885 merged as 6731f98cf1 (owner approval). Closing.</p>
+
+</section>
+</body>
+</html>

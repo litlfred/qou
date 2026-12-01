@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/e7dcc5b480faa4e5b8d9dc33fa43e145fe689efe",
-  "sourceCommitSha": "e7dcc5b480faa4e5b8d9dc33fa43e145fe689efe",
-  "sourceTree": "96fc978253944e0cc2b1e2b559467bab6b1c991d",
-  "sourceCommitAt": "2026-12-01T12:03:18-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/1f7da74faec9688c452ea5810b88e0ceaeee2021",
+  "sourceCommitSha": "1f7da74faec9688c452ea5810b88e0ceaeee2021",
+  "sourceTree": "efdac04edb4c91352ca983db52f500ce55c9805f",
+  "sourceCommitAt": "2026-12-01T12:38:58-05:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -14785,7 +14785,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 24497,
+      "fileCount": 24510,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15089,7 +15089,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 4991,
+      "fileCount": 5004,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

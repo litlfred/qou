@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5₂ bridge: part (B) proved sorry-free; the hinv hypothesis it replaced was FALSE (qou-7xqs)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7xqs",
+  "dcterms:title": "5₂ bridge: part (B) proved sorry-free; the hinv hypothesis it replaced was FALSE",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T03:03:48Z",
+  "dcterms:modified": "2026-08-31T03:14:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xqs--5-bridge-part-b-proved-sorry-free-the-hinv-hypothe.md"
+  },
+  "dcterms:description": "Branch `claude/mt7r-archimedean-eval-2026-08-24`.\n\n## What landed\n\n`QOU/Archimedean/FiveTwoOhtsukiBridge.lean` has **no `sorry`**. The one that was\nthere — `ohtsuki_sum_im_eq_three_blochWigner`, part (B) — is proved, and the\nbridge now consumes it instead of taking `hzeta`/`hvol` on faith.\n\nSorry-free (all `[propext, Classical.choice, Quot.sound]`, no `sorryAx`):\n\n* `QOU.Archimedean.arg_ne_pi_of_im_ne_zero`, `arg_one_div_of_im_ne_zero`,\n  `arg_conj_of_im_ne_zero`, `one_div_im_ne_zero`\n* `QOU.Archimedean.BlochWigner_lob_inv` — `D(1/z) = −D(z)` for `z.im ≠ 0`\n* `QOU.Archimedean.BlochWigner_lob_conj` — `D(z̄) = −D(z)`\n* `QOU.Archimedean.BlochWigner_lob_conj_inv` — `D(conj (1/z)) = D(z)`\n* bridge: `cubic_one_sub`, `eq_neg_one_sub_cube`, `xOf_mul_self`,\n  `xOf_eq_one_div_sq`, `one_sub_one_div_xOf`, `one_sub_re_pos`,\n  `ohtsuki_sum_im_eq_three_blochWigner` **(B)**,\n  `two_pi_mul_re_of_div_two_pi_I`, `two_pi_re_zeta_eq_three_blochWigner`,\n  `saddle_root_conj_inv`, `conj_inv_im_pos`, `conj_inv_is_five_two_shape`,\n  `volume_conjecture_five_two_wired`\n\n## ⚠ The hypothesis that was FALSE\n\nThe old (B) statement carried, as `_hinv`,\n\n    ∀ z ≠ 0, Im Li₂(z) + Im Li₂(1/z) = −2·arg(1−z)·log‖z‖\n\ndescribed in the docstring as \"the inversion formula\". It is not. Euler's\ninversion has imaginary part `−log‖z‖·arg(−z)`. Measured at 40 dps against\n`mpmath.polylog`, the discharged form is off by `−2.97e-1` at `y₀`, `−9.17e-2`\nat `x₀`, `−7.25e-3` at `x₀y₀`. It is also inconsistent with the sibling\nhypothesis `_hbw`, which already pins `Im Li₂` completely — so the `sorry` was\nguarding a hypothesis set no dilogarithm satisfies. **Removed, not replaced:**\nthe correct inversion is derivable from `_hbw` plus `D(1/z) = −D(z)`, so the\ntheorem now needs one identity where it claimed to need two.\n\n## Two other wrong claims in the old docstrings\n\n* \"step 4 … using `D(x₀) = D(y₀)` and `D(x₀y₀) = D(y₀)/2`\". The second is\n  **not needed** — `D(x₀y₀)` cancels against itself between the `Li₂(x₀y₀)` and\n  `Li₂(1/(x₀y₀))` terms. (It is true; measured to 50 dps. It is just not on the\n  path.)\n* `one_sub_one_div_xOf` (`1 − 1/x₀ = 1/(1−y)`) was drafted as needing the cubic\n  in the form `w³ = w − 1`. It needs no cubic at all: it is\n  `one_sub_inv_mobius`, the Möbius 3-cycle applied twice.\n\n## The proof, for the next reader\n\nPut `w = 1 − y`. The cubic says `w³ = w − 1`, and then every one of Ohtsuki's\nfive arguments is `±w^k`:\n\n    x₀y₀ = −w      y₀ = −w³      x₀ = 1/w²      1 − 1/x₀ = 1/w\n\nso each `log‖·‖` is an integer times `log‖w‖` and each `arg` an integer times\n`arg w`. `D` gives `3·D(y₀)`; the `arg`·`log` corrections carry coefficients\n`−1 − 3 + 6 − 2 = 0`.\n\nThe one non-algebraic input is `Re(1 − y₀) > 0` (`one_sub_re_pos`), which pins\n`w` to the fourth quadrant so `arg w ∈ (−π/2, 0)`. Eliminating `Im` from\n`w³ − w + 1 = 0` gives `8s³ − 2s − 1 = 0` for `s = Re w`, and that has no root\nwith `s ≤ 0` because `8r³ − 2r + 1 = 2r(2r−1)² + 8(r−¼)² + ½ > 0` for `r ≥ 0`.\n\n## (D)\n\n`hvol` is discharged. `FiveTwoTriangulation` lives at `y₊`, the upper root of\nthe **saddle** cubic; Ohtsuki's `y₀` is a root of the **reciprocal** cubic.\n`y₊ = conj (1/y₀)` (checked to 40 dps, difference exactly 0), and\n`BlochWigner_lob_conj_inv` gives `D(y₊) = D(y₀)`. `volume_conjecture_five_two_wired`\ntakes `[FiveTwoTriangulation (conj (1/y)) vol]`; `conj_inv_is_five_two_shape`\nproves that shape satisfies both of the class's side conditions, so the instance\nis asked only for the geometric content.\n\n## Priority 3 — putting the two new MathlibExt bricks to work\n\n**`ExponentialGrowthRate.tendsto_log_div_of_sandwich` — CONSUMED.**\n`QOU/Knot/WhiteheadLinkScaffold.tendsto_log_norm_whiteheadLinkKashaev_of_majorant`\nnow calls it instead of hand-rolling the squeeze. The instantiation is\n`m = majorant/N^p`, `S = ‖J_N‖`, `c = N^p`: `m ≤ S` is exactly\n`VdVWhiteheadLemma4.phase_cost`, `S ≤ c·m` is exactly the sorry-free\n`norm_whiteheadLinkKashaev_le`. Statement unchanged; still sorry-free; all five\ndownstream modules recompile. Note the direction: the lemma wants the *small*\nside's rate and here the *large* side's is what is known, so the known side is\ndivided by `N^p` to land in the `m` slot — free, because `log(N^p)/N → 0` is\nthe same sub-exponentiality the `c` slot wants.\n\n**`HalfPlaneNonCancellation.cos_mul_sum_norm_le_norm_sum` — NO CONSUMER; does\nnot fit.** Reported rather than forced.\n\n* The only place in the corpus with `norm_sum_le` on a sum whose lower bound is\n  open is `WhiteheadLinkScaffold:115`. Its outer Fresnel phase is\n  `θ_n = −n(n+1−N)π/(2N)`, which sweeps `(N−1)²π/(8N) ≈ Nπ/8` radians —\n  **unbounded**. Measured arc covered mod 2π: 135.0° (N=8), 303.8° (N=32),\n  340.3° (N=128), 349.5° (N=256), i.e. → 360°. A half-plane hypothesis needs\n  `α ≳ 175°`, where `cos α < 0` and the conclusion is vacuous.\n* The *inner* sums, which the module's docstring claimed the lemma \"settles\n  outright\", are already sums of real positive terms in the corpus's own\n  transcription (`whiteheadTerm_pos`, `whiteheadLink_inner_pos`), so\n  `‖Σ‖ = Σ‖·‖` on the nose and a `cos α` factor buys nothing.\n* A conditional \"phases half-plane-confined ⟹ VdVWhiteheadLemma4\" was\n  deliberately **not** written: its hypothesis is measured false, so it would\n  be vacuous content dressed as progress.\n\nThe measurement is recorded in the module header instead — it closes the\nelementary route, which is worth more than a bridge nobody can cross.\n\n## Two stale docstring claims corrected\n\n* `QOU/Knot/WhiteheadVolumeConjecture.lean` said (twice) that\n  `whitehead_volume_conjecture` is \"state-and-queued (`sorry` + Ref)\" / \"the one\n  honest `sorry` here\". **There is no `sorry` token in that file** — the proof\n  is `exact hi.limit` from a §3b class carrier. A corpus `sorry`-audit reads the\n  old wording as a hit and a reader hunting the gap looks in the wrong place.\n* `QOU/MathlibExt/HalfPlaneNonCancellation.lean` claimed the lemma \"settles the\n  inner sums outright and isolates the outer one\" — see above; neither half was\n  a gain."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7xqs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>5₂ bridge: part (B) proved sorry-free; the hinv hypothesis it replaced was FALSE</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xqs--5-bridge-part-b-proved-sorry-free-the-hinv-hypothe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7xqs--5-bridge-part-b-proved-sorry-free-the-hinv-hypothe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7xqs</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T03:03:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:14:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/mt7r-archimedean-eval-2026-08-24</code>.</p>
+<h2>What landed</h2>
+<p><code>QOU/Archimedean/FiveTwoOhtsukiBridge.lean</code> has <strong>no <code>sorry</code></strong>. The one that was
+there — <code>ohtsuki_sum_im_eq_three_blochWigner</code>, part (B) — is proved, and the
+bridge now consumes it instead of taking <code>hzeta</code>/<code>hvol</code> on faith.</p>
+<p>Sorry-free (all <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>):</p>
+<ul>
+<li><code>QOU.Archimedean.arg_ne_pi_of_im_ne_zero</code>, <code>arg_one_div_of_im_ne_zero</code>,
+<code>arg_conj_of_im_ne_zero</code>, <code>one_div_im_ne_zero</code></li>
+<li><code>QOU.Archimedean.BlochWigner_lob_inv</code> — <code>D(1/z) = −D(z)</code> for <code>z.im ≠ 0</code></li>
+<li><code>QOU.Archimedean.BlochWigner_lob_conj</code> — <code>D(z̄) = −D(z)</code></li>
+<li><code>QOU.Archimedean.BlochWigner_lob_conj_inv</code> — <code>D(conj (1/z)) = D(z)</code></li>
+<li>bridge: <code>cubic_one_sub</code>, <code>eq_neg_one_sub_cube</code>, <code>xOf_mul_self</code>,
+<code>xOf_eq_one_div_sq</code>, <code>one_sub_one_div_xOf</code>, <code>one_sub_re_pos</code>,
+<code>ohtsuki_sum_im_eq_three_blochWigner</code> <strong>(B)</strong>,
+<code>two_pi_mul_re_of_div_two_pi_I</code>, <code>two_pi_re_zeta_eq_three_blochWigner</code>,
+<code>saddle_root_conj_inv</code>, <code>conj_inv_im_pos</code>, <code>conj_inv_is_five_two_shape</code>,
+<code>volume_conjecture_five_two_wired</code></li>
+</ul>
+<h2>⚠ The hypothesis that was FALSE</h2>
+<p>The old (B) statement carried, as <code>_hinv</code>,</p>
+<pre><code>∀ z ≠ 0, Im Li₂(z) + Im Li₂(1/z) = −2·arg(1−z)·log‖z‖
+</code></pre>
+<p>described in the docstring as "the inversion formula". It is not. Euler's
+inversion has imaginary part <code>−log‖z‖·arg(−z)</code>. Measured at 40 dps against
+<code>mpmath.polylog</code>, the discharged form is off by <code>−2.97e-1</code> at <code>y₀</code>, <code>−9.17e-2</code>
+at <code>x₀</code>, <code>−7.25e-3</code> at <code>x₀y₀</code>. It is also inconsistent with the sibling
+hypothesis <code>_hbw</code>, which already pins <code>Im Li₂</code> completely — so the <code>sorry</code> was
+guarding a hypothesis set no dilogarithm satisfies. <strong>Removed, not replaced:</strong>
+the correct inversion is derivable from <code>_hbw</code> plus <code>D(1/z) = −D(z)</code>, so the
+theorem now needs one identity where it claimed to need two.</p>
+<h2>Two other wrong claims in the old docstrings</h2>
+<ul>
+<li>"step 4 … using <code>D(x₀) = D(y₀)</code> and <code>D(x₀y₀) = D(y₀)/2</code>". The second is
+<strong>not needed</strong> — <code>D(x₀y₀)</code> cancels against itself between the <code>Li₂(x₀y₀)</code> and
+<code>Li₂(1/(x₀y₀))</code> terms. (It is true; measured to 50 dps. It is just not on the
+path.)</li>
+<li><code>one_sub_one_div_xOf</code> (<code>1 − 1/x₀ = 1/(1−y)</code>) was drafted as needing the cubic
+in the form <code>w³ = w − 1</code>. It needs no cubic at all: it is
+<code>one_sub_inv_mobius</code>, the Möbius 3-cycle applied twice.</li>
+</ul>
+<h2>The proof, for the next reader</h2>
+<p>Put <code>w = 1 − y</code>. The cubic says <code>w³ = w − 1</code>, and then every one of Ohtsuki's
+five arguments is <code>±w^k</code>:</p>
+<pre><code>x₀y₀ = −w      y₀ = −w³      x₀ = 1/w²      1 − 1/x₀ = 1/w
+</code></pre>
+<p>so each <code>log‖·‖</code> is an integer times <code>log‖w‖</code> and each <code>arg</code> an integer times
+<code>arg w</code>. <code>D</code> gives <code>3·D(y₀)</code>; the <code>arg</code>·<code>log</code> corrections carry coefficients
+<code>−1 − 3 + 6 − 2 = 0</code>.</p>
+<p>The one non-algebraic input is <code>Re(1 − y₀) > 0</code> (<code>one_sub_re_pos</code>), which pins
+<code>w</code> to the fourth quadrant so <code>arg w ∈ (−π/2, 0)</code>. Eliminating <code>Im</code> from
+<code>w³ − w + 1 = 0</code> gives <code>8s³ − 2s − 1 = 0</code> for <code>s = Re w</code>, and that has no root
+with <code>s ≤ 0</code> because <code>8r³ − 2r + 1 = 2r(2r−1)² + 8(r−¼)² + ½ > 0</code> for <code>r ≥ 0</code>.</p>
+<h2>(D)</h2>
+<p><code>hvol</code> is discharged. <code>FiveTwoTriangulation</code> lives at <code>y₊</code>, the upper root of
+the <strong>saddle</strong> cubic; Ohtsuki's <code>y₀</code> is a root of the <strong>reciprocal</strong> cubic.
+<code>y₊ = conj (1/y₀)</code> (checked to 40 dps, difference exactly 0), and
+<code>BlochWigner_lob_conj_inv</code> gives <code>D(y₊) = D(y₀)</code>. <code>volume_conjecture_five_two_wired</code>
+takes <code>[FiveTwoTriangulation (conj (1/y)) vol]</code>; <code>conj_inv_is_five_two_shape</code>
+proves that shape satisfies both of the class's side conditions, so the instance
+is asked only for the geometric content.</p>
+<h2>Priority 3 — putting the two new MathlibExt bricks to work</h2>
+<p><strong><code>ExponentialGrowthRate.tendsto_log_div_of_sandwich</code> — CONSUMED.</strong>
+<code>QOU/Knot/WhiteheadLinkScaffold.tendsto_log_norm_whiteheadLinkKashaev_of_majorant</code>
+now calls it instead of hand-rolling the squeeze. The instantiation is
+<code>m = majorant/N^p</code>, <code>S = ‖J_N‖</code>, <code>c = N^p</code>: <code>m ≤ S</code> is exactly
+<code>VdVWhiteheadLemma4.phase_cost</code>, <code>S ≤ c·m</code> is exactly the sorry-free
+<code>norm_whiteheadLinkKashaev_le</code>. Statement unchanged; still sorry-free; all five
+downstream modules recompile. Note the direction: the lemma wants the <em>small</em>
+side's rate and here the <em>large</em> side's is what is known, so the known side is
+divided by <code>N^p</code> to land in the <code>m</code> slot — free, because <code>log(N^p)/N → 0</code> is
+the same sub-exponentiality the <code>c</code> slot wants.</p>
+<p><strong><code>HalfPlaneNonCancellation.cos_mul_sum_norm_le_norm_sum</code> — NO CONSUMER; does
+not fit.</strong> Reported rather than forced.</p>
+<ul>
+<li>The only place in the corpus with <code>norm_sum_le</code> on a sum whose lower bound is
+open is <code>WhiteheadLinkScaffold:115</code>. Its outer Fresnel phase is
+<code>θ_n = −n(n+1−N)π/(2N)</code>, which sweeps <code>(N−1)²π/(8N) ≈ Nπ/8</code> radians —
+<strong>unbounded</strong>. Measured arc covered mod 2π: 135.0° (N=8), 303.8° (N=32),
+340.3° (N=128), 349.5° (N=256), i.e. → 360°. A half-plane hypothesis needs
+<code>α ≳ 175°</code>, where <code>cos α &#x3C; 0</code> and the conclusion is vacuous.</li>
+<li>The <em>inner</em> sums, which the module's docstring claimed the lemma "settles
+outright", are already sums of real positive terms in the corpus's own
+transcription (<code>whiteheadTerm_pos</code>, <code>whiteheadLink_inner_pos</code>), so
+<code>‖Σ‖ = Σ‖·‖</code> on the nose and a <code>cos α</code> factor buys nothing.</li>
+<li>A conditional "phases half-plane-confined ⟹ VdVWhiteheadLemma4" was
+deliberately <strong>not</strong> written: its hypothesis is measured false, so it would
+be vacuous content dressed as progress.</li>
+</ul>
+<p>The measurement is recorded in the module header instead — it closes the
+elementary route, which is worth more than a bridge nobody can cross.</p>
+<h2>Two stale docstring claims corrected</h2>
+<ul>
+<li><code>QOU/Knot/WhiteheadVolumeConjecture.lean</code> said (twice) that
+<code>whitehead_volume_conjecture</code> is "state-and-queued (<code>sorry</code> + Ref)" / "the one
+honest <code>sorry</code> here". <strong>There is no <code>sorry</code> token in that file</strong> — the proof
+is <code>exact hi.limit</code> from a §3b class carrier. A corpus <code>sorry</code>-audit reads the
+old wording as a hit and a reader hunting the gap looks in the wrong place.</li>
+<li><code>QOU/MathlibExt/HalfPlaneNonCancellation.lean</code> claimed the lemma "settles the
+inner sums outright and isolates the outer one" — see above; neither half was
+a gain.</li>
+</ul>
+
+</section>
+</body>
+</html>

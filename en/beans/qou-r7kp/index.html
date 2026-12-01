@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session: trLim/wtrace faithfulness -- the negative at the carrier (qou-r7kp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r7kp",
+  "dcterms:title": "Session: trLim/wtrace faithfulness -- the negative at the carrier",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T14:15:29Z",
+  "dcterms:modified": "2026-09-26T14:16:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r7kp--session-trlimwtrace-faithfulness-the-negative-at-t.md"
+  },
+  "dcterms:description": "## Result (2026-09-26, PR #7458)\n\n`trLim` is **NOT faithful**, sorry-free, and neither is `wtrace` on `H_3(q)`.\nBoth statements are new; the mathematics behind them was already settled.\n\n```lean\nOcneanuTraceNotFaithful.exists_nonzero_wtrace_orthogonal :\n  ∃ x : Hecke ℝ q q⁻¹ 2, x ≠ 0 ∧ ∀ b, wtrace q hq0 hq2 2 (x * b) = 0\nHeckeColimitNotFaithful.exists_nonzero_trLim_orthogonal :\n  ∃ a : HeckeLim ℝ q q⁻¹, a ≠ 0 ∧ ∀ c, trLim q hq0 hq2 hq21 hgen (a * c) = 0\nHeckeColimitNotFaithful.not_isFaithful_trLim\n```\n\nPlus the notion itself, which the corpus did not have at this carrier:\n`MathlibExt/MarkovTraceRadical.lean` — `rad`, `IsFaithful`, two-sided ideal,\n`one_notMem_rad` (proper, from `tr 1 = 1`), `tr_mul_gen_sub_z_of_mem` ((T3) read\nas ORTHOGONALITY: `g n − z•1` ⊥ `H n`), and the lifting chain\n`tr_mul_sandwich_of_orthogonal` → `tr_mul_eq_zero_of_mem_sup` →\n`tr_mul_eq_zero_of_mem_shiftedUpTo` → `mem_rad_of_exhausted`.\n\n## This was an ASSEMBLY, and that is the finding\n\nA six-path corpus-grep (path 0 unavailable — `paper-assistant` MCP failed to\nconnect, so grep-strength not graph-strength) found the mathematics **settled and\nsorry-free on `main`**: the form is degenerate on `H_n` at convention D\n(`QBeta/MarkovGramDegenerate.lean`, `det G = 0` exactly), the radical is exactly\nthe `ℓ(λ) ≥ 3` blocks with corank `n! − Catalan n`, and `H_n/rad ≅ TL_n` exists\nas a Lean object on which the form **is** nondegenerate\n(`QBeta/MarkovTraceQuotient.quot_pairing_nondegenerate`). `qou-vndn` is\n**scrapped** with the scope-(b) exclusion; `qou-phlk` is **completed** as the\nadjudication of the `H_∞` over-claim.\n\n**What was missing was the statement about the carriers the tower results use.**\nFour Lean docstrings say so in terms (`HeckeColimitFaithful:40`,\n`HeckeColimitMarkovTrace:69`, `HeckeTowerStrict:59`, `HeckeInclInjective:53`).\n\nI had started building the negative from scratch — an explicit 3-strand\nantisymmetriser `κ = q³ − q²(g₀+g₁) + q(g₀g₁+g₁g₀) − g₀g₁g₀` with `κ·g_i =\n−q⁻¹·κ` and `tr κ = 0` at `z = q³/(q²+1)`, all verified by hand. **Dropped.** It\nwould have been a longer route to a weaker result, since `wtrace` is *defined* as\nthe Frobenius sum (`wtrace_apply` is `rfl`) and\n`ocneanuWeight_conventionD_eq_zero_of_three_rows` is unconditional, so the\nnegative is three lines given the corpus.\n\n## Two traps worth carrying forward\n\n1. **\"Faithful\" is a three-way homonym here** — trace-form nondegeneracy (this),\n   injectivity of a tower inclusion (`heckeIncl`/`ofLim`, proved yesterday, the\n   OPPOSITE answer), and faithfulness of the braid representation (Jones 1985, a\n   conjecture in the held library). A grep for it mixes all three.\n2. **`towerSpan_heckeColimit` is a `theorem`, not an `instance`** — it must be\n   supplied by `haveI` before any `[TowerSpan T]` consumer will elaborate.\n\n## Scope\n\nConvention **D** throughout, `ℝ`, and the four genericity hypotheses `wtrace`\nalready carries — none added. Under the excised convention C the three-row weight\nis nonzero, `G` is invertible, and the verdict inverts. `det G = 0` is exact, not\nill-conditioning.\n\n## Verification\n\n`lean -DautoImplicit=false -s 65536` exit 0 on all three files; `#print axioms`\non all fifteen declarations `[propext, Classical.choice, Quot.sound]`; six\nmutants, all required to fail and all do. Content sweep NOT run (needs ~2.3 GB\nshadow, ~1.2 GB free disk) — these are library modules with no `.qa.json`, so\n`lean`-direct plus the axiom audit is the whole gate available here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-r7kp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Session: trLim/wtrace faithfulness -- the negative at the carrier</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r7kp--session-trlimwtrace-faithfulness-the-negative-at-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r7kp--session-trlimwtrace-faithfulness-the-negative-at-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r7kp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T14:15:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T14:16:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result (2026-09-26, PR #7458)</h2>
+<p><code>trLim</code> is <strong>NOT faithful</strong>, sorry-free, and neither is <code>wtrace</code> on <code>H_3(q)</code>.
+Both statements are new; the mathematics behind them was already settled.</p>
+<pre><code class="language-lean">OcneanuTraceNotFaithful.exists_nonzero_wtrace_orthogonal :
+  ∃ x : Hecke ℝ q q⁻¹ 2, x ≠ 0 ∧ ∀ b, wtrace q hq0 hq2 2 (x * b) = 0
+HeckeColimitNotFaithful.exists_nonzero_trLim_orthogonal :
+  ∃ a : HeckeLim ℝ q q⁻¹, a ≠ 0 ∧ ∀ c, trLim q hq0 hq2 hq21 hgen (a * c) = 0
+HeckeColimitNotFaithful.not_isFaithful_trLim
+</code></pre>
+<p>Plus the notion itself, which the corpus did not have at this carrier:
+<code>MathlibExt/MarkovTraceRadical.lean</code> — <code>rad</code>, <code>IsFaithful</code>, two-sided ideal,
+<code>one_notMem_rad</code> (proper, from <code>tr 1 = 1</code>), <code>tr_mul_gen_sub_z_of_mem</code> ((T3) read
+as ORTHOGONALITY: <code>g n − z•1</code> ⊥ <code>H n</code>), and the lifting chain
+<code>tr_mul_sandwich_of_orthogonal</code> → <code>tr_mul_eq_zero_of_mem_sup</code> →
+<code>tr_mul_eq_zero_of_mem_shiftedUpTo</code> → <code>mem_rad_of_exhausted</code>.</p>
+<h2>This was an ASSEMBLY, and that is the finding</h2>
+<p>A six-path corpus-grep (path 0 unavailable — <code>paper-assistant</code> MCP failed to
+connect, so grep-strength not graph-strength) found the mathematics <strong>settled and
+sorry-free on <code>main</code></strong>: the form is degenerate on <code>H_n</code> at convention D
+(<code>QBeta/MarkovGramDegenerate.lean</code>, <code>det G = 0</code> exactly), the radical is exactly
+the <code>ℓ(λ) ≥ 3</code> blocks with corank <code>n! − Catalan n</code>, and <code>H_n/rad ≅ TL_n</code> exists
+as a Lean object on which the form <strong>is</strong> nondegenerate
+(<code>QBeta/MarkovTraceQuotient.quot_pairing_nondegenerate</code>). <code>qou-vndn</code> is
+<strong>scrapped</strong> with the scope-(b) exclusion; <code>qou-phlk</code> is <strong>completed</strong> as the
+adjudication of the <code>H_∞</code> over-claim.</p>
+<p><strong>What was missing was the statement about the carriers the tower results use.</strong>
+Four Lean docstrings say so in terms (<code>HeckeColimitFaithful:40</code>,
+<code>HeckeColimitMarkovTrace:69</code>, <code>HeckeTowerStrict:59</code>, <code>HeckeInclInjective:53</code>).</p>
+<p>I had started building the negative from scratch — an explicit 3-strand
+antisymmetriser <code>κ = q³ − q²(g₀+g₁) + q(g₀g₁+g₁g₀) − g₀g₁g₀</code> with <code>κ·g_i = −q⁻¹·κ</code> and <code>tr κ = 0</code> at <code>z = q³/(q²+1)</code>, all verified by hand. <strong>Dropped.</strong> It
+would have been a longer route to a weaker result, since <code>wtrace</code> is <em>defined</em> as
+the Frobenius sum (<code>wtrace_apply</code> is <code>rfl</code>) and
+<code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> is unconditional, so the
+negative is three lines given the corpus.</p>
+<h2>Two traps worth carrying forward</h2>
+<ol>
+<li><strong>"Faithful" is a three-way homonym here</strong> — trace-form nondegeneracy (this),
+injectivity of a tower inclusion (<code>heckeIncl</code>/<code>ofLim</code>, proved yesterday, the
+OPPOSITE answer), and faithfulness of the braid representation (Jones 1985, a
+conjecture in the held library). A grep for it mixes all three.</li>
+<li><strong><code>towerSpan_heckeColimit</code> is a <code>theorem</code>, not an <code>instance</code></strong> — it must be
+supplied by <code>haveI</code> before any <code>[TowerSpan T]</code> consumer will elaborate.</li>
+</ol>
+<h2>Scope</h2>
+<p>Convention <strong>D</strong> throughout, <code>ℝ</code>, and the four genericity hypotheses <code>wtrace</code>
+already carries — none added. Under the excised convention C the three-row weight
+is nonzero, <code>G</code> is invertible, and the verdict inverts. <code>det G = 0</code> is exact, not
+ill-conditioning.</p>
+<h2>Verification</h2>
+<p><code>lean -DautoImplicit=false -s 65536</code> exit 0 on all three files; <code>#print axioms</code>
+on all fifteen declarations <code>[propext, Classical.choice, Quot.sound]</code>; six
+mutants, all required to fail and all do. Content sweep NOT run (needs ~2.3 GB
+shadow, ~1.2 GB free disk) — these are library modules with no <code>.qa.json</code>, so
+<code>lean</code>-direct plus the axiom audit is the whole gate available here.</p>
+
+</section>
+</body>
+</html>

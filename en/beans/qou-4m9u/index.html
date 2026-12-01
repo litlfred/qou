@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which seminormal family is correct? python off-diagonal vs rust (braid defect 0.7315) (qou-4m9u)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4m9u",
+  "dcterms:title": "Which seminormal family is correct? python off-diagonal vs rust (braid defect 0.7315)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-31T03:29:28Z",
+  "dcterms:modified": "2026-08-31T03:34:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4m9u--which-seminormal-family-is-correct-python-off-diag.md"
+  },
+  "dcterms:description": "Blocks qou-sv7h step 2 and qou-i7ju. Evidence: PR #6337,\ndocs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md.\nDetector: computations/audits/ysn_braid_relation_audit.py (exit 1 today).\n\n## The question\n\n`hecke_core_legacy._build_ysn_matrices` and\n`pyhecke_native.seminormal_matrices_mpfr` return DIFFERENT matrices for the same\npartition and the same q. Only the Rust one satisfies the braid relation\n(2.005e-50 vs 0.7315, on 7 of 7 partitions, dims 2..16). Which is intended, and\nwhere exactly does the Python one go wrong?\n\n## What is already narrowed\n\n- **Not a precision problem.** 0.7315 is ~70% of matrix scale; float64 eps is\n  2.2e-16.\n- **Not the generator indexing.** Both index 0 -> sigma_1; python builds\n  `for k in range(1, n)`, rust documents \"sigma_1 .. sigma_{n-1}\". dim matches\n  the SYT count in both.\n- **Not sigma_1.** Both give diag(q, -1/q) and agree to 3e-17 (float64 floor)\n  on lambda=(4,2).\n- **Not the eigenvalues.** At lambda=(2,1) BOTH sigma_2 have trace h and\n  determinant -1, so both are individually valid Hecke generators.\n- **It IS the off-diagonal.** py 0.9835938505 vs rust 0.8675840670, with\n  diagonals (-0.1039637101, 0.3130240088) vs (-0.4036277384, 0.6126880371).\n- The defect is CONSTANT at 0.7315 across partitions and dims -> one formula,\n  not an accumulation.\n\n## Where to look\n\n`_build_ysn_matrices` around the axial-distance block:\n\n    a_rho = h / q_int(rho)\n    a_neg = h - a_rho\n    bsq   = a_rho * a_neg + 1.0\n    off   = math.sqrt(abs(bsq)) * (1.0 if bsq > 0 else -1.0)\n\nCheck `off` and the `rho` (axial distance) convention against Hoefsmit. Note\nrust's diagonal entry 0.6126880371 is EXACTLY z_D = q^3/(q^2+1), the canonical\nconvention-D Markov parameter -- suggesting the two builds may differ by a\nCONVENTION (C vs D) rather than by a bug, in which case the python one is a\nconvention-C artifact and is covered by the 2026-08-15 excision ruling. Test\nthat hypothesis before assuming an arithmetic slip.\n\n## Do not skip\n\n- Whichever family wins, `sdp_cross_channel.py` also consumes\n  `_build_ysn_matrices`, so the SDP term of binding_energy is in scope and has\n  NOT been assessed.\n- Landing a fix RE-RUNS 33 files' worth of downstream numbers. Report what\n  moved, per file, before merging.\n\n\n## SETTLED 2026-08-31 — derived, not argued. Python matches NO solution.\n\nFix sigma_1 = diag(q,-1/q) (both agree exactly), write sigma_2 = [[a,b],[b,h-a]]\n(trace forced to h by the quadratic relation), impose BRAID + det=-1, solve.\n\nEXACTLY THREE SOLUTIONS:\n    a = q,               b = 0                                  (degenerate/reducible)\n    a = -1/(q(q^2+1)),   b = +sqrt(q^4+q^2+1)/(q^2+1)           (the irrep)\n    a = -1/(q(q^2+1)),   b = -sqrt(q^4+q^2+1)/(q^2+1)           (same, basis sign)\n\nAt q0: a = -0.4036277383, b = 0.8675840670.\n\n  RUST matches exactly.\n  PYTHON matches NONE. Its a = -0.1039637101 = -h/[2]_q is not a solution.\n  ratio a_correct/a_python = 1/(q(q-1)(q+1)).\n\n**The convention-C-vs-D hypothesis I flagged is REFUTED, and that matters.**\nA convention would yield SOME valid representation. Python's value satisfies\nneither branch, so no convention makes it one. This is a defect in\n_build_ysn_matrices, not a convention mismatch.\n\nLOCATION: `a_rho = h / q_int(rho)` -- diagonal computed as h over a q-integer of\nthe axial distance. Correct entry is -1/(q(q^2+1)), which is not of that shape.\nThe companion `bsq = a_rho*a_neg + 1` is CORRECT (it is exactly det=-1), so b is\nright given a, and `a` is the single error -- consistent with the measured defect\nbeing CONSTANT at 0.7315 across every partition and dimension.\n\nSTRUCTURAL BONUS: h - a = q^3/(q^2+1) = z_D EXACTLY -- the canonical convention-D\nMarkov parameter, arising as a FORCED consequence of the braid relation rather\nthan as a convention choice. Independent corroboration that D is what the algebra\nselects. Worth carrying to qou-cds1 / qou-t9r1.\n\nNOT settled: nothing re-run with the correct family. Which downstream numbers\nmove is qou-sv7h step 2, still gating qou-i7ju."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4m9u/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Which seminormal family is correct? python off-diagonal vs rust (braid defect 0.7315)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4m9u--which-seminormal-family-is-correct-python-off-diag.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4m9u--which-seminormal-family-is-correct-python-off-diag.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4m9u</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T03:29:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:34:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Blocks qou-sv7h step 2 and qou-i7ju. Evidence: PR #6337,
+docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md.
+Detector: computations/audits/ysn_braid_relation_audit.py (exit 1 today).</p>
+<h2>The question</h2>
+<p><code>hecke_core_legacy._build_ysn_matrices</code> and
+<code>pyhecke_native.seminormal_matrices_mpfr</code> return DIFFERENT matrices for the same
+partition and the same q. Only the Rust one satisfies the braid relation
+(2.005e-50 vs 0.7315, on 7 of 7 partitions, dims 2..16). Which is intended, and
+where exactly does the Python one go wrong?</p>
+<h2>What is already narrowed</h2>
+<ul>
+<li><strong>Not a precision problem.</strong> 0.7315 is ~70% of matrix scale; float64 eps is
+2.2e-16.</li>
+<li><strong>Not the generator indexing.</strong> Both index 0 -> sigma_1; python builds
+<code>for k in range(1, n)</code>, rust documents "sigma_1 .. sigma_{n-1}". dim matches
+the SYT count in both.</li>
+<li><strong>Not sigma_1.</strong> Both give diag(q, -1/q) and agree to 3e-17 (float64 floor)
+on lambda=(4,2).</li>
+<li><strong>Not the eigenvalues.</strong> At lambda=(2,1) BOTH sigma_2 have trace h and
+determinant -1, so both are individually valid Hecke generators.</li>
+<li><strong>It IS the off-diagonal.</strong> py 0.9835938505 vs rust 0.8675840670, with
+diagonals (-0.1039637101, 0.3130240088) vs (-0.4036277384, 0.6126880371).</li>
+<li>The defect is CONSTANT at 0.7315 across partitions and dims -> one formula,
+not an accumulation.</li>
+</ul>
+<h2>Where to look</h2>
+<p><code>_build_ysn_matrices</code> around the axial-distance block:</p>
+<pre><code>a_rho = h / q_int(rho)
+a_neg = h - a_rho
+bsq   = a_rho * a_neg + 1.0
+off   = math.sqrt(abs(bsq)) * (1.0 if bsq > 0 else -1.0)
+</code></pre>
+<p>Check <code>off</code> and the <code>rho</code> (axial distance) convention against Hoefsmit. Note
+rust's diagonal entry 0.6126880371 is EXACTLY z_D = q^3/(q^2+1), the canonical
+convention-D Markov parameter -- suggesting the two builds may differ by a
+CONVENTION (C vs D) rather than by a bug, in which case the python one is a
+convention-C artifact and is covered by the 2026-08-15 excision ruling. Test
+that hypothesis before assuming an arithmetic slip.</p>
+<h2>Do not skip</h2>
+<ul>
+<li>Whichever family wins, <code>sdp_cross_channel.py</code> also consumes
+<code>_build_ysn_matrices</code>, so the SDP term of binding_energy is in scope and has
+NOT been assessed.</li>
+<li>Landing a fix RE-RUNS 33 files' worth of downstream numbers. Report what
+moved, per file, before merging.</li>
+</ul>
+<h2>SETTLED 2026-08-31 — derived, not argued. Python matches NO solution.</h2>
+<p>Fix sigma_1 = diag(q,-1/q) (both agree exactly), write sigma_2 = [[a,b],[b,h-a]]
+(trace forced to h by the quadratic relation), impose BRAID + det=-1, solve.</p>
+<p>EXACTLY THREE SOLUTIONS:
+a = q,               b = 0                                  (degenerate/reducible)
+a = -1/(q(q^2+1)),   b = +sqrt(q^4+q^2+1)/(q^2+1)           (the irrep)
+a = -1/(q(q^2+1)),   b = -sqrt(q^4+q^2+1)/(q^2+1)           (same, basis sign)</p>
+<p>At q0: a = -0.4036277383, b = 0.8675840670.</p>
+<p>RUST matches exactly.
+PYTHON matches NONE. Its a = -0.1039637101 = -h/[2]_q is not a solution.
+ratio a_correct/a_python = 1/(q(q-1)(q+1)).</p>
+<p><strong>The convention-C-vs-D hypothesis I flagged is REFUTED, and that matters.</strong>
+A convention would yield SOME valid representation. Python's value satisfies
+neither branch, so no convention makes it one. This is a defect in
+_build_ysn_matrices, not a convention mismatch.</p>
+<p>LOCATION: <code>a_rho = h / q_int(rho)</code> -- diagonal computed as h over a q-integer of
+the axial distance. Correct entry is -1/(q(q^2+1)), which is not of that shape.
+The companion <code>bsq = a_rho*a_neg + 1</code> is CORRECT (it is exactly det=-1), so b is
+right given a, and <code>a</code> is the single error -- consistent with the measured defect
+being CONSTANT at 0.7315 across every partition and dimension.</p>
+<p>STRUCTURAL BONUS: h - a = q^3/(q^2+1) = z_D EXACTLY -- the canonical convention-D
+Markov parameter, arising as a FORCED consequence of the braid relation rather
+than as a convention choice. Independent corroboration that D is what the algebra
+selects. Worth carrying to qou-cds1 / qou-t9r1.</p>
+<p>NOT settled: nothing re-run with the correct family. Which downstream numbers
+move is qou-sv7h step 2, still gating qou-i7ju.</p>
+
+</section>
+</body>
+</html>

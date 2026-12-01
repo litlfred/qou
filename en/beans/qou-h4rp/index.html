@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSK/Identity-I registry rows were stale: all four are sorry-free unconditionally (qou-h4rp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h4rp",
+  "dcterms:title": "RSK/Identity-I registry rows were stale: all four are sorry-free unconditionally",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T20:04:00Z",
+  "dcterms:modified": "2026-08-25T20:04:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4rp--rskidentity-i-registry-rows-were-stale-all-four-ar.md"
+  },
+  "dcterms:description": "## MEASURED 2026-08-25 — the four `sorryAx` rows were STALE; all are clean\n\nTask was \"verify the 5 remaining registry modules (70 builds); low value, four of\nseven entries are `sorryAx` by design.\" **That prediction was mine and it was wrong.**\nThe build took 753 s (70/70 exit 0) and overturned the registry.\n\n**All four supposedly-known-bad entries are sorry-free**, and so are their\nUNCONDITIONAL forms:\n- `OVTopAssembly.sum_numSYT_sq_eq_factorial`  (`Σ_λ #SYT(λ)² = n!`)\n- `RSKBurnsideDischarge.rskBurnsideHolds`\n- `PlancherelNormalisation.sum_sytDim_sq_eq_factorial`\n- `PlancherelNormalisation.nuV_top_closed_form_unconditional`\n\nCause: the in-repo Robinson–Schensted development — **40 `QOU.Mathlib.Schensted*`\nfiles, 5 sorry tokens between them**, landed via PR #5745 — plus the keystone\ninstance. Nobody noticed because the gate needed a 70-module build to run, so the\nregistry kept asserting a gap that had already closed.\n\n## `clean` alone was NOT sufficient evidence, and I treated it as a red flag\n\nAll four carry `[SnIsotypicSpechtSplit ℚ]`, so each proves an IMPLICATION.\n`#print axioms` cannot see an undischarged instance hypothesis — a declaration can\ngo `sorryAx` -> `clean` with ZERO new mathematics by moving the obligation into a\nclass binder (§3b-cond; \"conditional-proved ≠ premise-established\"). Checked three\nways before believing it:\n1. the instance `instSnIsotypicSpechtSplit` is itself sorry-free — yes;\n2. each theorem composed with the ambient instance is sorry-free — yes, all four;\n3. the composition elaborated with **exit 0**. This one matters: a draft that failed\n   to elaborate reported `sorryAx` from *error recovery*, which is not a finding and\n   would have been misread as a defect.\n\n## Hardening added\n\nPinned `instSnIsotypicSpechtSplit` in the registry. The four theorems being `clean`\nis **not** self-sustaining: they are conditional, so they stay green even if the\ninstance is weakened or acquires a `sorry`. The instance is the only place such a\nregression can be caught.\n\n## Still open (unchanged)\n\nRETRACTED — see the correction appended below. (Original text: \"The Specht\ncore still carries ~500 sorry tokens across 36 modules\"; the four\nheadline results simply do not route through them. Getting to zero repo-wide\nremains the multi-session program in\n`docs/scope/2026-06-24-identity-i-plancherel-snrep-infra-program.md`.\n\n## Correction for that scope doc\n\nIt records the rep-theory route as blocked by \"`RepresentationTheory` oleans absent\n+ unfetchable\". Those oleans are now present (30, incl. `Maschke`, `Character`,\n`FDRep`). The route is **still** blocked, but for a deeper reason: Mathlib at this\ntoolchain has `FDRep.char_orthonormal` yet **no** `Irrep` type, no completeness, no\nregular-rep decomposition — so `Σ dim² = |G|` is not available off the shelf.\nFetching oleans does not unblock it, and a future reader of that doc would think it\ndoes.\n\n\n## RETRACTION 2026-08-25 — the \"~500 sorry tokens\" figure was mine and was wrong\n\nIt counted the WORD `sorry` in comments and docstrings. Re-measured with a\ncomment-stripping parser, validated by a 7-case selftest (term-mode, tactic-mode,\nline comment, block comment, docstring, `sorryAx` mention):\n\n**The QOU Lean tree has ZERO `sorry` in code across all 2200 files.** Also zero\n`sorryAx` and zero `: True :=`. `SpechtStandardBasisCore` supplied 101 of the\nphantom hits and has none; its docstring says \"its single honest straightening\nstub\" and I read past that too.\n\nThe real residual assumption surface is **24 `axiom` declarations in 15 files**\nplus **1 `native_decide`** — the vector a sorry count cannot see. Clusters:\nHecke/Markov trace 7, SDP 5, Hoefsmit 3, central idempotents 3, analysis 4, misc 2."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-h4rp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RSK/Identity-I registry rows were stale: all four are sorry-free unconditionally</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4rp--rskidentity-i-registry-rows-were-stale-all-four-ar.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h4rp--rskidentity-i-registry-rows-were-stale-all-four-ar.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h4rp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T20:04:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T20:04:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>MEASURED 2026-08-25 — the four <code>sorryAx</code> rows were STALE; all are clean</h2>
+<p>Task was "verify the 5 remaining registry modules (70 builds); low value, four of
+seven entries are <code>sorryAx</code> by design." <strong>That prediction was mine and it was wrong.</strong>
+The build took 753 s (70/70 exit 0) and overturned the registry.</p>
+<p><strong>All four supposedly-known-bad entries are sorry-free</strong>, and so are their
+UNCONDITIONAL forms:</p>
+<ul>
+<li><code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code>  (<code>Σ_λ #SYT(λ)² = n!</code>)</li>
+<li><code>RSKBurnsideDischarge.rskBurnsideHolds</code></li>
+<li><code>PlancherelNormalisation.sum_sytDim_sq_eq_factorial</code></li>
+<li><code>PlancherelNormalisation.nuV_top_closed_form_unconditional</code></li>
+</ul>
+<p>Cause: the in-repo Robinson–Schensted development — <strong>40 <code>QOU.Mathlib.Schensted*</code>
+files, 5 sorry tokens between them</strong>, landed via PR #5745 — plus the keystone
+instance. Nobody noticed because the gate needed a 70-module build to run, so the
+registry kept asserting a gap that had already closed.</p>
+<h2><code>clean</code> alone was NOT sufficient evidence, and I treated it as a red flag</h2>
+<p>All four carry <code>[SnIsotypicSpechtSplit ℚ]</code>, so each proves an IMPLICATION.
+<code>#print axioms</code> cannot see an undischarged instance hypothesis — a declaration can
+go <code>sorryAx</code> -> <code>clean</code> with ZERO new mathematics by moving the obligation into a
+class binder (§3b-cond; "conditional-proved ≠ premise-established"). Checked three
+ways before believing it:</p>
+<ol>
+<li>the instance <code>instSnIsotypicSpechtSplit</code> is itself sorry-free — yes;</li>
+<li>each theorem composed with the ambient instance is sorry-free — yes, all four;</li>
+<li>the composition elaborated with <strong>exit 0</strong>. This one matters: a draft that failed
+to elaborate reported <code>sorryAx</code> from <em>error recovery</em>, which is not a finding and
+would have been misread as a defect.</li>
+</ol>
+<h2>Hardening added</h2>
+<p>Pinned <code>instSnIsotypicSpechtSplit</code> in the registry. The four theorems being <code>clean</code>
+is <strong>not</strong> self-sustaining: they are conditional, so they stay green even if the
+instance is weakened or acquires a <code>sorry</code>. The instance is the only place such a
+regression can be caught.</p>
+<h2>Still open (unchanged)</h2>
+<p>RETRACTED — see the correction appended below. (Original text: "The Specht
+core still carries ~500 sorry tokens across 36 modules"; the four
+headline results simply do not route through them. Getting to zero repo-wide
+remains the multi-session program in
+<code>docs/scope/2026-06-24-identity-i-plancherel-snrep-infra-program.md</code>.</p>
+<h2>Correction for that scope doc</h2>
+<p>It records the rep-theory route as blocked by "<code>RepresentationTheory</code> oleans absent</p>
+<ul>
+<li>unfetchable". Those oleans are now present (30, incl. <code>Maschke</code>, <code>Character</code>,
+<code>FDRep</code>). The route is <strong>still</strong> blocked, but for a deeper reason: Mathlib at this
+toolchain has <code>FDRep.char_orthonormal</code> yet <strong>no</strong> <code>Irrep</code> type, no completeness, no
+regular-rep decomposition — so <code>Σ dim² = |G|</code> is not available off the shelf.
+Fetching oleans does not unblock it, and a future reader of that doc would think it
+does.</li>
+</ul>
+<h2>RETRACTION 2026-08-25 — the "~500 sorry tokens" figure was mine and was wrong</h2>
+<p>It counted the WORD <code>sorry</code> in comments and docstrings. Re-measured with a
+comment-stripping parser, validated by a 7-case selftest (term-mode, tactic-mode,
+line comment, block comment, docstring, <code>sorryAx</code> mention):</p>
+<p><strong>The QOU Lean tree has ZERO <code>sorry</code> in code across all 2200 files.</strong> Also zero
+<code>sorryAx</code> and zero <code>: True :=</code>. <code>SpechtStandardBasisCore</code> supplied 101 of the
+phantom hits and has none; its docstring says "its single honest straightening
+stub" and I read past that too.</p>
+<p>The real residual assumption surface is <strong>24 <code>axiom</code> declarations in 15 files</strong>
+plus <strong>1 <code>native_decide</code></strong> — the vector a sorry count cannot see. Clusters:
+Hecke/Markov trace 7, SDP 5, Hoefsmit 3, central idempotents 3, analysis 4, misc 2.</p>
+
+</section>
+</body>
+</html>

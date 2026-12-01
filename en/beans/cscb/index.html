@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: repair content-sibling .lean standalone-compile breakage (~300+ files, ~57%) (cscb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cscb",
+  "dcterms:title": "EPIC: repair content-sibling .lean standalone-compile breakage (~300+ files, ~57%)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-06-28T16:00:00Z",
+  "dcterms:modified": "2026-09-13T18:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cscb--epic-content-sibling-compile-breakage.md"
+  },
+  "dcterms:description": "A `lake env lean` sweep over all **892** content-block `.lean` siblings\n(`content/quantum-observable-universe/**/*.lean` outside the `lean/` package)\nfound **~57% do not compile standalone**. These files live OUTSIDE the\nCI-built `lake build QOU` target, so they were never compile-checked and\naccumulated breakage over many PRs.\n\n**This is now gated forward:** PR #2964 adds a diff-scoped\n`content-sibling-compile` CI job (`lake env lean` on changed content-siblings)\nso NEW breakage is blocked. This epic remediates the EXISTING backlog.\n\n## Confirmed failure categories (genuine, diverse — not a harness artifact)\n- **missing-import / unknown-decl** — e.g. `Unknown constant Nat.factorial`\n  (needs `import Mathlib.Data.Nat.Factorial.Basic`); files with *no imports at all*.\n- **bad/renamed import** — module split at the pinned Mathlib rev (e.g.\n  `Mathlib.LinearAlgebra.Dimension` → `.Dimension.Finrank`; `Mathlib.Tactic.Omega`\n  doesn't exist — `omega` is core).\n- **orphaned body / syntax** — `unexpected token 'section'/'/--'` from a prior\n  head-only comment-out leaving live proof bodies; stacked docstrings.\n- **needs-noncomputable** — `compiler IR check failed … LaurentPolynomial.T has no\n  executable code; mark noncomputable`.\n- **proof / type error** — genuine `unsolved goals` / `type mismatch`.\n\n## Method (mirror the vacuity tranche)\n1. Sweep (`/tmp/sweep-results.tsv`) → categorize (`/tmp/sweep-categorized.tsv`,\n   scratchpad `categorize.sh`): the full FAIL list + first-error per file.\n2. Cluster the FAILs by directory + category into file-disjoint work-units.\n3. Swarm: one high-quality agent per cluster — fix imports / restore orphaned\n   bodies / `noncomputable` / renamed modules; **verify each `lake env lean`\n   exit 0** before committing (cache is intact; do NOT `lake build`). No\n   audit-dodging; preserve the math (a `: True`/`sorry` workaround is a failure).\n4. Commit per-cluster; the diff-scoped CI gate confirms each fixed file.\n\n## Done when\nEvery content-sibling `.lean` compiles standalone (`lake env lean` exit 0), or\nthe residue is a small, documented set of genuinely-hard cases tracked as\nchild beans. Whole-tree `content-sibling-compile` could then be promoted from\ndiff-scoped to a full gate.\n\n(Exact file list + per-cluster children to be generated from the sweep once it\ncompletes — count was ~303 FAIL at 535/892 swept.)\n\n\n## 🟩 DONE — 938 of 938 compile, 0 RED (measured 2026-09-13, bean qou-g5sp)\n\nThis EPIC's **Done when** is:\n\n> Every content-sibling `.lean` compiles standalone (`lake env lean` exit 0), or\n> the residue is a small, documented set of genuinely-hard cases tracked as\n> child beans.\n\n**The first disjunct is met, with no residue.** `scripts/lean-content-sweep.sh`\nover every `content/**/*.lean` outside the `lean/` package trees, on `main`\n`16ccc3f7e2`:\n\n```\n=== swept 938, RED 0 ===\n```\n\n938 targets, every one `exit 0` with zero `: error:` lines. Per-file data:\n[`docs/audits/2026-09-13-content-sibling-compile-sweep.tsv`](../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv);\nwrite-up:\n[`2026-09-13-every-content-sibling-compiles-zero-red.md`](../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md).\n\n**Wider than this EPIC's own scope.** It counts 892 QOU siblings; the sweep\ncovers **938 across all three papers plus the visualizer** — QOU 902, UGB 22,\nfred2005 12, visualizer 2. The UGB and fred2005 siblings are reachable by\nneither this EPIC's original sweep nor `lean-library-sweep.py`, so no previous\ncount in the corpus spans them.\n\n## 🛑 The ~57 % is NOT shown to have been wrong — say which claim you mean\n\nThis measurement establishes that the population is green **now**. It does\n**not** re-run the 2026-06-28 `lake env lean` sweep, and is **no evidence at all\nabout it**. The likeliest reading is the boring one: this EPIC was right, and\nthe 2.5 months of repair work it set in motion — `qou-e7xv`'s five passes,\n`qou-0xrn`, `qou-8qby`, `qou-xdwp`, `qou-isps`, `qou-29pv` and siblings — closed\nit. That is the EPIC succeeding, not the EPIC being wrong.\n\n**What is defective is the title**, which still reads *\"~300+ files, ~57%\"* at\n`priority: high`. That one line is what an agent triaging the backlog sees, and\nit has been ~2.5 months stale against a population that is now entirely green —\nthe exact failure mode this repo's AGENTS.md is a monument to.\n\n## Why this green is not a silent skip\n\n- **Flags:** `-DautoImplicit=false -s 65536`, set by the script. A bare `lean`\n  does not read the lakefile and defaults `autoImplicit` *true*, which silently\n  auto-binds an unbound identifier instead of erroring — strictly weaker than\n  Lake (`qou-56qy`). This sweep does not have that hole; note the EPIC's own\n  original method (`lake env lean`) did not either.\n- **Positive control:** `theorem bogus : 1 = 2 := rfl` through the identical\n  command and `LEAN_PATH` returns **exit 1, 2 errors**. The harness reports RED\n  when RED exists.\n- 939 logs for 938 targets; no `lake` invoked, so the restored cache is intact.\n\n## Scope\n\nThe shadow rebuilt **260** library modules from source and trusted ~2532 whose\nolean postdates their source — the standing snapshot-conditionality of\n`qou-56qy`. **The companion run removes it:** the same container's\n`lean-library-sweep.py --all` judged **2836 of 2836** library modules with\n*nothing* trusted at **0 RED**, which is exactly that trusted population. So\nbetween the two runs no library module is assumed rather than compiled.\nResidual conditionality is against Mathlib only.\n\n## The forward half of this EPIC, restated\n\nIts §\"This is now gated forward\" says PR #2964 added a diff-scoped\n`content-sibling-compile` CI job, and its last line offers:\n\n> Whole-tree `content-sibling-compile` could then be promoted from diff-scoped\n> to a full gate.\n\nThe backlog that diff-scoping existed to avoid blocking on is now **empty**, so\nthe promotion is unblocked on its own terms. It is **not** actioned here, and\nthe reason is not this EPIC's to fix: every workflow in this repo is\n`workflow_dispatch`-only under the 2026-06-30 owner directive (Actions billing),\nreaffirmed 2026-08-09. A whole-tree gate in a workflow nothing triggers changes\nnothing. The live gate today is `scripts/lean-content-sweep.sh` run by hand,\nwired into `/prepare-merge` §4 and `prepare-merge-auto` Phases 1 and 4 — which\nis what a gate means under §\"QA is agent-owned; CI is a backup\".\n\nStatus → completed. If the owner wants the CI promotion tracked separately, it\nis a one-line workflow change gated on a billing decision they have already\nmade twice, not a remediation task."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/cscb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: repair content-sibling .lean standalone-compile breakage (~300+ files, ~57%)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cscb--epic-content-sibling-compile-breakage.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/cscb--epic-content-sibling-compile-breakage.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>cscb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-28T16:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T18:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>A <code>lake env lean</code> sweep over all <strong>892</strong> content-block <code>.lean</code> siblings
+(<code>content/quantum-observable-universe/**/*.lean</code> outside the <code>lean/</code> package)
+found <strong>~57% do not compile standalone</strong>. These files live OUTSIDE the
+CI-built <code>lake build QOU</code> target, so they were never compile-checked and
+accumulated breakage over many PRs.</p>
+<p><strong>This is now gated forward:</strong> PR #2964 adds a diff-scoped
+<code>content-sibling-compile</code> CI job (<code>lake env lean</code> on changed content-siblings)
+so NEW breakage is blocked. This epic remediates the EXISTING backlog.</p>
+<h2>Confirmed failure categories (genuine, diverse — not a harness artifact)</h2>
+<ul>
+<li><strong>missing-import / unknown-decl</strong> — e.g. <code>Unknown constant Nat.factorial</code>
+(needs <code>import Mathlib.Data.Nat.Factorial.Basic</code>); files with <em>no imports at all</em>.</li>
+<li><strong>bad/renamed import</strong> — module split at the pinned Mathlib rev (e.g.
+<code>Mathlib.LinearAlgebra.Dimension</code> → <code>.Dimension.Finrank</code>; <code>Mathlib.Tactic.Omega</code>
+doesn't exist — <code>omega</code> is core).</li>
+<li><strong>orphaned body / syntax</strong> — <code>unexpected token 'section'/'/--'</code> from a prior
+head-only comment-out leaving live proof bodies; stacked docstrings.</li>
+<li><strong>needs-noncomputable</strong> — <code>compiler IR check failed … LaurentPolynomial.T has no executable code; mark noncomputable</code>.</li>
+<li><strong>proof / type error</strong> — genuine <code>unsolved goals</code> / <code>type mismatch</code>.</li>
+</ul>
+<h2>Method (mirror the vacuity tranche)</h2>
+<ol>
+<li>Sweep (<code>/tmp/sweep-results.tsv</code>) → categorize (<code>/tmp/sweep-categorized.tsv</code>,
+scratchpad <code>categorize.sh</code>): the full FAIL list + first-error per file.</li>
+<li>Cluster the FAILs by directory + category into file-disjoint work-units.</li>
+<li>Swarm: one high-quality agent per cluster — fix imports / restore orphaned
+bodies / <code>noncomputable</code> / renamed modules; <strong>verify each <code>lake env lean</code>
+exit 0</strong> before committing (cache is intact; do NOT <code>lake build</code>). No
+audit-dodging; preserve the math (a <code>: True</code>/<code>sorry</code> workaround is a failure).</li>
+<li>Commit per-cluster; the diff-scoped CI gate confirms each fixed file.</li>
+</ol>
+<h2>Done when</h2>
+<p>Every content-sibling <code>.lean</code> compiles standalone (<code>lake env lean</code> exit 0), or
+the residue is a small, documented set of genuinely-hard cases tracked as
+child beans. Whole-tree <code>content-sibling-compile</code> could then be promoted from
+diff-scoped to a full gate.</p>
+<p>(Exact file list + per-cluster children to be generated from the sweep once it
+completes — count was ~303 FAIL at 535/892 swept.)</p>
+<h2>🟩 DONE — 938 of 938 compile, 0 RED (measured 2026-09-13, bean qou-g5sp)</h2>
+<p>This EPIC's <strong>Done when</strong> is:</p>
+<blockquote>
+<p>Every content-sibling <code>.lean</code> compiles standalone (<code>lake env lean</code> exit 0), or
+the residue is a small, documented set of genuinely-hard cases tracked as
+child beans.</p>
+</blockquote>
+<p><strong>The first disjunct is met, with no residue.</strong> <code>scripts/lean-content-sweep.sh</code>
+over every <code>content/**/*.lean</code> outside the <code>lean/</code> package trees, on <code>main</code>
+<code>16ccc3f7e2</code>:</p>
+<pre><code>=== swept 938, RED 0 ===
+</code></pre>
+<p>938 targets, every one <code>exit 0</code> with zero <code>: error:</code> lines. Per-file data:
+<a href="../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv"><code>docs/audits/2026-09-13-content-sibling-compile-sweep.tsv</code></a>;
+write-up:
+<a href="../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"><code>2026-09-13-every-content-sibling-compiles-zero-red.md</code></a>.</p>
+<p><strong>Wider than this EPIC's own scope.</strong> It counts 892 QOU siblings; the sweep
+covers <strong>938 across all three papers plus the visualizer</strong> — QOU 902, UGB 22,
+fred2005 12, visualizer 2. The UGB and fred2005 siblings are reachable by
+neither this EPIC's original sweep nor <code>lean-library-sweep.py</code>, so no previous
+count in the corpus spans them.</p>
+<h2>🛑 The ~57 % is NOT shown to have been wrong — say which claim you mean</h2>
+<p>This measurement establishes that the population is green <strong>now</strong>. It does
+<strong>not</strong> re-run the 2026-06-28 <code>lake env lean</code> sweep, and is <strong>no evidence at all
+about it</strong>. The likeliest reading is the boring one: this EPIC was right, and
+the 2.5 months of repair work it set in motion — <code>qou-e7xv</code>'s five passes,
+<code>qou-0xrn</code>, <code>qou-8qby</code>, <code>qou-xdwp</code>, <code>qou-isps</code>, <code>qou-29pv</code> and siblings — closed
+it. That is the EPIC succeeding, not the EPIC being wrong.</p>
+<p><strong>What is defective is the title</strong>, which still reads <em>"~300+ files, ~57%"</em> at
+<code>priority: high</code>. That one line is what an agent triaging the backlog sees, and
+it has been ~2.5 months stale against a population that is now entirely green —
+the exact failure mode this repo's AGENTS.md is a monument to.</p>
+<h2>Why this green is not a silent skip</h2>
+<ul>
+<li><strong>Flags:</strong> <code>-DautoImplicit=false -s 65536</code>, set by the script. A bare <code>lean</code>
+does not read the lakefile and defaults <code>autoImplicit</code> <em>true</em>, which silently
+auto-binds an unbound identifier instead of erroring — strictly weaker than
+Lake (<code>qou-56qy</code>). This sweep does not have that hole; note the EPIC's own
+original method (<code>lake env lean</code>) did not either.</li>
+<li><strong>Positive control:</strong> <code>theorem bogus : 1 = 2 := rfl</code> through the identical
+command and <code>LEAN_PATH</code> returns <strong>exit 1, 2 errors</strong>. The harness reports RED
+when RED exists.</li>
+<li>939 logs for 938 targets; no <code>lake</code> invoked, so the restored cache is intact.</li>
+</ul>
+<h2>Scope</h2>
+<p>The shadow rebuilt <strong>260</strong> library modules from source and trusted ~2532 whose
+olean postdates their source — the standing snapshot-conditionality of
+<code>qou-56qy</code>. <strong>The companion run removes it:</strong> the same container's
+<code>lean-library-sweep.py --all</code> judged <strong>2836 of 2836</strong> library modules with
+<em>nothing</em> trusted at <strong>0 RED</strong>, which is exactly that trusted population. So
+between the two runs no library module is assumed rather than compiled.
+Residual conditionality is against Mathlib only.</p>
+<h2>The forward half of this EPIC, restated</h2>
+<p>Its §"This is now gated forward" says PR #2964 added a diff-scoped
+<code>content-sibling-compile</code> CI job, and its last line offers:</p>
+<blockquote>
+<p>Whole-tree <code>content-sibling-compile</code> could then be promoted from diff-scoped
+to a full gate.</p>
+</blockquote>
+<p>The backlog that diff-scoping existed to avoid blocking on is now <strong>empty</strong>, so
+the promotion is unblocked on its own terms. It is <strong>not</strong> actioned here, and
+the reason is not this EPIC's to fix: every workflow in this repo is
+<code>workflow_dispatch</code>-only under the 2026-06-30 owner directive (Actions billing),
+reaffirmed 2026-08-09. A whole-tree gate in a workflow nothing triggers changes
+nothing. The live gate today is <code>scripts/lean-content-sweep.sh</code> run by hand,
+wired into <code>/prepare-merge</code> §4 and <code>prepare-merge-auto</code> Phases 1 and 4 — which
+is what a gate means under §"QA is agent-owned; CI is a backup".</p>
+<p>Status → completed. If the owner wants the CI promotion tracked separately, it
+is a one-line workflow change gated on a billing decision they have already
+made twice, not a remediation task.</p>
+
+</section>
+</body>
+</html>

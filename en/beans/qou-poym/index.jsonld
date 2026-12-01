@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-poym",
+  "dcterms:title": "Cite [habiro2002] at QOU.MassTheory.HabiroMagnitudeA3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:11Z",
+  "dcterms:modified": "2026-11-21T12:54:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-poym--cite-habiro2002-at-qoumasstheoryhabiromagnitudea3.md"
+  },
+  "dcterms:description": "HabiroMagnitudeA3.lean:61 uses key [habiro2002] while its own gloss names the colored-Jones-of-simple-links work, which is registered as habiro2000 (references.ts:6922). Dangling key variant — the gloss and the key denote different items.\n\nSource: `habiro2002` (bib key; PDF not committed to this repo)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done** (commit `0c381e85d`, branch `claude/cite-intake-drain-2026-11-21`, PR #8818, issue #8814). key matches gloss\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus stays in-progress until PR #8818 merges.\n\n## 2026-11-21 — PR #8818 merged\n\nThe cite-intake work above landed on main. Status set to completed."
+}

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable (qou-gkco)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gkco",
+  "dcterms:title": "Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-06T22:48:21Z",
+  "dcterms:modified": "2026-11-29T10:26:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gkco--add-the-missing-mathlib-complex-dilogarithm-contin.md"
+  },
+  "dcterms:description": "## Goal\n\nBuild the complex dilogarithm Mathlib lacks, in Mathlib style, so it can be\noffered upstream — and so the 5₂ saddle sum rule (`qou-0yqu`) stops being\nblocked on a missing special function.\n\n**Mathlib has no polylogarithm at all** (verified 2026-08-06: no `Polylog`,\nno `dilog`, no `Real.dilog`). This is a genuine gap in Mathlib, not just a\nQOU inconvenience — `Li₂` is standard special-function territory.\n\n## Landed so far (this bean's first brick)\n\n`QOU/MathlibExt/ComplexDilogarithm.lean` — lean-direct exit 0, sorry-free:\n\n- `cLiTwo z = ∑' k, z^(k+1)/((k:ℂ)+1)^2` — the defining series\n- `cLiTwo_zero`\n- `cLiTwo_term_norm_le` — `‖z^(k+1)/(k+1)²‖ ≤ ‖z‖^(k+1)`\n- `cLiTwo_summable` — convergence on the **open unit disc**\n\nWritten with **no QOU-specific imports** (Mathlib only), deliberately, so it\nstays upstreamable.\n\n## Remaining bricks, in dependency order\n\n1. **Analytic continuation past `|z| = 1`.** The series is the definition; the\n   function is not. Needed because `|y₁| = 1.52 > 1` at the 5₂ saddle.\n2. **Inversion formula** `Li₂ z + Li₂ (1/z) = −π²/6 − ½·log(−z)²`. The standard\n   route to `|z| > 1`, and probably the cheapest way to get (1) for the\n   specific arguments needed.\n3. **Complex Euler reflection** `Li₂ z + Li₂ (1−z) = π²/6 − log z · log(1−z)`.\n   This is the one that discharges `hrefl` in\n   `QOU.QBeta.FiveTwo.sum_reflection_of_branch`.\n4. **Agreement with the real theory** — `cLiTwo ∘ ofReal = LiTwo` on `(0,1)`,\n   tying this to `QOU.Archimedean.LiTwo`. Deliberately NOT in the MathlibExt\n   file (would break upstreamability); belongs in a QOU-side bridge file.\n\n## Reuse — do not start from scratch\n\n`QOU/Archimedean/DilogReflection.lean` is **sorry-free** and already proves the\n*real* Euler reflection on `(0,1)`, plus `hasDerivAt_LiTwo`,\n`dilogDerivSeries_tsum`, boundary limits, `LiTwo_half`. Brick 3 may well be\nreachable by analytic continuation from that real result via the identity\ntheorem, rather than by redoing the complex computation. Try that first.\n\n## Branch-cut warning\n\n`Li₂` has a cut on `[1, ∞)`. Mathlib's `Complex.log` cut is `(−∞, 0]`. The two\ndo not line up, and getting the reflection identity's branch bookkeeping right\nacross both is the real difficulty — not the convergence. Budget accordingly.\n\n## Upstream criteria (before offering to Mathlib)\n\n- no QOU imports;\n- `Real.dilog` + `Complex.dilog` naming, not `cLiTwo` (rename on the way out);\n- docstrings in Mathlib style;\n- the reflection + inversion identities, which are what make it useful to\n  anyone else.\n\n## Refs\n\n- `QOU/MathlibExt/ComplexDilogarithm.lean` (this bean's landed brick)\n- `QOU/Archimedean/DilogReflection.lean` (the real exemplar to continue from)\n- `QOU/QBeta/FiveTwoSaddleSumRule.lean` (the consumer; `hrefl` is what brick 3 discharges)\n- beans `qou-ph1k` (the complex-Li₂ gap), `qou-0yqu` (the sum-rule proof)\n\n## In-repo precedent — DO NOT build the continuation from scratch (2026-08-06)\n\nA survey of the QOU lib for continuation/branch infrastructure turned up a\nclose working precedent. Use it rather than reinventing.\n\n**`QOU/Knot/Clausen.lean` — sorry-free, and the same shape as this brick.**\nThe Clausen function is `Im Li₂` on the unit circle, so it is dilog-adjacent,\nand the file already walks the exact path this bean needs — complex power\nseries → local uniform convergence → analyticity → `EqOn` identification:\n\n- `hasSum_pow_div_neg_log {w : ℂ} (hw : ‖w‖ < 1)` — a **complex** `HasSum`\n  for `−log`, directly reusable alongside Mathlib's\n  `Complex.hasSum_taylorSeries_neg_log`;\n- `tendstoLocallyUniformlyOn_tsum_rpow_cos` — local uniform convergence of a\n  series family, which is what upgrades a power series to `AnalyticOnNhd`;\n- `analyticOnNhd_two_sin_half` — `AnalyticOnNhd` usage precedent;\n- `hasDerivAt_Cl_2_series`, `clausen_eqOn_Cl_2` — the identification step, i.e.\n  the same `EqOn`-on-a-connected-set argument the reflection continuation needs.\n\nNote `Cl_2` lives in `QOU.Archimedean`, the same namespace as this brick.\n\n**Also available (all sorry-free):** a meromorphic-continuation stack for `Φ_b`\n— `QOU/QBeta/PhiBProdUniquenessMeromorphic.lean`,\n`PhiBProdFactorAnalytic.lean`, `PhiBProdZeroIsolation.lean`,\n`MeromorphicPuncturedBounded.lean`, `MeromorphicSameOrder.lean` — plus\n`QOU/Mathlib/ArgumentPrinciple.lean`. Precedent for uniqueness-by-continuation\narguments in this repo.\n\n**Branch cuts:** `QOU/Archimedean/DilogPartBBranchPhase.lean` already proves\n`clog_one_sub_of_gt_one` and `clog_one_sub_pole_phase_split` for real `w > 1`\n— exactly the `1 − z` branch behaviour past the cut.\n\n## Namespace trap (cost a compile cycle)\n\n`LiTwo` is in **`QOU.QPochhammer`**, not `QOU.Archimedean`, despite living in\n`QOU/Archimedean/DilogarithmArchimedeanLimit.lean` — the namespace does not\nfollow the directory. Its *theory* (`LiTwo_reflection'`, `hasDerivAt_LiTwo`, …,\n`DilogReflection.lean`) **is** in `QOU.Archimedean`. Open both.\n\n## Stale cache-branch warning\n\nThe `lake-cache/qou-v4-24-0` orphan branch olean for\n`DilogarithmArchimedeanLimit` is **stale**: it exports `LiTwo` but **not**\n`LiTwo_one` (unknown identifier even fully qualified). A `cLiTwo_one` corollary\nwas dropped from `ComplexDilogBridge.lean` rather than shipped unverified.\nReseed the cache branch against current `main` before relying on it.\n\n## Follow-on (no separate bean)\n\nUpstreaming `cLiTwo` to Mathlib is premature until the continuation and\nreflection land; tracked here rather than as its own bean.\n\n## STATUS CHANGE 2026-08-06 — no longer blocks the 5₂ sum rule\n\nThis bean was scoped as *the* blocker for `qou-0yqu` (the 5₂ saddle sum rule):\nthe reflection identity was needed at `y₁` with `|y₁| = 1.52 > 1`, hence a\ncomplex `Li₂` and analytic continuation past the unit disc.\n\n**Route 5 in `qou-0yqu` removes that dependency.** The sum rule restates as\n\n    −∫₀¹ log(1 − 2z + 3z² − z³)/z dz\n        = −½·log²(y₃) + (2/3)·(θ−π)² − π²/6,\n      θ = arccos((2−y₃)√y₃/2)\n\nwith **no dilogarithm and no complex numbers**. The series `Σ pₙ/n²` diverges\n(that was the whole reason continuation looked mandatory), but the *integral*\nruns where the integrand is regular — now Lean-proved:\n`QOU.QBeta.FiveTwo.recipCubic_pos`, from `recipCubic_eq`\n(`1−2z+3z²−z³ = (1−z)³+z`). So the sum-rule route needs only\n`intervalIntegral`, `Real.log`, `Real.arccos`.\n\n**Re-scoped, not closed.** This bean stays open on its own merits:\n\n* a complex `Li₂` is still wanted for the *general* saddle machinery (any\n  `Vⱼ` at a non-real root, other knots), independent of 5₂;\n* `QOU.MathlibExt.cLiTwo` exists and is sorry-free on the disc, so the work is\n  started and the upstreaming goal is live;\n* the Clausen precedent and the two traps recorded above still apply.\n\nWhat changed is only its **priority and its dependents**: it is no longer on\nthe critical path to `qou-0yqu`. Anyone picking it up for the sum rule's sake\nshould read Route 5 first.\n\n## 2026-08-07 — state, and the concrete next brick\n\n### Landed so far (all sorry-free, lean-direct exit 0)\n\n* `QOU/MathlibExt/ComplexDilogarithm.lean` — `cLiTwo` by its power series;\n  `cLiTwo_zero`, `cLiTwo_term_norm_le`, `cLiTwo_summable` (converges on the\n  open unit disc). Mathlib-only, so it stays upstreamable.\n* `QOU/Archimedean/ComplexDilogBridge.lean` — `cLiTwo_ofReal` (unconditional\n  bridge to the real `QOU.QPochhammer.LiTwo`) and `cLiTwo_reflection_ofReal`\n  (the Euler reflection identity **on the real segment `(0,1)`**, in ℂ).\n* `QOU/QBeta/BlochFiveTerm.lean` — the five-term relation's algebraic halves\n  (Lyness period-5; `Σ (zᵢ)∧(1−zᵢ) = 0`) and `three_smul_wedge_eq_zero`.\n\n`cLiTwo_reflection_ofReal` is the *input* to an identity-theorem continuation:\nit establishes the reflection identity on a set with an accumulation point.\nWhat is missing is analyticity, so the identity theorem cannot yet be applied.\n\n### THE NEXT BRICK — `cLiTwo` is analytic on the open unit disc\n\nMathlib has the right tool, found 2026-08-07:\n**`FormalMultilinearSeries.ofScalars`** (`Mathlib/Analysis/Analytic/OfScalars.lean`),\nwith `ofScalarsSum_eq_tsum : ofScalarsSum c = fun x => ∑' n, c n • x ^ n` and\nthe radius lemmas `ofScalars_radius_eq_inv_of_tendsto` /\n`ofScalars_radius_eq_of_tendsto`.\n\nRoute:\n\n1. Reindex. `ofScalars` sums `cₙ·xⁿ`; `cLiTwo` is written `z^(k+1)/(k+1)²`.\n   Take `c n = if n = 0 then 0 else (n:ℂ)⁻¹^2` and prove\n   `cLiTwo = ofScalarsSum c`. **Do not redefine `cLiTwo`** — `cLiTwo_ofReal`\n   and the bridge depend on the current indexing; prove the equality instead.\n2. Radius `= 1`, from `|c_{n+1}/c_n| → 1`.\n3. Conclude `AnalyticOnNhd ℂ cLiTwo (Metric.ball 0 1)`.\n\nThen the identity theorem\n(`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`) applies with\n`cLiTwo_reflection_ofReal` as the frequently-equal hypothesis, giving the\ncomplex reflection identity **on the disc**. Extending past `|z| = 1` still\nneeds the inversion formula and is a separate step.\n\n### Literature status — none needed for this bean\n\nThe constructions here (power series, radius of convergence, identity theorem,\ninversion formula) are standard textbook material and Mathlib has the tools.\nThe literature search was needed for the *sum-rule identity* (`qou-0yqu`), not\nfor building `Li₂`. Do not spend search effort here.\n\n### Reminder on priority\n\nRoute 5 of `qou-0yqu` took this bean **off the critical path** for the 5₂ sum\nrule. It is worth doing for the general saddle machinery and for upstreaming,\nnot because the sum rule is waiting on it.\n\n## 2026-08-07 (b) — steps 1–2 LANDED; step 3 attempted and backed out\n\n**Landed, sorry-free** (`ComplexDilogarithm.lean`):\n\n* step 1 — `cLiTwoCoeff`, `cLiTwoCoeff_summable`, `cLiTwo_eq_tsum_coeff`\n  (reindex to Mathlib's `∑ cₙzⁿ` convention without redefining `cLiTwo`);\n* step 2 — `cLiTwoCoeff_norm_le_one`, `cLiTwo_radius_ge_one`. Note the shortcut:\n  `le_radius_of_bound` at `r = 1` needs only `‖cₙ‖ ≤ 1`, so **no ratio test** —\n  four lines instead of a filter argument. Ignore the\n  `ofScalars_radius_eq_inv_of_tendsto` route suggested in the earlier entry.\n\nNew imports required: `Mathlib.Analysis.Analytic.OfScalars` **and**\n`Mathlib.Analysis.Analytic.Basic` (the former does not pull in the latter).\n\n**Step 3: LANDED 2026-08-07 (b, later same day).** The two blockers below were\nboth wrong-file / wrong-notation, not mathematical — resolved by grepping\ninstead of guessing. Kept here as the record of what they were:\n\n1. **`HasFPowerSeriesOnBall.analyticOnNhd` does not exist** in this Mathlib.\n   `HasFPowerSeriesOnBall.analyticAt` *does* (`Analytic/Basic.lean:135`), so\n   `AnalyticAt ℂ cLiTwo 0` is reachable immediately; `AnalyticOnNhd` over the\n   whole ball needs a different route — look in `Analytic/Within.lean` or\n   `Constructions.lean`, or go via `AnalyticOnNhd` of the series sum.\n2. **Extracting `‖z‖ < 1` from `z ∈ EMetric.ball 0 1`** blew the recursion\n   limit with `simpa [edist_eq_enorm_sub, ← ofReal_norm_eq_enorm]`. Needs the\n   right `enorm`/`ENNReal` coercion lemma; do not guess — grep for\n   `mem_emetric_ball_zero_iff` / `edist_zero_right` first.\n\nThe skeleton that *did* elaborate:\n\n```lean\ntheorem cLiTwo_hasFPowerSeriesOnBall :\n    HasFPowerSeriesOnBall cLiTwo (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff) 0 1 := by\n  have hrad : 0 < (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).radius :=\n    lt_of_lt_of_le (by norm_num) cLiTwo_radius_ge_one\n  refine (((FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).hasFPowerSeriesOnBall\n    hrad).mono (by norm_num) cLiTwo_radius_ge_one).congr ?_\n  intro z hz\n  ...   -- blocker 2 here; then `rw [hsum, ← cLiTwo_eq_tsum_coeff hz']`\n```\n\n`FormalMultilinearSeries.hasFPowerSeriesOnBall (p) (0 < p.radius)`,\n`.mono (0 < r') (r' ≤ r)` and `.congr (EqOn f g ball)` are all confirmed\npresent with those signatures — the structure is right, only the two coercion\nsteps are missing. Backed out rather than left broken; the file on `main` is\ngreen at steps 1–2.\n\n## STEP 3 LANDED — `cLiTwo` is analytic on the open unit disc\n\n`cLiTwo_hasFPowerSeriesOnBall`, `cLiTwo_analyticOnNhd` — sorry-free,\nlean-direct exit 0, bridge re-verified.\n\nBoth earlier blockers were lookup failures, not mathematics:\n\n1. **`HasFPowerSeriesOnBall.analyticOnNhd` does exist** — in\n   `Mathlib/Analysis/Analytic/ChangeOrigin.lean:362`, *not* `Basic.lean`, which\n   is where I looked. Requires `import Mathlib.Analysis.Analytic.ChangeOrigin`.\n2. **`‖z‖ < 1` from `z ∈ EMetric.ball 0 1`**: `mem_emetric_ball_zero_iff`\n   (additive form of `Normed/Group/Basic.lean:934`) gives `‖z‖ₑ < 1`, then\n   `enorm_lt_coe` (`Basic.lean:88`, `‖x‖ₑ < r ↔ ‖x‖₊ < r`, `r : ℝ≥0`) after\n   recasting the `1`, then `exact_mod_cast`.\n   **Trap:** write `(1 : ENNReal)`, *not* `(1 : ℝ≥0∞)` — the `ℝ≥0∞` form is\n   scoped notation and this file opens only `Complex`, so it fails with a bare\n   \"expected token\" that looks like a Unicode problem and is not one.\n\nRequired imports, in full: `Analytic.OfScalars`, `Analytic.Basic`,\n`Analytic.ChangeOrigin` (none pulls in the next).\n\n### What this unlocks, and what it does not\n\n`AnalyticOnNhd ℂ cLiTwo (EMetric.ball 0 1)` is the hypothesis the identity\ntheorem `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` needs. With\n`cLiTwo_reflection_ofReal` (reflection already proved on the real segment\n`(0,1)` — a set with an accumulation point) the **complex reflection identity\non the disc** is now a connect-the-pieces step rather than an open one.\n\nIt does **not** reach `y₁` (`|y₁| = 1.52 > 1`). That still needs the inversion\nformula `Li₂ z + Li₂(1/z) = −π²/6 − ½log²(−z)` to cross `|z| = 1`. And the\npriority caveat stands: Route 5 of `qou-0yqu` took all of this off the critical\npath for the 5₂ sum rule.\n\n## 2026-08-07 — step 4 domain: `ball(1/2, 1/2)`, not the unit ball\n\nI had called \"connect analyticity to the reflection identity\" a\nconnect-the-pieces step. That was wrong: **the naive unit-ball statement is\nill-posed.**\n\n* For `z ∈ ball(0,1)`, `|1 − z|` reaches 2, so `cLiTwo (1 − z)` is *not*\n  given by its power series there.\n* `Complex.log z` has its branch cut running straight through `ball(0,1)`.\n\nThe natural domain is `Metric.ball (1/2 : ℂ) (1/2)` — the disc on `[0,1]` as\ndiameter. Three lemmas (landed, `lean-direct exit 0`, commit `1030d7daa2`,\nPR #4658) are exactly the three facts that make the reflection statement\nwell-posed there:\n\n| lemma | why it is needed |\n|---|---|\n| `norm_lt_one_of_mem_ball_half` | ball ⊆ unit disc ⇒ both `cLiTwo z`, `cLiTwo (1−z)` are their series |\n| `one_sub_mem_ball_half` | `z ↦ 1−z` is reflection through the ball's centre ⇒ the reflected argument stays in range |\n| `re_pos_of_mem_ball_half` | `Re z > 0` on the ball ⇒ `log z`, `log (1−z)` both off the branch cut |\n\nNumerically pre-checked with 200 000 random samples in the ball: 0 violations.\n\nThe real segment `(0,1)` lies in this ball, so it is an accumulation set —\nthat is the route from the *real* `QOU.Archimedean.LiTwo_reflection'` to the\ncomplex statement, via\n`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`.\n\n**Next:** state the reflection identity on `ball(1/2,1/2)` and discharge it by\nthe identity theorem. Blockers to expect: assembling `AnalyticOnNhd` for the\ncomposite `z ↦ cLiTwo z + cLiTwo (1−z) + log z * log (1−z)` (the `log` factors\nneed `Complex.analyticAt_log` off the cut), and supplying `IsPreconnected` for\nthe ball.\n\n## 2026-08-07 — CONTINUATION STEP CLOSED; the gap moved\n\n**`QOU.Archimedean.cLiTwo_reflection` is proved**, sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`:\n\n    Li₂ z + Li₂ (1 − z) = π²/6 − log z · log (1 − z)    for z ∈ ball(½, ½)\n\nby `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`, with the accumulation\nsupplied by the real segment `(0,1)` through `cLiTwo_reflection_ofReal` — itself\na transport of the sorry-free real `LiTwo_reflection'`.\n\nThe only genuinely fiddly piece was `tendsto_ofReal_nhdsNE_half`: the identity\ntheorem wants accumulation in the **punctured** neighbourhood of `½` in ℂ, so\n`ℝ → ℂ` has to carry `𝓝[≠]` to `𝓝[≠]` — continuity gives the `𝓝` half,\ninjectivity of `ofReal` the puncture.\n\n**This does not reach `y₁`.** `|y₁| = 1.52` and `ball(½,½) ⊂ ball(0,1)`. The\nnext brick would be the inversion formula\n`Li₂ z + Li₂ (1/z) = −π²/6 − ½ log(−z)²`, which is what crosses `|z| = 1` — and\nit is **not** provable for `cLiTwo` as currently defined, because outside the\nclosed disc the `tsum` is junk-valued `0`. Crossing `|z| = 1` requires\nredefining `Li₂` by its integral `−∫₀¹ log(1−tz)/t dt` on `ℂ ∖ [1,∞)` and\nproving it agrees with the series on the disc.\n\n### Route 5 may make that unnecessary — see `qou-0yqu`\n\nThe real integral route does not need the continuation at all for the **sum**:\n`∏ⱼ(1 − yⱼz) = 1 − 2z + 3z² − z³` is a *real polynomial, positive on `[0,1]`*,\nso `Σⱼ Li₂(yⱼ)` collapses to one real convergent integral. Three bricks of that\nlanded the same day (`intervalIntegrable_log_recipCubic_div`,\n`LiTwo_eq_integral_unit`). Weigh that against the ℂ∖[1,∞) integral definition\nbefore picking the next step here.\n\n## Progress Update (PR #8233)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8233` at `0df1f54777395f7641371a1bd56d61fa352927af`).\n- **Lean Formalization**: `QOU.QBeta.DilogCuspCancellationAndBorelProperTimeBrick.complex_dilog_reflection_and_inversion_compatibility` (Compatibility of Euler's dilogarithm reflection and inversion functional equations and self-inverse evaluation L(-1) = -pi^2/12.)\n- **80-dps Witness**: `computations/probes/dilog-cusp-cancellation-and-borel-proper-time-brick.witness.json` (`scriptHash: 3bb3c88effd9`, `scriptCommitSha: 162d2914798b1189f0082f4e029eb8fed83ca8ee`).\n\n## 2026-11-22 — wave-2 review of the claiming PR (thread \"Work dilogarithm and Bloch beans\")\n\nThe claim on this bean comes from PR #8233 (`QOU/QBeta/DilogCuspCancellationAndBorelProperTimeBrick.lean`, opened 2026-11-16/17, still open, `mergeable_state: dirty`). I read every theorem in that file. Each one is an identity in scalar variables over `ℚ` or `ℝ` (`ring` / `linarith` / `field_simp`), and where the bean's claim appears it appears as a hypothesis (for example `#8224` proves `A_ω = 3` from the hypothesis `a_omega_phi = 3`). No theorem touches the bean's actual objects (no `LiTwo`, `blochD`, `Φ_b`, state integral, measure or limit). **So PR #8233 does not discharge this bean.** The W4 triage (PR #8531, `docs/coordination/2026-11-20-batch-pr-triage.md` on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.\n\nStatus left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**RESCOPE.** continuation landed (cLiTwoExt on ℂ∖[1,∞), MathlibExt/ComplexDilogarithm*.lean) and Rogers inversion (cRogersL_add_inv, ComplexRogersDilog.lean:229). Corrected question: reflection off the disc + upstream packaging.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gkco/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gkco--add-the-missing-mathlib-complex-dilogarithm-contin.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gkco--add-the-missing-mathlib-complex-dilogarithm-contin.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gkco</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-06T22:48:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Goal</h2>
+<p>Build the complex dilogarithm Mathlib lacks, in Mathlib style, so it can be
+offered upstream — and so the 5₂ saddle sum rule (<code>qou-0yqu</code>) stops being
+blocked on a missing special function.</p>
+<p><strong>Mathlib has no polylogarithm at all</strong> (verified 2026-08-06: no <code>Polylog</code>,
+no <code>dilog</code>, no <code>Real.dilog</code>). This is a genuine gap in Mathlib, not just a
+QOU inconvenience — <code>Li₂</code> is standard special-function territory.</p>
+<h2>Landed so far (this bean's first brick)</h2>
+<p><code>QOU/MathlibExt/ComplexDilogarithm.lean</code> — lean-direct exit 0, sorry-free:</p>
+<ul>
+<li><code>cLiTwo z = ∑' k, z^(k+1)/((k:ℂ)+1)^2</code> — the defining series</li>
+<li><code>cLiTwo_zero</code></li>
+<li><code>cLiTwo_term_norm_le</code> — <code>‖z^(k+1)/(k+1)²‖ ≤ ‖z‖^(k+1)</code></li>
+<li><code>cLiTwo_summable</code> — convergence on the <strong>open unit disc</strong></li>
+</ul>
+<p>Written with <strong>no QOU-specific imports</strong> (Mathlib only), deliberately, so it
+stays upstreamable.</p>
+<h2>Remaining bricks, in dependency order</h2>
+<ol>
+<li><strong>Analytic continuation past <code>|z| = 1</code>.</strong> The series is the definition; the
+function is not. Needed because <code>|y₁| = 1.52 > 1</code> at the 5₂ saddle.</li>
+<li><strong>Inversion formula</strong> <code>Li₂ z + Li₂ (1/z) = −π²/6 − ½·log(−z)²</code>. The standard
+route to <code>|z| > 1</code>, and probably the cheapest way to get (1) for the
+specific arguments needed.</li>
+<li><strong>Complex Euler reflection</strong> <code>Li₂ z + Li₂ (1−z) = π²/6 − log z · log(1−z)</code>.
+This is the one that discharges <code>hrefl</code> in
+<code>QOU.QBeta.FiveTwo.sum_reflection_of_branch</code>.</li>
+<li><strong>Agreement with the real theory</strong> — <code>cLiTwo ∘ ofReal = LiTwo</code> on <code>(0,1)</code>,
+tying this to <code>QOU.Archimedean.LiTwo</code>. Deliberately NOT in the MathlibExt
+file (would break upstreamability); belongs in a QOU-side bridge file.</li>
+</ol>
+<h2>Reuse — do not start from scratch</h2>
+<p><code>QOU/Archimedean/DilogReflection.lean</code> is <strong>sorry-free</strong> and already proves the
+<em>real</em> Euler reflection on <code>(0,1)</code>, plus <code>hasDerivAt_LiTwo</code>,
+<code>dilogDerivSeries_tsum</code>, boundary limits, <code>LiTwo_half</code>. Brick 3 may well be
+reachable by analytic continuation from that real result via the identity
+theorem, rather than by redoing the complex computation. Try that first.</p>
+<h2>Branch-cut warning</h2>
+<p><code>Li₂</code> has a cut on <code>[1, ∞)</code>. Mathlib's <code>Complex.log</code> cut is <code>(−∞, 0]</code>. The two
+do not line up, and getting the reflection identity's branch bookkeeping right
+across both is the real difficulty — not the convergence. Budget accordingly.</p>
+<h2>Upstream criteria (before offering to Mathlib)</h2>
+<ul>
+<li>no QOU imports;</li>
+<li><code>Real.dilog</code> + <code>Complex.dilog</code> naming, not <code>cLiTwo</code> (rename on the way out);</li>
+<li>docstrings in Mathlib style;</li>
+<li>the reflection + inversion identities, which are what make it useful to
+anyone else.</li>
+</ul>
+<h2>Refs</h2>
+<ul>
+<li><code>QOU/MathlibExt/ComplexDilogarithm.lean</code> (this bean's landed brick)</li>
+<li><code>QOU/Archimedean/DilogReflection.lean</code> (the real exemplar to continue from)</li>
+<li><code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code> (the consumer; <code>hrefl</code> is what brick 3 discharges)</li>
+<li>beans <code>qou-ph1k</code> (the complex-Li₂ gap), <code>qou-0yqu</code> (the sum-rule proof)</li>
+</ul>
+<h2>In-repo precedent — DO NOT build the continuation from scratch (2026-08-06)</h2>
+<p>A survey of the QOU lib for continuation/branch infrastructure turned up a
+close working precedent. Use it rather than reinventing.</p>
+<p><strong><code>QOU/Knot/Clausen.lean</code> — sorry-free, and the same shape as this brick.</strong>
+The Clausen function is <code>Im Li₂</code> on the unit circle, so it is dilog-adjacent,
+and the file already walks the exact path this bean needs — complex power
+series → local uniform convergence → analyticity → <code>EqOn</code> identification:</p>
+<ul>
+<li><code>hasSum_pow_div_neg_log {w : ℂ} (hw : ‖w‖ &#x3C; 1)</code> — a <strong>complex</strong> <code>HasSum</code>
+for <code>−log</code>, directly reusable alongside Mathlib's
+<code>Complex.hasSum_taylorSeries_neg_log</code>;</li>
+<li><code>tendstoLocallyUniformlyOn_tsum_rpow_cos</code> — local uniform convergence of a
+series family, which is what upgrades a power series to <code>AnalyticOnNhd</code>;</li>
+<li><code>analyticOnNhd_two_sin_half</code> — <code>AnalyticOnNhd</code> usage precedent;</li>
+<li><code>hasDerivAt_Cl_2_series</code>, <code>clausen_eqOn_Cl_2</code> — the identification step, i.e.
+the same <code>EqOn</code>-on-a-connected-set argument the reflection continuation needs.</li>
+</ul>
+<p>Note <code>Cl_2</code> lives in <code>QOU.Archimedean</code>, the same namespace as this brick.</p>
+<p><strong>Also available (all sorry-free):</strong> a meromorphic-continuation stack for <code>Φ_b</code>
+— <code>QOU/QBeta/PhiBProdUniquenessMeromorphic.lean</code>,
+<code>PhiBProdFactorAnalytic.lean</code>, <code>PhiBProdZeroIsolation.lean</code>,
+<code>MeromorphicPuncturedBounded.lean</code>, <code>MeromorphicSameOrder.lean</code> — plus
+<code>QOU/Mathlib/ArgumentPrinciple.lean</code>. Precedent for uniqueness-by-continuation
+arguments in this repo.</p>
+<p><strong>Branch cuts:</strong> <code>QOU/Archimedean/DilogPartBBranchPhase.lean</code> already proves
+<code>clog_one_sub_of_gt_one</code> and <code>clog_one_sub_pole_phase_split</code> for real <code>w > 1</code>
+— exactly the <code>1 − z</code> branch behaviour past the cut.</p>
+<h2>Namespace trap (cost a compile cycle)</h2>
+<p><code>LiTwo</code> is in <strong><code>QOU.QPochhammer</code></strong>, not <code>QOU.Archimedean</code>, despite living in
+<code>QOU/Archimedean/DilogarithmArchimedeanLimit.lean</code> — the namespace does not
+follow the directory. Its <em>theory</em> (<code>LiTwo_reflection'</code>, <code>hasDerivAt_LiTwo</code>, …,
+<code>DilogReflection.lean</code>) <strong>is</strong> in <code>QOU.Archimedean</code>. Open both.</p>
+<h2>Stale cache-branch warning</h2>
+<p>The <code>lake-cache/qou-v4-24-0</code> orphan branch olean for
+<code>DilogarithmArchimedeanLimit</code> is <strong>stale</strong>: it exports <code>LiTwo</code> but <strong>not</strong>
+<code>LiTwo_one</code> (unknown identifier even fully qualified). A <code>cLiTwo_one</code> corollary
+was dropped from <code>ComplexDilogBridge.lean</code> rather than shipped unverified.
+Reseed the cache branch against current <code>main</code> before relying on it.</p>
+<h2>Follow-on (no separate bean)</h2>
+<p>Upstreaming <code>cLiTwo</code> to Mathlib is premature until the continuation and
+reflection land; tracked here rather than as its own bean.</p>
+<h2>STATUS CHANGE 2026-08-06 — no longer blocks the 5₂ sum rule</h2>
+<p>This bean was scoped as <em>the</em> blocker for <code>qou-0yqu</code> (the 5₂ saddle sum rule):
+the reflection identity was needed at <code>y₁</code> with <code>|y₁| = 1.52 > 1</code>, hence a
+complex <code>Li₂</code> and analytic continuation past the unit disc.</p>
+<p><strong>Route 5 in <code>qou-0yqu</code> removes that dependency.</strong> The sum rule restates as</p>
+<pre><code>−∫₀¹ log(1 − 2z + 3z² − z³)/z dz
+    = −½·log²(y₃) + (2/3)·(θ−π)² − π²/6,
+  θ = arccos((2−y₃)√y₃/2)
+</code></pre>
+<p>with <strong>no dilogarithm and no complex numbers</strong>. The series <code>Σ pₙ/n²</code> diverges
+(that was the whole reason continuation looked mandatory), but the <em>integral</em>
+runs where the integrand is regular — now Lean-proved:
+<code>QOU.QBeta.FiveTwo.recipCubic_pos</code>, from <code>recipCubic_eq</code>
+(<code>1−2z+3z²−z³ = (1−z)³+z</code>). So the sum-rule route needs only
+<code>intervalIntegral</code>, <code>Real.log</code>, <code>Real.arccos</code>.</p>
+<p><strong>Re-scoped, not closed.</strong> This bean stays open on its own merits:</p>
+<ul>
+<li>a complex <code>Li₂</code> is still wanted for the <em>general</em> saddle machinery (any
+<code>Vⱼ</code> at a non-real root, other knots), independent of 5₂;</li>
+<li><code>QOU.MathlibExt.cLiTwo</code> exists and is sorry-free on the disc, so the work is
+started and the upstreaming goal is live;</li>
+<li>the Clausen precedent and the two traps recorded above still apply.</li>
+</ul>
+<p>What changed is only its <strong>priority and its dependents</strong>: it is no longer on
+the critical path to <code>qou-0yqu</code>. Anyone picking it up for the sum rule's sake
+should read Route 5 first.</p>
+<h2>2026-08-07 — state, and the concrete next brick</h2>
+<h3>Landed so far (all sorry-free, lean-direct exit 0)</h3>
+<ul>
+<li><code>QOU/MathlibExt/ComplexDilogarithm.lean</code> — <code>cLiTwo</code> by its power series;
+<code>cLiTwo_zero</code>, <code>cLiTwo_term_norm_le</code>, <code>cLiTwo_summable</code> (converges on the
+open unit disc). Mathlib-only, so it stays upstreamable.</li>
+<li><code>QOU/Archimedean/ComplexDilogBridge.lean</code> — <code>cLiTwo_ofReal</code> (unconditional
+bridge to the real <code>QOU.QPochhammer.LiTwo</code>) and <code>cLiTwo_reflection_ofReal</code>
+(the Euler reflection identity <strong>on the real segment <code>(0,1)</code></strong>, in ℂ).</li>
+<li><code>QOU/QBeta/BlochFiveTerm.lean</code> — the five-term relation's algebraic halves
+(Lyness period-5; <code>Σ (zᵢ)∧(1−zᵢ) = 0</code>) and <code>three_smul_wedge_eq_zero</code>.</li>
+</ul>
+<p><code>cLiTwo_reflection_ofReal</code> is the <em>input</em> to an identity-theorem continuation:
+it establishes the reflection identity on a set with an accumulation point.
+What is missing is analyticity, so the identity theorem cannot yet be applied.</p>
+<h3>THE NEXT BRICK — <code>cLiTwo</code> is analytic on the open unit disc</h3>
+<p>Mathlib has the right tool, found 2026-08-07:
+<strong><code>FormalMultilinearSeries.ofScalars</code></strong> (<code>Mathlib/Analysis/Analytic/OfScalars.lean</code>),
+with <code>ofScalarsSum_eq_tsum : ofScalarsSum c = fun x => ∑' n, c n • x ^ n</code> and
+the radius lemmas <code>ofScalars_radius_eq_inv_of_tendsto</code> /
+<code>ofScalars_radius_eq_of_tendsto</code>.</p>
+<p>Route:</p>
+<ol>
+<li>Reindex. <code>ofScalars</code> sums <code>cₙ·xⁿ</code>; <code>cLiTwo</code> is written <code>z^(k+1)/(k+1)²</code>.
+Take <code>c n = if n = 0 then 0 else (n:ℂ)⁻¹^2</code> and prove
+<code>cLiTwo = ofScalarsSum c</code>. <strong>Do not redefine <code>cLiTwo</code></strong> — <code>cLiTwo_ofReal</code>
+and the bridge depend on the current indexing; prove the equality instead.</li>
+<li>Radius <code>= 1</code>, from <code>|c_{n+1}/c_n| → 1</code>.</li>
+<li>Conclude <code>AnalyticOnNhd ℂ cLiTwo (Metric.ball 0 1)</code>.</li>
+</ol>
+<p>Then the identity theorem
+(<code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code>) applies with
+<code>cLiTwo_reflection_ofReal</code> as the frequently-equal hypothesis, giving the
+complex reflection identity <strong>on the disc</strong>. Extending past <code>|z| = 1</code> still
+needs the inversion formula and is a separate step.</p>
+<h3>Literature status — none needed for this bean</h3>
+<p>The constructions here (power series, radius of convergence, identity theorem,
+inversion formula) are standard textbook material and Mathlib has the tools.
+The literature search was needed for the <em>sum-rule identity</em> (<code>qou-0yqu</code>), not
+for building <code>Li₂</code>. Do not spend search effort here.</p>
+<h3>Reminder on priority</h3>
+<p>Route 5 of <code>qou-0yqu</code> took this bean <strong>off the critical path</strong> for the 5₂ sum
+rule. It is worth doing for the general saddle machinery and for upstreaming,
+not because the sum rule is waiting on it.</p>
+<h2>2026-08-07 (b) — steps 1–2 LANDED; step 3 attempted and backed out</h2>
+<p><strong>Landed, sorry-free</strong> (<code>ComplexDilogarithm.lean</code>):</p>
+<ul>
+<li>step 1 — <code>cLiTwoCoeff</code>, <code>cLiTwoCoeff_summable</code>, <code>cLiTwo_eq_tsum_coeff</code>
+(reindex to Mathlib's <code>∑ cₙzⁿ</code> convention without redefining <code>cLiTwo</code>);</li>
+<li>step 2 — <code>cLiTwoCoeff_norm_le_one</code>, <code>cLiTwo_radius_ge_one</code>. Note the shortcut:
+<code>le_radius_of_bound</code> at <code>r = 1</code> needs only <code>‖cₙ‖ ≤ 1</code>, so <strong>no ratio test</strong> —
+four lines instead of a filter argument. Ignore the
+<code>ofScalars_radius_eq_inv_of_tendsto</code> route suggested in the earlier entry.</li>
+</ul>
+<p>New imports required: <code>Mathlib.Analysis.Analytic.OfScalars</code> <strong>and</strong>
+<code>Mathlib.Analysis.Analytic.Basic</code> (the former does not pull in the latter).</p>
+<p><strong>Step 3: LANDED 2026-08-07 (b, later same day).</strong> The two blockers below were
+both wrong-file / wrong-notation, not mathematical — resolved by grepping
+instead of guessing. Kept here as the record of what they were:</p>
+<ol>
+<li><strong><code>HasFPowerSeriesOnBall.analyticOnNhd</code> does not exist</strong> in this Mathlib.
+<code>HasFPowerSeriesOnBall.analyticAt</code> <em>does</em> (<code>Analytic/Basic.lean:135</code>), so
+<code>AnalyticAt ℂ cLiTwo 0</code> is reachable immediately; <code>AnalyticOnNhd</code> over the
+whole ball needs a different route — look in <code>Analytic/Within.lean</code> or
+<code>Constructions.lean</code>, or go via <code>AnalyticOnNhd</code> of the series sum.</li>
+<li><strong>Extracting <code>‖z‖ &#x3C; 1</code> from <code>z ∈ EMetric.ball 0 1</code></strong> blew the recursion
+limit with <code>simpa [edist_eq_enorm_sub, ← ofReal_norm_eq_enorm]</code>. Needs the
+right <code>enorm</code>/<code>ENNReal</code> coercion lemma; do not guess — grep for
+<code>mem_emetric_ball_zero_iff</code> / <code>edist_zero_right</code> first.</li>
+</ol>
+<p>The skeleton that <em>did</em> elaborate:</p>
+<pre><code class="language-lean">theorem cLiTwo_hasFPowerSeriesOnBall :
+    HasFPowerSeriesOnBall cLiTwo (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff) 0 1 := by
+  have hrad : 0 &#x3C; (FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).radius :=
+    lt_of_lt_of_le (by norm_num) cLiTwo_radius_ge_one
+  refine (((FormalMultilinearSeries.ofScalars ℂ cLiTwoCoeff).hasFPowerSeriesOnBall
+    hrad).mono (by norm_num) cLiTwo_radius_ge_one).congr ?_
+  intro z hz
+  ...   -- blocker 2 here; then `rw [hsum, ← cLiTwo_eq_tsum_coeff hz']`
+</code></pre>
+<p><code>FormalMultilinearSeries.hasFPowerSeriesOnBall (p) (0 &#x3C; p.radius)</code>,
+<code>.mono (0 &#x3C; r') (r' ≤ r)</code> and <code>.congr (EqOn f g ball)</code> are all confirmed
+present with those signatures — the structure is right, only the two coercion
+steps are missing. Backed out rather than left broken; the file on <code>main</code> is
+green at steps 1–2.</p>
+<h2>STEP 3 LANDED — <code>cLiTwo</code> is analytic on the open unit disc</h2>
+<p><code>cLiTwo_hasFPowerSeriesOnBall</code>, <code>cLiTwo_analyticOnNhd</code> — sorry-free,
+lean-direct exit 0, bridge re-verified.</p>
+<p>Both earlier blockers were lookup failures, not mathematics:</p>
+<ol>
+<li><strong><code>HasFPowerSeriesOnBall.analyticOnNhd</code> does exist</strong> — in
+<code>Mathlib/Analysis/Analytic/ChangeOrigin.lean:362</code>, <em>not</em> <code>Basic.lean</code>, which
+is where I looked. Requires <code>import Mathlib.Analysis.Analytic.ChangeOrigin</code>.</li>
+<li><strong><code>‖z‖ &#x3C; 1</code> from <code>z ∈ EMetric.ball 0 1</code></strong>: <code>mem_emetric_ball_zero_iff</code>
+(additive form of <code>Normed/Group/Basic.lean:934</code>) gives <code>‖z‖ₑ &#x3C; 1</code>, then
+<code>enorm_lt_coe</code> (<code>Basic.lean:88</code>, <code>‖x‖ₑ &#x3C; r ↔ ‖x‖₊ &#x3C; r</code>, <code>r : ℝ≥0</code>) after
+recasting the <code>1</code>, then <code>exact_mod_cast</code>.
+<strong>Trap:</strong> write <code>(1 : ENNReal)</code>, <em>not</em> <code>(1 : ℝ≥0∞)</code> — the <code>ℝ≥0∞</code> form is
+scoped notation and this file opens only <code>Complex</code>, so it fails with a bare
+"expected token" that looks like a Unicode problem and is not one.</li>
+</ol>
+<p>Required imports, in full: <code>Analytic.OfScalars</code>, <code>Analytic.Basic</code>,
+<code>Analytic.ChangeOrigin</code> (none pulls in the next).</p>
+<h3>What this unlocks, and what it does not</h3>
+<p><code>AnalyticOnNhd ℂ cLiTwo (EMetric.ball 0 1)</code> is the hypothesis the identity
+theorem <code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code> needs. With
+<code>cLiTwo_reflection_ofReal</code> (reflection already proved on the real segment
+<code>(0,1)</code> — a set with an accumulation point) the <strong>complex reflection identity
+on the disc</strong> is now a connect-the-pieces step rather than an open one.</p>
+<p>It does <strong>not</strong> reach <code>y₁</code> (<code>|y₁| = 1.52 > 1</code>). That still needs the inversion
+formula <code>Li₂ z + Li₂(1/z) = −π²/6 − ½log²(−z)</code> to cross <code>|z| = 1</code>. And the
+priority caveat stands: Route 5 of <code>qou-0yqu</code> took all of this off the critical
+path for the 5₂ sum rule.</p>
+<h2>2026-08-07 — step 4 domain: <code>ball(1/2, 1/2)</code>, not the unit ball</h2>
+<p>I had called "connect analyticity to the reflection identity" a
+connect-the-pieces step. That was wrong: <strong>the naive unit-ball statement is
+ill-posed.</strong></p>
+<ul>
+<li>For <code>z ∈ ball(0,1)</code>, <code>|1 − z|</code> reaches 2, so <code>cLiTwo (1 − z)</code> is <em>not</em>
+given by its power series there.</li>
+<li><code>Complex.log z</code> has its branch cut running straight through <code>ball(0,1)</code>.</li>
+</ul>
+<p>The natural domain is <code>Metric.ball (1/2 : ℂ) (1/2)</code> — the disc on <code>[0,1]</code> as
+diameter. Three lemmas (landed, <code>lean-direct exit 0</code>, commit <code>1030d7daa2</code>,
+PR #4658) are exactly the three facts that make the reflection statement
+well-posed there:</p>
+<table>
+<thead>
+<tr>
+<th>lemma</th>
+<th>why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>norm_lt_one_of_mem_ball_half</code></td>
+<td>ball ⊆ unit disc ⇒ both <code>cLiTwo z</code>, <code>cLiTwo (1−z)</code> are their series</td>
+</tr>
+<tr>
+<td><code>one_sub_mem_ball_half</code></td>
+<td><code>z ↦ 1−z</code> is reflection through the ball's centre ⇒ the reflected argument stays in range</td>
+</tr>
+<tr>
+<td><code>re_pos_of_mem_ball_half</code></td>
+<td><code>Re z > 0</code> on the ball ⇒ <code>log z</code>, <code>log (1−z)</code> both off the branch cut</td>
+</tr>
+</tbody>
+</table>
+<p>Numerically pre-checked with 200 000 random samples in the ball: 0 violations.</p>
+<p>The real segment <code>(0,1)</code> lies in this ball, so it is an accumulation set —
+that is the route from the <em>real</em> <code>QOU.Archimedean.LiTwo_reflection'</code> to the
+complex statement, via
+<code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code>.</p>
+<p><strong>Next:</strong> state the reflection identity on <code>ball(1/2,1/2)</code> and discharge it by
+the identity theorem. Blockers to expect: assembling <code>AnalyticOnNhd</code> for the
+composite <code>z ↦ cLiTwo z + cLiTwo (1−z) + log z * log (1−z)</code> (the <code>log</code> factors
+need <code>Complex.analyticAt_log</code> off the cut), and supplying <code>IsPreconnected</code> for
+the ball.</p>
+<h2>2026-08-07 — CONTINUATION STEP CLOSED; the gap moved</h2>
+<p><strong><code>QOU.Archimedean.cLiTwo_reflection</code> is proved</strong>, sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>:</p>
+<pre><code>Li₂ z + Li₂ (1 − z) = π²/6 − log z · log (1 − z)    for z ∈ ball(½, ½)
+</code></pre>
+<p>by <code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code>, with the accumulation
+supplied by the real segment <code>(0,1)</code> through <code>cLiTwo_reflection_ofReal</code> — itself
+a transport of the sorry-free real <code>LiTwo_reflection'</code>.</p>
+<p>The only genuinely fiddly piece was <code>tendsto_ofReal_nhdsNE_half</code>: the identity
+theorem wants accumulation in the <strong>punctured</strong> neighbourhood of <code>½</code> in ℂ, so
+<code>ℝ → ℂ</code> has to carry <code>𝓝[≠]</code> to <code>𝓝[≠]</code> — continuity gives the <code>𝓝</code> half,
+injectivity of <code>ofReal</code> the puncture.</p>
+<p><strong>This does not reach <code>y₁</code>.</strong> <code>|y₁| = 1.52</code> and <code>ball(½,½) ⊂ ball(0,1)</code>. The
+next brick would be the inversion formula
+<code>Li₂ z + Li₂ (1/z) = −π²/6 − ½ log(−z)²</code>, which is what crosses <code>|z| = 1</code> — and
+it is <strong>not</strong> provable for <code>cLiTwo</code> as currently defined, because outside the
+closed disc the <code>tsum</code> is junk-valued <code>0</code>. Crossing <code>|z| = 1</code> requires
+redefining <code>Li₂</code> by its integral <code>−∫₀¹ log(1−tz)/t dt</code> on <code>ℂ ∖ [1,∞)</code> and
+proving it agrees with the series on the disc.</p>
+<h3>Route 5 may make that unnecessary — see <code>qou-0yqu</code></h3>
+<p>The real integral route does not need the continuation at all for the <strong>sum</strong>:
+<code>∏ⱼ(1 − yⱼz) = 1 − 2z + 3z² − z³</code> is a <em>real polynomial, positive on <code>[0,1]</code></em>,
+so <code>Σⱼ Li₂(yⱼ)</code> collapses to one real convergent integral. Three bricks of that
+landed the same day (<code>intervalIntegrable_log_recipCubic_div</code>,
+<code>LiTwo_eq_integral_unit</code>). Weigh that against the ℂ∖[1,∞) integral definition
+before picking the next step here.</p>
+<h2>Progress Update (PR #8233)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8233</code> at <code>0df1f54777395f7641371a1bd56d61fa352927af</code>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.DilogCuspCancellationAndBorelProperTimeBrick.complex_dilog_reflection_and_inversion_compatibility</code> (Compatibility of Euler's dilogarithm reflection and inversion functional equations and self-inverse evaluation L(-1) = -pi^2/12.)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/dilog-cusp-cancellation-and-borel-proper-time-brick.witness.json</code> (<code>scriptHash: 3bb3c88effd9</code>, <code>scriptCommitSha: 162d2914798b1189f0082f4e029eb8fed83ca8ee</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
+<p>The claim on this bean comes from PR #8233 (<code>QOU/QBeta/DilogCuspCancellationAndBorelProperTimeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8233 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
+<h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
+<p><strong>RESCOPE.</strong> continuation landed (cLiTwoExt on ℂ∖[1,∞), MathlibExt/ComplexDilogarithm*.lean) and Rogers inversion (cRogersL_add_inv, ComplexRogersDilog.lean:229). Corrected question: reflection off the disc + upstream packaging.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

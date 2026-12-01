@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2uf0",
+  "dcterms:title": "FIX: tr(id_A) carries three incompatible values in the corpus (-6, [2]_q, 2) plus an independent-of-q claim",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T06:16:40Z",
+  "dcterms:modified": "2026-09-15T07:02:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2uf0--fix-trid-a-carries-three-incompatible-values-in-th.md"
+  },
+  "dcterms:description": ""
+}

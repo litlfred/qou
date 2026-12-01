@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provable today: the SU(2) to SU(3) obstruction set, no new Mathlib needed (qou-ko4g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ko4g",
+  "dcterms:title": "Provable today: the SU(2) to SU(3) obstruction set, no new Mathlib needed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T14:13:36Z",
+  "dcterms:modified": "2026-08-24T14:37:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ko4g--provable-today-the-su2-to-su3-obstruction-set-no-n.md"
+  },
+  "dcterms:description": "Five statements behind `qou-8p1g` (\"tetraplectic reaches SU(2), not SU(3)\")\nthat need **no** Mathlib infrastructure. Each turns a prose judgement into a\ncheckable invariant.\n\n- [x] **Reality obstruction.** A real matrix commutes with entrywise\n  conjugation, so the rep it generates is self-conjugate. Under the *principal*\n  embedding `SU(2) ↪ SU(3)` the **3** restricts to the adjoint of `su(2)`,\n  which is real — hence `3 ≅ 3̄`. Colour needs `3 ≇ 3̄`. This is the decisive\n  one: `qou-8p1g` argues \"three Reeb fields is the *adjoint*, colour needs the\n  *fundamental*\" as a judgement; reality makes it mechanical.\n- [x] **SU(2) is not normal in SU(3)**, by concrete witness:\n  `h = diag(i, −i, 1)` in the top-left block, `g` the 3-cycle permutation\n  matrix (det +1, orthogonal); `(g h g⁻¹)₂₂ = −i ≠ 1`, so it leaves the block.\n  Consequence: there is **no** short exact sequence `1 → SU(2) → SU(3) → Q → 1`,\n  so \"lift SU(2) to SU(3)\" cannot be posed as an extension problem at all.\n- [x] **The order-120 trap.** `|Aut(Bring)| = |S₅| = 120 = |2I|` (binary\n  icosahedral), but `Z(2I) = ℤ₂` and `Z(S₅) = 1`, so `2I ≇ S₅`. Any argument\n  sliding from \"Bring has order-120 symmetry\" to \"so `2I ⊂ SU(2)`\" is invalid;\n  the valid route is `A₅ ⊂ S₅`, which lifts to `2I`. Lean: the centre criterion\n  plus `Z(S₅) = ⊥`; `2I` is not in Mathlib so its centre is narrative input,\n  matching the `OctonionInvariantObstruction` house pattern.\n- [x] **G₂ dimension arithmetic.** `dim SU(3) + dim SO(4) = 8 + 6 = 14 = dim G₂`.\n  Trivial to prove, worth pinning: it is the statement that G₂'s two homogeneous\n  spaces `G₂/SU(3) = S⁶` and `G₂/SO(4)` (quaternionic Wolf space, dim 8) are\n  complementary. **The corpus has `S⁶ = G₂/SU(3)` but no mention of\n  `G₂/SO(4)` anywhere** — so the tetraplectic SU(2) and colour SU(3) have never\n  been put in the same frame, and G₂ is that frame.\n- [x] **Abstract exact-triangle vanishing lemma.** If the correction term in a\n  three-term exact sequence vanishes, the connecting map is an isomorphism.\n  Pure homological algebra (`ShortComplex.Exact`); this is Seidel's bookkeeping\n  **without** the Floer theory, and it is where filtration / jet-order / Gröbner\n  degree bookkeeping would hang.\n\nSibling beans: `qou-fngs` (fix vacuous), `qou-8p1g` (the verdict these support).\n\n## Summary of Changes — 2026-08-24\n\n`QOU/StandardModel/ColourObstruction.lean`, seven results, all\n`#print axioms`-clean (`propext` / `Classical.choice` / `Quot.sound` only, no\n`sorry`, no custom axiom).\n\n| result | what it settles |\n|---|---|\n| `real_rep_selfConjugate` | a real matrix commutes with conjugation ⇒ `3 ≅ 3̄`. The mechanical form of `qou-8p1g`'s \"wrong 3\": the failure is **reality**, not dimension. |\n| `cyc3_orthogonal` | the conjugator is genuinely in `SU(3)` (real orthogonal, `det +1`) |\n| `conj_leaves_block` | `(g h gᵀ)₂₂ = −i` for `h = diag(i,−i,1)` |\n| `blockEmbed_not_normal` | so `SU(2)` is **not normal** in `SU(3)` — hence no `1 → SU(2) → SU(3) → Q → 1`, and the \"lift\" is not an extension problem |\n| `center_perm5_eq_bot` | **`Z(S₅) = 1`, derived** |\n| `not_mulEquiv_perm5_of_center` | no group with non-trivial centre is `≃* S₅` ⇒ `2I ≇ S₅` |\n| `g2_dim_split` | `8 + 6 = 14`: `G₂/SU(3) = S⁶` and `G₂/SO(4)` are complementary |\n| `twist_surj_of_correction_trivial` | vanishing correction ⇒ twist onto — Seidel's bookkeeping without Floer |\n\n### `Z(S₅) = ⊥` was derived, not cited\n\nMathlib does not ship it — checked by name and by `exact?`, not assumed. I first\nrecorded it as narrative input and was told to spend the time; it took about\ntwenty lines. Standard argument: `σ` central with `σ a = b ≠ a`, pick\n`c ∉ {a, b}` (`Fin 5` has room, via a `Finset` complement-cardinality step),\ncommute `σ` past the transposition `(b c)`, evaluate at `a`, get `c = b`.\n\nThis upgraded obstruction 3 from a **criterion with two narrative inputs** to a\ntheorem with **one**: `Z(2I) ≠ 1` still has to be asserted in prose, because the\nbinary icosahedral group is not in Mathlib and cannot be computed here.\n\n### What is deliberately not claimed\n\n- `real_rep_selfConjugate` is about a *real matrix*. That the principal\n  `SU(2) ↪ SU(3)` lands in real matrices is standard representation theory,\n  stated in the docstring, not formalised — Mathlib has no Lie-group structure\n  theory to hang it on (`qou-pan0`).\n- `InBlock` is a concrete predicate on `3 × 3` matrices, not\n  `Matrix.specialUnitaryGroup`. The witness computation is what carries the\n  content; wrapping it in the group type would add plumbing, not certainty.\n- `twist_surj_of_correction_trivial` is homological algebra. It is **not** a\n  Floer-theoretic statement and must not be cited as one (`qou-jbfx`).\n\n    lean-direct-cone     exit 0\n    run-validate         Valid — 26 issues, 0 errors\n    mirror drift  @35    exit 0\n    duplicate decls @57  exit 0"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ko4g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Provable today: the SU(2) to SU(3) obstruction set, no new Mathlib needed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ko4g--provable-today-the-su2-to-su3-obstruction-set-no-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ko4g--provable-today-the-su2-to-su3-obstruction-set-no-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ko4g</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T14:13:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T14:37:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Five statements behind <code>qou-8p1g</code> ("tetraplectic reaches SU(2), not SU(3)")
+that need <strong>no</strong> Mathlib infrastructure. Each turns a prose judgement into a
+checkable invariant.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>Reality obstruction.</strong> A real matrix commutes with entrywise
+conjugation, so the rep it generates is self-conjugate. Under the <em>principal</em>
+embedding <code>SU(2) ↪ SU(3)</code> the <strong>3</strong> restricts to the adjoint of <code>su(2)</code>,
+which is real — hence <code>3 ≅ 3̄</code>. Colour needs <code>3 ≇ 3̄</code>. This is the decisive
+one: <code>qou-8p1g</code> argues "three Reeb fields is the <em>adjoint</em>, colour needs the
+<em>fundamental</em>" as a judgement; reality makes it mechanical.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>SU(2) is not normal in SU(3)</strong>, by concrete witness:
+<code>h = diag(i, −i, 1)</code> in the top-left block, <code>g</code> the 3-cycle permutation
+matrix (det +1, orthogonal); <code>(g h g⁻¹)₂₂ = −i ≠ 1</code>, so it leaves the block.
+Consequence: there is <strong>no</strong> short exact sequence <code>1 → SU(2) → SU(3) → Q → 1</code>,
+so "lift SU(2) to SU(3)" cannot be posed as an extension problem at all.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>The order-120 trap.</strong> <code>|Aut(Bring)| = |S₅| = 120 = |2I|</code> (binary
+icosahedral), but <code>Z(2I) = ℤ₂</code> and <code>Z(S₅) = 1</code>, so <code>2I ≇ S₅</code>. Any argument
+sliding from "Bring has order-120 symmetry" to "so <code>2I ⊂ SU(2)</code>" is invalid;
+the valid route is <code>A₅ ⊂ S₅</code>, which lifts to <code>2I</code>. Lean: the centre criterion
+plus <code>Z(S₅) = ⊥</code>; <code>2I</code> is not in Mathlib so its centre is narrative input,
+matching the <code>OctonionInvariantObstruction</code> house pattern.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>G₂ dimension arithmetic.</strong> <code>dim SU(3) + dim SO(4) = 8 + 6 = 14 = dim G₂</code>.
+Trivial to prove, worth pinning: it is the statement that G₂'s two homogeneous
+spaces <code>G₂/SU(3) = S⁶</code> and <code>G₂/SO(4)</code> (quaternionic Wolf space, dim 8) are
+complementary. <strong>The corpus has <code>S⁶ = G₂/SU(3)</code> but no mention of
+<code>G₂/SO(4)</code> anywhere</strong> — so the tetraplectic SU(2) and colour SU(3) have never
+been put in the same frame, and G₂ is that frame.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>Abstract exact-triangle vanishing lemma.</strong> If the correction term in a
+three-term exact sequence vanishes, the connecting map is an isomorphism.
+Pure homological algebra (<code>ShortComplex.Exact</code>); this is Seidel's bookkeeping
+<strong>without</strong> the Floer theory, and it is where filtration / jet-order / Gröbner
+degree bookkeeping would hang.</li>
+</ul>
+<p>Sibling beans: <code>qou-fngs</code> (fix vacuous), <code>qou-8p1g</code> (the verdict these support).</p>
+<h2>Summary of Changes — 2026-08-24</h2>
+<p><code>QOU/StandardModel/ColourObstruction.lean</code>, seven results, all
+<code>#print axioms</code>-clean (<code>propext</code> / <code>Classical.choice</code> / <code>Quot.sound</code> only, no
+<code>sorry</code>, no custom axiom).</p>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>what it settles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>real_rep_selfConjugate</code></td>
+<td>a real matrix commutes with conjugation ⇒ <code>3 ≅ 3̄</code>. The mechanical form of <code>qou-8p1g</code>'s "wrong 3": the failure is <strong>reality</strong>, not dimension.</td>
+</tr>
+<tr>
+<td><code>cyc3_orthogonal</code></td>
+<td>the conjugator is genuinely in <code>SU(3)</code> (real orthogonal, <code>det +1</code>)</td>
+</tr>
+<tr>
+<td><code>conj_leaves_block</code></td>
+<td><code>(g h gᵀ)₂₂ = −i</code> for <code>h = diag(i,−i,1)</code></td>
+</tr>
+<tr>
+<td><code>blockEmbed_not_normal</code></td>
+<td>so <code>SU(2)</code> is <strong>not normal</strong> in <code>SU(3)</code> — hence no <code>1 → SU(2) → SU(3) → Q → 1</code>, and the "lift" is not an extension problem</td>
+</tr>
+<tr>
+<td><code>center_perm5_eq_bot</code></td>
+<td><strong><code>Z(S₅) = 1</code>, derived</strong></td>
+</tr>
+<tr>
+<td><code>not_mulEquiv_perm5_of_center</code></td>
+<td>no group with non-trivial centre is <code>≃* S₅</code> ⇒ <code>2I ≇ S₅</code></td>
+</tr>
+<tr>
+<td><code>g2_dim_split</code></td>
+<td><code>8 + 6 = 14</code>: <code>G₂/SU(3) = S⁶</code> and <code>G₂/SO(4)</code> are complementary</td>
+</tr>
+<tr>
+<td><code>twist_surj_of_correction_trivial</code></td>
+<td>vanishing correction ⇒ twist onto — Seidel's bookkeeping without Floer</td>
+</tr>
+</tbody>
+</table>
+<h3><code>Z(S₅) = ⊥</code> was derived, not cited</h3>
+<p>Mathlib does not ship it — checked by name and by <code>exact?</code>, not assumed. I first
+recorded it as narrative input and was told to spend the time; it took about
+twenty lines. Standard argument: <code>σ</code> central with <code>σ a = b ≠ a</code>, pick
+<code>c ∉ {a, b}</code> (<code>Fin 5</code> has room, via a <code>Finset</code> complement-cardinality step),
+commute <code>σ</code> past the transposition <code>(b c)</code>, evaluate at <code>a</code>, get <code>c = b</code>.</p>
+<p>This upgraded obstruction 3 from a <strong>criterion with two narrative inputs</strong> to a
+theorem with <strong>one</strong>: <code>Z(2I) ≠ 1</code> still has to be asserted in prose, because the
+binary icosahedral group is not in Mathlib and cannot be computed here.</p>
+<h3>What is deliberately not claimed</h3>
+<ul>
+<li>
+<p><code>real_rep_selfConjugate</code> is about a <em>real matrix</em>. That the principal
+<code>SU(2) ↪ SU(3)</code> lands in real matrices is standard representation theory,
+stated in the docstring, not formalised — Mathlib has no Lie-group structure
+theory to hang it on (<code>qou-pan0</code>).</p>
+</li>
+<li>
+<p><code>InBlock</code> is a concrete predicate on <code>3 × 3</code> matrices, not
+<code>Matrix.specialUnitaryGroup</code>. The witness computation is what carries the
+content; wrapping it in the group type would add plumbing, not certainty.</p>
+</li>
+<li>
+<p><code>twist_surj_of_correction_trivial</code> is homological algebra. It is <strong>not</strong> a
+Floer-theoretic statement and must not be cited as one (<code>qou-jbfx</code>).</p>
+<p>lean-direct-cone     exit 0
+run-validate         Valid — 26 issues, 0 errors
+mirror drift  @35    exit 0
+duplicate decls @57  exit 0</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

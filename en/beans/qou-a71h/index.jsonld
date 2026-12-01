@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a71h",
+  "dcterms:title": "frobenius-gram-delta-lambda witness is 93% stale on main, and it is NOT the pin, the y_lambda, or the native extension",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T03:50:09Z",
+  "dcterms:modified": "2026-11-24T15:24:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a71h--frobenius-gram-delta-lambda-witness-is-93-stale-on.md"
+  },
+  "dcterms:description": "## The move\n\n`computations/frobenius-gram-delta-lambda.witness.json`, field\n`result.per_isotope.3He.variants[\"frob  Σ y·‖ρa‖²·dχ\"].S`:\n\n    committed on main   -842.1174706      abs_miss 827.014\n    every fresh run     -436.2405707      abs_miss 421.137     (-48.2 %)\n\nFound by re-running the producer as a downstream consumer of the y_λ re-derivation\n(bean qou-9ugp item (a)); the producer source is UNMODIFIED on this branch.\n\n## Five candidates excluded BY MEASUREMENT, not by argument\n\n| candidate | test | result |\n|---|---|---|\n| the y_λ re-derivation (item (a)) | restored the 5 witnesses from `852e64fb4e^`, re-ran | **-436.2405707** — unchanged |\n| origin/main's y_λ (moved since) | restored h9 + h12 from `origin/main`, re-ran | **-436.2405707** — unchanged |\n| the q₀ pin | probe reads y_λ from file; both versions above span the pin change | unchanged |\n| `pyhecke_native` present vs absent | `find_spec` meta-path block, **self-tested to confirm the block fired** | **-436.2405707** — unchanged |\n| its χ input | `atom-chi-rust-3he.witness.json` is byte-identical to `origin/main` | not the cause |\n| its D-leg input | `rho-k-h3a-lp-dual.witness.json` byte-identical to `origin/main` | not the cause |\n\nNote the first native-block attempt was a NO-OP: it used the legacy\n`find_module`, which Python 3.11 ignores. It reported \"unchanged\" and would have\nbeen read as evidence. The second used `find_spec` **and imported the module to\nprove the block fired before trusting the run**. A negative from a blocker you\nhave not proved is active is not a negative.\n\n## So it is import-cone drift, and it is pre-existing\n\nEvery INPUT is byte-identical to `origin/main`; the producer is unmodified; the\nanswer still cannot be reproduced. What changed is inside the probe's own compute\npath (the `‖ρa‖²` Frobenius Gram), in code the file-local `git diff` cannot see —\nthe class AGENTS.md records for `binding_canonical` (`tr_M_atom` 0.388 -> 0.575,\n48 %, from a source-stable producer whose callee moved).\n\nSame class as the 9.3e-7 drift found the same day in\n`deltalambda-binding-cross-isotope`, three orders of magnitude larger.\n\n## Why it matters\n\n`abs_miss` is the probe's headline: how far the Frobenius-Gram Δ_λ variant sits\nfrom the AME target. 827 -> 421 halves the reported miss. Anything citing this\nwitness's ³He miss is citing a number the current tree does not produce. The\nprobe wires nothing, so nothing downstream moves — but it is an input to the\nΔ_λ magnitude discussion, which is the arc's one real open problem.\n\n## Not chased further here\n\nBisecting the cone is a separate task; this branch's scope is the q₀ drain. The\nfresh witness is committed because it is what the tree computes — leaving the\nstale one would be preferring an unreproducible number.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClosed post-merge: landed on origin/main in PR #9354 (e2ef7af524a)."
+}

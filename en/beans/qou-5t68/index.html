@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: borromean-binding-recompute.witness.json is 17-23% stale — and the assertion that should catch it passes because both sides are (qou-5t68)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5t68",
+  "dcterms:title": "GAP: borromean-binding-recompute.witness.json is 17-23% stale — and the assertion that should catch it passes because both sides are",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T10:01:14Z",
+  "dcterms:modified": "2026-11-24T11:54:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5t68--gap-borromean-binding-recomputewitnessjson-is-17-2.md"
+  },
+  "dcterms:description": "Found while converting `probe_9b_perlambda_brane_tower.py` for the convention-C\nexcision (`qou-cds1`, PR #5622). The conversion broke an assertion, and chasing\nwhy produced this instead.\n\n## The measurement\n\n`computations/borromean_binding_recompute.py` re-run with **NO source change**:\n\n    isotopes[0].B_can0            committed 2.0898131  ->  fresh 1.6166217   (-23%)\n    isotopes[0].B_tower           committed 2.4802963  ->  fresh 2.0630769   (-17%)\n    isotopes[0].delta_K_residual  committed 0.8968981  ->  fresh 1.0782792\n    isotopes[1].B_can0            committed 3.5638785  ->  fresh 3.1372256\n    isotopes[1].B_tower           committed 4.9190261  ->  fresh 4.7419664\n\n26 fields total. The producer is convention **D** and says so explicitly\n(`borromean_binding_recompute.py:111` `z = q**3/(q**2+1)`; docstring at :123-124\n\"y_(1^3) = 0; z = q^3/(q^2+1) ... NOT convention C\"). The COMMITTED witness is a\nstale convention-C-era artifact.\n\n## Why nothing caught it\n\n`probe_9b_perlambda_brane_tower.py` carries an assertion named exactly for this:\n\n    scalar_baseline_matches_committed_witness\n    computed=max_base_dev, expected=0.0, tolerance=1e-6\n    source=\"scalar Jones tower vs borromean-binding-recompute.witness.json\n            per-isotope B_tower (q-string precision difference only)\"\n\nIt PASSES, at **computed = 0.0 exactly**. It passes because probe_9b was ALSO\nconvention C, so a C-frame scalar tower was being compared against a C-era\ncommitted witness. Two stale things agreeing is not a check.\n\nConverting probe_9b to D flips it: computed 0.0 -> 0.17767, passed True ->\nFalse. The assertion only became informative once one side moved.\n\n## Ordering consequence for the excision\n\n`probe_9b` CANNOT be converted before its upstream is refreshed. The correct\norder is:\n\n  1. refresh `borromean-binding-recompute.witness.json` (producer re-run, no\n     source change) -- a 17-23% value movement in the BINDING channel;\n  2. then convert `probe_9b` to D;\n  3. the assertion should return to ~0 against D-vs-D.\n\nStep 1 is deliberately NOT done in the excision PR. A 17-23% movement in\ncommitted binding numbers deserves its own review with its own attribution, not\na footnote in a convention-migration commit. It is also plausibly the binding\nchannel owner's call rather than mine.\n\n## Generalisation worth checking\n\nAny assertion of the form \"my value matches a committed upstream witness\" is\nonly as good as that witness's freshness. If both sides drifted together the\nassertion reports success. This one sat at EXACTLY 0.0, which reads as strong\nagreement and was actually two stale artifacts matching. Worth sweeping for\nother `*_matches_committed_*` assertions on the same pattern.\n\n\n## Sweep result (2026-08-24): this is ISOLATED, not a class\n\nI flagged in the commit message that *\"any assertion of the form 'my value\nmatches a committed upstream witness' is only as good as that witness's\nfreshness\"* and said it was worth sweeping. Swept. **It is one site.**\n\nName-shaped grep (`matches_committed|_vs_committed|committed_witness`) over\n`computations/` returns 9 hits; the broad grep (files carrying both\n`add_assertion` and a `committed`/`.witness.json` mention) returns 625, which\nis noise — nearly every probe *mentions* a committed witness. Resolving the 9:\n\n| site | shape | verdict |\n|---|---|---|\n| `probe_9b_perlambda_brane_tower.py:500` | fresh vs committed, **both convention C** | **the defect** (this bean) |\n| `borromean_3d_index_graded.py:496` | fresh q-series vs `REF_I0_Q6`, a hardcoded exact-integer constant in the file | not vulnerable — integer coefficients, no z, no anchor |\n| `qbeta_c3_ladder_trace_convention_sensitivity_probe.py:199` | C ladder vs committed C corpus values | **deliberate** — it is the named `C_frame_regression`, both sides C on purpose |\n| `qbeta_dladder_ecalle_acceleration_probe.py:591` | symbolically **rebuilds** the ladder (~1-2 min) and compares exact ℚ pairs | genuine recomputation; C-frame scoping is a `qou-cds1` question, not staleness |\n| `qbeta_5two_barodd_antisym_offdiagonal_probe.py:164` | see below | real content, **mislabelled** |\n| `qbeta_c3_qstar_k31_repin_probe.py:257`, `habiro_witness_convention_adjudication_probe.py:353` | `add_data` fields, not assertions | n/a |\n| `gen_q0_anchor_manifest.py`, `ground_state_ordering_a3_probe.py:852` | enumeration / presence flags | n/a |\n\nSo the answer to my own question is **no class** — `probe_9b` stays the one\nblocked conversion, and the excision does not need to widen.\n\n## One incidental finding (small, separate)\n\n`qbeta_5two_barodd_antisym_offdiagonal_probe.py:152` — I initially read this as\na tautology and **that was wrong**; recording the correction because the near\nmiss is the same error this bean is about. Both `N` and `N_odd` are read from\nthe *one* GK witness, which looks like `x == x`. It is not, because the two are\nnot built the same way:\n\n    producer:  N   = Winv · Bm · Wq^T          N_odd = ½(N − Nt),  Nt = Wq · Bm · Winv^T\n    consumer:  compares N_odd against ½(N − N^T)   -- the true matrix transpose\n\n`N^T = Wq · Bm^T · Winv^T`, so `Nt = N^T` **iff `Bm` is symmetric**. The gate\ntherefore certifies the symmetry of the B-matrix — real content that can fail.\n\nWhat is wrong is only its `source` string, which claims it shows *\"the committed\nantisymmetric assembly IS the block home of the ι-odd off-diagonal\ncontraction\"*. It shows no such thing; it shows `Bm = Bm^T`. Cosmetic, no\nnumber moves, not worth a commit on this branch — noted here so the next reader\nof that probe does not inherit the stronger reading.\n\n\n## Two notes for whoever unblocks this (2026-08-24)\n\n**1. probe_9b is NOT entangled with `_li_2_q_util` / `qou-37xc`.** It calls\n`load_q_50dps()` at line 241, but the `z_loaded` it binds occurs **exactly\nonce** in the file — at that binding — and is never read. Its live z is the\nlocal site at line 204 inside `make_tower`, verified used (`z2 = z*z`,\n`f_pp = z`, `f_pn = z`, `f_nn = z - h`, returned in the tuple and re-bound at\nthe call site). So this converts independently once the stale upstream is\nresolved; it does not have to wait for the `_li_2_q_util` campaign.\n\nI got this wrong once in the other direction — see the correction on\n`qou-37xc`. The live call made it look anchored to the helper; the dead result\nmeans it isn't.\n\n**2. Expect the conversion to IMPROVE the structure here, not just move\nnumbers.** Line 208 is `f_nn = z - h`, so this producer carries the swap ratio\n`z/(z-h)`. Under convention D that closes exactly:\n\n    z_D - h = q^3/(q^2+1) - (q^2-1)/q = 1/(q(q^2+1))\n    z_D/(z_D - h) = q^4        exactly, identically in q\n\nUnder C it is an irrational with no closed form. The same structure showed up in\n`delta_lambda_borromean_ascaling` (converted, 1c768a5ad3) and is the one place\nthe excision makes a result *cleaner* rather than merely different. Worth\nchecking whether the deuteron/³He ratios in this tower pick up the `q^4` when\nit is converted.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** the witness and its producer straddle the convention-C excision. Regeneration is a witness refresh that the brief routes through the precision gates and the precision thread. Not touched.\n\nClosed post-merge: landed on origin/main in PR #9325 (62a45d6ca1c)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5t68/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: borromean-binding-recompute.witness.json is 17-23% stale — and the assertion that should catch it passes because both sides are</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5t68--gap-borromean-binding-recomputewitnessjson-is-17-2.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5t68--gap-borromean-binding-recomputewitnessjson-is-17-2.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5t68</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T10:01:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:54:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while converting <code>probe_9b_perlambda_brane_tower.py</code> for the convention-C
+excision (<code>qou-cds1</code>, PR #5622). The conversion broke an assertion, and chasing
+why produced this instead.</p>
+<h2>The measurement</h2>
+<p><code>computations/borromean_binding_recompute.py</code> re-run with <strong>NO source change</strong>:</p>
+<pre><code>isotopes[0].B_can0            committed 2.0898131  ->  fresh 1.6166217   (-23%)
+isotopes[0].B_tower           committed 2.4802963  ->  fresh 2.0630769   (-17%)
+isotopes[0].delta_K_residual  committed 0.8968981  ->  fresh 1.0782792
+isotopes[1].B_can0            committed 3.5638785  ->  fresh 3.1372256
+isotopes[1].B_tower           committed 4.9190261  ->  fresh 4.7419664
+</code></pre>
+<p>26 fields total. The producer is convention <strong>D</strong> and says so explicitly
+(<code>borromean_binding_recompute.py:111</code> <code>z = q**3/(q**2+1)</code>; docstring at :123-124
+"y_(1^3) = 0; z = q^3/(q^2+1) ... NOT convention C"). The COMMITTED witness is a
+stale convention-C-era artifact.</p>
+<h2>Why nothing caught it</h2>
+<p><code>probe_9b_perlambda_brane_tower.py</code> carries an assertion named exactly for this:</p>
+<pre><code>scalar_baseline_matches_committed_witness
+computed=max_base_dev, expected=0.0, tolerance=1e-6
+source="scalar Jones tower vs borromean-binding-recompute.witness.json
+        per-isotope B_tower (q-string precision difference only)"
+</code></pre>
+<p>It PASSES, at <strong>computed = 0.0 exactly</strong>. It passes because probe_9b was ALSO
+convention C, so a C-frame scalar tower was being compared against a C-era
+committed witness. Two stale things agreeing is not a check.</p>
+<p>Converting probe_9b to D flips it: computed 0.0 -> 0.17767, passed True ->
+False. The assertion only became informative once one side moved.</p>
+<h2>Ordering consequence for the excision</h2>
+<p><code>probe_9b</code> CANNOT be converted before its upstream is refreshed. The correct
+order is:</p>
+<ol>
+<li>refresh <code>borromean-binding-recompute.witness.json</code> (producer re-run, no
+source change) -- a 17-23% value movement in the BINDING channel;</li>
+<li>then convert <code>probe_9b</code> to D;</li>
+<li>the assertion should return to ~0 against D-vs-D.</li>
+</ol>
+<p>Step 1 is deliberately NOT done in the excision PR. A 17-23% movement in
+committed binding numbers deserves its own review with its own attribution, not
+a footnote in a convention-migration commit. It is also plausibly the binding
+channel owner's call rather than mine.</p>
+<h2>Generalisation worth checking</h2>
+<p>Any assertion of the form "my value matches a committed upstream witness" is
+only as good as that witness's freshness. If both sides drifted together the
+assertion reports success. This one sat at EXACTLY 0.0, which reads as strong
+agreement and was actually two stale artifacts matching. Worth sweeping for
+other <code>*_matches_committed_*</code> assertions on the same pattern.</p>
+<h2>Sweep result (2026-08-24): this is ISOLATED, not a class</h2>
+<p>I flagged in the commit message that <em>"any assertion of the form 'my value
+matches a committed upstream witness' is only as good as that witness's
+freshness"</em> and said it was worth sweeping. Swept. <strong>It is one site.</strong></p>
+<p>Name-shaped grep (<code>matches_committed|_vs_committed|committed_witness</code>) over
+<code>computations/</code> returns 9 hits; the broad grep (files carrying both
+<code>add_assertion</code> and a <code>committed</code>/<code>.witness.json</code> mention) returns 625, which
+is noise — nearly every probe <em>mentions</em> a committed witness. Resolving the 9:</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>shape</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probe_9b_perlambda_brane_tower.py:500</code></td>
+<td>fresh vs committed, <strong>both convention C</strong></td>
+<td><strong>the defect</strong> (this bean)</td>
+</tr>
+<tr>
+<td><code>borromean_3d_index_graded.py:496</code></td>
+<td>fresh q-series vs <code>REF_I0_Q6</code>, a hardcoded exact-integer constant in the file</td>
+<td>not vulnerable — integer coefficients, no z, no anchor</td>
+</tr>
+<tr>
+<td><code>qbeta_c3_ladder_trace_convention_sensitivity_probe.py:199</code></td>
+<td>C ladder vs committed C corpus values</td>
+<td><strong>deliberate</strong> — it is the named <code>C_frame_regression</code>, both sides C on purpose</td>
+</tr>
+<tr>
+<td><code>qbeta_dladder_ecalle_acceleration_probe.py:591</code></td>
+<td>symbolically <strong>rebuilds</strong> the ladder (~1-2 min) and compares exact ℚ pairs</td>
+<td>genuine recomputation; C-frame scoping is a <code>qou-cds1</code> question, not staleness</td>
+</tr>
+<tr>
+<td><code>qbeta_5two_barodd_antisym_offdiagonal_probe.py:164</code></td>
+<td>see below</td>
+<td>real content, <strong>mislabelled</strong></td>
+</tr>
+<tr>
+<td><code>qbeta_c3_qstar_k31_repin_probe.py:257</code>, <code>habiro_witness_convention_adjudication_probe.py:353</code></td>
+<td><code>add_data</code> fields, not assertions</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><code>gen_q0_anchor_manifest.py</code>, <code>ground_state_ordering_a3_probe.py:852</code></td>
+<td>enumeration / presence flags</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>So the answer to my own question is <strong>no class</strong> — <code>probe_9b</code> stays the one
+blocked conversion, and the excision does not need to widen.</p>
+<h2>One incidental finding (small, separate)</h2>
+<p><code>qbeta_5two_barodd_antisym_offdiagonal_probe.py:152</code> — I initially read this as
+a tautology and <strong>that was wrong</strong>; recording the correction because the near
+miss is the same error this bean is about. Both <code>N</code> and <code>N_odd</code> are read from
+the <em>one</em> GK witness, which looks like <code>x == x</code>. It is not, because the two are
+not built the same way:</p>
+<pre><code>producer:  N   = Winv · Bm · Wq^T          N_odd = ½(N − Nt),  Nt = Wq · Bm · Winv^T
+consumer:  compares N_odd against ½(N − N^T)   -- the true matrix transpose
+</code></pre>
+<p><code>N^T = Wq · Bm^T · Winv^T</code>, so <code>Nt = N^T</code> <strong>iff <code>Bm</code> is symmetric</strong>. The gate
+therefore certifies the symmetry of the B-matrix — real content that can fail.</p>
+<p>What is wrong is only its <code>source</code> string, which claims it shows <em>"the committed
+antisymmetric assembly IS the block home of the ι-odd off-diagonal
+contraction"</em>. It shows no such thing; it shows <code>Bm = Bm^T</code>. Cosmetic, no
+number moves, not worth a commit on this branch — noted here so the next reader
+of that probe does not inherit the stronger reading.</p>
+<h2>Two notes for whoever unblocks this (2026-08-24)</h2>
+<p><strong>1. probe_9b is NOT entangled with <code>_li_2_q_util</code> / <code>qou-37xc</code>.</strong> It calls
+<code>load_q_50dps()</code> at line 241, but the <code>z_loaded</code> it binds occurs <strong>exactly
+once</strong> in the file — at that binding — and is never read. Its live z is the
+local site at line 204 inside <code>make_tower</code>, verified used (<code>z2 = z*z</code>,
+<code>f_pp = z</code>, <code>f_pn = z</code>, <code>f_nn = z - h</code>, returned in the tuple and re-bound at
+the call site). So this converts independently once the stale upstream is
+resolved; it does not have to wait for the <code>_li_2_q_util</code> campaign.</p>
+<p>I got this wrong once in the other direction — see the correction on
+<code>qou-37xc</code>. The live call made it look anchored to the helper; the dead result
+means it isn't.</p>
+<p><strong>2. Expect the conversion to IMPROVE the structure here, not just move
+numbers.</strong> Line 208 is <code>f_nn = z - h</code>, so this producer carries the swap ratio
+<code>z/(z-h)</code>. Under convention D that closes exactly:</p>
+<pre><code>z_D - h = q^3/(q^2+1) - (q^2-1)/q = 1/(q(q^2+1))
+z_D/(z_D - h) = q^4        exactly, identically in q
+</code></pre>
+<p>Under C it is an irrational with no closed form. The same structure showed up in
+<code>delta_lambda_borromean_ascaling</code> (converted, 1c768a5ad3) and is the one place
+the excision makes a result <em>cleaner</em> rather than merely different. Worth
+checking whether the deuteron/³He ratios in this tower pick up the <code>q^4</code> when
+it is converted.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the witness and its producer straddle the convention-C excision. Regeneration is a witness refresh that the brief routes through the precision gates and the precision thread. Not touched.</p>
+<p>Closed post-merge: landed on origin/main in PR #9325 (62a45d6ca1c).</p>
+
+</section>
+</body>
+</html>

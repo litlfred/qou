@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xcyc",
+  "dcterms:title": "Masbaum twist-knot cross-check DONE (4_1=K_-1, trefoil=K_1); Borromean ref is Habiro [H1] not Masbaum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T10:36:02Z",
+  "dcterms:modified": "2026-07-04T13:20:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xcyc--borromean-aj-cross-check-the-fitted-cyclotomic-c-k.md"
+  },
+  "dcterms:description": ""
+}

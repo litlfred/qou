@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t4fe",
+  "dcterms:title": "Remark interpreting [deturck-gluck2008] at rem:helicity-physical",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:27Z",
+  "dcterms:modified": "2026-11-21T13:32:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t4fe--remark-interpreting-deturck-gluck2008-at-remhelici.md"
+  },
+  "dcterms:description": "Before relying on any bound from this note, record that it states 'we give only a hint of the proofs' - the full proofs are in the journal version, and the constants would need checking there.\n\n**From the source**\n- front matter, bullets 1 and 3 — Explicit isometry-invariant integral formulas for linking, twisting, writhing and helicity in S^3 and H^3, with the Biot-Savart formula yielding upper bounds for helicity and lower bounds for the first eigenvalue of curl on subdomains.\n  Use here: The hyperbolic-space version is the setting the framework actually works in; a helicity upper bound in H^3 is the natural comparison for the vorticity lower-bound argument, which currently argues in the Euclidean setting.\n\nSource: `library/0406276v1/0406276v1.pdf` (`deturck-gluck2008`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-21 — cite-remarks bean drain (thread \"Interpret citation remarks\", issue litlfred/qou#8806)\n\nrem:helicity-physical now cites deturck-gluck2008 §13 Thm 7 (|H(V)| <= N(R)|V|^2) and records the source's own 'only a hint of the proofs' caveat.\n\nDone on branch `claude/cite-remarks-2026-11-21` at 3b2491716; status stays in-progress until that branch merges.\nOwner-ruling check (docs/coordination/owner-rulings.md, main 2ae54ab40): no superseded premise found; this is a citation item and touches none of the photon, electron, trace, convention, chi or T(2,n_s) rulings.\n\nPR #8828 merged 2026-11-21 (rebased onto main as a8b394e108). Completed."
+}

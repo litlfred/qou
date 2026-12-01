@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-direct-cone.sh and lean-axiom-guard.py disagree on freshness: verify-then-commit deadlocks the documented compose (qou-5v24)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5v24",
+  "dcterms:title": "lean-direct-cone.sh and lean-axiom-guard.py disagree on freshness: verify-then-commit deadlocks the documented compose",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T07:08:18Z",
+  "dcterms:modified": "2026-08-26T08:47:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5v24--lean-direct-conesh-and-lean-axiom-guardpy-disagree.md"
+  },
+  "dcterms:description": "Reproduced 2026-08-26 while merging PR #5820.\n\nThe two tools use DIFFERENT CLOCKS for 'is this olean current':\n  * scripts/lean_cone_build.py  -- olean mtime vs source MTIME\n  * scripts/lean-axiom-guard.py -- olean mtime vs _effective_source_time, which\n    for a CLEAN file is the COMMIT TIME of the last commit touching it.\n\nMeasured instance (QOU.HeckeAlgebra.MarkovTrace):\n  source mtime  06:45:09\n  olean mtime   06:45:12   -> rebuilder: up-to-date, SKIP\n  commit time   06:47:15   -> guard: STALE, refuse (rc=2)\n\nSo the compose documented in the guard's own docstring,\n  bash scripts/lean-direct-cone.sh $(python3 scripts/lean-axiom-guard.py --print-modules)\n  python3 scripts/lean-axiom-guard.py\nDEADLOCKS: the rebuilder will not rebuild and the guard will not report. Neither\nis wrong on its own terms.\n\nTrigger is the NATURAL workflow order: verify, then commit. Building before\ncommitting always leaves commit time > olean mtime. It does not reproduce if you\ncommit first and build after.\n\nWorkaround used: delete the one olean, then rerun lean-direct-cone.sh. 4s.\n\nCandidate fixes, not yet chosen:\n  * give lean_cone_build.py a --force/-B flag (smallest);\n  * have the guard treat a clean file whose CONTENT is unchanged since the olean\n    as fresh -- i.e. compare content, not times. Note the guard's\n    _effective_source_time docstring explains carefully why raw mtime is wrong\n    (clone stamps everything), so the commit-time rule is deliberate; the corner\n    is specifically clean-file-committed-after-build.\n  * make the rebuilder use the guard's _effective_source_time so the two agree.\n\nHit a THIRD time, 2026-08-26, same session. Raising priority: this is not a one-off, it fires whenever the natural verify-then-commit order is used, which is every time.\n\nMITIGATED 2026-08-26 (rides on PR #5822). Not yet fully fixed -- the two notions are still different, this just makes the documented path terminate.\n\n  * scripts/lean_cone_build.py gains -B/--force, which makes fresh() always return\n    False. Its docstring now states the mtime-vs-commit-time divergence and the\n    exact reproduction.\n  * scripts/lean-axiom-guard.py's failure message now EMITS the working command:\n      scripts/lean-direct-cone.sh --force <the stale modules>\n    and explains why --force is needed. Following the old message literally is\n    what looped.\n\nDemonstrated end to end on a live instance (QOU.Machinery.MarkovCosetLift, built\nthen committed):\n  without --force:  'done: up-to-date=2 in 0s' -> guard still rc=2   (deadlock)\n  with    --force:  'done: ok=2 in 4s'         -> guard rc=0         (resolved)\n\nSTILL OPEN: unifying the freshness notion so --force is unnecessary. The candidates\nin the original note stand; the guard's commit-time rule is deliberate (a fresh\nclone stamps every source with checkout time, so raw mtime would flag everything),\nso the fix is probably to teach the REBUILDER the same rule rather than to weaken\nthe guard.\n\n\n## FIXED 2026-08-26 — 593cdea2c4 (PR #5822)\n\n`scripts/lean_freshness.py` now holds the ONE definition; both tools import it.\nThe rebuilder gates on `effective_source_time` — the same commit-time rule the\nguard uses — so it can no longer call fresh an olean the guard calls stale.\n\n`-B/--force` (68b2634a3e) was the first fix and was a workaround: it made the\noperator supply by hand the agreement the tools should have had. It survives as a\nmanual override; the guard's failure message no longer prescribes it.\n\nCommit time is also the RIGHT rule for the rebuilder on its own merits, not merely\nfor agreement: a clone stamps every source with the checkout time, later than any\nolean restored from a build cache, so the old mtime rule recompiled a correctly\nrestored cache. Verified live — a clean source with mtime 07:35:14 against an olean\nof 07:24:45 now reports `up-to-date=2 in 0s`; the old rule would have rebuilt it.\n\nVerification (all with LEAN_PATH via lean-direct-env.sh):\n  * genuinely edited source still rebuilds: `ok=1` in 2s\n  * documented compose end to end: rebuilder `ok=10, up-to-date=197 in 29s`,\n    then guard rc=0 — it terminates\n  * guard `--selftest` PASS\n\nAlso fixed here: dirty-set matching is worktree-relative rather than cwd-relative\n(a cwd-relative path silently fails to match `git status` output, making an edited\nfile read as clean), and the guard prints its own registry size — PR #5822's body\nsaid 53 entries against a measured 51.\n\n\n## CORRECTION 2026-08-26 — the commit-time fix above was itself defective (d5d76e6f01)\n\nThe entry above says commit time is \"the RIGHT rule for the rebuilder on its own\nmerits\". **That is wrong**, and I found out by merging main into the branch rather\nthan by reasoning about it.\n\nMerging 45 commits of `main` dated EARLIER than my local oleans:\n`QOU.AlgebraicSubstrate.qou_obstruction_reduction` **changed in the merge**, commit\ntime 07:38:27, existing olean 07:40:35. Commit time calls that fresh and serves a\nbuild of the old source. The mtime rule it replaced would have caught it.\n\nSo each clock is wrong exactly where the other is right:\n  * mtime -> STALE after a clone/cache restore (2026-08-15, 15 modules)\n  * commit time -> FRESH when merged content is older-dated than the build\n\n**Content decides.** The rebuilder now stamps every olean with the SHA-256 of the\nsource it was built from (`<olean>.srcsha`, under gitignored `.lake/`), and\n`olean_is_current` compares hashes when a stamp exists — no clock consulted.\n\nWhere no stamp exists the two callers want OPPOSITE errors, so the fallback is\nasymmetric: rebuilder must beat BOTH clocks (may over-rebuild, never serves\nstale); guard uses commit time only (never refuses to report on a fresh clone).\nSince max(commit, mtime) >= commit the rebuilder's stale set CONTAINS the\nguard's, so a rebuild always satisfies the guard — that containment is what keeps\nthe deadlock fixed, and the self-test asserts it over four clock configurations.\n\n`scripts/lean_freshness.py --selftest` — 11 checks, PASS — exists because this\nshipped broken once. It runs the clocks backwards on purpose; no test that does\nnot would have caught it.\n\nVerified on the merged tree (main +45): rebuilder ok=4 / up-to-date=203 of 207,\nall stamped; the module that exposed the bug now reports current=False; guard\nrc=0 on 51; both selftests PASS."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5v24/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-direct-cone.sh and lean-axiom-guard.py disagree on freshness: verify-then-commit deadlocks the documented compose</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5v24--lean-direct-conesh-and-lean-axiom-guardpy-disagree.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5v24--lean-direct-conesh-and-lean-axiom-guardpy-disagree.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5v24</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T07:08:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T08:47:31Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Reproduced 2026-08-26 while merging PR #5820.</p>
+<p>The two tools use DIFFERENT CLOCKS for 'is this olean current':</p>
+<ul>
+<li>scripts/lean_cone_build.py  -- olean mtime vs source MTIME</li>
+<li>scripts/lean-axiom-guard.py -- olean mtime vs _effective_source_time, which
+for a CLEAN file is the COMMIT TIME of the last commit touching it.</li>
+</ul>
+<p>Measured instance (QOU.HeckeAlgebra.MarkovTrace):
+source mtime  06:45:09
+olean mtime   06:45:12   -> rebuilder: up-to-date, SKIP
+commit time   06:47:15   -> guard: STALE, refuse (rc=2)</p>
+<p>So the compose documented in the guard's own docstring,
+bash scripts/lean-direct-cone.sh $(python3 scripts/lean-axiom-guard.py --print-modules)
+python3 scripts/lean-axiom-guard.py
+DEADLOCKS: the rebuilder will not rebuild and the guard will not report. Neither
+is wrong on its own terms.</p>
+<p>Trigger is the NATURAL workflow order: verify, then commit. Building before
+committing always leaves commit time > olean mtime. It does not reproduce if you
+commit first and build after.</p>
+<p>Workaround used: delete the one olean, then rerun lean-direct-cone.sh. 4s.</p>
+<p>Candidate fixes, not yet chosen:</p>
+<ul>
+<li>give lean_cone_build.py a --force/-B flag (smallest);</li>
+<li>have the guard treat a clean file whose CONTENT is unchanged since the olean
+as fresh -- i.e. compare content, not times. Note the guard's
+_effective_source_time docstring explains carefully why raw mtime is wrong
+(clone stamps everything), so the commit-time rule is deliberate; the corner
+is specifically clean-file-committed-after-build.</li>
+<li>make the rebuilder use the guard's _effective_source_time so the two agree.</li>
+</ul>
+<p>Hit a THIRD time, 2026-08-26, same session. Raising priority: this is not a one-off, it fires whenever the natural verify-then-commit order is used, which is every time.</p>
+<p>MITIGATED 2026-08-26 (rides on PR #5822). Not yet fully fixed -- the two notions are still different, this just makes the documented path terminate.</p>
+<ul>
+<li>scripts/lean_cone_build.py gains -B/--force, which makes fresh() always return
+False. Its docstring now states the mtime-vs-commit-time divergence and the
+exact reproduction.</li>
+<li>scripts/lean-axiom-guard.py's failure message now EMITS the working command:
+scripts/lean-direct-cone.sh --force 
+and explains why --force is needed. Following the old message literally is
+what looped.</li>
+</ul>
+<p>Demonstrated end to end on a live instance (QOU.Machinery.MarkovCosetLift, built
+then committed):
+without --force:  'done: up-to-date=2 in 0s' -> guard still rc=2   (deadlock)
+with    --force:  'done: ok=2 in 4s'         -> guard rc=0         (resolved)</p>
+<p>STILL OPEN: unifying the freshness notion so --force is unnecessary. The candidates
+in the original note stand; the guard's commit-time rule is deliberate (a fresh
+clone stamps every source with checkout time, so raw mtime would flag everything),
+so the fix is probably to teach the REBUILDER the same rule rather than to weaken
+the guard.</p>
+<h2>FIXED 2026-08-26 — 593cdea2c4 (PR #5822)</h2>
+<p><code>scripts/lean_freshness.py</code> now holds the ONE definition; both tools import it.
+The rebuilder gates on <code>effective_source_time</code> — the same commit-time rule the
+guard uses — so it can no longer call fresh an olean the guard calls stale.</p>
+<p><code>-B/--force</code> (68b2634a3e) was the first fix and was a workaround: it made the
+operator supply by hand the agreement the tools should have had. It survives as a
+manual override; the guard's failure message no longer prescribes it.</p>
+<p>Commit time is also the RIGHT rule for the rebuilder on its own merits, not merely
+for agreement: a clone stamps every source with the checkout time, later than any
+olean restored from a build cache, so the old mtime rule recompiled a correctly
+restored cache. Verified live — a clean source with mtime 07:35:14 against an olean
+of 07:24:45 now reports <code>up-to-date=2 in 0s</code>; the old rule would have rebuilt it.</p>
+<p>Verification (all with LEAN_PATH via lean-direct-env.sh):</p>
+<ul>
+<li>genuinely edited source still rebuilds: <code>ok=1</code> in 2s</li>
+<li>documented compose end to end: rebuilder <code>ok=10, up-to-date=197 in 29s</code>,
+then guard rc=0 — it terminates</li>
+<li>guard <code>--selftest</code> PASS</li>
+</ul>
+<p>Also fixed here: dirty-set matching is worktree-relative rather than cwd-relative
+(a cwd-relative path silently fails to match <code>git status</code> output, making an edited
+file read as clean), and the guard prints its own registry size — PR #5822's body
+said 53 entries against a measured 51.</p>
+<h2>CORRECTION 2026-08-26 — the commit-time fix above was itself defective (d5d76e6f01)</h2>
+<p>The entry above says commit time is "the RIGHT rule for the rebuilder on its own
+merits". <strong>That is wrong</strong>, and I found out by merging main into the branch rather
+than by reasoning about it.</p>
+<p>Merging 45 commits of <code>main</code> dated EARLIER than my local oleans:
+<code>QOU.AlgebraicSubstrate.qou_obstruction_reduction</code> <strong>changed in the merge</strong>, commit
+time 07:38:27, existing olean 07:40:35. Commit time calls that fresh and serves a
+build of the old source. The mtime rule it replaced would have caught it.</p>
+<p>So each clock is wrong exactly where the other is right:</p>
+<ul>
+<li>mtime -> STALE after a clone/cache restore (2026-08-15, 15 modules)</li>
+<li>commit time -> FRESH when merged content is older-dated than the build</li>
+</ul>
+<p><strong>Content decides.</strong> The rebuilder now stamps every olean with the SHA-256 of the
+source it was built from (<code>&#x3C;olean>.srcsha</code>, under gitignored <code>.lake/</code>), and
+<code>olean_is_current</code> compares hashes when a stamp exists — no clock consulted.</p>
+<p>Where no stamp exists the two callers want OPPOSITE errors, so the fallback is
+asymmetric: rebuilder must beat BOTH clocks (may over-rebuild, never serves
+stale); guard uses commit time only (never refuses to report on a fresh clone).
+Since max(commit, mtime) >= commit the rebuilder's stale set CONTAINS the
+guard's, so a rebuild always satisfies the guard — that containment is what keeps
+the deadlock fixed, and the self-test asserts it over four clock configurations.</p>
+<p><code>scripts/lean_freshness.py --selftest</code> — 11 checks, PASS — exists because this
+shipped broken once. It runs the clocks backwards on purpose; no test that does
+not would have caught it.</p>
+<p>Verified on the merged tree (main +45): rebuilder ok=4 / up-to-date=203 of 207,
+all stamped; the module that exposed the bug now reports current=False; guard
+rc=0 on 51; both selftests PASS.</p>
+
+</section>
+</body>
+</html>

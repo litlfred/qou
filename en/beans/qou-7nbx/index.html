@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchimedeanRealizationFunctor promises a Hecke-compatible functor and carries a real number (qou-7nbx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7nbx",
+  "dcterms:title": "ArchimedeanRealizationFunctor promises a Hecke-compatible functor and carries a real number",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-24T19:38:25Z",
+  "dcterms:modified": "2026-08-24T21:04:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7nbx--archimedeanrealizationfunctor-promises-a-hecke-com.md"
+  },
+  "dcterms:description": "`QOU/Mathlib/ArchimedeanRealization.lean:111-124`, verified present 2026-08-24.\n\n## What the docstring promises\n\n> **3b-cond class hypothesis**: the existence of a Hecke-compatible Archimedean\n> realisation **functor**. Once Mathlib's Iwahori-Hecke library lands, the class\n> is discharged concretely. For now, the class wraps the substrate-axiom that\n> some such functor exists **with the listed compatibility properties**.\n\n## What the class contains\n\n```\nclass ArchimedeanRealizationFunctor where\n  q0 : R\n  q0_gt_one : q0 > 1\n  q0_canonical : q0 = q_zero\n\nnoncomputable instance canonical : ArchimedeanRealizationFunctor where\n  q0 := q_zero\n  q0_gt_one := q_zero_gt_one\n  q0_canonical := rfl\n```\n\nThere is no functor. There is no source category, no target category, no\naction on morphisms, and nothing Hecke-compatible: the three fields are a real\nnumber, its positivity, and an equation pinning it to `q_zero`. \"The listed\ncompatibility properties\" refers to a list that is not there.\n\nBecause `q0_canonical` forces `q0 = q_zero`, the class has **exactly one model**,\n`canonical` supplies it as a global `instance`, and `[ArchimedeanRealizationFunctor]`\nis therefore equivalent to no hypothesis at all.\n\n## Why it matters more than the usual case\n\n`QOU/Mathlib/UpstreamSubstrateBridge.lean:23` maps a substrate axiom onto it:\n\n```\nS-Archimedean-realisation <- ArchimedeanRealization.ArchimedeanRealizationFunctor\n```\n\nSo a named substrate axiom is discharged in the bridge table by a class whose\ncontent is `q0 = q_zero`. That is the sentence to fix first: the bridge claims\ncoverage the class does not provide.\n\n`QOU/MotivesArchimedean.lean:132` separately declares a **`structure`** of the\nsame name. Two different objects, one name — check which one you are reading.\n\n## Disposition (design decision)\n\nNot a demote-and-move-on. Either\n\n1. give the class the functor data it advertises (a realisation map plus the\n   Hecke compatibility square), which is real work and probably blocked on the\n   Mathlib Iwahori-Hecke library the docstring already names; or\n2. rename it to what it is — `ArchimedeanEvaluationPoint`, say — delete the\n   functor prose, and mark `S-Archimedean-realisation` in\n   `UpstreamSubstrateBridge.lean` as **not** covered.\n\nOption 2 is honest and takes an hour. Option 1 is the paper's actual claim.\nDoing neither is the current state.\n\n**The automated vacuity detector will not catch a regression here**: `q0 := q_zero`\nis a named constant, not one of the literal degenerate tokens it matches. See\nfolio-assistant bean `folio-assistant-ilbh`.\n\n\n## Resolved 2026-08-24 — option 2, and here is why not option 1\n\n**Consumers before the change: 6 mentions, and not one `[ArchimedeanRealizationFunctor]`\nbinder anywhere in the corpus.** The six were: the class declaration, the\n`canonical` instance, the bridge-table line\n`UpstreamSubstrateBridge.lean:23`, the Bridge-3 prose at\n`UpstreamSubstrateBridge.lean:105`, the `Summary.lean:39` file-index row, and\n`MotivesArchimedean.lean:132` — which is a **different** `structure` of the same\nname in namespace `QOU.BraidsKnots`, untouched. So the class had *zero* code\nconsumers: renaming it broke nothing, and the only work was prose.\n\nWorth recording: the content block\n`mass-theory/archimedean-realization-functor.ts` has\n`ref: \"qou:QOU.BraidsKnots.ArchimedeanRealizationFunctor\"` — it points at the\n**MotivesArchimedean structure**, not this class. The bean's \"two objects, one\nname\" warning is exactly right and the block belongs to the other one.\n\n**Decision: option 2 (rename/restate), and the reason is not just cost.**\nOption 1 is the paper's actual claim, but it cannot be written honestly today:\nthis checkout's Mathlib contains **no Iwahori–Hecke algebra at all** (`find\n.lake/packages/mathlib -iname '*Hecke*' -o -iname '*Iwahori*'` → empty). A\n\"functor\" declared now would have to invent both its source category and its\ncompatibility square, which reproduces the present defect one level up with more\nprose covering it. Recorded in the file, together with what a genuine discharge\nowes: the two categories, the action on morphisms, and the square\n`Real_q₀ ∘ (Hecke action) = (real action) ∘ Real_q₀`.\n\n**What was done.**\n\n- `QOU/Mathlib/ArchimedeanRealization.lean`: class renamed to\n  `ArchimedeanEvaluationPoint` and — going beyond a rename — **parameterised over\n  the point**: `class ArchimedeanEvaluationPoint (q0 : ℝ) : Prop` with the single\n  field `is_substrate : q0 = q_zero`. This is what kills the one-model defect:\n  `[ArchimedeanEvaluationPoint q0]` is now falsifiable, satisfied at `q_zero`\n  (`instCanonical`) and refuted everywhere else (`not_evaluationPoint_of_ne`,\n  concretely `not_evaluationPoint_two`).\n- `q0_gt_one` was a *second* field derivable from the first, so it is now the\n  derived theorem `ArchimedeanEvaluationPoint.gt_one` rather than an assumption a\n  model gets to restate.\n- File-level docstring states plainly that nothing in the file is the functor.\n- `UpstreamSubstrateBridge.lean`: the bridge-table row is now\n  `S-Archimedean-realisation ← NOT COVERED (see Bridge 3)`, with the history and\n  the reason spelled out, and Bridge 3 retitled \"the scalar piece only\". What\n  Bridge 3 *does* prove is left standing and is genuine —\n  `archimedean_eval_well_defined`: the evaluation is the **unique** ring map\n  `ℝ[q] → ℝ` fixing constants and sending `q ↦ q₀`.\n- `Summary.lean`: file-index row corrected.\n\n**Verification.** Fresh `lean` on `ArchimedeanRealization`,\n`UpstreamSubstrateBridge`, `Summary` (and the 80-module `Summary` cone) — all\nexit 0. Only pre-existing warnings (`hden`, the `W*` unused binders); the\nbridge/summary edits are comment-only so no warning could change.\n`#print axioms` on the four new decls: `[propext, Classical.choice, Quot.sound]`\nonly — no `sorryAx`. No `sorry` in committed work."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7nbx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ArchimedeanRealizationFunctor promises a Hecke-compatible functor and carries a real number</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7nbx--archimedeanrealizationfunctor-promises-a-hecke-com.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7nbx--archimedeanrealizationfunctor-promises-a-hecke-com.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7nbx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:38:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T21:04:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/Mathlib/ArchimedeanRealization.lean:111-124</code>, verified present 2026-08-24.</p>
+<h2>What the docstring promises</h2>
+<blockquote>
+<p><strong>3b-cond class hypothesis</strong>: the existence of a Hecke-compatible Archimedean
+realisation <strong>functor</strong>. Once Mathlib's Iwahori-Hecke library lands, the class
+is discharged concretely. For now, the class wraps the substrate-axiom that
+some such functor exists <strong>with the listed compatibility properties</strong>.</p>
+</blockquote>
+<h2>What the class contains</h2>
+<pre><code>class ArchimedeanRealizationFunctor where
+  q0 : R
+  q0_gt_one : q0 > 1
+  q0_canonical : q0 = q_zero
+
+noncomputable instance canonical : ArchimedeanRealizationFunctor where
+  q0 := q_zero
+  q0_gt_one := q_zero_gt_one
+  q0_canonical := rfl
+</code></pre>
+<p>There is no functor. There is no source category, no target category, no
+action on morphisms, and nothing Hecke-compatible: the three fields are a real
+number, its positivity, and an equation pinning it to <code>q_zero</code>. "The listed
+compatibility properties" refers to a list that is not there.</p>
+<p>Because <code>q0_canonical</code> forces <code>q0 = q_zero</code>, the class has <strong>exactly one model</strong>,
+<code>canonical</code> supplies it as a global <code>instance</code>, and <code>[ArchimedeanRealizationFunctor]</code>
+is therefore equivalent to no hypothesis at all.</p>
+<h2>Why it matters more than the usual case</h2>
+<p><code>QOU/Mathlib/UpstreamSubstrateBridge.lean:23</code> maps a substrate axiom onto it:</p>
+<pre><code>S-Archimedean-realisation &#x3C;- ArchimedeanRealization.ArchimedeanRealizationFunctor
+</code></pre>
+<p>So a named substrate axiom is discharged in the bridge table by a class whose
+content is <code>q0 = q_zero</code>. That is the sentence to fix first: the bridge claims
+coverage the class does not provide.</p>
+<p><code>QOU/MotivesArchimedean.lean:132</code> separately declares a <strong><code>structure</code></strong> of the
+same name. Two different objects, one name — check which one you are reading.</p>
+<h2>Disposition (design decision)</h2>
+<p>Not a demote-and-move-on. Either</p>
+<ol>
+<li>give the class the functor data it advertises (a realisation map plus the
+Hecke compatibility square), which is real work and probably blocked on the
+Mathlib Iwahori-Hecke library the docstring already names; or</li>
+<li>rename it to what it is — <code>ArchimedeanEvaluationPoint</code>, say — delete the
+functor prose, and mark <code>S-Archimedean-realisation</code> in
+<code>UpstreamSubstrateBridge.lean</code> as <strong>not</strong> covered.</li>
+</ol>
+<p>Option 2 is honest and takes an hour. Option 1 is the paper's actual claim.
+Doing neither is the current state.</p>
+<p><strong>The automated vacuity detector will not catch a regression here</strong>: <code>q0 := q_zero</code>
+is a named constant, not one of the literal degenerate tokens it matches. See
+folio-assistant bean <code>folio-assistant-ilbh</code>.</p>
+<h2>Resolved 2026-08-24 — option 2, and here is why not option 1</h2>
+<p><strong>Consumers before the change: 6 mentions, and not one <code>[ArchimedeanRealizationFunctor]</code>
+binder anywhere in the corpus.</strong> The six were: the class declaration, the
+<code>canonical</code> instance, the bridge-table line
+<code>UpstreamSubstrateBridge.lean:23</code>, the Bridge-3 prose at
+<code>UpstreamSubstrateBridge.lean:105</code>, the <code>Summary.lean:39</code> file-index row, and
+<code>MotivesArchimedean.lean:132</code> — which is a <strong>different</strong> <code>structure</code> of the same
+name in namespace <code>QOU.BraidsKnots</code>, untouched. So the class had <em>zero</em> code
+consumers: renaming it broke nothing, and the only work was prose.</p>
+<p>Worth recording: the content block
+<code>mass-theory/archimedean-realization-functor.ts</code> has
+<code>ref: "qou:QOU.BraidsKnots.ArchimedeanRealizationFunctor"</code> — it points at the
+<strong>MotivesArchimedean structure</strong>, not this class. The bean's "two objects, one
+name" warning is exactly right and the block belongs to the other one.</p>
+<p><strong>Decision: option 2 (rename/restate), and the reason is not just cost.</strong>
+Option 1 is the paper's actual claim, but it cannot be written honestly today:
+this checkout's Mathlib contains <strong>no Iwahori–Hecke algebra at all</strong> (<code>find .lake/packages/mathlib -iname '*Hecke*' -o -iname '*Iwahori*'</code> → empty). A
+"functor" declared now would have to invent both its source category and its
+compatibility square, which reproduces the present defect one level up with more
+prose covering it. Recorded in the file, together with what a genuine discharge
+owes: the two categories, the action on morphisms, and the square
+<code>Real_q₀ ∘ (Hecke action) = (real action) ∘ Real_q₀</code>.</p>
+<p><strong>What was done.</strong></p>
+<ul>
+<li><code>QOU/Mathlib/ArchimedeanRealization.lean</code>: class renamed to
+<code>ArchimedeanEvaluationPoint</code> and — going beyond a rename — <strong>parameterised over
+the point</strong>: <code>class ArchimedeanEvaluationPoint (q0 : ℝ) : Prop</code> with the single
+field <code>is_substrate : q0 = q_zero</code>. This is what kills the one-model defect:
+<code>[ArchimedeanEvaluationPoint q0]</code> is now falsifiable, satisfied at <code>q_zero</code>
+(<code>instCanonical</code>) and refuted everywhere else (<code>not_evaluationPoint_of_ne</code>,
+concretely <code>not_evaluationPoint_two</code>).</li>
+<li><code>q0_gt_one</code> was a <em>second</em> field derivable from the first, so it is now the
+derived theorem <code>ArchimedeanEvaluationPoint.gt_one</code> rather than an assumption a
+model gets to restate.</li>
+<li>File-level docstring states plainly that nothing in the file is the functor.</li>
+<li><code>UpstreamSubstrateBridge.lean</code>: the bridge-table row is now
+<code>S-Archimedean-realisation ← NOT COVERED (see Bridge 3)</code>, with the history and
+the reason spelled out, and Bridge 3 retitled "the scalar piece only". What
+Bridge 3 <em>does</em> prove is left standing and is genuine —
+<code>archimedean_eval_well_defined</code>: the evaluation is the <strong>unique</strong> ring map
+<code>ℝ[q] → ℝ</code> fixing constants and sending <code>q ↦ q₀</code>.</li>
+<li><code>Summary.lean</code>: file-index row corrected.</li>
+</ul>
+<p><strong>Verification.</strong> Fresh <code>lean</code> on <code>ArchimedeanRealization</code>,
+<code>UpstreamSubstrateBridge</code>, <code>Summary</code> (and the 80-module <code>Summary</code> cone) — all
+exit 0. Only pre-existing warnings (<code>hden</code>, the <code>W*</code> unused binders); the
+bridge/summary edits are comment-only so no warning could change.
+<code>#print axioms</code> on the four new decls: <code>[propext, Classical.choice, Quot.sound]</code>
+only — no <code>sorryAx</code>. No <code>sorry</code> in committed work.</p>
+
+</section>
+</body>
+</html>

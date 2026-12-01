@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sw_period_eq_residue_sum is a conclusion-typed projection, and its stated justification misuses the residue theorem (qou-6v5l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6v5l",
+  "dcterms:title": "sw_period_eq_residue_sum is a conclusion-typed projection, and its stated justification misuses the residue theorem",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:38:22Z",
+  "dcterms:modified": "2026-08-29T19:49:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6v5l--sw-period-eq-residue-sum-is-a-conclusion-typed-pro.md"
+  },
+  "dcterms:description": "RESOLVED 2026-08-29, PR #6067, branch claude/sw-period-residue-sum-projection-2026-08-29.\nFound working qou-u8oy input (2), the non-abelian-Stokes keystone.\n\nTWO DEFECTS in prop:sw-period-residue-sum.\n\n1. sw_period_eq_residue_sum's statement IS the type of SWPeriodResidue.period_eq\n   and its proof is := S.period_eq -- the self-assuming projection AGENTS.md\n   3b-cond item 5 names. Already machine-flagged: lean-triviality.json carries\n   the file as \"closed\": false since 2026-08-07, never agent-adjudicated, and\n   absent from lean-vacuity-review-ledger.json entirely.\n\n2. The warrant was the residue theorem read backwards. On a COMPACT Riemann\n   surface the residues of a meromorphic 1-form SUM TO ZERO; the block summed\n   over all p in S_c and called that the period, which forces a_D^(n) = 0 at\n   every level. And P1 has H_1 = 0, so the proof block's \"period over the\n   generating cycle of S_c\" does not exist. Only a bounding cycle has a\n   residue-sum value, over the ENCLOSED poles.\n\nNOT A DISCOVERY. prop:sw-classical-jet-exactness already holds period = 0 via\nexactness (lambda = d(X^(n-1)), each residue vanishing individually), correctly\nscoped scope-(b) on the classical-jet reading. The corpus-grep found it before\nanything was written up as new. The lemma added here assumes strictly less\n(only the TOTAL vanishes) and is driven by the ambient surface rather than the\njet rule -- a second route.\n\nMEASURED. Colour cubic disc_X is squarefree of degree 6 => pole locus is\nexactly 6 points, n-independent (three conjugate pairs |z| = 0.943, 1.000,\n1.061, reproducing lever1_sw_period_lw_rate_refine). So the \"residue family at\nlevel n indexed by the weight data of rank n\" reading needs p(n) <= 6 and\nfails from n = 5. Scope-(b) against the BIJECTION only -- not against the\nequality a_D^(n) = lw(n-1), since 6 numbers can sum to what 11 sum to.\nSeparately: the colour cubic is a smooth plane cubic, so genus 1 -- real\nperiods exist, but not on the genus-0 S_c where the block puts them.\n\nSHIPPED: period_eq_zero_of_total_residue_vanishes + contrapositive (derived,\nsorry-free, verified non-vacuous -- S.period = 0 needs sorry without the\nhypothesis); both .md re-scoped to an enclosed subset E with E's identity named\nas the open content; audit doc. sw_period_eq_residue_sum kept (downstream prose\ncites the proposition by name) with an honest docstring.\n\nLEFT FOR THE AUTHOR: no agent verdict added to lean-vacuity-review-ledger.json.\nThat is the prescribed way to clear a lean-triviality candidate, but\nself-clearing it inside the PR that changes the file wants a second reader.\n\nKEYSTONE UNCHANGED: still a 3b class with no instance. Only the residue-sum\nroute's overclaim is removed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6v5l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>sw_period_eq_residue_sum is a conclusion-typed projection, and its stated justification misuses the residue theorem</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6v5l--sw-period-eq-residue-sum-is-a-conclusion-typed-pro.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6v5l--sw-period-eq-residue-sum-is-a-conclusion-typed-pro.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6v5l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T19:38:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T19:49:54Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED 2026-08-29, PR #6067, branch claude/sw-period-residue-sum-projection-2026-08-29.
+Found working qou-u8oy input (2), the non-abelian-Stokes keystone.</p>
+<p>TWO DEFECTS in prop:sw-period-residue-sum.</p>
+<ol>
+<li>
+<p>sw_period_eq_residue_sum's statement IS the type of SWPeriodResidue.period_eq
+and its proof is := S.period_eq -- the self-assuming projection AGENTS.md
+3b-cond item 5 names. Already machine-flagged: lean-triviality.json carries
+the file as "closed": false since 2026-08-07, never agent-adjudicated, and
+absent from lean-vacuity-review-ledger.json entirely.</p>
+</li>
+<li>
+<p>The warrant was the residue theorem read backwards. On a COMPACT Riemann
+surface the residues of a meromorphic 1-form SUM TO ZERO; the block summed
+over all p in S_c and called that the period, which forces a_D^(n) = 0 at
+every level. And P1 has H_1 = 0, so the proof block's "period over the
+generating cycle of S_c" does not exist. Only a bounding cycle has a
+residue-sum value, over the ENCLOSED poles.</p>
+</li>
+</ol>
+<p>NOT A DISCOVERY. prop:sw-classical-jet-exactness already holds period = 0 via
+exactness (lambda = d(X^(n-1)), each residue vanishing individually), correctly
+scoped scope-(b) on the classical-jet reading. The corpus-grep found it before
+anything was written up as new. The lemma added here assumes strictly less
+(only the TOTAL vanishes) and is driven by the ambient surface rather than the
+jet rule -- a second route.</p>
+<p>MEASURED. Colour cubic disc_X is squarefree of degree 6 => pole locus is
+exactly 6 points, n-independent (three conjugate pairs |z| = 0.943, 1.000,
+1.061, reproducing lever1_sw_period_lw_rate_refine). So the "residue family at
+level n indexed by the weight data of rank n" reading needs p(n) &#x3C;= 6 and
+fails from n = 5. Scope-(b) against the BIJECTION only -- not against the
+equality a_D^(n) = lw(n-1), since 6 numbers can sum to what 11 sum to.
+Separately: the colour cubic is a smooth plane cubic, so genus 1 -- real
+periods exist, but not on the genus-0 S_c where the block puts them.</p>
+<p>SHIPPED: period_eq_zero_of_total_residue_vanishes + contrapositive (derived,
+sorry-free, verified non-vacuous -- S.period = 0 needs sorry without the
+hypothesis); both .md re-scoped to an enclosed subset E with E's identity named
+as the open content; audit doc. sw_period_eq_residue_sum kept (downstream prose
+cites the proposition by name) with an honest docstring.</p>
+<p>LEFT FOR THE AUTHOR: no agent verdict added to lean-vacuity-review-ledger.json.
+That is the prescribed way to clear a lean-triviality candidate, but
+self-clearing it inside the PR that changes the file wants a second reader.</p>
+<p>KEYSTONE UNCHANGED: still a 3b class with no instance. Only the residue-sum
+route's overclaim is removed.</p>
+
+</section>
+</body>
+</html>

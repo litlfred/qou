@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5] (qou-kbjc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kbjc",
+  "dcterms:title": "B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:38Z",
+  "dcterms:modified": "2026-11-28T16:08:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1oif/",
+    "dcterms:identifier": "qou-1oif",
+    "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md"
+  },
+  "dcterms:description": "## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = 13e718201144523610e11912018cdb123e6155b3`, `COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979`, `scriptHash = 01e1202f7b26`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8323 (`ready-to-merge`, `release`, `ready: 06940a10b90934e8a8d7233d592147be01aa5979`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-22 — residue proved, on branch claude/hecke-sw-bean-drain-2026-11-22 (wave-2 drain)\n\nMost of this bean was already on main: `HabiroTailStar.gaussBinom` (generic CommRing) with both Pascal rules, vanishing for k>n and [n,n]=1, and `MathlibExt.GaussianBinomial.prod_mul_gaussG` (the product formula). Added on that definition, not a new copy: `GaussBinomSymm.gaussBinom_symm` ([a+b,a] = [a+b,b]), `gaussBinom_symm'`, `gaussBinom_one` ([n,k]_1 = choose). lean-direct exit 0, axioms [propext, Quot.sound]. Commit 1391de67e. Close when merged.\n\n## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Proved in PR #9132 (open); close on merge.\n\n\n\n## 2026-11-23 — WS4 Consolidation Update (PR #9189)\n- Consolidated `#9132` (`QOU/MathlibExt/GaussBinomSymm.lean`: `gaussBinom_symm` over any `Field K`, 3 theorems, 0 `sorryAx`) into Ready PR https://github.com/litlfred/qou/pull/9189 (`b5d39499b04`).\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via PR #9189 (`bdb0f07969a`, consolidating #9132, closing #9131): Gaussian binomial symmetry `gaussBinom_symm` (`[a+b, a]_q = [a+b, b]_q`) and `q = 1` specialization proved sorry-free in `QOU/MathlibExt/GaussBinomSymm.lean`.\n\n## 2026-11-28: closed completed — merged to main\nPR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kbjc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kbjc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T16:34:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T16:08:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Round 64 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-7xt3</code>, <code>qou-ck0g</code>, <code>qou-em1j</code>, <code>qou-kbjc</code>, <code>qou-w0zn</code> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = 13e718201144523610e11912018cdb123e6155b3</code>, <code>COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979</code>, <code>scriptHash = 01e1202f7b26</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8323">https://github.com/litlfred/qou/pull/8323</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 06940a10b90934e8a8d7233d592147be01aa5979</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-22 — residue proved, on branch claude/hecke-sw-bean-drain-2026-11-22 (wave-2 drain)</h2>
+<p>Most of this bean was already on main: <code>HabiroTailStar.gaussBinom</code> (generic CommRing) with both Pascal rules, vanishing for k>n and [n,n]=1, and <code>MathlibExt.GaussianBinomial.prod_mul_gaussG</code> (the product formula). Added on that definition, not a new copy: <code>GaussBinomSymm.gaussBinom_symm</code> ([a+b,a] = [a+b,b]), <code>gaussBinom_symm'</code>, <code>gaussBinom_one</code> ([n,k]_1 = choose). lean-direct exit 0, axioms [propext, Quot.sound]. Commit 1391de67e. Close when merged.</p>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Proved in PR #9132 (open); close on merge.</h2>
+<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<ul>
+<li>Consolidated <code>#9132</code> (<code>QOU/MathlibExt/GaussBinomSymm.lean</code>: <code>gaussBinom_symm</code> over any <code>Field K</code>, 3 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+</ul>
+<h2>Resolution Verified on origin/main (2026-11-23)</h2>
+<p>Verified resolved on <code>origin/main</code> via PR #9189 (<code>bdb0f07969a</code>, consolidating #9132, closing #9131): Gaussian binomial symmetry <code>gaussBinom_symm</code> (<code>[a+b, a]_q = [a+b, b]_q</code>) and <code>q = 1</code> specialization proved sorry-free in <code>QOU/MathlibExt/GaussBinomSymm.lean</code>.</p>
+<h2>2026-11-28: closed completed — merged to main</h2>
+<p>PR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main.</p>
+
+</section>
+</body>
+</html>

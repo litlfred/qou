@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b_3's three-way wrong sign has ONE root: every derived bond scalar is confined to (0,1), and uniform attraction does not escape it (qou-q8vl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q8vl",
+  "dcterms:title": "b_3's three-way wrong sign has ONE root: every derived bond scalar is confined to (0,1), and uniform attraction does not escape it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T12:28:23Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q8vl--b-3s-three-way-wrong-sign-has-one-root-every-deriv.md"
+  },
+  "dcterms:description": "## Resolved as far as it goes: ONE root, and the stated escape is insufficient\n\nBranch `claude/b3-sign-one-root-2026-09-12`, PR #7226.\nLean `QOU/MassTheory/B3SignOneRoot.lean` (13 decls, sorry-free, `lake build` exit 0).\nProbe `computations/probes/b3_sign_one_root_probe.py` (10/10, exit 0, 60 dps).\nAudit `docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md`.\n\n### The finding\n\nThe three wrong-sign routes (#7193 count channel, #7198 Ursell, #7200 dominant\nsummand) are ONE failure. Every production interface letter is `σ + d·1` with\n`d ≤ 0` — `pp = (1,0)` bare σ, `nn = (1,−h)` which IS σ⁻¹ (`μ_nn = 1/(q(q²+1))`,\n`|dev| 0.0` at 50 dps), `pn` colour-weighted between them — so every bond factor\nis confined to `(0,1)`, and that decides the sign in all three settings.\n\n### 🛑 The correction to the escape hatch\n\nThe Ursell audit §4 and the AGENTS.md extensive-term bullet say a positive term\n\"needs a bond factor above 1\". **Necessary, not sufficient.** The production\n`A=3` word is a CHAIN, so `φᵀ₃ = g₀₁·g₁₂` — a PRODUCT — whose sign is invariant\nunder flipping BOTH bonds. Measured: reflecting every live bond to attractive\nleaves `b₃` byte-identical (`−0.293278112721` ³H, `−0.190468485549` ³He).\nA two-bond chain needs **exactly one** bond above 1.\n\nAlso: the chain is covered by NEITHER standing theorem. `b3corpus_neg` needs all\nthree bonds strictly inside `(0,1)` and the absent bond sits at exactly 1;\n`wMult_b3_nonpos` is the equal-bond case and the chain bonds differ by ~0.105.\n\n### The required pattern is the two-nucleon spectrum\n\nExactly the two SIGN-MIXED assignments make both chains positive: `g_pn` opposite\nto both like-pair bonds. Since `B = −α·log μ > 0` iff `μ < 1`, that is \"unlike\npair binds, like pairs do not\" — deuteron bound, diproton and dineutron unbound.\nThe live model binds all three, dineutron most. **`b₃ > 0` and the correct\ntwo-body isospin structure are ONE condition.**\n\nBoth derived families excluded: production letters by `d ≤ 0`; isospin projectors\nby an IDENTITY, `μ₊ + μ₋ = 1` (symbolic residual 0, any `z`, any `q`), so an\nattractive channel forces its partner to `μ < 0` where the log is not real.\n\n### Two claims of mine the probe refuted\n\n* **\"even powers attract, odd repel\" is FALSE.** Measured `m = −2…+8`: `μ > 1` at\n  `m = 2,4,5,6,7,8` — **+5 and +7 are odd**. A two-data-point extrapolation from\n  `μ(σ²) > 1 > μ(σ³)`. Reproduces the corpus's stacked-bond table independently.\n* **\"a bond above 1 is the only escape\" is FALSE.** `b3Agg_nonneg_of_convexOn`\n  (`qou-82mc`) gives `b₃ ≥ 0` with every bond still inside `(0,1)`.\n\n### Status: this bean stays OPEN, and `qou-brng` is untouched\n\nσ² is NOT proposed — `qou-kj4v` records that the topological argument selecting it\nruns backwards (binds the diproton, unbinds the deuteron), and adopting it because\nit yields `b₃ > 0` is selection against the target. Magnitude is untouched. What\nis open: a THIRD bond family that supplies the sign-mixed pattern by derivation,\nand the convexity route, which is unanalysed here.\n\n\n## 2026-09-12 (session stalled-agent-takeover, PR pending) — the open \"third bond family\" item is NARROWED at the structure level\n\nThis bean excludes the two derived families at the VALUE level (production letters\nby `d <= 0`; isospin projectors by `mu_+ + mu_- = 1`) and records as open: *\"a THIRD\nbond family that supplies the sign-mixed pattern by derivation\"*.\n\n**The pn letter is not an independent third value — it is an AVERAGE, and an average\nis never an extremum.** The required pattern `mu_pn > 1 > mu_pp, mu_nn` makes `mu_pn`\nthe strict MAXIMUM of the three. But `d_pn = (1/2 + delta/4) d_pp + (1/2 - delta/4) d_nn`\nwith both weights strictly positive for `delta in (-2,2)`, and the interface law\n`mu = z + d` is affine, so `mu_pn` is a strict convex combination of `mu_pp` and\n`mu_nn` — strictly between them, for EVERY `q`, EVERY admissible `delta`, and every\npair of like-pair offsets, whatever their values.\n\n**Consequence for the open item:** a third bond family cannot rescue the pattern by\nmoving letters above 1. It must break the AVERAGING of the pn letter, or break\nAFFINENESS of the interface law. Those are the only two hypotheses used, and neither\nmentions a numerical value.\n\nLean `QOU/MassTheory/PnBetweennessBlocksSignMixed.lean` (6 decls, sorry-free,\nlean-direct `-DautoImplicit=false -s 65536` exit 0, zero warnings, axioms\npropext/Classical.choice/Quot.sound only). Probe\n`computations/probes/pn_betweenness_blocks_sign_mixed_probe.py` 8/8, 70 dps, proton\npin, convention D, no float64 — including a CONTROL row showing the pattern becomes\nsatisfiable the moment `mu_pn` is unpinned from the average, which is what\nestablishes that the hypothesis and not the values carries the exclusion. Audit\n`docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md`.\n\nScope (b); invariant = strict convexity + affineness. NOT claimed: that no third\nfamily exists. Magnitude untouched. Composes with the existing\n`the_pn_bond_is_an_average_and_cannot_be_extremal_probe`, which established the\nordering `L_pp < L_pn < L_nn`; this adds what it means for the `b_3 > 0` requirement\nspecifically, which that probe predates.\n\n\n## 2026-09-13 — the escape wording here is now WRONG, and a sibling PR is building on it\n\nThis bean records the escape as *\"It must break the AVERAGING of the pn letter,\nor break AFFINENESS of the interface law.\"* Both halves are superseded by\n`QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean` (on `main`, merge\n`3cb26d4b9f8`):\n\n- **Affineness is the wrong invariant — MONOTONICITY is.**\n  `pn_not_strict_max_of_monotone` holds for **any monotone interface law, affine\n  or not**; `signMixed_impossible_of_monotone` is the corollary against this\n  bean's own `signMixedPattern`. So abandoning affineness buys **nothing**.\n- **Averaging is not separately breakable.** `between_iff_combo` — over an\n  ordered field, \"`d_pn` strictly between `d_pp` and `d_nn`\" and \"`d_pn` is a\n  convex combination\" are the **same** condition, weight `w = (b−c)/(b−a)`.\n\nSo the disjunction is one-and-a-half hypotheses, not two, and the live statement\nis: **a third bond family must put `d_pn` OUTSIDE the interval spanned by\n`d_pp` and `d_nn`, or use a NON-MONOTONE interface law.** The narrowing is sharp\n— `nonmonotone_escape_exists` exhibits `f d = 1 − (d−1)²` — so this is a real\ndoor, not a disguised impossibility.\n\n**Urgency:** PR #7287 (`qou-ix0x` Option 1, γγ junction) quotes the old wording\nand rests its escape on *\"a length-6 word is not `σ + d·1`, so it breaks\naffineness.\"* That step does not escape. Flagged on that PR\n(`#7287` comment, 2026-09-13).\n\n**Still OPEN and NOT closeable** (§13a): the third bond family is an open\nderivation. Only the *escape question* is closed, as a question.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-15 — re-scoped by the γγ rule\n\nThe owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.\n\n## Progress Update (PR #8278 — `status: in-progress`)\n\n- [x] Formalized pure Lean 4.24.0 module(s) (`QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean`, `QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean`, `QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean`) with `0 sorry` and `0` findings across all 6 static vacuity audits.\n- [x] Added 50-dps `mpmath` probe `computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py` and 2-commit stamped witness `computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json` (`allPassed: true`, `0` raw `float64`).\n- [x] Opened and signed [PR #8278](https://github.com/litlfred/qou/pull/8278) (`ready: b3288da132ea8d0d185d184a5e18432c89e4858e`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q8vl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>b_3's three-way wrong sign has ONE root: every derived bond scalar is confined to (0,1), and uniform attraction does not escape it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q8vl--b-3s-three-way-wrong-sign-has-one-root-every-deriv.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q8vl--b-3s-three-way-wrong-sign-has-one-root-every-deriv.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q8vl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T12:28:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Resolved as far as it goes: ONE root, and the stated escape is insufficient</h2>
+<p>Branch <code>claude/b3-sign-one-root-2026-09-12</code>, PR #7226.
+Lean <code>QOU/MassTheory/B3SignOneRoot.lean</code> (13 decls, sorry-free, <code>lake build</code> exit 0).
+Probe <code>computations/probes/b3_sign_one_root_probe.py</code> (10/10, exit 0, 60 dps).
+Audit <code>docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md</code>.</p>
+<h3>The finding</h3>
+<p>The three wrong-sign routes (#7193 count channel, #7198 Ursell, #7200 dominant
+summand) are ONE failure. Every production interface letter is <code>σ + d·1</code> with
+<code>d ≤ 0</code> — <code>pp = (1,0)</code> bare σ, <code>nn = (1,−h)</code> which IS σ⁻¹ (<code>μ_nn = 1/(q(q²+1))</code>,
+<code>|dev| 0.0</code> at 50 dps), <code>pn</code> colour-weighted between them — so every bond factor
+is confined to <code>(0,1)</code>, and that decides the sign in all three settings.</p>
+<h3>🛑 The correction to the escape hatch</h3>
+<p>The Ursell audit §4 and the AGENTS.md extensive-term bullet say a positive term
+"needs a bond factor above 1". <strong>Necessary, not sufficient.</strong> The production
+<code>A=3</code> word is a CHAIN, so <code>φᵀ₃ = g₀₁·g₁₂</code> — a PRODUCT — whose sign is invariant
+under flipping BOTH bonds. Measured: reflecting every live bond to attractive
+leaves <code>b₃</code> byte-identical (<code>−0.293278112721</code> ³H, <code>−0.190468485549</code> ³He).
+A two-bond chain needs <strong>exactly one</strong> bond above 1.</p>
+<p>Also: the chain is covered by NEITHER standing theorem. <code>b3corpus_neg</code> needs all
+three bonds strictly inside <code>(0,1)</code> and the absent bond sits at exactly 1;
+<code>wMult_b3_nonpos</code> is the equal-bond case and the chain bonds differ by ~0.105.</p>
+<h3>The required pattern is the two-nucleon spectrum</h3>
+<p>Exactly the two SIGN-MIXED assignments make both chains positive: <code>g_pn</code> opposite
+to both like-pair bonds. Since <code>B = −α·log μ > 0</code> iff <code>μ &#x3C; 1</code>, that is "unlike
+pair binds, like pairs do not" — deuteron bound, diproton and dineutron unbound.
+The live model binds all three, dineutron most. <strong><code>b₃ > 0</code> and the correct
+two-body isospin structure are ONE condition.</strong></p>
+<p>Both derived families excluded: production letters by <code>d ≤ 0</code>; isospin projectors
+by an IDENTITY, <code>μ₊ + μ₋ = 1</code> (symbolic residual 0, any <code>z</code>, any <code>q</code>), so an
+attractive channel forces its partner to <code>μ &#x3C; 0</code> where the log is not real.</p>
+<h3>Two claims of mine the probe refuted</h3>
+<ul>
+<li><strong>"even powers attract, odd repel" is FALSE.</strong> Measured <code>m = −2…+8</code>: <code>μ > 1</code> at
+<code>m = 2,4,5,6,7,8</code> — <strong>+5 and +7 are odd</strong>. A two-data-point extrapolation from
+<code>μ(σ²) > 1 > μ(σ³)</code>. Reproduces the corpus's stacked-bond table independently.</li>
+<li><strong>"a bond above 1 is the only escape" is FALSE.</strong> <code>b3Agg_nonneg_of_convexOn</code>
+(<code>qou-82mc</code>) gives <code>b₃ ≥ 0</code> with every bond still inside <code>(0,1)</code>.</li>
+</ul>
+<h3>Status: this bean stays OPEN, and <code>qou-brng</code> is untouched</h3>
+<p>σ² is NOT proposed — <code>qou-kj4v</code> records that the topological argument selecting it
+runs backwards (binds the diproton, unbinds the deuteron), and adopting it because
+it yields <code>b₃ > 0</code> is selection against the target. Magnitude is untouched. What
+is open: a THIRD bond family that supplies the sign-mixed pattern by derivation,
+and the convexity route, which is unanalysed here.</p>
+<h2>2026-09-12 (session stalled-agent-takeover, PR pending) — the open "third bond family" item is NARROWED at the structure level</h2>
+<p>This bean excludes the two derived families at the VALUE level (production letters
+by <code>d &#x3C;= 0</code>; isospin projectors by <code>mu_+ + mu_- = 1</code>) and records as open: <em>"a THIRD
+bond family that supplies the sign-mixed pattern by derivation"</em>.</p>
+<p><strong>The pn letter is not an independent third value — it is an AVERAGE, and an average
+is never an extremum.</strong> The required pattern <code>mu_pn > 1 > mu_pp, mu_nn</code> makes <code>mu_pn</code>
+the strict MAXIMUM of the three. But <code>d_pn = (1/2 + delta/4) d_pp + (1/2 - delta/4) d_nn</code>
+with both weights strictly positive for <code>delta in (-2,2)</code>, and the interface law
+<code>mu = z + d</code> is affine, so <code>mu_pn</code> is a strict convex combination of <code>mu_pp</code> and
+<code>mu_nn</code> — strictly between them, for EVERY <code>q</code>, EVERY admissible <code>delta</code>, and every
+pair of like-pair offsets, whatever their values.</p>
+<p><strong>Consequence for the open item:</strong> a third bond family cannot rescue the pattern by
+moving letters above 1. It must break the AVERAGING of the pn letter, or break
+AFFINENESS of the interface law. Those are the only two hypotheses used, and neither
+mentions a numerical value.</p>
+<p>Lean <code>QOU/MassTheory/PnBetweennessBlocksSignMixed.lean</code> (6 decls, sorry-free,
+lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, zero warnings, axioms
+propext/Classical.choice/Quot.sound only). Probe
+<code>computations/probes/pn_betweenness_blocks_sign_mixed_probe.py</code> 8/8, 70 dps, proton
+pin, convention D, no float64 — including a CONTROL row showing the pattern becomes
+satisfiable the moment <code>mu_pn</code> is unpinned from the average, which is what
+establishes that the hypothesis and not the values carries the exclusion. Audit
+<code>docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md</code>.</p>
+<p>Scope (b); invariant = strict convexity + affineness. NOT claimed: that no third
+family exists. Magnitude untouched. Composes with the existing
+<code>the_pn_bond_is_an_average_and_cannot_be_extremal_probe</code>, which established the
+ordering <code>L_pp &#x3C; L_pn &#x3C; L_nn</code>; this adds what it means for the <code>b_3 > 0</code> requirement
+specifically, which that probe predates.</p>
+<h2>2026-09-13 — the escape wording here is now WRONG, and a sibling PR is building on it</h2>
+<p>This bean records the escape as <em>"It must break the AVERAGING of the pn letter,
+or break AFFINENESS of the interface law."</em> Both halves are superseded by
+<code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code> (on <code>main</code>, merge
+<code>3cb26d4b9f8</code>):</p>
+<ul>
+<li><strong>Affineness is the wrong invariant — MONOTONICITY is.</strong>
+<code>pn_not_strict_max_of_monotone</code> holds for <strong>any monotone interface law, affine
+or not</strong>; <code>signMixed_impossible_of_monotone</code> is the corollary against this
+bean's own <code>signMixedPattern</code>. So abandoning affineness buys <strong>nothing</strong>.</li>
+<li><strong>Averaging is not separately breakable.</strong> <code>between_iff_combo</code> — over an
+ordered field, "<code>d_pn</code> strictly between <code>d_pp</code> and <code>d_nn</code>" and "<code>d_pn</code> is a
+convex combination" are the <strong>same</strong> condition, weight <code>w = (b−c)/(b−a)</code>.</li>
+</ul>
+<p>So the disjunction is one-and-a-half hypotheses, not two, and the live statement
+is: <strong>a third bond family must put <code>d_pn</code> OUTSIDE the interval spanned by
+<code>d_pp</code> and <code>d_nn</code>, or use a NON-MONOTONE interface law.</strong> The narrowing is sharp
+— <code>nonmonotone_escape_exists</code> exhibits <code>f d = 1 − (d−1)²</code> — so this is a real
+door, not a disguised impossibility.</p>
+<p><strong>Urgency:</strong> PR #7287 (<code>qou-ix0x</code> Option 1, γγ junction) quotes the old wording
+and rests its escape on <em>"a length-6 word is not <code>σ + d·1</code>, so it breaks
+affineness."</em> That step does not escape. Flagged on that PR
+(<code>#7287</code> comment, 2026-09-13).</p>
+<p><strong>Still OPEN and NOT closeable</strong> (§13a): the third bond family is an open
+derivation. Only the <em>escape question</em> is closed, as a question.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-15 — re-scoped by the γγ rule</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> (<code>ready: b3288da132ea8d0d185d184a5e18432c89e4858e</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

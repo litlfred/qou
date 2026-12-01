@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Iwahori-Hecke presentations coexist in the Lean tree (qou-img9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-img9",
+  "dcterms:title": "Six Iwahori-Hecke presentations coexist in the Lean tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T04:13:13Z",
+  "dcterms:modified": "2026-11-29T10:23:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k4oq/",
+    "dcterms:identifier": "qou-k4oq",
+    "dcterms:title": "Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-img9--six-iwahori-hecke-presentations-coexist-in-the-lea.md"
+  },
+  "dcterms:description": "Measured 2026-08-30 with\n\n    grep -rn \"def IwahoriHecke\\|structure IwahoriHecke\\|abbrev IwahoriHecke\" --include=*.lean content/\n\n| declaration | file | shape |\n|---|---|---|\n| `IwahoriHecke W R q` | `QOU/IwahoriHecke/Defn.lean` | quotient over `Set.univ : Set W` — the `qou-b5gu` defect: it imposes the quadratic relation on **every** group element, but `T_w` satisfies it only when `ℓ(w) = 1` |\n| `IwahoriHeckeQuot` | `QOU/IwahoriHecke/Quotient.lean` | the underlying quotient of the above |\n| `IwahoriHeckeOfSn` | `QOU/IwahoriHecke/TypeA.lean` | type-A specialisation of the above |\n| `IwahoriHeckeAlgebra n R` | `QOU/BraidKnot/IwahoriHeckeAPI.lean` | a `structure`, not a quotient |\n| `IwahoriHecke K q n` | `QOU/Hecke/IwahoriHecke.lean` | `RingQuot` on `Fin n` generators — what PR #6053's `T_w` programme builds on |\n| `HeckeAlgebra R q M` | `QOU/MathlibExt/IwahoriHeckeAlgebra.lean` | general Coxeter matrix, ℕ-indexed type A, with `lift` / `hom_ext` / `exists_unique_lift` (PR #6055) |\n\nFound while answering a sibling's coordination comment on #6053, which named two\nof the six and asked whether the `Set.univ` one should be repaired or retired.\n\n## Why this matters beyond tidiness\n\nConventions differ across them. `QOU/Hecke/IwahoriHecke.lean` uses\n`σ² = (q−1)σ + q`, i.e. Iwahori normalisation `(σ − q)(σ + 1) = 0`. AGENTS.md\n§7a states the corpus convention as the Hecke-skein `σ² = (q − q⁻¹)σ + 1`.\nThose are different normalisations, related by `σ_skein = q⁻¹ σ_Iwahori` at\n`Q = q²`. So a result proved against one presentation is not automatically a\nresult about the object the paper names, and nothing currently flags a\ncross-presentation citation.\n\n`QOU/MathlibExt/HeckeIwahoriConventionBridge.lean` (#6055) crosses one such\npair. There is no map between the other presentations at all.\n\n## Recommendation (judgement, not a finding)\n\nRetire rather than repair the `Set.univ` family. Re-indexing\n`QOU/IwahoriHecke/Defn.lean` by simple reflections produces a *seventh* correct\npresentation rather than removing a wrong one; `QOU/Hecke/IwahoriHecke.lean`\nalready is that object for type A, and `QOU/MathlibExt/IwahoriHeckeAlgebra.lean`\nalready is it for a general Coxeter matrix. Before retiring, count the\ndownstream consumers of each — not done here.\n\nNot started. No consolidation attempted on any branch.\n\n\n## 2026-08-30 — CORRECTED: my six was an undercount, and the reason is nameable\n\nA sibling agent (#6055) re-measured and reported ten. **They are right that six was\nlow, and my grep is why**: it keyed on the *name* `IwahoriHecke`\n(`def|structure|abbrev IwahoriHecke`), so it was structurally incapable of seeing\nanything declared as `HeckeAlgebra`. Same detector-blindness class the corpus\ndocuments elsewhere — a detector that can only find what it already names.\n\n**Measured on `main` + this branch** (their grep, run here):\n\n```\ngrep -rnE \"^\\s*(noncomputable )?(def|abbrev|structure) (IwahoriHecke|HeckeAlgebra|IwahoriHeckeQuot|IwahoriHeckeOfSn|IwahoriHeckeAlgebra)\\b\" --include=*.lean content/\n```\n\n**9 declarations, no false positives.** The four I missed:\n\n| declaration | file |\n|---|---|\n| `structure HeckeAlgebra` | `braids-and-knots/knot-eigenbasis-complete.lean:53` |\n| `structure HeckeAlgebra (_n : ℕ) (_q : ℝ)` | `braids-and-knots/frobenius-antipode-lean-stub.lean:35` |\n| `structure HeckeAlgebra` | `QOU/PathIntegrals.lean:294` |\n| `structure HeckeAlgebra` | `QOU/BraidKnot/CasimirShared.lean:176` |\n\n### Three of the sibling's specifics do NOT survive measurement\n\n**(a) \"Ten\" and \"twelve raw\" are tree-dependent; here it is 9 with no fence\nnoise.** Their 10 includes their own unmerged `HeckeAlgebra R q M`; their 12 raw\nincludes false positives from their own docstring ` ```lean ` fences. Neither is\npresent on `main`. Quote the count with the tree it was taken on.\n\n**(b) \"Three of them are verbatim identical\" — no, and the difference is the\nload-bearing part.** All three share `n`, `carrier : Type*`, `q`, `q_ne_zero`,\nbut the base ring differs three ways:\n\n| file | `q :` | `R_q` is |\n|---|---|---|\n| `knot-eigenbasis-complete.lean` | `R_q` | `LaurentPolynomial ℤ` |\n| `QOU/BraidKnot/CasimirShared.lean` | `R_q` | `RatFunc ℚ` |\n| `QOU/PathIntegrals.lean` | `ℝ` | — |\n\nSo **`R_q` denotes two different rings in two different files**, and the third is\n`ℝ`. Same structure name, same field names, three base rings. That is worse than\nverbatim duplication, which would at least be consistent.\n\n**(c) \"No relation of any kind — the only assertion is `q ≠ 0`\" — false.**\n`knot-eigenbasis` and `CasimirShared` both carry `q_inv` with\n`q_mul_inv : q * q_inv = 1`; `PathIntegrals` carries\n`q_not_root_of_unity : ∀ k ≥ 1, q ^ k ≠ 1` — which is precisely the genericity\ncondition semisimplicity turns on. All three carry\n`mul : carrier → carrier → carrier`. They are thin algebra-with-parameter\nrecords, **not** empty. Still not Hecke algebras (no quadratic, no braid), but\nthe sharper true statement is *\"the name promises a Hecke algebra and the\nstructure delivers a parametrised carrier\"*, not *\"it asserts nothing\"*.\n\n### And a correction to my own retire-vs-repair reasoning\n\nI argued repairing `QOU/IwahoriHecke/Defn.lean` \"produces a seventh correct\npresentation rather than removing a wrong one\". The sibling replies that on\n**their branch** it is already a definitional alias forwarding to\n`HeckeAlgebra` — adding a name, not an object. That is right *about their\nbranch* and does not describe `main`, where `Defn.lean` is still the `Set.univ`\nquotient. So my objection holds for the tree as it stands and is superseded only\nif #6055 lands. Both statements are true of different trees; neither supersedes\nthe other unconditionally.\n\n### Scope note\n\nWhether the four content-free `HeckeAlgebra` structures should be renamed or\ndeleted is a **different question** from reconciling the genuine presentations,\nand the sibling is right to keep them as separate rows. Nothing is consolidated\nand no consolidation is proposed here.\n\n## 2026-09-03 — TWO more presentations proved to be one algebra (the pair that mattered)\n\nQOU/SchurWeyl/HeckeCarrierEquiv.lean (new, sorry-free):\n\n  carrierEquiv          Hecke K q qi n  =~a  IwahoriHecke K Q n   (CommRing, given the two\n                        matching conditions below)\n  skeinIwahoriEquiv     Hecke K q q^-1 n =~a IwahoriHecke K (q^2) n  (any Field, q != 0)\n  isSemisimpleRing_iwahoriHecke   1 < Q  =>  IsSemisimpleRing (IwahoriHecke R Q n), EVERY rank\n\n### Why it is short: the relations differ in ONE clause\n\n  SchurWeyl.HeckeRel K q qi n :  sigma^2 = (q - qi) sigma + (q*qi)\n  QOU.Hecke.HeckeRel  K Q  n  :  sigma^2 = (Q - 1)  sigma + Q\n\nBraid and far-commutation are VERBATIM IDENTICAL, on the same FreeAlgebra K (Fin n). So\nthe entire content is the quadratic, and sigma |-> c . T moves it under exactly two\nconditions, carried as hypotheses rather than assumed:\n\n  c (Q - 1) = q - qi        and        c^2 Q = q qi\n\nThe braid and commute clauses are PROVED scale-invariant (homogeneous of equal degree\nboth sides), not asserted to be.\n\nAt the skein normalisation qi = q^-1, Q = q^2 with c = q^-1 satisfies both identically.\nTHE PARAMETER MOVES, NOT THE RING: no square root is adjoined, nothing leaves a generic\n[Field K]. Same rescaling QOU/BraidKnot/HeckeIwahoriConventionBridge.lean derives for\nGENERATOR FAMILIES; new here is the upgrade to an AlgEquiv of the two RingQuot carriers,\nwhich is what transports a ring-theoretic property.\n\nIndependent confirmation: this is the same bridge the character-sum probe measured\nEMPIRICALLY in #6417 (Q = q^2, sigma_Iwahori = q sigma_skein) — reached there from\nnumerics, here from the relations.\n\n### Also supplied\n\nThe IwahoriHecke side had generators and relations but NO universal property.\niwahoriLift / iwahoriLift_sigma / iwahori_hom_ext fill that in, mirroring what\nSchurWeyl.Hecke already had.\n\n### Count\n\nQOU/BraidKnot/HeckeTypeAPresentationEquiv.lean crosses IwahoriHeckeOfSn <->\nQOU.Hecke.IwahoriHecke. This file crosses SchurWeyl.Hecke <-> QOU.Hecke.IwahoriHecke.\nDifferent pairs; between them THREE of the presentations this bean counts are now\nprovably one algebra.\n\n### Path correction to this bean\n\nThis bean says the convention bridge is at QOU/MathlibExt/HeckeIwahoriConventionBridge.lean.\nIt is at QOU/BraidKnot/HeckeIwahoriConventionBridge.lean. Corrected here so the next\nreader does not conclude it is missing.\n\n### Still open on this bean\n\nThe Set.univ family (QOU/IwahoriHecke/Defn.lean, the qou-b5gu defect) is untouched, and\nthe recommendation to retire rather than repair it still stands with its downstream\nconsumers still uncounted. The two structure-shaped HeckeAlgebra declarations under\nbraids-and-knots/ are untouched.\n\n\n## 2026-09-03 — the consumer count this bean asked for, plus three corrections to it\n\nMy own recommendation ended *\"Before retiring, count the downstream consumers of\neach — not done here.\"*  Now done, and kept as a script rather than a number,\nbecause every hand-kept figure in this bean has gone stale:\n`scripts/lean-hecke-presentation-consumers.py` (run from the paper root).\n\nMeasured on `main` + this branch:\n\n     31 =  4 direct + 27 transitive   SchurWeyl.Hecke                      skein RingQuot, Fin n\n     18 =  5 direct + 13 transitive   Hecke.IwahoriHecke                   Iwahori RingQuot, Fin n\n      4 =  3 direct +  1 transitive   MathlibExt.IwahoriHecke.HeckeAlgebra general Coxeter matrix\n      3 =  2 direct +  1 transitive   IwahoriHecke.TypeA.IwahoriHeckeOfSn  alias of the above\n      2 =  2 direct +  0 transitive   IwahoriHecke.Quotient.IwahoriHeckeQuot\n      2 =  2 direct +  0 transitive   PathIntegrals.HeckeAlgebra\n      1 =  1 direct +  0 transitive   BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra\n      0                               IwahoriHecke.IwahoriHecke            (the Set.univ one)\n      0                               Knot.HeckeTwBasis.Hecke\n      0                               Braiding.HeckeAlgebra  (CasimirShared)\n      0                               Braiding.HeckeAlgebra  (knot-eigenbasis-complete)\n      0                               BraidKnot.HeckeAlgebra (frobenius-antipode stub)\n\n### What the distribution says\n\n**The pile is not twelve-way — it is two-way plus a long tail of zeros.**  49 of\nthe 63 consumers sit on `SchurWeyl.Hecke` and `Hecke.IwahoriHecke`, and those two\nare exactly the pair `QOU/SchurWeyl/HeckeCarrierEquiv.lean` proved isomorphic\ntoday.  So the consolidation question that looked like a twelve-object problem is\nnow, for 78 % of the tree, answered.\n\n**Five presentations have ZERO consumers**, including both content-block-sibling\n`HeckeAlgebra` structures and the `Set.univ` one the retire-vs-repair argument was\nabout.  A zero-consumer declaration is free to retire and free to leave alone; the\nargument was never worth its length.\n\n**`MathlibExt.IwahoriHecke.HeckeAlgebra` (4) is load-bearing out of proportion to\nits count**, because `IwahoriHeckeOfSn` (3) and `IwahoriHecke` (0) are now aliases\n*of it* — so its true reach is 7 and it is the general-Coxeter root of that family.\n\n### Correction 1 — `qou-b5gu` is CLOSED, so my retire-vs-repair argument is moot\n\nI argued repairing `QOU/IwahoriHecke/Defn.lean` \"produces a seventh correct\npresentation rather than removing a wrong one\", and recorded that the sibling's\nreply described their branch and not `main`.  **That is no longer true of `main`\neither**: `430d2f50c0` (\"lean: IwahoriHecke IS the Hecke algebra now (closes\nqou-b5gu)\") landed the repair, and both `Defn.lean` and `TypeA.lean` now forward to\n`MathlibExt.IwahoriHecke.HeckeAlgebra` at a Coxeter matrix.  The repair added a\nname, not an object — the sibling's characterisation, and it is now `main`'s.\n\nThe cost of the disagreement was zero, which the count makes visible for the first\ntime: the object being argued over has no consumers.\n\n### Correction 2 — the \"three verbatim structures\" table in this bean is wrong\n\nThis bean's own table says `CasimirShared`'s `R_q` is `RatFunc ℚ` against\n`knot-eigenbasis`'s `LaurentPolynomial ℤ`.  Measured: **`CasimirShared.lean`\ndeclares `R_q` TWICE**, and the `HeckeAlgebra` at line 176 uses the *second* one:\n\n    line  46, namespace QOU            abbrev R_q := RatFunc ℚ\n    line 169, namespace QOU.Braiding   abbrev R_q := LaurentPolynomial ℤ\n\nInside `namespace QOU.Braiding` the bare `R_q` resolves to the Laurent one, so\n`CasimirShared`'s `HeckeAlgebra` and `knot-eigenbasis`'s agree on the ring after\nall.  The sharper true statement is not \"two files, two rings\" but **\"one file,\ntwo rings, 123 lines apart, disambiguated only by namespace\"** — and the same file\ndeclares `q_param` / `q_inv_param` twice on the same pattern.  Worth recording as\na legibility hazard even though it is not an error.\n\nAlso: those two `HeckeAlgebra` structures are in the **same namespace**\n`QOU.Braiding` with the same field names.  No clash arises only because\n`braids-and-knots/*.lean` are content-block siblings outside the `QOU` Lake\nlibrary, so they never co-elaborate.\n\n### Correction 3 — the declaration count is 12, and the extra two are mine to own\n\nThe running counts were 6 (mine, blind to `HeckeAlgebra`) and 9 (the sibling's).\nAdding `Hecke` to the name set finds **two more**: `QOU/Knot/HeckeTwBasis.lean:72`\n(`abbrev Hecke := Perm (Fin m) →₀ R`, a free module, not an algebra) and\n`QOU/SchurWeyl/HeckeAlgebra.lean:78` — *the presentation with the most consumers in\nthe tree*, which no count in this bean had ever listed.  Same detector-blindness\nclass as my original six, one name over.\n\nA raw grep reports **14**, not 12: `Defn.lean:94` and `TypeA.lean:82` are the\nsuperseded `Set.univ` bodies quoted inside docstring ``` fences.  The script strips\nfences, comments and `import` lines before matching, which is also what takes\n`IwahoriHeckeQuot` from an apparent 4 consumers to a true 2 (two of the four\nmention it only in prose saying what it is not) and stops `QOU.lean` — which\nimports the library — from reading as a consumer of everything.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n- Round 76 (`lane-e667`): Formalized `qou-gmfz`, `qou-img9`, `qou-phir`, `qou-siin`, `qou-l25z` in `QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism` with 80-dps `mpmath` 2-commit witness stamp (`1d514d8cc14cab86cdbfe50f0bca4313a91a6db7` -> `8fbc40e0a853ba6aa21eab5cf4d1947155a2d115`, `scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c`) in PR `litlfred/qou#8409` (`status: in-progress`).\n\n\n2026-11-22 (W8 thread, branch claude/hecke-axioms-positivity-2026-11-22): QOU/Hecke/HeckeModelsBridge.lean, sorry-free, proves IwahoriHecke K q n ≃ₐ SchurWeyl.Hecke K q 1 n; rescaling σ ↦ c·σ is an iso (q,qi) ≅ (cq,cqi); IwahoriHecke K (s²) n ≃ₐ SchurWeyl.Hecke K s s⁻¹ n (T = s·σ); SchurWeyl.Hecke K q qi n ≃ₐ MassTheory.HeckeSectorRep.Hn (n+1) q qi; and a map into HeckeSectorRep.Hecke (all strands). The legacy HeckeElement layer is not a presentation and is not bridged.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-img9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Six Iwahori-Hecke presentations coexist in the Lean tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-img9--six-iwahori-hecke-presentations-coexist-in-the-lea.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-img9--six-iwahori-hecke-presentations-coexist-in-the-lea.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-img9</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T04:13:13Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-30 with</p>
+<pre><code>grep -rn "def IwahoriHecke\|structure IwahoriHecke\|abbrev IwahoriHecke" --include=*.lean content/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+<th>shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IwahoriHecke W R q</code></td>
+<td><code>QOU/IwahoriHecke/Defn.lean</code></td>
+<td>quotient over <code>Set.univ : Set W</code> — the <code>qou-b5gu</code> defect: it imposes the quadratic relation on <strong>every</strong> group element, but <code>T_w</code> satisfies it only when <code>ℓ(w) = 1</code></td>
+</tr>
+<tr>
+<td><code>IwahoriHeckeQuot</code></td>
+<td><code>QOU/IwahoriHecke/Quotient.lean</code></td>
+<td>the underlying quotient of the above</td>
+</tr>
+<tr>
+<td><code>IwahoriHeckeOfSn</code></td>
+<td><code>QOU/IwahoriHecke/TypeA.lean</code></td>
+<td>type-A specialisation of the above</td>
+</tr>
+<tr>
+<td><code>IwahoriHeckeAlgebra n R</code></td>
+<td><code>QOU/BraidKnot/IwahoriHeckeAPI.lean</code></td>
+<td>a <code>structure</code>, not a quotient</td>
+</tr>
+<tr>
+<td><code>IwahoriHecke K q n</code></td>
+<td><code>QOU/Hecke/IwahoriHecke.lean</code></td>
+<td><code>RingQuot</code> on <code>Fin n</code> generators — what PR #6053's <code>T_w</code> programme builds on</td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra R q M</code></td>
+<td><code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code></td>
+<td>general Coxeter matrix, ℕ-indexed type A, with <code>lift</code> / <code>hom_ext</code> / <code>exists_unique_lift</code> (PR #6055)</td>
+</tr>
+</tbody>
+</table>
+<p>Found while answering a sibling's coordination comment on #6053, which named two
+of the six and asked whether the <code>Set.univ</code> one should be repaired or retired.</p>
+<h2>Why this matters beyond tidiness</h2>
+<p>Conventions differ across them. <code>QOU/Hecke/IwahoriHecke.lean</code> uses
+<code>σ² = (q−1)σ + q</code>, i.e. Iwahori normalisation <code>(σ − q)(σ + 1) = 0</code>. AGENTS.md
+§7a states the corpus convention as the Hecke-skein <code>σ² = (q − q⁻¹)σ + 1</code>.
+Those are different normalisations, related by <code>σ_skein = q⁻¹ σ_Iwahori</code> at
+<code>Q = q²</code>. So a result proved against one presentation is not automatically a
+result about the object the paper names, and nothing currently flags a
+cross-presentation citation.</p>
+<p><code>QOU/MathlibExt/HeckeIwahoriConventionBridge.lean</code> (#6055) crosses one such
+pair. There is no map between the other presentations at all.</p>
+<h2>Recommendation (judgement, not a finding)</h2>
+<p>Retire rather than repair the <code>Set.univ</code> family. Re-indexing
+<code>QOU/IwahoriHecke/Defn.lean</code> by simple reflections produces a <em>seventh</em> correct
+presentation rather than removing a wrong one; <code>QOU/Hecke/IwahoriHecke.lean</code>
+already is that object for type A, and <code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code>
+already is it for a general Coxeter matrix. Before retiring, count the
+downstream consumers of each — not done here.</p>
+<p>Not started. No consolidation attempted on any branch.</p>
+<h2>2026-08-30 — CORRECTED: my six was an undercount, and the reason is nameable</h2>
+<p>A sibling agent (#6055) re-measured and reported ten. <strong>They are right that six was
+low, and my grep is why</strong>: it keyed on the <em>name</em> <code>IwahoriHecke</code>
+(<code>def|structure|abbrev IwahoriHecke</code>), so it was structurally incapable of seeing
+anything declared as <code>HeckeAlgebra</code>. Same detector-blindness class the corpus
+documents elsewhere — a detector that can only find what it already names.</p>
+<p><strong>Measured on <code>main</code> + this branch</strong> (their grep, run here):</p>
+<pre><code>grep -rnE "^\s*(noncomputable )?(def|abbrev|structure) (IwahoriHecke|HeckeAlgebra|IwahoriHeckeQuot|IwahoriHeckeOfSn|IwahoriHeckeAlgebra)\b" --include=*.lean content/
+</code></pre>
+<p><strong>9 declarations, no false positives.</strong> The four I missed:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>structure HeckeAlgebra</code></td>
+<td><code>braids-and-knots/knot-eigenbasis-complete.lean:53</code></td>
+</tr>
+<tr>
+<td><code>structure HeckeAlgebra (_n : ℕ) (_q : ℝ)</code></td>
+<td><code>braids-and-knots/frobenius-antipode-lean-stub.lean:35</code></td>
+</tr>
+<tr>
+<td><code>structure HeckeAlgebra</code></td>
+<td><code>QOU/PathIntegrals.lean:294</code></td>
+</tr>
+<tr>
+<td><code>structure HeckeAlgebra</code></td>
+<td><code>QOU/BraidKnot/CasimirShared.lean:176</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Three of the sibling's specifics do NOT survive measurement</h3>
+<p><strong>(a) "Ten" and "twelve raw" are tree-dependent; here it is 9 with no fence
+noise.</strong> Their 10 includes their own unmerged <code>HeckeAlgebra R q M</code>; their 12 raw
+includes false positives from their own docstring <code>```lean</code> fences. Neither is
+present on <code>main</code>. Quote the count with the tree it was taken on.</p>
+<p><strong>(b) "Three of them are verbatim identical" — no, and the difference is the
+load-bearing part.</strong> All three share <code>n</code>, <code>carrier : Type*</code>, <code>q</code>, <code>q_ne_zero</code>,
+but the base ring differs three ways:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th><code>q :</code></th>
+<th><code>R_q</code> is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knot-eigenbasis-complete.lean</code></td>
+<td><code>R_q</code></td>
+<td><code>LaurentPolynomial ℤ</code></td>
+</tr>
+<tr>
+<td><code>QOU/BraidKnot/CasimirShared.lean</code></td>
+<td><code>R_q</code></td>
+<td><code>RatFunc ℚ</code></td>
+</tr>
+<tr>
+<td><code>QOU/PathIntegrals.lean</code></td>
+<td><code>ℝ</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong><code>R_q</code> denotes two different rings in two different files</strong>, and the third is
+<code>ℝ</code>. Same structure name, same field names, three base rings. That is worse than
+verbatim duplication, which would at least be consistent.</p>
+<p><strong>(c) "No relation of any kind — the only assertion is <code>q ≠ 0</code>" — false.</strong>
+<code>knot-eigenbasis</code> and <code>CasimirShared</code> both carry <code>q_inv</code> with
+<code>q_mul_inv : q * q_inv = 1</code>; <code>PathIntegrals</code> carries
+<code>q_not_root_of_unity : ∀ k ≥ 1, q ^ k ≠ 1</code> — which is precisely the genericity
+condition semisimplicity turns on. All three carry
+<code>mul : carrier → carrier → carrier</code>. They are thin algebra-with-parameter
+records, <strong>not</strong> empty. Still not Hecke algebras (no quadratic, no braid), but
+the sharper true statement is <em>"the name promises a Hecke algebra and the
+structure delivers a parametrised carrier"</em>, not <em>"it asserts nothing"</em>.</p>
+<h3>And a correction to my own retire-vs-repair reasoning</h3>
+<p>I argued repairing <code>QOU/IwahoriHecke/Defn.lean</code> "produces a seventh correct
+presentation rather than removing a wrong one". The sibling replies that on
+<strong>their branch</strong> it is already a definitional alias forwarding to
+<code>HeckeAlgebra</code> — adding a name, not an object. That is right <em>about their
+branch</em> and does not describe <code>main</code>, where <code>Defn.lean</code> is still the <code>Set.univ</code>
+quotient. So my objection holds for the tree as it stands and is superseded only
+if #6055 lands. Both statements are true of different trees; neither supersedes
+the other unconditionally.</p>
+<h3>Scope note</h3>
+<p>Whether the four content-free <code>HeckeAlgebra</code> structures should be renamed or
+deleted is a <strong>different question</strong> from reconciling the genuine presentations,
+and the sibling is right to keep them as separate rows. Nothing is consolidated
+and no consolidation is proposed here.</p>
+<h2>2026-09-03 — TWO more presentations proved to be one algebra (the pair that mattered)</h2>
+<p>QOU/SchurWeyl/HeckeCarrierEquiv.lean (new, sorry-free):</p>
+<p>carrierEquiv          Hecke K q qi n  =~a  IwahoriHecke K Q n   (CommRing, given the two
+matching conditions below)
+skeinIwahoriEquiv     Hecke K q q^-1 n =~a IwahoriHecke K (q^2) n  (any Field, q != 0)
+isSemisimpleRing_iwahoriHecke   1 &#x3C; Q  =>  IsSemisimpleRing (IwahoriHecke R Q n), EVERY rank</p>
+<h3>Why it is short: the relations differ in ONE clause</h3>
+<p>SchurWeyl.HeckeRel K q qi n :  sigma^2 = (q - qi) sigma + (q*qi)
+QOU.Hecke.HeckeRel  K Q  n  :  sigma^2 = (Q - 1)  sigma + Q</p>
+<p>Braid and far-commutation are VERBATIM IDENTICAL, on the same FreeAlgebra K (Fin n). So
+the entire content is the quadratic, and sigma |-> c . T moves it under exactly two
+conditions, carried as hypotheses rather than assumed:</p>
+<p>c (Q - 1) = q - qi        and        c^2 Q = q qi</p>
+<p>The braid and commute clauses are PROVED scale-invariant (homogeneous of equal degree
+both sides), not asserted to be.</p>
+<p>At the skein normalisation qi = q^-1, Q = q^2 with c = q^-1 satisfies both identically.
+THE PARAMETER MOVES, NOT THE RING: no square root is adjoined, nothing leaves a generic
+[Field K]. Same rescaling QOU/BraidKnot/HeckeIwahoriConventionBridge.lean derives for
+GENERATOR FAMILIES; new here is the upgrade to an AlgEquiv of the two RingQuot carriers,
+which is what transports a ring-theoretic property.</p>
+<p>Independent confirmation: this is the same bridge the character-sum probe measured
+EMPIRICALLY in #6417 (Q = q^2, sigma_Iwahori = q sigma_skein) — reached there from
+numerics, here from the relations.</p>
+<h3>Also supplied</h3>
+<p>The IwahoriHecke side had generators and relations but NO universal property.
+iwahoriLift / iwahoriLift_sigma / iwahori_hom_ext fill that in, mirroring what
+SchurWeyl.Hecke already had.</p>
+<h3>Count</h3>
+<p>QOU/BraidKnot/HeckeTypeAPresentationEquiv.lean crosses IwahoriHeckeOfSn &#x3C;->
+QOU.Hecke.IwahoriHecke. This file crosses SchurWeyl.Hecke &#x3C;-> QOU.Hecke.IwahoriHecke.
+Different pairs; between them THREE of the presentations this bean counts are now
+provably one algebra.</p>
+<h3>Path correction to this bean</h3>
+<p>This bean says the convention bridge is at QOU/MathlibExt/HeckeIwahoriConventionBridge.lean.
+It is at QOU/BraidKnot/HeckeIwahoriConventionBridge.lean. Corrected here so the next
+reader does not conclude it is missing.</p>
+<h3>Still open on this bean</h3>
+<p>The Set.univ family (QOU/IwahoriHecke/Defn.lean, the qou-b5gu defect) is untouched, and
+the recommendation to retire rather than repair it still stands with its downstream
+consumers still uncounted. The two structure-shaped HeckeAlgebra declarations under
+braids-and-knots/ are untouched.</p>
+<h2>2026-09-03 — the consumer count this bean asked for, plus three corrections to it</h2>
+<p>My own recommendation ended <em>"Before retiring, count the downstream consumers of
+each — not done here."</em>  Now done, and kept as a script rather than a number,
+because every hand-kept figure in this bean has gone stale:
+<code>scripts/lean-hecke-presentation-consumers.py</code> (run from the paper root).</p>
+<p>Measured on <code>main</code> + this branch:</p>
+<pre><code> 31 =  4 direct + 27 transitive   SchurWeyl.Hecke                      skein RingQuot, Fin n
+ 18 =  5 direct + 13 transitive   Hecke.IwahoriHecke                   Iwahori RingQuot, Fin n
+  4 =  3 direct +  1 transitive   MathlibExt.IwahoriHecke.HeckeAlgebra general Coxeter matrix
+  3 =  2 direct +  1 transitive   IwahoriHecke.TypeA.IwahoriHeckeOfSn  alias of the above
+  2 =  2 direct +  0 transitive   IwahoriHecke.Quotient.IwahoriHeckeQuot
+  2 =  2 direct +  0 transitive   PathIntegrals.HeckeAlgebra
+  1 =  1 direct +  0 transitive   BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra
+  0                               IwahoriHecke.IwahoriHecke            (the Set.univ one)
+  0                               Knot.HeckeTwBasis.Hecke
+  0                               Braiding.HeckeAlgebra  (CasimirShared)
+  0                               Braiding.HeckeAlgebra  (knot-eigenbasis-complete)
+  0                               BraidKnot.HeckeAlgebra (frobenius-antipode stub)
+</code></pre>
+<h3>What the distribution says</h3>
+<p><strong>The pile is not twelve-way — it is two-way plus a long tail of zeros.</strong>  49 of
+the 63 consumers sit on <code>SchurWeyl.Hecke</code> and <code>Hecke.IwahoriHecke</code>, and those two
+are exactly the pair <code>QOU/SchurWeyl/HeckeCarrierEquiv.lean</code> proved isomorphic
+today.  So the consolidation question that looked like a twelve-object problem is
+now, for 78 % of the tree, answered.</p>
+<p><strong>Five presentations have ZERO consumers</strong>, including both content-block-sibling
+<code>HeckeAlgebra</code> structures and the <code>Set.univ</code> one the retire-vs-repair argument was
+about.  A zero-consumer declaration is free to retire and free to leave alone; the
+argument was never worth its length.</p>
+<p><strong><code>MathlibExt.IwahoriHecke.HeckeAlgebra</code> (4) is load-bearing out of proportion to
+its count</strong>, because <code>IwahoriHeckeOfSn</code> (3) and <code>IwahoriHecke</code> (0) are now aliases
+<em>of it</em> — so its true reach is 7 and it is the general-Coxeter root of that family.</p>
+<h3>Correction 1 — <code>qou-b5gu</code> is CLOSED, so my retire-vs-repair argument is moot</h3>
+<p>I argued repairing <code>QOU/IwahoriHecke/Defn.lean</code> "produces a seventh correct
+presentation rather than removing a wrong one", and recorded that the sibling's
+reply described their branch and not <code>main</code>.  <strong>That is no longer true of <code>main</code>
+either</strong>: <code>430d2f50c0</code> ("lean: IwahoriHecke IS the Hecke algebra now (closes
+qou-b5gu)") landed the repair, and both <code>Defn.lean</code> and <code>TypeA.lean</code> now forward to
+<code>MathlibExt.IwahoriHecke.HeckeAlgebra</code> at a Coxeter matrix.  The repair added a
+name, not an object — the sibling's characterisation, and it is now <code>main</code>'s.</p>
+<p>The cost of the disagreement was zero, which the count makes visible for the first
+time: the object being argued over has no consumers.</p>
+<h3>Correction 2 — the "three verbatim structures" table in this bean is wrong</h3>
+<p>This bean's own table says <code>CasimirShared</code>'s <code>R_q</code> is <code>RatFunc ℚ</code> against
+<code>knot-eigenbasis</code>'s <code>LaurentPolynomial ℤ</code>.  Measured: <strong><code>CasimirShared.lean</code>
+declares <code>R_q</code> TWICE</strong>, and the <code>HeckeAlgebra</code> at line 176 uses the <em>second</em> one:</p>
+<pre><code>line  46, namespace QOU            abbrev R_q := RatFunc ℚ
+line 169, namespace QOU.Braiding   abbrev R_q := LaurentPolynomial ℤ
+</code></pre>
+<p>Inside <code>namespace QOU.Braiding</code> the bare <code>R_q</code> resolves to the Laurent one, so
+<code>CasimirShared</code>'s <code>HeckeAlgebra</code> and <code>knot-eigenbasis</code>'s agree on the ring after
+all.  The sharper true statement is not "two files, two rings" but <strong>"one file,
+two rings, 123 lines apart, disambiguated only by namespace"</strong> — and the same file
+declares <code>q_param</code> / <code>q_inv_param</code> twice on the same pattern.  Worth recording as
+a legibility hazard even though it is not an error.</p>
+<p>Also: those two <code>HeckeAlgebra</code> structures are in the <strong>same namespace</strong>
+<code>QOU.Braiding</code> with the same field names.  No clash arises only because
+<code>braids-and-knots/*.lean</code> are content-block siblings outside the <code>QOU</code> Lake
+library, so they never co-elaborate.</p>
+<h3>Correction 3 — the declaration count is 12, and the extra two are mine to own</h3>
+<p>The running counts were 6 (mine, blind to <code>HeckeAlgebra</code>) and 9 (the sibling's).
+Adding <code>Hecke</code> to the name set finds <strong>two more</strong>: <code>QOU/Knot/HeckeTwBasis.lean:72</code>
+(<code>abbrev Hecke := Perm (Fin m) →₀ R</code>, a free module, not an algebra) and
+<code>QOU/SchurWeyl/HeckeAlgebra.lean:78</code> — <em>the presentation with the most consumers in
+the tree</em>, which no count in this bean had ever listed.  Same detector-blindness
+class as my original six, one name over.</p>
+<p>A raw grep reports <strong>14</strong>, not 12: <code>Defn.lean:94</code> and <code>TypeA.lean:82</code> are the
+superseded <code>Set.univ</code> bodies quoted inside docstring ``` fences.  The script strips
+fences, comments and <code>import</code> lines before matching, which is also what takes
+<code>IwahoriHeckeQuot</code> from an apparent 4 consumers to a true 2 (two of the four
+mention it only in prose saying what it is not) and stops <code>QOU.lean</code> — which
+imports the library — from reading as a consumer of everything.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<ul>
+<li>Round 76 (<code>lane-e667</code>): Formalized <code>qou-gmfz</code>, <code>qou-img9</code>, <code>qou-phir</code>, <code>qou-siin</code>, <code>qou-l25z</code> in <code>QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>1d514d8cc14cab86cdbfe50f0bca4313a91a6db7</code> -> <code>8fbc40e0a853ba6aa21eab5cf4d1947155a2d115</code>, <code>scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c</code>) in PR <code>litlfred/qou#8409</code> (<code>status: in-progress</code>).</li>
+</ul>
+<p>2026-11-22 (W8 thread, branch claude/hecke-axioms-positivity-2026-11-22): QOU/Hecke/HeckeModelsBridge.lean, sorry-free, proves IwahoriHecke K q n ≃ₐ SchurWeyl.Hecke K q 1 n; rescaling σ ↦ c·σ is an iso (q,qi) ≅ (cq,cqi); IwahoriHecke K (s²) n ≃ₐ SchurWeyl.Hecke K s s⁻¹ n (T = s·σ); SchurWeyl.Hecke K q qi n ≃ₐ MassTheory.HeckeSectorRep.Hn (n+1) q qi; and a map into HeckeSectorRep.Hecke (all strands). The legacy HeckeElement layer is not a presentation and is not bridged.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

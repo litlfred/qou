@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three producers compute 70 provably-zero characters — the two-row cap is proved in Lean and unused in compute (qou-e9le)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e9le",
+  "dcterms:title": "three producers compute 70 provably-zero characters — the two-row cap is proved in Lean and unused in compute",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T06:46:25Z",
+  "dcterms:modified": "2026-11-24T09:20:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e9le--three-producers-compute-70-provably-zero-character.md"
+  },
+  "dcterms:description": "## The claim\n\n`QOU/MassTheory/TwoRowCapDerived.lean` is sorry-free, `#print axioms`\nclean, and proves — for arbitrary observable `χ` and arbitrary `Δ` —\n\n    traceSum_eq_twoRow_of_wenzl     restricting  Σ_λ y_λ χ_λ  to two-row λ\n                                    IS AN IDENTITY\n    threeRowPart_eq_zero_of_wenzl   the residual share is 0, not \"small\"\n    twoRow_share_eq_one_of_wenzl    the two-row share is exactly 1\n\nThree `computations/` producers perform exactly that sum and **do not use\nit**, so they compute the provably-zero terms:\n\n    chi_4he_via_rust_lossless.py\n    chi_via_rust_lossless.py\n    block_swap_binding.py\n\nAt `n = 12` that is **77 characters computed where 7 carry the answer** —\n70 of them proved to contribute nothing.\n\n## Why the guard cannot fire on its own\n\n`block_swap_binding.tr_M_of_word` already has the right shape:\n\n    y = y_table.get(st)\n    if y is None:\n        continue\n\nbut `_load_y_lambda(12, ·)` returns **all 77 shapes as nonzero**, so the\nguard never fires. Measured:\n\n    two-row  y :  2.3e-4 … 4.0e-3      (7 shapes)\n    >2-row   y :  max 1.03e-73         (70 shapes)\n\n~1e-70 apart. The cap holds numerically — those are the residue of\nwhatever solve produced the table, against a value the Lean says is\nexactly zero. The producer has no way to tell `1e-73` from `0` without\neither a magnitude threshold or a row-count test, and it does neither.\n\n## What this is NOT\n\n**Not a correctness bug.** The dropped terms are provably zero and the\nresidue is ~1e-70 below the surviving weights, so the committed numbers\nare right. This is wasted compute, not a wrong answer.\n\n**Not established to fix the timeouts.** `block_swap_binding` has now\nfailed at 25 s, 180 s (twice) and 900 s. The prune is ~11x at `n = 12`.\nWhether 11x closes that gap is **unmeasured** — and the early evidence\nsays probably not on its own: a probe of the 77 characters on a\n22-letter synthetic word has run > 20 min without completing 10 of them,\ni.e. **> 2 min per character at n = 12**. At 8 words per run even the\npruned 7-shape loop would be ~2 h. Do not sell this as \"makes the\nproducer tractable\" until someone measures the real word.\n\nCaveat on that figure: my probe word is dense (every generator 1..11,\ntwice) and may be pathological relative to the producer's actual word.\nThe per-character cost is the thing to re-measure, not to inherit.\n\n## Why it is worth doing anyway\n\nThis is the formalize-first discipline running in reverse. The invariant\nwas proved on 2026-08-16 (PR #5242) and the compute never picked it up.\nAn exact, proved prune that removes 90 % of the work in three producers\nis worth wiring whether or not it single-handedly rescues one timeout.\n\n## How it was found\n\nNot by a targeted audit — by asking why `block_swap_binding` times out,\nwhich is the producer the original `qou-wlaf` stall investigation was\nabout. Its sibling `gram_norm_binding_probe` got the object-dtype fix\n(3H 2131 s -> 0.45 s); this one never got anything.\n\nNote also a false start worth not repeating: a first screen reported one\nof the four producers as already guarded (`rowguard=1`). That match was\n`t[1] <= 2` filtering **braid generator indices**, not partition row\ncounts. None of them guards on `ell(lambda)`. Same substring-vs-meaning\nclass as the `elapsed_reduce_sec` mask bug.\n\n\n## 2026-08-26 — the trap is in the CACHED route; the COMPUTED route is already exact\n\n`computations/qbeta/qbeta_two_row_zeros_exact_on_computed_route_probe.py` (3/3),\nfrom PR #5864. Read-only: runs no producer, writes no cache.\n\n**Two distinct routes, not variants of one implementation.**\n\n| route | mechanism | >N-row weight |\n|---|---|---|\n| **cached** — `wedderburn_jones_markov._load_y_lambda_at_q0_witness` | reads `y-lambda-at-q0.witness.json`, built by `y_lambda_at_q0_cache.py` | **solver residue ~1e-73** — the trap this bean tracks |\n| **computed** — `y_lambda_su_n(n, q, N)` | evaluates `schur_principal(sh, N, q)` directly | **exactly `0.0`** |\n\nThe computed route's zero is **structural**: a Schur function of a shape with\nmore rows than variables vanishes identically, so it is not a convergence\noutcome at all.\n\n**Measured at N = 2 (convention D), n = 2..9** — 0, 1, 2, 4, 7, 11, 17, 25\nover-row shapes, **67 in total**, and every one satisfies `v == 0`, not\n\"below tolerance\".\n\nChecked across n **deliberately**: a single-n check would not have been\nevidence. I had just been burned treating an n = 3 identity as general\n(`qbeta_rank_one_identity_is_n3_only_probe` — that one *failed* at n = 4), so\nthe same standard applies here.\n\n**What it changes for the three producers.** The row-count remedy is right and\nremains the safe general fix, because a consumer cannot tell which route its `y`\narrived by. But there is a second option that removes the question entirely:\non the computed route a truthiness check is *already correct*. Worth knowing\nbefore rewriting three call sites around a new predicate.\n\n**Not claimed:** that the cached witness is wrong. Its residues are ~1e-73 and\nmove no number; the defect is only that they defeat a `None`/truthiness prune.\n\n\n## Round 55 Update (2026-11-17, PR #8307)\n\nApplied the Convention-D two-row partition filter (`len(shape_t) <= 2` per `QOU.MassTheory.TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl`) in `computations/chi_4he_via_rust_lossless.py` and `computations/chi_via_rust_lossless.py` (matching `computations/block_swap_binding.py`), and replaced `int(float(...))` with `int(mp.nint(mp.mpf(str(...))))` in `chi_via_rust_lossless.py` (PR #8307, commit `cf8ca11962518083f27bc0a2ce60447359b28381`).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-e9le/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>three producers compute 70 provably-zero characters — the two-row cap is proved in Lean and unused in compute</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e9le--three-producers-compute-70-provably-zero-character.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-e9le--three-producers-compute-70-provably-zero-character.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-e9le</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T06:46:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim</h2>
+<p><code>QOU/MassTheory/TwoRowCapDerived.lean</code> is sorry-free, <code>#print axioms</code>
+clean, and proves — for arbitrary observable <code>χ</code> and arbitrary <code>Δ</code> —</p>
+<pre><code>traceSum_eq_twoRow_of_wenzl     restricting  Σ_λ y_λ χ_λ  to two-row λ
+                                IS AN IDENTITY
+threeRowPart_eq_zero_of_wenzl   the residual share is 0, not "small"
+twoRow_share_eq_one_of_wenzl    the two-row share is exactly 1
+</code></pre>
+<p>Three <code>computations/</code> producers perform exactly that sum and <strong>do not use
+it</strong>, so they compute the provably-zero terms:</p>
+<pre><code>chi_4he_via_rust_lossless.py
+chi_via_rust_lossless.py
+block_swap_binding.py
+</code></pre>
+<p>At <code>n = 12</code> that is <strong>77 characters computed where 7 carry the answer</strong> —
+70 of them proved to contribute nothing.</p>
+<h2>Why the guard cannot fire on its own</h2>
+<p><code>block_swap_binding.tr_M_of_word</code> already has the right shape:</p>
+<pre><code>y = y_table.get(st)
+if y is None:
+    continue
+</code></pre>
+<p>but <code>_load_y_lambda(12, ·)</code> returns <strong>all 77 shapes as nonzero</strong>, so the
+guard never fires. Measured:</p>
+<pre><code>two-row  y :  2.3e-4 … 4.0e-3      (7 shapes)
+>2-row   y :  max 1.03e-73         (70 shapes)
+</code></pre>
+<p>~1e-70 apart. The cap holds numerically — those are the residue of
+whatever solve produced the table, against a value the Lean says is
+exactly zero. The producer has no way to tell <code>1e-73</code> from <code>0</code> without
+either a magnitude threshold or a row-count test, and it does neither.</p>
+<h2>What this is NOT</h2>
+<p><strong>Not a correctness bug.</strong> The dropped terms are provably zero and the
+residue is ~1e-70 below the surviving weights, so the committed numbers
+are right. This is wasted compute, not a wrong answer.</p>
+<p><strong>Not established to fix the timeouts.</strong> <code>block_swap_binding</code> has now
+failed at 25 s, 180 s (twice) and 900 s. The prune is ~11x at <code>n = 12</code>.
+Whether 11x closes that gap is <strong>unmeasured</strong> — and the early evidence
+says probably not on its own: a probe of the 77 characters on a
+22-letter synthetic word has run > 20 min without completing 10 of them,
+i.e. <strong>> 2 min per character at n = 12</strong>. At 8 words per run even the
+pruned 7-shape loop would be ~2 h. Do not sell this as "makes the
+producer tractable" until someone measures the real word.</p>
+<p>Caveat on that figure: my probe word is dense (every generator 1..11,
+twice) and may be pathological relative to the producer's actual word.
+The per-character cost is the thing to re-measure, not to inherit.</p>
+<h2>Why it is worth doing anyway</h2>
+<p>This is the formalize-first discipline running in reverse. The invariant
+was proved on 2026-08-16 (PR #5242) and the compute never picked it up.
+An exact, proved prune that removes 90 % of the work in three producers
+is worth wiring whether or not it single-handedly rescues one timeout.</p>
+<h2>How it was found</h2>
+<p>Not by a targeted audit — by asking why <code>block_swap_binding</code> times out,
+which is the producer the original <code>qou-wlaf</code> stall investigation was
+about. Its sibling <code>gram_norm_binding_probe</code> got the object-dtype fix
+(3H 2131 s -> 0.45 s); this one never got anything.</p>
+<p>Note also a false start worth not repeating: a first screen reported one
+of the four producers as already guarded (<code>rowguard=1</code>). That match was
+<code>t[1] &#x3C;= 2</code> filtering <strong>braid generator indices</strong>, not partition row
+counts. None of them guards on <code>ell(lambda)</code>. Same substring-vs-meaning
+class as the <code>elapsed_reduce_sec</code> mask bug.</p>
+<h2>2026-08-26 — the trap is in the CACHED route; the COMPUTED route is already exact</h2>
+<p><code>computations/qbeta/qbeta_two_row_zeros_exact_on_computed_route_probe.py</code> (3/3),
+from PR #5864. Read-only: runs no producer, writes no cache.</p>
+<p><strong>Two distinct routes, not variants of one implementation.</strong></p>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>mechanism</th>
+<th>>N-row weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cached</strong> — <code>wedderburn_jones_markov._load_y_lambda_at_q0_witness</code></td>
+<td>reads <code>y-lambda-at-q0.witness.json</code>, built by <code>y_lambda_at_q0_cache.py</code></td>
+<td><strong>solver residue ~1e-73</strong> — the trap this bean tracks</td>
+</tr>
+<tr>
+<td><strong>computed</strong> — <code>y_lambda_su_n(n, q, N)</code></td>
+<td>evaluates <code>schur_principal(sh, N, q)</code> directly</td>
+<td><strong>exactly <code>0.0</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>The computed route's zero is <strong>structural</strong>: a Schur function of a shape with
+more rows than variables vanishes identically, so it is not a convergence
+outcome at all.</p>
+<p><strong>Measured at N = 2 (convention D), n = 2..9</strong> — 0, 1, 2, 4, 7, 11, 17, 25
+over-row shapes, <strong>67 in total</strong>, and every one satisfies <code>v == 0</code>, not
+"below tolerance".</p>
+<p>Checked across n <strong>deliberately</strong>: a single-n check would not have been
+evidence. I had just been burned treating an n = 3 identity as general
+(<code>qbeta_rank_one_identity_is_n3_only_probe</code> — that one <em>failed</em> at n = 4), so
+the same standard applies here.</p>
+<p><strong>What it changes for the three producers.</strong> The row-count remedy is right and
+remains the safe general fix, because a consumer cannot tell which route its <code>y</code>
+arrived by. But there is a second option that removes the question entirely:
+on the computed route a truthiness check is <em>already correct</em>. Worth knowing
+before rewriting three call sites around a new predicate.</p>
+<p><strong>Not claimed:</strong> that the cached witness is wrong. Its residues are ~1e-73 and
+move no number; the defect is only that they defeat a <code>None</code>/truthiness prune.</p>
+<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
+<p>Applied the Convention-D two-row partition filter (<code>len(shape_t) &#x3C;= 2</code> per <code>QOU.MassTheory.TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl</code>) in <code>computations/chi_4he_via_rust_lossless.py</code> and <code>computations/chi_via_rust_lossless.py</code> (matching <code>computations/block_swap_binding.py</code>), and replaced <code>int(float(...))</code> with <code>int(mp.nint(mp.mpf(str(...))))</code> in <code>chi_via_rust_lossless.py</code> (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+
+</section>
+</body>
+</html>

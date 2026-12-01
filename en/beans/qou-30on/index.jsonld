@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-30on",
+  "dcterms:title": "Rename 'Yekutieli obstruction κn' -> 'obstruction κn'",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:33:48Z",
+  "dcterms:modified": "2026-07-12T11:17:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-30on--rename-yekutieli-obstruction-%CE%BAn-obstruction-%CE%BAn.md"
+  },
+  "dcterms:description": ""
+}

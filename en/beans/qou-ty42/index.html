@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02) (qou-ty42)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ty42",
+  "dcterms:title": "EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-20T14:33:42Z",
+  "dcterms:modified": "2026-10-04T15:15:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ty42--platform-split-migration-stopped-at-harnessconfigj.md"
+  },
+  "dcterms:description": "**Owner ruling, 2026-09-20: stop here.** The migration is deliberately\nincomplete. Everything below is what remains, so a later agent knows the state\nis a DECISION rather than an abandonment — and does not \"finish\" it unasked.\n\n## Where it got to\n\n`litlfred/qou#7446` (branch `claude/platform-bump-prep`), on top of `#7445`:\n\n| # | change | status |\n|---|---|---|\n| 1 | `harness.json` declaring the folio graph at `content/` | **done**, merged as `0e1b226d` |\n| 2 | `setup-folio-assistant.sh` detects the platform layout | **done**, #7446 |\n| 3 | `folio.config.json` → `harness.config.json`; `typedoc.json` entry 4 | **done**, #7446 |\n| 4 | decouple `.github/workflows/build.yml` from `publish.yml@main` | **NOT DONE** |\n| 5 | bump `.folio-assistant-pin` `df28d02` → platform main | **NOT DONE — owner's call** |\n| — | delete `folio.config.json` | **NOT DONE**, and must not be, see below |\n\n## Why stopping here is a coherent place to stop\n\nqou now works against **either** platform layout. `setup-folio-assistant.sh`\nprobes for `cat-harness/schemas/types.ts` and points the in-repo symlink at\nwhichever root holds the platform, so the pre-split clone the pin still names\nand a current split clone both resolve. The bibliography bridges are guarded on\nthe same probe. Nothing in #7446 requires the pin to move.\n\n## What remains, and what each one costs\n\n### Step 4 — `build.yml` calls the platform at `@main`\n\n`qou/.github/workflows/build.yml:10`:\n\n    uses: litlfred/folio-assistant/.github/workflows/publish.yml@main\n\n`.folio-assistant-pin` exists precisely so the platform cannot move under qou\nwithout a reviewable commit. This line **bypasses it**: qou's published build\ntracks the platform's default branch whatever the pin says. The workflow is\n`workflow_dispatch`-only (owner directive 2026-06-30, billing), so it is not\nfiring today — which is why this has cost nothing so far, and why it will\nsurprise whoever dispatches it next.\n\nFix is one of: pin a SHA in the `uses:` line (simplest, but now TWO pins to\nkeep in step), or read the pin file (Actions cannot interpolate a file into\n`uses:`, so this needs a generated line or a wrapper job), or vendor\n`publish.yml` into qou.\n\n### Step 5 — the pin bump\n\n**This is the owner's call and was declined on 2026-09-20.** If it is ever\ntaken, `.folio-assistant-pin`'s own header states the rule: quote the\nbefore/after `run-validate` counts, measured **at the same corpus commit**.\n\nMeasured at the time of the ruling, so a later agent does not re-derive it:\n\n    platform main (b680b431), corpus = branch head WITH harness.config.json\n      run-validate content/quantum-observable-universe  ->  2 issue(s)\n\n    the pin's own recorded baseline (df28d02)            ->  3 issue(s)\n\n**Do not quote `3 → 2` as the bump's effect.** Those two numbers are at\ndifferent corpus commits: one of the three was `Render/AST validation not\nperformed … undetermined (no harness.config.json)`, which #7446 fixes, not the\nplatform. A true before/after needs a second clone at `df28d02` run against\nTODAY's corpus. Bean `vbase` records a round of argument that an ill-defined\nbaseline already cost here.\n\nThe 2 remaining are pre-existing and unrelated: the reference registry is off\noutside `--strict` by design (`qou-cite`), and one lemma has no Lean\ndeclaration.\n\n### `folio.config.json` — leave it\n\nIt is inert: the platform stopped reading that name on 2026-09-18 and it is not\na fallback. It stays because the pin still names a **pre-split** platform, and\ndeleting it would strand that checkout with no config at all. **Delete it only\nafter the pin moves**, never before.\n\n## One thing found on the way that is not part of this\n\nqou has **no caller of `export-bibtex`** by any route, so `references.bib` is\nnot regenerated from here. Pre-existing, unrelated to the split, and not\naddressed by #7446. Worth its own bean if anyone wants the .bib current.\n\n## Done when\n\n- [x] qou resolves against either platform layout\n- [x] the folio declares where its content is, and what it is\n- [x] the remaining steps are written down rather than half-applied\n- [ ] **owner:** whether Step 4 (`build.yml@main`) is worth doing on a\n      workflow that is dispatch-only today\n- [ ] **owner:** the pin bump, with a same-corpus before/after\n\n\n\n## 2026-09-26 — SUPERSEDED AS THE FORWARD PLAN by epic `qou-n4r9`\n\nThe owner reopened this migration (*\"Part of reeval of bean/workplan is plan for\nqou platform migration to New folio-assistant cat-harness\"*) and **relaxed the\nconstraint this bean's step list was built around**: *\"Can move content/ for to\nfolio/ to match. Align to f-asst unless specific reason not to.\"*\n\nSo `harness.json`'s whole rationale — keep `content/`, declare it rather than\nmove it — no longer holds. `qou-n4r9` carries the forward plan as six ordered\nstories; **this bean stays as the record of where the previous attempt stopped and\nwhy**, which is what it was created for.\n\n**Both of its rulings still bind** and `qou-n4r9` respects them: the pin bump is\nthe owner's call (`qou-8321`), and `folio.config.json` must not be deleted until\nit is replaced deliberately (`qou-yf1y`, step 5).\n\nOne correction to this bean's step table: it lists `harness.json` as **done**.\nMeasured against platform main `42ccfb38b63`, `harness.json` **fails the\ndeclaration test** — `findDeclarationFile` requires the filename stem to equal\nthe `name` field, and `harness` ≠ `qou`. The platform's own phrase for that\nstate is \"the rename-half-done case `check:instance-config` already reports\".\nIt was done against the platform of 2026-09-20 and the platform has moved.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-n4r9` (work-plan reorganisation 2026-10-04). Evidence: [B] body: \"this epic [n4r9] supersedes it\"; keep as record of 2026-09-20 stop ruling; reparent its 5 children\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ty42/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ty42--platform-split-migration-stopped-at-harnessconfigj.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ty42--platform-split-migration-stopped-at-harnessconfigj.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ty42</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-29i6/">harness.json and harness.config.json assert platform-main behaviour as present-tense fact</a> <code>qou-29i6</code></li><li><a href="../qou-w02s/">The live config name on the new harness is qou.config.json, not harness.config.json</a> <code>qou-w02s</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-09-20T14:33:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Owner ruling, 2026-09-20: stop here.</strong> The migration is deliberately
+incomplete. Everything below is what remains, so a later agent knows the state
+is a DECISION rather than an abandonment — and does not "finish" it unasked.</p>
+<h2>Where it got to</h2>
+<p><code>litlfred/qou#7446</code> (branch <code>claude/platform-bump-prep</code>), on top of <code>#7445</code>:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>change</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>harness.json</code> declaring the folio graph at <code>content/</code></td>
+<td><strong>done</strong>, merged as <code>0e1b226d</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>setup-folio-assistant.sh</code> detects the platform layout</td>
+<td><strong>done</strong>, #7446</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>folio.config.json</code> → <code>harness.config.json</code>; <code>typedoc.json</code> entry 4</td>
+<td><strong>done</strong>, #7446</td>
+</tr>
+<tr>
+<td>4</td>
+<td>decouple <code>.github/workflows/build.yml</code> from <code>publish.yml@main</code></td>
+<td><strong>NOT DONE</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>bump <code>.folio-assistant-pin</code> <code>df28d02</code> → platform main</td>
+<td><strong>NOT DONE — owner's call</strong></td>
+</tr>
+<tr>
+<td>—</td>
+<td>delete <code>folio.config.json</code></td>
+<td><strong>NOT DONE</strong>, and must not be, see below</td>
+</tr>
+</tbody>
+</table>
+<h2>Why stopping here is a coherent place to stop</h2>
+<p>qou now works against <strong>either</strong> platform layout. <code>setup-folio-assistant.sh</code>
+probes for <code>cat-harness/schemas/types.ts</code> and points the in-repo symlink at
+whichever root holds the platform, so the pre-split clone the pin still names
+and a current split clone both resolve. The bibliography bridges are guarded on
+the same probe. Nothing in #7446 requires the pin to move.</p>
+<h2>What remains, and what each one costs</h2>
+<h3>Step 4 — <code>build.yml</code> calls the platform at <code>@main</code></h3>
+<p><code>qou/.github/workflows/build.yml:10</code>:</p>
+<pre><code>uses: litlfred/folio-assistant/.github/workflows/publish.yml@main
+</code></pre>
+<p><code>.folio-assistant-pin</code> exists precisely so the platform cannot move under qou
+without a reviewable commit. This line <strong>bypasses it</strong>: qou's published build
+tracks the platform's default branch whatever the pin says. The workflow is
+<code>workflow_dispatch</code>-only (owner directive 2026-06-30, billing), so it is not
+firing today — which is why this has cost nothing so far, and why it will
+surprise whoever dispatches it next.</p>
+<p>Fix is one of: pin a SHA in the <code>uses:</code> line (simplest, but now TWO pins to
+keep in step), or read the pin file (Actions cannot interpolate a file into
+<code>uses:</code>, so this needs a generated line or a wrapper job), or vendor
+<code>publish.yml</code> into qou.</p>
+<h3>Step 5 — the pin bump</h3>
+<p><strong>This is the owner's call and was declined on 2026-09-20.</strong> If it is ever
+taken, <code>.folio-assistant-pin</code>'s own header states the rule: quote the
+before/after <code>run-validate</code> counts, measured <strong>at the same corpus commit</strong>.</p>
+<p>Measured at the time of the ruling, so a later agent does not re-derive it:</p>
+<pre><code>platform main (b680b431), corpus = branch head WITH harness.config.json
+  run-validate content/quantum-observable-universe  ->  2 issue(s)
+
+the pin's own recorded baseline (df28d02)            ->  3 issue(s)
+</code></pre>
+<p><strong>Do not quote <code>3 → 2</code> as the bump's effect.</strong> Those two numbers are at
+different corpus commits: one of the three was <code>Render/AST validation not performed … undetermined (no harness.config.json)</code>, which #7446 fixes, not the
+platform. A true before/after needs a second clone at <code>df28d02</code> run against
+TODAY's corpus. Bean <code>vbase</code> records a round of argument that an ill-defined
+baseline already cost here.</p>
+<p>The 2 remaining are pre-existing and unrelated: the reference registry is off
+outside <code>--strict</code> by design (<code>qou-cite</code>), and one lemma has no Lean
+declaration.</p>
+<h3><code>folio.config.json</code> — leave it</h3>
+<p>It is inert: the platform stopped reading that name on 2026-09-18 and it is not
+a fallback. It stays because the pin still names a <strong>pre-split</strong> platform, and
+deleting it would strand that checkout with no config at all. <strong>Delete it only
+after the pin moves</strong>, never before.</p>
+<h2>One thing found on the way that is not part of this</h2>
+<p>qou has <strong>no caller of <code>export-bibtex</code></strong> by any route, so <code>references.bib</code> is
+not regenerated from here. Pre-existing, unrelated to the split, and not
+addressed by #7446. Worth its own bean if anyone wants the .bib current.</p>
+<h2>Done when</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> qou resolves against either platform layout</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> the folio declares where its content is, and what it is</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> the remaining steps are written down rather than half-applied</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>owner:</strong> whether Step 4 (<code>build.yml@main</code>) is worth doing on a
+workflow that is dispatch-only today</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>owner:</strong> the pin bump, with a same-corpus before/after</li>
+</ul>
+<h2>2026-09-26 — SUPERSEDED AS THE FORWARD PLAN by epic <code>qou-n4r9</code></h2>
+<p>The owner reopened this migration (<em>"Part of reeval of bean/workplan is plan for
+qou platform migration to New folio-assistant cat-harness"</em>) and <strong>relaxed the
+constraint this bean's step list was built around</strong>: <em>"Can move content/ for to
+folio/ to match. Align to f-asst unless specific reason not to."</em></p>
+<p>So <code>harness.json</code>'s whole rationale — keep <code>content/</code>, declare it rather than
+move it — no longer holds. <code>qou-n4r9</code> carries the forward plan as six ordered
+stories; <strong>this bean stays as the record of where the previous attempt stopped and
+why</strong>, which is what it was created for.</p>
+<p><strong>Both of its rulings still bind</strong> and <code>qou-n4r9</code> respects them: the pin bump is
+the owner's call (<code>qou-8321</code>), and <code>folio.config.json</code> must not be deleted until
+it is replaced deliberately (<code>qou-yf1y</code>, step 5).</p>
+<p>One correction to this bean's step table: it lists <code>harness.json</code> as <strong>done</strong>.
+Measured against platform main <code>42ccfb38b63</code>, <code>harness.json</code> <strong>fails the
+declaration test</strong> — <code>findDeclarationFile</code> requires the filename stem to equal
+the <code>name</code> field, and <code>harness</code> ≠ <code>qou</code>. The platform's own phrase for that
+state is "the rename-half-done case <code>check:instance-config</code> already reports".
+It was done against the platform of 2026-09-20 and the platform has moved.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-n4r9</code> (work-plan reorganisation 2026-10-04). Evidence: [B] body: "this epic [n4r9] supersedes it"; keep as record of 2026-09-20 stop ruling; reparent its 5 children
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

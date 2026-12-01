@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone: is the BW/path-integral vacuum row a RATIONAL function of q? (the load-bearing hypothesis of the roots-of-unity reduction) (qou-zngd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zngd",
+  "dcterms:title": "Keystone: is the BW/path-integral vacuum row a RATIONAL function of q? (the load-bearing hypothesis of the roots-of-unity reduction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T01:04:19Z",
+  "dcterms:modified": "2026-08-11T01:12:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zngd--keystone-is-the-bwpath-integral-vacuum-row-a-ratio.md"
+  },
+  "dcterms:description": "## Why this is the load-bearing item\n\n`QOU/BraidKnot/KeystoneRootsOfUnityReduction.lean` (sorry-free) proves:\n\n> If both sides of `bwS0_eq_hecke` are **rational functions of q**, then agreement\n> at **all roots of unity** already forces agreement at `q₀`.\n\nSo the archimedean-continuation step — the thing `HabiroDomainVanishing.lean`\n(#4957/#4962) showed a Habiro element structurally cannot do at real `q > 1` — is\n**not a separate obligation**. It is free, *given rationality*.\n\nThe Hecke side is manifestly rational: `d_q(λ)` is a Laurent polynomial (bean\n`qou-2v7k` item (i)), so `d_λ²/Σ_μ d_μ²` is a polynomial ratio after clearing the\npole at `q = 0`.\n\n**Open: is the BW / path-integral side rational in q?** That is the single\nhypothesis the reduction rests on, and it is NOT proved. It is carried as an\nexplicit hypothesis (`RationalPresentation`), never assumed true — per\nAGENTS.md §\"Axiomatization is NOT a Proof\", stating it buys nothing toward\nproving it.\n\n## What would close this\n\nEither (a) exhibit the BW vacuum row as an explicit ratio of polynomials in `q`,\nor (b) show it is NOT rational — which would be a genuine scope-(b) obstruction\nto the reduction (not to `bwse` itself) and would send the route back to needing\na real analytic continuation.\n\n## What does NOT close it\n\nInterpolation from the fibre data. `computations/probes/wlambda_rational_shadow_degree_probe.py`\nmeasures the shortfall: the n=5 vacuum row needs **25..33** values, the 9-node\nMcKay `F_λ` needs **31..41**, and Σ(2,3,5) supplies **5** (three exceptional\nfibres, two flat connections with `ℓ₂ = ℓ₃ = 1`, plus `q = 1`). Shortfall\n20..36. The reduction needs agreement at *every* root of unity — a structural\nstatement, not a finite table to extend.\n\nRelated: `qou-2v7k` (FRONTIER B), PR #4969 (`bwse` MTC construction), PR #4973.\n\n## ANSWERED (2026-08-11) — yes, for the concrete RT/Seifert row; and it closes that route\n\nThe corpus already carried the concrete row (`BWVacuumRowConcrete.lean`):\n\n    bwS0Concrete(λ) = S_{0λ} · θ_λ^f ,   S_{0λ} = d_q(λ)/D ,   θ_λ = q^{c(λ)}\n\n`θ_λ` is a **zpow with INTEGER exponent** `c(λ) = contentSum λ`, so `θ_λ^f =\nq^{f·c(λ)}` is a **Laurent monomial** — rational. It multiplies the same\n`S_{0λ} = d_q/D` the Hecke side carries, so the irrational `D` cancels from the\ncomparison. **The BW side is rational for this construction**, and\n`KeystoneRootsOfUnityReduction.lean` applies.\n\nApplying it (`KeystoneFramingTrivialAtRootsOfUnity.lean`, sorry-free) gives more\nthan expected — it closes the route rather than advancing it:\n\n> gate at EVERY root of unity ⟹ `f·c(λ) = 0` ⟹ (since 6 of 7 blocks λ⊢5 have\n> `c(λ) ≠ 0`) **`f = 0`** — the framing `BWVacuumRowConcrete` itself calls\n> \"zero Σ(2,3,5) data … a tautology\".\n\nBoth horns pinned:\n\n| demand | consequence |\n|---|---|\n| match at ALL roots of unity | `f = 0`, tautological framing |\n| match at finitely many | doesn't pin — n=5 row needs 25..33 values, Σ(2,3,5) supplies 5 |\n\nThis CLOSES the object `BWVacuumRowConcrete.lean` named as *surviving* (the fibre\nroot-of-unity form archimedean-continued to q₀): that continuation is now free\n(the reduction), and the root-of-unity match is now impossible for `f ≠ 0`.\n\n**Scope-(b), narrow.** Invariant cited: `f·c(λ) ∈ ℤ`, and a nonzero integer power\nof the indeterminate is not `1` in `ℂ[X]` (degree). Excludes only the concrete\nRT/Seifert row with an integer-power twist. Does NOT exclude: other constructions\nof the BW vacuum row (non-monomial twist, λ-dependent or root-dependent framing,\ncorrection terms), `bwS0_eq_hecke` under such a construction, or the\nBeasley–Witten localization program (`bwse`, PR #4969) — untouched.\n\nProbes: `keystone_framing_content_sum_probe.py` (premise bites, 6/7),\n`wlambda_rational_shadow_degree_probe.py` (the finite-data horn)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zngd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Keystone: is the BW/path-integral vacuum row a RATIONAL function of q? (the load-bearing hypothesis of the roots-of-unity reduction)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zngd--keystone-is-the-bwpath-integral-vacuum-row-a-ratio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zngd--keystone-is-the-bwpath-integral-vacuum-row-a-ratio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zngd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T01:04:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-11T01:12:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why this is the load-bearing item</h2>
+<p><code>QOU/BraidKnot/KeystoneRootsOfUnityReduction.lean</code> (sorry-free) proves:</p>
+<blockquote>
+<p>If both sides of <code>bwS0_eq_hecke</code> are <strong>rational functions of q</strong>, then agreement
+at <strong>all roots of unity</strong> already forces agreement at <code>q₀</code>.</p>
+</blockquote>
+<p>So the archimedean-continuation step — the thing <code>HabiroDomainVanishing.lean</code>
+(#4957/#4962) showed a Habiro element structurally cannot do at real <code>q > 1</code> — is
+<strong>not a separate obligation</strong>. It is free, <em>given rationality</em>.</p>
+<p>The Hecke side is manifestly rational: <code>d_q(λ)</code> is a Laurent polynomial (bean
+<code>qou-2v7k</code> item (i)), so <code>d_λ²/Σ_μ d_μ²</code> is a polynomial ratio after clearing the
+pole at <code>q = 0</code>.</p>
+<p><strong>Open: is the BW / path-integral side rational in q?</strong> That is the single
+hypothesis the reduction rests on, and it is NOT proved. It is carried as an
+explicit hypothesis (<code>RationalPresentation</code>), never assumed true — per
+AGENTS.md §"Axiomatization is NOT a Proof", stating it buys nothing toward
+proving it.</p>
+<h2>What would close this</h2>
+<p>Either (a) exhibit the BW vacuum row as an explicit ratio of polynomials in <code>q</code>,
+or (b) show it is NOT rational — which would be a genuine scope-(b) obstruction
+to the reduction (not to <code>bwse</code> itself) and would send the route back to needing
+a real analytic continuation.</p>
+<h2>What does NOT close it</h2>
+<p>Interpolation from the fibre data. <code>computations/probes/wlambda_rational_shadow_degree_probe.py</code>
+measures the shortfall: the n=5 vacuum row needs <strong>25..33</strong> values, the 9-node
+McKay <code>F_λ</code> needs <strong>31..41</strong>, and Σ(2,3,5) supplies <strong>5</strong> (three exceptional
+fibres, two flat connections with <code>ℓ₂ = ℓ₃ = 1</code>, plus <code>q = 1</code>). Shortfall
+20..36. The reduction needs agreement at <em>every</em> root of unity — a structural
+statement, not a finite table to extend.</p>
+<p>Related: <code>qou-2v7k</code> (FRONTIER B), PR #4969 (<code>bwse</code> MTC construction), PR #4973.</p>
+<h2>ANSWERED (2026-08-11) — yes, for the concrete RT/Seifert row; and it closes that route</h2>
+<p>The corpus already carried the concrete row (<code>BWVacuumRowConcrete.lean</code>):</p>
+<pre><code>bwS0Concrete(λ) = S_{0λ} · θ_λ^f ,   S_{0λ} = d_q(λ)/D ,   θ_λ = q^{c(λ)}
+</code></pre>
+<p><code>θ_λ</code> is a <strong>zpow with INTEGER exponent</strong> <code>c(λ) = contentSum λ</code>, so <code>θ_λ^f = q^{f·c(λ)}</code> is a <strong>Laurent monomial</strong> — rational. It multiplies the same
+<code>S_{0λ} = d_q/D</code> the Hecke side carries, so the irrational <code>D</code> cancels from the
+comparison. <strong>The BW side is rational for this construction</strong>, and
+<code>KeystoneRootsOfUnityReduction.lean</code> applies.</p>
+<p>Applying it (<code>KeystoneFramingTrivialAtRootsOfUnity.lean</code>, sorry-free) gives more
+than expected — it closes the route rather than advancing it:</p>
+<blockquote>
+<p>gate at EVERY root of unity ⟹ <code>f·c(λ) = 0</code> ⟹ (since 6 of 7 blocks λ⊢5 have
+<code>c(λ) ≠ 0</code>) <strong><code>f = 0</code></strong> — the framing <code>BWVacuumRowConcrete</code> itself calls
+"zero Σ(2,3,5) data … a tautology".</p>
+</blockquote>
+<p>Both horns pinned:</p>
+<table>
+<thead>
+<tr>
+<th>demand</th>
+<th>consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>match at ALL roots of unity</td>
+<td><code>f = 0</code>, tautological framing</td>
+</tr>
+<tr>
+<td>match at finitely many</td>
+<td>doesn't pin — n=5 row needs 25..33 values, Σ(2,3,5) supplies 5</td>
+</tr>
+</tbody>
+</table>
+<p>This CLOSES the object <code>BWVacuumRowConcrete.lean</code> named as <em>surviving</em> (the fibre
+root-of-unity form archimedean-continued to q₀): that continuation is now free
+(the reduction), and the root-of-unity match is now impossible for <code>f ≠ 0</code>.</p>
+<p><strong>Scope-(b), narrow.</strong> Invariant cited: <code>f·c(λ) ∈ ℤ</code>, and a nonzero integer power
+of the indeterminate is not <code>1</code> in <code>ℂ[X]</code> (degree). Excludes only the concrete
+RT/Seifert row with an integer-power twist. Does NOT exclude: other constructions
+of the BW vacuum row (non-monomial twist, λ-dependent or root-dependent framing,
+correction terms), <code>bwS0_eq_hecke</code> under such a construction, or the
+Beasley–Witten localization program (<code>bwse</code>, PR #4969) — untouched.</p>
+<p>Probes: <code>keystone_framing_content_sum_probe.py</code> (premise bites, 6/7),
+<code>wlambda_rational_shadow_degree_probe.py</code> (the finite-data horn).</p>
+
+</section>
+</body>
+</html>

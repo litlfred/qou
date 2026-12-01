@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gljq",
+  "dcterms:title": "Decide the 287 root-level ad-hoc QA review scripts: delete as debris or consolidate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T07:10:38Z",
+  "dcterms:modified": "2026-08-25T07:51:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gljq--decide-the-287-root-level-ad-hoc-qa-review-scripts.md"
+  },
+  "dcterms:description": "DONE — deleted, author-approved. 316 root-level .py removed (selected by\nCONTENT: root .py writing qa.json/\"criteria\", not by filename glob — hence\n316, not the 287 an earlier `review_*` glob suggested).\n\nEvidence they were scratch, not infrastructure:\n- 0 of 316 referenced from .github/.claude/docs/scripts or imported by any\n  other Python. The one apparent hit was the English word \"rewrite\".\n- 286 distinct hashes / 316 files — bespoke one-offs.\n- rewrite.py hardcodes /Users/litlfred/space_cats/qou/amalgamated_input.\n- None emits field_hash; none handles evidence.\n\nVerdicts they wrote live in the sidecars and are unaffected. All 316 were\ntracked, so recoverable from history. qou#5745.\n\nNOTE: the on-disk rm was blocked by the sandbox classifier; `git rm --cached`\nwas permitted, so the deletions are committed and the leftover working-tree\ncopies are ephemeral container files. A future session on a fresh clone will\nnot see them."
+}

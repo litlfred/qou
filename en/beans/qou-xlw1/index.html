@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact volume form: alpha ^ (d alpha)^n gives a COMPLEX rank-n object; rank 3 forces dim M = 7 (qou-xlw1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xlw1",
+  "dcterms:title": "Contact volume form: alpha ^ (d alpha)^n gives a COMPLEX rank-n object; rank 3 forces dim M = 7",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T03:32:39Z",
+  "dcterms:modified": "2026-10-10T10:14:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xlw1--contact-volume-form-alpha-d-alphan-gives-a-complex.md"
+  },
+  "dcterms:description": "## Body written 2026-10-10 — this bean was TITLE-ONLY from 2026-09-04\n\nPriority `high`, body empty for five weeks. A title-only bean cannot be claimed,\nworked or closed; that is the same organisational defect that kept `qou-6766`\nparked for eight. Written up here from the title plus a measurement of what the\ncorpus actually says.\n\n## The claim in the title\n\n> \"Contact volume form: `α ∧ (dα)^n` gives a COMPLEX rank-n object; rank 3\n> forces `dim M = 7`.\"\n\nA contact form `α` on a `(2n+1)`-manifold has `α ∧ (dα)^n` as its volume form.\nA **rank-3** contact object — three forms `(α₁, α₂, α₃)` carrying an `SU(2)`\ntriad — is a quaternionic-contact (qc) structure, and Biquard's qc structures\nlive on `(4n+3)`-manifolds with `n ≥ 1`, i.e. **`dim M ≥ 7`**.\n\n## 🛑 Where the claim bears, and where it does NOT — measured, because conflating these would be an over-claim\n\n**It bears on the parenthetical, not on \"3-Sasakian\".** `lem:bring-cone-reeb-quaternionic-twist`\n(`folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist.md:4-6`)\nstates that the cone's link \"carries a **3-Sasakian** *(degenerate\nquaternionic-contact)* structure: in place of a single Reeb vector field there is\nan `SU(2)` triad of contact forms and dual Reeb fields.\"\n\n- **Against \"3-Sasakian\" the dimension argument FAILS.** 3-Sasakian manifolds\n  have dimension `4n+3` and `n = 0` is allowed — `S³` is 3-Sasakian. The link is\n  3-dimensional (the cone is a complex surface, hence a real 4-manifold, per\n  `def:bring-cone-tetraplectic-structure`), so dimension alone excludes nothing.\n  **Do not write \"dim 3 contradicts 3-Sasakian\".**\n- **Against non-degenerate quaternionic-contact it holds**, and that is exactly\n  what the word *\"degenerate\"* in the lemma is absorbing: a genuine rank-3\n  contact object needs `dim M = 7` at minimum, and the link has 3. So the\n  parenthetical is load-bearing rather than parenthetical, and the honest\n  statement is that **no non-degenerate qc structure exists on a 3-manifold.**\n\n## The expression is NOWHERE in the corpus — this is an unrecorded constraint, not a located defect\n\nSearched, and saying which surfaces so the next reader does not redo it:\n`α ∧ (dα)^n` in any spelling, `4n+3`, and `dim M = 7` over all of\n`folio/quantum-observable-universe/**/*.md` — **zero hits each**. `contact`\nappears in 7 `brings-surface` blocks; `quaternionic-contact` / `3-Sasakian` in\n**4** lines total across 3 files. So \"resolve or document\" means *write the\nconstraint down*; there is no existing sentence asserting it to correct.\n\n## It is the THIRD independent argument about ONE sentence — hence the block below\n\nThree separate measurements now bear on that same lemma's prose:\n\n1. **`qou-rydq`** — the link is `UT(Σ₄)`, Seifert Euler number **−6** against\n   **−1** for the quaternionic model `ℍ`, with **infinite `π₁`** (`SL̃₂(ℝ)`\n   geometry); a 3-Sasakian 3-manifold is a spherical space form `S³/Γ`, so `π₁`\n   is finite. Lean landed: `BringConeLinkEulerNumber.lean`, sorry-free.\n2. **The corpus already carries a countervailing note**, unprompted, at\n   `folio/quantum-observable-universe/mass-theory/torus-chain-pages-on-bring.md:26-29`:\n   *\"a genus-4 unit tangent bundle has `SL̃₂` geometry and admits no 3-Sasakian\n   structure, so which real form is intended there is a question for that\n   lemma\"* — the frame there is the **split** `sl₂(ℝ)`, the triad is the\n   **compact** `su(2)`. Audit cited:\n   `docs/audits/2026-09-03-bring-cone-link-is-the-unit-tangent-bundle.md`.\n3. **This bean** — the dimension count, which is the only one of the three that\n   attacks the *qc* half rather than the *3-Sasakian* half.\n\nEnacting them separately would mean three edits to one paragraph, with three\nchances to disagree with each other. **Blocked on `qou-rydq`** so the owner's\nsingle pick there covers this; add the dimension sentence to whichever of\n`rydq`'s options (1)/(2)/(3) is chosen.\n\n## What does NOT change either way\n\n`QOU/Brings/BringCone.lean`'s `reeb_twist_ij/jk/ki` is a **correct, sorry-free\nquaternion identity** — `[M_x, M_y] = 2 M_{x·y}`, the `su(2)` relations with\nstructure constant `+2`. Nothing in this bean touches it, and nothing in the\nmass / binding / `Q_β` chain consumes the tetraplectic material (measured in\n`qou-rydq`).\n\n## Options\n\n1. **Fold into `qou-rydq`'s option (2)+(3)** — one paragraph stating: link =\n   `UT(Σ₄)`, Euler number −6, `S¹`-action only, and *no non-degenerate qc\n   structure since that needs `dim ≥ 7`*; triad scoped as a local/frame\n   statement on the smooth model `ℍ = ℂ²`. Cost: a few sentences in one block,\n   as part of an edit that is happening anyway. **Recommended** (agent\n   judgement) — it is the only option that does not re-open the same paragraph\n   twice.\n2. **Separate sentence in the lemma, independent of `rydq`.** Cost: a second\n   edit to the same prose; risk: it may contradict whatever `rydq` resolves to.\n3. **Record in the notation / conventions layer only** (that rank-3 contact\n   requires `dim = 4n+3`, `n ≥ 1`) and leave the lemma to `rydq`. Cheapest,\n   and loses the connection to the block that needs it.\n4. **Nothing.** The constraint stays unwritten and the word \"degenerate\" keeps\n   carrying it silently.\n\n**Default if unanswered: (4).** No number moves; the risk is that a later agent\nreads \"quaternionic-contact\" as a non-degenerate structure and builds on it.\n\n**Blast radius:** `lem:bring-cone-reeb-quaternionic-twist` (+ its `-proof`\nsibling), `rem:tetraplectic-su2-gauge-reading`,\n`def:bring-cone-tetraplectic-structure`. Lean importers of `BringCone`:\n`QuaternionicElectroweak.lean`, `BringConeSplit.lean`,\n`Brings/CategoricalLagrangianDMCubic.lean`. No compute, no witness.\n\n\n## ENACTED 2026-10-10 — folded into `qou-rydq`'s option (2)+(3), as recommended\n\nThe owner took option (2)+(3) on `qou-rydq`, and this bean's argument went into\nthe same paragraph rather than a second edit to the same prose — which was the\nwhole reason it was `blocked-by` that bean.\n\nWhat landed, as argument **(iii)** of the restated lemma: a non-degenerate\nquaternionic-contact structure is a rank-3 contact object (three forms `α_a`,\neach with `α_a ∧ (dα_a)^n` a volume form) and lives on a `(4n+3)`-manifold with\n`n ≥ 1`, i.e. **dimension ≥ 7**; the link has dimension 3, so no non-degenerate\nquaternionic-contact structure exists on it.\n\n**The half-correction this bean made to its own title is in the block too**, and\nit is the part worth keeping: the block says explicitly that dimension alone\nexcludes *nothing* about 3-Sasakian structures, since `4n+3` allows `n = 0` and\n`S³` is 3-Sasakian. It is the infinite-`π₁` / asphericity argument (ii), not a\ndimension count, that excludes that reading. Nobody should now write \"dim 3\ncontradicts 3-Sasakian\" from this bean's title.\n\nThe measured absence stands and is unchanged: `α ∧ (dα)^n` in any spelling,\n`4n+3`, and `dim M = 7` all returned **zero** hits corpus-wide before this, so\nthe constraint was genuinely unrecorded rather than merely mis-stated."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xlw1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Contact volume form: alpha ^ (d alpha)^n gives a COMPLEX rank-n object; rank 3 forces dim M = 7</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xlw1--contact-volume-form-alpha-d-alphan-gives-a-complex.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xlw1--contact-volume-form-alpha-d-alphan-gives-a-complex.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xlw1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T03:32:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T10:14:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Body written 2026-10-10 — this bean was TITLE-ONLY from 2026-09-04</h2>
+<p>Priority <code>high</code>, body empty for five weeks. A title-only bean cannot be claimed,
+worked or closed; that is the same organisational defect that kept <code>qou-6766</code>
+parked for eight. Written up here from the title plus a measurement of what the
+corpus actually says.</p>
+<h2>The claim in the title</h2>
+<blockquote>
+<p>"Contact volume form: <code>α ∧ (dα)^n</code> gives a COMPLEX rank-n object; rank 3
+forces <code>dim M = 7</code>."</p>
+</blockquote>
+<p>A contact form <code>α</code> on a <code>(2n+1)</code>-manifold has <code>α ∧ (dα)^n</code> as its volume form.
+A <strong>rank-3</strong> contact object — three forms <code>(α₁, α₂, α₃)</code> carrying an <code>SU(2)</code>
+triad — is a quaternionic-contact (qc) structure, and Biquard's qc structures
+live on <code>(4n+3)</code>-manifolds with <code>n ≥ 1</code>, i.e. <strong><code>dim M ≥ 7</code></strong>.</p>
+<h2>🛑 Where the claim bears, and where it does NOT — measured, because conflating these would be an over-claim</h2>
+<p><strong>It bears on the parenthetical, not on "3-Sasakian".</strong> <code>lem:bring-cone-reeb-quaternionic-twist</code>
+(<code>folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist.md:4-6</code>)
+states that the cone's link "carries a <strong>3-Sasakian</strong> <em>(degenerate
+quaternionic-contact)</em> structure: in place of a single Reeb vector field there is
+an <code>SU(2)</code> triad of contact forms and dual Reeb fields."</p>
+<ul>
+<li><strong>Against "3-Sasakian" the dimension argument FAILS.</strong> 3-Sasakian manifolds
+have dimension <code>4n+3</code> and <code>n = 0</code> is allowed — <code>S³</code> is 3-Sasakian. The link is
+3-dimensional (the cone is a complex surface, hence a real 4-manifold, per
+<code>def:bring-cone-tetraplectic-structure</code>), so dimension alone excludes nothing.
+<strong>Do not write "dim 3 contradicts 3-Sasakian".</strong></li>
+<li><strong>Against non-degenerate quaternionic-contact it holds</strong>, and that is exactly
+what the word <em>"degenerate"</em> in the lemma is absorbing: a genuine rank-3
+contact object needs <code>dim M = 7</code> at minimum, and the link has 3. So the
+parenthetical is load-bearing rather than parenthetical, and the honest
+statement is that <strong>no non-degenerate qc structure exists on a 3-manifold.</strong></li>
+</ul>
+<h2>The expression is NOWHERE in the corpus — this is an unrecorded constraint, not a located defect</h2>
+<p>Searched, and saying which surfaces so the next reader does not redo it:
+<code>α ∧ (dα)^n</code> in any spelling, <code>4n+3</code>, and <code>dim M = 7</code> over all of
+<code>folio/quantum-observable-universe/**/*.md</code> — <strong>zero hits each</strong>. <code>contact</code>
+appears in 7 <code>brings-surface</code> blocks; <code>quaternionic-contact</code> / <code>3-Sasakian</code> in
+<strong>4</strong> lines total across 3 files. So "resolve or document" means <em>write the
+constraint down</em>; there is no existing sentence asserting it to correct.</p>
+<h2>It is the THIRD independent argument about ONE sentence — hence the block below</h2>
+<p>Three separate measurements now bear on that same lemma's prose:</p>
+<ol>
+<li><strong><code>qou-rydq</code></strong> — the link is <code>UT(Σ₄)</code>, Seifert Euler number <strong>−6</strong> against
+<strong>−1</strong> for the quaternionic model <code>ℍ</code>, with <strong>infinite <code>π₁</code></strong> (<code>SL̃₂(ℝ)</code>
+geometry); a 3-Sasakian 3-manifold is a spherical space form <code>S³/Γ</code>, so <code>π₁</code>
+is finite. Lean landed: <code>BringConeLinkEulerNumber.lean</code>, sorry-free.</li>
+<li><strong>The corpus already carries a countervailing note</strong>, unprompted, at
+<code>folio/quantum-observable-universe/mass-theory/torus-chain-pages-on-bring.md:26-29</code>:
+<em>"a genus-4 unit tangent bundle has <code>SL̃₂</code> geometry and admits no 3-Sasakian
+structure, so which real form is intended there is a question for that
+lemma"</em> — the frame there is the <strong>split</strong> <code>sl₂(ℝ)</code>, the triad is the
+<strong>compact</strong> <code>su(2)</code>. Audit cited:
+<code>docs/audits/2026-09-03-bring-cone-link-is-the-unit-tangent-bundle.md</code>.</li>
+<li><strong>This bean</strong> — the dimension count, which is the only one of the three that
+attacks the <em>qc</em> half rather than the <em>3-Sasakian</em> half.</li>
+</ol>
+<p>Enacting them separately would mean three edits to one paragraph, with three
+chances to disagree with each other. <strong>Blocked on <code>qou-rydq</code></strong> so the owner's
+single pick there covers this; add the dimension sentence to whichever of
+<code>rydq</code>'s options (1)/(2)/(3) is chosen.</p>
+<h2>What does NOT change either way</h2>
+<p><code>QOU/Brings/BringCone.lean</code>'s <code>reeb_twist_ij/jk/ki</code> is a <strong>correct, sorry-free
+quaternion identity</strong> — <code>[M_x, M_y] = 2 M_{x·y}</code>, the <code>su(2)</code> relations with
+structure constant <code>+2</code>. Nothing in this bean touches it, and nothing in the
+mass / binding / <code>Q_β</code> chain consumes the tetraplectic material (measured in
+<code>qou-rydq</code>).</p>
+<h2>Options</h2>
+<ol>
+<li><strong>Fold into <code>qou-rydq</code>'s option (2)+(3)</strong> — one paragraph stating: link =
+<code>UT(Σ₄)</code>, Euler number −6, <code>S¹</code>-action only, and <em>no non-degenerate qc
+structure since that needs <code>dim ≥ 7</code></em>; triad scoped as a local/frame
+statement on the smooth model <code>ℍ = ℂ²</code>. Cost: a few sentences in one block,
+as part of an edit that is happening anyway. <strong>Recommended</strong> (agent
+judgement) — it is the only option that does not re-open the same paragraph
+twice.</li>
+<li><strong>Separate sentence in the lemma, independent of <code>rydq</code>.</strong> Cost: a second
+edit to the same prose; risk: it may contradict whatever <code>rydq</code> resolves to.</li>
+<li><strong>Record in the notation / conventions layer only</strong> (that rank-3 contact
+requires <code>dim = 4n+3</code>, <code>n ≥ 1</code>) and leave the lemma to <code>rydq</code>. Cheapest,
+and loses the connection to the block that needs it.</li>
+<li><strong>Nothing.</strong> The constraint stays unwritten and the word "degenerate" keeps
+carrying it silently.</li>
+</ol>
+<p><strong>Default if unanswered: (4).</strong> No number moves; the risk is that a later agent
+reads "quaternionic-contact" as a non-degenerate structure and builds on it.</p>
+<p><strong>Blast radius:</strong> <code>lem:bring-cone-reeb-quaternionic-twist</code> (+ its <code>-proof</code>
+sibling), <code>rem:tetraplectic-su2-gauge-reading</code>,
+<code>def:bring-cone-tetraplectic-structure</code>. Lean importers of <code>BringCone</code>:
+<code>QuaternionicElectroweak.lean</code>, <code>BringConeSplit.lean</code>,
+<code>Brings/CategoricalLagrangianDMCubic.lean</code>. No compute, no witness.</p>
+<h2>ENACTED 2026-10-10 — folded into <code>qou-rydq</code>'s option (2)+(3), as recommended</h2>
+<p>The owner took option (2)+(3) on <code>qou-rydq</code>, and this bean's argument went into
+the same paragraph rather than a second edit to the same prose — which was the
+whole reason it was <code>blocked-by</code> that bean.</p>
+<p>What landed, as argument <strong>(iii)</strong> of the restated lemma: a non-degenerate
+quaternionic-contact structure is a rank-3 contact object (three forms <code>α_a</code>,
+each with <code>α_a ∧ (dα_a)^n</code> a volume form) and lives on a <code>(4n+3)</code>-manifold with
+<code>n ≥ 1</code>, i.e. <strong>dimension ≥ 7</strong>; the link has dimension 3, so no non-degenerate
+quaternionic-contact structure exists on it.</p>
+<p><strong>The half-correction this bean made to its own title is in the block too</strong>, and
+it is the part worth keeping: the block says explicitly that dimension alone
+excludes <em>nothing</em> about 3-Sasakian structures, since <code>4n+3</code> allows <code>n = 0</code> and
+<code>S³</code> is 3-Sasakian. It is the infinite-<code>π₁</code> / asphericity argument (ii), not a
+dimension count, that excludes that reading. Nobody should now write "dim 3
+contradicts 3-Sasakian" from this bean's title.</p>
+<p>The measured absence stands and is unchanged: <code>α ∧ (dα)^n</code> in any spelling,
+<code>4n+3</code>, and <code>dim M = 7</code> all returned <strong>zero</strong> hits corpus-wide before this, so
+the constraint was genuinely unrecorded rather than merely mis-stated.</p>
+
+</section>
+</body>
+</html>

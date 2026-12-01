@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md's frozen canonical muon pin is stale — the anchor moved to CODATA-2022 on 2026-08-28 (qou-silm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-silm",
+  "dcterms:title": "AGENTS.md's frozen canonical muon pin is stale — the anchor moved to CODATA-2022 on 2026-08-28",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T01:17:44Z",
+  "dcterms:modified": "2026-09-08T07:45:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-silm--agentsmds-frozen-canonical-muon-pin-is-stale-the-a.md"
+  },
+  "dcterms:description": "Found while diagnosing a declaration/content mismatch under `qou-5wng`. NOT a\ncorpus break — I raised that alarm and it was wrong. The finding is a\ndocumentation-currency one.\n\n## What is true\n\n`computations/q-pinning-50-digit.witness.json`, the anchor-DEFINING witness that\n`qou_substrate.witness._q0_value_for_anchor(\"muon\")` reads, was regenerated\n**2026-08-28T20:47:21Z** and now holds\n\n    1.109978595642739046681795129380001752700065561029011556...\n\nAGENTS.md §\"q₀ anchor convention\" names the **frozen canonical pin** as\n`1.1099785955573347…`, and lists `…56427390…` as merely one of three values\ncalled \"the muon q₀\" (\"lepton tower, CODATA 2022\"). That mapping is now\ninverted: what the document calls a derivation variant IS the live anchor, and\nwhat it calls the frozen pin is carried by exactly one witness in the tree.\n\n## What is NOT true — my own alarm, retracted\n\nAGENTS.md constraint 1 warns that re-pinning this file produces corpus-wide\n`Q0_FLIP`s (262 in the recorded incident) and hard-fails every `ideal_muon`\nproducer. **That did not happen here.** Measured over all 3206 tracked\n`*.witness.json`, comparing each recorded `q0Value` against its own stamped\nanchor on the COMMON PREFIX: everything agrees except one witness rounded to 16\ndigits (`qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe` — float64\nprecision, not a different pin) and one muon witness still carrying\n`1.109978595557334719899763`. The anchor moved and the corpus moved with it.\n\n## I measured it wrong THREE times, each differently\n\nWorth recording, because it is the pattern this corpus keeps paying for:\n\n1. **Fixed-width prefix (24 chars)** → 29 \"flips\", 28 of them false. Witnesses\n   record q₀ at different precisions; a 17-digit `1.1099785827513808` is not a\n   disagreement with a 50-digit anchor.\n2. **`rstrip(\"0\")` + `startswith`** → false \"REAL disagreements\" whose printed\n   `recorded` and `anchor` rows were visibly IDENTICAL. Cause: a witness may\n   record MORE digits than the anchor string, so `ref.startswith(v)` fails on\n   agreement.\n3. **Common prefix, `min(len(v), len(ref))`** → correct. Most apparent\n   divergences sit at digit 50, beyond the anchor's own defined precision.\n\nTwo numbers recorded at different precisions are not compared by string\nequality, and I reached for string equality twice.\n\n## The decision, and it is the owner's\n\nWhether AGENTS.md should be updated to name `1.109978595642739046…` as the live\nmuon anchor. I have NOT edited it.\n\n* **What it means** — the document's stated canonical value and the value the\n  code resolves have diverged; an agent following the document computes at a pin\n  nothing in the tree uses.\n* **What it costs** — a paragraph in §\"q₀ anchor convention\" plus the\n  three-values table, which currently labels the live anchor as a variant.\n* **What it risks** — low if the CODATA-2022 update was deliberate; if it was\n  NOT, documenting it would ratify an unintended re-pin of the one file the\n  document says must never be re-pinned. The tree cannot tell me which: the\n  regeneration is consistent, and that is what both cases look like.\n* **What it commits to** — treating the muon anchor as CODATA-tracking rather\n  than frozen, which changes what \"the muon pin\" means for every future witness.\n* **Default if nothing is done** — the document stays stale and agents keep\n  reading `…5557334…` as canonical while the code returns `…56427390…`.\n\n**My judgement, not a finding:** corpus consistency says this was carried out\ndeliberately, so AGENTS.md should be updated — but \"frozen\" is a strong enough\nword that I would not change it without the owner confirming the re-pin was\nintended.\n\n## Blast radius in real terms\n\n`_q0_value_for_anchor` feeds every `ideal_muon` producer's stamp, and\n`q_parameter`'s anti-corruption guard hard-fails when the muon anchor cannot be\nestablished. The single witness still on the old pin is in the `y-lambda`\nfamily. Nothing is currently failing.\n\n\n## ANSWERED 2026-08-30 (owner asked \"moved from what?\") — and my framing was wrong twice\n\n**From** `1.10997859555733471989976322048322502665620840878015368660798114614493`\n**To**   `1.109978595642739046681795129380001752700065561029011556974045769999095`\n\n**Commit `fca08de7d2`, 2026-08-22 21:23 UTC** — *\"muon anchor -> CODATA 2022\n(owner ruling): derive it, stop the self-certification\"*, quoting the owner:\n*\"2022 CODATA better than 2018. A --> CODATA 2022.\"*\n\n### Two corrections to what this bean said\n\n1. **The date was wrong.** I wrote 2026-08-28. That is the `computedAt` of a\n   LATER regeneration (`83bab99730`, \"carry convention D through to the stale\n   witnesses\"). The VALUE changed on **2026-08-22**. Reading a `computedAt`\n   stamp as the date a value changed is the same class of error as reading a\n   `scriptCommitSha` as provenance — the stamp records the last run, not the\n   last change. `git log -- <file>` was the right instrument and I did not use\n   it until asked.\n2. **The open question is closed.** I framed this as \"was the re-pin\n   deliberate? I cannot tell from the tree.\" It was an explicit owner ruling,\n   quoted verbatim in the commit message — i.e. the tree DID say, in the one\n   place I had not looked.\n\n### Why the old value had to go — sharper than \"a CODATA update\"\n\nPer `fca08de7d2`: the old anchor inverts to `m_μ/m_e = 206.768282989315`, which\nmatches **no published CODATA**, and disagrees by **1.4 ppb** with the ratio the\nSAME witness declares in its own `calibration_inputs` (`206.7682827`, CODATA\n2022). The witness contradicted its own stated input. Root cause named in that\ncommit: `q_pinning_50_digit.py` is listed `ideal_muon`, so `q_parameter` rebound\n`q_at` for that very producer and it self-certified.\n\n### What actually remains\n\nOnly the documentation gap: **AGENTS.md §\"q₀ anchor convention\" still names\n`1.1099785955573347…` as the \"frozen canonical pin\"**, eight days after a ruling\nreplaced it, and its three-values table still lists the live anchor\n(`…56427390…`) as merely \"lepton tower, CODATA 2022\". No risk analysis is needed\n— the change was ruled, the corpus is consistent with it (measured: 3206\nwitnesses, no genuine Q0_FLIPs), and the word \"frozen\" is simply out of date.\n\n\n## CLOSED 2026-08-30 — AGENTS.md updated; the one remaining item is done\n\nThis bean's closing section named the documentation gap as all that remained and\nsaid no risk analysis was needed, the ruling being explicit. That edit has now\nlanded in `AGENTS.md` §\"Two q₀ live in the repo\":\n\n- the anchor line now reads `1.1099785956427390466817…`, with the retired value\n  named as retired and dated to `fca08de7d2` (2026-08-22);\n- the three-values table's second row is relabelled **RETIRED**, since it was\n  instructing readers to count a dead literal *while calling it canonical*.\n\n**Two things this bean did not have, added with the edit.**\n\n**1. The CODATA-2018 population, which is the largest and which no artifact\ncounts.** Re-measured with the recorded method (`git ls-tree` on `origin/main`,\n3237 tracked `computations/*.witness.json`):\n\n| match | is | count |\n|---|---|---|\n| `1.109978595` (10 digits) | all muon spellings | 403 |\n| `1.1099785955541805` | **CODATA 2018** | **257** |\n| `1.1099785956427390` | CODATA 2022 — the live anchor | 96 |\n| `1.1099785955573347` | the retired pin | 40 |\n| 10-digit hit, no full literal | unaccounted | 17 |\n\nCODATA-2018 is **64 %** of the muon population and the old two-row table cannot\nsee it under either row — so both of its readings under-describe the tree. The\nsibling drain audit (`qou-3f7a`) does not carry it either; it works with A and C\nonly.\n\n**2. Your \"exactly one witness\" and my 40 are both right.** I measured 40 files\ncontaining the retired literal and checked before writing either number down. Of\nthose 40, only **4** carry it in a `q0Value`/`q` *field*, and only **one** —\n`hadron-knot-table.witness.json` — as the top-level `q0Value`, which is your\nfigure exactly. The other three are payload data (a `scan[]` point, a\ncross-anchor `residual_evaluations/muon_q0`, an `across_q[]` array): deliberate\nmulti-q records, not stale pins. The remaining 36 carry it in prose,\n`description` or provenance. Recorded in the table's footnote so the two numbers\ncannot be read as contradicting each other.\n\n**Not duplicated:** the witness drain for the −0.0769 ppb shift stays with\n`qou-3f7a` (83 `Q0_FLIP` + 165 NEW drift sites). Nothing here touches it.\n\n\n## 2026-09-03 (session tender-keller, PR #6476) — finding added, bean not taken\n\nWhile authoring rem:mu-p-residual-two-readings from the LIVE witnesses, the\nsame retired-value class turned up in three more places the CODATA-2022\nmigration (fca08de7d2, 2026-08-28) did not reach, all still quoting the\npre-migration figures:\n\n- content/.../observations/epistemic-status-of-calibrations.md — 11.5 ppb,\n  '0.06 ppb' for m_p/m_e (live: 0.017 ppb, qou_substrate.constants.\n  MASS_RATIO_P_E_ERR), 'roughly 4000 sigma' (live arithmetic ≈ 1.4e4 sigma),\n  and a muon-pin literal 1.1099785955573347... that is the RETIRED value A.\n- content/.../appendix-standard-model/sm-params-lepton-masses.md — 963.6x\n  (live per-observable-100x-status.witness.json: miss_factor 970.2,\n  err_ppb 211.2).\n- AGENTS.md q0-anchor STRICT rule 1 — '963.6x' (same).\n\nLive values the new block uses: mu-substrate-tension-audit-100dps.witness.json\ndelta_q0_ppb = -11.6118, residual_ppb_at_canonical_q0 = 211.1649. Not edited\nhere (outside the PR's scope and inside this bean's); the new block's\nauthorNotes records the disagreement so the two do not read as a contradiction\nwithout explanation.\n\n## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-silm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>AGENTS.md's frozen canonical muon pin is stale — the anchor moved to CODATA-2022 on 2026-08-28</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-silm--agentsmds-frozen-canonical-muon-pin-is-stale-the-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-silm--agentsmds-frozen-canonical-muon-pin-is-stale-the-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-silm</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T01:17:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T07:45:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while diagnosing a declaration/content mismatch under <code>qou-5wng</code>. NOT a
+corpus break — I raised that alarm and it was wrong. The finding is a
+documentation-currency one.</p>
+<h2>What is true</h2>
+<p><code>computations/q-pinning-50-digit.witness.json</code>, the anchor-DEFINING witness that
+<code>qou_substrate.witness._q0_value_for_anchor("muon")</code> reads, was regenerated
+<strong>2026-08-28T20:47:21Z</strong> and now holds</p>
+<pre><code>1.109978595642739046681795129380001752700065561029011556...
+</code></pre>
+<p>AGENTS.md §"q₀ anchor convention" names the <strong>frozen canonical pin</strong> as
+<code>1.1099785955573347…</code>, and lists <code>…56427390…</code> as merely one of three values
+called "the muon q₀" ("lepton tower, CODATA 2022"). That mapping is now
+inverted: what the document calls a derivation variant IS the live anchor, and
+what it calls the frozen pin is carried by exactly one witness in the tree.</p>
+<h2>What is NOT true — my own alarm, retracted</h2>
+<p>AGENTS.md constraint 1 warns that re-pinning this file produces corpus-wide
+<code>Q0_FLIP</code>s (262 in the recorded incident) and hard-fails every <code>ideal_muon</code>
+producer. <strong>That did not happen here.</strong> Measured over all 3206 tracked
+<code>*.witness.json</code>, comparing each recorded <code>q0Value</code> against its own stamped
+anchor on the COMMON PREFIX: everything agrees except one witness rounded to 16
+digits (<code>qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe</code> — float64
+precision, not a different pin) and one muon witness still carrying
+<code>1.109978595557334719899763</code>. The anchor moved and the corpus moved with it.</p>
+<h2>I measured it wrong THREE times, each differently</h2>
+<p>Worth recording, because it is the pattern this corpus keeps paying for:</p>
+<ol>
+<li><strong>Fixed-width prefix (24 chars)</strong> → 29 "flips", 28 of them false. Witnesses
+record q₀ at different precisions; a 17-digit <code>1.1099785827513808</code> is not a
+disagreement with a 50-digit anchor.</li>
+<li><strong><code>rstrip("0")</code> + <code>startswith</code></strong> → false "REAL disagreements" whose printed
+<code>recorded</code> and <code>anchor</code> rows were visibly IDENTICAL. Cause: a witness may
+record MORE digits than the anchor string, so <code>ref.startswith(v)</code> fails on
+agreement.</li>
+<li><strong>Common prefix, <code>min(len(v), len(ref))</code></strong> → correct. Most apparent
+divergences sit at digit 50, beyond the anchor's own defined precision.</li>
+</ol>
+<p>Two numbers recorded at different precisions are not compared by string
+equality, and I reached for string equality twice.</p>
+<h2>The decision, and it is the owner's</h2>
+<p>Whether AGENTS.md should be updated to name <code>1.109978595642739046…</code> as the live
+muon anchor. I have NOT edited it.</p>
+<ul>
+<li><strong>What it means</strong> — the document's stated canonical value and the value the
+code resolves have diverged; an agent following the document computes at a pin
+nothing in the tree uses.</li>
+<li><strong>What it costs</strong> — a paragraph in §"q₀ anchor convention" plus the
+three-values table, which currently labels the live anchor as a variant.</li>
+<li><strong>What it risks</strong> — low if the CODATA-2022 update was deliberate; if it was
+NOT, documenting it would ratify an unintended re-pin of the one file the
+document says must never be re-pinned. The tree cannot tell me which: the
+regeneration is consistent, and that is what both cases look like.</li>
+<li><strong>What it commits to</strong> — treating the muon anchor as CODATA-tracking rather
+than frozen, which changes what "the muon pin" means for every future witness.</li>
+<li><strong>Default if nothing is done</strong> — the document stays stale and agents keep
+reading <code>…5557334…</code> as canonical while the code returns <code>…56427390…</code>.</li>
+</ul>
+<p><strong>My judgement, not a finding:</strong> corpus consistency says this was carried out
+deliberately, so AGENTS.md should be updated — but "frozen" is a strong enough
+word that I would not change it without the owner confirming the re-pin was
+intended.</p>
+<h2>Blast radius in real terms</h2>
+<p><code>_q0_value_for_anchor</code> feeds every <code>ideal_muon</code> producer's stamp, and
+<code>q_parameter</code>'s anti-corruption guard hard-fails when the muon anchor cannot be
+established. The single witness still on the old pin is in the <code>y-lambda</code>
+family. Nothing is currently failing.</p>
+<h2>ANSWERED 2026-08-30 (owner asked "moved from what?") — and my framing was wrong twice</h2>
+<p><strong>From</strong> <code>1.10997859555733471989976322048322502665620840878015368660798114614493</code>
+<strong>To</strong>   <code>1.109978595642739046681795129380001752700065561029011556974045769999095</code></p>
+<p><strong>Commit <code>fca08de7d2</code>, 2026-08-22 21:23 UTC</strong> — <em>"muon anchor -> CODATA 2022
+(owner ruling): derive it, stop the self-certification"</em>, quoting the owner:
+<em>"2022 CODATA better than 2018. A --> CODATA 2022."</em></p>
+<h3>Two corrections to what this bean said</h3>
+<ol>
+<li><strong>The date was wrong.</strong> I wrote 2026-08-28. That is the <code>computedAt</code> of a
+LATER regeneration (<code>83bab99730</code>, "carry convention D through to the stale
+witnesses"). The VALUE changed on <strong>2026-08-22</strong>. Reading a <code>computedAt</code>
+stamp as the date a value changed is the same class of error as reading a
+<code>scriptCommitSha</code> as provenance — the stamp records the last run, not the
+last change. <code>git log -- &#x3C;file></code> was the right instrument and I did not use
+it until asked.</li>
+<li><strong>The open question is closed.</strong> I framed this as "was the re-pin
+deliberate? I cannot tell from the tree." It was an explicit owner ruling,
+quoted verbatim in the commit message — i.e. the tree DID say, in the one
+place I had not looked.</li>
+</ol>
+<h3>Why the old value had to go — sharper than "a CODATA update"</h3>
+<p>Per <code>fca08de7d2</code>: the old anchor inverts to <code>m_μ/m_e = 206.768282989315</code>, which
+matches <strong>no published CODATA</strong>, and disagrees by <strong>1.4 ppb</strong> with the ratio the
+SAME witness declares in its own <code>calibration_inputs</code> (<code>206.7682827</code>, CODATA
+2022). The witness contradicted its own stated input. Root cause named in that
+commit: <code>q_pinning_50_digit.py</code> is listed <code>ideal_muon</code>, so <code>q_parameter</code> rebound
+<code>q_at</code> for that very producer and it self-certified.</p>
+<h3>What actually remains</h3>
+<p>Only the documentation gap: <strong>AGENTS.md §"q₀ anchor convention" still names
+<code>1.1099785955573347…</code> as the "frozen canonical pin"</strong>, eight days after a ruling
+replaced it, and its three-values table still lists the live anchor
+(<code>…56427390…</code>) as merely "lepton tower, CODATA 2022". No risk analysis is needed
+— the change was ruled, the corpus is consistent with it (measured: 3206
+witnesses, no genuine Q0_FLIPs), and the word "frozen" is simply out of date.</p>
+<h2>CLOSED 2026-08-30 — AGENTS.md updated; the one remaining item is done</h2>
+<p>This bean's closing section named the documentation gap as all that remained and
+said no risk analysis was needed, the ruling being explicit. That edit has now
+landed in <code>AGENTS.md</code> §"Two q₀ live in the repo":</p>
+<ul>
+<li>the anchor line now reads <code>1.1099785956427390466817…</code>, with the retired value
+named as retired and dated to <code>fca08de7d2</code> (2026-08-22);</li>
+<li>the three-values table's second row is relabelled <strong>RETIRED</strong>, since it was
+instructing readers to count a dead literal <em>while calling it canonical</em>.</li>
+</ul>
+<p><strong>Two things this bean did not have, added with the edit.</strong></p>
+<p><strong>1. The CODATA-2018 population, which is the largest and which no artifact
+counts.</strong> Re-measured with the recorded method (<code>git ls-tree</code> on <code>origin/main</code>,
+3237 tracked <code>computations/*.witness.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>match</th>
+<th>is</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.109978595</code> (10 digits)</td>
+<td>all muon spellings</td>
+<td>403</td>
+</tr>
+<tr>
+<td><code>1.1099785955541805</code></td>
+<td><strong>CODATA 2018</strong></td>
+<td><strong>257</strong></td>
+</tr>
+<tr>
+<td><code>1.1099785956427390</code></td>
+<td>CODATA 2022 — the live anchor</td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>1.1099785955573347</code></td>
+<td>the retired pin</td>
+<td>40</td>
+</tr>
+<tr>
+<td>10-digit hit, no full literal</td>
+<td>unaccounted</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p>CODATA-2018 is <strong>64 %</strong> of the muon population and the old two-row table cannot
+see it under either row — so both of its readings under-describe the tree. The
+sibling drain audit (<code>qou-3f7a</code>) does not carry it either; it works with A and C
+only.</p>
+<p><strong>2. Your "exactly one witness" and my 40 are both right.</strong> I measured 40 files
+containing the retired literal and checked before writing either number down. Of
+those 40, only <strong>4</strong> carry it in a <code>q0Value</code>/<code>q</code> <em>field</em>, and only <strong>one</strong> —
+<code>hadron-knot-table.witness.json</code> — as the top-level <code>q0Value</code>, which is your
+figure exactly. The other three are payload data (a <code>scan[]</code> point, a
+cross-anchor <code>residual_evaluations/muon_q0</code>, an <code>across_q[]</code> array): deliberate
+multi-q records, not stale pins. The remaining 36 carry it in prose,
+<code>description</code> or provenance. Recorded in the table's footnote so the two numbers
+cannot be read as contradicting each other.</p>
+<p><strong>Not duplicated:</strong> the witness drain for the −0.0769 ppb shift stays with
+<code>qou-3f7a</code> (83 <code>Q0_FLIP</code> + 165 NEW drift sites). Nothing here touches it.</p>
+<h2>2026-09-03 (session tender-keller, PR #6476) — finding added, bean not taken</h2>
+<p>While authoring rem:mu-p-residual-two-readings from the LIVE witnesses, the
+same retired-value class turned up in three more places the CODATA-2022
+migration (fca08de7d2, 2026-08-28) did not reach, all still quoting the
+pre-migration figures:</p>
+<ul>
+<li>content/.../observations/epistemic-status-of-calibrations.md — 11.5 ppb,
+'0.06 ppb' for m_p/m_e (live: 0.017 ppb, qou_substrate.constants.
+MASS_RATIO_P_E_ERR), 'roughly 4000 sigma' (live arithmetic ≈ 1.4e4 sigma),
+and a muon-pin literal 1.1099785955573347... that is the RETIRED value A.</li>
+<li>content/.../appendix-standard-model/sm-params-lepton-masses.md — 963.6x
+(live per-observable-100x-status.witness.json: miss_factor 970.2,
+err_ppb 211.2).</li>
+<li>AGENTS.md q0-anchor STRICT rule 1 — '963.6x' (same).</li>
+</ul>
+<p>Live values the new block uses: mu-substrate-tension-audit-100dps.witness.json
+delta_q0_ppb = -11.6118, residual_ppb_at_canonical_q0 = 211.1649. Not edited
+here (outside the PR's scope and inside this bean's); the new block's
+authorNotes records the disagreement so the two do not read as a contradiction
+without explanation.</p>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+
+</section>
+</body>
+</html>

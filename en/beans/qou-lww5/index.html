@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAP: a behind-count on a shallow clone is not a main-advance count (qou-lww5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lww5",
+  "dcterms:title": "TRAP: a behind-count on a shallow clone is not a main-advance count",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T05:16:03Z",
+  "dcterms:modified": "2026-11-22T11:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nu9d/",
+    "dcterms:identifier": "qou-nu9d",
+    "dcterms:title": "Agent-ops traps to move into skills"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lww5--trap-a-behind-count-on-a-shallow-clone-is-not-a-ma.md"
+  },
+  "dcterms:description": "**Measured 2026-09-08 03:20→05:12 UTC. Cost me most of a check-in turn, and the misleading figure is printed to EVERY agent by the session-start hook.**\n\nA branch created from `origin/main` at 03:20 reported, 112 minutes later:\n\n    Origin/main is ahead by: 37121 commit(s)\n\nThat is six months of history (March–September 2026), not a 112-minute advance. It looks exactly like a force-push or a history rewrite on `main`, and reacting to it that way — panic-rebasing, or reporting a rewrite — is the wrong move.\n\n**It is a SHALLOW-CLONE artifact.** AGENTS.md already records that agent clones here are shallow (in the `scriptCommitSha` / `rewritten` discussion, where it explains why ~half of witness `commitSha`s resolve to nothing). What it does not say is that the shallowness also **corrupts the behind-count**: as successive `git fetch` calls deepen the history, `git rev-list --left-right --count origin/main...HEAD` begins counting every merged side-branch commit it can suddenly reach, not the first-parent distance along `main`.\n\n**How to tell the two apart — three commands, seconds:**\n\n```sh\ngit merge-base --is-ancestor $(git rev-parse HEAD^) origin/main   # rewritten? NO if this succeeds\n[ -f .git/shallow ] && wc -l < .git/shallow                       # shallow? how many cut points\ngit rev-list --count --first-parent <base>..origin/main           # the number you actually wanted\n```\n\nMeasured here: ancestor check **YES** (so no rewrite), `.git/shallow` present with **2** cut points, first-parent distance **20**, and 32 commits genuinely landed on main in the preceding 3 hours. All normal.\n\n**Why this is worth a bean rather than a shrug.** `scripts/session-start-coord-sweep.sh` prints the raw figure at the top of every session — it is the first number an agent reads. An agent that treats it as a main-advance count will either waste a turn diagnosing a non-event (what happened here) or, worse, take a destructive corrective action against a rewrite that did not occur. The honest reading is *\"this number is only meaningful on a full clone\"*.\n\n**Not fixed here.** Changing the sweep script's reported figure to first-parent, or having it print the shallow caveat, is a change to shared session infrastructure that every agent sees — it is neither a precision increase nor corpus-derived, so under §\"ASK THE OWNER BEFORE CHANGING THINGS\" it waits. The cheap version is one line in the sweep output: use `--first-parent`, or append \"(shallow clone — count may include merged side-branch history)\".\n\n**Recommendation (my judgement, not a finding):** make the sweep print the first-parent count. It is a one-line change to a script nothing else consumes, it makes the most-read number in the session correct rather than alarming, and the current figure has now demonstrably cost an agent turn. But it is the owner's call.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Recorded as a TRAP in the agent-memory files on branch `claude/agent-ops-traps-2026-11-21` (commit 64a3e7902), PR pending owner approval. Close this bean when that PR merges. Any script or producer fix named above stays open here.\n\n\n## 2026-11-22 — landed (session_01Qmmkt7b8yRZEmMY5Qwa33W)\n\nTrap recorded in `agent-ops-traps.md` via PR #8812 (merged f9fa0bacd9b). Left open: changing what `scripts/session-start-coord-sweep.sh` prints is a script change that has not been made."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-lww5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TRAP: a behind-count on a shallow clone is not a main-advance count</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lww5--trap-a-behind-count-on-a-shallow-clone-is-not-a-ma.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lww5--trap-a-behind-count-on-a-shallow-clone-is-not-a-ma.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lww5</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-08T05:16:03Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T11:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-08 03:20→05:12 UTC. Cost me most of a check-in turn, and the misleading figure is printed to EVERY agent by the session-start hook.</strong></p>
+<p>A branch created from <code>origin/main</code> at 03:20 reported, 112 minutes later:</p>
+<pre><code>Origin/main is ahead by: 37121 commit(s)
+</code></pre>
+<p>That is six months of history (March–September 2026), not a 112-minute advance. It looks exactly like a force-push or a history rewrite on <code>main</code>, and reacting to it that way — panic-rebasing, or reporting a rewrite — is the wrong move.</p>
+<p><strong>It is a SHALLOW-CLONE artifact.</strong> AGENTS.md already records that agent clones here are shallow (in the <code>scriptCommitSha</code> / <code>rewritten</code> discussion, where it explains why ~half of witness <code>commitSha</code>s resolve to nothing). What it does not say is that the shallowness also <strong>corrupts the behind-count</strong>: as successive <code>git fetch</code> calls deepen the history, <code>git rev-list --left-right --count origin/main...HEAD</code> begins counting every merged side-branch commit it can suddenly reach, not the first-parent distance along <code>main</code>.</p>
+<p><strong>How to tell the two apart — three commands, seconds:</strong></p>
+<pre><code class="language-sh">git merge-base --is-ancestor $(git rev-parse HEAD^) origin/main   # rewritten? NO if this succeeds
+[ -f .git/shallow ] &#x26;&#x26; wc -l &#x3C; .git/shallow                       # shallow? how many cut points
+git rev-list --count --first-parent &#x3C;base>..origin/main           # the number you actually wanted
+</code></pre>
+<p>Measured here: ancestor check <strong>YES</strong> (so no rewrite), <code>.git/shallow</code> present with <strong>2</strong> cut points, first-parent distance <strong>20</strong>, and 32 commits genuinely landed on main in the preceding 3 hours. All normal.</p>
+<p><strong>Why this is worth a bean rather than a shrug.</strong> <code>scripts/session-start-coord-sweep.sh</code> prints the raw figure at the top of every session — it is the first number an agent reads. An agent that treats it as a main-advance count will either waste a turn diagnosing a non-event (what happened here) or, worse, take a destructive corrective action against a rewrite that did not occur. The honest reading is <em>"this number is only meaningful on a full clone"</em>.</p>
+<p><strong>Not fixed here.</strong> Changing the sweep script's reported figure to first-parent, or having it print the shallow caveat, is a change to shared session infrastructure that every agent sees — it is neither a precision increase nor corpus-derived, so under §"ASK THE OWNER BEFORE CHANGING THINGS" it waits. The cheap version is one line in the sweep output: use <code>--first-parent</code>, or append "(shallow clone — count may include merged side-branch history)".</p>
+<p><strong>Recommendation (my judgement, not a finding):</strong> make the sweep print the first-parent count. It is a one-line change to a script nothing else consumes, it makes the most-read number in the session correct rather than alarming, and the current figure has now demonstrably cost an agent turn. But it is the owner's call.</p>
+<h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<ul>
+<li>Recorded as a TRAP in the agent-memory files on branch <code>claude/agent-ops-traps-2026-11-21</code> (commit 64a3e7902), PR pending owner approval. Close this bean when that PR merges. Any script or producer fix named above stays open here.</li>
+</ul>
+<h2>2026-11-22 — landed (session_01Qmmkt7b8yRZEmMY5Qwa33W)</h2>
+<p>Trap recorded in <code>agent-ops-traps.md</code> via PR #8812 (merged f9fa0bacd9b). Left open: changing what <code>scripts/session-start-coord-sweep.sh</code> prints is a script change that has not been made.</p>
+
+</section>
+</body>
+</html>

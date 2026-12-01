@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>compound_shift_nf carried the 2026-05-19 TR_M[5] bug for 3 months after gram.py was fixed (qou-looi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-looi",
+  "dcterms:title": "compound_shift_nf carried the 2026-05-19 TR_M[5] bug for 3 months after gram.py was fixed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:02:22Z",
+  "dcterms:modified": "2026-08-30T03:03:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-looi--compound-shift-nf-carried-the-2026-05-19-tr-m5-bug.md"
+  },
+  "dcterms:description": "## The bug\n\n`computations/compound_shift_nf.py::tr_m_weights_mp` returned\n\n    TR_M = [1, z, z, z^2, z^2, z^3]\n\nThe last entry is for `NF_BASIS[5] = (0,1,0) = sigma_0 sigma_1 sigma_0` (`e^-`).\nThe Markov recursion gives **h*z^2 + z**, not z^3. This is the 2026-05-19\nTR_M[5] bug (`docs/audits/2026-05-19-trm5-markov-bug.md`) — the same defect,\nin a second file, **three months after the fix landed in\n`tools/pyhecke/python/pyhecke/gram.py`**.\n\nThe file's own comment at NF_BASIS says it \"matches pyhecke.gram &\nhecke_core_symbolic conventions\". It did not.\n\n## Why the gate never caught it\n\nThe registry validator's R11 rule exists for exactly this (\"It has a track\nrecord. TR_M[5] was z^3 rather than h*z^2+z until…\"), but R11 is\n**registry-driven**: it checks derived quantities that are registered in\n`docs/coordination/trace-convention-registry.json`. `compound_shift_nf` is not\nregistered, so the gate could not see it. A detector that only inspects what\nis declared to it cannot find an undeclared instance — the same shape as the\nconvention-C detector-blindness taxonomy.\n\n## Magnitude — not a rounding-scale defect\n\nAt the substrate the two values differ by **4.4x**:\n\n    z^3        = 0.124490943242\n    h*z^2 + z  = 0.551443414318\n\n## Blast radius, measured\n\n`tr_m_weights_mp` is called at three sites inside its own file (the Gram\nbuild, the LP `n_target`, and `cat_mass = sum(nf_mp[i] * tr_w[i])`), and by\none external consumer, `computations/probes/ground_state_ordering_a3_probe.py`.\n\nRe-running the producer after the fix moved **114 fields** of the committed\n`compound-shift-nf.witness.json`:\n\n    categorical_mass   0.2902825133592566 -> 0.2533772638013514   (-12.7 %)\n    y0_star           -0.798459866213944  -> -10.07772160280673   (LP dual)\n    y_star[0]          0.167807744674391  ->   6.16059988673509\n    x_star[0]          0.196554823401574  -> -15.25883677278375\n\nThe LP duals move by more than an order of magnitude. Per the LP/SDP-duals\nrule in AGENTS.md these shadow prices are the binding-energy structure, so\nthis is not a cosmetic delta.\n\n## Verification\n\n1. **Baseline established first**: re-running the producer BEFORE the fix\n   reproduced the committed witness with **0** differing fields (modulo\n   volatile keys), so the deltas above are the fix and nothing else.\n2. **The corrected form matches the canonical source**: `pyhecke/gram.py:220`\n   is `TR_M = np.array([1.0, z, z, z**2, z**2, h * z**2 + z])` — identical\n   shape. This is the check that settles it; the audit doc alone would have\n   been a secondary source.\n3. The correction is **convention-independent** — the Markov recursion gives\n   h*z^2 + z for any z. This file is separately convention C, which is a\n   different question and stays open (bean `qou-t9r1`).\n\n## Caveat on the witness diff\n\nOne moved field, `/environment/pyhecke_native_build`, is an environment stamp\nfrom the re-run rather than an effect of the fix."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-looi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>compound_shift_nf carried the 2026-05-19 TR_M[5] bug for 3 months after gram.py was fixed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-looi--compound-shift-nf-carried-the-2026-05-19-tr-m5-bug.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-looi--compound-shift-nf-carried-the-2026-05-19-tr-m5-bug.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-looi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T03:02:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T03:03:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The bug</h2>
+<p><code>computations/compound_shift_nf.py::tr_m_weights_mp</code> returned</p>
+<pre><code>TR_M = [1, z, z, z^2, z^2, z^3]
+</code></pre>
+<p>The last entry is for <code>NF_BASIS[5] = (0,1,0) = sigma_0 sigma_1 sigma_0</code> (<code>e^-</code>).
+The Markov recursion gives <strong>h*z^2 + z</strong>, not z^3. This is the 2026-05-19
+TR_M[5] bug (<code>docs/audits/2026-05-19-trm5-markov-bug.md</code>) — the same defect,
+in a second file, <strong>three months after the fix landed in
+<code>tools/pyhecke/python/pyhecke/gram.py</code></strong>.</p>
+<p>The file's own comment at NF_BASIS says it "matches pyhecke.gram &#x26;
+hecke_core_symbolic conventions". It did not.</p>
+<h2>Why the gate never caught it</h2>
+<p>The registry validator's R11 rule exists for exactly this ("It has a track
+record. TR_M[5] was z^3 rather than h*z^2+z until…"), but R11 is
+<strong>registry-driven</strong>: it checks derived quantities that are registered in
+<code>docs/coordination/trace-convention-registry.json</code>. <code>compound_shift_nf</code> is not
+registered, so the gate could not see it. A detector that only inspects what
+is declared to it cannot find an undeclared instance — the same shape as the
+convention-C detector-blindness taxonomy.</p>
+<h2>Magnitude — not a rounding-scale defect</h2>
+<p>At the substrate the two values differ by <strong>4.4x</strong>:</p>
+<pre><code>z^3        = 0.124490943242
+h*z^2 + z  = 0.551443414318
+</code></pre>
+<h2>Blast radius, measured</h2>
+<p><code>tr_m_weights_mp</code> is called at three sites inside its own file (the Gram
+build, the LP <code>n_target</code>, and <code>cat_mass = sum(nf_mp[i] * tr_w[i])</code>), and by
+one external consumer, <code>computations/probes/ground_state_ordering_a3_probe.py</code>.</p>
+<p>Re-running the producer after the fix moved <strong>114 fields</strong> of the committed
+<code>compound-shift-nf.witness.json</code>:</p>
+<pre><code>categorical_mass   0.2902825133592566 -> 0.2533772638013514   (-12.7 %)
+y0_star           -0.798459866213944  -> -10.07772160280673   (LP dual)
+y_star[0]          0.167807744674391  ->   6.16059988673509
+x_star[0]          0.196554823401574  -> -15.25883677278375
+</code></pre>
+<p>The LP duals move by more than an order of magnitude. Per the LP/SDP-duals
+rule in AGENTS.md these shadow prices are the binding-energy structure, so
+this is not a cosmetic delta.</p>
+<h2>Verification</h2>
+<ol>
+<li><strong>Baseline established first</strong>: re-running the producer BEFORE the fix
+reproduced the committed witness with <strong>0</strong> differing fields (modulo
+volatile keys), so the deltas above are the fix and nothing else.</li>
+<li><strong>The corrected form matches the canonical source</strong>: <code>pyhecke/gram.py:220</code>
+is <code>TR_M = np.array([1.0, z, z, z**2, z**2, h * z**2 + z])</code> — identical
+shape. This is the check that settles it; the audit doc alone would have
+been a secondary source.</li>
+<li>The correction is <strong>convention-independent</strong> — the Markov recursion gives
+h*z^2 + z for any z. This file is separately convention C, which is a
+different question and stays open (bean <code>qou-t9r1</code>).</li>
+</ol>
+<h2>Caveat on the witness diff</h2>
+<p>One moved field, <code>/environment/pyhecke_native_build</code>, is an environment stamp
+from the re-run rather than an effect of the fix.</p>
+
+</section>
+</body>
+</html>

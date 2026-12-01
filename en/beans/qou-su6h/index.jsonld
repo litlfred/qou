@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-su6h",
+  "dcterms:title": "Scaffold Jucys-Murphy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-08T14:00:13Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1oif/",
+    "dcterms:identifier": "qou-1oif",
+    "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-su6h--scaffold-jucys-murphy.md"
+  },
+  "dcterms:description": "## Scoping note 2026-08-01 — blocked on missing Mathlib infra (NOT a session task)\n\nPiece B = `(1/n!) Σ_{λ⊢n} dim(λ)² Σ_c content(c)² = C(n,2)` (the JM content-square\nmean, the `n(n-1)` half of Identity I). Unlike Piece A (now proven sorry-free,\n`QOU.BraidKnot.PieceA.pieceA` — pure Young-diagram combinatorics), Piece B is\nintrinsically a **sum over all partitions weighted by dim²**, which needs one of:\nJucys–Murphy elements in `ℂ[S_n]` + the regular-character coefficient formula, OR\nRSK + `Σ_λ (f^λ)² = n!`. **Mathlib provides NONE of these** (grep 2026-08-01:\nno RSK, no Jucys–Murphy, no Specht modules, no hook-length formula, no S_n\ncharacter theory — only `YoungDiagram` + `SemistandardTableau`). So a clean\nsorry-free general proof is a **major multi-week Mathlib contribution**, not a\nsession task. The math itself is settled (JM argument, brute-verified n=2..6 in\nthe corpus; and Identity I is decide-verified n≤8 in `WLambdaDefectClosedForm`).\nHonest status: OPEN, blocked on infra; do NOT axiomatize JM and pass it off as a\nproof (anti-laundering). A conditional reduction \"Piece A + (Σf^λ²=n!) ⟹ Piece B\"\nis possible but still rests on the RSK gap.\n\n## Round 71 Update (lane-e667)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/RigidGapBraidedThreeStrandClosureWindowCumulativeCommutantBilinearCyclicity.lean`\n- 80-dps mpmath probe: `computations/probes/rigid_gap_braided_three_strand_closure_window_cumulative_commutant_bilinear_cyclicity_probe.py`\n- Witness: `computations/probes/rigid-gap-braided-three-strand-closure-window-cumulative-commutant-bilinear-cyclicity.witness.json` (`scriptHash = bb0e9e32b9629d9789227d338ed551e0d79651afa39f07ae980772f540b2ef6a`, `scriptCommitSha = b704b4dd3d9c5480efb9471bb8860000327215d9`)\n- PR: https://github.com/litlfred/qou/pull/8385 (`7154445b1b227674fa957c8eed34f505f5e0eeae`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

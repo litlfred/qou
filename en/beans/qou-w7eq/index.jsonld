@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w7eq",
+  "dcterms:title": "Exact Cheeger constant of the Bring vertex graph and the S5-module structure of its Jacobian",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T16:10:06Z",
+  "dcterms:modified": "2026-11-29T16:10:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w7eq--exact-cheeger-constant-of-the-bring-vertex-graph-a.md"
+  },
+  "dcterms:description": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option D, deferred. Known: 1 <= h <= 6/5 (lower bound lambda_1/2; upper from a 15-vertex cut found by search). Reduce by S5 x C2 orbits. Jac = (Z/2)^6 + Z/8 + Z/336 + (Z/1680)^3. Also Hoffman bound alpha<=90/7 is attained (alpha=12); expander mixing lemma for confinement chapter statements."
+}

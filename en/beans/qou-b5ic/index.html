@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: no action of Bring's S5/A5 on the model cone's chirality units u (qou-b5ic)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b5ic",
+  "dcterms:title": "GAP: no action of Bring's S5/A5 on the model cone's chirality units u",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T12:00:00Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5ic--gap-no-action-of-brings-s5-on-the-model-cone-units.md"
+  },
+  "dcterms:description": "Opened from `qou-wqto` (owner ruling 2026-11-15, option 2: look for a point Bring's\nown S5 symmetry singles out, to fix the chirality unit `u` of `Γ_u = L_u ∘ M_i`).\n\n**The gap.** The corpus has no homomorphism from Bring's automorphism group to the\nsymmetries of the model cone `BringCone R = Quaternion R`. The A5 actions it holds are\nKlein's on `ℙ(V)` (`klein-bring-icosahedral-bridge`) and S5 = Aut(Σ₄) on Bring's curve;\nthe S² of admissible `u` is the Hopf base of the quaternionic model, not Bring's link\n`UT(Σ₄)` (`qou-rydq`). Searched: brings-surface, lean/QOU/BringCone*, lean/QOU/Brings,\ndocs/audits, docs/coordination, computations, beans/defs, library INDEX + sections + ocr.\n\n**What any such link must look like.** Triad-commuting linear maps are left\nmultiplications (`commutes_reeb_triad_iff_leftMul`), and they act on `u` by conjugation\n(`leftMul_conj_chiralGammaU`, `QOU/BringConeIcosahedral.lean`). S5 has no faithful real\n3-dim rep, so only A5 can act, through 2I; the two icosahedral embeddings are swapped by\nS5's odd coset. The placement of 2I inside the unit quaternions would also have to be\nfixed — the Reeb triad does not constrain it.\n\n**Why closing it would not by itself fix `u`.** Granting the action, the maximal\nstabiliser rule selects the 12 vertex directions (6 axes), but each vertex's antipode is\nin the same orbit via a perpendicular half-turn, and `leftMul_flips_chiralGammaU` shows\nthat half-turn carries `Γ_u` to `−Γ_u`. An A5-invariant rule identifies L with R.\n\nAudit: `docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md` §5.\nProbe: `computations/probes/bring_cone_icosahedral_unit_orbits_probe.py`.\nPR #7818. Stays `todo` (open, rule 13a).\n\n## Progress (2026-11-16, PR #8196)\n- [x] Formalized `exceptionalOrbitSize`, `order60_exceptional_orbits_and_euler_deficit`, and `antipodal_pair_chirality_sum_zero_and_distinction` in `folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean` + 50-dps mpmath witness (`qou_b5ic_icosahedral_orbits_and_antipodal_chirality`) in PR #8196 (`38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b5ic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: no action of Bring's S5/A5 on the model cone's chirality units u</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5ic--gap-no-action-of-brings-s5-on-the-model-cone-units.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b5ic--gap-no-action-of-brings-s5-on-the-model-cone-units.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b5ic</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T12:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Opened from <code>qou-wqto</code> (owner ruling 2026-11-15, option 2: look for a point Bring's
+own S5 symmetry singles out, to fix the chirality unit <code>u</code> of <code>Γ_u = L_u ∘ M_i</code>).</p>
+<p><strong>The gap.</strong> The corpus has no homomorphism from Bring's automorphism group to the
+symmetries of the model cone <code>BringCone R = Quaternion R</code>. The A5 actions it holds are
+Klein's on <code>ℙ(V)</code> (<code>klein-bring-icosahedral-bridge</code>) and S5 = Aut(Σ₄) on Bring's curve;
+the S² of admissible <code>u</code> is the Hopf base of the quaternionic model, not Bring's link
+<code>UT(Σ₄)</code> (<code>qou-rydq</code>). Searched: brings-surface, lean/QOU/BringCone*, lean/QOU/Brings,
+docs/audits, docs/coordination, computations, beans/defs, library INDEX + sections + ocr.</p>
+<p><strong>What any such link must look like.</strong> Triad-commuting linear maps are left
+multiplications (<code>commutes_reeb_triad_iff_leftMul</code>), and they act on <code>u</code> by conjugation
+(<code>leftMul_conj_chiralGammaU</code>, <code>QOU/BringConeIcosahedral.lean</code>). S5 has no faithful real
+3-dim rep, so only A5 can act, through 2I; the two icosahedral embeddings are swapped by
+S5's odd coset. The placement of 2I inside the unit quaternions would also have to be
+fixed — the Reeb triad does not constrain it.</p>
+<p><strong>Why closing it would not by itself fix <code>u</code>.</strong> Granting the action, the maximal
+stabiliser rule selects the 12 vertex directions (6 axes), but each vertex's antipode is
+in the same orbit via a perpendicular half-turn, and <code>leftMul_flips_chiralGammaU</code> shows
+that half-turn carries <code>Γ_u</code> to <code>−Γ_u</code>. An A5-invariant rule identifies L with R.</p>
+<p>Audit: <code>docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md</code> §5.
+Probe: <code>computations/probes/bring_cone_icosahedral_unit_orbits_probe.py</code>.
+PR #7818. Stays <code>todo</code> (open, rule 13a).</p>
+<h2>Progress (2026-11-16, PR #8196)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>exceptionalOrbitSize</code>, <code>order60_exceptional_orbits_and_euler_deficit</code>, and <code>antipodal_pair_chirality_sum_zero_and_distinction</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_b5ic_icosahedral_orbits_and_antipodal_chirality</code>) in PR #8196 (<code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

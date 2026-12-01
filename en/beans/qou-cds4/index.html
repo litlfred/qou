@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S4 (SCIENCE): p/n convention — 6 live non-comparison files + 28 witnesses off bring_color_weighted (qou-cds4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cds4",
+  "dcterms:title": "S4 (SCIENCE): p/n convention — 6 live non-comparison files + 28 witnesses off bring_color_weighted",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:00:00Z",
+  "dcterms:modified": "2026-08-26T13:20:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cds4--s4-science-pn-convention-6-live-non-comparison-fil.md"
+  },
+  "dcterms:description": "Parent: `qou-cdx1`. Ruling R3: `pn_convention=\"bring_color_weighted\"` is\ncanonical.\n\n## Measured 2026-08-15 (live Python assignments, excluding `_deprecated/`)\n\n| value | assignment sites |\n|---|---|\n| **`bring_color_weighted`** (canonical) | **16** |\n| `chi_lambda_braid` | **9** |\n| `strict_averaged` | **6** |\n\n83 files mention `pn_convention` overall (`.py`+`.json`+`.md`).\n**28 committed witnesses** record a non-colour-weighted `pn_convention`.\n\n## R3 is largely already true\n\n`bring_color_weighted` is already the default in the production path:\n`closed_form_tau_M.py` (×4) and `mass_at_3A_proper.py`. R3 makes it canonical\nand puts the alternatives on notice.\n\n## The 8 live Python files off-canon\n\n```\ncomputations/_habiro_coefficient_extract.py\ncomputations/atomic_tr_m_helium4_canonical.py\ncomputations/binding_bring_enhancement_compare.py      <- name says comparison\ncomputations/binding_canonical.py                      <- READ THIS FIRST\ncomputations/binding_combiner_markov_peel_fallback.py  <- PN_CONVENTION = \"strict_averaged\"\ncomputations/chi_monotone_transfer.py\ncomputations/closed_form_tau_M_verification_phase5q.py\ncomputations/iterative_knot_builder.py\n```\n\n**`binding_canonical.py` first.** A file with `canonical` in its name assigning a\nnon-canonical p/n convention is either a naming defect or a real one, and the\ntwo need different fixes.\n\n`*_compare` and `*_fallback` are plausibly legitimate under R3 — a **labelled**\ncomparison against a non-canonical convention is fine. Confirm the label exists;\ndo not assume it from the filename.\n\n## Why SCIENCE and not hygiene\n\n`chi_lambda_braid` vs `strict_averaged` vs `bring_color_weighted` is the p/n\ninterface factor — the Bring colour-weighted asymmetry. Switching it moves\nbinding numbers. This is not a rename.\n\n## MEASURED 2026-08-19 — the two off-canon conventions are 1210x apart, and the bean lists them as one job\n\nClaimed from `todo`. The bean above says *\"switching it moves binding numbers.\nThis is not a rename\"* — true, but with no magnitude the eight files read as one\nqueue. They are two populations, three orders of magnitude apart.\n\nPer p-n interface factor at the proton-pinned q0 (50 dps, `closed_form_tau_M`\n+ `_avg_color_delta`):\n\n    chi_lambda_braid  -> positive  z              = 0.6126880371464652516\n    strict_averaged   -> averaged  z - h/2        = 0.50815788774864559388\n    bring_color_wtd   -> weighted  z - h(1/2-d/4) = 0.50822978937673896258\n\n    chi_lambda_braid -> canonical :  -17.0492 %\n    strict_averaged  -> canonical :   +0.0141 %\n\nRatio **1210x**. The `-17.05%` is the legacy marshalling drop that\n`canonical_interface_kinds`' own docstring describes — *\"maps (c=1, d=-h/2) to\n(sign=+1, gen) and silently drops the -h/2 coefficient\"* — and it independently\nreproduces the ~21% figure Phase 5q recorded from the other direction.\n\n**Do not order S4 by file count.** The 9 `chi_lambda_braid` assignments are the\nwhole tranche's weight; the 6 `strict_averaged` ones are the delta question this\narc has spent four PRs on, and are 1210x smaller than the convention sitting\nnext to them.\n\n### The effect does not grow with A\n\n`canonical_interface_kinds` models the atom as the block word `p^Z n^N`, so the\ncensus is **Z-1 p-p, exactly 1 p-n, N-1 n-n** — verified D through 12C:\n\n    5Li  Z=3 N=2  {positive: 2, averaged: 1, negative: 1}\n    12C  Z=6 N=6  {positive: 5, averaged: 1, negative: 5}\n\nOne p-n boundary per atom, for every atom. So the per-bond figure IS the tr_M\nfigure, with no compounding, and every Z>=1,N>=1 atom in the table takes the same\nsingle multiplicative hit. That is convenient for the migration and worth stating\nplainly: this is a uniform rescale of the affected rows, not an A-dependent one.\n\n### Blast radius of the `_habiro_coefficient_extract.py` site specifically\n\n27 committed `habiro-coefficients-*.witness.json`. The module declares its\nconvention in its own docstring (*\"the production `chi_lambda_braid`\nconvention\"*), so it is not an accident — it is a file that was correct before\nthe migration and was never revisited. `atomic_tr_m_helium4_canonical.py` and\n`closed_form_tau_M_verification_phase5q.py` are the same shape.\n\nNote on Phase 5q: its witness validates the closed form against the empirical\nslow path to 1e-49 **under `chi_lambda_braid`**. That is a self-consistency check\n*within* the legacy frame. It is not evidence for the frame, and it will need\nre-running rather than re-reading once S4 lands.\n\n### Next step\n\n`binding_canonical.py` first, per the bean and the ruling. But the ordering\ninside the tranche should be by convention, not by filename: settle the 9\n`chi_lambda_braid` sites as one decision, then the 6 `strict_averaged` ones as a\nseparate and much smaller one.\n\n## ROOT CAUSE 2026-08-21 — the mass table's p-n interface comes from caches built before the weighting existed\n\nOwner authorised picking the frame for `canonical_mass_table_extended.py` (the\nproducer of both `canonical-mass-table-extended` and, via a thin wrapper,\n`low-isotope-mass-table`). Traced it rather than flipped it, and the answer is\nnot a convention flag anywhere in that producer — it has none. `grep\npn_convention canonical_mass_table_extended.py` returns **zero**.\n\n### Measured\n\n    branching combiner, deuteron   0.575090872290275361250124   <- COLOUR-BLIND\n    closed form, strict_averaged   0.575090871629810316751633      (agrees, 6.6e-10)\n    bridge / fixed symbolic path   0.575172243917771870826535   <- weighted\n                                                                   gap 1.4e-4\n\nThe producer routes A ≥ 2 through `canonical_tr_m_via_branching`, whose\ndocstring says it applies `σ − h(½ − δ/4)·𝟙`. It does not, and the reason is\nstructural rather than a wrong line:\n\n- `intra_block_word()` builds its word from `atom_canonical_crossings(1,0)` and\n  `(0,1)` — **free nucleons**, which have no p-n bond. So the `d_for_ctype` call\n  there (correct, and fixed for exactly this reason in an earlier pass) never\n  sees `averaged_weighted`. The comment above it — *\"the if/elif this replaces\n  raised on averaged_weighted, i.e. on every Z≥1,N≥1 atom\"* — is true of a\n  different call path and reads, in place, as though it covered this one.\n- The **interface** between blocks is not computed at all. It is loaded from\n  precomputed A-operator extract witnesses, keyed `(n_strands, iface)`:\n\n      (6,  \"pn\") -> sublemma-2-1-A-operator-extract.witness.json     computedAt 2026-05-05\n      (9,  \"pn\") -> A-operator-extract-h9-pn.witness.json            computedAt 2026-05-18\n      (12, \"pn\") -> A-operator-extract-h12-pn.witness.json\n      (15, \"pn\") -> A-operator-extract-h15-pn.witness.json\n      (18, \"pn\") -> A-operator-extract-h18-pn.witness.json\n\nBoth checked extracts predate the colour weighting by ~three months, and\n**neither carries `convention_fingerprint`, `convention_label`, or\n`pn_convention`** — so nothing downstream can tell which interface they encode,\nand nothing invalidates them when the convention moves.\n\n### This is `45789ddfa0`'s finding, one cache family over\n\nThat commit fixed exactly this shape for the **chi** caches — resume logic keyed\non partition coverage or q₀ alone, \"no notion of which word produced the cached\nentries, so a cache written before the colour-weighting landed looks complete\nforever\" — and introduced `convention_fingerprint` in `canonical_braid_crossings`\nas the derived guard. The **A-operator** extracts have the same defect and were\nnot covered.\n\nSo the answer to \"which frame is the mass table in\" is: **it is in whatever\nframe its A-operator caches were built in, which is pre-weighting, and no code\nin the producer expresses a choice at all.** Flipping a `pn_convention` argument\nwould fix nothing, because there is none to flip.\n\n### Fix path (NOT executed here — this is a compute job, not an edit)\n\n1. Apply the `convention_fingerprint` guard to the A-operator extracts, so a\n   pre-weighting cache is DISCARDED rather than resumed. Same mechanism, same\n   module, already written.\n2. Regenerate the five `(n, \"pn\")` extracts with the weighted interface. H₆ is\n   cheap; H₁₅/H₁₈ are long-compute and need the `-u … | tee` discipline.\n3. Re-run `canonical_mass_table_extended.py` and expect every Z≥1,N≥1 row to\n   move by ~1.4e-4 relative — the same migration the low-isotope witness took.\n4. Only then is `recomputed-low-isotope-mass-table.md`'s \"three paths agree to\n   machine epsilon\" true of all three; two of them now agree at 3.4e-25 after\n   the `qou-4e5k` fixes, and this producer is the third.\n\n### Also found, unrelated to the frame\n\n`canonical_mass_table_extended.py:310` passes `q_val=float(Q_FLOAT)` — a float64\nq₀ into a 50-dps pipeline. Caps the branching path at ~1e-16 regardless of\n`target_dps`. Precision defect, not a convention one; worth its own fix.\n\n\n## Contained-scope finding from `qou-058n` (2026-08-23)\n\nFixing the one live colour-blind interface in `mass_tower_operator_valued`\n(bean `qou-058n`), I swept the other consumers of the A-operator extracts to\nsee how wide the class is. **It is narrower than the grep suggests** — of the\nA-operator consumers carrying a `-h/2`, `mass_tower_operator_valued` was the\nonly genuine instance. Each of the others was checked by running it, not by\nreading the literal:\n\n| file | verdict |\n|---|---|\n| `mass_tower_operator_valued` | **was the bug** — loaded a colour-weighted A, built χ at `-h/2`. Fixed; identity 3.32e-04 → 1.12e-15 |\n| `sublemma_2_1_h9_tritium_verify` | **NOT a defect.** Already carries an `[H_6 frame guard] consumed extract vs canonical colour-weighted I_pn`, which passes at **5.51e-15**. 30/30 λ verify, max rel 1.22e-13 |\n| `probes/A_operator_per_interface_probe` | **self-consistent**, not broken. It runs its own `np.linalg.lstsq` per interface at the same `d_int` it then tests. The residual claim is valid; what is off is only the *label* — its `\"pn\"` row is the colour-**blind** crossing `(1, -h/2)`, not the canonical `averaged_weighted` p-n boundary. A per-interface probe whose `pn` is not the canonical `pn` is worth renaming or re-pointing, but nothing it reports is wrong |\n| `canonical_tr_m_via_branching` | **NOT a defect.** It derives `d` correctly via `d_for_ctype`, and the `float(...)` around it is consistent with a module that is float64 end to end (`_compiled_sigmas(…, \"double\")`, `complex(d)` two lines later). Flagging the cast would have been a false positive |\n\nI had predicted `h9_tritium_verify` was a second live instance — it loads the\ncommitted A witnesses *and* builds `I_pn` at `-h/2`, which is exactly the\nfailing shape. Running it refuted that: someone had already put the guard in.\nRecording the prediction and its refutation because the grep signature alone\nis not sufficient evidence for this class, in either direction.\n\n\n## Preserved note (2026-08-25): chi_monotone_transfer oracle frame\n\nThe Part-F baseline entry for `chi_monotone_transfer.py::_self_test` was removed\nas stale — the live `pn_convention=` assignment is gone, only a comment remains,\nso the test reported it as no longer needed. Its warning is still live and is\nrecorded here so it is not lost with the entry:\n\n> The self-test's oracles are `chi-{deuteron-h6,tritium-h9,helium-3-h9,\n> helium-4-h12}-at-q0-50dps` — the colour-BLIND chi family from 45789ddfa0,\n> which also lacks provenance. The same file already runs a colour-WEIGHTED\n> check at n=6, so it is explicitly two-framed rather than blind. **When those\n> oracles are regenerated weighted, the self-test must flip too**, or it starts\n> comparing across frames and still passes.\n\n## binding_canonical.py: DONE (2026-08-25, PR #5767)\n\nMoved to `bring_color_weighted`. The baseline entry's own condition — *\"moving\nit to canonical means moving both halves together, or they diverge by 1.4e-4\"* —\nwas satisfied: the local `_factor_from` could not express the weighted interface\nat all (no branch for `-h(1/2 - δ/4)`; it fell through to `sp.nsimplify`), so it\nwas given the structural branch from `atom_nf_symbolic_D` and `_D_HECKE_TOL`\ntightened to 1e-9. Verified two ways: the deuteron closed form moves off the\ncolour-blind value `qou-4e5k` names as wrong onto that bean's bridge/peel value,\nand this file's closed-form and transfer paths now agree to 15 figures where\nthey disagreed by 1.5e-4.\n\n\n## Item-2 adjudication 2026-08-25 (PR #5783): 6 -> 5 baselined\n\n`binding_combiner_markov_peel_fallback` MIGRATED to canonical. Its stated\nblocker — *'a numeric δ cannot be represented as an exact polynomial in the\nformal symbol q, so the exact-symbolic trace path can only carry the\ncolour-blind averaged crossing'* — is refuted twice:\n\n1. δ(q) = (q−1)²(1−q⁻⁴)/3, so the weighted shift is the exact RATIONAL function\n   (q²−1)(−6q⁴+(q−1)²(q⁴−1))/(12q⁵), evaluating at q₀ to −0.10445824776972629,\n   matching the numeric route to 15 digits. The claim demands a POLYNOMIAL; the\n   requirement is rational, and the path already carries h = q − 1/q.\n2. `markov_peel` has carried it all along via `word_to_element` /\n   `crossing_from_cd` (qou-8zjd).\n\nVerified by prediction stated in advance: D |tr_atom| 0.57509087 -> 0.57517224,\nthe qou-4e5k peel value; and B(D), B(4He) now match `binding_canonical`'s\n#5767 values exactly. Two paths that disagreed, agreeing, neither tuned.\n\n**Remaining 5, adjudicated:**\n- `binding_bring_enhancement_compare` — LEGITIMATE, verified: computes BOTH\n  conventions and reports the delta.\n- `closed_form_tau_M_verification_phase5q` — LEGITIMATE: its slow path is\n  *bound* to chi_lambda_braid via `marshal_to_chi_lambda_braid`, so pinning the\n  closed form there is what preserves the verification.\n- `_habiro_coefficient_extract` ×2 and `atomic_tr_m_helium4_canonical` — THIS\n  BEAN'S TRANCHE, still open. The ⁴He one is a ~17 % move in tr_M(⁴He) and is\n  coupled to the Phase-5q slow path; not a rename.\n\n\n## Progress 2026-08-25 (PR #5801)\n\nAll three genuinely-off-canon PRODUCTION files are now flipped:\n\n    binding_canonical.py                 strict_averaged   -> canonical  (#5767)\n    binding_combiner_markov_peel_fallback.py               -> canonical  (#5783)\n    atomic_tr_m_helium4_canonical.py     chi_lambda_braid  -> canonical  (#5801)\n    _habiro_coefficient_extract.py       chi_lambda_braid  -> canonical  (#5801, 25 witnesses)\n\n`test_ctype_consumer_coverage.py` Part F now reports **2 baselined, 0\nunadjudicated**, and both survivors are LEGITIMATE, not backlog:\n\n  * `binding_bring_enhancement_compare.py::build_witness` — a labelled\n    comparison against a non-canonical convention, which R3 permits.\n  * `closed_form_tau_M_verification_phase5q.py::main` — deliberately left on\n    chi_lambda_braid by the 2026-06-03 audit, because it is the empirical\n    slow-path validator and must match the frame it validates.\n\n### Still open on this bean\n\n  * `chi_monotone_transfer.py` — COUPLED, do not flip alone. Its four oracle\n    witnesses `chi-{deuteron-h6,tritium-h9,helium-3-h9,helium-4-h12}-at-q0-50dps`\n    are colour-BLIND; the file compares on the matching word deliberately.\n    Flipping it before those oracles are regenerated makes the self-test compare\n    across frames AND STILL PASS. Regenerate the oracles first.\n  * `iterative_knot_builder.py` — not examined this session.\n  * The 28 committed witnesses recording a non-colour-weighted pn_convention:\n    25 of them were the habiro table and are now canonical.\n\n### Bean's own framing, confirmed by measurement\n\nThe bean says \"do not order S4 by file count: the 9 chi_lambda_braid\nassignments are the whole tranche's weight\". Measured on the habiro table:\nthe flip moved every atom by a factor 1.2055 (-17.05 % old-normalised,\n+20.55 % new-normalised), versus 0.0141 % for a strict_averaged site.\nThat is the 1210x the bean predicted, confirmed on real witnesses.\n\n\n## 🛑 CORRECTION 2026-08-26 — my \"the oracles are colour-blind\" claim was WRONG\n\nThe progress note above says `chi_monotone_transfer.py` is COUPLED and must not\nbe flipped until its four oracle witnesses are regenerated, because they are\ncolour-blind. **That is false, and it was never measured — by me or by the\ncomment I took it from.**\n\nI read it in `test_ctype_consumer_coverage.py`'s 2026-08-21 adjudication\ncomment, which asserted the oracles \"used the strict_averaged pn convention\",\nand I relayed it as established fact into PR #5801's body, this bean, and three\ncheck-in notes without testing it. The witnesses record no convention field and\nno `scriptFile`, so the claim could not have been checked against them by\nreading — only by recomputation.\n\nMeasured, recomputing each oracle under both conventions (max rel), and\nindependently reproduced by me after a sibling (`qou-9ag4`) reached it first:\n\n    atom   strict_averaged   bring_color_weighted\n    D          2.625e-04           5.743e-50\n    T          5.482e-04           8.257e-50\n    3He        5.281e-04           7.487e-50\n    4He        1.883e-03           4.079e-49\n\nThe oracles were **always canonical**. They reproduce exactly at the 50-dps\nworking precision under colour-weighting and miss by 2.6e-4 .. 1.9e-3 under\nstrict_averaged, so all four DISCRIMINATE. The self-test was therefore not\n\"about to break\" — it was ALREADY FAILING on main, quietly, because the\ncomparison word was stale. The residual grows with A because the p-n `d`\ndiffers by 7.19e-05 and compounds per interface: a colour-weighting scale,\nnot a precision scale.\n\n`chi_monotone_transfer.py` is flipped and green on main (sibling work,\n`qou-9ag4`); its Part F baseline entry is drained. Nothing here was blocked.\n\n### What I did about it\n\n  * Deleted the orphaned adjudication comment from the ctype test. It had\n    outlived its entry and sat immediately above the closing brace, so the\n    next reader attaches it to a surviving entry — which is how it reached me.\n    Replaced with the measurement above plus a note on why it must be measured.\n  * Fixed `atom_word_braid_letter_census_probe.py`, which was making main RED\n    on the ctype test (pre-existing, confirmed on a clean tree): a private\n    ctype vocabulary plus a family-blind `k == \"averaged\"` census. It counted\n    correctly only because its private classifier's FALLBACK swallowed\n    averaged_weighted; importing the canonical `classify_crossing`, which\n    returns averaged_weighted as a distinct ctype, would have silently\n    undercounted every p-n interface. Fixed both halves together; totals\n    unchanged (2H 5=2A+1/32 closures, 3He 7/128, 4He 9/512) and the witness\n    now reports the colour-blind/colour-weighted split, which is 1 weighted\n    letter per isotope — the single p-n interface.\n\n### Lesson, recorded because it is the bean's own subject matter\n\nA dated, specific, confident comment in the corpus is not a primary source.\nAGENTS.md says exactly this for `## Status` notes and for sibling beans; it\napplies to test-baseline adjudications too. Measure, then cite the script.\n\n\n## File list DRAINED 2026-08-26\n\nAll 8 files the bean named are now canonical or legitimately excepted:\n\n    binding_canonical.py                      canonical  (#5767, mine)\n    binding_combiner_markov_peel_fallback.py  canonical  (#5783, mine)\n    atomic_tr_m_helium4_canonical.py          canonical  (#5801, mine)\n    _habiro_coefficient_extract.py            canonical  (#5801, mine, 25 witnesses)\n    chi_monotone_transfer.py                  canonical  (sibling, qou-9ag4)\n    iterative_knot_builder.py                 canonical  (sibling; was strict_averaged)\n    binding_bring_enhancement_compare.py      LEGITIMATE — labelled comparison, R3 permits\n    closed_form_tau_M_verification_phase5q.py LEGITIMATE — validates the legacy frame,\n                                              must match the frame it validates\n\n`test_ctype_consumer_coverage.py` Part F reports 2 baselined / 0 unadjudicated,\nand both survivors are the two legitimate ones. That 2 is the FLOOR, not a queue.\n\nNot closing the bean: the \"28 committed witnesses recording a non-colour-weighted\npn_convention\" line is only partly discharged (25 were the habiro table). The\nremainder has not been enumerated.\n\n\n## WITNESS LINE DISCHARGED 2026-08-26 (PR #5821) — and my earlier count was wrong\n\nI reported this line \"discharged to 4\". **Wrong**, and the reason generalises:\nI scanned only the field name `pn_convention`. The corpus states this\nconvention in a HETEROGENEOUS vocabulary. Keying on the field name\n`convention` as well gives 70 witnesses / 93 declarations, of which **22** are\non the colour axis under names the first scan never looked for:\n`averaged-crossings`, `colour-weighted-averaged-crossing`,\n`sign-only-crossings`.\n\n### The 22, classified by whether a p-n interface EXISTS\n\n     4  single nucleon (chi-proton-h3, chi-neutron-h3)  no p-n interface\n     7  free / vacuum words                             no interface\n     2  dineutron, diproton                             nn/pp only\n     1  markov-identity-symbolic                        records BOTH; deliberate\n     4  older non-at-q0 generations                     superseded by siblings\n     4  -at-qinv- siblings                              REAL DEFECT -> qou-1oxx\n\nMost are legitimately colour-blind because there is nothing to weight.\n\n### Fixed\n\n  * `binding-combiner-markov-peel-fallback` — STALE WITNESS. PR #5783 flipped\n    PN_CONVENTION and never re-ran, so the witness DECLARED \"strict_averaged\n    used\" while the code computed canonical (scriptHash be64814b80ef vs file\n    a1402f7398b8). Note now derived from PN_CONVENTION, so it cannot drift.\n  * `canonical_ordering_dof_probe` — MY staleness from PR #5767, twice: it\n    claimed binding_canonical passes strict_averaged, and used that as the\n    `production_size` row, labelling a non-production convention as\n    production. Fixed; effect -0.076% / +0.061% / +0.60%, structure and\n    verdict unchanged, 22/22.\n\n### Scanning note for whoever comes next\n\n`chi_lambda_braid` is BOTH a pn_convention value AND the name of the character\nfunction `pyhecke_native.chi_lambda_braid`. A value-level grep returns 18\nwitnesses, mostly prose naming the FUNCTION. Key on the field NAME.\n\n### Handed off, not closed\n\nThe 4 `-at-qinv-` mismatches are bean `qou-1oxx` — structural, live (7\nconsumers, several bar-parity), bounded at 0.0141 % per p-n interface.\n\n**This line is now discharged.** The bean's remaining scope is whatever else\nit names, not the witness count.\n\n\n## CLOSED 2026-08-26 — landed on main as 0bc2794da9 (PR #5821, rebase-merge)\n\nBoth lines are discharged: the 8-file list drained (2 legitimate exceptions,\nwhich is the FLOOR not a queue) and the witness line closed. The residual —\nthe four `-at-qinv-` frame mismatches — is handed to `qou-1oxx`, which is\nNOT a defect-with-a-known-fix: see that bean's two corrections."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cds4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>S4 (SCIENCE): p/n convention — 6 live non-comparison files + 28 witnesses off bring_color_weighted</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cds4--s4-science-pn-convention-6-live-non-comparison-fil.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cds4--s4-science-pn-convention-6-live-non-comparison-fil.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cds4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T13:20:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-cdx1</code>. Ruling R3: <code>pn_convention="bring_color_weighted"</code> is
+canonical.</p>
+<h2>Measured 2026-08-15 (live Python assignments, excluding <code>_deprecated/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>value</th>
+<th>assignment sites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>bring_color_weighted</code></strong> (canonical)</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td><code>chi_lambda_braid</code></td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td><code>strict_averaged</code></td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>83 files mention <code>pn_convention</code> overall (<code>.py</code>+<code>.json</code>+<code>.md</code>).
+<strong>28 committed witnesses</strong> record a non-colour-weighted <code>pn_convention</code>.</p>
+<h2>R3 is largely already true</h2>
+<p><code>bring_color_weighted</code> is already the default in the production path:
+<code>closed_form_tau_M.py</code> (×4) and <code>mass_at_3A_proper.py</code>. R3 makes it canonical
+and puts the alternatives on notice.</p>
+<h2>The 8 live Python files off-canon</h2>
+<pre><code>computations/_habiro_coefficient_extract.py
+computations/atomic_tr_m_helium4_canonical.py
+computations/binding_bring_enhancement_compare.py      &#x3C;- name says comparison
+computations/binding_canonical.py                      &#x3C;- READ THIS FIRST
+computations/binding_combiner_markov_peel_fallback.py  &#x3C;- PN_CONVENTION = "strict_averaged"
+computations/chi_monotone_transfer.py
+computations/closed_form_tau_M_verification_phase5q.py
+computations/iterative_knot_builder.py
+</code></pre>
+<p><strong><code>binding_canonical.py</code> first.</strong> A file with <code>canonical</code> in its name assigning a
+non-canonical p/n convention is either a naming defect or a real one, and the
+two need different fixes.</p>
+<p><code>*_compare</code> and <code>*_fallback</code> are plausibly legitimate under R3 — a <strong>labelled</strong>
+comparison against a non-canonical convention is fine. Confirm the label exists;
+do not assume it from the filename.</p>
+<h2>Why SCIENCE and not hygiene</h2>
+<p><code>chi_lambda_braid</code> vs <code>strict_averaged</code> vs <code>bring_color_weighted</code> is the p/n
+interface factor — the Bring colour-weighted asymmetry. Switching it moves
+binding numbers. This is not a rename.</p>
+<h2>MEASURED 2026-08-19 — the two off-canon conventions are 1210x apart, and the bean lists them as one job</h2>
+<p>Claimed from <code>todo</code>. The bean above says <em>"switching it moves binding numbers.
+This is not a rename"</em> — true, but with no magnitude the eight files read as one
+queue. They are two populations, three orders of magnitude apart.</p>
+<p>Per p-n interface factor at the proton-pinned q0 (50 dps, <code>closed_form_tau_M</code></p>
+<ul>
+<li>
+<p><code>_avg_color_delta</code>):</p>
+<p>chi_lambda_braid  -> positive  z              = 0.6126880371464652516
+strict_averaged   -> averaged  z - h/2        = 0.50815788774864559388
+bring_color_wtd   -> weighted  z - h(1/2-d/4) = 0.50822978937673896258</p>
+<p>chi_lambda_braid -> canonical :  -17.0492 %
+strict_averaged  -> canonical :   +0.0141 %</p>
+</li>
+</ul>
+<p>Ratio <strong>1210x</strong>. The <code>-17.05%</code> is the legacy marshalling drop that
+<code>canonical_interface_kinds</code>' own docstring describes — <em>"maps (c=1, d=-h/2) to
+(sign=+1, gen) and silently drops the -h/2 coefficient"</em> — and it independently
+reproduces the ~21% figure Phase 5q recorded from the other direction.</p>
+<p><strong>Do not order S4 by file count.</strong> The 9 <code>chi_lambda_braid</code> assignments are the
+whole tranche's weight; the 6 <code>strict_averaged</code> ones are the delta question this
+arc has spent four PRs on, and are 1210x smaller than the convention sitting
+next to them.</p>
+<h3>The effect does not grow with A</h3>
+<p><code>canonical_interface_kinds</code> models the atom as the block word <code>p^Z n^N</code>, so the
+census is <strong>Z-1 p-p, exactly 1 p-n, N-1 n-n</strong> — verified D through 12C:</p>
+<pre><code>5Li  Z=3 N=2  {positive: 2, averaged: 1, negative: 1}
+12C  Z=6 N=6  {positive: 5, averaged: 1, negative: 5}
+</code></pre>
+<p>One p-n boundary per atom, for every atom. So the per-bond figure IS the tr_M
+figure, with no compounding, and every Z>=1,N>=1 atom in the table takes the same
+single multiplicative hit. That is convenient for the migration and worth stating
+plainly: this is a uniform rescale of the affected rows, not an A-dependent one.</p>
+<h3>Blast radius of the <code>_habiro_coefficient_extract.py</code> site specifically</h3>
+<p>27 committed <code>habiro-coefficients-*.witness.json</code>. The module declares its
+convention in its own docstring (<em>"the production <code>chi_lambda_braid</code>
+convention"</em>), so it is not an accident — it is a file that was correct before
+the migration and was never revisited. <code>atomic_tr_m_helium4_canonical.py</code> and
+<code>closed_form_tau_M_verification_phase5q.py</code> are the same shape.</p>
+<p>Note on Phase 5q: its witness validates the closed form against the empirical
+slow path to 1e-49 <strong>under <code>chi_lambda_braid</code></strong>. That is a self-consistency check
+<em>within</em> the legacy frame. It is not evidence for the frame, and it will need
+re-running rather than re-reading once S4 lands.</p>
+<h3>Next step</h3>
+<p><code>binding_canonical.py</code> first, per the bean and the ruling. But the ordering
+inside the tranche should be by convention, not by filename: settle the 9
+<code>chi_lambda_braid</code> sites as one decision, then the 6 <code>strict_averaged</code> ones as a
+separate and much smaller one.</p>
+<h2>ROOT CAUSE 2026-08-21 — the mass table's p-n interface comes from caches built before the weighting existed</h2>
+<p>Owner authorised picking the frame for <code>canonical_mass_table_extended.py</code> (the
+producer of both <code>canonical-mass-table-extended</code> and, via a thin wrapper,
+<code>low-isotope-mass-table</code>). Traced it rather than flipped it, and the answer is
+not a convention flag anywhere in that producer — it has none. <code>grep pn_convention canonical_mass_table_extended.py</code> returns <strong>zero</strong>.</p>
+<h3>Measured</h3>
+<pre><code>branching combiner, deuteron   0.575090872290275361250124   &#x3C;- COLOUR-BLIND
+closed form, strict_averaged   0.575090871629810316751633      (agrees, 6.6e-10)
+bridge / fixed symbolic path   0.575172243917771870826535   &#x3C;- weighted
+                                                               gap 1.4e-4
+</code></pre>
+<p>The producer routes A ≥ 2 through <code>canonical_tr_m_via_branching</code>, whose
+docstring says it applies <code>σ − h(½ − δ/4)·𝟙</code>. It does not, and the reason is
+structural rather than a wrong line:</p>
+<ul>
+<li>
+<p><code>intra_block_word()</code> builds its word from <code>atom_canonical_crossings(1,0)</code> and
+<code>(0,1)</code> — <strong>free nucleons</strong>, which have no p-n bond. So the <code>d_for_ctype</code> call
+there (correct, and fixed for exactly this reason in an earlier pass) never
+sees <code>averaged_weighted</code>. The comment above it — <em>"the if/elif this replaces
+raised on averaged_weighted, i.e. on every Z≥1,N≥1 atom"</em> — is true of a
+different call path and reads, in place, as though it covered this one.</p>
+</li>
+<li>
+<p>The <strong>interface</strong> between blocks is not computed at all. It is loaded from
+precomputed A-operator extract witnesses, keyed <code>(n_strands, iface)</code>:</p>
+<pre><code>(6,  "pn") -> sublemma-2-1-A-operator-extract.witness.json     computedAt 2026-05-05
+(9,  "pn") -> A-operator-extract-h9-pn.witness.json            computedAt 2026-05-18
+(12, "pn") -> A-operator-extract-h12-pn.witness.json
+(15, "pn") -> A-operator-extract-h15-pn.witness.json
+(18, "pn") -> A-operator-extract-h18-pn.witness.json
+</code></pre>
+</li>
+</ul>
+<p>Both checked extracts predate the colour weighting by ~three months, and
+<strong>neither carries <code>convention_fingerprint</code>, <code>convention_label</code>, or
+<code>pn_convention</code></strong> — so nothing downstream can tell which interface they encode,
+and nothing invalidates them when the convention moves.</p>
+<h3>This is <code>45789ddfa0</code>'s finding, one cache family over</h3>
+<p>That commit fixed exactly this shape for the <strong>chi</strong> caches — resume logic keyed
+on partition coverage or q₀ alone, "no notion of which word produced the cached
+entries, so a cache written before the colour-weighting landed looks complete
+forever" — and introduced <code>convention_fingerprint</code> in <code>canonical_braid_crossings</code>
+as the derived guard. The <strong>A-operator</strong> extracts have the same defect and were
+not covered.</p>
+<p>So the answer to "which frame is the mass table in" is: <strong>it is in whatever
+frame its A-operator caches were built in, which is pre-weighting, and no code
+in the producer expresses a choice at all.</strong> Flipping a <code>pn_convention</code> argument
+would fix nothing, because there is none to flip.</p>
+<h3>Fix path (NOT executed here — this is a compute job, not an edit)</h3>
+<ol>
+<li>Apply the <code>convention_fingerprint</code> guard to the A-operator extracts, so a
+pre-weighting cache is DISCARDED rather than resumed. Same mechanism, same
+module, already written.</li>
+<li>Regenerate the five <code>(n, "pn")</code> extracts with the weighted interface. H₆ is
+cheap; H₁₅/H₁₈ are long-compute and need the <code>-u … | tee</code> discipline.</li>
+<li>Re-run <code>canonical_mass_table_extended.py</code> and expect every Z≥1,N≥1 row to
+move by ~1.4e-4 relative — the same migration the low-isotope witness took.</li>
+<li>Only then is <code>recomputed-low-isotope-mass-table.md</code>'s "three paths agree to
+machine epsilon" true of all three; two of them now agree at 3.4e-25 after
+the <code>qou-4e5k</code> fixes, and this producer is the third.</li>
+</ol>
+<h3>Also found, unrelated to the frame</h3>
+<p><code>canonical_mass_table_extended.py:310</code> passes <code>q_val=float(Q_FLOAT)</code> — a float64
+q₀ into a 50-dps pipeline. Caps the branching path at ~1e-16 regardless of
+<code>target_dps</code>. Precision defect, not a convention one; worth its own fix.</p>
+<h2>Contained-scope finding from <code>qou-058n</code> (2026-08-23)</h2>
+<p>Fixing the one live colour-blind interface in <code>mass_tower_operator_valued</code>
+(bean <code>qou-058n</code>), I swept the other consumers of the A-operator extracts to
+see how wide the class is. <strong>It is narrower than the grep suggests</strong> — of the
+A-operator consumers carrying a <code>-h/2</code>, <code>mass_tower_operator_valued</code> was the
+only genuine instance. Each of the others was checked by running it, not by
+reading the literal:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mass_tower_operator_valued</code></td>
+<td><strong>was the bug</strong> — loaded a colour-weighted A, built χ at <code>-h/2</code>. Fixed; identity 3.32e-04 → 1.12e-15</td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_h9_tritium_verify</code></td>
+<td><strong>NOT a defect.</strong> Already carries an <code>[H_6 frame guard] consumed extract vs canonical colour-weighted I_pn</code>, which passes at <strong>5.51e-15</strong>. 30/30 λ verify, max rel 1.22e-13</td>
+</tr>
+<tr>
+<td><code>probes/A_operator_per_interface_probe</code></td>
+<td><strong>self-consistent</strong>, not broken. It runs its own <code>np.linalg.lstsq</code> per interface at the same <code>d_int</code> it then tests. The residual claim is valid; what is off is only the <em>label</em> — its <code>"pn"</code> row is the colour-<strong>blind</strong> crossing <code>(1, -h/2)</code>, not the canonical <code>averaged_weighted</code> p-n boundary. A per-interface probe whose <code>pn</code> is not the canonical <code>pn</code> is worth renaming or re-pointing, but nothing it reports is wrong</td>
+</tr>
+<tr>
+<td><code>canonical_tr_m_via_branching</code></td>
+<td><strong>NOT a defect.</strong> It derives <code>d</code> correctly via <code>d_for_ctype</code>, and the <code>float(...)</code> around it is consistent with a module that is float64 end to end (<code>_compiled_sigmas(…, "double")</code>, <code>complex(d)</code> two lines later). Flagging the cast would have been a false positive</td>
+</tr>
+</tbody>
+</table>
+<p>I had predicted <code>h9_tritium_verify</code> was a second live instance — it loads the
+committed A witnesses <em>and</em> builds <code>I_pn</code> at <code>-h/2</code>, which is exactly the
+failing shape. Running it refuted that: someone had already put the guard in.
+Recording the prediction and its refutation because the grep signature alone
+is not sufficient evidence for this class, in either direction.</p>
+<h2>Preserved note (2026-08-25): chi_monotone_transfer oracle frame</h2>
+<p>The Part-F baseline entry for <code>chi_monotone_transfer.py::_self_test</code> was removed
+as stale — the live <code>pn_convention=</code> assignment is gone, only a comment remains,
+so the test reported it as no longer needed. Its warning is still live and is
+recorded here so it is not lost with the entry:</p>
+<blockquote>
+<p>The self-test's oracles are <code>chi-{deuteron-h6,tritium-h9,helium-3-h9, helium-4-h12}-at-q0-50dps</code> — the colour-BLIND chi family from 45789ddfa0,
+which also lacks provenance. The same file already runs a colour-WEIGHTED
+check at n=6, so it is explicitly two-framed rather than blind. <strong>When those
+oracles are regenerated weighted, the self-test must flip too</strong>, or it starts
+comparing across frames and still passes.</p>
+</blockquote>
+<h2>binding_canonical.py: DONE (2026-08-25, PR #5767)</h2>
+<p>Moved to <code>bring_color_weighted</code>. The baseline entry's own condition — <em>"moving
+it to canonical means moving both halves together, or they diverge by 1.4e-4"</em> —
+was satisfied: the local <code>_factor_from</code> could not express the weighted interface
+at all (no branch for <code>-h(1/2 - δ/4)</code>; it fell through to <code>sp.nsimplify</code>), so it
+was given the structural branch from <code>atom_nf_symbolic_D</code> and <code>_D_HECKE_TOL</code>
+tightened to 1e-9. Verified two ways: the deuteron closed form moves off the
+colour-blind value <code>qou-4e5k</code> names as wrong onto that bean's bridge/peel value,
+and this file's closed-form and transfer paths now agree to 15 figures where
+they disagreed by 1.5e-4.</p>
+<h2>Item-2 adjudication 2026-08-25 (PR #5783): 6 -> 5 baselined</h2>
+<p><code>binding_combiner_markov_peel_fallback</code> MIGRATED to canonical. Its stated
+blocker — <em>'a numeric δ cannot be represented as an exact polynomial in the
+formal symbol q, so the exact-symbolic trace path can only carry the
+colour-blind averaged crossing'</em> — is refuted twice:</p>
+<ol>
+<li>δ(q) = (q−1)²(1−q⁻⁴)/3, so the weighted shift is the exact RATIONAL function
+(q²−1)(−6q⁴+(q−1)²(q⁴−1))/(12q⁵), evaluating at q₀ to −0.10445824776972629,
+matching the numeric route to 15 digits. The claim demands a POLYNOMIAL; the
+requirement is rational, and the path already carries h = q − 1/q.</li>
+<li><code>markov_peel</code> has carried it all along via <code>word_to_element</code> /
+<code>crossing_from_cd</code> (qou-8zjd).</li>
+</ol>
+<p>Verified by prediction stated in advance: D |tr_atom| 0.57509087 -> 0.57517224,
+the qou-4e5k peel value; and B(D), B(4He) now match <code>binding_canonical</code>'s
+#5767 values exactly. Two paths that disagreed, agreeing, neither tuned.</p>
+<p><strong>Remaining 5, adjudicated:</strong></p>
+<ul>
+<li><code>binding_bring_enhancement_compare</code> — LEGITIMATE, verified: computes BOTH
+conventions and reports the delta.</li>
+<li><code>closed_form_tau_M_verification_phase5q</code> — LEGITIMATE: its slow path is
+<em>bound</em> to chi_lambda_braid via <code>marshal_to_chi_lambda_braid</code>, so pinning the
+closed form there is what preserves the verification.</li>
+<li><code>_habiro_coefficient_extract</code> ×2 and <code>atomic_tr_m_helium4_canonical</code> — THIS
+BEAN'S TRANCHE, still open. The ⁴He one is a ~17 % move in tr_M(⁴He) and is
+coupled to the Phase-5q slow path; not a rename.</li>
+</ul>
+<h2>Progress 2026-08-25 (PR #5801)</h2>
+<p>All three genuinely-off-canon PRODUCTION files are now flipped:</p>
+<pre><code>binding_canonical.py                 strict_averaged   -> canonical  (#5767)
+binding_combiner_markov_peel_fallback.py               -> canonical  (#5783)
+atomic_tr_m_helium4_canonical.py     chi_lambda_braid  -> canonical  (#5801)
+_habiro_coefficient_extract.py       chi_lambda_braid  -> canonical  (#5801, 25 witnesses)
+</code></pre>
+<p><code>test_ctype_consumer_coverage.py</code> Part F now reports <strong>2 baselined, 0
+unadjudicated</strong>, and both survivors are LEGITIMATE, not backlog:</p>
+<ul>
+<li><code>binding_bring_enhancement_compare.py::build_witness</code> — a labelled
+comparison against a non-canonical convention, which R3 permits.</li>
+<li><code>closed_form_tau_M_verification_phase5q.py::main</code> — deliberately left on
+chi_lambda_braid by the 2026-06-03 audit, because it is the empirical
+slow-path validator and must match the frame it validates.</li>
+</ul>
+<h3>Still open on this bean</h3>
+<ul>
+<li><code>chi_monotone_transfer.py</code> — COUPLED, do not flip alone. Its four oracle
+witnesses <code>chi-{deuteron-h6,tritium-h9,helium-3-h9,helium-4-h12}-at-q0-50dps</code>
+are colour-BLIND; the file compares on the matching word deliberately.
+Flipping it before those oracles are regenerated makes the self-test compare
+across frames AND STILL PASS. Regenerate the oracles first.</li>
+<li><code>iterative_knot_builder.py</code> — not examined this session.</li>
+<li>The 28 committed witnesses recording a non-colour-weighted pn_convention:
+25 of them were the habiro table and are now canonical.</li>
+</ul>
+<h3>Bean's own framing, confirmed by measurement</h3>
+<p>The bean says "do not order S4 by file count: the 9 chi_lambda_braid
+assignments are the whole tranche's weight". Measured on the habiro table:
+the flip moved every atom by a factor 1.2055 (-17.05 % old-normalised,
++20.55 % new-normalised), versus 0.0141 % for a strict_averaged site.
+That is the 1210x the bean predicted, confirmed on real witnesses.</p>
+<h2>🛑 CORRECTION 2026-08-26 — my "the oracles are colour-blind" claim was WRONG</h2>
+<p>The progress note above says <code>chi_monotone_transfer.py</code> is COUPLED and must not
+be flipped until its four oracle witnesses are regenerated, because they are
+colour-blind. <strong>That is false, and it was never measured — by me or by the
+comment I took it from.</strong></p>
+<p>I read it in <code>test_ctype_consumer_coverage.py</code>'s 2026-08-21 adjudication
+comment, which asserted the oracles "used the strict_averaged pn convention",
+and I relayed it as established fact into PR #5801's body, this bean, and three
+check-in notes without testing it. The witnesses record no convention field and
+no <code>scriptFile</code>, so the claim could not have been checked against them by
+reading — only by recomputation.</p>
+<p>Measured, recomputing each oracle under both conventions (max rel), and
+independently reproduced by me after a sibling (<code>qou-9ag4</code>) reached it first:</p>
+<pre><code>atom   strict_averaged   bring_color_weighted
+D          2.625e-04           5.743e-50
+T          5.482e-04           8.257e-50
+3He        5.281e-04           7.487e-50
+4He        1.883e-03           4.079e-49
+</code></pre>
+<p>The oracles were <strong>always canonical</strong>. They reproduce exactly at the 50-dps
+working precision under colour-weighting and miss by 2.6e-4 .. 1.9e-3 under
+strict_averaged, so all four DISCRIMINATE. The self-test was therefore not
+"about to break" — it was ALREADY FAILING on main, quietly, because the
+comparison word was stale. The residual grows with A because the p-n <code>d</code>
+differs by 7.19e-05 and compounds per interface: a colour-weighting scale,
+not a precision scale.</p>
+<p><code>chi_monotone_transfer.py</code> is flipped and green on main (sibling work,
+<code>qou-9ag4</code>); its Part F baseline entry is drained. Nothing here was blocked.</p>
+<h3>What I did about it</h3>
+<ul>
+<li>Deleted the orphaned adjudication comment from the ctype test. It had
+outlived its entry and sat immediately above the closing brace, so the
+next reader attaches it to a surviving entry — which is how it reached me.
+Replaced with the measurement above plus a note on why it must be measured.</li>
+<li>Fixed <code>atom_word_braid_letter_census_probe.py</code>, which was making main RED
+on the ctype test (pre-existing, confirmed on a clean tree): a private
+ctype vocabulary plus a family-blind <code>k == "averaged"</code> census. It counted
+correctly only because its private classifier's FALLBACK swallowed
+averaged_weighted; importing the canonical <code>classify_crossing</code>, which
+returns averaged_weighted as a distinct ctype, would have silently
+undercounted every p-n interface. Fixed both halves together; totals
+unchanged (2H 5=2A+1/32 closures, 3He 7/128, 4He 9/512) and the witness
+now reports the colour-blind/colour-weighted split, which is 1 weighted
+letter per isotope — the single p-n interface.</li>
+</ul>
+<h3>Lesson, recorded because it is the bean's own subject matter</h3>
+<p>A dated, specific, confident comment in the corpus is not a primary source.
+AGENTS.md says exactly this for <code>## Status</code> notes and for sibling beans; it
+applies to test-baseline adjudications too. Measure, then cite the script.</p>
+<h2>File list DRAINED 2026-08-26</h2>
+<p>All 8 files the bean named are now canonical or legitimately excepted:</p>
+<pre><code>binding_canonical.py                      canonical  (#5767, mine)
+binding_combiner_markov_peel_fallback.py  canonical  (#5783, mine)
+atomic_tr_m_helium4_canonical.py          canonical  (#5801, mine)
+_habiro_coefficient_extract.py            canonical  (#5801, mine, 25 witnesses)
+chi_monotone_transfer.py                  canonical  (sibling, qou-9ag4)
+iterative_knot_builder.py                 canonical  (sibling; was strict_averaged)
+binding_bring_enhancement_compare.py      LEGITIMATE — labelled comparison, R3 permits
+closed_form_tau_M_verification_phase5q.py LEGITIMATE — validates the legacy frame,
+                                          must match the frame it validates
+</code></pre>
+<p><code>test_ctype_consumer_coverage.py</code> Part F reports 2 baselined / 0 unadjudicated,
+and both survivors are the two legitimate ones. That 2 is the FLOOR, not a queue.</p>
+<p>Not closing the bean: the "28 committed witnesses recording a non-colour-weighted
+pn_convention" line is only partly discharged (25 were the habiro table). The
+remainder has not been enumerated.</p>
+<h2>WITNESS LINE DISCHARGED 2026-08-26 (PR #5821) — and my earlier count was wrong</h2>
+<p>I reported this line "discharged to 4". <strong>Wrong</strong>, and the reason generalises:
+I scanned only the field name <code>pn_convention</code>. The corpus states this
+convention in a HETEROGENEOUS vocabulary. Keying on the field name
+<code>convention</code> as well gives 70 witnesses / 93 declarations, of which <strong>22</strong> are
+on the colour axis under names the first scan never looked for:
+<code>averaged-crossings</code>, <code>colour-weighted-averaged-crossing</code>,
+<code>sign-only-crossings</code>.</p>
+<h3>The 22, classified by whether a p-n interface EXISTS</h3>
+<pre><code> 4  single nucleon (chi-proton-h3, chi-neutron-h3)  no p-n interface
+ 7  free / vacuum words                             no interface
+ 2  dineutron, diproton                             nn/pp only
+ 1  markov-identity-symbolic                        records BOTH; deliberate
+ 4  older non-at-q0 generations                     superseded by siblings
+ 4  -at-qinv- siblings                              REAL DEFECT -> qou-1oxx
+</code></pre>
+<p>Most are legitimately colour-blind because there is nothing to weight.</p>
+<h3>Fixed</h3>
+<ul>
+<li><code>binding-combiner-markov-peel-fallback</code> — STALE WITNESS. PR #5783 flipped
+PN_CONVENTION and never re-ran, so the witness DECLARED "strict_averaged
+used" while the code computed canonical (scriptHash be64814b80ef vs file
+a1402f7398b8). Note now derived from PN_CONVENTION, so it cannot drift.</li>
+<li><code>canonical_ordering_dof_probe</code> — MY staleness from PR #5767, twice: it
+claimed binding_canonical passes strict_averaged, and used that as the
+<code>production_size</code> row, labelling a non-production convention as
+production. Fixed; effect -0.076% / +0.061% / +0.60%, structure and
+verdict unchanged, 22/22.</li>
+</ul>
+<h3>Scanning note for whoever comes next</h3>
+<p><code>chi_lambda_braid</code> is BOTH a pn_convention value AND the name of the character
+function <code>pyhecke_native.chi_lambda_braid</code>. A value-level grep returns 18
+witnesses, mostly prose naming the FUNCTION. Key on the field NAME.</p>
+<h3>Handed off, not closed</h3>
+<p>The 4 <code>-at-qinv-</code> mismatches are bean <code>qou-1oxx</code> — structural, live (7
+consumers, several bar-parity), bounded at 0.0141 % per p-n interface.</p>
+<p><strong>This line is now discharged.</strong> The bean's remaining scope is whatever else
+it names, not the witness count.</p>
+<h2>CLOSED 2026-08-26 — landed on main as 0bc2794da9 (PR #5821, rebase-merge)</h2>
+<p>Both lines are discharged: the 8-file list drained (2 legitimate exceptions,
+which is the FLOOR not a queue) and the witness line closed. The residual —
+the four <code>-at-qinv-</code> frame mismatches — is handed to <code>qou-1oxx</code>, which is
+NOT a defect-with-a-known-fix: see that bean's two corrections.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five uploads/ PDFs are un-ingested — library/ registration backlog is no longer zero (qou-qad3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qad3",
+  "dcterms:title": "Five uploads/ PDFs are un-ingested — library/ registration backlog is no longer zero",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-24T14:07:59Z",
+  "dcterms:modified": "2026-08-24T19:48:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qad3--five-uploads-pdfs-are-un-ingested-library-registra.md"
+  },
+  "dcterms:description": "`qou-9ep0` recorded the library backlog as **drained to zero**: \"every library\ndocument now has a references.ts entry\". That is no longer true. Five PDFs sit\nin `uploads/`, **none** in `library/` (381 entries) and **none** referenced from\nany `.ts`.\n\n## The five, identified\n\n| file | what it is |\n|---|---|\n| `0105186v2.pdf` | **Seidel, _A long exact sequence for symplectic Floer cohomology_**, arXiv:math/0105186v2 [math.SG], 71pp — added 2026-08-24 (`94594bf`) |\n| `2111.12409v4.pdf` | Dolce & Zucconi, _On the generalisation of Roth's theorem_, arXiv:2111.12409v4 [math.NT] |\n| `2605.19310v1.pdf` | Lewko, _A Fourier-free density-increment proof of Roth's theorem_, arXiv:2605.19310v1, 10pp |\n| `noniterativeroth2.pdf` | Croot & Sisask, _A proof of Roth's theorem on arithmetic progressions_, 5pp |\n| `roth_lemma.pdf` | book chapter, _Roth's Lemma_ (the polynomial index lemma), 21pp |\n\n## TWO different Roth theorems — do not conflate\n\nThis is the trap in this batch and it is easy to walk into:\n\n- **Diophantine approximation** (Thue–Siegel–Roth): `roth_lemma.pdf`,\n  Dolce–Zucconi. Roth's *Lemma* is the polynomial-index lemma from that proof.\n- **Additive combinatorics** (3-term APs in dense sets): Lewko, Croot–Sisask.\n\nSame surname, unrelated statements. Any `references.ts` entry or citation that\nsays only \"Roth's theorem\" is ambiguous and should name which.\n\n## Why they are not ingested\n\n`scripts/migrate-uploads-to-library.py` is the **one-shot historical migration**\nthat renamed the whole intake tree; it is not the per-file route. The ongoing\npath is folio-assistant `scripts/pdf-structure.py` → `library/<doc-id>/`\n(`structure.json`, `sections/*.md`, `candidates.json`) → `references.ts` entry\nvia `library-propose-references.py` / `sync-references-library.py`.\n\n## Environment blocker, and the workaround\n\n`pdf-structure.py` needs `pypdf`, and this container has neither it nor\npoppler. `pip install pypdf` succeeds but importing it **panics**: the\ndebian-installed `cryptography` 41.0.7 rust binding raises\n`pyo3_runtime.PanicException`, and it cannot be uninstalled (\"RECORD file not\nfound, installed by debian\").\n\nWorkaround that works — stub the module before importing pypdf:\n\n```python\nimport sys, types\nfor n in [\"cryptography\", \"cryptography.hazmat\", \"cryptography.hazmat.bindings\",\n          \"cryptography.hazmat.bindings._rust\", \"cryptography.hazmat.primitives\"]:\n    sys.modules.setdefault(n, types.ModuleType(n))\nimport pypdf   # 6.16.2, works\n```\n\npypdf uses cryptography only for encrypted PDFs, so the stub is safe for these\nfive. Worth putting in `pdf-structure.py` behind a try/except, or the ingestion\nstep is blocked in every fresh container.\n\nIngestion half done on branch claude/mt7r-archimedean-eval-2026-08-24 (2026-08-24).\n\nAll **nine** flat PDFs are now ingested, not five — four more arrived in aa17903e09f (Smith 1006.1099v3, Pascaleff 1109.3255v2, Chanda 2301.08311v4, McLean ICM-2022 ch.5483) while this bean was open. `ls uploads/*.pdf` is now empty.\n\nEach has library/<doc-id>/ with all five artefacts (PDF moved by git mv so history survives, structure.json, sections/, candidates.json, summary.json); INDEX.md regenerated; summarize-library.py --check exits 0. 460 formalisation candidates extracted across the nine.\n\n**Your Seidel identification is confirmed** — and it was nearly lost. pdf-structure.py extracted its title as \"Along exact sequence for symplectic Floer cohomology Paul Seidel\": the space in \"A long\" was eaten and the byline ran into the title, so the paper the LES arc most wants would not have been found by searching INDEX.md for \"long exact sequence\". 8 of the 9 titles were wrong the same way — one predicate, folio-assistant bean gx86 has the taxonomy. All nine corrected as data against page 1; a pdf-structure.py re-run reverts them until gx86 is fixed.\n\n**Still open, and it is the half this bean names:** none of the nine has a references.ts entry yet, so the library↔bib join is still broken for them. Ingestion makes them greppable and citable; it does not register them as sources.\n\nAssessment of the four Floer papers for the qou-fngs arc is in docs/curved-dq-and-the-floer-cluster.md — the cluster is method, not content, and acting on it produced QOU.DqTwist.dq_sq_eq_curvature the same day.\n\n\n---\n\n## Both halves now verified done — closing 2026-08-24\n\nThe body above closed the ingestion half and left the registration half open:\n*\"none of the nine has a references.ts entry yet, so the library<->bib join is\nstill broken for them.\"* Re-measured against the working tree on\n`claude/mt7r-archimedean-eval-2026-08-24`:\n\n- `ls uploads/*.pdf` -> **no such file**; the intake tree is empty.\n- All nine have a `library/<doc-id>/` directory: `arxiv-math-0105186v2`,\n  `arxiv-2111.12409v4`, `arxiv-2605.19310v1`, `noniterativeroth2`, `roth-lemma`,\n  `arxiv-1006.1099v3`, `arxiv-1109.3255v2`, `arxiv-2301.08311v4`,\n  `978-3-98547-562-9-volume-4-chapter-5483`.\n- All nine now have exactly **one** `docId:` entry each in\n  `content/schema/references.ts` (checked per doc-id, not by count). `library/`\n  is at 390 documents.\n\nSo the registration half is done and the join is closed for this batch. Nothing\nabout the two-different-Roth-theorems warning above is superseded — any citation\nthat says only \"Roth's theorem\" is still ambiguous and should name which.\n\n## One thing this bean surfaced that outlives it\n\nThe nine titles were corrected **as data** because `pdf-structure.py` mangled\nthem. That extractor defect was fixed in folio-assistant (`folio-assistant-gx86`,\ncommit 432f8b7), but **`library/*/structure.json` here has not been\nregenerated**, so the corrected titles are still hand-corrections sitting on top\nof pre-fix output. A re-run is safe for these nine and no longer reverts them —\nbut it would regress five *other* documents' bylines, which is\n`folio-assistant-whwf`. Do not re-run the extractor over `library/` until that\none is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qad3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Five uploads/ PDFs are un-ingested — library/ registration backlog is no longer zero</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qad3--five-uploads-pdfs-are-un-ingested-library-registra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qad3--five-uploads-pdfs-are-un-ingested-library-registra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qad3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T14:07:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:48:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>qou-9ep0</code> recorded the library backlog as <strong>drained to zero</strong>: "every library
+document now has a references.ts entry". That is no longer true. Five PDFs sit
+in <code>uploads/</code>, <strong>none</strong> in <code>library/</code> (381 entries) and <strong>none</strong> referenced from
+any <code>.ts</code>.</p>
+<h2>The five, identified</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0105186v2.pdf</code></td>
+<td><strong>Seidel, <em>A long exact sequence for symplectic Floer cohomology</em></strong>, arXiv:math/0105186v2 [math.SG], 71pp — added 2026-08-24 (<code>94594bf</code>)</td>
+</tr>
+<tr>
+<td><code>2111.12409v4.pdf</code></td>
+<td>Dolce &#x26; Zucconi, <em>On the generalisation of Roth's theorem</em>, arXiv:2111.12409v4 [math.NT]</td>
+</tr>
+<tr>
+<td><code>2605.19310v1.pdf</code></td>
+<td>Lewko, <em>A Fourier-free density-increment proof of Roth's theorem</em>, arXiv:2605.19310v1, 10pp</td>
+</tr>
+<tr>
+<td><code>noniterativeroth2.pdf</code></td>
+<td>Croot &#x26; Sisask, <em>A proof of Roth's theorem on arithmetic progressions</em>, 5pp</td>
+</tr>
+<tr>
+<td><code>roth_lemma.pdf</code></td>
+<td>book chapter, <em>Roth's Lemma</em> (the polynomial index lemma), 21pp</td>
+</tr>
+</tbody>
+</table>
+<h2>TWO different Roth theorems — do not conflate</h2>
+<p>This is the trap in this batch and it is easy to walk into:</p>
+<ul>
+<li><strong>Diophantine approximation</strong> (Thue–Siegel–Roth): <code>roth_lemma.pdf</code>,
+Dolce–Zucconi. Roth's <em>Lemma</em> is the polynomial-index lemma from that proof.</li>
+<li><strong>Additive combinatorics</strong> (3-term APs in dense sets): Lewko, Croot–Sisask.</li>
+</ul>
+<p>Same surname, unrelated statements. Any <code>references.ts</code> entry or citation that
+says only "Roth's theorem" is ambiguous and should name which.</p>
+<h2>Why they are not ingested</h2>
+<p><code>scripts/migrate-uploads-to-library.py</code> is the <strong>one-shot historical migration</strong>
+that renamed the whole intake tree; it is not the per-file route. The ongoing
+path is folio-assistant <code>scripts/pdf-structure.py</code> → <code>library/&#x3C;doc-id>/</code>
+(<code>structure.json</code>, <code>sections/*.md</code>, <code>candidates.json</code>) → <code>references.ts</code> entry
+via <code>library-propose-references.py</code> / <code>sync-references-library.py</code>.</p>
+<h2>Environment blocker, and the workaround</h2>
+<p><code>pdf-structure.py</code> needs <code>pypdf</code>, and this container has neither it nor
+poppler. <code>pip install pypdf</code> succeeds but importing it <strong>panics</strong>: the
+debian-installed <code>cryptography</code> 41.0.7 rust binding raises
+<code>pyo3_runtime.PanicException</code>, and it cannot be uninstalled ("RECORD file not
+found, installed by debian").</p>
+<p>Workaround that works — stub the module before importing pypdf:</p>
+<pre><code class="language-python">import sys, types
+for n in ["cryptography", "cryptography.hazmat", "cryptography.hazmat.bindings",
+          "cryptography.hazmat.bindings._rust", "cryptography.hazmat.primitives"]:
+    sys.modules.setdefault(n, types.ModuleType(n))
+import pypdf   # 6.16.2, works
+</code></pre>
+<p>pypdf uses cryptography only for encrypted PDFs, so the stub is safe for these
+five. Worth putting in <code>pdf-structure.py</code> behind a try/except, or the ingestion
+step is blocked in every fresh container.</p>
+<p>Ingestion half done on branch claude/mt7r-archimedean-eval-2026-08-24 (2026-08-24).</p>
+<p>All <strong>nine</strong> flat PDFs are now ingested, not five — four more arrived in aa17903e09f (Smith 1006.1099v3, Pascaleff 1109.3255v2, Chanda 2301.08311v4, McLean ICM-2022 ch.5483) while this bean was open. <code>ls uploads/*.pdf</code> is now empty.</p>
+<p>Each has library// with all five artefacts (PDF moved by git mv so history survives, structure.json, sections/, candidates.json, summary.json); INDEX.md regenerated; summarize-library.py --check exits 0. 460 formalisation candidates extracted across the nine.</p>
+<p><strong>Your Seidel identification is confirmed</strong> — and it was nearly lost. pdf-structure.py extracted its title as "Along exact sequence for symplectic Floer cohomology Paul Seidel": the space in "A long" was eaten and the byline ran into the title, so the paper the LES arc most wants would not have been found by searching INDEX.md for "long exact sequence". 8 of the 9 titles were wrong the same way — one predicate, folio-assistant bean gx86 has the taxonomy. All nine corrected as data against page 1; a pdf-structure.py re-run reverts them until gx86 is fixed.</p>
+<p><strong>Still open, and it is the half this bean names:</strong> none of the nine has a references.ts entry yet, so the library↔bib join is still broken for them. Ingestion makes them greppable and citable; it does not register them as sources.</p>
+<p>Assessment of the four Floer papers for the qou-fngs arc is in docs/curved-dq-and-the-floer-cluster.md — the cluster is method, not content, and acting on it produced QOU.DqTwist.dq_sq_eq_curvature the same day.</p>
+<hr>
+<h2>Both halves now verified done — closing 2026-08-24</h2>
+<p>The body above closed the ingestion half and left the registration half open:
+<em>"none of the nine has a references.ts entry yet, so the library&#x3C;->bib join is
+still broken for them."</em> Re-measured against the working tree on
+<code>claude/mt7r-archimedean-eval-2026-08-24</code>:</p>
+<ul>
+<li><code>ls uploads/*.pdf</code> -> <strong>no such file</strong>; the intake tree is empty.</li>
+<li>All nine have a <code>library/&#x3C;doc-id>/</code> directory: <code>arxiv-math-0105186v2</code>,
+<code>arxiv-2111.12409v4</code>, <code>arxiv-2605.19310v1</code>, <code>noniterativeroth2</code>, <code>roth-lemma</code>,
+<code>arxiv-1006.1099v3</code>, <code>arxiv-1109.3255v2</code>, <code>arxiv-2301.08311v4</code>,
+<code>978-3-98547-562-9-volume-4-chapter-5483</code>.</li>
+<li>All nine now have exactly <strong>one</strong> <code>docId:</code> entry each in
+<code>content/schema/references.ts</code> (checked per doc-id, not by count). <code>library/</code>
+is at 390 documents.</li>
+</ul>
+<p>So the registration half is done and the join is closed for this batch. Nothing
+about the two-different-Roth-theorems warning above is superseded — any citation
+that says only "Roth's theorem" is still ambiguous and should name which.</p>
+<h2>One thing this bean surfaced that outlives it</h2>
+<p>The nine titles were corrected <strong>as data</strong> because <code>pdf-structure.py</code> mangled
+them. That extractor defect was fixed in folio-assistant (<code>folio-assistant-gx86</code>,
+commit 432f8b7), but <strong><code>library/*/structure.json</code> here has not been
+regenerated</strong>, so the corrected titles are still hand-corrections sitting on top
+of pre-fix output. A re-run is safe for these nine and no longer reverts them —
+but it would regress five <em>other</em> documents' bylines, which is
+<code>folio-assistant-whwf</code>. Do not re-run the extractor over <code>library/</code> until that
+one is closed.</p>
+
+</section>
+</body>
+</html>

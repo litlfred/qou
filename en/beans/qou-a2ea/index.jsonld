@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a2ea",
+  "dcterms:title": "DP-2 GmFormalExp: state exp(at) as hI.exp a over R, ℚ version second",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T14:24:41Z",
+  "dcterms:modified": "2026-11-29T14:24:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b86f/",
+    "dcterms:identifier": "qou-b86f",
+    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a2ea--dp-2-gmformalexp-state-expat-as-hiexp-a-over-r-%E2%84%9A.md"
+  },
+  "dcterms:description": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small."
+}

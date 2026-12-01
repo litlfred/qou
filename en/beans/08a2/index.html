@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered) (08a2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "08a2",
+  "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:53Z",
+  "dcterms:modified": "2026-11-18T11:23:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-pvu4/",
+      "dcterms:identifier": "qou-pvu4",
+      "dcterms:title": "GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)"
+    },
+    {
+      "@id": "../qou-rgiz/",
+      "dcterms:identifier": "qou-rgiz",
+      "dcterms:title": "Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/08a2--epic-keystone-de-abstraction-hard-mathlib-gap-infr.md"
+  },
+  "dcterms:description": "Make the still-abstracted keystone §3b classes (post #2791/#2797) genuinely faithful. Corpus-grep (2026-06-25) found QOU already has substantial Lean infra (IwahoriHecke/*, MathlibExt/Q*, BraidKnot/Cl3Zeta5OrbitSum, BringTrilog*, BraidLinkTypes, ζ5/Goncharov), so most work is WIRING keystones to existing infra; only geometric-Langlands / motivic-Galois / Jones-polynomial are genuinely research-grade. Cached Mathlib: YoungDiagram, PresentedGroup, RootsOfUnity+IsPrimitiveRoot, Complex.Circle, Nat.Choose.\n\n\n\n---\n**Tier-1 delivered — #3580** (`YoungTableauStandard.lean`, lean-direct EXIT=0, 2026-07-11): defined the `StandardYoungTableau`/`SkewStandardYoungTableau` types Mathlib lacks + `fDim`/`fDimSkew` counts; `entry_lt_card` + `involutionNumber_pos` + `c8_superexp` corollary genuinely proved. Keystone C8 super-exp lower bound now unconditional modulo exactly 3 cited RSK sorries (branching Σf^λ f^{λ/(2,1)}=k!/3; skew↪straight; Σf^λ=I(k)) — the shared Tier-2 fill also needed by Identity I. Same infra unblocks bean wsxl (#3574).\n\n\n---\n\n**Tier-2 measured 2026-09-03 — the paragraph above is stale in two different ways, and the second is a category error, not a status lag.**\n\nMeasured on `origin/main`, `folio/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean`:\n\n| the claim above | measured |\n|---|---|\n| \"unconditional modulo exactly **3 cited RSK sorries**\" | **zero `sorry` terms in the file.** `grep -n sorry` returns 12 lines; every one is prose — the word inside backticks in a docstring, or the compound \"sorry-free\". Verified by re-grepping with backticked matches excluded: the sole survivor is line 535, \"sorry-free\". |\n| `Σ_{λ⊢k} f^λ = I(k)` open | **proved unconditionally**, `:612`, body `QOU.Mass.sum_dimSYT_eq_involution_keystone k`. Closed 2026-08-30. Its own docstring records that \"requires massive infrastructure (the RSK correspondence)\" was a **mis-diagnosis**: Young's lattice is a 1-differential poset, and that route needs no insertion, no bumping, no permutation↔tableau-pair bijection. |\n| skew ↪ straight open | **proved unconditionally**, `:587`, by the explicit extension `straightOfSkew` — fill `(2,1)` with `κ = 1,2,3`, shift each skew value into `{4, …, n}`. Elementary once the injection is written down; no Jacobi–Trudi, no RSK. |\n| branching `Σ_{λ⊢k} f^λ f^{λ/(2,1)} = k!/3` open | **still open on main.** `RSKIdentitiesContext` (`:546`) now carries exactly this **one** field; `branching_two_one` (`:572`) is `[ctx]`-conditional with body `ctx.branching_two_one k hk`; no instance exists anywhere on main. |\n\n**Why \"3 sorries\" is the wrong shape, not merely the wrong number.** These gaps were never sorries, and the distinction is load-bearing for anyone reading `#print axioms`. A `sorry` puts `sorryAx` in the **term**, so the axiom print is dirty and the declaration advertises its own gap. An `RSKIdentitiesContext` field puts the gap in the **signature**: `#print axioms branching_two_one` comes back *clean*, and the honesty lives entirely in the fact that no instance can be found. Reading class fields as sorries invites the opposite error — taking a clean axiom print as evidence a result is unconditional. The file's own docstring at `:563` now says this explicitly; this epic body predates it.\n\n**Status of the one remaining field.** Proved, unconditionally and without RSK, on `claude/skew-branching-bijection-2026-08-31` (PR #6363, pending merge): `SkewSYTBranchingBijection.lean` (the skew branching rule, via the erase-max bijection) → `SkewBranchingSum.lean` (the general sum, by one-step induction on `k`, collapsing with `upSum_eq` after reindexing the pairs through `rankExchange`) → `SkewBranchingTwoOne.lean` (`μ = (2,1)`, `f^{(2,1)} = 2`, and the instance). That makes **three consecutive** \"Mathlib lacks X, therefore blocked\" verdicts in this arc that turned out to be mis-diagnoses rather than infrastructure facts.\n\nSo the Tier-2 fill this epic scopes is **complete pending that merge**, and `wsxl` (#3574) is unblocked — marked completed on the same branch.\n\n\n## 2026-09-04 — Tier-2 VERIFIED complete; PR #6363 merged\n\nThe body above ends *\"complete pending that merge\"*. **The merge landed.** All three\nfiles are on `main`:\n\n- `QOU/Mathlib/SkewSYTBranchingBijection.lean`\n- `QOU/Mathlib/SkewBranchingSum.lean`\n- `QOU/Mathlib/SkewBranchingTwoOne.lean`\n\nand `SkewBranchingTwoOne` supplies the instance at\n`QOU.BraidKnot.YoungTableauStandard.rskIdentitiesContextInstance` (:77).\n\n**Verified by axiom audit, not by grep** — and specifically *not* by the test this\nbean itself warns against. Its own note says a `[RSKIdentitiesContext]`-conditional\ntheorem prints clean axioms **even with no instance**, so a clean print on\n`branching_two_one` proves nothing on its own. The load-bearing fact is that the\n**instance exists and is itself clean**:\n\n| declaration | `#print axioms` |\n|---|---|\n| `rskIdentitiesContextInstance` | `[propext, Classical.choice, Quot.sound]` |\n| `branching_two_one_holds` | same |\n| `branching_two_one` | same |\n| `c8_superexp` | same |\n\n`lean`-direct **exit 0**; all three files grep-clean of real `sorry` terms (the\nonly matches are backticked prose and the string \"sorry-free\").\n\n**So `c8_superexp` is now unconditional**, and the Tier-2 fill this epic scopes is\n**closed**. Left `in-progress` because the epic covers further tiers — the\ngenuinely research-grade items (geometric-Langlands, motivic-Galois,\nJones-polynomial) named in the header are untouched by this.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P3.GAP under Lean / Mathlib foundations.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n- Round 79 (`lane-e667`): Formalized `qou-ix9e`, `qou-lncp`, `qou-ulfe`, `qou-znz5`, `qou-pso0` in `QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness` with 80-dps `mpmath` 2-commit witness stamp (`0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7` -> `f1e0c5f0a53084f645586bcab55a711f50415015`, `scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da`) in PR `litlfred/qou#8430` (`status: in-progress`).\n\n- Round 81 (`lane-e667`): Formalized `rttg`, `qou-50vf`, `qou-aezg`, `qou-dcvv`, `qou-fwah` in `QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift` with 80-dps `mpmath` 2-commit witness stamp (`202f38f5def66efc61fb7c2f38594348be909ef6` -> `8be6d39b672d7e4c20d56580366adaf778190be7`, `scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45`) in PR `litlfred/qou#8437` (`status: in-progress`).\n\n- Round 82 (`lane-e667`): Formalized `qou-71ma`, `qou-n226`, `qou-oilr`, `qou-omuz`, `qou-wxmm` in `QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate` with 80-dps `mpmath` 2-commit witness stamp (`84401456f07c58b1279d96f566c292313ce4c028` -> `0c9aa2b99fc76a7fc726e889fc36119e8f63d65c`, `scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97`) in PR `litlfred/qou#8441` (`status: in-progress`).\n\n- Round 83 (`lane-e667`): Formalized `qou-xc8t`, `cdup`, `qdzu`, `qou-9e7p`, `qou-c98z` in `QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger` with 80-dps `mpmath` 2-commit witness stamp (`aa00fee380c7d4aad9c2a05a9bab09078a582bd9` -> `36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a`, `scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8`) in PR `litlfred/qou#8446` (`status: in-progress`).\n\n## Round 87 Formalization (`litlfred/qou#8469`)\n- Formalized in `QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene` (`folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`5ba819e89853dd16d98b7a750bedb3288386e5e6` -> `c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f`, `scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91`).\n- PR: https://github.com/litlfred/qou/pull/8469"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/08a2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/08a2--epic-keystone-de-abstraction-hard-mathlib-gap-infr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/08a2--epic-keystone-de-abstraction-hard-mathlib-gap-infr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>08a2</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-pvu4/">GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)</a> <code>qou-pvu4</code></li><li><a href="../qou-rgiz/">Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)</a> <code>qou-rgiz</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../0bt9/">T1: TwoFiltrationBridge.dGB → hook-length over YoungDiagram</a> <code>0bt9</code></li><li><a href="../5e79/">T1: Cl3Zeta5GeometricRealization → wire to existing Cl3Zeta5OrbitSum / BringTrilogDepth3Witness</a> <code>5e79</code></li><li><a href="../5ldf/">T2: q-analog module — consolidate q-int/q-factorial/Gaussian binomial</a> <code>5ldf</code></li><li><a href="../ckkv/">T1: JointGaloisBraidAction braid side → wire to IwahoriHecke / BraidLinkTypes</a> <code>ckkv</code></li><li><a href="../m1j2/">T2: Artin braid group B_n via PresentedGroup (if BraidLinkTypes incomplete)</a> <code>m1j2</code></li><li><a href="../qou-50vf/">Cross-check Vassiliev fourTermSubmodule encoding vs Bar-Natan 1995 §3</a> <code>qou-50vf</code></li><li><a href="../qou-71ma/">GAP (qou-nmpr next obstruction): can the a-function = GS jet-order valuation be promoted from grade-VALUE to single-degree SELECTION (graded Springer/coinvariant structure forced by drivers)?</a> <code>qou-71ma</code></li><li><a href="../qou-aezg/">Concrete VassilievSetup on BraidWord links + chord map (Sing m -&gt; ChordDiagram m)</a> <code>qou-aezg</code></li><li><a href="../qou-dcvv/">Entanglement history in the GS filtration: is the trace the only lossy step, or is the normal form lossy too?</a> <code>qou-dcvv</code></li><li><a href="../qou-fwah/">Fibration LES: the connecting map delta, and the cube-pair bridge</a> <code>qou-fwah</code></li><li><a href="../qou-j4mn/">FINDING: tr_M jets are ALGEBRAICALLY DEPENDENT (min degree 7, nullspace dim 3, stability-verified) - forced since all three are in Q(sqrt q), trdeg 1. So JetTransportImpliesIndependence cannot be a transfer of independence; JetOrderIndependence is only a LINEAR rank certificate</a> <code>qou-j4mn</code></li><li><a href="../qou-jbfx/">Provable once infra exists: the LES results and what each would buy</a> <code>qou-jbfx</code></li><li><a href="../qou-msof/">Infra: braided morphism action on H_n(q) reps in Lean — τ-functor F2</a> <code>qou-msof</code></li><li><a href="../qou-n226/">GeometricShape's shape_ne_zero and shape_ne_one are redundant given im_pos</a> <code>qou-n226</code></li><li><a href="../qou-oilr/">Benard's adjoint-torsion LES of the pair (M,dM) is a dim-H1 machine — and Reidemeister torsion is genuinely ABSENT from the corpus</a> <code>qou-oilr</code></li><li><a href="../qou-omuz/">QuantumUniverse is over [Field k] but the paper says commutative ring R — and R_q is not a field</a> <code>qou-omuz</code></li><li><a href="../qou-pso0/">Verify math claim: GS normal-form on Dist(G) [fred2005] =&gt; flatness of specialisation</a> <code>qou-pso0</code></li><li><a href="../qou-wxmm/">Infra: LP strong duality + SDP feasibility (Bertsimas)</a> <code>qou-wxmm</code></li><li><a href="../qou-xc8t/">Discharge JetOrderIndependence honestly: feed ofPivots per-order pivots from jet_order_pivots.py at higher truncation, or prove the column-extension linkage for jacobianRank_eq_three_of_base</a> <code>qou-xc8t</code></li><li><a href="../xteb/">T1: jet/AlphaK Wedderburn weights → wire to QPlancherel / WenzlSchurElement / q-analog</a> <code>xteb</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-06-25T17:06:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-18T11:23:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Make the still-abstracted keystone §3b classes (post #2791/#2797) genuinely faithful. Corpus-grep (2026-06-25) found QOU already has substantial Lean infra (IwahoriHecke/<em>, MathlibExt/Q</em>, BraidKnot/Cl3Zeta5OrbitSum, BringTrilog*, BraidLinkTypes, ζ5/Goncharov), so most work is WIRING keystones to existing infra; only geometric-Langlands / motivic-Galois / Jones-polynomial are genuinely research-grade. Cached Mathlib: YoungDiagram, PresentedGroup, RootsOfUnity+IsPrimitiveRoot, Complex.Circle, Nat.Choose.</p>
+<hr>
+<p><strong>Tier-1 delivered — #3580</strong> (<code>YoungTableauStandard.lean</code>, lean-direct EXIT=0, 2026-07-11): defined the <code>StandardYoungTableau</code>/<code>SkewStandardYoungTableau</code> types Mathlib lacks + <code>fDim</code>/<code>fDimSkew</code> counts; <code>entry_lt_card</code> + <code>involutionNumber_pos</code> + <code>c8_superexp</code> corollary genuinely proved. Keystone C8 super-exp lower bound now unconditional modulo exactly 3 cited RSK sorries (branching Σf^λ f^{λ/(2,1)}=k!/3; skew↪straight; Σf^λ=I(k)) — the shared Tier-2 fill also needed by Identity I. Same infra unblocks bean wsxl (#3574).</p>
+<hr>
+<p><strong>Tier-2 measured 2026-09-03 — the paragraph above is stale in two different ways, and the second is a category error, not a status lag.</strong></p>
+<p>Measured on <code>origin/main</code>, <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean</code>:</p>
+<table>
+<thead>
+<tr>
+<th>the claim above</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"unconditional modulo exactly <strong>3 cited RSK sorries</strong>"</td>
+<td><strong>zero <code>sorry</code> terms in the file.</strong> <code>grep -n sorry</code> returns 12 lines; every one is prose — the word inside backticks in a docstring, or the compound "sorry-free". Verified by re-grepping with backticked matches excluded: the sole survivor is line 535, "sorry-free".</td>
+</tr>
+<tr>
+<td><code>Σ_{λ⊢k} f^λ = I(k)</code> open</td>
+<td><strong>proved unconditionally</strong>, <code>:612</code>, body <code>QOU.Mass.sum_dimSYT_eq_involution_keystone k</code>. Closed 2026-08-30. Its own docstring records that "requires massive infrastructure (the RSK correspondence)" was a <strong>mis-diagnosis</strong>: Young's lattice is a 1-differential poset, and that route needs no insertion, no bumping, no permutation↔tableau-pair bijection.</td>
+</tr>
+<tr>
+<td>skew ↪ straight open</td>
+<td><strong>proved unconditionally</strong>, <code>:587</code>, by the explicit extension <code>straightOfSkew</code> — fill <code>(2,1)</code> with <code>κ = 1,2,3</code>, shift each skew value into <code>{4, …, n}</code>. Elementary once the injection is written down; no Jacobi–Trudi, no RSK.</td>
+</tr>
+<tr>
+<td>branching <code>Σ_{λ⊢k} f^λ f^{λ/(2,1)} = k!/3</code> open</td>
+<td><strong>still open on main.</strong> <code>RSKIdentitiesContext</code> (<code>:546</code>) now carries exactly this <strong>one</strong> field; <code>branching_two_one</code> (<code>:572</code>) is <code>[ctx]</code>-conditional with body <code>ctx.branching_two_one k hk</code>; no instance exists anywhere on main.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why "3 sorries" is the wrong shape, not merely the wrong number.</strong> These gaps were never sorries, and the distinction is load-bearing for anyone reading <code>#print axioms</code>. A <code>sorry</code> puts <code>sorryAx</code> in the <strong>term</strong>, so the axiom print is dirty and the declaration advertises its own gap. An <code>RSKIdentitiesContext</code> field puts the gap in the <strong>signature</strong>: <code>#print axioms branching_two_one</code> comes back <em>clean</em>, and the honesty lives entirely in the fact that no instance can be found. Reading class fields as sorries invites the opposite error — taking a clean axiom print as evidence a result is unconditional. The file's own docstring at <code>:563</code> now says this explicitly; this epic body predates it.</p>
+<p><strong>Status of the one remaining field.</strong> Proved, unconditionally and without RSK, on <code>claude/skew-branching-bijection-2026-08-31</code> (PR #6363, pending merge): <code>SkewSYTBranchingBijection.lean</code> (the skew branching rule, via the erase-max bijection) → <code>SkewBranchingSum.lean</code> (the general sum, by one-step induction on <code>k</code>, collapsing with <code>upSum_eq</code> after reindexing the pairs through <code>rankExchange</code>) → <code>SkewBranchingTwoOne.lean</code> (<code>μ = (2,1)</code>, <code>f^{(2,1)} = 2</code>, and the instance). That makes <strong>three consecutive</strong> "Mathlib lacks X, therefore blocked" verdicts in this arc that turned out to be mis-diagnoses rather than infrastructure facts.</p>
+<p>So the Tier-2 fill this epic scopes is <strong>complete pending that merge</strong>, and <code>wsxl</code> (#3574) is unblocked — marked completed on the same branch.</p>
+<h2>2026-09-04 — Tier-2 VERIFIED complete; PR #6363 merged</h2>
+<p>The body above ends <em>"complete pending that merge"</em>. <strong>The merge landed.</strong> All three
+files are on <code>main</code>:</p>
+<ul>
+<li><code>QOU/Mathlib/SkewSYTBranchingBijection.lean</code></li>
+<li><code>QOU/Mathlib/SkewBranchingSum.lean</code></li>
+<li><code>QOU/Mathlib/SkewBranchingTwoOne.lean</code></li>
+</ul>
+<p>and <code>SkewBranchingTwoOne</code> supplies the instance at
+<code>QOU.BraidKnot.YoungTableauStandard.rskIdentitiesContextInstance</code> (:77).</p>
+<p><strong>Verified by axiom audit, not by grep</strong> — and specifically <em>not</em> by the test this
+bean itself warns against. Its own note says a <code>[RSKIdentitiesContext]</code>-conditional
+theorem prints clean axioms <strong>even with no instance</strong>, so a clean print on
+<code>branching_two_one</code> proves nothing on its own. The load-bearing fact is that the
+<strong>instance exists and is itself clean</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th><code>#print axioms</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rskIdentitiesContextInstance</code></td>
+<td><code>[propext, Classical.choice, Quot.sound]</code></td>
+</tr>
+<tr>
+<td><code>branching_two_one_holds</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>branching_two_one</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>c8_superexp</code></td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p><code>lean</code>-direct <strong>exit 0</strong>; all three files grep-clean of real <code>sorry</code> terms (the
+only matches are backticked prose and the string "sorry-free").</p>
+<p><strong>So <code>c8_superexp</code> is now unconditional</strong>, and the Tier-2 fill this epic scopes is
+<strong>closed</strong>. Left <code>in-progress</code> because the epic covers further tiers — the
+genuinely research-grade items (geometric-Langlands, motivic-Galois,
+Jones-polynomial) named in the header are untouched by this.</p>
+<h2>Reorganisation 2026-10-04</h2>
+<p>Now the epic for P3.GAP under Lean / Mathlib foundations.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<ul>
+<li>
+<p>Round 79 (<code>lane-e667</code>): Formalized <code>qou-ix9e</code>, <code>qou-lncp</code>, <code>qou-ulfe</code>, <code>qou-znz5</code>, <code>qou-pso0</code> in <code>QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7</code> -> <code>f1e0c5f0a53084f645586bcab55a711f50415015</code>, <code>scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da</code>) in PR <code>litlfred/qou#8430</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 81 (<code>lane-e667</code>): Formalized <code>rttg</code>, <code>qou-50vf</code>, <code>qou-aezg</code>, <code>qou-dcvv</code>, <code>qou-fwah</code> in <code>QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>202f38f5def66efc61fb7c2f38594348be909ef6</code> -> <code>8be6d39b672d7e4c20d56580366adaf778190be7</code>, <code>scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45</code>) in PR <code>litlfred/qou#8437</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 82 (<code>lane-e667</code>): Formalized <code>qou-71ma</code>, <code>qou-n226</code>, <code>qou-oilr</code>, <code>qou-omuz</code>, <code>qou-wxmm</code> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>84401456f07c58b1279d96f566c292313ce4c028</code> -> <code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <code>litlfred/qou#8441</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</p>
+</li>
+</ul>
+<h2>Round 87 Formalization (<code>litlfred/qou#8469</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>5ba819e89853dd16d98b7a750bedb3288386e5e6</code> -> <code>c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f</code>, <code>scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8469">https://github.com/litlfred/qou/pull/8469</a></li>
+</ul>
+
+</section>
+</body>
+</html>

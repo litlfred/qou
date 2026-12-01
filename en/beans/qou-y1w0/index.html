@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The difference-route binding agreement is frame-conditional: multibond B(2H) goes -6.3% to -75.2% under the canonical ordering, exactly the 3.785x factor (qou-y1w0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y1w0",
+  "dcterms:title": "The difference-route binding agreement is frame-conditional: multibond B(2H) goes -6.3% to -75.2% under the canonical ordering, exactly the 3.785x factor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T08:02:15Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y1w0--the-difference-route-binding-agreement-is-frame-co.md"
+  },
+  "dcterms:description": "## Measured — `binding_multibond_wenzl`, deuteron, Wenzl bridge at 50 dps\n\n    AME B(2H) = 2.224566 MeV        m_e * Vol(B_3) = 3.744460 MeV\n\n    ordering    tr_vac     tr_bond    dtr        B (MeV)   err vs AME\n    grouped     1.131717   0.575091   0.556626   2.0843    **-6.3 %**\n    borromean   0.299015   0.151947   0.147068   0.5507    **-75.2 %**\n\n`0.556626 / 0.147068 = 3.785` — **exactly** the 2H absolute-trace factor that\n`pyhecke.atom.nucleon_word_letters` documents. So the mechanism is not in\ndispute and was already written down: the difference route is proportional to\n`tr_M(W_free)`, and that docstring says in as many words that\n\"`binding_canonical`'s difference route moves with them by exactly the same\nfactor\".\n\n**What was NOT written down is the consequence.** The probe's -6.3 % agreement\nwith AME — its entire result — holds only in the superseded ordering. Under the\nordering ruled canonical on 2026-09-05 it is -75.2 %.\n\n## This is the second of two, and I have only examined two\n\nWorking the `qou-t29k` drain I looked at exactly two sites in enough depth to\nknow what they report, and **both** turned out to have frame-conditional\nagreement with experiment:\n\n| site | route | grouped | canonical |\n|---|---|---|---|\n| `b_pred_mirror_slope_closed_form` (`qou-u8ji`) | ratio `tau_p/tau_n` | plateau 1.4223 vs measured 1.372 | 2.6936, +96 % |\n| `binding_multibond_wenzl` (here) | difference `tr_vac - tr_b` | B -6.3 % vs AME | -75.2 % |\n\nTwo for two is a pattern worth naming, but it is **not** a corpus-wide result\nand I am not claiming one: fourteen unguarded sites remain unexamined, and the\ntwo I picked were the two that looked most likely to be interesting. What it\ndoes establish is that the `qou-t29k` drain cannot be run as code hygiene.\n\n## Which quantities are actually invariant\n\n`nucleon_word_letters` documents invariance for `tr_M(W_atom)/tr_M(W_free)` —\nONE nucleus over its OWN free word, where connected-sum multiplicativity makes\nletter order inside a summand irrelevant. That covers `L` and the three bond\nconstants. It does **not** cover:\n\n  * `tau_p / tau_n` — two DIFFERENT nucleons (`qou-u8ji`);\n  * `tr_vac - tr_b` — a DIFFERENCE, which carries the absolute scale (here);\n  * any absolute trace.\n\nA site is safe to switch iff its reported quantity is in the first class. That\nis the triage question for the remaining fourteen, and it is answerable by\nreading each site rather than by re-running it.\n\n## Also found at this site, not the subject of this bean\n\n`_chain_word` says it \"mirrors `atom_braid_word_3A`\" and diverges three ways:\nthe grouped ordering; a colour-BLIND `-h/2` p-n crossing where the canonical\nconvention is `bring_color_weighted` (owner ruling 2026-08-15); and\n`float(c), float(d)` casts inside a 50-dps computation. Only the first is\n`qou-t29k`'s subject.\n\n## Not switched\n\nSame reasoning as `qou-u8ji`: choosing the ordering that reproduces AME would\nbe selection against the target, and the 2026-09-05 ruling was made on\nstructural grounds. Left as committed and excluded from the drain.\n\n## Progress Update (PR #8197 — `status: in-progress`)\n\n- [x] Formalized pure Lean 4 module(s) (`QOU/MassTheory/BorromeanShadowCycleMerge.lean`, `QOU/MassTheory/SecondOrderContentCancellation.lean`, `QOU/Hecke/DeltaLongEMinusOrderingSplit.lean`, `QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean`) with `0 sorry` and `0` findings across all 6 static vacuity audits.\n- [x] Added 50-dps `mpmath` + exact rational probe `computations/probes/borromean_shadow_c2_deltal_loop_frame_probe.py` and 2-commit stamped witness `computations/probes/borromean-shadow-c2-deltal-loop-frame-probe.witness.json` (`allPassed: true`, `0` raw `float64`).\n- [x] Opened and signed [PR #8197](https://github.com/litlfred/qou/pull/8197) (`ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-y1w0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The difference-route binding agreement is frame-conditional: multibond B(2H) goes -6.3% to -75.2% under the canonical ordering, exactly the 3.785x factor</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y1w0--the-difference-route-binding-agreement-is-frame-co.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-y1w0--the-difference-route-binding-agreement-is-frame-co.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-y1w0</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T08:02:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured — <code>binding_multibond_wenzl</code>, deuteron, Wenzl bridge at 50 dps</h2>
+<pre><code>AME B(2H) = 2.224566 MeV        m_e * Vol(B_3) = 3.744460 MeV
+
+ordering    tr_vac     tr_bond    dtr        B (MeV)   err vs AME
+grouped     1.131717   0.575091   0.556626   2.0843    **-6.3 %**
+borromean   0.299015   0.151947   0.147068   0.5507    **-75.2 %**
+</code></pre>
+<p><code>0.556626 / 0.147068 = 3.785</code> — <strong>exactly</strong> the 2H absolute-trace factor that
+<code>pyhecke.atom.nucleon_word_letters</code> documents. So the mechanism is not in
+dispute and was already written down: the difference route is proportional to
+<code>tr_M(W_free)</code>, and that docstring says in as many words that
+"<code>binding_canonical</code>'s difference route moves with them by exactly the same
+factor".</p>
+<p><strong>What was NOT written down is the consequence.</strong> The probe's -6.3 % agreement
+with AME — its entire result — holds only in the superseded ordering. Under the
+ordering ruled canonical on 2026-09-05 it is -75.2 %.</p>
+<h2>This is the second of two, and I have only examined two</h2>
+<p>Working the <code>qou-t29k</code> drain I looked at exactly two sites in enough depth to
+know what they report, and <strong>both</strong> turned out to have frame-conditional
+agreement with experiment:</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>route</th>
+<th>grouped</th>
+<th>canonical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b_pred_mirror_slope_closed_form</code> (<code>qou-u8ji</code>)</td>
+<td>ratio <code>tau_p/tau_n</code></td>
+<td>plateau 1.4223 vs measured 1.372</td>
+<td>2.6936, +96 %</td>
+</tr>
+<tr>
+<td><code>binding_multibond_wenzl</code> (here)</td>
+<td>difference <code>tr_vac - tr_b</code></td>
+<td>B -6.3 % vs AME</td>
+<td>-75.2 %</td>
+</tr>
+</tbody>
+</table>
+<p>Two for two is a pattern worth naming, but it is <strong>not</strong> a corpus-wide result
+and I am not claiming one: fourteen unguarded sites remain unexamined, and the
+two I picked were the two that looked most likely to be interesting. What it
+does establish is that the <code>qou-t29k</code> drain cannot be run as code hygiene.</p>
+<h2>Which quantities are actually invariant</h2>
+<p><code>nucleon_word_letters</code> documents invariance for <code>tr_M(W_atom)/tr_M(W_free)</code> —
+ONE nucleus over its OWN free word, where connected-sum multiplicativity makes
+letter order inside a summand irrelevant. That covers <code>L</code> and the three bond
+constants. It does <strong>not</strong> cover:</p>
+<ul>
+<li><code>tau_p / tau_n</code> — two DIFFERENT nucleons (<code>qou-u8ji</code>);</li>
+<li><code>tr_vac - tr_b</code> — a DIFFERENCE, which carries the absolute scale (here);</li>
+<li>any absolute trace.</li>
+</ul>
+<p>A site is safe to switch iff its reported quantity is in the first class. That
+is the triage question for the remaining fourteen, and it is answerable by
+reading each site rather than by re-running it.</p>
+<h2>Also found at this site, not the subject of this bean</h2>
+<p><code>_chain_word</code> says it "mirrors <code>atom_braid_word_3A</code>" and diverges three ways:
+the grouped ordering; a colour-BLIND <code>-h/2</code> p-n crossing where the canonical
+convention is <code>bring_color_weighted</code> (owner ruling 2026-08-15); and
+<code>float(c), float(d)</code> casts inside a 50-dps computation. Only the first is
+<code>qou-t29k</code>'s subject.</p>
+<h2>Not switched</h2>
+<p>Same reasoning as <code>qou-u8ji</code>: choosing the ordering that reproduces AME would
+be selection against the target, and the 2026-09-05 ruling was made on
+structural grounds. Left as committed and excluded from the drain.</p>
+<h2>Progress Update (PR #8197 — <code>status: in-progress</code>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4 module(s) (<code>QOU/MassTheory/BorromeanShadowCycleMerge.lean</code>, <code>QOU/MassTheory/SecondOrderContentCancellation.lean</code>, <code>QOU/Hecke/DeltaLongEMinusOrderingSplit.lean</code>, <code>QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> + exact rational probe <code>computations/probes/borromean_shadow_c2_deltal_loop_frame_probe.py</code> and 2-commit stamped witness <code>computations/probes/borromean-shadow-c2-deltal-loop-frame-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> (<code>ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

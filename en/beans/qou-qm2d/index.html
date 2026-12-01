@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put the Lean library into the paper: a KG node for every library module (qou-qm2d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qm2d",
+  "dcterms:title": "Put the Lean library into the paper: a KG node for every library module",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T20:57:55Z",
+  "dcterms:modified": "2026-11-28T21:23:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qm2d--put-the-lean-library-into-the-paper-a-kg-node-for.md"
+  },
+  "dcterms:description": "Owner, 2026-11-28 (relayed by the coordinator): \"Make sure you are not just building out the lean but putting it into a paper following the new knowledge graph conventions for lean\" and \"Make sure there was a QA sidecar for the existing lean to be checked against and backfilled\".\n\n## The check\n`python3 -I scripts/lean-kg-coverage.py` compares every Lean library module against the paper. A module is in the paper when some content block (a KG node) has a `lean.ref` naming the module or a declaration in it. Library `.lean` files have no `.qa.json` sidecar, so the record is one committed ledger, `docs/audits/lean-kg-coverage.json` (`lean-kg-coverage/v1`), keyed by module with status covered / needs-block / empty and the covering blocks.\n\nLint rows (scripts/lint-gates.sh, ratchet): `lean-kg:needs-block` (baseline 4132 on 2026-11-28) and `lean-refs` (526 block lean.refs that name nothing in the sources; handed to the \"Reorganize Lean into semantic libraries\" thread).\n\n## Measured 2026-11-28\n4585 library modules: 400 covered, 4132 need a block, 53 empty. One child task per topic.\n\n## Definition of done for a module\nEither a content block in the right chapter whose `lean.ref` names the module or its main declaration, with `defines[]` for the terms it introduces (block conventions: AGENTS.md content-object architecture), or `disposition: internal` with a `reason` in the ledger for a helper module used only by other Lean. Then `scripts/lean-kg-coverage.py --write` and lower the baseline with `scripts/lint-gates.sh --write-baseline`.\n\nDo not write blocks for a topic while the Lean reorg is moving its modules; check with that thread first. Rule 13a: no mass-generated stub blocks; each block states what the Lean proves.\n\n\n\n## Reorg thread, 2026-11-28 20:59Z\n- Backfill need not wait. Every Lean move PR carries an old-to-new name map and rewrites every lean.ref in the same commit, so blocks written against current names are repaired automatically.\n- **New blocks must use the full declaration name** (namespace path, e.g. `qou:QOU.Mass.BrunnianBindingChannel.X`), never module-path-plus-short-name (`BraidKnotOctonion.BrunnianBindingChannel.X`). Many of the 526 stale refs have that wrong shape.\n- Stable names now: UGB, and Leitner2005 except RingTheory/FormalGroup, Algebra/Lie/SkewedPoisson and RingTheory/GroebnerShirshov/LiePBW. Phase 3 (mathlib-contrib) and phase 4 (QOU regroup) are still to come.\n\n\n## Triage rule (owner chose \"Triage helpers first\", 2026-11-28)\n\nBefore writing any block for a topic, triage its modules:\n\n1. List them: `python3 -I scripts/lean-kg-coverage.py --topic <T>` prints decls, theorem/lemma count, how many library modules import it, and the file.\n2. Candidates for `internal` are modules with few theorems that other Lean imports (80 modules have 0 theorems and >=1 importer; 397 have <=2). Read the module docstring and declarations; the signals only nominate.\n3. Mark `internal` only if the module states no paper result: orders, encodings, tactic support, data plumbing. A module that states an axiom, a refutation, or a named theorem is NOT internal, however few theorems it has.\n4. Set `disposition: \"internal\"` and a `reason` naming the evidence on the module's entry in `docs/audits/lean-kg-coverage.json`, then `--write` (keeps it) and lower the baseline with `scripts/lint-gates.sh --only lean-kg --write-baseline`.\n5. Only then write blocks for the rest, stating what the Lean proves (no stubs, Rule 13a).\n\nFirst pass, UGB + Leitner2005 (26 modules): only `UGB.GrobnerShirshov.AlgOps` is internal (shortLex well-foundedness + generic deg-lex order). `StrongMultiplicativity` has 0 theorems but states the axiomatised tensor GS basis, so it stays needs-block. `Flatness` carries the `gs_implies_flat_false` refutation, so it stays. Leitner2005.DistPresentation (38 theorems) stays. The other 22 UGB modules state many theorems each and need blocks."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qm2d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Put the Lean library into the paper: a KG node for every library module</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qm2d--put-the-lean-library-into-the-paper-a-kg-node-for.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qm2d--put-the-lean-library-into-the-paper-a-kg-node-for.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qm2d</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-lpep/">Exposition &amp; paper</a> <code>qou-lpep</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-1j0b/">Backfill KG nodes for Lean topic QOU.MassTheory (621 modules)</a> <code>qou-1j0b</code></li><li><a href="../qou-3cqv/">Backfill KG nodes for Lean topic QCalculus (73 modules)</a> <code>qou-3cqv</code></li><li><a href="../qou-3s88/">Show each result's Lean formalisation status as a small icon (✕ doesn't compile, ◐ sorry, ✓ proved; nothing if not formalised)</a> <code>qou-3s88</code></li><li><a href="../qou-5dio/">Backfill KG nodes for Lean topic BraidKnotOctonion (739 modules)</a> <code>qou-5dio</code></li><li><a href="../qou-5pw4/">Backfill KG nodes for Lean topic UGB (25 modules)</a> <code>qou-5pw4</code></li><li><a href="../qou-5s6q/">Backfill KG nodes for Lean topic QOU.GaussManin (4 modules)</a> <code>qou-5s6q</code></li><li><a href="../qou-658f/">Backfill KG nodes for Lean topic QOU.LiftingDescent (56 modules)</a> <code>qou-658f</code></li><li><a href="../qou-6hun/">Backfill KG nodes for Lean topic QOU.BringsSurface (59 modules)</a> <code>qou-6hun</code></li><li><a href="../qou-8imb/">Backfill KG nodes for Lean topic QOU.EightfoldWay (59 modules)</a> <code>qou-8imb</code></li><li><a href="../qou-9ckr/">Backfill KG nodes for Lean topic MathlibExt (294 modules)</a> <code>qou-9ckr</code></li><li><a href="../qou-bun3/">Backfill KG nodes for Lean topic QOU.BraidsAndKnots (326 modules)</a> <code>qou-bun3</code></li><li><a href="../qou-fbit/">Backfill KG nodes for Lean topic QOU.InformationTheory (42 modules)</a> <code>qou-fbit</code></li><li><a href="../qou-gr5j/">Backfill KG nodes for Lean topic CompactQuantumMetrics (37 modules)</a> <code>qou-gr5j</code></li><li><a href="../qou-i7xh/">Backfill KG nodes for Lean topic Leitner2005 (1 modules)</a> <code>qou-i7xh</code></li><li><a href="../qou-j0w1/">Backfill KG nodes for Lean topic QOU.Transcendental (392 modules)</a> <code>qou-j0w1</code></li><li><a href="../qou-j1fx/">Backfill KG nodes for Lean topic TwistedFrobeniusHopf (18 modules)</a> <code>qou-j1fx</code></li><li><a href="../qou-luez/">Backfill KG nodes for Lean topic QOU.Confinement (106 modules)</a> <code>qou-luez</code></li><li><a href="../qou-oz1r/">Backfill KG nodes for Lean topic QOU.StandardModel (116 modules)</a> <code>qou-oz1r</code></li><li><a href="../qou-qzlg/">Backfill KG nodes for Lean topic QOU.Observations (92 modules)</a> <code>qou-qzlg</code></li><li><a href="../qou-r6wy/">Backfill KG nodes for Lean topic QOU.FluidDynamics (52 modules)</a> <code>qou-r6wy</code></li><li><a href="../qou-tbue/">Backfill KG nodes for Lean topic ToricConicOpt (19 modules)</a> <code>qou-tbue</code></li><li><a href="../qou-v1a8/">Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)</a> <code>qou-v1a8</code></li><li><a href="../qou-whlc/">Backfill KG nodes for Lean topic QOU.Core (120 modules)</a> <code>qou-whlc</code></li><li><a href="../qou-xlfx/">Backfill KG nodes for Lean topic HeckeTemperleyLieb (520 modules)</a> <code>qou-xlfx</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-28T20:57:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:23:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner, 2026-11-28 (relayed by the coordinator): "Make sure you are not just building out the lean but putting it into a paper following the new knowledge graph conventions for lean" and "Make sure there was a QA sidecar for the existing lean to be checked against and backfilled".</p>
+<h2>The check</h2>
+<p><code>python3 -I scripts/lean-kg-coverage.py</code> compares every Lean library module against the paper. A module is in the paper when some content block (a KG node) has a <code>lean.ref</code> naming the module or a declaration in it. Library <code>.lean</code> files have no <code>.qa.json</code> sidecar, so the record is one committed ledger, <code>docs/audits/lean-kg-coverage.json</code> (<code>lean-kg-coverage/v1</code>), keyed by module with status covered / needs-block / empty and the covering blocks.</p>
+<p>Lint rows (scripts/lint-gates.sh, ratchet): <code>lean-kg:needs-block</code> (baseline 4132 on 2026-11-28) and <code>lean-refs</code> (526 block lean.refs that name nothing in the sources; handed to the "Reorganize Lean into semantic libraries" thread).</p>
+<h2>Measured 2026-11-28</h2>
+<p>4585 library modules: 400 covered, 4132 need a block, 53 empty. One child task per topic.</p>
+<h2>Definition of done for a module</h2>
+<p>Either a content block in the right chapter whose <code>lean.ref</code> names the module or its main declaration, with <code>defines[]</code> for the terms it introduces (block conventions: AGENTS.md content-object architecture), or <code>disposition: internal</code> with a <code>reason</code> in the ledger for a helper module used only by other Lean. Then <code>scripts/lean-kg-coverage.py --write</code> and lower the baseline with <code>scripts/lint-gates.sh --write-baseline</code>.</p>
+<p>Do not write blocks for a topic while the Lean reorg is moving its modules; check with that thread first. Rule 13a: no mass-generated stub blocks; each block states what the Lean proves.</p>
+<h2>Reorg thread, 2026-11-28 20:59Z</h2>
+<ul>
+<li>Backfill need not wait. Every Lean move PR carries an old-to-new name map and rewrites every lean.ref in the same commit, so blocks written against current names are repaired automatically.</li>
+<li><strong>New blocks must use the full declaration name</strong> (namespace path, e.g. <code>qou:QOU.Mass.BrunnianBindingChannel.X</code>), never module-path-plus-short-name (<code>BraidKnotOctonion.BrunnianBindingChannel.X</code>). Many of the 526 stale refs have that wrong shape.</li>
+<li>Stable names now: UGB, and Leitner2005 except RingTheory/FormalGroup, Algebra/Lie/SkewedPoisson and RingTheory/GroebnerShirshov/LiePBW. Phase 3 (mathlib-contrib) and phase 4 (QOU regroup) are still to come.</li>
+</ul>
+<h2>Triage rule (owner chose "Triage helpers first", 2026-11-28)</h2>
+<p>Before writing any block for a topic, triage its modules:</p>
+<ol>
+<li>List them: <code>python3 -I scripts/lean-kg-coverage.py --topic &#x3C;T></code> prints decls, theorem/lemma count, how many library modules import it, and the file.</li>
+<li>Candidates for <code>internal</code> are modules with few theorems that other Lean imports (80 modules have 0 theorems and >=1 importer; 397 have &#x3C;=2). Read the module docstring and declarations; the signals only nominate.</li>
+<li>Mark <code>internal</code> only if the module states no paper result: orders, encodings, tactic support, data plumbing. A module that states an axiom, a refutation, or a named theorem is NOT internal, however few theorems it has.</li>
+<li>Set <code>disposition: "internal"</code> and a <code>reason</code> naming the evidence on the module's entry in <code>docs/audits/lean-kg-coverage.json</code>, then <code>--write</code> (keeps it) and lower the baseline with <code>scripts/lint-gates.sh --only lean-kg --write-baseline</code>.</li>
+<li>Only then write blocks for the rest, stating what the Lean proves (no stubs, Rule 13a).</li>
+</ol>
+<p>First pass, UGB + Leitner2005 (26 modules): only <code>UGB.GrobnerShirshov.AlgOps</code> is internal (shortLex well-foundedness + generic deg-lex order). <code>StrongMultiplicativity</code> has 0 theorems but states the axiomatised tensor GS basis, so it stays needs-block. <code>Flatness</code> carries the <code>gs_implies_flat_false</code> refutation, so it stays. Leitner2005.DistPresentation (38 theorems) stays. The other 22 UGB modules state many theorems each and need blocks.</p>
+
+</section>
+</body>
+</html>

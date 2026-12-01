@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canonical-tr-m-via-chi-cache needs per-anchor variants: one cache cannot serve a muon L1 cross-check and proton consumers (qou-wn6d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wn6d",
+  "dcterms:title": "canonical-tr-m-via-chi-cache needs per-anchor variants: one cache cannot serve a muon L1 cross-check and proton consumers",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T10:27:39Z",
+  "dcterms:modified": "2026-08-22T19:08:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wn6d--canonical-tr-m-via-chi-cache-needs-per-anchor-vari.md"
+  },
+  "dcterms:description": "## Scoped by measurement — and the attribution splits in two\n\n### Who actually needs which pin\n\nOf the **7** consumers that read `canonical-tr-m-via-chi-cache.witness.json`:\n\n| consumer | declared anchor | |\n|---|---|---|\n| `canonical_tr_m_via_chi_cache` (the producer) | `physical_proton` | |\n| `cross_check_trM_1ppb` | `ideal_muon` | **MUON-GUARD** |\n| `he4_binding_k_averaged_interface_probe` | undeclared | proton default |\n| `he4_binding_k_fingerprint_stage1_probe` | undeclared | proton default |\n| `he4_binding_k_presentation_correction_probe` | undeclared | proton default |\n| `qbeta_trm_crosscheck_convention_pin_split_probe` | undeclared | proton default |\n| `binding_q_target_sweep` | undeclared | proton default |\n\n**Exactly one consumer needs muon**, and it is the one carrying the explicit guard. So a unilateral flip to muon would break five consumers to satisfy one — the per-anchor pair is the right shape, mirroring `_Y_LAMBDA_BY_ANCHOR`, and the muon variant serves a single reader.\n\n### The regeneration itself is cheap\n\n`QOU_Q0_ANCHOR=ideal python3 canonical_tr_m_via_chi_cache.py` works, is fast, and emits `q0Anchor: muon` correctly. **But it writes to the same filename**, so it cannot simply be run and committed — that is the whole of the remaining work: give the producer a per-anchor output path.\n\n### 🛑 The attribution splits, and only half is mine\n\nWith the muon cache in place `cross_check_trM_1ppb` runs to completion — and reports **6 atoms compared, 0 certified at 1 ppQ, 6 divergent**.\n\nI was about to record that as further damage from the migration. It is not. `main`'s **committed** witness already carries:\n\n```\nallPassed: False\nall_atoms_within_1ppQ:  computed=0  expected=1  passed=False\ncharacter_engine_matches_closed_form: passed=True\n```\n\nSo **0 certified / 6 divergent is the pre-existing state on `main`**, not something the migration caused. What the migration caused is narrower and precise: the producer **cannot run at all**, because its manifest entry moved and its guard correctly refuses a proton binding.\n\nSplitting these matters. \"My migration broke the L1 cross-check\" would have been false in the way that costs a later agent the most — it would send them hunting a numerical regression that does not exist.\n\n### Remaining work\n\n1. Per-anchor output path on `canonical_tr_m_via_chi_cache` (the pattern already exists in `tr_m_wenzl_bridge_mpfr._Y_LAMBDA_BY_ANCHOR`), then generate and commit the muon variant. **Mine — caused by the migration.**\n2. The 6/6 divergence is a **separate, pre-existing** question and should not be folded into this bean.\n\nTree restored: the proton cache on disk is untouched, and nothing from this scoping run is committed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wn6d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>canonical-tr-m-via-chi-cache needs per-anchor variants: one cache cannot serve a muon L1 cross-check and proton consumers</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wn6d--canonical-tr-m-via-chi-cache-needs-per-anchor-vari.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wn6d--canonical-tr-m-via-chi-cache-needs-per-anchor-vari.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wn6d</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T10:27:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T19:08:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scoped by measurement — and the attribution splits in two</h2>
+<h3>Who actually needs which pin</h3>
+<p>Of the <strong>7</strong> consumers that read <code>canonical-tr-m-via-chi-cache.witness.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>consumer</th>
+<th>declared anchor</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canonical_tr_m_via_chi_cache</code> (the producer)</td>
+<td><code>physical_proton</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cross_check_trM_1ppb</code></td>
+<td><code>ideal_muon</code></td>
+<td><strong>MUON-GUARD</strong></td>
+</tr>
+<tr>
+<td><code>he4_binding_k_averaged_interface_probe</code></td>
+<td>undeclared</td>
+<td>proton default</td>
+</tr>
+<tr>
+<td><code>he4_binding_k_fingerprint_stage1_probe</code></td>
+<td>undeclared</td>
+<td>proton default</td>
+</tr>
+<tr>
+<td><code>he4_binding_k_presentation_correction_probe</code></td>
+<td>undeclared</td>
+<td>proton default</td>
+</tr>
+<tr>
+<td><code>qbeta_trm_crosscheck_convention_pin_split_probe</code></td>
+<td>undeclared</td>
+<td>proton default</td>
+</tr>
+<tr>
+<td><code>binding_q_target_sweep</code></td>
+<td>undeclared</td>
+<td>proton default</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exactly one consumer needs muon</strong>, and it is the one carrying the explicit guard. So a unilateral flip to muon would break five consumers to satisfy one — the per-anchor pair is the right shape, mirroring <code>_Y_LAMBDA_BY_ANCHOR</code>, and the muon variant serves a single reader.</p>
+<h3>The regeneration itself is cheap</h3>
+<p><code>QOU_Q0_ANCHOR=ideal python3 canonical_tr_m_via_chi_cache.py</code> works, is fast, and emits <code>q0Anchor: muon</code> correctly. <strong>But it writes to the same filename</strong>, so it cannot simply be run and committed — that is the whole of the remaining work: give the producer a per-anchor output path.</p>
+<h3>🛑 The attribution splits, and only half is mine</h3>
+<p>With the muon cache in place <code>cross_check_trM_1ppb</code> runs to completion — and reports <strong>6 atoms compared, 0 certified at 1 ppQ, 6 divergent</strong>.</p>
+<p>I was about to record that as further damage from the migration. It is not. <code>main</code>'s <strong>committed</strong> witness already carries:</p>
+<pre><code>allPassed: False
+all_atoms_within_1ppQ:  computed=0  expected=1  passed=False
+character_engine_matches_closed_form: passed=True
+</code></pre>
+<p>So <strong>0 certified / 6 divergent is the pre-existing state on <code>main</code></strong>, not something the migration caused. What the migration caused is narrower and precise: the producer <strong>cannot run at all</strong>, because its manifest entry moved and its guard correctly refuses a proton binding.</p>
+<p>Splitting these matters. "My migration broke the L1 cross-check" would have been false in the way that costs a later agent the most — it would send them hunting a numerical regression that does not exist.</p>
+<h3>Remaining work</h3>
+<ol>
+<li>Per-anchor output path on <code>canonical_tr_m_via_chi_cache</code> (the pattern already exists in <code>tr_m_wenzl_bridge_mpfr._Y_LAMBDA_BY_ANCHOR</code>), then generate and commit the muon variant. <strong>Mine — caused by the migration.</strong></li>
+<li>The 6/6 divergence is a <strong>separate, pre-existing</strong> question and should not be folded into this bean.</li>
+</ol>
+<p>Tree restored: the proton cache on disk is untouched, and nothing from this scoping run is committed.</p>
+
+</section>
+</body>
+</html>

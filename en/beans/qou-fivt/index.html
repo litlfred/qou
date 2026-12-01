@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove the three numerators 17, 5, −1 by five-term/Abel — the route that AVOIDS the Bloch group (qou-fivt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fivt",
+  "dcterms:title": "Prove the three numerators 17, 5, −1 by five-term/Abel — the route that AVOIDS the Bloch group",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T18:05:00Z",
+  "dcterms:modified": "2026-09-26T11:07:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0yqu/",
+    "dcterms:identifier": "qou-0yqu",
+    "dcterms:title": "GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fivt--prove-the-three-numerators-by-five-term-avoiding-bloch.md"
+  },
+  "dcterms:description": "## The target\n\nFrom `qou-b7cy` (Route 9), verified at 100 dps with residuals `~1e-101`, with\n`wₖ = 1 + 2cos(2πk/7)` a root of `w³ − 2w² − w + 1`:\n\n    Re[2L(wₖ) + L(−wₖ)]  =  mₖ · π²/42  =  (mₖ/7) · L(1),    m = (17, 5, −1)\n\n`L` = Rogers dilogarithm. `Σ mₖ = 21`, `21/42 = 1/2`, which is Route 8's target\nand hence the 5₂ sum rule. Denominator `42` verified minimal (all `d < 400` at\n`1e-60`).\n\n**Prove these three values.** That is the entire remaining mathematical content\nof the sum rule.\n\n## Why this bean, and not \"formalize Borel\"\n\n`qou-mlbg` surveys Mathlib at the pinned rev and finds **zero** files mentioning\nBloch groups, the Borel regulator, polylogarithms, Rogers, or Steinberg, and no\n`KTheory` directory at all. The Bloch–Borel argument of `qou-b7cy` is\n*explanatory*: it tells you the values are rational and why. **It is not a path\nto a Lean proof** — item 4 of that bean's roast (algebraic K-theory of number\nfields + Borel's rank theorem) is a multi-year Mathlib project.\n\nThis route needs strictly less:\n\n* a **real** `Li₂` on the relevant range — **QOU already has one**\n  (`QOU.Archimedean.LiTwo`, with `LiTwo_reflection'` sorry-free on `(0,1)`),\n* the Rogers `L` and its functional equations,\n* no Bloch group, no K-theory, no Borel.\n\n## What is already in hand\n\n* **Reflection** `L(z) + L(1−z) = L(1) = π²/6` — the QOU `LiTwo_reflection'` is\n  exactly this shape on `(0,1)`.\n* **Duplication** `L(z²) = 2L(z) + 2L(−z)` — verified exactly per embedding\n  (`qou-b7cy`), so `2L(w) + L(−w) = L(w) + ½L(w²)`. Either form may be the\n  easier target.\n* **The algebraic relation** `(1 − w)²(1 + w) = w²`, now **Lean-proved\n  sorry-free** in `QOU/QBeta/FiveTwoCyclotomicBloch.lean` (`bloch_key`), and in\n  the sharp form `bloch_poly`: the relation *is* the minimal polynomial. This is\n  exactly the shape that generates Y-system / Frenkel–Szenes dilogarithm\n  identities, which is the natural source of `mₖ/7` values.\n* `w`, `1−w`, `1+w` are all **units** of `ℚ(ζ₇)⁺` (norms `−1, −1, +1`), with\n  minimal polynomials `w³−2w²−w+1`, `u³−u²−2u+1`, `v³−5v²+6v−1` — the latter two\n  Lean-proved (`minpoly_one_sub`, `minpoly_one_add`).\n\n## ⚠ Branch care — do not skip\n\nOnly `w₂ = 0.5549…` lies in `(0,1)`. `w₁ = 2.2469… > 1` and `w₃ = −0.8019… < 0`,\nso `Li₂` there is off the standard Rogers range and the *real part* is what the\nidentity is about. Any five-term manipulation must track which branch each term\nsits on. **Related recorded failure:** in `qou-b7cy` a per-embedding formula\n`V − L(ξ) = iπ·log[(1−w)/w]` was tried and is **FALSE** — it fails at two of the\nthree embeddings on exactly these grounds, while the *sum* is exact. Expect the\nsame trap here.\n\n## Suggested attack\n\n1. Reduce `2L(w) + L(−w)` to `L(w) + ½L(w²)` by duplication, then rewrite `w²`\n   as `(1−w)²(1+w)` and look for a five-term configuration in `w`, `1−w`, `1+w`\n   — all units, all with known minimal polynomials.\n2. Compare against the classical level-7 ladder literature (Watson's identities;\n   Loxton; the `A₂`/Y-system tables). Denominators of `7` in units of `L(1)` are\n   that literature's signature. **`qou-g2wr` established GGM/GGMW do NOT contain\n   this** — look at the ladder literature, not the resurgence papers.\n3. Only after a paper proof exists, formalize — and note the branch handling will\n   need the complex `Li₂` unless the argument is arranged to stay real, which is\n   worth designing for from the start (it would dodge `qou-ph1k`/`qou-gkco` too).\n\n## Honest prior\n\nNine routes tried on the parent bean; seven refuted, two reductions. This is the\nfirst target that is a **finite, explicit, classical-shaped** statement rather\nthan an opaque constant — but \"classical-shaped\" is not \"done\", and the branch\nstructure is exactly where the last two attempts broke.\n\n**Sum rule status: verified to 80 dps, unproved.**\n\n## Refs\n\n* parent `qou-0yqu`; `qou-b7cy` (Route 9), `qou-8v3k` (Route 8), `qou-mlbg` (the gap survey)\n* `QOU/QBeta/FiveTwoCyclotomicBloch.lean` — the Lean-proved algebra\n* PR #4658\n\n---\n\n## 2026-08-07 — MECHANISM IDENTIFIED: the numerators are a Bernoulli `B₂`\n\nProbe `computations/probes/qbeta_5two_route10_kubert_distribution_probe.py`,\nwitness `computations/qbeta-5two-route10-kubert-distribution.witness.json`,\n6 gates at 60 dps, all pass.\n\n**The three numerators are not three constants.** They are a quadratic in `k`:\n\n    mₖ = 3k² − 21k + 35        (and k ↦ 7−k symmetric, as cos(2πk/7) demands)\n\nand that quadratic is a **Bernoulli polynomial**: `mₖ/7 = 21·B₂(k/7) + 3/2`\nwith `B₂(x) = x² − x + 1/6`.\n\n`B₂` is the Fourier signature of the dilogarithm at roots of unity —\n`Σₙ cos(2πnx)/n² = π²B₂(x)`, i.e. **`Re Li₂(ζ₇^k) = π²·B₂(k/7)`** (gate G2,\nverified to 1e-61). And `wₖ = ζ₇^k + ζ₇^{−k} + 1` exactly (G3).\n\nSo the entire remaining content of the 5₂ sum rule is one **distribution\nrelation**:\n\n> `Re[2·L(wₖ) + L(−wₖ)] = (7/2)·Re Li₂(ζ₇^k) + π²/4`,  `wₖ = ζ₇^k + ζ₇^{−k} + 1`\n\n### Why this reframing is worth more than the numerators themselves\n\n1. **It kills the \"fitted\" objection.** `17, 5, −1` looked like three lucky\n   integers. They are one Bernoulli polynomial evaluated at `k/7`. Nothing is\n   fitted.\n2. **The hard-looking half is the elementary half.** `Re Li₂(ζ₇^k) = π²B₂(k/7)`\n   is the cosine Fourier series of `B₂` — real analysis and `Cl₂`, **no complex\n   `Li₂` continuation**. So this side does *not* depend on `qou-clx8`/`qou-ph1k`,\n   and the corpus already has the `Cl₂` infrastructure from #4666\n   (`summable_clausen`, `Cl_2_duplication`, `Cl_2_neg`, `Cl_2_add_two_pi` in\n   `QOU/Archimedean/BlochWignerLobachevsky.lean`).\n3. **It names the object.** \"Prove three integers\" becomes \"prove a distribution\n   relation\" — Kubert / multiplication-relation territory, with standard\n   technique, rather than a coincidence to be explained.\n\nNote the pleasing symmetry with Route 4: that route *died* on the Kubert relation\n(six new unknowns for one relation, applied at `Li₂(y²) = Li₂((1−y)³)`). The same\nmachinery reappears here in a form that nets positive, because Route 8 first\nmoved the problem to a field where the roots of unity are the natural arguments.\n\n### ⚠ Still not a proof\n\nThe distribution relation is **verified, not derived** — same status as\neverything upstream. **Sum rule: verified to 80 dps, unproved.**\n\n### Next\n\nDerive the relation. The `Re Li₂(ζ₇^k) = π²B₂(k/7)` half is standard and should\nbe attacked first, in `Cl₂` terms, since it is both the easier half and the one\nalready supported in the corpus. The remaining step then relates `L` at the real\nunit `ζ₇^k + ζₜ^{−k} + 1` to `Li₂` at `ζ₇^k` — which is where the actual\nmultiplication relation lives.\n\n### 2026-08-07 (later) — two structural facts for the derivation, and one honest negative\n\nGates **G7**, **G8** added to the Route-10 probe.\n\n**G7 — the cyclotomic dictionary.** Every object a derivation needs, in `ζ = ζ₇`:\n\n    w   = 1 + ζ^k + ζ^{−k}  =  ζ^{−k}·(1 − ζ^{3k})/(1 − ζ^k)  =  sin(3πk/7)/sin(πk/7)\n    w²  = (1 + ζ^k + ζ^{2k})(1 + ζ^{−k} + ζ^{−2k})\n    1−w = −(ζ^k + ζ^{−k})\n    1+w = 4cos²(πk/7)\n\nSo `w` is a **ratio of cyclotomic numbers** and `w²` is a norm — which is why\n`w`, `1−w`, `1+w` are units, and why the distribution relation is the right\nframe.\n\n**G8 — the Galois action is an order-3 Möbius map.** `1/wₖ = 1 − w_{k+1}`\ncyclically, i.e. `w_{k+1} = 1 − 1/wₖ = T(wₖ)` with `T(x) = (x−1)/x`, `T³ = id`\n(all verified to `~1e-61`). **The three embeddings are a single `T`-orbit**, so\nthe cyclic Galois group of ℚ(ζ₇)⁺ acts as the classical order-3 map whose Rogers\ncocycle is the Landen/inversion relation.\n\n**⚠ The honest negative, recorded so nobody mistakes the coincidence for a\nderivation:** the `T`-orbit sum `Re[L(w) + L(Tw) + L(T²w)]` is the *same* for all\nthree `k` (it is one orbit) and is **irrational** — `0.27318…·π²`. So the 3-cycle\n**alone does not produce the rational value**. The rational combination is\n`2[w] + [−w]`, which is *not* the orbit sum. The Möbius structure is real and\nprobably load-bearing, but it is not by itself the proof.\n\n**Still: verified to 80 dps, unproved.** The derivation is not done.\n\n---\n\n## ✅ 2026-08-07 — DERIVED. The three numerators follow from the five-term relation.\n\nProbe `computations/probes/qbeta_5two_route11_fiveterm_certificate_probe.py`,\nwitness `computations/qbeta-5two-route11-fiveterm-certificate.witness.json`,\n6 gates, all pass. **This bean's stated goal is met.**\n\n### Step 1 — reduce to `(0,1)`\n\nOnly `w₂` lies in `(0,1)`. Using the three standard extensions of the real\nRogers dilogarithm — each **verified on generic points, not just our `w`s**:\n\n    reflection  L(x) + L(1−x)     = L(1) = π²/6     (0 < x < 1)\n    inversion   L(x) + L(1/x)     = 2·L(1)          (x > 1)\n    Landen      L(x) + L(x/(x−1)) = 0               (x < 0)\n\neverything reduces. With `a = L(w₂)`, `q = w₁/(1+w₁)`, `r = w₂/(1+w₂)`, `s = −w₃`\n(and the pleasant accident `1/w₁ = w₃/(w₃−1) = 1−w₂`), the targets become, in the\nbasis `[L(1), a, L(q), L(r), L(s)]`:\n\n    T₁ = (−3/7,  2, −1,  0, 0)      T₂ = (−5/7, 2, 0, −1, 0)      T₃ = (−13/7, 2, 0, 0, 1)\n\n### Step 2 — the argument set is CLOSED under the five-term relation\n\n`{w₂, q, r, s}` plus reflections is closed; **15** closed instances exist, of\nwhich three are independent:\n\n    R₁ (x=y=w₂)      : 2L(w₂) − L(1−q) − 2L(r)                  = 0\n    R₂ (x=1−w₂, y=q) : L(1−w₂) + L(q) − L(1−q) − L(1−s) − L(w₂) = 0\n    R₃ (x=w₂,  y=s)  : L(w₂) + L(s) − L(1−w₂) − L(1−s) − L(1−r) = 0\n\n### Step 3 — the certificate (exact `Fraction` arithmetic)\n\n    T₁ = (2·R₁ − 4·R₂ + 1·R₃)/7\n    T₂ = (1·R₁ − 2·R₂ + 4·R₃)/7\n    T₃ = (4·R₁ − 1·R₂ + 2·R₃)/7\n\n`rank(R) = rank(R ∪ T) = 3`. The coefficient triples are cyclic shifts of\n**`(1, 2, 4)` — the quadratic residues mod 7 — and that `1/7` is exactly where\nthe `mₖ/7` denominators come from.** The level-7 structure is visible in the\ncertificate itself.\n\n### ⚠ What this does and does not settle\n\n**Derived:** the three numerators `17, 5, −1`. Not fitted, not verified-only.\n\n**NOT thereby proved: the sum rule.** The chain still runs through **Route 8's\nanalytic transport** — the envelope theorem along GGM's deformation plus the\nbranch integer `k = 0` on `|x| = 1`, which is *argued* (integrality + local\nconstancy on a collision-free arc) but **not proved**. **That is now the weakest\nlink, and it is analytic rather than arithmetic** — a different kind of gap from\nthe one this bean opened against.\n\nAlso: the three extension formulas are verified on generic points here, not\nderived. They are standard, but this probe does not prove them.\n\n### A dead end worth recording\n\nBefore finding the certificate, PSLQ over `[L1, a, L(q), L(r), L(s)]` returned\n`[−4, 4, −3, 4, 3]`. **That relation is a linear consequence of the three targets\nand carries no new information** — the `a` coefficient cancels (`4−6+8−6 = 0`) and\nthe remainder is `−4L(1) + 28π²/42 ≡ 0`. Numerical relation-hunting on this basis\nwill keep rediscovering it. The five-term closure is what actually supplies\nindependent equations.\n\n**Next, and it is now the only mathematical gap:** make Route 8's transport\nrigorous — see `qou-8v3k`.\n\n---\n\n## ✅ 2026-08-07 — Route 11's certificate is now LEAN-PROVED, sorry-free\n\n`QOU/QBeta/FiveTwoLevelSevenLadder.lean`, built in-tree (707 jobs), axioms\n`[propext, Classical.choice, Quot.sound]`, zero `sorry`:\n\n| theorem | content |\n|---|---|\n| `numerators_of_five_term` | the three targets, from three five-term instances + reflection |\n| `sum_of_numerators` | their sum, `21·L1` — Route 8's target, hence the sum rule |\n\n`L` is **abstract** and reflection is an explicit hypothesis — the same style as\nthe corpus's `FiveTwoSaddleSumRule.lean`. So this depends on **no** dilogarithm\nimplementation, not on `qou-clx8`, and not on the Bloch group.\n\n### Two corrections the formalisation forced\n\n**1. My R-labels were permuted against the certificate coefficients.** The\n`span.py` search returned rows in the order `[R₃, R₂, R₁]` relative to the labels\nused in the write-up, so the published triples `(2,−4,1)/7` etc. were attached to\nthe wrong instances. Re-derived against the labels:\n\n    7·T₁ =   hA − 4·hB + 2·hC\n    7·T₂ = 4·hA − 2·hB +   hC\n    7·T₃ = 2·hA −   hB + 4·hC\n\nStill cyclic shifts of `(1,2,4)`, the quadratic residues mod 7 — the structural\nclaim survives; only the assignment was wrong. **Lean caught this**, because a\npermuted certificate simply does not typecheck.\n\n**2. The divided form is FALSE in characteristic 7.** Stating the targets as\n`Tₖ = mₖ/7·L1` over a general `Field` fails — `ring` correctly refuses, since\n`7 = 0` there. Clearing the `7` gives **integer** coefficients and the result\nholds over any `CommRing`. A `Field` + `CharZero` version would also work, but the\ncleared form is strictly more general and needs no typeclass at all.\n\nThat second point is worth keeping: the `/7` that looked like the interesting\narithmetic content is exactly the part that must be cleared to state the theorem\ncorrectly.\n\n**Still not proved:** the five-term relation itself, the inversion/Landen\nextensions, and Route 8's transport (`qou-trns`). **Sum rule: verified to 80 dps,\nunproved.**\n\n### Characteristic 7: answered, and Lean-proved\n\nAsked whether the statement can be rewritten to be true in characteristic 7. It\nalready is — the cleared form holds over any `CommRing`. But it is **degenerate**\nthere, and `char_seven_forces` now proves why rather than leaving it implicit:\n\n> With `(7 : R) = 0`, the certificate combination `hA − 4·hB + 2·hC` — which\n> equals `−3·L1 + 14·L w₂ − 7·L q` identically — collapses to `−3·L1 = 0`.\n> **The hypotheses force `3·L1 = 0`.**\n\nOver a field of characteristic 7 that gives `L1 = 0` (`3` is invertible mod `7`),\nand every target reads `0 = 0`.\n\nSo the divided form cannot be rescued in characteristic 7, and for a sharper\nreason than \"`7⁻¹` does not exist\": **the hypotheses are themselves inconsistent\nwith `L1 ≠ 0` there.** The cleared form is the honest statement — true\neverywhere, with content exactly where `7` is invertible.\n\nThree theorems in `FiveTwoLevelSevenLadder.lean`, all sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`: `numerators_of_five_term`,\n`sum_of_numerators`, `char_seven_forces`.\n\n### `numerators_original_form` — the Lean now covers Route 11 end to end\n\nThe earlier theorem started from the `(0,1)` form, so the reduction itself was\nstill only on paper. `numerators_original_form` closes that: from the **original**\n`2·L wₖ + L(−wₖ)` to `mₖ·L1` (with the `7` cleared), taking the three extension\nformulas as hypotheses at the points used —\n\n    inversion at w₁ > 1 (with 1/w₁ = 1 − w₂),\n    Landen at −w₁, −w₂, w₃  (images q, r, 1 − w₂),\n    s = −w₃, already in (0,1)\n\nplus reflection and the three five-term instances.\n\n**Checked for vacuity before committing.** A theorem with unsatisfiable\nhypotheses proves nothing, so all nine were evaluated against the real Rogers `L`\nat the actual `wₖ`: every one holds to `≤ 3.4e-41`, and the conclusions\n`7(2L wₖ + L(−wₖ)) = mₖ·L1` hold to `≤ 5.5e-40`. The hypotheses are satisfiable\nand the statement has content.\n\nFour theorems now, all sorry-free, axioms `[propext, Classical.choice, Quot.sound]`:\n`numerators_of_five_term`, `numerators_original_form`, `sum_of_numerators`,\n`char_seven_forces`.\n\n---\n\n## 2026-08-08 — CLOSED: the numerators are proved in Lean, unconditionally\n\nThis bean's route — derive `17, 5, -1` from five-term/Abel, avoiding the Bloch\ngroup — is complete, and it did avoid the Bloch group entirely. `qou-mlbg` was\nright that Borel is out of reach; this route never needed it.\n\n```lean\nnumerators_of_root : x^3 - 2x^2 - x + 1 = 0 → 1/2 < x → x < 1 →\n  7*(2*(π²/6) + 2*L x - L (1/(2-x))) = 17*(π²/6) ∧ … ∧ …\nextended_sum      : … = π²/2\n```\n\nsorry-free, `lake` green, cross-checked numerically (residuals `< 5e-40`).\n\nTwo corrections to this bean's own record, both recorded in `qou-rstq`:\n\n* the PSLQ dead end and the Galois 3-cycle dead end stand;\n* but its advice \"derive the `Re Li₂(ζ₇^k)` half first\" was already superseded\n  by Route 11 and is now definitively moot — the numerators were derived without\n  ever evaluating `Li₂` at a root of unity.\n\n---\n\n## ⚠ 2026-08-08 — the level-7 ladder is CLASSICAL. Watson (1937).\n\nLiterature arrived (`library/arxiv-hep-th-9408113v2/9408113v2.pdf` — Kirillov, *Dilogarithm identities*,\nhep-th/9408113). **§1.2.2 gives Watson's relations**, and they are this lane's.\n\nKirillov: let `α, −β, −1/γ` be the roots of `x³ + 2x² − x − 1 = 0`, with\n`α = ½sec(2π/7)`, `β = ½sec(π/7)`, `γ = 2cos(3π/7)`. Then\n\n    L(α) − L(α²) = (1/7)·L(1)\n    2L(β) + L(β²) = (10/7)·L(1)\n    2L(γ) + L(γ²) = (8/7)·L(1)\n\nUnder `x ↦ −x` his cubic **is** `x³ − 2x² − x + 1`, ours, and\n\n    α = −w₃,   β = w₂,   γ = 1/w₁\n\nverified to `1e-30` (`qbeta_5two_route18_watson_classical_probe.py`, 6 gates).\n\n**So `numerators_of_root` formalizes a known identity family.** The\n`(17, 5, −1)/7` are different combinations of the same `L`-values in the same\nfield `ℚ(ζ₇)⁺`, with the same denominator 7. This bean, and the commits behind\nit, presented the numerators as \"DERIVED\" with a tacit implication of novelty.\n**That implication was wrong and is withdrawn.**\n\n### What remains this lane's\n\n* **The route.** Kirillov proves accessibility from the **duplication formula**;\n  this lane derived it from the **five-term relation**. Genuinely different.\n* **The formalization.** Watson, Loxton, Lewin, Kirillov and Zagier all work on\n  paper. `rogersL_fiveTerm`, `numerators_of_root`, `extended_sum` are sorry-free\n  Lean, which the literature does not provide.\n\nBoth are worth having. Neither is a new theorem.\n\n### Two further confirmations from Zagier (`library/the-dilogarithm-function-*.pdf`)\n\n* **`FiveTwoRogersExtend.extend` is Zagier's definition verbatim** — `L(0)=0`,\n  `L(1)=π²/6`, `L(x)=2L(1)−L(1/x)` for `x>1`, `L(x)=−L(x/(x−1))` for `x<0`.\n  Route 13's repair was the standard one; now checked against the source rather\n  than from memory.\n* **`hasDerivAt_rogersL` is Zagier's `L′(x)` verbatim**, and he names exactly\n  that formula as the route to \"these and all other functional equations\" —\n  which is how Abel was proved here. The method was right for the documented\n  reason."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fivt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Prove the three numerators 17, 5, −1 by five-term/Abel — the route that AVOIDS the Bloch group</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fivt--prove-the-three-numerators-by-five-term-avoiding-bloch.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fivt--prove-the-three-numerators-by-five-term-avoiding-bloch.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fivt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T18:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:07:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The target</h2>
+<p>From <code>qou-b7cy</code> (Route 9), verified at 100 dps with residuals <code>~1e-101</code>, with
+<code>wₖ = 1 + 2cos(2πk/7)</code> a root of <code>w³ − 2w² − w + 1</code>:</p>
+<pre><code>Re[2L(wₖ) + L(−wₖ)]  =  mₖ · π²/42  =  (mₖ/7) · L(1),    m = (17, 5, −1)
+</code></pre>
+<p><code>L</code> = Rogers dilogarithm. <code>Σ mₖ = 21</code>, <code>21/42 = 1/2</code>, which is Route 8's target
+and hence the 5₂ sum rule. Denominator <code>42</code> verified minimal (all <code>d &#x3C; 400</code> at
+<code>1e-60</code>).</p>
+<p><strong>Prove these three values.</strong> That is the entire remaining mathematical content
+of the sum rule.</p>
+<h2>Why this bean, and not "formalize Borel"</h2>
+<p><code>qou-mlbg</code> surveys Mathlib at the pinned rev and finds <strong>zero</strong> files mentioning
+Bloch groups, the Borel regulator, polylogarithms, Rogers, or Steinberg, and no
+<code>KTheory</code> directory at all. The Bloch–Borel argument of <code>qou-b7cy</code> is
+<em>explanatory</em>: it tells you the values are rational and why. <strong>It is not a path
+to a Lean proof</strong> — item 4 of that bean's roast (algebraic K-theory of number
+fields + Borel's rank theorem) is a multi-year Mathlib project.</p>
+<p>This route needs strictly less:</p>
+<ul>
+<li>a <strong>real</strong> <code>Li₂</code> on the relevant range — <strong>QOU already has one</strong>
+(<code>QOU.Archimedean.LiTwo</code>, with <code>LiTwo_reflection'</code> sorry-free on <code>(0,1)</code>),</li>
+<li>the Rogers <code>L</code> and its functional equations,</li>
+<li>no Bloch group, no K-theory, no Borel.</li>
+</ul>
+<h2>What is already in hand</h2>
+<ul>
+<li><strong>Reflection</strong> <code>L(z) + L(1−z) = L(1) = π²/6</code> — the QOU <code>LiTwo_reflection'</code> is
+exactly this shape on <code>(0,1)</code>.</li>
+<li><strong>Duplication</strong> <code>L(z²) = 2L(z) + 2L(−z)</code> — verified exactly per embedding
+(<code>qou-b7cy</code>), so <code>2L(w) + L(−w) = L(w) + ½L(w²)</code>. Either form may be the
+easier target.</li>
+<li><strong>The algebraic relation</strong> <code>(1 − w)²(1 + w) = w²</code>, now <strong>Lean-proved
+sorry-free</strong> in <code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code> (<code>bloch_key</code>), and in
+the sharp form <code>bloch_poly</code>: the relation <em>is</em> the minimal polynomial. This is
+exactly the shape that generates Y-system / Frenkel–Szenes dilogarithm
+identities, which is the natural source of <code>mₖ/7</code> values.</li>
+<li><code>w</code>, <code>1−w</code>, <code>1+w</code> are all <strong>units</strong> of <code>ℚ(ζ₇)⁺</code> (norms <code>−1, −1, +1</code>), with
+minimal polynomials <code>w³−2w²−w+1</code>, <code>u³−u²−2u+1</code>, <code>v³−5v²+6v−1</code> — the latter two
+Lean-proved (<code>minpoly_one_sub</code>, <code>minpoly_one_add</code>).</li>
+</ul>
+<h2>⚠ Branch care — do not skip</h2>
+<p>Only <code>w₂ = 0.5549…</code> lies in <code>(0,1)</code>. <code>w₁ = 2.2469… > 1</code> and <code>w₃ = −0.8019… &#x3C; 0</code>,
+so <code>Li₂</code> there is off the standard Rogers range and the <em>real part</em> is what the
+identity is about. Any five-term manipulation must track which branch each term
+sits on. <strong>Related recorded failure:</strong> in <code>qou-b7cy</code> a per-embedding formula
+<code>V − L(ξ) = iπ·log[(1−w)/w]</code> was tried and is <strong>FALSE</strong> — it fails at two of the
+three embeddings on exactly these grounds, while the <em>sum</em> is exact. Expect the
+same trap here.</p>
+<h2>Suggested attack</h2>
+<ol>
+<li>Reduce <code>2L(w) + L(−w)</code> to <code>L(w) + ½L(w²)</code> by duplication, then rewrite <code>w²</code>
+as <code>(1−w)²(1+w)</code> and look for a five-term configuration in <code>w</code>, <code>1−w</code>, <code>1+w</code>
+— all units, all with known minimal polynomials.</li>
+<li>Compare against the classical level-7 ladder literature (Watson's identities;
+Loxton; the <code>A₂</code>/Y-system tables). Denominators of <code>7</code> in units of <code>L(1)</code> are
+that literature's signature. <strong><code>qou-g2wr</code> established GGM/GGMW do NOT contain
+this</strong> — look at the ladder literature, not the resurgence papers.</li>
+<li>Only after a paper proof exists, formalize — and note the branch handling will
+need the complex <code>Li₂</code> unless the argument is arranged to stay real, which is
+worth designing for from the start (it would dodge <code>qou-ph1k</code>/<code>qou-gkco</code> too).</li>
+</ol>
+<h2>Honest prior</h2>
+<p>Nine routes tried on the parent bean; seven refuted, two reductions. This is the
+first target that is a <strong>finite, explicit, classical-shaped</strong> statement rather
+than an opaque constant — but "classical-shaped" is not "done", and the branch
+structure is exactly where the last two attempts broke.</p>
+<p><strong>Sum rule status: verified to 80 dps, unproved.</strong></p>
+<h2>Refs</h2>
+<ul>
+<li>parent <code>qou-0yqu</code>; <code>qou-b7cy</code> (Route 9), <code>qou-8v3k</code> (Route 8), <code>qou-mlbg</code> (the gap survey)</li>
+<li><code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code> — the Lean-proved algebra</li>
+<li>PR #4658</li>
+</ul>
+<hr>
+<h2>2026-08-07 — MECHANISM IDENTIFIED: the numerators are a Bernoulli <code>B₂</code></h2>
+<p>Probe <code>computations/probes/qbeta_5two_route10_kubert_distribution_probe.py</code>,
+witness <code>computations/qbeta-5two-route10-kubert-distribution.witness.json</code>,
+6 gates at 60 dps, all pass.</p>
+<p><strong>The three numerators are not three constants.</strong> They are a quadratic in <code>k</code>:</p>
+<pre><code>mₖ = 3k² − 21k + 35        (and k ↦ 7−k symmetric, as cos(2πk/7) demands)
+</code></pre>
+<p>and that quadratic is a <strong>Bernoulli polynomial</strong>: <code>mₖ/7 = 21·B₂(k/7) + 3/2</code>
+with <code>B₂(x) = x² − x + 1/6</code>.</p>
+<p><code>B₂</code> is the Fourier signature of the dilogarithm at roots of unity —
+<code>Σₙ cos(2πnx)/n² = π²B₂(x)</code>, i.e. <strong><code>Re Li₂(ζ₇^k) = π²·B₂(k/7)</code></strong> (gate G2,
+verified to 1e-61). And <code>wₖ = ζ₇^k + ζ₇^{−k} + 1</code> exactly (G3).</p>
+<p>So the entire remaining content of the 5₂ sum rule is one <strong>distribution
+relation</strong>:</p>
+<blockquote>
+<p><code>Re[2·L(wₖ) + L(−wₖ)] = (7/2)·Re Li₂(ζ₇^k) + π²/4</code>,  <code>wₖ = ζ₇^k + ζ₇^{−k} + 1</code></p>
+</blockquote>
+<h3>Why this reframing is worth more than the numerators themselves</h3>
+<ol>
+<li><strong>It kills the "fitted" objection.</strong> <code>17, 5, −1</code> looked like three lucky
+integers. They are one Bernoulli polynomial evaluated at <code>k/7</code>. Nothing is
+fitted.</li>
+<li><strong>The hard-looking half is the elementary half.</strong> <code>Re Li₂(ζ₇^k) = π²B₂(k/7)</code>
+is the cosine Fourier series of <code>B₂</code> — real analysis and <code>Cl₂</code>, <strong>no complex
+<code>Li₂</code> continuation</strong>. So this side does <em>not</em> depend on <code>qou-clx8</code>/<code>qou-ph1k</code>,
+and the corpus already has the <code>Cl₂</code> infrastructure from #4666
+(<code>summable_clausen</code>, <code>Cl_2_duplication</code>, <code>Cl_2_neg</code>, <code>Cl_2_add_two_pi</code> in
+<code>QOU/Archimedean/BlochWignerLobachevsky.lean</code>).</li>
+<li><strong>It names the object.</strong> "Prove three integers" becomes "prove a distribution
+relation" — Kubert / multiplication-relation territory, with standard
+technique, rather than a coincidence to be explained.</li>
+</ol>
+<p>Note the pleasing symmetry with Route 4: that route <em>died</em> on the Kubert relation
+(six new unknowns for one relation, applied at <code>Li₂(y²) = Li₂((1−y)³)</code>). The same
+machinery reappears here in a form that nets positive, because Route 8 first
+moved the problem to a field where the roots of unity are the natural arguments.</p>
+<h3>⚠ Still not a proof</h3>
+<p>The distribution relation is <strong>verified, not derived</strong> — same status as
+everything upstream. <strong>Sum rule: verified to 80 dps, unproved.</strong></p>
+<h3>Next</h3>
+<p>Derive the relation. The <code>Re Li₂(ζ₇^k) = π²B₂(k/7)</code> half is standard and should
+be attacked first, in <code>Cl₂</code> terms, since it is both the easier half and the one
+already supported in the corpus. The remaining step then relates <code>L</code> at the real
+unit <code>ζ₇^k + ζₜ^{−k} + 1</code> to <code>Li₂</code> at <code>ζ₇^k</code> — which is where the actual
+multiplication relation lives.</p>
+<h3>2026-08-07 (later) — two structural facts for the derivation, and one honest negative</h3>
+<p>Gates <strong>G7</strong>, <strong>G8</strong> added to the Route-10 probe.</p>
+<p><strong>G7 — the cyclotomic dictionary.</strong> Every object a derivation needs, in <code>ζ = ζ₇</code>:</p>
+<pre><code>w   = 1 + ζ^k + ζ^{−k}  =  ζ^{−k}·(1 − ζ^{3k})/(1 − ζ^k)  =  sin(3πk/7)/sin(πk/7)
+w²  = (1 + ζ^k + ζ^{2k})(1 + ζ^{−k} + ζ^{−2k})
+1−w = −(ζ^k + ζ^{−k})
+1+w = 4cos²(πk/7)
+</code></pre>
+<p>So <code>w</code> is a <strong>ratio of cyclotomic numbers</strong> and <code>w²</code> is a norm — which is why
+<code>w</code>, <code>1−w</code>, <code>1+w</code> are units, and why the distribution relation is the right
+frame.</p>
+<p><strong>G8 — the Galois action is an order-3 Möbius map.</strong> <code>1/wₖ = 1 − w_{k+1}</code>
+cyclically, i.e. <code>w_{k+1} = 1 − 1/wₖ = T(wₖ)</code> with <code>T(x) = (x−1)/x</code>, <code>T³ = id</code>
+(all verified to <code>~1e-61</code>). <strong>The three embeddings are a single <code>T</code>-orbit</strong>, so
+the cyclic Galois group of ℚ(ζ₇)⁺ acts as the classical order-3 map whose Rogers
+cocycle is the Landen/inversion relation.</p>
+<p><strong>⚠ The honest negative, recorded so nobody mistakes the coincidence for a
+derivation:</strong> the <code>T</code>-orbit sum <code>Re[L(w) + L(Tw) + L(T²w)]</code> is the <em>same</em> for all
+three <code>k</code> (it is one orbit) and is <strong>irrational</strong> — <code>0.27318…·π²</code>. So the 3-cycle
+<strong>alone does not produce the rational value</strong>. The rational combination is
+<code>2[w] + [−w]</code>, which is <em>not</em> the orbit sum. The Möbius structure is real and
+probably load-bearing, but it is not by itself the proof.</p>
+<p><strong>Still: verified to 80 dps, unproved.</strong> The derivation is not done.</p>
+<hr>
+<h2>✅ 2026-08-07 — DERIVED. The three numerators follow from the five-term relation.</h2>
+<p>Probe <code>computations/probes/qbeta_5two_route11_fiveterm_certificate_probe.py</code>,
+witness <code>computations/qbeta-5two-route11-fiveterm-certificate.witness.json</code>,
+6 gates, all pass. <strong>This bean's stated goal is met.</strong></p>
+<h3>Step 1 — reduce to <code>(0,1)</code></h3>
+<p>Only <code>w₂</code> lies in <code>(0,1)</code>. Using the three standard extensions of the real
+Rogers dilogarithm — each <strong>verified on generic points, not just our <code>w</code>s</strong>:</p>
+<pre><code>reflection  L(x) + L(1−x)     = L(1) = π²/6     (0 &#x3C; x &#x3C; 1)
+inversion   L(x) + L(1/x)     = 2·L(1)          (x > 1)
+Landen      L(x) + L(x/(x−1)) = 0               (x &#x3C; 0)
+</code></pre>
+<p>everything reduces. With <code>a = L(w₂)</code>, <code>q = w₁/(1+w₁)</code>, <code>r = w₂/(1+w₂)</code>, <code>s = −w₃</code>
+(and the pleasant accident <code>1/w₁ = w₃/(w₃−1) = 1−w₂</code>), the targets become, in the
+basis <code>[L(1), a, L(q), L(r), L(s)]</code>:</p>
+<pre><code>T₁ = (−3/7,  2, −1,  0, 0)      T₂ = (−5/7, 2, 0, −1, 0)      T₃ = (−13/7, 2, 0, 0, 1)
+</code></pre>
+<h3>Step 2 — the argument set is CLOSED under the five-term relation</h3>
+<p><code>{w₂, q, r, s}</code> plus reflections is closed; <strong>15</strong> closed instances exist, of
+which three are independent:</p>
+<pre><code>R₁ (x=y=w₂)      : 2L(w₂) − L(1−q) − 2L(r)                  = 0
+R₂ (x=1−w₂, y=q) : L(1−w₂) + L(q) − L(1−q) − L(1−s) − L(w₂) = 0
+R₃ (x=w₂,  y=s)  : L(w₂) + L(s) − L(1−w₂) − L(1−s) − L(1−r) = 0
+</code></pre>
+<h3>Step 3 — the certificate (exact <code>Fraction</code> arithmetic)</h3>
+<pre><code>T₁ = (2·R₁ − 4·R₂ + 1·R₃)/7
+T₂ = (1·R₁ − 2·R₂ + 4·R₃)/7
+T₃ = (4·R₁ − 1·R₂ + 2·R₃)/7
+</code></pre>
+<p><code>rank(R) = rank(R ∪ T) = 3</code>. The coefficient triples are cyclic shifts of
+<strong><code>(1, 2, 4)</code> — the quadratic residues mod 7 — and that <code>1/7</code> is exactly where
+the <code>mₖ/7</code> denominators come from.</strong> The level-7 structure is visible in the
+certificate itself.</p>
+<h3>⚠ What this does and does not settle</h3>
+<p><strong>Derived:</strong> the three numerators <code>17, 5, −1</code>. Not fitted, not verified-only.</p>
+<p><strong>NOT thereby proved: the sum rule.</strong> The chain still runs through <strong>Route 8's
+analytic transport</strong> — the envelope theorem along GGM's deformation plus the
+branch integer <code>k = 0</code> on <code>|x| = 1</code>, which is <em>argued</em> (integrality + local
+constancy on a collision-free arc) but <strong>not proved</strong>. <strong>That is now the weakest
+link, and it is analytic rather than arithmetic</strong> — a different kind of gap from
+the one this bean opened against.</p>
+<p>Also: the three extension formulas are verified on generic points here, not
+derived. They are standard, but this probe does not prove them.</p>
+<h3>A dead end worth recording</h3>
+<p>Before finding the certificate, PSLQ over <code>[L1, a, L(q), L(r), L(s)]</code> returned
+<code>[−4, 4, −3, 4, 3]</code>. <strong>That relation is a linear consequence of the three targets
+and carries no new information</strong> — the <code>a</code> coefficient cancels (<code>4−6+8−6 = 0</code>) and
+the remainder is <code>−4L(1) + 28π²/42 ≡ 0</code>. Numerical relation-hunting on this basis
+will keep rediscovering it. The five-term closure is what actually supplies
+independent equations.</p>
+<p><strong>Next, and it is now the only mathematical gap:</strong> make Route 8's transport
+rigorous — see <code>qou-8v3k</code>.</p>
+<hr>
+<h2>✅ 2026-08-07 — Route 11's certificate is now LEAN-PROVED, sorry-free</h2>
+<p><code>QOU/QBeta/FiveTwoLevelSevenLadder.lean</code>, built in-tree (707 jobs), axioms
+<code>[propext, Classical.choice, Quot.sound]</code>, zero <code>sorry</code>:</p>
+<table>
+<thead>
+<tr>
+<th>theorem</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numerators_of_five_term</code></td>
+<td>the three targets, from three five-term instances + reflection</td>
+</tr>
+<tr>
+<td><code>sum_of_numerators</code></td>
+<td>their sum, <code>21·L1</code> — Route 8's target, hence the sum rule</td>
+</tr>
+</tbody>
+</table>
+<p><code>L</code> is <strong>abstract</strong> and reflection is an explicit hypothesis — the same style as
+the corpus's <code>FiveTwoSaddleSumRule.lean</code>. So this depends on <strong>no</strong> dilogarithm
+implementation, not on <code>qou-clx8</code>, and not on the Bloch group.</p>
+<h3>Two corrections the formalisation forced</h3>
+<p><strong>1. My R-labels were permuted against the certificate coefficients.</strong> The
+<code>span.py</code> search returned rows in the order <code>[R₃, R₂, R₁]</code> relative to the labels
+used in the write-up, so the published triples <code>(2,−4,1)/7</code> etc. were attached to
+the wrong instances. Re-derived against the labels:</p>
+<pre><code>7·T₁ =   hA − 4·hB + 2·hC
+7·T₂ = 4·hA − 2·hB +   hC
+7·T₃ = 2·hA −   hB + 4·hC
+</code></pre>
+<p>Still cyclic shifts of <code>(1,2,4)</code>, the quadratic residues mod 7 — the structural
+claim survives; only the assignment was wrong. <strong>Lean caught this</strong>, because a
+permuted certificate simply does not typecheck.</p>
+<p><strong>2. The divided form is FALSE in characteristic 7.</strong> Stating the targets as
+<code>Tₖ = mₖ/7·L1</code> over a general <code>Field</code> fails — <code>ring</code> correctly refuses, since
+<code>7 = 0</code> there. Clearing the <code>7</code> gives <strong>integer</strong> coefficients and the result
+holds over any <code>CommRing</code>. A <code>Field</code> + <code>CharZero</code> version would also work, but the
+cleared form is strictly more general and needs no typeclass at all.</p>
+<p>That second point is worth keeping: the <code>/7</code> that looked like the interesting
+arithmetic content is exactly the part that must be cleared to state the theorem
+correctly.</p>
+<p><strong>Still not proved:</strong> the five-term relation itself, the inversion/Landen
+extensions, and Route 8's transport (<code>qou-trns</code>). <strong>Sum rule: verified to 80 dps,
+unproved.</strong></p>
+<h3>Characteristic 7: answered, and Lean-proved</h3>
+<p>Asked whether the statement can be rewritten to be true in characteristic 7. It
+already is — the cleared form holds over any <code>CommRing</code>. But it is <strong>degenerate</strong>
+there, and <code>char_seven_forces</code> now proves why rather than leaving it implicit:</p>
+<blockquote>
+<p>With <code>(7 : R) = 0</code>, the certificate combination <code>hA − 4·hB + 2·hC</code> — which
+equals <code>−3·L1 + 14·L w₂ − 7·L q</code> identically — collapses to <code>−3·L1 = 0</code>.
+<strong>The hypotheses force <code>3·L1 = 0</code>.</strong></p>
+</blockquote>
+<p>Over a field of characteristic 7 that gives <code>L1 = 0</code> (<code>3</code> is invertible mod <code>7</code>),
+and every target reads <code>0 = 0</code>.</p>
+<p>So the divided form cannot be rescued in characteristic 7, and for a sharper
+reason than "<code>7⁻¹</code> does not exist": <strong>the hypotheses are themselves inconsistent
+with <code>L1 ≠ 0</code> there.</strong> The cleared form is the honest statement — true
+everywhere, with content exactly where <code>7</code> is invertible.</p>
+<p>Three theorems in <code>FiveTwoLevelSevenLadder.lean</code>, all sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>: <code>numerators_of_five_term</code>,
+<code>sum_of_numerators</code>, <code>char_seven_forces</code>.</p>
+<h3><code>numerators_original_form</code> — the Lean now covers Route 11 end to end</h3>
+<p>The earlier theorem started from the <code>(0,1)</code> form, so the reduction itself was
+still only on paper. <code>numerators_original_form</code> closes that: from the <strong>original</strong>
+<code>2·L wₖ + L(−wₖ)</code> to <code>mₖ·L1</code> (with the <code>7</code> cleared), taking the three extension
+formulas as hypotheses at the points used —</p>
+<pre><code>inversion at w₁ > 1 (with 1/w₁ = 1 − w₂),
+Landen at −w₁, −w₂, w₃  (images q, r, 1 − w₂),
+s = −w₃, already in (0,1)
+</code></pre>
+<p>plus reflection and the three five-term instances.</p>
+<p><strong>Checked for vacuity before committing.</strong> A theorem with unsatisfiable
+hypotheses proves nothing, so all nine were evaluated against the real Rogers <code>L</code>
+at the actual <code>wₖ</code>: every one holds to <code>≤ 3.4e-41</code>, and the conclusions
+<code>7(2L wₖ + L(−wₖ)) = mₖ·L1</code> hold to <code>≤ 5.5e-40</code>. The hypotheses are satisfiable
+and the statement has content.</p>
+<p>Four theorems now, all sorry-free, axioms <code>[propext, Classical.choice, Quot.sound]</code>:
+<code>numerators_of_five_term</code>, <code>numerators_original_form</code>, <code>sum_of_numerators</code>,
+<code>char_seven_forces</code>.</p>
+<hr>
+<h2>2026-08-08 — CLOSED: the numerators are proved in Lean, unconditionally</h2>
+<p>This bean's route — derive <code>17, 5, -1</code> from five-term/Abel, avoiding the Bloch
+group — is complete, and it did avoid the Bloch group entirely. <code>qou-mlbg</code> was
+right that Borel is out of reach; this route never needed it.</p>
+<pre><code class="language-lean">numerators_of_root : x^3 - 2x^2 - x + 1 = 0 → 1/2 &#x3C; x → x &#x3C; 1 →
+  7*(2*(π²/6) + 2*L x - L (1/(2-x))) = 17*(π²/6) ∧ … ∧ …
+extended_sum      : … = π²/2
+</code></pre>
+<p>sorry-free, <code>lake</code> green, cross-checked numerically (residuals <code>&#x3C; 5e-40</code>).</p>
+<p>Two corrections to this bean's own record, both recorded in <code>qou-rstq</code>:</p>
+<ul>
+<li>the PSLQ dead end and the Galois 3-cycle dead end stand;</li>
+<li>but its advice "derive the <code>Re Li₂(ζ₇^k)</code> half first" was already superseded
+by Route 11 and is now definitively moot — the numerators were derived without
+ever evaluating <code>Li₂</code> at a root of unity.</li>
+</ul>
+<hr>
+<h2>⚠ 2026-08-08 — the level-7 ladder is CLASSICAL. Watson (1937).</h2>
+<p>Literature arrived (<code>library/arxiv-hep-th-9408113v2/9408113v2.pdf</code> — Kirillov, <em>Dilogarithm identities</em>,
+hep-th/9408113). <strong>§1.2.2 gives Watson's relations</strong>, and they are this lane's.</p>
+<p>Kirillov: let <code>α, −β, −1/γ</code> be the roots of <code>x³ + 2x² − x − 1 = 0</code>, with
+<code>α = ½sec(2π/7)</code>, <code>β = ½sec(π/7)</code>, <code>γ = 2cos(3π/7)</code>. Then</p>
+<pre><code>L(α) − L(α²) = (1/7)·L(1)
+2L(β) + L(β²) = (10/7)·L(1)
+2L(γ) + L(γ²) = (8/7)·L(1)
+</code></pre>
+<p>Under <code>x ↦ −x</code> his cubic <strong>is</strong> <code>x³ − 2x² − x + 1</code>, ours, and</p>
+<pre><code>α = −w₃,   β = w₂,   γ = 1/w₁
+</code></pre>
+<p>verified to <code>1e-30</code> (<code>qbeta_5two_route18_watson_classical_probe.py</code>, 6 gates).</p>
+<p><strong>So <code>numerators_of_root</code> formalizes a known identity family.</strong> The
+<code>(17, 5, −1)/7</code> are different combinations of the same <code>L</code>-values in the same
+field <code>ℚ(ζ₇)⁺</code>, with the same denominator 7. This bean, and the commits behind
+it, presented the numerators as "DERIVED" with a tacit implication of novelty.
+<strong>That implication was wrong and is withdrawn.</strong></p>
+<h3>What remains this lane's</h3>
+<ul>
+<li><strong>The route.</strong> Kirillov proves accessibility from the <strong>duplication formula</strong>;
+this lane derived it from the <strong>five-term relation</strong>. Genuinely different.</li>
+<li><strong>The formalization.</strong> Watson, Loxton, Lewin, Kirillov and Zagier all work on
+paper. <code>rogersL_fiveTerm</code>, <code>numerators_of_root</code>, <code>extended_sum</code> are sorry-free
+Lean, which the literature does not provide.</li>
+</ul>
+<p>Both are worth having. Neither is a new theorem.</p>
+<h3>Two further confirmations from Zagier (<code>library/the-dilogarithm-function-*.pdf</code>)</h3>
+<ul>
+<li><strong><code>FiveTwoRogersExtend.extend</code> is Zagier's definition verbatim</strong> — <code>L(0)=0</code>,
+<code>L(1)=π²/6</code>, <code>L(x)=2L(1)−L(1/x)</code> for <code>x>1</code>, <code>L(x)=−L(x/(x−1))</code> for <code>x&#x3C;0</code>.
+Route 13's repair was the standard one; now checked against the source rather
+than from memory.</li>
+<li><strong><code>hasDerivAt_rogersL</code> is Zagier's <code>L′(x)</code> verbatim</strong>, and he names exactly
+that formula as the route to "these and all other functional equations" —
+which is how Abel was proved here. The method was right for the documented
+reason.</li>
+</ul>
+
+</section>
+</body>
+</html>

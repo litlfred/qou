@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace (qou-m45w)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m45w",
+  "dcterms:title": "per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T20:31:47Z",
+  "dcterms:modified": "2026-11-29T10:26:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m45w--per-generator-v-hat-3a-re-buckets-the-interleaved.md"
+  },
+  "dcterms:description": "## Finding (2026-11-27, PR #9670)\n\n`computations/mass_at_3A_proper.py::per_generator_V_hat_3A` buckets each word's\nfactors by generator (`word_by_gen[g].append((c, d))`) and then multiplies each\nbucket into a single `α_i σ_i + β_i`. So `V̂_i` is computed on the **grouped** word.\n`binding_block_multiplicative.py` then uses `v_p = V^p_0 · V^p_1` and\n`v_n = V^n_0 · V^n_1`.\n\nUnder convention D, `V̂_i = α_i z + β_i`. Lean (`QOU.BraidKnot.tr_block_word`, PR\n#9670) proves that `V̂_0 V̂_1` is the Markov trace of the **ascending regrouped**\nblock word `W_0 W_1`, not of the interleaved word. The interleaving matters:\n`tr(σ₁σ₂σ₁σ₂) − tr(σ₁²σ₂²) = z² − hz − 1 = −(q⁴+q²+1)/(q²+1)²`, which is never zero.\nThe intra-nucleon word was fixed to be built interleaved in `nucleon_word_letters`\n(bean `qou-hu1f`, 2026-09-05; the comment there gives 82 % at q₀ for `σ₀³σ₁⁻³`\nagainst `(σ₀σ₁⁻¹)³`). The per-generator V̂ path re-buckets that interleaved word,\nwhich undoes the fix on this path. This is the same kind of artifact that\n`qou-4383` hunted, at a site that audit's fingerprints do not cover.\n\n## Fix (derived, no fitting)\n\nReplace `v = V̂_0 V̂_1` by the Markov trace of the block's interleaved word,\n`tr(wordVal 0 w)` (Lean `tr_blockProd_pn`: the vacuum trace is\n`tr(w_p)^Z · tr(w_n)^N` with each block read at offset 0). Then re-run\n`binding_block_multiplicative.py`, `binding_via_interface_knot.py` and the\nwitnesses downstream, and report how far the numbers move.\n\nMeasure first: compute `tr(w_p)` exactly (sympy ℚ(q), or mpf at q₀) against the\ngrouped `V̂_0 V̂_1`. A difference of zero would mean the words commute\ngenerator-wise. That is not expected.\n\n## 2026-11-27 — fixed in PR #9694 (head 10a20aeed52)\n\n`binding_block_multiplicative.py` v_p, v_n are now the convention-D trace of the block word as laid down (exact TL sweep): 0.629328402202921918 / 0.475133517155682213. These equal the Lean trP / trN. They were 0.7084 / 0.6004 (grouped word, normalized Plancherel). New witness checks: trP, trN, and the whole free deuteron trace equals v_p·v_n (tr_blockProd_pn at Z = N = 1), tolerance 1e-40.\n\nBefore → after, B (T1+T2+T3, MeV): ²H 3.146 → 3.047, ³H 7.650 → 7.561, ⁴He 14.117 → 14.046, ¹²C 135.994 → 135.990, ⁵⁶Fe unchanged. T1 moves a lot (²H 0.425 → 0.299), but B is dominated by the T2/T3 dilogarithm terms.\n\nStill open: T2/T3 read per-generator V̂ under weight_scheme=\"normalized_plancherel\", which is not a Markov trace, so T1 (convention D) and T2/T3 (Plancherel) now use different traces. Not changed here.\n\n2026-11-28 (merge-steward): PR #10004 (`AlphaSeniorityPreformation.lean` 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on `origin/main` (`ef0b7571363f020ecc4cb69a0c66b14e42c96c88`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-m45w/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m45w--per-generator-v-hat-3a-re-buckets-the-interleaved.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m45w--per-generator-v-hat-3a-re-buckets-the-interleaved.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m45w</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-27T20:31:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:30Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Finding (2026-11-27, PR #9670)</h2>
+<p><code>computations/mass_at_3A_proper.py::per_generator_V_hat_3A</code> buckets each word's
+factors by generator (<code>word_by_gen[g].append((c, d))</code>) and then multiplies each
+bucket into a single <code>α_i σ_i + β_i</code>. So <code>V̂_i</code> is computed on the <strong>grouped</strong> word.
+<code>binding_block_multiplicative.py</code> then uses <code>v_p = V^p_0 · V^p_1</code> and
+<code>v_n = V^n_0 · V^n_1</code>.</p>
+<p>Under convention D, <code>V̂_i = α_i z + β_i</code>. Lean (<code>QOU.BraidKnot.tr_block_word</code>, PR
+#9670) proves that <code>V̂_0 V̂_1</code> is the Markov trace of the <strong>ascending regrouped</strong>
+block word <code>W_0 W_1</code>, not of the interleaved word. The interleaving matters:
+<code>tr(σ₁σ₂σ₁σ₂) − tr(σ₁²σ₂²) = z² − hz − 1 = −(q⁴+q²+1)/(q²+1)²</code>, which is never zero.
+The intra-nucleon word was fixed to be built interleaved in <code>nucleon_word_letters</code>
+(bean <code>qou-hu1f</code>, 2026-09-05; the comment there gives 82 % at q₀ for <code>σ₀³σ₁⁻³</code>
+against <code>(σ₀σ₁⁻¹)³</code>). The per-generator V̂ path re-buckets that interleaved word,
+which undoes the fix on this path. This is the same kind of artifact that
+<code>qou-4383</code> hunted, at a site that audit's fingerprints do not cover.</p>
+<h2>Fix (derived, no fitting)</h2>
+<p>Replace <code>v = V̂_0 V̂_1</code> by the Markov trace of the block's interleaved word,
+<code>tr(wordVal 0 w)</code> (Lean <code>tr_blockProd_pn</code>: the vacuum trace is
+<code>tr(w_p)^Z · tr(w_n)^N</code> with each block read at offset 0). Then re-run
+<code>binding_block_multiplicative.py</code>, <code>binding_via_interface_knot.py</code> and the
+witnesses downstream, and report how far the numbers move.</p>
+<p>Measure first: compute <code>tr(w_p)</code> exactly (sympy ℚ(q), or mpf at q₀) against the
+grouped <code>V̂_0 V̂_1</code>. A difference of zero would mean the words commute
+generator-wise. That is not expected.</p>
+<h2>2026-11-27 — fixed in PR #9694 (head 10a20aeed52)</h2>
+<p><code>binding_block_multiplicative.py</code> v_p, v_n are now the convention-D trace of the block word as laid down (exact TL sweep): 0.629328402202921918 / 0.475133517155682213. These equal the Lean trP / trN. They were 0.7084 / 0.6004 (grouped word, normalized Plancherel). New witness checks: trP, trN, and the whole free deuteron trace equals v_p·v_n (tr_blockProd_pn at Z = N = 1), tolerance 1e-40.</p>
+<p>Before → after, B (T1+T2+T3, MeV): ²H 3.146 → 3.047, ³H 7.650 → 7.561, ⁴He 14.117 → 14.046, ¹²C 135.994 → 135.990, ⁵⁶Fe unchanged. T1 moves a lot (²H 0.425 → 0.299), but B is dominated by the T2/T3 dilogarithm terms.</p>
+<p>Still open: T2/T3 read per-generator V̂ under weight_scheme="normalized_plancherel", which is not a Markov trace, so T1 (convention D) and T2/T3 (Plancherel) now use different traces. Not changed here.</p>
+<p>2026-11-28 (merge-steward): PR #10004 (<code>AlphaSeniorityPreformation.lean</code> 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on <code>origin/main</code> (<code>ef0b7571363f020ecc4cb69a0c66b14e42c96c88</code>).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

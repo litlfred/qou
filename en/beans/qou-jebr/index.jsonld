@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jebr",
+  "dcterms:title": "Can within-generator non-commutativity carry a quadratic? Pin the transfer-matrix convention first",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T20:43:03Z",
+  "dcterms:modified": "2026-09-04T20:45:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jebr--can-within-generator-non-commutativity-carry-a-qua.md"
+  },
+  "dcterms:description": "Opened 2026-09-04 to clean up after a retracted test, and **closed negative the\nsame day**. Probe: `no_within_generator_noncommutativity_probe` (6/6).\n\n## The convention, pinned first this time\n\n`ground_state_ordering_convention_independence_probe` states it:\n`M = alpha*1 + beta*S` with `S = [[h,1],[1,0]]`, readout\n`Vhat = z*M[1][0] + M[1][1] = z*beta + alpha`.\n\nChecked against a known value **before** using it: a single crossing is\n`M = S + d*1`, giving `Vhat = z + d` — exactly the bond factor `qou-m3sh` proved\nand `ChainTraceFactor.twoStrandTrace_eq` formalises. The readout in my retracted\ntest, `z*M[0,0] + M[1,0]`, is the one in\n`computations/_deprecated/transfer_matrix_symbolic.py`; it is deprecated and does\nnot reproduce `z + d`. That single line is what the earlier error cost.\n\n## The answer: the question is empty\n\n`S^2 = hS + 1` exactly, and every crossing at a generator is `S + d`, so\n\n    [S + d1, S + d2] = 0   identically.\n\nAll crossings at one generator are polynomials in the same matrix and commute.\n**There is no within-generator non-commutativity for anything to be carried\nby.** Structural, not numerical.\n\n## What is true instead, and it is a different property\n\nThe readout is **not multiplicative** within a generator:\n\n    Vhat(AB) - Vhat(A)Vhat(B) = z*h - z^2 + 1 = (q^4+q^2+1)/(q^2+1)^2 != 0\n\nindependent of the offsets. That is the Hecke relation folding `S^2` back to\n`alpha + beta S`. Non-multiplicative is easy to mistake for non-commutative; it\nis not the same thing, and the distinction is what the original question got\nwrong.\n\n## And it still cannot make a quadratic\n\nFor a reason unrelated to either property: **every interface generator carries\nexactly one crossing** (verified for 3He, 3H, 4He, 6Li), so no within-generator\ncombination happens on a bond at all. The multi-crossing generators are the\nintra-nucleon ones (`3k`, `3k+1`), which sit inside ONE nucleon, so their factor\ndepends only on that nucleon's type. Summed that is\n`Z*(p-factor) + N*(n-factor)` — linear in the counts, never bilinear. Nothing\nwithin a generator mixes two different nucleons, and a quadratic in `N - Z`\nneeds exactly that.\n\nSo the type-two direction now closes for a **third** independent reason, on top\nof the per-partition scales and the logarithm (`qou-eqwg`).\n\n## Summary of Changes\n\n- `computations/probes/no_within_generator_noncommutativity_probe.py` (6/6,\n  float64-gate clean): convention pinned against the proved value, commutator\n  shown zero identically, the non-multiplicativity defect computed in closed\n  form, and the interface-generator crossing counts verified.\n- Nothing wired, nothing fitted, no binding claim.\n\nNot touched: `qou-bygw`, whose band generators DO span several generators and\ngenuinely fail to commute — still blocked on a modelling decision."
+}

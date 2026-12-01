@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rz8m",
+  "dcterms:title": "GAP: lean-coverage tool version drift — refresh-authors-note rewrites 97.2%->93.9% from platform version alone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T11:05:51Z",
+  "dcterms:modified": "2026-11-19T16:48:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rz8m--gap-lean-coverage-tool-version-drift-refresh-autho.md"
+  },
+  "dcterms:description": "Found during `/prepare-merge` on PR #4597\n(`claude/hypercharge-second-invariant-2026-08-02`).\n\n## Symptom\n\n`scripts/check-sidecars.sh` reports *\"authors-note Lean-coverage stats\nSTALE (proved-counts drifted)\"*. Running the prescribed fix,\n`bun run scripts/refresh-authors-note.ts`, rewrites the advertised\ncoverage **downward**:\n\n| field | committed | after refresh |\n|---|---|---|\n| `provable.sorry_free` | 684 | 661 |\n| `provable.percent_sorry_free` | 97.2 | 93.9 |\n| `provable.with_lean_file` | 699 | 698 |\n| `conjectures.class_axiomatized` | 158 | 157 |\n| `conjectures.percent_class_axiomatized` | 92.4 | **key removed** |\n| `conjectures.with_lean_file` | 168 | **key removed** |\n\n## Why this is NOT the branch's doing\n\n1. **The committed JSON carries keys the current tool no longer emits**\n   (`percent_class_axiomatized`, `conjectures.with_lean_file`). A tool\n   cannot drop keys it still writes, so the committed file was produced\n   by a *different version* of\n   `folio-assistant/scripts/lean-coverage`.\n2. **PR #4597 adds only library Lean** — `QOU/StandardModel/*.lean`\n   with no `.ts`/`.md` content-block siblings. `computeStats` counts\n   *provable content blocks*; a branch that adds zero content blocks\n   cannot move that count by 23.\n\nSo the delta measures the platform clone\n(`scripts/setup-folio-assistant.sh` → whatever `folio-assistant` HEAD\nis at the time) against whichever platform version last wrote the\ncommitted JSON — not any change in the paper.\n\nThe refresh was therefore **reverted, not committed**, on #4597:\ncommitting it would have published a false 93.9% and silently dropped\ntwo schema keys, attributing a platform-version change to this PR.\n\n## Why it matters\n\n`check-sidecars.sh` flags this on *every* branch, so every agent that\nobeys the \"resolve ⚠ before commit\" instruction will write the same\nspurious number into `authors-note.md` — the paper's own advertised\nformalisation coverage. It is a standing trap, and the first agent to\ncomply lands the regression.\n\n## Next honest step\n\n1. Pin or record the `folio-assistant` commit that produces the\n   committed `lean-coverage.json` (the qou side has no lockfile for the\n   platform clone — `setup-folio-assistant.sh` takes HEAD).\n2. Decide which tool version is canonical, regenerate once against it,\n   and commit note + JSON together.\n3. Until then, treat the `check-sidecars.sh` authors-note ⚠ as a known\n   false positive and do **not** commit the refresh from a feature\n   branch.\n\n\n\n## Completed (2026-11-19)\nCompleted: fixed `scripts/refresh-authors-note.ts` import path and refreshed `introduction/authors-note.md` + `introduction/lean-coverage.json` to `741/741 provable sorry-free (100%)` (`refresh-authors-note.ts --check` exit `0`)."
+}

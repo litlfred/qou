@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motivate reading (B): where does Geom(K) x trace come from, and what in the lit justifies pairing an algebraic invariant with a geometric one? (qou-7p7d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7p7d",
+  "dcterms:title": "Motivate reading (B): where does Geom(K) x trace come from, and what in the lit justifies pairing an algebraic invariant with a geometric one?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:16:39Z",
+  "dcterms:modified": "2026-11-29T10:23:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7p7d--motivate-reading-b-where-does-geomk-x-trace-come-f.md"
+  },
+  "dcterms:description": "ANSWERED 2026-08-26. (B) has NO motivation; do not declare it.\n\nThree independent corpus sources, all one-K:\n1. canonical-derivation-cheat-sheet 5, quoted in the vol-usage audit:\n   m(K) = m_e * VolDensity(K,q0); VolDensity(K,q) = Vol(K)/hbar_q^2 * linking_weight(K,q).\n   One K in BOTH factors. Chain likewise: braid -> tr_M -> J_K -> omega -> Geom(K),\n   with J_K = tr_M of K's OWN braid.\n2. docs/audits/2026-06-02-vol-usage-audit-uniform-vs-per-knot.md TL;DR calls a Vol\n   that does not belong to the traced object 'the bug' -- 64 atom-touching scripts,\n   87 uniform vs 2 per-knot, error budget m_p +2.89% .. 56Fe +3.86%. Triggered by\n   OWNER pushback: 'thought we determined this knot-dependent and should not be\n   uniform'.\n3. Literature IS the volume conjecture -- >=8 library sources (arxiv-1002.0126v1,\n   arxiv-1203.2182v1, arxiv-1003.4808v2, ...), conj:kashaev-volume-conjecture,\n   QOU.Kashaev.VolumeConjecture. But it relates J_K and Vol(K) for ONE K, as\n   tr_M ~ exp(Vol) -- the cheat sheet's own words: 'Volume is NOT the carrier, it\n   is the exponential of it.' A correspondence, not a product, and no licence to\n   take Vol from one object and tr from another.\n\nTHIRD READING (C), which the evidence supports and I had not considered: the\nframework intends ONE K per atom, being the atom's own braid word (cheat sheet:\n'proton B_3, deuteron beta_D via atom_braid_word_3A(1,1)'). That object is NOT a\nlink (PR #5765, measured), so it has no volume, and production substitutes the\nBorromean one. The pairing is the SYMPTOM of an unsatisfiable spec, not a design.\n\nNote the inconsistency inside that one parenthesis: the proton's K is a genuine\nLINK, the deuteron's is a HECKE ELEMENT. Different kinds of object; only one has\na volume.\n\nMy Addendum-4 elimination stands only as far as it goes: (A) is refuted in Lean.\n'Therefore (B)' does NOT follow -- (C) was always available and is better\nsupported. Corrected in the audit.\n\n2026-08-26: Lean-proved the per-letter spectral fact (AveragedLetterSpectrum.lean, 6 decls, sorry-free, axiom-clean) — averaged letter is ([2]_q/2)*eps with eps^2=1; a scaled generator matches +/-t only at Q=1. Addendum 12 unpacks the satellite vocabulary and audits my 'one move gives three things' claim: closed-braid SURVIVES (pure topology), satellite carrier is a TARGET not a construction, bar-invariance-by-construction WITHDRAWN (rested on the type-B fold that 11b falsified). Open: a pattern that is a closed braid, has Z+N JSJ pieces, AND is bar-invariant structurally. No candidate mechanism for the third.\n\n2026-08-26 addendum 13: COLOUR averaging splits the 2A+1 letters into 2A symmetric (Q=1) + exactly ONE colour-weighted p-n interface (Q=1.0000715145). 11b's count objection is wrong; type B has one T_0 and there is one such letter. Route still pruned, now by a sorry-free invariant: exteriorSquareDim N = 1 <-> N = 2 (VolumeConstraintForcesFibreTwo.lean, on main) pins the fibre dimension, so no single-algebra fold reaches a third row. weak_volume_reading_admits_three shows N=3 IS admitted by the weak reading. deuteron-real-sdp's indefinite Gram is convention C (11 nonzero entries; D gives 4 positive + 7 zero, no negatives at n=3,6,9,12) -> singularity not indefiniteness, qou-cds2. Third channel = third ROW; bar-fixed sector leaves the D support exactly at A=2 (deuteron), which is also the first isotope with a colour letter. Groupoid reading is the corpus's own open item (su5-hypercharge-n3-gate, conj:sm-gauge-truncation). No route claimed.\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n- **Round 88 (`https://github.com/litlfred/qou/pull/8405`, head `094b162d955cf25f57c026bb5dce25006b9627d4`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7p7d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Motivate reading (B): where does Geom(K) x trace come from, and what in the lit justifies pairing an algebraic invariant with a geometric one?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7p7d--motivate-reading-b-where-does-geomk-x-trace-come-f.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7p7d--motivate-reading-b-where-does-geomk-x-trace-come-f.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7p7d</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T03:16:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>ANSWERED 2026-08-26. (B) has NO motivation; do not declare it.</p>
+<p>Three independent corpus sources, all one-K:</p>
+<ol>
+<li>canonical-derivation-cheat-sheet 5, quoted in the vol-usage audit:
+m(K) = m_e * VolDensity(K,q0); VolDensity(K,q) = Vol(K)/hbar_q^2 * linking_weight(K,q).
+One K in BOTH factors. Chain likewise: braid -> tr_M -> J_K -> omega -> Geom(K),
+with J_K = tr_M of K's OWN braid.</li>
+<li>docs/audits/2026-06-02-vol-usage-audit-uniform-vs-per-knot.md TL;DR calls a Vol
+that does not belong to the traced object 'the bug' -- 64 atom-touching scripts,
+87 uniform vs 2 per-knot, error budget m_p +2.89% .. 56Fe +3.86%. Triggered by
+OWNER pushback: 'thought we determined this knot-dependent and should not be
+uniform'.</li>
+<li>Literature IS the volume conjecture -- >=8 library sources (arxiv-1002.0126v1,
+arxiv-1203.2182v1, arxiv-1003.4808v2, ...), conj:kashaev-volume-conjecture,
+QOU.Kashaev.VolumeConjecture. But it relates J_K and Vol(K) for ONE K, as
+tr_M ~ exp(Vol) -- the cheat sheet's own words: 'Volume is NOT the carrier, it
+is the exponential of it.' A correspondence, not a product, and no licence to
+take Vol from one object and tr from another.</li>
+</ol>
+<p>THIRD READING (C), which the evidence supports and I had not considered: the
+framework intends ONE K per atom, being the atom's own braid word (cheat sheet:
+'proton B_3, deuteron beta_D via atom_braid_word_3A(1,1)'). That object is NOT a
+link (PR #5765, measured), so it has no volume, and production substitutes the
+Borromean one. The pairing is the SYMPTOM of an unsatisfiable spec, not a design.</p>
+<p>Note the inconsistency inside that one parenthesis: the proton's K is a genuine
+LINK, the deuteron's is a HECKE ELEMENT. Different kinds of object; only one has
+a volume.</p>
+<p>My Addendum-4 elimination stands only as far as it goes: (A) is refuted in Lean.
+'Therefore (B)' does NOT follow -- (C) was always available and is better
+supported. Corrected in the audit.</p>
+<p>2026-08-26: Lean-proved the per-letter spectral fact (AveragedLetterSpectrum.lean, 6 decls, sorry-free, axiom-clean) — averaged letter is ([2]_q/2)*eps with eps^2=1; a scaled generator matches +/-t only at Q=1. Addendum 12 unpacks the satellite vocabulary and audits my 'one move gives three things' claim: closed-braid SURVIVES (pure topology), satellite carrier is a TARGET not a construction, bar-invariance-by-construction WITHDRAWN (rested on the type-B fold that 11b falsified). Open: a pattern that is a closed braid, has Z+N JSJ pieces, AND is bar-invariant structurally. No candidate mechanism for the third.</p>
+<p>2026-08-26 addendum 13: COLOUR averaging splits the 2A+1 letters into 2A symmetric (Q=1) + exactly ONE colour-weighted p-n interface (Q=1.0000715145). 11b's count objection is wrong; type B has one T_0 and there is one such letter. Route still pruned, now by a sorry-free invariant: exteriorSquareDim N = 1 &#x3C;-> N = 2 (VolumeConstraintForcesFibreTwo.lean, on main) pins the fibre dimension, so no single-algebra fold reaches a third row. weak_volume_reading_admits_three shows N=3 IS admitted by the weak reading. deuteron-real-sdp's indefinite Gram is convention C (11 nonzero entries; D gives 4 positive + 7 zero, no negatives at n=3,6,9,12) -> singularity not indefiniteness, qou-cds2. Third channel = third ROW; bar-fixed sector leaves the D support exactly at A=2 (deuteron), which is also the first isotope with a colour letter. Groupoid reading is the corpus's own open item (su5-hypercharge-n3-gate, conj:sm-gauge-truncation). No route claimed.</p>
+<h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
+<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<ul>
+<li><strong>Round 88 (<code>https://github.com/litlfred/qou/pull/8405</code>, head <code>094b162d955cf25f57c026bb5dce25006b9627d4</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

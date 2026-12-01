@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz9",
+  "dcterms:title": "Chip: scope contact-boundary to a QOU with 2|χ(A) (Descartes), map is χ-independent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-24T16:46:17Z",
+  "dcterms:modified": "2026-07-24T17:33:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz6/",
+    "dcterms:identifier": "qcz6",
+    "dcterms:title": "ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz9--chi-scoping-contact-boundary.md"
+  },
+  "dcterms:description": "Corpus-verified: χ(A)=-6 is NOT implied by a general QOU — it is the\nDescartes universe (Bring Σ4, terminal object among QOUs with χ(A)=-6);\nthe substrate admits varying-χ QOUs (particle-interactions/varying-euler-intro.md).\n\nFix: the core Skein-Collatz results (map, no-cycles, 2-cycle, domain\nnon-invariance) are χ-INDEPENDENT — keep 'Given a QOU'. But\ncollatz-contact-boundary's Kummer step needs 2|χ(A) (2|-6). Re-scope its\nbanner: 'Given a QOU with 2|χ(A) (e.g. the Descartes universe χ(A)=-6)'.\nUpdate collatz-contact-boundary.md + collatz_contact_boundary.lean\n(the context class already has chi_A=-6 as a FIELD — good, that IS the\nhypothesis; make the narrative banner match, don't imply general QOU).\nCheap, do first. Render-QA + lean-direct verify.\n\nDONE: contact-boundary banner (md+lean) scoped to 'QOU with 2|χ(A), e.g. Descartes χ=-6'; noted core Skein-Collatz results are χ-independent. lean-direct exit 0; render-QA clean."
+}

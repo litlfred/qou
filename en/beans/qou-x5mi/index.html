@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container (qou-x5mi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x5mi",
+  "dcterms:title": "MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:45:51Z",
+  "dcterms:modified": "2026-11-29T10:25:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x5mi--measured-the-environment-staleness-hazard-is-real.md"
+  },
+  "dcterms:description": "Parent: qou-fl0a. Found trying to declare `q0Anchor: comparison` on the five\ntwo-pin producers — a LABEL change requiring a re-run to take effect. The\nre-runs were contaminated, so the tranche is blocked on the environment, not on\nany ruling.\n\n## AGENTS.md says this class is unconfirmed. It is now confirmed.\n\nThe witness-staleness section reads: *\"Environment (hazard, not yet measured\nhere). A producer MAY branch on what is installed. I originally reported the\nbinding_canonical 48 % as an instance of this; that was wrong ... this corpus\nhas not yet produced a confirmed case.\"*\n\nHere is a confirmed case, four of them, measured 2026-08-29 by re-running each\nproducer with NO source change and diffing against its committed witness.\n\n## The gap\n\n    committed witnesses   mpmath 1.3.0   (environment block)\n    this container        mpmath 1.4.1\n    plus: pyhecke_native_build 47b406d9ba6e343f -> 825fe60e51bf0442\n\n## What moved\n\n  qbeta_ck_basis_constrained_pslq\n      c3_reproduced_canonical\n        committed  -2.02018812814143945582016855395\n        re-run     -974.382476607697851630950275826\n      Not a precision shift. A different number, and one that would have\n      replaced the corpus's c_3 readout.\n\n  qbeta_habiro_integrality_kill_test\n      an assertion flipped  passed: true -> FALSE\n        computed  1.8111358157653425e-71  ->  2.280110649365846e-12\n      59 orders of magnitude, and the witness would have landed asserting its\n      own failure.\n\n  tau_dictionary_hauptmodul_validator   pyhecke_native_build changed\n  tau_dictionary_fricke_spin_probe      pyhecke_native_build changed\n\nSo at least TWO independent environment axes (mpmath minor version; the native\nbuild), and I am NOT claiming which one causes which move — only that a re-run\nhere does not reproduce the committed values.\n\n## The near-miss, which is the point\n\nEvery one of these was a one-line LABEL change. Adding `q0Anchor: comparison`\nalters no arithmetic. But a label declared at the producer only reaches the\nwitness through a re-run, and the re-run brings the whole environment with it.\nI was one `git add` from committing a -974 where the corpus has -2.02, and a\nflipped assertion, inside a commit whose message would have said \"declare the\nanchor\".\n\nGENERALISES: **a producer-side declaration is not a cheap change.** It costs a\nfull re-run and inherits every environment difference. Prefer the manifest route\nwhere the value permits it (muon/proton), which needs no re-run at all. Reserve\nproducer-side declarations for the values only a producer can assert\n(`independent`, `comparison`, `ambiguous`) — and then verify the re-run's diff\nfield by field before staging, not just the anchor you were aiming at.\n\n## Consequence for qou-fl0a\n\nThe four `comparison` declarations and the one `proton` manifest move are\nCORRECT (determination recorded in qou-fl0a) but CANNOT BE LANDED FROM THIS\nCONTAINER. They need an environment matching the committed witnesses — mpmath\n1.3.0 and the 47b406d9ba6e343f native build — or a deliberate decision to accept\nthe new numbers, which is a separate question from labelling and would need the\nmoved values understood first.\n\nAlso note qbeta_ck_qholonomic_recurrence_test is BROKEN ON MAIN independently of\nall this: `TypeError: cannot create mpf from None` at :359, `ext[f\"c_{k}\"]` is\nNone. Verified by running main's version with my patch stashed. It cannot be\nre-run at all, in any environment, until that is fixed.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-x5mi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x5mi--measured-the-environment-staleness-hazard-is-real.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x5mi--measured-the-environment-staleness-hazard-is-real.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x5mi</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T19:45:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: qou-fl0a. Found trying to declare <code>q0Anchor: comparison</code> on the five
+two-pin producers — a LABEL change requiring a re-run to take effect. The
+re-runs were contaminated, so the tranche is blocked on the environment, not on
+any ruling.</p>
+<h2>AGENTS.md says this class is unconfirmed. It is now confirmed.</h2>
+<p>The witness-staleness section reads: <em>"Environment (hazard, not yet measured
+here). A producer MAY branch on what is installed. I originally reported the
+binding_canonical 48 % as an instance of this; that was wrong ... this corpus
+has not yet produced a confirmed case."</em></p>
+<p>Here is a confirmed case, four of them, measured 2026-08-29 by re-running each
+producer with NO source change and diffing against its committed witness.</p>
+<h2>The gap</h2>
+<pre><code>committed witnesses   mpmath 1.3.0   (environment block)
+this container        mpmath 1.4.1
+plus: pyhecke_native_build 47b406d9ba6e343f -> 825fe60e51bf0442
+</code></pre>
+<h2>What moved</h2>
+<p>qbeta_ck_basis_constrained_pslq
+c3_reproduced_canonical
+committed  -2.02018812814143945582016855395
+re-run     -974.382476607697851630950275826
+Not a precision shift. A different number, and one that would have
+replaced the corpus's c_3 readout.</p>
+<p>qbeta_habiro_integrality_kill_test
+an assertion flipped  passed: true -> FALSE
+computed  1.8111358157653425e-71  ->  2.280110649365846e-12
+59 orders of magnitude, and the witness would have landed asserting its
+own failure.</p>
+<p>tau_dictionary_hauptmodul_validator   pyhecke_native_build changed
+tau_dictionary_fricke_spin_probe      pyhecke_native_build changed</p>
+<p>So at least TWO independent environment axes (mpmath minor version; the native
+build), and I am NOT claiming which one causes which move — only that a re-run
+here does not reproduce the committed values.</p>
+<h2>The near-miss, which is the point</h2>
+<p>Every one of these was a one-line LABEL change. Adding <code>q0Anchor: comparison</code>
+alters no arithmetic. But a label declared at the producer only reaches the
+witness through a re-run, and the re-run brings the whole environment with it.
+I was one <code>git add</code> from committing a -974 where the corpus has -2.02, and a
+flipped assertion, inside a commit whose message would have said "declare the
+anchor".</p>
+<p>GENERALISES: <strong>a producer-side declaration is not a cheap change.</strong> It costs a
+full re-run and inherits every environment difference. Prefer the manifest route
+where the value permits it (muon/proton), which needs no re-run at all. Reserve
+producer-side declarations for the values only a producer can assert
+(<code>independent</code>, <code>comparison</code>, <code>ambiguous</code>) — and then verify the re-run's diff
+field by field before staging, not just the anchor you were aiming at.</p>
+<h2>Consequence for qou-fl0a</h2>
+<p>The four <code>comparison</code> declarations and the one <code>proton</code> manifest move are
+CORRECT (determination recorded in qou-fl0a) but CANNOT BE LANDED FROM THIS
+CONTAINER. They need an environment matching the committed witnesses — mpmath
+1.3.0 and the 47b406d9ba6e343f native build — or a deliberate decision to accept
+the new numbers, which is a separate question from labelling and would need the
+moved values understood first.</p>
+<p>Also note qbeta_ck_qholonomic_recurrence_test is BROKEN ON MAIN independently of
+all this: <code>TypeError: cannot create mpf from None</code> at :359, <code>ext[f"c_{k}"]</code> is
+None. Verified by running main's version with my patch stashed. It cannot be
+re-run at all, in any environment, until that is fixed.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

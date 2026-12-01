@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The charge-type menu is a singleton too, but six of the seven coefficients are not hook products at all (qou-orjl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-orjl",
+  "dcterms:title": "The charge-type menu is a singleton too, but six of the seven coefficients are not hook products at all",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T15:29:25Z",
+  "dcterms:modified": "2026-09-05T15:36:48Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-orjl--the-charge-type-menu-is-a-singleton-too-but-six-of.md"
+  },
+  "dcterms:description": "Branch `claude/q407-self-assuming-projections-2026-08-21`. Tests whether\n`qou-ld2a`'s selection principle generalises past the Wigner row. **It does. The\ncoefficients do not.**\n\n## 1. The principle transfers — the charge class is a singleton\n\nFor a two-row shape `(a,b)`, `2.c(a,b) = a(a-1) + b(b-3)`. The second row never\ndrags that below `-2` (since `(b-1)(b-2) >= 0`) and `a >= 2` already contributes\n`+2`, so `c < 0` forces `a <= 1`. **`(1,1)` at `n = 2` is the entire charge-type\nclass the row cap admits.** So under convention D:\n\n| class | members | count |\n|---|---|---:|\n| `c < 0` charge | `{(1,1)}` | **1** |\n| `c = 0` isospin | `{(1), (2,1), (2,2)}` | 3 |\n| `c > 0` volume | everything else | infinite |\n\nTwo of the three classes are essentially singletons. \"Charge-type at its level\"\nforces a partition exactly as \"isospin-type at the quartet level\" did.\n\n## 2. But the singleton gives the wrong number\n\n    m_e H_q((1,1)) = m_e [2]_q  = 1.0276 MeV   vs a_C ~ 0.711   +44.5 %\n    corpus lambda_C = h [6]_q m_e = 0.68244 MeV  vs a_C ~ 0.711    -4.0 %\n\nThe corpus's Coulomb coefficient is a **different object** from what the block's\nown form and its own selection rule produce.\n\n## 3. And six of the seven coefficients are not hook products at all\n\n`unified-iterative-correction-proof.md` states `C_lambda = m_e . H_q(lambda)` —\nthe q-hook product — as *\"the universal constant determined by the partition\nalgebra\"*, with no restriction to a family. Swept against **every partition with\nn <= 14 (507 of them)**:\n\n| row | form | hook product? |\n|---|---|---|\n| lambda_V | `2[2][7]` | no |\n| lambda_S | `2[4]^2` | no |\n| lambda_C | `h[6]` | no |\n| a_asym | `3[2][7]` | no |\n| delta_P | `[3][7]` | no |\n| lambda_ex | `[3]/[2]` | no |\n| **delta_S** | `[2]^2[3]` | **`(2,2)`** |\n\nThe six carry integer prefactors (2, 2, 3), a bare `h = q - 1/q`, or a quotient.\nNone can be a product of `[h]_q`: `2` is not a q-integer (nearest is\n`[2]_q = 2.0109`), `h` is not a `[h]_q`, and no hook product is a quotient.\n\n## 🛑 A GAP, NOT A REFUTATION\n\nThe same block's `(2,1) |- 3` clause says the volume / surface / Coulomb\ncoefficients arise *\"through their image under the Wedderburn embedding\"* — an\nunspecified transformation that could in principle carry one `C_lambda` to\nseveral table entries. So the universal form claim and the table cannot both be\nread at face value, **but the bridge between them is unspecified rather than\ncontradicted.** Recorded as a gap; specifying that embedding is the successor.\n\n## What it settles\n\n`(2,2)` was **not** fortunate-but-typical. It is the one row that actually has\nthe shape the block claims for all seven — which sharpens\n`mass-formula-regime-switching-table1-data`'s fit-shape QA note rather than\nanswering it. The remaining six cannot be rescued by a better partition choice,\nbecause they are not of the form at all.\n\n## Artifacts\n\n`QOU/Hecke/IsospinClassSingleton.lean` grows 5 -> 8 decls: `contentDoubled`,\n`two_le_row_two_content`, `contentDoubled_nonneg_of_two_le`,\n`contentDoubled_neg_iff`. Kept in `ℤ` with the content doubled so no division\nenters. `lean`-direct exit 0, no warnings.\n`computations/qbeta/qbeta_charge_class_singleton_probe.py` (5/5, 30 dps).\n\n\n## 2026-09-05 (later) — the bridge is unavailable, and mechanically so\n\n`qou-qb7p`. The \"image under the Wedderburn embedding\" this bean recorded as an\nunspecified gap turns out to be worse than unspecified:\n\n- the corpus's only formalised embedding, `wedderburnEmbed`, is declared\n  `opaque` — \"keeps the embedding opaque pending concrete construction\";\n- it registers as a **fourth axiom** in `#print axioms`, beside `propext`,\n  `Classical.choice` and `Quot.sound`, so anything routed through it is not\n  axiom-clean by this corpus's own standard;\n- its type assembles blocks into one matrix; the clause needs one block's scalar\n  split into three coefficients — wrong direction and wrong arity;\n- and no other `wedderburn*` object is a map of algebras.\n\nThe `(2,1)` clause is now annotated as an open obligation. So the six\ncoefficients this bean found are not hook products have **no derivation at all**\npending a construction of the embedding."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-orjl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The charge-type menu is a singleton too, but six of the seven coefficients are not hook products at all</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-orjl--the-charge-type-menu-is-a-singleton-too-but-six-of.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-orjl--the-charge-type-menu-is-a-singleton-too-but-six-of.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-orjl</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T15:29:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T15:36:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>. Tests whether
+<code>qou-ld2a</code>'s selection principle generalises past the Wigner row. <strong>It does. The
+coefficients do not.</strong></p>
+<h2>1. The principle transfers — the charge class is a singleton</h2>
+<p>For a two-row shape <code>(a,b)</code>, <code>2.c(a,b) = a(a-1) + b(b-3)</code>. The second row never
+drags that below <code>-2</code> (since <code>(b-1)(b-2) >= 0</code>) and <code>a >= 2</code> already contributes
+<code>+2</code>, so <code>c &#x3C; 0</code> forces <code>a &#x3C;= 1</code>. <strong><code>(1,1)</code> at <code>n = 2</code> is the entire charge-type
+class the row cap admits.</strong> So under convention D:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>members</th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c &#x3C; 0</code> charge</td>
+<td><code>{(1,1)}</code></td>
+<td align="right"><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>c = 0</code> isospin</td>
+<td><code>{(1), (2,1), (2,2)}</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>c > 0</code> volume</td>
+<td>everything else</td>
+<td align="right">infinite</td>
+</tr>
+</tbody>
+</table>
+<p>Two of the three classes are essentially singletons. "Charge-type at its level"
+forces a partition exactly as "isospin-type at the quartet level" did.</p>
+<h2>2. But the singleton gives the wrong number</h2>
+<pre><code>m_e H_q((1,1)) = m_e [2]_q  = 1.0276 MeV   vs a_C ~ 0.711   +44.5 %
+corpus lambda_C = h [6]_q m_e = 0.68244 MeV  vs a_C ~ 0.711    -4.0 %
+</code></pre>
+<p>The corpus's Coulomb coefficient is a <strong>different object</strong> from what the block's
+own form and its own selection rule produce.</p>
+<h2>3. And six of the seven coefficients are not hook products at all</h2>
+<p><code>unified-iterative-correction-proof.md</code> states <code>C_lambda = m_e . H_q(lambda)</code> —
+the q-hook product — as <em>"the universal constant determined by the partition
+algebra"</em>, with no restriction to a family. Swept against <strong>every partition with
+n &#x3C;= 14 (507 of them)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>form</th>
+<th>hook product?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lambda_V</td>
+<td><code>2[2][7]</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>lambda_S</td>
+<td><code>2[4]^2</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>lambda_C</td>
+<td><code>h[6]</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>a_asym</td>
+<td><code>3[2][7]</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>delta_P</td>
+<td><code>[3][7]</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>lambda_ex</td>
+<td><code>[3]/[2]</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>delta_S</strong></td>
+<td><code>[2]^2[3]</code></td>
+<td><strong><code>(2,2)</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>The six carry integer prefactors (2, 2, 3), a bare <code>h = q - 1/q</code>, or a quotient.
+None can be a product of <code>[h]_q</code>: <code>2</code> is not a q-integer (nearest is
+<code>[2]_q = 2.0109</code>), <code>h</code> is not a <code>[h]_q</code>, and no hook product is a quotient.</p>
+<h2>🛑 A GAP, NOT A REFUTATION</h2>
+<p>The same block's <code>(2,1) |- 3</code> clause says the volume / surface / Coulomb
+coefficients arise <em>"through their image under the Wedderburn embedding"</em> — an
+unspecified transformation that could in principle carry one <code>C_lambda</code> to
+several table entries. So the universal form claim and the table cannot both be
+read at face value, <strong>but the bridge between them is unspecified rather than
+contradicted.</strong> Recorded as a gap; specifying that embedding is the successor.</p>
+<h2>What it settles</h2>
+<p><code>(2,2)</code> was <strong>not</strong> fortunate-but-typical. It is the one row that actually has
+the shape the block claims for all seven — which sharpens
+<code>mass-formula-regime-switching-table1-data</code>'s fit-shape QA note rather than
+answering it. The remaining six cannot be rescued by a better partition choice,
+because they are not of the form at all.</p>
+<h2>Artifacts</h2>
+<p><code>QOU/Hecke/IsospinClassSingleton.lean</code> grows 5 -> 8 decls: <code>contentDoubled</code>,
+<code>two_le_row_two_content</code>, <code>contentDoubled_nonneg_of_two_le</code>,
+<code>contentDoubled_neg_iff</code>. Kept in <code>ℤ</code> with the content doubled so no division
+enters. <code>lean</code>-direct exit 0, no warnings.
+<code>computations/qbeta/qbeta_charge_class_singleton_probe.py</code> (5/5, 30 dps).</p>
+<h2>2026-09-05 (later) — the bridge is unavailable, and mechanically so</h2>
+<p><code>qou-qb7p</code>. The "image under the Wedderburn embedding" this bean recorded as an
+unspecified gap turns out to be worse than unspecified:</p>
+<ul>
+<li>the corpus's only formalised embedding, <code>wedderburnEmbed</code>, is declared
+<code>opaque</code> — "keeps the embedding opaque pending concrete construction";</li>
+<li>it registers as a <strong>fourth axiom</strong> in <code>#print axioms</code>, beside <code>propext</code>,
+<code>Classical.choice</code> and <code>Quot.sound</code>, so anything routed through it is not
+axiom-clean by this corpus's own standard;</li>
+<li>its type assembles blocks into one matrix; the clause needs one block's scalar
+split into three coefficients — wrong direction and wrong arity;</li>
+<li>and no other <code>wedderburn*</code> object is a map of algebras.</li>
+</ul>
+<p>The <code>(2,1)</code> clause is now annotated as an open obligation. So the six
+coefficients this bean found are not hook products have <strong>no derivation at all</strong>
+pending a construction of the embedding.</p>
+
+</section>
+</body>
+</html>

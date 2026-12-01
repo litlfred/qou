@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four derivation chains fail chain_valid on main, and main's committed audit witness says allPassed:True because it is stale (qou-74ns)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-74ns",
+  "dcterms:title": "Four derivation chains fail chain_valid on main, and main's committed audit witness says allPassed:True because it is stale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T11:15:20Z",
+  "dcterms:modified": "2026-09-05T08:46:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-74ns--four-derivation-chains-fail-chain-valid-on-main-an.md"
+  },
+  "dcterms:description": "Found 2026-09-04 on PR #6519, by running `derivation_chain_validator.py` after\nmerging 72 commits of `origin/main` into `claude/standard-model-terms-status-ftoejr`.\nThe validator exits **2** and writes `allPassed: False`. The failure is **not\nnumerical and not this branch's** — see the attribution below before treating\nit as merge breakage.\n\n## The four failing chains\n\n| chain | reason reported |\n|---|---|\n| `D-tr-M-q0.derivation.json` | step *\"Atomic D Hecke element T_w(Z=1, N=1) — NOT a braid word\"*: script-cited step requires a `script: <path>` note |\n| `n-tr-M-q0.derivation.json` | same shape, step *\"Atomic n Hecke element T_w(Z=0, N=1)\"* |\n| `p-tr-M-q0.derivation.json` | same shape, step *\"Atomic p Hecke element T_w(Z=1, N=0)\"* |\n| `markov-trace-assembly-deuteron.derivation.json` | step *\"Per-irrep characters χ^λ_q(β_D) via Hoefsmit recipe\"* cites `computations/hecke_character_symbolic.py`, **which does not exist** |\n\nThree are a metadata defect in the derivation JSON (a step names a script\nwithout carrying the `script:` key the schema requires). The fourth is a\ndangling citation.\n\n## The citation has NEVER resolved\n\n`computations/hecke_character_symbolic.py` is absent at the branch's merge-base,\nabsent on `origin/main`, absent on this branch, and `git log --all -- <path>`\nreturns **no commit that ever touched it**. So this is not a file someone\ndeleted; the chain has cited a path that has never existed in this repository.\n\n## Why `main` looks green: its audit witness is STALE, provably\n\n`origin/main`'s committed `computations/derivation-chain-audit.witness.json`\nrecords `allPassed: True` — measured against a tree that no longer exists.\nCompare `origin/main` against itself:\n\n    markov-trace-assembly-deuteron.derivation.json  (on main)  value = 0.5751722439177719\n    derivation-chain-audit.witness.json             (on main)  leaf  = 0.3882864240747888\n\nThe witness records a leaf value the derivation JSON beside it has not held\nsince `9b00d47036` / `aec2eaa7cf` (the `qou-1ucq` fix, 2026-08-30..09-04),\nwhich rewrote five derivation JSONs. Those commits did not regenerate this\naudit, and the audit's own last regeneration (`038faafb73`) predates them.\nSo **`allPassed: True` on main is an artifact, not a passing run.**\n\n## Attribution — measured, not assumed\n\n- This branch changed **0** `*.derivation.json` files\n  (`git diff --name-only <merge-base> <branch-head> -- '*.derivation.json'` is empty).\n- `origin/main` changed **5**, and they are exactly the five involved here.\n- The audit witness at `origin/main` **and** at this branch's pre-merge head\n  (`47a5aca7f7`) both read `allPassed: True` with zero failing assertions; the\n  failures appear only once main's derivation JSONs and a fresh validator run\n  are in the same tree.\n\n## Disposition on PR #6519\n\nThe freshly-computed witness is committed **as it stands, red**, rather than\nreverted to main's stale green one. Restoring the stale artifact would be the\n\"make a red run green by widening a baseline\" move AGENTS.md forbids, one\nartifact type over.\n\n## Next honest step (not taken here — out of this PR's scope)\n\n1. Add the missing `script:` note to the three `T_w(Z,N)` steps, or drop the\n   script citation if the step is not script-backed.\n2. Decide what `hecke_character_symbolic.py` was meant to name. The Hoefsmit\n   character route does exist in the corpus under other filenames; the chain\n   should cite the real producer or say the step is narrative.\n3. Regenerate `derivation-chain-audit.witness.json` on `main` in the same\n   commit as either fix, so the artifact stops disagreeing with its own tree.\n\nRelated: `qou-1ucq` (completed — the 73×/122× numerical contradiction whose fix\nrewrote these JSONs), `qou-rm57` (the convention-frame scoping of the same\ndocuments).\n\n\n## CLOSED 2026-09-05 — headline resolved; all three \"next honest steps\" checked individually\n\nVerified in a session that picked this bean off `scripts/bean-completion-candidates.py`\n(bean `qou-bstl`). Each item was measured, not assumed.\n\n**Headline — RESOLVED.** The bean claims *\"Four derivation chains fail chain_valid on\nmain, and main's committed audit witness says allPassed:T\"*. Fresh run of\n`computations/derivation_chain_validator.py` on `main` `c1a61ec8b2a`:\n\n    ✓ Witness: derivation-chain-audit.witness.json (103 assertions, all passed)\n    derivation_chain_validator: PASS\n\nFixed by `29ea25f485b` (*\"derivation_chain_validator goes GREEN — two mechanical\ndefects, 4 failures to 0\"*). Run twice this session, hours apart, both PASS.\n\n**Item 1 — NOT a defect, and the count was wrong (3 -> 5).** Measured over every\n`computations/*.derivation.json`: **9** steps name `T_w(...)`, and **5** carry no\n`script:` note — not three. All five are `Atom assembly rule T_w(...)` steps in\n`atomic-braid-recipe-{4he,4he-canonical,d-canonical,p-canonical,n-canonical}.derivation.json`,\nand their own `operation` text says *\"Pure algebra; sequence of disjoint-block braids\nconcatenated in B_{3A}\"*. This bean's item 1 offers exactly this disposition — *\"or drop\nthe script citation if the step is not script-backed\"* — and the validator PASSES with\nthem absent, so the absence is correct rather than missing. The four that DO carry the\nnote are the Hecke-element / braid-word steps, which are script-backed. Nothing to add.\n\n**Item 2 — RESOLVED, and it was STALE WHEN WRITTEN.** The item reads *\"Decide what\n`hecke_character_symbolic.py` was meant to name. The Hoefsmit character route does exist\nin the corpus under other filenames.\"* The file **exists**, at\n`computations/hecke/hecke_character_symbolic.py`, added by merge `b831ff34c3d` on\n**2026-08-29 09:44** — **six days before this bean's own updated_at\n(2026-09-04T11:15:59Z)**. And every citing chain uses **exactly that path**:\n`n-tr-M-q0`, `p-tr-M-q0`, `D-tr-M-q0`, `D-tau-M-q0` and\n`markov-trace-assembly-deuteron` all write\n`script: computations/hecke/hecke_character_symbolic.py`. There is no phantom and no\npath mismatch — `computations/hecke_character_symbolic.py` (root) correctly does not\nexist and nothing cites it.\n\n**Item 3 — structural, not a defect.** Regenerating `derivation-chain-audit.witness.json`\non `main` still produces a diff, but it is **volatile fields plus accretion**:\n`computedAt`, `commitSha`, `pyhecke_native_build`, and 8 newly-landed witnesses joining\nthe computational-only list (`d1b-52-cusp-shape-bar-parity`,\n`qbeta-bounded-degree-cannot-carry-coulomb`, `qbeta-fibre-unit-circle-opens-route5`, ...).\nThat list **grows as the corpus grows**, so the artifact can never be permanently equal\nto a fresh run — the disagreement this bean was about was the `allPassed` contradiction,\nand that is gone. The regenerated witness was **reverted rather than committed**: it is a\ntree-measuring audit output, and committing it from a feature branch records this\nbranch's tree, not main's.\n\n## Cross-reference for `qou-bstl`\n\nThis bean is a candidate the audit surfaced, and it closes — but item 2 is a finding\n`qou-bstl` does not yet carry: **a bean's own remediation list can be stale on arrival**.\nAn agent following item 2 would have hunted for a producer that had existed for six days,\nat the very path the chains already cite."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-74ns/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Four derivation chains fail chain_valid on main, and main's committed audit witness says allPassed:True because it is stale</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-74ns--four-derivation-chains-fail-chain-valid-on-main-an.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-74ns--four-derivation-chains-fail-chain-valid-on-main-an.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-74ns</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T11:15:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T08:46:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-04 on PR #6519, by running <code>derivation_chain_validator.py</code> after
+merging 72 commits of <code>origin/main</code> into <code>claude/standard-model-terms-status-ftoejr</code>.
+The validator exits <strong>2</strong> and writes <code>allPassed: False</code>. The failure is <strong>not
+numerical and not this branch's</strong> — see the attribution below before treating
+it as merge breakage.</p>
+<h2>The four failing chains</h2>
+<table>
+<thead>
+<tr>
+<th>chain</th>
+<th>reason reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D-tr-M-q0.derivation.json</code></td>
+<td>step <em>"Atomic D Hecke element T_w(Z=1, N=1) — NOT a braid word"</em>: script-cited step requires a <code>script: &#x3C;path></code> note</td>
+</tr>
+<tr>
+<td><code>n-tr-M-q0.derivation.json</code></td>
+<td>same shape, step <em>"Atomic n Hecke element T_w(Z=0, N=1)"</em></td>
+</tr>
+<tr>
+<td><code>p-tr-M-q0.derivation.json</code></td>
+<td>same shape, step <em>"Atomic p Hecke element T_w(Z=1, N=0)"</em></td>
+</tr>
+<tr>
+<td><code>markov-trace-assembly-deuteron.derivation.json</code></td>
+<td>step <em>"Per-irrep characters χ^λ_q(β_D) via Hoefsmit recipe"</em> cites <code>computations/hecke_character_symbolic.py</code>, <strong>which does not exist</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three are a metadata defect in the derivation JSON (a step names a script
+without carrying the <code>script:</code> key the schema requires). The fourth is a
+dangling citation.</p>
+<h2>The citation has NEVER resolved</h2>
+<p><code>computations/hecke_character_symbolic.py</code> is absent at the branch's merge-base,
+absent on <code>origin/main</code>, absent on this branch, and <code>git log --all -- &#x3C;path></code>
+returns <strong>no commit that ever touched it</strong>. So this is not a file someone
+deleted; the chain has cited a path that has never existed in this repository.</p>
+<h2>Why <code>main</code> looks green: its audit witness is STALE, provably</h2>
+<p><code>origin/main</code>'s committed <code>computations/derivation-chain-audit.witness.json</code>
+records <code>allPassed: True</code> — measured against a tree that no longer exists.
+Compare <code>origin/main</code> against itself:</p>
+<pre><code>markov-trace-assembly-deuteron.derivation.json  (on main)  value = 0.5751722439177719
+derivation-chain-audit.witness.json             (on main)  leaf  = 0.3882864240747888
+</code></pre>
+<p>The witness records a leaf value the derivation JSON beside it has not held
+since <code>9b00d47036</code> / <code>aec2eaa7cf</code> (the <code>qou-1ucq</code> fix, 2026-08-30..09-04),
+which rewrote five derivation JSONs. Those commits did not regenerate this
+audit, and the audit's own last regeneration (<code>038faafb73</code>) predates them.
+So <strong><code>allPassed: True</code> on main is an artifact, not a passing run.</strong></p>
+<h2>Attribution — measured, not assumed</h2>
+<ul>
+<li>This branch changed <strong>0</strong> <code>*.derivation.json</code> files
+(<code>git diff --name-only &#x3C;merge-base> &#x3C;branch-head> -- '*.derivation.json'</code> is empty).</li>
+<li><code>origin/main</code> changed <strong>5</strong>, and they are exactly the five involved here.</li>
+<li>The audit witness at <code>origin/main</code> <strong>and</strong> at this branch's pre-merge head
+(<code>47a5aca7f7</code>) both read <code>allPassed: True</code> with zero failing assertions; the
+failures appear only once main's derivation JSONs and a fresh validator run
+are in the same tree.</li>
+</ul>
+<h2>Disposition on PR #6519</h2>
+<p>The freshly-computed witness is committed <strong>as it stands, red</strong>, rather than
+reverted to main's stale green one. Restoring the stale artifact would be the
+"make a red run green by widening a baseline" move AGENTS.md forbids, one
+artifact type over.</p>
+<h2>Next honest step (not taken here — out of this PR's scope)</h2>
+<ol>
+<li>Add the missing <code>script:</code> note to the three <code>T_w(Z,N)</code> steps, or drop the
+script citation if the step is not script-backed.</li>
+<li>Decide what <code>hecke_character_symbolic.py</code> was meant to name. The Hoefsmit
+character route does exist in the corpus under other filenames; the chain
+should cite the real producer or say the step is narrative.</li>
+<li>Regenerate <code>derivation-chain-audit.witness.json</code> on <code>main</code> in the same
+commit as either fix, so the artifact stops disagreeing with its own tree.</li>
+</ol>
+<p>Related: <code>qou-1ucq</code> (completed — the 73×/122× numerical contradiction whose fix
+rewrote these JSONs), <code>qou-rm57</code> (the convention-frame scoping of the same
+documents).</p>
+<h2>CLOSED 2026-09-05 — headline resolved; all three "next honest steps" checked individually</h2>
+<p>Verified in a session that picked this bean off <code>scripts/bean-completion-candidates.py</code>
+(bean <code>qou-bstl</code>). Each item was measured, not assumed.</p>
+<p><strong>Headline — RESOLVED.</strong> The bean claims <em>"Four derivation chains fail chain_valid on
+main, and main's committed audit witness says allPassed:T"</em>. Fresh run of
+<code>computations/derivation_chain_validator.py</code> on <code>main</code> <code>c1a61ec8b2a</code>:</p>
+<pre><code>✓ Witness: derivation-chain-audit.witness.json (103 assertions, all passed)
+derivation_chain_validator: PASS
+</code></pre>
+<p>Fixed by <code>29ea25f485b</code> (<em>"derivation_chain_validator goes GREEN — two mechanical
+defects, 4 failures to 0"</em>). Run twice this session, hours apart, both PASS.</p>
+<p><strong>Item 1 — NOT a defect, and the count was wrong (3 -> 5).</strong> Measured over every
+<code>computations/*.derivation.json</code>: <strong>9</strong> steps name <code>T_w(...)</code>, and <strong>5</strong> carry no
+<code>script:</code> note — not three. All five are <code>Atom assembly rule T_w(...)</code> steps in
+<code>atomic-braid-recipe-{4he,4he-canonical,d-canonical,p-canonical,n-canonical}.derivation.json</code>,
+and their own <code>operation</code> text says <em>"Pure algebra; sequence of disjoint-block braids
+concatenated in B_{3A}"</em>. This bean's item 1 offers exactly this disposition — <em>"or drop
+the script citation if the step is not script-backed"</em> — and the validator PASSES with
+them absent, so the absence is correct rather than missing. The four that DO carry the
+note are the Hecke-element / braid-word steps, which are script-backed. Nothing to add.</p>
+<p><strong>Item 2 — RESOLVED, and it was STALE WHEN WRITTEN.</strong> The item reads <em>"Decide what
+<code>hecke_character_symbolic.py</code> was meant to name. The Hoefsmit character route does exist
+in the corpus under other filenames."</em> The file <strong>exists</strong>, at
+<code>computations/hecke/hecke_character_symbolic.py</code>, added by merge <code>b831ff34c3d</code> on
+<strong>2026-08-29 09:44</strong> — <strong>six days before this bean's own updated_at
+(2026-09-04T11:15:59Z)</strong>. And every citing chain uses <strong>exactly that path</strong>:
+<code>n-tr-M-q0</code>, <code>p-tr-M-q0</code>, <code>D-tr-M-q0</code>, <code>D-tau-M-q0</code> and
+<code>markov-trace-assembly-deuteron</code> all write
+<code>script: computations/hecke/hecke_character_symbolic.py</code>. There is no phantom and no
+path mismatch — <code>computations/hecke_character_symbolic.py</code> (root) correctly does not
+exist and nothing cites it.</p>
+<p><strong>Item 3 — structural, not a defect.</strong> Regenerating <code>derivation-chain-audit.witness.json</code>
+on <code>main</code> still produces a diff, but it is <strong>volatile fields plus accretion</strong>:
+<code>computedAt</code>, <code>commitSha</code>, <code>pyhecke_native_build</code>, and 8 newly-landed witnesses joining
+the computational-only list (<code>d1b-52-cusp-shape-bar-parity</code>,
+<code>qbeta-bounded-degree-cannot-carry-coulomb</code>, <code>qbeta-fibre-unit-circle-opens-route5</code>, ...).
+That list <strong>grows as the corpus grows</strong>, so the artifact can never be permanently equal
+to a fresh run — the disagreement this bean was about was the <code>allPassed</code> contradiction,
+and that is gone. The regenerated witness was <strong>reverted rather than committed</strong>: it is a
+tree-measuring audit output, and committing it from a feature branch records this
+branch's tree, not main's.</p>
+<h2>Cross-reference for <code>qou-bstl</code></h2>
+<p>This bean is a candidate the audit surfaced, and it closes — but item 2 is a finding
+<code>qou-bstl</code> does not yet carry: <strong>a bean's own remediation list can be stale on arrival</strong>.
+An agent following item 2 would have hunted for a producer that had existed for six days,
+at the very path the chains already cite.</p>
+
+</section>
+</body>
+</html>

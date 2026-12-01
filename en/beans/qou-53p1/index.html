@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked (qou-53p1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-53p1",
+  "dcterms:title": "Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T01:49:31Z",
+  "dcterms:modified": "2026-11-27T15:16:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-53p1--triage-mass-table-comprehensivepy-the-one-ppb-cons.md"
+  },
+  "dcterms:description": "## Triage answer: NOT broken. Slow — and hiding something much worse.\n\nLast unchecked consumer from the `mass_table_ppb` port (qou-3wqg / qou-hqjf).\nIt timed out at 120 s during the consumer sweep, so it was unknown whether it\nwas merely slow or broken the way the four binding-family producers were.\n\n**It runs to completion, rc=0, 14,972 rows.** But getting that answer turned up\nthree findings, and the third is the one that matters.\n\n## 1. The ppb correction never reaches it — the upstream is declared, not read\n\n```\nmt_ppb_path = _pb.witness_path(\"mass-table-ppb.witness.json\", HERE)\nmt_ppb_data = None\nif mt_ppb_path.exists():\n    mt_ppb_data = builder.add_upstream(mt_ppb_path)     # L406\n```\n\n`mt_ppb_data` has **two stores and zero loads** (checked by AST walk, not by\neye). Every `B_pred_MeV` in the output comes from this producer's own\n`sym_binding` / `qclt_binding` / `binding_canonical` paths. So the corrected\ndeuteron prediction does not reach this consumer at all — the provenance edge\nclaims a dependency the code does not have.\n\nThe `alpha_cluster_binding` call site is also safe: it already wraps\n`float(r[\"B_pred_MeV\"])`, so qou-hqjf changing that return type to mpf does\nnot break it.\n\nThat closes the question this bean was opened for.\n\n## 2. It is ~11.5x slower than its own recorded baseline\n\n    committed witness   durationMs    57,274   (14,972 rows,  261 rows/s)\n    measured today      durationMs   656,759   (14,972 rows,   23 rows/s)\n\nSame enumeration, and the producer takes **no CLI flags**, so there is exactly\none invocation to compare. `t_start = time.monotonic()` sits at the top of\n`main()` above the row loop, so the baseline covers the full computation — I\nchecked, because a duration that only measured the final write would have made\nthis a non-finding.\n\n**Not caused by this session.** A/B at `d7274ddc0` (pre-merge) vs current main,\n150 s budget each: 5663 vs 5642 rows. Noise. I had suspected my own\n`set_compute_dps()` additions raising global `mp.dps` to 70 via the lazy\n`alpha.alpha_cluster_recursion` import inside the row loop — measured, wrong.\n\n`engineVersion` moved `mpmath 1.3.0 -> 1.4.1` between the two runs. That is the\nbest remaining candidate and it is **untested** — it would affect every mpmath\nproducer in the repo, not just this one, so it is worth an hour from whoever\npicks it up. Bisecting the code path instead needs `git fetch --unshallow`:\nthe witness's own `commitSha` (85da4f43133) is not reachable in this shallow\nclone.\n\n## 3. THE ONE THAT MATTERS — the committed witness is 5 weeks stale, and every row differs\n\n`computedAt: 2026-07-07`. Regenerating today changes **14,970 of 14,972 rows**\nin both `m_symbolic_MeV` and `B_pred_MeV`. These are not precision tails:\n\n     atom      B_AME   B_pred OLD   B_pred NEW   err% OLD   err% NEW\n        D     2.2245       3.5423       2.0715    +59.239     -6.877\n        T     8.4818       8.4732       5.5149     -0.102    -34.980\n      7Li    39.2445      23.0623      15.0515    -41.234    -61.647\n      16O   127.6190      54.6043      35.4496    -57.213    -72.222\n\nMixed, not a scale factor: the deuteron gets much BETTER (+59% -> -6.9%) while\neverything A>=3 gets much WORSE. Tritium's error moves from -0.1% to -35%.\n\nTwo readings, and I cannot tell which from the numbers alone:\n  (a) a code change since 2026-07-07 broke the binding path, and the stale\n      witness has been masking it for five weeks; or\n  (b) the methodology changed deliberately and nobody regenerated.\n\nEither way the published 10 MB table is not what the code computes, and\n**nothing catches it**: regeneration takes 11 minutes, no gate runs it, and the\nwitness-staleness workflow is dispatch-only by owner directive (2026-06-30\nActions-billing). Four audit docs cite values from the stale copy\n(`2026-08-09-canonical-ordering-dof-production-impact.md`,\n`2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md`,\n`2026-06-01-vol-density-derivation-trace.md`,\n`2026-05-24-65-isotope-mass-table-audit.md`).\n\n### I did NOT commit the regenerated witness\n\nDeciding which of the two tables is correct is a physics call, not a triage\noutcome, and it would also move this file's raw-float64 count (it is in the\nqou-mnrd baseline). The regenerated file is preserved out-of-tree at:\n\n    <session scratchpad>/mass-table-comprehensive.REGENERATED-2026-08-16.witness.json\n\nso whoever adjudicates does not have to spend another 11 minutes.\n\n## Smaller things found in passing, none fixed\n\n- **All upstream provenance is discarded.** The output has no\n  `upstream_witness_hashes` key at all, despite `add_upstream(mt_ppb_path)` at\n  L406 and ~15,000 `record_upstream(...)` calls at L205.\n  `builder.add_upstream_records(_UPSTREAM_RECORDS)` runs at **L363**, before\n  the row loop that fills `_UPSTREAM_RECORDS`. Checked whether this ordering\n  bug was systemic across the `record_upstream` port (453b2a868, 86a218eb3):\n  a textual-order scan found 0 other producers, but textual order is the wrong\n  test here (collection happens inside a function called later), so that scan\n  proves nothing and a real check is still owed.\n- **Stale description.** Claims \"all nuclei from proton (A=1) through 12C\n  (A=12) ... A >= 5 flagged as 'not yet computed'\". The data is 14,972 rows,\n  A=1..418, Z=0..118.\n- **Every row emits a DeprecationWarning** — `atom_per_generator_volumes` uses\n  H_3 Wedderburn weights where H_{3A} are correct\n  (docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md). ~15,000 warnings per\n  run, and it affects every published row.\n\n## Next\n\nFinding 3 needs an owner decision before anything is committed. Findings 1 and\nthe L363 ordering bug are both small, mechanical, and safe to fix — but fixing\n1 means deciding whether the ppb upstream should be *read* or the declaration\n*dropped*, which is again not mine to pick unilaterally.\n\n\n---\n\n## Root cause of the 11.5x: FOUND, and it is not what I guessed four times\n\n`efcaf79ed` (2026-08-08) — *\"NO FLOAT64: the braid word was f64 at source;\ndashboards re-anchored\"* — moved the braid-word arithmetic inside\n`pyhecke.atom.atom_per_generator_volumes` from float64 to mpmath.\n\nMeasured directly, not inferred. Same commit, same everything, only\n`tools/pyhecke/python/pyhecke/atom.py` swapped for its pre-`efcaf79ed` content,\n150 s budget each:\n\n    atom.py at efcaf79ed^   14,972 rows   (the FULL table, finished inside 150 s)\n    atom.py at HEAD          5,615 rows\n\nThat is the whole regression, and it matches the 57 s baseline.\n\nThe profile says why. `atom_per_generator_volumes` is **80% of total runtime**\n(20.6 s of 25.7 s over 400 rows), and underneath it:\n\n    2,724,573  mpmath __mul__        per 400 rows  (~6,800/row)\n    1,753,032  mpmath convert\n    1,126,208  mpf from_float        (~2,800/row — floats converted every op)\n\nEvery one of those was a C double multiply before. The precision fix is\ncorrect; its cost was never advertised.\n\n### Blast radius is not this producer\n\n**31 files** call `atom_per_generator_volumes`, including `canonical_tower.py`,\n`substrate/hecke_core.py`, `pn_alpha_lp_dual.py` and the brane-tower probes.\nAnything on that path took the same hit. This bean measured one of them because\nit happened to have a committed `durationMs` to compare against.\n\n### Four hypotheses this killed, recorded so nobody re-runs them\n\n1. **My own `set_compute_dps()` additions** (qou-hqjf) raising global `mp.dps`\n   via the lazy `alpha.alpha_cluster_recursion` import inside the row loop.\n   A/B at `d7274ddc0` vs current main: 5663 vs 5642 rows. Noise.\n2. **`record_upstream` in the row loop** re-reading and hashing an upstream per\n   row. The file is 2,931 bytes and `record_upstream` is a bare `append` —\n   ~0.15 s total.\n3. **mpmath 1.3.0 -> 1.4.1.** Real but small: 6568 vs 5638 rows, **1.16x**.\n   Tested by shadowing 1.3.0 through `pip --target`, everything else identical.\n4. **Global `mp.dps` 15 -> 70.** Importing the producer really does raise dps to\n   70 (COMPUTE_DPS) — but at dps 18 the run gives 5707 rows vs 5615. **1.6%.**\n   It is the NUMBER of mpf ops that costs, not their precision.\n\n## Correction: `efcaf79ed` does NOT explain the value change\n\nI expected the same commit to account for finding 3. It does not. The\npre-`efcaf79ed` run prints **today's** values, not July's:\n\n           PRE-efcaf79ed run    today (current atom.py)    committed (July)\n      D         2.071536              2.071536                 3.542303\n      T         5.514920              5.514920                 8.473201\n    7Li        15.051502             15.051502                23.062339\n    16O        35.449573             35.449573                54.604288\n\nSo these are **two independent regressions**. The speed one is identified and\nmeasured. The value one — 14,970 of 14,972 rows, tritium -0.10% -> -34.98% —\nhappened somewhere between 2026-07-07 and 2026-08-08 and is **still\nunattributed**. Bisecting it needs `git fetch --unshallow`; the witness's own\n`commitSha` (85da4f43133) is unreachable in this shallow clone.\n\n## Still owner's call\n\nNothing here changes what I said about finding 3: which table is correct is a\nphysics decision, and the regenerated witness stays out-of-tree until someone\nmakes it. The speed regression is a separate question — whether an 11.5x cost\non 31 call sites is the accepted price of the braid-word precision fix is also\nnot mine to decide, but it should be decided knowingly rather than by nobody\nnoticing for eight days.\n\n\n---\n\n# Finding 3 RESOLVED: convention C -> D, owner-ruled, and already queued\n\nOwner called it: this is the trace convention. Confirmed by A/B, not inferred.\n\n`33a6c7aa4` (2026-08-09) *\"excise convention C from the binding channel — the\ntrace is now D everywhere\"*, step 3 of 3 of the owner ruling:\n\n    closed_form_tau_M::markov_z    1/(sqrt q + 1/sqrt q)  ->  q^3/(q^2+1)\n    wedderburn_jones_markov::y_lambda_at    C weights -> D (SU(2) quantum dims)\n\nReverting **only** those two files to `33a6c7aa4^` and recomputing the symbolic\nchannel directly (no witness write):\n\n           markov_z(q0)      D        T      3He      4He      7Li      16O\n    D  (now)   0.6126880   2.0715   5.5149   3.3964   6.8398  15.0515  35.4496\n    C  (pre)   0.4993203   3.0168   7.6948   5.1078   9.7858  21.2329  50.4001\n    JULY witness            3.5423   8.4732   absent   absent  23.0623  54.6043\n\nThe D column reproduces today's regenerated witness **exactly**. So C->D is the\ndominant cause and it is settled.\n\n### It is not the ONLY cause — a residual remains\n\nConvention C does not restore July: D is 3.0168 vs July's 3.5423 (~17%), 16O is\n50.40 vs 54.60 (~8%). Non-constant, so a second real change. It is **not** in\n`closed_form_tau_M.py`, `wedderburn_jones_markov.py` or `binding_canonical.py`\n— reverting all three together to `d156e8d50` gives the same C column. Since\n`d156e8d50` is 2026-08-02 and the witness is 2026-07-07, the residual lives in\nthe Jul 7 -> Aug 2 gap in some other file. Unattributed, and smaller than the\nconvention effect.\n\n(The July witness also has **no 3He and no 4He rows** at all — bean qou-48is.\nThe old table was structurally different too, not just numerically.)\n\n### The degradation was known and recorded AT THE TIME\n\n`markov_z`'s own docstring says it outright:\n\n> \"NOT decided by which value matches experiment. For the record it does NOT\n> flatter the binding table: mean |err| over {2H,3H,3He,4He,6Li,7Li} moves\n> 37.39% -> 43.85%. It does fix 2H (+74.85% -> +27.36%)\"\n\nMy independent measurement over 61 measured rows — median |B_err| 57.6% ->\n72.1%, deuteron +59.2% -> -6.9%, 60 of 61 rows worse — is the same phenomenon\non a wider row set. Nothing here is a surprise to the ruling.\n\nThe selection is **forced**, not fitted: `lem:feynman-eigenbasis-decomposition`\nputs the row cap ell(lambda) <= 2 in the mass channel's own decomposition, and\n`markovWeights_eq_jones_of_threeRow_eq_zero` (sorry-free) then makes the\nfaithful normalised Markov trace unique and equal to q^3/(q^2+1).\n\n## CORRECTION to what I filed earlier\n\nI wrote \"nothing catches this\". **Wrong** — it was caught, queued, and simply\nnot done:\n\n- `33a6c7aa4`'s own message: *\"96 witnesses still need regenerating; that is\n  the next step, not done here.\"*\n- `.work/convention-d-blast-radius.json` lists `mass_table_comprehensive.py` as\n  **producer #93 of 146**, reading `y-lambda-mpfr-witness.json` and\n  `y-lambda-wenzl-bridge-symbolic-witness.json`, writing this witness.\n\nSo this is a **known item on an existing regeneration queue** (qou-c6xo wave-4\nsweep, qou-lt8x blast-radius gap), not an undetected regression. What is new\nhere is only the measurement of how far this particular one moved.\n\nWorth flagging to qou-c6xo: that sweep ran `--timeout 900`, and this producer\nnow takes **657 s**. It is inside the timeout but no longer comfortably, and\nthe cause is the 11.5x above — the two findings interact.\n\n## \"Are other masses that bad?\" — NO. Masses are fine; this is one crude channel\n\nThe 70% figure is the **symbolic binding** column only. Everything else:\n\n    m_p, m_n in THIS SAME TABLE      938.272089 / 939.565423 vs CODATA\n                                     938.27208943 / 939.56542194   -> ~ppb\n    canonical-mass-table-extended    D +1.09%, T -0.156%, 3He -2.97%, 4He +5.87%\n    this table, MASS err% (symbolic) 0.53%  -> 0.66%\n    this table, MASS err% (q-CLT)    UNCHANGED — bit-identical, 0 of 63 rows moved\n    this table, BINDING err% (sym)   57.6% -> 72.1%     <- the only 70% anywhere\n\nThe nucleon masses are at ppb *inside this very witness*. The q-CLT mass column\ndid not move at all. The convention change touched exactly one channel: the\nsymbolic binding `B = -alpha * ln|tau_M|` with `alpha = m_e * 8 * G`, which is a\nmuch cruder object than the canonical binding chain.\n\nSo \"masses were improving\" is correct and untouched by any of this.\n\n\n---\n\n# The 11.5x: mechanism, and the remedy options\n\n## Mechanism\n\n`pyhecke.atom.atom_per_generator_volumes` builds the atom's braid word and sums\nper-generator Wedderburn volumes. Before `efcaf79ed` the braid word and\n`pyhecke.gram.h` were Python floats, so that inner arithmetic ran as C doubles\nat ~ns/op. After, they are mpf, so it runs in Python at ~us/op — and because\nsome operands stayed float, **every operation also pays a conversion**:\n\n    per 400 rows            per row\n    2,724,573  __mul__      ~6,800     mpmath multiplications\n    1,753,032  convert\n    1,126,208  from_float   ~2,800     float -> mpf conversions\n\n80% of total runtime (20.6 s of 25.7 s over 400 rows). Confirmed by swapping\nonly that one file: 14,972 rows in <150 s at `efcaf79ed^`, 5,615 at HEAD.\n\n**It is not precision.** dps 18 vs 70 is a 1.6% difference; mpmath 1.3.0 vs\n1.4.1 is 1.16x. It is the op COUNT and the per-op Python overhead.\n\n## The complication that should drive the decision\n\n`atom_per_generator_volumes` carries a **KNOWN BUG banner** in its own\ndocstring: it uses hardcoded H_3 Wedderburn weights regardless of atom size,\nso for every A > 1 atom the weights are systematically wrong\n(docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md). The canonical\nreplacement `mass_at_3A_proper.per_generator_V_hat_3A` exists; the migration is\nqueued and not done. That is the DeprecationWarning this producer emits ~15,000\ntimes per run.\n\nSo we are now paying an 11.5x precision premium to compute a quantity that is\nalready known to be wrong for every composite atom. Whatever is chosen below,\nthat pairing is the thing to look at first.\n\n## Options\n\n**A. Accept.** The precision fix is correct and the affected producers are\ndiagnostics. Cost: 31 call sites got ~11.5x slower, and the qou-c6xo wave-4\nsweep's `--timeout 900` no longer has comfortable headroom (this producer:\n657 s). Zero work, but the sweep gets fragile.\n\n**B. Hoist the constants (free win, no value change).** 2,800 `from_float`\ncalls per row means float and mpf operands are mixed inside the loop. Lifting\nthe loop-invariant constants to mpf once at module scope removes the conversion\nwithout changing a single value. Bounded by the profile: `from_float` +\n`convert` are ~7.5 s of 25.7 s, so the ceiling is roughly 1.4x. Cheap, safe,\nand it does not need a ruling — but it does not get the 11.5x back.\n\n**C. Memoize.** 14,972 calls with only (Z, N) varying. If the per-generator\nvolumes depend on a coarser key than (Z, N) — braid shape, crossing count, A —\nthe cache collapses most of the calls. **Unmeasured**: I have not checked how\nlarge the distinct key space actually is, and if it is ~14,972 this buys\nnothing.\n\n**D. A declared float64 tier (my recommendation for the scanning consumers).**\nAdd `allow_float64=True`-style opt-in so a consumer that is scanning 14,972\nnuclei at 0.5% accuracy can take the f64 path, while the precision consumers\nkeep mpf. This is **already the idiom in this file** — `reject_float64_q` has\nexactly that escape, and the raw-float64 audit already honours a declared\n`precision_tier='float64-integrator'` carve-out. The NO-FLOAT64 directive\nexists to stop *laundering* f64 as high precision; a declared tier is the\nsanctioned opposite of laundering. Recovers the full 11.5x for the consumers\nthat genuinely do not need 50 dps.\n\n**E. Vectorize with numpy.** Effectively blocked — the numpy/mpmath dtype-leak\ngate exists because an mpf in a numpy array demotes it to dtype=object and\nleaves BLAS (bean qou-5qwb, measured at ~4000x). Only viable after dropping to\nf64, which is option D.\n\n## Recommendation\n\n**D for the scanning consumers, plus B as a free win**, and measure C before\nbuilding it. Not A alone: the sweep-timeout headroom is real and this producer\nalready sits at 657 s of a 900 s budget.\n\nBut the prior question is whether `atom_per_generator_volumes` should be on the\ncritical path at all, given its own H_3-vs-H_{3A} bug banner. If the\n`mass_at_3A_proper` migration is going to happen, tuning the deprecated\nfunction first would be wasted work — that ordering is an owner call, which is\nwhy this is filed rather than fixed.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** the stale rows and the 11.5x slowdown are measured on the convention-C-era witness. The owner options in this bean stand; not touched.\n\n\n\n## 2026-11-27 — compute-accuracy B2 status check\nThe 'timed out unchecked' question and the stale-witness finding (§3) are both settled on main: mass-table-comprehensive.witness.json was regenerated 2026-11-24 (ee59e6b514, durationMs 1,070,157 = 17.8 min) and its scriptHash d8fcd83961af matches the producer; 0 raw float64 fields. What remains is the owner's call on runtime (options A-E above). Separately, the scorecard's new import-cone check (PR #9469, B3) lists this witness: 3 modules in its producer's cone were committed after 2026-11-24 10:14 (markov_trace_canonical.py, y_lambda_su_n.py, experimental_constants.py)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-53p1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-53p1--triage-mass-table-comprehensivepy-the-one-ppb-cons.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-53p1--triage-mass-table-comprehensivepy-the-one-ppb-cons.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-53p1</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T01:49:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T15:16:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Triage answer: NOT broken. Slow — and hiding something much worse.</h2>
+<p>Last unchecked consumer from the <code>mass_table_ppb</code> port (qou-3wqg / qou-hqjf).
+It timed out at 120 s during the consumer sweep, so it was unknown whether it
+was merely slow or broken the way the four binding-family producers were.</p>
+<p><strong>It runs to completion, rc=0, 14,972 rows.</strong> But getting that answer turned up
+three findings, and the third is the one that matters.</p>
+<h2>1. The ppb correction never reaches it — the upstream is declared, not read</h2>
+<pre><code>mt_ppb_path = _pb.witness_path("mass-table-ppb.witness.json", HERE)
+mt_ppb_data = None
+if mt_ppb_path.exists():
+    mt_ppb_data = builder.add_upstream(mt_ppb_path)     # L406
+</code></pre>
+<p><code>mt_ppb_data</code> has <strong>two stores and zero loads</strong> (checked by AST walk, not by
+eye). Every <code>B_pred_MeV</code> in the output comes from this producer's own
+<code>sym_binding</code> / <code>qclt_binding</code> / <code>binding_canonical</code> paths. So the corrected
+deuteron prediction does not reach this consumer at all — the provenance edge
+claims a dependency the code does not have.</p>
+<p>The <code>alpha_cluster_binding</code> call site is also safe: it already wraps
+<code>float(r["B_pred_MeV"])</code>, so qou-hqjf changing that return type to mpf does
+not break it.</p>
+<p>That closes the question this bean was opened for.</p>
+<h2>2. It is ~11.5x slower than its own recorded baseline</h2>
+<pre><code>committed witness   durationMs    57,274   (14,972 rows,  261 rows/s)
+measured today      durationMs   656,759   (14,972 rows,   23 rows/s)
+</code></pre>
+<p>Same enumeration, and the producer takes <strong>no CLI flags</strong>, so there is exactly
+one invocation to compare. <code>t_start = time.monotonic()</code> sits at the top of
+<code>main()</code> above the row loop, so the baseline covers the full computation — I
+checked, because a duration that only measured the final write would have made
+this a non-finding.</p>
+<p><strong>Not caused by this session.</strong> A/B at <code>d7274ddc0</code> (pre-merge) vs current main,
+150 s budget each: 5663 vs 5642 rows. Noise. I had suspected my own
+<code>set_compute_dps()</code> additions raising global <code>mp.dps</code> to 70 via the lazy
+<code>alpha.alpha_cluster_recursion</code> import inside the row loop — measured, wrong.</p>
+<p><code>engineVersion</code> moved <code>mpmath 1.3.0 -> 1.4.1</code> between the two runs. That is the
+best remaining candidate and it is <strong>untested</strong> — it would affect every mpmath
+producer in the repo, not just this one, so it is worth an hour from whoever
+picks it up. Bisecting the code path instead needs <code>git fetch --unshallow</code>:
+the witness's own <code>commitSha</code> (85da4f43133) is not reachable in this shallow
+clone.</p>
+<h2>3. THE ONE THAT MATTERS — the committed witness is 5 weeks stale, and every row differs</h2>
+<p><code>computedAt: 2026-07-07</code>. Regenerating today changes <strong>14,970 of 14,972 rows</strong>
+in both <code>m_symbolic_MeV</code> and <code>B_pred_MeV</code>. These are not precision tails:</p>
+<pre><code> atom      B_AME   B_pred OLD   B_pred NEW   err% OLD   err% NEW
+    D     2.2245       3.5423       2.0715    +59.239     -6.877
+    T     8.4818       8.4732       5.5149     -0.102    -34.980
+  7Li    39.2445      23.0623      15.0515    -41.234    -61.647
+  16O   127.6190      54.6043      35.4496    -57.213    -72.222
+</code></pre>
+<p>Mixed, not a scale factor: the deuteron gets much BETTER (+59% -> -6.9%) while
+everything A>=3 gets much WORSE. Tritium's error moves from -0.1% to -35%.</p>
+<p>Two readings, and I cannot tell which from the numbers alone:
+(a) a code change since 2026-07-07 broke the binding path, and the stale
+witness has been masking it for five weeks; or
+(b) the methodology changed deliberately and nobody regenerated.</p>
+<p>Either way the published 10 MB table is not what the code computes, and
+<strong>nothing catches it</strong>: regeneration takes 11 minutes, no gate runs it, and the
+witness-staleness workflow is dispatch-only by owner directive (2026-06-30
+Actions-billing). Four audit docs cite values from the stale copy
+(<code>2026-08-09-canonical-ordering-dof-production-impact.md</code>,
+<code>2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md</code>,
+<code>2026-06-01-vol-density-derivation-trace.md</code>,
+<code>2026-05-24-65-isotope-mass-table-audit.md</code>).</p>
+<h3>I did NOT commit the regenerated witness</h3>
+<p>Deciding which of the two tables is correct is a physics call, not a triage
+outcome, and it would also move this file's raw-float64 count (it is in the
+qou-mnrd baseline). The regenerated file is preserved out-of-tree at:</p>
+<pre><code>&#x3C;session scratchpad>/mass-table-comprehensive.REGENERATED-2026-08-16.witness.json
+</code></pre>
+<p>so whoever adjudicates does not have to spend another 11 minutes.</p>
+<h2>Smaller things found in passing, none fixed</h2>
+<ul>
+<li><strong>All upstream provenance is discarded.</strong> The output has no
+<code>upstream_witness_hashes</code> key at all, despite <code>add_upstream(mt_ppb_path)</code> at
+L406 and ~15,000 <code>record_upstream(...)</code> calls at L205.
+<code>builder.add_upstream_records(_UPSTREAM_RECORDS)</code> runs at <strong>L363</strong>, before
+the row loop that fills <code>_UPSTREAM_RECORDS</code>. Checked whether this ordering
+bug was systemic across the <code>record_upstream</code> port (453b2a868, 86a218eb3):
+a textual-order scan found 0 other producers, but textual order is the wrong
+test here (collection happens inside a function called later), so that scan
+proves nothing and a real check is still owed.</li>
+<li><strong>Stale description.</strong> Claims "all nuclei from proton (A=1) through 12C
+(A=12) ... A >= 5 flagged as 'not yet computed'". The data is 14,972 rows,
+A=1..418, Z=0..118.</li>
+<li><strong>Every row emits a DeprecationWarning</strong> — <code>atom_per_generator_volumes</code> uses
+H_3 Wedderburn weights where H_{3A} are correct
+(docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md). ~15,000 warnings per
+run, and it affects every published row.</li>
+</ul>
+<h2>Next</h2>
+<p>Finding 3 needs an owner decision before anything is committed. Findings 1 and
+the L363 ordering bug are both small, mechanical, and safe to fix — but fixing
+1 means deciding whether the ppb upstream should be <em>read</em> or the declaration
+<em>dropped</em>, which is again not mine to pick unilaterally.</p>
+<hr>
+<h2>Root cause of the 11.5x: FOUND, and it is not what I guessed four times</h2>
+<p><code>efcaf79ed</code> (2026-08-08) — <em>"NO FLOAT64: the braid word was f64 at source;
+dashboards re-anchored"</em> — moved the braid-word arithmetic inside
+<code>pyhecke.atom.atom_per_generator_volumes</code> from float64 to mpmath.</p>
+<p>Measured directly, not inferred. Same commit, same everything, only
+<code>tools/pyhecke/python/pyhecke/atom.py</code> swapped for its pre-<code>efcaf79ed</code> content,
+150 s budget each:</p>
+<pre><code>atom.py at efcaf79ed^   14,972 rows   (the FULL table, finished inside 150 s)
+atom.py at HEAD          5,615 rows
+</code></pre>
+<p>That is the whole regression, and it matches the 57 s baseline.</p>
+<p>The profile says why. <code>atom_per_generator_volumes</code> is <strong>80% of total runtime</strong>
+(20.6 s of 25.7 s over 400 rows), and underneath it:</p>
+<pre><code>2,724,573  mpmath __mul__        per 400 rows  (~6,800/row)
+1,753,032  mpmath convert
+1,126,208  mpf from_float        (~2,800/row — floats converted every op)
+</code></pre>
+<p>Every one of those was a C double multiply before. The precision fix is
+correct; its cost was never advertised.</p>
+<h3>Blast radius is not this producer</h3>
+<p><strong>31 files</strong> call <code>atom_per_generator_volumes</code>, including <code>canonical_tower.py</code>,
+<code>substrate/hecke_core.py</code>, <code>pn_alpha_lp_dual.py</code> and the brane-tower probes.
+Anything on that path took the same hit. This bean measured one of them because
+it happened to have a committed <code>durationMs</code> to compare against.</p>
+<h3>Four hypotheses this killed, recorded so nobody re-runs them</h3>
+<ol>
+<li><strong>My own <code>set_compute_dps()</code> additions</strong> (qou-hqjf) raising global <code>mp.dps</code>
+via the lazy <code>alpha.alpha_cluster_recursion</code> import inside the row loop.
+A/B at <code>d7274ddc0</code> vs current main: 5663 vs 5642 rows. Noise.</li>
+<li><strong><code>record_upstream</code> in the row loop</strong> re-reading and hashing an upstream per
+row. The file is 2,931 bytes and <code>record_upstream</code> is a bare <code>append</code> —
+~0.15 s total.</li>
+<li><strong>mpmath 1.3.0 -> 1.4.1.</strong> Real but small: 6568 vs 5638 rows, <strong>1.16x</strong>.
+Tested by shadowing 1.3.0 through <code>pip --target</code>, everything else identical.</li>
+<li><strong>Global <code>mp.dps</code> 15 -> 70.</strong> Importing the producer really does raise dps to
+70 (COMPUTE_DPS) — but at dps 18 the run gives 5707 rows vs 5615. <strong>1.6%.</strong>
+It is the NUMBER of mpf ops that costs, not their precision.</li>
+</ol>
+<h2>Correction: <code>efcaf79ed</code> does NOT explain the value change</h2>
+<p>I expected the same commit to account for finding 3. It does not. The
+pre-<code>efcaf79ed</code> run prints <strong>today's</strong> values, not July's:</p>
+<pre><code>       PRE-efcaf79ed run    today (current atom.py)    committed (July)
+  D         2.071536              2.071536                 3.542303
+  T         5.514920              5.514920                 8.473201
+7Li        15.051502             15.051502                23.062339
+16O        35.449573             35.449573                54.604288
+</code></pre>
+<p>So these are <strong>two independent regressions</strong>. The speed one is identified and
+measured. The value one — 14,970 of 14,972 rows, tritium -0.10% -> -34.98% —
+happened somewhere between 2026-07-07 and 2026-08-08 and is <strong>still
+unattributed</strong>. Bisecting it needs <code>git fetch --unshallow</code>; the witness's own
+<code>commitSha</code> (85da4f43133) is unreachable in this shallow clone.</p>
+<h2>Still owner's call</h2>
+<p>Nothing here changes what I said about finding 3: which table is correct is a
+physics decision, and the regenerated witness stays out-of-tree until someone
+makes it. The speed regression is a separate question — whether an 11.5x cost
+on 31 call sites is the accepted price of the braid-word precision fix is also
+not mine to decide, but it should be decided knowingly rather than by nobody
+noticing for eight days.</p>
+<hr>
+<h1>Finding 3 RESOLVED: convention C -> D, owner-ruled, and already queued</h1>
+<p>Owner called it: this is the trace convention. Confirmed by A/B, not inferred.</p>
+<p><code>33a6c7aa4</code> (2026-08-09) <em>"excise convention C from the binding channel — the
+trace is now D everywhere"</em>, step 3 of 3 of the owner ruling:</p>
+<pre><code>closed_form_tau_M::markov_z    1/(sqrt q + 1/sqrt q)  ->  q^3/(q^2+1)
+wedderburn_jones_markov::y_lambda_at    C weights -> D (SU(2) quantum dims)
+</code></pre>
+<p>Reverting <strong>only</strong> those two files to <code>33a6c7aa4^</code> and recomputing the symbolic
+channel directly (no witness write):</p>
+<pre><code>       markov_z(q0)      D        T      3He      4He      7Li      16O
+D  (now)   0.6126880   2.0715   5.5149   3.3964   6.8398  15.0515  35.4496
+C  (pre)   0.4993203   3.0168   7.6948   5.1078   9.7858  21.2329  50.4001
+JULY witness            3.5423   8.4732   absent   absent  23.0623  54.6043
+</code></pre>
+<p>The D column reproduces today's regenerated witness <strong>exactly</strong>. So C->D is the
+dominant cause and it is settled.</p>
+<h3>It is not the ONLY cause — a residual remains</h3>
+<p>Convention C does not restore July: D is 3.0168 vs July's 3.5423 (~17%), 16O is
+50.40 vs 54.60 (~8%). Non-constant, so a second real change. It is <strong>not</strong> in
+<code>closed_form_tau_M.py</code>, <code>wedderburn_jones_markov.py</code> or <code>binding_canonical.py</code>
+— reverting all three together to <code>d156e8d50</code> gives the same C column. Since
+<code>d156e8d50</code> is 2026-08-02 and the witness is 2026-07-07, the residual lives in
+the Jul 7 -> Aug 2 gap in some other file. Unattributed, and smaller than the
+convention effect.</p>
+<p>(The July witness also has <strong>no 3He and no 4He rows</strong> at all — bean qou-48is.
+The old table was structurally different too, not just numerically.)</p>
+<h3>The degradation was known and recorded AT THE TIME</h3>
+<p><code>markov_z</code>'s own docstring says it outright:</p>
+<blockquote>
+<p>"NOT decided by which value matches experiment. For the record it does NOT
+flatter the binding table: mean |err| over {2H,3H,3He,4He,6Li,7Li} moves
+37.39% -> 43.85%. It does fix 2H (+74.85% -> +27.36%)"</p>
+</blockquote>
+<p>My independent measurement over 61 measured rows — median |B_err| 57.6% ->
+72.1%, deuteron +59.2% -> -6.9%, 60 of 61 rows worse — is the same phenomenon
+on a wider row set. Nothing here is a surprise to the ruling.</p>
+<p>The selection is <strong>forced</strong>, not fitted: <code>lem:feynman-eigenbasis-decomposition</code>
+puts the row cap ell(lambda) &#x3C;= 2 in the mass channel's own decomposition, and
+<code>markovWeights_eq_jones_of_threeRow_eq_zero</code> (sorry-free) then makes the
+faithful normalised Markov trace unique and equal to q^3/(q^2+1).</p>
+<h2>CORRECTION to what I filed earlier</h2>
+<p>I wrote "nothing catches this". <strong>Wrong</strong> — it was caught, queued, and simply
+not done:</p>
+<ul>
+<li><code>33a6c7aa4</code>'s own message: <em>"96 witnesses still need regenerating; that is
+the next step, not done here."</em></li>
+<li><code>.work/convention-d-blast-radius.json</code> lists <code>mass_table_comprehensive.py</code> as
+<strong>producer #93 of 146</strong>, reading <code>y-lambda-mpfr-witness.json</code> and
+<code>y-lambda-wenzl-bridge-symbolic-witness.json</code>, writing this witness.</li>
+</ul>
+<p>So this is a <strong>known item on an existing regeneration queue</strong> (qou-c6xo wave-4
+sweep, qou-lt8x blast-radius gap), not an undetected regression. What is new
+here is only the measurement of how far this particular one moved.</p>
+<p>Worth flagging to qou-c6xo: that sweep ran <code>--timeout 900</code>, and this producer
+now takes <strong>657 s</strong>. It is inside the timeout but no longer comfortably, and
+the cause is the 11.5x above — the two findings interact.</p>
+<h2>"Are other masses that bad?" — NO. Masses are fine; this is one crude channel</h2>
+<p>The 70% figure is the <strong>symbolic binding</strong> column only. Everything else:</p>
+<pre><code>m_p, m_n in THIS SAME TABLE      938.272089 / 939.565423 vs CODATA
+                                 938.27208943 / 939.56542194   -> ~ppb
+canonical-mass-table-extended    D +1.09%, T -0.156%, 3He -2.97%, 4He +5.87%
+this table, MASS err% (symbolic) 0.53%  -> 0.66%
+this table, MASS err% (q-CLT)    UNCHANGED — bit-identical, 0 of 63 rows moved
+this table, BINDING err% (sym)   57.6% -> 72.1%     &#x3C;- the only 70% anywhere
+</code></pre>
+<p>The nucleon masses are at ppb <em>inside this very witness</em>. The q-CLT mass column
+did not move at all. The convention change touched exactly one channel: the
+symbolic binding <code>B = -alpha * ln|tau_M|</code> with <code>alpha = m_e * 8 * G</code>, which is a
+much cruder object than the canonical binding chain.</p>
+<p>So "masses were improving" is correct and untouched by any of this.</p>
+<hr>
+<h1>The 11.5x: mechanism, and the remedy options</h1>
+<h2>Mechanism</h2>
+<p><code>pyhecke.atom.atom_per_generator_volumes</code> builds the atom's braid word and sums
+per-generator Wedderburn volumes. Before <code>efcaf79ed</code> the braid word and
+<code>pyhecke.gram.h</code> were Python floats, so that inner arithmetic ran as C doubles
+at ~ns/op. After, they are mpf, so it runs in Python at ~us/op — and because
+some operands stayed float, <strong>every operation also pays a conversion</strong>:</p>
+<pre><code>per 400 rows            per row
+2,724,573  __mul__      ~6,800     mpmath multiplications
+1,753,032  convert
+1,126,208  from_float   ~2,800     float -> mpf conversions
+</code></pre>
+<p>80% of total runtime (20.6 s of 25.7 s over 400 rows). Confirmed by swapping
+only that one file: 14,972 rows in &#x3C;150 s at <code>efcaf79ed^</code>, 5,615 at HEAD.</p>
+<p><strong>It is not precision.</strong> dps 18 vs 70 is a 1.6% difference; mpmath 1.3.0 vs
+1.4.1 is 1.16x. It is the op COUNT and the per-op Python overhead.</p>
+<h2>The complication that should drive the decision</h2>
+<p><code>atom_per_generator_volumes</code> carries a <strong>KNOWN BUG banner</strong> in its own
+docstring: it uses hardcoded H_3 Wedderburn weights regardless of atom size,
+so for every A > 1 atom the weights are systematically wrong
+(docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md). The canonical
+replacement <code>mass_at_3A_proper.per_generator_V_hat_3A</code> exists; the migration is
+queued and not done. That is the DeprecationWarning this producer emits ~15,000
+times per run.</p>
+<p>So we are now paying an 11.5x precision premium to compute a quantity that is
+already known to be wrong for every composite atom. Whatever is chosen below,
+that pairing is the thing to look at first.</p>
+<h2>Options</h2>
+<p><strong>A. Accept.</strong> The precision fix is correct and the affected producers are
+diagnostics. Cost: 31 call sites got ~11.5x slower, and the qou-c6xo wave-4
+sweep's <code>--timeout 900</code> no longer has comfortable headroom (this producer:
+657 s). Zero work, but the sweep gets fragile.</p>
+<p><strong>B. Hoist the constants (free win, no value change).</strong> 2,800 <code>from_float</code>
+calls per row means float and mpf operands are mixed inside the loop. Lifting
+the loop-invariant constants to mpf once at module scope removes the conversion
+without changing a single value. Bounded by the profile: <code>from_float</code> +
+<code>convert</code> are ~7.5 s of 25.7 s, so the ceiling is roughly 1.4x. Cheap, safe,
+and it does not need a ruling — but it does not get the 11.5x back.</p>
+<p><strong>C. Memoize.</strong> 14,972 calls with only (Z, N) varying. If the per-generator
+volumes depend on a coarser key than (Z, N) — braid shape, crossing count, A —
+the cache collapses most of the calls. <strong>Unmeasured</strong>: I have not checked how
+large the distinct key space actually is, and if it is ~14,972 this buys
+nothing.</p>
+<p><strong>D. A declared float64 tier (my recommendation for the scanning consumers).</strong>
+Add <code>allow_float64=True</code>-style opt-in so a consumer that is scanning 14,972
+nuclei at 0.5% accuracy can take the f64 path, while the precision consumers
+keep mpf. This is <strong>already the idiom in this file</strong> — <code>reject_float64_q</code> has
+exactly that escape, and the raw-float64 audit already honours a declared
+<code>precision_tier='float64-integrator'</code> carve-out. The NO-FLOAT64 directive
+exists to stop <em>laundering</em> f64 as high precision; a declared tier is the
+sanctioned opposite of laundering. Recovers the full 11.5x for the consumers
+that genuinely do not need 50 dps.</p>
+<p><strong>E. Vectorize with numpy.</strong> Effectively blocked — the numpy/mpmath dtype-leak
+gate exists because an mpf in a numpy array demotes it to dtype=object and
+leaves BLAS (bean qou-5qwb, measured at ~4000x). Only viable after dropping to
+f64, which is option D.</p>
+<h2>Recommendation</h2>
+<p><strong>D for the scanning consumers, plus B as a free win</strong>, and measure C before
+building it. Not A alone: the sweep-timeout headroom is real and this producer
+already sits at 657 s of a 900 s budget.</p>
+<p>But the prior question is whether <code>atom_per_generator_volumes</code> should be on the
+critical path at all, given its own H_3-vs-H_{3A} bug banner. If the
+<code>mass_at_3A_proper</code> migration is going to happen, tuning the deprecated
+function first would be wasted work — that ordering is an owner call, which is
+why this is filed rather than fixed.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the stale rows and the 11.5x slowdown are measured on the convention-C-era witness. The owner options in this bean stand; not touched.</p>
+<h2>2026-11-27 — compute-accuracy B2 status check</h2>
+<p>The 'timed out unchecked' question and the stale-witness finding (§3) are both settled on main: mass-table-comprehensive.witness.json was regenerated 2026-11-24 (ee59e6b514, durationMs 1,070,157 = 17.8 min) and its scriptHash d8fcd83961af matches the producer; 0 raw float64 fields. What remains is the owner's call on runtime (options A-E above). Separately, the scorecard's new import-cone check (PR #9469, B3) lists this witness: 3 modules in its producer's cone were committed after 2026-11-24 10:14 (markov_trace_canonical.py, y_lambda_su_n.py, experimental_constants.py).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is w_3 closeable? four routes measured — none closes; it is a rank-2 boundary condition (qou-1xne)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1xne",
+  "dcterms:title": "Is w_3 closeable? four routes measured — none closes; it is a rank-2 boundary condition",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:00:24Z",
+  "dcterms:modified": "2026-08-29T07:01:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1xne--is-w-3-closeable-four-routes-measured-none-closes.md"
+  },
+  "dcterms:description": "## Result 2026-08-29 — NOT CLOSEABLE by anything now in the corpus\n\nProbe: computations/w3_closeability_audit.py (exit 0)\nAudit: docs/audits/2026-08-29-w3-closeability.md\nPR: #5967 (claude/w3-closeability-2026-08-29)\nParent finding verified, not re-derived: qou-hh9q / binding_n3_forcing_probe.py\nstill reproduces exit 0 on main -- A=3 defines the n=3 term.\n\nVERDICT: w_3 is not a gap awaiting a longer computation. It is a REQUIRED\nBOUNDARY CONDITION of a rank-2 problem, and the corpus supplies exactly one\n(n=2). Already proved on main and scope-(b) with its invariant cited:\nBindingScalarKernelParityExclusion.no_scalar_kernel_on_carrier (sorry-free) --\nnon-integral Newton slope 1/2, so no scalar R(q,x) acts on the carrier at any\ndepth; a rank-2 recursion needs TWO base cases. The conjecture's own stated\nmechanism cannot produce the weights. Companion kernel_coeff_existsUnique:\nan unconstrained ansatz reparametrises the unknown rather than removing it.\n\nFour further routes measured, none closes:\n\nR1 a_D^(3) is DETERMINED (S(3)/3 = 1.3369656 at the proton pin; closed form in\n   q and n, no anchor input, no knot argument; q=1 limit is I(n)/n, the corpus's\n   classical binding period with Lean involutionNumber_pos). It is a DIFFERENT\n   object from w_3. The weightless reading B_n = m_e*a_D^(n) -- which is what\n   the conjecture DISPLAYS -- is refuted at the deuteron by -77.03%. So\n   \"w_3 free\" does NOT restate \"a_D^(3) unknown\"; counting them as one gap\n   undercounts the open work by one.\n\nR2 prop:sl2-prolongation-recurrence is CIRCULAR at n=3. Its\n   tau = (a_D^(2)+a_D^(4))/a_D^(3) is the n=2 instance of its own recurrence\n   rearranged, so it consumes a_D^(3). Measured: the a_D^(4) residual is 0 to\n   full precision for EVERY substituted a_D^(3), including 0.001. Independently\n   the depth-2 geometric form misses the closed form by -14.31% at n=6 and\n   -52.21% at n=8. Spun out as qou-vkm6 (the block does not record this).\n\nR3 NO THIRD ANCHOR. Full tower: each isotope supplies one datum and one new\n   unknown w_A, so predictions = 0 at every order -- saturated, never\n   predictive -- while the deficit against the two stated anchors grows with A.\n   Few-body truncation: +1 equation, +2 unknowns per isotope, strictly worse;\n   helps only with a DERIVED M_n(K), blocked upstream by the undetermined\n   deuteron knot (2026-08-21 adjudication). A=3 mirror pair: one equation plus\n   a K-independence TEST; under K-independence the model splitting is\n   identically 0, so the splitting measures the Coulomb model, not w_3.\n\nR4 the only reading that would supply a third equation -- the magic form as\n   the n=4 TERM rather than the 4He total -- determines w_3 without touching\n   A=3, and gives w_3 = -6.576 (positivity NO, monotone NO), predicting\n   B(3H) = -1.660 MeV, i.e. UNBOUND TRITIUM. Reduces to\n   B_total(4He) - B_magic, so it is independent of the w_2 convention: forced\n   by B_magic exceeding the measured total by 5.87%. Scope (a) against the\n   READING, not the magic formula, whose block reads it as the total.\n\nWHAT WOULD CLOSE IT (a new input, not a rearrangement):\n (i)   a per-knot period a_D^(n)(K) -- no such object exists; all ten a_D\n       definitions in computations/ take body order alone.\n (ii)  a derived multiplicity M_n(K) -- blocked on the deuteron knot.\n (iii) the ramified double cover named in the exclusion's own scope note --\n       qou-v8qx, the one route nothing measured here excludes.\n\nA w_3 obtained by inverting AME at A=3 is a FIT, must be labelled one, and may\nnot be wired to production as canonical. No seventh ansatz proposed.\n\nSIDE FINDING: PR #5961 (QOU.Knot.BodyOrderExpansion / esymm_eq_compl_sum) is\nOPEN, not on main -- neither symbol exists in the tree at main@e9efee94b7. Read\nfrom the PR head, its content is the elementary-symmetric expansion of the bond\nproduct: combinatorial structure only, no magnitude and no weight, so it does\nNOT bear on w_3."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1xne/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Is w_3 closeable? four routes measured — none closes; it is a rank-2 boundary condition</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1xne--is-w-3-closeable-four-routes-measured-none-closes.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1xne--is-w-3-closeable-four-routes-measured-none-closes.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1xne</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T07:00:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T07:01:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result 2026-08-29 — NOT CLOSEABLE by anything now in the corpus</h2>
+<p>Probe: computations/w3_closeability_audit.py (exit 0)
+Audit: docs/audits/2026-08-29-w3-closeability.md
+PR: #5967 (claude/w3-closeability-2026-08-29)
+Parent finding verified, not re-derived: qou-hh9q / binding_n3_forcing_probe.py
+still reproduces exit 0 on main -- A=3 defines the n=3 term.</p>
+<p>VERDICT: w_3 is not a gap awaiting a longer computation. It is a REQUIRED
+BOUNDARY CONDITION of a rank-2 problem, and the corpus supplies exactly one
+(n=2). Already proved on main and scope-(b) with its invariant cited:
+BindingScalarKernelParityExclusion.no_scalar_kernel_on_carrier (sorry-free) --
+non-integral Newton slope 1/2, so no scalar R(q,x) acts on the carrier at any
+depth; a rank-2 recursion needs TWO base cases. The conjecture's own stated
+mechanism cannot produce the weights. Companion kernel_coeff_existsUnique:
+an unconstrained ansatz reparametrises the unknown rather than removing it.</p>
+<p>Four further routes measured, none closes:</p>
+<p>R1 a_D^(3) is DETERMINED (S(3)/3 = 1.3369656 at the proton pin; closed form in
+q and n, no anchor input, no knot argument; q=1 limit is I(n)/n, the corpus's
+classical binding period with Lean involutionNumber_pos). It is a DIFFERENT
+object from w_3. The weightless reading B_n = m_e*a_D^(n) -- which is what
+the conjecture DISPLAYS -- is refuted at the deuteron by -77.03%. So
+"w_3 free" does NOT restate "a_D^(3) unknown"; counting them as one gap
+undercounts the open work by one.</p>
+<p>R2 prop:sl2-prolongation-recurrence is CIRCULAR at n=3. Its
+tau = (a_D^(2)+a_D^(4))/a_D^(3) is the n=2 instance of its own recurrence
+rearranged, so it consumes a_D^(3). Measured: the a_D^(4) residual is 0 to
+full precision for EVERY substituted a_D^(3), including 0.001. Independently
+the depth-2 geometric form misses the closed form by -14.31% at n=6 and
+-52.21% at n=8. Spun out as qou-vkm6 (the block does not record this).</p>
+<p>R3 NO THIRD ANCHOR. Full tower: each isotope supplies one datum and one new
+unknown w_A, so predictions = 0 at every order -- saturated, never
+predictive -- while the deficit against the two stated anchors grows with A.
+Few-body truncation: +1 equation, +2 unknowns per isotope, strictly worse;
+helps only with a DERIVED M_n(K), blocked upstream by the undetermined
+deuteron knot (2026-08-21 adjudication). A=3 mirror pair: one equation plus
+a K-independence TEST; under K-independence the model splitting is
+identically 0, so the splitting measures the Coulomb model, not w_3.</p>
+<p>R4 the only reading that would supply a third equation -- the magic form as
+the n=4 TERM rather than the 4He total -- determines w_3 without touching
+A=3, and gives w_3 = -6.576 (positivity NO, monotone NO), predicting
+B(3H) = -1.660 MeV, i.e. UNBOUND TRITIUM. Reduces to
+B_total(4He) - B_magic, so it is independent of the w_2 convention: forced
+by B_magic exceeding the measured total by 5.87%. Scope (a) against the
+READING, not the magic formula, whose block reads it as the total.</p>
+<p>WHAT WOULD CLOSE IT (a new input, not a rearrangement):
+(i)   a per-knot period a_D^(n)(K) -- no such object exists; all ten a_D
+definitions in computations/ take body order alone.
+(ii)  a derived multiplicity M_n(K) -- blocked on the deuteron knot.
+(iii) the ramified double cover named in the exclusion's own scope note --
+qou-v8qx, the one route nothing measured here excludes.</p>
+<p>A w_3 obtained by inverting AME at A=3 is a FIT, must be labelled one, and may
+not be wired to production as canonical. No seventh ansatz proposed.</p>
+<p>SIDE FINDING: PR #5961 (QOU.Knot.BodyOrderExpansion / esymm_eq_compl_sum) is
+OPEN, not on main -- neither symbol exists in the tree at main@e9efee94b7. Read
+from the PR head, its content is the elementary-symmetric expansion of the bond
+product: combinatorial structure only, no magnitude and no weight, so it does
+NOT bear on w_3.</p>
+
+</section>
+</body>
+</html>

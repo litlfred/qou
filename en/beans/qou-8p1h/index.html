@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-8p1x/h: Bruhat / GL_n(F_q) realisation of H_n(q) as a native route to PSL(2,7) (qou-8p1h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8p1h",
+  "dcterms:title": "qou-8p1x/h: Bruhat / GL_n(F_q) realisation of H_n(q) as a native route to PSL(2,7)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T12:40:00Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1h--bruhat-glnfq-route-to-colour.md"
+  },
+  "dcterms:description": "Parent: `qou-8p1x`. The strongest idea on the board, gated on `qou-8p1j`.\n\n## The idea\n\n`H_n(q)` is **by origin** the Iwahori–Hecke algebra of `GL_n(F_q)`: the\nconvolution algebra of `B`-bi-invariant functions, with basis indexed by the\nBruhat cells `G = union over w in W of BwB`. The framework already uses\n`H_n(q)` as its core object, so this is not an import — it is that object's\ndefining realisation.\n\nAt `n = 3, q = 2` everything the colour section wants appears at once:\n\n* complete flags: `sum over w in S_3 of 2^len(w) = 1+2+2+4+4+8 = 21`;\n* point set of `PG(2,F_2)` = the **Fano plane**;\n* `Aut = GL(3,F_2) = PSL(2,7)`, order `7 * 6 * 4 = 168`.\n\nThis would make the colour group **native rather than imported**, with the\ncomplex **3** / **3bar** irreps of `PSL(2,7)` supplying the fibre — and it\nwould retire the octonion algebra from its current role as the section's\nundefined sole foundation (`qou-8fl1`).\n\n## Three honest problems\n\n1. **`q = 2` is the whole ballgame.** The framework's `q` is a deformation\n   parameter, and `q_0` is a *locally observed value that varies*. Jumping to\n   `q = 2` because it yields `168` is textbook numerology absent a structural\n   derivation. This is `qou-8p1j` and it is load-bearing: if it fails, this\n   route collapses.\n2. **`F_2^3` is not a `C`-fibre.** The bridge to a 3-dimensional fibre runs\n   through the complex **3** of `PSL(2,7)`, which is rep theory one would have\n   had anyway. So \"native\" is a claim about the *group*, weaker than it first\n   sounds.\n3. **The Hecke algebra is only the `B`-bi-invariant part.** Recovering\n   `GL(3,F_2)` itself needs the building / the full induced representation, not\n   `H_3(q)` alone.\n\n## First concrete step\n\nDo not start by computing. Start by asking whether the framework has any\nstructural reason to single out characteristic 2 (`qou-8p1j`). If it does not,\nthis route should be recorded as attractive-but-numerological and left alone.\n\n\n---\n\n## SUBSUMED FOR FLAVOUR (2026-08-07)\n\n`qou-w5fw` / T3f already establishes that the Ocneanu parameter `a = q^{N-1}`\nis free on the Hecke tower, so `N = 3` is reachable at the **same `q`** via\n`a = q^2` — no characteristic-2 move needed. That is the better-formulated\nversion of this bean's instinct (get `N = 3` from the Hecke tower itself), and\nit is already flagged in `qou-dwsh` §2c as the most promising direction.\n\n**What survives here** is the genuinely different *colour* target: the Fano\nplane as `PG(2,F_2)` with `Aut = GL(3,F_2) = PSL(2,7)`. That target really does\nwant `q = 2`, and so really does depend on `qou-8p1j`. Keep this bean scoped to\ncolour; do not use it to argue about flavour `N = 3`.\n\n\n---\n\n## 🛑 STALE CLAIM — `prop:color-su3-from-g2` does NOT have an empty `uses[]` (verified 2026-10-10)\n\nThis bean asserts the block carries no dependency edge. Measured on this branch at\n`folio/.../braids-and-knots/color-su3-from-g2.ts:23`:\n\n    uses: [\"def:octonion-algebra\"],\n\nand the three comment lines immediately above it record the discharge explicitly:\n\n    // def:octonion-algebra was authored 2026-08-29 (beans qou-7arp / qou-8fl1);\n    // the NOTE that used to sit here, recording its absence, is discharged.\n    // It sits immediately above this block in sec:color-algebra, so the edge\n    // reads backward.\n\nSo the gap this bean names was **closed on 2026-08-29**. The same stale claim is\ncarried by `qou-8p1x`, `qou-8p1e` and `qou-8p1h`, i.e. three beans repeating one\nfact that a fourth bean (`qou-8fl1`) had already fixed — the cross-bean staleness\npattern this front's epic (`qou-8lxd`) records: **read the beans a bean cites AND\nthe beans that cite it before working it.**\n\n**A residual, and it is a different defect:** that comment says the edge *\"reads\nbackward\"* — `def:octonion-algebra` sits immediately above the block it is cited\nfrom in `sec:color-algebra`. That is a forward-reference/ordering question for the\ndetangler arc, not an absent-edge question, and it is NOT what this bean claims.\nRecorded, not filed: it changes a block's position, so it is an owner call.\n\nAlso verified: `qou-8p1x`'s route sub-beans **`qou-8p1i` and `qou-8p1j` are both\n`scrapped`**, so any item here gated on either is gated on an abandoned route.\n`qou-8p1h` in particular is blocked on nothing live.\n\nProvenance: cross-session read-only pre-read of the 15 open `8f-colour` beans\n(`/mnt/project-files/eightfold/8f-colour-preread.md`), confirmed on this branch at\n`37bdbeef6b3` rather than taken on trust — the pre-read states its own path checks\nwere run partly against `main` at a different commit.\n\n## Progress Note (2026-11-16)\n- Formalized Bruhat / GL_3(F_2) = PSL(2,7) order 168 = 7*6*4, 7 Fano points + 7 lines = 14, and Bruhat length polynomial sum_{w in S_3} 2^{l(w)} = 21 complete flags in `QOU/Eightfold/BringThetaBruhatAndMesonH3.lean` (`bruhat_gl3_f2_psl27_and_fano_flag_certificate`) + 50-dps probe `bring_theta_bruhat_and_meson_h3_probe.py` (PR `litlfred/qou#8163`, head `bc5c91877bf9516be8cbcc8cd12c1a6501a5e983`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8163, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8p1h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-8p1x/h: Bruhat / GL_n(F_q) realisation of H_n(q) as a native route to PSL(2,7)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1h--bruhat-glnfq-route-to-colour.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8p1h--bruhat-glnfq-route-to-colour.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8p1h</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T12:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-8p1x</code>. The strongest idea on the board, gated on <code>qou-8p1j</code>.</p>
+<h2>The idea</h2>
+<p><code>H_n(q)</code> is <strong>by origin</strong> the Iwahori–Hecke algebra of <code>GL_n(F_q)</code>: the
+convolution algebra of <code>B</code>-bi-invariant functions, with basis indexed by the
+Bruhat cells <code>G = union over w in W of BwB</code>. The framework already uses
+<code>H_n(q)</code> as its core object, so this is not an import — it is that object's
+defining realisation.</p>
+<p>At <code>n = 3, q = 2</code> everything the colour section wants appears at once:</p>
+<ul>
+<li>complete flags: <code>sum over w in S_3 of 2^len(w) = 1+2+2+4+4+8 = 21</code>;</li>
+<li>point set of <code>PG(2,F_2)</code> = the <strong>Fano plane</strong>;</li>
+<li><code>Aut = GL(3,F_2) = PSL(2,7)</code>, order <code>7 * 6 * 4 = 168</code>.</li>
+</ul>
+<p>This would make the colour group <strong>native rather than imported</strong>, with the
+complex <strong>3</strong> / <strong>3bar</strong> irreps of <code>PSL(2,7)</code> supplying the fibre — and it
+would retire the octonion algebra from its current role as the section's
+undefined sole foundation (<code>qou-8fl1</code>).</p>
+<h2>Three honest problems</h2>
+<ol>
+<li><strong><code>q = 2</code> is the whole ballgame.</strong> The framework's <code>q</code> is a deformation
+parameter, and <code>q_0</code> is a <em>locally observed value that varies</em>. Jumping to
+<code>q = 2</code> because it yields <code>168</code> is textbook numerology absent a structural
+derivation. This is <code>qou-8p1j</code> and it is load-bearing: if it fails, this
+route collapses.</li>
+<li><strong><code>F_2^3</code> is not a <code>C</code>-fibre.</strong> The bridge to a 3-dimensional fibre runs
+through the complex <strong>3</strong> of <code>PSL(2,7)</code>, which is rep theory one would have
+had anyway. So "native" is a claim about the <em>group</em>, weaker than it first
+sounds.</li>
+<li><strong>The Hecke algebra is only the <code>B</code>-bi-invariant part.</strong> Recovering
+<code>GL(3,F_2)</code> itself needs the building / the full induced representation, not
+<code>H_3(q)</code> alone.</li>
+</ol>
+<h2>First concrete step</h2>
+<p>Do not start by computing. Start by asking whether the framework has any
+structural reason to single out characteristic 2 (<code>qou-8p1j</code>). If it does not,
+this route should be recorded as attractive-but-numerological and left alone.</p>
+<hr>
+<h2>SUBSUMED FOR FLAVOUR (2026-08-07)</h2>
+<p><code>qou-w5fw</code> / T3f already establishes that the Ocneanu parameter <code>a = q^{N-1}</code>
+is free on the Hecke tower, so <code>N = 3</code> is reachable at the <strong>same <code>q</code></strong> via
+<code>a = q^2</code> — no characteristic-2 move needed. That is the better-formulated
+version of this bean's instinct (get <code>N = 3</code> from the Hecke tower itself), and
+it is already flagged in <code>qou-dwsh</code> §2c as the most promising direction.</p>
+<p><strong>What survives here</strong> is the genuinely different <em>colour</em> target: the Fano
+plane as <code>PG(2,F_2)</code> with <code>Aut = GL(3,F_2) = PSL(2,7)</code>. That target really does
+want <code>q = 2</code>, and so really does depend on <code>qou-8p1j</code>. Keep this bean scoped to
+colour; do not use it to argue about flavour <code>N = 3</code>.</p>
+<hr>
+<h2>🛑 STALE CLAIM — <code>prop:color-su3-from-g2</code> does NOT have an empty <code>uses[]</code> (verified 2026-10-10)</h2>
+<p>This bean asserts the block carries no dependency edge. Measured on this branch at
+<code>folio/.../braids-and-knots/color-su3-from-g2.ts:23</code>:</p>
+<pre><code>uses: ["def:octonion-algebra"],
+</code></pre>
+<p>and the three comment lines immediately above it record the discharge explicitly:</p>
+<pre><code>// def:octonion-algebra was authored 2026-08-29 (beans qou-7arp / qou-8fl1);
+// the NOTE that used to sit here, recording its absence, is discharged.
+// It sits immediately above this block in sec:color-algebra, so the edge
+// reads backward.
+</code></pre>
+<p>So the gap this bean names was <strong>closed on 2026-08-29</strong>. The same stale claim is
+carried by <code>qou-8p1x</code>, <code>qou-8p1e</code> and <code>qou-8p1h</code>, i.e. three beans repeating one
+fact that a fourth bean (<code>qou-8fl1</code>) had already fixed — the cross-bean staleness
+pattern this front's epic (<code>qou-8lxd</code>) records: <strong>read the beans a bean cites AND
+the beans that cite it before working it.</strong></p>
+<p><strong>A residual, and it is a different defect:</strong> that comment says the edge <em>"reads
+backward"</em> — <code>def:octonion-algebra</code> sits immediately above the block it is cited
+from in <code>sec:color-algebra</code>. That is a forward-reference/ordering question for the
+detangler arc, not an absent-edge question, and it is NOT what this bean claims.
+Recorded, not filed: it changes a block's position, so it is an owner call.</p>
+<p>Also verified: <code>qou-8p1x</code>'s route sub-beans <strong><code>qou-8p1i</code> and <code>qou-8p1j</code> are both
+<code>scrapped</code></strong>, so any item here gated on either is gated on an abandoned route.
+<code>qou-8p1h</code> in particular is blocked on nothing live.</p>
+<p>Provenance: cross-session read-only pre-read of the 15 open <code>8f-colour</code> beans
+(<code>/mnt/project-files/eightfold/8f-colour-preread.md</code>), confirmed on this branch at
+<code>37bdbeef6b3</code> rather than taken on trust — the pre-read states its own path checks
+were run partly against <code>main</code> at a different commit.</p>
+<h2>Progress Note (2026-11-16)</h2>
+<ul>
+<li>Formalized Bruhat / GL_3(F_2) = PSL(2,7) order 168 = 7<em>6</em>4, 7 Fano points + 7 lines = 14, and Bruhat length polynomial sum_{w in S_3} 2^{l(w)} = 21 complete flags in <code>QOU/Eightfold/BringThetaBruhatAndMesonH3.lean</code> (<code>bruhat_gl3_f2_psl27_and_fano_flag_certificate</code>) + 50-dps probe <code>bring_theta_bruhat_and_meson_h3_probe.py</code> (PR <code>litlfred/qou#8163</code>, head <code>bc5c91877bf9516be8cbcc8cd12c1a6501a5e983</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8163, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

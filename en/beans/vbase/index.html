@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the validate baseline is not well-defined — folio-assistant is unpinned (vbase)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vbase",
+  "dcterms:title": "GAP: the validate baseline is not well-defined — folio-assistant is unpinned",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T14:00:00Z",
+  "dcterms:modified": "2026-08-08T14:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vbase--gap-the-validate-baseline-is-not-well-defined-unpinned-platform.md"
+  },
+  "dcterms:description": "`bun run scripts/run-validate.ts content/<paper>` is the repo's primary\ncontent-verification gate, and **its result is not reproducible across\nenvironments.** Two agents verifying the *same corpus commit* legitimately\ndisagreed today.\n\n## Measured\n\nBoth on clean `origin/main` @ `455013fcf5`, same machine, same session:\n\n| environment | `folio-assistant` clone | HEAD | result |\n|---|---|---|---|\n| main checkout | `/home/user/folio-assistant` | `e1030e8` (platform #70) | **`✓ Valid — 10 issue(s)`** |\n| agent worktrees | `.claude/worktrees/folio-assistant` | `e3c2d6b` (platform #73) | **`✓ Valid — 29 issue(s)`** |\n\nNeither is wrong. The corpus is identical; the **checkers** differ by three\nplatform PRs.\n\n## Cause\n\n`content/pipeline/` and the Zod schemas live in the separate\n`litlfred/folio-assistant` repo (the `miga` migration). `folio-assistant/` in\nthis tree is a **symlink** to a sibling clone created by\n[`scripts/setup-folio-assistant.sh`](../scripts/setup-folio-assistant.sh),\nwhich clones the **default branch with no ref, tag or commit pin**:\n\n```sh\nCLONE_DIR=\"${FOLIO_ASSISTANT_DIR:-$ROOT/../folio-assistant}\"\n```\n\nTwo consequences:\n\n1. **Unpinned in time.** Whoever runs setup later gets newer checkers, hence a\n   different issue count, with no signal that the gate moved.\n2. **Path-relative.** `$ROOT/../folio-assistant` resolves *relative to the\n   checkout*, so a git worktree at `.claude/worktrees/agent-X` clones its own\n   copy at `.claude/worktrees/folio-assistant` rather than reusing the main\n   one — which is exactly how the two versions above arose.\n\n## Why it matters more than a count\n\n\"Validate is unchanged from baseline\" is the standard verification sentence in\nthis repo's PR bodies, and it is the *content-side* half of the AGENTS.md §rule-10\nverification gate that stands in for CI (CI being `workflow_dispatch`-only). If\nthe baseline silently depends on an external repo's default branch, then:\n\n- a PR can read \"baseline unchanged\" in one environment and \"+19 issues\" in\n  another, with neither author at fault;\n- a real regression can hide inside a platform-version delta;\n- worse, a *fixed* issue can be misread as a regression, or vice versa.\n\nThis session put `✓ Valid — 10 issue(s)` into four agent briefings as the\nbaseline to hold. Three agents measured 29 and correctly flagged the number as\nstale. It was not stale — it was **measured against a different platform**, and\nthe briefing never said which.\n\n## Dispositions\n\n1. **Pin the platform.** Record a `folio-assistant` commit (a file like\n   `.folio-assistant-pin`, or a `[folio]` stanza in `folio.config.json`), have\n   `setup-folio-assistant.sh` check it out, and fail loudly on drift. This is\n   the real fix.\n2. **Make the version visible.** Have `run-validate.ts` print the resolved\n   platform SHA in its header, so every quoted baseline carries its own\n   provenance. Cheap, and it would have made today's disagreement self-resolving.\n3. **Share one clone across worktrees** (or set `FOLIO_ASSISTANT_DIR` to an\n   absolute path in agent setup) so isolation does not fork the toolchain.\n\n(1) and (2) are independent and both worth doing; (2) alone would have prevented\nthe confusion even without (1).\n\n## Verification note for anyone quoting a baseline meanwhile\n\nState the platform SHA alongside the count:\n`git -C \"$(readlink -f folio-assistant)\" rev-parse --short HEAD`.\nA bare issue count is not a claim anyone else can check.\n\n---\n\n## RESOLVED 2026-08-08 — the platform is pinned\n\n`.folio-assistant-pin` now carries the platform SHA, and\n`scripts/setup-folio-assistant.sh` defaults its `REF` to that file instead of\n`main`. `FOLIO_ASSISTANT_REF` still overrides for testing. Bumping the platform\nis a reviewable one-line commit; the pin file asks for before/after issue counts\nin the bump message, so a checker behaviour change gets seen rather than absorbed.\n\nPinned at `e1030e83b6be3605e2a08b5e19a35e20c6d6d2a7`.\n\n**A third variance axis, found while doing this.** The bean framed the problem as\nplatform-only. It is not. Against the *same* platform `e1030e8`, the corpus moved\ntoo: `run-validate` reported **10** issues earlier in the session and **4** now,\nbecause #4786 (\"fix every cross-reference warning\") landed in between. So a bare\nquoted count is under-determined by *both* inputs. The pin fixes one axis; the\nother is fixed by quoting the corpus commit alongside the number, which\n`run-validate` does not print. Small follow-up if it recurs."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/vbase/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the validate baseline is not well-defined — folio-assistant is unpinned</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vbase--gap-the-validate-baseline-is-not-well-defined-unpinned-platform.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/vbase--gap-the-validate-baseline-is-not-well-defined-unpinned-platform.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>vbase</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T14:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T14:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>bun run scripts/run-validate.ts content/&#x3C;paper></code> is the repo's primary
+content-verification gate, and <strong>its result is not reproducible across
+environments.</strong> Two agents verifying the <em>same corpus commit</em> legitimately
+disagreed today.</p>
+<h2>Measured</h2>
+<p>Both on clean <code>origin/main</code> @ <code>455013fcf5</code>, same machine, same session:</p>
+<table>
+<thead>
+<tr>
+<th>environment</th>
+<th><code>folio-assistant</code> clone</th>
+<th>HEAD</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main checkout</td>
+<td><code>/home/user/folio-assistant</code></td>
+<td><code>e1030e8</code> (platform #70)</td>
+<td><strong><code>✓ Valid — 10 issue(s)</code></strong></td>
+</tr>
+<tr>
+<td>agent worktrees</td>
+<td><code>.claude/worktrees/folio-assistant</code></td>
+<td><code>e3c2d6b</code> (platform #73)</td>
+<td><strong><code>✓ Valid — 29 issue(s)</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Neither is wrong. The corpus is identical; the <strong>checkers</strong> differ by three
+platform PRs.</p>
+<h2>Cause</h2>
+<p><code>content/pipeline/</code> and the Zod schemas live in the separate
+<code>litlfred/folio-assistant</code> repo (the <code>miga</code> migration). <code>folio-assistant/</code> in
+this tree is a <strong>symlink</strong> to a sibling clone created by
+<a href="../scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>,
+which clones the <strong>default branch with no ref, tag or commit pin</strong>:</p>
+<pre><code class="language-sh">CLONE_DIR="${FOLIO_ASSISTANT_DIR:-$ROOT/../folio-assistant}"
+</code></pre>
+<p>Two consequences:</p>
+<ol>
+<li><strong>Unpinned in time.</strong> Whoever runs setup later gets newer checkers, hence a
+different issue count, with no signal that the gate moved.</li>
+<li><strong>Path-relative.</strong> <code>$ROOT/../folio-assistant</code> resolves <em>relative to the
+checkout</em>, so a git worktree at <code>.claude/worktrees/agent-X</code> clones its own
+copy at <code>.claude/worktrees/folio-assistant</code> rather than reusing the main
+one — which is exactly how the two versions above arose.</li>
+</ol>
+<h2>Why it matters more than a count</h2>
+<p>"Validate is unchanged from baseline" is the standard verification sentence in
+this repo's PR bodies, and it is the <em>content-side</em> half of the AGENTS.md §rule-10
+verification gate that stands in for CI (CI being <code>workflow_dispatch</code>-only). If
+the baseline silently depends on an external repo's default branch, then:</p>
+<ul>
+<li>a PR can read "baseline unchanged" in one environment and "+19 issues" in
+another, with neither author at fault;</li>
+<li>a real regression can hide inside a platform-version delta;</li>
+<li>worse, a <em>fixed</em> issue can be misread as a regression, or vice versa.</li>
+</ul>
+<p>This session put <code>✓ Valid — 10 issue(s)</code> into four agent briefings as the
+baseline to hold. Three agents measured 29 and correctly flagged the number as
+stale. It was not stale — it was <strong>measured against a different platform</strong>, and
+the briefing never said which.</p>
+<h2>Dispositions</h2>
+<ol>
+<li><strong>Pin the platform.</strong> Record a <code>folio-assistant</code> commit (a file like
+<code>.folio-assistant-pin</code>, or a <code>[folio]</code> stanza in <code>folio.config.json</code>), have
+<code>setup-folio-assistant.sh</code> check it out, and fail loudly on drift. This is
+the real fix.</li>
+<li><strong>Make the version visible.</strong> Have <code>run-validate.ts</code> print the resolved
+platform SHA in its header, so every quoted baseline carries its own
+provenance. Cheap, and it would have made today's disagreement self-resolving.</li>
+<li><strong>Share one clone across worktrees</strong> (or set <code>FOLIO_ASSISTANT_DIR</code> to an
+absolute path in agent setup) so isolation does not fork the toolchain.</li>
+</ol>
+<p>(1) and (2) are independent and both worth doing; (2) alone would have prevented
+the confusion even without (1).</p>
+<h2>Verification note for anyone quoting a baseline meanwhile</h2>
+<p>State the platform SHA alongside the count:
+<code>git -C "$(readlink -f folio-assistant)" rev-parse --short HEAD</code>.
+A bare issue count is not a claim anyone else can check.</p>
+<hr>
+<h2>RESOLVED 2026-08-08 — the platform is pinned</h2>
+<p><code>.folio-assistant-pin</code> now carries the platform SHA, and
+<code>scripts/setup-folio-assistant.sh</code> defaults its <code>REF</code> to that file instead of
+<code>main</code>. <code>FOLIO_ASSISTANT_REF</code> still overrides for testing. Bumping the platform
+is a reviewable one-line commit; the pin file asks for before/after issue counts
+in the bump message, so a checker behaviour change gets seen rather than absorbed.</p>
+<p>Pinned at <code>e1030e83b6be3605e2a08b5e19a35e20c6d6d2a7</code>.</p>
+<p><strong>A third variance axis, found while doing this.</strong> The bean framed the problem as
+platform-only. It is not. Against the <em>same</em> platform <code>e1030e8</code>, the corpus moved
+too: <code>run-validate</code> reported <strong>10</strong> issues earlier in the session and <strong>4</strong> now,
+because #4786 ("fix every cross-reference warning") landed in between. So a bare
+quoted count is under-determined by <em>both</em> inputs. The pin fixes one axis; the
+other is fixed by quoting the corpus commit alongside the number, which
+<code>run-validate</code> does not print. Small follow-up if it recurs.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP WALL-4: z-axis geodesic uniqueness (needs WALL-3 lower bound) (qou-xidi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xidi",
+  "dcterms:title": "GAP WALL-4: z-axis geodesic uniqueness (needs WALL-3 lower bound)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:03:26Z",
+  "dcterms:modified": "2026-11-20T08:27:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xidi--gap-wall-4-z-axis-geodesic-uniqueness-needs-wall-3.md"
+  },
+  "dcterms:description": "T2 geodesic-uniqueness, WALL-4. DEPENDS ON WALL-3 lower bound (bean qou-i0sr).\n\nOPEN: a constant-speed IsHypMinimizer γ between two z-axis points (0,0,a),(0,0,b)\nis pointwise the vertical segment vseg a b. Mechanism: equality in the WALL-3\nlower-bound chain (qou-i0sr) is only attained when\n (i) ‖γ'(t)‖ = |(γ' t) 2| a.e. ⇒ the horizontal components of γ' vanish ⇒ γ's\n     x,y coordinates are constant = 0 (they are 0 at the endpoints on the z-axis);\n (ii) z monotone (z' does not change sign) so |∫ (log∘z)'| = ∫ |(log∘z)'|;\n (iii) constant speed |z'|/z ≡ const pins z(t) = a·(b/a)^t exactly ⇒ γ = vseg.\nBlocked until qou-i0sr lands (the equality-case analysis is meaningless without\nthe inequality it saturates). Then this is the strict-convexity / equality-case\nargument: substantial but mechanical once the lower bound exists.\n\nLanded prerequisite: HyperbolicGeodesicZAxis.lean has vseg, hypSpeed_vseg_eq\n(constant speed), admissiblePath_vseg — the target the uniqueness pins to.\n\n\n\n---\nUPDATE 2026-08-16 (PR #5253): DEPENDENCY CLEARED, still OPEN. WALL-3 lower bound (qou-i0sr)\nlanded, so the EXACT z-axis distance dH_zpt = ofReal|log(b/a)| is now available, and\npathLenH_vseg_eq_dH gives vseg's minimal field. The certified metric (dH_eq_zero_eq, PR\n#5253) is also available now.\n\nREMAINING (the equality-case analysis; tractable but ~400-600 lines, NOT attempted this\nsession to avoid a stalled half-proof): a constant-speed IsHypMinimizer γ from zpt a to\nzpt b equals vseg a b pointwise. Exact steps:\n (a) HORIZONTAL COLLAPSE. From minimality pathLenH γ = ofReal|log(b/a)| and the lower-bound\n     chain ∫‖γ'‖/z ≥ ∫|z'|/z ≥ |∫z'/z| = |log(b/a)|, equality forces ∫(‖γ'‖-|z'|)/z = 0 with\n     nonneg integrand ⇒ (Mathlib integral_eq_zero_iff_of_nonneg_ae) ‖γ'‖ = |z'| a.e. ⇒ the\n     two horizontal components of γ' are 0 a.e. Each horizontal coord deriv is integrable\n     (bounded by ‖γ'‖ = g·z, z bounded by height ceiling — REUSE height_le from PR #5253),\n     so FTC-2 (intervalIntegral.integral_eq_sub_of_hasDerivAt) gives the coord constant;\n     = 0 at t=0 (zpt a) ⇒ ≡ 0. [REUSE deriv_coord, abs_coord_le_norm, speedFn machinery.]\n (b) Z MONOTONE. Equality ∫|z'|/z = |∫z'/z| forces z'/z single-signed ⇒ z monotone.\n (c) CONSTANT-SPEED PINS z. constSpeed ‖γ'‖/z ≡ c ⇒ (with (a)) |z'|/z ≡ c ⇒ (log z)' ≡ ±c\n     ⇒ z(t) = a·exp(±ct); endpoint z(1)=b pins ±c = log(b/a) ⇒ z = heightProfile ⇒ γ = vseg.\nMathlib tools confirmed present: integral_eq_zero_iff_of_nonneg_ae, ae_eq_of_ae_le_of_lintegral_le.\nBlocker to closing the WALL (ykt7) is NOT xidi alone — 0a0z (boundary inversion) is also required.\n\n## Round 63 Progress (`lane-e667`)\n- Formalized `qou-ipsl`, `qou-jbo8`, `qou-n4pv`, `qou-vspi`, `qou-xidi` in `QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9`, `COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f`, `scriptHash = a7de56fcc07c`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8320 (`ready-to-merge`, `release`, `ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — W10 (qou-c8p8 workstream)\n\nStalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.\n\nSubject proved on main: `zaxis_minimizer_eq_vseg` (HyperbolicGeodesicZAxisUniqueness.lean:97). Re-checked 2026-11-20, axioms clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xidi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP WALL-4: z-axis geodesic uniqueness (needs WALL-3 lower bound)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xidi--gap-wall-4-z-axis-geodesic-uniqueness-needs-wall-3.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xidi--gap-wall-4-z-axis-geodesic-uniqueness-needs-wall-3.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xidi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T13:03:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:27:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>T2 geodesic-uniqueness, WALL-4. DEPENDS ON WALL-3 lower bound (bean qou-i0sr).</p>
+<p>OPEN: a constant-speed IsHypMinimizer γ between two z-axis points (0,0,a),(0,0,b)
+is pointwise the vertical segment vseg a b. Mechanism: equality in the WALL-3
+lower-bound chain (qou-i0sr) is only attained when
+(i) ‖γ'(t)‖ = |(γ' t) 2| a.e. ⇒ the horizontal components of γ' vanish ⇒ γ's
+x,y coordinates are constant = 0 (they are 0 at the endpoints on the z-axis);
+(ii) z monotone (z' does not change sign) so |∫ (log∘z)'| = ∫ |(log∘z)'|;
+(iii) constant speed |z'|/z ≡ const pins z(t) = a·(b/a)^t exactly ⇒ γ = vseg.
+Blocked until qou-i0sr lands (the equality-case analysis is meaningless without
+the inequality it saturates). Then this is the strict-convexity / equality-case
+argument: substantial but mechanical once the lower bound exists.</p>
+<p>Landed prerequisite: HyperbolicGeodesicZAxis.lean has vseg, hypSpeed_vseg_eq
+(constant speed), admissiblePath_vseg — the target the uniqueness pins to.</p>
+<hr>
+<p>UPDATE 2026-08-16 (PR #5253): DEPENDENCY CLEARED, still OPEN. WALL-3 lower bound (qou-i0sr)
+landed, so the EXACT z-axis distance dH_zpt = ofReal|log(b/a)| is now available, and
+pathLenH_vseg_eq_dH gives vseg's minimal field. The certified metric (dH_eq_zero_eq, PR
+#5253) is also available now.</p>
+<p>REMAINING (the equality-case analysis; tractable but ~400-600 lines, NOT attempted this
+session to avoid a stalled half-proof): a constant-speed IsHypMinimizer γ from zpt a to
+zpt b equals vseg a b pointwise. Exact steps:
+(a) HORIZONTAL COLLAPSE. From minimality pathLenH γ = ofReal|log(b/a)| and the lower-bound
+chain ∫‖γ'‖/z ≥ ∫|z'|/z ≥ |∫z'/z| = |log(b/a)|, equality forces ∫(‖γ'‖-|z'|)/z = 0 with
+nonneg integrand ⇒ (Mathlib integral_eq_zero_iff_of_nonneg_ae) ‖γ'‖ = |z'| a.e. ⇒ the
+two horizontal components of γ' are 0 a.e. Each horizontal coord deriv is integrable
+(bounded by ‖γ'‖ = g·z, z bounded by height ceiling — REUSE height_le from PR #5253),
+so FTC-2 (intervalIntegral.integral_eq_sub_of_hasDerivAt) gives the coord constant;
+= 0 at t=0 (zpt a) ⇒ ≡ 0. [REUSE deriv_coord, abs_coord_le_norm, speedFn machinery.]
+(b) Z MONOTONE. Equality ∫|z'|/z = |∫z'/z| forces z'/z single-signed ⇒ z monotone.
+(c) CONSTANT-SPEED PINS z. constSpeed ‖γ'‖/z ≡ c ⇒ (with (a)) |z'|/z ≡ c ⇒ (log z)' ≡ ±c
+⇒ z(t) = a·exp(±ct); endpoint z(1)=b pins ±c = log(b/a) ⇒ z = heightProfile ⇒ γ = vseg.
+Mathlib tools confirmed present: integral_eq_zero_iff_of_nonneg_ae, ae_eq_of_ae_le_of_lintegral_le.
+Blocker to closing the WALL (ykt7) is NOT xidi alone — 0a0z (boundary inversion) is also required.</p>
+<h2>Round 63 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Subject proved on main: <code>zaxis_minimizer_eq_vseg</code> (HyperbolicGeodesicZAxisUniqueness.lean:97). Re-checked 2026-11-20, axioms clean.</p>
+
+</section>
+</body>
+</html>

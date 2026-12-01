@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w2q7",
+  "dcterms:title": "VERDICT qou-pydi: q-CLT is NOT an algebra->archimedean bridge. Two unrelated objects share the name: (1) the q-CLT proper = deprecated conjecture, Lean class QCltNonCommutative has ZERO instances and ZERO consumers, outputs a limit DISTRIBUTION not a number; (2) B_qCLT = an ansatz taking reals to reals (alpha=E0, bond counts), err 2-3x. The one bridge claim is a remark whose Lean sibling archimedean_mass_commutes is a TAUTOLOGY (subst; rfl) with all q-CLT content in the discarded hypothesis. VERIFIED by direct read.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:01:29Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w2q7--verdict-qou-pydi-q-clt-is-not-an-algebra-archimede.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** Verdict applied 2026-08-10 (standard-part-functor.lean rewrite cites this bean). Not A_ω work; close.\n\nEvidence: `appendix-surreals-archimedean/standard-part-functor.lean:16-44` records the tautology and rewrites `archimedean_mass_commutes` as a genuine `Filter.Tendsto` statement, citing qou-w2q7. A grep finds no `instance` of `QCltNonCommutative`.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

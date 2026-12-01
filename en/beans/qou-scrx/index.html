@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two scratch_*.lean files on main duplicate real declarations — 6 collisions, 0 importers (qou-scrx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-scrx",
+  "dcterms:title": "Two scratch_*.lean files on main duplicate real declarations — 6 collisions, 0 importers",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-30T08:00:00Z",
+  "dcterms:modified": "2026-10-04T15:26:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-scrx--two-scratch-lean-files-on-main-collide-with-real-declarations.md"
+  },
+  "dcterms:description": "Found while running the `/prepare-merge` §4a duplicate-declaration gate on the\nq-RH branch. **Not that branch's regression** — measured on `origin/main`\nitself, and recorded here rather than fixed there because it is a different\ndomain.\n\n## What\n\nTwo files in the **library** tree are scratch debris:\n\n- `content/quantum-observable-universe/lean/QOU/scratch_pmass.lean` (20 lines)\n- `content/quantum-observable-universe/lean/QOU/scratch_skein.lean` (29 lines)\n\nBoth were added in the **same** commit, `b4a0dc7138` (2026-08-29,\n*\"fix(coulomb-charge): Q is the STRONG coefficient\"*), which is not about\neither subject — the shape of a scratch file left behind rather than authored.\n\n## Why it matters\n\nLean's environment is flat, so two modules declaring the same fully-qualified\nname **cannot both be imported by anything**. These duplicate three real\ndeclarations, six collisions in total:\n\n| FQN | real home | scratch copy |\n|---|---|---|\n| `QOU.Substrate.ProtonMassSubstrateIdentity.proton_mass_substrate_match` | `QOU/Substrate/ProtonMassSubstrateIdentity.lean:41` | `scratch_pmass.lean:15` |\n| `QOU.Torsion.SkeinGenerationContext` | `QOU/Torsion/skein_generation.lean:32` | `scratch_skein.lean:13` |\n| `QOU.Torsion.skein_generation` | `QOU/Torsion/skein_generation.lean:48` | `scratch_skein.lean:21` |\n\n`scratch_pmass.lean` also carries an `opaque F_Bor (q : ℝ) : ℝ` and a hardcoded\n`m_e_codata : ℝ := 0.51099895069` — an opaque stand-in for a derived quantity\nplus a bare CODATA literal, both of which the corpus's own disciplines are\nagainst.\n\n## Measured, so the disposition is cheap\n\n- **Importers: 0.** Nothing in `content/` references either module by name\n  outside the files themselves.\n- **The gate is red on `main`, not on the branch that found it.** Run against\n  `origin/main` and against the q-RH branch, `check-duplicate-decls --package\n  qou` reports **63** duplicated FQNs on **both** — the branch adds zero. The\n  skill's `--baseline 57` is therefore stale relative to main by 6, and all 6\n  are these.\n\n## Disposition\n\nDelete both files. They have no importers, they are not cited by any content\nblock, and their declarations already exist in their proper modules. Then lower\n`--baseline` from 57 toward 57 − 6 = 51 in\n`.claude/skills/local/prepare-merge-auto.md` §4a, per the ratchet rule.\n\n**Do not simply raise the baseline to 63** — that banks the collisions as\npermanent and is the loosening the ratchet exists to prevent.\n\n**Verify before deleting**, cheaply: write a two-line module importing both\n`QOU.Torsion.skein_generation` and `QOU.scratch_skein` and confirm it fails with\n`environment already contains`. The skill notes that two earlier counts of this\npopulation were wrong while the compile never was.\n\n---\n\n## CORRECTION 2026-08-30 — only ONE of the two is a duplicate. I filed this wrong.\n\nThe entry above says both files \"duplicate real declarations\" and proposes\ndeleting both. **That is wrong for `scratch_skein.lean`, and I wrote it without\ndiffing the pairs** — from the collision report alone, which tells you two\nmodules declare the same name and nothing about whether they say the same thing.\nThat is precisely the mirror-drift lesson (`QOU.CRManifoldData`: each side\ncarrying an anti-vacuity condition the other lacks) applied to myself.\n\nDiffed:\n\n**`scratch_pmass.lean` IS a true duplicate.** Same `opaque F_Bor`, same three\nCODATA defs, same `m_p_predicted`, same theorem with the same `norm_num` proof.\nThe canonical `QOU/Substrate/ProtonMassSubstrateIdentity.lean` differs only by\ndocstrings, which it has and the scratch does not. Safe to delete: 0 importers,\nnothing lost.\n\n**`scratch_skein.lean` is NOT a duplicate — it states a different proposition,\nand arguably the more faithful one.**\n\n| | canonical `QOU/Torsion/skein_generation.lean` | `scratch_skein.lean` |\n|---|---|---|\n| class field | `generation_top : Algebra.adjoin R (…) = ⊤` | `Hadron : Skein → Prop` + `hadron_is_polynomial : ∀ h, Hadron h → h ∈ adjoin (…)` |\n| theorem | `∀ (h : Skein), h ∈ adjoin (…)` | `∀ h, ctx.Hadron h → h ∈ adjoin (…)` |\n| proof | `rw [ctx.generation_top]; exact Algebra.mem_top` | `ctx.hadron_is_polynomial h h_hadron` |\n\nThe canonical one concludes membership for **every** element of the Skein\nmodule; the scratch one restricts to **hadrons**, which is what the narrative\nsays (*\"Every hadron admits a terminal Skein resolution\"*).\n\n**So deleting `scratch_skein.lean` would remove the copy closer to the prose.**\nDo not do it as a cleanup. The right sequence is: fix the canonical module\nfirst (below), then delete the scratch, then lower the baseline.\n\n## Revised disposition\n\n1. **Delete `scratch_pmass.lean`** — true duplicate, 0 importers. Removes 1 of\n   the 6 collisions; baseline 57 → 56.\n2. **Do not touch `scratch_skein.lean`** until `qou-skgn` (filed separately) is\n   resolved, because the canonical module it collides with has its own defect.\n3. The \"lower the baseline toward 51\" figure above assumed six safe deletions.\n   Only one is safe today. **51 is not reachable yet.**\n\nStill true and unchanged: 0 importers on both; both added in the same unrelated\ncommit `b4a0dc7138`; the gate is red at 63 on `origin/main` itself, so no branch\nthat merely rebases is responsible for it.\n\n---\n\n## SECOND CORRECTION 2026-08-30 — it is 8 colliding FQNs, not 3, and both my errors were the same mistake\n\n**Compile-verified**, as this bean's own closing paragraph demanded. Two-line\nmodules importing each real module alongside its scratch twin:\n\n```\nimport QOU.Substrate.ProtonMassSubstrateIdentity + import QOU.scratch_pmass\n  → error: environment already contains\n    'QOU.Substrate.ProtonMassSubstrateIdentity.F_Bor'\nimport QOU.Torsion.skein_generation + import QOU.scratch_skein\n  → error: environment already contains 'QOU.Torsion.SkeinGenerationContext'\n```\n\nThe collisions are real. But the **first** name Lean rejects is `F_Bor`, which\nmy table did not list — so I counted again, and the count is **8**:\n\n| FQN | from |\n|---|---|\n| `…ProtonMassSubstrateIdentity.F_Bor` | `scratch_pmass` |\n| `…ProtonMassSubstrateIdentity.m_e_codata` | `scratch_pmass` |\n| `…ProtonMassSubstrateIdentity.m_mu_codata` | `scratch_pmass` |\n| `…ProtonMassSubstrateIdentity.m_p_codata` | `scratch_pmass` |\n| `…ProtonMassSubstrateIdentity.m_p_predicted` | `scratch_pmass` |\n| `…ProtonMassSubstrateIdentity.proton_mass_substrate_match` | `scratch_pmass` |\n| `QOU.Torsion.SkeinGenerationContext` | `scratch_skein` |\n| `QOU.Torsion.skein_generation` | `scratch_skein` |\n\n**The checker was right and my reading of it was wrong.** It reports all eight;\nI built the original three-row table from `tail -10` of its output, which shows\nonly the last three FQNs. Nothing was wrong with the tool.\n\n**Both of my errors on this bean are the same mistake — reading a fragment of a\ntool's output as the whole of it.** The first was diffing nothing and taking the\ncollision list as evidence the files were duplicates; the second was taking the\ntail of that list as the list. In a session that spent its length insisting on\nmeasuring before quoting, this is the failure mode arriving through the one door\nleft open: *the measurement was run, and then only partly read.*\n\n## What this changes about the disposition\n\nThe arithmetic in both earlier entries is void. Live figures:\n\n- duplicate-decls total on `main`: **63**, baseline **57** → 6 over.\n- these two files account for **8** of the 63.\n- deleting **`scratch_pmass` alone** drains 6 → **57**, exactly the baseline.\n- deleting **both** drains 8 → **55**, two *under* it, at which point the\n  baseline should be lowered to 55 and not left at 57.\n\nSo the earlier \"only 1 of 6 is safe today, 51 is not reachable\" was wrong in\nboth directions: the safe deletion is worth **6**, not 1, and the reachable\nfloor is **55**, not 51.\n\n**Unchanged, and still the reason not to delete `scratch_skein` yet:** it states\na *different* proposition from its twin (hadron-restricted, closer to the\nnarrative), and the canonical module it collides with has its own defect —\n`qou-skgn`. Deleting `scratch_pmass` is safe now; `scratch_skein` waits on that\nbean.\n\n\n--------\n\n## 2026-09-02 — RESOLVED, and this bean's count was stale by 4\n\n### The \"6 collisions\" is wrong; it is 2\n\nMeasured directly (FQN → declaring files, over every `.lean` under `QOU/`):\n**62 duplicated FQNs corpus-wide, of which exactly 2 involve a scratch file**,\nboth from `scratch_skein.lean`:\n\n* `QOU.Torsion.SkeinGenerationContext`\n* `QOU.Torsion.skein_generation`\n\n**`scratch_pmass.lean` no longer collides at all.** It was namespaced one level\ndeeper — `QOU.Substrate.ProtonMassSubstrateIdentity.Scratch` — by the `qou-kfcl`\nfix, and its own header comment records why. So this bean's collision table is\nstale by 4: three FQNs × 2 files became one FQN pair.\n\nThat changes the *justification* for deleting `scratch_pmass.lean`, not the\nconclusion. It is still debris and still goes — a hardcoded\n`m_e_codata : ℝ := 0.51099895069`, an `opaque F_Bor`, and a \"theorem\" whose\n`h_F : F_Bor q_0 = 4.469…` hypothesis hands it the very number it checks. But\ndeleting it is **hygiene, not a gate fix**, and should not be reported as\nrecovering collisions.\n\n### The conflict with `qou-skgn`, resolved by doing the work rather than choosing\n\nThis bean said *\"Delete both files.\"* `qou-skgn` said **do not** delete\n`scratch_skein.lean` — it was the corpus's only hadron-restricted statement of\nthe claim.\n\nBoth are now satisfied, because `scratch_skein.lean`'s content was **preserved\nand upgraded** before deletion. On inspection its `hadron_is_polynomial` field\n*was* the conclusion and `skein_generation` merely projected it — the same\nself-assuming defect `qou-skgn` is about, only hadron-restricted. The one thing\nworth keeping was the `Hadron : Skein → Prop` quantifier.\n\nSo `QOU/Torsion/skein_generation.lean` now carries `HadronSkeinResolution` —\nhadron-relative `base` and `resolve` (the resolution must *produce* hadrons, or\nthe induction could leave the class) — and derives `skein_generation_hadron`,\nthe narrative's actual sentence: *\"every **hadron** admits a terminal Skein\nresolution into a finite polynomial\"*. Derived, not projected.\n\nThat is route (3)'s hadron half from `qou-skgn`, and it makes the scratch file\nstrictly redundant.\n\n### Result\n\n* duplicated FQNs **62 → 60**; scratch-related **2 → 0**.\n* importers of either file, re-checked immediately before deletion: **0** and **0**.\n* five theorems in `skein_generation.lean`, `lean`-direct exit 0, all\n  `#print axioms`-clean, **0 `sorryAx`**.\n\n### Still open\n\nThe `ℤ[q^{±1}]` coefficient ring — `R` is still an arbitrary `CommRing`. That\nis the remaining half of `qou-skgn` route (3), recorded in the module docstring.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-cr3v` (work-plan reorganisation 2026-10-04). Evidence: same 6 FQN collisions from two scratch_*.lean files\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-scrx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two scratch_*.lean files on main duplicate real declarations — 6 collisions, 0 importers</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-scrx--two-scratch-lean-files-on-main-collide-with-real-declarations.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-scrx--two-scratch-lean-files-on-main-collide-with-real-declarations.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-scrx</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T08:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:26:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while running the <code>/prepare-merge</code> §4a duplicate-declaration gate on the
+q-RH branch. <strong>Not that branch's regression</strong> — measured on <code>origin/main</code>
+itself, and recorded here rather than fixed there because it is a different
+domain.</p>
+<h2>What</h2>
+<p>Two files in the <strong>library</strong> tree are scratch debris:</p>
+<ul>
+<li><code>content/quantum-observable-universe/lean/QOU/scratch_pmass.lean</code> (20 lines)</li>
+<li><code>content/quantum-observable-universe/lean/QOU/scratch_skein.lean</code> (29 lines)</li>
+</ul>
+<p>Both were added in the <strong>same</strong> commit, <code>b4a0dc7138</code> (2026-08-29,
+<em>"fix(coulomb-charge): Q is the STRONG coefficient"</em>), which is not about
+either subject — the shape of a scratch file left behind rather than authored.</p>
+<h2>Why it matters</h2>
+<p>Lean's environment is flat, so two modules declaring the same fully-qualified
+name <strong>cannot both be imported by anything</strong>. These duplicate three real
+declarations, six collisions in total:</p>
+<table>
+<thead>
+<tr>
+<th>FQN</th>
+<th>real home</th>
+<th>scratch copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.Substrate.ProtonMassSubstrateIdentity.proton_mass_substrate_match</code></td>
+<td><code>QOU/Substrate/ProtonMassSubstrateIdentity.lean:41</code></td>
+<td><code>scratch_pmass.lean:15</code></td>
+</tr>
+<tr>
+<td><code>QOU.Torsion.SkeinGenerationContext</code></td>
+<td><code>QOU/Torsion/skein_generation.lean:32</code></td>
+<td><code>scratch_skein.lean:13</code></td>
+</tr>
+<tr>
+<td><code>QOU.Torsion.skein_generation</code></td>
+<td><code>QOU/Torsion/skein_generation.lean:48</code></td>
+<td><code>scratch_skein.lean:21</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>scratch_pmass.lean</code> also carries an <code>opaque F_Bor (q : ℝ) : ℝ</code> and a hardcoded
+<code>m_e_codata : ℝ := 0.51099895069</code> — an opaque stand-in for a derived quantity
+plus a bare CODATA literal, both of which the corpus's own disciplines are
+against.</p>
+<h2>Measured, so the disposition is cheap</h2>
+<ul>
+<li><strong>Importers: 0.</strong> Nothing in <code>content/</code> references either module by name
+outside the files themselves.</li>
+<li><strong>The gate is red on <code>main</code>, not on the branch that found it.</strong> Run against
+<code>origin/main</code> and against the q-RH branch, <code>check-duplicate-decls --package qou</code> reports <strong>63</strong> duplicated FQNs on <strong>both</strong> — the branch adds zero. The
+skill's <code>--baseline 57</code> is therefore stale relative to main by 6, and all 6
+are these.</li>
+</ul>
+<h2>Disposition</h2>
+<p>Delete both files. They have no importers, they are not cited by any content
+block, and their declarations already exist in their proper modules. Then lower
+<code>--baseline</code> from 57 toward 57 − 6 = 51 in
+<code>.claude/skills/local/prepare-merge-auto.md</code> §4a, per the ratchet rule.</p>
+<p><strong>Do not simply raise the baseline to 63</strong> — that banks the collisions as
+permanent and is the loosening the ratchet exists to prevent.</p>
+<p><strong>Verify before deleting</strong>, cheaply: write a two-line module importing both
+<code>QOU.Torsion.skein_generation</code> and <code>QOU.scratch_skein</code> and confirm it fails with
+<code>environment already contains</code>. The skill notes that two earlier counts of this
+population were wrong while the compile never was.</p>
+<hr>
+<h2>CORRECTION 2026-08-30 — only ONE of the two is a duplicate. I filed this wrong.</h2>
+<p>The entry above says both files "duplicate real declarations" and proposes
+deleting both. <strong>That is wrong for <code>scratch_skein.lean</code>, and I wrote it without
+diffing the pairs</strong> — from the collision report alone, which tells you two
+modules declare the same name and nothing about whether they say the same thing.
+That is precisely the mirror-drift lesson (<code>QOU.CRManifoldData</code>: each side
+carrying an anti-vacuity condition the other lacks) applied to myself.</p>
+<p>Diffed:</p>
+<p><strong><code>scratch_pmass.lean</code> IS a true duplicate.</strong> Same <code>opaque F_Bor</code>, same three
+CODATA defs, same <code>m_p_predicted</code>, same theorem with the same <code>norm_num</code> proof.
+The canonical <code>QOU/Substrate/ProtonMassSubstrateIdentity.lean</code> differs only by
+docstrings, which it has and the scratch does not. Safe to delete: 0 importers,
+nothing lost.</p>
+<p><strong><code>scratch_skein.lean</code> is NOT a duplicate — it states a different proposition,
+and arguably the more faithful one.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>canonical <code>QOU/Torsion/skein_generation.lean</code></th>
+<th><code>scratch_skein.lean</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>class field</td>
+<td><code>generation_top : Algebra.adjoin R (…) = ⊤</code></td>
+<td><code>Hadron : Skein → Prop</code> + <code>hadron_is_polynomial : ∀ h, Hadron h → h ∈ adjoin (…)</code></td>
+</tr>
+<tr>
+<td>theorem</td>
+<td><code>∀ (h : Skein), h ∈ adjoin (…)</code></td>
+<td><code>∀ h, ctx.Hadron h → h ∈ adjoin (…)</code></td>
+</tr>
+<tr>
+<td>proof</td>
+<td><code>rw [ctx.generation_top]; exact Algebra.mem_top</code></td>
+<td><code>ctx.hadron_is_polynomial h h_hadron</code></td>
+</tr>
+</tbody>
+</table>
+<p>The canonical one concludes membership for <strong>every</strong> element of the Skein
+module; the scratch one restricts to <strong>hadrons</strong>, which is what the narrative
+says (<em>"Every hadron admits a terminal Skein resolution"</em>).</p>
+<p><strong>So deleting <code>scratch_skein.lean</code> would remove the copy closer to the prose.</strong>
+Do not do it as a cleanup. The right sequence is: fix the canonical module
+first (below), then delete the scratch, then lower the baseline.</p>
+<h2>Revised disposition</h2>
+<ol>
+<li><strong>Delete <code>scratch_pmass.lean</code></strong> — true duplicate, 0 importers. Removes 1 of
+the 6 collisions; baseline 57 → 56.</li>
+<li><strong>Do not touch <code>scratch_skein.lean</code></strong> until <code>qou-skgn</code> (filed separately) is
+resolved, because the canonical module it collides with has its own defect.</li>
+<li>The "lower the baseline toward 51" figure above assumed six safe deletions.
+Only one is safe today. <strong>51 is not reachable yet.</strong></li>
+</ol>
+<p>Still true and unchanged: 0 importers on both; both added in the same unrelated
+commit <code>b4a0dc7138</code>; the gate is red at 63 on <code>origin/main</code> itself, so no branch
+that merely rebases is responsible for it.</p>
+<hr>
+<h2>SECOND CORRECTION 2026-08-30 — it is 8 colliding FQNs, not 3, and both my errors were the same mistake</h2>
+<p><strong>Compile-verified</strong>, as this bean's own closing paragraph demanded. Two-line
+modules importing each real module alongside its scratch twin:</p>
+<pre><code>import QOU.Substrate.ProtonMassSubstrateIdentity + import QOU.scratch_pmass
+  → error: environment already contains
+    'QOU.Substrate.ProtonMassSubstrateIdentity.F_Bor'
+import QOU.Torsion.skein_generation + import QOU.scratch_skein
+  → error: environment already contains 'QOU.Torsion.SkeinGenerationContext'
+</code></pre>
+<p>The collisions are real. But the <strong>first</strong> name Lean rejects is <code>F_Bor</code>, which
+my table did not list — so I counted again, and the count is <strong>8</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>FQN</th>
+<th>from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.F_Bor</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.m_e_codata</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.m_mu_codata</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.m_p_codata</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.m_p_predicted</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>…ProtonMassSubstrateIdentity.proton_mass_substrate_match</code></td>
+<td><code>scratch_pmass</code></td>
+</tr>
+<tr>
+<td><code>QOU.Torsion.SkeinGenerationContext</code></td>
+<td><code>scratch_skein</code></td>
+</tr>
+<tr>
+<td><code>QOU.Torsion.skein_generation</code></td>
+<td><code>scratch_skein</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The checker was right and my reading of it was wrong.</strong> It reports all eight;
+I built the original three-row table from <code>tail -10</code> of its output, which shows
+only the last three FQNs. Nothing was wrong with the tool.</p>
+<p><strong>Both of my errors on this bean are the same mistake — reading a fragment of a
+tool's output as the whole of it.</strong> The first was diffing nothing and taking the
+collision list as evidence the files were duplicates; the second was taking the
+tail of that list as the list. In a session that spent its length insisting on
+measuring before quoting, this is the failure mode arriving through the one door
+left open: <em>the measurement was run, and then only partly read.</em></p>
+<h2>What this changes about the disposition</h2>
+<p>The arithmetic in both earlier entries is void. Live figures:</p>
+<ul>
+<li>duplicate-decls total on <code>main</code>: <strong>63</strong>, baseline <strong>57</strong> → 6 over.</li>
+<li>these two files account for <strong>8</strong> of the 63.</li>
+<li>deleting <strong><code>scratch_pmass</code> alone</strong> drains 6 → <strong>57</strong>, exactly the baseline.</li>
+<li>deleting <strong>both</strong> drains 8 → <strong>55</strong>, two <em>under</em> it, at which point the
+baseline should be lowered to 55 and not left at 57.</li>
+</ul>
+<p>So the earlier "only 1 of 6 is safe today, 51 is not reachable" was wrong in
+both directions: the safe deletion is worth <strong>6</strong>, not 1, and the reachable
+floor is <strong>55</strong>, not 51.</p>
+<p><strong>Unchanged, and still the reason not to delete <code>scratch_skein</code> yet:</strong> it states
+a <em>different</em> proposition from its twin (hadron-restricted, closer to the
+narrative), and the canonical module it collides with has its own defect —
+<code>qou-skgn</code>. Deleting <code>scratch_pmass</code> is safe now; <code>scratch_skein</code> waits on that
+bean.</p>
+<hr>
+<h2>2026-09-02 — RESOLVED, and this bean's count was stale by 4</h2>
+<h3>The "6 collisions" is wrong; it is 2</h3>
+<p>Measured directly (FQN → declaring files, over every <code>.lean</code> under <code>QOU/</code>):
+<strong>62 duplicated FQNs corpus-wide, of which exactly 2 involve a scratch file</strong>,
+both from <code>scratch_skein.lean</code>:</p>
+<ul>
+<li><code>QOU.Torsion.SkeinGenerationContext</code></li>
+<li><code>QOU.Torsion.skein_generation</code></li>
+</ul>
+<p><strong><code>scratch_pmass.lean</code> no longer collides at all.</strong> It was namespaced one level
+deeper — <code>QOU.Substrate.ProtonMassSubstrateIdentity.Scratch</code> — by the <code>qou-kfcl</code>
+fix, and its own header comment records why. So this bean's collision table is
+stale by 4: three FQNs × 2 files became one FQN pair.</p>
+<p>That changes the <em>justification</em> for deleting <code>scratch_pmass.lean</code>, not the
+conclusion. It is still debris and still goes — a hardcoded
+<code>m_e_codata : ℝ := 0.51099895069</code>, an <code>opaque F_Bor</code>, and a "theorem" whose
+<code>h_F : F_Bor q_0 = 4.469…</code> hypothesis hands it the very number it checks. But
+deleting it is <strong>hygiene, not a gate fix</strong>, and should not be reported as
+recovering collisions.</p>
+<h3>The conflict with <code>qou-skgn</code>, resolved by doing the work rather than choosing</h3>
+<p>This bean said <em>"Delete both files."</em> <code>qou-skgn</code> said <strong>do not</strong> delete
+<code>scratch_skein.lean</code> — it was the corpus's only hadron-restricted statement of
+the claim.</p>
+<p>Both are now satisfied, because <code>scratch_skein.lean</code>'s content was <strong>preserved
+and upgraded</strong> before deletion. On inspection its <code>hadron_is_polynomial</code> field
+<em>was</em> the conclusion and <code>skein_generation</code> merely projected it — the same
+self-assuming defect <code>qou-skgn</code> is about, only hadron-restricted. The one thing
+worth keeping was the <code>Hadron : Skein → Prop</code> quantifier.</p>
+<p>So <code>QOU/Torsion/skein_generation.lean</code> now carries <code>HadronSkeinResolution</code> —
+hadron-relative <code>base</code> and <code>resolve</code> (the resolution must <em>produce</em> hadrons, or
+the induction could leave the class) — and derives <code>skein_generation_hadron</code>,
+the narrative's actual sentence: <em>"every <strong>hadron</strong> admits a terminal Skein
+resolution into a finite polynomial"</em>. Derived, not projected.</p>
+<p>That is route (3)'s hadron half from <code>qou-skgn</code>, and it makes the scratch file
+strictly redundant.</p>
+<h3>Result</h3>
+<ul>
+<li>duplicated FQNs <strong>62 → 60</strong>; scratch-related <strong>2 → 0</strong>.</li>
+<li>importers of either file, re-checked immediately before deletion: <strong>0</strong> and <strong>0</strong>.</li>
+<li>five theorems in <code>skein_generation.lean</code>, <code>lean</code>-direct exit 0, all
+<code>#print axioms</code>-clean, <strong>0 <code>sorryAx</code></strong>.</li>
+</ul>
+<h3>Still open</h3>
+<p>The <code>ℤ[q^{±1}]</code> coefficient ring — <code>R</code> is still an arbitrary <code>CommRing</code>. That
+is the remaining half of <code>qou-skgn</code> route (3), recorded in the module docstring.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-cr3v</code> (work-plan reorganisation 2026-10-04). Evidence: same 6 FQN collisions from two scratch_*.lean files
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

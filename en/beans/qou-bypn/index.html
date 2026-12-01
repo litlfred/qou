@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source (qou-bypn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bypn",
+  "dcterms:title": "TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T19:40:03Z",
+  "dcterms:modified": "2026-11-29T10:23:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bypn--triage-13-ideal-muon-producers-carry-no-anchor-rat.md"
+  },
+  "dcterms:description": "Split out of `qou-1c4y` (the tracked muon->proton migration) after re-measuring\nthe manifest on 2026-08-25. Related: `qou-aj91` (85 producers read the\nanchor-defining witness directly), `qou-dkm2` (`load_q_50dps()` defaults muon),\n`qou-7vm4` (one producer whose manifest entry and code disagree).\n\n## The claim\n\n`computations/q0_anchor_manifest.json` lists **35** stems under `ideal_muon`.\n`qou-1c4y` justifies **7** of them:\n\n    3  refuse a proton run loudly   atomic_tr_m_mpfr_50dps, cross_check_trM_1ppb,\n                                    he4_stage2_ranking_seminormal_xcheck\n    2  straddle silently            chi_lambda_he4_full_partition_table,\n                                    bwhk_st_matrix_corroboration\n    1  defines the anchor           q_pinning_50_digit\n    1  needs BOTH pins              q0_anchor_consistency_audit\n\nOf the remaining 28, **13 carry no anchor rationale anywhere in their own\nsource** — no `muon`, no `CAL-2`, no 50-digit muon literal, no anchor-mode\ndocstring. They are on the muon pin because a JSON file says so, and\n`ideal_muon` is a **live control input**: `q_parameter` applies the muon anchor\nto any stem listed there (`gen_q0_anchor_manifest.py` header; the classifier\nrefuses to auto-propose `ideal_muon` for exactly this reason).\n\n## The 13, split by HOW they get q0 — the split decides the fix\n\n**A. via `q_parameter` (5) — the manifest entry is the live re-pin.**\nRemoving the stem moves the number by ~11.5 ppb. Each needs a decision, not a\nsweep.\n\n    computations/alpha/alpha_5_lp_dual_crystal.py\n    computations/block_swap_binding.py\n    computations/probes/gram_norm_binding_probe.py\n    computations/hadron_knot_table.py\n    computations/he3_tritium_cosh_asymmetry_diagnosis.py\n\n**B. read `q-pinning-50-digit.witness.json` directly (7) — the manifest entry is\ndecorative.** These are `qou-aj91` mechanism-5 producers: they bypass\n`q_parameter` entirely, so they get muon from the file whether or not the stem\nis listed. Removing the stem changes nothing; the fix is to route them through\n`q_parameter`, and only then does the pin move.\n\n    computations/hydrogen_step_by_step.py\n    computations/low_isotope_sign_flip_diagnostic.py\n    computations/mass_sweep_wiring_status.py\n    computations/qbeta/qbeta_decay_sdp_extended_ck.py\n    computations/qbeta/qbeta_fsc_g_pattern_comparison.py\n    computations/qbeta/qbeta_symbolic_sdp_strict_complementarity.py\n    computations/verify_isospin_bar_anomaly.py\n\n**C. `load_q_50dps()` (1)** — inherits the muon default; blocked behind\n`qou-dkm2`.\n\n    computations/binding_via_interface_knot.py\n\n## Two FALSE POSITIVES, recorded because the heuristic produced them\n\nThe scan keyed on muon-vocabulary in the source. That over-flags:\n\n  * `chi_lambda_he4_full_partition_table` — zero muon words, but it is one of\n    the two deliberately-kept silent straddlers; the reason lives in `qou-1c4y`,\n    not in the file. **Absence of a rationale in the source is not absence of a\n    rationale.**\n  * `terms_2_3_atom_per_gen_mpfr_50dps` — zero muon words, but its docstring\n    documents an explicit dual-layer mode with `\"experimental\" (DEFAULT) proton\n    pin`. It is a deliberate both-anchor producer.\n\nSo this is a **triage list, not a defect list**. Two of fifteen candidates were\nalready answered; expect more of the thirteen to be.\n\nA third trap: `git ls-files` resolves the stem\n`terms_2_3_atom_per_gen_mpfr_50dps` to **two** files, one of them under\n`_deprecated/`. A first-match lookup picks the deprecated copy and reports the\nproducer as dead. Both share a stem, so `q_parameter` pins both identically.\n\n## Definition of done\n\nFor each of the 13: either a one-line in-source note saying why the muon pin is\nrequired (and, for group B, a `q_parameter` route so the declaration is real),\nor removal from `ideal_muon` with the witness regenerated at proton. Not a\nsweep — `ideal_muon` entries are numerical decisions one at a time.\n\n\n---\n\n## UPDATE 2026-09-04 — group A's \"each needs a decision\" is superseded for at least one member\n\nThis bean is dated 2026-08-25. The owner's ruling of **2026-08-30** (recorded\nin AGENTS.md §q₀ anchor convention, reaffirming the 2026-08-15 directive for\nthe `qou-p77d` tranche) post-dates it and supplies exactly the decision rule\ngroup A was waiting for:\n\n> *\"it should be proton unless it is an explicit comparison / discussion on\n> CAL 123 math ideal or so.\"*\n\nwith two named exceptions — **(E1)** the producer's *purpose* is measuring the\nproton-vs-muon difference, **(E2)** it is *about* the ideal CAL-1/2/3 layer as\nmathematics — and the burden explicitly on the exception: *\"'it is in the\n`ideal_muon` list' is NOT a reason — that list is what is being migrated.\"*\n\nSo group A's five are no longer \"a decision each\" in the sense this bean meant.\nThey are: name E1 or E2, or they are proton.\n\n**Worked for one of the five, `computations/hadron_knot_table.py`:** neither\nexception can be named. The docstring names no pin, no comparison and no CAL\nlayer — it computes *\"mass formulas and Q-value predictions\"*, observable\nevaluation — and its witness's `q0AnchorReason` is **`None`**. Under the ruling\nit is a **proton** producer.\n\nWhat blocks acting on it is cost, not the decision: constraint 4 requires the\nmanifest change and the re-pinned witness to land together, and this producer\nis the corpus's one that cannot finish (`qou-i7ju`, `qou-r4w5`). The other four\nof group A are not known to have that problem and should be cheaper to settle\nthe same way.\n\nThe ~11.5 ppb this bean cites as the cost of removing a stem is still right and\nis still the reason not to sweep — but it is now the *size* of a change the\nruling has already authorised for the non-exception cases, rather than a reason\nto hold each one for the author.\n\n## Progress Update (2026-11-16, PR #8184)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py` and stamped witness `computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8184`](https://github.com/litlfred/qou/pull/8184) (`0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bypn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bypn--triage-13-ideal-muon-producers-carry-no-anchor-rat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bypn--triage-13-ideal-muon-producers-carry-no-anchor-rat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bypn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T19:40:03Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of <code>qou-1c4y</code> (the tracked muon->proton migration) after re-measuring
+the manifest on 2026-08-25. Related: <code>qou-aj91</code> (85 producers read the
+anchor-defining witness directly), <code>qou-dkm2</code> (<code>load_q_50dps()</code> defaults muon),
+<code>qou-7vm4</code> (one producer whose manifest entry and code disagree).</p>
+<h2>The claim</h2>
+<p><code>computations/q0_anchor_manifest.json</code> lists <strong>35</strong> stems under <code>ideal_muon</code>.
+<code>qou-1c4y</code> justifies <strong>7</strong> of them:</p>
+<pre><code>3  refuse a proton run loudly   atomic_tr_m_mpfr_50dps, cross_check_trM_1ppb,
+                                he4_stage2_ranking_seminormal_xcheck
+2  straddle silently            chi_lambda_he4_full_partition_table,
+                                bwhk_st_matrix_corroboration
+1  defines the anchor           q_pinning_50_digit
+1  needs BOTH pins              q0_anchor_consistency_audit
+</code></pre>
+<p>Of the remaining 28, <strong>13 carry no anchor rationale anywhere in their own
+source</strong> — no <code>muon</code>, no <code>CAL-2</code>, no 50-digit muon literal, no anchor-mode
+docstring. They are on the muon pin because a JSON file says so, and
+<code>ideal_muon</code> is a <strong>live control input</strong>: <code>q_parameter</code> applies the muon anchor
+to any stem listed there (<code>gen_q0_anchor_manifest.py</code> header; the classifier
+refuses to auto-propose <code>ideal_muon</code> for exactly this reason).</p>
+<h2>The 13, split by HOW they get q0 — the split decides the fix</h2>
+<p><strong>A. via <code>q_parameter</code> (5) — the manifest entry is the live re-pin.</strong>
+Removing the stem moves the number by ~11.5 ppb. Each needs a decision, not a
+sweep.</p>
+<pre><code>computations/alpha/alpha_5_lp_dual_crystal.py
+computations/block_swap_binding.py
+computations/probes/gram_norm_binding_probe.py
+computations/hadron_knot_table.py
+computations/he3_tritium_cosh_asymmetry_diagnosis.py
+</code></pre>
+<p><strong>B. read <code>q-pinning-50-digit.witness.json</code> directly (7) — the manifest entry is
+decorative.</strong> These are <code>qou-aj91</code> mechanism-5 producers: they bypass
+<code>q_parameter</code> entirely, so they get muon from the file whether or not the stem
+is listed. Removing the stem changes nothing; the fix is to route them through
+<code>q_parameter</code>, and only then does the pin move.</p>
+<pre><code>computations/hydrogen_step_by_step.py
+computations/low_isotope_sign_flip_diagnostic.py
+computations/mass_sweep_wiring_status.py
+computations/qbeta/qbeta_decay_sdp_extended_ck.py
+computations/qbeta/qbeta_fsc_g_pattern_comparison.py
+computations/qbeta/qbeta_symbolic_sdp_strict_complementarity.py
+computations/verify_isospin_bar_anomaly.py
+</code></pre>
+<p><strong>C. <code>load_q_50dps()</code> (1)</strong> — inherits the muon default; blocked behind
+<code>qou-dkm2</code>.</p>
+<pre><code>computations/binding_via_interface_knot.py
+</code></pre>
+<h2>Two FALSE POSITIVES, recorded because the heuristic produced them</h2>
+<p>The scan keyed on muon-vocabulary in the source. That over-flags:</p>
+<ul>
+<li><code>chi_lambda_he4_full_partition_table</code> — zero muon words, but it is one of
+the two deliberately-kept silent straddlers; the reason lives in <code>qou-1c4y</code>,
+not in the file. <strong>Absence of a rationale in the source is not absence of a
+rationale.</strong></li>
+<li><code>terms_2_3_atom_per_gen_mpfr_50dps</code> — zero muon words, but its docstring
+documents an explicit dual-layer mode with <code>"experimental" (DEFAULT) proton pin</code>. It is a deliberate both-anchor producer.</li>
+</ul>
+<p>So this is a <strong>triage list, not a defect list</strong>. Two of fifteen candidates were
+already answered; expect more of the thirteen to be.</p>
+<p>A third trap: <code>git ls-files</code> resolves the stem
+<code>terms_2_3_atom_per_gen_mpfr_50dps</code> to <strong>two</strong> files, one of them under
+<code>_deprecated/</code>. A first-match lookup picks the deprecated copy and reports the
+producer as dead. Both share a stem, so <code>q_parameter</code> pins both identically.</p>
+<h2>Definition of done</h2>
+<p>For each of the 13: either a one-line in-source note saying why the muon pin is
+required (and, for group B, a <code>q_parameter</code> route so the declaration is real),
+or removal from <code>ideal_muon</code> with the witness regenerated at proton. Not a
+sweep — <code>ideal_muon</code> entries are numerical decisions one at a time.</p>
+<hr>
+<h2>UPDATE 2026-09-04 — group A's "each needs a decision" is superseded for at least one member</h2>
+<p>This bean is dated 2026-08-25. The owner's ruling of <strong>2026-08-30</strong> (recorded
+in AGENTS.md §q₀ anchor convention, reaffirming the 2026-08-15 directive for
+the <code>qou-p77d</code> tranche) post-dates it and supplies exactly the decision rule
+group A was waiting for:</p>
+<blockquote>
+<p><em>"it should be proton unless it is an explicit comparison / discussion on
+CAL 123 math ideal or so."</em></p>
+</blockquote>
+<p>with two named exceptions — <strong>(E1)</strong> the producer's <em>purpose</em> is measuring the
+proton-vs-muon difference, <strong>(E2)</strong> it is <em>about</em> the ideal CAL-1/2/3 layer as
+mathematics — and the burden explicitly on the exception: <em>"'it is in the
+<code>ideal_muon</code> list' is NOT a reason — that list is what is being migrated."</em></p>
+<p>So group A's five are no longer "a decision each" in the sense this bean meant.
+They are: name E1 or E2, or they are proton.</p>
+<p><strong>Worked for one of the five, <code>computations/hadron_knot_table.py</code>:</strong> neither
+exception can be named. The docstring names no pin, no comparison and no CAL
+layer — it computes <em>"mass formulas and Q-value predictions"</em>, observable
+evaluation — and its witness's <code>q0AnchorReason</code> is <strong><code>None</code></strong>. Under the ruling
+it is a <strong>proton</strong> producer.</p>
+<p>What blocks acting on it is cost, not the decision: constraint 4 requires the
+manifest change and the re-pinned witness to land together, and this producer
+is the corpus's one that cannot finish (<code>qou-i7ju</code>, <code>qou-r4w5</code>). The other four
+of group A are not known to have that problem and should be cheaper to settle
+the same way.</p>
+<p>The ~11.5 ppb this bean cites as the cost of removing a stem is still right and
+is still the reason not to sweep — but it is now the <em>size</em> of a change the
+ruling has already authorised for the non-exception cases, rather than a reason
+to hold each one for the author.</p>
+<h2>Progress Update (2026-11-16, PR #8184)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py</code> and stamped witness <code>computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

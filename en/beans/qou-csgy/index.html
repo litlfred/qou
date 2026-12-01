@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeckeAlgebra names five declarations across two quadratic conventions (qou-csgy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-csgy",
+  "dcterms:title": "HeckeAlgebra names five declarations across two quadratic conventions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T13:50:38Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k4oq/",
+    "dcterms:identifier": "qou-k4oq",
+    "dcterms:title": "Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-csgy--heckealgebra-names-five-declarations-across-two-qu.md"
+  },
+  "dcterms:description": "Found while merging #6158, and **#6158 is what made it five** — I added the second convention, so\nthis is a defect I contributed to rather than one I merely noticed.\n\n## The measurement\n\n`grep -rn -E '^\\s*(class|structure|def|abbrev|noncomputable def)\\s+HeckeAlgebra\\b' --include=*.lean`\nover `folio/quantum-observable-universe/lean/`:\n\n| FQN | kind | file:line | quadratic relation |\n|---|---|---|---|\n| `QOU.Hecke.HeckeAlgebra` | class | `QOU/Hecke/Algebra.lean:47` | `σ² = (q − q⁻¹)σ + 1` |\n| `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra` | def | `QOU/MathlibExt/IwahoriHeckeAlgebra.lean:114` | `(T − q)(T + 1) = 0`, i.e. `T² = (q−1)T + q` |\n| `QOU.PathIntegrals.HeckeAlgebra` | structure | `QOU/PathIntegrals.lean:294` | — |\n| `QOU.Braiding.HeckeAlgebra` | structure | `QOU/BraidKnot/CasimirShared.lean:176` | — (carries `q⁻¹` as data) |\n| `H3.HeckeAlgebra` | class | `QOU/Machinery/MarkovTraceOnHecke.lean:48` | — |\n\n## What is NOT wrong — establish this before anyone \"fixes\" it\n\n- **The fully-qualified names are all distinct.** There is no duplicate-FQN, so the guard being\n  built on #6191 is unaffected and neither branch has anything to repair.\n- **Neither convention is an error.** AGENTS.md §7a makes `σ² = (q − q⁻¹)σ + 1` the corpus\n  Hecke–skein convention; `QOU.MathlibExt.IwahoriHecke` deliberately uses **Iwahori's** `T`-form\n  `(T − Q)(T + 1) = 0`, which is why its generators are named `T` and not `σ`. The two match at\n  `Q = q²`, `σ = q⁻¹T` — no `√q`, no base extension.\n- **`QOU.Hecke.IwahoriHecke` is in the T-convention too** (`σ_i² = (q−1)σ_i + q`, its own docstring\n  writes it as `(σ_i − q)(σ_i + 1) = 0`), which is exactly why #6158's\n  `algEquiv : IwahoriHeckeOfSn K q (n+1) ≃ₐ[K] QOU.Hecke.IwahoriHecke K q n` holds **at the same\n  `q` with no rescaling**. So the two spellings are not evenly split: four of the five sites and\n  both `RingQuot` presentations sit on one side, and the `QOU.Hecke.HeckeAlgebra` *class* is the\n  one carrying `(q − q⁻¹)`.\n\n## Why it is worth a bean anyway\n\nThe bare name `HeckeAlgebra` now resolves to two different quadratic relations depending on which\nnamespace is open, and nothing in the name says which. This is the `markovZ` pattern AGENTS.md\nrecords at length — the same name spanning two conventions, accreting declarations while the\nconvention question underneath is being settled, and a grep that cannot separate them. That one was\nfound only after a rename created a case-differing twin (`markovZC` / `markovZc`) meaning opposite\nthings.\n\nThe concrete near-miss: #6165's `TwFullRank.lean` and `FullRank.lean` both say *\"it does not supply\na `HeckeAlgebra` instance for `IwahoriHecke`: this class's quadratic field is `σ² = (q − q⁻¹)σ + 1`\nwhile `IwahoriHecke`'s is `σ² = (q−1)σ + q`, so the two are related by a rescaling of `q`\"*. That is\n**true of the class they mean** and reads as a statement about \"the Hecke algebra\" in general — under\nwhich reading #6158's `algEquiv` would look like a contradiction, since it relates two of these\nobjects with no rescaling at all. Nothing is actually inconsistent; the sentence is just\nunder-qualified because the name is. Raised on #6165 (comment 5469054149).\n\n## Proposed disposition — NOT started, and deliberately not done in #6158\n\nDoing this inside #6158 would be widening: it touches four files owned by other arcs. Options, in\nwhat I judge to be preference order:\n\n1. **Qualify at the citation sites** (cheapest, ~0 risk): wherever prose or a docstring says\n   `HeckeAlgebra`, write the FQN. Fixes the actual failure mode — a reader resolving the wrong\n   relation — without touching any declaration.\n2. **Rename by convention** (what `markovZ` eventually did): keep the bare name for one convention\n   and suffix the other. Note the `markovZ` lesson: the rename is where the *new* collision gets\n   created, so pick suffixes that are not case-variants of each other.\n3. **Do nothing.** Defensible — the FQNs are distinct and Lean itself is never confused. The cost is\n   borne entirely by human and agent readers, which is precisely where this corpus has repeatedly\n   paid it.\n\n**Default if nobody acts:** nothing breaks, the ambiguity persists, and the next agent to write\n\"the `HeckeAlgebra` class\" has a 1-in-2 chance of meaning the other relation.\n\n**Recommendation (my judgement, not a finding):** option 1 now, option 2 only if someone is already\ntouching those files. The declarations are correct; it is the prose that is ambiguous, and prose is\nwhere the near-miss actually happened.\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-csgy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>HeckeAlgebra names five declarations across two quadratic conventions</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-csgy--heckealgebra-names-five-declarations-across-two-qu.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-csgy--heckealgebra-names-five-declarations-across-two-qu.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-csgy</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T13:50:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while merging #6158, and <strong>#6158 is what made it five</strong> — I added the second convention, so
+this is a defect I contributed to rather than one I merely noticed.</p>
+<h2>The measurement</h2>
+<p><code>grep -rn -E '^\s*(class|structure|def|abbrev|noncomputable def)\s+HeckeAlgebra\b' --include=*.lean</code>
+over <code>folio/quantum-observable-universe/lean/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>FQN</th>
+<th>kind</th>
+<th>file:line</th>
+<th>quadratic relation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.Hecke.HeckeAlgebra</code></td>
+<td>class</td>
+<td><code>QOU/Hecke/Algebra.lean:47</code></td>
+<td><code>σ² = (q − q⁻¹)σ + 1</code></td>
+</tr>
+<tr>
+<td><code>QOU.MathlibExt.IwahoriHecke.HeckeAlgebra</code></td>
+<td>def</td>
+<td><code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean:114</code></td>
+<td><code>(T − q)(T + 1) = 0</code>, i.e. <code>T² = (q−1)T + q</code></td>
+</tr>
+<tr>
+<td><code>QOU.PathIntegrals.HeckeAlgebra</code></td>
+<td>structure</td>
+<td><code>QOU/PathIntegrals.lean:294</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>QOU.Braiding.HeckeAlgebra</code></td>
+<td>structure</td>
+<td><code>QOU/BraidKnot/CasimirShared.lean:176</code></td>
+<td>— (carries <code>q⁻¹</code> as data)</td>
+</tr>
+<tr>
+<td><code>H3.HeckeAlgebra</code></td>
+<td>class</td>
+<td><code>QOU/Machinery/MarkovTraceOnHecke.lean:48</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>What is NOT wrong — establish this before anyone "fixes" it</h2>
+<ul>
+<li><strong>The fully-qualified names are all distinct.</strong> There is no duplicate-FQN, so the guard being
+built on #6191 is unaffected and neither branch has anything to repair.</li>
+<li><strong>Neither convention is an error.</strong> AGENTS.md §7a makes <code>σ² = (q − q⁻¹)σ + 1</code> the corpus
+Hecke–skein convention; <code>QOU.MathlibExt.IwahoriHecke</code> deliberately uses <strong>Iwahori's</strong> <code>T</code>-form
+<code>(T − Q)(T + 1) = 0</code>, which is why its generators are named <code>T</code> and not <code>σ</code>. The two match at
+<code>Q = q²</code>, <code>σ = q⁻¹T</code> — no <code>√q</code>, no base extension.</li>
+<li><strong><code>QOU.Hecke.IwahoriHecke</code> is in the T-convention too</strong> (<code>σ_i² = (q−1)σ_i + q</code>, its own docstring
+writes it as <code>(σ_i − q)(σ_i + 1) = 0</code>), which is exactly why #6158's
+<code>algEquiv : IwahoriHeckeOfSn K q (n+1) ≃ₐ[K] QOU.Hecke.IwahoriHecke K q n</code> holds <strong>at the same
+<code>q</code> with no rescaling</strong>. So the two spellings are not evenly split: four of the five sites and
+both <code>RingQuot</code> presentations sit on one side, and the <code>QOU.Hecke.HeckeAlgebra</code> <em>class</em> is the
+one carrying <code>(q − q⁻¹)</code>.</li>
+</ul>
+<h2>Why it is worth a bean anyway</h2>
+<p>The bare name <code>HeckeAlgebra</code> now resolves to two different quadratic relations depending on which
+namespace is open, and nothing in the name says which. This is the <code>markovZ</code> pattern AGENTS.md
+records at length — the same name spanning two conventions, accreting declarations while the
+convention question underneath is being settled, and a grep that cannot separate them. That one was
+found only after a rename created a case-differing twin (<code>markovZC</code> / <code>markovZc</code>) meaning opposite
+things.</p>
+<p>The concrete near-miss: #6165's <code>TwFullRank.lean</code> and <code>FullRank.lean</code> both say <em>"it does not supply
+a <code>HeckeAlgebra</code> instance for <code>IwahoriHecke</code>: this class's quadratic field is <code>σ² = (q − q⁻¹)σ + 1</code>
+while <code>IwahoriHecke</code>'s is <code>σ² = (q−1)σ + q</code>, so the two are related by a rescaling of <code>q</code>"</em>. That is
+<strong>true of the class they mean</strong> and reads as a statement about "the Hecke algebra" in general — under
+which reading #6158's <code>algEquiv</code> would look like a contradiction, since it relates two of these
+objects with no rescaling at all. Nothing is actually inconsistent; the sentence is just
+under-qualified because the name is. Raised on #6165 (comment 5469054149).</p>
+<h2>Proposed disposition — NOT started, and deliberately not done in #6158</h2>
+<p>Doing this inside #6158 would be widening: it touches four files owned by other arcs. Options, in
+what I judge to be preference order:</p>
+<ol>
+<li><strong>Qualify at the citation sites</strong> (cheapest, ~0 risk): wherever prose or a docstring says
+<code>HeckeAlgebra</code>, write the FQN. Fixes the actual failure mode — a reader resolving the wrong
+relation — without touching any declaration.</li>
+<li><strong>Rename by convention</strong> (what <code>markovZ</code> eventually did): keep the bare name for one convention
+and suffix the other. Note the <code>markovZ</code> lesson: the rename is where the <em>new</em> collision gets
+created, so pick suffixes that are not case-variants of each other.</li>
+<li><strong>Do nothing.</strong> Defensible — the FQNs are distinct and Lean itself is never confused. The cost is
+borne entirely by human and agent readers, which is precisely where this corpus has repeatedly
+paid it.</li>
+</ol>
+<p><strong>Default if nobody acts:</strong> nothing breaks, the ambiguity persists, and the next agent to write
+"the <code>HeckeAlgebra</code> class" has a 1-in-2 chance of meaning the other relation.</p>
+<p><strong>Recommendation (my judgement, not a finding):</strong> option 1 now, option 2 only if someone is already
+touching those files. The declarations are correct; it is the prose that is ambiguous, and prose is
+where the near-miss actually happened.</p>
+<ul>
+<li>Round 75 (<code>lane-e667</code>): Formalized <code>qou-sh62</code>, <code>qou-ss88</code>, <code>qou-t1kv</code>, <code>qou-csgy</code>, <code>qou-fq1i</code> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code> -> <code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <code>litlfred/qou#8402</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

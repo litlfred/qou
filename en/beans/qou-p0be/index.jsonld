@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p0be",
+  "dcterms:title": "SF9: all-pairs nonlocal probe — geometric-decay couplings to every lower rung (closest shell image of full NS triads) + N-source Lean generalization (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T03:35:19Z",
+  "dcterms:modified": "2026-08-15T03:42:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p0be--sf9-all-pairs-nonlocal-probe-geometric-decay-coupl.md"
+  },
+  "dcterms:description": ""
+}

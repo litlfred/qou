@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "uudc",
+  "dcterms:title": "Session: Lean frontier — close tractable sorries post-#3353 (PR #3386+)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-05T23:07:21Z",
+  "dcterms:modified": "2026-07-05T23:07:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/uudc--session-lean-frontier-close-tractable-sorries-post.md"
+  },
+  "dcterms:description": ""
+}

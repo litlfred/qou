@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level (qou-slpd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-slpd",
+  "dcterms:title": "ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T02:00:00Z",
+  "dcterms:modified": "2026-11-24T09:50:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-q4oa/",
+    "dcterms:identifier": "qou-q4oa",
+    "dcterms:title": "Statement-correctness reports (owner-gated content changes)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-slpd--slope-half-is-a-definition-not-a-derivation-and-two.md"
+  },
+  "dcterms:description": "Found while looking for the *one* C1 result that has a downstream consumer.\nPer `qou-c1wr`, the connection matrix / divisor / `χ` arc is orphaned; what\n**is** consumed by `conj:qdifference-kernel-prolongation-symbol` (and through\nit by `predicted-spectra/schwinger-measure-computational-time.ts`) is route\n(A)/(B)/Door-i: the **Newton-polygon slopes** `{½,½}` for C1 versus `{−1,+1}`\nfor GGM, and the isoclinicity obstruction built on them.\n\nSo that chain is where Lean effort actually pays. It turns out to be thinner\nthan it looks.\n\n## 1. The consumed chain, and what is actually proved in it\n\n| step | status |\n|---|---|\n| C1 `∞`-side recursion `c_{m+1} = c_m(1 + (q−1)qᵐ + (q−1)q^{2m})` | from a witness — **not Lean** |\n| ⟹ ratio q-degree `= 2m+1` | **asserted in a docstring**, not derived |\n| ⟹ `deg_q cₙ = n²` | Lean ✅ `c1FormalDeg_eq_sq` — but it is \"the sum of the first `n` odd numbers is `n²`\" |\n| ⟹ C1 slope `= ½` | **`def c1Slope : ℚ := 1/2`** — a definition |\n| ⟹ no ramified pullback reaches GGM | Lean ✅ `pullback_cannot_reach_ggm` — ℚ arithmetic, *given* the two definitions |\n\n`ThetaSlopeArithmetic.lean` is honest that it is \"pure ℚ arithmetic on slopes\".\nWhat it does **not** say is that `c1Slope` and `ggmSlopes` are inputs rather\nthan outputs, so the \"permanent invariant\" conclusion inherits their status\n(numerical / literature-read), not the status of a theorem.\n\nTo be fair to it: `bar` and `prodSlope` are *not* free-floating definitions —\n`QGevreyOrder.bar_negates` and `QGevreyOrder.prod_adds` derive exactly those\nlaws from `IsQGevreyOrder`. It is specifically the two **slope values** that\nare stipulated.\n\n## 2. RESOLVED against RSZ, 2026-08-08 — it is ORDER vs LEVEL\n\nI first wrote this section as \"two files use reciprocal conventions, owner must\npick one\". That framing was wrong, and reading the source settled it. RSZ,\nAstérisque 355 §1.3.2, verbatim:\n\n> we introduce the space of formal series of q-Gevrey **order** `s`:\n> `C[[z]]_{q;s} := { Σ aₙzⁿ | ∃A > 0 : aₙ = O(Aⁿ q^{s n²/2}) }`.\n> We also say that `f ∈ C[[z]]_{q;s}` is of q-Gevrey **level** `1/s`.\n\nSo there is no ambiguity in RSZ and no competing convention to choose between.\nThere are **two distinct quantities with distinct names**, and they are\nreciprocal. `QGevreyOrder.IsQGevreyOrder` is RSZ's *order*, on the nose.\n\nConsequences:\n\n* Route-B kernel `q^{m²/4}` — **order ½, level 2**.\n* C1 `∞`-side `q^{n²}` — **order 2, level ½**.\n\nNeither file wrote a wrong number. `C1FormalSolutionGrowth`'s \"q-Gevrey-½\ndivergence\" is **correct RSZ terminology for the level**. The defect was that\none word was doing two jobs.\n\nFixed today, as formal content rather than prose:\n\n* `IsQGevreyLevel q d a := IsQGevreyOrder q d⁻¹ a`, with\n  `isQGevreyLevel_iff_order`, `isQGevreyLevel_of_order`, `level_unique`.\n* `qSquare_gaussian_level_half`, `routeB_gaussian_level_two`,\n  `routeB_and_c1Inf_are_reciprocal` — so both numbers for both sequences are\n  machine-checked, not asserted.\n* `C1FormalSolutionGrowth` and `ThetaSlopeArithmetic` docstrings corrected and\n  given precise RSZ section citations.\n\n### What this does NOT settle, and it is sharper than before\n\nRSZ attaches the **level**, not the order, to the Newton polygon: §2.3.2 calls\nthe two-slope case *\"the one level case, because the q-Gevrey level `µ₂ − µ₁`\nis the fundamental parameter\"*, and Example 3.3.3 sets `d := µ₂ − µ₁` for\n*\"the level\"*, with q-Borel kernel `tₙ` of growth `q^{n²/2d}` — order `1/d`,\nconsistent with §1.3.2.\n\nBut `theta_eq_half_gs_bridge` grounds `ThetaSlopeArithmetic.c1Slope = ½`\nthrough `routeB_gaussian_order_half`, an **order**. RSZ would tie the slope to\nthe level. **Those cannot both be the Newton slope**, and the corpus currently\nasserts the order route.\n\nThis is now a specific, falsifiable question rather than a convention\npreference: *compute the Newton polygon of `L1` and see whether the slope\nmatches the Route-B order (½) or the C1 `∞`-side level (½ — same number, but of\nthe other sequence and the other quantity)*. That is item 4 below, and it is no\nlonger optional bookkeeping — it is the thing that decides whether the Door-i\nobstruction is stated about the right invariant.\n\n## 3. What would actually close this\n\nIn increasing cost:\n\n1. ~~**Owner decision**: which convention is the paper's?~~ ✅ **RESOLVED from\n   the source, 2026-08-08** — there was no convention to choose; RSZ §1.3.2\n   defines order and level as distinct reciprocal notions and the corpus was\n   using one word for both. See §2. **No owner input was needed.**\n2. ~~**Derive the ratio degree.**~~ ✅ **DONE 2026-08-08.**\n   `natDegree_c1MultPoly` — the multiplier `1 + (q−1)qᵐ + (q−1)q^{2m}` read as a\n   `Polynomial ℤ` in `q` has degree exactly `2m+1`; `natDegree_c1CoeffPoly`\n   chains it through `natDegree_mul` to `natDegree cₙ = n²`. So `n²` now comes\n   from the recursion rather than from a docstring. Both sorry-free,\n   `[propext, Classical.choice, Quot.sound]`, in\n   `QOU/Mass/C1FormalSolutionGrowth.lean`. The `m = 0` branch is the only\n   wrinkle: there `(q−1)qᵐ` and `(q−1)q^{2m}` coincide, so the leading\n   coefficient is `2` rather than `1` (degree unchanged).\n3. ~~**`IsQGevreyOrder` for the actual sequence.**~~ ✅ **DONE 2026-08-08.**\n   `c1InfCoeff_order_two : IsQGevreyOrder q 2 (c1InfCoeff q)` — not the explicit\n   function `q^{n²}`, the **actual sequence** defined by the recursion. Sandwich\n   `(q−1)ⁿ q^{n²} ≤ cₙ qⁿ ≤ (2q−1)ⁿ q^{n²}` by induction from\n   `(q−1)q^{2m} ≤ M_m ≤ (2q−1)q^{2m}`, then squeeze: both sides of the bound on\n   `2 log_q cₙ / n²` are `2 log_q(const)/n + 2 − 2/n → 2`. Sorry-free,\n   `[propext, Classical.choice, Quot.sound]`, in `QOU/Mathlib/QGevreyOrder.lean`\n   §MI-3(c), together with `c1InfCoeff_lower` / `c1InfCoeff_upper`.\n\n   Note `theta_eq_half_gs_bridge` in that same file *already* flagged this gap\n   — \"what remains probe-only is that the kernel's actual coefficient sequence\n   realises order ½\". It is now closed for one actual sequence, and the answer\n   is **2**.\n4. **PARTLY DONE 2026-08-08 — the Newton polygons are computed.**\n   `ThetaSlopeArithmetic` now derives both slope multisets from the operators\n   instead of stipulating them:\n\n   | | operator at `∞` (RSZ frame `w = 1/x`) | valuations | slopes |\n   |---|---|---|---|\n   | C1 | `−(q−1)w·σ̃² − (q−1)w·σ̃ + (1−w)` | `(0,1,1)` | `{½, ½}` mult 2, pure isoclinic |\n   | GGM | `qw·σ̃² + (1−2qw)·σ̃ + qw` | `(1,0,1)` | `{−1, +1}` mult 1 each |\n\n   The valuations are **proved** from the coefficient polynomials\n   (`c1_valuations`, `ggm_valuations`, via `natTrailingDegree`), not read off by\n   eye; `newtonSlopes` is RSZ §2.2.1's lower hull for order 2. Then\n   `c1Slope_eq_newton`, `ggmSlopes_eq_newton` connect them to the two `def`s,\n   `c1_isoclinic_of_newton` gives purity, and **`newtonSlopes_c1_ne_ggm` gives\n   Door-i straight off the two polygons** — so `pullback_cannot_reach_ggm` is no\n   longer ℚ arithmetic over hand-entered constants. All sorry-free,\n   `[propext, Classical.choice, Quot.sound]`.\n\n   The routeA audit called this \"exact hand algebra\" and asked for\n   formalize-first; this is that, a year of prose later.\n\n   **Remainder of item 4 — ✅ DONE the same day: the recursion is derived too.**\n   Applying `L1` to `f = ∑_{k≥0} c_k x^{-k}` (with `σ(x^{-k}) = q^{-k}x^{-k}`),\n   the coefficient of `x^{-n}` collects four terms, one per summand of `L1`,\n   with an index shift `k = n+1` on the `q²x·σ²` piece:\n\n       q²q^{-2(n+1)}c_{n+1} − q^{-2n}c_n − (q−1)q^{-n}c_n − (q−1)c_n\n\n   That is `l1CoeffAt`, and `l1CoeffAt_eq_zero_iff` proves in general that it\n   vanishes **iff** `c_{n+1} = c_n(1 + (q−1)qⁿ + (q−1)q^{2n})`. That the\n   collection really *is* the coefficient — the one step that would otherwise be\n   inspection — is machine-checked symbolically with symbolic `c_k` in\n   `computations/qbeta/c3_w2_c1_inf_recursion_derivation.py` (4/4). Sorry-free,\n   `[propext, Classical.choice, Quot.sound]`.\n\n   **And an honest caveat that was not previously on the record**: the ansatz\n   does **not** satisfy `L1 f = 0`. Multiplying by `x` shifts `σ²f`'s `k = 0`\n   term up to `x^{+1}`, leaving `l1Obstruction = q²c₀`, nonzero for the corpus's\n   `c₀ = 1` (every power above `x^{+1}` does vanish — checked). So the recursion\n   characterises \"`L1 f` has no `x^{-n}` term for `n ≥ 0`\", not \"`L1 f = 0`\".\n   That leftover is exactly what a nonzero Newton slope forces — a pure power\n   series in `1/x` cannot solve an irregular operator — and it does not touch\n   the growth chain, which only ever used the recursion. Both the script and\n   Lean now carry it.\n\n5. ~~**The one premise the polygon does NOT settle.**~~ ✅ **DONE 2026-08-08 —\n   the Newton slope is the LEVEL.**\n\n   Settled without needing RSZ's ch. 5 machinery, by a model family that\n   separates the two readings. **RSZ's own touchstone cannot do it**: the\n   q-Euler / Tshakaloff equation `zσf = f` has slope `1` and solution\n   `c_m = q^{m(m−1)/2}`, i.e. order `1` *and* level `1`. At slope 1 the readings\n   agree — which is precisely why a `½` sat unexamined here.\n\n   The family `L_k = z^kσ − 1` separates them: Newton points `(0,0)`, `(1,k)` so\n   slope `k`; recursion `c_m = q^{m−k}c_{m−k}`; closed form\n   `c_{jk} = q^{k j(j−1)/2}`; hence **order `1/k`, level `k`**. The level tracks\n   the slope. Checked symbolically for `k = 1,2,3` — polygon, recursion, closed\n   form, order — in `computations/qbeta/c3_w2_newton_slope_is_qgevrey_level.py`\n   (4/4). Lean carries the two decisive cases: `slopeOneCoeff_order_one` (the\n   degenerate touchstone) and `slopeTwoCoeff_order_half` (the first case where\n   order ≠ level), both sorry-free.\n\n   **For C1 the reading is forced, not chosen.** Computed slope `½` read as a\n   *level* predicts order `2`, growth `q^{n²}` — exactly the Lean-proved\n   `deg_q cₙ = n²` and `c1InfCoeff_order_two`. Read as an *order* it would\n   predict `q^{n²/4}`, off by a factor 4 in the exponent and inconsistent with\n   the corpus's own measured growth.\n\n   **Correction made**: `theta_eq_half_gs_bridge` grounded `c1Slope = ½` in the\n   Route-B *order* and its docstring called the missing piece \"the RSZ\n   slope=order theorem\". There is no such theorem. Docstring corrected to say the\n   theorem is a numerical coincidence of two `½`s, not a slope identification,\n   and to point at the right grounding (the `∞`-side level). **The number `½` was\n   never in doubt and nothing downstream changes** — Door-i needs only that the\n   two multisets differ, which is `newtonSlopes_c1_ne_ggm`.\n\n**Where this leaves it.** (1), (2), (3) done; (4) half done. Two independent\nstrands now reach the same `½` from opposite ends:\n\n* *polygon strand* — `L1` coefficients ⟹ valuations `(0,1,1)` ⟹ slopes `{½,½}` ✅\n* *growth strand* — recursion (witness) ⟹ ratio degree `2m+1` ✅ ⟹ `deg_q cₙ = n²`\n  ✅ ⟹ order 2 / level ½ ✅\n\n**All five items are closed.** The chain consumed by\n`conj:qdifference-kernel-prolongation-symbol` now runs operator → conclusion\nwith no prose step and no witness-sourced input:\n\n    L1 coefficients ⟹ valuations (0,1,1) ⟹ Newton slopes {½,½}      [Lean]\n                                        ⟹ ≠ GGM's {−1,+1} ⟹ Door-i  [Lean]\n    L1 ⟹ recursion ⟹ ratio degree 2m+1 ⟹ deg_q cₙ = n² ⟹ order 2   [Lean]\n    slope = LEVEL (model family, k=1,2,3)                            [Lean+sympy]\n    ⟹ slope ½ = level ½ = order 2 = the measured growth              [consistent]\n\nWhat is NOT closed, and never was part of this bean: the keystone conjecture\nitself (`conj:qdifference-kernel-prolongation-symbol` is class-axiomatised with\nno instance — the honest open state), and `prop:mi-sw-abelianisation`, one of its\n`uses[]` premises, which is `trivial` because its hypothesis is its conclusion.\n\n`ThetaSlopeArithmetic` now says in its docstring that `c1Slope` and `ggmSlopes`\nare stipulated and that the order/level identification is a premise, so nothing\ndownstream reads as more derived than it is.\n\n## Why this matters more than `qou-c1ln` rows 4–6\n\nRows 4, 5, 6 of `qou-c1ln` serve the connection matrix / divisor / `χ`, which\n`qou-c1wr` established **nothing consumes**. This chain is the one that does.\nIf there is Lean budget for exactly one more C1 thing, it should be item 3\nabove, not row 4.\n\nRelates: `qou-c1ln`, `qou-c1wr`, `qou-wgnx`.\n\n## Two adjacent items closed the same day\n\n**`prop:mi-sw-abelianisation` — `not_checked` → `trivial`, and it is vacuous.**\nOne of the keystone's three `uses[]` premises had never been Lean-checked.\nChecked it: the file builds and is sorry-free, but\n\n```lean\ntheorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)\n    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :\n    mi_integral n = sw_period n := fake_flat_abelian n\n```\n\nthe hypothesis **is** the conclusion, universally quantified, and the proof is a\nprojection. Steps (1)–(3) of its own proof outline (SU(2) bundle triviality →\nfake-flatness → MI reduces to the contour integral) are all *assumed*. Set the\nschema's `trivial` — the enum value for a trivially-true lemma — added an\nauthor note, and flagged it at the declaration in `QOU/BringsSurface.lean`.\nMatters because the keystone's premises should not read as Lean-backed when one\nof them restates itself.\n\n**`conj:qdifference-kernel-prolongation-symbol` `validation: \"validated\"` —\nRETRACTED as a finding.** I flagged this as overstating, on the grounds that the\nLean ref is a `class` with no instance. That was a misreading of the schema:\n`schemas/types.ts` defines `validated` as *\"built and type-checked\nsuccessfully\"* — a build-status field, not a proof-status claim. The file does\nbuild (verified). The block is a `conjecture`, and the corpus already records\nclass-without-instance as the honest open state (§3b-tax). Nothing to fix.\n\n## Method note, for the next agent\n\nThe convention question sat here for a day framed as \"owner must decide\". It was\nanswerable in one `grep` of a PDF already sitting in `library/`\n(`0903.0853v3.pdf`, RSZ Astérisque 355 §1.3.2). **Read the cited source before\nescalating a citation question to the owner** — the same lesson as the\n2026-08-07 corpus-grep miss, in a different drawer.\n\n## 2026-08-08 — claim released\n\nLanded with #4672. What remains open here is recorded in the sections above and\nis not being worked on.\n\nUnclaimed. Status moved `in-progress` → `todo`.\n\n## Progress (PR #8457)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Eightfold/PairingSpaceActionRetypeRuledOddProjectionLetterInvolutionPullbackQuotientKernelMultiplierSlope.lean` (wired in `QOU.lean`).\n- 80-dps numerical witness stamped in `computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json` (`Commit 1` = `6615e05829d98e7dc8f3151a6136022620b0fa75`, `HEAD` = `87f824354a46b08a4af8436ed872967b2f3dfc59`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8457, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-08: \"lean(qou-slpd): the Newton slope is the q-Gevrey LEVEL — item 5, chain closed\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-21 — paper-structure drain (https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh)\n\nOn main: natDegree_c1MultPoly, l1CoeffAt_eq_zero_iff, c1InfCoeff_order_two, newtonSlopes_c1_ne_ggm, and the sympy level probe. NOT on main: slopeOneCoeff_order_one / slopeTwoCoeff_order_half, and theta_eq_half_gs_bridge's docstring (QGevreyOrder.lean ~l.571) still cites 'the RSZ slope=order theorem'. Docstring fix is corpus-derived; proposed.\n\nReport: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.\n\nRuling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.\n\nFix applied on owner card (2026-11-21) in PR #8825 (branch claude/paper-structure-drain-2026-11-21). Close when it merges.\n\nVerified 100% merged on origin/main in PR #8825 (314ce7c5120 / 50e0af4c79a, QGevreyOrder.lean theta_eq_half_gs_bridge).\n\nClosed post-merge: verified 100% landed on origin/main in PR #8825 (eff74b7212b) & Batch 6 PR #9263 (5431ea4a839)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-slpd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-slpd--slope-half-is-a-definition-not-a-derivation-and-two.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-slpd--slope-half-is-a-definition-not-a-derivation-and-two.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-slpd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T02:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:50:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while looking for the <em>one</em> C1 result that has a downstream consumer.
+Per <code>qou-c1wr</code>, the connection matrix / divisor / <code>χ</code> arc is orphaned; what
+<strong>is</strong> consumed by <code>conj:qdifference-kernel-prolongation-symbol</code> (and through
+it by <code>predicted-spectra/schwinger-measure-computational-time.ts</code>) is route
+(A)/(B)/Door-i: the <strong>Newton-polygon slopes</strong> <code>{½,½}</code> for C1 versus <code>{−1,+1}</code>
+for GGM, and the isoclinicity obstruction built on them.</p>
+<p>So that chain is where Lean effort actually pays. It turns out to be thinner
+than it looks.</p>
+<h2>1. The consumed chain, and what is actually proved in it</h2>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 <code>∞</code>-side recursion <code>c_{m+1} = c_m(1 + (q−1)qᵐ + (q−1)q^{2m})</code></td>
+<td>from a witness — <strong>not Lean</strong></td>
+</tr>
+<tr>
+<td>⟹ ratio q-degree <code>= 2m+1</code></td>
+<td><strong>asserted in a docstring</strong>, not derived</td>
+</tr>
+<tr>
+<td>⟹ <code>deg_q cₙ = n²</code></td>
+<td>Lean ✅ <code>c1FormalDeg_eq_sq</code> — but it is "the sum of the first <code>n</code> odd numbers is <code>n²</code>"</td>
+</tr>
+<tr>
+<td>⟹ C1 slope <code>= ½</code></td>
+<td><strong><code>def c1Slope : ℚ := 1/2</code></strong> — a definition</td>
+</tr>
+<tr>
+<td>⟹ no ramified pullback reaches GGM</td>
+<td>Lean ✅ <code>pullback_cannot_reach_ggm</code> — ℚ arithmetic, <em>given</em> the two definitions</td>
+</tr>
+</tbody>
+</table>
+<p><code>ThetaSlopeArithmetic.lean</code> is honest that it is "pure ℚ arithmetic on slopes".
+What it does <strong>not</strong> say is that <code>c1Slope</code> and <code>ggmSlopes</code> are inputs rather
+than outputs, so the "permanent invariant" conclusion inherits their status
+(numerical / literature-read), not the status of a theorem.</p>
+<p>To be fair to it: <code>bar</code> and <code>prodSlope</code> are <em>not</em> free-floating definitions —
+<code>QGevreyOrder.bar_negates</code> and <code>QGevreyOrder.prod_adds</code> derive exactly those
+laws from <code>IsQGevreyOrder</code>. It is specifically the two <strong>slope values</strong> that
+are stipulated.</p>
+<h2>2. RESOLVED against RSZ, 2026-08-08 — it is ORDER vs LEVEL</h2>
+<p>I first wrote this section as "two files use reciprocal conventions, owner must
+pick one". That framing was wrong, and reading the source settled it. RSZ,
+Astérisque 355 §1.3.2, verbatim:</p>
+<blockquote>
+<p>we introduce the space of formal series of q-Gevrey <strong>order</strong> <code>s</code>:
+<code>C[[z]]_{q;s} := { Σ aₙzⁿ | ∃A > 0 : aₙ = O(Aⁿ q^{s n²/2}) }</code>.
+We also say that <code>f ∈ C[[z]]_{q;s}</code> is of q-Gevrey <strong>level</strong> <code>1/s</code>.</p>
+</blockquote>
+<p>So there is no ambiguity in RSZ and no competing convention to choose between.
+There are <strong>two distinct quantities with distinct names</strong>, and they are
+reciprocal. <code>QGevreyOrder.IsQGevreyOrder</code> is RSZ's <em>order</em>, on the nose.</p>
+<p>Consequences:</p>
+<ul>
+<li>Route-B kernel <code>q^{m²/4}</code> — <strong>order ½, level 2</strong>.</li>
+<li>C1 <code>∞</code>-side <code>q^{n²}</code> — <strong>order 2, level ½</strong>.</li>
+</ul>
+<p>Neither file wrote a wrong number. <code>C1FormalSolutionGrowth</code>'s "q-Gevrey-½
+divergence" is <strong>correct RSZ terminology for the level</strong>. The defect was that
+one word was doing two jobs.</p>
+<p>Fixed today, as formal content rather than prose:</p>
+<ul>
+<li><code>IsQGevreyLevel q d a := IsQGevreyOrder q d⁻¹ a</code>, with
+<code>isQGevreyLevel_iff_order</code>, <code>isQGevreyLevel_of_order</code>, <code>level_unique</code>.</li>
+<li><code>qSquare_gaussian_level_half</code>, <code>routeB_gaussian_level_two</code>,
+<code>routeB_and_c1Inf_are_reciprocal</code> — so both numbers for both sequences are
+machine-checked, not asserted.</li>
+<li><code>C1FormalSolutionGrowth</code> and <code>ThetaSlopeArithmetic</code> docstrings corrected and
+given precise RSZ section citations.</li>
+</ul>
+<h3>What this does NOT settle, and it is sharper than before</h3>
+<p>RSZ attaches the <strong>level</strong>, not the order, to the Newton polygon: §2.3.2 calls
+the two-slope case <em>"the one level case, because the q-Gevrey level <code>µ₂ − µ₁</code>
+is the fundamental parameter"</em>, and Example 3.3.3 sets <code>d := µ₂ − µ₁</code> for
+<em>"the level"</em>, with q-Borel kernel <code>tₙ</code> of growth <code>q^{n²/2d}</code> — order <code>1/d</code>,
+consistent with §1.3.2.</p>
+<p>But <code>theta_eq_half_gs_bridge</code> grounds <code>ThetaSlopeArithmetic.c1Slope = ½</code>
+through <code>routeB_gaussian_order_half</code>, an <strong>order</strong>. RSZ would tie the slope to
+the level. <strong>Those cannot both be the Newton slope</strong>, and the corpus currently
+asserts the order route.</p>
+<p>This is now a specific, falsifiable question rather than a convention
+preference: <em>compute the Newton polygon of <code>L1</code> and see whether the slope
+matches the Route-B order (½) or the C1 <code>∞</code>-side level (½ — same number, but of
+the other sequence and the other quantity)</em>. That is item 4 below, and it is no
+longer optional bookkeeping — it is the thing that decides whether the Door-i
+obstruction is stated about the right invariant.</p>
+<h2>3. What would actually close this</h2>
+<p>In increasing cost:</p>
+<ol>
+<li>
+<p><del><strong>Owner decision</strong>: which convention is the paper's?</del> ✅ <strong>RESOLVED from
+the source, 2026-08-08</strong> — there was no convention to choose; RSZ §1.3.2
+defines order and level as distinct reciprocal notions and the corpus was
+using one word for both. See §2. <strong>No owner input was needed.</strong></p>
+</li>
+<li>
+<p><del><strong>Derive the ratio degree.</strong></del> ✅ <strong>DONE 2026-08-08.</strong>
+<code>natDegree_c1MultPoly</code> — the multiplier <code>1 + (q−1)qᵐ + (q−1)q^{2m}</code> read as a
+<code>Polynomial ℤ</code> in <code>q</code> has degree exactly <code>2m+1</code>; <code>natDegree_c1CoeffPoly</code>
+chains it through <code>natDegree_mul</code> to <code>natDegree cₙ = n²</code>. So <code>n²</code> now comes
+from the recursion rather than from a docstring. Both sorry-free,
+<code>[propext, Classical.choice, Quot.sound]</code>, in
+<code>QOU/Mass/C1FormalSolutionGrowth.lean</code>. The <code>m = 0</code> branch is the only
+wrinkle: there <code>(q−1)qᵐ</code> and <code>(q−1)q^{2m}</code> coincide, so the leading
+coefficient is <code>2</code> rather than <code>1</code> (degree unchanged).</p>
+</li>
+<li>
+<p><del><strong><code>IsQGevreyOrder</code> for the actual sequence.</strong></del> ✅ <strong>DONE 2026-08-08.</strong>
+<code>c1InfCoeff_order_two : IsQGevreyOrder q 2 (c1InfCoeff q)</code> — not the explicit
+function <code>q^{n²}</code>, the <strong>actual sequence</strong> defined by the recursion. Sandwich
+<code>(q−1)ⁿ q^{n²} ≤ cₙ qⁿ ≤ (2q−1)ⁿ q^{n²}</code> by induction from
+<code>(q−1)q^{2m} ≤ M_m ≤ (2q−1)q^{2m}</code>, then squeeze: both sides of the bound on
+<code>2 log_q cₙ / n²</code> are <code>2 log_q(const)/n + 2 − 2/n → 2</code>. Sorry-free,
+<code>[propext, Classical.choice, Quot.sound]</code>, in <code>QOU/Mathlib/QGevreyOrder.lean</code>
+§MI-3(c), together with <code>c1InfCoeff_lower</code> / <code>c1InfCoeff_upper</code>.</p>
+<p>Note <code>theta_eq_half_gs_bridge</code> in that same file <em>already</em> flagged this gap
+— "what remains probe-only is that the kernel's actual coefficient sequence
+realises order ½". It is now closed for one actual sequence, and the answer
+is <strong>2</strong>.</p>
+</li>
+<li>
+<p><strong>PARTLY DONE 2026-08-08 — the Newton polygons are computed.</strong>
+<code>ThetaSlopeArithmetic</code> now derives both slope multisets from the operators
+instead of stipulating them:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>operator at <code>∞</code> (RSZ frame <code>w = 1/x</code>)</th>
+<th>valuations</th>
+<th>slopes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td><code>−(q−1)w·σ̃² − (q−1)w·σ̃ + (1−w)</code></td>
+<td><code>(0,1,1)</code></td>
+<td><code>{½, ½}</code> mult 2, pure isoclinic</td>
+</tr>
+<tr>
+<td>GGM</td>
+<td><code>qw·σ̃² + (1−2qw)·σ̃ + qw</code></td>
+<td><code>(1,0,1)</code></td>
+<td><code>{−1, +1}</code> mult 1 each</td>
+</tr>
+</tbody>
+</table>
+<p>The valuations are <strong>proved</strong> from the coefficient polynomials
+(<code>c1_valuations</code>, <code>ggm_valuations</code>, via <code>natTrailingDegree</code>), not read off by
+eye; <code>newtonSlopes</code> is RSZ §2.2.1's lower hull for order 2. Then
+<code>c1Slope_eq_newton</code>, <code>ggmSlopes_eq_newton</code> connect them to the two <code>def</code>s,
+<code>c1_isoclinic_of_newton</code> gives purity, and <strong><code>newtonSlopes_c1_ne_ggm</code> gives
+Door-i straight off the two polygons</strong> — so <code>pullback_cannot_reach_ggm</code> is no
+longer ℚ arithmetic over hand-entered constants. All sorry-free,
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>The routeA audit called this "exact hand algebra" and asked for
+formalize-first; this is that, a year of prose later.</p>
+<p><strong>Remainder of item 4 — ✅ DONE the same day: the recursion is derived too.</strong>
+Applying <code>L1</code> to <code>f = ∑_{k≥0} c_k x^{-k}</code> (with <code>σ(x^{-k}) = q^{-k}x^{-k}</code>),
+the coefficient of <code>x^{-n}</code> collects four terms, one per summand of <code>L1</code>,
+with an index shift <code>k = n+1</code> on the <code>q²x·σ²</code> piece:</p>
+<pre><code>q²q^{-2(n+1)}c_{n+1} − q^{-2n}c_n − (q−1)q^{-n}c_n − (q−1)c_n
+</code></pre>
+<p>That is <code>l1CoeffAt</code>, and <code>l1CoeffAt_eq_zero_iff</code> proves in general that it
+vanishes <strong>iff</strong> <code>c_{n+1} = c_n(1 + (q−1)qⁿ + (q−1)q^{2n})</code>. That the
+collection really <em>is</em> the coefficient — the one step that would otherwise be
+inspection — is machine-checked symbolically with symbolic <code>c_k</code> in
+<code>computations/qbeta/c3_w2_c1_inf_recursion_derivation.py</code> (4/4). Sorry-free,
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>And an honest caveat that was not previously on the record</strong>: the ansatz
+does <strong>not</strong> satisfy <code>L1 f = 0</code>. Multiplying by <code>x</code> shifts <code>σ²f</code>'s <code>k = 0</code>
+term up to <code>x^{+1}</code>, leaving <code>l1Obstruction = q²c₀</code>, nonzero for the corpus's
+<code>c₀ = 1</code> (every power above <code>x^{+1}</code> does vanish — checked). So the recursion
+characterises "<code>L1 f</code> has no <code>x^{-n}</code> term for <code>n ≥ 0</code>", not "<code>L1 f = 0</code>".
+That leftover is exactly what a nonzero Newton slope forces — a pure power
+series in <code>1/x</code> cannot solve an irregular operator — and it does not touch
+the growth chain, which only ever used the recursion. Both the script and
+Lean now carry it.</p>
+</li>
+<li>
+<p><del><strong>The one premise the polygon does NOT settle.</strong></del> ✅ <strong>DONE 2026-08-08 —
+the Newton slope is the LEVEL.</strong></p>
+<p>Settled without needing RSZ's ch. 5 machinery, by a model family that
+separates the two readings. <strong>RSZ's own touchstone cannot do it</strong>: the
+q-Euler / Tshakaloff equation <code>zσf = f</code> has slope <code>1</code> and solution
+<code>c_m = q^{m(m−1)/2}</code>, i.e. order <code>1</code> <em>and</em> level <code>1</code>. At slope 1 the readings
+agree — which is precisely why a <code>½</code> sat unexamined here.</p>
+<p>The family <code>L_k = z^kσ − 1</code> separates them: Newton points <code>(0,0)</code>, <code>(1,k)</code> so
+slope <code>k</code>; recursion <code>c_m = q^{m−k}c_{m−k}</code>; closed form
+<code>c_{jk} = q^{k j(j−1)/2}</code>; hence <strong>order <code>1/k</code>, level <code>k</code></strong>. The level tracks
+the slope. Checked symbolically for <code>k = 1,2,3</code> — polygon, recursion, closed
+form, order — in <code>computations/qbeta/c3_w2_newton_slope_is_qgevrey_level.py</code>
+(4/4). Lean carries the two decisive cases: <code>slopeOneCoeff_order_one</code> (the
+degenerate touchstone) and <code>slopeTwoCoeff_order_half</code> (the first case where
+order ≠ level), both sorry-free.</p>
+<p><strong>For C1 the reading is forced, not chosen.</strong> Computed slope <code>½</code> read as a
+<em>level</em> predicts order <code>2</code>, growth <code>q^{n²}</code> — exactly the Lean-proved
+<code>deg_q cₙ = n²</code> and <code>c1InfCoeff_order_two</code>. Read as an <em>order</em> it would
+predict <code>q^{n²/4}</code>, off by a factor 4 in the exponent and inconsistent with
+the corpus's own measured growth.</p>
+<p><strong>Correction made</strong>: <code>theta_eq_half_gs_bridge</code> grounded <code>c1Slope = ½</code> in the
+Route-B <em>order</em> and its docstring called the missing piece "the RSZ
+slope=order theorem". There is no such theorem. Docstring corrected to say the
+theorem is a numerical coincidence of two <code>½</code>s, not a slope identification,
+and to point at the right grounding (the <code>∞</code>-side level). <strong>The number <code>½</code> was
+never in doubt and nothing downstream changes</strong> — Door-i needs only that the
+two multisets differ, which is <code>newtonSlopes_c1_ne_ggm</code>.</p>
+</li>
+</ol>
+<p><strong>Where this leaves it.</strong> (1), (2), (3) done; (4) half done. Two independent
+strands now reach the same <code>½</code> from opposite ends:</p>
+<ul>
+<li><em>polygon strand</em> — <code>L1</code> coefficients ⟹ valuations <code>(0,1,1)</code> ⟹ slopes <code>{½,½}</code> ✅</li>
+<li><em>growth strand</em> — recursion (witness) ⟹ ratio degree <code>2m+1</code> ✅ ⟹ <code>deg_q cₙ = n²</code>
+✅ ⟹ order 2 / level ½ ✅</li>
+</ul>
+<p><strong>All five items are closed.</strong> The chain consumed by
+<code>conj:qdifference-kernel-prolongation-symbol</code> now runs operator → conclusion
+with no prose step and no witness-sourced input:</p>
+<pre><code>L1 coefficients ⟹ valuations (0,1,1) ⟹ Newton slopes {½,½}      [Lean]
+                                    ⟹ ≠ GGM's {−1,+1} ⟹ Door-i  [Lean]
+L1 ⟹ recursion ⟹ ratio degree 2m+1 ⟹ deg_q cₙ = n² ⟹ order 2   [Lean]
+slope = LEVEL (model family, k=1,2,3)                            [Lean+sympy]
+⟹ slope ½ = level ½ = order 2 = the measured growth              [consistent]
+</code></pre>
+<p>What is NOT closed, and never was part of this bean: the keystone conjecture
+itself (<code>conj:qdifference-kernel-prolongation-symbol</code> is class-axiomatised with
+no instance — the honest open state), and <code>prop:mi-sw-abelianisation</code>, one of its
+<code>uses[]</code> premises, which is <code>trivial</code> because its hypothesis is its conclusion.</p>
+<p><code>ThetaSlopeArithmetic</code> now says in its docstring that <code>c1Slope</code> and <code>ggmSlopes</code>
+are stipulated and that the order/level identification is a premise, so nothing
+downstream reads as more derived than it is.</p>
+<h2>Why this matters more than <code>qou-c1ln</code> rows 4–6</h2>
+<p>Rows 4, 5, 6 of <code>qou-c1ln</code> serve the connection matrix / divisor / <code>χ</code>, which
+<code>qou-c1wr</code> established <strong>nothing consumes</strong>. This chain is the one that does.
+If there is Lean budget for exactly one more C1 thing, it should be item 3
+above, not row 4.</p>
+<p>Relates: <code>qou-c1ln</code>, <code>qou-c1wr</code>, <code>qou-wgnx</code>.</p>
+<h2>Two adjacent items closed the same day</h2>
+<p><strong><code>prop:mi-sw-abelianisation</code> — <code>not_checked</code> → <code>trivial</code>, and it is vacuous.</strong>
+One of the keystone's three <code>uses[]</code> premises had never been Lean-checked.
+Checked it: the file builds and is sorry-free, but</p>
+<pre><code class="language-lean">theorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)
+    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :
+    mi_integral n = sw_period n := fake_flat_abelian n
+</code></pre>
+<p>the hypothesis <strong>is</strong> the conclusion, universally quantified, and the proof is a
+projection. Steps (1)–(3) of its own proof outline (SU(2) bundle triviality →
+fake-flatness → MI reduces to the contour integral) are all <em>assumed</em>. Set the
+schema's <code>trivial</code> — the enum value for a trivially-true lemma — added an
+author note, and flagged it at the declaration in <code>QOU/BringsSurface.lean</code>.
+Matters because the keystone's premises should not read as Lean-backed when one
+of them restates itself.</p>
+<p><strong><code>conj:qdifference-kernel-prolongation-symbol</code> <code>validation: "validated"</code> —
+RETRACTED as a finding.</strong> I flagged this as overstating, on the grounds that the
+Lean ref is a <code>class</code> with no instance. That was a misreading of the schema:
+<code>schemas/types.ts</code> defines <code>validated</code> as <em>"built and type-checked
+successfully"</em> — a build-status field, not a proof-status claim. The file does
+build (verified). The block is a <code>conjecture</code>, and the corpus already records
+class-without-instance as the honest open state (§3b-tax). Nothing to fix.</p>
+<h2>Method note, for the next agent</h2>
+<p>The convention question sat here for a day framed as "owner must decide". It was
+answerable in one <code>grep</code> of a PDF already sitting in <code>library/</code>
+(<code>0903.0853v3.pdf</code>, RSZ Astérisque 355 §1.3.2). <strong>Read the cited source before
+escalating a citation question to the owner</strong> — the same lesson as the
+2026-08-07 corpus-grep miss, in a different drawer.</p>
+<h2>2026-08-08 — claim released</h2>
+<p>Landed with #4672. What remains open here is recorded in the sections above and
+is not being worked on.</p>
+<p>Unclaimed. Status moved <code>in-progress</code> → <code>todo</code>.</p>
+<h2>Progress (PR #8457)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/PairingSpaceActionRetypeRuledOddProjectionLetterInvolutionPullbackQuotientKernelMultiplierSlope.lean</code> (wired in <code>QOU.lean</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json</code> (<code>Commit 1</code> = <code>6615e05829d98e7dc8f3151a6136022620b0fa75</code>, <code>HEAD</code> = <code>87f824354a46b08a4af8436ed872967b2f3dfc59</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8457, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "lean(qou-slpd): the Newton slope is the q-Gevrey LEVEL — item 5, chain closed"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
+<p>On main: natDegree_c1MultPoly, l1CoeffAt_eq_zero_iff, c1InfCoeff_order_two, newtonSlopes_c1_ne_ggm, and the sympy level probe. NOT on main: slopeOneCoeff_order_one / slopeTwoCoeff_order_half, and theta_eq_half_gs_bridge's docstring (QGevreyOrder.lean ~l.571) still cites 'the RSZ slope=order theorem'. Docstring fix is corpus-derived; proposed.</p>
+<p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>
+<p>Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.</p>
+<p>Fix applied on owner card (2026-11-21) in PR #8825 (branch claude/paper-structure-drain-2026-11-21). Close when it merges.</p>
+<p>Verified 100% merged on origin/main in PR #8825 (314ce7c5120 / 50e0af4c79a, QGevreyOrder.lean theta_eq_half_gs_bridge).</p>
+<p>Closed post-merge: verified 100% landed on origin/main in PR #8825 (eff74b7212b) &#x26; Batch 6 PR #9263 (5431ea4a839).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: Sagan 2.4.7 row/col clash lemma for specht_gram_orthogonal (qou-tup9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tup9",
+  "dcterms:title": "GAP: Sagan 2.4.7 row/col clash lemma for specht_gram_orthogonal",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-05T02:22:18Z",
+  "dcterms:modified": "2026-08-05T03:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tup9--gap-sagan-247-rowcol-clash-lemma-for-specht-gram-o.md"
+  },
+  "dcterms:description": "## ⚠ CLOSED AGAINST A FALSE GOAL (2026-08-06)\n\n`specht_gram_orthogonal` is **FALSE**. The standard-polytabloid Gram matrix is\nnot diagonal: `μ = (2,1)` gives `[[2,1],[1,2]]`, off-diagonal `1 ≠ 0`. Verified\nby enumeration for every `μ ⊢ n`, `n ≤ 5`\n(`computations/specht_gram_orthogonality_refutation.py`).\n\n`sagan_row_col_clash` itself is TRUE — but Sagan §2.4 uses it for\n**triangularity** w.r.t. the dominance order, not orthogonality. This bean was\nmarked completed while serving a target that cannot be reached. The lemma has\nbeen removed from `SpechtIrreducible.lean` (no consumer, proof body did not\ntypecheck); recover from git history if a triangularity route needs it.\n\nSuperseded by `qou-sgd1`.\n\n## What was open (original text, retained)\n\n`QOU.BraidKnot.SpechtIrreducible.specht_gram_orthogonal` (line 795):\n> For distinct SYT `S ≠ T`: `bilinM μ (standardPolytabloid S) (standardPolytabloid T) = 0`.\n\nRequires Sagan Lemma 2.4.7 (row/column disagreement for distinct SYT):\n> If `S ≠ T` are standard Young tableaux of the same shape `μ`, then there exist\n> entries `a, b` such that `a` and `b` are in the same **row** of `S` and the same\n> **column** of `T`.\n\nThis gives a transposition `τ = (a b)` with `τ ∈ C_T ∩ R_S` (stabilizer clash),\nwhich conjugates the `C_T` sum by τ to negate every term without changing the\ntabloid set, yielding the cancellation `bilinM ... = -bilinM ...`, hence = 0.\n\n## What's needed\n\n1. Prove Sagan 2.4.7 as a standalone lemma in the codebase (or in a new `SpechtOrthogonality.lean`).\n2. Use it in `specht_gram_orthogonal` to complete the proof.\n\n## Why it matters\n\n`specht_gram_orthogonal` is the last sorry in `SpechtIrreducible.lean`.\nClosing it would make `specht_form_nondegenerate` sorry-free, which in turn\nmakes `specht_isSimple` sorry-free — completing the Specht irreducibility chain\n(excluding the RSK / hook-length upstream gaps in `StandardYoungTableau.lean` etc)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tup9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: Sagan 2.4.7 row/col clash lemma for specht_gram_orthogonal</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tup9--gap-sagan-247-rowcol-clash-lemma-for-specht-gram-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tup9--gap-sagan-247-rowcol-clash-lemma-for-specht-gram-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tup9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-05T02:22:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-05T03:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>⚠ CLOSED AGAINST A FALSE GOAL (2026-08-06)</h2>
+<p><code>specht_gram_orthogonal</code> is <strong>FALSE</strong>. The standard-polytabloid Gram matrix is
+not diagonal: <code>μ = (2,1)</code> gives <code>[[2,1],[1,2]]</code>, off-diagonal <code>1 ≠ 0</code>. Verified
+by enumeration for every <code>μ ⊢ n</code>, <code>n ≤ 5</code>
+(<code>computations/specht_gram_orthogonality_refutation.py</code>).</p>
+<p><code>sagan_row_col_clash</code> itself is TRUE — but Sagan §2.4 uses it for
+<strong>triangularity</strong> w.r.t. the dominance order, not orthogonality. This bean was
+marked completed while serving a target that cannot be reached. The lemma has
+been removed from <code>SpechtIrreducible.lean</code> (no consumer, proof body did not
+typecheck); recover from git history if a triangularity route needs it.</p>
+<p>Superseded by <code>qou-sgd1</code>.</p>
+<h2>What was open (original text, retained)</h2>
+<p><code>QOU.BraidKnot.SpechtIrreducible.specht_gram_orthogonal</code> (line 795):</p>
+<blockquote>
+<p>For distinct SYT <code>S ≠ T</code>: <code>bilinM μ (standardPolytabloid S) (standardPolytabloid T) = 0</code>.</p>
+</blockquote>
+<p>Requires Sagan Lemma 2.4.7 (row/column disagreement for distinct SYT):</p>
+<blockquote>
+<p>If <code>S ≠ T</code> are standard Young tableaux of the same shape <code>μ</code>, then there exist
+entries <code>a, b</code> such that <code>a</code> and <code>b</code> are in the same <strong>row</strong> of <code>S</code> and the same
+<strong>column</strong> of <code>T</code>.</p>
+</blockquote>
+<p>This gives a transposition <code>τ = (a b)</code> with <code>τ ∈ C_T ∩ R_S</code> (stabilizer clash),
+which conjugates the <code>C_T</code> sum by τ to negate every term without changing the
+tabloid set, yielding the cancellation <code>bilinM ... = -bilinM ...</code>, hence = 0.</p>
+<h2>What's needed</h2>
+<ol>
+<li>Prove Sagan 2.4.7 as a standalone lemma in the codebase (or in a new <code>SpechtOrthogonality.lean</code>).</li>
+<li>Use it in <code>specht_gram_orthogonal</code> to complete the proof.</li>
+</ol>
+<h2>Why it matters</h2>
+<p><code>specht_gram_orthogonal</code> is the last sorry in <code>SpechtIrreducible.lean</code>.
+Closing it would make <code>specht_form_nondegenerate</code> sorry-free, which in turn
+makes <code>specht_isSimple</code> sorry-free — completing the Specht irreducibility chain
+(excluding the RSK / hook-length upstream gaps in <code>StandardYoungTableau.lean</code> etc).</p>
+
+</section>
+</body>
+</html>

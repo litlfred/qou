@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity: build the 5 Lean modules that run out of memory here, then reseed the lake cache (qou-ag7m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ag7m",
+  "dcterms:title": "Antigravity: build the 5 Lean modules that run out of memory here, then reseed the lake cache",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T05:45:00Z",
+  "dcterms:modified": "2026-11-25T11:02:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ag7m--antigravity-build-5-oom-lean-modules-and-reseed-cache.md"
+  },
+  "dcterms:description": "Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a\ntime/resource limitation in a bean for Antigravity.\n\n## What failed, and why\nA full `lake build QOU UGB Fred2005` at main `2d317625f88` (2026-11-20) rebuilt the\nwhole workspace (Mathlib from scratch; the old cache's traces no longer matched).\nFive QOU modules were killed by the container's memory cgroup (exit 137, ~6 GB\nlimit), **each one even when built ALONE** with `lake build <Module>`. Measured peak\nRSS ~5.9 GB before the kill. No source error in any of them.\n\n| module | wall before kill (alone) |\n|---|---|\n| `QOU.BraidsAndKnots.YoungDiagramKernel` | 105 s |\n| `QOU.Interactions.GramMatrixH3Symbolic` | 113 s |\n| `QOU.Mathlib.SYTEnumerationN7` | 123 s |\n| `QOU.Knot.GeneratedGluingHigh` | 204 s |\n| `QOU.Machinery.HeckeH4Semisimple` | 744 s |\n\nTheir downstream cone (12 modules) was therefore skipped, including the library\nroot `QOU`: `QOU.Archimedean.spectrahedral_phase_collapse`,\n`QOU.BraidKnot.WedderburnUnconditional`, `QOU.BraidsAndKnots.HookArmLeg`,\n`QOU.BraidsAndKnots.PlancherelNormalisation`,\n`QOU.BraidsAndKnots.SecondMomentKernelVanishes`,\n`QOU.BraidsAndKnots.YoungDiagramKernelDimPos`,\n`QOU.BraidsAndKnots.YoungDiagramKernelPincer`,\n`QOU.BraidsAndKnots.YoungDiagramTailFirstInstance`,\n`QOU.BraidsAndKnots.YoungDiagramTransposeBridge`,\n`QOU.Interactions.GramQuotientDetD`, `QOU.Knot.GeneratedCertifiedHigh`, `QOU`.\nThese 17 have STALE oleans in the reseeded cache (old traces), so Lake rebuilds them\non restore. **So whether these 17 compile on current main is UNVERIFIED** — not shown\nred, not shown green.\n\n## Task (needs a machine with >= 12-16 GB RAM)\n1. Restore `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (reseeded 2026-11-21,\n   100 % trace coverage, Mathlib 3631 oleans), then\n   `lake build QOU UGB Fred2005` — only the 17 above should build.\n2. Report each module green/red. A red that is a real source error is a corpus\n   defect: file a bean per module.\n3. Reseed: `SEED_PAPER=1 CACHE_BRANCH=cat/folio-assistant-sci/lake-cache/qou-v4-24-0\n   scripts/lean-olean-cache-seed.sh --push` (run `scripts/lean-content-mathlib-gap.sh\n   --build` first).\n\nLogs from the run that found this: `/tmp/lake-full.log`, `/tmp/lake-full2.log`,\n`/tmp/lb-QOU.*.log` in the coordinator container (ephemeral).\n\n## 2026-11-25 update: steps 1-2 done by lean-direct; step 3 not done (bean qou-om0t)\n\nThe five modules were renamed by 559a7210b (the 83 -> 12 chapter consolidation),\nso look them up under their new names:\n\n| old name | current name | lean-direct result (this session) |\n|---|---|---|\n| QOU.BraidsAndKnots.YoungDiagramKernel | HeckeTemperleyLieb.YoungDiagramKernel | ok, 190.8 s (-j2) |\n| QOU.Interactions.GramMatrixH3Symbolic | QOU.Confinement.GramMatrixH3Symbolic | ok, 183.1 s (-j2) |\n| QOU.Mathlib.SYTEnumerationN7 | BraidKnotOctonion.SYTEnumerationN7 | ok, 114.6 s (-j2) |\n| QOU.Knot.GeneratedGluingHigh | BraidKnotOctonion.GeneratedGluingHigh | ok, 208.1 s (-j2) |\n| QOU.Machinery.HeckeH4Semisimple | HeckeTemperleyLieb.HeckeH4Semisimple | OOM at -j2 (cgroup kill, lean 8.3 GB RSS); ok at -j1, 846.6 s |\n\nThe 12-module downstream cone, under current names, is all green: QOU.MassTheory.spectrahedral_phase_collapse,\nQOU.BraidsAndKnots.WedderburnUnconditional and BraidKnotOctonion.WedderburnUnconditional,\nBraidKnotOctonion.HookArmLeg, .PlancherelNormalisation, .SecondMomentKernelVanishes,\n.YoungDiagramKernelDimPos, .YoungDiagramKernelPincer, .YoungDiagramTailFirstInstance,\n.GeneratedCertifiedHigh; HeckeTemperleyLieb.YoungDiagramTransposeBridge;\nQOU.Confinement.GramQuotientDetD. The root QOU is ok (120.1 s, at 74a6167bd).\n\n- Verification route: `lean -DautoImplicit=false -s 65536` via\n  scripts/lean-direct-cone.sh, at qou 74a6167bd. This is NOT lake build.\n- Machine: this container's cgroup is 15 GB, not the ~6 GB the original run\n  had. So these modules are within reach of an ordinary container when run one\n  job at a time. They are not Antigravity-only.\n- Answer to step 2: all 17 are GREEN on current source. No corpus defect.\n- Step 3 is NOT done. The base seed cat/folio-assistant-sci/lake-cache/qou-v4-24-0\n  (Lake-traced) was not reseeded. Instead, the untraced lean-direct addon\n  cat/folio-assistant-sci/lake-cache/qou-v4-24-0-lean-direct-refresh was\n  reseeded at bedc1a000a1. It carries these oleans, with .srcsha stamps, for\n  lean-direct consumers. A Lake consumer still rebuilds them from the base.\n  The base reseed still needs a lake build. That build risks evicting the\n  restored tree (bean 02kc), so this session left it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ag7m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Antigravity: build the 5 Lean modules that run out of memory here, then reseed the lake cache</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ag7m--antigravity-build-5-oom-lean-modules-and-reseed-cache.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ag7m--antigravity-build-5-oom-lean-modules-and-reseed-cache.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ag7m</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T05:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-25T11:02:54Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
+time/resource limitation in a bean for Antigravity.</p>
+<h2>What failed, and why</h2>
+<p>A full <code>lake build QOU UGB Fred2005</code> at main <code>2d317625f88</code> (2026-11-20) rebuilt the
+whole workspace (Mathlib from scratch; the old cache's traces no longer matched).
+Five QOU modules were killed by the container's memory cgroup (exit 137, ~6 GB
+limit), <strong>each one even when built ALONE</strong> with <code>lake build &#x3C;Module></code>. Measured peak
+RSS ~5.9 GB before the kill. No source error in any of them.</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>wall before kill (alone)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.BraidsAndKnots.YoungDiagramKernel</code></td>
+<td>105 s</td>
+</tr>
+<tr>
+<td><code>QOU.Interactions.GramMatrixH3Symbolic</code></td>
+<td>113 s</td>
+</tr>
+<tr>
+<td><code>QOU.Mathlib.SYTEnumerationN7</code></td>
+<td>123 s</td>
+</tr>
+<tr>
+<td><code>QOU.Knot.GeneratedGluingHigh</code></td>
+<td>204 s</td>
+</tr>
+<tr>
+<td><code>QOU.Machinery.HeckeH4Semisimple</code></td>
+<td>744 s</td>
+</tr>
+</tbody>
+</table>
+<p>Their downstream cone (12 modules) was therefore skipped, including the library
+root <code>QOU</code>: <code>QOU.Archimedean.spectrahedral_phase_collapse</code>,
+<code>QOU.BraidKnot.WedderburnUnconditional</code>, <code>QOU.BraidsAndKnots.HookArmLeg</code>,
+<code>QOU.BraidsAndKnots.PlancherelNormalisation</code>,
+<code>QOU.BraidsAndKnots.SecondMomentKernelVanishes</code>,
+<code>QOU.BraidsAndKnots.YoungDiagramKernelDimPos</code>,
+<code>QOU.BraidsAndKnots.YoungDiagramKernelPincer</code>,
+<code>QOU.BraidsAndKnots.YoungDiagramTailFirstInstance</code>,
+<code>QOU.BraidsAndKnots.YoungDiagramTransposeBridge</code>,
+<code>QOU.Interactions.GramQuotientDetD</code>, <code>QOU.Knot.GeneratedCertifiedHigh</code>, <code>QOU</code>.
+These 17 have STALE oleans in the reseeded cache (old traces), so Lake rebuilds them
+on restore. <strong>So whether these 17 compile on current main is UNVERIFIED</strong> — not shown
+red, not shown green.</p>
+<h2>Task (needs a machine with >= 12-16 GB RAM)</h2>
+<ol>
+<li>Restore <code>cat/folio-assistant-sci/lake-cache/qou-v4-24-0</code> (reseeded 2026-11-21,
+100 % trace coverage, Mathlib 3631 oleans), then
+<code>lake build QOU UGB Fred2005</code> — only the 17 above should build.</li>
+<li>Report each module green/red. A red that is a real source error is a corpus
+defect: file a bean per module.</li>
+<li>Reseed: <code>SEED_PAPER=1 CACHE_BRANCH=cat/folio-assistant-sci/lake-cache/qou-v4-24-0 scripts/lean-olean-cache-seed.sh --push</code> (run <code>scripts/lean-content-mathlib-gap.sh --build</code> first).</li>
+</ol>
+<p>Logs from the run that found this: <code>/tmp/lake-full.log</code>, <code>/tmp/lake-full2.log</code>,
+<code>/tmp/lb-QOU.*.log</code> in the coordinator container (ephemeral).</p>
+<h2>2026-11-25 update: steps 1-2 done by lean-direct; step 3 not done (bean qou-om0t)</h2>
+<p>The five modules were renamed by 559a7210b (the 83 -> 12 chapter consolidation),
+so look them up under their new names:</p>
+<table>
+<thead>
+<tr>
+<th>old name</th>
+<th>current name</th>
+<th>lean-direct result (this session)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QOU.BraidsAndKnots.YoungDiagramKernel</td>
+<td>HeckeTemperleyLieb.YoungDiagramKernel</td>
+<td>ok, 190.8 s (-j2)</td>
+</tr>
+<tr>
+<td>QOU.Interactions.GramMatrixH3Symbolic</td>
+<td>QOU.Confinement.GramMatrixH3Symbolic</td>
+<td>ok, 183.1 s (-j2)</td>
+</tr>
+<tr>
+<td>QOU.Mathlib.SYTEnumerationN7</td>
+<td>BraidKnotOctonion.SYTEnumerationN7</td>
+<td>ok, 114.6 s (-j2)</td>
+</tr>
+<tr>
+<td>QOU.Knot.GeneratedGluingHigh</td>
+<td>BraidKnotOctonion.GeneratedGluingHigh</td>
+<td>ok, 208.1 s (-j2)</td>
+</tr>
+<tr>
+<td>QOU.Machinery.HeckeH4Semisimple</td>
+<td>HeckeTemperleyLieb.HeckeH4Semisimple</td>
+<td>OOM at -j2 (cgroup kill, lean 8.3 GB RSS); ok at -j1, 846.6 s</td>
+</tr>
+</tbody>
+</table>
+<p>The 12-module downstream cone, under current names, is all green: QOU.MassTheory.spectrahedral_phase_collapse,
+QOU.BraidsAndKnots.WedderburnUnconditional and BraidKnotOctonion.WedderburnUnconditional,
+BraidKnotOctonion.HookArmLeg, .PlancherelNormalisation, .SecondMomentKernelVanishes,
+.YoungDiagramKernelDimPos, .YoungDiagramKernelPincer, .YoungDiagramTailFirstInstance,
+.GeneratedCertifiedHigh; HeckeTemperleyLieb.YoungDiagramTransposeBridge;
+QOU.Confinement.GramQuotientDetD. The root QOU is ok (120.1 s, at 74a6167bd).</p>
+<ul>
+<li>Verification route: <code>lean -DautoImplicit=false -s 65536</code> via
+scripts/lean-direct-cone.sh, at qou 74a6167bd. This is NOT lake build.</li>
+<li>Machine: this container's cgroup is 15 GB, not the ~6 GB the original run
+had. So these modules are within reach of an ordinary container when run one
+job at a time. They are not Antigravity-only.</li>
+<li>Answer to step 2: all 17 are GREEN on current source. No corpus defect.</li>
+<li>Step 3 is NOT done. The base seed cat/folio-assistant-sci/lake-cache/qou-v4-24-0
+(Lake-traced) was not reseeded. Instead, the untraced lean-direct addon
+cat/folio-assistant-sci/lake-cache/qou-v4-24-0-lean-direct-refresh was
+reseeded at bedc1a000a1. It carries these oleans, with .srcsha stamps, for
+lean-direct consumers. A Lake consumer still rebuilds them from the base.
+The base reseed still needs a lake build. That build risks evicting the
+restored tree (bean 02kc), so this session left it.</li>
+</ul>
+
+</section>
+</body>
+</html>

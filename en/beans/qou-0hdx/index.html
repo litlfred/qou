@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EM-linking ROUTE FOUND (qou-o6ml successor): the Freedman-He ASYMPTOTIC CROSSING NUMBER clears every obstruction — symmetric in the pair (a norm, so O1-proof), nonzero when lk=0 (unsigned, so Brunnian-proof), Flux^2 scaling (not Flux^3), and carries an explicit Vol^{-1/3} geometric factor (Khesin Thm 3.6 = Freedman-He). CONVERGENCE: Vol^{-1/3} = A^{-1/3} is exactly the '1/kappa null' that tied H_coth in em-linking-coth-separation.witness.json — so that 'null' has independent literature backing. Next: derive the per-PAIR crossing-number energy (Thm 3.6 as stated is single-tube and vacuous for unknot components) and test against kappa(A) (qou-0hdx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0hdx",
+  "dcterms:title": "EM-linking ROUTE FOUND (qou-o6ml successor): the Freedman-He ASYMPTOTIC CROSSING NUMBER clears every obstruction — symmetric in the pair (a norm, so O1-proof), nonzero when lk=0 (unsigned, so Brunnian-proof), Flux^2 scaling (not Flux^3), and carries an explicit Vol^{-1/3} geometric factor (Khesin Thm 3.6 = Freedman-He). CONVERGENCE: Vol^{-1/3} = A^{-1/3} is exactly the '1/kappa null' that tied H_coth in em-linking-coth-separation.witness.json — so that 'null' has independent literature backing. Next: derive the per-PAIR crossing-number energy (Thm 3.6 as stated is single-tube and vacuous for unknot components) and test against kappa(A)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T20:49:51Z",
+  "dcterms:modified": "2026-09-02T21:41:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0hdx--em-linking-route-found-qou-o6ml-successor-the-free.md"
+  },
+  "dcterms:description": "## SCRAPPED 2026-09-02 — the route's two distinguishing claims are FALSE, verified against the primary source\n\nThis bean was `todo` with `updated_at == created_at` (2026-08-01T20:49:51Z) for a\nmonth while the audit trail refuted it. **Its title is the artifact carrying the\nfalse claims**, and a title is what the next agent greps, so it is scrapped rather\nthan left standing. Nothing here deletes a finding: the numerical work survives and\nis named below.\n\n### What the title claims, and what is actually true\n\nThe title asserts four clearances. **Two survive; two are false**, and the two false\nones are exactly the ones that made this route look better than route (2).\n\n| title claim | verdict |\n|---|---|\n| symmetric in the pair (a norm, so O1-proof) | **holds** |\n| nonzero when lk = 0 (unsigned, so Brunnian-proof) | **holds** |\n| \"carries an explicit `Vol^{-1/3}` geometric factor (Khesin Thm 3.6 = Freedman–He)\" | **FALSE** |\n| \"CONVERGENCE: `Vol^{-1/3} = A^{-1/3}` is exactly the '1/kappa null' … so that 'null' has independent literature backing\" | **RETRACTED** — it rests on the above |\n\nAnd the title's stated next step — *\"derive the per-PAIR crossing-number energy\"* —\nis **malformed**: no pair-indexed object exists in either source.\n\n### Verified against the primary source, not taken on a prior agent's word\n\n`library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:203-216` (Komendarczyk,\narXiv:0808.1533v1, p. 26) states the Freedman–He link bound verbatim as\n\n    E_{3/2}(X) >= (pi/16)^{1/4} ( sum_{k=1}^{n} ac(L_k, L)|Flux(X_k)| ) * min_{1<=k<=n}{|Flux(X_k)|}   (43)\n\nThree things read straight off it:\n\n1. **The index is `ac(L_k, L)` — one component against the WHOLE link — and the sum\n   runs over the `n` components, not the `n(n-1)/2` pairs.** There is no\n   `ac(L_i, L_j)` anywhere in Komendarczyk or Khesin; Khesin never writes `ac(.,.)`\n   at all, and his Rmk 3.5 \"minimising over all homotopies of two given space\n   curves\" is a survey gloss on the two-curve warm-up, not the invariant in (43).\n2. **The constant is `(pi/16)^{1/4}` — pure, with NO volume factor.** The\n   `Vol^{-1/3}` this bean calls \"the Freedman–He template\" is **Khesin Thm 3.6**,\n   the bound for a *single knotted torus*, misapplied to a multi-component\n   configuration. So the \"convergence\" with the `A^{-1/3}` κ-null was never two\n   independent routes — it was one route and a misattribution.\n3. The genus step is real but weaker than used: (43)'s `ac(L_k, L)` \"can be\n   estimated below by a smallest genus among surfaces in `R^3 \\ {L_1 ∪ … ∪ L̂_k ∪ …\n   ∪ L_n}` with a single boundary component\" — a complement-constrained\n   *single-component* genus, not a constrained pair homotopy.\n\nAll three confirm Round 5 of\n[`docs/audits/2026-08-01-em-linking-reads-round1.md`](docs/audits/2026-08-01-em-linking-reads-round1.md)\n(written 2026-08-08) and `computations/em-linking-fh-link-bound-correction.witness.json`.\nThat audit flagged FH 1991 itself as absent from `library/`; it still is, but\nKomendarczyk's statement of the bound **is** held and is unambiguous on both points,\nso the residual gap does not touch either correction.\n\n### The question this bean was reopened to answer\n\n*Does the asymptotic-crossing-number route need a per-nucleus carrier link type, or\ndoes it take the divergence-free field directly?* — the hope being that it sidesteps\nthe blocker that ended route (2) (`qou-o6ml`: carriers exist only at A=3, and\n`qou-5vhf` establishes the A<=4 assignments are an admitted AME-driven census\nsearch, so route (2) fails o6ml's own no-tuned-constant gate).\n\n**Answer: it needs the carrier, unavoidably.** Eq. (43) is indexed on\n`L = {L_1,…,L_n}`, an n-component link in `R^3`, and `ac(L_k, L)` is a topological\ninvariant *of that link*. Evaluating it for a nucleus requires first saying which\nlink the nucleus is. That is the same carrier assignment, so **route (2)'s blocker\napplies here verbatim** — and on top of it, this route's distinguishing advantage\nwas already retracted a month ago.\n\n### Scope of the refutation — (a), not (b)\n\nPer the refutation-scoping rule this is a **scope-(a)** result on the route as this\nbean states it, with one **scope-(b)** component:\n\n- **scope-(b), structural:** the *pair-indexed* formulation does not exist. That is\n  a verified fact about the two sources, not a numerical failure, and it will not\n  become true later.\n- **scope-(a):** eq. (43) is a real theorem and a real lower bound. What is dead is\n  this bean's route to it. What survives is a correctly-indexed component-vs-link\n  bound whose topological factor is **A-independent** for a fixed local Borromean\n  configuration — so it does not explain κ(A), it *relocates* the explanation into\n  the flux: κ falls by 2.099 across A = 3…41, which needs the per-component flux to\n  fall by 1.449 over the same range. Derivable in principle, **not derived**, nothing\n  wired.\n\n### What survives, and where\n\n- `computations/em-linking-fh-link-bound-correction.witness.json` — the correctly\n  indexed object: `1 <= ac(L_k, L) <= 3.285` per component, `3 <= sum_k <= 9.856`,\n  upper end realisation-dependent at 7.8%.\n- `computations/em-linking-borromean-acn.witness.json` — the Gauss-integral ACN\n  machinery is sound (signed control vanishes at 4.55e-32, Brunnian; quadrature\n  converged to 7.16e-22). Its *object* is the wrong index and the wrong sum, so\n  `ACN_pair = 1.6426` and the \"total link\" reading `3 x that = 4.928` answer nothing.\n- `computations/em-linking-crossing-number.witness.json` — the `Vol^{-1/3}` fit. Its\n  two assertions still pass, but they now test a template with **no literature\n  backing**: `H_FH_A` and `H_FH_Z` revert to bare power laws.\n\n### Successors\n\n- **Live question**, if anyone takes it: derive the per-component flux law from the\n  corpus braid geometry. It is the whole remaining obligation, and it is independent\n  of crossing numbers.\n- `qou-8aed` is **unanswerable as posed** and is scrapped alongside this one: it asks\n  *which* volume enters the `Vol^{-1/3}` template, and there is no such template.\n- `qou-a9li` / `qou-b5yi` were the (a)-vs-(b) minimisation crux. Both are `completed`\n  with **empty bodies** — their answer existed nowhere but the audit doc. Backfilled\n  in this same commit.\n\n### Process note — this is the trap corpus-grep path 6 exists for\n\nI recommended reopening this bean on the strength of its title and its `todo` status,\nhaving checked neither `computations/` (path 3) nor the beans it spawned (path 6).\nPath 3 held three witnesses on it and path 6 held two `completed` crux beans. **A\nbean's status is not a claim about the corpus**, and `updated_at == created_at` on a\nmonth-old bean is a reason to distrust its title, not to trust it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0hdx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EM-linking ROUTE FOUND (qou-o6ml successor): the Freedman-He ASYMPTOTIC CROSSING NUMBER clears every obstruction — symmetric in the pair (a norm, so O1-proof), nonzero when lk=0 (unsigned, so Brunnian-proof), Flux^2 scaling (not Flux^3), and carries an explicit Vol^{-1/3} geometric factor (Khesin Thm 3.6 = Freedman-He). CONVERGENCE: Vol^{-1/3} = A^{-1/3} is exactly the '1/kappa null' that tied H_coth in em-linking-coth-separation.witness.json — so that 'null' has independent literature backing. Next: derive the per-PAIR crossing-number energy (Thm 3.6 as stated is single-tube and vacuous for unknot components) and test against kappa(A)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0hdx--em-linking-route-found-qou-o6ml-successor-the-free.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0hdx--em-linking-route-found-qou-o6ml-successor-the-free.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0hdx</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T20:49:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-02T21:41:15Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>SCRAPPED 2026-09-02 — the route's two distinguishing claims are FALSE, verified against the primary source</h2>
+<p>This bean was <code>todo</code> with <code>updated_at == created_at</code> (2026-08-01T20:49:51Z) for a
+month while the audit trail refuted it. <strong>Its title is the artifact carrying the
+false claims</strong>, and a title is what the next agent greps, so it is scrapped rather
+than left standing. Nothing here deletes a finding: the numerical work survives and
+is named below.</p>
+<h3>What the title claims, and what is actually true</h3>
+<p>The title asserts four clearances. <strong>Two survive; two are false</strong>, and the two false
+ones are exactly the ones that made this route look better than route (2).</p>
+<table>
+<thead>
+<tr>
+<th>title claim</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>symmetric in the pair (a norm, so O1-proof)</td>
+<td><strong>holds</strong></td>
+</tr>
+<tr>
+<td>nonzero when lk = 0 (unsigned, so Brunnian-proof)</td>
+<td><strong>holds</strong></td>
+</tr>
+<tr>
+<td>"carries an explicit <code>Vol^{-1/3}</code> geometric factor (Khesin Thm 3.6 = Freedman–He)"</td>
+<td><strong>FALSE</strong></td>
+</tr>
+<tr>
+<td>"CONVERGENCE: <code>Vol^{-1/3} = A^{-1/3}</code> is exactly the '1/kappa null' … so that 'null' has independent literature backing"</td>
+<td><strong>RETRACTED</strong> — it rests on the above</td>
+</tr>
+</tbody>
+</table>
+<p>And the title's stated next step — <em>"derive the per-PAIR crossing-number energy"</em> —
+is <strong>malformed</strong>: no pair-indexed object exists in either source.</p>
+<h3>Verified against the primary source, not taken on a prior agent's word</h3>
+<p><code>library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:203-216</code> (Komendarczyk,
+arXiv:0808.1533v1, p. 26) states the Freedman–He link bound verbatim as</p>
+<pre><code>E_{3/2}(X) >= (pi/16)^{1/4} ( sum_{k=1}^{n} ac(L_k, L)|Flux(X_k)| ) * min_{1&#x3C;=k&#x3C;=n}{|Flux(X_k)|}   (43)
+</code></pre>
+<p>Three things read straight off it:</p>
+<ol>
+<li><strong>The index is <code>ac(L_k, L)</code> — one component against the WHOLE link — and the sum
+runs over the <code>n</code> components, not the <code>n(n-1)/2</code> pairs.</strong> There is no
+<code>ac(L_i, L_j)</code> anywhere in Komendarczyk or Khesin; Khesin never writes <code>ac(.,.)</code>
+at all, and his Rmk 3.5 "minimising over all homotopies of two given space
+curves" is a survey gloss on the two-curve warm-up, not the invariant in (43).</li>
+<li><strong>The constant is <code>(pi/16)^{1/4}</code> — pure, with NO volume factor.</strong> The
+<code>Vol^{-1/3}</code> this bean calls "the Freedman–He template" is <strong>Khesin Thm 3.6</strong>,
+the bound for a <em>single knotted torus</em>, misapplied to a multi-component
+configuration. So the "convergence" with the <code>A^{-1/3}</code> κ-null was never two
+independent routes — it was one route and a misattribution.</li>
+<li>The genus step is real but weaker than used: (43)'s <code>ac(L_k, L)</code> "can be
+estimated below by a smallest genus among surfaces in <code>R^3 \ {L_1 ∪ … ∪ L̂_k ∪ … ∪ L_n}</code> with a single boundary component" — a complement-constrained
+<em>single-component</em> genus, not a constrained pair homotopy.</li>
+</ol>
+<p>All three confirm Round 5 of
+<a href="docs/audits/2026-08-01-em-linking-reads-round1.md"><code>docs/audits/2026-08-01-em-linking-reads-round1.md</code></a>
+(written 2026-08-08) and <code>computations/em-linking-fh-link-bound-correction.witness.json</code>.
+That audit flagged FH 1991 itself as absent from <code>library/</code>; it still is, but
+Komendarczyk's statement of the bound <strong>is</strong> held and is unambiguous on both points,
+so the residual gap does not touch either correction.</p>
+<h3>The question this bean was reopened to answer</h3>
+<p><em>Does the asymptotic-crossing-number route need a per-nucleus carrier link type, or
+does it take the divergence-free field directly?</em> — the hope being that it sidesteps
+the blocker that ended route (2) (<code>qou-o6ml</code>: carriers exist only at A=3, and
+<code>qou-5vhf</code> establishes the A&#x3C;=4 assignments are an admitted AME-driven census
+search, so route (2) fails o6ml's own no-tuned-constant gate).</p>
+<p><strong>Answer: it needs the carrier, unavoidably.</strong> Eq. (43) is indexed on
+<code>L = {L_1,…,L_n}</code>, an n-component link in <code>R^3</code>, and <code>ac(L_k, L)</code> is a topological
+invariant <em>of that link</em>. Evaluating it for a nucleus requires first saying which
+link the nucleus is. That is the same carrier assignment, so <strong>route (2)'s blocker
+applies here verbatim</strong> — and on top of it, this route's distinguishing advantage
+was already retracted a month ago.</p>
+<h3>Scope of the refutation — (a), not (b)</h3>
+<p>Per the refutation-scoping rule this is a <strong>scope-(a)</strong> result on the route as this
+bean states it, with one <strong>scope-(b)</strong> component:</p>
+<ul>
+<li><strong>scope-(b), structural:</strong> the <em>pair-indexed</em> formulation does not exist. That is
+a verified fact about the two sources, not a numerical failure, and it will not
+become true later.</li>
+<li><strong>scope-(a):</strong> eq. (43) is a real theorem and a real lower bound. What is dead is
+this bean's route to it. What survives is a correctly-indexed component-vs-link
+bound whose topological factor is <strong>A-independent</strong> for a fixed local Borromean
+configuration — so it does not explain κ(A), it <em>relocates</em> the explanation into
+the flux: κ falls by 2.099 across A = 3…41, which needs the per-component flux to
+fall by 1.449 over the same range. Derivable in principle, <strong>not derived</strong>, nothing
+wired.</li>
+</ul>
+<h3>What survives, and where</h3>
+<ul>
+<li><code>computations/em-linking-fh-link-bound-correction.witness.json</code> — the correctly
+indexed object: <code>1 &#x3C;= ac(L_k, L) &#x3C;= 3.285</code> per component, <code>3 &#x3C;= sum_k &#x3C;= 9.856</code>,
+upper end realisation-dependent at 7.8%.</li>
+<li><code>computations/em-linking-borromean-acn.witness.json</code> — the Gauss-integral ACN
+machinery is sound (signed control vanishes at 4.55e-32, Brunnian; quadrature
+converged to 7.16e-22). Its <em>object</em> is the wrong index and the wrong sum, so
+<code>ACN_pair = 1.6426</code> and the "total link" reading <code>3 x that = 4.928</code> answer nothing.</li>
+<li><code>computations/em-linking-crossing-number.witness.json</code> — the <code>Vol^{-1/3}</code> fit. Its
+two assertions still pass, but they now test a template with <strong>no literature
+backing</strong>: <code>H_FH_A</code> and <code>H_FH_Z</code> revert to bare power laws.</li>
+</ul>
+<h3>Successors</h3>
+<ul>
+<li><strong>Live question</strong>, if anyone takes it: derive the per-component flux law from the
+corpus braid geometry. It is the whole remaining obligation, and it is independent
+of crossing numbers.</li>
+<li><code>qou-8aed</code> is <strong>unanswerable as posed</strong> and is scrapped alongside this one: it asks
+<em>which</em> volume enters the <code>Vol^{-1/3}</code> template, and there is no such template.</li>
+<li><code>qou-a9li</code> / <code>qou-b5yi</code> were the (a)-vs-(b) minimisation crux. Both are <code>completed</code>
+with <strong>empty bodies</strong> — their answer existed nowhere but the audit doc. Backfilled
+in this same commit.</li>
+</ul>
+<h3>Process note — this is the trap corpus-grep path 6 exists for</h3>
+<p>I recommended reopening this bean on the strength of its title and its <code>todo</code> status,
+having checked neither <code>computations/</code> (path 3) nor the beans it spawned (path 6).
+Path 3 held three witnesses on it and path 6 held two <code>completed</code> crux beans. <strong>A
+bean's status is not a claim about the corpus</strong>, and <code>updated_at == created_at</code> on a
+month-old bean is a reason to distrust its title, not to trust it.</p>
+
+</section>
+</body>
+</html>

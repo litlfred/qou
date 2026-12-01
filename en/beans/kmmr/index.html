@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kummer's identity (Λ-sum = dilogarithm form) — now UNBLOCKED by cLiTwoExt (kmmr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "kmmr",
+  "dcterms:title": "Kummer's identity (Λ-sum = dilogarithm form) — now UNBLOCKED by cLiTwoExt",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-09T20:30:00Z",
+  "dcterms:modified": "2026-08-14T21:02:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/kmmr--kummer-s-identity-lob-sum-dilogarithm-now-unblocke.md"
+  },
+  "dcterms:description": "## The claim that was stale\n\n`QOU/Archimedean/BlochWignerLobachevsky.lean` defines\n\n    BlochWigner_lob z := Λ(arg z) + Λ(arg(1/(1−z))) + Λ(arg(1 − 1/z))\n\nand said of the dilogarithm form `D(z) = Im Li₂(z) + log|z|·arg(1−z)` that the\ntwo agreeing is **Kummer's identity**, \"a theorem, not a definitional\nunfolding\" — and that it \"**cannot currently be proved in this corpus**: Mathlib\nhas no polylogarithm or dilogarithm at all (checked 2026-08-08)\".\n\nThe Mathlib half remains true. The conclusion does not: **the corpus has its own\ndilogarithm**, `QOU.MathlibExt.cLiTwoExt`, with reflection, inversion and the\nfive-term identity all proved this session. Corrected in place 2026-08-09.\n\n## Why it matters\n\nThat file spells out the factorisation: the target `Vol = Λ-sum` splits as\n(geometric) `Vol = D` ∘ (analytic) `D = Λ-sum`. **Kummer is the analytic\nfactor**, and it is the bridge between the two halves of this whole lane:\n\n* the Λ-sum side — angles, `Cl₂`, Rivin concavity, `qou-rvnc`/`qou-mlgp`;\n* the dilogarithm side — `cLiTwoExt`, the pentagon, the proved 5₂ sum rule.\n\nProving it would let dilogarithm facts be transported onto `BlochWigner_lob`,\nwhich the file currently and correctly **forbids** (\"do not transport\ndilogarithm facts onto this symbol … the name is shared; the objects are so far\nonly numerically observed to agree\").\n\n## Numerical status — exact, checked 2026-08-09 at 40 dps\n\nAgainst this file's own `Lob`/`tetAngle` definitions, `Λ-sum` vs\n`Im Li₂(z) + log|z|·arg(1−z)`, residual `≤ 1.1e-41` (the precision floor) at\n`0.3+0.7i`, `1.5+0.8i`, `−0.4+1.2i`, `0.2+2.5i`, and at the **5₂ shape**\n`y₁ = 0.78492+1.30714i`. The three `tetAngle`s sum to `π` to `4.6e-41` at each.\n\nAnd at `y₁`: `3·BlochWigner_lob(y₁) = 2.828122088330783162763899…`, which is\n`Vol(5₂)` to every digit the corpus records. So the Λ-sum route *does* reach the\nvolume — the gap is a proof, not a fact.\n\n## Suggested attack\n\nBoth sides are real-valued on the upper half-plane, so the holomorphic\n\"derivative vanishes on a preconnected open set\" trick used all through\n`FiveTwoComplexPentagon` does **not** apply directly. Options:\n\n1. Differentiate along the two real directions and match, then pin the constant\n   on a ray where both sides are computable (`Lob_zero`/`Lob_pi` and\n   `cLiTwoExt` on `(0,1)` give candidate basepoints).\n2. Go through `Cl₂`'s Fourier series and `Im Li₂(e^{iθ}) = Cl₂(θ)` — the corpus\n   already has `hasDerivAt_Cl_2_series` and `clausen_eq_series`, and\n   `QOU/Knot/Clausen.lean` notes `Cl₂′` is *simultaneously* the derivative of\n   the dilog-saddle potential `V(θ) = Im Li₂(e^{iθ})`. That coincidence is\n   probably the cheapest entry point.\n\n⚠ Do not assume the identity extends off the upper half-plane; `BlochWigner_lob`\nis built from `arg`s and the corpus already proves it vanishes on real shapes in\n`(0,1)`, which is a branch statement.\n\n## Not this bean\n\nThe **geometric** factor `Vol = D` — that a specific triangulation's Λ-sum is\nthe hyperbolic volume of a specific knot complement. That is `qou-m015` +\n`qou-krvm` territory and is not closed by Kummer.\n\n---\n**2026-08-09 — first increment landed: Kummer on `|z| = 1`.**\n\n`QOU/Knot/KummerUnitCircle.lean`, sorry-free, standard axioms, `lake build`\nexit 0 / 3091 jobs. Probe `qbeta_5two_route72_kummer_unit_circle_probe.py`\n(60 dps, 4 gates, all passing); float64 guard clean, run in place.\n\n`blochWigner_lob_exp` — for `θ ∈ (0, π)`,\n`BlochWigner_lob(e^{iθ}) = Cl₂(θ)`.\n\n**Why the unit circle is the cheap case, and it is a real reason not an\naccident.** There the ideal tetrahedron is **isosceles**: the three angles of\n`e^{iθ}` are `(θ, (π−θ)/2, (π−θ)/2)`. So the Λ-sum is `Λ(θ) + 2Λ((π−θ)/2)`,\nwhich is `Cl₂(θ)` by the **duplication formula the corpus already had**\n(`Cl_2_duplication`). On `|z| = 1`, Kummer *is* Clausen duplication — three\nlines once the angles are computed.\n\nThe work was the angle computation, not the identity: `one_sub_exp_mul_I`\nfactors `1 − e^{iθ} = 2 sin(θ/2)·e^{i(θ−π)/2}`, which pins\n`arg(1−e^{iθ}) = (θ−π)/2` with no branch ambiguity, and the other two angles\nfollow by `Complex.arg_inv` / `Complex.arg_conj` (both need `arg ≠ π`, supplied).\n\n**Two boundaries, both gated so they cannot be blurred:**\n\n* **G3** — the *dilogarithm half* (`Im Li₂(e^{iθ}) = Cl₂(θ)`, hence Λ-sum = the\n  Bloch–Wigner dilogarithm form) is numerically true to `1e-45` but is **NOT\n  proved** for `cLiTwoExt`. The Lean theorem deliberately states its conclusion\n  in terms of `Cl₂` alone and makes **no** dilogarithm claim. Until that half\n  lands, `BlochWignerLobachevsky`'s prohibition on transporting dilogarithm\n  facts onto the symbol still stands — this increment does not lift it.\n* **G4** — this does **not** reach `Vol(5₂)`. `|y₁| = 1.5236`, off the unit\n  circle; its tetrahedron is not isosceles and `log|z| ≠ 0`.\n\n**Still open, in order:** (a) `Im Li₂(e^{iθ}) = Cl₂(θ)` for `cLiTwoExt` — the\ncheaper of the two, and `QOU/Knot/Clausen.lean` already notes `Cl₂′` is\n*simultaneously* the derivative of `V(θ) = Im Li₂(e^{iθ})`, which is the entry\npoint; (b) general `z`, which needs the two-variable argument\n`dD = log|z| d arg(1−z) − log|1−z| d arg z` against `dΛ(θ) = −log|2 sin θ| dθ`.\nOnly (b) reaches the 5₂ shape.\n\n---\n**2026-08-09 — second increment: the dilogarithm half, so BOTH halves now meet\non `|z| = 1`.**\n\n`QOU/Knot/KummerDilogHalf.lean`, sorry-free, standard axioms, `lake build`\nexit 0 / 3239 jobs with the `.olean` deleted first, zero `sorry`.\n\n* `im_cLiTwoExt_exp` — `Im cLiTwoExt(e^{iθ}) = Cl₂(θ)` on `(0, 2π)`.\n* `kummer_unit_circle` — the two halves combined:\n  `BlochWigner_lob(e^{iθ}) = Im cLiTwoExt(e^{iθ}) + log‖e^{iθ}‖·arg(1−e^{iθ})`.\n\n**The proof is the lane's standard move: same derivative, pin the constant.**\nAlong `z = e^{iθ}`, `dz/dθ = iz`, so `hasDerivAt_cLiTwoExt'` gives\n`d/dθ cLiTwoExt(e^{iθ}) = −(log(1−z)/z)·(iz) = −i·log(1−z)`, whose imaginary\npart is `−log‖1−z‖ = −log(2 sin(θ/2))` — *verbatim* `Cl₂′(θ)`\n(`hasDerivAt_Cl_2_series`). Constant on `(0,2π)`, and `θ = π` kills it:\n`cLiTwoExt(−1) = −π²/12` is **real** so its imaginary part is `0`, and\n`Cl₂(π) = 0`.\n\n**A domain fact that made it cheap, and is worth remembering.** The *whole*\npunctured circle lies in `notCut = {w | w.im ≠ 0 ∨ w.re < 1}` — not by the\nobvious `sin θ ≠ 0` argument (which fails at `θ = π`), but because\n`cos θ = 1 − 2sin²(θ/2) < 1` on all of `(0, 2π)`. So the `re < 1` disjunct\ncovers the entire interval and **no case split is needed at all**. That also\nkeeps `θ = π` inside the domain, which is exactly the basepoint the proof needs.\n\n**Stale claims corrected in the same commit** — the previous increment's own:\n* Route 72's G3 asserted the dilogarithm half was \"NOT proved in Lean for the\n  corpus's cLiTwoExt\", with `\"proved_in_lean_for_cLiTwoExt\": False`. Now false;\n  gate text, flag, module docstring and VERDICT string all corrected, kept as\n  the numerical control.\n* `KummerUnitCircle.lean`'s header listed that half under \"WHAT IS NOT PROVED\".\n\n**Still open, and this is the one that matters:** Kummer for **general `z`**.\nOff the unit circle the tetrahedron is not isosceles and `log|z| ≠ 0`; it needs\nthe two-variable argument `dD = log|z| d arg(1−z) − log|1−z| d arg z` against\n`dΛ(θ) = −log|2 sin θ| dθ`. **`|y₁| = 1.5236`, so nothing here reaches\n`Vol(5₂)`.** Only the general case would.\n\n---\n**2026-08-09 — third increment: the ideal-tetrahedron LAW OF SINES, and the\nradial reduction it unlocks.**\n\n`QOU/Knot/IdealTetLawOfSines.lean`, sorry-free, standard axioms, build exit 0 /\n3091 jobs, zero `sorry`. Probe `qbeta_5two_route73_law_of_sines_radial_probe.py`\n(60 dps, 4 gates, all passing); guard clean, in place.\n\n    ‖z‖ = sin θ₂ / sin θ₃        (Im z > 0)\n\nwith `θ₂ = arg(1/(1−z))`, `θ₃ = arg(1 − 1/z)`. Also `sin_tetAngle₂/₃` (the two\nsines in closed form), their positivity, and `log_sin_sub_log_sin` —\n`log(2 sin θ₃) − log(2 sin θ₂) = −log‖z‖`, which is the shape the Λ-derivative\nactually produces.\n\n**This is the ideal-tetrahedron analogue of the Euclidean law of sines**: the\n*modulus* of the shape parameter is a ratio of sines of opposite angles, exactly\nas a side length is in a triangle. It is what ties the ANGLE description of a\ntetrahedron to the SHAPE-PARAMETER description.\n\n**Why it matters here — it collapses two variables to one.** General-`z` Kummer\nlooks like it needs the two-variable argument\n`dD = log|z| d arg(1−z) − log|1−z| d arg z`. It does not. Fix `arg z` and vary\n`r = |z|` along a ray:\n\n* `θ₁ = arg z` is **constant**, so `Λ(θ₁)` contributes nothing;\n* `θ₁+θ₂+θ₃ = π` (`tetAngles_sum_eq_pi`) forces `dθ₃ = −dθ₂`;\n* so `d/dr (Λ(θ₂)+Λ(θ₃)) = log(sin θ₃/sin θ₂)·dθ₂/dr`;\n* while `d/dr` of the dilogarithm side is `−log r · dθ₂/dr`.\n\nThese agree **iff** `r = sin θ₂/sin θ₃` — the law of sines. And the basepoint\n`r = 1` is `KummerDilogHalf.kummer_unit_circle`, already proved. So general-`z`\nKummer becomes the same \"same derivative, pin the constant\" shape as everything\nelse in this lane.\n\nThe proof of the law of sines itself is elementary: `Complex.sin_arg` is\n*unconditional* in Mathlib, giving `sin θ₂ = Im z/‖1−z‖` and\n`sin θ₃ = Im z/(‖z‖·‖1−z‖)` directly; the ratio is `‖z‖` on the nose.\n\n**⚠ NOT yet proved: general-`z` Kummer.** The radial argument is planned and\nnumerically confirmed (Route 73 G3: the Λ−dilog difference is constant, and\nzero, along every ray tested) but **not assembled in Lean**. G3 is evidence the\nplan works, *not* a proof. What remains is the differentiability of `θ₂` in `r`\nand the chain-rule assembly — mechanical, but real. `Vol(5₂)` needs that plus\nthe geometric factor and is untouched.\n\n---\n**2026-08-09 — ✅ CLOSED. KUMMER'S IDENTITY IS PROVED FOR GENERAL `z`.**\n\n`QOU/Knot/KummerRadial.lean` — `kummer`, sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`, `lake build` exit 0 / 3242 jobs with\nall five `.olean`s deleted first, zero `sorry`:\n\n    Im z > 0  ⟹  BlochWigner_lob z = Im (cLiTwoExt z) + log‖z‖ · arg(1 − z)\n\n**The route was NOT the two-variable argument this bean predicted.** The bean\nsaid general `z` \"needs the two-variable argument\n`dD = log|z| d arg(1−z) − log|1−z| d arg z`\". It does not. Fixing `arg z` and\nmoving radially collapses it to **one** variable:\n\n* `θ₁ = arg z` is constant along the ray, so `Λ(θ₁)` drops out;\n* `θ₁+θ₂+θ₃ = π` forces `dθ₃ = −dθ₂`;\n* the two `Λ′` terms collapse via the **law of sines** to `−log r · θ₂′`;\n* the dilogarithm side moves at `−log r · θ₂′` too (`Im cLiTwoExt` at `θ₂/r`,\n  the `log r · arg(1−z)` term at `−θ₂/r − log r·θ₂′`);\n* so the defect is constant on `(0,∞)`, and `r = 1` kills it —\n  `kummer_unit_circle`, the earlier increment, is the basepoint.\n\nNote the shape: **the `|z| = 1` case is an INPUT to the general case, not a\nspecial case of it.** The increments compose, they do not supersede.\n\nChain, all sorry-free: `KummerUnitCircle` (Λ-side on `|z|=1` = Clausen\nduplication) → `KummerDilogHalf` (`cLiTwoExt` side there) → `IdealTetLawOfSines`\n(`‖z‖ = sin θ₂/sin θ₃`) → `KummerRadial` (the reduction).\n\n**THE PROHIBITION IS LIFTED.** `BlochWignerLobachevsky.lean` forbade\ntransporting dilogarithm facts onto `BlochWigner_lob` \"without first proving\nKummer's identity\". That condition is met; the note is rewritten in place, and\nthe `qou-idvt` T2 / `qou-5gai` H4 factorisation `Vol = D` ∘ `D = Λ-sum` now has\nits **analytic factor closed**.\n\n**Stale claims corrected in the same commit — all of them mine, from the three\nprevious increments:** Route 73 G4 (`kummer_general_z_proved: False`), Route 72's\n`not_proved` list, and the \"WHAT IS NOT PROVED\" sections of\n`KummerUnitCircle.lean`, `KummerDilogHalf.lean`, `IdealTetLawOfSines.lean`.\n\n**⚠ STILL NOT `Vol(5₂)`.** Kummer is the *analytic* factor. The **geometric**\nfactor — that a particular triangulation's Λ-sum is the hyperbolic volume of a\nparticular knot complement — is `qou-m015`/`qou-krvm` and is untouched. Nothing\nin this bean computes a volume.\n\n**Also recorded: a naming collision.** QOU has two unrelated \"Kummer\"s — this\ndilogarithm identity, and the Kummer sequence/filtration/tower of the Yekutieli\nobstruction story (`κₙ ∈ H²(𝒮,ℬ)`, `conj:q-gl-kummer-filtration`,\n`rem:hochschild-kummer-connection`), whose \"**central element**\" language is the\ncrossed-module boundary `∂ : 𝒪_M^× → SU_{qₙ}(2)`. Disambiguation notes added to\nboth Kummer modules. The two stories touch only through `Vol(5₂)`, via\n`yekutieli-transcendence-shadow.md`'s conjecture that `Vol(4₁)`, `Vol(5₂)`,\n`Vol(ℬ₃)` are algebraically independent — and **the proved sum rule does not\nthreaten it**, because `D` cancels on the Galois orbit the sum rule sums over.\n\n---\n**2026-08-09 — first consumer of Kummer: `VOL_5_2` as an exact constant.**\n\n`QOU/Knot/FiveTwoVolumeConstant.lean`, sorry-free, standard axioms, build exit 0\n/ 3251 jobs, zero `sorry`.\n\n**Why it was needed.** `FigureEightVolumeLiterature.lean` records that the 4₁\nvolume conjecture was **unstateable** while `VOL_4_1` was \"a truncated rational\ndecimal ≈ 1e-30 away from `2·Cl₂(π/3)`, making the statement literally false\";\nbean `qou-yf47` repaired it by *defining* `VOL_4_1 := 2·Cl₂(π/3)`. **5₂ had no\nsuch constant** — only a SnapPy decimal, Lean decimal literals\n(`MassDerivation.vol_figure_eight`), and the outright placeholder\n`HyperbolicVolume : Knot → ℝ := fun k => 0 * (k : ℝ)`\n(`AppendixSurreals/Conjectures.lean`). Any exact 5₂ volume statement written\nagainst those is false or vacuous, for exactly the reason `qou-yf47` found.\n\nNow: `fiveTwoShape` (= `y₁`, from `SaddleRoots.ofRealRoot` on the IVT real root),\n`VOL_5_2 := 3 · BlochWigner_lob fiveTwoShape`, with `fiveTwoShape_cubic`,\n`fiveTwoShape_im_pos`, `fiveTwoShape_angles_sum`, `fiveTwoShape_law_of_sines`.\n\n**The payoff — `VOL_5_2_eq_dilog`:**\n\n    VOL_5_2 = 3 · ( Im (cLiTwoExt y₁) + log‖y₁‖ · arg(1 − y₁) )\n\nSo the constant has an **angle** form and a **dilogarithm** form, proved equal.\n**Before Kummer this equation could not have been written down** — it is exactly\nthe transport `BlochWignerLobachevsky.lean` forbade. That prohibition being\nlifted is what makes it a one-line consequence.\n\n**⚠ NOT proved: that `VOL_5_2` is the hyperbolic volume of `S³ ∖ 5₂`.** That is\nthe *geometric* factor, cited to the literature exactly as `VOL_4_1` cites\nThurston/Milnor. And it is **not currently a statable Lean theorem at all**:\nMathlib has no hyperbolic 3-manifolds and QOU defines no volume functor — the\nonly \"volume\" objects in Lean are decimal literals and a placeholder returning\n`0`. That is a sharper obstruction than \"unproved\", and it is what\n`qou-m015`/`qou-krvm` would have to change.\n\nNumerically `VOL_5_2 = 2.82812208833078316276389880927663494277…`, matching the\ncorpus's SnapPy HP 50-dps constant to full recorded precision (Route 71,\nresidual `4.9e-50`). That is a **control on the definition**, not a proof of the\ngeometric identification.\n\n\n---\n**2026-08-14 — status corrected `todo` → `completed` (stale frontmatter).**\n\nThe body already records the closure: **Kummer's identity is PROVED for\ngeneral `z`** (`QOU/Knot/KummerRadial.lean` `kummer`, sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`, 2026-08-09), via the radial reduction\n(law of sines) with `kummer_unit_circle` as basepoint. The prohibition on\ntransporting dilogarithm facts onto `BlochWigner_lob` is lifted, and the first\nconsumer `FiveTwoVolumeConstant.lean` (`VOL_5_2_eq_dilog`) has landed. Only the\nfrontmatter `status: todo` was stale. NOT this bean (untouched): the geometric\nfactor `Vol = D` (`qou-m015`/`qou-krvm`).\n\n## 2026-08-31 — the half-plane restriction is now the last thing gating `hbw`. And a roast of my own report of it.\n\n`FiveTwoOhtsukiBridge.volume_conjecture_five_two_wired` (landed sorry-free today)\ncarries `hbw : ∀ z, z.im ≠ 0 → BlochWigner_lob z = (Li₂ z).im + arg(1−z)·log‖z‖`.\n`KummerRadial.kummer` proves it only for `Im z > 0`; the bridge's proof needs it at\n`1/y₀`, `1/x₀`, `1/(x₀y₀)`, **all in the lower half-plane** (measured: `Im` =\n−1.307, −0.745, −0.745). So extending across the real axis is the last gate.\n\n### Roast of three claims I made when relaying this\n\n**1. \"takes no free identity hypotheses at all — only … that `Li₂` is a\ndilogarithm.\" FALSE, and it understates what is assumed.** The signature carries\nthree explicit hypotheses (`hbw`, `hone`, `hζ`), and `hbw` is not a definitional\nproperty of a dilogarithm — it is the **full Bloch–Wigner identity**, universally\nquantified over the punctured plane, tying the corpus's *Lobachevsky-built*\n`BlochWigner_lob` to `Im Li₂` with a specific `arg`–`log` normalisation. A function\ncan satisfy Kummer and not satisfy that. The honest phrasing is \"one substantive\nidentity hypothesis, proved on half its domain\".\n\n**2. \"it would let the 5₂ bridge be instantiated at a real dilogarithm.\" OVERSTATED.**\nDischarging `hbw` removes a hypothesis; it does not instantiate anything. The theorem\nstill requires instances of `OhtsukiAsymptotic` and `FiveTwoTriangulation`, and\n**neither has one** — deliberately, per §3b-tax. \"Instantiated\" implies applicable;\nit stays gated on two axioms either way.\n\n**3. \"it looks short … conjugation commutes with all three Möbius maps, and\n`BlochWigner_lob_conj` already proves that on the Λ side.\" Right conclusion, wrong\nwarrant — and my own objection to it was also wrong.** The Λ side has no branch cut,\nso citing it as evidence for the `Li₂` side was citing the easy case for the hard\none. I then expected the hard case to bite, because `Li₂`'s cut `[1,∞)` lies **on**\nthe axis one reflects across. Measured, it does not bite:\n\n    Li₂(z̄) = conj(Li₂(z))    exact (0.0 at 30 dps) at 1/y₀, 1/x₀, 1/(x₀y₀),\n                             and still exact 1e-7 from the cut at Re = 5.\n\n`Li₂` is discontinuous *across* the cut (jump 4.355 at `Re = 2`), but that never\nobstructs the reflection, because `hbw`'s domain `z.im ≠ 0` excludes the real axis\nentirely. So \"short\" survives — for a reason neither the original claim nor my\nobjection had established.\n\n**Net:** the estimate stands, the justification for it did not, and the two\nsurrounding claims were wrong in the direction of flattering the result. The three\narguments also sit 1.15–2.02 away from the cut, so even a pointwise argument at\nthose three values would do — the ∀-quantified form is stronger than the bridge needs.\n\n## 2026-08-31 (later) — CLOSED. The half-plane gate is gone, and so is the `Li₂` parameter.\n\nTwo changes, both sorry-free (`#print axioms` → `[propext, Classical.choice,\nQuot.sound]` on every declaration named below).\n\n### 1. `hbw` weakened from a half plane to five named points\n\n`FiveTwoOhtsukiBridge` now takes `IsKummerAtOhtsukiArgs Li₂ y` — a five-field\nstructure, one Kummer instance per non-unit argument of `ohtsukiSum` — instead\nof `∀ z, z.im ≠ 0 → …`. The proof applies it at **five** points, not three as the\nnote above implies: `y₀` and `x₀y₀` are upper, `1/y₀`, `1/x₀`, `1/(x₀y₀)` lower.\n`IsKummerAtOhtsukiArgs.of_forall` recovers the old ∀-form, so nothing that could\nalready discharge it is worse off.\n\n### 2. Schwarz reflection, done — and it was not the shape I predicted\n\n`isKummerAt_of_conj` proves that Kummer at `z̄` gives Kummer at `z` for\n`z.im ≠ 0`: every ingredient is odd under conjugation (`BlochWigner_lob_conj`,\n`arg_conj_of_im_ne_zero`, `‖z̄‖ = ‖z‖`), so the identity at `z̄` is `(−1)×` the\nidentity at `z` and `linear_combination -h` closes it.\n`IsKummerAtOhtsukiArgs.of_upper_half_plane` then builds all five points from\n`KummerRadial.kummer`'s own `Im z > 0` range plus one hypothesis:\n`Li₂(z̄) = conj (Li₂ z)` off the real axis.\n\n**No continuation across the cut was needed.** The roast above expected the cut\nto be the difficulty and measured that it was not; the reason is now formal — the\nlower half plane is reached by an algebraic identity, and `kummer` is only ever\nevaluated where it is already proved.\n\n### 3. The hypothesis discharged at `cLiTwoExt` — and the parameter eliminated\n\n`QOU.MathlibExt.cLiTwoExt_conj` proves `Li₂(ȳ) = conj (Li₂ y)` for `y.im ≠ 0`\ndirectly from the integral definition: conjugation passes through the real-interval\nintegral (`intervalIntegral_conj`, no integrability hypothesis — `conj` is an\nisometry, so both sides are Bochner junk `0` together), and pointwise\n`conj(log(1 − yz)/z) = log(1 − ȳz)/z` by `Complex.log_conj`, whose side condition\n`arg(1 − yz) ≠ π` holds because `Im(1 − yz) = −(Im y · z)` and `z = 0` gives `1`.\n`cLiTwoExt_one_im` discharges `hone` the same way, from the stronger local fact\nthat the integrand is *real* on `[0,1]`.\n\nSo `volume_conjecture_five_two_cLiTwoExt` has **no function parameter and no\nidentity hypothesis**.\n\n**`hy : y.im ≠ 0` is load-bearing, not decorative.** The unrestricted\n`∀ y, Li₂(ȳ) = conj (Li₂ y)` is FALSE for the principal branch: on the cut it\ndegenerates to `Li₂ y ∈ ℝ`, and `mpmath` gives\n`Li₂(5) = 1.78371916127 − 5.05619832211i`. Recorded because a theorem whose\nhypotheses nothing satisfies is exactly the failure this file already has one\nexample of (the excised `hinv`).\n\n### What did NOT change — and the roast's claim 2 still stands\n\n`OhtsukiAsymptotic` and `FiveTwoTriangulation` still have **no instances**, per\n§3b-tax (`#synth` fails; checked). Eliminating the `Li₂` parameter is not\n\"instantiating the bridge\" and I am not repeating that claim: the theorem remains\nconditional on Ohtsuki's published asymptotic expansion and on the `5₂`\ntriangulation, which is the whole and only residue."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/kmmr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Kummer's identity (Λ-sum = dilogarithm form) — now UNBLOCKED by cLiTwoExt</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/kmmr--kummer-s-identity-lob-sum-dilogarithm-now-unblocke.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/kmmr--kummer-s-identity-lob-sum-dilogarithm-now-unblocke.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>kmmr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T20:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-14T21:02:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim that was stale</h2>
+<p><code>QOU/Archimedean/BlochWignerLobachevsky.lean</code> defines</p>
+<pre><code>BlochWigner_lob z := Λ(arg z) + Λ(arg(1/(1−z))) + Λ(arg(1 − 1/z))
+</code></pre>
+<p>and said of the dilogarithm form <code>D(z) = Im Li₂(z) + log|z|·arg(1−z)</code> that the
+two agreeing is <strong>Kummer's identity</strong>, "a theorem, not a definitional
+unfolding" — and that it "<strong>cannot currently be proved in this corpus</strong>: Mathlib
+has no polylogarithm or dilogarithm at all (checked 2026-08-08)".</p>
+<p>The Mathlib half remains true. The conclusion does not: <strong>the corpus has its own
+dilogarithm</strong>, <code>QOU.MathlibExt.cLiTwoExt</code>, with reflection, inversion and the
+five-term identity all proved this session. Corrected in place 2026-08-09.</p>
+<h2>Why it matters</h2>
+<p>That file spells out the factorisation: the target <code>Vol = Λ-sum</code> splits as
+(geometric) <code>Vol = D</code> ∘ (analytic) <code>D = Λ-sum</code>. <strong>Kummer is the analytic
+factor</strong>, and it is the bridge between the two halves of this whole lane:</p>
+<ul>
+<li>the Λ-sum side — angles, <code>Cl₂</code>, Rivin concavity, <code>qou-rvnc</code>/<code>qou-mlgp</code>;</li>
+<li>the dilogarithm side — <code>cLiTwoExt</code>, the pentagon, the proved 5₂ sum rule.</li>
+</ul>
+<p>Proving it would let dilogarithm facts be transported onto <code>BlochWigner_lob</code>,
+which the file currently and correctly <strong>forbids</strong> ("do not transport
+dilogarithm facts onto this symbol … the name is shared; the objects are so far
+only numerically observed to agree").</p>
+<h2>Numerical status — exact, checked 2026-08-09 at 40 dps</h2>
+<p>Against this file's own <code>Lob</code>/<code>tetAngle</code> definitions, <code>Λ-sum</code> vs
+<code>Im Li₂(z) + log|z|·arg(1−z)</code>, residual <code>≤ 1.1e-41</code> (the precision floor) at
+<code>0.3+0.7i</code>, <code>1.5+0.8i</code>, <code>−0.4+1.2i</code>, <code>0.2+2.5i</code>, and at the <strong>5₂ shape</strong>
+<code>y₁ = 0.78492+1.30714i</code>. The three <code>tetAngle</code>s sum to <code>π</code> to <code>4.6e-41</code> at each.</p>
+<p>And at <code>y₁</code>: <code>3·BlochWigner_lob(y₁) = 2.828122088330783162763899…</code>, which is
+<code>Vol(5₂)</code> to every digit the corpus records. So the Λ-sum route <em>does</em> reach the
+volume — the gap is a proof, not a fact.</p>
+<h2>Suggested attack</h2>
+<p>Both sides are real-valued on the upper half-plane, so the holomorphic
+"derivative vanishes on a preconnected open set" trick used all through
+<code>FiveTwoComplexPentagon</code> does <strong>not</strong> apply directly. Options:</p>
+<ol>
+<li>Differentiate along the two real directions and match, then pin the constant
+on a ray where both sides are computable (<code>Lob_zero</code>/<code>Lob_pi</code> and
+<code>cLiTwoExt</code> on <code>(0,1)</code> give candidate basepoints).</li>
+<li>Go through <code>Cl₂</code>'s Fourier series and <code>Im Li₂(e^{iθ}) = Cl₂(θ)</code> — the corpus
+already has <code>hasDerivAt_Cl_2_series</code> and <code>clausen_eq_series</code>, and
+<code>QOU/Knot/Clausen.lean</code> notes <code>Cl₂′</code> is <em>simultaneously</em> the derivative of
+the dilog-saddle potential <code>V(θ) = Im Li₂(e^{iθ})</code>. That coincidence is
+probably the cheapest entry point.</li>
+</ol>
+<p>⚠ Do not assume the identity extends off the upper half-plane; <code>BlochWigner_lob</code>
+is built from <code>arg</code>s and the corpus already proves it vanishes on real shapes in
+<code>(0,1)</code>, which is a branch statement.</p>
+<h2>Not this bean</h2>
+<p>The <strong>geometric</strong> factor <code>Vol = D</code> — that a specific triangulation's Λ-sum is
+the hyperbolic volume of a specific knot complement. That is <code>qou-m015</code> +
+<code>qou-krvm</code> territory and is not closed by Kummer.</p>
+<hr>
+<p><strong>2026-08-09 — first increment landed: Kummer on <code>|z| = 1</code>.</strong></p>
+<p><code>QOU/Knot/KummerUnitCircle.lean</code>, sorry-free, standard axioms, <code>lake build</code>
+exit 0 / 3091 jobs. Probe <code>qbeta_5two_route72_kummer_unit_circle_probe.py</code>
+(60 dps, 4 gates, all passing); float64 guard clean, run in place.</p>
+<p><code>blochWigner_lob_exp</code> — for <code>θ ∈ (0, π)</code>,
+<code>BlochWigner_lob(e^{iθ}) = Cl₂(θ)</code>.</p>
+<p><strong>Why the unit circle is the cheap case, and it is a real reason not an
+accident.</strong> There the ideal tetrahedron is <strong>isosceles</strong>: the three angles of
+<code>e^{iθ}</code> are <code>(θ, (π−θ)/2, (π−θ)/2)</code>. So the Λ-sum is <code>Λ(θ) + 2Λ((π−θ)/2)</code>,
+which is <code>Cl₂(θ)</code> by the <strong>duplication formula the corpus already had</strong>
+(<code>Cl_2_duplication</code>). On <code>|z| = 1</code>, Kummer <em>is</em> Clausen duplication — three
+lines once the angles are computed.</p>
+<p>The work was the angle computation, not the identity: <code>one_sub_exp_mul_I</code>
+factors <code>1 − e^{iθ} = 2 sin(θ/2)·e^{i(θ−π)/2}</code>, which pins
+<code>arg(1−e^{iθ}) = (θ−π)/2</code> with no branch ambiguity, and the other two angles
+follow by <code>Complex.arg_inv</code> / <code>Complex.arg_conj</code> (both need <code>arg ≠ π</code>, supplied).</p>
+<p><strong>Two boundaries, both gated so they cannot be blurred:</strong></p>
+<ul>
+<li><strong>G3</strong> — the <em>dilogarithm half</em> (<code>Im Li₂(e^{iθ}) = Cl₂(θ)</code>, hence Λ-sum = the
+Bloch–Wigner dilogarithm form) is numerically true to <code>1e-45</code> but is <strong>NOT
+proved</strong> for <code>cLiTwoExt</code>. The Lean theorem deliberately states its conclusion
+in terms of <code>Cl₂</code> alone and makes <strong>no</strong> dilogarithm claim. Until that half
+lands, <code>BlochWignerLobachevsky</code>'s prohibition on transporting dilogarithm
+facts onto the symbol still stands — this increment does not lift it.</li>
+<li><strong>G4</strong> — this does <strong>not</strong> reach <code>Vol(5₂)</code>. <code>|y₁| = 1.5236</code>, off the unit
+circle; its tetrahedron is not isosceles and <code>log|z| ≠ 0</code>.</li>
+</ul>
+<p><strong>Still open, in order:</strong> (a) <code>Im Li₂(e^{iθ}) = Cl₂(θ)</code> for <code>cLiTwoExt</code> — the
+cheaper of the two, and <code>QOU/Knot/Clausen.lean</code> already notes <code>Cl₂′</code> is
+<em>simultaneously</em> the derivative of <code>V(θ) = Im Li₂(e^{iθ})</code>, which is the entry
+point; (b) general <code>z</code>, which needs the two-variable argument
+<code>dD = log|z| d arg(1−z) − log|1−z| d arg z</code> against <code>dΛ(θ) = −log|2 sin θ| dθ</code>.
+Only (b) reaches the 5₂ shape.</p>
+<hr>
+<p><strong>2026-08-09 — second increment: the dilogarithm half, so BOTH halves now meet
+on <code>|z| = 1</code>.</strong></p>
+<p><code>QOU/Knot/KummerDilogHalf.lean</code>, sorry-free, standard axioms, <code>lake build</code>
+exit 0 / 3239 jobs with the <code>.olean</code> deleted first, zero <code>sorry</code>.</p>
+<ul>
+<li><code>im_cLiTwoExt_exp</code> — <code>Im cLiTwoExt(e^{iθ}) = Cl₂(θ)</code> on <code>(0, 2π)</code>.</li>
+<li><code>kummer_unit_circle</code> — the two halves combined:
+<code>BlochWigner_lob(e^{iθ}) = Im cLiTwoExt(e^{iθ}) + log‖e^{iθ}‖·arg(1−e^{iθ})</code>.</li>
+</ul>
+<p><strong>The proof is the lane's standard move: same derivative, pin the constant.</strong>
+Along <code>z = e^{iθ}</code>, <code>dz/dθ = iz</code>, so <code>hasDerivAt_cLiTwoExt'</code> gives
+<code>d/dθ cLiTwoExt(e^{iθ}) = −(log(1−z)/z)·(iz) = −i·log(1−z)</code>, whose imaginary
+part is <code>−log‖1−z‖ = −log(2 sin(θ/2))</code> — <em>verbatim</em> <code>Cl₂′(θ)</code>
+(<code>hasDerivAt_Cl_2_series</code>). Constant on <code>(0,2π)</code>, and <code>θ = π</code> kills it:
+<code>cLiTwoExt(−1) = −π²/12</code> is <strong>real</strong> so its imaginary part is <code>0</code>, and
+<code>Cl₂(π) = 0</code>.</p>
+<p><strong>A domain fact that made it cheap, and is worth remembering.</strong> The <em>whole</em>
+punctured circle lies in <code>notCut = {w | w.im ≠ 0 ∨ w.re &#x3C; 1}</code> — not by the
+obvious <code>sin θ ≠ 0</code> argument (which fails at <code>θ = π</code>), but because
+<code>cos θ = 1 − 2sin²(θ/2) &#x3C; 1</code> on all of <code>(0, 2π)</code>. So the <code>re &#x3C; 1</code> disjunct
+covers the entire interval and <strong>no case split is needed at all</strong>. That also
+keeps <code>θ = π</code> inside the domain, which is exactly the basepoint the proof needs.</p>
+<p><strong>Stale claims corrected in the same commit</strong> — the previous increment's own:</p>
+<ul>
+<li>Route 72's G3 asserted the dilogarithm half was "NOT proved in Lean for the
+corpus's cLiTwoExt", with <code>"proved_in_lean_for_cLiTwoExt": False</code>. Now false;
+gate text, flag, module docstring and VERDICT string all corrected, kept as
+the numerical control.</li>
+<li><code>KummerUnitCircle.lean</code>'s header listed that half under "WHAT IS NOT PROVED".</li>
+</ul>
+<p><strong>Still open, and this is the one that matters:</strong> Kummer for <strong>general <code>z</code></strong>.
+Off the unit circle the tetrahedron is not isosceles and <code>log|z| ≠ 0</code>; it needs
+the two-variable argument <code>dD = log|z| d arg(1−z) − log|1−z| d arg z</code> against
+<code>dΛ(θ) = −log|2 sin θ| dθ</code>. <strong><code>|y₁| = 1.5236</code>, so nothing here reaches
+<code>Vol(5₂)</code>.</strong> Only the general case would.</p>
+<hr>
+<p><strong>2026-08-09 — third increment: the ideal-tetrahedron LAW OF SINES, and the
+radial reduction it unlocks.</strong></p>
+<p><code>QOU/Knot/IdealTetLawOfSines.lean</code>, sorry-free, standard axioms, build exit 0 /
+3091 jobs, zero <code>sorry</code>. Probe <code>qbeta_5two_route73_law_of_sines_radial_probe.py</code>
+(60 dps, 4 gates, all passing); guard clean, in place.</p>
+<pre><code>‖z‖ = sin θ₂ / sin θ₃        (Im z > 0)
+</code></pre>
+<p>with <code>θ₂ = arg(1/(1−z))</code>, <code>θ₃ = arg(1 − 1/z)</code>. Also <code>sin_tetAngle₂/₃</code> (the two
+sines in closed form), their positivity, and <code>log_sin_sub_log_sin</code> —
+<code>log(2 sin θ₃) − log(2 sin θ₂) = −log‖z‖</code>, which is the shape the Λ-derivative
+actually produces.</p>
+<p><strong>This is the ideal-tetrahedron analogue of the Euclidean law of sines</strong>: the
+<em>modulus</em> of the shape parameter is a ratio of sines of opposite angles, exactly
+as a side length is in a triangle. It is what ties the ANGLE description of a
+tetrahedron to the SHAPE-PARAMETER description.</p>
+<p><strong>Why it matters here — it collapses two variables to one.</strong> General-<code>z</code> Kummer
+looks like it needs the two-variable argument
+<code>dD = log|z| d arg(1−z) − log|1−z| d arg z</code>. It does not. Fix <code>arg z</code> and vary
+<code>r = |z|</code> along a ray:</p>
+<ul>
+<li><code>θ₁ = arg z</code> is <strong>constant</strong>, so <code>Λ(θ₁)</code> contributes nothing;</li>
+<li><code>θ₁+θ₂+θ₃ = π</code> (<code>tetAngles_sum_eq_pi</code>) forces <code>dθ₃ = −dθ₂</code>;</li>
+<li>so <code>d/dr (Λ(θ₂)+Λ(θ₃)) = log(sin θ₃/sin θ₂)·dθ₂/dr</code>;</li>
+<li>while <code>d/dr</code> of the dilogarithm side is <code>−log r · dθ₂/dr</code>.</li>
+</ul>
+<p>These agree <strong>iff</strong> <code>r = sin θ₂/sin θ₃</code> — the law of sines. And the basepoint
+<code>r = 1</code> is <code>KummerDilogHalf.kummer_unit_circle</code>, already proved. So general-<code>z</code>
+Kummer becomes the same "same derivative, pin the constant" shape as everything
+else in this lane.</p>
+<p>The proof of the law of sines itself is elementary: <code>Complex.sin_arg</code> is
+<em>unconditional</em> in Mathlib, giving <code>sin θ₂ = Im z/‖1−z‖</code> and
+<code>sin θ₃ = Im z/(‖z‖·‖1−z‖)</code> directly; the ratio is <code>‖z‖</code> on the nose.</p>
+<p><strong>⚠ NOT yet proved: general-<code>z</code> Kummer.</strong> The radial argument is planned and
+numerically confirmed (Route 73 G3: the Λ−dilog difference is constant, and
+zero, along every ray tested) but <strong>not assembled in Lean</strong>. G3 is evidence the
+plan works, <em>not</em> a proof. What remains is the differentiability of <code>θ₂</code> in <code>r</code>
+and the chain-rule assembly — mechanical, but real. <code>Vol(5₂)</code> needs that plus
+the geometric factor and is untouched.</p>
+<hr>
+<p><strong>2026-08-09 — ✅ CLOSED. KUMMER'S IDENTITY IS PROVED FOR GENERAL <code>z</code>.</strong></p>
+<p><code>QOU/Knot/KummerRadial.lean</code> — <code>kummer</code>, sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>, <code>lake build</code> exit 0 / 3242 jobs with
+all five <code>.olean</code>s deleted first, zero <code>sorry</code>:</p>
+<pre><code>Im z > 0  ⟹  BlochWigner_lob z = Im (cLiTwoExt z) + log‖z‖ · arg(1 − z)
+</code></pre>
+<p><strong>The route was NOT the two-variable argument this bean predicted.</strong> The bean
+said general <code>z</code> "needs the two-variable argument
+<code>dD = log|z| d arg(1−z) − log|1−z| d arg z</code>". It does not. Fixing <code>arg z</code> and
+moving radially collapses it to <strong>one</strong> variable:</p>
+<ul>
+<li><code>θ₁ = arg z</code> is constant along the ray, so <code>Λ(θ₁)</code> drops out;</li>
+<li><code>θ₁+θ₂+θ₃ = π</code> forces <code>dθ₃ = −dθ₂</code>;</li>
+<li>the two <code>Λ′</code> terms collapse via the <strong>law of sines</strong> to <code>−log r · θ₂′</code>;</li>
+<li>the dilogarithm side moves at <code>−log r · θ₂′</code> too (<code>Im cLiTwoExt</code> at <code>θ₂/r</code>,
+the <code>log r · arg(1−z)</code> term at <code>−θ₂/r − log r·θ₂′</code>);</li>
+<li>so the defect is constant on <code>(0,∞)</code>, and <code>r = 1</code> kills it —
+<code>kummer_unit_circle</code>, the earlier increment, is the basepoint.</li>
+</ul>
+<p>Note the shape: <strong>the <code>|z| = 1</code> case is an INPUT to the general case, not a
+special case of it.</strong> The increments compose, they do not supersede.</p>
+<p>Chain, all sorry-free: <code>KummerUnitCircle</code> (Λ-side on <code>|z|=1</code> = Clausen
+duplication) → <code>KummerDilogHalf</code> (<code>cLiTwoExt</code> side there) → <code>IdealTetLawOfSines</code>
+(<code>‖z‖ = sin θ₂/sin θ₃</code>) → <code>KummerRadial</code> (the reduction).</p>
+<p><strong>THE PROHIBITION IS LIFTED.</strong> <code>BlochWignerLobachevsky.lean</code> forbade
+transporting dilogarithm facts onto <code>BlochWigner_lob</code> "without first proving
+Kummer's identity". That condition is met; the note is rewritten in place, and
+the <code>qou-idvt</code> T2 / <code>qou-5gai</code> H4 factorisation <code>Vol = D</code> ∘ <code>D = Λ-sum</code> now has
+its <strong>analytic factor closed</strong>.</p>
+<p><strong>Stale claims corrected in the same commit — all of them mine, from the three
+previous increments:</strong> Route 73 G4 (<code>kummer_general_z_proved: False</code>), Route 72's
+<code>not_proved</code> list, and the "WHAT IS NOT PROVED" sections of
+<code>KummerUnitCircle.lean</code>, <code>KummerDilogHalf.lean</code>, <code>IdealTetLawOfSines.lean</code>.</p>
+<p><strong>⚠ STILL NOT <code>Vol(5₂)</code>.</strong> Kummer is the <em>analytic</em> factor. The <strong>geometric</strong>
+factor — that a particular triangulation's Λ-sum is the hyperbolic volume of a
+particular knot complement — is <code>qou-m015</code>/<code>qou-krvm</code> and is untouched. Nothing
+in this bean computes a volume.</p>
+<p><strong>Also recorded: a naming collision.</strong> QOU has two unrelated "Kummer"s — this
+dilogarithm identity, and the Kummer sequence/filtration/tower of the Yekutieli
+obstruction story (<code>κₙ ∈ H²(𝒮,ℬ)</code>, <code>conj:q-gl-kummer-filtration</code>,
+<code>rem:hochschild-kummer-connection</code>), whose "<strong>central element</strong>" language is the
+crossed-module boundary <code>∂ : 𝒪_M^× → SU_{qₙ}(2)</code>. Disambiguation notes added to
+both Kummer modules. The two stories touch only through <code>Vol(5₂)</code>, via
+<code>yekutieli-transcendence-shadow.md</code>'s conjecture that <code>Vol(4₁)</code>, <code>Vol(5₂)</code>,
+<code>Vol(ℬ₃)</code> are algebraically independent — and <strong>the proved sum rule does not
+threaten it</strong>, because <code>D</code> cancels on the Galois orbit the sum rule sums over.</p>
+<hr>
+<p><strong>2026-08-09 — first consumer of Kummer: <code>VOL_5_2</code> as an exact constant.</strong></p>
+<p><code>QOU/Knot/FiveTwoVolumeConstant.lean</code>, sorry-free, standard axioms, build exit 0
+/ 3251 jobs, zero <code>sorry</code>.</p>
+<p><strong>Why it was needed.</strong> <code>FigureEightVolumeLiterature.lean</code> records that the 4₁
+volume conjecture was <strong>unstateable</strong> while <code>VOL_4_1</code> was "a truncated rational
+decimal ≈ 1e-30 away from <code>2·Cl₂(π/3)</code>, making the statement literally false";
+bean <code>qou-yf47</code> repaired it by <em>defining</em> <code>VOL_4_1 := 2·Cl₂(π/3)</code>. <strong>5₂ had no
+such constant</strong> — only a SnapPy decimal, Lean decimal literals
+(<code>MassDerivation.vol_figure_eight</code>), and the outright placeholder
+<code>HyperbolicVolume : Knot → ℝ := fun k => 0 * (k : ℝ)</code>
+(<code>AppendixSurreals/Conjectures.lean</code>). Any exact 5₂ volume statement written
+against those is false or vacuous, for exactly the reason <code>qou-yf47</code> found.</p>
+<p>Now: <code>fiveTwoShape</code> (= <code>y₁</code>, from <code>SaddleRoots.ofRealRoot</code> on the IVT real root),
+<code>VOL_5_2 := 3 · BlochWigner_lob fiveTwoShape</code>, with <code>fiveTwoShape_cubic</code>,
+<code>fiveTwoShape_im_pos</code>, <code>fiveTwoShape_angles_sum</code>, <code>fiveTwoShape_law_of_sines</code>.</p>
+<p><strong>The payoff — <code>VOL_5_2_eq_dilog</code>:</strong></p>
+<pre><code>VOL_5_2 = 3 · ( Im (cLiTwoExt y₁) + log‖y₁‖ · arg(1 − y₁) )
+</code></pre>
+<p>So the constant has an <strong>angle</strong> form and a <strong>dilogarithm</strong> form, proved equal.
+<strong>Before Kummer this equation could not have been written down</strong> — it is exactly
+the transport <code>BlochWignerLobachevsky.lean</code> forbade. That prohibition being
+lifted is what makes it a one-line consequence.</p>
+<p><strong>⚠ NOT proved: that <code>VOL_5_2</code> is the hyperbolic volume of <code>S³ ∖ 5₂</code>.</strong> That is
+the <em>geometric</em> factor, cited to the literature exactly as <code>VOL_4_1</code> cites
+Thurston/Milnor. And it is <strong>not currently a statable Lean theorem at all</strong>:
+Mathlib has no hyperbolic 3-manifolds and QOU defines no volume functor — the
+only "volume" objects in Lean are decimal literals and a placeholder returning
+<code>0</code>. That is a sharper obstruction than "unproved", and it is what
+<code>qou-m015</code>/<code>qou-krvm</code> would have to change.</p>
+<p>Numerically <code>VOL_5_2 = 2.82812208833078316276389880927663494277…</code>, matching the
+corpus's SnapPy HP 50-dps constant to full recorded precision (Route 71,
+residual <code>4.9e-50</code>). That is a <strong>control on the definition</strong>, not a proof of the
+geometric identification.</p>
+<hr>
+<p><strong>2026-08-14 — status corrected <code>todo</code> → <code>completed</code> (stale frontmatter).</strong></p>
+<p>The body already records the closure: <strong>Kummer's identity is PROVED for
+general <code>z</code></strong> (<code>QOU/Knot/KummerRadial.lean</code> <code>kummer</code>, sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>, 2026-08-09), via the radial reduction
+(law of sines) with <code>kummer_unit_circle</code> as basepoint. The prohibition on
+transporting dilogarithm facts onto <code>BlochWigner_lob</code> is lifted, and the first
+consumer <code>FiveTwoVolumeConstant.lean</code> (<code>VOL_5_2_eq_dilog</code>) has landed. Only the
+frontmatter <code>status: todo</code> was stale. NOT this bean (untouched): the geometric
+factor <code>Vol = D</code> (<code>qou-m015</code>/<code>qou-krvm</code>).</p>
+<h2>2026-08-31 — the half-plane restriction is now the last thing gating <code>hbw</code>. And a roast of my own report of it.</h2>
+<p><code>FiveTwoOhtsukiBridge.volume_conjecture_five_two_wired</code> (landed sorry-free today)
+carries <code>hbw : ∀ z, z.im ≠ 0 → BlochWigner_lob z = (Li₂ z).im + arg(1−z)·log‖z‖</code>.
+<code>KummerRadial.kummer</code> proves it only for <code>Im z > 0</code>; the bridge's proof needs it at
+<code>1/y₀</code>, <code>1/x₀</code>, <code>1/(x₀y₀)</code>, <strong>all in the lower half-plane</strong> (measured: <code>Im</code> =
+−1.307, −0.745, −0.745). So extending across the real axis is the last gate.</p>
+<h3>Roast of three claims I made when relaying this</h3>
+<p><strong>1. "takes no free identity hypotheses at all — only … that <code>Li₂</code> is a
+dilogarithm." FALSE, and it understates what is assumed.</strong> The signature carries
+three explicit hypotheses (<code>hbw</code>, <code>hone</code>, <code>hζ</code>), and <code>hbw</code> is not a definitional
+property of a dilogarithm — it is the <strong>full Bloch–Wigner identity</strong>, universally
+quantified over the punctured plane, tying the corpus's <em>Lobachevsky-built</em>
+<code>BlochWigner_lob</code> to <code>Im Li₂</code> with a specific <code>arg</code>–<code>log</code> normalisation. A function
+can satisfy Kummer and not satisfy that. The honest phrasing is "one substantive
+identity hypothesis, proved on half its domain".</p>
+<p><strong>2. "it would let the 5₂ bridge be instantiated at a real dilogarithm." OVERSTATED.</strong>
+Discharging <code>hbw</code> removes a hypothesis; it does not instantiate anything. The theorem
+still requires instances of <code>OhtsukiAsymptotic</code> and <code>FiveTwoTriangulation</code>, and
+<strong>neither has one</strong> — deliberately, per §3b-tax. "Instantiated" implies applicable;
+it stays gated on two axioms either way.</p>
+<p><strong>3. "it looks short … conjugation commutes with all three Möbius maps, and
+<code>BlochWigner_lob_conj</code> already proves that on the Λ side." Right conclusion, wrong
+warrant — and my own objection to it was also wrong.</strong> The Λ side has no branch cut,
+so citing it as evidence for the <code>Li₂</code> side was citing the easy case for the hard
+one. I then expected the hard case to bite, because <code>Li₂</code>'s cut <code>[1,∞)</code> lies <strong>on</strong>
+the axis one reflects across. Measured, it does not bite:</p>
+<pre><code>Li₂(z̄) = conj(Li₂(z))    exact (0.0 at 30 dps) at 1/y₀, 1/x₀, 1/(x₀y₀),
+                         and still exact 1e-7 from the cut at Re = 5.
+</code></pre>
+<p><code>Li₂</code> is discontinuous <em>across</em> the cut (jump 4.355 at <code>Re = 2</code>), but that never
+obstructs the reflection, because <code>hbw</code>'s domain <code>z.im ≠ 0</code> excludes the real axis
+entirely. So "short" survives — for a reason neither the original claim nor my
+objection had established.</p>
+<p><strong>Net:</strong> the estimate stands, the justification for it did not, and the two
+surrounding claims were wrong in the direction of flattering the result. The three
+arguments also sit 1.15–2.02 away from the cut, so even a pointwise argument at
+those three values would do — the ∀-quantified form is stronger than the bridge needs.</p>
+<h2>2026-08-31 (later) — CLOSED. The half-plane gate is gone, and so is the <code>Li₂</code> parameter.</h2>
+<p>Two changes, both sorry-free (<code>#print axioms</code> → <code>[propext, Classical.choice, Quot.sound]</code> on every declaration named below).</p>
+<h3>1. <code>hbw</code> weakened from a half plane to five named points</h3>
+<p><code>FiveTwoOhtsukiBridge</code> now takes <code>IsKummerAtOhtsukiArgs Li₂ y</code> — a five-field
+structure, one Kummer instance per non-unit argument of <code>ohtsukiSum</code> — instead
+of <code>∀ z, z.im ≠ 0 → …</code>. The proof applies it at <strong>five</strong> points, not three as the
+note above implies: <code>y₀</code> and <code>x₀y₀</code> are upper, <code>1/y₀</code>, <code>1/x₀</code>, <code>1/(x₀y₀)</code> lower.
+<code>IsKummerAtOhtsukiArgs.of_forall</code> recovers the old ∀-form, so nothing that could
+already discharge it is worse off.</p>
+<h3>2. Schwarz reflection, done — and it was not the shape I predicted</h3>
+<p><code>isKummerAt_of_conj</code> proves that Kummer at <code>z̄</code> gives Kummer at <code>z</code> for
+<code>z.im ≠ 0</code>: every ingredient is odd under conjugation (<code>BlochWigner_lob_conj</code>,
+<code>arg_conj_of_im_ne_zero</code>, <code>‖z̄‖ = ‖z‖</code>), so the identity at <code>z̄</code> is <code>(−1)×</code> the
+identity at <code>z</code> and <code>linear_combination -h</code> closes it.
+<code>IsKummerAtOhtsukiArgs.of_upper_half_plane</code> then builds all five points from
+<code>KummerRadial.kummer</code>'s own <code>Im z > 0</code> range plus one hypothesis:
+<code>Li₂(z̄) = conj (Li₂ z)</code> off the real axis.</p>
+<p><strong>No continuation across the cut was needed.</strong> The roast above expected the cut
+to be the difficulty and measured that it was not; the reason is now formal — the
+lower half plane is reached by an algebraic identity, and <code>kummer</code> is only ever
+evaluated where it is already proved.</p>
+<h3>3. The hypothesis discharged at <code>cLiTwoExt</code> — and the parameter eliminated</h3>
+<p><code>QOU.MathlibExt.cLiTwoExt_conj</code> proves <code>Li₂(ȳ) = conj (Li₂ y)</code> for <code>y.im ≠ 0</code>
+directly from the integral definition: conjugation passes through the real-interval
+integral (<code>intervalIntegral_conj</code>, no integrability hypothesis — <code>conj</code> is an
+isometry, so both sides are Bochner junk <code>0</code> together), and pointwise
+<code>conj(log(1 − yz)/z) = log(1 − ȳz)/z</code> by <code>Complex.log_conj</code>, whose side condition
+<code>arg(1 − yz) ≠ π</code> holds because <code>Im(1 − yz) = −(Im y · z)</code> and <code>z = 0</code> gives <code>1</code>.
+<code>cLiTwoExt_one_im</code> discharges <code>hone</code> the same way, from the stronger local fact
+that the integrand is <em>real</em> on <code>[0,1]</code>.</p>
+<p>So <code>volume_conjecture_five_two_cLiTwoExt</code> has <strong>no function parameter and no
+identity hypothesis</strong>.</p>
+<p><strong><code>hy : y.im ≠ 0</code> is load-bearing, not decorative.</strong> The unrestricted
+<code>∀ y, Li₂(ȳ) = conj (Li₂ y)</code> is FALSE for the principal branch: on the cut it
+degenerates to <code>Li₂ y ∈ ℝ</code>, and <code>mpmath</code> gives
+<code>Li₂(5) = 1.78371916127 − 5.05619832211i</code>. Recorded because a theorem whose
+hypotheses nothing satisfies is exactly the failure this file already has one
+example of (the excised <code>hinv</code>).</p>
+<h3>What did NOT change — and the roast's claim 2 still stands</h3>
+<p><code>OhtsukiAsymptotic</code> and <code>FiveTwoTriangulation</code> still have <strong>no instances</strong>, per
+§3b-tax (<code>#synth</code> fails; checked). Eliminating the <code>Li₂</code> parameter is not
+"instantiating the bridge" and I am not repeating that claim: the theorem remains
+conditional on Ohtsuki's published asymptotic expansion and on the <code>5₂</code>
+triangulation, which is the whole and only residue.</p>
+
+</section>
+</body>
+</html>

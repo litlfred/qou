@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s3d5",
+  "dcterms:title": "Volume tiling of S^3 by stellated dodecahedra: {5/2,5,3} as the recommended route (3d)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3d5--stellated-120-cell-volume-tiling.md"
+  },
+  "dcterms:description": "Options doc section 5b, which supersedes 3a on the owner ruling of 18:21Z: \"Not the icosahedron. Rather the stellated dodecahedron\". The probe computations/probes/icosahedral_volume/small_stellated_120cell.py gives counts 120/1200/720/120, chi -480, numerical density 4, and stabilizers 120/12/20/120. Next: an exact (non-floating) density proof, and how the 4-fold covering enters the q-tower (4a). The cell stabilizer is A5 x C2, not S5."
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2) (qou-bi43)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bi43",
+  "dcterms:title": "PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T18:30:53Z",
+  "dcterms:modified": "2026-11-29T10:26:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bi43--port-plan-mu-p-isotypic-chi-block-decomposition-to.md"
+  },
+  "dcterms:description": "## Context\n\nFollow-up to the Rust-GP port on branch\n`claude/rust-port-chi-catalogue-2026-08-02` (commits aec7f04b, 5aafbc85).\nThat port moved the **total-character** `direct` reference in\n`computations/derived_chi_catalogue_matrix_m.py` Tests 5/6/7 to the Rust\nGeck–Pfeiffer engine via the new `chi_lambda_via_rust_gp` wrapper\n(existing `pyhecke_native.chi_q_via_gp`). End-to-end wall 28.96s -> 12.62s\n(2.3x).\n\n**Remaining symbolic cost = the mu_p-isotypic block decomposition**\n`chi_lambda_mu_p_contributions` (cProfile: ~24.9s cumulative on the\npre-port sweep). This has **no Rust equivalent**: `chi_q_via_gp` returns\nthe *total* character, not the per-mu_p contributions\n`Tr[B_p[mu_p] · M_pp[mu_p] · B_n[mu_p]]`. It stays pure-sympy (Hoefsmit\nseminormal matrices, sub-block `.extract`, per-block `sp.cancel`).\n\n## Exact function to port\n\n`chi_lambda_mu_p_contributions(shape, word_left, bridge_sign, word_right,\nk_split, q)` in `computations/derived_chi_catalogue_matrix_m.py`\n(lines ~437-501). It:\n1. builds the seminormal generators `seminormal_matrices_qrat(shape, q)`,\n2. forms `B_p = word_to_matrix(word_left)`, `M = get_sigma(k_split,...)`,\n   `B_n = word_to_matrix(word_right)` (all dim×dim, sp.cancel per multiply),\n3. groups SYTs by `mu_p = syt_first_k_shape(T, k_split)`\n   (`group_syts_by_mu_p`),\n4. for each mu_p: `Tr[ B_p.extract(idxs,idxs) · M.extract · B_n.extract ]`.\n\n## hecke-engine entry point to ADD\n\n`tools/hecke-engine/src/seminormal.rs` (or a new `chi_mu_p.rs`):\n\n```\npub fn chi_mu_p_contributions_gp(\n    shape: &[usize],\n    word_left:  &[(i32, usize)],   // (sign, gen_1based)\n    bridge_sign: i32,\n    word_right: &[(i32, usize)],\n    k_split: usize,\n) -> Vec<(Vec<usize>, Vec<(i32, String)>)>   // (mu_p, Laurent coeffs)\n```\n\n- Reuse the existing seminormal-block machinery already backing\n  `chi_q_via_gp` / `chi_via_gp_hoefsmit` (Hoefsmit natural form, exact\n  `BigRational` entries; the total character is already exact-integer, so\n  each mu_p block-trace is an exact Laurent poly too).\n- Enumerate SYTs and their `first_k_shape` in Rust (there is already SYT\n  enumeration behind `chi_q_via_gp`); build the sub-block trace with\n  `num_rational::BigRational`, collect the integer Laurent poly per mu_p.\n- **One FFI call per (shape, split-word)** — whole-compute granularity\n  (compute-author §2.1). Do NOT cross the boundary per mu_p or per entry.\n\n## pyhecke-native FFI signature (§2.3)\n\n`tools/pyhecke-native/src/lib.rs`, mirroring `chi_q_via_gp`:\n\n```\n#[pyfunction]\nfn chi_mu_p_contributions_gp(\n    shape: Vec<usize>,\n    word_left: Vec<(i32, usize)>,\n    bridge_sign: i32,\n    word_right: Vec<(i32, usize)>,\n    k_split: usize,\n) -> PyResult<Vec<(Vec<usize>, Vec<(i32, String)>)>>\n```\n\nReturns `[(mu_p_partition, [(half_exp_key, coeff_str), ...]), ...]`.\nPython reassembles each mu_p Laurent list to a sympy Expr exactly as\n`chi_rust_at_qval` does (half-exponent key convention: math q-exp =\nd_int/2). Minor version bump on pyhecke-native (new public API).\nBuild: `maturin build --release` + `pip install` the wheel (§4.3;\n`cargo`/`maturin` ship in the sandbox — do NOT `lake build`).\n\n## Cross-check harness (mandatory, 40+ digits)\n\nExtend `computations/derived_chi_catalogue_rust_gp_crosscheck.py`:\nfor each (shape, split-word), assert the Rust per-mu_p contributions\nequal the pure-Python `chi_lambda_mu_p_contributions` dict —\n`sp.cancel(py[mu_p] - rust[mu_p]) == 0` per mu_p — AND the summed\ncharacter matches `chi_q_via_gp`. Both exact-integer => exact agreement\n(digits=inf); the 40-digit q0 floor is the compute-author bar. This is a\n§3 algebraic preflight on the block-trace identity before shipping.\n\n## Why >1 session\n\nRequires new Rust: SYT-restriction/first_k_shape enumeration + per-mu_p\nBigRational sub-block trace inside hecke-engine, a new pyhecke-native\nbinding, a wheel rebuild, and the extended cross-check. The total-character\nport (this branch) was fast only because `chi_q_via_gp` already existed;\nthe mu_p variant does not, so it is genuinely new kernel work.\n\n## Cheaper alternative (record, do not silently adopt)\n\nThe decomposition IDENTITY (direct == factored) could instead be validated\nat enough EXACT-RATIONAL q sample points (q0 + a few integer probes >\nLaurent degree) rather than symbolically — Test 8 already shows numerical-q\nmu_p is ~17-27x faster and consistent. A Laurent-poly identity holding at >\n(deg+1) distinct exact-rational points IS a proof. This needs NO Rust but\nis a numerical-sampling change, not a Rust port; note it as an option, keep\nthe Rust kernel as the canonical route.\n\nIn-progress in Round 101 PR litlfred/qou#8450.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bi43/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bi43--port-plan-mu-p-isotypic-chi-block-decomposition-to.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bi43--port-plan-mu-p-isotypic-chi-block-decomposition-to.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bi43</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T18:30:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context</h2>
+<p>Follow-up to the Rust-GP port on branch
+<code>claude/rust-port-chi-catalogue-2026-08-02</code> (commits aec7f04b, 5aafbc85).
+That port moved the <strong>total-character</strong> <code>direct</code> reference in
+<code>computations/derived_chi_catalogue_matrix_m.py</code> Tests 5/6/7 to the Rust
+Geck–Pfeiffer engine via the new <code>chi_lambda_via_rust_gp</code> wrapper
+(existing <code>pyhecke_native.chi_q_via_gp</code>). End-to-end wall 28.96s -> 12.62s
+(2.3x).</p>
+<p><strong>Remaining symbolic cost = the mu_p-isotypic block decomposition</strong>
+<code>chi_lambda_mu_p_contributions</code> (cProfile: ~24.9s cumulative on the
+pre-port sweep). This has <strong>no Rust equivalent</strong>: <code>chi_q_via_gp</code> returns
+the <em>total</em> character, not the per-mu_p contributions
+<code>Tr[B_p[mu_p] · M_pp[mu_p] · B_n[mu_p]]</code>. It stays pure-sympy (Hoefsmit
+seminormal matrices, sub-block <code>.extract</code>, per-block <code>sp.cancel</code>).</p>
+<h2>Exact function to port</h2>
+<p><code>chi_lambda_mu_p_contributions(shape, word_left, bridge_sign, word_right, k_split, q)</code> in <code>computations/derived_chi_catalogue_matrix_m.py</code>
+(lines ~437-501). It:</p>
+<ol>
+<li>builds the seminormal generators <code>seminormal_matrices_qrat(shape, q)</code>,</li>
+<li>forms <code>B_p = word_to_matrix(word_left)</code>, <code>M = get_sigma(k_split,...)</code>,
+<code>B_n = word_to_matrix(word_right)</code> (all dim×dim, sp.cancel per multiply),</li>
+<li>groups SYTs by <code>mu_p = syt_first_k_shape(T, k_split)</code>
+(<code>group_syts_by_mu_p</code>),</li>
+<li>for each mu_p: <code>Tr[ B_p.extract(idxs,idxs) · M.extract · B_n.extract ]</code>.</li>
+</ol>
+<h2>hecke-engine entry point to ADD</h2>
+<p><code>tools/hecke-engine/src/seminormal.rs</code> (or a new <code>chi_mu_p.rs</code>):</p>
+<pre><code>pub fn chi_mu_p_contributions_gp(
+    shape: &#x26;[usize],
+    word_left:  &#x26;[(i32, usize)],   // (sign, gen_1based)
+    bridge_sign: i32,
+    word_right: &#x26;[(i32, usize)],
+    k_split: usize,
+) -> Vec&#x3C;(Vec&#x3C;usize>, Vec&#x3C;(i32, String)>)>   // (mu_p, Laurent coeffs)
+</code></pre>
+<ul>
+<li>Reuse the existing seminormal-block machinery already backing
+<code>chi_q_via_gp</code> / <code>chi_via_gp_hoefsmit</code> (Hoefsmit natural form, exact
+<code>BigRational</code> entries; the total character is already exact-integer, so
+each mu_p block-trace is an exact Laurent poly too).</li>
+<li>Enumerate SYTs and their <code>first_k_shape</code> in Rust (there is already SYT
+enumeration behind <code>chi_q_via_gp</code>); build the sub-block trace with
+<code>num_rational::BigRational</code>, collect the integer Laurent poly per mu_p.</li>
+<li><strong>One FFI call per (shape, split-word)</strong> — whole-compute granularity
+(compute-author §2.1). Do NOT cross the boundary per mu_p or per entry.</li>
+</ul>
+<h2>pyhecke-native FFI signature (§2.3)</h2>
+<p><code>tools/pyhecke-native/src/lib.rs</code>, mirroring <code>chi_q_via_gp</code>:</p>
+<pre><code>#[pyfunction]
+fn chi_mu_p_contributions_gp(
+    shape: Vec&#x3C;usize>,
+    word_left: Vec&#x3C;(i32, usize)>,
+    bridge_sign: i32,
+    word_right: Vec&#x3C;(i32, usize)>,
+    k_split: usize,
+) -> PyResult&#x3C;Vec&#x3C;(Vec&#x3C;usize>, Vec&#x3C;(i32, String)>)>>
+</code></pre>
+<p>Returns <code>[(mu_p_partition, [(half_exp_key, coeff_str), ...]), ...]</code>.
+Python reassembles each mu_p Laurent list to a sympy Expr exactly as
+<code>chi_rust_at_qval</code> does (half-exponent key convention: math q-exp =
+d_int/2). Minor version bump on pyhecke-native (new public API).
+Build: <code>maturin build --release</code> + <code>pip install</code> the wheel (§4.3;
+<code>cargo</code>/<code>maturin</code> ship in the sandbox — do NOT <code>lake build</code>).</p>
+<h2>Cross-check harness (mandatory, 40+ digits)</h2>
+<p>Extend <code>computations/derived_chi_catalogue_rust_gp_crosscheck.py</code>:
+for each (shape, split-word), assert the Rust per-mu_p contributions
+equal the pure-Python <code>chi_lambda_mu_p_contributions</code> dict —
+<code>sp.cancel(py[mu_p] - rust[mu_p]) == 0</code> per mu_p — AND the summed
+character matches <code>chi_q_via_gp</code>. Both exact-integer => exact agreement
+(digits=inf); the 40-digit q0 floor is the compute-author bar. This is a
+§3 algebraic preflight on the block-trace identity before shipping.</p>
+<h2>Why >1 session</h2>
+<p>Requires new Rust: SYT-restriction/first_k_shape enumeration + per-mu_p
+BigRational sub-block trace inside hecke-engine, a new pyhecke-native
+binding, a wheel rebuild, and the extended cross-check. The total-character
+port (this branch) was fast only because <code>chi_q_via_gp</code> already existed;
+the mu_p variant does not, so it is genuinely new kernel work.</p>
+<h2>Cheaper alternative (record, do not silently adopt)</h2>
+<p>The decomposition IDENTITY (direct == factored) could instead be validated
+at enough EXACT-RATIONAL q sample points (q0 + a few integer probes >
+Laurent degree) rather than symbolically — Test 8 already shows numerical-q
+mu_p is ~17-27x faster and consistent. A Laurent-poly identity holding at >
+(deg+1) distinct exact-rational points IS a proof. This needs NO Rust but
+is a numerical-sampling change, not a Rust port; note it as an option, keep
+the Rust kernel as the canonical route.</p>
+<p>In-progress in Round 101 PR litlfred/qou#8450.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

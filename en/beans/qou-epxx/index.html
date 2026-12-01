@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness) (qou-epxx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-epxx",
+  "dcterms:title": "raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T14:28:50Z",
+  "dcterms:modified": "2026-11-27T14:18:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md"
+  },
+  "dcterms:description": "Picked up 2026-09-26 as exemption-covered drain work while PR #7457 waits on\nmerge permission. Capped at the idle policy's budget rather than opened as a\ncampaign: the drain queue is **975 witnesses / 25,396 fields** live (see §0).\n\n## 0. Quote the AUDIT, not the baseline file — they disagree by design\n\n`raw-float64-baseline.json` lists **1003 files / 30,985 fields**; the live\naudit reports **975 / 25,396**. Both are right about different questions: the\naudit splits out three declared carve-outs the baseline file does not —\n`deprecated-f64` (**91,732** fields in 6 witnesses), `f64-integrator` (65 in 3),\nand `runtime-duration` (125 in 62, a reclassification not a drain). I quoted the\nbaseline number first and corrected it; do not repeat that.\n\n## 1. The ratchet counts NON-INTEGRAL floats only — confirmed independently\n\nEight 1-field baseline entries were scanned. Each carries 1-4 raw floats but\nexactly **one non-integral** float, matching its baseline count of 1 every time.\nSo `1.0` / `0.0` / `10.0` are invisible to the ratchet by design.\n\nThat corroborates, from the other direction, the `braid_encoding_audit` finding\nrecorded on `qou-ejfy`: its 6 warned `word_cd` floats are `1.0`/`0.0`, which is\nwhy the producer's guard warns while the ratchet reports the file clean. **Two\ncorrect tools, different rules — not a contradiction.**\n\nIt also means a whole class in the queue is NOT drainable-by-precision: of the\neight, five were authored 4-sig-fig literals (`expected = 17.4`, `120.6`,\n`0.7587`, `tolerance = 10.0`). An `mpf` cast on those buys nothing; they are a\nserialization-style question, not a precision one. Do not spend drain budget\non them.\n\n## 2. FIX A — `computations/probes/bn_minus_bp_brane_tower_parity_probe.py`\n\nLine 252 passed `float(qp)` into `_emit_witness`, which wrote it verbatim to\n`substrate.q0_proton`. `qp = mpf(str(q_at()))` under `set_compute_dps()`, so it\ncarries the full 60-digit proton pin and the cast kept 16:\n\n    stored   1.1099785827513808\n    true     1.10997858275138080759166909561076887987449912187357873607281\n\n**~44 digits, and this one is exemption 1 proper.** Fixed by carrying the mpf\nand serializing once with `_precision.fmt` at the emit site.\n\n### The trap that nearly went the wrong way, recorded because it is general\n\nThe obvious repair — wrap the existing float in `fmt()` — is **worse than the\ndefect**:\n\n    fmt(float(qp))  = 1.10997858275138083783417641825508326292037963867187500000000\n    fmt(qp)         = 1.10997858275138080759166909561076887987449912187357873607281\n                                   ^ diverge at the 17th significant digit\n\nIt pads a binary64 value to 60 digits, manufacturing **44 wrong ones**, i.e. it\ndrains the raw-float64 ratchet straight into the float64-PADDING ratchet\n(`qou-3jwy`). Carry the mpf to the emit site; never `fmt()` a float.\n\nI also reached the opposite wrong conclusion first, and the cause is worth\nknowing: measuring `q_at()` in a bare harness **without `set_compute_dps()`**\nreturns ~15 digits, which reads as \"the cast loses nothing, and fmt would pad\".\nBoth halves of that are artifacts of the harness. **Measure a producer's\nconstants under the producer's own precision setup.**\n\n## 3. FIX B — `computations/atom_vhyp_bar_trace_test.py`\n\nLines 51 and 54 cast three `codata_constants` mpf values to float:\n\n    M_E  = float(_M_E)                                   # CAL-1\n    AME_B = {... float(AME_B_DEUTERON_MEV_VALIDATION) ...}\n\nBoth feed the arithmetic at lines ~87-88 (`B / (M_E * BP)`), so these are\ncomputations in binary64, not displays — AGENTS.md permits `float(x)` only\ninside an f-string. Fixed by dropping all three casts; `B_AME_MeV` now\nserializes via `mp.nstr(B, 18)` like its sibling fields.\n\n### I claimed this loses nothing, and that was WRONG — the test was wrong\n\nI first compared `str(v)` against `repr(float(v))`. Both render `2.2245662`, so\nthe DECIMAL RENDERINGS agree and it reads as an exact round-trip. Comparing the\n**values** — `mpf(str(v)) == mpf(float(v))` — is False for all three:\n\n    M_E_MEV (CAL-1)   rel err 1.74e-17\n    AME_B_DEUTERON    rel err 2.78e-17\n    AME_B_TRITIUM     rel err 2.53e-17\n\n**Scope it honestly:** ~2e-17 is *below* the L1 1 ppQ (1e-15) target, so this is\nnot claimed to threaten L1. It is a float64 path in a computation, which the\nrule forbids outright, and `M_E` is CAL-1 — the constant that fixes the MeV\nunit. That is reason enough not to round it on the way in; it is not a dramatic\nnumber and should not be reported as one.\n\n## 4. 🛑 NEITHER WITNESS IS REGENERATED, and for FIX B the reason is a finding\n\nRe-running `atom_vhyp_bar_trace_test` moved `tr_M_q0` **1.33178248330425462 →\n1.45469928113235984 — 9.2 %**. My change cannot do that: `tr_M(Z, N, q)` reads\nneither `M_E` nor `AME_B`.\n\n**Verified by reverting my source change and re-running `main` unmodified: it\nproduces 1.45469928113235984, byte-identical to the fixed version.** So the 9.2 %\nis entirely pre-existing **import-cone drift** and the committed witness is\nstale — the producer's own source is not what moved.\n\nThe committed witness is dated **2026-06-22**, the same date as\n`derive-binding-bond-type`'s, whose 4x drift I recorded this morning on\n`qou-7xa5` — also cone drift, also invisible to a `git diff <producer>`. **Two\nwitnesses, same date, same class**, which suggests a cone-wide event in that\nwindow rather than two coincidences. Not chased here; worth a scoped look.\n\nIts internal cross-check was already failing before any of this: the hardcoded\ncatalogue `TRM_Q0_WITNESS[\"deuteron\"] = 1.3317821792991125...` disagrees with\neven the *committed* `1.33178248330425462` at the 7th digit.\n\nSo: **source fixes only, no witness commits.** Regenerating a derived artifact\nthat belongs to someone else's arc is not covered by either ASK-THE-OWNER\nexemption, and committing this one would publish a 9.2 % move I did not cause\nand cannot explain. The consequence is that the ratchet count does **not** drop\ntoday — the float64 path is removed for whoever regenerates next, for a reason\nof their own.\n\n## 5. What is NOT claimed\n\n- The drain queue is not measurably smaller. Two producers can no longer emit\n  float64; no witness was re-emitted.\n- The 9.2 % drift is *observed*, not diagnosed. I did not identify the cone\n  module responsible, and this bean does not assert one.\n- `qou-xwjs` (the qns probes) is a different file set and is untouched.\n\n\n---\n\n## 6. Gate-family triage (measuring only — no sweep started)\n\n`scripts/precision-gates.sh` on `main`, full family, ~3 min: **10 RED**. None is\nmine. Sized so the sweep-vs-tranche question is answerable rather than guessed:\n\n| gate | scope | shape |\n|---|---|---|\n| module-const precision | **LOSSY 1** (+41 padding-risk, 21 files) | one line |\n| mixed mpf/f64 -> serializer | 7 candidates, baseline 3, **4 over** | small |\n| q0-value drift | 207 stale under a 329 baseline, **NEW 5** | small |\n| never-raises-dps | 9 producers / 31 constructions | small |\n| import-time dps | **8 proven lossy** (+26 not provably so), 21 files | small tranche |\n| q0-anchor flip | ~24 `*_NO_REASON` of 1495 OK | annotation |\n| float64-padding | 75 occurrences, 29 values, 8 live files | medium |\n| q0-anchor refill | **drained 204** / NEW 188 | mixed — the 204 only need the baseline re-banked |\n| reference-literal | 113 TRUNCATED + **90 DIVERGENT** (\"agrees then DISAGREES — WRONG, not short\") across 100+ files | sweep |\n| witness-value copy | 222 NARROW in 148 files | sweep |\n\nSo roughly **5 small / 2 medium-mixed / 2 genuine sweeps**. The two sweeps are\nwhat ASK-THE-OWNER gates; the small ones are individually exemption-1 shaped.\nNothing here is claimed to be a defect until its own file is read — this is a\nsizing pass.\n\n## 7. 🛑 `rev_e_infinity_g1_bottom_edge_cap_probe` — fix IDENTIFIED, NOT VERIFIED\n\nThe module-const LOSSY row is `deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168`:\n\n    RECORDED_DIFF = mp.mpf(\"0.0198162676389039602300948111946348416306\")\n\na 40-digit literal, and the file **never imports or calls `set_compute_dps` at\nall** — so it builds its constants, and runs its whole comparison, at mpmath's\ndefault `mp.dps = 15`. Measured:\n\n    literal          0.0198162676389039602300948111946348416306\n    built at dps=15  0.0198162676389039595081786870878204354085...\n                                      ^ diverges at the 18th significant digit\n    rel err 3.64e-17\n\nReal, and **below the L1 1 ppQ (1e-15) target** — not a claim that L1 was\nthreatened.\n\n**Blast radius is zero external consumers**: the only two references to this\nprobe in the repo are the file itself and its own witness. That makes it the\ncleanest exemption-1 target in the family (\"raising `mp.dps` where it was\nsilently truncating\" is the directive's own wording).\n\n**But the fix is NOT in the branch, because I could not verify it.** Adding\n`set_compute_dps()` at module scope moves the probe from 15 dps to 70 — a real\nbehavioural change to every number it computes, not a serialization tweak. The\nrun to see that movement **did not complete**: killed silently after ~19 min\nwith the log frozen at 7 lines (last line `G1a/G1b/G1c vary the bottom row\ncap`), no witness written (mtime unchanged at 2026-09-19). Per the long-compute\ndiscipline a silent stop is treated as a crash, not a success, so the edit was\nreverted rather than committed unverified.\n\n**Next agent:** the diagnosis and the measurement above stand; what is missing\nis one completed run. Launch with `-u` and a teed log, budget well over 20 min,\nand expect the witness's numbers to move — that movement is the intended effect\nand is explainable (15 -> 70 dps), unlike the three cone-drift cases in §4.\nNote the witness is hand-rolled (no `WitnessBuilder`, so no `scriptHash` /\n`engine` / `durationMs`), so staleness detection does not cover it.\n\n## 8. Branch relocated by the `.beans/` -> `beans/defs/` move\n\n`main` `58a1f3231c` (bean `qou-utbr`) moved the bean store, which turned this\nbranch's bean ADD into a `CONFLICT (file location)` against the renamed\ndirectory — structural, not textual. Rebased onto `6957def215` and resolved by\naccepting git's own rename detection into `beans/defs/`; `beans/beans.json`\ndeclares DIRECTORIES rather than individual beans, so no index row was needed.\nVerified afterwards: no file left under the old `.beans/` path, both source\nfixes intact, `merge-tree` exit 0.\n\n\n---\n\n## 9. `mixed mpf/f64 -> serializer` is RED on FOUR FALSE POSITIVES — verdicted 7/7\n\nTook the smallest gate tranche from §6 and verdicted every candidate. The gate\nreports **7 candidates / baseline 3 / 4 OVER**, and the audit itself says these\nare \"CANDIDATES for an agent verdict, not proved defects\". Result: **3 real, 4\nfalse**, and the 3 real ones ARE the baseline.\n\n### The 4 false positives\n\n| site | why it is not a defect |\n|---|---|\n| `binding_rotation_phase_lead.py:196` and `:197` | `rs = [rho[i] …]` are **mpf**, so `max(rs)/min(rs)` stays mpf and `fmt(spread)` is correct. The audit cannot see that max/min over mpf is mpf. |\n| `borromean-axial-coupling.py:384` | `_gap_rec = getattr(lp, \"gap_recomputed_str\", None)` — the `_str` suffix is real (`he3_pairknot_composite_lp_probe.py:258` groups it with `residual_primal_str` / `residual_dual_str`, the string serializations of LP duals), so `mpf(_gap_rec)` is `mpf(str)`, exact. An untyped `getattr()` is being read as float64. |\n| `probes/nucleon_h3_marshalling_divergence_probe.py:242` | the named taint source is `mp.fsum(...)`, which returns **mpf**, over terms that are `mp.mpf(str(...))`. |\n\n**The `binding_rotation_phase_lead` pair is the one to notice: the audit is\nre-flagging an ALREADY-DRAINED site.** Lines 181-185 of that file carry a\ncomment recording its own prior fix — *\"NO `float()` HERE. `rho[i]` is an mpf;\n`float(rho[i])` truncated every spread below to binary64…\"*. A detector that\nre-flags the fix it prompted is worse than one that misses: it spends the next\nagent's budget re-deriving a settled verdict.\n\n### The 3 real ones are the baseline, and they are BLOCKED — do not \"fix\" them\n\n`qbeta/qbeta_habiro_taylor_investigation.py:235-237`. Real, and worse than a\nplain cast:\n\n    tr_p_num = float(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30))\n    \"tr_M_proton_at_q0\": mp.nstr(tr_p_num, 18)\n    delta_tr_num = tr_n_num - tr_p_num\n\nsympy computes at 30 digits, `float()` keeps ~16, the witness then asks for\n**18** — and the extra digits are WRONG, not merely absent. Demonstrated on a\nstand-in: `nstr(float, 18)` gives `1.33178217929911247` against the true\n`1.33178217929911251`. Plus `delta_tr_num` is a float64 subtraction of two\nnearby values.\n\n**They are already known and deliberately parked.** The baseline's own\n`_comment`: *\"Drained 28 -> 3 under bean `qou-65qv`. The residual 3 are all in\n`qbeta_habiro_taylor_investigation.py` and are BLOCKED, not unexamined: the\nfloat() fix there is correct and written, but re-running that producer\nregenerates its witness from convention C to convention D, which belongs to bean\n`qou-cds1`.\"* So my independent verdicts match the recorded ones exactly — which\nis the useful part of having done them blind.\n\n### Consequence\n\n**The gate's RED is entirely false positives.** The 3 genuine defects sit AT the\nbaseline (so they do not trip `--strict`); the 4 that trip it are all\nmisreadings. A blocking gate red on 4-for-4 false positives trains agents to\ndiscount it, which is how a real regression gets waved through.\n\n### One attempted fix, and it FAILED — recorded so it is not re-tried\n\n`y_lambda_wenzl_bridge_numeric` had no return annotation, and the audit's\nregistry is built from `-> mpf` / `-> float` annotations, so `y[λ]` read as\nunknown-typed. Annotating it `-> mp.mpf` (runtime-verified, committed, correct\non its own merits) **did not clear the `nucleon_h3_marshalling` flag**: measured\nbefore and after, registry 792 -> 793, candidates stayed 7, taint still\nattributed to `mp.fsum(` on L232.\n\nSo the cause is NOT the missing annotation. What is established is narrower and\nsharper: **the flag contradicts the audit's own spec**, whose line 49 classifies\n`mp.*(...)` as MPF. The mechanism is NOT established — a list-comprehension\nargument and a multi-line call shape are both consistent with what was observed,\nand neither was tested. The docstring on the annotated function now warns the\nnext agent off this route.\n\n**Not fixed here, and the reason is the ASK-THE-OWNER gate**: narrowing the\ndetector changes what a blocking gate reports corpus-wide, which is the\n\"changes numbers everyone quotes\" class rather than either exemption. Framed\nfor a decision instead.\n\n\n---\n\n## 10. 🛑 THE g1 RUN COMPLETED AND MY PREDICTION WAS WRONG\n\nThe run finished: **exit 0, 7/7 checks pass**, ~381 s, witness written. The\nprobe's own mathematical verdict is unchanged — *\"G1 is STILL OPEN\"*.\n\n**§7 and commit `8f2ba091b2` both predicted the witness would move**, on the\nreasoning that \"raising dps moves the probe from 15 to 70, which changes every\nnumber it computes\". **That is false.** Measured field-by-field against `HEAD`\nwith the ephemeral keys masked:\n\n    NON-ephemeral fields that moved: 0\n\nThe entire diff is **five lines**: `computedAt` plus four wall-clock `seconds`\n(452→381, 9→8, 28→24, 82→68). Not one numeric result changed.\n\n**Why, and it is the interesting part.** This probe computes on **exact integers\nat scale 1e-40** — its comparison is over integer row-profiles like\n`[1,1,2,2,2,2,1,1]`, so mpmath's working precision never entered the results at\nall. `RECORDED_DIFF` feeds only an internal boolean (`recorded_s_equal`), and a\nboolean does not flip at 1e-17. Corroborating this from the committed artifact\nrather than from my reasoning: `diff_at_break` already carried the full 40 digits\n**before** the fix, as an unchanged context line in the diff.\n\nSo the truncation at construction was real (3.64e-17, measured in §7) and its\neffect on published output is **nil, verified**. That is the best outcome a\nprecision fix can have — it means nothing downstream was silently leaning on the\ntruncation — but it is NOT what I said would happen, and the claim is withdrawn.\n\n**Contaminated by that wrong prediction, now corrected:** §7 of this bean, and\ncommit `8f2ba091b2`'s message. The commit stands (the source fix is right); its\nforecast does not.\n\n**The gate row is CLOSED.** `module_const_precision_audit.py` now reports\n`LOSSY: 0` (was 1), across 20 files (was 21). `PADDING_RISK` is unchanged at 41.\n\n**The witness is NOT committed.** The diff is provenance and timing only, which\nis exactly the churn `qou-v0t8` says not to commit — the same disposition as\n`braid_encoding_audit` in §\"merge-time verification\". Reverted; tree clean.\n\n## 11. STANDING DOWN from the `never-raises-dps` tranche — it is someone's arc\n\nScoped it as the natural sibling of §10 (same exemption-1 shape) and **did not\ntake it.** The gate is red on **4 NEW producers**, with `REGRESSED 0` and\n**42 files / +175 constructions already drained** — i.e. it is being actively and\nsuccessfully worked.\n\n- **`qou-fl9i` is `in-progress`**: *\"Raise 838 sub-canonical `mp.dps` sites to\n  `set_compute_dps()`\"*. That is this drain.\n- `qou-yh08` (`todo`): *\"952 sites set precision below OUTPUT_DPS=60\"*.\n- **3 of the 4 NEW files are already claimed** — `saddle_offset_zero_location_probe`\n  and `rho_binding_constancy_probe` by `qou-hgm6` (*\"three q0-stale probes compute\n  in float64 end-to-end — the literal cannot be drained without fixing that\n  first\"*), the latter also by `qou-840k`. Only\n  `flavor_split_pair_product_half_ceiling_probe` is unclaimed.\n\nAGENTS.md is explicit that mechanical work has ONE owner and must not be\noverlapped; the research-overlap relaxation covers open-outcome questions, which\nthis is not. Left alone.\n\n**Checked that §2/§3/§10 did not already overlap it**, since those are the same\nclass: none of `bn_minus_bp_brane_tower_parity`, `atom_vhyp_bar_trace_test`,\n`y_lambda_wenzl_bridge` or `rev_e_infinity_g1` is named in `qou-fl9i` or\n`qou-yh08`. The g1 site came from the **module-const** gate's LOSSY row, a\ndifferent gate from the never-raises-dps one.\n\n\n---\n\n## 12. MERGED — PR #7457, merge sha `be07fbd97f`, 8/8 replayed\n\nOwner gave explicit merge permission; `/prepare-merge-auto` run in full. Rebased\nonto `origin/main` @ `19387e8707` (9 commits on) and re-verified there:\n`module_const_precision` **LOSSY 0**, raw-float64 ratchet NEW 0 / REGRESSED 0\nexit 0, `atom_vhyp` exit 0, all four source fixes intact, tree clean.\n`verify-merge-replay.py`: **8 branch commits, 8 replayed, 0 MISSING.**\n\nThe two long producers were not re-run, and that was measured rather than\nwaved at: **main's 9 commits touched zero `computations/*.py`**, so neither\nimport cone moved and the pre-rebase runs (422 s and 381 s / 7-of-7) carry.\n\n## 13. 🛑 RETRACTED: the \"2026-06-22 cone-wide event\" — it is coincidence\n\nFour times today I noted that two of the drifted witnesses share a `computedAt`\nof 2026-06-22 and called it *\"suggestive of a cone-wide event\"*, each time\nflagged as not-diagnosed and not-asserted. **Now measured, and it is not\nsupported. Withdrawn.**\n\n**2026-06-22 is a below-average day, not a spike.** Across 3405 witnesses\ncarrying `computedAt` over 133 distinct dates:\n\n    mean per day        25.6\n    median per day       7\n    2026-06-22          20      -> rank 38 of 133\n    busiest day        393      (2026-08-23)\n\n**And the coincidence is unremarkable on its own terms:**\n\n    P(two random witnesses share a date)      = 0.0425   (1 in 23.5)\n    with 4 drifted witnesses -> 6 pairs,\n    EXPECTED same-date pairs                  = 0.255\n\nObserved: 1. That is a roughly one-in-four event — precisely the kind of\npattern an eye manufactures from noise, which is why it read as a signal.\n\n**One caveat against myself, in the direction that does NOT rescue the\nhypothesis.** The null above draws uniformly from all witnesses, and my four\nwere not random — they came from the drain queue and so skew toward OLD\nwitnesses. Old dates carry *fewer* witnesses each, which makes a chance\ncollision *less* likely, not more. So the correction is small and it pushes the\nwrong way for a rescue; the headline stands either way.\n\n**What is NOT retracted.** Every individual staleness finding holds and was\nverified per-file, by its own method:\n\n- `derive-binding-bond-type` 4x — `qou-7xa5`\n- `atom-vhyp-bar-trace-test` 9.2 % — verified by reverting my source and\n  re-running `main` unmodified (byte-identical)\n- `bn-minus-bp-brane-tower-parity` exact rationals — verified by `scriptHash`\n  mismatch against unmodified `main` (`66ce72dd10ba` vs `d7fd2ea82e62`)\n\nThe per-file drift is real. The **cluster** is not. Do not go looking for a\ncommon upstream cause on the strength of the date; there is nothing there to\nfind, and anyone who follows that thread is spending a session on a 1-in-4\ncoincidence I put in a PR body.\n\n**Contaminated, and corrected here:** PR #7457 §4 (merged, so the body now\ncarries a claim this supersedes), the `qou-epxx` §4 table, and two commit\nmessages. This bean entry is the correction of record.\n\n\n## 2026-09-27 — item (d): I REVERSED MY OWN RECOMMENDATION. Do not narrow the detector.\n\nOwner instruction \"resolve issues\". I had reported the mixed-arithmetic gate's RED\nas **4-for-4 false positives** and recommended narrowing it. **That recommendation\nis withdrawn.** Re-verdicting the same four, I reversed twice in one sitting:\n\n1. false positives (original claim, verdicted blind);\n2. → TRUE positives, on finding explicit `float()` casts at\n   `binding_rotation_phase_lead.py:133-136`;\n3. → false positives *for the reason I first gave*, on measuring that\n   `mpf(str(float(v)))` round-trips EXACTLY (rel_err **0.0** on all four AME\n   constants — they carry ≤ 9 significant digits, far under 17).\n\n**But the gate was right anyway, for a reason none of the three verdicts saw.**\nThat file has TWO consumers of `AME[iso]` and they behave oppositely:\n\n    line 196  rho = mpf(str(AME[iso])) / vals[iso]     <- str() heals the cast\n    line 247  strong_channel_rho(..., AME[iso], ...)   <- passed RAW\n\nThe second passes a binary64 straight into the arithmetic. The cast was safe only\nwhere a `str()` happened to sit below it. **Fixed** — casts dropped, exemption 1.\n\nCounter-intuitive and I nearly wrote it backwards: on the `mpf(str(...))` path the\n`float()` detour was *cleaner* than passing the mpf, since `str(<9-digit float>)`\nis exact while `str(<70-dps mpf>)` re-rounds. That is why `spread_pct` moves.\n\n**Witness movement, honestly:** 16 fields. `d0_strong_channel/*` is the real fix\n(the line-247 path). `aggregations/*/spread_pct` and `A3_pair_spread_pct` move at\n~the 50th significant digit of a 60-digit serialization — **AT THE FLOOR**, not\nclaimed as an accuracy gain. Plus `/commitSha` (provenance). Assertion still\npasses; producer exit 0.\n\n**RESULT: candidates 7 → 5, OVER baseline 4 → 2.** Both\n`binding_rotation_phase_lead` rows cleared **at the root**, not by widening a\ncarve-out. Baseline NOT raised (baselines drain, never grow).\n\n### The remaining 2 over-baseline rows — both verdicted FALSE POSITIVE\n\n* `borromean-axial-coupling.py:384` — `mp.mpf(getattr(lp, \"gap_recomputed_str\"))`.\n  `lp_dual_solver.py:86` declares `gap_recomputed_str: Optional[str] = None`, so\n  it is a **string** and `mp.mpf(<str>)` parses exactly. Taint inherited from the\n  `lp` object. Blind spot: `getattr(obj, \"<…_str>\")` yields a string.\n* `nucleon_h3_marshalling_divergence_probe.py:242` — `mp.fsum([...])` whose cone\n  includes `marshal_to_chi_lambda_braid(chain, float(h))`. **Settled:**\n  that marshaller returns `List[Tuple[int, int]]` — integer `(sign, gen)` pairs —\n  and `h_val` only feeds a discrete four-way `classify_crossing`. No float64\n  reaches the arithmetic. Blind spot: the detector propagates taint from a call's\n  ARGUMENTS without consulting the callee's RETURN type, though it already keeps a\n  registry of 793 `-> float` / `-> mpf` annotations that could answer it.\n\n  Separate risk class, noted and NOT this gate's business: a binary64 `h` could in\n  principle flip a borderline `classify_crossing` verdict. That is a discrete\n  misclassification changing a sign by ±1, not a lost digit. Unmeasured.\n\n### Also correcting a specific claim of mine\n\nI wrote that the `mp.fsum` flag \"contradicts the audit's own spec (line 49\nclassifies `mp.*(...)` as MPF)\". **It does not.** Line 249 makes `mp.*(...)`\ntaint-**propagating** rather than taint-clearing, which is more correct than the\nprose spec; the fsum's taint arrives through its arguments.\n\n### Why the detector question goes back to the owner\n\nThe three narrowings the evidence actually supports are (i) `str(<Subscript>)`\nround-trip, (ii) `getattr(…, \"*_str\")` is a string, (iii) consult the callee's\nreturn annotation. (iii) is the cleanest and reuses machinery already present.\nBut a recommendation to narrow a **BLOCKING** precision gate, resting on a verdict\nI got wrong twice in one sitting, is not one I stand behind — narrowing it would\nhave hidden the line-247 path this arc just fixed. **Owner's call.**\n\nCommit `49df609730`.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-26: \"beans(qou-epxx): the g1 run completed and REFUTED my own prediction -- zero numbers moved\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-epxx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-epxx</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T14:28:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:30Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Picked up 2026-09-26 as exemption-covered drain work while PR #7457 waits on
+merge permission. Capped at the idle policy's budget rather than opened as a
+campaign: the drain queue is <strong>975 witnesses / 25,396 fields</strong> live (see §0).</p>
+<h2>0. Quote the AUDIT, not the baseline file — they disagree by design</h2>
+<p><code>raw-float64-baseline.json</code> lists <strong>1003 files / 30,985 fields</strong>; the live
+audit reports <strong>975 / 25,396</strong>. Both are right about different questions: the
+audit splits out three declared carve-outs the baseline file does not —
+<code>deprecated-f64</code> (<strong>91,732</strong> fields in 6 witnesses), <code>f64-integrator</code> (65 in 3),
+and <code>runtime-duration</code> (125 in 62, a reclassification not a drain). I quoted the
+baseline number first and corrected it; do not repeat that.</p>
+<h2>1. The ratchet counts NON-INTEGRAL floats only — confirmed independently</h2>
+<p>Eight 1-field baseline entries were scanned. Each carries 1-4 raw floats but
+exactly <strong>one non-integral</strong> float, matching its baseline count of 1 every time.
+So <code>1.0</code> / <code>0.0</code> / <code>10.0</code> are invisible to the ratchet by design.</p>
+<p>That corroborates, from the other direction, the <code>braid_encoding_audit</code> finding
+recorded on <code>qou-ejfy</code>: its 6 warned <code>word_cd</code> floats are <code>1.0</code>/<code>0.0</code>, which is
+why the producer's guard warns while the ratchet reports the file clean. <strong>Two
+correct tools, different rules — not a contradiction.</strong></p>
+<p>It also means a whole class in the queue is NOT drainable-by-precision: of the
+eight, five were authored 4-sig-fig literals (<code>expected = 17.4</code>, <code>120.6</code>,
+<code>0.7587</code>, <code>tolerance = 10.0</code>). An <code>mpf</code> cast on those buys nothing; they are a
+serialization-style question, not a precision one. Do not spend drain budget
+on them.</p>
+<h2>2. FIX A — <code>computations/probes/bn_minus_bp_brane_tower_parity_probe.py</code></h2>
+<p>Line 252 passed <code>float(qp)</code> into <code>_emit_witness</code>, which wrote it verbatim to
+<code>substrate.q0_proton</code>. <code>qp = mpf(str(q_at()))</code> under <code>set_compute_dps()</code>, so it
+carries the full 60-digit proton pin and the cast kept 16:</p>
+<pre><code>stored   1.1099785827513808
+true     1.10997858275138080759166909561076887987449912187357873607281
+</code></pre>
+<p><strong>~44 digits, and this one is exemption 1 proper.</strong> Fixed by carrying the mpf
+and serializing once with <code>_precision.fmt</code> at the emit site.</p>
+<h3>The trap that nearly went the wrong way, recorded because it is general</h3>
+<p>The obvious repair — wrap the existing float in <code>fmt()</code> — is <strong>worse than the
+defect</strong>:</p>
+<pre><code>fmt(float(qp))  = 1.10997858275138083783417641825508326292037963867187500000000
+fmt(qp)         = 1.10997858275138080759166909561076887987449912187357873607281
+                               ^ diverge at the 17th significant digit
+</code></pre>
+<p>It pads a binary64 value to 60 digits, manufacturing <strong>44 wrong ones</strong>, i.e. it
+drains the raw-float64 ratchet straight into the float64-PADDING ratchet
+(<code>qou-3jwy</code>). Carry the mpf to the emit site; never <code>fmt()</code> a float.</p>
+<p>I also reached the opposite wrong conclusion first, and the cause is worth
+knowing: measuring <code>q_at()</code> in a bare harness <strong>without <code>set_compute_dps()</code></strong>
+returns ~15 digits, which reads as "the cast loses nothing, and fmt would pad".
+Both halves of that are artifacts of the harness. <strong>Measure a producer's
+constants under the producer's own precision setup.</strong></p>
+<h2>3. FIX B — <code>computations/atom_vhyp_bar_trace_test.py</code></h2>
+<p>Lines 51 and 54 cast three <code>codata_constants</code> mpf values to float:</p>
+<pre><code>M_E  = float(_M_E)                                   # CAL-1
+AME_B = {... float(AME_B_DEUTERON_MEV_VALIDATION) ...}
+</code></pre>
+<p>Both feed the arithmetic at lines ~87-88 (<code>B / (M_E * BP)</code>), so these are
+computations in binary64, not displays — AGENTS.md permits <code>float(x)</code> only
+inside an f-string. Fixed by dropping all three casts; <code>B_AME_MeV</code> now
+serializes via <code>mp.nstr(B, 18)</code> like its sibling fields.</p>
+<h3>I claimed this loses nothing, and that was WRONG — the test was wrong</h3>
+<p>I first compared <code>str(v)</code> against <code>repr(float(v))</code>. Both render <code>2.2245662</code>, so
+the DECIMAL RENDERINGS agree and it reads as an exact round-trip. Comparing the
+<strong>values</strong> — <code>mpf(str(v)) == mpf(float(v))</code> — is False for all three:</p>
+<pre><code>M_E_MEV (CAL-1)   rel err 1.74e-17
+AME_B_DEUTERON    rel err 2.78e-17
+AME_B_TRITIUM     rel err 2.53e-17
+</code></pre>
+<p><strong>Scope it honestly:</strong> ~2e-17 is <em>below</em> the L1 1 ppQ (1e-15) target, so this is
+not claimed to threaten L1. It is a float64 path in a computation, which the
+rule forbids outright, and <code>M_E</code> is CAL-1 — the constant that fixes the MeV
+unit. That is reason enough not to round it on the way in; it is not a dramatic
+number and should not be reported as one.</p>
+<h2>4. 🛑 NEITHER WITNESS IS REGENERATED, and for FIX B the reason is a finding</h2>
+<p>Re-running <code>atom_vhyp_bar_trace_test</code> moved <code>tr_M_q0</code> <strong>1.33178248330425462 →
+1.45469928113235984 — 9.2 %</strong>. My change cannot do that: <code>tr_M(Z, N, q)</code> reads
+neither <code>M_E</code> nor <code>AME_B</code>.</p>
+<p><strong>Verified by reverting my source change and re-running <code>main</code> unmodified: it
+produces 1.45469928113235984, byte-identical to the fixed version.</strong> So the 9.2 %
+is entirely pre-existing <strong>import-cone drift</strong> and the committed witness is
+stale — the producer's own source is not what moved.</p>
+<p>The committed witness is dated <strong>2026-06-22</strong>, the same date as
+<code>derive-binding-bond-type</code>'s, whose 4x drift I recorded this morning on
+<code>qou-7xa5</code> — also cone drift, also invisible to a <code>git diff &#x3C;producer></code>. <strong>Two
+witnesses, same date, same class</strong>, which suggests a cone-wide event in that
+window rather than two coincidences. Not chased here; worth a scoped look.</p>
+<p>Its internal cross-check was already failing before any of this: the hardcoded
+catalogue <code>TRM_Q0_WITNESS["deuteron"] = 1.3317821792991125...</code> disagrees with
+even the <em>committed</em> <code>1.33178248330425462</code> at the 7th digit.</p>
+<p>So: <strong>source fixes only, no witness commits.</strong> Regenerating a derived artifact
+that belongs to someone else's arc is not covered by either ASK-THE-OWNER
+exemption, and committing this one would publish a 9.2 % move I did not cause
+and cannot explain. The consequence is that the ratchet count does <strong>not</strong> drop
+today — the float64 path is removed for whoever regenerates next, for a reason
+of their own.</p>
+<h2>5. What is NOT claimed</h2>
+<ul>
+<li>The drain queue is not measurably smaller. Two producers can no longer emit
+float64; no witness was re-emitted.</li>
+<li>The 9.2 % drift is <em>observed</em>, not diagnosed. I did not identify the cone
+module responsible, and this bean does not assert one.</li>
+<li><code>qou-xwjs</code> (the qns probes) is a different file set and is untouched.</li>
+</ul>
+<hr>
+<h2>6. Gate-family triage (measuring only — no sweep started)</h2>
+<p><code>scripts/precision-gates.sh</code> on <code>main</code>, full family, ~3 min: <strong>10 RED</strong>. None is
+mine. Sized so the sweep-vs-tranche question is answerable rather than guessed:</p>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>scope</th>
+<th>shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>module-const precision</td>
+<td><strong>LOSSY 1</strong> (+41 padding-risk, 21 files)</td>
+<td>one line</td>
+</tr>
+<tr>
+<td>mixed mpf/f64 -> serializer</td>
+<td>7 candidates, baseline 3, <strong>4 over</strong></td>
+<td>small</td>
+</tr>
+<tr>
+<td>q0-value drift</td>
+<td>207 stale under a 329 baseline, <strong>NEW 5</strong></td>
+<td>small</td>
+</tr>
+<tr>
+<td>never-raises-dps</td>
+<td>9 producers / 31 constructions</td>
+<td>small</td>
+</tr>
+<tr>
+<td>import-time dps</td>
+<td><strong>8 proven lossy</strong> (+26 not provably so), 21 files</td>
+<td>small tranche</td>
+</tr>
+<tr>
+<td>q0-anchor flip</td>
+<td>~24 <code>*_NO_REASON</code> of 1495 OK</td>
+<td>annotation</td>
+</tr>
+<tr>
+<td>float64-padding</td>
+<td>75 occurrences, 29 values, 8 live files</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>q0-anchor refill</td>
+<td><strong>drained 204</strong> / NEW 188</td>
+<td>mixed — the 204 only need the baseline re-banked</td>
+</tr>
+<tr>
+<td>reference-literal</td>
+<td>113 TRUNCATED + <strong>90 DIVERGENT</strong> ("agrees then DISAGREES — WRONG, not short") across 100+ files</td>
+<td>sweep</td>
+</tr>
+<tr>
+<td>witness-value copy</td>
+<td>222 NARROW in 148 files</td>
+<td>sweep</td>
+</tr>
+</tbody>
+</table>
+<p>So roughly <strong>5 small / 2 medium-mixed / 2 genuine sweeps</strong>. The two sweeps are
+what ASK-THE-OWNER gates; the small ones are individually exemption-1 shaped.
+Nothing here is claimed to be a defect until its own file is read — this is a
+sizing pass.</p>
+<h2>7. 🛑 <code>rev_e_infinity_g1_bottom_edge_cap_probe</code> — fix IDENTIFIED, NOT VERIFIED</h2>
+<p>The module-const LOSSY row is <code>deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168</code>:</p>
+<pre><code>RECORDED_DIFF = mp.mpf("0.0198162676389039602300948111946348416306")
+</code></pre>
+<p>a 40-digit literal, and the file <strong>never imports or calls <code>set_compute_dps</code> at
+all</strong> — so it builds its constants, and runs its whole comparison, at mpmath's
+default <code>mp.dps = 15</code>. Measured:</p>
+<pre><code>literal          0.0198162676389039602300948111946348416306
+built at dps=15  0.0198162676389039595081786870878204354085...
+                                  ^ diverges at the 18th significant digit
+rel err 3.64e-17
+</code></pre>
+<p>Real, and <strong>below the L1 1 ppQ (1e-15) target</strong> — not a claim that L1 was
+threatened.</p>
+<p><strong>Blast radius is zero external consumers</strong>: the only two references to this
+probe in the repo are the file itself and its own witness. That makes it the
+cleanest exemption-1 target in the family ("raising <code>mp.dps</code> where it was
+silently truncating" is the directive's own wording).</p>
+<p><strong>But the fix is NOT in the branch, because I could not verify it.</strong> Adding
+<code>set_compute_dps()</code> at module scope moves the probe from 15 dps to 70 — a real
+behavioural change to every number it computes, not a serialization tweak. The
+run to see that movement <strong>did not complete</strong>: killed silently after ~19 min
+with the log frozen at 7 lines (last line <code>G1a/G1b/G1c vary the bottom row cap</code>), no witness written (mtime unchanged at 2026-09-19). Per the long-compute
+discipline a silent stop is treated as a crash, not a success, so the edit was
+reverted rather than committed unverified.</p>
+<p><strong>Next agent:</strong> the diagnosis and the measurement above stand; what is missing
+is one completed run. Launch with <code>-u</code> and a teed log, budget well over 20 min,
+and expect the witness's numbers to move — that movement is the intended effect
+and is explainable (15 -> 70 dps), unlike the three cone-drift cases in §4.
+Note the witness is hand-rolled (no <code>WitnessBuilder</code>, so no <code>scriptHash</code> /
+<code>engine</code> / <code>durationMs</code>), so staleness detection does not cover it.</p>
+<h2>8. Branch relocated by the <code>.beans/</code> -> <code>beans/defs/</code> move</h2>
+<p><code>main</code> <code>58a1f3231c</code> (bean <code>qou-utbr</code>) moved the bean store, which turned this
+branch's bean ADD into a <code>CONFLICT (file location)</code> against the renamed
+directory — structural, not textual. Rebased onto <code>6957def215</code> and resolved by
+accepting git's own rename detection into <code>beans/defs/</code>; <code>beans/beans.json</code>
+declares DIRECTORIES rather than individual beans, so no index row was needed.
+Verified afterwards: no file left under the old <code>.beans/</code> path, both source
+fixes intact, <code>merge-tree</code> exit 0.</p>
+<hr>
+<h2>9. <code>mixed mpf/f64 -> serializer</code> is RED on FOUR FALSE POSITIVES — verdicted 7/7</h2>
+<p>Took the smallest gate tranche from §6 and verdicted every candidate. The gate
+reports <strong>7 candidates / baseline 3 / 4 OVER</strong>, and the audit itself says these
+are "CANDIDATES for an agent verdict, not proved defects". Result: <strong>3 real, 4
+false</strong>, and the 3 real ones ARE the baseline.</p>
+<h3>The 4 false positives</h3>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>why it is not a defect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binding_rotation_phase_lead.py:196</code> and <code>:197</code></td>
+<td><code>rs = [rho[i] …]</code> are <strong>mpf</strong>, so <code>max(rs)/min(rs)</code> stays mpf and <code>fmt(spread)</code> is correct. The audit cannot see that max/min over mpf is mpf.</td>
+</tr>
+<tr>
+<td><code>borromean-axial-coupling.py:384</code></td>
+<td><code>_gap_rec = getattr(lp, "gap_recomputed_str", None)</code> — the <code>_str</code> suffix is real (<code>he3_pairknot_composite_lp_probe.py:258</code> groups it with <code>residual_primal_str</code> / <code>residual_dual_str</code>, the string serializations of LP duals), so <code>mpf(_gap_rec)</code> is <code>mpf(str)</code>, exact. An untyped <code>getattr()</code> is being read as float64.</td>
+</tr>
+<tr>
+<td><code>probes/nucleon_h3_marshalling_divergence_probe.py:242</code></td>
+<td>the named taint source is <code>mp.fsum(...)</code>, which returns <strong>mpf</strong>, over terms that are <code>mp.mpf(str(...))</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>binding_rotation_phase_lead</code> pair is the one to notice: the audit is
+re-flagging an ALREADY-DRAINED site.</strong> Lines 181-185 of that file carry a
+comment recording its own prior fix — <em>"NO <code>float()</code> HERE. <code>rho[i]</code> is an mpf;
+<code>float(rho[i])</code> truncated every spread below to binary64…"</em>. A detector that
+re-flags the fix it prompted is worse than one that misses: it spends the next
+agent's budget re-deriving a settled verdict.</p>
+<h3>The 3 real ones are the baseline, and they are BLOCKED — do not "fix" them</h3>
+<p><code>qbeta/qbeta_habiro_taylor_investigation.py:235-237</code>. Real, and worse than a
+plain cast:</p>
+<pre><code>tr_p_num = float(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30))
+"tr_M_proton_at_q0": mp.nstr(tr_p_num, 18)
+delta_tr_num = tr_n_num - tr_p_num
+</code></pre>
+<p>sympy computes at 30 digits, <code>float()</code> keeps ~16, the witness then asks for
+<strong>18</strong> — and the extra digits are WRONG, not merely absent. Demonstrated on a
+stand-in: <code>nstr(float, 18)</code> gives <code>1.33178217929911247</code> against the true
+<code>1.33178217929911251</code>. Plus <code>delta_tr_num</code> is a float64 subtraction of two
+nearby values.</p>
+<p><strong>They are already known and deliberately parked.</strong> The baseline's own
+<code>_comment</code>: <em>"Drained 28 -> 3 under bean <code>qou-65qv</code>. The residual 3 are all in
+<code>qbeta_habiro_taylor_investigation.py</code> and are BLOCKED, not unexamined: the
+float() fix there is correct and written, but re-running that producer
+regenerates its witness from convention C to convention D, which belongs to bean
+<code>qou-cds1</code>."</em> So my independent verdicts match the recorded ones exactly — which
+is the useful part of having done them blind.</p>
+<h3>Consequence</h3>
+<p><strong>The gate's RED is entirely false positives.</strong> The 3 genuine defects sit AT the
+baseline (so they do not trip <code>--strict</code>); the 4 that trip it are all
+misreadings. A blocking gate red on 4-for-4 false positives trains agents to
+discount it, which is how a real regression gets waved through.</p>
+<h3>One attempted fix, and it FAILED — recorded so it is not re-tried</h3>
+<p><code>y_lambda_wenzl_bridge_numeric</code> had no return annotation, and the audit's
+registry is built from <code>-> mpf</code> / <code>-> float</code> annotations, so <code>y[λ]</code> read as
+unknown-typed. Annotating it <code>-> mp.mpf</code> (runtime-verified, committed, correct
+on its own merits) <strong>did not clear the <code>nucleon_h3_marshalling</code> flag</strong>: measured
+before and after, registry 792 -> 793, candidates stayed 7, taint still
+attributed to <code>mp.fsum(</code> on L232.</p>
+<p>So the cause is NOT the missing annotation. What is established is narrower and
+sharper: <strong>the flag contradicts the audit's own spec</strong>, whose line 49 classifies
+<code>mp.*(...)</code> as MPF. The mechanism is NOT established — a list-comprehension
+argument and a multi-line call shape are both consistent with what was observed,
+and neither was tested. The docstring on the annotated function now warns the
+next agent off this route.</p>
+<p><strong>Not fixed here, and the reason is the ASK-THE-OWNER gate</strong>: narrowing the
+detector changes what a blocking gate reports corpus-wide, which is the
+"changes numbers everyone quotes" class rather than either exemption. Framed
+for a decision instead.</p>
+<hr>
+<h2>10. 🛑 THE g1 RUN COMPLETED AND MY PREDICTION WAS WRONG</h2>
+<p>The run finished: <strong>exit 0, 7/7 checks pass</strong>, ~381 s, witness written. The
+probe's own mathematical verdict is unchanged — <em>"G1 is STILL OPEN"</em>.</p>
+<p><strong>§7 and commit <code>8f2ba091b2</code> both predicted the witness would move</strong>, on the
+reasoning that "raising dps moves the probe from 15 to 70, which changes every
+number it computes". <strong>That is false.</strong> Measured field-by-field against <code>HEAD</code>
+with the ephemeral keys masked:</p>
+<pre><code>NON-ephemeral fields that moved: 0
+</code></pre>
+<p>The entire diff is <strong>five lines</strong>: <code>computedAt</code> plus four wall-clock <code>seconds</code>
+(452→381, 9→8, 28→24, 82→68). Not one numeric result changed.</p>
+<p><strong>Why, and it is the interesting part.</strong> This probe computes on <strong>exact integers
+at scale 1e-40</strong> — its comparison is over integer row-profiles like
+<code>[1,1,2,2,2,2,1,1]</code>, so mpmath's working precision never entered the results at
+all. <code>RECORDED_DIFF</code> feeds only an internal boolean (<code>recorded_s_equal</code>), and a
+boolean does not flip at 1e-17. Corroborating this from the committed artifact
+rather than from my reasoning: <code>diff_at_break</code> already carried the full 40 digits
+<strong>before</strong> the fix, as an unchanged context line in the diff.</p>
+<p>So the truncation at construction was real (3.64e-17, measured in §7) and its
+effect on published output is <strong>nil, verified</strong>. That is the best outcome a
+precision fix can have — it means nothing downstream was silently leaning on the
+truncation — but it is NOT what I said would happen, and the claim is withdrawn.</p>
+<p><strong>Contaminated by that wrong prediction, now corrected:</strong> §7 of this bean, and
+commit <code>8f2ba091b2</code>'s message. The commit stands (the source fix is right); its
+forecast does not.</p>
+<p><strong>The gate row is CLOSED.</strong> <code>module_const_precision_audit.py</code> now reports
+<code>LOSSY: 0</code> (was 1), across 20 files (was 21). <code>PADDING_RISK</code> is unchanged at 41.</p>
+<p><strong>The witness is NOT committed.</strong> The diff is provenance and timing only, which
+is exactly the churn <code>qou-v0t8</code> says not to commit — the same disposition as
+<code>braid_encoding_audit</code> in §"merge-time verification". Reverted; tree clean.</p>
+<h2>11. STANDING DOWN from the <code>never-raises-dps</code> tranche — it is someone's arc</h2>
+<p>Scoped it as the natural sibling of §10 (same exemption-1 shape) and <strong>did not
+take it.</strong> The gate is red on <strong>4 NEW producers</strong>, with <code>REGRESSED 0</code> and
+<strong>42 files / +175 constructions already drained</strong> — i.e. it is being actively and
+successfully worked.</p>
+<ul>
+<li><strong><code>qou-fl9i</code> is <code>in-progress</code></strong>: <em>"Raise 838 sub-canonical <code>mp.dps</code> sites to
+<code>set_compute_dps()</code>"</em>. That is this drain.</li>
+<li><code>qou-yh08</code> (<code>todo</code>): <em>"952 sites set precision below OUTPUT_DPS=60"</em>.</li>
+<li><strong>3 of the 4 NEW files are already claimed</strong> — <code>saddle_offset_zero_location_probe</code>
+and <code>rho_binding_constancy_probe</code> by <code>qou-hgm6</code> (<em>"three q0-stale probes compute
+in float64 end-to-end — the literal cannot be drained without fixing that
+first"</em>), the latter also by <code>qou-840k</code>. Only
+<code>flavor_split_pair_product_half_ceiling_probe</code> is unclaimed.</li>
+</ul>
+<p>AGENTS.md is explicit that mechanical work has ONE owner and must not be
+overlapped; the research-overlap relaxation covers open-outcome questions, which
+this is not. Left alone.</p>
+<p><strong>Checked that §2/§3/§10 did not already overlap it</strong>, since those are the same
+class: none of <code>bn_minus_bp_brane_tower_parity</code>, <code>atom_vhyp_bar_trace_test</code>,
+<code>y_lambda_wenzl_bridge</code> or <code>rev_e_infinity_g1</code> is named in <code>qou-fl9i</code> or
+<code>qou-yh08</code>. The g1 site came from the <strong>module-const</strong> gate's LOSSY row, a
+different gate from the never-raises-dps one.</p>
+<hr>
+<h2>12. MERGED — PR #7457, merge sha <code>be07fbd97f</code>, 8/8 replayed</h2>
+<p>Owner gave explicit merge permission; <code>/prepare-merge-auto</code> run in full. Rebased
+onto <code>origin/main</code> @ <code>19387e8707</code> (9 commits on) and re-verified there:
+<code>module_const_precision</code> <strong>LOSSY 0</strong>, raw-float64 ratchet NEW 0 / REGRESSED 0
+exit 0, <code>atom_vhyp</code> exit 0, all four source fixes intact, tree clean.
+<code>verify-merge-replay.py</code>: <strong>8 branch commits, 8 replayed, 0 MISSING.</strong></p>
+<p>The two long producers were not re-run, and that was measured rather than
+waved at: <strong>main's 9 commits touched zero <code>computations/*.py</code></strong>, so neither
+import cone moved and the pre-rebase runs (422 s and 381 s / 7-of-7) carry.</p>
+<h2>13. 🛑 RETRACTED: the "2026-06-22 cone-wide event" — it is coincidence</h2>
+<p>Four times today I noted that two of the drifted witnesses share a <code>computedAt</code>
+of 2026-06-22 and called it <em>"suggestive of a cone-wide event"</em>, each time
+flagged as not-diagnosed and not-asserted. <strong>Now measured, and it is not
+supported. Withdrawn.</strong></p>
+<p><strong>2026-06-22 is a below-average day, not a spike.</strong> Across 3405 witnesses
+carrying <code>computedAt</code> over 133 distinct dates:</p>
+<pre><code>mean per day        25.6
+median per day       7
+2026-06-22          20      -> rank 38 of 133
+busiest day        393      (2026-08-23)
+</code></pre>
+<p><strong>And the coincidence is unremarkable on its own terms:</strong></p>
+<pre><code>P(two random witnesses share a date)      = 0.0425   (1 in 23.5)
+with 4 drifted witnesses -> 6 pairs,
+EXPECTED same-date pairs                  = 0.255
+</code></pre>
+<p>Observed: 1. That is a roughly one-in-four event — precisely the kind of
+pattern an eye manufactures from noise, which is why it read as a signal.</p>
+<p><strong>One caveat against myself, in the direction that does NOT rescue the
+hypothesis.</strong> The null above draws uniformly from all witnesses, and my four
+were not random — they came from the drain queue and so skew toward OLD
+witnesses. Old dates carry <em>fewer</em> witnesses each, which makes a chance
+collision <em>less</em> likely, not more. So the correction is small and it pushes the
+wrong way for a rescue; the headline stands either way.</p>
+<p><strong>What is NOT retracted.</strong> Every individual staleness finding holds and was
+verified per-file, by its own method:</p>
+<ul>
+<li><code>derive-binding-bond-type</code> 4x — <code>qou-7xa5</code></li>
+<li><code>atom-vhyp-bar-trace-test</code> 9.2 % — verified by reverting my source and
+re-running <code>main</code> unmodified (byte-identical)</li>
+<li><code>bn-minus-bp-brane-tower-parity</code> exact rationals — verified by <code>scriptHash</code>
+mismatch against unmodified <code>main</code> (<code>66ce72dd10ba</code> vs <code>d7fd2ea82e62</code>)</li>
+</ul>
+<p>The per-file drift is real. The <strong>cluster</strong> is not. Do not go looking for a
+common upstream cause on the strength of the date; there is nothing there to
+find, and anyone who follows that thread is spending a session on a 1-in-4
+coincidence I put in a PR body.</p>
+<p><strong>Contaminated, and corrected here:</strong> PR #7457 §4 (merged, so the body now
+carries a claim this supersedes), the <code>qou-epxx</code> §4 table, and two commit
+messages. This bean entry is the correction of record.</p>
+<h2>2026-09-27 — item (d): I REVERSED MY OWN RECOMMENDATION. Do not narrow the detector.</h2>
+<p>Owner instruction "resolve issues". I had reported the mixed-arithmetic gate's RED
+as <strong>4-for-4 false positives</strong> and recommended narrowing it. <strong>That recommendation
+is withdrawn.</strong> Re-verdicting the same four, I reversed twice in one sitting:</p>
+<ol>
+<li>false positives (original claim, verdicted blind);</li>
+<li>→ TRUE positives, on finding explicit <code>float()</code> casts at
+<code>binding_rotation_phase_lead.py:133-136</code>;</li>
+<li>→ false positives <em>for the reason I first gave</em>, on measuring that
+<code>mpf(str(float(v)))</code> round-trips EXACTLY (rel_err <strong>0.0</strong> on all four AME
+constants — they carry ≤ 9 significant digits, far under 17).</li>
+</ol>
+<p><strong>But the gate was right anyway, for a reason none of the three verdicts saw.</strong>
+That file has TWO consumers of <code>AME[iso]</code> and they behave oppositely:</p>
+<pre><code>line 196  rho = mpf(str(AME[iso])) / vals[iso]     &#x3C;- str() heals the cast
+line 247  strong_channel_rho(..., AME[iso], ...)   &#x3C;- passed RAW
+</code></pre>
+<p>The second passes a binary64 straight into the arithmetic. The cast was safe only
+where a <code>str()</code> happened to sit below it. <strong>Fixed</strong> — casts dropped, exemption 1.</p>
+<p>Counter-intuitive and I nearly wrote it backwards: on the <code>mpf(str(...))</code> path the
+<code>float()</code> detour was <em>cleaner</em> than passing the mpf, since <code>str(&#x3C;9-digit float>)</code>
+is exact while <code>str(&#x3C;70-dps mpf>)</code> re-rounds. That is why <code>spread_pct</code> moves.</p>
+<p><strong>Witness movement, honestly:</strong> 16 fields. <code>d0_strong_channel/*</code> is the real fix
+(the line-247 path). <code>aggregations/*/spread_pct</code> and <code>A3_pair_spread_pct</code> move at
+~the 50th significant digit of a 60-digit serialization — <strong>AT THE FLOOR</strong>, not
+claimed as an accuracy gain. Plus <code>/commitSha</code> (provenance). Assertion still
+passes; producer exit 0.</p>
+<p><strong>RESULT: candidates 7 → 5, OVER baseline 4 → 2.</strong> Both
+<code>binding_rotation_phase_lead</code> rows cleared <strong>at the root</strong>, not by widening a
+carve-out. Baseline NOT raised (baselines drain, never grow).</p>
+<h3>The remaining 2 over-baseline rows — both verdicted FALSE POSITIVE</h3>
+<ul>
+<li>
+<p><code>borromean-axial-coupling.py:384</code> — <code>mp.mpf(getattr(lp, "gap_recomputed_str"))</code>.
+<code>lp_dual_solver.py:86</code> declares <code>gap_recomputed_str: Optional[str] = None</code>, so
+it is a <strong>string</strong> and <code>mp.mpf(&#x3C;str>)</code> parses exactly. Taint inherited from the
+<code>lp</code> object. Blind spot: <code>getattr(obj, "&#x3C;…_str>")</code> yields a string.</p>
+</li>
+<li>
+<p><code>nucleon_h3_marshalling_divergence_probe.py:242</code> — <code>mp.fsum([...])</code> whose cone
+includes <code>marshal_to_chi_lambda_braid(chain, float(h))</code>. <strong>Settled:</strong>
+that marshaller returns <code>List[Tuple[int, int]]</code> — integer <code>(sign, gen)</code> pairs —
+and <code>h_val</code> only feeds a discrete four-way <code>classify_crossing</code>. No float64
+reaches the arithmetic. Blind spot: the detector propagates taint from a call's
+ARGUMENTS without consulting the callee's RETURN type, though it already keeps a
+registry of 793 <code>-> float</code> / <code>-> mpf</code> annotations that could answer it.</p>
+<p>Separate risk class, noted and NOT this gate's business: a binary64 <code>h</code> could in
+principle flip a borderline <code>classify_crossing</code> verdict. That is a discrete
+misclassification changing a sign by ±1, not a lost digit. Unmeasured.</p>
+</li>
+</ul>
+<h3>Also correcting a specific claim of mine</h3>
+<p>I wrote that the <code>mp.fsum</code> flag "contradicts the audit's own spec (line 49
+classifies <code>mp.*(...)</code> as MPF)". <strong>It does not.</strong> Line 249 makes <code>mp.*(...)</code>
+taint-<strong>propagating</strong> rather than taint-clearing, which is more correct than the
+prose spec; the fsum's taint arrives through its arguments.</p>
+<h3>Why the detector question goes back to the owner</h3>
+<p>The three narrowings the evidence actually supports are (i) <code>str(&#x3C;Subscript>)</code>
+round-trip, (ii) <code>getattr(…, "*_str")</code> is a string, (iii) consult the callee's
+return annotation. (iii) is the cleanest and reuses machinery already present.
+But a recommendation to narrow a <strong>BLOCKING</strong> precision gate, resting on a verdict
+I got wrong twice in one sitting, is not one I stand behind — narrowing it would
+have hidden the line-247 path this arc just fixed. <strong>Owner's call.</strong></p>
+<p>Commit <code>49df609730</code>.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-26: "beans(qou-epxx): the g1 run completed and REFUTED my own prediction -- zero numbers moved"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+</section>
+</body>
+</html>

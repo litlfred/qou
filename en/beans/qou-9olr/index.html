@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree (qou-9olr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9olr",
+  "dcterms:title": "The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-27T07:41:07Z",
+  "dcterms:modified": "2026-11-29T10:09:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9olr--the-rendered-github-pages-site-is-deprecated-docs.md"
+  },
+  "dcterms:description": "## 2026-09-27 — RETRACTION, and it is the third wrong answer to one question\n\nThis bean's own title says *\"AGENTS.md documented three workflows absent from\nthe tree\"*. **That claim is wrong, I pushed it to `main` in #7480, and I am the\nsecond session in two days to make it.**\n\n### The three readings, all wrong, in different ways\n\n| | claim | verdict |\n|---|---|---|\n| 2026-09-26, bean `qou-w5av`, first pass | all three ABSENT | wrong for `publish.yml` |\n| 2026-09-26, `qou-w5av`, self-correction | *\"they MOVED — all three exist in the platform\"* | wrong for `blueprint.yml` / `lean_ci.yml` |\n| 2026-09-27, mine (#7480) | all three ABSENT | repeats reading 1, having not read `qou-w5av` |\n\n### What is actually true, measured three ways\n\n| workflow | qou `.github/workflows/` | platform `.github/workflows/` | reality |\n|---|---|---|---|\n| `publish.yml` | absent | **PRESENT** | **live on dispatch** — `build.yml:27`, `uses: litlfred/folio-assistant/.github/workflows/publish.yml@37a36ce9296…`, pinned to `.folio-assistant-pin` |\n| `blueprint.yml` | absent | absent | a **TEMPLATE**: `cat-harness/templates/paper/github/workflows/blueprint.yml` |\n| `lean_ci.yml` | absent | absent | same — template only |\n\nSo: **one of the three is live, two are paper-scaffolding templates runnable\nnowhere.** Neither \"all absent\" nor \"all moved to the platform\" is right.\n\n### What the error contaminated, and what it did not\n\nContaminated, now fixed on the branch: `AGENTS.md` §\"Build output (gh-pages)\"\n(two blocks), `README.md` §Published Artefacts, `docs/ARCHITECTURE.md`,\n`.claude/skills/local/docs-generation.md`, and the #7480 PR body + commit\nmessage (the commit message stands as history; a correction comment is on the\nPR).\n\n**The load-bearing false inference was not the count — it was *\"every workflow\nthat produced any of it is gone or dead, so the snapshot cannot be\nrefreshed\"*.** The paper-build half of `gh-pages` (`papers/`, `index.html`, the\nPDFs, `schema-docs/`, `drafts/`) has a **live** producer. The site is stale\nbecause `build.yml` has not been **dispatched** since 2026-06-30 — dormant, not\nunrefreshable, and the remedy is a dispatch rather than a rebuild. Only the\n`lean/` subtree genuinely has no producer left.\n\n**NOT contaminated — the deprecation actions are unaffected**, because they rest\non the owner's instruction rather than on my reasoning: `doc-gen4.yml` →\n`fsh-guts/deprecated/workflows/` (461 runs, dead since 2026-06-30, only job was\n`gh-pages/lean`), the `docs-site.yml` publish step removed (never fired in 5\nruns — independently verified by `git ls-tree`), and the README's rendered\ncolumn dropped. Also unaffected: `docs-site` being the only workflow to succeed\nsince 2026-06-30, the six never-run gates, and there being no STAGING pipeline\non qou.\n\n### Why it happened, which is the reusable part\n\nTwo causes, and the second is worse.\n\n1. **I measured qou's tree and reported an absence as an existence claim.** The\n   repo's own detector-blindness taxonomy is largely about this; `qou-w5av`\n   names it in those words.\n2. **`qou-w5av` was returned by my own corpus-grep and I misread my own\n   output.** I ran `grep -ril \"gh-pages.*deprecat\" beans/defs`, it printed\n   `qou-w5av--deprecate-qous-own-rendering-in-favour-of-folio-as.md`, and I\n   read past it to an `echo \"(empty = no existing bean)\"` marker on the next\n   line and created this bean anyway. Path 6 of the corpus-grep checklist\n   worked exactly as designed; **the failure was downstream of the grep, in\n   reading its result.** A checklist cannot protect against that, which is why\n   it is worth writing down.\n\n**Do NOT delete or \"clean up\" `build.yml` or `paper-builder-image.yml`.**\n`build.yml` is qou's only render entry point and produces the paper PDFs\nREADME's chapter table links; `paper-builder-image.yml` builds the TeX image\n`build.yml` passes in as `builder_image:`, consumed at three job sites in the\nplatform's `publish.yml` and hardcoded nowhere. Whether PDF output goes away is\nan owner decision, framed in `qou-w5av`.\n\n**Superseded-by note:** the live carrier for the rendering question is\n**`qou-w5av`** (*\"Deprecate qou's own rendering in favour of folio-assistant\njustthepages\"*, `todo`, parent `qou-n4r9`). This bean should have been an append\nto it. Keeping it as the record of the retraction, cross-referenced both ways.\n\n\n## 2026-11-27 — site state re-measured (thread \"Get QOU site running on harness\", PR #9440)\nThe gh-pages site is NOT deprecated any more: since #9396 (owner ruling 2026-11-24, \"1 qou is platform later\") the root is the platform Documents landing built by cat-harness-tools build-instance-site.ts. Live on 2026-11-27: landing, 5 papers under en/, /accuracy/, /lean/ load; /qa/ and /beans/ absent (cat-harness-tools #2511/#2512 still draft; site-step.sh skips them). Last publish 2026-11-25 17:18Z by publish-main-local.sh from 9686001, 3 commits behind main. PR #9440 makes site-publish.yml the canonical caller (publish on push to main, owner decision pending) and fixes Paper PDF (0/100 green: latexpand missing, exit 127 after a clean 1064-page build).\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): Premise superseded: site is live as a platform layer since #9396 (merged), and #9440 (merged) makes site-publish.yml canonical (.github/workflows/site-publish.yml present); owner-rulings row 216. Retraction already in body; live carrier was qou-w5av.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-9olr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9olr--the-rendered-github-pages-site-is-deprecated-docs.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9olr--the-rendered-github-pages-site-is-deprecated-docs.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9olr</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-27T07:41:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:09:37Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-09-27 — RETRACTION, and it is the third wrong answer to one question</h2>
+<p>This bean's own title says <em>"AGENTS.md documented three workflows absent from
+the tree"</em>. <strong>That claim is wrong, I pushed it to <code>main</code> in #7480, and I am the
+second session in two days to make it.</strong></p>
+<h3>The three readings, all wrong, in different ways</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>claim</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-09-26, bean <code>qou-w5av</code>, first pass</td>
+<td>all three ABSENT</td>
+<td>wrong for <code>publish.yml</code></td>
+</tr>
+<tr>
+<td>2026-09-26, <code>qou-w5av</code>, self-correction</td>
+<td><em>"they MOVED — all three exist in the platform"</em></td>
+<td>wrong for <code>blueprint.yml</code> / <code>lean_ci.yml</code></td>
+</tr>
+<tr>
+<td>2026-09-27, mine (#7480)</td>
+<td>all three ABSENT</td>
+<td>repeats reading 1, having not read <code>qou-w5av</code></td>
+</tr>
+</tbody>
+</table>
+<h3>What is actually true, measured three ways</h3>
+<table>
+<thead>
+<tr>
+<th>workflow</th>
+<th>qou <code>.github/workflows/</code></th>
+<th>platform <code>.github/workflows/</code></th>
+<th>reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publish.yml</code></td>
+<td>absent</td>
+<td><strong>PRESENT</strong></td>
+<td><strong>live on dispatch</strong> — <code>build.yml:27</code>, <code>uses: litlfred/folio-assistant/.github/workflows/publish.yml@37a36ce9296…</code>, pinned to <code>.folio-assistant-pin</code></td>
+</tr>
+<tr>
+<td><code>blueprint.yml</code></td>
+<td>absent</td>
+<td>absent</td>
+<td>a <strong>TEMPLATE</strong>: <code>cat-harness/templates/paper/github/workflows/blueprint.yml</code></td>
+</tr>
+<tr>
+<td><code>lean_ci.yml</code></td>
+<td>absent</td>
+<td>absent</td>
+<td>same — template only</td>
+</tr>
+</tbody>
+</table>
+<p>So: <strong>one of the three is live, two are paper-scaffolding templates runnable
+nowhere.</strong> Neither "all absent" nor "all moved to the platform" is right.</p>
+<h3>What the error contaminated, and what it did not</h3>
+<p>Contaminated, now fixed on the branch: <code>AGENTS.md</code> §"Build output (gh-pages)"
+(two blocks), <code>README.md</code> §Published Artefacts, <code>docs/ARCHITECTURE.md</code>,
+<code>.claude/skills/local/docs-generation.md</code>, and the #7480 PR body + commit
+message (the commit message stands as history; a correction comment is on the
+PR).</p>
+<p><strong>The load-bearing false inference was not the count — it was <em>"every workflow
+that produced any of it is gone or dead, so the snapshot cannot be
+refreshed"</em>.</strong> The paper-build half of <code>gh-pages</code> (<code>papers/</code>, <code>index.html</code>, the
+PDFs, <code>schema-docs/</code>, <code>drafts/</code>) has a <strong>live</strong> producer. The site is stale
+because <code>build.yml</code> has not been <strong>dispatched</strong> since 2026-06-30 — dormant, not
+unrefreshable, and the remedy is a dispatch rather than a rebuild. Only the
+<code>lean/</code> subtree genuinely has no producer left.</p>
+<p><strong>NOT contaminated — the deprecation actions are unaffected</strong>, because they rest
+on the owner's instruction rather than on my reasoning: <code>doc-gen4.yml</code> →
+<code>fsh-guts/deprecated/workflows/</code> (461 runs, dead since 2026-06-30, only job was
+<code>gh-pages/lean</code>), the <code>docs-site.yml</code> publish step removed (never fired in 5
+runs — independently verified by <code>git ls-tree</code>), and the README's rendered
+column dropped. Also unaffected: <code>docs-site</code> being the only workflow to succeed
+since 2026-06-30, the six never-run gates, and there being no STAGING pipeline
+on qou.</p>
+<h3>Why it happened, which is the reusable part</h3>
+<p>Two causes, and the second is worse.</p>
+<ol>
+<li><strong>I measured qou's tree and reported an absence as an existence claim.</strong> The
+repo's own detector-blindness taxonomy is largely about this; <code>qou-w5av</code>
+names it in those words.</li>
+<li><strong><code>qou-w5av</code> was returned by my own corpus-grep and I misread my own
+output.</strong> I ran <code>grep -ril "gh-pages.*deprecat" beans/defs</code>, it printed
+<code>qou-w5av--deprecate-qous-own-rendering-in-favour-of-folio-as.md</code>, and I
+read past it to an <code>echo "(empty = no existing bean)"</code> marker on the next
+line and created this bean anyway. Path 6 of the corpus-grep checklist
+worked exactly as designed; <strong>the failure was downstream of the grep, in
+reading its result.</strong> A checklist cannot protect against that, which is why
+it is worth writing down.</li>
+</ol>
+<p><strong>Do NOT delete or "clean up" <code>build.yml</code> or <code>paper-builder-image.yml</code>.</strong>
+<code>build.yml</code> is qou's only render entry point and produces the paper PDFs
+README's chapter table links; <code>paper-builder-image.yml</code> builds the TeX image
+<code>build.yml</code> passes in as <code>builder_image:</code>, consumed at three job sites in the
+platform's <code>publish.yml</code> and hardcoded nowhere. Whether PDF output goes away is
+an owner decision, framed in <code>qou-w5av</code>.</p>
+<p><strong>Superseded-by note:</strong> the live carrier for the rendering question is
+<strong><code>qou-w5av</code></strong> (<em>"Deprecate qou's own rendering in favour of folio-assistant
+justthepages"</em>, <code>todo</code>, parent <code>qou-n4r9</code>). This bean should have been an append
+to it. Keeping it as the record of the retraction, cross-referenced both ways.</p>
+<h2>2026-11-27 — site state re-measured (thread "Get QOU site running on harness", PR #9440)</h2>
+<p>The gh-pages site is NOT deprecated any more: since #9396 (owner ruling 2026-11-24, "1 qou is platform later") the root is the platform Documents landing built by cat-harness-tools build-instance-site.ts. Live on 2026-11-27: landing, 5 papers under en/, /accuracy/, /lean/ load; /qa/ and /beans/ absent (cat-harness-tools #2511/#2512 still draft; site-step.sh skips them). Last publish 2026-11-25 17:18Z by publish-main-local.sh from 9686001, 3 commits behind main. PR #9440 makes site-publish.yml the canonical caller (publish on push to main, owner decision pending) and fixes Paper PDF (0/100 green: latexpand missing, exit 127 after a clean 1064-page build).</p>
+<h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
+<p>Evidence (checked on main 84c93f9fc): Premise superseded: site is live as a platform layer since #9396 (merged), and #9440 (merged) makes site-publish.yml canonical (.github/workflows/site-publish.yml present); owner-rulings row 216. Retraction already in body; live carrier was qou-w5av.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRODUCER FIX: three float64 producers surfaced by the q0 refresh (sublemma / toffoli / six-term) (qou-3x3l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3x3l",
+  "dcterms:title": "PRODUCER FIX: three float64 producers surfaced by the q0 refresh (sublemma / toffoli / six-term)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T07:40:43Z",
+  "dcterms:modified": "2026-08-24T08:09:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3x3l--producer-fix-three-float64-producers-surfaced-by-t.md"
+  },
+  "dcterms:description": "Surfaced by the q0-anchor refresh on claude/q0-anchor-flip-tranche-2026-08-19.\nContext and the systemic half of the finding: qou-kn46.\nTwo of the original five were fixed inline (commit bd5a3dc31); these three\nneed real refactors and were deliberately left, not silenced. No baseline\nwas widened.\n\n## The three\n\n**computations/sublemma_2_1_alpha_shift_extract.py** (47 -> 82 fields)\nnumpy end-to-end -- `M @ sol`, `np.abs`, `np.max`. Line 153:\n`\"value_re\": float(sol[p].real), \"value_im\": float(sol[p].imag)`.\nThe regression is 35 `value_im` fields going `0` -> `-0.0` (a signed-zero\nartifact). `value_re` was already float64 and already in the baseline, so\nfixing only `value_im` would be incoherent -- the whole solve has to move\nto mpmath, or the alpha_shift block has to serialize via `_precision.fmt`\nas a pair of strings. Note line 238-239 reads `info[\"value_re\"]` /\n`info[\"value_im\"]` back for display, so a string switch needs that too.\n\n**computations/toffoli-lp-stability.py** (203 -> 211)\nnumpy end-to-end -- `gram_matrix(Q0).tolist()`, `toffoli_diagonal(q)`,\n`q_and_amplitude(q)`. The eight flipped fields are `0 -> 0.0`,\n`1 -> 1.0`, `2 -> 2.0` at exactly-representable scan points and at the\nq=1 classical limit. Same shape of fix: mpmath, or serialize exactly.\n\n**computations/sweeps/paper_six_term_shadow_price_sweep.py** (71 -> 79)\nThis is the closest to a clean fix and the most annoying to land.\nThe compute is ALREADY mpmath (`mp.mpf`, `w_lambda`, `tau_lambda`), and\nline 230 collapses it: `\"C_lambda\": float(c_lambda), \"S_lambda\": float(S),\n\"contribution\": float(contrib)`, then `return float(total), contributions`.\nThe eight flipped fields are `S_lambda` = the mass number A (2 for D, 4 for\nHe4) -- exact integers.\nTwo obstacles: (i) `contributions.sort(key=lambda r: abs(r[\"contribution\"]))`\nreads the serialized value back, so sorting must happen on the mpf before\nserialization; (ii) `float(total)` is consumed numerically by\n`isospin_mirror_test` and the sweep's callers, so the return type change\nripples. No live consumer reads the WITNESS payload (only\ncomputations/_deprecated/iterative_tower_unified_mass.py and three audit\ndocs), so the serialized side is free to become `_precision.fmt` strings.\n\n## Why not fixed inline\n\nThe branch is a q0-anchor migration. Two of the five were one-line exactness\nfixes with no schema change and no consumer risk, so they landed. These three\nchange either the arithmetic backend or the witness schema, which is a\ndifferent tranche and wants its own review.\n\n\n## CLOSED 2026-08-24 — all three fixed on claude/q0-anchor-flip-tranche-2026-08-19\n\nSized the work and it was smaller than this bean assumed. All three landed;\nratchet REGRESSED 5 -> 0, and the branch now drains 59 files / +3,058 fields.\n\n- six-term (7ed6b608c) — sort on the mpf, serialize once at the boundary.\n  The witness had been recording a 65-dps compute at float64 width.\n- toffoli (dcde98f93) — mp.matrix + mp.eigsy for np.zeros + np.linalg.eigvalsh;\n  `json.dump(..., default=float)` was rounding every mpf on the way out.\n- sublemma — mp.qr_solve for np.linalg.lstsq, rank from mp.svd singular values.\n\n**The one that nearly shipped a worse defect than it fixed.** The first\nsublemma conversion passed `q_parameter.Q` to `chi_lambda_fast_mp`, whose\ndocstring says *\"q_val MUST be an mpmath.mpf\"*. `Q` is a Python **float**;\n`Q_MP` is the mpf. So the mpmath matrices were seeded with 53 bits and\n`fmt()` padded the result to 51 digits:\n\n    1.00544843335356137714597934973426163196563720703125000000000\n\nwhich round-trips EXACTLY to a float64 — the \"reads as measured while\ncarrying float64 precision\" failure `_precision`'s own docstring warns about.\nThe true value is `1.00544843335356114987624598904593140794462037424206635479002`,\ndiverging at digit 17. Caught by testing `Decimal(float(s)) == Decimal(s)`\non every long decimal string in the witness. **Run that test after any\nfloat64 -> mpmath conversion**; a conversion that reaches an mpmath API with a\nfloat argument produces output that looks fixed and is not.\n\nThat test also has the int-vs-float blindness qou-kn46 describes: it flagged\n9 toffoli + 10 six-term values that are exact dyadic rationals at q=1\n(0.5, 0.375, 1.125, 2.625) and exact T(T+1)/A ratios (0.75). Genuine values,\nnot padding."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3x3l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PRODUCER FIX: three float64 producers surfaced by the q0 refresh (sublemma / toffoli / six-term)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3x3l--producer-fix-three-float64-producers-surfaced-by-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3x3l--producer-fix-three-float64-producers-surfaced-by-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3x3l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T07:40:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T08:09:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced by the q0-anchor refresh on claude/q0-anchor-flip-tranche-2026-08-19.
+Context and the systemic half of the finding: qou-kn46.
+Two of the original five were fixed inline (commit bd5a3dc31); these three
+need real refactors and were deliberately left, not silenced. No baseline
+was widened.</p>
+<h2>The three</h2>
+<p><strong>computations/sublemma_2_1_alpha_shift_extract.py</strong> (47 -> 82 fields)
+numpy end-to-end -- <code>M @ sol</code>, <code>np.abs</code>, <code>np.max</code>. Line 153:
+<code>"value_re": float(sol[p].real), "value_im": float(sol[p].imag)</code>.
+The regression is 35 <code>value_im</code> fields going <code>0</code> -> <code>-0.0</code> (a signed-zero
+artifact). <code>value_re</code> was already float64 and already in the baseline, so
+fixing only <code>value_im</code> would be incoherent -- the whole solve has to move
+to mpmath, or the alpha_shift block has to serialize via <code>_precision.fmt</code>
+as a pair of strings. Note line 238-239 reads <code>info["value_re"]</code> /
+<code>info["value_im"]</code> back for display, so a string switch needs that too.</p>
+<p><strong>computations/toffoli-lp-stability.py</strong> (203 -> 211)
+numpy end-to-end -- <code>gram_matrix(Q0).tolist()</code>, <code>toffoli_diagonal(q)</code>,
+<code>q_and_amplitude(q)</code>. The eight flipped fields are <code>0 -> 0.0</code>,
+<code>1 -> 1.0</code>, <code>2 -> 2.0</code> at exactly-representable scan points and at the
+q=1 classical limit. Same shape of fix: mpmath, or serialize exactly.</p>
+<p><strong>computations/sweeps/paper_six_term_shadow_price_sweep.py</strong> (71 -> 79)
+This is the closest to a clean fix and the most annoying to land.
+The compute is ALREADY mpmath (<code>mp.mpf</code>, <code>w_lambda</code>, <code>tau_lambda</code>), and
+line 230 collapses it: <code>"C_lambda": float(c_lambda), "S_lambda": float(S), "contribution": float(contrib)</code>, then <code>return float(total), contributions</code>.
+The eight flipped fields are <code>S_lambda</code> = the mass number A (2 for D, 4 for
+He4) -- exact integers.
+Two obstacles: (i) <code>contributions.sort(key=lambda r: abs(r["contribution"]))</code>
+reads the serialized value back, so sorting must happen on the mpf before
+serialization; (ii) <code>float(total)</code> is consumed numerically by
+<code>isospin_mirror_test</code> and the sweep's callers, so the return type change
+ripples. No live consumer reads the WITNESS payload (only
+computations/_deprecated/iterative_tower_unified_mass.py and three audit
+docs), so the serialized side is free to become <code>_precision.fmt</code> strings.</p>
+<h2>Why not fixed inline</h2>
+<p>The branch is a q0-anchor migration. Two of the five were one-line exactness
+fixes with no schema change and no consumer risk, so they landed. These three
+change either the arithmetic backend or the witness schema, which is a
+different tranche and wants its own review.</p>
+<h2>CLOSED 2026-08-24 — all three fixed on claude/q0-anchor-flip-tranche-2026-08-19</h2>
+<p>Sized the work and it was smaller than this bean assumed. All three landed;
+ratchet REGRESSED 5 -> 0, and the branch now drains 59 files / +3,058 fields.</p>
+<ul>
+<li>six-term (7ed6b608c) — sort on the mpf, serialize once at the boundary.
+The witness had been recording a 65-dps compute at float64 width.</li>
+<li>toffoli (dcde98f93) — mp.matrix + mp.eigsy for np.zeros + np.linalg.eigvalsh;
+<code>json.dump(..., default=float)</code> was rounding every mpf on the way out.</li>
+<li>sublemma — mp.qr_solve for np.linalg.lstsq, rank from mp.svd singular values.</li>
+</ul>
+<p><strong>The one that nearly shipped a worse defect than it fixed.</strong> The first
+sublemma conversion passed <code>q_parameter.Q</code> to <code>chi_lambda_fast_mp</code>, whose
+docstring says <em>"q_val MUST be an mpmath.mpf"</em>. <code>Q</code> is a Python <strong>float</strong>;
+<code>Q_MP</code> is the mpf. So the mpmath matrices were seeded with 53 bits and
+<code>fmt()</code> padded the result to 51 digits:</p>
+<pre><code>1.00544843335356137714597934973426163196563720703125000000000
+</code></pre>
+<p>which round-trips EXACTLY to a float64 — the "reads as measured while
+carrying float64 precision" failure <code>_precision</code>'s own docstring warns about.
+The true value is <code>1.00544843335356114987624598904593140794462037424206635479002</code>,
+diverging at digit 17. Caught by testing <code>Decimal(float(s)) == Decimal(s)</code>
+on every long decimal string in the witness. <strong>Run that test after any
+float64 -> mpmath conversion</strong>; a conversion that reaches an mpmath API with a
+float argument produces output that looks fixed and is not.</p>
+<p>That test also has the int-vs-float blindness qou-kn46 describes: it flagged
+9 toffoli + 10 six-term values that are exact dyadic rationals at q=1
+(0.5, 0.375, 1.125, 2.625) and exact T(T+1)/A ratios (0.75). Genuine values,
+not padding.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5r17",
+  "dcterms:title": "Corpus audit: where does the paper say 'derived' about something axiomatised?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:23:28Z",
+  "dcterms:modified": "2026-08-15T00:45:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5r17--corpus-audit-where-does-the-paper-say-derived-abou.md"
+  },
+  "dcterms:description": "## Why\n\nLanded after a retraction (#5044). The Ch9 §1 intro said the pairwise result was\n\"forced by the braiding rather than assumed\" when the hexagon is a CLASS FIELD of\nMathlib's `BraidedCategory` — an axiom. The claim survived a one-voice pass, a\nrender-QA pass, a written PR Verification section, and Copilot. The author caught\nit with a five-word question.\n\nThe house style guide (`one-voice-style-guide.md` §Sentence patterns) lists\n**\"Not assumed; derived\"** as a sanctioned idiom. That makes the phrase available\ncorpus-wide to attach to claims that have not earned it, which is exactly the\nfailure mode that just occurred once.\n\n## Scope — this is NOT a grep\n\nEvery hit has to be checked against what actually discharges the claim:\nis the thing said to be \"derived\" (a) proved from stated axioms, (b) a\nrearrangement of an axiom, (c) an axiom itself, or (d) conditional on a\nclass-axiomatised conjecture? Only (a) earns the word. Start from\n`grep -rn \"derived\\|not assumed\\|forced by\" content/` and expect most hits to\nbe legitimate.\n\n## Known instance already fixed\n`interactions-are-pairwise-intro.md` — fixed in #5044. Do not re-report."
+}

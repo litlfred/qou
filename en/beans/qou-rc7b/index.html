@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD COVERAGE: `lake build` reaches only 853 of 1618 QOU Lean modules — 47% never compiled (qou-rc7b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rc7b",
+  "dcterms:title": "BUILD COVERAGE: `lake build` reaches only 853 of 1618 QOU Lean modules — 47% never compiled",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T09:29:19Z",
+  "dcterms:modified": "2026-11-21T14:33:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rc7b--build-coverage-lake-build-reaches-only-853-of-1618.md"
+  },
+  "dcterms:description": "`lake build` in `folio/quantum-observable-universe/lean/` builds the default\ntarget `QOU`, which is the **root module `QOU.lean` plus its transitive\nimports** — not the `lean/` tree. Measured on `claude/sorry-audit-joo5`\n(2026-08-08):\n\n| | count |\n|---|---|\n| `.lean` modules under `lean/QOU/` | 1618 |\n| reachable from `QOU.lean` by `import` | 853 |\n| **never compiled by `lake build`** | **766** (47%) |\n\nConfirmed two independent ways:\n\n1. **Import-closure walk** from `QOU.lean` over every `import QOU.*` line.\n2. **Empirically** — after a green full `lake build` (4346 jobs),\n   `find .lake/build/lib/lean/QOU -name '*.olean' | wc -l` = **860**.\n   No olean exists for the other ~758.\n\n## This is Lake's documented default, not a bug in the build\n\n`Lake/Config/LeanLibConfig.lean:45` — `globs : Array Glob := roots.map Glob.one`.\nA `lean_lib` with no explicit `globs` builds **only its root module**. The qou\nlakefile sets `srcDir = \".\"` and no `globs`, so `srcDir` widens where Lake\n*looks for* sources; it does not widen what gets *built*.\n\n## It corrects a documented assumption\n\n`docs/audits/2026-06-28-content-sibling-compile-sweep.md:11` and\n`.github/workflows/lean-content-siblings.yml:4-6` both state the premise:\n\n> content-block `.lean` siblings … live **outside** the CI-built\n> `lake build QOU` target (the qou lakefile globs `srcDir=\".\"` = the\n> `lean/` tree only)\n\nThe parenthetical is wrong. `srcDir=\".\"` is not a glob, and the library build\ncovers **53% of the `lean/` tree**, not all of it. The sibling sweep's own\nnumbers stand (it swept `content/**` outside `lean/`); what is wrong is the\nbelief that everything inside `lean/` is therefore covered.\n\n## Concrete instance\n\n`QOU/BraidKnot/SpechtIrreducible.lean` — the module holding\n`specht_form_nondegenerate`, the single sorry gating the whole Specht\nirreducibility chain (bean qou-0xyc) — is **not** in the closure. A full\n`lake build` reports 11 `declaration uses 'sorry'` warnings and none of them\nis this one. `lake build QOU.BraidKnot.SpechtIrreducible` builds it (1589\njobs) and reports it at line 1041.\n\nSo the corpus sorry count read off a package build is an undercount by\nconstruction, independently of the \"a module that fails to compile never\nreports its own sorries\" effect already recorded in qou-joo5.\n\n## Why this is the same failure mode as the CI one\n\nqou's Lean CI last ran 2026-04-25 and 37 modules rotted unseen (qou-k21h).\nThe lesson written into folio-assistant's prepare-merge / content-author /\ncontent-test skills was \"a workflow nobody runs is not a safety net\". This is\nthe sibling: **a build target that reaches half the tree is not a safety net\neither.** Both are invisible for the same reason — the artifact exists, so it\nis assumed to be doing its job.\n\n## Fix — and why it is not a one-liner\n\nThe mechanical change is one line in `lakefile.toml`:\n\n```toml\n[[lean_lib]]\nname = \"QOU\"\nsrcDir = \".\"\nglobs = [\"QOU\", \"QOU.+\"]     # `.+` = Glob.andSubmodules\n```\n\nThat will surface every latent break in the 766 at once. Before flipping it\nsomeone has to measure the rot (a stratified sample is being taken on this\nbranch) and decide whether to fix, quarantine, or split into a second\n`lean_lib` that CI builds warn-only. Flipping it blind would red the build for\neveryone.\n\n## Todo\n\n- [ ] Finish the stratified sample; publish a pass/fail rate for the 766.\n- [ ] Decide: fix-then-flip, or flip with a quarantine list.\n- [ ] Correct the premise sentence in\n      `docs/audits/2026-06-28-content-sibling-compile-sweep.md` and\n      `.github/workflows/lean-content-siblings.yml`.\n- [ ] Once flipped, re-run the corpus sorry audit (qou-joo5) — the current\n      figure is measured on 53% of the tree.\n\n## Stratified sample of the 766 — 2026-08-08\n\nOne module drawn at random from each of the 54 top-level `QOU.<dir>`\nnamespaces, shuffled, first 14 built with `lake build <module>` (which builds\ndependencies too, so this is a real compile, not a cache-subset probe).\n\n| result | count |\n|---|---|\n| PASS | 13 |\n| FAIL | 1 |\n\n**Failure rate 1/14 ≈ 7%.** Point estimate for the 766: **~55 broken\nmodules**. Treat that as an order of magnitude, not a figure — a 14-module\nsample puts the 95% interval at roughly 0.2%–34%.\n\nThis is much better than the content-sibling sweep's 41% (those live outside\n`lean/` entirely and were never in any build). The `lean/` orphans mostly do\ncompile; they are simply unwatched.\n\nThe single failure, `QOU.BraidsAndKnots.CombinerBranchingCompleteness`:\n\n    Unknown constant `…CombinerBranchingCompleteness.IsSubPartition.refl`\n    Invalid field `trans`: The environment does not contain `Function.trans`\n\nBoth are the **exact two signatures fixed in qou-k21h** — a `theorem\nFoo.bar` declared inside a `namespace` landing at `Namespace.Foo.bar`, and\ndot-notation on a `def … : Prop` unfolding to a Pi type so the lookup is\nreported against `Function`. That sweep fixed what `lake build` reported, so\nit never reached this file. Same bug class, one import edge away, invisible\nfor four months.\n\nSample data: `orphan-modules.txt` / `orphan-sample-results.txt` (scratch, not\ncommitted — regenerate with the import-closure walk described above).\n\n## Revised recommendation\n\nAt ~7%, fix-then-flip is realistic rather than a rewrite. Suggested order:\n\n1. Sweep the 766 for the two known mechanical signatures first — they are\n   scriptable and were already diagnosed in qou-k21h.\n2. Compile the remainder in batches, quarantining what is genuinely stale.\n3. Then flip `globs = [\"QOU\", \"QOU.+\"]` so the closure can never silently\n   shrink again.\n\n---\n\n## Drain executed — 2026-08-08\n\n`globs = [\"QOU\", \"QOU.+\"]` is **flipped** and the tree drained. 45 modules\nfixed across the sweep. Coverage went from **888 oleans / 1654 modules (53%)**\nto **1652 / 1654**.\n\nThe 7% estimate above was in the right ballpark for *rate* but the sample\nbadly understated *concentration*: `QOU/Mathlib/HeckeAlgebra.lean` alone\ncarried 101 errors, and one module (`exists_axiom_2_observability.lean`) had\nno `import` line at all.\n\n### What the 766 actually contained\n\nOverwhelmingly one defect — a declaration at file scope that every call site\naddresses through a namespace — but it presents in **five** distinct error\nshapes, which is why earlier sweeps kept missing subsets of it:\n\n| shape | when |\n|---|---|\n| `Invalid field 'x'` | receiver's type is a `structure` |\n| `Unknown constant 'NS.x'` | written out explicitly |\n| `Invalid dotted identifier` | `.ctor` with undetermined expected type |\n| `Invalid field: … 'Function.x'` | type is a `def` whnf-ing to a Pi |\n| `'NS.x' has already been declared` | two blocks both claiming the bare name |\n\nThe last one only appears once a *sibling* block is also fixed, so it cannot\nbe enumerated up front. HeckeAlgebra had four `def one`, three `def basis`,\nthree `def basis_count` and three `def mulSigmaAbstract` all colliding at\nmodule scope.\n\nThree defect classes the blind spot hid that **no sorry census would ever\nshow**:\n\n1. never-compiled modules (the 766),\n2. unaudited vacuity — e.g. `PentagonUvCommutation`'s `∨ True` (bean\n   qou-zzhw), invisible while the module was outside the build,\n3. plausible-looking calls to API that does not exist — `SDPRankEquality`\n   invoked two invented Mathlib lemmas; `JointGaloisBraidAction` carried a\n   live global instance against a 5-field class built from a stale 2-field\n   shape, in a file whose own siblings comment such instances out per\n   AGENTS.md §3b-cond.\n\n### Method note — standalone `lean` is NOT authoritative\n\nVerifying a file with `lean` against the build's `LEAN_PATH` gives false\ngreens: the seeded olean cache can be **stale relative to current sources**.\n`QOU/BraidKnot/SubstrateEWHypotheses.lean` verified clean that way and then\nfailed under `lake build`, because the cached\n`CategoricalHiggsIdempotent.olean` predated the refactor that moved\n`gauge_coupling_g`, `vev_v_GeV` &c. into class fields. Standalone `lean` is\nfine as a fast inner loop; **only `lake build` closes a module.**\n\n### Remaining\n\n- `QOU/Machinery/MarkovTraceH4.lean` compiles but takes **over an hour**.\n  Not a correctness problem; it is now the critical path of every full build\n  and wants its own bean.\n- Re-run the corpus sorry/vacuity audit (qou-joo5): every previous figure was\n  measured on 53% of the tree.\n- Correct the premise sentence in\n  `docs/audits/2026-06-28-content-sibling-compile-sweep.md` and\n  `.github/workflows/lean-content-siblings.yml` (still open from above).\n\n---\n\n## DRAIN COMPLETE — 2026-08-09\n\n`lake build` **exit 0, 0 failing modules, 1675/1675.** The 47% blind spot is\nclosed and the glob stays widened, so the closure cannot silently shrink again.\n\nFinal tally: **50 modules fixed.** The section above (\"Drain executed\") was\nwritten one module short of done and understated two things.\n\n### The \"~55 broken modules\" estimate was right on rate, wrong on shape\n\nThe stratified sample put 1/14 ≈ 7% and projected ~55. Roughly right for\n*count*, badly wrong for *concentration and kind*:\n\n- `QOU/Mathlib/HeckeAlgebra.lean` alone carried **101 errors**.\n- `exists_axiom_2_observability.lean` had **no `import` line at all**.\n- `MarkovTraceH4.lean` needed **~15 GB** and could not compile in the container\n  at any setting (bean qou-8hjy, resolved by splitting).\n- One module carried a **theorem that is false** (below).\n\nA 14-module sample cannot see any of those; they are tail events, and the tail\nis where the interesting failures were.\n\n### A fourth false statement, and the first that was not a `sorry`\n\n`QOU/BraidKnot/HiggsCategoricalMassFormula.lean` asserted the W- and\nZ-anchored Higgs predictions agree given `m_W/m_Z = P_3/P_2`. Substituting\ngives `m_Z·P_3·P_4·S/P_2^2` versus `m_Z·P_4·S/P_3` — equal only if\n`P_3^2 = P_2^2`, which holds only at `h = 0`. At `h = 1` the two predictions\ndiffer by a factor of **6.76**.\n\nTranche 2 of this PR found three *cited `sorry`s* guarding false propositions.\nThis is the same defect one step worse: a **theorem**, with a tactic proof that\nsimply does not go through. It was invisible for exactly the reason all of this\nwas invisible — the module was never built. Replaced by\n`higgs_W_Z_prediction_ratio`, stating the exact `(P_3/P_2)^2` discrepancy under\nthe nonvanishing hypotheses the original never carried.\n\n**Consequence for the audit story:** a sorry census cannot find this class, and\nneither can a vacuity scanner. Only compiling the module can.\n\n### Method note, corrected\n\nAn earlier note here said standalone `lean` gives false greens because the\nolean cache can be stale. True, and there is a second, larger reason: **a build\nthat dies partway never reaches the modules after it.** `Summary.lean` and\n`HyperbolicVolumeTranscendence.lean` were both clean-looking for the whole\nsweep purely because every full build died on `MarkovTraceH4` first. Neither\nhad ever been compiled. Only a build that runs to **exit 0** licenses any claim\nabout the tree.\n\n### Census on the complete tree\n\n**34 `sorry`s across 28 modules.** Every corpus figure recorded before this —\nincluding the ones in qou-joo5 — was measured on 53% of the tree and is an\nundercount by construction.\n\n### Remaining from the original todo list\n\n- [x] Sweep for the mechanical signatures — done, 50 modules.\n- [x] Flip `globs = [\"QOU\", \"QOU.+\"]` — done, and now green.\n- [ ] Correct the premise sentence in\n      `docs/audits/2026-06-28-content-sibling-compile-sweep.md` and\n      `.github/workflows/lean-content-siblings.yml`.\n- [ ] Re-run the corpus sorry/vacuity audit (qou-joo5) against 34/28.\n\n## 2026-11-21 — lean-build-red drain (issue #8817, session https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu)\n\n**Completed.** The fix (`globs = [\"QOU\", \"QOU.+\"]` in the QOU lakefile) is on main at `2ae54ab401`. Today's sweep, `scripts/lean-direct-cone.sh --all -k -j4`, enumerated and compiled all 3435 modules of the library (results on issue #8817), not only the root closure."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rc7b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>BUILD COVERAGE: `lake build` reaches only 853 of 1618 QOU Lean modules — 47% never compiled</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rc7b--build-coverage-lake-build-reaches-only-853-of-1618.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rc7b--build-coverage-lake-build-reaches-only-853-of-1618.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rc7b</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T09:29:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T14:33:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>lake build</code> in <code>folio/quantum-observable-universe/lean/</code> builds the default
+target <code>QOU</code>, which is the <strong>root module <code>QOU.lean</code> plus its transitive
+imports</strong> — not the <code>lean/</code> tree. Measured on <code>claude/sorry-audit-joo5</code>
+(2026-08-08):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.lean</code> modules under <code>lean/QOU/</code></td>
+<td>1618</td>
+</tr>
+<tr>
+<td>reachable from <code>QOU.lean</code> by <code>import</code></td>
+<td>853</td>
+</tr>
+<tr>
+<td><strong>never compiled by <code>lake build</code></strong></td>
+<td><strong>766</strong> (47%)</td>
+</tr>
+</tbody>
+</table>
+<p>Confirmed two independent ways:</p>
+<ol>
+<li><strong>Import-closure walk</strong> from <code>QOU.lean</code> over every <code>import QOU.*</code> line.</li>
+<li><strong>Empirically</strong> — after a green full <code>lake build</code> (4346 jobs),
+<code>find .lake/build/lib/lean/QOU -name '*.olean' | wc -l</code> = <strong>860</strong>.
+No olean exists for the other ~758.</li>
+</ol>
+<h2>This is Lake's documented default, not a bug in the build</h2>
+<p><code>Lake/Config/LeanLibConfig.lean:45</code> — <code>globs : Array Glob := roots.map Glob.one</code>.
+A <code>lean_lib</code> with no explicit <code>globs</code> builds <strong>only its root module</strong>. The qou
+lakefile sets <code>srcDir = "."</code> and no <code>globs</code>, so <code>srcDir</code> widens where Lake
+<em>looks for</em> sources; it does not widen what gets <em>built</em>.</p>
+<h2>It corrects a documented assumption</h2>
+<p><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md:11</code> and
+<code>.github/workflows/lean-content-siblings.yml:4-6</code> both state the premise:</p>
+<blockquote>
+<p>content-block <code>.lean</code> siblings … live <strong>outside</strong> the CI-built
+<code>lake build QOU</code> target (the qou lakefile globs <code>srcDir="."</code> = the
+<code>lean/</code> tree only)</p>
+</blockquote>
+<p>The parenthetical is wrong. <code>srcDir="."</code> is not a glob, and the library build
+covers <strong>53% of the <code>lean/</code> tree</strong>, not all of it. The sibling sweep's own
+numbers stand (it swept <code>content/**</code> outside <code>lean/</code>); what is wrong is the
+belief that everything inside <code>lean/</code> is therefore covered.</p>
+<h2>Concrete instance</h2>
+<p><code>QOU/BraidKnot/SpechtIrreducible.lean</code> — the module holding
+<code>specht_form_nondegenerate</code>, the single sorry gating the whole Specht
+irreducibility chain (bean qou-0xyc) — is <strong>not</strong> in the closure. A full
+<code>lake build</code> reports 11 <code>declaration uses 'sorry'</code> warnings and none of them
+is this one. <code>lake build QOU.BraidKnot.SpechtIrreducible</code> builds it (1589
+jobs) and reports it at line 1041.</p>
+<p>So the corpus sorry count read off a package build is an undercount by
+construction, independently of the "a module that fails to compile never
+reports its own sorries" effect already recorded in qou-joo5.</p>
+<h2>Why this is the same failure mode as the CI one</h2>
+<p>qou's Lean CI last ran 2026-04-25 and 37 modules rotted unseen (qou-k21h).
+The lesson written into folio-assistant's prepare-merge / content-author /
+content-test skills was "a workflow nobody runs is not a safety net". This is
+the sibling: <strong>a build target that reaches half the tree is not a safety net
+either.</strong> Both are invisible for the same reason — the artifact exists, so it
+is assumed to be doing its job.</p>
+<h2>Fix — and why it is not a one-liner</h2>
+<p>The mechanical change is one line in <code>lakefile.toml</code>:</p>
+<pre><code class="language-toml">[[lean_lib]]
+name = "QOU"
+srcDir = "."
+globs = ["QOU", "QOU.+"]     # `.+` = Glob.andSubmodules
+</code></pre>
+<p>That will surface every latent break in the 766 at once. Before flipping it
+someone has to measure the rot (a stratified sample is being taken on this
+branch) and decide whether to fix, quarantine, or split into a second
+<code>lean_lib</code> that CI builds warn-only. Flipping it blind would red the build for
+everyone.</p>
+<h2>Todo</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Finish the stratified sample; publish a pass/fail rate for the 766.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide: fix-then-flip, or flip with a quarantine list.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Correct the premise sentence in
+<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<code>.github/workflows/lean-content-siblings.yml</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Once flipped, re-run the corpus sorry audit (qou-joo5) — the current
+figure is measured on 53% of the tree.</li>
+</ul>
+<h2>Stratified sample of the 766 — 2026-08-08</h2>
+<p>One module drawn at random from each of the 54 top-level <code>QOU.&#x3C;dir></code>
+namespaces, shuffled, first 14 built with <code>lake build &#x3C;module></code> (which builds
+dependencies too, so this is a real compile, not a cache-subset probe).</p>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PASS</td>
+<td>13</td>
+</tr>
+<tr>
+<td>FAIL</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Failure rate 1/14 ≈ 7%.</strong> Point estimate for the 766: <strong>~55 broken
+modules</strong>. Treat that as an order of magnitude, not a figure — a 14-module
+sample puts the 95% interval at roughly 0.2%–34%.</p>
+<p>This is much better than the content-sibling sweep's 41% (those live outside
+<code>lean/</code> entirely and were never in any build). The <code>lean/</code> orphans mostly do
+compile; they are simply unwatched.</p>
+<p>The single failure, <code>QOU.BraidsAndKnots.CombinerBranchingCompleteness</code>:</p>
+<pre><code>Unknown constant `…CombinerBranchingCompleteness.IsSubPartition.refl`
+Invalid field `trans`: The environment does not contain `Function.trans`
+</code></pre>
+<p>Both are the <strong>exact two signatures fixed in qou-k21h</strong> — a <code>theorem Foo.bar</code> declared inside a <code>namespace</code> landing at <code>Namespace.Foo.bar</code>, and
+dot-notation on a <code>def … : Prop</code> unfolding to a Pi type so the lookup is
+reported against <code>Function</code>. That sweep fixed what <code>lake build</code> reported, so
+it never reached this file. Same bug class, one import edge away, invisible
+for four months.</p>
+<p>Sample data: <code>orphan-modules.txt</code> / <code>orphan-sample-results.txt</code> (scratch, not
+committed — regenerate with the import-closure walk described above).</p>
+<h2>Revised recommendation</h2>
+<p>At ~7%, fix-then-flip is realistic rather than a rewrite. Suggested order:</p>
+<ol>
+<li>Sweep the 766 for the two known mechanical signatures first — they are
+scriptable and were already diagnosed in qou-k21h.</li>
+<li>Compile the remainder in batches, quarantining what is genuinely stale.</li>
+<li>Then flip <code>globs = ["QOU", "QOU.+"]</code> so the closure can never silently
+shrink again.</li>
+</ol>
+<hr>
+<h2>Drain executed — 2026-08-08</h2>
+<p><code>globs = ["QOU", "QOU.+"]</code> is <strong>flipped</strong> and the tree drained. 45 modules
+fixed across the sweep. Coverage went from <strong>888 oleans / 1654 modules (53%)</strong>
+to <strong>1652 / 1654</strong>.</p>
+<p>The 7% estimate above was in the right ballpark for <em>rate</em> but the sample
+badly understated <em>concentration</em>: <code>QOU/Mathlib/HeckeAlgebra.lean</code> alone
+carried 101 errors, and one module (<code>exists_axiom_2_observability.lean</code>) had
+no <code>import</code> line at all.</p>
+<h3>What the 766 actually contained</h3>
+<p>Overwhelmingly one defect — a declaration at file scope that every call site
+addresses through a namespace — but it presents in <strong>five</strong> distinct error
+shapes, which is why earlier sweeps kept missing subsets of it:</p>
+<table>
+<thead>
+<tr>
+<th>shape</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Invalid field 'x'</code></td>
+<td>receiver's type is a <code>structure</code></td>
+</tr>
+<tr>
+<td><code>Unknown constant 'NS.x'</code></td>
+<td>written out explicitly</td>
+</tr>
+<tr>
+<td><code>Invalid dotted identifier</code></td>
+<td><code>.ctor</code> with undetermined expected type</td>
+</tr>
+<tr>
+<td><code>Invalid field: … 'Function.x'</code></td>
+<td>type is a <code>def</code> whnf-ing to a Pi</td>
+</tr>
+<tr>
+<td><code>'NS.x' has already been declared</code></td>
+<td>two blocks both claiming the bare name</td>
+</tr>
+</tbody>
+</table>
+<p>The last one only appears once a <em>sibling</em> block is also fixed, so it cannot
+be enumerated up front. HeckeAlgebra had four <code>def one</code>, three <code>def basis</code>,
+three <code>def basis_count</code> and three <code>def mulSigmaAbstract</code> all colliding at
+module scope.</p>
+<p>Three defect classes the blind spot hid that <strong>no sorry census would ever
+show</strong>:</p>
+<ol>
+<li>never-compiled modules (the 766),</li>
+<li>unaudited vacuity — e.g. <code>PentagonUvCommutation</code>'s <code>∨ True</code> (bean
+qou-zzhw), invisible while the module was outside the build,</li>
+<li>plausible-looking calls to API that does not exist — <code>SDPRankEquality</code>
+invoked two invented Mathlib lemmas; <code>JointGaloisBraidAction</code> carried a
+live global instance against a 5-field class built from a stale 2-field
+shape, in a file whose own siblings comment such instances out per
+AGENTS.md §3b-cond.</li>
+</ol>
+<h3>Method note — standalone <code>lean</code> is NOT authoritative</h3>
+<p>Verifying a file with <code>lean</code> against the build's <code>LEAN_PATH</code> gives false
+greens: the seeded olean cache can be <strong>stale relative to current sources</strong>.
+<code>QOU/BraidKnot/SubstrateEWHypotheses.lean</code> verified clean that way and then
+failed under <code>lake build</code>, because the cached
+<code>CategoricalHiggsIdempotent.olean</code> predated the refactor that moved
+<code>gauge_coupling_g</code>, <code>vev_v_GeV</code> &#x26;c. into class fields. Standalone <code>lean</code> is
+fine as a fast inner loop; <strong>only <code>lake build</code> closes a module.</strong></p>
+<h3>Remaining</h3>
+<ul>
+<li><code>QOU/Machinery/MarkovTraceH4.lean</code> compiles but takes <strong>over an hour</strong>.
+Not a correctness problem; it is now the critical path of every full build
+and wants its own bean.</li>
+<li>Re-run the corpus sorry/vacuity audit (qou-joo5): every previous figure was
+measured on 53% of the tree.</li>
+<li>Correct the premise sentence in
+<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<code>.github/workflows/lean-content-siblings.yml</code> (still open from above).</li>
+</ul>
+<hr>
+<h2>DRAIN COMPLETE — 2026-08-09</h2>
+<p><code>lake build</code> <strong>exit 0, 0 failing modules, 1675/1675.</strong> The 47% blind spot is
+closed and the glob stays widened, so the closure cannot silently shrink again.</p>
+<p>Final tally: <strong>50 modules fixed.</strong> The section above ("Drain executed") was
+written one module short of done and understated two things.</p>
+<h3>The "~55 broken modules" estimate was right on rate, wrong on shape</h3>
+<p>The stratified sample put 1/14 ≈ 7% and projected ~55. Roughly right for
+<em>count</em>, badly wrong for <em>concentration and kind</em>:</p>
+<ul>
+<li><code>QOU/Mathlib/HeckeAlgebra.lean</code> alone carried <strong>101 errors</strong>.</li>
+<li><code>exists_axiom_2_observability.lean</code> had <strong>no <code>import</code> line at all</strong>.</li>
+<li><code>MarkovTraceH4.lean</code> needed <strong>~15 GB</strong> and could not compile in the container
+at any setting (bean qou-8hjy, resolved by splitting).</li>
+<li>One module carried a <strong>theorem that is false</strong> (below).</li>
+</ul>
+<p>A 14-module sample cannot see any of those; they are tail events, and the tail
+is where the interesting failures were.</p>
+<h3>A fourth false statement, and the first that was not a <code>sorry</code></h3>
+<p><code>QOU/BraidKnot/HiggsCategoricalMassFormula.lean</code> asserted the W- and
+Z-anchored Higgs predictions agree given <code>m_W/m_Z = P_3/P_2</code>. Substituting
+gives <code>m_Z·P_3·P_4·S/P_2^2</code> versus <code>m_Z·P_4·S/P_3</code> — equal only if
+<code>P_3^2 = P_2^2</code>, which holds only at <code>h = 0</code>. At <code>h = 1</code> the two predictions
+differ by a factor of <strong>6.76</strong>.</p>
+<p>Tranche 2 of this PR found three <em>cited <code>sorry</code>s</em> guarding false propositions.
+This is the same defect one step worse: a <strong>theorem</strong>, with a tactic proof that
+simply does not go through. It was invisible for exactly the reason all of this
+was invisible — the module was never built. Replaced by
+<code>higgs_W_Z_prediction_ratio</code>, stating the exact <code>(P_3/P_2)^2</code> discrepancy under
+the nonvanishing hypotheses the original never carried.</p>
+<p><strong>Consequence for the audit story:</strong> a sorry census cannot find this class, and
+neither can a vacuity scanner. Only compiling the module can.</p>
+<h3>Method note, corrected</h3>
+<p>An earlier note here said standalone <code>lean</code> gives false greens because the
+olean cache can be stale. True, and there is a second, larger reason: <strong>a build
+that dies partway never reaches the modules after it.</strong> <code>Summary.lean</code> and
+<code>HyperbolicVolumeTranscendence.lean</code> were both clean-looking for the whole
+sweep purely because every full build died on <code>MarkovTraceH4</code> first. Neither
+had ever been compiled. Only a build that runs to <strong>exit 0</strong> licenses any claim
+about the tree.</p>
+<h3>Census on the complete tree</h3>
+<p><strong>34 <code>sorry</code>s across 28 modules.</strong> Every corpus figure recorded before this —
+including the ones in qou-joo5 — was measured on 53% of the tree and is an
+undercount by construction.</p>
+<h3>Remaining from the original todo list</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Sweep for the mechanical signatures — done, 50 modules.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Flip <code>globs = ["QOU", "QOU.+"]</code> — done, and now green.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Correct the premise sentence in
+<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<code>.github/workflows/lean-content-siblings.yml</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-run the corpus sorry/vacuity audit (qou-joo5) against 34/28.</li>
+</ul>
+<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> The fix (<code>globs = ["QOU", "QOU.+"]</code> in the QOU lakefile) is on main at <code>2ae54ab401</code>. Today's sweep, <code>scripts/lean-direct-cone.sh --all -k -j4</code>, enumerated and compiled all 3435 modules of the library (results on issue #8817), not only the root closure.</p>
+
+</section>
+</body>
+</html>

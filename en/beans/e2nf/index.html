@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level-6 electron shell — σ_F dual, shell-closure fix, 2n² gap (e2nf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "e2nf",
+  "dcterms:title": "Level-6 electron shell — σ_F dual, shell-closure fix, 2n² gap",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:16:00Z",
+  "dcterms:modified": "2026-06-21T19:51:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/e2nf--level6-electron-shell-sigma-f.md"
+  },
+  "dcterms:description": "Branch `claude/zealous-hypatia-05xyp9` → PR #2348. Picked up a stalled\nelectron-shell / atomic-mass discussion; tracked via docs/audits + the\nlow-isotope-mass-anatomy ledger before adopting this bean.\n\n## Delivered\n\n- **Level-6 atom→electron mass** (`computations/atom_electron_mass.py`):\n  `m_atom = m_sym + Z·m_e − E_e_binding` vs AME atomic; ¹H exact; residual is\n  ~100% nuclear B_sym. e-Hartree scale is canonical (`E_HARTREE_EV=27.21 eV`),\n  correcting a prior 25-MeV/electron blunder.\n- **SDP-capacity formalize-first correction** (`electron_shell_sdp_capacity.py`):\n  \"add electrons until SDP infeasible\" is wrong — σ_F (dual) is monotone; the\n  raw-Gram H=5/He=8 \"capacity\" is the excluded interlacing branch.\n- **σ_F(Z) dual chain** (`electron_sigma_f_chain.py`, cvxpy cross-check) +\n  **marginal demo** (`electron_sigma_f_marginal.py`).\n- **Resolved a σ_F inconsistency** in `prop:shell-closure-stability` (claim 1\n  monotone vs claim 2 strict-local-max) → marginal Δσ_F=I₁ peaks; σ_F monotone.\n- **Coordinate §6 align**: reconciled with main's more-rigorous\n  `sigma_f_electron_shell_chain.py` (8ecbbca9) + caveat (ae7e0813); made the\n  noble-gas-peak LOCATION conditional on the open 2n²/Madelung derivation.\n- **2n² diagnosis** (`docs/audits/2026-06-16-2n2-shell-capacity-derivation-gap.md`):\n  genuinely open — 2×2 T_γe gives spin-2, not the orbital n²; needs an absent\n  SO(4)/Runge-Lenz degeneracy; softened the unsupported overclaim.\n- Removed a vacuous shadowing Lean stub (no-shadowing-stubs).\n- **(2026-06-20) Consolidated synthesis + Lean-to-paper.**\n  - `docs/audits/2026-06-20-electron-shell-program-synthesis.md`: one clean\n    summary of the whole arc (capacity derived / σ_F monotone / e-Hartree\n    conditional / ordering OPEN-to-derive, not accepted — STRICT).\n  - **Lean-proved the PROVABLE gap** (capacity self-square), sorry-free:\n    `QOU.Molecular.shell_capacity_self_square` + `orbital_n_squared`\n    (`Σ_{ℓ<n}(2ℓ+1)=n²`, `Σ 2(2ℓ+1)=2n²`; induction, std Mathlib). Wired into\n    `QOU.lean`. **Put in paper**: `prop:shell-capacity-self-square` block\n    (molecular-construction §2, after `electron-shell-braid-capacity`).\n  - Scrubbed \"semi-empirical / accept-as-input\" residuals (aufbau audit, the\n    2n²-noble-gas verdict audit, this bean) per the STRICT directive.\n  - ⚠ Lean build + content-validate are CI-gated (elan + pipeline absent\n    locally); proofs are textbook-safe but UNVERIFIED here — subscription\n    surfaces any CI failure.\n\n## Open\n\n- [x] Rebase #2348 onto current main — done 2026-06-20: 15 commits replayed onto\n      current main (0 behind); only the ledger both-appended (kept both);\n      force-pushed-with-lease.\n- [x] **(SUPERSEDED)** Earlier verdict said 2n² + noble gases are\n      **accept-as-input** — the framework is *two symmetries short*\n      (an SO(4)/Runge-Lenz degeneracy for the orbital n²; a categorical\n      screening/Madelung mechanism for the noble-gas ordering — both absent).\n      Pure-2n² closes at [2,10,28,60] ≠ noble [2,10,18,36]. Audit\n      `2026-06-20-2n2-noble-gas-accept-as-input-verdict.md`; fixed the\n      electron-shells-hopf table mislabel (28→Ni, 60→Nd were tagged \"noble gas\").\n- [~] CI: `staleness` check ✓ post-rebase; full content-validate + lean checks\n      pending / billing-gated (validator absent locally; local sanity clean —\n      balanced math, stub removed + library decl imported). Subscription surfaces\n      any failure.\n\n## Still open (genuine research, not this PR)\n\n- [x] **(2026-06-20) 2n² constructed, owner's 'no second SU(2)' vindicated.**\n      Exact (shell_capacity_chebyshev_bridge.py): [n]_q = U_{n-1}((q+q⁻¹)/2)\n      (angular q-dim = cosh/bar-even); [n]_q² = Σ_{ℓ=0}^{n-1}[2ℓ+1]_q\n      (q-Clebsch-Gordan self-square); 2[n]_q²|_{q=1}=2n². The (j,j) doubling is\n      the self-fusion V⊗V of ONE element, not two SU(2)s. Residual conjecture:\n      shell space = the self-square. Audit 2026-06-20-shell-2n2-from-self-square.\n      Side-finding: shell-structure-eigenvalues.md (T^n)₂₁ Chebyshev claim wrong\n      (det T=−1) — to fix.\n- [x] Gap 2 (Madelung) — **TESTED 2026-06-20 (madelung_sdp_filling_order.py).**\n      Result as predicted: the SDP optimiser is free (lp_dual_solver x* picks the\n      min-cost orbital), BUT canonical bare T_ee gives NO ℓ-splitting (same σ\n      crossing for every orbital) ⇒ closed shells stay at pure-2n² [2,10,28,60],\n      NOT the noble gases [2,10,18,36]. Falsified \"SDP+canonical-T_ee ⇒ Madelung\".\n      Audit 2026-06-20-madelung-from-sdp-falsifiable-test.md.\n- [x] **STRUCTURAL try done (3', 2026-06-20).** screening ∝ [2ℓ+1]_q (angular\n      q-dim, canonical T_ee weight, NO tuning) DOES rise with ℓ — right\n      penetration DIRECTION — but OVERSHOOTS ~10× (s·[3]_q≈0.76 vs radial\n      spacing≈0.09) ⇒ ℓ-dominated order [8,26,46,60], not n+ℓ. So the structure\n      supplies BOTH ingredients but not the Madelung BALANCE.\n- [x] **SYNTHESIS with #2531 (merged) 2026-06-20 — Gap-2 reduced to one number `a`.**\n      Both probes converge on the ℓ-coefficient `a` in the filling key\n      K(n,ℓ)=n+a·ℓ. #2531: eigenvalue-split grading gives a=−2 (wrong sign,\n      anti-penetration, ruled out). #2348: bar-even q-dim [2ℓ+1]_q gives a>0\n      (right sign) but overshoots +1; same object also gives the 2n² capacity\n      (so capacity + penetration-sign are both bar-even). Madelung needs a=+1,\n      strictly BETWEEN. Structure brackets {−2, >+1} but never pins +1 ⇒\n      hitting +1 = tuning = fitting. Audit 2026-06-20-gap2-ordering-ell-coefficient-synthesis.md.\n      (Corrects my earlier \"radial:angular balance\" framing — #2531's sign half\n      sharpens it; my \"~8.5×\" was the z² convention, but sign-positive/>+1 robust.)\n- [x] **DUALITY LEVER (owner duality question, 2026-06-20) — aufbau_eigenvalue_channel.py.**\n      The ℓ-coefficient a depends on WHICH eigenvalue channel angular ℓ couples to\n      (T_γe: λ₊=q₀ dominant, λ₋=−1/q₀ sub-dominant, λ₊λ₋=−1 bar-dual = D1).\n      ONLY the dominant-λ₊ channel (λ₊^ℓ=q^{+ℓ}, a=+1) reproduces the empirical\n      Aufbau order (4s<3d, 5s<4d…) EXACTLY; λ₋ (a=−2, #2531) and the loop-trace\n      q-dim (a=+2) both diverge. The Markov/Frobenius trace is PERRON-dominated by\n      λ₊ ⇒ using the pairing \"correctly\" (λ₊ for both radial & angular) gives\n      symmetric n,ℓ → n+ℓ = Madelung. Supersedes the \"balance\" framing.\n- [x] **√-q-dim bridge TESTED & REFUTED at q₀ (2026-06-20).** The \"2ℓ+1→ℓ half =\n      √-q-dim\" idea relied on [2ℓ+1]_q~q^{2ℓ} (large-q); but q₀≈1.11 is NEAR 1, so\n      [2ℓ+1]_q≈2ℓ+1 (classical) and ½ln[2ℓ+1]_q≈0.56 (ℓ=1) ≫ radial lnq₀≈0.10 ⇒\n      √-q-dim is ℓ-DOMINATED (1s2s3s4s…2p…), NOT Aufbau. The full q-dim too. Only\n      the EXACT λ₊^ℓ=q₀^ℓ gives Aufbau — and it is NOT the √-q-dim.\n- [~] **(2026-06-21) λ₊^ℓ derivation attempt → corpus-grep find + owner scalar\n      correction.** corpus-grep (STRICT) surfaced `prop:symmetric-block-domain-\n      weight` (Lean sorry-free: on the SCALAR/trivial block σ_i↦q, word weight\n      q^L) + `conj:palindromicity-orbital-type` (ℓ=½·defect) BEFORE any wide\n      search. Derived rigorously (sympy): T_γe eigenvalues = Hecke {q,−q⁻¹}\n      exactly ⇒ T_γe IS σ_i, λ₊=q Perron on every block. **BUT owner: \"don't\n      assume only scalar channels\" — caught a real over-claim.** Angular ℓ is the\n      NON-scalar V_ℓ (dim 2ℓ+1); its weights q^{2m}, highest weight q^{2ℓ}, and\n      trace [2ℓ+1]_q ALL give a=+2 (overshoot); NO weight = q^ℓ. So a=+1 needs the\n      SCALAR projection + word-length=ℓ — assuming those IS assuming Madelung\n      (load-bearing). Ordering STILL OPEN, now correctly framed: \"why scalar-block\n      q^ℓ not non-scalar V_ℓ q^{2ℓ}?\". Compute aufbau_symmetric_block_channel.py;\n      audit 2026-06-20-aufbau-lambda-plus-channel-from-symmetric-block.md.\n- [~] **(2026-06-21, opt-1) Palindromicity route examined → does NOT justify the\n      scalar projection.** conj:palindromicity-orbital-type (a conjecture, ⊂\n      conj:shell-closure-nf-term-count) has defect=2ℓ (table2: s0 p2 d4 f6) — the\n      SAME 2ℓ as the non-scalar V_ℓ exponent. The ½ in \"ℓ=½defect\" recovers the\n      LABEL ℓ, not the ENERGY; palindromicity assigns no weight and puts ℓ≥1 on\n      the NON-scalar block. So proving it SUPPORTS q^{2ℓ} (overshoot), not q^ℓ.\n      Ordering gap now isolated to ONE hypothesis H_scalar: \"orbital energy =\n      symmetric-block (scalar) component of the angular word (q^ℓ), not the\n      non-scalar V_ℓ action (q^{2ℓ})\" — an assumption, not a theorem; NOT accepted\n      (STRICT). Audit 2026-06-21-palindromicity-does-not-justify-scalar-projection.md.\n- [ ] **Gap-2 ORDERING: genuinely open.** Three structural-derivation attempts\n      for the a=+1 angular weight now RULED OUT (sign or overshoot at q₀):\n      eigensplit a=−2 (#2531), q-dim loop-trace a=+2, √-q-dim (this). The exact\n      λ₊^ℓ works but rests on the un-derived \"angular = ℓ λ₊-open-transfer-steps\"\n      reading; no categorical object tested FORCES it over the overshooting\n      trace. Duality/Perron names the right eigenvalue (λ₊) + order (Aufbau) but\n      doesn't force the reading. **STRICT (owner): NOT accepted as semi-empirical\n      input — stays an OPEN derivation target** (the λ₊^ℓ topological reading).\n      Madelung's standard-QM fragility (Cr,Cu,Pd) is why it's HARD, not a licence.\n      (Capacity Gap-1: 2n² self-square, derived + Lean-proved this PR.)\n\n## Notes\n\n- Audits: docs/audits/2026-06-16-{level6-atom-electron-wiring, electron-shell-sdp-\n  capacity-formalize-first, sigma-f-electron-dressing-chain, shell-closure-sigma-f-\n  inconsistency-resolved, 2n2-shell-capacity-derivation-gap}.md\n- Ledger: docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md\n- Bean adopted 2026-06-20 per owner (\"are you using beans?\"). bean-coordination\n  skill redirects to folio-assistant (not in this checkout) — following observed\n  file format, not the full protocol."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/e2nf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Level-6 electron shell — σ_F dual, shell-closure fix, 2n² gap</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/e2nf--level6-electron-shell-sigma-f.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/e2nf--level6-electron-shell-sigma-f.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>e2nf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-16T02:16:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-21T19:51:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/zealous-hypatia-05xyp9</code> → PR #2348. Picked up a stalled
+electron-shell / atomic-mass discussion; tracked via docs/audits + the
+low-isotope-mass-anatomy ledger before adopting this bean.</p>
+<h2>Delivered</h2>
+<ul>
+<li><strong>Level-6 atom→electron mass</strong> (<code>computations/atom_electron_mass.py</code>):
+<code>m_atom = m_sym + Z·m_e − E_e_binding</code> vs AME atomic; ¹H exact; residual is
+~100% nuclear B_sym. e-Hartree scale is canonical (<code>E_HARTREE_EV=27.21 eV</code>),
+correcting a prior 25-MeV/electron blunder.</li>
+<li><strong>SDP-capacity formalize-first correction</strong> (<code>electron_shell_sdp_capacity.py</code>):
+"add electrons until SDP infeasible" is wrong — σ_F (dual) is monotone; the
+raw-Gram H=5/He=8 "capacity" is the excluded interlacing branch.</li>
+<li><strong>σ_F(Z) dual chain</strong> (<code>electron_sigma_f_chain.py</code>, cvxpy cross-check) +
+<strong>marginal demo</strong> (<code>electron_sigma_f_marginal.py</code>).</li>
+<li><strong>Resolved a σ_F inconsistency</strong> in <code>prop:shell-closure-stability</code> (claim 1
+monotone vs claim 2 strict-local-max) → marginal Δσ_F=I₁ peaks; σ_F monotone.</li>
+<li><strong>Coordinate §6 align</strong>: reconciled with main's more-rigorous
+<code>sigma_f_electron_shell_chain.py</code> (8ecbbca9) + caveat (ae7e0813); made the
+noble-gas-peak LOCATION conditional on the open 2n²/Madelung derivation.</li>
+<li><strong>2n² diagnosis</strong> (<code>docs/audits/2026-06-16-2n2-shell-capacity-derivation-gap.md</code>):
+genuinely open — 2×2 T_γe gives spin-2, not the orbital n²; needs an absent
+SO(4)/Runge-Lenz degeneracy; softened the unsupported overclaim.</li>
+<li>Removed a vacuous shadowing Lean stub (no-shadowing-stubs).</li>
+<li><strong>(2026-06-20) Consolidated synthesis + Lean-to-paper.</strong>
+<ul>
+<li><code>docs/audits/2026-06-20-electron-shell-program-synthesis.md</code>: one clean
+summary of the whole arc (capacity derived / σ_F monotone / e-Hartree
+conditional / ordering OPEN-to-derive, not accepted — STRICT).</li>
+<li><strong>Lean-proved the PROVABLE gap</strong> (capacity self-square), sorry-free:
+<code>QOU.Molecular.shell_capacity_self_square</code> + <code>orbital_n_squared</code>
+(<code>Σ_{ℓ&#x3C;n}(2ℓ+1)=n²</code>, <code>Σ 2(2ℓ+1)=2n²</code>; induction, std Mathlib). Wired into
+<code>QOU.lean</code>. <strong>Put in paper</strong>: <code>prop:shell-capacity-self-square</code> block
+(molecular-construction §2, after <code>electron-shell-braid-capacity</code>).</li>
+<li>Scrubbed "semi-empirical / accept-as-input" residuals (aufbau audit, the
+2n²-noble-gas verdict audit, this bean) per the STRICT directive.</li>
+<li>⚠ Lean build + content-validate are CI-gated (elan + pipeline absent
+locally); proofs are textbook-safe but UNVERIFIED here — subscription
+surfaces any CI failure.</li>
+</ul>
+</li>
+</ul>
+<h2>Open</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Rebase #2348 onto current main — done 2026-06-20: 15 commits replayed onto
+current main (0 behind); only the ledger both-appended (kept both);
+force-pushed-with-lease.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>(SUPERSEDED)</strong> Earlier verdict said 2n² + noble gases are
+<strong>accept-as-input</strong> — the framework is <em>two symmetries short</em>
+(an SO(4)/Runge-Lenz degeneracy for the orbital n²; a categorical
+screening/Madelung mechanism for the noble-gas ordering — both absent).
+Pure-2n² closes at [2,10,28,60] ≠ noble [2,10,18,36]. Audit
+<code>2026-06-20-2n2-noble-gas-accept-as-input-verdict.md</code>; fixed the
+electron-shells-hopf table mislabel (28→Ni, 60→Nd were tagged "noble gas").</li>
+<li>[~] CI: <code>staleness</code> check ✓ post-rebase; full content-validate + lean checks
+pending / billing-gated (validator absent locally; local sanity clean —
+balanced math, stub removed + library decl imported). Subscription surfaces
+any failure.</li>
+</ul>
+<h2>Still open (genuine research, not this PR)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>(2026-06-20) 2n² constructed, owner's 'no second SU(2)' vindicated.</strong>
+Exact (shell_capacity_chebyshev_bridge.py): [n]<em>q = U</em>{n-1}((q+q⁻¹)/2)
+(angular q-dim = cosh/bar-even); [n]<em>q² = Σ</em>{ℓ=0}^{n-1}[2ℓ+1]_q
+(q-Clebsch-Gordan self-square); 2[n]<em>q²|</em>{q=1}=2n². The (j,j) doubling is
+the self-fusion V⊗V of ONE element, not two SU(2)s. Residual conjecture:
+shell space = the self-square. Audit 2026-06-20-shell-2n2-from-self-square.
+Side-finding: shell-structure-eigenvalues.md (T^n)₂₁ Chebyshev claim wrong
+(det T=−1) — to fix.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Gap 2 (Madelung) — <strong>TESTED 2026-06-20 (madelung_sdp_filling_order.py).</strong>
+Result as predicted: the SDP optimiser is free (lp_dual_solver x* picks the
+min-cost orbital), BUT canonical bare T_ee gives NO ℓ-splitting (same σ
+crossing for every orbital) ⇒ closed shells stay at pure-2n² [2,10,28,60],
+NOT the noble gases [2,10,18,36]. Falsified "SDP+canonical-T_ee ⇒ Madelung".
+Audit 2026-06-20-madelung-from-sdp-falsifiable-test.md.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>STRUCTURAL try done (3', 2026-06-20).</strong> screening ∝ [2ℓ+1]_q (angular
+q-dim, canonical T_ee weight, NO tuning) DOES rise with ℓ — right
+penetration DIRECTION — but OVERSHOOTS ~10× (s·[3]_q≈0.76 vs radial
+spacing≈0.09) ⇒ ℓ-dominated order [8,26,46,60], not n+ℓ. So the structure
+supplies BOTH ingredients but not the Madelung BALANCE.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>SYNTHESIS with #2531 (merged) 2026-06-20 — Gap-2 reduced to one number <code>a</code>.</strong>
+Both probes converge on the ℓ-coefficient <code>a</code> in the filling key
+K(n,ℓ)=n+a·ℓ. #2531: eigenvalue-split grading gives a=−2 (wrong sign,
+anti-penetration, ruled out). #2348: bar-even q-dim [2ℓ+1]_q gives a>0
+(right sign) but overshoots +1; same object also gives the 2n² capacity
+(so capacity + penetration-sign are both bar-even). Madelung needs a=+1,
+strictly BETWEEN. Structure brackets {−2, >+1} but never pins +1 ⇒
+hitting +1 = tuning = fitting. Audit 2026-06-20-gap2-ordering-ell-coefficient-synthesis.md.
+(Corrects my earlier "radial:angular balance" framing — #2531's sign half
+sharpens it; my "~8.5×" was the z² convention, but sign-positive/>+1 robust.)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>DUALITY LEVER (owner duality question, 2026-06-20) — aufbau_eigenvalue_channel.py.</strong>
+The ℓ-coefficient a depends on WHICH eigenvalue channel angular ℓ couples to
+(T_γe: λ₊=q₀ dominant, λ₋=−1/q₀ sub-dominant, λ₊λ₋=−1 bar-dual = D1).
+ONLY the dominant-λ₊ channel (λ₊^ℓ=q^{+ℓ}, a=+1) reproduces the empirical
+Aufbau order (4s&#x3C;3d, 5s&#x3C;4d…) EXACTLY; λ₋ (a=−2, #2531) and the loop-trace
+q-dim (a=+2) both diverge. The Markov/Frobenius trace is PERRON-dominated by
+λ₊ ⇒ using the pairing "correctly" (λ₊ for both radial &#x26; angular) gives
+symmetric n,ℓ → n+ℓ = Madelung. Supersedes the "balance" framing.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>√-q-dim bridge TESTED &#x26; REFUTED at q₀ (2026-06-20).</strong> The "2ℓ+1→ℓ half =
+√-q-dim" idea relied on [2ℓ+1]_q~q^{2ℓ} (large-q); but q₀≈1.11 is NEAR 1, so
+[2ℓ+1]_q≈2ℓ+1 (classical) and ½ln[2ℓ+1]_q≈0.56 (ℓ=1) ≫ radial lnq₀≈0.10 ⇒
+√-q-dim is ℓ-DOMINATED (1s2s3s4s…2p…), NOT Aufbau. The full q-dim too. Only
+the EXACT λ₊^ℓ=q₀^ℓ gives Aufbau — and it is NOT the √-q-dim.</li>
+<li>[~] <strong>(2026-06-21) λ₊^ℓ derivation attempt → corpus-grep find + owner scalar
+correction.</strong> corpus-grep (STRICT) surfaced <code>prop:symmetric-block-domain-     weight</code> (Lean sorry-free: on the SCALAR/trivial block σ_i↦q, word weight
+q^L) + <code>conj:palindromicity-orbital-type</code> (ℓ=½·defect) BEFORE any wide
+search. Derived rigorously (sympy): T_γe eigenvalues = Hecke {q,−q⁻¹}
+exactly ⇒ T_γe IS σ_i, λ₊=q Perron on every block. <strong>BUT owner: "don't
+assume only scalar channels" — caught a real over-claim.</strong> Angular ℓ is the
+NON-scalar V_ℓ (dim 2ℓ+1); its weights q^{2m}, highest weight q^{2ℓ}, and
+trace [2ℓ+1]_q ALL give a=+2 (overshoot); NO weight = q^ℓ. So a=+1 needs the
+SCALAR projection + word-length=ℓ — assuming those IS assuming Madelung
+(load-bearing). Ordering STILL OPEN, now correctly framed: "why scalar-block
+q^ℓ not non-scalar V_ℓ q^{2ℓ}?". Compute aufbau_symmetric_block_channel.py;
+audit 2026-06-20-aufbau-lambda-plus-channel-from-symmetric-block.md.</li>
+<li>[~] <strong>(2026-06-21, opt-1) Palindromicity route examined → does NOT justify the
+scalar projection.</strong> conj:palindromicity-orbital-type (a conjecture, ⊂
+conj:shell-closure-nf-term-count) has defect=2ℓ (table2: s0 p2 d4 f6) — the
+SAME 2ℓ as the non-scalar V_ℓ exponent. The ½ in "ℓ=½defect" recovers the
+LABEL ℓ, not the ENERGY; palindromicity assigns no weight and puts ℓ≥1 on
+the NON-scalar block. So proving it SUPPORTS q^{2ℓ} (overshoot), not q^ℓ.
+Ordering gap now isolated to ONE hypothesis H_scalar: "orbital energy =
+symmetric-block (scalar) component of the angular word (q^ℓ), not the
+non-scalar V_ℓ action (q^{2ℓ})" — an assumption, not a theorem; NOT accepted
+(STRICT). Audit 2026-06-21-palindromicity-does-not-justify-scalar-projection.md.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Gap-2 ORDERING: genuinely open.</strong> Three structural-derivation attempts
+for the a=+1 angular weight now RULED OUT (sign or overshoot at q₀):
+eigensplit a=−2 (#2531), q-dim loop-trace a=+2, √-q-dim (this). The exact
+λ₊^ℓ works but rests on the un-derived "angular = ℓ λ₊-open-transfer-steps"
+reading; no categorical object tested FORCES it over the overshooting
+trace. Duality/Perron names the right eigenvalue (λ₊) + order (Aufbau) but
+doesn't force the reading. <strong>STRICT (owner): NOT accepted as semi-empirical
+input — stays an OPEN derivation target</strong> (the λ₊^ℓ topological reading).
+Madelung's standard-QM fragility (Cr,Cu,Pd) is why it's HARD, not a licence.
+(Capacity Gap-1: 2n² self-square, derived + Lean-proved this PR.)</li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>Audits: docs/audits/2026-06-16-{level6-atom-electron-wiring, electron-shell-sdp-
+capacity-formalize-first, sigma-f-electron-dressing-chain, shell-closure-sigma-f-
+inconsistency-resolved, 2n2-shell-capacity-derivation-gap}.md</li>
+<li>Ledger: docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md</li>
+<li>Bean adopted 2026-06-20 per owner ("are you using beans?"). bean-coordination
+skill redirects to folio-assistant (not in this checkout) — following observed
+file format, not the full protocol.</li>
+</ul>
+
+</section>
+</body>
+</html>

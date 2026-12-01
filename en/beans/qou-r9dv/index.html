@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: tr-m-atom-via-transfer.witness.json is stale -- records passed:true against 0.388357, a value NEITHER live path produces (qou-r9dv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r9dv",
+  "dcterms:title": "DEFECT: tr-m-atom-via-transfer.witness.json is stale -- records passed:true against 0.388357, a value NEITHER live path produces",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T20:16:50Z",
+  "dcterms:modified": "2026-08-23T17:59:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r9dv--defect-tr-m-atom-via-transferwitnessjson-is-stale.md"
+  },
+  "dcterms:description": "Found while verifying qou-j320 (the two edits are NOT the cause -- reproduced identically on a stashed clean tree).\n\ncomputations/tr-m-atom-via-transfer.witness.json, as committed on main, carries TWO wrong assertion states:\n\n  assertion[0] trM_atom_deuteron_matches_canonical_branching\n      computed 0.3883571225623529, expected 0.388357, tolerance 1e-5, PASSED:TRUE\n  assertion[1] free_chi_matches_parabolic_lr_50dps\n      computed 69.10941725305995, expected 0.0, tolerance 1e-40, PASSED:FALSE\n\nRe-running the producer today gives the OPPOSITE on both:\n  assertion[0] computed 0.5751722439177719  -> FAILS\n  assertion[1] computed 2.654803731240376e-46 -> PASSES\n\nThe 0.388357 is a STALE HARDCODED EXPECTATION. Neither live path produces it:\n  tr_m_atom_via_transfer.tr_m_atom_zn(1,1)          = 0.57517224391777187083\n  canonical_tr_m_via_branching(1,1)                 = 0.57509087229027536125\n  committed witness / hardcoded expected            = 0.3883571225623529   <-- neither\n\nSo the witness records passed:true against a number no current code produces, AND records a live failure that current code passes. It has not been regenerated since the underlying value changed, and its expectation drifted with it.\n\nSECOND, SMALLER FINDING worth its own look: the two LIVE paths agree only to 1.4e-4 relative (0.5750909 vs 0.5751722). Both are described as lossless 50-dps computations of the same object; they should agree to the 50-dps floor, not the 4th digit. Which is canonical is not decided here.\n\nNOT FIXED HERE, deliberately: regenerating would commit a visibly-failing assertion, and deciding the right expected value means deciding which path is canonical -- a different domain from the bar-involution work. Reported rather than papered over.\n\nIMPACT ON qou-e58e / qou-kgsx: NONE for the conclusions. Both live paths agree at ~0.5751 to 1.4e-4, and the delta derivation is a symbolic identity of the transfer path, cross-checked against five independent numeric evaluations of that same path. But every result in docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md is ON the transfer path, and that caveat is now stated there.\n\nMUCH BIGGER THAN A STALE WITNESS -- IT IS A LIVE FAILING TEST ON MAIN, and it is NOT from my branch (verified on a clean worktree of origin/main: identical value).\n\nESTABLISHED:\n 1. tr_M^atom(D) on origin/main = 0.5751722439177719. The corpus canonically expects 0.388357 -- a 48% change.\n 2. computations/test_tr_m_atom_q_param.py:33 FAILS on clean origin/main:\n      AssertionError: D tr_M_atom(q0) drifted: 0.5751722439177719\n    A committed, failing test.\n 3. tr-m-atom-via-transfer.witness.json records passed:true against 0.388357, which NO live path produces.\n 4. At least four other sites hardcode ~0.3884:\n      gap_a3_overshoot_robustness_check.py:37   TRM = {\"D\": 0.38835725751524, ...}\n      deltalambda/ka_additive_cluster_derivation_probe.py:90  TR_D_CACHED = 0.38835720735922143663...\n      gap_a3_deuteron_A_D_overshoot.py:30       TRM_BETA_D = 0.38835725751524\n      canonical_tr_m_via_branching.py:393       comment asserting the match\n 5. THREE INDEPENDENT METHODS agreed on 0.3884 as recently as 2026-06-30: the 2026-06-23 audit table (Hoefsmit atomic_tr_m_mpfr + markov_peel = 0.38835726) and the 2026-06-30 audit (muon q0 0.38835718872378100727 vs markov-peel 0.38835718872378100730, agreeing to 9.1e-20).\n 6. Both LIVE paths now give ~0.575 and agree with each other to 1.4e-4: transfer 0.5751722439, branching 0.5750908723.\n\nMOST PROBABLE CAUSE, not yet proved: the 2026-08-09 convention C->D switch in y_lambda_at. tr_M = SUM y_lambda chi^lambda, and the switch changed y_lambda(3,q0) from C (0.4153958, 0.2809296, 0.0227449) to D (0.5054042, 0.2472979, 0) -- verified live: y_lambda_at returns exactly the D triple. THE SWITCH DOCSTRING VERIFIES ONLY THE MASS CHANNEL (\"The mass channel is unaffected... Verified: m_p unchanged\") while noting the function has ~155 CONSUMERS. The atom/binding channel appears never to have been checked.\n\nCAUTION -- MY OWN EARLIER TEST WAS VACUOUS: _y_lambda_at_convention_C_HISTORICAL returns the SAME D values as the live function, so \"C and D agree\" proved nothing. That function is dead exactly as its docstring says.\n\nNOT YET DECIDED, and I will not decide it without the arbiter: whether 0.575 is correct-and-the-constants-are-stale, or the transfer regressed. Both live paths being D-frame does not settle it, because a common upstream (y_lambda_at) feeds both. The independent arbiter is the Hoefsmit path computations/atomic_tr_m_mpfr_50dps.py (>30 min); it must be run as\n    QOU_Q0_ANCHOR=proton python3 computations/atomic_tr_m_mpfr_50dps.py --anchor proton\nbecause the stem is bound to ideal_muon in q0_anchor_manifest.json at import, before argparse -- the script refuses otherwise, correctly.\n\nDO NOT refresh the four hardcoded constants until the arbiter returns. Refreshing them to 0.575 on the strength of two paths sharing an upstream would be exactly the kind of consensus-by-common-cause the corpus warns about."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-r9dv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: tr-m-atom-via-transfer.witness.json is stale -- records passed:true against 0.388357, a value NEITHER live path produces</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r9dv--defect-tr-m-atom-via-transferwitnessjson-is-stale.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r9dv--defect-tr-m-atom-via-transferwitnessjson-is-stale.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r9dv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T20:16:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T17:59:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while verifying qou-j320 (the two edits are NOT the cause -- reproduced identically on a stashed clean tree).</p>
+<p>computations/tr-m-atom-via-transfer.witness.json, as committed on main, carries TWO wrong assertion states:</p>
+<p>assertion[0] trM_atom_deuteron_matches_canonical_branching
+computed 0.3883571225623529, expected 0.388357, tolerance 1e-5, PASSED:TRUE
+assertion[1] free_chi_matches_parabolic_lr_50dps
+computed 69.10941725305995, expected 0.0, tolerance 1e-40, PASSED:FALSE</p>
+<p>Re-running the producer today gives the OPPOSITE on both:
+assertion[0] computed 0.5751722439177719  -> FAILS
+assertion[1] computed 2.654803731240376e-46 -> PASSES</p>
+<p>The 0.388357 is a STALE HARDCODED EXPECTATION. Neither live path produces it:
+tr_m_atom_via_transfer.tr_m_atom_zn(1,1)          = 0.57517224391777187083
+canonical_tr_m_via_branching(1,1)                 = 0.57509087229027536125
+committed witness / hardcoded expected            = 0.3883571225623529   &#x3C;-- neither</p>
+<p>So the witness records passed:true against a number no current code produces, AND records a live failure that current code passes. It has not been regenerated since the underlying value changed, and its expectation drifted with it.</p>
+<p>SECOND, SMALLER FINDING worth its own look: the two LIVE paths agree only to 1.4e-4 relative (0.5750909 vs 0.5751722). Both are described as lossless 50-dps computations of the same object; they should agree to the 50-dps floor, not the 4th digit. Which is canonical is not decided here.</p>
+<p>NOT FIXED HERE, deliberately: regenerating would commit a visibly-failing assertion, and deciding the right expected value means deciding which path is canonical -- a different domain from the bar-involution work. Reported rather than papered over.</p>
+<p>IMPACT ON qou-e58e / qou-kgsx: NONE for the conclusions. Both live paths agree at ~0.5751 to 1.4e-4, and the delta derivation is a symbolic identity of the transfer path, cross-checked against five independent numeric evaluations of that same path. But every result in docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md is ON the transfer path, and that caveat is now stated there.</p>
+<p>MUCH BIGGER THAN A STALE WITNESS -- IT IS A LIVE FAILING TEST ON MAIN, and it is NOT from my branch (verified on a clean worktree of origin/main: identical value).</p>
+<p>ESTABLISHED:</p>
+<ol>
+<li>tr_M^atom(D) on origin/main = 0.5751722439177719. The corpus canonically expects 0.388357 -- a 48% change.</li>
+<li>computations/test_tr_m_atom_q_param.py:33 FAILS on clean origin/main:
+AssertionError: D tr_M_atom(q0) drifted: 0.5751722439177719
+A committed, failing test.</li>
+<li>tr-m-atom-via-transfer.witness.json records passed:true against 0.388357, which NO live path produces.</li>
+<li>At least four other sites hardcode ~0.3884:
+gap_a3_overshoot_robustness_check.py:37   TRM = {"D": 0.38835725751524, ...}
+deltalambda/ka_additive_cluster_derivation_probe.py:90  TR_D_CACHED = 0.38835720735922143663...
+gap_a3_deuteron_A_D_overshoot.py:30       TRM_BETA_D = 0.38835725751524
+canonical_tr_m_via_branching.py:393       comment asserting the match</li>
+<li>THREE INDEPENDENT METHODS agreed on 0.3884 as recently as 2026-06-30: the 2026-06-23 audit table (Hoefsmit atomic_tr_m_mpfr + markov_peel = 0.38835726) and the 2026-06-30 audit (muon q0 0.38835718872378100727 vs markov-peel 0.38835718872378100730, agreeing to 9.1e-20).</li>
+<li>Both LIVE paths now give ~0.575 and agree with each other to 1.4e-4: transfer 0.5751722439, branching 0.5750908723.</li>
+</ol>
+<p>MOST PROBABLE CAUSE, not yet proved: the 2026-08-09 convention C->D switch in y_lambda_at. tr_M = SUM y_lambda chi^lambda, and the switch changed y_lambda(3,q0) from C (0.4153958, 0.2809296, 0.0227449) to D (0.5054042, 0.2472979, 0) -- verified live: y_lambda_at returns exactly the D triple. THE SWITCH DOCSTRING VERIFIES ONLY THE MASS CHANNEL ("The mass channel is unaffected... Verified: m_p unchanged") while noting the function has ~155 CONSUMERS. The atom/binding channel appears never to have been checked.</p>
+<p>CAUTION -- MY OWN EARLIER TEST WAS VACUOUS: _y_lambda_at_convention_C_HISTORICAL returns the SAME D values as the live function, so "C and D agree" proved nothing. That function is dead exactly as its docstring says.</p>
+<p>NOT YET DECIDED, and I will not decide it without the arbiter: whether 0.575 is correct-and-the-constants-are-stale, or the transfer regressed. Both live paths being D-frame does not settle it, because a common upstream (y_lambda_at) feeds both. The independent arbiter is the Hoefsmit path computations/atomic_tr_m_mpfr_50dps.py (>30 min); it must be run as
+QOU_Q0_ANCHOR=proton python3 computations/atomic_tr_m_mpfr_50dps.py --anchor proton
+because the stem is bound to ideal_muon in q0_anchor_manifest.json at import, before argparse -- the script refuses otherwise, correctly.</p>
+<p>DO NOT refresh the four hardcoded constants until the arbiter returns. Refreshing them to 0.575 on the strength of two paths sharing an upstream would be exactly the kind of consensus-by-common-cause the corpus warns about.</p>
+
+</section>
+</body>
+</html>

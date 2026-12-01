@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull through Solleveld: affine-Hecke HH is nonzero in higher degrees, and nothing cites it (qou-siin)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-siin",
+  "dcterms:title": "Pull through Solleveld: affine-Hecke HH is nonzero in higher degrees, and nothing cites it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T21:16:54Z",
+  "dcterms:modified": "2026-11-29T10:24:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k4oq/",
+    "dcterms:identifier": "qou-k4oq",
+    "dcterms:title": "Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-siin--pull-through-solleveld-affine-hecke-hh-is-nonzero.md"
+  },
+  "dcterms:description": "`arxiv-1108.5286v3` (Solleveld, *Hochschild homology of affine Hecke algebras*)\nis registered in `content/schema/references.ts` as `solleveld2022`, with the\nlibrary dir wired — and is **cited by zero content blocks**. Corpus-grepped\n2026-08-25: `spectral sequence` and `filtration` return **nothing** from\n`library/INDEX.md` across all 332 documents; `Hochschild` returns exactly this\none.\n\nIts §3.1 gives, for the affine algebra,\n\n    HH_*(H (x) Gamma)  ~=  (+)_{w in <W'>}  Omega^*(t_{rho_w})^{G_{rho_w}}\n\n— algebraic forms of every degree, independent of q, by Morita invariance +\nHochschild-Kostant-Rosenberg.\n\n**Why it matters here.** `prop:spectral-sequence-collapse` asserts HH^k = 0 for\nk >= 1 and concludes everything sits in Z(A). That is right for the FINITE\ngeneric H_n(q) (semisimple, Whitehead) and Solleveld does not contradict it. What\nhe establishes is the SCOPE of the no-go: the vanishing is a property of\nfiniteness, not of Hecke algebras. Higher degrees exist as soon as you leave the\nfinite algebra, and the corpus has an inductive-limit tower to leave it into\n(`markov-trace-inductive-limit`, whose Lean already names \"the infinite-dim\naffine Hecke algebra\" as open R&D).\n\n**Lead, not a claim:** the classes are indexed by conjugacy classes of W — in\ntype A, partitions again — but valued in `Omega^j`, a de Rham degree the finite\ncentre does not have. A grading by form degree over a partition index is the\nshape the body-order series of `conj:binding-manybody-eq-jet-filtration` wants.\nShape match only; the specialization has to be exhibited, not asserted.\n\n**Two gates before spending real time.** (i) Solleveld's parameters are unequal\nand not roots of unity, and the corpus evaluates at one real q0 ~ 1.10998.\n(ii) The 2021 correction in the abstract touches the families-of-representations\nconstruction rather than the HH computation, but read it before citing.\n\nAnalysis: `docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md` §5.\n\n\n## Gates checked 2026-08-25 — there are THREE, not two; (i)+(ii) pass, (iii) is open\n\n**(i) Parameter regime — PASSES.** Section 1.1 defines *equal* parameters\n(q(s) constant on S_aff) and *positive* parameters (q(s) in R_{>0}).\n\"Possibly unequal\" in the abstract is a GENERALISATION; equal is the special\ncase. The corpus sits at a single real q0 ~ 1.10998 — positive, not a root of\nunity. Nothing excludes it.\n\n**CONVENTION TRAP inside that gate.** Solleveld's Hecke relation (eq. 2) is\n\n    (N_s - q(s)^{1/2})(N_s + q(s)^{-1/2}) = 0\n\nagainst the corpus's `(sigma_i - q)(sigma_i + q^-1) = 0` (AGENTS.md §7a). So\n**Solleveld's q is the corpus's q^2**; his q^{1/2} is our q. At the anchor that\nis q_Sol = q0^2 ~ 1.23206, NOT 1.10998. He notes the literature also defines the\nalgebra via q(s)^{1/2} N_s. Any numeric transfer that skips this is off by a\nsquare root — the same shape as the convention-C/D confusion.\n\n**(ii) The 2022 correction — DOES NOT BLOCK, with two hedges.** It lands in §2.1\nand §2.2 (pp. 16-22) on the construction of families of representations, and it\nDOES reach §3.1, which picks its families \"as in Corollary 2.5\". But the repair\nis in the same note: families satisfying Lemma 2.3 exist when the parameters are\nof \"geometric type\" (via [AMS, §3.3]), and \"for most positive-valued q one can\nuse the technique with parameter deformations from [Sol4, proof of Lemma 6.4]\",\nafter which \"the remainder of the paper is valid without further changes.\" The\ncorpus is positive-valued, so it is inside the rescued regime.\n\nHedges: \"most\" is not \"all\"; and **\"geometric type\" is undefined in this paper** —\none occurrence, in the correction, pointing outward to [AMS]. (My own reading,\nnot on the page: type-A equal-parameter affine Hecke is the\nKazhdan-Lusztig/Steinberg-variety case and should BE geometric type, making the\nfirst bullet apply directly. Confirm against [AMS §3.3] before relying on it.)\n\n**(iii) HOMOLOGY IS NOT COHOMOLOGY — OPEN. This one is a gate on my own framing.**\n`prop:spectral-sequence-collapse` is about HH^k (COhomology). Solleveld computes\nHH_* (homology). For a separable finite-dimensional algebra both vanish above\ndegree 0, so the corpus's §1 claim is unaffected — but non-vanishing of HH_* does\nNOT formally imply non-vanishing of HH^* for an infinite-dimensional algebra.\nWhatever relates them here (a duality, smoothness, the Schwartz completion of\n§3.3) must be supplied, not assumed. Until it is, Solleveld bounds the SCOPE of\nthe corpus's claim rather than contradicting its dual.\n\n**Next step, cheapest first:** settle (iii). If HH_* and HH^* are not related for\nthis algebra, the shape-match lead is weaker than the note first suggested and\nshould be re-scoped before anyone builds on it. §3.3 (Schwartz algebras) is the\nplace to look.\n\n\n## Gate (iii) CHECKED — not closed, and it SPLITS the lead (2026-08-25)\n\nRead §3, §3.1, §3.3 for a bridge between homology and cohomology. **There is\nnone.** `HH^` never appears; no duality or Poincare statement anywhere; the sole\n\"cohomology\" occurrence is about CYCLIC homology of smooth commutative algebras.\n\nTheorem 3.1 is proved at the COMPLEX level, in the Hochschild CHAIN complex\n`C_n(A) = A^{(x)n+1}` with boundary `b_n`, by exhibiting representative CYCLES:\n\"every element of HH_*(H (x) Gamma) can be represented by a Hochschild cycle in\n(+)_w ^w C_*(O(t_w))\". The cochain complex `Hom(A^{(x)n}, A)` has no automatic\ndual of that step. **The cohomological statement is not a transport — it is a\nseparate piece of work.**\n\n(My own reading, NOT on the page, so do not cite it as corpus: for the smooth\ncommutative local model O(t) that HKR governs here, both sides are nonzero in\nhigher degrees — HH_n = Omega^n and HH^n = wedge^n Der. So no a-priori\nobstruction; the EXPECTATION is that cohomology also carries higher degrees.\nExpectation, not result.)\n\n**The split, which is the useful part:**\n\n| reading of Solleveld | needs HH^*? | status |\n|---|---|---|\n| scopes the corpus no-go (\"vanishing is a property of finiteness\") | YES — the corpus claim is cohomological | WEAKENED; qualify it |\n| supplies a graded home for the body-order series | NO — any extra grading serves | UNTOUCHED |\n\nThe second was the interesting half and it survives intact. So the lead is NOT\ndead; it is narrowed to the half that never needed cohomology.\n\n**Bonus from the proof.** Theorem 3.1's hypothesis is \"there exists eps in C^x\nsuch that k_alpha in eps*R for all alpha in R\" — real parameters up to scaling.\nThe corpus's real positive q0 gives real k, so it holds. Independently\nreinforces gates (i) and (ii).\n\n**Next step is no longer gate (iii).** With the split established, the live\nquestion is the one the second row points at: does `Omega^j` over a\nconjugacy-class index specialize to the body-order series of\n`conj:binding-manybody-eq-jet-filtration`? That needs the specialization\nexhibited (and the q-vs-q^2 offset above applied), not asserted.\n\n\n## The specialization question, first measurement (2026-08-25)\n\nProbe: `computations/probes/solleveld_form_degree_vs_body_order_probe.py`\n(exact — Fractions and ints only, Gaussian elimination over Q, no float, emits\nno witness).\n\n**Measured, n = 2..7, every conjugacy class of S_n:**\n\n    dim t_w  =  dim( t / (w-1)t )  on the reflection rep  =  #cycles(w) - 1\n\nso the top de Rham degree the summand `Omega^*(t_{rho_w})^{G_{rho_w}}` can carry\nat class `w` is `#cycles(w) - 1`.\n\n**DIRECTION — this is the finding.** The grading is DEEPEST on the identity class\n(n cycles, top degree n-1) and COLLAPSES to a scalar on an n-cycle (1 cycle,\ndegree 0). Under the natural reading of binding — an n-body bound cluster merges\nn strands into ONE closure component, i.e. one longer cycle — more binding means\nFEWER cycles, hence a LOWER top degree. The body-order series of\n`conj:binding-manybody-eq-jet-filtration` needs depth that GROWS with cluster\nsize. **It shrinks.**\n\n**SCOPE-(a), explicitly not (b).** This refutes the de Rham degree as the\nbody-order index UNDER THAT READING of body order as cycle merging. It does not\nprove no map exists: a different assignment of body order to cycle data, or a\nsum ACROSS classes rather than a degree WITHIN one, is untouched, and no proved\ninvariant forbids either. Do not upgrade this to an exclusion.\n\n**Index-set caution, NOT an obstruction.** Solleveld sums over CONJUGACY CLASSES;\nthe corpus's Wedderburn form `tr_M = sum_lambda y_lambda chi_lambda` sums over\nIRREPS. For S_n both are partitions of n, but they are different roles paired by\nthe character table — and the corpus's Frobenius pairing already carries BOTH\nindexings (`chi_lambda` evaluated at the class of `rho(beta)`). So the two index\nsets meet exactly where the corpus already works. Do not read the shared word\n\"partition\" as an identification; equally, do not treat the difference as a\nbarrier.\n\n**Next.** The surviving route is the sum ACROSS classes, not the degree within\none: whether `sum_w` over classes with a fixed cycle count reproduces a\nbody-order term. That is a different calculation and this probe says nothing\nabout it.\n\n\n## The ACROSS-class route: survives every test here, then waits on an open bridge\n\nProbe PART 2, same file, same exactness discipline (ints and `comb` only).\n\n    rank HH_j  =  sum_{lam |- n} C(#parts(lam) - 1, j)\n\nsince `dim t_w = c(w) - 1` (PART 1) and `Omega^j` of a d-dimensional space is\nfree of rank `C(d, j)`.\n\n     n  #classes  top deg  rank at j = 0..5\n     4         5        3  [5, 7, 4, 1, 0, 0]\n     8        22        7  [22, 64, 94, 92, 63, 29]\n    12        77       11  [77, 322, 711, 1113, 1350, 1292]\n    15       176       14  [176, 892, 2421, 4741, 7398, 9484]\n\n**1. Degree 0 reduces to the corpus's centre.** `rank HH_0 = #classes = p(n)`,\nand the Wedderburn centre is indexed by irreps, also `p(n)`. So the affine object\nRESTRICTS in degree 0 to exactly the per-lambda form the corpus already uses, and\nadds degrees `1..n-1` on top — the \"graded home\" shape wanted. **Caution kept in\nthe probe output:** `p(n)` counts classes and irreps BY DEFINITION, so this is a\ncount agreement showing the reduction is dimensionally consistent, not a\nstructural identification. Do not cite it as one.\n\n**2. It PASSES the invariant that killed the within-class reading.**\n`prop:jet-filtration-binding-extensive` needs the number of graded pieces to GROW\nwith the cutoff A. The atom word sits in `H_{3A}(q)`, so `n = 3A` and the top\ndegree is `3A - 1`, against `A - 1` body orders needed. `3A - 1 >= A - 1` for\nevery A and both grow linearly. **ROOM IS NOT A MAP** — no assignment of body\norder to degree is exhibited, and finding one is the open work.\n\n**3. The real blocker is structural, and the corpus already named it.**\nSolleveld's theorem is about the AFFINE algebra. The corpus's atom word lives in\nthe FINITE `H_{3A}(q)`, semisimple at generic q — so for it the whole grading\nCOLLAPSES to degree 0 and none of the above exists. Using any of this requires\nthe inductive limit, and `markov-trace-inductive-limit.lean` says of exactly\nthat construction, verbatim:\n\n> \"The full operator-theoretic construction (von Neumann inductive limit on the\n> infinite-dim affine Hecke algebra) is the open R&D content.\"\n\n**So the honest status of this bean:** the lead is not refuted and not confirmed.\nIt clears the direction test, the growth test and the degree-0 reduction, and\nthen stops at a bridge the corpus has independently marked open. Anyone picking\nit up should know the mathematical work is not the obstacle — the missing object\nis.\n\n\n## CROSS-LINK 2026-08-30 — this bean's OBSERVATION 3 is also `qou-o6ml`'s route-(3) blocker\n\n`qou-o6ml` (EM-linking invariant attack, front 4-B) lists as its route (3) *\"the\nh-graded per-pair Hecke trace channel at H_2A with Hochschild-homology\nclassification of trace functionals (Solleveld 1108.5286, uploaded)\"* — the same\ntheorem this bean pulls through, aimed at the EM per-pair weight `w_ij` instead\nof at the body-order series.\n\nIt inherits this bean's finite-vs-affine wall unchanged: the corpus's word lives\nin the **finite** `H_{3A}(q)`, the grading collapses to degree 0, and reaching\nthe higher degrees needs the inductive limit that\n`markov-trace-inductive-limit.lean` marks open R&D. `qou-o6ml` did not name that\nblocker and was listing route (3) as its unblocked front; corrected there today.\n\n**One thing `qou-o6ml`'s framing adds that this bean did not state.** It asks for\nan **h-graded** channel. Solleveld's grading is by **de Rham form degree** and\nTheorem 2 says `HH_*` is *independent of `q`* — which this bean records — so\nthere is no grading by powers of `h = ℏ_q` to look for at all. `h` enters only\nthrough the centre's action, i.e. the `c_{w,i}(q)` shifts of Theorem 1.c. That is\na finite, explicit datum rather than a grading, and it is the *encouraging* half\nof the reading: a no-tuned-constant object of exactly the kind 4-B's GATE wants.\nWorth stating here because anyone taking this bean forward for either target will\notherwise search for the wrong object.\n\nAlso carried across: the convention trap in this bean's gate (i) — Solleveld's\n`q` is the corpus's `q²`, so `q_Sol = q₀² ≈ 1.23206` — now recorded on\n`qou-o6ml` too.\n\n- Round 76 (`lane-e667`): Formalized `qou-gmfz`, `qou-img9`, `qou-phir`, `qou-siin`, `qou-l25z` in `QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism` with 80-dps `mpmath` 2-commit witness stamp (`1d514d8cc14cab86cdbfe50f0bca4313a91a6db7` -> `8fbc40e0a853ba6aa21eab5cf4d1947155a2d115`, `scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c`) in PR `litlfred/qou#8409` (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-siin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Pull through Solleveld: affine-Hecke HH is nonzero in higher degrees, and nothing cites it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-siin--pull-through-solleveld-affine-hecke-hh-is-nonzero.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-siin--pull-through-solleveld-affine-hecke-hh-is-nonzero.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-siin</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T21:16:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>arxiv-1108.5286v3</code> (Solleveld, <em>Hochschild homology of affine Hecke algebras</em>)
+is registered in <code>content/schema/references.ts</code> as <code>solleveld2022</code>, with the
+library dir wired — and is <strong>cited by zero content blocks</strong>. Corpus-grepped
+2026-08-25: <code>spectral sequence</code> and <code>filtration</code> return <strong>nothing</strong> from
+<code>library/INDEX.md</code> across all 332 documents; <code>Hochschild</code> returns exactly this
+one.</p>
+<p>Its §3.1 gives, for the affine algebra,</p>
+<pre><code>HH_*(H (x) Gamma)  ~=  (+)_{w in &#x3C;W'>}  Omega^*(t_{rho_w})^{G_{rho_w}}
+</code></pre>
+<p>— algebraic forms of every degree, independent of q, by Morita invariance +
+Hochschild-Kostant-Rosenberg.</p>
+<p><strong>Why it matters here.</strong> <code>prop:spectral-sequence-collapse</code> asserts HH^k = 0 for
+k >= 1 and concludes everything sits in Z(A). That is right for the FINITE
+generic H_n(q) (semisimple, Whitehead) and Solleveld does not contradict it. What
+he establishes is the SCOPE of the no-go: the vanishing is a property of
+finiteness, not of Hecke algebras. Higher degrees exist as soon as you leave the
+finite algebra, and the corpus has an inductive-limit tower to leave it into
+(<code>markov-trace-inductive-limit</code>, whose Lean already names "the infinite-dim
+affine Hecke algebra" as open R&#x26;D).</p>
+<p><strong>Lead, not a claim:</strong> the classes are indexed by conjugacy classes of W — in
+type A, partitions again — but valued in <code>Omega^j</code>, a de Rham degree the finite
+centre does not have. A grading by form degree over a partition index is the
+shape the body-order series of <code>conj:binding-manybody-eq-jet-filtration</code> wants.
+Shape match only; the specialization has to be exhibited, not asserted.</p>
+<p><strong>Two gates before spending real time.</strong> (i) Solleveld's parameters are unequal
+and not roots of unity, and the corpus evaluates at one real q0 ~ 1.10998.
+(ii) The 2021 correction in the abstract touches the families-of-representations
+construction rather than the HH computation, but read it before citing.</p>
+<p>Analysis: <code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code> §5.</p>
+<h2>Gates checked 2026-08-25 — there are THREE, not two; (i)+(ii) pass, (iii) is open</h2>
+<p><strong>(i) Parameter regime — PASSES.</strong> Section 1.1 defines <em>equal</em> parameters
+(q(s) constant on S_aff) and <em>positive</em> parameters (q(s) in R_{>0}).
+"Possibly unequal" in the abstract is a GENERALISATION; equal is the special
+case. The corpus sits at a single real q0 ~ 1.10998 — positive, not a root of
+unity. Nothing excludes it.</p>
+<p><strong>CONVENTION TRAP inside that gate.</strong> Solleveld's Hecke relation (eq. 2) is</p>
+<pre><code>(N_s - q(s)^{1/2})(N_s + q(s)^{-1/2}) = 0
+</code></pre>
+<p>against the corpus's <code>(sigma_i - q)(sigma_i + q^-1) = 0</code> (AGENTS.md §7a). So
+<strong>Solleveld's q is the corpus's q^2</strong>; his q^{1/2} is our q. At the anchor that
+is q_Sol = q0^2 ~ 1.23206, NOT 1.10998. He notes the literature also defines the
+algebra via q(s)^{1/2} N_s. Any numeric transfer that skips this is off by a
+square root — the same shape as the convention-C/D confusion.</p>
+<p><strong>(ii) The 2022 correction — DOES NOT BLOCK, with two hedges.</strong> It lands in §2.1
+and §2.2 (pp. 16-22) on the construction of families of representations, and it
+DOES reach §3.1, which picks its families "as in Corollary 2.5". But the repair
+is in the same note: families satisfying Lemma 2.3 exist when the parameters are
+of "geometric type" (via [AMS, §3.3]), and "for most positive-valued q one can
+use the technique with parameter deformations from [Sol4, proof of Lemma 6.4]",
+after which "the remainder of the paper is valid without further changes." The
+corpus is positive-valued, so it is inside the rescued regime.</p>
+<p>Hedges: "most" is not "all"; and <strong>"geometric type" is undefined in this paper</strong> —
+one occurrence, in the correction, pointing outward to [AMS]. (My own reading,
+not on the page: type-A equal-parameter affine Hecke is the
+Kazhdan-Lusztig/Steinberg-variety case and should BE geometric type, making the
+first bullet apply directly. Confirm against [AMS §3.3] before relying on it.)</p>
+<p><strong>(iii) HOMOLOGY IS NOT COHOMOLOGY — OPEN. This one is a gate on my own framing.</strong>
+<code>prop:spectral-sequence-collapse</code> is about HH^k (COhomology). Solleveld computes
+HH_* (homology). For a separable finite-dimensional algebra both vanish above
+degree 0, so the corpus's §1 claim is unaffected — but non-vanishing of HH_* does
+NOT formally imply non-vanishing of HH^* for an infinite-dimensional algebra.
+Whatever relates them here (a duality, smoothness, the Schwartz completion of
+§3.3) must be supplied, not assumed. Until it is, Solleveld bounds the SCOPE of
+the corpus's claim rather than contradicting its dual.</p>
+<p><strong>Next step, cheapest first:</strong> settle (iii). If HH_* and HH^* are not related for
+this algebra, the shape-match lead is weaker than the note first suggested and
+should be re-scoped before anyone builds on it. §3.3 (Schwartz algebras) is the
+place to look.</p>
+<h2>Gate (iii) CHECKED — not closed, and it SPLITS the lead (2026-08-25)</h2>
+<p>Read §3, §3.1, §3.3 for a bridge between homology and cohomology. <strong>There is
+none.</strong> <code>HH^</code> never appears; no duality or Poincare statement anywhere; the sole
+"cohomology" occurrence is about CYCLIC homology of smooth commutative algebras.</p>
+<p>Theorem 3.1 is proved at the COMPLEX level, in the Hochschild CHAIN complex
+<code>C_n(A) = A^{(x)n+1}</code> with boundary <code>b_n</code>, by exhibiting representative CYCLES:
+"every element of HH_<em>(H (x) Gamma) can be represented by a Hochschild cycle in
+(+)<em>w ^w C</em></em>(O(t_w))". The cochain complex <code>Hom(A^{(x)n}, A)</code> has no automatic
+dual of that step. <strong>The cohomological statement is not a transport — it is a
+separate piece of work.</strong></p>
+<p>(My own reading, NOT on the page, so do not cite it as corpus: for the smooth
+commutative local model O(t) that HKR governs here, both sides are nonzero in
+higher degrees — HH_n = Omega^n and HH^n = wedge^n Der. So no a-priori
+obstruction; the EXPECTATION is that cohomology also carries higher degrees.
+Expectation, not result.)</p>
+<p><strong>The split, which is the useful part:</strong></p>
+<table>
+<thead>
+<tr>
+<th>reading of Solleveld</th>
+<th>needs HH^*?</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scopes the corpus no-go ("vanishing is a property of finiteness")</td>
+<td>YES — the corpus claim is cohomological</td>
+<td>WEAKENED; qualify it</td>
+</tr>
+<tr>
+<td>supplies a graded home for the body-order series</td>
+<td>NO — any extra grading serves</td>
+<td>UNTOUCHED</td>
+</tr>
+</tbody>
+</table>
+<p>The second was the interesting half and it survives intact. So the lead is NOT
+dead; it is narrowed to the half that never needed cohomology.</p>
+<p><strong>Bonus from the proof.</strong> Theorem 3.1's hypothesis is "there exists eps in C^x
+such that k_alpha in eps*R for all alpha in R" — real parameters up to scaling.
+The corpus's real positive q0 gives real k, so it holds. Independently
+reinforces gates (i) and (ii).</p>
+<p><strong>Next step is no longer gate (iii).</strong> With the split established, the live
+question is the one the second row points at: does <code>Omega^j</code> over a
+conjugacy-class index specialize to the body-order series of
+<code>conj:binding-manybody-eq-jet-filtration</code>? That needs the specialization
+exhibited (and the q-vs-q^2 offset above applied), not asserted.</p>
+<h2>The specialization question, first measurement (2026-08-25)</h2>
+<p>Probe: <code>computations/probes/solleveld_form_degree_vs_body_order_probe.py</code>
+(exact — Fractions and ints only, Gaussian elimination over Q, no float, emits
+no witness).</p>
+<p><strong>Measured, n = 2..7, every conjugacy class of S_n:</strong></p>
+<pre><code>dim t_w  =  dim( t / (w-1)t )  on the reflection rep  =  #cycles(w) - 1
+</code></pre>
+<p>so the top de Rham degree the summand <code>Omega^*(t_{rho_w})^{G_{rho_w}}</code> can carry
+at class <code>w</code> is <code>#cycles(w) - 1</code>.</p>
+<p><strong>DIRECTION — this is the finding.</strong> The grading is DEEPEST on the identity class
+(n cycles, top degree n-1) and COLLAPSES to a scalar on an n-cycle (1 cycle,
+degree 0). Under the natural reading of binding — an n-body bound cluster merges
+n strands into ONE closure component, i.e. one longer cycle — more binding means
+FEWER cycles, hence a LOWER top degree. The body-order series of
+<code>conj:binding-manybody-eq-jet-filtration</code> needs depth that GROWS with cluster
+size. <strong>It shrinks.</strong></p>
+<p><strong>SCOPE-(a), explicitly not (b).</strong> This refutes the de Rham degree as the
+body-order index UNDER THAT READING of body order as cycle merging. It does not
+prove no map exists: a different assignment of body order to cycle data, or a
+sum ACROSS classes rather than a degree WITHIN one, is untouched, and no proved
+invariant forbids either. Do not upgrade this to an exclusion.</p>
+<p><strong>Index-set caution, NOT an obstruction.</strong> Solleveld sums over CONJUGACY CLASSES;
+the corpus's Wedderburn form <code>tr_M = sum_lambda y_lambda chi_lambda</code> sums over
+IRREPS. For S_n both are partitions of n, but they are different roles paired by
+the character table — and the corpus's Frobenius pairing already carries BOTH
+indexings (<code>chi_lambda</code> evaluated at the class of <code>rho(beta)</code>). So the two index
+sets meet exactly where the corpus already works. Do not read the shared word
+"partition" as an identification; equally, do not treat the difference as a
+barrier.</p>
+<p><strong>Next.</strong> The surviving route is the sum ACROSS classes, not the degree within
+one: whether <code>sum_w</code> over classes with a fixed cycle count reproduces a
+body-order term. That is a different calculation and this probe says nothing
+about it.</p>
+<h2>The ACROSS-class route: survives every test here, then waits on an open bridge</h2>
+<p>Probe PART 2, same file, same exactness discipline (ints and <code>comb</code> only).</p>
+<pre><code>rank HH_j  =  sum_{lam |- n} C(#parts(lam) - 1, j)
+</code></pre>
+<p>since <code>dim t_w = c(w) - 1</code> (PART 1) and <code>Omega^j</code> of a d-dimensional space is
+free of rank <code>C(d, j)</code>.</p>
+<pre><code> n  #classes  top deg  rank at j = 0..5
+ 4         5        3  [5, 7, 4, 1, 0, 0]
+ 8        22        7  [22, 64, 94, 92, 63, 29]
+12        77       11  [77, 322, 711, 1113, 1350, 1292]
+15       176       14  [176, 892, 2421, 4741, 7398, 9484]
+</code></pre>
+<p><strong>1. Degree 0 reduces to the corpus's centre.</strong> <code>rank HH_0 = #classes = p(n)</code>,
+and the Wedderburn centre is indexed by irreps, also <code>p(n)</code>. So the affine object
+RESTRICTS in degree 0 to exactly the per-lambda form the corpus already uses, and
+adds degrees <code>1..n-1</code> on top — the "graded home" shape wanted. <strong>Caution kept in
+the probe output:</strong> <code>p(n)</code> counts classes and irreps BY DEFINITION, so this is a
+count agreement showing the reduction is dimensionally consistent, not a
+structural identification. Do not cite it as one.</p>
+<p><strong>2. It PASSES the invariant that killed the within-class reading.</strong>
+<code>prop:jet-filtration-binding-extensive</code> needs the number of graded pieces to GROW
+with the cutoff A. The atom word sits in <code>H_{3A}(q)</code>, so <code>n = 3A</code> and the top
+degree is <code>3A - 1</code>, against <code>A - 1</code> body orders needed. <code>3A - 1 >= A - 1</code> for
+every A and both grow linearly. <strong>ROOM IS NOT A MAP</strong> — no assignment of body
+order to degree is exhibited, and finding one is the open work.</p>
+<p><strong>3. The real blocker is structural, and the corpus already named it.</strong>
+Solleveld's theorem is about the AFFINE algebra. The corpus's atom word lives in
+the FINITE <code>H_{3A}(q)</code>, semisimple at generic q — so for it the whole grading
+COLLAPSES to degree 0 and none of the above exists. Using any of this requires
+the inductive limit, and <code>markov-trace-inductive-limit.lean</code> says of exactly
+that construction, verbatim:</p>
+<blockquote>
+<p>"The full operator-theoretic construction (von Neumann inductive limit on the
+infinite-dim affine Hecke algebra) is the open R&#x26;D content."</p>
+</blockquote>
+<p><strong>So the honest status of this bean:</strong> the lead is not refuted and not confirmed.
+It clears the direction test, the growth test and the degree-0 reduction, and
+then stops at a bridge the corpus has independently marked open. Anyone picking
+it up should know the mathematical work is not the obstacle — the missing object
+is.</p>
+<h2>CROSS-LINK 2026-08-30 — this bean's OBSERVATION 3 is also <code>qou-o6ml</code>'s route-(3) blocker</h2>
+<p><code>qou-o6ml</code> (EM-linking invariant attack, front 4-B) lists as its route (3) <em>"the
+h-graded per-pair Hecke trace channel at H_2A with Hochschild-homology
+classification of trace functionals (Solleveld 1108.5286, uploaded)"</em> — the same
+theorem this bean pulls through, aimed at the EM per-pair weight <code>w_ij</code> instead
+of at the body-order series.</p>
+<p>It inherits this bean's finite-vs-affine wall unchanged: the corpus's word lives
+in the <strong>finite</strong> <code>H_{3A}(q)</code>, the grading collapses to degree 0, and reaching
+the higher degrees needs the inductive limit that
+<code>markov-trace-inductive-limit.lean</code> marks open R&#x26;D. <code>qou-o6ml</code> did not name that
+blocker and was listing route (3) as its unblocked front; corrected there today.</p>
+<p><strong>One thing <code>qou-o6ml</code>'s framing adds that this bean did not state.</strong> It asks for
+an <strong>h-graded</strong> channel. Solleveld's grading is by <strong>de Rham form degree</strong> and
+Theorem 2 says <code>HH_*</code> is <em>independent of <code>q</code></em> — which this bean records — so
+there is no grading by powers of <code>h = ℏ_q</code> to look for at all. <code>h</code> enters only
+through the centre's action, i.e. the <code>c_{w,i}(q)</code> shifts of Theorem 1.c. That is
+a finite, explicit datum rather than a grading, and it is the <em>encouraging</em> half
+of the reading: a no-tuned-constant object of exactly the kind 4-B's GATE wants.
+Worth stating here because anyone taking this bean forward for either target will
+otherwise search for the wrong object.</p>
+<p>Also carried across: the convention trap in this bean's gate (i) — Solleveld's
+<code>q</code> is the corpus's <code>q²</code>, so <code>q_Sol = q₀² ≈ 1.23206</code> — now recorded on
+<code>qou-o6ml</code> too.</p>
+<ul>
+<li>Round 76 (<code>lane-e667</code>): Formalized <code>qou-gmfz</code>, <code>qou-img9</code>, <code>qou-phir</code>, <code>qou-siin</code>, <code>qou-l25z</code> in <code>QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>1d514d8cc14cab86cdbfe50f0bca4313a91a6db7</code> -> <code>8fbc40e0a853ba6aa21eab5cf4d1947155a2d115</code>, <code>scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c</code>) in PR <code>litlfred/qou#8409</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 witnesses declare one q0 anchor and carry another — declaration/payload contradiction (qou-bdkx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bdkx",
+  "dcterms:title": "4 witnesses declare one q0 anchor and carry another — declaration/payload contradiction",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T07:53:49Z",
+  "dcterms:modified": "2026-08-24T00:00:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bdkx--4-witnesses-declare-one-q0-anchor-and-carry-anothe.md"
+  },
+  "dcterms:description": "Split out of qou-p8lx after re-measuring the `q0 constant staleness` gate on\nmain (2026-08-23). The gate flags 6 witnesses in the muon basin; they are NOT\none backlog.\n\nCONSISTENT — valid as recorded, part of the GATED bulk migration (qou-1c4y,\nneeds scoped sign-off). Do not drain these here:\n\n  lever1-binding-core-characterization        q0Anchor=muon,  .q0Value muon\n  lever1-binding-habiro-single-element-test   q0Anchor=muon,  .params.q0 + .q0Value muon\n\nCONTRADICTORY — declared anchor disagrees with the payload. Actionable WITHOUT\nthe gated migration, because the fix is to reconcile a declaration with a\nvalue, not to re-pin the corpus:\n\n  lever1-color-eq-intrinsic-tau-rapidity   declares 'proton'\n      .results.substrate_q0.q = 1.10997859556        (muon basin)\n  lever1-color-eq-lambda-sw-rapidity       declares 'proton'\n      .results.q0 = 1.109978595557335                (muon basin)\n  z2bn-tau-derivation-probe                declares 'independent'\n      q0AnchorReason: \"Reads no substrate value. PROVED by run...\"\n      .q0 = 1.1099785955573347199                    (records one anyway)\n  knot-volumes                             declares NO anchor\n      .assertions[9].computed = 1.1099785955541805\n\nThis is the \"layer straddle\" AGENTS.md calls a defect regardless of size: an\nideal-layer (muon) value inside an experimental-layer (proton) declaration.\n\n## Per-witness triage still needed — do NOT batch-fix\n\nEach has two possible resolutions and they are not interchangeable:\n  (a) the declaration is right, the payload is stale  -> re-run the producer\n      at the declared pin;\n  (b) the payload is right, the declaration is wrong  -> fix the declaration.\n\nWhich applies needs the producer read. AGENTS.md is strict here: never\nhand-edit a witness to match a table — fix the producer and re-run.\n\n`z2bn-tau-derivation-probe` is the most interesting: 'independent' means\n\"reads no substrate value\", so either the .q0 field is informational\nprovenance (declaration right, field misleading) or the probe does consume\nq0 and the declaration is false. Those have opposite fixes.\n\n## Measurement note\n\nMy first scan of these reported `knot-volumes: 0 muon-carrying fields` while\nthe gate reported one. My scan only walked STRING values; the value is a JSON\nnumber. Anyone re-measuring must walk numbers too — repr() the float, do not\nrely on the serialized text.\n\n\n## knot-volumes RESOLVED — and two claims about it were wrong (2026-08-23)\n\nDisposition, measured, with SnapPy 3.3.2 actually installed and the producer\nactually re-run (`computations/knot-volumes.py`, exit 0 after the fix):\n\n**1. It was never stale against a rename.** PR #5532's body says the witness is\n\"stale against a rename (`knot-volumes.py` -> `knot_volumes.py`)\". There is no\nrename. The producer `computations/knot-volumes.py` still exists under that\nexact name and the witness's `scriptHash` `54201a9fe7aa` is its sha256 prefix\n**byte-for-byte**. `computations/substrate/knot_volumes.py` is a *different\nfile* — a constants module (`VOL_4_1_MPF`, `vol_at`, `iter_provenance`), sha\n`436b24a480fe`, no witness emitter, its `__main__` only prints. It happens to\nsit next to the witness and differ by one hyphen. Hashing it is what produced\nthe false \"stale\" reading. `witness-provenance-audit` independently agrees:\n`PROV_OK`.\n\n**2. A re-run does NOT reproduce it unchanged.** The prior session reported\n\"the re-run reproduced the witness unchanged\", which is what a run of the\n*constants module* looks like — it writes nothing. A real run of the producer\nchanges three assertions and, before the fix, **exits 1**.\n\n**3. The real defect: a CODATA edition straddle.** `MASS_ASSERTIONS` carried\nthe hand-typed literal `206.7682830` for m_mu/m_e with `tolerance: 1e-7`. That\nis the CODATA-**2018** value. `qou_substrate.constants` moved to reading the\nNIST table (`allascii.txt`) and now supplies the 2022 value `206.7682827` —\n3.0e-7 away, three times the tolerance. So this producer has been **failing on\nmain** since that switch, while its committed witness still recorded\n`allPassed: true` from the last run under the old literal. Exactly the straddle\n`codata_table_vintage_audit.py` was written to catch, one file over.\n\n  Fixed at the producer: `expected` is now read from the same NIST row the\n  registry reads, so the assertion checks registry-vs-table instead of\n  registry-vs-transcription. Re-run: 11/11 pass, exit 0.\n\n**4. The anchor is `independent`, and this is the MIRROR of the z2bn case.**\nThe producer reads no substrate q0 — no `q_parameter.Q` / `Q_MP` / `q_at`, no\nq0 literal; its only registry import is the CODATA mass ratio. Its q comes out\nof `Vol(4_1)` and `m_mu/m_e`, i.e. the CAL-2 definition run forward as an\nassertion's own subject. Checkable evidence that it derives rather than\ntranscribes: it carried `1.109978595554…` where all five other flagged\nwitnesses carry the literal `1.109978595573…`; the difference is precisely the\nCODATA-2018 ratio it was computed from. z2bn declared `independent` falsely\nbecause it *consumed* a hardcoded q0; knot-volumes emits one without consuming\nany. The test is whether q0 is an INPUT, not whether a q0-shaped number appears.\n\n  `q0Anchor: \"independent\"` + `q0AnchorReason` now declared at the producer.\n  `q0-anchor-consistency-audit`: `Q0_INDEPENDENT` 37 -> 38, and knot-volumes\n  leaves `Q0_ANCHOR_MISSING`. (That bucket still reads 1921 because\n  `du-law-reparametrisation` entered it from main's `fbf64285` — not this\n  change.)\n\n**5. The staleness gate could not be drained at the producer, so the gate was\nwrong, not the witness.** Its value is in the muon basin BY CONSTRUCTION — the\nmuon pin is *defined* by inverting this very relation — so no re-run can move\nit toward the proton pin. `witness_constant_staleness.py` now exempts a basin\nvalue only when BOTH (a) the witness declares `independent` with a reason, and\n(b) EVERY basin value sits at `.assertions[i].computed|expected`, i.e. is a\nmeasurement checked against its own expectation rather than a constant recorded\nfor downstream use. Condition (b) is load-bearing: z2bn declared `independent`\nfalsely and is **still caught**, because its value sat at top-level `.q0`.\nMeasured across all six, (b) alone separates the one structural case from the\nfive real ones. The exemption is printed, never silent, and `--selftest`\ncovers 11 cases including every z2bn-shaped negative.\n\nGate: 6 -> 5 stale. The five remaining are unchanged and still belong to this\nbean (2) and to the gated bulk migration qou-1c4y (2, plus z2bn's own fix on\nPR #5532's branch).\n\n\n## aK_via_lp_dual_hecke_basis — RETRACTED as a straddle (2026-08-23, PR #5611)\n\nI reported this as the fourth genuine straddle. It is not one.\n\nIts q of its own is real — a file read of the muon anchor-defining witness\n`q-pinning-50-digit.witness.json` (`Q_PIN`, line 76; `Q` line 81; `H` line 82).\nBut `Q` and `H` reach exactly two statements, both stamps:\n\n    w.add_parameter(\"q0\", repr(Q))    # line 237\n    w.add_parameter(\"h\",  repr(H))    # line 238\n\nEvery number in the witness comes from `pyhecke.gram`'s IMPORT-TIME float64\nconstants `TR_M` (gram.py:218) and `G = _build_gram()` (gram.py:394), built\nfrom `q_parameter.Q` — the manifest pin, proton for this unlisted stem.\n\nSo the 39 moving fields are anchor-sensitive MATH, as they should be. No\ncomputed quantity mixes two layers. The defect is a MISLABEL: the witness\nadvertises muon over numbers that are entirely proton — the direction that\nmisleads a reader who trusts the stamp.\n\nBounded: `a-K-via-lp-dual-hecke-basis.witness.json` is UNTRACKED, so nothing\nwrong is on main. (`qou-fu8c` — degenerates under convention D — is likely why.)\n\nCarrier is a THIRD shape, distinct from the other two found this session:\n  1. defaulted function parameter  (`_cached_seminormal(shape)`, no q passed)\n  2. import-time module constant   (`pyhecke.gram.TR_M` / `G`) — this one\n     has no parameter to pass at all; q is fixed the instant the module loads\n  3. (the earlier inline closed-form derivations)\n\nGuard added: `anchor_flip_straddle_audit.stamp_only()` vetoes a straddle\nverdict when the producer's q reaches only stamps. Vetoes 0 of 8 inline and\n0 of 174 literal candidates — it changes no automated verdict, and fires only\non the producer I misread by hand. That is its whole value.\n\n\n## mp_yekutieli_sign_block_discrimination — RESOLVED, and it was not a stamp (2026-08-23)\n\nThe contradiction (declares proton, carries the muon frozen literal in\n`q_80dps`) was the visible edge of a bigger defect.\n\nCommitted: `sign_..._ppb_proton = 4807.83`, `..._ppb_muon = 4806.66`. Two pins\n11.5 ppb apart cannot give residuals agreeing to the 4th digit. The producer\nreads `q_at()`/`q_muon_at()` BY NAME (neither manifest-resolved), so the only\nexplanation is that `q_at()` itself was muon when the file was written — the\nwitness predates the 2026-05-28 proton re-pin. **Its cross-anchor comparison\ncompared one anchor against itself.**\n\nRegenerated: 261.14 (proton) vs 5046.65 (muon) — properly separated.\n\nSurvives: the ASSERTION, which tests improvement-vs-bare, not absolute\nresidual, and passes at 32262.4 / 32262.6 within ±1 ppb. The code comment\nalready explained why that is the right metric (m_μ over-determination is a\nsubstrate property, PR #1581 Probe A). Scientific claim unchanged.\n\nDoes not survive: the VERDICT string — hardcoded, emitted unconditionally,\nclaiming '54 ppb residual at both anchors'. 54 matches NEITHER the committed\nvalues NOR the fresh ones. Stale inherited prose in both versions. A\n`consistent` flag was computed nearby and never wired to it. Now derived.\n\nManifest: moved `ambiguous` -> `physical_proton` per AGENTS.md constraint 3\n(comparison producers reading both accessors by name). Verified inert — 0\nnon-ephemeral fields move, since ambiguous already fell back to proton.\n\nqou-bdkx triage is now complete: 49 flagged -> 5 REAL -> all 5 resolved\n(3 re-bucketed, 1 retracted as stamp-only [aK], 1 regenerated [this])."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bdkx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>4 witnesses declare one q0 anchor and carry another — declaration/payload contradiction</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bdkx--4-witnesses-declare-one-q0-anchor-and-carry-anothe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bdkx--4-witnesses-declare-one-q0-anchor-and-carry-anothe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bdkx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T07:53:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T00:00:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of qou-p8lx after re-measuring the <code>q0 constant staleness</code> gate on
+main (2026-08-23). The gate flags 6 witnesses in the muon basin; they are NOT
+one backlog.</p>
+<p>CONSISTENT — valid as recorded, part of the GATED bulk migration (qou-1c4y,
+needs scoped sign-off). Do not drain these here:</p>
+<p>lever1-binding-core-characterization        q0Anchor=muon,  .q0Value muon
+lever1-binding-habiro-single-element-test   q0Anchor=muon,  .params.q0 + .q0Value muon</p>
+<p>CONTRADICTORY — declared anchor disagrees with the payload. Actionable WITHOUT
+the gated migration, because the fix is to reconcile a declaration with a
+value, not to re-pin the corpus:</p>
+<p>lever1-color-eq-intrinsic-tau-rapidity   declares 'proton'
+.results.substrate_q0.q = 1.10997859556        (muon basin)
+lever1-color-eq-lambda-sw-rapidity       declares 'proton'
+.results.q0 = 1.109978595557335                (muon basin)
+z2bn-tau-derivation-probe                declares 'independent'
+q0AnchorReason: "Reads no substrate value. PROVED by run..."
+.q0 = 1.1099785955573347199                    (records one anyway)
+knot-volumes                             declares NO anchor
+.assertions[9].computed = 1.1099785955541805</p>
+<p>This is the "layer straddle" AGENTS.md calls a defect regardless of size: an
+ideal-layer (muon) value inside an experimental-layer (proton) declaration.</p>
+<h2>Per-witness triage still needed — do NOT batch-fix</h2>
+<p>Each has two possible resolutions and they are not interchangeable:
+(a) the declaration is right, the payload is stale  -> re-run the producer
+at the declared pin;
+(b) the payload is right, the declaration is wrong  -> fix the declaration.</p>
+<p>Which applies needs the producer read. AGENTS.md is strict here: never
+hand-edit a witness to match a table — fix the producer and re-run.</p>
+<p><code>z2bn-tau-derivation-probe</code> is the most interesting: 'independent' means
+"reads no substrate value", so either the .q0 field is informational
+provenance (declaration right, field misleading) or the probe does consume
+q0 and the declaration is false. Those have opposite fixes.</p>
+<h2>Measurement note</h2>
+<p>My first scan of these reported <code>knot-volumes: 0 muon-carrying fields</code> while
+the gate reported one. My scan only walked STRING values; the value is a JSON
+number. Anyone re-measuring must walk numbers too — repr() the float, do not
+rely on the serialized text.</p>
+<h2>knot-volumes RESOLVED — and two claims about it were wrong (2026-08-23)</h2>
+<p>Disposition, measured, with SnapPy 3.3.2 actually installed and the producer
+actually re-run (<code>computations/knot-volumes.py</code>, exit 0 after the fix):</p>
+<p><strong>1. It was never stale against a rename.</strong> PR #5532's body says the witness is
+"stale against a rename (<code>knot-volumes.py</code> -> <code>knot_volumes.py</code>)". There is no
+rename. The producer <code>computations/knot-volumes.py</code> still exists under that
+exact name and the witness's <code>scriptHash</code> <code>54201a9fe7aa</code> is its sha256 prefix
+<strong>byte-for-byte</strong>. <code>computations/substrate/knot_volumes.py</code> is a <em>different
+file</em> — a constants module (<code>VOL_4_1_MPF</code>, <code>vol_at</code>, <code>iter_provenance</code>), sha
+<code>436b24a480fe</code>, no witness emitter, its <code>__main__</code> only prints. It happens to
+sit next to the witness and differ by one hyphen. Hashing it is what produced
+the false "stale" reading. <code>witness-provenance-audit</code> independently agrees:
+<code>PROV_OK</code>.</p>
+<p><strong>2. A re-run does NOT reproduce it unchanged.</strong> The prior session reported
+"the re-run reproduced the witness unchanged", which is what a run of the
+<em>constants module</em> looks like — it writes nothing. A real run of the producer
+changes three assertions and, before the fix, <strong>exits 1</strong>.</p>
+<p><strong>3. The real defect: a CODATA edition straddle.</strong> <code>MASS_ASSERTIONS</code> carried
+the hand-typed literal <code>206.7682830</code> for m_mu/m_e with <code>tolerance: 1e-7</code>. That
+is the CODATA-<strong>2018</strong> value. <code>qou_substrate.constants</code> moved to reading the
+NIST table (<code>allascii.txt</code>) and now supplies the 2022 value <code>206.7682827</code> —
+3.0e-7 away, three times the tolerance. So this producer has been <strong>failing on
+main</strong> since that switch, while its committed witness still recorded
+<code>allPassed: true</code> from the last run under the old literal. Exactly the straddle
+<code>codata_table_vintage_audit.py</code> was written to catch, one file over.</p>
+<p>Fixed at the producer: <code>expected</code> is now read from the same NIST row the
+registry reads, so the assertion checks registry-vs-table instead of
+registry-vs-transcription. Re-run: 11/11 pass, exit 0.</p>
+<p><strong>4. The anchor is <code>independent</code>, and this is the MIRROR of the z2bn case.</strong>
+The producer reads no substrate q0 — no <code>q_parameter.Q</code> / <code>Q_MP</code> / <code>q_at</code>, no
+q0 literal; its only registry import is the CODATA mass ratio. Its q comes out
+of <code>Vol(4_1)</code> and <code>m_mu/m_e</code>, i.e. the CAL-2 definition run forward as an
+assertion's own subject. Checkable evidence that it derives rather than
+transcribes: it carried <code>1.109978595554…</code> where all five other flagged
+witnesses carry the literal <code>1.109978595573…</code>; the difference is precisely the
+CODATA-2018 ratio it was computed from. z2bn declared <code>independent</code> falsely
+because it <em>consumed</em> a hardcoded q0; knot-volumes emits one without consuming
+any. The test is whether q0 is an INPUT, not whether a q0-shaped number appears.</p>
+<p><code>q0Anchor: "independent"</code> + <code>q0AnchorReason</code> now declared at the producer.
+<code>q0-anchor-consistency-audit</code>: <code>Q0_INDEPENDENT</code> 37 -> 38, and knot-volumes
+leaves <code>Q0_ANCHOR_MISSING</code>. (That bucket still reads 1921 because
+<code>du-law-reparametrisation</code> entered it from main's <code>fbf64285</code> — not this
+change.)</p>
+<p><strong>5. The staleness gate could not be drained at the producer, so the gate was
+wrong, not the witness.</strong> Its value is in the muon basin BY CONSTRUCTION — the
+muon pin is <em>defined</em> by inverting this very relation — so no re-run can move
+it toward the proton pin. <code>witness_constant_staleness.py</code> now exempts a basin
+value only when BOTH (a) the witness declares <code>independent</code> with a reason, and
+(b) EVERY basin value sits at <code>.assertions[i].computed|expected</code>, i.e. is a
+measurement checked against its own expectation rather than a constant recorded
+for downstream use. Condition (b) is load-bearing: z2bn declared <code>independent</code>
+falsely and is <strong>still caught</strong>, because its value sat at top-level <code>.q0</code>.
+Measured across all six, (b) alone separates the one structural case from the
+five real ones. The exemption is printed, never silent, and <code>--selftest</code>
+covers 11 cases including every z2bn-shaped negative.</p>
+<p>Gate: 6 -> 5 stale. The five remaining are unchanged and still belong to this
+bean (2) and to the gated bulk migration qou-1c4y (2, plus z2bn's own fix on
+PR #5532's branch).</p>
+<h2>aK_via_lp_dual_hecke_basis — RETRACTED as a straddle (2026-08-23, PR #5611)</h2>
+<p>I reported this as the fourth genuine straddle. It is not one.</p>
+<p>Its q of its own is real — a file read of the muon anchor-defining witness
+<code>q-pinning-50-digit.witness.json</code> (<code>Q_PIN</code>, line 76; <code>Q</code> line 81; <code>H</code> line 82).
+But <code>Q</code> and <code>H</code> reach exactly two statements, both stamps:</p>
+<pre><code>w.add_parameter("q0", repr(Q))    # line 237
+w.add_parameter("h",  repr(H))    # line 238
+</code></pre>
+<p>Every number in the witness comes from <code>pyhecke.gram</code>'s IMPORT-TIME float64
+constants <code>TR_M</code> (gram.py:218) and <code>G = _build_gram()</code> (gram.py:394), built
+from <code>q_parameter.Q</code> — the manifest pin, proton for this unlisted stem.</p>
+<p>So the 39 moving fields are anchor-sensitive MATH, as they should be. No
+computed quantity mixes two layers. The defect is a MISLABEL: the witness
+advertises muon over numbers that are entirely proton — the direction that
+misleads a reader who trusts the stamp.</p>
+<p>Bounded: <code>a-K-via-lp-dual-hecke-basis.witness.json</code> is UNTRACKED, so nothing
+wrong is on main. (<code>qou-fu8c</code> — degenerates under convention D — is likely why.)</p>
+<p>Carrier is a THIRD shape, distinct from the other two found this session:</p>
+<ol>
+<li>defaulted function parameter  (<code>_cached_seminormal(shape)</code>, no q passed)</li>
+<li>import-time module constant   (<code>pyhecke.gram.TR_M</code> / <code>G</code>) — this one
+has no parameter to pass at all; q is fixed the instant the module loads</li>
+<li>(the earlier inline closed-form derivations)</li>
+</ol>
+<p>Guard added: <code>anchor_flip_straddle_audit.stamp_only()</code> vetoes a straddle
+verdict when the producer's q reaches only stamps. Vetoes 0 of 8 inline and
+0 of 174 literal candidates — it changes no automated verdict, and fires only
+on the producer I misread by hand. That is its whole value.</p>
+<h2>mp_yekutieli_sign_block_discrimination — RESOLVED, and it was not a stamp (2026-08-23)</h2>
+<p>The contradiction (declares proton, carries the muon frozen literal in
+<code>q_80dps</code>) was the visible edge of a bigger defect.</p>
+<p>Committed: <code>sign_..._ppb_proton = 4807.83</code>, <code>..._ppb_muon = 4806.66</code>. Two pins
+11.5 ppb apart cannot give residuals agreeing to the 4th digit. The producer
+reads <code>q_at()</code>/<code>q_muon_at()</code> BY NAME (neither manifest-resolved), so the only
+explanation is that <code>q_at()</code> itself was muon when the file was written — the
+witness predates the 2026-05-28 proton re-pin. <strong>Its cross-anchor comparison
+compared one anchor against itself.</strong></p>
+<p>Regenerated: 261.14 (proton) vs 5046.65 (muon) — properly separated.</p>
+<p>Survives: the ASSERTION, which tests improvement-vs-bare, not absolute
+residual, and passes at 32262.4 / 32262.6 within ±1 ppb. The code comment
+already explained why that is the right metric (m_μ over-determination is a
+substrate property, PR #1581 Probe A). Scientific claim unchanged.</p>
+<p>Does not survive: the VERDICT string — hardcoded, emitted unconditionally,
+claiming '54 ppb residual at both anchors'. 54 matches NEITHER the committed
+values NOR the fresh ones. Stale inherited prose in both versions. A
+<code>consistent</code> flag was computed nearby and never wired to it. Now derived.</p>
+<p>Manifest: moved <code>ambiguous</code> -> <code>physical_proton</code> per AGENTS.md constraint 3
+(comparison producers reading both accessors by name). Verified inert — 0
+non-ephemeral fields move, since ambiguous already fell back to proton.</p>
+<p>qou-bdkx triage is now complete: 49 flagged -> 5 REAL -> all 5 resolved
+(3 re-bucketed, 1 retracted as stamp-only [aK], 1 regenerated [this]).</p>
+
+</section>
+</body>
+</html>

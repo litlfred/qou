@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p2jv",
+  "dcterms:title": "[CONTENT C8] folio/pipeline → Tools",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:57Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k3er/",
+    "dcterms:identifier": "qou-k3er",
+    "dcterms:title": "Migration: computations, witnesses and Tool nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p2jv--content-c8-8-c8-foliopipeline-tools-m-coordinate-w.md"
+  },
+  "dcterms:description": "From the CONTENT migration analysis (2026-10-04), story C8. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n8. C8: `folio/pipeline` → Tools (M; coordinate with TOOLS). - Diff the 3 forks and upstream them; declare 26 Tool and test nodes. - Done when: each script resolves as a Tool node; the math scripts are byte-identical; P-C holds.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}

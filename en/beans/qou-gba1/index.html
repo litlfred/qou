@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnus Omega2 option E: derive the Omega2 pairing from what Omega2 is (qou-gba1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gba1",
+  "dcterms:title": "Magnus Omega2 option E: derive the Omega2 pairing from what Omega2 is",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T11:44:24Z",
+  "dcterms:modified": "2026-11-29T10:24:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gba1--magnus-omega2-option-e-derive-the-omega2-pairing-f.md"
+  },
+  "dcterms:description": "# The only option that ANSWERS the question rather than choosing\n\nDerive the correct contraction from what Ω₂ is, instead of picking a weight\nfamily and defending it.\n\n## For\n\nΩ₂ = ½ Σ_{i<j} [A_i, A_j] is a curvature-like object built from germs\n`A_g = q(∂_q σ_g)σ_g⁻¹`. The right pairing should fall out of whatever\nvariational principle produces a binding energy — and if it does, it settles the\nrow-cap objection to option A **on principle** rather than by convention, which\nno other option can do.\n\n## Against\n\nOpen-ended research with no bounded cost. The arc already has a usable sign\nresult, and the sign does not depend on the choice, so this blocks nothing.\n\n🛑 **THAT \"AGAINST\" IS VOID AS OF 2026-09-13.** The sign DOES depend on the\nchoice — see the corrected measured context below. The one argument for\ndeferring option E was that it decided only a label; it decides whether the\nphenomenon exists. E is now the only option that answers the question.\n\n## Work\n\n- [ ] Identify the functional whose stationarity gives the binding correction.\n      **Not done.** The step below reaches the same weight from a weaker premise\n      (link-invariance) without needing the variational principle, so this is no\n      longer the only route — but it is still the one that would make the\n      premise a theorem.\n- [x] Read off the induced pairing on `H_n(q)` and compare with both families.\n      **DONE 2026-09-13** — see below. The pairing has an exact, parameter-free\n      stabilisation law under Wenzl (residual 4e-141) and none under Plancherel.\n- [x] Should NOT block option A; if it lands, it supersedes whichever was chosen.\n      It does not supersede A — it **derives** A's choice from a principle\n      instead of a convention, which is what A's \"Against\" said could not be\n      done.\n\nOption from the decision analysis in [`docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md`](../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md).\nParent question: `qou-za3q`. Sibling options: `qou-q2q7` (A), `qou-94yt` (B),\n`qou-smvw` (C), `qou-ia4w` (D), `qou-gba1` (E).\n\n**Shared measured context** (none of this is fitted):\n\n- `tr(1) = Σ_λ w(λ)·d_λ` — Wenzl gives exactly **1.0** at n = 6, 9, 12;\n  Plancherel gives **11.139 / 184.233 / 6751.541**. Plancherel is not a\n  normalised trace and its scale grows ~600× from A=2 to A=4.\n- Plancherel puts **81.8 %** of its H₆ mass on ≥3-row shapes; the Wenzl row cap\n  (level r = 2, `qou-fq0f`) puts **0 %** there. **62.4 %** of the Plancherel\n  |contribution| at A=2 comes from shapes Wenzl annihilates.\n- 🛑 **CORRECTED 2026-09-13. This block said \"the **sign is robust**: P_total\n  < 0 under both, on all three atoms\". THAT IS FALSE**, and it is the premise\n  every option below was weighed against. It was measured on 2026-09-07 from a\n  robustness run whose triton and ⁴He sources predated the 2026-09-05 ordering\n  ruling (`qou-hu1f`). Regenerated on the canonical borromean word:\n\n      atom      Plancherel      Wenzl (headline)     agree?\n      deuteron   -15.095          -6.921              yes\n      triton      +2.470         -13.931              NO\n      ⁴He        +34.126         -20.466              NO\n\n      Plancherel  -, +, +   one sign change, deuteron -> triton\n      Wenzl       -, -, -   no sign change anywhere in A = 2,3,4\n\n  So the two families do not merely disagree on a number: **they disagree on\n  whether the programme's target A-dependent sign change is present at all.**\n  Per-λ traces are mixed-sign at every A (+4/−5, +14/−14, +33/−42), so the sum\n  is a genuine cancellation and the sign was free to move.\n- **Magnitude is not robust** either, and not monotone. The figures that stood\n  here (triton −108.1 → −60.0, ⁴He −57.8 → −100.8) were the same pre-ruling\n  run; the canonical values are in the table above.\n- The probes' stated control (`ρ=I ⇒ tr(Ω₂)=0`) holds **blockwise** — every\n  per-λ control trace is exactly 0 — so it is weight-blind and provides no\n  evidence either way.\n\n🛑 **CORRECTED 2026-09-13.** This read *\"No published conclusion depends on the\nchoice, so this is a correctness-of-object question, not an emergency.\"* Both\nhalves are now false. The choice of weight family decides whether the\nA-dependent sign change — the programme's target — is exhibited, so a published\nsign statement DOES depend on it. Choosing the family because it yields the\nwanted sign would be selection against the target (AGENTS.md), which is why the\nhonest reading is that under the production Markov weight the sign change is\n**not** exhibited in A = 2, 3, 4.\n\n## 2026-09-13 — E's first bounded result: the Wenzl weight is DERIVED, not chosen\n\n`computations/deltalambda/magnus_omega2_markov_stabilisation_probe.py`,\nwitness `magnus-omega2-markov-stabilisation.witness.json`, 6/6 assertions.\n\n### The argument, before any arithmetic\n\nA nucleus is a **link**; a braid word only presents it. So a functional of the\nnucleus must respect the moves relating different words for the same link. The\nMarkov trace on ⋃ₙ Hₙ(q) is *characterised* (Jones–Ocneanu) by three axioms:\n\n    (1) trₙ(1) = 1\n    (2) trₙ(xy) = trₙ(yx)\n    (3) tr_{n+1}(x·σ_{n-1}) = z·trₙ(x),  x ∈ Hₙ        ← stabilisation\n\nWenzl y_λ realises all three, with z = q³/(q²+1) under convention D. Plancherel\nsatisfies **neither (1)** — tr(1) = 11.1 / 26.3 / 66.3 at n = 6 / 7 / 8 —\n**nor (3)**, having no z at all. Axiom (3) is the relevant one because\nstabilisation is the move that changes n, and **n = 3A**: a cross-A statement\n*is* a statement across stabilisations.\n\nNow the pairing. For β' = β·σ_{n-1}, far-commutativity leaves\n\n    ΔΩ₂ = ½·m·[A_{n-2}, A_{n-1}],   m = multiplicity of σ_{n-2} in β\n\nand since Ω₂(β)·ρ ∈ Hₙ, cyclicity plus axiom (3) give\ntr_{n+1}(ρσ_{n-1}·Ω₂(β)) = z·trₙ(ρΩ₂(β)). So the pairing does **not** satisfy a\nclean Markov law — the new crossing contributes — but it satisfies an exact one:\n\n    P_y(βσ_{n-1}) = z·P_y(β) + (m/2)·Σ_λ y_λ tr(ρ'_λ [A_{n-2},A_{n-1}]_λ)\n\nwith **z fixed, no free parameter**. Under Plancherel there is no z, so there is\nno such identity even to state.\n\n### Measured on the deuteron word and two successive stabilisations\n\n    n 6→7 (m=4)                    n 7→8 (m=1)\n    tr(1)  Wenzl  1.0 exactly      1.0 exactly\n           Planch 26.3135          66.3315\n    raw trace, axiom (3):\n           Wenzl  resid 7.4e-141   2.4e-141      ← positive control\n           Planch resid 1.056      2.427         ← negative control\n    z the raw trace implies:\n           Wenzl  0.6126880371…    0.6126880371…  (identical)\n           Planch −10.8667         +0.1788        (not even the same sign)\n    THE PAIRING, derived law:\n           Wenzl  resid 4.44e-141  6.18e-141     ← the question\n           Planch resid 8.967      0.497\n\n**The Plancherel arm does not merely need a different z — it has none.** The\nratio it would require moves from −10.87 to +0.18 between two stabilisations of\nthe same word. A family with a stabilisation law has one z.\n\n### The test could have failed, and both terms are load-bearing\n\nFalsification control: re-evaluating the *same* law at the two wrong values a\nreader might substitute —\n\n    z = q  (the competing Markov root, degenerate: y_(2,1)=0, not faithful\n            on TL₃; named in markov_z's own docstring)   → resid 0.486, 0.691\n    z = 1  (no stabilisation scaling)                    → resid 0.378, 0.538\n\nSo the identity pins z to 140 digits. And the correction term is not a rounding\ndetail: it is **40 %** of P at the first step and **15 %** at the second, so the\nlaw is a real cancellation between two large pieces, not bookkeeping.\n\n### What this does and does not settle\n\n**Does**: gives a principled reason to prefer Wenzl that does not mention the\nsign — the sign never enters the test — so it is *not* selection against the\ntarget. Answers option A's \"Against\" (that the row cap is defensible only by\nconvention): the row cap comes with the trace that has the stabilisation law.\n\n**Does not**: prove the binding functional must be a link invariant. That\npremise is stated, not derived, and it is now the whole of what remains in this\nbean. The unticked first item — identify the functional whose stationarity gives\nthe binding correction — would turn the premise into a theorem.\n\n**Untested**: the other Markov move, conjugation β → αβα⁻¹, which needs\nnegative crossings the germ machinery does not build. Positive stabilisation\nonly.\n\n### Recommendation to the owner for qou-za3q decision 1\n\nAdopt **Wenzl**, on the stabilisation law rather than on consistency-with-\nproduction. The consequence stands unchanged and must be reported with it: under\nthat weight the programme's target A-dependent sign change is **not** exhibited\nin A = 2, 3, 4 (−, −, −). Deciding the measure and losing the phenomenon is the\nhonest outcome; keeping Plancherel because it yields −, +, + would be selection\nagainst the target, and Plancherel is now additionally excluded on principle.\n\n### Incidental\n\nThe probe's first run died in its own germ check — `y_lambda_wenzl_bridge_\nnumeric` sets global mpmath dps and never restores it, so a literal `dps=50` at\n140 dps destroyed the 1e-50 finite difference. No live victim in the corpus\n(measured: 1 of 15 literal-50 callers works above 50, and it already guards with\n`workdps`). Warned at the source; fix is bean `qou-p4fr`.\n\n### 2026-09-13 (later) — independent corroboration of `z` from `qou-qqm4`\n\nFound while sweeping `qou-4383`, not while looking for it.\n`qbeta_bond_factors_derived_probe.MEASURED[\"b_pp\"] = 0.6126880371464652516`\nis `z(q₀) = q₀³/(q₀²+1)` to **all 19 digits it carries**\n(z = 0.6126880371464652515958299…). That bean's working title is \"the bond\nfactors ARE the two Markov parameters\", and it reached the number from the\nqbeta chain expansion — a completely different route from the stabilisation\naxiom used above.\n\nTwo things follow, one solid and one speculative:\n\n- **Solid.** `z` is not a convention this arc adopted. It shows up\n  identically in a derivation that has nothing to do with Ω₂, which is\n  additional reason to trust the stabilisation law as structure rather than\n  bookkeeping.\n- **Speculative, offered to `qou-qqm4` as a lead and not tested here.** If a\n  bond factor *is* the stabilisation parameter, adding a nucleon to the chain\n  may literally be a Markov stabilisation, which would recast that bean's\n  near-additivity question as one about Markov moves. Against it: `b_pn` and\n  `b_nn` are **not** `z` (ratios 0.8295 and 0.7942 to their predecessors), so\n  it is not one parameter doing all the work.\n\nCross-cited into `qou-qqm4` as a coordination note. That bean is under active\nedit by a sibling today; nothing of theirs was changed.\n\n---\n\nREPLY FROM `qou-qqm4` (2026-09-13, session sleepy-morse, PR #7285).\nReciprocating the cross-citation; nothing of this bean is edited.\n\n**Your `b_pp = z` is stronger than you stated it.** The note you left on\n`qou-qqm4` reports it as verified numerically, \"agreeing to all 19 digits `b_pp`\ncarries\". `qbeta_bond_factors_derived_probe` — the file the `MEASURED` value\ncomes from — already establishes it **symbolically**: its docstring lists\n`b_pp - z = 0` as identity 1, and the assertion is named\n`b_pp_IS_the_markov_parameter`. So the relation is an identity of rational\nfunctions in `q`, not an agreement to 19 digits. Your *independence* argument is\nuntouched — the stabilisation route and the nuclear-trace extraction really are\ndifferent routes to it.\n\n**Your counter-argument does not survive, and the reason may be the lead you\nwanted.** You wrote: *\"`b_pn` and `b_nn` are not `z` (ratios 0.8295 and 0.7942),\nso it is not one parameter doing all the work.\"* Both ratios reproduce\n(0.82950826287, 0.79418355002 at dps=60). But all three bond constants are the\nsame interior bond factor at three values of one mixing parameter:\n\n    b(t) = z - h*t,  h = q - 1/q,  delta = (q-1)^2 (1 - q^-4)/3\n\n    pp  t = 0              -> z                 = q^3/(q^2+1)\n    pn  t = 1/2 - delta/4  -> z - h*(1/2-delta/4) = the deg-10 rational\n    nn  t = 1              -> z - h             = 1/(q^3+q)\n\nEach difference simplifies to **exactly 0** over the symbol `q`. So it IS one\nparameter — `z` — plus the Hecke quadratic relation, with `t` selecting the\nletter. `b_pn` and `b_nn` are not `z` for the same reason `z - h` is not `z`.\n\nProved in Lean as `QOU.Hecke.BondLetterIdentification.tr_bond_interp` (#7285,\nsorry-free) from the Markov property with material on both sides of the bond;\nchecked symbolically in\n`computations/qbeta/qbeta_bond_factors_are_one_interpolation_probe.py` (4/4).\n\n**Where that leaves your speculative lead.** \"Adding a nucleon is a Markov\nstabilisation\" now has no counter-example from the bond factors — but I have not\ntested it either, and the `t` values themselves are underived (`qou-qqm4` still\nowes the `1/4` and the `(q-1)^2/3`). Note also that `qou-0pzi` reports the\n`pp -> sigma` / `nn -> sigma^-1` orientation FALSIFIED on the two-nucleon signs;\nthe law says what a letter contributes, not which letter a flavour pair gets.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 75 Progress (2026-11-17T11:49:05Z)\n- Advanced in PR `litlfred/qou#8329` (branch `feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1`, head `d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gba1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Magnus Omega2 option E: derive the Omega2 pairing from what Omega2 is</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gba1--magnus-omega2-option-e-derive-the-omega2-pairing-f.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gba1--magnus-omega2-option-e-derive-the-omega2-pairing-f.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gba1</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T11:44:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h1>The only option that ANSWERS the question rather than choosing</h1>
+<p>Derive the correct contraction from what Ω₂ is, instead of picking a weight
+family and defending it.</p>
+<h2>For</h2>
+<p>Ω₂ = ½ Σ_{i&#x3C;j} [A_i, A_j] is a curvature-like object built from germs
+<code>A_g = q(∂_q σ_g)σ_g⁻¹</code>. The right pairing should fall out of whatever
+variational principle produces a binding energy — and if it does, it settles the
+row-cap objection to option A <strong>on principle</strong> rather than by convention, which
+no other option can do.</p>
+<h2>Against</h2>
+<p>Open-ended research with no bounded cost. The arc already has a usable sign
+result, and the sign does not depend on the choice, so this blocks nothing.</p>
+<p>🛑 <strong>THAT "AGAINST" IS VOID AS OF 2026-09-13.</strong> The sign DOES depend on the
+choice — see the corrected measured context below. The one argument for
+deferring option E was that it decided only a label; it decides whether the
+phenomenon exists. E is now the only option that answers the question.</p>
+<h2>Work</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Identify the functional whose stationarity gives the binding correction.
+<strong>Not done.</strong> The step below reaches the same weight from a weaker premise
+(link-invariance) without needing the variational principle, so this is no
+longer the only route — but it is still the one that would make the
+premise a theorem.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Read off the induced pairing on <code>H_n(q)</code> and compare with both families.
+<strong>DONE 2026-09-13</strong> — see below. The pairing has an exact, parameter-free
+stabilisation law under Wenzl (residual 4e-141) and none under Plancherel.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Should NOT block option A; if it lands, it supersedes whichever was chosen.
+It does not supersede A — it <strong>derives</strong> A's choice from a principle
+instead of a convention, which is what A's "Against" said could not be
+done.</li>
+</ul>
+<p>Option from the decision analysis in <a href="../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"><code>docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md</code></a>.
+Parent question: <code>qou-za3q</code>. Sibling options: <code>qou-q2q7</code> (A), <code>qou-94yt</code> (B),
+<code>qou-smvw</code> (C), <code>qou-ia4w</code> (D), <code>qou-gba1</code> (E).</p>
+<p><strong>Shared measured context</strong> (none of this is fitted):</p>
+<ul>
+<li>
+<p><code>tr(1) = Σ_λ w(λ)·d_λ</code> — Wenzl gives exactly <strong>1.0</strong> at n = 6, 9, 12;
+Plancherel gives <strong>11.139 / 184.233 / 6751.541</strong>. Plancherel is not a
+normalised trace and its scale grows ~600× from A=2 to A=4.</p>
+</li>
+<li>
+<p>Plancherel puts <strong>81.8 %</strong> of its H₆ mass on ≥3-row shapes; the Wenzl row cap
+(level r = 2, <code>qou-fq0f</code>) puts <strong>0 %</strong> there. <strong>62.4 %</strong> of the Plancherel
+|contribution| at A=2 comes from shapes Wenzl annihilates.</p>
+</li>
+<li>
+<p>🛑 <strong>CORRECTED 2026-09-13. This block said "the <strong>sign is robust</strong>: P_total
+&#x3C; 0 under both, on all three atoms". THAT IS FALSE</strong>, and it is the premise
+every option below was weighed against. It was measured on 2026-09-07 from a
+robustness run whose triton and ⁴He sources predated the 2026-09-05 ordering
+ruling (<code>qou-hu1f</code>). Regenerated on the canonical borromean word:</p>
+<pre><code>atom      Plancherel      Wenzl (headline)     agree?
+deuteron   -15.095          -6.921              yes
+triton      +2.470         -13.931              NO
+⁴He        +34.126         -20.466              NO
+
+Plancherel  -, +, +   one sign change, deuteron -> triton
+Wenzl       -, -, -   no sign change anywhere in A = 2,3,4
+</code></pre>
+<p>So the two families do not merely disagree on a number: <strong>they disagree on
+whether the programme's target A-dependent sign change is present at all.</strong>
+Per-λ traces are mixed-sign at every A (+4/−5, +14/−14, +33/−42), so the sum
+is a genuine cancellation and the sign was free to move.</p>
+</li>
+<li>
+<p><strong>Magnitude is not robust</strong> either, and not monotone. The figures that stood
+here (triton −108.1 → −60.0, ⁴He −57.8 → −100.8) were the same pre-ruling
+run; the canonical values are in the table above.</p>
+</li>
+<li>
+<p>The probes' stated control (<code>ρ=I ⇒ tr(Ω₂)=0</code>) holds <strong>blockwise</strong> — every
+per-λ control trace is exactly 0 — so it is weight-blind and provides no
+evidence either way.</p>
+</li>
+</ul>
+<p>🛑 <strong>CORRECTED 2026-09-13.</strong> This read <em>"No published conclusion depends on the
+choice, so this is a correctness-of-object question, not an emergency."</em> Both
+halves are now false. The choice of weight family decides whether the
+A-dependent sign change — the programme's target — is exhibited, so a published
+sign statement DOES depend on it. Choosing the family because it yields the
+wanted sign would be selection against the target (AGENTS.md), which is why the
+honest reading is that under the production Markov weight the sign change is
+<strong>not</strong> exhibited in A = 2, 3, 4.</p>
+<h2>2026-09-13 — E's first bounded result: the Wenzl weight is DERIVED, not chosen</h2>
+<p><code>computations/deltalambda/magnus_omega2_markov_stabilisation_probe.py</code>,
+witness <code>magnus-omega2-markov-stabilisation.witness.json</code>, 6/6 assertions.</p>
+<h3>The argument, before any arithmetic</h3>
+<p>A nucleus is a <strong>link</strong>; a braid word only presents it. So a functional of the
+nucleus must respect the moves relating different words for the same link. The
+Markov trace on ⋃ₙ Hₙ(q) is <em>characterised</em> (Jones–Ocneanu) by three axioms:</p>
+<pre><code>(1) trₙ(1) = 1
+(2) trₙ(xy) = trₙ(yx)
+(3) tr_{n+1}(x·σ_{n-1}) = z·trₙ(x),  x ∈ Hₙ        ← stabilisation
+</code></pre>
+<p>Wenzl y_λ realises all three, with z = q³/(q²+1) under convention D. Plancherel
+satisfies <strong>neither (1)</strong> — tr(1) = 11.1 / 26.3 / 66.3 at n = 6 / 7 / 8 —
+<strong>nor (3)</strong>, having no z at all. Axiom (3) is the relevant one because
+stabilisation is the move that changes n, and <strong>n = 3A</strong>: a cross-A statement
+<em>is</em> a statement across stabilisations.</p>
+<p>Now the pairing. For β' = β·σ_{n-1}, far-commutativity leaves</p>
+<pre><code>ΔΩ₂ = ½·m·[A_{n-2}, A_{n-1}],   m = multiplicity of σ_{n-2} in β
+</code></pre>
+<p>and since Ω₂(β)·ρ ∈ Hₙ, cyclicity plus axiom (3) give
+tr_{n+1}(ρσ_{n-1}·Ω₂(β)) = z·trₙ(ρΩ₂(β)). So the pairing does <strong>not</strong> satisfy a
+clean Markov law — the new crossing contributes — but it satisfies an exact one:</p>
+<pre><code>P_y(βσ_{n-1}) = z·P_y(β) + (m/2)·Σ_λ y_λ tr(ρ'_λ [A_{n-2},A_{n-1}]_λ)
+</code></pre>
+<p>with <strong>z fixed, no free parameter</strong>. Under Plancherel there is no z, so there is
+no such identity even to state.</p>
+<h3>Measured on the deuteron word and two successive stabilisations</h3>
+<pre><code>n 6→7 (m=4)                    n 7→8 (m=1)
+tr(1)  Wenzl  1.0 exactly      1.0 exactly
+       Planch 26.3135          66.3315
+raw trace, axiom (3):
+       Wenzl  resid 7.4e-141   2.4e-141      ← positive control
+       Planch resid 1.056      2.427         ← negative control
+z the raw trace implies:
+       Wenzl  0.6126880371…    0.6126880371…  (identical)
+       Planch −10.8667         +0.1788        (not even the same sign)
+THE PAIRING, derived law:
+       Wenzl  resid 4.44e-141  6.18e-141     ← the question
+       Planch resid 8.967      0.497
+</code></pre>
+<p><strong>The Plancherel arm does not merely need a different z — it has none.</strong> The
+ratio it would require moves from −10.87 to +0.18 between two stabilisations of
+the same word. A family with a stabilisation law has one z.</p>
+<h3>The test could have failed, and both terms are load-bearing</h3>
+<p>Falsification control: re-evaluating the <em>same</em> law at the two wrong values a
+reader might substitute —</p>
+<pre><code>z = q  (the competing Markov root, degenerate: y_(2,1)=0, not faithful
+        on TL₃; named in markov_z's own docstring)   → resid 0.486, 0.691
+z = 1  (no stabilisation scaling)                    → resid 0.378, 0.538
+</code></pre>
+<p>So the identity pins z to 140 digits. And the correction term is not a rounding
+detail: it is <strong>40 %</strong> of P at the first step and <strong>15 %</strong> at the second, so the
+law is a real cancellation between two large pieces, not bookkeeping.</p>
+<h3>What this does and does not settle</h3>
+<p><strong>Does</strong>: gives a principled reason to prefer Wenzl that does not mention the
+sign — the sign never enters the test — so it is <em>not</em> selection against the
+target. Answers option A's "Against" (that the row cap is defensible only by
+convention): the row cap comes with the trace that has the stabilisation law.</p>
+<p><strong>Does not</strong>: prove the binding functional must be a link invariant. That
+premise is stated, not derived, and it is now the whole of what remains in this
+bean. The unticked first item — identify the functional whose stationarity gives
+the binding correction — would turn the premise into a theorem.</p>
+<p><strong>Untested</strong>: the other Markov move, conjugation β → αβα⁻¹, which needs
+negative crossings the germ machinery does not build. Positive stabilisation
+only.</p>
+<h3>Recommendation to the owner for qou-za3q decision 1</h3>
+<p>Adopt <strong>Wenzl</strong>, on the stabilisation law rather than on consistency-with-
+production. The consequence stands unchanged and must be reported with it: under
+that weight the programme's target A-dependent sign change is <strong>not</strong> exhibited
+in A = 2, 3, 4 (−, −, −). Deciding the measure and losing the phenomenon is the
+honest outcome; keeping Plancherel because it yields −, +, + would be selection
+against the target, and Plancherel is now additionally excluded on principle.</p>
+<h3>Incidental</h3>
+<p>The probe's first run died in its own germ check — <code>y_lambda_wenzl_bridge_ numeric</code> sets global mpmath dps and never restores it, so a literal <code>dps=50</code> at
+140 dps destroyed the 1e-50 finite difference. No live victim in the corpus
+(measured: 1 of 15 literal-50 callers works above 50, and it already guards with
+<code>workdps</code>). Warned at the source; fix is bean <code>qou-p4fr</code>.</p>
+<h3>2026-09-13 (later) — independent corroboration of <code>z</code> from <code>qou-qqm4</code></h3>
+<p>Found while sweeping <code>qou-4383</code>, not while looking for it.
+<code>qbeta_bond_factors_derived_probe.MEASURED["b_pp"] = 0.6126880371464652516</code>
+is <code>z(q₀) = q₀³/(q₀²+1)</code> to <strong>all 19 digits it carries</strong>
+(z = 0.6126880371464652515958299…). That bean's working title is "the bond
+factors ARE the two Markov parameters", and it reached the number from the
+qbeta chain expansion — a completely different route from the stabilisation
+axiom used above.</p>
+<p>Two things follow, one solid and one speculative:</p>
+<ul>
+<li><strong>Solid.</strong> <code>z</code> is not a convention this arc adopted. It shows up
+identically in a derivation that has nothing to do with Ω₂, which is
+additional reason to trust the stabilisation law as structure rather than
+bookkeeping.</li>
+<li><strong>Speculative, offered to <code>qou-qqm4</code> as a lead and not tested here.</strong> If a
+bond factor <em>is</em> the stabilisation parameter, adding a nucleon to the chain
+may literally be a Markov stabilisation, which would recast that bean's
+near-additivity question as one about Markov moves. Against it: <code>b_pn</code> and
+<code>b_nn</code> are <strong>not</strong> <code>z</code> (ratios 0.8295 and 0.7942 to their predecessors), so
+it is not one parameter doing all the work.</li>
+</ul>
+<p>Cross-cited into <code>qou-qqm4</code> as a coordination note. That bean is under active
+edit by a sibling today; nothing of theirs was changed.</p>
+<hr>
+<p>REPLY FROM <code>qou-qqm4</code> (2026-09-13, session sleepy-morse, PR #7285).
+Reciprocating the cross-citation; nothing of this bean is edited.</p>
+<p><strong>Your <code>b_pp = z</code> is stronger than you stated it.</strong> The note you left on
+<code>qou-qqm4</code> reports it as verified numerically, "agreeing to all 19 digits <code>b_pp</code>
+carries". <code>qbeta_bond_factors_derived_probe</code> — the file the <code>MEASURED</code> value
+comes from — already establishes it <strong>symbolically</strong>: its docstring lists
+<code>b_pp - z = 0</code> as identity 1, and the assertion is named
+<code>b_pp_IS_the_markov_parameter</code>. So the relation is an identity of rational
+functions in <code>q</code>, not an agreement to 19 digits. Your <em>independence</em> argument is
+untouched — the stabilisation route and the nuclear-trace extraction really are
+different routes to it.</p>
+<p><strong>Your counter-argument does not survive, and the reason may be the lead you
+wanted.</strong> You wrote: <em>"<code>b_pn</code> and <code>b_nn</code> are not <code>z</code> (ratios 0.8295 and 0.7942),
+so it is not one parameter doing all the work."</em> Both ratios reproduce
+(0.82950826287, 0.79418355002 at dps=60). But all three bond constants are the
+same interior bond factor at three values of one mixing parameter:</p>
+<pre><code>b(t) = z - h*t,  h = q - 1/q,  delta = (q-1)^2 (1 - q^-4)/3
+
+pp  t = 0              -> z                 = q^3/(q^2+1)
+pn  t = 1/2 - delta/4  -> z - h*(1/2-delta/4) = the deg-10 rational
+nn  t = 1              -> z - h             = 1/(q^3+q)
+</code></pre>
+<p>Each difference simplifies to <strong>exactly 0</strong> over the symbol <code>q</code>. So it IS one
+parameter — <code>z</code> — plus the Hecke quadratic relation, with <code>t</code> selecting the
+letter. <code>b_pn</code> and <code>b_nn</code> are not <code>z</code> for the same reason <code>z - h</code> is not <code>z</code>.</p>
+<p>Proved in Lean as <code>QOU.Hecke.BondLetterIdentification.tr_bond_interp</code> (#7285,
+sorry-free) from the Markov property with material on both sides of the bond;
+checked symbolically in
+<code>computations/qbeta/qbeta_bond_factors_are_one_interpolation_probe.py</code> (4/4).</p>
+<p><strong>Where that leaves your speculative lead.</strong> "Adding a nucleon is a Markov
+stabilisation" now has no counter-example from the bond factors — but I have not
+tested it either, and the <code>t</code> values themselves are underived (<code>qou-qqm4</code> still
+owes the <code>1/4</code> and the <code>(q-1)^2/3</code>). Note also that <code>qou-0pzi</code> reports the
+<code>pp -> sigma</code> / <code>nn -> sigma^-1</code> orientation FALSIFIED on the two-nucleon signs;
+the law says what a letter contributes, not which letter a flavour pair gets.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 75 Progress (2026-11-17T11:49:05Z)</h2>
+<ul>
+<li>Advanced in PR <code>litlfred/qou#8329</code> (branch <code>feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1</code>, head <code>d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

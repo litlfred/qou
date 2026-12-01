@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO-FLOAT64: seminormal matrices were f64 BY ALLOCATION — np.zeros() truncated every mpf entry (qou-d8gq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d8gq",
+  "dcterms:title": "NO-FLOAT64: seminormal matrices were f64 BY ALLOCATION — np.zeros() truncated every mpf entry",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:45:22Z",
+  "dcterms:modified": "2026-08-16T13:45:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8gq--no-float64-seminormal-matrices-were-f64-by-allocat.md"
+  },
+  "dcterms:description": "## The defect\n\n`pyhecke/syt_prefix_cache.py::build_seminormal_matrices_cached` allocated\n\n    M = np.zeros((dim, dim))        # float64\n\nand then filled it with `M[r, c] = v`. When `v` is an `mpf`, numpy **silently\ntruncates it to 53 bits**. So the Hoefsmit seminormal representation came back\nfloat64 *no matter what `q_val` was handed in* — a caller passing\n`q_parameter.Q_MP` got bit-identical output to one passing the f64 `Q`.\n\nMeasured before the fix:\n\n    q as f64 : build 0.01s  dim=162  dtype=float64  entry type=float64\n    q as mpf : build 0.01s  dim=162  dtype=float64  entry type=float64   <-- destroyed\n\n## Why it is worse than a plain precision loss\n\n`mass_at_3A_proper.per_generator_V_hat_3A` multiplies these matrices against an\n**mpf braid word** (19 of 35 steps carry an mpf since `efcaf79ed`):\n\n    M = M @ (c * sigmas[i] + d * I_lam)\n\n`c * float64_array + mpf` promotes the RESULT to `dtype=object`, so the matmul\nleaves BLAS for Python-level mpmath. Measured at dim=162:\n\n    3 matmuls:  as-is 18.928s   forced float64 0.0295s   ratio 642x\n\nThat is bean **qou-5qwb**'s failure mode. The computation was paying full\nmpmath cost while carrying only float64 information — laundered precision AND\nthe slow path. It is why `per_generator_V_hat_3A` cannot reach 3A = 9\n(qou-2tuv) while 3A = 6 takes 0.6 s.\n\n## The fix, and the direction it deliberately does NOT take\n\nThe tempting fix — cast the braid word down to f64 at the matrix boundary —\nwould remove the leak and give a 642x speedup. **It is the forbidden\ndirection** (NO FLOAT64) and it was my first recommendation; the owner\nrejected it, correctly. The matrices being f64 is the bug, not the mpf meeting\nthem.\n\nFixed at the allocation:\n\n    M = np.zeros((dim, dim), dtype=_value_dtype(vals))\n\n`_value_dtype` returns `float` when every entry is a plain float/int and\n`object` otherwise, so the decision follows the values rather than a new flag.\n\n    q as f64 : dtype=float64  entry type=float64   (unchanged, BLAS kept)\n    q as mpf : dtype=object   entry type=mpf       (precision preserved)\n\n**Existing f64 callers are bit-identical and no slower** — verified: the full\ndeuteron comparison table reproduces to the last digit after the change.\n\n## What this does and does not buy\n\nIt removes the *silent destruction*: high precision is now possible when\nrequested. It does NOT by itself make `mass_at_3A_proper` correct, because that\nmodule still seeds its cache from the f64 `Q0`\n(`_cached_seminormal` -> `stem_name = f\"n{n}_q{Q0:.10f}_...\"`), so it still gets\nfloat64 matrices and still leaks when the mpf braid word arrives.\n\nSwitching it to `Q_MP` is now MEANINGFUL where before it was a no-op — but it\nwill be slow, because honest mpf matmul at dim 162-216 is what the 642x\nmeasures. That trade (correct and slow vs fast and forbidden) is the real\ndecision, and it is the owner's.\n\n## Gate gap\n\n`numpy_mpmath_dtype_leak_audit.py` is blocking and reported **0 candidates**\nthroughout, including with the leak live. Its scope is `d_for_ctype` consumers\nand `hoefsmit_numpy.py`; it does not look for `np.zeros(...)` allocations that\nlater receive mpf. `computations/f64_into_mpmath_audit.py` DOES name this shape\nin prose — \"`BlockCache(float(Q0), float(HA_VAL))` seeds a cache with doubles\"\n— but it is **not wired into `scripts/precision-gates.sh`**, so nothing ran it.\nTwo separate gaps, both worth their own item."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-d8gq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NO-FLOAT64: seminormal matrices were f64 BY ALLOCATION — np.zeros() truncated every mpf entry</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8gq--no-float64-seminormal-matrices-were-f64-by-allocat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-d8gq--no-float64-seminormal-matrices-were-f64-by-allocat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-d8gq</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T13:45:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T13:45:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect</h2>
+<p><code>pyhecke/syt_prefix_cache.py::build_seminormal_matrices_cached</code> allocated</p>
+<pre><code>M = np.zeros((dim, dim))        # float64
+</code></pre>
+<p>and then filled it with <code>M[r, c] = v</code>. When <code>v</code> is an <code>mpf</code>, numpy <strong>silently
+truncates it to 53 bits</strong>. So the Hoefsmit seminormal representation came back
+float64 <em>no matter what <code>q_val</code> was handed in</em> — a caller passing
+<code>q_parameter.Q_MP</code> got bit-identical output to one passing the f64 <code>Q</code>.</p>
+<p>Measured before the fix:</p>
+<pre><code>q as f64 : build 0.01s  dim=162  dtype=float64  entry type=float64
+q as mpf : build 0.01s  dim=162  dtype=float64  entry type=float64   &#x3C;-- destroyed
+</code></pre>
+<h2>Why it is worse than a plain precision loss</h2>
+<p><code>mass_at_3A_proper.per_generator_V_hat_3A</code> multiplies these matrices against an
+<strong>mpf braid word</strong> (19 of 35 steps carry an mpf since <code>efcaf79ed</code>):</p>
+<pre><code>M = M @ (c * sigmas[i] + d * I_lam)
+</code></pre>
+<p><code>c * float64_array + mpf</code> promotes the RESULT to <code>dtype=object</code>, so the matmul
+leaves BLAS for Python-level mpmath. Measured at dim=162:</p>
+<pre><code>3 matmuls:  as-is 18.928s   forced float64 0.0295s   ratio 642x
+</code></pre>
+<p>That is bean <strong>qou-5qwb</strong>'s failure mode. The computation was paying full
+mpmath cost while carrying only float64 information — laundered precision AND
+the slow path. It is why <code>per_generator_V_hat_3A</code> cannot reach 3A = 9
+(qou-2tuv) while 3A = 6 takes 0.6 s.</p>
+<h2>The fix, and the direction it deliberately does NOT take</h2>
+<p>The tempting fix — cast the braid word down to f64 at the matrix boundary —
+would remove the leak and give a 642x speedup. <strong>It is the forbidden
+direction</strong> (NO FLOAT64) and it was my first recommendation; the owner
+rejected it, correctly. The matrices being f64 is the bug, not the mpf meeting
+them.</p>
+<p>Fixed at the allocation:</p>
+<pre><code>M = np.zeros((dim, dim), dtype=_value_dtype(vals))
+</code></pre>
+<p><code>_value_dtype</code> returns <code>float</code> when every entry is a plain float/int and
+<code>object</code> otherwise, so the decision follows the values rather than a new flag.</p>
+<pre><code>q as f64 : dtype=float64  entry type=float64   (unchanged, BLAS kept)
+q as mpf : dtype=object   entry type=mpf       (precision preserved)
+</code></pre>
+<p><strong>Existing f64 callers are bit-identical and no slower</strong> — verified: the full
+deuteron comparison table reproduces to the last digit after the change.</p>
+<h2>What this does and does not buy</h2>
+<p>It removes the <em>silent destruction</em>: high precision is now possible when
+requested. It does NOT by itself make <code>mass_at_3A_proper</code> correct, because that
+module still seeds its cache from the f64 <code>Q0</code>
+(<code>_cached_seminormal</code> -> <code>stem_name = f"n{n}_q{Q0:.10f}_..."</code>), so it still gets
+float64 matrices and still leaks when the mpf braid word arrives.</p>
+<p>Switching it to <code>Q_MP</code> is now MEANINGFUL where before it was a no-op — but it
+will be slow, because honest mpf matmul at dim 162-216 is what the 642x
+measures. That trade (correct and slow vs fast and forbidden) is the real
+decision, and it is the owner's.</p>
+<h2>Gate gap</h2>
+<p><code>numpy_mpmath_dtype_leak_audit.py</code> is blocking and reported <strong>0 candidates</strong>
+throughout, including with the leak live. Its scope is <code>d_for_ctype</code> consumers
+and <code>hoefsmit_numpy.py</code>; it does not look for <code>np.zeros(...)</code> allocations that
+later receive mpf. <code>computations/f64_into_mpmath_audit.py</code> DOES name this shape
+in prose — "<code>BlockCache(float(Q0), float(HA_VAL))</code> seeds a cache with doubles"
+— but it is <strong>not wired into <code>scripts/precision-gates.sh</code></strong>, so nothing ran it.
+Two separate gaps, both worth their own item.</p>
+
+</section>
+</body>
+</html>

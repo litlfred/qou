@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>precision-gates.sh: preflight let 4 phantom REDs through; the 6 real reds diagnosed (qou-hah0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hah0",
+  "dcterms:title": "precision-gates.sh: preflight let 4 phantom REDs through; the 6 real reds diagnosed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T09:30:50Z",
+  "dcterms:modified": "2026-11-24T13:03:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hah0--precision-gatessh-preflight-let-4-phantom-reds-thr.md"
+  },
+  "dcterms:description": "## The gate defect — FIXED in this branch\n\n`scripts/precision-gates.sh` carries a preflight block whose stated purpose is\n*\"an unimportable dependency is NOT a red gate\"*, with a 2026-08-09 measurement in\nits own comments showing four of five REDs vanishing once `mpmath` was installed.\n**It checks exactly one module: `mpmath`.** That is not enough and the same failure\nrecurred.\n\nMEASURED 2026-08-30 on `main` `86a708a4250`, container with `mpmath` present and\n`qou_substrate` absent — 8 blocking REDs, exit 1. Installing `qou_substrate`\n**alone** took it to 6: `mpf(<float>) source` and `mixed mpf/f64 -> serializer`\nwere **phantoms**, dying on `ModuleNotFoundError` before examining anything.\n\n**Why it matters more than two gates.** AGENTS.md calls this script the *whole*\ngate for precision work now that CI is dispatch-only and no external reviewer\narrives. A bare container is the documented **default** here, so the gate read red\nregardless of the change under test — unusable exactly where it is the only signal.\n\n**Second half of the trap:** `qou_substrate` is **not on PyPI**, so the old\n`pip install $missing` hint would itself have failed. Hints are now per-module;\nthis one is `pip install -e tools/qou-substrate`. Which modules to list was\nmeasured by an AST walk over every gate script and its in-repo import cone —\nexactly two non-stdlib, non-bootstrap imports: `mpmath` and `qou_substrate`.\n\nVerified both directions: dep absent → `PREFLIGHT FAILED`, **exit 2**, correct\nhint; dep present → the real run proceeds.\n\n## The 6 REAL reds — diagnosed, NOT fixed\n\nEach needs a producer re-run or an author call. Recorded so the next agent starts\nfrom measurement. **None of these is my work and none is new** — all are `main`'s.\n\n1. **q0-anchor flip** — exactly **1** witness. `hadron-knot-table.witness.json`\n   has `anchor=muon` but `q0Value=1.10997859555733…` where the audit expects\n   `1.109978595642…`. ⚠ **Do not assume the witness is wrong**: AGENTS.md gives\n   the canonical muon pin as `1.1099785955573347…`, which matches the *witness*,\n   not the audit's expectation. Settle which is right before touching either.\n   Note `hadron_knot_table` is the producer AGENTS.md measures at **>50 min for\n   one bound atom, killed by its own timeout** — a re-run is not a cheap fix.\n   Corpus counters at this run: `Q0_ANCHOR_MISSING 1617`, `Q0_AUDIT_EXEMPT 81`,\n   `Q0_INDEPENDENT 68`, `Q0_FLIP 1`.\n\n2. **q0-anchor refill ratchet** — 7 witnesses newly unstamped. The gate's own\n   output names the mechanism and an existing bean: the stamp is written only\n   `if _a in (\"muon\", \"proton\")`, so an `ambiguous` entry resolves and is then\n   **discarded**; 19 stems are declared ambiguous, 9 of their witnesses unstamped.\n   **Bean `qou-fl0a` already owns this** — do not open a second one.\n\n3. **float64-padding ratchet** — 4 fields in\n   `computations/option-e-phase1-gram-h6.witness.json`, e.g.\n   `data.h3.blocks.3.w0_det` *claims*\n   `1.36755183695138526900336728431284427642822265625…` and *really* carries\n   `1.3675518369513853`. A genuine precision defect: float64 dressed as 50-digit.\n   Fix at the producer (carry `mpf`, serialize with `_precision.fmt`); never\n   hand-edit the number.\n\n4. **raw-float64 ratchet** — 154 files drained, but **2 regressed**:\n   `phase-transition-q-ideal-gas` 6 → 11 and\n   `seifert-volume-meson-n7-extension` 51 → 55. Those are the actionable ones.\n\n5. **q0-value drift ratchet** — 2 values at **−0.0769 ppb**\n   (`qbeta-meridian-holonomy-anchor-swing` `per_anchor.muon.q0`,\n   `rho-binding-constancy` `substrate.q0`), plus **25 values matching no anchor**\n   that the gate says need a human look — including several at `1.1097`,\n   `1.10998` and `1.109709024899…`, which are neither pin.\n\n6. **witness scriptFile provenance** — `NOT_A_PRODUCER 1` out of 2611 claims\n   (`WRITES 2584`, `UNCONFIRMED 26`). **I did not identify which witness**; the\n   audit's default output does not name it and my walk of its witness JSON did not\n   surface a per-entry status. Read the audit source or find a verbose flag.\n\n## Method notes\n\n- `git checkout -- .` after a gates run is indiscriminate — it reverted my own\n  script edit along with the audit-regenerated witnesses, and the loss was silent\n  until `git commit` said \"nothing to commit\". Scope the revert to the witness\n  paths.\n- A gates run regenerates `q0-anchor-consistency-audit`, `witness-provenance-audit`\n  and `witness-raw-float64-audit`. Reverting them protects the committed\n  environment stamp from this container's versions.\n\n\n## CORRECTION 2026-08-30 — red #1 is SETTLED, and my item 1 above had it backwards\n\nItem 1 warned *\"do not assume the witness is wrong: AGENTS.md gives the canonical\nmuon pin as 1.1099785955573347…, which matches the witness, not the audit's\nexpectation.\"* **That is wrong, and so was the AGENTS.md line it leaned on.**\n\nThe muon anchor was migrated to CODATA 2022 in `fca08de7d29` (2026-08-28,\n*'derive it, stop the self-certification'*), on the owner's **2026-08-22** ruling —\nsix days before I wrote that warning. Measured on main `3a919ad14fe`:\n\n- `computations/q-pinning-50-digit.witness.json` = `1.109978595642739046681795129380001752700065561029011556974045769999095` (C, not A)\n- `muon_pin_stored_vs_live_gate.py`: stored vs live gap **0.0 ppb**, 0.0 sigma\n- `q0_anchor_consistency_audit.py`: **Q0_FLIP = 1**, `hadron-knot-table.witness.json`, still carrying A\n\nSo the **audit is right and the witness is stale** — the reverse of what item 1\nsaid. `_EXPECTED_PREFIX['muon'] = '1.109978595642'` in the audit is not a\nhardcoded guess; it agrees with the anchor the tree now serves.\n\n**Remaining work on red #1 is one producer re-run, and it is NOT cheap:**\n`hadron_knot_table` is the producer AGENTS.md measures at >50 min for one bound\natom before its own timeout kills it. Claim it as its own bean with a real\ncompute budget; do not attempt it in an idle pass.\n\n## Merged from this bean's diagnosis (all on main)\n\n- `2b768409987` — the preflight defect itself (PR #6160): per-module dep check\n  + hints; the 4 phantom REDs are gone.\n- `ba4c0cf3e1a` — red #3 float64-padding (PR #6176): the `dim == 1` branch in\n  `gram_matrix_seminormal_h6.py` kept a float64 round trip the general branch\n  had lost. **CLEARED.**\n- `6209615ecf6` — red #4 raw-float64 (PR #6182): both regressed producers\n  drained to **0** raw floats. **Ratchet green. CLEARED.**\n\n**Reds still open: 2, 5, 6** (anchor-refill ratchet — owned by `qou-fl0a`;\nq0-value drift ratchet; witness scriptFile provenance, 1 unnamed witness).\nRed 1 is diagnosed but blocked on the long compute above.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): preflight check (#6160, 2b768409987), float64-padding (#6176), raw-float64 (#6182/#9303), hadron-knot-table deprecation (#9104, 17f014416ed), and q0-anchor/drift ratchets (#9293, #9302) all green (exit 0 in precision-gates.sh)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hah0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>precision-gates.sh: preflight let 4 phantom REDs through; the 6 real reds diagnosed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hah0--precision-gatessh-preflight-let-4-phantom-reds-thr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hah0--precision-gatessh-preflight-let-4-phantom-reds-thr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hah0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T09:30:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gate defect — FIXED in this branch</h2>
+<p><code>scripts/precision-gates.sh</code> carries a preflight block whose stated purpose is
+<em>"an unimportable dependency is NOT a red gate"</em>, with a 2026-08-09 measurement in
+its own comments showing four of five REDs vanishing once <code>mpmath</code> was installed.
+<strong>It checks exactly one module: <code>mpmath</code>.</strong> That is not enough and the same failure
+recurred.</p>
+<p>MEASURED 2026-08-30 on <code>main</code> <code>86a708a4250</code>, container with <code>mpmath</code> present and
+<code>qou_substrate</code> absent — 8 blocking REDs, exit 1. Installing <code>qou_substrate</code>
+<strong>alone</strong> took it to 6: <code>mpf(&#x3C;float>) source</code> and <code>mixed mpf/f64 -> serializer</code>
+were <strong>phantoms</strong>, dying on <code>ModuleNotFoundError</code> before examining anything.</p>
+<p><strong>Why it matters more than two gates.</strong> AGENTS.md calls this script the <em>whole</em>
+gate for precision work now that CI is dispatch-only and no external reviewer
+arrives. A bare container is the documented <strong>default</strong> here, so the gate read red
+regardless of the change under test — unusable exactly where it is the only signal.</p>
+<p><strong>Second half of the trap:</strong> <code>qou_substrate</code> is <strong>not on PyPI</strong>, so the old
+<code>pip install $missing</code> hint would itself have failed. Hints are now per-module;
+this one is <code>pip install -e tools/qou-substrate</code>. Which modules to list was
+measured by an AST walk over every gate script and its in-repo import cone —
+exactly two non-stdlib, non-bootstrap imports: <code>mpmath</code> and <code>qou_substrate</code>.</p>
+<p>Verified both directions: dep absent → <code>PREFLIGHT FAILED</code>, <strong>exit 2</strong>, correct
+hint; dep present → the real run proceeds.</p>
+<h2>The 6 REAL reds — diagnosed, NOT fixed</h2>
+<p>Each needs a producer re-run or an author call. Recorded so the next agent starts
+from measurement. <strong>None of these is my work and none is new</strong> — all are <code>main</code>'s.</p>
+<ol>
+<li>
+<p><strong>q0-anchor flip</strong> — exactly <strong>1</strong> witness. <code>hadron-knot-table.witness.json</code>
+has <code>anchor=muon</code> but <code>q0Value=1.10997859555733…</code> where the audit expects
+<code>1.109978595642…</code>. ⚠ <strong>Do not assume the witness is wrong</strong>: AGENTS.md gives
+the canonical muon pin as <code>1.1099785955573347…</code>, which matches the <em>witness</em>,
+not the audit's expectation. Settle which is right before touching either.
+Note <code>hadron_knot_table</code> is the producer AGENTS.md measures at <strong>>50 min for
+one bound atom, killed by its own timeout</strong> — a re-run is not a cheap fix.
+Corpus counters at this run: <code>Q0_ANCHOR_MISSING 1617</code>, <code>Q0_AUDIT_EXEMPT 81</code>,
+<code>Q0_INDEPENDENT 68</code>, <code>Q0_FLIP 1</code>.</p>
+</li>
+<li>
+<p><strong>q0-anchor refill ratchet</strong> — 7 witnesses newly unstamped. The gate's own
+output names the mechanism and an existing bean: the stamp is written only
+<code>if _a in ("muon", "proton")</code>, so an <code>ambiguous</code> entry resolves and is then
+<strong>discarded</strong>; 19 stems are declared ambiguous, 9 of their witnesses unstamped.
+<strong>Bean <code>qou-fl0a</code> already owns this</strong> — do not open a second one.</p>
+</li>
+<li>
+<p><strong>float64-padding ratchet</strong> — 4 fields in
+<code>computations/option-e-phase1-gram-h6.witness.json</code>, e.g.
+<code>data.h3.blocks.3.w0_det</code> <em>claims</em>
+<code>1.36755183695138526900336728431284427642822265625…</code> and <em>really</em> carries
+<code>1.3675518369513853</code>. A genuine precision defect: float64 dressed as 50-digit.
+Fix at the producer (carry <code>mpf</code>, serialize with <code>_precision.fmt</code>); never
+hand-edit the number.</p>
+</li>
+<li>
+<p><strong>raw-float64 ratchet</strong> — 154 files drained, but <strong>2 regressed</strong>:
+<code>phase-transition-q-ideal-gas</code> 6 → 11 and
+<code>seifert-volume-meson-n7-extension</code> 51 → 55. Those are the actionable ones.</p>
+</li>
+<li>
+<p><strong>q0-value drift ratchet</strong> — 2 values at <strong>−0.0769 ppb</strong>
+(<code>qbeta-meridian-holonomy-anchor-swing</code> <code>per_anchor.muon.q0</code>,
+<code>rho-binding-constancy</code> <code>substrate.q0</code>), plus <strong>25 values matching no anchor</strong>
+that the gate says need a human look — including several at <code>1.1097</code>,
+<code>1.10998</code> and <code>1.109709024899…</code>, which are neither pin.</p>
+</li>
+<li>
+<p><strong>witness scriptFile provenance</strong> — <code>NOT_A_PRODUCER 1</code> out of 2611 claims
+(<code>WRITES 2584</code>, <code>UNCONFIRMED 26</code>). <strong>I did not identify which witness</strong>; the
+audit's default output does not name it and my walk of its witness JSON did not
+surface a per-entry status. Read the audit source or find a verbose flag.</p>
+</li>
+</ol>
+<h2>Method notes</h2>
+<ul>
+<li><code>git checkout -- .</code> after a gates run is indiscriminate — it reverted my own
+script edit along with the audit-regenerated witnesses, and the loss was silent
+until <code>git commit</code> said "nothing to commit". Scope the revert to the witness
+paths.</li>
+<li>A gates run regenerates <code>q0-anchor-consistency-audit</code>, <code>witness-provenance-audit</code>
+and <code>witness-raw-float64-audit</code>. Reverting them protects the committed
+environment stamp from this container's versions.</li>
+</ul>
+<h2>CORRECTION 2026-08-30 — red #1 is SETTLED, and my item 1 above had it backwards</h2>
+<p>Item 1 warned <em>"do not assume the witness is wrong: AGENTS.md gives the canonical
+muon pin as 1.1099785955573347…, which matches the witness, not the audit's
+expectation."</em> <strong>That is wrong, and so was the AGENTS.md line it leaned on.</strong></p>
+<p>The muon anchor was migrated to CODATA 2022 in <code>fca08de7d29</code> (2026-08-28,
+<em>'derive it, stop the self-certification'</em>), on the owner's <strong>2026-08-22</strong> ruling —
+six days before I wrote that warning. Measured on main <code>3a919ad14fe</code>:</p>
+<ul>
+<li><code>computations/q-pinning-50-digit.witness.json</code> = <code>1.109978595642739046681795129380001752700065561029011556974045769999095</code> (C, not A)</li>
+<li><code>muon_pin_stored_vs_live_gate.py</code>: stored vs live gap <strong>0.0 ppb</strong>, 0.0 sigma</li>
+<li><code>q0_anchor_consistency_audit.py</code>: <strong>Q0_FLIP = 1</strong>, <code>hadron-knot-table.witness.json</code>, still carrying A</li>
+</ul>
+<p>So the <strong>audit is right and the witness is stale</strong> — the reverse of what item 1
+said. <code>_EXPECTED_PREFIX['muon'] = '1.109978595642'</code> in the audit is not a
+hardcoded guess; it agrees with the anchor the tree now serves.</p>
+<p><strong>Remaining work on red #1 is one producer re-run, and it is NOT cheap:</strong>
+<code>hadron_knot_table</code> is the producer AGENTS.md measures at >50 min for one bound
+atom before its own timeout kills it. Claim it as its own bean with a real
+compute budget; do not attempt it in an idle pass.</p>
+<h2>Merged from this bean's diagnosis (all on main)</h2>
+<ul>
+<li><code>2b768409987</code> — the preflight defect itself (PR #6160): per-module dep check
+<ul>
+<li>hints; the 4 phantom REDs are gone.</li>
+</ul>
+</li>
+<li><code>ba4c0cf3e1a</code> — red #3 float64-padding (PR #6176): the <code>dim == 1</code> branch in
+<code>gram_matrix_seminormal_h6.py</code> kept a float64 round trip the general branch
+had lost. <strong>CLEARED.</strong></li>
+<li><code>6209615ecf6</code> — red #4 raw-float64 (PR #6182): both regressed producers
+drained to <strong>0</strong> raw floats. <strong>Ratchet green. CLEARED.</strong></li>
+</ul>
+<p><strong>Reds still open: 2, 5, 6</strong> (anchor-refill ratchet — owned by <code>qou-fl0a</code>;
+q0-value drift ratchet; witness scriptFile provenance, 1 unnamed witness).
+Red 1 is diagnosed but blocked on the long compute above.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): preflight check (#6160, 2b768409987), float64-padding (#6176), raw-float64 (#6182/#9303), hadron-knot-table deprecation (#9104, 17f014416ed), and q0-anchor/drift ratchets (#9293, #9302) all green (exit 0 in precision-gates.sh).</p>
+
+</section>
+</body>
+</html>

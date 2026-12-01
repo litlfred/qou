@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-4-gen: general-λ Hoefsmit seminormal rep + braid (Yang-Baxter/axial-distance) — the residual sorry in HoefsmitRep.lean (qou-im9l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-im9l",
+  "dcterms:title": "SW-4-gen: general-λ Hoefsmit seminormal rep + braid (Yang-Baxter/axial-distance) — the residual sorry in HoefsmitRep.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T20:13:08Z",
+  "dcterms:modified": "2026-08-19T07:36:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-rsbf/",
+      "dcterms:identifier": "qou-rsbf",
+      "dcterms:title": "SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-im9l--sw-4-gen-general-%CE%BB-hoefsmit-seminormal-rep-braid.md"
+  },
+  "dcterms:description": "Discharge the one Ref'd sorry in HoefsmitRep.lean (hoefsmit_seminormal_rep): SYT-indexed orthonormal basis of S^λ, block-diagonal (over s_i-orbits) seminormal matrices with axialDistance rational entries (generalizing S1 from the (2,1) case), and the braid relation for arbitrary λ (Hoefsmit's Yang-Baxter identity across 3 consecutive entries). This is the hard core; the (2,1) 2×2 braid is already proved sorry-free as the template. Ref: [hoefsmit1974], [ram1997].\n\n## Construction roadmap (2026-08-10) — research-grade, multi-session\n\nAssessed after landing the concrete (2,1) case (SW-4) + the n=3 dim-infra.\nThis is Hoefsmit's thesis theorem (general seminormal form), NOT a plumbing\ntask. Precise construction:\n\n1. **SYT basis of S^λ.** Reuse `QOU.SchurWeyl.dLambda` / the in-repo\n   `QOU.Mathlib.StandardYoungTableau` (SW-2). Index a free ℝ-module by `SYT λ`.\n2. **Axial-distance data.** `cellContent`, `axialDistance` already exist\n   (HoefsmitRep.lean, SW-4, sorry-free). For a SYT `t` and generator `σ_i`,\n   let `d = axialDistance` between the cells of `i`, `i+1` in `t`.\n3. **Seminormal matrices.** σ_i acts block-diagonally over the `s_i`-orbits of\n   `SYT λ` (orbits are size 1 — `i,i+1` in same row/col, σ_i scalar `q`/`-q⁻¹`;\n   or size 2 — the 2×2 axial-distance block generalizing S1 from the (2,1) case:\n   diagonal `1/[d]`-type, off-diagonal the square-root-free entries realized for (2,1)).\n4. **Relations.** Quadratic + far-commutation are per-block (reuse (2,1) template).\n   The **braid relation for arbitrary λ** is the hard core: the Yang–Baxter /\n   axial-distance identity across three consecutive entries i,i+1,i+2 — case\n   analysis on their relative SYT positions. This is the multi-session piece.\n5. **Assemble** via `Hecke.lift` (as `seminormalRep21` does) → `ρ_λ`.\n\nThen SW-5-gen (irreducibility, general λ) and the general Wedderburn iso follow.\nRef: [hoefsmit1974] (thesis), [ram1997] (axial-distance formulas), [wenzl1988].\nHonest scope: research project, not a one-session grind. Concrete (2,1) template\nis in HoefsmitRep.lean/Irreducibility.lean/BurnsideSpan.lean as the pattern to generalize.\n\n\n## Claimed 2026-08-18 — the roadmap's hard core is DONE; two gaps remain\n\nThe bean's item-4 \"multi-session piece\" (the braid relation for arbitrary λ,\nthe Yang-Baxter / axial-distance identity across three consecutive entries) is\n**proved and merged** — `SeminormalRep.genMat_braid`, unconditionally on all of\n`SYT μ`, dispatching over every orbit shape, alongside `genMat_quadratic` and\n`genMat_far_comm`, packaged as the algebra map `SeminormalRep.seminormalRep`\n(PR #5076, merged 0026a0e636). Items 1, 2, 3 and 5 of the roadmap are likewise\ndone.\n\n**So this bean is no longer research-grade.** What separates `seminormalRep`\nfrom the `hoefsmit_seminormal_rep` statement is exactly two things:\n\n1. **Reindexing.** `seminormalRep` is indexed by `StandardYoungTableau μ`; the\n   statement wants `Fin (dLambda lam)`. `dLambda` is *defined* as\n   `Fintype.card (SYT lam)`, so this is `Fintype.equivFin` +\n   `Matrix.reindexAlgEquiv`. Watch the `N = 0` edge: `N - 1` is ℕ-subtraction,\n   so `μ.cells.card = n + 1` needs `N ≥ 1` and `N = 0` needs its own witness\n   (the payload is vacuous there since `dLambda = 1`).\n2. **Non-scalarity at `dLambda ≥ 2`** (bean SW-5). `genMat_ne_scalar` already\n   gives it for any generator that MOVES some tableau, with no hypothesis on\n   `q`. The missing step is that `#SYT μ ≥ 2` forces some generator to move\n   some tableau.\n\n**Planned route for (2), stated before attempting so it can be checked:**\n`#SYT μ ≥ 2` implies μ is neither a single row nor a single column (both have\nexactly one SYT), so μ has ≥ 2 rows and ≥ 2 columns. In the row-reading tableau\nthe entry `λ₁` sits at `(0, λ₁-1)` and `λ₁+1` at `(1, 0)`; with `λ₁ ≥ 2` those\ncells differ in BOTH coordinates, which is `SwapAdmissible` at `k = λ₁`.\nNOT claimed: that an arbitrary SYT admits an admissible k at an obvious index —\nthe `(2,1)` case shows the witness index depends on the tableau. The\nconstruction picks a specific tableau on purpose.\n\n**Hypothesis note.** Both `seminormalRep` and `hoefsmit_seminormal_rep` take\n`q ≠ 0` and `q ^ 2 ≠ 1` — over ℝ exactly \"not a root of unity\" — so there is\nNO hypothesis mismatch between them. An earlier note of mine said the\nconstruction needs `0 < q ∧ q ≠ 1`; that was my misreading and it admits\nnegative q. See the correction commit on #5076.\n\n\n## SW-5 CLOSED, and gap (i) is NOT mechanical — correcting my own claim (2026-08-18)\n\n**Landed, sorry-free and axiom-clean** (`QOU/SchurWeyl/SytAdmissible.lean`, 7 theorems, PR #5266):\n`exists_swapAdmissible_of_one_lt_card` — a shape with `#SYT μ ≥ 2` has a tableau admitting an\nadjacent swap. That is gap (ii) / bean SW-5, and it is the substantive half.\n\n**The route was not the one I wrote into this bean before starting.** I planned the geometric\nargument (two rows + two columns ⇒ the row-reading tableau is admissible where row 0 ends). That\nneeds a proof that a single row/column has exactly one SYT *and* an explicit construction of a\nstandard tableau. Neither is needed: run the contradiction on the anti-diagonal `i + j` instead. An\ninadmissible step shares a row or a column, so `sameRow_adjacent` / `sameCol_adjacent` make the\ncells adjacent and `i + j` rises by exactly one; a tableau admissible nowhere therefore has\n`entry i j = i + j + 1`, a filling forced by the shape alone, so two such tableaux are equal.\nNo shape classification, no tableau constructed.\n\n## 🔻 Gap (i) is NOT mechanical. I said it was, twice, and it is wrong.\n\nThis bean's claim above — *\"this is `Fintype.equivFin` + `Matrix.reindexAlgEquiv`\"* — and the same\nword in PR #5076's body (*\"Mechanical.\"*) are both **wrong**, and not by a little. The reindexing\nstep itself is indeed two lines. Its **precondition** is not.\n\n`seminormalRep` takes `(hN : μ.cells.card = n + 1)`. With `μ = partitionShape lam` and\n`n = N - 1` that is `(partitionShape lam).cells.card = N` — the statement that a partition's Young\ndiagram has as many cells as the partition has units. **The pinned Mathlib does not have it.**\nMeasured, not assumed — probed against the actual olean tree:\n\n| probed | result |\n|---|---|\n| `YoungDiagram.card_ofRowLens`, `card_eq_sum`, `card_cells_ofRowLens`, `ofRowLens_card`, `rowLens_sum_eq_card`, `sum_rowLens_eq_card`, `card_eq_rowLens_sum` | **all unknown constants** |\n| `example (μ : YoungDiagram) : μ.cells.card = μ.rowLens.sum := by exact?` | **`exact?` could not close the goal** |\n| present and usable | `rowLens_ofRowLens_eq_self` (needs `∀ x ∈ w, 0 < x` — `Nat.Partition.parts_pos` supplies it), `length_rowLens`, `get_rowLens`, `Nat.Partition.parts_sum`, `Matrix.reindexAlgEquiv`, `Fintype.equivFin` |\n\nSo closing gap (i) means first proving a **Young-diagram cardinality lemma that does not exist\nupstream**: decompose `μ.cells` over its rows, `Finset.card_biUnion` with row-disjointness to get\n`∑_{i < colLen 0} rowLen i`, reconcile that sum with `μ.rowLens.sum` via `length_rowLens` /\n`get_rowLens`, then `rowLens_ofRowLens_eq_self` + `Multiset.sort` + `parts_sum` to land on `N`.\nThat is its own multi-lemma task, in Young-diagram plumbing rather than seminormal theory.\n\n**Also needed for the `N = 0` edge**, and cheap once the above exists: `μ.cells.card = 0` gives\n`Subsingleton (StandardYoungTableau μ)` (via `syt_ext_on_cells`, vacuously), hence\n`dLambda ≤ 1`, which contradicts the `2 ≤ dLambda` payload — necessary because `Fin (N - 1)` is\nempty at `N = 0` so the conclusion's `∃ i` is otherwise unprovable.\n\n**Status: gap (ii) closed and merged-ready; gap (i) open, and larger than advertised.** Nothing here\nclaims `hoefsmit_seminormal_rep` is close to discharge — the remaining step is a real missing lemma,\nnot plumbing, and calling it mechanical twice is exactly the kind of under-estimate this bean should\nnot repeat a third time.\n\n\n## CLOSED 2026-08-19 — merged in #5279 (45817bf516), consolidated with sibling #5282\n\n`hoefsmit_seminormal_rep` is PROVED, sorry-free and axiom-clean\n(`[propext, Classical.choice, Quot.sound]`, no `sorryAx`).\n`HoefsmitRep.lean` is at **0 real sorries** — verified on main, not assumed.\n\n**Two agents solved this independently and collided.** #5282\n(`claude/hoefsmit-finish-2026-08-18`) proved the same theorem; the branches\nconflicted in three files. Owner ruled 'merge the best of both'. What landed:\n\n| kept | dropped | from |\n|---|---|---|\n| the discharge `hoefsmit_seminormal_rep` | — | #5279 |\n| `card_shape` on `SpechtClassification.card_eq_rowLens_sum` | my `YoungDiagramCard.lean` (~100 lines) | **#5282** |\n| `SytAdmissible.lean` (merged #5266) | #5282's `SytRigidity.lean` (291 lines) | #5279 |\n| `QOU.lean` umbrella imports | — | **#5282** |\n\n### 🔻 The error worth keeping: I skipped the corpus-grep\n\nI wrote a standalone Young-diagram cardinality file because I probed **Mathlib**\nand found the bridge genuinely absent —\n`card_ofRowLens` / `ofRowLens_card` / `card_eq_sum` / `rowLens_sum_eq_card` /\n`sum_rowLens_eq_card` / `card_eq_rowLens_sum` / `card_cells_ofRowLens` are all\nunknown constants upstream, and `exact?` cannot close it. **I never grepped the\nrepo**, where `QOU.BraidKnot.SpechtClassification.card_eq_rowLens_sum` had been\nall along, its docstring already saying 'Mathlib has no packaged bridge at this\npin'. Right about Mathlib, wrong about the corpus — the exact failure the\ncorpus-grep checklist exists to prevent, committed while being careful about the\nhalf of the question that was easier to check.\n\nCompounding it: I called gap (i) 'mechanical' twice (in this bean and in #5076's\nbody) before measuring, then over-corrected into 'a missing upstream lemma'\nwithout finishing the search. Both framings were wrong in the same direction —\nasserting the shape of a gap before looking.\n\n### The umbrella finding (theirs), closed clean\n\nThe general-λ tree sat outside `QOU.lean`'s import closure, so nothing\ntype-checked it. `Orbit3Braid`, `Orbit6Braid` and `HeckeWedderburnData3` are\nNOT in `HoefsmitRepGeneral`'s transitive cone and were named explicitly; all\nthree then compiled EXIT=0 with **zero diagnostics** on first check from the\numbrella. A coverage hole, not a defect.\n\n### Downstream — CLOSED by a sibling while this bean was in flight\n\n`barSymJMSum_block_eigenvalue` (`QJucysMurphy.lean`) needed the per-element JM\neigenvalue `L_k ↦ q^{2·cellContent}` (Ram Thm 4.1), which this bean did not\nsupply. **That has since landed on main** under bean `qou-t8qh`\n(`6a72c896ae`, `83d10c2180`): `QOU/SchurWeyl/QJucysMurphyEigen.lean` proves\n`genMat_conj_jmDiagVal` and `barSymJMSum_block_eigenvalue_of_pos`, and\n`QJucysMurphy.lean` is at **0 real sorries** — the SchurWeyl tree has none left.\n\nThe `of_pos` version also weakens the hypothesis to `q ≠ 0 ∧ q² ≠ 1` (admitting\nnegative `q`) and records that the old `N`-unrestricted statement was **false at\n`N = 0`**, as `barSymJMSum_block_eigenvalue_zero_false`.\n\nThis bean still did not close that item — a sibling did. Recorded here only so\nthe paragraph above is not read as current."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-im9l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SW-4-gen: general-λ Hoefsmit seminormal rep + braid (Yang-Baxter/axial-distance) — the residual sorry in HoefsmitRep.lean</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-im9l--sw-4-gen-general-%CE%BB-hoefsmit-seminormal-rep-braid.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-im9l--sw-4-gen-general-%CE%BB-hoefsmit-seminormal-rep-braid.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-im9l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <code>qou-rsbf</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T20:13:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-19T07:36:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Discharge the one Ref'd sorry in HoefsmitRep.lean (hoefsmit_seminormal_rep): SYT-indexed orthonormal basis of S^λ, block-diagonal (over s_i-orbits) seminormal matrices with axialDistance rational entries (generalizing S1 from the (2,1) case), and the braid relation for arbitrary λ (Hoefsmit's Yang-Baxter identity across 3 consecutive entries). This is the hard core; the (2,1) 2×2 braid is already proved sorry-free as the template. Ref: [hoefsmit1974], [ram1997].</p>
+<h2>Construction roadmap (2026-08-10) — research-grade, multi-session</h2>
+<p>Assessed after landing the concrete (2,1) case (SW-4) + the n=3 dim-infra.
+This is Hoefsmit's thesis theorem (general seminormal form), NOT a plumbing
+task. Precise construction:</p>
+<ol>
+<li><strong>SYT basis of S^λ.</strong> Reuse <code>QOU.SchurWeyl.dLambda</code> / the in-repo
+<code>QOU.Mathlib.StandardYoungTableau</code> (SW-2). Index a free ℝ-module by <code>SYT λ</code>.</li>
+<li><strong>Axial-distance data.</strong> <code>cellContent</code>, <code>axialDistance</code> already exist
+(HoefsmitRep.lean, SW-4, sorry-free). For a SYT <code>t</code> and generator <code>σ_i</code>,
+let <code>d = axialDistance</code> between the cells of <code>i</code>, <code>i+1</code> in <code>t</code>.</li>
+<li><strong>Seminormal matrices.</strong> σ_i acts block-diagonally over the <code>s_i</code>-orbits of
+<code>SYT λ</code> (orbits are size 1 — <code>i,i+1</code> in same row/col, σ_i scalar <code>q</code>/<code>-q⁻¹</code>;
+or size 2 — the 2×2 axial-distance block generalizing S1 from the (2,1) case:
+diagonal <code>1/[d]</code>-type, off-diagonal the square-root-free entries realized for (2,1)).</li>
+<li><strong>Relations.</strong> Quadratic + far-commutation are per-block (reuse (2,1) template).
+The <strong>braid relation for arbitrary λ</strong> is the hard core: the Yang–Baxter /
+axial-distance identity across three consecutive entries i,i+1,i+2 — case
+analysis on their relative SYT positions. This is the multi-session piece.</li>
+<li><strong>Assemble</strong> via <code>Hecke.lift</code> (as <code>seminormalRep21</code> does) → <code>ρ_λ</code>.</li>
+</ol>
+<p>Then SW-5-gen (irreducibility, general λ) and the general Wedderburn iso follow.
+Ref: [hoefsmit1974] (thesis), [ram1997] (axial-distance formulas), [wenzl1988].
+Honest scope: research project, not a one-session grind. Concrete (2,1) template
+is in HoefsmitRep.lean/Irreducibility.lean/BurnsideSpan.lean as the pattern to generalize.</p>
+<h2>Claimed 2026-08-18 — the roadmap's hard core is DONE; two gaps remain</h2>
+<p>The bean's item-4 "multi-session piece" (the braid relation for arbitrary λ,
+the Yang-Baxter / axial-distance identity across three consecutive entries) is
+<strong>proved and merged</strong> — <code>SeminormalRep.genMat_braid</code>, unconditionally on all of
+<code>SYT μ</code>, dispatching over every orbit shape, alongside <code>genMat_quadratic</code> and
+<code>genMat_far_comm</code>, packaged as the algebra map <code>SeminormalRep.seminormalRep</code>
+(PR #5076, merged 0026a0e636). Items 1, 2, 3 and 5 of the roadmap are likewise
+done.</p>
+<p><strong>So this bean is no longer research-grade.</strong> What separates <code>seminormalRep</code>
+from the <code>hoefsmit_seminormal_rep</code> statement is exactly two things:</p>
+<ol>
+<li><strong>Reindexing.</strong> <code>seminormalRep</code> is indexed by <code>StandardYoungTableau μ</code>; the
+statement wants <code>Fin (dLambda lam)</code>. <code>dLambda</code> is <em>defined</em> as
+<code>Fintype.card (SYT lam)</code>, so this is <code>Fintype.equivFin</code> +
+<code>Matrix.reindexAlgEquiv</code>. Watch the <code>N = 0</code> edge: <code>N - 1</code> is ℕ-subtraction,
+so <code>μ.cells.card = n + 1</code> needs <code>N ≥ 1</code> and <code>N = 0</code> needs its own witness
+(the payload is vacuous there since <code>dLambda = 1</code>).</li>
+<li><strong>Non-scalarity at <code>dLambda ≥ 2</code></strong> (bean SW-5). <code>genMat_ne_scalar</code> already
+gives it for any generator that MOVES some tableau, with no hypothesis on
+<code>q</code>. The missing step is that <code>#SYT μ ≥ 2</code> forces some generator to move
+some tableau.</li>
+</ol>
+<p><strong>Planned route for (2), stated before attempting so it can be checked:</strong>
+<code>#SYT μ ≥ 2</code> implies μ is neither a single row nor a single column (both have
+exactly one SYT), so μ has ≥ 2 rows and ≥ 2 columns. In the row-reading tableau
+the entry <code>λ₁</code> sits at <code>(0, λ₁-1)</code> and <code>λ₁+1</code> at <code>(1, 0)</code>; with <code>λ₁ ≥ 2</code> those
+cells differ in BOTH coordinates, which is <code>SwapAdmissible</code> at <code>k = λ₁</code>.
+NOT claimed: that an arbitrary SYT admits an admissible k at an obvious index —
+the <code>(2,1)</code> case shows the witness index depends on the tableau. The
+construction picks a specific tableau on purpose.</p>
+<p><strong>Hypothesis note.</strong> Both <code>seminormalRep</code> and <code>hoefsmit_seminormal_rep</code> take
+<code>q ≠ 0</code> and <code>q ^ 2 ≠ 1</code> — over ℝ exactly "not a root of unity" — so there is
+NO hypothesis mismatch between them. An earlier note of mine said the
+construction needs <code>0 &#x3C; q ∧ q ≠ 1</code>; that was my misreading and it admits
+negative q. See the correction commit on #5076.</p>
+<h2>SW-5 CLOSED, and gap (i) is NOT mechanical — correcting my own claim (2026-08-18)</h2>
+<p><strong>Landed, sorry-free and axiom-clean</strong> (<code>QOU/SchurWeyl/SytAdmissible.lean</code>, 7 theorems, PR #5266):
+<code>exists_swapAdmissible_of_one_lt_card</code> — a shape with <code>#SYT μ ≥ 2</code> has a tableau admitting an
+adjacent swap. That is gap (ii) / bean SW-5, and it is the substantive half.</p>
+<p><strong>The route was not the one I wrote into this bean before starting.</strong> I planned the geometric
+argument (two rows + two columns ⇒ the row-reading tableau is admissible where row 0 ends). That
+needs a proof that a single row/column has exactly one SYT <em>and</em> an explicit construction of a
+standard tableau. Neither is needed: run the contradiction on the anti-diagonal <code>i + j</code> instead. An
+inadmissible step shares a row or a column, so <code>sameRow_adjacent</code> / <code>sameCol_adjacent</code> make the
+cells adjacent and <code>i + j</code> rises by exactly one; a tableau admissible nowhere therefore has
+<code>entry i j = i + j + 1</code>, a filling forced by the shape alone, so two such tableaux are equal.
+No shape classification, no tableau constructed.</p>
+<h2>🔻 Gap (i) is NOT mechanical. I said it was, twice, and it is wrong.</h2>
+<p>This bean's claim above — <em>"this is <code>Fintype.equivFin</code> + <code>Matrix.reindexAlgEquiv</code>"</em> — and the same
+word in PR #5076's body (<em>"Mechanical."</em>) are both <strong>wrong</strong>, and not by a little. The reindexing
+step itself is indeed two lines. Its <strong>precondition</strong> is not.</p>
+<p><code>seminormalRep</code> takes <code>(hN : μ.cells.card = n + 1)</code>. With <code>μ = partitionShape lam</code> and
+<code>n = N - 1</code> that is <code>(partitionShape lam).cells.card = N</code> — the statement that a partition's Young
+diagram has as many cells as the partition has units. <strong>The pinned Mathlib does not have it.</strong>
+Measured, not assumed — probed against the actual olean tree:</p>
+<table>
+<thead>
+<tr>
+<th>probed</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YoungDiagram.card_ofRowLens</code>, <code>card_eq_sum</code>, <code>card_cells_ofRowLens</code>, <code>ofRowLens_card</code>, <code>rowLens_sum_eq_card</code>, <code>sum_rowLens_eq_card</code>, <code>card_eq_rowLens_sum</code></td>
+<td><strong>all unknown constants</strong></td>
+</tr>
+<tr>
+<td><code>example (μ : YoungDiagram) : μ.cells.card = μ.rowLens.sum := by exact?</code></td>
+<td><strong><code>exact?</code> could not close the goal</strong></td>
+</tr>
+<tr>
+<td>present and usable</td>
+<td><code>rowLens_ofRowLens_eq_self</code> (needs <code>∀ x ∈ w, 0 &#x3C; x</code> — <code>Nat.Partition.parts_pos</code> supplies it), <code>length_rowLens</code>, <code>get_rowLens</code>, <code>Nat.Partition.parts_sum</code>, <code>Matrix.reindexAlgEquiv</code>, <code>Fintype.equivFin</code></td>
+</tr>
+</tbody>
+</table>
+<p>So closing gap (i) means first proving a <strong>Young-diagram cardinality lemma that does not exist
+upstream</strong>: decompose <code>μ.cells</code> over its rows, <code>Finset.card_biUnion</code> with row-disjointness to get
+<code>∑_{i &#x3C; colLen 0} rowLen i</code>, reconcile that sum with <code>μ.rowLens.sum</code> via <code>length_rowLens</code> /
+<code>get_rowLens</code>, then <code>rowLens_ofRowLens_eq_self</code> + <code>Multiset.sort</code> + <code>parts_sum</code> to land on <code>N</code>.
+That is its own multi-lemma task, in Young-diagram plumbing rather than seminormal theory.</p>
+<p><strong>Also needed for the <code>N = 0</code> edge</strong>, and cheap once the above exists: <code>μ.cells.card = 0</code> gives
+<code>Subsingleton (StandardYoungTableau μ)</code> (via <code>syt_ext_on_cells</code>, vacuously), hence
+<code>dLambda ≤ 1</code>, which contradicts the <code>2 ≤ dLambda</code> payload — necessary because <code>Fin (N - 1)</code> is
+empty at <code>N = 0</code> so the conclusion's <code>∃ i</code> is otherwise unprovable.</p>
+<p><strong>Status: gap (ii) closed and merged-ready; gap (i) open, and larger than advertised.</strong> Nothing here
+claims <code>hoefsmit_seminormal_rep</code> is close to discharge — the remaining step is a real missing lemma,
+not plumbing, and calling it mechanical twice is exactly the kind of under-estimate this bean should
+not repeat a third time.</p>
+<h2>CLOSED 2026-08-19 — merged in #5279 (45817bf516), consolidated with sibling #5282</h2>
+<p><code>hoefsmit_seminormal_rep</code> is PROVED, sorry-free and axiom-clean
+(<code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>).
+<code>HoefsmitRep.lean</code> is at <strong>0 real sorries</strong> — verified on main, not assumed.</p>
+<p><strong>Two agents solved this independently and collided.</strong> #5282
+(<code>claude/hoefsmit-finish-2026-08-18</code>) proved the same theorem; the branches
+conflicted in three files. Owner ruled 'merge the best of both'. What landed:</p>
+<table>
+<thead>
+<tr>
+<th>kept</th>
+<th>dropped</th>
+<th>from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the discharge <code>hoefsmit_seminormal_rep</code></td>
+<td>—</td>
+<td>#5279</td>
+</tr>
+<tr>
+<td><code>card_shape</code> on <code>SpechtClassification.card_eq_rowLens_sum</code></td>
+<td>my <code>YoungDiagramCard.lean</code> (~100 lines)</td>
+<td><strong>#5282</strong></td>
+</tr>
+<tr>
+<td><code>SytAdmissible.lean</code> (merged #5266)</td>
+<td>#5282's <code>SytRigidity.lean</code> (291 lines)</td>
+<td>#5279</td>
+</tr>
+<tr>
+<td><code>QOU.lean</code> umbrella imports</td>
+<td>—</td>
+<td><strong>#5282</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>🔻 The error worth keeping: I skipped the corpus-grep</h3>
+<p>I wrote a standalone Young-diagram cardinality file because I probed <strong>Mathlib</strong>
+and found the bridge genuinely absent —
+<code>card_ofRowLens</code> / <code>ofRowLens_card</code> / <code>card_eq_sum</code> / <code>rowLens_sum_eq_card</code> /
+<code>sum_rowLens_eq_card</code> / <code>card_eq_rowLens_sum</code> / <code>card_cells_ofRowLens</code> are all
+unknown constants upstream, and <code>exact?</code> cannot close it. <strong>I never grepped the
+repo</strong>, where <code>QOU.BraidKnot.SpechtClassification.card_eq_rowLens_sum</code> had been
+all along, its docstring already saying 'Mathlib has no packaged bridge at this
+pin'. Right about Mathlib, wrong about the corpus — the exact failure the
+corpus-grep checklist exists to prevent, committed while being careful about the
+half of the question that was easier to check.</p>
+<p>Compounding it: I called gap (i) 'mechanical' twice (in this bean and in #5076's
+body) before measuring, then over-corrected into 'a missing upstream lemma'
+without finishing the search. Both framings were wrong in the same direction —
+asserting the shape of a gap before looking.</p>
+<h3>The umbrella finding (theirs), closed clean</h3>
+<p>The general-λ tree sat outside <code>QOU.lean</code>'s import closure, so nothing
+type-checked it. <code>Orbit3Braid</code>, <code>Orbit6Braid</code> and <code>HeckeWedderburnData3</code> are
+NOT in <code>HoefsmitRepGeneral</code>'s transitive cone and were named explicitly; all
+three then compiled EXIT=0 with <strong>zero diagnostics</strong> on first check from the
+umbrella. A coverage hole, not a defect.</p>
+<h3>Downstream — CLOSED by a sibling while this bean was in flight</h3>
+<p><code>barSymJMSum_block_eigenvalue</code> (<code>QJucysMurphy.lean</code>) needed the per-element JM
+eigenvalue <code>L_k ↦ q^{2·cellContent}</code> (Ram Thm 4.1), which this bean did not
+supply. <strong>That has since landed on main</strong> under bean <code>qou-t8qh</code>
+(<code>6a72c896ae</code>, <code>83d10c2180</code>): <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code> proves
+<code>genMat_conj_jmDiagVal</code> and <code>barSymJMSum_block_eigenvalue_of_pos</code>, and
+<code>QJucysMurphy.lean</code> is at <strong>0 real sorries</strong> — the SchurWeyl tree has none left.</p>
+<p>The <code>of_pos</code> version also weakens the hypothesis to <code>q ≠ 0 ∧ q² ≠ 1</code> (admitting
+negative <code>q</code>) and records that the old <code>N</code>-unrestricted statement was <strong>false at
+<code>N = 0</code></strong>, as <code>barSymJMSum_block_eigenvalue_zero_false</code>.</p>
+<p>This bean still did not close that item — a sibling did. Recorded here only so
+the paragraph above is not read as current.</p>
+
+</section>
+</body>
+</html>

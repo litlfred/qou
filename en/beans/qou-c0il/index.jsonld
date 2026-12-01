@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c0il",
+  "dcterms:title": "q* cross-link from mu-p tension material in observations/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T20:32:33Z",
+  "dcterms:modified": "2026-07-13T20:37:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-f69k/",
+    "dcterms:identifier": "qou-f69k",
+    "dcterms:title": "Session: c_k leverage tranche 2 — kappa-tilde KC19 test + H4 screening + q* xlink + 5lcg/571x"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c0il--q-cross-link-from-mu-p-tension-material-in-observa.md"
+  },
+  "dcterms:description": ""
+}

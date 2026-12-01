@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUTE F: drain the three-depth notation collision in the notation register (qou-zovy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zovy",
+  "dcterms:title": "ROUTE F: drain the three-depth notation collision in the notation register",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T20:42:09Z",
+  "dcterms:modified": "2026-11-28T15:18:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lv2z/",
+    "dcterms:identifier": "qou-lv2z",
+    "dcterms:title": "Notation register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zovy--route-f-drain-the-three-depth-notation-collision-i.md"
+  },
+  "dcterms:description": "ROUTE F of epic qou-2q85. Cheap hygiene, worth doing regardless of which route is chosen, and it is the direct countermeasure to an error class that produced SEVEN corrections in one session.\n\nTHREE FILTRATIONS ARE ALL INDEXED BY SOMETHING CALLED 'DEPTH':\n  1. TRANSCENDENCE / iterated-integral depth n - G^(n) adjoins Li_n^q; tau_arch(G^(n)) subset P_n. Moved ADDITIVELY by the q-shuffle.\n  2. KNOT / Hecke cell K - refined by the partition cell lambda_K |- n_K.\n  3. GB / CURVATURE-RANK k = depth(lambda) - 1 - where depth(lambda) is PARTITION depth (max hook length per conj:two-filtration-bridge).\n\nPROPOSED FIX: name them distinctly in notation/notation-register-table3-data.md and notation-collisions.md - transcendence depth n, cell lambda_K, curvature-rank k - and stop using the bare word 'depth' for (3).\n\nAND RECORD THE HARD FACT ALONGSIDE IT: filtration (3) is currently attached to NO well-defined object. docs/audits/2026-08-16-three-gb-filtrations-one-name.md finds three inequivalent readings of J^bullet (rewrite count - not obviously well defined; image of the l-th power of the rewrite ideal - PROVABLY ZERO for every l >= 1; Coxeter-length span - fails the dimension count), and the 2026-08-26 supersession (qou-wjbd) excludes the third for every n >= 2 with no re-indexing repairing it. A reader who fixes only the NAMES will still think there is a filtration there.\n\nSEE ALSO qou-hnri, which carries the same finding from the collision side. This bean is the ACTION; that one is the measurement.\n\n\n## MEASURED 2026-09-04 — this bean's PLAN is wrong in two ways. Measurement done; the EDIT needs the owner.\n\nAudit: docs/audits/2026-09-04-route-f-depth-is-unregistered-not-miswritten.md\n\n### 1. The target file has nothing to rename\n\nnotation-register-table3-data.md has NO depth row, and neither does any other\nregister table. \"depth\" occurs exactly THREE times in the whole notation\nregister, all incidental:\n\n  notation-collisions.md:118          B_depth = sum_k alpha_k Phi_k (a TOWER row\n                                      in a table about B)\n  notation-register-table4-data.md:4  a cross-ref to conj:gb-depth-period-\n                                      correspondence (a label, not a definition)\n  notation-register-table7-data.md:5  \"truncations E_0^{(N)} for depth N\",\n                                      inside the ENERGY row\n\nSo the collision is an ABSENCE from the register, not a defect in it -- which is\nexactly why the name was available to be taken repeatedly with nothing flagging\nthe reuse. The correct edit is an ADDITION (a collision entry), not a rename.\n\n### 2. Three senses is an undercount -- at least FIVE are distinct\n\n  transcendence / iterated-integral n    G^(n) adjoins Li_n^q          (this bean)\n  knot / Hecke cell lambda_K                                           (this bean)\n  GB / curvature-rank k = depth(lambda)-1                              (this bean)\n  cascade depth N_eff = floor(log_q Re_q^{3/4})   q-turbulence Reynolds\n                                          cascade, Ch 7 -- not a filtration at all\n  brane-tower / truncation depth N        E_0^{(N)}; conj:n-v-tower-depth-ninety\n                                          (\"depth from m_e to v equals 90\");\n                                          N_v = 120 q_0^90\n\nThe FIFTH is the one sense the register already carries (table7), and it is not\namong this bean's three.\n\nTwo further names are identified with senses above BY PROPOSITIONS, so they are\none thing or two depending on those propositions' status:\n  NF support depth  -- prop:phi-q-categorical-truncation asserts \"brane-tower\n                       truncation depth = NF support depth\"\n  slicing depth     -- mass-theory/atom-knot-mass-derivation-table1-data.md:\n                       \"slicing depth | GB filtration grade l(w) (Coxeter length)\"\n\nNOT counted as new senses: cyclotomic depth and Bring-natural depth. Both look\nlike the transcendence sense under a different adjective (Cl_3(2pi/5) as a\n\"Bring-natural depth-3 invariant\"; beta(3) from \"cyclotomic depth-n generators\").\nRecorded as PROBABLY SYNONYMOUS, not measured to be.\n\n### 3. A claim I nearly wrote and did not\n\nHaving found \"slicing depth = l(w)\" in the mass derivation's dictionary, the\ntempting write-up was \"the mass derivation identifies its slicing depth with a\nreading qou-wjbd refuted\". FALSE. qou-wjbd refutes the BRIDGE\nZ^(k) = Z cap F_k  <->  {lambda : gbDepth(lambda) = k} -- centre strata against\npartition strata -- not the Coxeter-length filtration, which is untouched and\nremains a fine filtration. Inferring the second from the first is reading a\nproperty of a construction BUILT ON an object as a property of the object: the\nsame shape as AmbientInvolutionDoesNotDecideType, committed to this branch hours\nearlier. It survived a topic-grep and was caught only by reading qou-wjbd's own\nstatement of what it excluded.\n\n### 4. Status\n\nMEASUREMENT DONE, EDIT NOT STARTED. The register edit is a content change to the\npaper's authoritative notation register with corpus-wide reach, and two of the\nseven names are one-or-two depending on a proposition's status -- so it is an\nowner decision, not idle hygiene. Bean stays open on the edit.\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10041` (`claude/drain-5lcg-scope-b-and-zovy-depth-notation-20261128` @ `a82f7113fe8e`) onto `origin/main` at `c62fa6218d668f8cfe923830e90be84130c8f9b3` (`MISSING: 0`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zovy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROUTE F: drain the three-depth notation collision in the notation register</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zovy--route-f-drain-the-three-depth-notation-collision-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zovy--route-f-drain-the-three-depth-notation-collision-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zovy</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-lv2z/">Notation register</a> <code>qou-lv2z</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T20:42:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T15:18:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>ROUTE F of epic qou-2q85. Cheap hygiene, worth doing regardless of which route is chosen, and it is the direct countermeasure to an error class that produced SEVEN corrections in one session.</p>
+<p>THREE FILTRATIONS ARE ALL INDEXED BY SOMETHING CALLED 'DEPTH':</p>
+<ol>
+<li>TRANSCENDENCE / iterated-integral depth n - G^(n) adjoins Li_n^q; tau_arch(G^(n)) subset P_n. Moved ADDITIVELY by the q-shuffle.</li>
+<li>KNOT / Hecke cell K - refined by the partition cell lambda_K |- n_K.</li>
+<li>GB / CURVATURE-RANK k = depth(lambda) - 1 - where depth(lambda) is PARTITION depth (max hook length per conj:two-filtration-bridge).</li>
+</ol>
+<p>PROPOSED FIX: name them distinctly in notation/notation-register-table3-data.md and notation-collisions.md - transcendence depth n, cell lambda_K, curvature-rank k - and stop using the bare word 'depth' for (3).</p>
+<p>AND RECORD THE HARD FACT ALONGSIDE IT: filtration (3) is currently attached to NO well-defined object. docs/audits/2026-08-16-three-gb-filtrations-one-name.md finds three inequivalent readings of J^bullet (rewrite count - not obviously well defined; image of the l-th power of the rewrite ideal - PROVABLY ZERO for every l >= 1; Coxeter-length span - fails the dimension count), and the 2026-08-26 supersession (qou-wjbd) excludes the third for every n >= 2 with no re-indexing repairing it. A reader who fixes only the NAMES will still think there is a filtration there.</p>
+<p>SEE ALSO qou-hnri, which carries the same finding from the collision side. This bean is the ACTION; that one is the measurement.</p>
+<h2>MEASURED 2026-09-04 — this bean's PLAN is wrong in two ways. Measurement done; the EDIT needs the owner.</h2>
+<p>Audit: docs/audits/2026-09-04-route-f-depth-is-unregistered-not-miswritten.md</p>
+<h3>1. The target file has nothing to rename</h3>
+<p>notation-register-table3-data.md has NO depth row, and neither does any other
+register table. "depth" occurs exactly THREE times in the whole notation
+register, all incidental:</p>
+<p>notation-collisions.md:118          B_depth = sum_k alpha_k Phi_k (a TOWER row
+in a table about B)
+notation-register-table4-data.md:4  a cross-ref to conj:gb-depth-period-
+correspondence (a label, not a definition)
+notation-register-table7-data.md:5  "truncations E_0^{(N)} for depth N",
+inside the ENERGY row</p>
+<p>So the collision is an ABSENCE from the register, not a defect in it -- which is
+exactly why the name was available to be taken repeatedly with nothing flagging
+the reuse. The correct edit is an ADDITION (a collision entry), not a rename.</p>
+<h3>2. Three senses is an undercount -- at least FIVE are distinct</h3>
+<p>transcendence / iterated-integral n    G^(n) adjoins Li_n^q          (this bean)
+knot / Hecke cell lambda_K                                           (this bean)
+GB / curvature-rank k = depth(lambda)-1                              (this bean)
+cascade depth N_eff = floor(log_q Re_q^{3/4})   q-turbulence Reynolds
+cascade, Ch 7 -- not a filtration at all
+brane-tower / truncation depth N        E_0^{(N)}; conj:n-v-tower-depth-ninety
+("depth from m_e to v equals 90");
+N_v = 120 q_0^90</p>
+<p>The FIFTH is the one sense the register already carries (table7), and it is not
+among this bean's three.</p>
+<p>Two further names are identified with senses above BY PROPOSITIONS, so they are
+one thing or two depending on those propositions' status:
+NF support depth  -- prop:phi-q-categorical-truncation asserts "brane-tower
+truncation depth = NF support depth"
+slicing depth     -- mass-theory/atom-knot-mass-derivation-table1-data.md:
+"slicing depth | GB filtration grade l(w) (Coxeter length)"</p>
+<p>NOT counted as new senses: cyclotomic depth and Bring-natural depth. Both look
+like the transcendence sense under a different adjective (Cl_3(2pi/5) as a
+"Bring-natural depth-3 invariant"; beta(3) from "cyclotomic depth-n generators").
+Recorded as PROBABLY SYNONYMOUS, not measured to be.</p>
+<h3>3. A claim I nearly wrote and did not</h3>
+<p>Having found "slicing depth = l(w)" in the mass derivation's dictionary, the
+tempting write-up was "the mass derivation identifies its slicing depth with a
+reading qou-wjbd refuted". FALSE. qou-wjbd refutes the BRIDGE
+Z^(k) = Z cap F_k  &#x3C;->  {lambda : gbDepth(lambda) = k} -- centre strata against
+partition strata -- not the Coxeter-length filtration, which is untouched and
+remains a fine filtration. Inferring the second from the first is reading a
+property of a construction BUILT ON an object as a property of the object: the
+same shape as AmbientInvolutionDoesNotDecideType, committed to this branch hours
+earlier. It survived a topic-grep and was caught only by reading qou-wjbd's own
+statement of what it excluded.</p>
+<h3>4. Status</h3>
+<p>MEASUREMENT DONE, EDIT NOT STARTED. The register edit is a content change to the
+paper's authoritative notation register with corpus-wide reach, and two of the
+seven names are one-or-two depending on a proposition's status -- so it is an
+owner decision, not idle hygiene. Bean stays open on the edit.</p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10041</code> (<code>claude/drain-5lcg-scope-b-and-zovy-depth-notation-20261128</code> @ <code>a82f7113fe8e</code>) onto <code>origin/main</code> at <code>c62fa6218d668f8cfe923830e90be84130c8f9b3</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+</ul>
+
+</section>
+</body>
+</html>

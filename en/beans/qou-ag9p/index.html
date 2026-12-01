@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sublemma_2_1_h12_he4_phase25 verifies 0 of 0 and reports success — its Path A cache key has never existed (qou-ag9p)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ag9p",
+  "dcterms:title": "sublemma_2_1_h12_he4_phase25 verifies 0 of 0 and reports success — its Path A cache key has never existed",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T17:05:55Z",
+  "dcterms:modified": "2026-09-03T04:34:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ag9p--sublemma-2-1-h12-he4-phase25-verifies-0-of-0-and-r.md"
+  },
+  "dcterms:description": "Surfaced by fixing the `qou-pag7` dimension loop: with that 67 h loop out of\nthe way the producer runs in 2 s, and what it does in those 2 s is nothing.\n\n    Path A loaded from F1 cache: 0 λ ⊢ 12\n    Processing 8 / 77 λ ⊢ 12 (dim ≤ 80)\n    Verified: 0/0  max rel residual: 0.00e+00\n    ✓ Witness: … (1 assertions, all passed)\n\n**A gate that reports success without examining anything.** It writes a witness\nwhose single assertion passes on an empty comparison set.\n\n## Cause\n\n`load_f1_cache()` reads\n\n    data[\"per_partition_contributions\"]  ->  c[\"chi_q_at_q0\"]\n\nfrom `he4-canonical-tr-m-block-fingerprint.witness.json`. **That key has never\nexisted in that file** — checked every one of the 5 commits that have ever\ntouched it; zero occurrences in all of them. `.get(..., [])` swallows it, so\nPath A is `{}` and every comparison is skipped silently.\n\n## The obvious fix is WRONG — measured, not assumed\n\nThe same witness carries `data[\"per_block_ranked\"]`, 77 entries, one per λ ⊢ 12,\neach with `partition`, `dim`, `y_lambda`, `chi_lambda`. It looks like the\nintended source (and `y_lambda × chi_lambda = contribution` checks out, so\n`chi_lambda` really is a character value).\n\nRepointing the loader at it and running:\n\n    λ                dim    χ^λ(F1)        χ^λ(Path B)      |rel|\n    (12,)              1   +2.41983670     +2.41966370      7.15e-05\n    (11, 1)           11   +7.39103260     -1.48213080      1.20e+00\n    (10, 2)           54   +1.04629870     +0.54325297      9.48e-01\n    (10, 1, 1)        55   +2.04228950     -1.52797235      1.75e+00\n    (1^12)             1   -0.45571190     -0.45574449      7.15e-05\n                                            Verified: 0/8\n\nThe two **rank-1** shapes agree to 7.15e-05 — which is just the 8-significant-\ndigit storage of `chi_lambda`. Every dim > 1 shape disagrees at O(1), with sign\nflips. So `per_block_ranked.chi_lambda` is **not** the quantity Path B computes:\ndifferent braid word, convention, or normalisation. The agreement at dim 1 is\nthe case where χ is convention-insensitive, which is exactly why it is not\nevidence.\n\n**The repointing was reverted and NOT committed.** Committing it would replace\na vacuous 0/0 \"pass\" with a confidently wrong 0/8 \"FAILURES\" — worse, because\nit looks like a real result.\n\n## What is actually needed\n\nSomeone who knows which object Path A is supposed to be. Either the F1 producer\nshould emit `per_partition_contributions` / `chi_q_at_q0` (and does not), or\n`load_f1_cache` should read a different quantity, or Path B's braid/convention\nneeds aligning with `per_block_ranked`. That is a derivation question, not a\nkey rename.\n\nInterim, cheap and honest: make `load_f1_cache` **raise** on a missing key\ninstead of returning `{}`, and make the producer refuse to write a passing\nwitness when the comparison set is empty. A 0/0 pass is the defect that hid\nthis.\n\n## Note for the audit doc\n\n`docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md` lists this\nproducer as writing `he4-canonical-tr-m-block-fingerprint.witness.json`. It does\nnot — it **reads** that one and writes\n`sublemma-2-1-h12-he4-phase25-verify.witness.json`, which is **untracked**. Same\nread-vs-write conflation the doc's own §7 correction describes, one instance\nfurther on. Correcting it there.\n\n\n## CLOSED 2026-09-03 — and my own diagnosis above is RETRACTED\n\nBoth halves were fixed on `main` by other sessions while this bean sat at\n`todo`:\n\n* `ab096db895` fix(qou-poi1) — the loader RAISES instead of returning `{}`;\n  the producer refuses to emit a witness when the comparison set is empty.\n* `55338e43f0` phase25 — the schema drift: it now reads `per_block_ranked` /\n  `chi_lambda`, newest shape first, falling back to the old one.\n\n### The retraction\n\nThis bean says `per_block_ranked` / `chi_lambda` is **\"not the right\nquantity\"** and warns the next agent off exactly the repointing that has since\nlanded and is correct. That warning was wrong and would have cost someone real\ntime.\n\nThe measurement was real: on 2026-08-23 the repointing gave O(1) disagreement\nwith sign flips at every `dim > 1`. **The inference blamed the wrong side.** It\nwas Path B that was broken — `1a8f3f5f80` (qou-oppb) repaired\n`he4_braid_canonical` to delegate to the corpus braid word, and the same\ncomparison now gives **5e-9 … 4.8e-8** on all eight shapes.\n\nThe clue was in my own table. Agreement held **only at rank 1** — and rank-1\nshapes are precisely the ones a braid-word error cannot disturb, since every\nσᵢ acts as a scalar and the word's order stops mattering. I read that as\n\"agrees where convention is irrelevant\" when it equally read \"agrees where the\nword is irrelevant\", and only the second was true.\n\nDeclining to commit the repointing was still right on the evidence then. The\ndefect was the diagnosis recorded beside it.\n\n### What was left, now fixed\n\nWith both paths finally agreeing the producer still reported **0/8**, because\nthe pass threshold was `1e-9` while `chi_lambda` is serialized to **6-8\nsignificant digits** (measured over all 77 entries: min 6, max 8). A reference\nquoted to 8 digits cannot support a comparison below ~5e-8 — **no correct\ncomputation could pass**. Every observed residual sits inside the reference's\nown half-ulp; the worst is 0.95x of it.\n\n`_quoting_tolerance` now derives the threshold per-λ from the stored digit\ncount, so the comparison happens at the resolution the file actually carries:\n`1e-7` for the 8-digit entries, `1e-6` for the 7-digit one. Result **8/8**.\n\nNot a widened baseline — injecting a relative perturbation into Path B:\n\n    1e-6  ->  1/8   (10x the tolerance)\n    1e-4  ->  0/8\n    1e-2  ->  0/8\n\nagainst the ~1e0 a wrong decomposition gives. The gate went from unfailable to\nunpassable; it now discriminates.\n\n### Left alone\n\nThe producer emits 32 raw float64 fields into an **untracked** witness\n(`chi_path_a_from_f1`, `max_relative_residual`). Pre-existing, out of scope\nhere, and it needs the F1 side to carry precision before it is worth fixing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ag9p/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>sublemma_2_1_h12_he4_phase25 verifies 0 of 0 and reports success — its Path A cache key has never existed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ag9p--sublemma-2-1-h12-he4-phase25-verifies-0-of-0-and-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ag9p--sublemma-2-1-h12-he4-phase25-verifies-0-of-0-and-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ag9p</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T17:05:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T04:34:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced by fixing the <code>qou-pag7</code> dimension loop: with that 67 h loop out of
+the way the producer runs in 2 s, and what it does in those 2 s is nothing.</p>
+<pre><code>Path A loaded from F1 cache: 0 λ ⊢ 12
+Processing 8 / 77 λ ⊢ 12 (dim ≤ 80)
+Verified: 0/0  max rel residual: 0.00e+00
+✓ Witness: … (1 assertions, all passed)
+</code></pre>
+<p><strong>A gate that reports success without examining anything.</strong> It writes a witness
+whose single assertion passes on an empty comparison set.</p>
+<h2>Cause</h2>
+<p><code>load_f1_cache()</code> reads</p>
+<pre><code>data["per_partition_contributions"]  ->  c["chi_q_at_q0"]
+</code></pre>
+<p>from <code>he4-canonical-tr-m-block-fingerprint.witness.json</code>. <strong>That key has never
+existed in that file</strong> — checked every one of the 5 commits that have ever
+touched it; zero occurrences in all of them. <code>.get(..., [])</code> swallows it, so
+Path A is <code>{}</code> and every comparison is skipped silently.</p>
+<h2>The obvious fix is WRONG — measured, not assumed</h2>
+<p>The same witness carries <code>data["per_block_ranked"]</code>, 77 entries, one per λ ⊢ 12,
+each with <code>partition</code>, <code>dim</code>, <code>y_lambda</code>, <code>chi_lambda</code>. It looks like the
+intended source (and <code>y_lambda × chi_lambda = contribution</code> checks out, so
+<code>chi_lambda</code> really is a character value).</p>
+<p>Repointing the loader at it and running:</p>
+<pre><code>λ                dim    χ^λ(F1)        χ^λ(Path B)      |rel|
+(12,)              1   +2.41983670     +2.41966370      7.15e-05
+(11, 1)           11   +7.39103260     -1.48213080      1.20e+00
+(10, 2)           54   +1.04629870     +0.54325297      9.48e-01
+(10, 1, 1)        55   +2.04228950     -1.52797235      1.75e+00
+(1^12)             1   -0.45571190     -0.45574449      7.15e-05
+                                        Verified: 0/8
+</code></pre>
+<p>The two <strong>rank-1</strong> shapes agree to 7.15e-05 — which is just the 8-significant-
+digit storage of <code>chi_lambda</code>. Every dim > 1 shape disagrees at O(1), with sign
+flips. So <code>per_block_ranked.chi_lambda</code> is <strong>not</strong> the quantity Path B computes:
+different braid word, convention, or normalisation. The agreement at dim 1 is
+the case where χ is convention-insensitive, which is exactly why it is not
+evidence.</p>
+<p><strong>The repointing was reverted and NOT committed.</strong> Committing it would replace
+a vacuous 0/0 "pass" with a confidently wrong 0/8 "FAILURES" — worse, because
+it looks like a real result.</p>
+<h2>What is actually needed</h2>
+<p>Someone who knows which object Path A is supposed to be. Either the F1 producer
+should emit <code>per_partition_contributions</code> / <code>chi_q_at_q0</code> (and does not), or
+<code>load_f1_cache</code> should read a different quantity, or Path B's braid/convention
+needs aligning with <code>per_block_ranked</code>. That is a derivation question, not a
+key rename.</p>
+<p>Interim, cheap and honest: make <code>load_f1_cache</code> <strong>raise</strong> on a missing key
+instead of returning <code>{}</code>, and make the producer refuse to write a passing
+witness when the comparison set is empty. A 0/0 pass is the defect that hid
+this.</p>
+<h2>Note for the audit doc</h2>
+<p><code>docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md</code> lists this
+producer as writing <code>he4-canonical-tr-m-block-fingerprint.witness.json</code>. It does
+not — it <strong>reads</strong> that one and writes
+<code>sublemma-2-1-h12-he4-phase25-verify.witness.json</code>, which is <strong>untracked</strong>. Same
+read-vs-write conflation the doc's own §7 correction describes, one instance
+further on. Correcting it there.</p>
+<h2>CLOSED 2026-09-03 — and my own diagnosis above is RETRACTED</h2>
+<p>Both halves were fixed on <code>main</code> by other sessions while this bean sat at
+<code>todo</code>:</p>
+<ul>
+<li><code>ab096db895</code> fix(qou-poi1) — the loader RAISES instead of returning <code>{}</code>;
+the producer refuses to emit a witness when the comparison set is empty.</li>
+<li><code>55338e43f0</code> phase25 — the schema drift: it now reads <code>per_block_ranked</code> /
+<code>chi_lambda</code>, newest shape first, falling back to the old one.</li>
+</ul>
+<h3>The retraction</h3>
+<p>This bean says <code>per_block_ranked</code> / <code>chi_lambda</code> is <strong>"not the right
+quantity"</strong> and warns the next agent off exactly the repointing that has since
+landed and is correct. That warning was wrong and would have cost someone real
+time.</p>
+<p>The measurement was real: on 2026-08-23 the repointing gave O(1) disagreement
+with sign flips at every <code>dim > 1</code>. <strong>The inference blamed the wrong side.</strong> It
+was Path B that was broken — <code>1a8f3f5f80</code> (qou-oppb) repaired
+<code>he4_braid_canonical</code> to delegate to the corpus braid word, and the same
+comparison now gives <strong>5e-9 … 4.8e-8</strong> on all eight shapes.</p>
+<p>The clue was in my own table. Agreement held <strong>only at rank 1</strong> — and rank-1
+shapes are precisely the ones a braid-word error cannot disturb, since every
+σᵢ acts as a scalar and the word's order stops mattering. I read that as
+"agrees where convention is irrelevant" when it equally read "agrees where the
+word is irrelevant", and only the second was true.</p>
+<p>Declining to commit the repointing was still right on the evidence then. The
+defect was the diagnosis recorded beside it.</p>
+<h3>What was left, now fixed</h3>
+<p>With both paths finally agreeing the producer still reported <strong>0/8</strong>, because
+the pass threshold was <code>1e-9</code> while <code>chi_lambda</code> is serialized to <strong>6-8
+significant digits</strong> (measured over all 77 entries: min 6, max 8). A reference
+quoted to 8 digits cannot support a comparison below ~5e-8 — <strong>no correct
+computation could pass</strong>. Every observed residual sits inside the reference's
+own half-ulp; the worst is 0.95x of it.</p>
+<p><code>_quoting_tolerance</code> now derives the threshold per-λ from the stored digit
+count, so the comparison happens at the resolution the file actually carries:
+<code>1e-7</code> for the 8-digit entries, <code>1e-6</code> for the 7-digit one. Result <strong>8/8</strong>.</p>
+<p>Not a widened baseline — injecting a relative perturbation into Path B:</p>
+<pre><code>1e-6  ->  1/8   (10x the tolerance)
+1e-4  ->  0/8
+1e-2  ->  0/8
+</code></pre>
+<p>against the ~1e0 a wrong decomposition gives. The gate went from unfailable to
+unpassable; it now discriminates.</p>
+<h3>Left alone</h3>
+<p>The producer emits 32 raw float64 fields into an <strong>untracked</strong> witness
+(<code>chi_path_a_from_f1</code>, <code>max_relative_residual</code>). Pre-existing, out of scope
+here, and it needs the F1 side to carry precision before it is worth fixing.</p>
+
+</section>
+</body>
+</html>

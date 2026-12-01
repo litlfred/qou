@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-obes",
+  "dcterms:title": "[LEANNODES L2] Blocks libraries, QOUAudits, Fred2005 globs",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:47Z",
+  "dcterms:modified": "2026-10-05T15:26:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ahxm/",
+    "dcterms:identifier": "qou-ahxm",
+    "dcterms:title": "Migration: Lean as compiled content nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-obes--leannodes-l2.md"
+  },
+  "dcterms:description": "From the LEANNODES migration analysis (2026-10-04), story L2. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.\n\n| L2 | Blocks libraries, `QOUAudits`, Fred2005 globs | Only lakefiles change; a check confirms the generated globs equal the manifest; P-Lean 1–3 | M | L1 |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\nDone in PR #7525 (merged 7550925): generator + 4 [[lean_lib]] blocks; --check clean; 2 import-free siblings built via Fred2005Blocks. Mathlib siblings -> L3 (qou-1f1w)."
+}

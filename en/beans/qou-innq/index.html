@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-NS classical: remaining WALLS (Clay-level, not code-closable) (qou-innq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-innq",
+  "dcterms:title": "q-NS classical: remaining WALLS (Clay-level, not code-closable)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:49:33Z",
+  "dcterms:modified": "2026-11-29T10:24:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a3n3/",
+    "dcterms:identifier": "qou-a3n3",
+    "dcterms:title": "EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-innq--q-ns-classical-remaining-walls-clay-level-not-code.md"
+  },
+  "dcterms:description": "Open after the T1-T9 tractable tranche (categorical mechanism fully formalized; framing fixed). Genuine walls, none code-closable: (1) Bridge B2 — functor from categorical q-NS flow on Ω¹(A) to Leray-Hopf on ℝ³ (q=1 identification); (2) Bridge B3 = conj:regularity-breakdown R1/R2 — existence of smooth finite-energy v₀ with finite-T enstrophy blowup (= Clay); (3) Levi branch value — compute β=limsup log C_L/log κ (which trichotomy regime); (4) DSS/Type-II existence — nontrivial discretely-self-similar Leray profile (finite-dim ODE shooting problem, hardest tractable target); (5) true α from actual q-NS spectrum; (6) prove DSS space-time singular set within CKN parabolic ≤1. Most tractable = (4). See docs/audits/2026-07-18-q-ns-classical-gap-decomposition.md.\n\n## Round 72 Progress (PR #8491)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8491` (C1 `0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd`, C2 `a9b922df9d2baa717878dbac10e60b5a5c341c6e`, 80-dps mpmath witness verified, 0 static audit findings).\n\n## 2026-11-22T21:58:00Z: applicability review — RESCOPE\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The wall list predates the 2026-11-21 restatement (issue #8864) and the 2026-11-22 Galerkin dead end. (1) B2 as a q = 1 identification with Leray-Hopf is withdrawn as framed: the q -> 1 endpoint is Euler. (2) \"B3 = Clay\" is withdrawn: conj:regularity-breakdown is now Part A (Omega(q) -> infinity as q -> 1+) and Part B (a classical backward DSS solution with |V| ~ |y|^-1, not in L^3). (4) \"Most tractable = DSS Leray profile\" no longer holds: the Galerkin route is closed (scope a) and needs a new idea; the decay is r^-1. Corrected wall list: prove Part A; Part B existence by a non-Galerkin method; items (5), (6) unchanged; item (3) restated 2026-11-27 as branch (B) of conj:levi-degeneracy on the Levi scalar ξ·curl ξ (tracked in qou-fm7s), since β is undefined after ruling Q1. #8491 was closed unmerged the same day (see the 2026-11-27 note below).\n\n## 2026-11-27: PR #8491 closed unmerged (stale reference)\n\nPR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The \"Round 72 Progress\" block above describes work that never reached main. Checked against main `22b1f41263`. Already on main in some form: `LiTwo_neg_one` (`QCalculus/LiTwoNegOne.lean`, `MathlibExt/DilogarithmArchimedeanLimit.lean`), `chord_le_arc` (`QOU/BringsSurface/MobiusKernel.lean`), `not_subsingleton_unit_hom_of_nontrivial` (`QOU/Core/WitnessObstruction.lean`). Not on main, and only corollaries or wrappers of the above: `twelve_mul_LiTwo_neg_one`, `twelve_mul_cLiTwoExt_neg_one`, `chord_sq_le_arc_sq`, `mobiusKernel_symm`, `moduleCat_not_subsingleton_unit_hom_of_ne_zero`, `qou_eulerChar_nonzero` (a projection of a class field), and two `decide` checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.\n\n## 2026-11-27: overlap check with open PRs #9434 and #9428\n\nNeither PR settles any wall. #9428 (holography / q-NS essay review) works on Bring's 2D finite complex; it says nothing about Part A, Part B, or items (3), (5), (6). #9434 (q-NS literature formalisation, qou-0nqs) proves exact facts on a finite 2-complex (energy equality dE/dt = -nu*Omega, conditional enstrophy decay) and, for nu_q = (1 - q^-1)/2, the bound `nuQ_one_add_le`: nu_q(1 + eps) <= eps/2. That touches item (5) only as an ingredient: the conditional alpha = 1 route (closure Omega = eps/nu_q, see qou-15gb, qou-l5pt) would use nu_q ~ (q - 1)/2 exactly, but the closure stays a named hypothesis and alpha is not settled. Part A and Part B are untouched.\n\n## 2026-11-27: item (3) has no subject on main\n\nItem (3), \"Levi branch value: compute β = limsup log C_L / log κ\", no longer has a subject. Owner ruling Q1 (2026-10-13, bean qou-fm7s) re-scoped the Levi chain onto Θ = f·ξ♭ on the 3D flow domain, where the Levi form is 1 × 1 (the scalar ξ·curl ξ). C_L, β and the trichotomy are withdrawn as undefined (`conj:levi-degeneracy`, `QOU/FluidDynamics/levi_growth_trichotomy.lean` header, checked on main `ba53c84cd5`). Branch (A) is withdrawn (`beltrami_refutes_branchA`). What survives is branch (B) on the Levi scalar, an open conjecture carried by `LeviDegeneracyQ1.LeviDegeneracy` (no instance), tracked in qou-fm7s. Suggested restatement of item (3), pending the owner: \"branch (B) of conj:levi-degeneracy on ξ·curl ξ (see qou-fm7s)\", or drop it from this list. Not edited above; status unchanged.\n\n## 2026-11-27 Part A (sibling thread \"Prove q-NS Part A blowup\") — PR #9485\n\nPart A now has Lean: `QOU/FluidDynamics/q_ns_enstrophy_order_parameter.lean` (sorry-free).\nRelative to `QNsWellposednessContext` (scope (b), invariant = field `modal_inequality` + `qIntBal_mono`):\nsubstrate-layer (q-independent) data -> Part A FALSE (Omega attained at t=0, monotone in q, bounded as q->1+);\nphysical-layer data -> alpha = 2 by unit conversion only (artifact); free q-dependent data -> empty.\n`stokesContext` (linear Stokes flow) satisfies every field, so the context cannot see nonlinear mode transfer.\nPart A stays OPEN for a modal law with triad transfer. Owner decision pending: weaken thm:q-ns-wellposedness\nproperty 3 / withdraw Part A / record physical-layer reading as artifact. Audit:\ndocs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md\n\n## 2026-11-27 Part B route (thread 'Find q-NS Part B route'), PR #9491\n\nOwner chose R4, tail matching + degree. Part B is a nonzero zero of g(c) = Ac + Q(c) on log-phase tail coefficients. Q is even, so if Q has no real projective zero, every truncation has nonzero zeros, which explains the Galerkin artifacts. Open step: an a priori bound uniform in the truncation (Leray–Schauder). R1 (Lamb-gradient / Beltrami) is closed: the Kummer coefficients are nonzero (DSSTailMatching.lean, sorry-free). R2 gives only Landau. Owner asked for a separate thread on the Bernoulli-flux bound. Item 3: no subject (see above). Items 5 and 6 are now child beans. Audit: docs/audits/2026-11-27-qns-part-b-route-assessment.md. Status stays in-progress: Part B is open.\n\n## 2026-11-27: item (3) restated\n\nOwner took the recommended options (2026-11-27). Item (3) now reads \"branch (B) of conj:levi-degeneracy on ξ·curl ξ (see qou-fm7s)\" in the corrected wall list above, replacing the withdrawn β computation. Status unchanged.\ndocs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md\n\n## 2026-11-27 follow-up (sibling thread \"Prove q-NS Part A blowup\"), branch claude/qns-part-a-paths-2026-11-27\n\nOwner ruling: weaken property 3, keep Part A open. Done in Lean on the branch: `modal_inequality` → `modal_balance` with a transfer term `T_k`; spectral decay is a theorem for transfer-free flows only. The weakened class cannot carry Part A by itself (`partA_trivial_over_weakened_class`); gap bean `qou-pa7n`. V2 (`substrate_envelope`: `α ≤ 2` on the energy-small class), V3 (Hecke threshold `≥ 1 + c_q`, diverges; no link to enstrophy claimed), V4 (Beltrami eigen-data excluded; helicity gives a floor `H² ≤ E·Ω`, not a ceiling) are sorry-free in `q_ns_part_a_paths.lean`. PR not yet opened (owner card first). Status unchanged.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-innq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q-NS classical: remaining WALLS (Clay-level, not code-closable)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-innq--q-ns-classical-remaining-walls-clay-level-not-code.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-innq--q-ns-classical-remaining-walls-clay-level-not-code.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-innq</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <code>qou-a3n3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-pa7n/">GAP: q-NS Part A needs a modal model of the actual nonlinearity (triads + Parseval) to be stated non-vacuously</a> <code>qou-pa7n</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T15:49:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Open after the T1-T9 tractable tranche (categorical mechanism fully formalized; framing fixed). Genuine walls, none code-closable: (1) Bridge B2 — functor from categorical q-NS flow on Ω¹(A) to Leray-Hopf on ℝ³ (q=1 identification); (2) Bridge B3 = conj:regularity-breakdown R1/R2 — existence of smooth finite-energy v₀ with finite-T enstrophy blowup (= Clay); (3) Levi branch value — compute β=limsup log C_L/log κ (which trichotomy regime); (4) DSS/Type-II existence — nontrivial discretely-self-similar Leray profile (finite-dim ODE shooting problem, hardest tractable target); (5) true α from actual q-NS spectrum; (6) prove DSS space-time singular set within CKN parabolic ≤1. Most tractable = (4). See docs/audits/2026-07-18-q-ns-classical-gap-decomposition.md.</p>
+<h2>Round 72 Progress (PR #8491)</h2>
+<ul>
+<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <code>litlfred/qou#8491</code> (C1 <code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code>, C2 <code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code>, 80-dps mpmath witness verified, 0 static audit findings).</li>
+</ul>
+<h2>2026-11-22T21:58:00Z: applicability review — RESCOPE</h2>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The wall list predates the 2026-11-21 restatement (issue #8864) and the 2026-11-22 Galerkin dead end. (1) B2 as a q = 1 identification with Leray-Hopf is withdrawn as framed: the q -> 1 endpoint is Euler. (2) "B3 = Clay" is withdrawn: conj:regularity-breakdown is now Part A (Omega(q) -> infinity as q -> 1+) and Part B (a classical backward DSS solution with |V| ~ |y|^-1, not in L^3). (4) "Most tractable = DSS Leray profile" no longer holds: the Galerkin route is closed (scope a) and needs a new idea; the decay is r^-1. Corrected wall list: prove Part A; Part B existence by a non-Galerkin method; items (5), (6) unchanged; item (3) restated 2026-11-27 as branch (B) of conj:levi-degeneracy on the Levi scalar ξ·curl ξ (tracked in qou-fm7s), since β is undefined after ruling Q1. #8491 was closed unmerged the same day (see the 2026-11-27 note below).</p>
+<h2>2026-11-27: PR #8491 closed unmerged (stale reference)</h2>
+<p>PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <code>22b1f41263</code>. Already on main in some form: <code>LiTwo_neg_one</code> (<code>QCalculus/LiTwoNegOne.lean</code>, <code>MathlibExt/DilogarithmArchimedeanLimit.lean</code>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<code>QOU/Core/WitnessObstruction.lean</code>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
+<h2>2026-11-27: overlap check with open PRs #9434 and #9428</h2>
+<p>Neither PR settles any wall. #9428 (holography / q-NS essay review) works on Bring's 2D finite complex; it says nothing about Part A, Part B, or items (3), (5), (6). #9434 (q-NS literature formalisation, qou-0nqs) proves exact facts on a finite 2-complex (energy equality dE/dt = -nu*Omega, conditional enstrophy decay) and, for nu_q = (1 - q^-1)/2, the bound <code>nuQ_one_add_le</code>: nu_q(1 + eps) &#x3C;= eps/2. That touches item (5) only as an ingredient: the conditional alpha = 1 route (closure Omega = eps/nu_q, see qou-15gb, qou-l5pt) would use nu_q ~ (q - 1)/2 exactly, but the closure stays a named hypothesis and alpha is not settled. Part A and Part B are untouched.</p>
+<h2>2026-11-27: item (3) has no subject on main</h2>
+<p>Item (3), "Levi branch value: compute β = limsup log C_L / log κ", no longer has a subject. Owner ruling Q1 (2026-10-13, bean qou-fm7s) re-scoped the Levi chain onto Θ = f·ξ♭ on the 3D flow domain, where the Levi form is 1 × 1 (the scalar ξ·curl ξ). C_L, β and the trichotomy are withdrawn as undefined (<code>conj:levi-degeneracy</code>, <code>QOU/FluidDynamics/levi_growth_trichotomy.lean</code> header, checked on main <code>ba53c84cd5</code>). Branch (A) is withdrawn (<code>beltrami_refutes_branchA</code>). What survives is branch (B) on the Levi scalar, an open conjecture carried by <code>LeviDegeneracyQ1.LeviDegeneracy</code> (no instance), tracked in qou-fm7s. Suggested restatement of item (3), pending the owner: "branch (B) of conj:levi-degeneracy on ξ·curl ξ (see qou-fm7s)", or drop it from this list. Not edited above; status unchanged.</p>
+<h2>2026-11-27 Part A (sibling thread "Prove q-NS Part A blowup") — PR #9485</h2>
+<p>Part A now has Lean: <code>QOU/FluidDynamics/q_ns_enstrophy_order_parameter.lean</code> (sorry-free).
+Relative to <code>QNsWellposednessContext</code> (scope (b), invariant = field <code>modal_inequality</code> + <code>qIntBal_mono</code>):
+substrate-layer (q-independent) data -> Part A FALSE (Omega attained at t=0, monotone in q, bounded as q->1+);
+physical-layer data -> alpha = 2 by unit conversion only (artifact); free q-dependent data -> empty.
+<code>stokesContext</code> (linear Stokes flow) satisfies every field, so the context cannot see nonlinear mode transfer.
+Part A stays OPEN for a modal law with triad transfer. Owner decision pending: weaken thm:q-ns-wellposedness
+property 3 / withdraw Part A / record physical-layer reading as artifact. Audit:
+docs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md</p>
+<h2>2026-11-27 Part B route (thread 'Find q-NS Part B route'), PR #9491</h2>
+<p>Owner chose R4, tail matching + degree. Part B is a nonzero zero of g(c) = Ac + Q(c) on log-phase tail coefficients. Q is even, so if Q has no real projective zero, every truncation has nonzero zeros, which explains the Galerkin artifacts. Open step: an a priori bound uniform in the truncation (Leray–Schauder). R1 (Lamb-gradient / Beltrami) is closed: the Kummer coefficients are nonzero (DSSTailMatching.lean, sorry-free). R2 gives only Landau. Owner asked for a separate thread on the Bernoulli-flux bound. Item 3: no subject (see above). Items 5 and 6 are now child beans. Audit: docs/audits/2026-11-27-qns-part-b-route-assessment.md. Status stays in-progress: Part B is open.</p>
+<h2>2026-11-27: item (3) restated</h2>
+<p>Owner took the recommended options (2026-11-27). Item (3) now reads "branch (B) of conj:levi-degeneracy on ξ·curl ξ (see qou-fm7s)" in the corrected wall list above, replacing the withdrawn β computation. Status unchanged.
+docs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md</p>
+<h2>2026-11-27 follow-up (sibling thread "Prove q-NS Part A blowup"), branch claude/qns-part-a-paths-2026-11-27</h2>
+<p>Owner ruling: weaken property 3, keep Part A open. Done in Lean on the branch: <code>modal_inequality</code> → <code>modal_balance</code> with a transfer term <code>T_k</code>; spectral decay is a theorem for transfer-free flows only. The weakened class cannot carry Part A by itself (<code>partA_trivial_over_weakened_class</code>); gap bean <code>qou-pa7n</code>. V2 (<code>substrate_envelope</code>: <code>α ≤ 2</code> on the energy-small class), V3 (Hecke threshold <code>≥ 1 + c_q</code>, diverges; no link to enstrophy claimed), V4 (Beltrami eigen-data excluded; helicity gives a floor <code>H² ≤ E·Ω</code>, not a ceiling) are sorry-free in <code>q_ns_part_a_paths.lean</code>. PR not yet opened (owner card first). Status unchanged.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

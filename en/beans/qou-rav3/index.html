@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUARD: inverting the plateau for a coordination number k is generic (73.7% of [2,12] reachable) (qou-rav3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rav3",
+  "dcterms:title": "GUARD: inverting the plateau for a coordination number k is generic (73.7% of [2,12] reachable)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T03:46:29Z",
+  "dcterms:modified": "2026-09-05T07:29:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rav3--guard-inverting-the-plateau-for-a-coordination-num.md"
+  },
+  "dcterms:description": "## Measured, and closed as a guard (PR pending, branch `claude/brng-coordination-plausibility-2026-08-31`)\n\n**The tempting move this forecloses.** `QOU.Mass.CoordinationSaturation.bounded_degree_saturates`\ngives `B/A = ε·k/2`, and after #6338 the corpus has *derived* per-bond energies\n`ε = E₀·log(1/f_bond)` trustworthy to 31 digits (ε_pp 2.0507, ε_pn 2.8332,\nε_nn 3.7978 MeV). Invert the observed plateau for `k` with ε_pn against the\nBethe–Weizsäcker volume coefficient and you get **11.118**, which is 7.3 % from\nthe fcc/hcp close-packing number **12**. Invert against the B/A peak instead and\nyou get **6.208**, 3.5 % from simple-cubic **6**. Either looks like the framework\npredicting a lattice.\n\n**It is not.** Inverting an empirical anchor for a parameter is a fit. The only\nlegitimate use is a plausibility check — is the implied `k` physically possible\nat all? — and that check has teeth only if the plausible window is hard to hit.\n\n**Measured (30 combinations: 6 reasonable ε choices × 5 empirical targets):**\n\n    implied k, full range            4.62912 .. 15.4093\n    inside the plausible window      27/30\n    fraction of [2,12] reachable     73.7 %\n\nSo landing near **any** lattice coordination number — 12 fcc/hcp, 8 bcc, 6 simple\ncubic — is a property of which ε and which target were chosen. The inversion does\nnot constrain `k`, and a \"k ≈ 12, therefore close packing\" reading is numerology.\n\nThe ε choices were not cherry-picked to inflate the range: the three pure bond\ntypes, plus the bond-count-weighted means the complete graph and the chain\nactually present at A=20 N=Z, plus the unweighted mean. The targets are the two\n⁵⁶Fe/⁶²Ni peaks and a_V with its standard bracket.\n\n**What this does NOT say.** `bounded_degree_saturates` is correct as stated and\nnothing here argues against bounded coordination. Only the *inversion* is\nuninformative.\n\n**What would be informative:** a `k` derived from the substrate — from the braid\nword's own geometry, or a packing argument inside the framework — and then\ncompared to the plateau. Derive-then-check. The above is check-then-derive, the\nforbidden direction.\n\nProbe: `computations/bounded_degree_coordination_genericity_probe.py`\n(mpmath 50 dps, no float64, 50-digit proton pin, empirical values as exact\ndecimal strings). Shape follows `qbeta/sleak_offset_genericity_check.py`.\n\n\n## 2026-09-05 (qou-kqdn) — this guard's METHOD applied to a k-independent quantity, and it bites there too. The surface-to-volume ratio a_S/a_V = c(k−k')/k from a boundary-deficit bond count has both ε and k cancel (QOU/Mass/CoordinationSurfaceDeficit.lean, surfaceToVolume_ratio), so this guard does not apply verbatim. Applying its methodology anyway: 3 fcc facets × 2 shell treatments reach 0.571..1.250 = 67.9 % of the plausible window [0.5,1.5], against this guard's 73.7 % for k. So the apparent fcc(100) match to the measured 0.961 is generic and was NOT claimed. The guard generalises beyond the inversion it was written for."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rav3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GUARD: inverting the plateau for a coordination number k is generic (73.7% of [2,12] reachable)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rav3--guard-inverting-the-plateau-for-a-coordination-num.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rav3--guard-inverting-the-plateau-for-a-coordination-num.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rav3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T03:46:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T07:29:46Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured, and closed as a guard (PR pending, branch <code>claude/brng-coordination-plausibility-2026-08-31</code>)</h2>
+<p><strong>The tempting move this forecloses.</strong> <code>QOU.Mass.CoordinationSaturation.bounded_degree_saturates</code>
+gives <code>B/A = ε·k/2</code>, and after #6338 the corpus has <em>derived</em> per-bond energies
+<code>ε = E₀·log(1/f_bond)</code> trustworthy to 31 digits (ε_pp 2.0507, ε_pn 2.8332,
+ε_nn 3.7978 MeV). Invert the observed plateau for <code>k</code> with ε_pn against the
+Bethe–Weizsäcker volume coefficient and you get <strong>11.118</strong>, which is 7.3 % from
+the fcc/hcp close-packing number <strong>12</strong>. Invert against the B/A peak instead and
+you get <strong>6.208</strong>, 3.5 % from simple-cubic <strong>6</strong>. Either looks like the framework
+predicting a lattice.</p>
+<p><strong>It is not.</strong> Inverting an empirical anchor for a parameter is a fit. The only
+legitimate use is a plausibility check — is the implied <code>k</code> physically possible
+at all? — and that check has teeth only if the plausible window is hard to hit.</p>
+<p><strong>Measured (30 combinations: 6 reasonable ε choices × 5 empirical targets):</strong></p>
+<pre><code>implied k, full range            4.62912 .. 15.4093
+inside the plausible window      27/30
+fraction of [2,12] reachable     73.7 %
+</code></pre>
+<p>So landing near <strong>any</strong> lattice coordination number — 12 fcc/hcp, 8 bcc, 6 simple
+cubic — is a property of which ε and which target were chosen. The inversion does
+not constrain <code>k</code>, and a "k ≈ 12, therefore close packing" reading is numerology.</p>
+<p>The ε choices were not cherry-picked to inflate the range: the three pure bond
+types, plus the bond-count-weighted means the complete graph and the chain
+actually present at A=20 N=Z, plus the unweighted mean. The targets are the two
+⁵⁶Fe/⁶²Ni peaks and a_V with its standard bracket.</p>
+<p><strong>What this does NOT say.</strong> <code>bounded_degree_saturates</code> is correct as stated and
+nothing here argues against bounded coordination. Only the <em>inversion</em> is
+uninformative.</p>
+<p><strong>What would be informative:</strong> a <code>k</code> derived from the substrate — from the braid
+word's own geometry, or a packing argument inside the framework — and then
+compared to the plateau. Derive-then-check. The above is check-then-derive, the
+forbidden direction.</p>
+<p>Probe: <code>computations/bounded_degree_coordination_genericity_probe.py</code>
+(mpmath 50 dps, no float64, 50-digit proton pin, empirical values as exact
+decimal strings). Shape follows <code>qbeta/sleak_offset_genericity_check.py</code>.</p>
+<h2>2026-09-05 (qou-kqdn) — this guard's METHOD applied to a k-independent quantity, and it bites there too. The surface-to-volume ratio a_S/a_V = c(k−k')/k from a boundary-deficit bond count has both ε and k cancel (QOU/Mass/CoordinationSurfaceDeficit.lean, surfaceToVolume_ratio), so this guard does not apply verbatim. Applying its methodology anyway: 3 fcc facets × 2 shell treatments reach 0.571..1.250 = 67.9 % of the plausible window [0.5,1.5], against this guard's 73.7 % for k. So the apparent fcc(100) match to the measured 0.961 is generic and was NOT claimed. The guard generalises beyond the inversion it was written for.</h2>
+
+</section>
+</body>
+</html>

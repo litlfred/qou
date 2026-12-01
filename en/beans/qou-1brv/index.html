@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the ratchet --self-test cannot fail — its verdict is a tautology (qou-1brv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1brv",
+  "dcterms:title": "GAP: the ratchet --self-test cannot fail — its verdict is a tautology",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T07:57:21Z",
+  "dcterms:modified": "2026-08-23T08:37:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1brv--gap-the-ratchet-self-test-cannot-fail-its-verdict.md"
+  },
+  "dcterms:description": "Found running `/prepare-merge-auto` on PR #5477, which is the PR that *added*\nthese self-tests. The self-tests do what the PR claims — they never construct a\n`WitnessBuilder`, so they cannot pollute the witness, and that is verified. This\nis a second, smaller defect in the same file, in the same spirit.\n\n`_self_test()` in both audits computes its verdict from a tautology:\n\n    fires = n > (n - 1)      # True for every int n\n    holds = not (n > n)      # True for every int n\n    ok    = fires and holds  # therefore always True\n    return 0 if ok else 1    # therefore always 0\n\nSo `--self-test` **cannot report failure**. It exercises `scan()` and prints the\nnumbers, but it never touches the code path it claims to be testing — the strict\nbranch in `main()`, `grew = n > BASELINE; if args.strict and grew: return 1`. If\nsomeone flipped that `>` to `>=` or `<`, or deleted the `--strict` guard, the\nself-test would still print \"ratchet FIRES ... True\" and exit 0.\n\nThis was not theoretical during the merge run. On the rebased branch the live\ndivergent count was **72** against `BASELINE_DIVERGENT = 71` — the ratchet was\ngenuinely red — and `--self-test` printed\n\n    BASELINE_DIVERGENT in source: 71  <-- DISAGREES with live 72\n    ...\n    EXIT=0\n\nIt exits 0 while the gate it is testing is failing. The disagreement is printed\nfor a human to read and has no effect on the exit code, which is the same shape\nas the defect #5477 fixed: an artifact whose content contradicts the state it\nreports.\n\nAGENTS.md, on the bare root `lake build`: *a gate that can report success\nwithout examining anything is not a gate.* Same class.\n\n## Suggested fix (small, no semantic change)\n\nExtract the ratchet predicate so `main()` and `_self_test()` share one function,\nthen have the self-test call it rather than re-spell it inline:\n\n    def _grew(count: int, baseline: int) -> bool:\n        return count > baseline\n\n`main()` uses `grew = _grew(n_div, BASELINE_DIVERGENT)`; `_self_test()` uses\n`fires = _grew(n, n - 1)` and `holds = not _grew(n, n)`. The expressions stay\nalways-True, but they now exercise the *shared* predicate, so a change to the\ncomparison operator is caught. That is the regression test the current code only\nlooks like.\n\nDeliberately NOT proposed: making `--self-test` fail when `BASELINE` disagrees\nwith the live count. That would duplicate `--strict` and conflate two questions —\n`--self-test` should assert the *mechanism* works, `--strict` asserts the *state*\nis within baseline. Worth an owner opinion before implementing either way.\n\n## Why it was not fixed in #5477\n\nEditing the producer changes its `scriptHash`, which makes the committed witness\nself-stale and requires a re-run plus another commit — during a merge run whose\nexplicit verification was that those witnesses stay byte-identical. Reported to\nthe owner in the merge report instead of expanded into the PR.\n\nAffected:\n  computations/audits/undeclared_muon_pin_flip_risk_audit.py   (_self_test)\n  computations/audits/hardcoded_q0_literal_families_audit.py   (_self_test)\n\n\n## FIXED 2026-08-23 — and the fix is mutation-verified\n\nExtracted the ratchet's one predicate into `ratchet_fires(count, baseline)`\nin both audits. `main()` and `_self_test()` now call the SAME function, so\nthe self-test exercises the predicate rather than a pair of literals.\n\n**Proved it can now fail**, which is the property it lacked. Mutating the\nshared predicate and re-running `--self-test` on both files:\n\n    mutation            undeclared_muon...    hardcoded_q0...\n    (unmutated)         exit 0  PASS  OK      exit 0  PASS  OK\n    >  ->  >=           exit 1  FAIL  OK      exit 1  FAIL  OK\n    >  ->  <            exit 1  FAIL  OK      exit 1  FAIL  OK\n\n6/6. `>=` breaks the `holds` leg (`not (n >= n)` is False); `<` breaks\nthe `fires` leg. Files restored byte-identically after each mutation.\n\n**Asserting the fix works was not enough here** — the defect being fixed was\nprecisely a test that passed without testing anything, so a fix verified by\n'it still exits 0' would have reproduced the bug at one remove.\n\n**Witnesses regenerated**, because editing the producers moved their\n`scriptHash` (`68033e5348d3 -> c97056e5cad0`,\n`361fa9700275 -> cea037bf5055`) and would otherwise self-stale them. This is\nthe reason the #5477 merge agent correctly declined to fix it in-flight.\n\n**No count moved** — 0 of 5 numeric fields across the two witnesses, which is\nthe right outcome for a pure refactor. `hardcoded-q0-literal-families` stays\n`allPassed: false` at 72 vs baseline 71: that ratchet is still deliberately\nred and this change does not touch it. Baselines drain, never grow.\n\n---\n\n## 2026-08-23 (second agent) — defect 1 landed by a sibling and VERIFIED; a second defect found\n\nI worked this bean in parallel and a sibling landed the same fix first\n(`eadcb02e08` *\"fix(qou-1brv): the ratchet self-test could not fail — one shared\npredicate\"*, `ratchet_fires`). Re-scoped to verify rather than re-derive, per\nAGENTS.md §\"Parallel exploration\".\n\n**Verified independently** with a mutation matrix against the landed code:\n\n| mutation to `ratchet_fires` | `undeclared_muon_pin_flip_risk` | `hardcoded_q0_literal_families` |\n|---|---|---|\n| none | exit 0 ✓ | exit 0 ✓ |\n| `>` → `<` | exit **1** ✓ (`FIRES … False`) | exit **1** ✓ |\n| `>` → `>=` | exit **1** ✓ (`HOLDS … False`) | exit **1** ✓ |\n\nThe sibling's fix does what this bean asked. My duplicate implementation of it is\ndropped.\n\n### Second defect, NOT covered by that fix — the producer was nondeterministic\n\n`scan()` iterated `set(_LITERAL.findall(src))` — a set of **strings**, whose\norder is randomised per process by `PYTHONHASHSEED` — so\n`hardcoded_q0_literal_families_audit.py` emitted a different witness on every\nrun. Three back-to-back runs in one container: identical as a set (72 entries\neach), different as a list every time; confirmed directly against\n`PYTHONHASHSEED=1` vs `=2`.\n\nFor a witness that matters: byte-identical reproducibility is impossible, every\ndiff shows meaningless churn, and a `scriptHash` staleness can never be cleared\nby re-running because the re-run never reproduces. Fixed with\n`sorted(set(...))` — the one unsorted iteration in a file that sorts everywhere\nelse. Deterministic across `PYTHONHASHSEED` 1 / 7 / 99; detected set unchanged\nat 72; assertions unchanged (still genuinely red, 72 vs baseline 71 — no\nbaseline touched).\n\nI first attributed the churn to the mpmath version, having seen the payload move\nwhen I installed libraries to repair the environment record. Two runs under a\n*fixed* mpmath disproved it; the unordered set was the cause throughout."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1brv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the ratchet --self-test cannot fail — its verdict is a tautology</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1brv--gap-the-ratchet-self-test-cannot-fail-its-verdict.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1brv--gap-the-ratchet-self-test-cannot-fail-its-verdict.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1brv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T07:57:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T08:37:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found running <code>/prepare-merge-auto</code> on PR #5477, which is the PR that <em>added</em>
+these self-tests. The self-tests do what the PR claims — they never construct a
+<code>WitnessBuilder</code>, so they cannot pollute the witness, and that is verified. This
+is a second, smaller defect in the same file, in the same spirit.</p>
+<p><code>_self_test()</code> in both audits computes its verdict from a tautology:</p>
+<pre><code>fires = n > (n - 1)      # True for every int n
+holds = not (n > n)      # True for every int n
+ok    = fires and holds  # therefore always True
+return 0 if ok else 1    # therefore always 0
+</code></pre>
+<p>So <code>--self-test</code> <strong>cannot report failure</strong>. It exercises <code>scan()</code> and prints the
+numbers, but it never touches the code path it claims to be testing — the strict
+branch in <code>main()</code>, <code>grew = n > BASELINE; if args.strict and grew: return 1</code>. If
+someone flipped that <code>></code> to <code>>=</code> or <code>&#x3C;</code>, or deleted the <code>--strict</code> guard, the
+self-test would still print "ratchet FIRES ... True" and exit 0.</p>
+<p>This was not theoretical during the merge run. On the rebased branch the live
+divergent count was <strong>72</strong> against <code>BASELINE_DIVERGENT = 71</code> — the ratchet was
+genuinely red — and <code>--self-test</code> printed</p>
+<pre><code>BASELINE_DIVERGENT in source: 71  &#x3C;-- DISAGREES with live 72
+...
+EXIT=0
+</code></pre>
+<p>It exits 0 while the gate it is testing is failing. The disagreement is printed
+for a human to read and has no effect on the exit code, which is the same shape
+as the defect #5477 fixed: an artifact whose content contradicts the state it
+reports.</p>
+<p>AGENTS.md, on the bare root <code>lake build</code>: <em>a gate that can report success
+without examining anything is not a gate.</em> Same class.</p>
+<h2>Suggested fix (small, no semantic change)</h2>
+<p>Extract the ratchet predicate so <code>main()</code> and <code>_self_test()</code> share one function,
+then have the self-test call it rather than re-spell it inline:</p>
+<pre><code>def _grew(count: int, baseline: int) -> bool:
+    return count > baseline
+</code></pre>
+<p><code>main()</code> uses <code>grew = _grew(n_div, BASELINE_DIVERGENT)</code>; <code>_self_test()</code> uses
+<code>fires = _grew(n, n - 1)</code> and <code>holds = not _grew(n, n)</code>. The expressions stay
+always-True, but they now exercise the <em>shared</em> predicate, so a change to the
+comparison operator is caught. That is the regression test the current code only
+looks like.</p>
+<p>Deliberately NOT proposed: making <code>--self-test</code> fail when <code>BASELINE</code> disagrees
+with the live count. That would duplicate <code>--strict</code> and conflate two questions —
+<code>--self-test</code> should assert the <em>mechanism</em> works, <code>--strict</code> asserts the <em>state</em>
+is within baseline. Worth an owner opinion before implementing either way.</p>
+<h2>Why it was not fixed in #5477</h2>
+<p>Editing the producer changes its <code>scriptHash</code>, which makes the committed witness
+self-stale and requires a re-run plus another commit — during a merge run whose
+explicit verification was that those witnesses stay byte-identical. Reported to
+the owner in the merge report instead of expanded into the PR.</p>
+<p>Affected:
+computations/audits/undeclared_muon_pin_flip_risk_audit.py   (_self_test)
+computations/audits/hardcoded_q0_literal_families_audit.py   (_self_test)</p>
+<h2>FIXED 2026-08-23 — and the fix is mutation-verified</h2>
+<p>Extracted the ratchet's one predicate into <code>ratchet_fires(count, baseline)</code>
+in both audits. <code>main()</code> and <code>_self_test()</code> now call the SAME function, so
+the self-test exercises the predicate rather than a pair of literals.</p>
+<p><strong>Proved it can now fail</strong>, which is the property it lacked. Mutating the
+shared predicate and re-running <code>--self-test</code> on both files:</p>
+<pre><code>mutation            undeclared_muon...    hardcoded_q0...
+(unmutated)         exit 0  PASS  OK      exit 0  PASS  OK
+>  ->  >=           exit 1  FAIL  OK      exit 1  FAIL  OK
+>  ->  &#x3C;            exit 1  FAIL  OK      exit 1  FAIL  OK
+</code></pre>
+<p>6/6. <code>>=</code> breaks the <code>holds</code> leg (<code>not (n >= n)</code> is False); <code>&#x3C;</code> breaks
+the <code>fires</code> leg. Files restored byte-identically after each mutation.</p>
+<p><strong>Asserting the fix works was not enough here</strong> — the defect being fixed was
+precisely a test that passed without testing anything, so a fix verified by
+'it still exits 0' would have reproduced the bug at one remove.</p>
+<p><strong>Witnesses regenerated</strong>, because editing the producers moved their
+<code>scriptHash</code> (<code>68033e5348d3 -> c97056e5cad0</code>,
+<code>361fa9700275 -> cea037bf5055</code>) and would otherwise self-stale them. This is
+the reason the #5477 merge agent correctly declined to fix it in-flight.</p>
+<p><strong>No count moved</strong> — 0 of 5 numeric fields across the two witnesses, which is
+the right outcome for a pure refactor. <code>hardcoded-q0-literal-families</code> stays
+<code>allPassed: false</code> at 72 vs baseline 71: that ratchet is still deliberately
+red and this change does not touch it. Baselines drain, never grow.</p>
+<hr>
+<h2>2026-08-23 (second agent) — defect 1 landed by a sibling and VERIFIED; a second defect found</h2>
+<p>I worked this bean in parallel and a sibling landed the same fix first
+(<code>eadcb02e08</code> <em>"fix(qou-1brv): the ratchet self-test could not fail — one shared
+predicate"</em>, <code>ratchet_fires</code>). Re-scoped to verify rather than re-derive, per
+AGENTS.md §"Parallel exploration".</p>
+<p><strong>Verified independently</strong> with a mutation matrix against the landed code:</p>
+<table>
+<thead>
+<tr>
+<th>mutation to <code>ratchet_fires</code></th>
+<th><code>undeclared_muon_pin_flip_risk</code></th>
+<th><code>hardcoded_q0_literal_families</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>exit 0 ✓</td>
+<td>exit 0 ✓</td>
+</tr>
+<tr>
+<td><code>></code> → <code>&#x3C;</code></td>
+<td>exit <strong>1</strong> ✓ (<code>FIRES … False</code>)</td>
+<td>exit <strong>1</strong> ✓</td>
+</tr>
+<tr>
+<td><code>></code> → <code>>=</code></td>
+<td>exit <strong>1</strong> ✓ (<code>HOLDS … False</code>)</td>
+<td>exit <strong>1</strong> ✓</td>
+</tr>
+</tbody>
+</table>
+<p>The sibling's fix does what this bean asked. My duplicate implementation of it is
+dropped.</p>
+<h3>Second defect, NOT covered by that fix — the producer was nondeterministic</h3>
+<p><code>scan()</code> iterated <code>set(_LITERAL.findall(src))</code> — a set of <strong>strings</strong>, whose
+order is randomised per process by <code>PYTHONHASHSEED</code> — so
+<code>hardcoded_q0_literal_families_audit.py</code> emitted a different witness on every
+run. Three back-to-back runs in one container: identical as a set (72 entries
+each), different as a list every time; confirmed directly against
+<code>PYTHONHASHSEED=1</code> vs <code>=2</code>.</p>
+<p>For a witness that matters: byte-identical reproducibility is impossible, every
+diff shows meaningless churn, and a <code>scriptHash</code> staleness can never be cleared
+by re-running because the re-run never reproduces. Fixed with
+<code>sorted(set(...))</code> — the one unsorted iteration in a file that sorts everywhere
+else. Deterministic across <code>PYTHONHASHSEED</code> 1 / 7 / 99; detected set unchanged
+at 72; assertions unchanged (still genuinely red, 72 vs baseline 71 — no
+baseline touched).</p>
+<p>I first attributed the churn to the mpmath version, having seen the payload move
+when I installed libraries to repair the environment record. Two runs under a
+<em>fixed</em> mpmath disproved it; the unordered set was the cause throughout.</p>
+
+</section>
+</body>
+</html>

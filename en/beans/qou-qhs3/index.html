@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per-summand characters DO separate the n=3 summands — chi^lambda exists for general n (qou-qhs3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qhs3",
+  "dcterms:title": "Per-summand characters DO separate the n=3 summands — chi^lambda exists for general n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T02:33:10Z",
+  "dcterms:modified": "2026-09-04T02:43:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qhs3--per-summand-characters-do-separate-the-n3-summands.md"
+  },
+  "dcterms:description": "## The framing this bean corrects is my own, and the corpus-grep caught it\n\nClosing #6547 I said the per-summand character values for general `n` were\n\"the upstream gap\" and \"the real open item\", and deliberately did NOT open a\nbean for it on the grounds that it was a known upstream absence.\n\n**That was wrong, and the six-path checklist is what found it.** The\ngeneral-`n`, general-`λ` character machinery is live in the corpus:\n\n- `tools/hecke-engine/src/seminormal.rs` — `chi_lambda_braid(shape, word, q)`\n  and `chi_lambdas_braid`, Hoefsmit seminormal form, general `n`, general `λ`.\n- `tools/hecke-engine/src/seminormal_mpfr.rs` — the MPFR variants.\n- `tools/hecke-engine/src/geck_pfeiffer.rs` — the `T_β = Σ c_w(q) T_w`\n  canonical-basis expansion.\n- `tools/hecke-engine/src/bin/hecke_canonical_chi.rs` — a CLI computing\n  `χ^λ(β)` for every `λ ⊢ n`.\n- **All of it reachable from Python right now**: `pyhecke_native 0.9.0` is\n  installed and exports `chi_lambdas_braid_mpfr` among ~20 chi entry points.\n\nSo \"not in this file\" (true, about the Lean) got reported as \"upstream and\nopen\" (false, about the corpus). Same error class as PRs #1515 / #1532 /\n#1543 in AGENTS.md, committed by the agent who had just spent two PRs on\nstatements that claimed more than they encoded.\n\n## What the compute then answered, immediately\n\n#6547 proved `jones_channels_not_separating`: the two *named Jones values* of\n`descartes_n3_both_detected` coincide at `q* ≈ 0.7795446638`, a `q` the\nDescartes condition permits, so that pair cannot distinguish the two `n = 3`\nsummands.\n\nThe obvious follow-up question — do the **characters** separate where that\npair fails? — needed no new machinery. Measured with\n`chi_lambdas_braid_mpfr` at 50 dps, shapes `[3]` and `[2,1]` (the `≤ 2`-row\npartitions of 3):\n\n| word | `χ^[3]` | `χ^[2,1]` | separates |\n|---|---|---|---|\n| identity | 1 | 2 | yes (dims) |\n| `σ₁` | 0.77954466382093496888 | −0.50325547119442657056 | yes |\n| `σ₁³` (trefoil) | 0.47372140546618934285 | −1.6372239486199317447 | yes |\n| `σ₁σ₂` | 0.60768988289169451699 | −1 | yes |\n| `σ₁σ₂⁻¹` | 1 | −1.2532660692871243117 | yes |\n\nall at `q = q*`, the exact point where the Jones pair fails.\n\n**And the closed forms are trivial**, verified against the native path at 8\nsample q to < 1e-45:\n\n    χ^[3](σ₁)   = q\n    χ^[2,1](σ₁) = q − q⁻¹\n    difference  = q⁻¹        — never zero\n\nSo **the single generator `σ₁` separates the two `n = 3` summands at every\n`q ∉ {0, 1}`**, which includes every Descartes `q`.\n\n`jones_channels_not_separating` is therefore a fact about the *particular\npair of Jones values that theorem named*, not about the framework's ability\nto separate summands. That is a much narrower negative than it reads as, and\nit now has its positive counterpart.\n\n## Recorded while measuring\n\n`chi_lambdas_braid_mpfr` returns `['NaN', 'NaN']` at exactly `q = 1` — the\nseminormal form has a pole there. Harmless for this arc (Descartes requires\n`q ≠ 1`) but it is a silent NaN, not a raised error, so a caller that does\nnot exclude `q = 1` gets NaN propagated into a witness.\n\n## Scope\n\n- Probe under `computations/` with a witness, mpmath end-to-end.\n- Lean: the two characters and the `σ₁` separation, in the Descartes file\n  beside `jones_channels_not_separating`, so the negative and its resolution\n  sit together.\n- NOT in scope: wiring `trSummand` to the actual Hoefsmit values in Lean.\n  That needs the seminormal construction formalised and is a real piece of\n  work, not a rename."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qhs3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Per-summand characters DO separate the n=3 summands — chi^lambda exists for general n</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qhs3--per-summand-characters-do-separate-the-n3-summands.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qhs3--per-summand-characters-do-separate-the-n3-summands.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qhs3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T02:33:10Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T02:43:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The framing this bean corrects is my own, and the corpus-grep caught it</h2>
+<p>Closing #6547 I said the per-summand character values for general <code>n</code> were
+"the upstream gap" and "the real open item", and deliberately did NOT open a
+bean for it on the grounds that it was a known upstream absence.</p>
+<p><strong>That was wrong, and the six-path checklist is what found it.</strong> The
+general-<code>n</code>, general-<code>λ</code> character machinery is live in the corpus:</p>
+<ul>
+<li><code>tools/hecke-engine/src/seminormal.rs</code> — <code>chi_lambda_braid(shape, word, q)</code>
+and <code>chi_lambdas_braid</code>, Hoefsmit seminormal form, general <code>n</code>, general <code>λ</code>.</li>
+<li><code>tools/hecke-engine/src/seminormal_mpfr.rs</code> — the MPFR variants.</li>
+<li><code>tools/hecke-engine/src/geck_pfeiffer.rs</code> — the <code>T_β = Σ c_w(q) T_w</code>
+canonical-basis expansion.</li>
+<li><code>tools/hecke-engine/src/bin/hecke_canonical_chi.rs</code> — a CLI computing
+<code>χ^λ(β)</code> for every <code>λ ⊢ n</code>.</li>
+<li><strong>All of it reachable from Python right now</strong>: <code>pyhecke_native 0.9.0</code> is
+installed and exports <code>chi_lambdas_braid_mpfr</code> among ~20 chi entry points.</li>
+</ul>
+<p>So "not in this file" (true, about the Lean) got reported as "upstream and
+open" (false, about the corpus). Same error class as PRs #1515 / #1532 /
+#1543 in AGENTS.md, committed by the agent who had just spent two PRs on
+statements that claimed more than they encoded.</p>
+<h2>What the compute then answered, immediately</h2>
+<p>#6547 proved <code>jones_channels_not_separating</code>: the two <em>named Jones values</em> of
+<code>descartes_n3_both_detected</code> coincide at <code>q* ≈ 0.7795446638</code>, a <code>q</code> the
+Descartes condition permits, so that pair cannot distinguish the two <code>n = 3</code>
+summands.</p>
+<p>The obvious follow-up question — do the <strong>characters</strong> separate where that
+pair fails? — needed no new machinery. Measured with
+<code>chi_lambdas_braid_mpfr</code> at 50 dps, shapes <code>[3]</code> and <code>[2,1]</code> (the <code>≤ 2</code>-row
+partitions of 3):</p>
+<table>
+<thead>
+<tr>
+<th>word</th>
+<th><code>χ^[3]</code></th>
+<th><code>χ^[2,1]</code></th>
+<th>separates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identity</td>
+<td>1</td>
+<td>2</td>
+<td>yes (dims)</td>
+</tr>
+<tr>
+<td><code>σ₁</code></td>
+<td>0.77954466382093496888</td>
+<td>−0.50325547119442657056</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>σ₁³</code> (trefoil)</td>
+<td>0.47372140546618934285</td>
+<td>−1.6372239486199317447</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>σ₁σ₂</code></td>
+<td>0.60768988289169451699</td>
+<td>−1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>σ₁σ₂⁻¹</code></td>
+<td>1</td>
+<td>−1.2532660692871243117</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>all at <code>q = q*</code>, the exact point where the Jones pair fails.</p>
+<p><strong>And the closed forms are trivial</strong>, verified against the native path at 8
+sample q to &#x3C; 1e-45:</p>
+<pre><code>χ^[3](σ₁)   = q
+χ^[2,1](σ₁) = q − q⁻¹
+difference  = q⁻¹        — never zero
+</code></pre>
+<p>So <strong>the single generator <code>σ₁</code> separates the two <code>n = 3</code> summands at every
+<code>q ∉ {0, 1}</code></strong>, which includes every Descartes <code>q</code>.</p>
+<p><code>jones_channels_not_separating</code> is therefore a fact about the <em>particular
+pair of Jones values that theorem named</em>, not about the framework's ability
+to separate summands. That is a much narrower negative than it reads as, and
+it now has its positive counterpart.</p>
+<h2>Recorded while measuring</h2>
+<p><code>chi_lambdas_braid_mpfr</code> returns <code>['NaN', 'NaN']</code> at exactly <code>q = 1</code> — the
+seminormal form has a pole there. Harmless for this arc (Descartes requires
+<code>q ≠ 1</code>) but it is a silent NaN, not a raised error, so a caller that does
+not exclude <code>q = 1</code> gets NaN propagated into a witness.</p>
+<h2>Scope</h2>
+<ul>
+<li>Probe under <code>computations/</code> with a witness, mpmath end-to-end.</li>
+<li>Lean: the two characters and the <code>σ₁</code> separation, in the Descartes file
+beside <code>jones_channels_not_separating</code>, so the negative and its resolution
+sit together.</li>
+<li>NOT in scope: wiring <code>trSummand</code> to the actual Hoefsmit values in Lean.
+That needs the seminormal construction formalised and is a real piece of
+work, not a rename.</li>
+</ul>
+
+</section>
+</body>
+</html>

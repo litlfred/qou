@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route 9: Bloch torsion at ℚ(ζ₇)⁺ makes the 5₂ sum rule a RATIONALITY statement (qou-b7cy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b7cy",
+  "dcterms:title": "Route 9: Bloch torsion at ℚ(ζ₇)⁺ makes the 5₂ sum rule a RATIONALITY statement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T17:05:00Z",
+  "dcterms:modified": "2026-11-27T21:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b7cy--route-9-bloch-torsion-makes-the-sum-rule-a-rationality-statement.md"
+  },
+  "dcterms:description": "## Result: the rationality is PROVED. One rational number is left.\n\nRoute 6 hoped the open problem \"would stop being a transcendental evaluation and\nbecome a rationality statement\", and failed. **That is now achieved**, by a\ndifferent mechanism, off the back of Route 8's transport (`qou-8v3k`).\n\nProbe `computations/probes/qbeta_5two_route9_bloch_torsion_rationality_probe.py`,\nwitness `computations/qbeta-5two-route9-bloch-torsion-rationality.witness.json`,\n6 gates at 40 dps, all pass.\n\n## Setup\n\nRoute 8 reduced the sum rule to the totally real cyclotomic point. Put\n`w := −y = 1 + 2cos(2πk/7)`, so `V(−1,y) = 2Li₂(w) + Li₂(−w) + log²w`, and the\ntarget is `Σₖ Re V = −π²/2`.\n\n`w` is a root of **`w³ − 2w² − w + 1 = 0`**, and\n\n    N(w) = −1,     N(1−w) = −1,     N(1+w) = +1\n\nso **`w`, `1−w`, `1+w` are all units** of `F = ℚ(ζ₇)⁺`.\n\n## The algebraic key — a ring identity, hence a Lean one-liner\n\n    (1 − w)²·(1 + w)  =  1 − w − w² + w³  =  w²        using   w³ = 2w² + w − 1\n\nTherefore, for `ξ := 2[w] + [−w] ∈ ℤ[F]`,\n\n    δ(ξ) = 2·(w ∧ (1−w)) + ((−w) ∧ (1+w)) = w ∧ [(1−w)²(1+w)] = w ∧ w² = 0\n\nin `∧²F* ⊗ ℚ` (the torsion `−1` dies on tensoring). **So `ξ` lies in the Bloch\ngroup `B(F)`.** This is elementary and fully formalizable — `ring` plus the\nminimal polynomial.\n\n## The classical input\n\n`F = ℚ(ζ₇)⁺` is **totally real**, so `r₂ = 0` and by Borel `B(F) ⊗ ℚ = 0`: every\nelement of `B(F)` is torsion. The Rogers dilogarithm carries Bloch torsion into\n`π²ℚ`. Hence\n\n    Σ_σ L(σ(ξ)) ∈ π²ℚ           ← the rationality, PROVED modulo that theorem\n\n## The measurement\n\n    Σₖ Re[2L(wₖ) + L(−wₖ)] = π²/2       exactly, to 26 digits   (G5)\n    Σₖ Re V = Σₖ Re L(ξₖ) − π²          exactly                 (G6)\n\ngiving `Σₖ Re V = π²/2 − π² = −π²/2` ✓, which is Route 8's target and hence the\nsum rule.\n\n## ⚠ What is NOT proved\n\n1. **That the rational is exactly `1/2`.** Rationality is proved; the value is\n   verified to 26 digits, not derived. Note `π²/2 = 3·L(1)`, which is a\n   suspiciously clean value for a 3-embedding trace and is probably the tell for\n   an explicit five-term / Y-system derivation.\n2. **The `−π²` branch constant in G6.** A per-embedding formula\n   `V − L(ξ) = iπ·log[(1−w)/w]` was tried and **is FALSE** — it fails at two of\n   the three embeddings on branch grounds; only the *sum* comes out exact. That\n   bookkeeping still needs doing properly, and the failed attempt is recorded so\n   nobody re-derives it.\n3. Nothing here is Lean. Toolchain unavailable in this environment (`qou-clx8`).\n\n## Why this is nevertheless the qualitative step\n\nEvery earlier route died on *real part vs volume side*. The chain is now:\n\n    sum rule  --Route 8-->  cyclotomic identity at Q(zeta_7)+\n              --Route 9-->  L(xi) for xi in B(F), F totally real\n              --Borel-->    L(xi) in pi^2 Q\n              --???-->      L(xi) = pi^2/2\n\nOnly the last arrow is open, and it is a **rational-number** question, not a\ntranscendence question. That is a different kind of problem from the one this\nbean started with.\n\n## Next step\n\nPin `1/2`. Two concrete options:\n\n1. **Explicit five-term derivation.** Use the Rogers duplication\n   `L(z²) = 2L(z) + 2L(−z)` to rewrite `2L(w) + L(−w) = L(w) + ½L(w²)`, then\n   exploit `w² = (1−w)²(1+w)` — exactly the shape that generates Y-system\n   dilogarithm identities. **Not attempted.**\n2. **Torsion order.** Compute the order of `ξ` in `B(F)` (equivalently the order\n   of the relevant class); torsion of order `n` bounds the denominator, and a\n   finite check then pins the numerator.\n\n## Refs\n\n* parent `qou-0yqu`; builds on `qou-8v3k` (Route 8)\n* siblings `qou-r7ml` (Route 7, refuted), `qou-g2wr` (literature closed)\n* PR #4658\n\n---\n\n## 2026-08-07 (later) — the identity is PER-EMBEDDING, and it is a level-7 ladder\n\nThe trace statement `Σₖ = π²/2` was weaker than the truth. Each embedding is\n*individually* a rational multiple of `π²` (gate **G7**):\n\n| k | `wₖ = 1+2cos(2πk/7)` | `Re[2L(wₖ) + L(−wₖ)]` | in units of `L(1)` |\n|---|---|---|---|\n| 1 | `2.246979603717…` | `17·π²/42` | `17/7` |\n| 2 | `0.554958132087…` | `5·π²/42` | `5/7` |\n| 3 | `−0.801937735805…` | `−1·π²/42` | `−1/7` |\n\n**Verified at 100 dps, residuals `~1e-101`** (`0.0`, `1.4e-101`, `1.8e-102`), and\nthe denominator `42` is **minimal** — scanned all `d < 400` at `1e-60`.\n\n`Σ mₖ = 17 + 5 − 1 = 21`, and `21/42 = 1/2` — which is exactly `Σₖ = π²/2`, hence\nRoute 8's `−π²/2`, hence the sum rule.\n\n**Denominators of 7 in units of `L(1) = π²/6` are the signature of level-7\ndilogarithm ladders.** This is no longer an exotic object: it is three explicit\nclassical-shaped ladder values.\n\n### What this changes\n\nThe Bloch-torsion argument (G2 + `F` totally real) **proves each of the three\nvalues lies in `π²ℚ`** — torsion in `B(F)` gives rationality at *every* embedding,\nnot merely in the trace, so the proved statement is stronger than first written\nabove. What remains is only the three **numerators** `17, 5, −1`.\n\nSo the final open arrow is now three explicit level-7 ladder identities, each of\na form the five-term relation is built to handle — not one opaque transcendental\nconstant.\n\n### Also confirmed\n\nRogers duplication `L(w²) = 2L(w) + 2L(−w)` holds exactly per embedding, so\n`2L(w) + L(−w) = L(w) + ½L(w²)`; and `Σₖ Re[L(wₖ) + ½L(wₖ²)] = π²/2` likewise.\nIndividually, `Σ L(w)`, `Σ L(−w)`, `Σ L(w²)`, `Σ L(1±w)`, `Σ L(1/w)`,\n`Σ L(w/(w−1))`, `Σ L(1−1/w)` are **all irrational** — the rationality is a\nproperty of the specific combination `2[w] + [−w]`, i.e. of the Bloch element,\nwhich is exactly what the torsion argument predicts.\n\n**Status: verified to 80 dps, unproved.** Nothing stubbed.\n\n---\n\n## ✅ 2026-08-07 — the algebraic core is now LEAN-PROVED, sorry-free\n\n`QOU/QBeta/FiveTwoCyclotomicBloch.lean`, compiled against Mathlib\n`f897ebcf72cd16f89ab4577d0c826cd14afaafc7` on Lean 4.24.0 (toolchain obtained via\nthe github mirror — see `qou-clx8`). **Six theorems, zero `sorry`, zero `axiom`:**\n\n| theorem | content |\n|---|---|\n| `bloch_poly` | `(1−w)²(1+w) − w² = w³ − 2w² − w + 1` **as polynomials** — `ring` |\n| `bloch_key` | hence `(1−w)²(1+w) = w²` at any root — `linear_combination hw` |\n| `minpoly_one_sub` | `1−w` satisfies `u³ − u² − 2u + 1` |\n| `minpoly_one_add` | `1+w` satisfies `v³ − 5v² + 6v − 1` |\n| `prod_one_sub_x_mul` | Route 8: `∏ⱼ(1 − x·yⱼ) = x` |\n| `prod_x_sub` | Route 8: `∏ⱼ(x − yⱼ) = x²` |\n\n`#print axioms` gives `[propext, Classical.choice, Quot.sound]` — the corpus's\nstandard set; `prod_one_sub_x_mul` and `prod_x_sub` do not even need\n`Classical.choice`.\n\nAll are stated over an arbitrary `CommRing`, with the deformed-curve Vieta\nhypotheses **denominator-cleared**, so no field or `x ≠ 0` assumption is needed.\n\n**This does not shrink what is open.** It formalizes exactly the steps that need\nno dilogarithm. The rationality argument (Bloch group + Borel) is **not**\nformalizable — see `qou-mlbg` for the measured Mathlib survey — and the three\nnumerators remain unproved. See `qou-fivt` for the route that avoids Borel.\n\n## ✅ End-to-end composition verified (gate G8)\n\nEvery other gate checks one link. G8 reconstructs the **original** sum rule from\nthe three numerators alone, back through both reductions:\n\n    (Σ mₖ)·π²/42 − π² [Rogers→V] − π² [transport back] = 21/42 − 1 − 1 = −3/2\n\ngiving `−3π²/2` with **residual 0.0**. The two reductions compose; nothing was\nfudged at a seam.\n\n### ✅ Verified IN-TREE (not just in a scratch project)\n\nThe six theorems were first compiled in a standalone project; that is not the\nsame as compiling in this repo. Now done properly:\n`lake build QOU.QBeta.FiveTwoCyclotomicBloch` in\n`folio/quantum-observable-universe/lean` → **707 jobs, success**, olean at\n`.lake/build/lib/lean/QOU/QBeta/FiveTwoCyclotomicBloch.olean`, and `#print axioms`\nin-tree reproduces `[propext, Classical.choice, Quot.sound]` (and\n`[propext, Quot.sound]` for the two Vieta products). Recipe: `qou-lnbk`.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## Round 53 Progress (PR #8193)\n- [x] Added `unit_inv_w`, `unit_inv_one_sub_w`, `unit_inv_one_add_w`, `norm_one_sub_w_eq_neg_one`, and `norm_one_add_w_eq_one` to `folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoCyclotomicBloch.lean` (`0 sorry`, `0` vacuity hits).\n- [x] Verified 80-dps Route 9 Bloch polynomial identity, unit inverses, norms, and per-embedding level-7 Rogers dilogarithm ladder `(17, 5, -1)/42` in `computations/probes/route89_staircase_wpdb_stargram_probe.py` (`computations/probes/route89-staircase-wpdb-stargram.witness.json`).\n- [ ] Await CI verification and Merge Manager merge of PR #8193 (`9d88b10b75877699bcfe0134c2f9a3d95a32edf4`).\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nBloch-torsion side belongs to the sibling thread \"Work dilogarithm and Bloch beans\"; not worked here. The latest note above points at batch PR #8193, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.\n\n## 2026-11-22 — port of the #8193 Lean (dilog/Bloch thread)\n\nThe `FiveTwoCyclotomicBloch.lean` additions of #8193 (unit inverses, Vieta norms, Route 8 identities) are ported verbatim to branch `claude/archimedean-limit-endpoints-2026-11-22` and check with lean-direct on current main. #8193's `Hecke/Staircase.lean` part still fails and belongs with the Hecke work; the probe and witness were not ported. Still open: the three level-7 ladder numerators (17, 5, −1). Bean stays open.\n\n\n\n## 2026-11-23 — WS4 Consolidation Update (PR #9189)\n- Consolidated `#9151` (`QOU/QBeta/FiveTwoCyclotomicBloch.lean`, 14 theorems, 0 `sorryAx`) into Ready PR https://github.com/litlfred/qou/pull/9189 (`b5d39499b04`).\n\n\n## 2026-11-23 Merge Update (Rule 13a Guard)\n\nPR #9189 (`bdb0f07969a`) merged `FiveTwoCyclotomicBloch.lean` identities; kept open per Rule 13a (level-7 ladder numerators `(17, 5, -1)` remain open).\n\n## 2026-11-27 — the 5₂ sum rule is PROVED on main; this bean's gap is closed (thread \"Define θ_K and prove the 5₂ sum rules\")\n\nChecked against qou `main` at `4c79801ea`. The chain this bean tracks is closed by theorems already on main:\n\n| link | theorem | file |\n|---|---|---|\n| the sum rule itself, Σ Re Vⱼ = −3π²/2 at the actual roots of X³ − 2X² + 3X − 1 | `fiveTwoSaddleSumRule_holds`, `fiveTwo_sum_V`, `fiveTwo_saddle_sum_rule` | `QCalculus/FiveTwoComplexPentagon.lean` |\n| complex five-term identity on `rogersDomain` | `pentagonSum_eq_pi_sq_div_two` | same |\n| Abel five-term on (0,1) for the corpus `rogersL` | `rogersL_fiveTerm` | `MathlibExt/FiveTwoAbelFiveTerm.lean` |\n| level-7 numerators (17, 5, −1), unconditional | `numerators_of_root`, `extended_targets`, `extended_sum` | same |\n| `extend` = Re of the analytic Rogers L (rstq item 4) | `extend_eq_re_cRogersL` | `QOU/Nuclear/FiveTwoExtendIdentification.lean` |\n| S(π) = −π²/2 assembled | `sum_re_deformedV_at_neg_one` | `QOU/Nuclear/FiveTwoLevelSevenAssembly.lean` |\n\nThe direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does **not** go through the Route 8 transport, so `qou-trns`'s envelope theorem and Gap A (`qou-glbl`) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.\n\nBuild check: rebuilt the cone from source (stale cached oleans replaced, `.srcsha`-checked) and ran `scripts/lean-verify.sh`: all six theorems above compile, and `#print axioms` on each gives `[propext, Classical.choice, Quot.sound]`.\n\nRecommendation: mark `completed` (owner card in the thread). Status left unchanged here per the no-unilateral-closure rule.\n\n## 2026-11-27 — completed (Carl, closure card in thread \"Define θ_K and prove the 5₂ sum rules\")\n\nClosed with the theorem pointers above. `qou-trns` stays open for the envelope theorem as its own statement."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b7cy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Route 9: Bloch torsion at ℚ(ζ₇)⁺ makes the 5₂ sum rule a RATIONALITY statement</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b7cy--route-9-bloch-torsion-makes-the-sum-rule-a-rationality-statement.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b7cy--route-9-bloch-torsion-makes-the-sum-rule-a-rationality-statement.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b7cy</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T17:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T21:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result: the rationality is PROVED. One rational number is left.</h2>
+<p>Route 6 hoped the open problem "would stop being a transcendental evaluation and
+become a rationality statement", and failed. <strong>That is now achieved</strong>, by a
+different mechanism, off the back of Route 8's transport (<code>qou-8v3k</code>).</p>
+<p>Probe <code>computations/probes/qbeta_5two_route9_bloch_torsion_rationality_probe.py</code>,
+witness <code>computations/qbeta-5two-route9-bloch-torsion-rationality.witness.json</code>,
+6 gates at 40 dps, all pass.</p>
+<h2>Setup</h2>
+<p>Route 8 reduced the sum rule to the totally real cyclotomic point. Put
+<code>w := −y = 1 + 2cos(2πk/7)</code>, so <code>V(−1,y) = 2Li₂(w) + Li₂(−w) + log²w</code>, and the
+target is <code>Σₖ Re V = −π²/2</code>.</p>
+<p><code>w</code> is a root of <strong><code>w³ − 2w² − w + 1 = 0</code></strong>, and</p>
+<pre><code>N(w) = −1,     N(1−w) = −1,     N(1+w) = +1
+</code></pre>
+<p>so <strong><code>w</code>, <code>1−w</code>, <code>1+w</code> are all units</strong> of <code>F = ℚ(ζ₇)⁺</code>.</p>
+<h2>The algebraic key — a ring identity, hence a Lean one-liner</h2>
+<pre><code>(1 − w)²·(1 + w)  =  1 − w − w² + w³  =  w²        using   w³ = 2w² + w − 1
+</code></pre>
+<p>Therefore, for <code>ξ := 2[w] + [−w] ∈ ℤ[F]</code>,</p>
+<pre><code>δ(ξ) = 2·(w ∧ (1−w)) + ((−w) ∧ (1+w)) = w ∧ [(1−w)²(1+w)] = w ∧ w² = 0
+</code></pre>
+<p>in <code>∧²F* ⊗ ℚ</code> (the torsion <code>−1</code> dies on tensoring). <strong>So <code>ξ</code> lies in the Bloch
+group <code>B(F)</code>.</strong> This is elementary and fully formalizable — <code>ring</code> plus the
+minimal polynomial.</p>
+<h2>The classical input</h2>
+<p><code>F = ℚ(ζ₇)⁺</code> is <strong>totally real</strong>, so <code>r₂ = 0</code> and by Borel <code>B(F) ⊗ ℚ = 0</code>: every
+element of <code>B(F)</code> is torsion. The Rogers dilogarithm carries Bloch torsion into
+<code>π²ℚ</code>. Hence</p>
+<pre><code>Σ_σ L(σ(ξ)) ∈ π²ℚ           ← the rationality, PROVED modulo that theorem
+</code></pre>
+<h2>The measurement</h2>
+<pre><code>Σₖ Re[2L(wₖ) + L(−wₖ)] = π²/2       exactly, to 26 digits   (G5)
+Σₖ Re V = Σₖ Re L(ξₖ) − π²          exactly                 (G6)
+</code></pre>
+<p>giving <code>Σₖ Re V = π²/2 − π² = −π²/2</code> ✓, which is Route 8's target and hence the
+sum rule.</p>
+<h2>⚠ What is NOT proved</h2>
+<ol>
+<li><strong>That the rational is exactly <code>1/2</code>.</strong> Rationality is proved; the value is
+verified to 26 digits, not derived. Note <code>π²/2 = 3·L(1)</code>, which is a
+suspiciously clean value for a 3-embedding trace and is probably the tell for
+an explicit five-term / Y-system derivation.</li>
+<li><strong>The <code>−π²</code> branch constant in G6.</strong> A per-embedding formula
+<code>V − L(ξ) = iπ·log[(1−w)/w]</code> was tried and <strong>is FALSE</strong> — it fails at two of
+the three embeddings on branch grounds; only the <em>sum</em> comes out exact. That
+bookkeeping still needs doing properly, and the failed attempt is recorded so
+nobody re-derives it.</li>
+<li>Nothing here is Lean. Toolchain unavailable in this environment (<code>qou-clx8</code>).</li>
+</ol>
+<h2>Why this is nevertheless the qualitative step</h2>
+<p>Every earlier route died on <em>real part vs volume side</em>. The chain is now:</p>
+<pre><code>sum rule  --Route 8-->  cyclotomic identity at Q(zeta_7)+
+          --Route 9-->  L(xi) for xi in B(F), F totally real
+          --Borel-->    L(xi) in pi^2 Q
+          --???-->      L(xi) = pi^2/2
+</code></pre>
+<p>Only the last arrow is open, and it is a <strong>rational-number</strong> question, not a
+transcendence question. That is a different kind of problem from the one this
+bean started with.</p>
+<h2>Next step</h2>
+<p>Pin <code>1/2</code>. Two concrete options:</p>
+<ol>
+<li><strong>Explicit five-term derivation.</strong> Use the Rogers duplication
+<code>L(z²) = 2L(z) + 2L(−z)</code> to rewrite <code>2L(w) + L(−w) = L(w) + ½L(w²)</code>, then
+exploit <code>w² = (1−w)²(1+w)</code> — exactly the shape that generates Y-system
+dilogarithm identities. <strong>Not attempted.</strong></li>
+<li><strong>Torsion order.</strong> Compute the order of <code>ξ</code> in <code>B(F)</code> (equivalently the order
+of the relevant class); torsion of order <code>n</code> bounds the denominator, and a
+finite check then pins the numerator.</li>
+</ol>
+<h2>Refs</h2>
+<ul>
+<li>parent <code>qou-0yqu</code>; builds on <code>qou-8v3k</code> (Route 8)</li>
+<li>siblings <code>qou-r7ml</code> (Route 7, refuted), <code>qou-g2wr</code> (literature closed)</li>
+<li>PR #4658</li>
+</ul>
+<hr>
+<h2>2026-08-07 (later) — the identity is PER-EMBEDDING, and it is a level-7 ladder</h2>
+<p>The trace statement <code>Σₖ = π²/2</code> was weaker than the truth. Each embedding is
+<em>individually</em> a rational multiple of <code>π²</code> (gate <strong>G7</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th><code>wₖ = 1+2cos(2πk/7)</code></th>
+<th><code>Re[2L(wₖ) + L(−wₖ)]</code></th>
+<th>in units of <code>L(1)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>2.246979603717…</code></td>
+<td><code>17·π²/42</code></td>
+<td><code>17/7</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>0.554958132087…</code></td>
+<td><code>5·π²/42</code></td>
+<td><code>5/7</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>−0.801937735805…</code></td>
+<td><code>−1·π²/42</code></td>
+<td><code>−1/7</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verified at 100 dps, residuals <code>~1e-101</code></strong> (<code>0.0</code>, <code>1.4e-101</code>, <code>1.8e-102</code>), and
+the denominator <code>42</code> is <strong>minimal</strong> — scanned all <code>d &#x3C; 400</code> at <code>1e-60</code>.</p>
+<p><code>Σ mₖ = 17 + 5 − 1 = 21</code>, and <code>21/42 = 1/2</code> — which is exactly <code>Σₖ = π²/2</code>, hence
+Route 8's <code>−π²/2</code>, hence the sum rule.</p>
+<p><strong>Denominators of 7 in units of <code>L(1) = π²/6</code> are the signature of level-7
+dilogarithm ladders.</strong> This is no longer an exotic object: it is three explicit
+classical-shaped ladder values.</p>
+<h3>What this changes</h3>
+<p>The Bloch-torsion argument (G2 + <code>F</code> totally real) <strong>proves each of the three
+values lies in <code>π²ℚ</code></strong> — torsion in <code>B(F)</code> gives rationality at <em>every</em> embedding,
+not merely in the trace, so the proved statement is stronger than first written
+above. What remains is only the three <strong>numerators</strong> <code>17, 5, −1</code>.</p>
+<p>So the final open arrow is now three explicit level-7 ladder identities, each of
+a form the five-term relation is built to handle — not one opaque transcendental
+constant.</p>
+<h3>Also confirmed</h3>
+<p>Rogers duplication <code>L(w²) = 2L(w) + 2L(−w)</code> holds exactly per embedding, so
+<code>2L(w) + L(−w) = L(w) + ½L(w²)</code>; and <code>Σₖ Re[L(wₖ) + ½L(wₖ²)] = π²/2</code> likewise.
+Individually, <code>Σ L(w)</code>, <code>Σ L(−w)</code>, <code>Σ L(w²)</code>, <code>Σ L(1±w)</code>, <code>Σ L(1/w)</code>,
+<code>Σ L(w/(w−1))</code>, <code>Σ L(1−1/w)</code> are <strong>all irrational</strong> — the rationality is a
+property of the specific combination <code>2[w] + [−w]</code>, i.e. of the Bloch element,
+which is exactly what the torsion argument predicts.</p>
+<p><strong>Status: verified to 80 dps, unproved.</strong> Nothing stubbed.</p>
+<hr>
+<h2>✅ 2026-08-07 — the algebraic core is now LEAN-PROVED, sorry-free</h2>
+<p><code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code>, compiled against Mathlib
+<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code> on Lean 4.24.0 (toolchain obtained via
+the github mirror — see <code>qou-clx8</code>). <strong>Six theorems, zero <code>sorry</code>, zero <code>axiom</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>theorem</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bloch_poly</code></td>
+<td><code>(1−w)²(1+w) − w² = w³ − 2w² − w + 1</code> <strong>as polynomials</strong> — <code>ring</code></td>
+</tr>
+<tr>
+<td><code>bloch_key</code></td>
+<td>hence <code>(1−w)²(1+w) = w²</code> at any root — <code>linear_combination hw</code></td>
+</tr>
+<tr>
+<td><code>minpoly_one_sub</code></td>
+<td><code>1−w</code> satisfies <code>u³ − u² − 2u + 1</code></td>
+</tr>
+<tr>
+<td><code>minpoly_one_add</code></td>
+<td><code>1+w</code> satisfies <code>v³ − 5v² + 6v − 1</code></td>
+</tr>
+<tr>
+<td><code>prod_one_sub_x_mul</code></td>
+<td>Route 8: <code>∏ⱼ(1 − x·yⱼ) = x</code></td>
+</tr>
+<tr>
+<td><code>prod_x_sub</code></td>
+<td>Route 8: <code>∏ⱼ(x − yⱼ) = x²</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>#print axioms</code> gives <code>[propext, Classical.choice, Quot.sound]</code> — the corpus's
+standard set; <code>prod_one_sub_x_mul</code> and <code>prod_x_sub</code> do not even need
+<code>Classical.choice</code>.</p>
+<p>All are stated over an arbitrary <code>CommRing</code>, with the deformed-curve Vieta
+hypotheses <strong>denominator-cleared</strong>, so no field or <code>x ≠ 0</code> assumption is needed.</p>
+<p><strong>This does not shrink what is open.</strong> It formalizes exactly the steps that need
+no dilogarithm. The rationality argument (Bloch group + Borel) is <strong>not</strong>
+formalizable — see <code>qou-mlbg</code> for the measured Mathlib survey — and the three
+numerators remain unproved. See <code>qou-fivt</code> for the route that avoids Borel.</p>
+<h2>✅ End-to-end composition verified (gate G8)</h2>
+<p>Every other gate checks one link. G8 reconstructs the <strong>original</strong> sum rule from
+the three numerators alone, back through both reductions:</p>
+<pre><code>(Σ mₖ)·π²/42 − π² [Rogers→V] − π² [transport back] = 21/42 − 1 − 1 = −3/2
+</code></pre>
+<p>giving <code>−3π²/2</code> with <strong>residual 0.0</strong>. The two reductions compose; nothing was
+fudged at a seam.</p>
+<h3>✅ Verified IN-TREE (not just in a scratch project)</h3>
+<p>The six theorems were first compiled in a standalone project; that is not the
+same as compiling in this repo. Now done properly:
+<code>lake build QOU.QBeta.FiveTwoCyclotomicBloch</code> in
+<code>folio/quantum-observable-universe/lean</code> → <strong>707 jobs, success</strong>, olean at
+<code>.lake/build/lib/lean/QOU/QBeta/FiveTwoCyclotomicBloch.olean</code>, and <code>#print axioms</code>
+in-tree reproduces <code>[propext, Classical.choice, Quot.sound]</code> (and
+<code>[propext, Quot.sound]</code> for the two Vieta products). Recipe: <code>qou-lnbk</code>.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Round 53 Progress (PR #8193)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>unit_inv_w</code>, <code>unit_inv_one_sub_w</code>, <code>unit_inv_one_add_w</code>, <code>norm_one_sub_w_eq_neg_one</code>, and <code>norm_one_add_w_eq_one</code> to <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoCyclotomicBloch.lean</code> (<code>0 sorry</code>, <code>0</code> vacuity hits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified 80-dps Route 9 Bloch polynomial identity, unit inverses, norms, and per-embedding level-7 Rogers dilogarithm ladder <code>(17, 5, -1)/42</code> in <code>computations/probes/route89_staircase_wpdb_stargram_probe.py</code> (<code>computations/probes/route89-staircase-wpdb-stargram.witness.json</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of PR #8193 (<code>9d88b10b75877699bcfe0134c2f9a3d95a32edf4</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>Bloch-torsion side belongs to the sibling thread "Work dilogarithm and Bloch beans"; not worked here. The latest note above points at batch PR #8193, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
+<h2>2026-11-22 — port of the #8193 Lean (dilog/Bloch thread)</h2>
+<p>The <code>FiveTwoCyclotomicBloch.lean</code> additions of #8193 (unit inverses, Vieta norms, Route 8 identities) are ported verbatim to branch <code>claude/archimedean-limit-endpoints-2026-11-22</code> and check with lean-direct on current main. #8193's <code>Hecke/Staircase.lean</code> part still fails and belongs with the Hecke work; the probe and witness were not ported. Still open: the three level-7 ladder numerators (17, 5, −1). Bean stays open.</p>
+<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<ul>
+<li>Consolidated <code>#9151</code> (<code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+</ul>
+<h2>2026-11-23 Merge Update (Rule 13a Guard)</h2>
+<p>PR #9189 (<code>bdb0f07969a</code>) merged <code>FiveTwoCyclotomicBloch.lean</code> identities; kept open per Rule 13a (level-7 ladder numerators <code>(17, 5, -1)</code> remain open).</p>
+<h2>2026-11-27 — the 5₂ sum rule is PROVED on main; this bean's gap is closed (thread "Define θ_K and prove the 5₂ sum rules")</h2>
+<p>Checked against qou <code>main</code> at <code>4c79801ea</code>. The chain this bean tracks is closed by theorems already on main:</p>
+<table>
+<thead>
+<tr>
+<th>link</th>
+<th>theorem</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the sum rule itself, Σ Re Vⱼ = −3π²/2 at the actual roots of X³ − 2X² + 3X − 1</td>
+<td><code>fiveTwoSaddleSumRule_holds</code>, <code>fiveTwo_sum_V</code>, <code>fiveTwo_saddle_sum_rule</code></td>
+<td><code>QCalculus/FiveTwoComplexPentagon.lean</code></td>
+</tr>
+<tr>
+<td>complex five-term identity on <code>rogersDomain</code></td>
+<td><code>pentagonSum_eq_pi_sq_div_two</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Abel five-term on (0,1) for the corpus <code>rogersL</code></td>
+<td><code>rogersL_fiveTerm</code></td>
+<td><code>MathlibExt/FiveTwoAbelFiveTerm.lean</code></td>
+</tr>
+<tr>
+<td>level-7 numerators (17, 5, −1), unconditional</td>
+<td><code>numerators_of_root</code>, <code>extended_targets</code>, <code>extended_sum</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>extend</code> = Re of the analytic Rogers L (rstq item 4)</td>
+<td><code>extend_eq_re_cRogersL</code></td>
+<td><code>QOU/Nuclear/FiveTwoExtendIdentification.lean</code></td>
+</tr>
+<tr>
+<td>S(π) = −π²/2 assembled</td>
+<td><code>sum_re_deformedV_at_neg_one</code></td>
+<td><code>QOU/Nuclear/FiveTwoLevelSevenAssembly.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>The direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does <strong>not</strong> go through the Route 8 transport, so <code>qou-trns</code>'s envelope theorem and Gap A (<code>qou-glbl</code>) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.</p>
+<p>Build check: rebuilt the cone from source (stale cached oleans replaced, <code>.srcsha</code>-checked) and ran <code>scripts/lean-verify.sh</code>: all six theorems above compile, and <code>#print axioms</code> on each gives <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>Recommendation: mark <code>completed</code> (owner card in the thread). Status left unchanged here per the no-unilateral-closure rule.</p>
+<h2>2026-11-27 — completed (Carl, closure card in thread "Define θ_K and prove the 5₂ sum rules")</h2>
+<p>Closed with the theorem pointers above. <code>qou-trns</code> stays open for the envelope theorem as its own statement.</p>
+
+</section>
+</body>
+</html>

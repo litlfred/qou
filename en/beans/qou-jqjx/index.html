@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nucleon LP instability is an artefact of the retired tr_M(e-) = z^3 weight (qou-jqjx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jqjx",
+  "dcterms:title": "Nucleon LP instability is an artefact of the retired tr_M(e-) = z^3 weight",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-24T20:58:50Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jqjx--nucleon-lp-instability-is-an-artefact-of-the-retir.md"
+  },
+  "dcterms:description": "Found while closing qou-1ngr (gluon stabiliser feasible set), 2026-08-24.\n\n`categorical-proton-properties.md:10` says the bare 9-crossing element B_3 x Delta_3(uud) violates Frobenius positivity and that \"the gluon is strictly required by the LP dual\"; the neutron block quotes tr_M = -0.006 (proton) and -0.132 (neutron) as the depth of that instability. Every one of those numbers comes from `computations/_deprecated/integer-lp-gluon.py` / `integer-lp-gluon.witness.json`, which computes the Markov trace with tr_M(e-) = z^3.\n\nThat weight was retired on 2026-05-19. The canonical value is TR_M[5] = h*z^2 + z (`tools/pyhecke/python/pyhecke/gram.py:220`, see `docs/audits/2026-05-19-trm5-markov-bug.md`), and `fundamental-knots-operator-basis.md` already quotes the corrected 0.551 in its operator table. The bare nucleon NF is dominated by its e- coefficient (~1.0), so the weight change moves tr_M by about +0.43.\n\nRe-running the deprecated producer's own enumeration with only the trace weight swapped (scratch, no witness minted):\n\n  retired  z^3:      proton base tr_M = -0.0059 UNSTABLE ; neutron -0.1322 UNSTABLE\n  corrected h z^2+z: proton base tr_M = +0.4196 STABLE   ; neutron +0.2937 STABLE\n\nIf that holds up, the bare nucleon is already Frobenius-positive under the live convention, no gluon is required at all, and the min-|tr_M| optimum drops to a single sigma_0 at one crossing for both nucleons — which would erase the 2-versus-4 gluon-crossing asymmetry that carries m_n - m_p into CAL-2.\n\nCaveat before acting: the scratch re-run reuses the deprecated script's own construction of the 9-crossing typed element (B_3, then sigma_0 / sigma_1 with -h/2 and -h shifts). If the live corpus builds the typed nucleon differently the base NF differs and the conclusion may not. Task: rebuild the typed nucleon against `pyhecke.gram` (canonical G and TR_M), decide whether the LP instability survives, and either re-witness the gluon selection or withdraw the \"strictly required\" claim.\n\nBlocks: rem:categorical-proton-properties, rem:categorical-neutron-properties, rem:gluon-stabiliser-ledger (its caveat authorNote points here).\n\n\n## Resolved 2026-08-24 — the instability is entirely the retired weight\n\nProbe kept at `computations/probes/nucleon-lp-convention-probe.py` (no witness\nminted; it is a convention comparison, not a corpus number).\n\nMethod answers the bean's own caveat: the typed nucleon is built by the\n**retired script's own construction**, quoted line for line (`B_3`, then\n`sigma_0` / `sigma_1` with the `-h/2` and `-h` shifts; proton lines 141-144,\nneutron 164-168), so the only thing that varies between rows is the convention.\nThe construction is validated by reproducing the corpus's own published numbers\non the retired convention.\n\n| convention | z | tr_M(e-) | proton | neutron |\n|---|---|---|---|---|\n| OLD (retired script) | 1/(sqrt q + 1/sqrt q) | z^3 | **-0.005936** | **-0.132224** |\n| HALF (trace only) | old | h z^2 + z | +0.419562 | +0.293691 |\n| **D (live)** | q^3/(q^2+1) | h z^2 + z | **+0.544370** | **+0.408267** |\n\nRow 1 is the corpus's quoted `-0.006` / `-0.132`, reproduced to the digit. Row 3\nis what `pyhecke.gram` exports and what `computations/universal-ilp.py` consumes\nthrough `hecke_core` — i.e. the corpus's own *cited* live producer is already on\nthis convention while its prose quotes the retired one.\n\n**Every intermediate step is positive too**, which kills the neutron block's\nseparate claim that \"the sigma_0 channel violates Frobenius positivity following\nthe second quark crossing\":\n\n    proton  B_3 +0.998562 -> +0.605510 -> +0.279195 -> +0.544370\n    neutron B_3 +0.998562 -> +0.501130 -> +0.172959 -> +0.408267\n\n### The singular-Gram objection, checked rather than assumed\n\n`gram.py`'s header warns that fixing the trace alone \"drops a singular Gram into\na path with nothing to handle it\", so the HALF row above is exactly the half-fix\nit warns about. Checked directly: under D the Gram has `lambda_min = 3.1e-16`\nagainst a next eigenvalue of 0.753, and the measured null vector matches the\nheader's closed form `(-1/q)^len(w)` to 3.3e-16 with `||G v||_max = 8.3e-17`. A\ngenuine radical.\n\n**It does not reach this verdict.** Frobenius positivity tests `G x >= 0`, and\n`G(x - c v) = G x` exactly when `G v = 0` — the test is already well defined on\nthe quotient. Measured: both nucleons carry a *large* radical component (-0.431,\n-0.530), and projecting it out moves `min(G x)` by 5.6e-17 against margins of\n+0.339 and +0.218. Margin-to-noise 1.1e15 and 6.9e14. The warning is about\ninverting `G`, which this computation never does.\n\n### Consequences, and the one that matters\n\n1. \"The bare 9-crossing element violates Frobenius positivity\" — **false**.\n2. \"The gluon is strictly required by the LP dual\" — **false**; bare is feasible.\n3. The corpus's quoted optima now *lose to doing nothing*: proton `sigma_0.\n   sigma_0` ranks 10/41 at 0.615 against bare 0.544; neutron `L_+.L_-` ranks\n   26/41 at 0.690 against bare 0.408.\n4. **The 4-versus-2 asymmetry is gone.** Under min-|tr_M| the optimum is a\n   single `sigma_0` at ONE crossing for both nucleons (0.339 / 0.218) — ratio\n   1:1. Under the minimum-crossing objective `def:universal-ilp-algorithm`\n   actually states, 0:0. The neutron block says that split \"is what carries the\n   mass split into Q_beta\", so `m_n - m_p` loses its stated mechanism.\n\nNothing is proposed in its place. That is deliberate: the derivation needs\nre-deriving, not patching, and guessing a replacement would repeat the failure\nmode that produced this — a number carried forward past the convention it was\ncomputed in.\n\n### Landed\n\nWithdrawals as `authorNotes` plus struck prose on `rem:categorical-proton-\nproperties` and `rem:categorical-neutron-properties`; `rem:gluon-stabiliser-\nledger`'s open caveat (1) closed with the measurement. Its caveat (2)\n(`qou-v5fp`) is made sharper, not moot: the two objectives no longer disagree\nabout which nucleon needs more gluon, they agree there is no asymmetry — so\nv5fp still needs an answer but can no longer rescue the split either way.\n\n**Not touched.** Quark content, charges, the NF coefficients themselves (the\nHecke multiplication table does not involve `tr_M`, so they are convention-\nindependent), beta decay, and the mass formula's other inputs.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-jqjx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Nucleon LP instability is an artefact of the retired tr_M(e-) = z^3 weight</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jqjx--nucleon-lp-instability-is-an-artefact-of-the-retir.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jqjx--nucleon-lp-instability-is-an-artefact-of-the-retir.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jqjx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T20:58:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while closing qou-1ngr (gluon stabiliser feasible set), 2026-08-24.</p>
+<p><code>categorical-proton-properties.md:10</code> says the bare 9-crossing element B_3 x Delta_3(uud) violates Frobenius positivity and that "the gluon is strictly required by the LP dual"; the neutron block quotes tr_M = -0.006 (proton) and -0.132 (neutron) as the depth of that instability. Every one of those numbers comes from <code>computations/_deprecated/integer-lp-gluon.py</code> / <code>integer-lp-gluon.witness.json</code>, which computes the Markov trace with tr_M(e-) = z^3.</p>
+<p>That weight was retired on 2026-05-19. The canonical value is TR_M[5] = h*z^2 + z (<code>tools/pyhecke/python/pyhecke/gram.py:220</code>, see <code>docs/audits/2026-05-19-trm5-markov-bug.md</code>), and <code>fundamental-knots-operator-basis.md</code> already quotes the corrected 0.551 in its operator table. The bare nucleon NF is dominated by its e- coefficient (~1.0), so the weight change moves tr_M by about +0.43.</p>
+<p>Re-running the deprecated producer's own enumeration with only the trace weight swapped (scratch, no witness minted):</p>
+<p>retired  z^3:      proton base tr_M = -0.0059 UNSTABLE ; neutron -0.1322 UNSTABLE
+corrected h z^2+z: proton base tr_M = +0.4196 STABLE   ; neutron +0.2937 STABLE</p>
+<p>If that holds up, the bare nucleon is already Frobenius-positive under the live convention, no gluon is required at all, and the min-|tr_M| optimum drops to a single sigma_0 at one crossing for both nucleons — which would erase the 2-versus-4 gluon-crossing asymmetry that carries m_n - m_p into CAL-2.</p>
+<p>Caveat before acting: the scratch re-run reuses the deprecated script's own construction of the 9-crossing typed element (B_3, then sigma_0 / sigma_1 with -h/2 and -h shifts). If the live corpus builds the typed nucleon differently the base NF differs and the conclusion may not. Task: rebuild the typed nucleon against <code>pyhecke.gram</code> (canonical G and TR_M), decide whether the LP instability survives, and either re-witness the gluon selection or withdraw the "strictly required" claim.</p>
+<p>Blocks: rem:categorical-proton-properties, rem:categorical-neutron-properties, rem:gluon-stabiliser-ledger (its caveat authorNote points here).</p>
+<h2>Resolved 2026-08-24 — the instability is entirely the retired weight</h2>
+<p>Probe kept at <code>computations/probes/nucleon-lp-convention-probe.py</code> (no witness
+minted; it is a convention comparison, not a corpus number).</p>
+<p>Method answers the bean's own caveat: the typed nucleon is built by the
+<strong>retired script's own construction</strong>, quoted line for line (<code>B_3</code>, then
+<code>sigma_0</code> / <code>sigma_1</code> with the <code>-h/2</code> and <code>-h</code> shifts; proton lines 141-144,
+neutron 164-168), so the only thing that varies between rows is the convention.
+The construction is validated by reproducing the corpus's own published numbers
+on the retired convention.</p>
+<table>
+<thead>
+<tr>
+<th>convention</th>
+<th>z</th>
+<th>tr_M(e-)</th>
+<th>proton</th>
+<th>neutron</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLD (retired script)</td>
+<td>1/(sqrt q + 1/sqrt q)</td>
+<td>z^3</td>
+<td><strong>-0.005936</strong></td>
+<td><strong>-0.132224</strong></td>
+</tr>
+<tr>
+<td>HALF (trace only)</td>
+<td>old</td>
+<td>h z^2 + z</td>
+<td>+0.419562</td>
+<td>+0.293691</td>
+</tr>
+<tr>
+<td><strong>D (live)</strong></td>
+<td>q^3/(q^2+1)</td>
+<td>h z^2 + z</td>
+<td><strong>+0.544370</strong></td>
+<td><strong>+0.408267</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Row 1 is the corpus's quoted <code>-0.006</code> / <code>-0.132</code>, reproduced to the digit. Row 3
+is what <code>pyhecke.gram</code> exports and what <code>computations/universal-ilp.py</code> consumes
+through <code>hecke_core</code> — i.e. the corpus's own <em>cited</em> live producer is already on
+this convention while its prose quotes the retired one.</p>
+<p><strong>Every intermediate step is positive too</strong>, which kills the neutron block's
+separate claim that "the sigma_0 channel violates Frobenius positivity following
+the second quark crossing":</p>
+<pre><code>proton  B_3 +0.998562 -> +0.605510 -> +0.279195 -> +0.544370
+neutron B_3 +0.998562 -> +0.501130 -> +0.172959 -> +0.408267
+</code></pre>
+<h3>The singular-Gram objection, checked rather than assumed</h3>
+<p><code>gram.py</code>'s header warns that fixing the trace alone "drops a singular Gram into
+a path with nothing to handle it", so the HALF row above is exactly the half-fix
+it warns about. Checked directly: under D the Gram has <code>lambda_min = 3.1e-16</code>
+against a next eigenvalue of 0.753, and the measured null vector matches the
+header's closed form <code>(-1/q)^len(w)</code> to 3.3e-16 with <code>||G v||_max = 8.3e-17</code>. A
+genuine radical.</p>
+<p><strong>It does not reach this verdict.</strong> Frobenius positivity tests <code>G x >= 0</code>, and
+<code>G(x - c v) = G x</code> exactly when <code>G v = 0</code> — the test is already well defined on
+the quotient. Measured: both nucleons carry a <em>large</em> radical component (-0.431,
+-0.530), and projecting it out moves <code>min(G x)</code> by 5.6e-17 against margins of
++0.339 and +0.218. Margin-to-noise 1.1e15 and 6.9e14. The warning is about
+inverting <code>G</code>, which this computation never does.</p>
+<h3>Consequences, and the one that matters</h3>
+<ol>
+<li>"The bare 9-crossing element violates Frobenius positivity" — <strong>false</strong>.</li>
+<li>"The gluon is strictly required by the LP dual" — <strong>false</strong>; bare is feasible.</li>
+<li>The corpus's quoted optima now <em>lose to doing nothing</em>: proton <code>sigma_0. sigma_0</code> ranks 10/41 at 0.615 against bare 0.544; neutron <code>L_+.L_-</code> ranks
+26/41 at 0.690 against bare 0.408.</li>
+<li><strong>The 4-versus-2 asymmetry is gone.</strong> Under min-|tr_M| the optimum is a
+single <code>sigma_0</code> at ONE crossing for both nucleons (0.339 / 0.218) — ratio
+1:1. Under the minimum-crossing objective <code>def:universal-ilp-algorithm</code>
+actually states, 0:0. The neutron block says that split "is what carries the
+mass split into Q_beta", so <code>m_n - m_p</code> loses its stated mechanism.</li>
+</ol>
+<p>Nothing is proposed in its place. That is deliberate: the derivation needs
+re-deriving, not patching, and guessing a replacement would repeat the failure
+mode that produced this — a number carried forward past the convention it was
+computed in.</p>
+<h3>Landed</h3>
+<p>Withdrawals as <code>authorNotes</code> plus struck prose on <code>rem:categorical-proton- properties</code> and <code>rem:categorical-neutron-properties</code>; <code>rem:gluon-stabiliser- ledger</code>'s open caveat (1) closed with the measurement. Its caveat (2)
+(<code>qou-v5fp</code>) is made sharper, not moot: the two objectives no longer disagree
+about which nucleon needs more gluon, they agree there is no asymmetry — so
+v5fp still needs an answer but can no longer rescue the split either way.</p>
+<p><strong>Not touched.</strong> Quark content, charges, the NF coefficients themselves (the
+Hecke multiplication table does not involve <code>tr_M</code>, so they are convention-
+independent), beta decay, and the mass formula's other inputs.</p>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10154 (<code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

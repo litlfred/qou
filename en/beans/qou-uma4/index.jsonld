@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uma4",
+  "dcterms:title": "check-sidecars canonical-mass guard: false positive on binding_hbarq_rung_forward_test.py",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T01:27:28Z",
+  "dcterms:modified": "2026-08-23T07:43:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uma4--check-sidecars-canonical-mass-guard-false-positive.md"
+  },
+  "dcterms:description": "Surfaced by running `scripts/check-sidecars.sh` (the mandatory pre-commit\npreflight) on 2026-08-23. **Not a defect in the file — a false positive in the\nguard.** Recorded because a false positive in a *mandatory* preflight costs every\nagent that runs it a triage cycle, and I spent one.\n\n## The hit\n\n    ⚠ canonical-mass status guard: a DEPRECATED absolute-mass figure is cited as live status.\n      computations/binding_hbarq_rung_forward_test.py:30:\n        mass: m_p/(m_e·Vol(𝓑₃)) = ρ_p/ℏ_q² ≈ 258  (ρ_p = linking_weight ≈ 2.53, O(1))\n\nVerified **not mine**: byte-identical on `origin/main`, and present in **zero** of\nmy six branch diffs.\n\n## Why it is a false positive\n\nThe line is not a mass *claim*. Read in context it is one half of a deliberately\n**normalised** comparison, used to argue a scaling separation:\n\n    mass:     m_p/(m_e·Vol(𝓑₃))  = ρ_p/ℏ_q²  ≈ 258\n    binding:  B/(m_e·Vol)        = M_need    ≈ 1 … 7.6\n\nwith the conclusion being about the **ℏ_q → 0 limit** — rest mass is classical\n(survives ℏ_q → 0), nuclear binding is an O(ℏ_q²) quantum correction (vanishes) —\nexplicitly flagged in the source as *\"a statement about ℏ_q→0 SCALING, not a\nmagnitude coincidence\"*. The same docstring is itself a **correction** to an\nearlier over-generalisation (\"CORRECTION to Lane 2: 'binding residuals are\nℏ_q²-suppressed' over-generalised\") and pre-empts the circularity objection.\n\nSo the deprecated `Vol(𝓑₃)·ρ` form appears as a *normalisation for a ratio*, which\nis exactly the legitimate use the guard's own message anticipates: *\"If a hit is a\nlegitimate historical/deprecation mention, add it to ALLOWLIST_SUBSTR.\"*\n\n## The one thing that gives me pause, stated rather than buried\n\n`ρ_p = linking_weight_family_a` **is** the λ_A form AGENTS.md calls a\n\"CODATA-implied FIT\". Using a fitted quantity inside a scaling argument is\ndefensible — the argument turns on the ℏ_q-order, not on λ_A's value — but whether\nthe guard *should* allowlist a fitted input is an author call, not mine. That is\nwhy this bean proposes rather than patches.\n\n## Proposed action (NOT taken here)\n\nAdd the line to `ALLOWLIST_SUBSTR` in the guard, with a comment naming the reason\n(normalisation for an ℏ_q-order comparison, not a mass status claim). Deliberately\nnot done on this branch: it means editing a guard script for a file on nobody's\nactive PR, from a PR about Lean class laws.\n\n## Adjacent, already covered — do not re-open\n\n- `qou-rz8m` — the `authors-note` Lean-coverage staleness the same preflight\n  reports. Already diagnosed as platform tool-version drift and explicitly *not*\n  any branch's doing. I checked before writing anything.\n- `qou-xwet`, `qou-3wqg` — `canonical-mass-table-extended` witness defects.\n  Different subject; the name overlap is only the words \"canonical mass\"."
+}

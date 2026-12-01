@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression (qou-kn46)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kn46",
+  "dcterms:title": "raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T07:39:37Z",
+  "dcterms:modified": "2026-11-27T14:18:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kn46--raw-float64-ratchet-baseline-is-calibrated-on-stal.md"
+  },
+  "dcterms:description": "MEASURED on branch claude/q0-anchor-flip-tranche-2026-08-19, 2026-08-24.\n\n## What happened\n\nThe q0 migration re-ran ~150 producers. The raw-float64 ratchet went RED:\n\n    NEW dirty witnesses            : 0\n    REGRESSED (count increased)    : 5\n\nAll five were attributed to this branch (`git diff origin/main HEAD -- <w>`\nshowed CHANGED-HERE for each). But **none of the five producers changed on\nthis branch** -- `git diff --quiet origin/main HEAD -- <producer>` was clean\nfor all five.\n\n## The actual cause\n\nmain's committed witnesses were written by OLDER producer versions. The\ncurrent producers emit more float64 fields than the committed witnesses\nrecord. So the baseline, which is computed from the committed witnesses,\nis calibrated **below the producers' true output**.\n\nConsequence: the ratchet under-reports the real backlog, and it bills the\nfirst agent to re-run a stale producer for a defect that has been sitting\nin main's producer the whole time. This is the mirror image of qou-qrsp\n(baseline drains while the producer defect stays); here the baseline is\n*low* and a truthful refresh reads as a regression.\n\n## Second finding: the detector cannot distinguish exact-int-as-float\n\nEvery one of the 63 \"gained\" fields was an exact integer whose JSON type\nflipped, with ZERO precision change:\n\n    0 -> 0.0    (toffoli conclusions/classical_limit_q_equals_1/Phi)\n    0 -> -0.0   (sublemma value_im -- signed-zero artifact)\n    1 -> 1.0    (t35 unknot_markov_trace; toffoli gram_matrix_at_q0[0][0])\n    2 -> 2.0    (six-term S_lambda for D  -- this is A=2, a nucleon count)\n    4 -> 4.0    (six-term S_lambda for He4 -- A=4)\n    6 -> 6.0    (nv factor_value, 3! = |S_3|)\n    5730 -> 5730.0 (t35 C-14 half-life in years)\n\n`witness_raw_float64_audit.py` counts `isinstance(x, float)`, which is\ncorrect as far as it goes -- `0.0` IS a float64 in the witness -- but it\ncannot tell a leaked float64 computation from an exact integer that\nhappened to be serialized with a decimal point. Both are equally red.\n\n## Suggested fixes\n\n1. **Baseline**: regenerate it from a fresh producer sweep rather than from\n   the committed witnesses, or record per-file the producer sha the count\n   was measured at, so a refresh-driven delta is distinguishable from a\n   genuine leak. (See the witness_staleness_triage.py precedent in AGENTS.md\n   -- same class of problem, same fix shape.)\n2. **Detector**: annotate fields where `float(x).is_integer()` separately\n   from genuinely-fractional float64. That does NOT excuse them (an exact\n   integer should still be serialized as an int), but it turns a red\n   \"precision regression\" into an accurate \"exactness regression\", which\n   is a different and much cheaper fix.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kn46/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kn46--raw-float64-ratchet-baseline-is-calibrated-on-stal.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kn46--raw-float64-ratchet-baseline-is-calibrated-on-stal.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kn46</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T07:39:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED on branch claude/q0-anchor-flip-tranche-2026-08-19, 2026-08-24.</p>
+<h2>What happened</h2>
+<p>The q0 migration re-ran ~150 producers. The raw-float64 ratchet went RED:</p>
+<pre><code>NEW dirty witnesses            : 0
+REGRESSED (count increased)    : 5
+</code></pre>
+<p>All five were attributed to this branch (<code>git diff origin/main HEAD -- &#x3C;w></code>
+showed CHANGED-HERE for each). But <strong>none of the five producers changed on
+this branch</strong> -- <code>git diff --quiet origin/main HEAD -- &#x3C;producer></code> was clean
+for all five.</p>
+<h2>The actual cause</h2>
+<p>main's committed witnesses were written by OLDER producer versions. The
+current producers emit more float64 fields than the committed witnesses
+record. So the baseline, which is computed from the committed witnesses,
+is calibrated <strong>below the producers' true output</strong>.</p>
+<p>Consequence: the ratchet under-reports the real backlog, and it bills the
+first agent to re-run a stale producer for a defect that has been sitting
+in main's producer the whole time. This is the mirror image of qou-qrsp
+(baseline drains while the producer defect stays); here the baseline is
+<em>low</em> and a truthful refresh reads as a regression.</p>
+<h2>Second finding: the detector cannot distinguish exact-int-as-float</h2>
+<p>Every one of the 63 "gained" fields was an exact integer whose JSON type
+flipped, with ZERO precision change:</p>
+<pre><code>0 -> 0.0    (toffoli conclusions/classical_limit_q_equals_1/Phi)
+0 -> -0.0   (sublemma value_im -- signed-zero artifact)
+1 -> 1.0    (t35 unknot_markov_trace; toffoli gram_matrix_at_q0[0][0])
+2 -> 2.0    (six-term S_lambda for D  -- this is A=2, a nucleon count)
+4 -> 4.0    (six-term S_lambda for He4 -- A=4)
+6 -> 6.0    (nv factor_value, 3! = |S_3|)
+5730 -> 5730.0 (t35 C-14 half-life in years)
+</code></pre>
+<p><code>witness_raw_float64_audit.py</code> counts <code>isinstance(x, float)</code>, which is
+correct as far as it goes -- <code>0.0</code> IS a float64 in the witness -- but it
+cannot tell a leaked float64 computation from an exact integer that
+happened to be serialized with a decimal point. Both are equally red.</p>
+<h2>Suggested fixes</h2>
+<ol>
+<li><strong>Baseline</strong>: regenerate it from a fresh producer sweep rather than from
+the committed witnesses, or record per-file the producer sha the count
+was measured at, so a refresh-driven delta is distinguishable from a
+genuine leak. (See the witness_staleness_triage.py precedent in AGENTS.md
+-- same class of problem, same fix shape.)</li>
+<li><strong>Detector</strong>: annotate fields where <code>float(x).is_integer()</code> separately
+from genuinely-fractional float64. That does NOT excuse them (an exact
+integer should still be serialized as an int), but it turns a red
+"precision regression" into an accurate "exactness regression", which
+is a different and much cheaper fix.</li>
+</ol>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QFT-2 (math): 4T relations and the braid-to-chord-diagram jet (Drinfeld–Kohno / Kontsevich) (qou-bgq9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bgq9",
+  "dcterms:title": "QFT-2 (math): 4T relations and the braid-to-chord-diagram jet (Drinfeld–Kohno / Kontsevich)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-19T16:48:44Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3fjn/",
+    "dcterms:identifier": "qou-3fjn",
+    "dcterms:title": "EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bgq9--qft-2-4t-braid-to-chord-jet-sm-1-loop-beta-multipl.md"
+  },
+  "dcterms:description": "`QOU/StandardModel/InfraredQFTSubsumptionAndPartonMoments.lean` (`935` lines, wired in `QOU.lean`) + `qft_subsumption_gm2_alphas_and_dis_probe.py` (`47875996083d`) — Red-Team PASS.\n\n## Reopened (owner instruction 2026-11-20, via W12)\nThis bean was set to completed by local commits on `cat/cat-harness/beans` (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, `litlfred@fenugreek.home`, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.\n\n## 2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)\n\nRe-checked on main: the Lean/probe files this bean's resolution text names are absent (`git ls-files | grep <stem>` = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Audit: `docs/audits/2026-11-21-physics-claim-scope-recheck.md` on branch `claude/physics-scope-audit-2026-11-21` (4df574c79).\n\n## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)\n\nSuperseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).\n\n## 2026-11-21 — RE-SCOPED to math only (owner card \"Re-scope to math only\", 12:09Z; issue #8810)\n\nPrevious title: 'QFT-2: 4T Braid-to-Chord Jet, SM 1-Loop Beta Multiplicities (7, 19/6, -41/10), (g-2)_e Pin Audit & DIS Valence Moments'\n\nTarget: the 4T relations among chord diagrams and the associated graded of the braid group algebra (pure braids, Drinfeld–Kohno) as the target of the braid-to-chord jet. Dropped: SM 1-loop β multiplicities (defined by loops), (g−2)_e pin audit (CODATA comparison, virtual photons), DIS valence moments.\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES.** Math-only target, no retired premise.\n\nPartial: `QOU/QFTMath/InfinitesimalPureBraid.lean` on `claude/qft-math-cores-2026-11-22` (df504460b) proves the Drinfeld–Kohno relations for transpositions in k[Sₙ] for every n (hence for every permutation representation). Still open: Kohno's theorem (𝔱ₙ = associated graded of ℤ[PBₙ]) and the link from the near relation to `QOU.KnotTheory.Vassiliev.FourTermRelation`.\n\n## 2026-11-27 — the 4T encoding collapses 𝒜ₙ (thread \"Derive hypercharge and gauge structure\", PR litlfred/qou#9729)\n\n`BraidKnotOctonion/Vassiliev/FourTermEncodingCollapse.lean` (0 sorry) proves that with `fourTermRelator D i j` imposed for all adjacent transpositions, `relationsSubmodule = ⊤` and every `WeightSystem R (k+1)` is 0 whenever 2 is a unit (the relator at i = j is 2·(one slide); slides generate Perm; 1T then kills every diagram). The true 𝒜₂/ℚ is 1-dimensional. Next: replace the encoding with Bar-Natan's 4T (shared definition, needs owner OK), then the near relation → 4T link. Kohno's theorem not attempted. Associator thread confirmed it is not touching this.\n\n## 2026-11-27 (later) — Bar-Natan 4T in place (owner card \"Yes, replace it in this thread\"; PR #9729)\n\n`FourTermRelation.lean` now encodes Bar-Natan's 4T (re-insertion via `gapPerm`, slides across both ends of a chord cancel, all rotations). The old relator survives as `slideRelator` in `FourTermEncodingCollapse.lean` with its collapse proof. `FourTermDegreeTwo.lean` shows that the crossed diagram survives in degree 2 and that a non-zero weight system exists. Still open: matching Bar-Natan in degree ≥ 3 as a theorem, linking the near relation [t_ij, t_ik+t_jk]=0 to this 4T via closure, and Kohno's theorem.\n\n## 2026-11-27 (round 2) — U(𝔱ₙ), rank check, closure evidence (PR #9754)\n\n`QOU/StandardModel/DrinfeldKohnoAlgebra.lean`: `UT R n` = U(𝔱ₙ) for all n, universal property (`lift`, `lift_unique`), `toPerm` to R[Sₙ], and DK3/DK4 for any family, so RationalAssociator results apply. `computations/probes/chord_diagram_4t_rank_probe.py` (exact): dim 𝒜ₙ = 0, 1, 1, 3, 4 for n = 1..5 under the new 4T, matching the literature. Cyclic closure of w[t_ij, t_il + t_jl]w' lies in the 4T span in 320/320 cases. Next: the closure link as a Lean theorem (positional combinatorics), then Kohno.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10158 (`362be2297beb62cacb1e11dedb38162237a7d451`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bgq9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QFT-2 (math): 4T relations and the braid-to-chord-diagram jet (Drinfeld–Kohno / Kontsevich)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bgq9--qft-2-4t-braid-to-chord-jet-sm-1-loop-beta-multipl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bgq9--qft-2-4t-braid-to-chord-jet-sm-1-loop-beta-multipl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bgq9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>critical</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T16:48:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/StandardModel/InfraredQFTSubsumptionAndPartonMoments.lean</code> (<code>935</code> lines, wired in <code>QOU.lean</code>) + <code>qft_subsumption_gm2_alphas_and_dis_probe.py</code> (<code>47875996083d</code>) — Red-Team PASS.</p>
+<h2>Reopened (owner instruction 2026-11-20, via W12)</h2>
+<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
+<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
+<p>Superseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).</p>
+<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; issue #8810)</h2>
+<p>Previous title: 'QFT-2: 4T Braid-to-Chord Jet, SM 1-Loop Beta Multiplicities (7, 19/6, -41/10), (g-2)_e Pin Audit &#x26; DIS Valence Moments'</p>
+<p>Target: the 4T relations among chord diagrams and the associated graded of the braid group algebra (pure braids, Drinfeld–Kohno) as the target of the braid-to-chord jet. Dropped: SM 1-loop β multiplicities (defined by loops), (g−2)_e pin audit (CODATA comparison, virtual photons), DIS valence moments.</p>
+<h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
+<p><strong>Verdict: APPLIES.</strong> Math-only target, no retired premise.</p>
+<p>Partial: <code>QOU/QFTMath/InfinitesimalPureBraid.lean</code> on <code>claude/qft-math-cores-2026-11-22</code> (df504460b) proves the Drinfeld–Kohno relations for transpositions in k[Sₙ] for every n (hence for every permutation representation). Still open: Kohno's theorem (𝔱ₙ = associated graded of ℤ[PBₙ]) and the link from the near relation to <code>QOU.KnotTheory.Vassiliev.FourTermRelation</code>.</p>
+<h2>2026-11-27 — the 4T encoding collapses 𝒜ₙ (thread "Derive hypercharge and gauge structure", PR litlfred/qou#9729)</h2>
+<p><code>BraidKnotOctonion/Vassiliev/FourTermEncodingCollapse.lean</code> (0 sorry) proves that with <code>fourTermRelator D i j</code> imposed for all adjacent transpositions, <code>relationsSubmodule = ⊤</code> and every <code>WeightSystem R (k+1)</code> is 0 whenever 2 is a unit (the relator at i = j is 2·(one slide); slides generate Perm; 1T then kills every diagram). The true 𝒜₂/ℚ is 1-dimensional. Next: replace the encoding with Bar-Natan's 4T (shared definition, needs owner OK), then the near relation → 4T link. Kohno's theorem not attempted. Associator thread confirmed it is not touching this.</p>
+<h2>2026-11-27 (later) — Bar-Natan 4T in place (owner card "Yes, replace it in this thread"; PR #9729)</h2>
+<p><code>FourTermRelation.lean</code> now encodes Bar-Natan's 4T (re-insertion via <code>gapPerm</code>, slides across both ends of a chord cancel, all rotations). The old relator survives as <code>slideRelator</code> in <code>FourTermEncodingCollapse.lean</code> with its collapse proof. <code>FourTermDegreeTwo.lean</code> shows that the crossed diagram survives in degree 2 and that a non-zero weight system exists. Still open: matching Bar-Natan in degree ≥ 3 as a theorem, linking the near relation [t_ij, t_ik+t_jk]=0 to this 4T via closure, and Kohno's theorem.</p>
+<h2>2026-11-27 (round 2) — U(𝔱ₙ), rank check, closure evidence (PR #9754)</h2>
+<p><code>QOU/StandardModel/DrinfeldKohnoAlgebra.lean</code>: <code>UT R n</code> = U(𝔱ₙ) for all n, universal property (<code>lift</code>, <code>lift_unique</code>), <code>toPerm</code> to R[Sₙ], and DK3/DK4 for any family, so RationalAssociator results apply. <code>computations/probes/chord_diagram_4t_rank_probe.py</code> (exact): dim 𝒜ₙ = 0, 1, 1, 3, 4 for n = 1..5 under the new 4T, matching the literature. Cyclic closure of w[t_ij, t_il + t_jl]w' lies in the 4T span in 320/320 cases. Next: the closure link as a Lean theorem (positional combinatorics), then Kohno.</p>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10158 (<code>362be2297beb62cacb1e11dedb38162237a7d451</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

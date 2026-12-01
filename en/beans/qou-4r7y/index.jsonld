@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4r7y",
+  "dcterms:title": "q-CLT: truncated cumulant sums converge to the log-mgf of exp(−βS_n)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qc3e/",
+    "dcterms:identifier": "qou-qc3e",
+    "dcterms:title": "Error-controlled averaging for tr_M at many strands: cumulant linearity, cited Berry-Esseen, transfer matrix"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4r7y--q-clt-truncated-cumulant-sums-converge-to-the-lo.md"
+  },
+  "dcterms:description": "#10474 proves truncated cumulant sums are affine (kap_affine_sharp); the passage to the full log of the transfer-matrix sum is open.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nConvergence proved or a counterexample given."
+}

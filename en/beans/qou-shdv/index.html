@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI (qou-shdv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-shdv",
+  "dcterms:title": "MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-09T16:00:00Z",
+  "dcterms:modified": "2026-11-29T10:15:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-shdv--the-three-branch-stack-shares-files-and-two-have-diverged.md"
+  },
+  "dcterms:description": "## Why this exists\n\n**Files duplicated across a stack are invisible to per-PR CI by construction.**\nEach PR's checks run against its own tree, so a file that two branches both\ncarry is validated twice against two possibly-different contents, and *neither*\nrun can see the difference. This has already bitten twice this session — the\n`lean-content-siblings.yml` workflow diverged, and one copy was textually broken\nwith a note spliced mid-sentence.\n\nThis bean is the **measurement**, so the divergence set stops being rediscovered\nby accident.\n\n## The stack\n\n| branch | role |\n|---|---|\n| `claude/fivetwo-level7-ladder-numerators` | the 5₂ saddle sum-rule lane |\n| `claude/mathlibext-dilog-continuation-ift` | Li₂ continuation + scalar IFT (**owns** the shared `MathlibExt` dilog files) |\n| `claude/probe-float64-and-orphan-gates` | the float64 / orphan gates (**owns** `scripts/probe-float64-guard.py`) |\n\nMeasured against `origin/main` at **`2c341838b4`**, 2026-08-09.\n\n## The shared sets\n\n**5₂ lane ∩ dilog/IFT lane — 13 files.** 11 byte-identical, 2 differ:\n\n| file | state |\n|---|---|\n| `QOU.lean` | **differs, by design.** The 5₂ lane's copy carries the whole 5₂ import block plus `ComplexDilogarithmOnCut` / `ComplexDilogarithmInversion`, which exist only on that branch. The sibling's copy is a proper subset — not a divergence, a prefix. |\n| `MathlibExt/ComplexDilogarithmLanden.lean` | **genuinely diverged.** The 5₂ lane is ahead by `92cba32697`, which drops the unused `ht : t ≤ 0` from `continuousOn_landenCombo_ofReal` and updates its caller. The sibling still carries both. |\n\n**5₂ lane ∩ gates lane — 11 files**, all beans / workflows / gate scripts, none\ntouched by this session's Lean work.\n\n## Is the Landen divergence dangerous? No — and here is why, so nobody \"fixes\" it\n\nBoth merge orders are clean, and the reason is that the signature change and its\n**caller are in the same file**:\n\n* sibling merges first → main has the `ht` version; the 5₂ lane is the only side\n  that changed it from the common ancestor, so its version wins, self-consistent;\n* 5₂ lane merges first → main has the `ht`-free version; the sibling changed\n  nothing, so main's version wins.\n\n⚠ **The actual risk is a well-meaning second fix.** `continuousOn_landenCombo_ofReal`\nemits an unused-hypothesis warning on the sibling branch, and it is exactly the\nkind of warning a reviewer clears in passing. If the sibling drops `ht`\n*independently*, both sides have changed the same hunk and the merge conflicts\nfor the first time. Recorded here so that fix is recognised as already done\nrather than still needed.\n\n## What this does NOT license\n\nThe git constraint on these sessions is **never push to a branch other than the\ndesignated one**. So the divergence is *recorded*, not repaired across branches:\nthe 5₂ lane cannot push the Landen cleanup onto the sibling, and the sibling\ncannot pull it. Whoever merges second inherits the resolution for free.\n\n## Re-measure with\n\n```sh\ngit fetch origin main:refs/remotes/origin/main\ngit fetch origin <sibling>:refs/remotes/origin/<sibling>   # the colon form is required —\n                                                           # plain `git fetch origin <b>` creates\n                                                           # no tracking ref in this clone, and\n                                                           # merge-tree then reports a bogus CONFLICT\ncomm -12 <(git diff --name-only origin/main...HEAD | sort) \\\n         <(git diff --name-only origin/main...origin/<sibling> | sort)\n# then, per shared file:\ngit diff --quiet HEAD origin/<sibling> -- <file> && echo IDENTICAL || echo DIFFERS\n```\n\n## Refs\n\n* `qou-glbl` (the lane that surfaced it), `qou-orph`, `qou-f64g`\n* Prior instances: `lean-content-siblings.yml` (twice)\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): A point-in-time measurement (2026-08-09, against main 2c341838b4) of a 3-branch stack (claude/fivetwo-level7-ladder-numerators, mathlibext-dilog-continuation-ift, probe-float64-and-orphan-gates). Both divergences are judged benign in the bean. More than 3 months and thousands of main commits later the stack is merged or abandoned, and the FAST MERGES ruling (2026-11-27) removed per-PR CI gating.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-shdv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-shdv--the-three-branch-stack-shares-files-and-two-have-diverged.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-shdv--the-three-branch-stack-shares-files-and-two-have-diverged.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-shdv</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T16:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:15:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why this exists</h2>
+<p><strong>Files duplicated across a stack are invisible to per-PR CI by construction.</strong>
+Each PR's checks run against its own tree, so a file that two branches both
+carry is validated twice against two possibly-different contents, and <em>neither</em>
+run can see the difference. This has already bitten twice this session — the
+<code>lean-content-siblings.yml</code> workflow diverged, and one copy was textually broken
+with a note spliced mid-sentence.</p>
+<p>This bean is the <strong>measurement</strong>, so the divergence set stops being rediscovered
+by accident.</p>
+<h2>The stack</h2>
+<table>
+<thead>
+<tr>
+<th>branch</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude/fivetwo-level7-ladder-numerators</code></td>
+<td>the 5₂ saddle sum-rule lane</td>
+</tr>
+<tr>
+<td><code>claude/mathlibext-dilog-continuation-ift</code></td>
+<td>Li₂ continuation + scalar IFT (<strong>owns</strong> the shared <code>MathlibExt</code> dilog files)</td>
+</tr>
+<tr>
+<td><code>claude/probe-float64-and-orphan-gates</code></td>
+<td>the float64 / orphan gates (<strong>owns</strong> <code>scripts/probe-float64-guard.py</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Measured against <code>origin/main</code> at <strong><code>2c341838b4</code></strong>, 2026-08-09.</p>
+<h2>The shared sets</h2>
+<p><strong>5₂ lane ∩ dilog/IFT lane — 13 files.</strong> 11 byte-identical, 2 differ:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.lean</code></td>
+<td><strong>differs, by design.</strong> The 5₂ lane's copy carries the whole 5₂ import block plus <code>ComplexDilogarithmOnCut</code> / <code>ComplexDilogarithmInversion</code>, which exist only on that branch. The sibling's copy is a proper subset — not a divergence, a prefix.</td>
+</tr>
+<tr>
+<td><code>MathlibExt/ComplexDilogarithmLanden.lean</code></td>
+<td><strong>genuinely diverged.</strong> The 5₂ lane is ahead by <code>92cba32697</code>, which drops the unused <code>ht : t ≤ 0</code> from <code>continuousOn_landenCombo_ofReal</code> and updates its caller. The sibling still carries both.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5₂ lane ∩ gates lane — 11 files</strong>, all beans / workflows / gate scripts, none
+touched by this session's Lean work.</p>
+<h2>Is the Landen divergence dangerous? No — and here is why, so nobody "fixes" it</h2>
+<p>Both merge orders are clean, and the reason is that the signature change and its
+<strong>caller are in the same file</strong>:</p>
+<ul>
+<li>sibling merges first → main has the <code>ht</code> version; the 5₂ lane is the only side
+that changed it from the common ancestor, so its version wins, self-consistent;</li>
+<li>5₂ lane merges first → main has the <code>ht</code>-free version; the sibling changed
+nothing, so main's version wins.</li>
+</ul>
+<p>⚠ <strong>The actual risk is a well-meaning second fix.</strong> <code>continuousOn_landenCombo_ofReal</code>
+emits an unused-hypothesis warning on the sibling branch, and it is exactly the
+kind of warning a reviewer clears in passing. If the sibling drops <code>ht</code>
+<em>independently</em>, both sides have changed the same hunk and the merge conflicts
+for the first time. Recorded here so that fix is recognised as already done
+rather than still needed.</p>
+<h2>What this does NOT license</h2>
+<p>The git constraint on these sessions is <strong>never push to a branch other than the
+designated one</strong>. So the divergence is <em>recorded</em>, not repaired across branches:
+the 5₂ lane cannot push the Landen cleanup onto the sibling, and the sibling
+cannot pull it. Whoever merges second inherits the resolution for free.</p>
+<h2>Re-measure with</h2>
+<pre><code class="language-sh">git fetch origin main:refs/remotes/origin/main
+git fetch origin &#x3C;sibling>:refs/remotes/origin/&#x3C;sibling>   # the colon form is required —
+                                                           # plain `git fetch origin &#x3C;b>` creates
+                                                           # no tracking ref in this clone, and
+                                                           # merge-tree then reports a bogus CONFLICT
+comm -12 &#x3C;(git diff --name-only origin/main...HEAD | sort) \
+         &#x3C;(git diff --name-only origin/main...origin/&#x3C;sibling> | sort)
+# then, per shared file:
+git diff --quiet HEAD origin/&#x3C;sibling> -- &#x3C;file> &#x26;&#x26; echo IDENTICAL || echo DIFFERS
+</code></pre>
+<h2>Refs</h2>
+<ul>
+<li><code>qou-glbl</code> (the lane that surfaced it), <code>qou-orph</code>, <code>qou-f64g</code></li>
+<li>Prior instances: <code>lean-content-siblings.yml</code> (twice)</li>
+</ul>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+<h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
+<p>Evidence (checked on main 84c93f9fc): A point-in-time measurement (2026-08-09, against main 2c341838b4) of a 3-branch stack (claude/fivetwo-level7-ladder-numerators, mathlibext-dilog-continuation-ift, probe-float64-and-orphan-gates). Both divergences are judged benign in the bean. More than 3 months and thousands of main commits later the stack is merged or abandoned, and the FAST MERGES ruling (2026-11-27) removed per-PR CI gating.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

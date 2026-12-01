@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padding ratchet: 2 NEW non-baselined float64-padded witnesses (casimir-q-zeta-probe, rho-k-h3a-lp-dual) (qou-1v29)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1v29",
+  "dcterms:title": "Padding ratchet: 2 NEW non-baselined float64-padded witnesses (casimir-q-zeta-probe, rho-k-h3a-lp-dual)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T09:21:12Z",
+  "dcterms:modified": "2026-09-07T11:12:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1v29--padding-ratchet-2-new-non-baselined-float64-padded.md"
+  },
+  "dcterms:description": "Found incidentally on 2026-09-07 while running `scripts/precision-gates.sh` before a\ncommit for bean `qou-igjo`. **Not caused by that change** — the gate run regenerated\n`computations/witness-float64-padding-audit.witness.json`, which is a contended\ntree-measuring audit that must not be committed from a feature branch (bean\n`qou-v0t8`), so the regenerated file was reverted and only this record kept.\n\nThe audit moved:\n\n    occurrences        22 -> 24\n    distinct_values    18 -> 20\n    files               7 ->  9\n    live_files          2 ->  4\n    new_not_baselined  10 -> 12\n\nThe two NEW non-baselined entries:\n\n| witness | field | stored | real |\n|---|---|---|---|\n| `computations/probes/casimir-q-zeta-probe.witness.json` | `parameters.substrate_q` | `1.10997858275138083783417641825508326292037963867187500000000` | `1.1099785827513808` |\n| `computations/rho-k-h3a-lp-dual.witness.json` | `parameters.m_n_MeV` | `939.5654217899999594010296277701854705810546875` | `939.56542179` |\n\nBoth are the textbook signature the padding audit exists for: a float64 serialized far\npast ~17 digits so the binary-expansion tail reads as measured precision. `m_n_MeV`\nis especially clear — the neutron mass is a CODATA input known to 9 decimals and is\nstored to 46, of which 37 are an artifact of the double.\n\n**Fix at the producer**, per the audit's own instruction: do not baseline these and do\nnot hand-edit the numbers. Each is a `parameters` field, so the producer is passing a\nPython float into the serializer instead of an `mpf` built from the literal, or instead\nof the literal string.\n\nDistinct from `qou-5sg8` (`categorical-bypass-volmatch-demo`) and `qou-txru`\n(`chi_sym_alt_closed_form`), which name different files.\n\n\n\n---\n\n## Fixed 2026-09-07 — both are ONE root cause: import-time dps\n\nNeither was a bad literal. Both producers hold the right value and lose it on the\nway out.\n\n### 1. `casimir-q-zeta-probe` — imported the float64 twin of q_0\n\n`q_parameter` carries q_0 as a **70-digit decimal string** and exposes it twice:\n\n    Q    = float(_d[\"q\"])   # float64\n    Q_MP = mpf(_d[\"q\"])     # the full value\n\nThe probe did `from q_parameter import Q` then `q = mpf(Q)`, which lifts the\n**double's binary expansion**; `fmt()` then serialized it at 60 dps. The two\ndiverge at digit 17:\n\n    mpf(Q) = 1.109978582751380 837834176418255083262920379638671875   <- committed\n    Q_MP   = 1.109978582751380 807591669095610768879874499121873577636 <- true\n\n**Fix:** import `Q_MP`. The witness now carries the true q_0 to all 50 digits.\nDownstream values moved from digit ~17 onward — a precision improvement, not a\nresult change; the leading 16 digits and every assertion are unchanged.\n\n### 2. `rho-k-h3a-lp-dual` — constants imported ABOVE `set_compute_dps()`\n\n`experimental_constants` is imported at line 83; `set_compute_dps()` runs at line\n87. So the mpf constants are built while `mp.dps` is still mpmath's default 15 —\nthey hold 53 bits — and are later serialized at 50 dps, emitting the dyadic tail.\nReproduced bit-for-bit:\n\n    import at dps 15, render at dps 50  ->  939.5654217899999594010296277701854705810546875\n    the committed witness value          ->  939.5654217899999594010296277701854705810546875\n\n`m_n_derived_3input` is the visible one because it is a **sum** of three such\nvalues, so the error compounds into the 14th digit instead of the 50th.\n\n**Fix:** serialize with `str_at_true_precision` (already imported at line 69,\njust unused here) instead of `str`. Its test is exact and per value — an mpf\nequal to its own float64 holds 53 bits and nothing more — so it shortened\n`m_n_MeV` to `939.56542179` and correctly left `M_codata_MeV`, `m_e_MeV` and\n`m_p_MeV` untouched, because those genuinely carry more than 53 bits.\n\nMoving `set_compute_dps()` above the imports would fix the root cause for every\nconsumer, but it changes the precision of shared constants across the corpus and\nso belongs in its own change, not here.\n\n### Measured\n\nPadding audit, flagged witness files: **10 -> 8**, exactly these two removed and\nnothing else moved (before/after run on the same tree). `probe-float64-guard`\nreports 25 hits in these two files both before and after — all pre-existing\n`float(...)`/numpy/scipy lines, none on a changed line.\n\n**Not addressed:** `rho-k-h3a-lp-dual` carries 67 raw float64 from the LP\nsolver's solution vector, unchanged by this fix and identical to what was already\ncommitted. That is the raw-float64 backlog, not padding.\n\n`clarabel==0.11.1` was installed in this container before regenerating, so the\nLP-dual witness records the same solver as the committed copy rather than\ndegrading its environment block (the witness guard refuses the weaker record)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1v29/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Padding ratchet: 2 NEW non-baselined float64-padded witnesses (casimir-q-zeta-probe, rho-k-h3a-lp-dual)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1v29--padding-ratchet-2-new-non-baselined-float64-padded.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1v29--padding-ratchet-2-new-non-baselined-float64-padded.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1v29</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T09:21:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T11:12:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found incidentally on 2026-09-07 while running <code>scripts/precision-gates.sh</code> before a
+commit for bean <code>qou-igjo</code>. <strong>Not caused by that change</strong> — the gate run regenerated
+<code>computations/witness-float64-padding-audit.witness.json</code>, which is a contended
+tree-measuring audit that must not be committed from a feature branch (bean
+<code>qou-v0t8</code>), so the regenerated file was reverted and only this record kept.</p>
+<p>The audit moved:</p>
+<pre><code>occurrences        22 -> 24
+distinct_values    18 -> 20
+files               7 ->  9
+live_files          2 ->  4
+new_not_baselined  10 -> 12
+</code></pre>
+<p>The two NEW non-baselined entries:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>field</th>
+<th>stored</th>
+<th>real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/probes/casimir-q-zeta-probe.witness.json</code></td>
+<td><code>parameters.substrate_q</code></td>
+<td><code>1.10997858275138083783417641825508326292037963867187500000000</code></td>
+<td><code>1.1099785827513808</code></td>
+</tr>
+<tr>
+<td><code>computations/rho-k-h3a-lp-dual.witness.json</code></td>
+<td><code>parameters.m_n_MeV</code></td>
+<td><code>939.5654217899999594010296277701854705810546875</code></td>
+<td><code>939.56542179</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both are the textbook signature the padding audit exists for: a float64 serialized far
+past ~17 digits so the binary-expansion tail reads as measured precision. <code>m_n_MeV</code>
+is especially clear — the neutron mass is a CODATA input known to 9 decimals and is
+stored to 46, of which 37 are an artifact of the double.</p>
+<p><strong>Fix at the producer</strong>, per the audit's own instruction: do not baseline these and do
+not hand-edit the numbers. Each is a <code>parameters</code> field, so the producer is passing a
+Python float into the serializer instead of an <code>mpf</code> built from the literal, or instead
+of the literal string.</p>
+<p>Distinct from <code>qou-5sg8</code> (<code>categorical-bypass-volmatch-demo</code>) and <code>qou-txru</code>
+(<code>chi_sym_alt_closed_form</code>), which name different files.</p>
+<hr>
+<h2>Fixed 2026-09-07 — both are ONE root cause: import-time dps</h2>
+<p>Neither was a bad literal. Both producers hold the right value and lose it on the
+way out.</p>
+<h3>1. <code>casimir-q-zeta-probe</code> — imported the float64 twin of q_0</h3>
+<p><code>q_parameter</code> carries q_0 as a <strong>70-digit decimal string</strong> and exposes it twice:</p>
+<pre><code>Q    = float(_d["q"])   # float64
+Q_MP = mpf(_d["q"])     # the full value
+</code></pre>
+<p>The probe did <code>from q_parameter import Q</code> then <code>q = mpf(Q)</code>, which lifts the
+<strong>double's binary expansion</strong>; <code>fmt()</code> then serialized it at 60 dps. The two
+diverge at digit 17:</p>
+<pre><code>mpf(Q) = 1.109978582751380 837834176418255083262920379638671875   &#x3C;- committed
+Q_MP   = 1.109978582751380 807591669095610768879874499121873577636 &#x3C;- true
+</code></pre>
+<p><strong>Fix:</strong> import <code>Q_MP</code>. The witness now carries the true q_0 to all 50 digits.
+Downstream values moved from digit ~17 onward — a precision improvement, not a
+result change; the leading 16 digits and every assertion are unchanged.</p>
+<h3>2. <code>rho-k-h3a-lp-dual</code> — constants imported ABOVE <code>set_compute_dps()</code></h3>
+<p><code>experimental_constants</code> is imported at line 83; <code>set_compute_dps()</code> runs at line
+87. So the mpf constants are built while <code>mp.dps</code> is still mpmath's default 15 —
+they hold 53 bits — and are later serialized at 50 dps, emitting the dyadic tail.
+Reproduced bit-for-bit:</p>
+<pre><code>import at dps 15, render at dps 50  ->  939.5654217899999594010296277701854705810546875
+the committed witness value          ->  939.5654217899999594010296277701854705810546875
+</code></pre>
+<p><code>m_n_derived_3input</code> is the visible one because it is a <strong>sum</strong> of three such
+values, so the error compounds into the 14th digit instead of the 50th.</p>
+<p><strong>Fix:</strong> serialize with <code>str_at_true_precision</code> (already imported at line 69,
+just unused here) instead of <code>str</code>. Its test is exact and per value — an mpf
+equal to its own float64 holds 53 bits and nothing more — so it shortened
+<code>m_n_MeV</code> to <code>939.56542179</code> and correctly left <code>M_codata_MeV</code>, <code>m_e_MeV</code> and
+<code>m_p_MeV</code> untouched, because those genuinely carry more than 53 bits.</p>
+<p>Moving <code>set_compute_dps()</code> above the imports would fix the root cause for every
+consumer, but it changes the precision of shared constants across the corpus and
+so belongs in its own change, not here.</p>
+<h3>Measured</h3>
+<p>Padding audit, flagged witness files: <strong>10 -> 8</strong>, exactly these two removed and
+nothing else moved (before/after run on the same tree). <code>probe-float64-guard</code>
+reports 25 hits in these two files both before and after — all pre-existing
+<code>float(...)</code>/numpy/scipy lines, none on a changed line.</p>
+<p><strong>Not addressed:</strong> <code>rho-k-h3a-lp-dual</code> carries 67 raw float64 from the LP
+solver's solution vector, unchanged by this fix and identical to what was already
+committed. That is the raw-float64 backlog, not padding.</p>
+<p><code>clarabel==0.11.1</code> was installed in this container before regenerating, so the
+LP-dual witness records the same solver as the committed copy rather than
+degrading its environment block (the witness guard refuses the weaker record).</p>
+
+</section>
+</body>
+</html>

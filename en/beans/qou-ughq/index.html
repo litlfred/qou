@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0) (qou-ughq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ughq",
+  "dcterms:title": "Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T06:48:04Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ughq--fallback-block-resolve-the-bond-over-h-2s-two-wenz.md"
+  },
+  "dcterms:description": "**FALLBACK.** Opened 2026-09-04 alongside `qou-oooq` (tower) and `qou-onfk`\n(saturation), to be picked up only if those fail.\n\n`H_2` under convention D has exactly two blocks, `(2)` and `(1,1)` — symmetric\nand antisymmetric. That is precisely the `3S1` / `1S0` split: Pauli lets\nidentical nucleons use only one channel, while `pn` can use both. The current\nbond constant Wenzl-averages over them,\n\n    tr_2(sigma + d) = w+ (q + d) + w- (-1/q + d),   w+ = [3]_q/([3]_q+1),\n\ncollapsing the channel structure into a scalar. The relaxation keeps a 2-vector\nper bond instead.\n\nThe two blocks order OPPOSITELY in `d` (block `(2)` gives `q + d`, block `(1,1)`\ngives `-1/q + d`), so the freedom to put `pn` at an extreme genuinely exists\nhere, unlike in the averaged scalar.\n\n## Why it is a fallback and not the lead\n\n**The Wenzl weights are what make the functional a Markov trace.** Dropping them\nvery likely forfeits the Markov property, and with it every link-invariant\nstatement in the corpus — the connected-sum theorem, Jones factorisation, the\nwhole `qou-m3sh` arc. That is a large price for an isospin channel, and it\nshould only be paid if `qou-oooq` and `qou-onfk` both fail.\n\n- [ ] Determine whether a block-resolved bond can preserve the Markov property\n      at all, or whether the two are strictly incompatible. If incompatible,\n      close this bean negative immediately — the price is not payable.\n- [ ] Only if compatible: check whether `pn` can be made extremal.\n\n## Implementation & Witness Progress (PR #8261)\n- Branch: `qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4` (`215564fea0bbd17193637e08e9f87df6e0ac73b7`), PR: `litlfred/qou#8261`\n- Lean 4 module: `folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean` (0 sorry, 0 axioms, 0 vacuity findings)\n- Probe & witness: `computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py` -> `computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json` (`allPassed: true`, `scriptHash: 6d6a6f5a2d13`, `scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ughq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ughq--fallback-block-resolve-the-bond-over-h-2s-two-wenz.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ughq--fallback-block-resolve-the-bond-over-h-2s-two-wenz.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ughq</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T06:48:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>FALLBACK.</strong> Opened 2026-09-04 alongside <code>qou-oooq</code> (tower) and <code>qou-onfk</code>
+(saturation), to be picked up only if those fail.</p>
+<p><code>H_2</code> under convention D has exactly two blocks, <code>(2)</code> and <code>(1,1)</code> — symmetric
+and antisymmetric. That is precisely the <code>3S1</code> / <code>1S0</code> split: Pauli lets
+identical nucleons use only one channel, while <code>pn</code> can use both. The current
+bond constant Wenzl-averages over them,</p>
+<pre><code>tr_2(sigma + d) = w+ (q + d) + w- (-1/q + d),   w+ = [3]_q/([3]_q+1),
+</code></pre>
+<p>collapsing the channel structure into a scalar. The relaxation keeps a 2-vector
+per bond instead.</p>
+<p>The two blocks order OPPOSITELY in <code>d</code> (block <code>(2)</code> gives <code>q + d</code>, block <code>(1,1)</code>
+gives <code>-1/q + d</code>), so the freedom to put <code>pn</code> at an extreme genuinely exists
+here, unlike in the averaged scalar.</p>
+<h2>Why it is a fallback and not the lead</h2>
+<p><strong>The Wenzl weights are what make the functional a Markov trace.</strong> Dropping them
+very likely forfeits the Markov property, and with it every link-invariant
+statement in the corpus — the connected-sum theorem, Jones factorisation, the
+whole <code>qou-m3sh</code> arc. That is a large price for an isospin channel, and it
+should only be paid if <code>qou-oooq</code> and <code>qou-onfk</code> both fail.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Determine whether a block-resolved bond can preserve the Markov property
+at all, or whether the two are strictly incompatible. If incompatible,
+close this bean negative immediately — the price is not payable.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Only if compatible: check whether <code>pn</code> can be made extremal.</li>
+</ul>
+<h2>Implementation &#x26; Witness Progress (PR #8261)</h2>
+<ul>
+<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code>), PR: <code>litlfred/qou#8261</code></li>
+<li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
+<li>Probe &#x26; witness: <code>computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py</code> -> <code>computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: 6d6a6f5a2d13</code>, <code>scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

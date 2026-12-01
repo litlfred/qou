@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six new Eightfold/QOU Lean files are unreachable from QOU.lean, so lake build never compiles them (qou-gh8l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gh8l",
+  "dcterms:title": "Six new Eightfold/QOU Lean files are unreachable from QOU.lean, so lake build never compiles them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:36:45Z",
+  "dcterms:modified": "2026-09-05T05:49:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gh8l--six-new-eightfoldqou-lean-files-are-unreachable-fr.md"
+  },
+  "dcterms:description": "MEASURED 2026-09-04 on branch claude/lean-prove-assertions-2026-09-04. QOU.lean carries 848 imports and NONE of this PR's six new files: ContactDistributionRank, SelfDualityDegree, CalculusDimensionObstruction, CoveringDegreeRamification, HyperbolicVolumeFormType, CommutativeImageDegeneration. Confirmed by grep on QOU.lean.\n\nWHY IT MATTERS. A standalone library .lean with no .ts/.md sibling has no <block>.qa.json and escapes every per-block checker (AGENTS.md 'QA is agent-owned; CI is a backup' says this explicitly). Being unreachable from the library root ADDS a second layer: lake build QOU would never elaborate them either, so the only thing that has ever checked them is an agent running lean-direct by hand. That is the documented gate today - CI auto-triggers are disabled repo-wide - but it means a later refactor upstream can break these files and nothing will say so.\n\nNOT A DEFECT OF THIS PR SPECIFICALLY - it is the existing pattern; all five pre-existing files on this branch are in the same state, which is why the sixth matches them rather than being wired in unilaterally. Wiring one in without the others would be inconsistent, and wiring all six in cannot be verified here (the tree carries .lake/RESTORED-NO-TRACES; lake build would evict the restored oleans, bean qou-r13s).\n\nWHAT TO DO, and it is a judgement call for the author: (a) add all six imports to QOU.lean in one commit, on a machine that can run lake build QOU to confirm the root still elaborates - cheap there, unverifiable here; (b) leave them standalone and rely on the lean-direct gate, which is what the corpus does today; (c) decide the Eightfold tree should have its own root module. DEFAULT if nothing is done: they stay as they are, verified by hand, exactly like every other file in this tree.\n\nCORRECTION 2026-09-04: it is SIX files, not 'six/seven'. The seventh, mass-theory/algebraic-geometric-dilog-equivalence.lean, is a CONTENT-BLOCK SIBLING - it lives outside the lean/ Lake root, is resolved through its block's lean.ref, and is not a Lake module at all. It cannot be imported into QOU.lean and was never a candidate.\n\nMEASURED, and it changes the risk assessment: all six are MATHLIB-ONLY LEAVES. grep '^import QOU' over all six returns NOTHING. Imports are Nat.Choose.Basic / Tactic.Linarith / Tactic.NormNum (four of them), Algebra.Ring.Defs + RingTheory.Ideal.Span + Mathlib.Tactic (CommutativeImageDegeneration), GroupTheory.Perm.Sign + Perm.Cycle.Type (CoveringDegreeRamification). With no intra-QOU dependency, adding six import lines CANNOT create a cycle, CANNOT impose an ordering constraint, and CANNOT change the elaboration of anything already in QOU.lean.\n\nSo the mathematical risk is gone and only a VERIFICATION risk remains, and it is an artifact of this container rather than of the change: the tree carries .lake/RESTORED-NO-TRACES, so lake build would evict the restore (qou-r13s: 6990 -> 334 mathlib oleans in ten minutes, silently). Full analysis with options: docs/audits/2026-09-04-two-decisions-bdpo-gh8l.md.\n\nRE-MEASURED 2026-09-04 after a mid-session merge, and the blocking premise is STALE.\n\nmain landed scripts/lake-restore-trace-check.sh (bean qou-r13s), which records that lake-cache/qou-v4-24-0 was reseeded 2026-08-31 with full trace coverage, so the old recipe's unconditional 'touch .lake/RESTORED-NO-TRACES' now asserts something false in the blocking direction.\n\nMeasured on this tree in --report mode: oleans 6173, traced 6170 (100.0%), threshold 90%, exit 0. The marker file is present anyway (touched 2026-09-03 04:36 by the old recipe). So the blanket never-lake-build rests on a stale assertion and the eviction hazard is not present here.\n\nBUT THIS DOES NOT MAKE lake build SAFE, and the script says so itself: present traces are NECESSARY for Lake to accept a restored olean, not demonstrated SUFFICIENT - a trace records input hashes, so Lake rebuilds anyway if the source tree it hashes differs from the one that produced them. This branch has merged ~250 commits from main since the restore, so the source tree HAS diverged. That is exactly the case where full coverage does not protect you.\n\nNET: recommendation C stands but for a sharper reason - not 'we cannot build' but 'a build here would hash a tree ~250 commits ahead of the traces and would likely rebuild anyway'. Do NOT clear the marker on a tree this diverged; re-measure with the script instead of trusting either the marker or this note.\n\n\n## RESOLVED 2026-09-05 — owner chose A (\"2A if you can prove\"), and it is NINE not six\n\nThis bean and its brief both say SIX. Measured at the time of the edit: NINE\nlibrary files on the branch were absent from QOU.lean. The audit predates\nConnectedSumAnnihilator, IndecomposableQuotientPrune and\nAmbientInvolutionDoesNotDecideType.\n\nWHAT WAS PROVED, in this container, without lake build:\n  - each of the nine, lean-direct, exit 0\n  - all nine elaborated TOGETHER in one environment, exit 0\n  - 116 FQNs declared by the nine against 39,665 elsewhere in the QOU library:\n    ZERO collisions (the \"environment already contains\" un-importable-module\n    error class that check-duplicate-decls exists for)\n  - nothing anywhere imports any of the nine, so no cycle is possible\n  - 8 of 9 are Mathlib-only leaves; the ninth imports\n    QOU.Eightfold.Sym2GateFSTrichotomy, which is ITSELF not in QOU.lean, so the\n    edit gains build coverage of that file too\n\nNOT PROVED, and it is the honest residual: `import QOU` cannot be elaborated in\nthis container at all. QOU/PhotonThreading.lean imports UGB and the UGB oleans\nare not in the restored lake-cache, so `lean` fails with \"unknown module prefix\n'UGB'\" before reaching anything of mine. The literal post-edit root build has\nNOT been run. What has been proved is each of the three properties that adding\nan import can break, separately and directly.\n\nOption C's premise is therefore only half right. C said \"defer to a machine that\ncan build\". The measurement says the risk C was hedging against -- cycle, FQN\ncollision, elaboration failure -- is discharged here; what remains is only that\nnobody has watched `lake build QOU` go green with these lines in. Worth doing on\na build-capable machine, but not a blocker.\n\nQOU.lean: 855 -> 864 imports."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gh8l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Six new Eightfold/QOU Lean files are unreachable from QOU.lean, so lake build never compiles them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gh8l--six-new-eightfoldqou-lean-files-are-unreachable-fr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gh8l--six-new-eightfoldqou-lean-files-are-unreachable-fr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gh8l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:36:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T05:49:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-09-04 on branch claude/lean-prove-assertions-2026-09-04. QOU.lean carries 848 imports and NONE of this PR's six new files: ContactDistributionRank, SelfDualityDegree, CalculusDimensionObstruction, CoveringDegreeRamification, HyperbolicVolumeFormType, CommutativeImageDegeneration. Confirmed by grep on QOU.lean.</p>
+<p>WHY IT MATTERS. A standalone library .lean with no .ts/.md sibling has no .qa.json and escapes every per-block checker (AGENTS.md 'QA is agent-owned; CI is a backup' says this explicitly). Being unreachable from the library root ADDS a second layer: lake build QOU would never elaborate them either, so the only thing that has ever checked them is an agent running lean-direct by hand. That is the documented gate today - CI auto-triggers are disabled repo-wide - but it means a later refactor upstream can break these files and nothing will say so.</p>
+<p>NOT A DEFECT OF THIS PR SPECIFICALLY - it is the existing pattern; all five pre-existing files on this branch are in the same state, which is why the sixth matches them rather than being wired in unilaterally. Wiring one in without the others would be inconsistent, and wiring all six in cannot be verified here (the tree carries .lake/RESTORED-NO-TRACES; lake build would evict the restored oleans, bean qou-r13s).</p>
+<p>WHAT TO DO, and it is a judgement call for the author: (a) add all six imports to QOU.lean in one commit, on a machine that can run lake build QOU to confirm the root still elaborates - cheap there, unverifiable here; (b) leave them standalone and rely on the lean-direct gate, which is what the corpus does today; (c) decide the Eightfold tree should have its own root module. DEFAULT if nothing is done: they stay as they are, verified by hand, exactly like every other file in this tree.</p>
+<p>CORRECTION 2026-09-04: it is SIX files, not 'six/seven'. The seventh, mass-theory/algebraic-geometric-dilog-equivalence.lean, is a CONTENT-BLOCK SIBLING - it lives outside the lean/ Lake root, is resolved through its block's lean.ref, and is not a Lake module at all. It cannot be imported into QOU.lean and was never a candidate.</p>
+<p>MEASURED, and it changes the risk assessment: all six are MATHLIB-ONLY LEAVES. grep '^import QOU' over all six returns NOTHING. Imports are Nat.Choose.Basic / Tactic.Linarith / Tactic.NormNum (four of them), Algebra.Ring.Defs + RingTheory.Ideal.Span + Mathlib.Tactic (CommutativeImageDegeneration), GroupTheory.Perm.Sign + Perm.Cycle.Type (CoveringDegreeRamification). With no intra-QOU dependency, adding six import lines CANNOT create a cycle, CANNOT impose an ordering constraint, and CANNOT change the elaboration of anything already in QOU.lean.</p>
+<p>So the mathematical risk is gone and only a VERIFICATION risk remains, and it is an artifact of this container rather than of the change: the tree carries .lake/RESTORED-NO-TRACES, so lake build would evict the restore (qou-r13s: 6990 -> 334 mathlib oleans in ten minutes, silently). Full analysis with options: docs/audits/2026-09-04-two-decisions-bdpo-gh8l.md.</p>
+<p>RE-MEASURED 2026-09-04 after a mid-session merge, and the blocking premise is STALE.</p>
+<p>main landed scripts/lake-restore-trace-check.sh (bean qou-r13s), which records that lake-cache/qou-v4-24-0 was reseeded 2026-08-31 with full trace coverage, so the old recipe's unconditional 'touch .lake/RESTORED-NO-TRACES' now asserts something false in the blocking direction.</p>
+<p>Measured on this tree in --report mode: oleans 6173, traced 6170 (100.0%), threshold 90%, exit 0. The marker file is present anyway (touched 2026-09-03 04:36 by the old recipe). So the blanket never-lake-build rests on a stale assertion and the eviction hazard is not present here.</p>
+<p>BUT THIS DOES NOT MAKE lake build SAFE, and the script says so itself: present traces are NECESSARY for Lake to accept a restored olean, not demonstrated SUFFICIENT - a trace records input hashes, so Lake rebuilds anyway if the source tree it hashes differs from the one that produced them. This branch has merged ~250 commits from main since the restore, so the source tree HAS diverged. That is exactly the case where full coverage does not protect you.</p>
+<p>NET: recommendation C stands but for a sharper reason - not 'we cannot build' but 'a build here would hash a tree ~250 commits ahead of the traces and would likely rebuild anyway'. Do NOT clear the marker on a tree this diverged; re-measure with the script instead of trusting either the marker or this note.</p>
+<h2>RESOLVED 2026-09-05 — owner chose A ("2A if you can prove"), and it is NINE not six</h2>
+<p>This bean and its brief both say SIX. Measured at the time of the edit: NINE
+library files on the branch were absent from QOU.lean. The audit predates
+ConnectedSumAnnihilator, IndecomposableQuotientPrune and
+AmbientInvolutionDoesNotDecideType.</p>
+<p>WHAT WAS PROVED, in this container, without lake build:</p>
+<ul>
+<li>each of the nine, lean-direct, exit 0</li>
+<li>all nine elaborated TOGETHER in one environment, exit 0</li>
+<li>116 FQNs declared by the nine against 39,665 elsewhere in the QOU library:
+ZERO collisions (the "environment already contains" un-importable-module
+error class that check-duplicate-decls exists for)</li>
+<li>nothing anywhere imports any of the nine, so no cycle is possible</li>
+<li>8 of 9 are Mathlib-only leaves; the ninth imports
+QOU.Eightfold.Sym2GateFSTrichotomy, which is ITSELF not in QOU.lean, so the
+edit gains build coverage of that file too</li>
+</ul>
+<p>NOT PROVED, and it is the honest residual: <code>import QOU</code> cannot be elaborated in
+this container at all. QOU/PhotonThreading.lean imports UGB and the UGB oleans
+are not in the restored lake-cache, so <code>lean</code> fails with "unknown module prefix
+'UGB'" before reaching anything of mine. The literal post-edit root build has
+NOT been run. What has been proved is each of the three properties that adding
+an import can break, separately and directly.</p>
+<p>Option C's premise is therefore only half right. C said "defer to a machine that
+can build". The measurement says the risk C was hedging against -- cycle, FQN
+collision, elaboration failure -- is discharged here; what remains is only that
+nobody has watched <code>lake build QOU</code> go green with these lines in. Worth doing on
+a build-capable machine, but not a blocker.</p>
+<p>QOU.lean: 855 -> 864 imports.</p>
+
+</section>
+</body>
+</html>

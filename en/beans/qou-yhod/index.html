@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: dimHLF is not known to be transpose-invariant — the two-row/two-column bridge is proved only at n = 3..6 (qou-yhod)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yhod",
+  "dcterms:title": "GAP: dimHLF is not known to be transpose-invariant — the two-row/two-column bridge is proved only at n = 3..6",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-07T05:08:37Z",
+  "dcterms:modified": "2026-09-07T05:20:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yhod--gap-dimhlf-is-not-known-to-be-transpose-invariant.md"
+  },
+  "dcterms:description": "## What is open\n\n`QOU.BraidKnot.IdentityI.dimHLF` (Frame–Robinson–Thrall, `n!/∏ h_c`, on `List ℕ`)\nis not known in this corpus to satisfy `dimHLF λ = dimHLF λ'`. Proved only at\n`n = 3, 4, 5, 6`, by `decide`, in\n`QOU/MassTheory/TwoRowTwoColumnCollision.lean` (`dim_eq_dim_transpose_three_to_six`).\n\n## Why it matters — the blast radius is a convention straddle, not a missing lemma\n\nTwo halves of the Lean tree quantify over Temperley–Lieb survivors in opposite\nconventions and nothing related them until PR on branch\n`claude/cds1-tl-weights-witness-2026-09-06`:\n\n| module | condition |\n|---|---|\n| `QBeta.TemperleyLiebTower`, `QBeta.TwoRowNormalisation` | at most two **rows** |\n| `MathlibExt.WenzlSchurElement`, `MassTheory.SelfConjugateStratumVanishes` | at most two **columns** |\n\n`TwoRowTwoColumnCollision` now proves the *shape* half at general `n` — the\nfamilies are equinumerous under transpose and are different sets. The\n*dimension* half is what this bean is: `Mathlib.TwoRowDimCatalan` proves\n`Σ dim² = catalan n` for the ≤2-row family at every `n`, and there is no\n≤2-column counterpart, so the column family's total is known only where it was\ndecided.\n\nThe consequence is specific: a proof transported between the two halves by\nmatching totals rather than by transposing is **wrong without ever producing a\nwrong number** — at `n = 3` both families total 5, at `n = 6` both total 132 and\nthe families share nothing at all. The next step anyone takes here is wiring the\nproved Wenzl stratification to the mass channel at `n = 3A`.\n\n## The route, so the next attempt does not start cold\n\nBoth hook products factor into the *same three* products. For the two-row shape\n`(a, b)` with `a = k+m`, `b = k`, against its transpose `2^k 1^m`:\n\n    two-row:     ∏_{j<b}(a−j+1) · ∏_{b≤j<a}(a−j) · ∏_{j<b}(b−j)\n    two-column:  ∏_{i<k}(k+m−i+1) · ∏_{k≤i<k+m}(k+m−i) · ∏_{i<k}(k−i)\n\nTermwise identical under `a = k+m`, `b = k`. So `prodHooks` agrees and therefore\n`n!/prodHooks` does — **no factorial manipulation is needed**, which is the part\nthat makes this cheaper than it looks. What is needed is only:\n\n1. `colLen (replicate k 2 ++ replicate m 1) j` = `k+m` at `j=0`, `k` at `j=1`,\n   `0` beyond — via `List.filter_append` / `List.filter_replicate`.\n2. A `List.range (k+m)` split into the first `k` rows and the rest, with\n   `l.getD i 0` = 2 then 1.\n3. The termwise match.\n\nEstimated 100–200 lines. Scoped to this family; the fully general\n`dim λ = dim λ'` over arbitrary partitions is a larger, Mathlib-shaped statement\nand is **not** what this bean asks for.\n\n## What would close it\n\n`theorem dimHLF_two_col_eq_two_row (n k : ℕ) (hk : 2 * k ≤ n) :\n   dimHLF (List.replicate k 2 ++ List.replicate (n - 2*k) 1) = dimHLF [n - k, k]`\n\nsorry-free, plus the corollary that the ≤2-column squared-dimension sum is\n`catalan n` at general `n`.\n\n\n## CLOSED 2026-09-07, same session it was filed\n\n`dimHLF_two_col_eq_two_row` and `dimHLF_two_col_sq_sum` in\n`QOU/MassTheory/TwoRowTwoColumnCollision.lean`, sorry-free at general `n`.\nVerified `lean -DautoImplicit=false -s 65536` exit 0 plus `#print axioms`\n([propext, Classical.choice, Quot.sound], no `sorryAx`). Commit `dd0afb7e50`.\n\nThe route recorded above held without modification — the three-factor termwise\nmatch, no factorials. Total ~120 lines including the `colLen` / `getD` lemmas\nfor `List.replicate k 2 ++ List.replicate m 1`.\n\nOne thing the estimate missed. `colLen` had to be written out in full: with\n`YoungDiagram` opened for the shape half of the same file, the bare name is\nambiguous against `QOU.BraidKnot.IdentityI.colLen`, and Lean refuses it. That is\nthe encoding straddle the file documents, occurring inside the file that\ndocuments it.\n\nStill open, and NOT what this bean asked for: `dim λ = dim λ'` for a general\npartition (three-or-more rows *and* columns). Mathlib-shaped; no longer sits\nbetween the two halves of this corpus."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-yhod/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: dimHLF is not known to be transpose-invariant — the two-row/two-column bridge is proved only at n = 3..6</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yhod--gap-dimhlf-is-not-known-to-be-transpose-invariant.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-yhod--gap-dimhlf-is-not-known-to-be-transpose-invariant.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-yhod</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T05:08:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T05:20:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is open</h2>
+<p><code>QOU.BraidKnot.IdentityI.dimHLF</code> (Frame–Robinson–Thrall, <code>n!/∏ h_c</code>, on <code>List ℕ</code>)
+is not known in this corpus to satisfy <code>dimHLF λ = dimHLF λ'</code>. Proved only at
+<code>n = 3, 4, 5, 6</code>, by <code>decide</code>, in
+<code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code> (<code>dim_eq_dim_transpose_three_to_six</code>).</p>
+<h2>Why it matters — the blast radius is a convention straddle, not a missing lemma</h2>
+<p>Two halves of the Lean tree quantify over Temperley–Lieb survivors in opposite
+conventions and nothing related them until PR on branch
+<code>claude/cds1-tl-weights-witness-2026-09-06</code>:</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QBeta.TemperleyLiebTower</code>, <code>QBeta.TwoRowNormalisation</code></td>
+<td>at most two <strong>rows</strong></td>
+</tr>
+<tr>
+<td><code>MathlibExt.WenzlSchurElement</code>, <code>MassTheory.SelfConjugateStratumVanishes</code></td>
+<td>at most two <strong>columns</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>TwoRowTwoColumnCollision</code> now proves the <em>shape</em> half at general <code>n</code> — the
+families are equinumerous under transpose and are different sets. The
+<em>dimension</em> half is what this bean is: <code>Mathlib.TwoRowDimCatalan</code> proves
+<code>Σ dim² = catalan n</code> for the ≤2-row family at every <code>n</code>, and there is no
+≤2-column counterpart, so the column family's total is known only where it was
+decided.</p>
+<p>The consequence is specific: a proof transported between the two halves by
+matching totals rather than by transposing is <strong>wrong without ever producing a
+wrong number</strong> — at <code>n = 3</code> both families total 5, at <code>n = 6</code> both total 132 and
+the families share nothing at all. The next step anyone takes here is wiring the
+proved Wenzl stratification to the mass channel at <code>n = 3A</code>.</p>
+<h2>The route, so the next attempt does not start cold</h2>
+<p>Both hook products factor into the <em>same three</em> products. For the two-row shape
+<code>(a, b)</code> with <code>a = k+m</code>, <code>b = k</code>, against its transpose <code>2^k 1^m</code>:</p>
+<pre><code>two-row:     ∏_{j&#x3C;b}(a−j+1) · ∏_{b≤j&#x3C;a}(a−j) · ∏_{j&#x3C;b}(b−j)
+two-column:  ∏_{i&#x3C;k}(k+m−i+1) · ∏_{k≤i&#x3C;k+m}(k+m−i) · ∏_{i&#x3C;k}(k−i)
+</code></pre>
+<p>Termwise identical under <code>a = k+m</code>, <code>b = k</code>. So <code>prodHooks</code> agrees and therefore
+<code>n!/prodHooks</code> does — <strong>no factorial manipulation is needed</strong>, which is the part
+that makes this cheaper than it looks. What is needed is only:</p>
+<ol>
+<li><code>colLen (replicate k 2 ++ replicate m 1) j</code> = <code>k+m</code> at <code>j=0</code>, <code>k</code> at <code>j=1</code>,
+<code>0</code> beyond — via <code>List.filter_append</code> / <code>List.filter_replicate</code>.</li>
+<li>A <code>List.range (k+m)</code> split into the first <code>k</code> rows and the rest, with
+<code>l.getD i 0</code> = 2 then 1.</li>
+<li>The termwise match.</li>
+</ol>
+<p>Estimated 100–200 lines. Scoped to this family; the fully general
+<code>dim λ = dim λ'</code> over arbitrary partitions is a larger, Mathlib-shaped statement
+and is <strong>not</strong> what this bean asks for.</p>
+<h2>What would close it</h2>
+<p><code>theorem dimHLF_two_col_eq_two_row (n k : ℕ) (hk : 2 * k ≤ n) :    dimHLF (List.replicate k 2 ++ List.replicate (n - 2*k) 1) = dimHLF [n - k, k]</code></p>
+<p>sorry-free, plus the corollary that the ≤2-column squared-dimension sum is
+<code>catalan n</code> at general <code>n</code>.</p>
+<h2>CLOSED 2026-09-07, same session it was filed</h2>
+<p><code>dimHLF_two_col_eq_two_row</code> and <code>dimHLF_two_col_sq_sum</code> in
+<code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code>, sorry-free at general <code>n</code>.
+Verified <code>lean -DautoImplicit=false -s 65536</code> exit 0 plus <code>#print axioms</code>
+([propext, Classical.choice, Quot.sound], no <code>sorryAx</code>). Commit <code>dd0afb7e50</code>.</p>
+<p>The route recorded above held without modification — the three-factor termwise
+match, no factorials. Total ~120 lines including the <code>colLen</code> / <code>getD</code> lemmas
+for <code>List.replicate k 2 ++ List.replicate m 1</code>.</p>
+<p>One thing the estimate missed. <code>colLen</code> had to be written out in full: with
+<code>YoungDiagram</code> opened for the shape half of the same file, the bare name is
+ambiguous against <code>QOU.BraidKnot.IdentityI.colLen</code>, and Lean refuses it. That is
+the encoding straddle the file documents, occurring inside the file that
+documents it.</p>
+<p>Still open, and NOT what this bean asked for: <code>dim λ = dim λ'</code> for a general
+partition (three-or-more rows <em>and</em> columns). Mathlib-shaped; no longer sits
+between the two halves of this corpus.</p>
+
+</section>
+</body>
+</html>

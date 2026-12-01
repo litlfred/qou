@@ -1,0 +1,51 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qs2u",
+  "dcterms:title": "Test: chirality unit u in S^2 is the photon polarization point [v1:v2]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T08:00:00Z",
+  "dcterms:modified": "2026-11-15T08:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-8ava/",
+      "dcterms:identifier": "qou-8ava",
+      "dcterms:title": "GAP: what is a 'polarization generator'? (sigma0,sigma1) is not an orthogonal pair under any H3 automorphism"
+    },
+    {
+      "@id": "../qou-ccst/",
+      "dcterms:identifier": "qou-ccst",
+      "dcterms:title": "FINDING: BW 'no pair for parallel polarizations' contradicts tree-level QED"
+    },
+    {
+      "@id": "../qou-k6is/",
+      "dcterms:identifier": "qou-k6is",
+      "dcterms:title": "FLAG: DerivedAtom.confinement_universality is definitional (polarization argument discarded)"
+    },
+    {
+      "@id": "../qou-tvrx/",
+      "dcterms:identifier": "qou-tvrx",
+      "dcterms:title": "GAP: BW table fixes the H/V axes but not the dictionary lambda in [phi1 : lambda phi0]"
+    },
+    {
+      "@id": "../qou-usxh/",
+      "dcterms:identifier": "qou-usxh",
+      "dcterms:title": "GAP: quark-flavour extraction from the gamma-gamma NF is unformalised; chain at phi=0 yields no quark"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qs2u--chirality-unit-u-is-photon-polarization.md"
+  },
+  "dcterms:description": "Stream 3 (#7818, #7820) proved u must be a pure unit quaternion (a point of S^2) and that neither S5 nor the Reeb triad fixes it.\nBreit-Wheeler (`mass-theory/breit-wheeler-vertex.md:3-14`) identifies the fibre P^1(C) = S^2 coordinates [v1:v2] with the two polarizations.\nTest whether u transforms as [v1:v2] under that identification, i.e. chirality is a state variable inherited through gamma gamma, not a constant.\nTension to address: `prop:confinement-universality` (conditional, class ConfinementUniversalityConjecture) says the nucleon NF is independent of the photon colour content.\n\n## 2026-11-15: first pass, PR #7825 (draft)\n\n`QOU/StandardModel/ChiralityPolarizationHopf.lean`: lean-direct exit 0 (`-DautoImplicit=false -s 65536`), no `sorryAx` in `#print axioms`.\n\n**Proved (generic CommRing):**\n- The Hopf map `p ↦ p i p̄` is constant on Reeb fibres (right ℂ-multiplication) and equivariant under left multiplication. So the S² of admissible `u` is ℙ¹(ℂ) as `reeb-bundle.md` reads it (the Hopf base, with the Reeb field as fibre).\n- The `Γ_u = −1` eigenspace is exactly one polarization line (`hopf_eigen_line`, `hopf_eq_ray`). Choosing `u` is choosing which polarization line is left-handed.\n- A Hermitian-orthogonal photon pair has antipodal Hopf images, so it fixes Γ up to the global flip, and swapping the photons is the flip (`orth_pair_chirality`, `orth_pair_swap_is_flip`).\n- Linear polarizations `[v₁:v₂]` with real coordinates fill the i–k great circle. Circular polarizations map to `∓2j`.\n- Conditional on ConfinementUniversalityConjecture: a `u` that is a function of the photon coefficients cannot be read off the nucleon NF. Confinement hides it; it does not contradict it.\n\n**Still open (scope a):**\n1. That BW \"perpendicular\" (σ₀ vs σ₁) means Hermitian orthogonality.\n2. A map `(φ₀, φ₁, φ₀₁) ↦ p`. None exists in the corpus, so \"inherited through γγ\" is established on the cone side only.\n3. The confinement class quantifies over real φ only, so it covers only the linear circle. Circular states are outside its scope as stated.\n\nThe bean stays `todo` (rule 13a)."
+}

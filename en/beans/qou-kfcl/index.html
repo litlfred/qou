@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings (qou-kfcl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kfcl",
+  "dcterms:title": "38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T16:49:53Z",
+  "dcterms:modified": "2026-11-29T10:24:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md"
+  },
+  "dcterms:description": "## Verified by compiling, not inferred\n\nFound while trying to fix one pair of [`qou-u87j`](qou-u87j--43-content-block-lean-siblings-redefine-a-library.md),\nand it is what blocked that fix.\n\n```lean\nimport QOU.BraidKnot.CasimirShared\nimport QOU.CategoricalDqSquared\n```\n\n```\nerror: import QOU.CategoricalDqSquared failed, environment already contains\n       'QOU.q_param' from QOU.BraidKnot.CasimirShared\n```\n\nNot a warning. **The two modules cannot both be imported by anything, ever.**\n\n### The population\n\nScanning every `def`/`abbrev` in `folio/quantum-observable-universe/lean`,\ntracking `namespace` / `section` / `end`: **38 fully-qualified names are\ndeclared in more than one module.** Each is a module pair (or triple) that is\nmutually un-importable.\n\nA sample, to show it is not one corner of the tree:\n\n| FQN | modules |\n|---|---|\n| `QOU.Archimedean.R_q` | `Archimedean/GroundRing.lean`, `Archimedean/WeierstrassProjection.lean` |\n| `QOU.Archimedean.T_pp`, `T_nn` | `Archimedean/TransferMatrix.lean`, `Archimedean/beta_decay_transfer_matrix.lean` |\n| `QOU.BraidKnot.qInt` | `BraidKnot/ZeqNRhoCorrection.lean`, `BraidKnot/wedderburn_trace_identity.lean` |\n| `QOU.BraidsAndKnots.PartitionOf5` | three modules |\n| `QOU.BraidsKnots.S3`, `cyclic_perm`, `resolvent` | `BraidsKnots/RamifiedDiscFusion.lean`, `QOU/scratch_fusion.lean` |\n\n### The one that is not merely a collision — `QOU.R_q` denotes two different rings\n\n| module | definition |\n|---|---|\n| `QOU/BraidKnot/CasimirShared.lean:46` | `abbrev R_q := RatFunc ℚ` |\n| `QOU/CategoricalDqSquared.lean:60` | `abbrev R_q := LaurentPolynomial ℤ` |\n\nSame fully-qualified name, **a field of rational functions in one and a Laurent\npolynomial ring in the other**. Anything written \"over `R_q`\" in namespace `QOU`\nmeans whichever one the importer happened to reach. `CasimirShared.lean` also\ndeclares `QOU.Braiding.R_q := LaurentPolynomial ℤ` further down, so that one\nfile supplies two different `R_q`s under two namespaces.\n\nCorpus-wide there are **100** `abbrev R_q` declarations across library and\nsiblings.\n\n### Why nothing catches it\n\n- **The whole-tree build passes.** `scripts/lean-direct-cone.sh --all` compiles\n  each module against its own import cone; no *existing* module imports both\n  halves of any colliding pair, so nothing ever trips. Measured 2026-08-23:\n  2029/2040 modules, `err=0`. A green tree is not evidence here.\n- **`check-mirror-drift` reports `duplicatesInLibrary: 0`** — it tracks\n  `structure`/`class` only, so `def`/`abbrev` collisions are outside it.\n- The failure appears only when someone writes a **new** module needing both,\n  which is exactly how this surfaced.\n\n### What it cost, concretely\n\n`qou-u87j`'s `QOU.CategoricalQExtDeriv` pair needs `R_q` in\n`lean/QOU/QuantumObservableUniverse/Instanton.lean`. There is no \"the\" `R_q` to\nimport: five library declarations under three namespaces, two of them\ndisagreeing about the ring. That fix is parked on this bean.\n\n### Options\n\n1. **One canonical `R_q`.** `QOU.Archimedean.GroundRing` already looks intended\n   as the home (`abbrev R_q := LaurentPolynomial ℤ`, and its own docstring is\n   referenced from siblings as \"the compiled definition\"). Point everything at\n   it and delete the rest. The `RatFunc ℚ` one needs a different name — it is a\n   different object, not a duplicate.\n2. **Gate it.** Extend `check-mirror-drift`'s `duplicate-in-library` finding to\n   `def`/`abbrev`, or add a standalone check. Cheap, and it is the only thing\n   that stops 38 becoming 40.\n3. **Both.** 2 first — it is small and it stops the growth while 1 is decided.\n\n### Related\n\n- [`qou-u87j`](qou-u87j--43-content-block-lean-siblings-redefine-a-library.md) — where this surfaced; the `CategoricalQExtDeriv` fix is blocked on it.\n- `qou-ooeb` (completed) is a *different* thing: redundant `QOU.Foo.` prefixes on declarations inside `namespace QOU.Foo`, a style warning. These are hard import errors.\n\nNot started.\n\n## Correction and gate 2026-08-23 — 65 FQNs / 64 pairs, and the first count was wrong\n\n**The 38 above is superseded, and so is the 80 I replaced it with.** Both came\nfrom ad-hoc scans; the checker now exists and its figure is:\n\n| | value |\n|---|---|\n| declarations scanned | 33 798 |\n| **FQNs declared in >1 module** | **65** |\n| **mutually un-importable module pairs** | **64** (across 70 modules) |\n\nThree passes, three numbers, and the corrections are the interesting part:\n\n1. **38** — first ad-hoc scan, `def`/`abbrev` only. Undercounted by ignoring\n   every other declaration kind, and the import error does not care which kind\n   collided.\n2. **80 / 99 pairs** — all kinds, but the name capture stopped at the first dot.\n   So `theorem SurrealField.IsFinite.pow` read as a redeclaration of\n   `class SurrealField`, and `def SurrealField.finiteSubring` as a third. That\n   manufactured a three-module collision in `AppendixSurreals` out of nothing —\n   and `SurrealField` is a class this batch's own `SpectralNormalForm` work\n   depends on, so it was a plausible-looking false alarm in exactly the wrong\n   place.\n3. **65 / 64** — dotted names captured whole. Pinned by a test.\n\nThe `QOU.R_q` / `QOU.q_param` finding survives all three unchanged, because it\nwas verified by compiling rather than by counting:\n\n```\nQOU.R_q      abbrev  BraidKnot/CasimirShared.lean:46      (RatFunc ℚ)\nQOU.R_q      abbrev  CategoricalDqSquared.lean:60         (LaurentPolynomial ℤ)\nQOU.q_param  def     BraidKnot/CasimirShared.lean:49\nQOU.q_param  def     CategoricalDqSquared.lean:61\n```\n\n### Option 2 is built\n\n**folio-assistant `scripts/check-duplicate-decls.ts`**, with 12 scanner tests.\nGrowth gate: `--baseline 65` (exit 3), `--max 0` for the end state, `--json` /\n`--tsv` for the list. Verified: exit 2 over `--max`, 0 at `--baseline 65`, 64 on\nan unknown package.\n\n```sh\nbun run <folio-assistant>/scripts/check-duplicate-decls.ts --package qou --baseline 65\n```\n\nNot yet wired into `prepare-merge`; that is a one-paragraph addition next to\n§4a when someone wants it.\n\nDocumented limits, reported rather than silently filtered: `private`\ndeclarations are counted though they do not really collide, and a declaration\nhead that wraps before its name is missed. **Verify any finding with the\ntwo-line import before acting on it** — that is how the one case that mattered\nwas established, and it is the only method here that has not been wrong yet.\n\nOption 1 (one canonical `R_q`) is untouched.\n\n## Triage 2026-08-23 — 2 of 65 are mechanical, and one of those is already done\n\nCompared the head-line definition text of every duplicated FQN:\n\n| | count |\n|---|---|\n| definitions **byte-identical** — safe mechanical dedup | **2** |\n| definitions differ — needs judgement | 63 |\n\nSo this bean has no mechanical subset either, which is the same conclusion\n`qou-u87j` option 3 reached about mirror drift, arrived at independently. Two\nscans of two different populations, same answer: **the duplication is not\nclerical.**\n\n### Done: `QOU/scratch_fusion.lean` deleted\n\nForty lines, literally named \"scratch\", imported by nothing, in no `lean.ref`,\nnot in the `QOU.lean` umbrella — and all five of its declarations already live\nin `QOU/BraidsKnots/RamifiedDiscFusion.lean` under the same FQNs, with\ndocstrings and the label `prop:ramified-disc-fusion` the scratch copy lacks.\n\n**65 → 60 duplicated FQNs, 64 → 63 pairs, 70 → 68 modules.**\n`prepare-merge` §4a baseline lowered to 60 in the same change.\n\n### Not done: `QOU.Archimedean.R_q`, and why it is not a one-liner\n\nThe other byte-identical case is `abbrev R_q := LaurentPolynomial ℤ` in both\n`Archimedean/GroundRing.lean:33` and `Archimedean/WeierstrassProjection.lean:26`.\n`WeierstrassProjection` also duplicates `q_param` and `q_inv_param`, and **uses**\nits copies — 14 references. So it cannot simply drop them.\n\nThe obvious move, importing `GroundRing`, has a cost worth stating rather than\npaying silently: `WeierstrassProjection.lean` currently has **three** Mathlib\nimports, while `GroundRing.lean` pulls `Mathlib.Tactic` and\n`QOU.MathlibExt.QIntegerCanonical`. Pointing a light module at a heavy one to\nfix a three-line duplication is a build-cost regression, not a cleanup.\n\nWhat this actually wants is a **minimal ground-ring module** — `R_q`,\n`q_param`, `q_inv_param` and nothing else — that both import, with\n`GroundRing.lean` keeping its tactic-heavy material on top. That is a module-\nlayout decision, so it is option 1 and it is the owner's, not something to\ninvent at the tail of a session. No cycle blocks it: `GroundRing` does not\nimport `WeierstrassProjection`.\n\nCorpus-wide there are still 100 `abbrev R_q` declarations, so whatever module\ngets created is the target for a much wider sweep than these two.\n\n## 2026-08-23 — the minimal ground-ring module exists, and unblocked `qou-u87j`\n\nThe owner call this bean deferred has been taken: `QOU/GroundRingCore.lean`\nis the minimal module it described — `R_q`, `q_param`, `q_inv_param`,\n`q_param_mul_inv`, and **one** Mathlib import\n(`Mathlib.Algebra.Polynomial.Laurent`). So pointing a light module at it costs\nnothing, which was the objection to importing `Archimedean/GroundRing.lean`.\n\nFour modules import it now: `Archimedean/WeierstrassProjection.lean` (its three\nduplicate declarations are gone — the `abbrev R_q` at line 25 is a comment\nrecording the removal), `QuantumObservableUniverse/SubstrateParameter.lean`,\n`QuantumObservableUniverse/Instanton.lean`, and `CategoricalDqSquared.lean`.\n\nNo `R_q`, `q_param` or `q_inv_param` appears in the duplicate report any more.\n\n### Counts, re-measured against **current** `origin/main` (797db0ebf7)\n\n| | main @797db0ebf7 | this branch |\n|---|---|---|\n| duplicated FQNs | 66 | **56** |\n| un-importable module pairs | 65 | **61** |\n| modules involved | 72 | **64** |\n| total declarations scanned | 34138 | 33793 |\n\nEarlier entries in this bean quoted 65 → 60 and 64 → 63 against the\n**merge-base**; `main` has moved 1206 commits since, hence the re-measurement.\n`prepare-merge` §4a baseline updated to 56 in the same change.\n\n### Still open\n\n`Archimedean/GroundRing.lean:33` still declares its own\n`abbrev R_q := LaurentPolynomial ℤ`. It is not a *duplicate* — the FQN is\n`QOU.Archimedean.R_q`, distinct from `QOU.GroundRing.R_q` — so no checker\nflags it and nothing is un-importable. It is redundancy, not breakage: two\nnames for one ring. Corpus-wide there remain ~100 `abbrev R_q` declarations,\nand `GroundRingCore` is now the module they should collapse into.\n\n## 2026-08-23 — after merging `main`: 56 → 57, and the +1 is not ours\n\n| | `main` @797db0ebf7 | this branch, pre-merge | merged |\n|---|---|---|---|\n| declarations scanned | 34 138 | 33 793 | 34 136 |\n| duplicated FQNs | 66 | 56 | **57** |\n| un-importable module pairs | 65 | 61 | 62 |\n| modules involved | 72 | 64 | 66 |\n\nSet-differenced the pre- and post-merge FQN lists rather than reading the\ntotals: **1 new, 0 gone.** The new one is\n`QOU.Mathlib.Schensted.wordOfPerm_injective`, a `theorem` at both\n`QOU/Mathlib/SchenstedPermInjective.lean:42` and\n`QOU/Mathlib/SchenstedRSKPairInjective.lean:68`, which arrived with `main`'s\nRSK–Burnside work.\n\n`prepare-merge` §4a baseline **raised** 56 → 57 with that reason stated in the\nfile — a ratchet loosening should never be silent. Put it back to 56 when that\npair is resolved.\n\n\n---\n\n## RE-MEASURED 2026-08-30 — 26 compiler-confirmed pairs, not 38, and the guard is now committed (PR #6191)\n\n**Do not quote the 38.** It was a parse-only count with one compiler\nspot-check. Today's figure is **26 module pairs over 22 distinct\nfully-qualified names**, every one confirmed by writing a two-line probe\nthat imports both modules and running `lean` on it. Propose stage offered\n28; the compiler rejected 2.\n\n**The 38 → 26 difference is NOT attributed, and it is both things at once.**\nReal drain: `QOU/scratch_fusion.lean` no longer exists, so the\n`QOU.BraidsKnots.S3 / cyclic_perm / resolvent` rows are gone, and the\n`QOU.Archimedean.R_q` row was fixed today (PR #6140). Detector change: four\nfalse-positive classes were found and fixed while calibrating, listed below.\nI did not separate the two contributions and the numbers should not be read\nas though I had.\n\n**This bean's own headline example has drained.** `import\nQOU.BraidKnot.CasimirShared` + `import QOU.CategoricalDqSquared` — quoted\nabove as the motivating error — **compiles clean today**. Re-run it before\nciting it.\n\n### The four detector defects, because each was a wrong count first\n\n| class | what it did before the fix |\n|---|---|\n| `import` indented inside a docstring | made `GroundRingCore` look like it imported `CasimirShared`, inventing a cross-module `R_q` shadow in `WeierstrassProjection` that the compiler denies outright (`QOU.R_q` is not in scope there at all) |\n| `namespace` / `abbrev` inside `/- -/` | corrupted namespace stacks |\n| `section ... end` popping the namespace stack | same |\n| **dotted decl name truncated at its first component** — `def A5Irrep.dim` read as `A5Irrep` | manufactured a duplicate out of every inductive's namespace; the propose stage claimed **5 live errors** on a corpus that compiles green |\n\nThe last row is the lesson: **a propose-stage count that contradicts a green\nbuild is a bug in the detector.** It happened twice before it was believed.\n\n### Guard\n\n[`scripts/lean-duplicate-fqn-audit.py`](scripts/lean-duplicate-fqn-audit.py)\n— `--verify` runs the compiler per pair; `--check-baseline` is a drain-only\nratchet against\n[`docs/audits/lean-duplicate-fqn-baseline.json`](docs/audits/lean-duplicate-fqn-baseline.json).\nBoth controls run: clean baseline exits 0; removing two entries exits 1\nnaming exactly those two.\n\n### Still open (what this bean now tracks)\n\nDraining the 26. Each needs a per-pair judgement — which name is canonical,\nwhether the two bodies are meant to be the same object — so it was\ndeliberately kept out of the guard PR. None is a live error today: no module\nimports both halves of any pair. They are latent, each one waiting for\nwhoever writes the module that needs both.\n\n\n## Drain triage + the thing that was actually holding the 26 apart (2026-08-30)\n\n[`docs/audits/2026-08-30-duplicate-fqn-drain-triage.md`](docs/audits/2026-08-30-duplicate-fqn-drain-triage.md).\n\n**`QOU.lean` reaches 1290 of the 2389 modules under `QOU/` — 1099 (46 %) are\noutside the root build.** Of the 26 pairs, **0** have both modules reachable\nfrom it, 19 have exactly one, 7 have neither. That is the consistency test:\na pair with both sides in the root build would make `lean QOU.lean` fail, and\nit exits 0. `QOU.Mathlib.addCell` is the worked case — `YoungDiagramAddable`\nis imported by `QOU.lean`, `YoungDiagramAddCell` is not.\n\n**So `lean QOU.lean` exit 0 is not a corpus-wide gate** and must not be quoted\nas one. The corpus-wide measurement is `lean_cone_triage.py` over every module\n(2128 up-to-date / 210 ok / 0 blocked after #6140); that is what \"180 → 0\"\nrests on, and it is unaffected.\n\nDrain shape: **11** names have a zero-importer side, **10** have zero\nimporters on both sides, and only **3** need a judgement about which\ndefinition is canonical — `QOU.BraidKnot.writhe`, `QOU.Mathlib.addCell`,\n`QOU.Mathlib.IsAddableCell`, the last two being one decision (same module\npair). Rename rather than delete: no direct importer under `QOU/` does not\nmean dead, since a content-block `.lean` sibling can still resolve from it.\n\n\n### WITHDRAWN: \"the 21 mechanical renames are safe to batch\"\n\nOpening the first pair refutes it. `QOU.Archimedean.T_pp` exists **three**\ntimes, not twice: the two library modules the audit reports, plus\n`mass-theory/beta-decay-transfer-matrix.lean` — a **content-block sibling in\nthe same namespace**, drifted from the library copy (195 lines vs 97, a\nbespoke `TM` vs `Matrix (Fin 2) (Fin 2) ℝ`). Its `.ts` sets\n`lean: { ref: \"qou:QOU.Archimedean.beta_decay_transfer_matrix\", validation:\n\"not_checked\" }`, and the sibling wins candidate-1 resolution — so the sibling\nis what the block's checkers audit while the library file is what collides.\n\nRenaming in the library file to drain a collision would push a drifted mirror\nfurther apart. **The drain is entangled with `qou-u87j`** (mirror drift,\n`check-mirror-drift.ts`, 141 same-FQN pairs / 35 drifted). Each pair needs a\ncontent-sibling check first; there is no safe blind batch.\n\nThe audit scans `lean/QOU/` only — recorded as a SCOPE section in the script\ndocstring. A clean run is **not** evidence a name is unambiguous corpus-wide.\n\n\n## DRAINED 2026-08-30: 26 pairs → 7\n\n19 of 24 names gone, all library-only (no content-block sibling), which is\nwhat the surface audit established and why the drain waited for the join.\nMethod: nest the enclosing namespace one level deeper in the zero-importer\nmodule (11 modules); `NuclearGroebnerReduction` renamed `BraidWord` →\n`NuclearBraidWord` instead, because a live `lean.ref` names\n`QOU.Archimedean.nuclear_groebner_reduction` in that file. Compiler-verified\nthroughout: each module `lean`-direct exit 0 with olean rebuilt,\n`lean QOU.lean` exit 0, `--verify` 26 → 7, baseline regenerated and passing.\n\n**The 7 left are decisions.** Five entangled with a sibling (`T_pp`, `T_nn`,\n`BraidKnot.heckeH`, `qInt`, `writhe`) — drain with `qou-u87j`. Two are one\ncall over one module pair: `addCell` / `IsAddableCell`,\n`YoungDiagramAddCell` (2 importers) vs `YoungDiagramAddable` (1, in the root\nbuild), both consumed.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — Canonical Namespace & GroundRingCore Audit (PR #8157)\n- Verified `QOU/GroundRingCore.lean` (`QOU.GroundRing.R_q`, `q_param`, `q_inv_param`, `q_param_mul_inv`) and isolated `QOU.Foundations.FrobeniusHopfMarkovBridge` in its own conflict-free namespace wired into `QOU.lean` (0 duplicate FQNs).\n- PR: https://github.com/litlfred/qou/pull/8157 (commit `16f8c01498462170d1ad98f5b5426233d3feea7d`). Status kept `in-progress`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kfcl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kfcl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T16:49:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Verified by compiling, not inferred</h2>
+<p>Found while trying to fix one pair of <a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a>,
+and it is what blocked that fix.</p>
+<pre><code class="language-lean">import QOU.BraidKnot.CasimirShared
+import QOU.CategoricalDqSquared
+</code></pre>
+<pre><code>error: import QOU.CategoricalDqSquared failed, environment already contains
+       'QOU.q_param' from QOU.BraidKnot.CasimirShared
+</code></pre>
+<p>Not a warning. <strong>The two modules cannot both be imported by anything, ever.</strong></p>
+<h3>The population</h3>
+<p>Scanning every <code>def</code>/<code>abbrev</code> in <code>folio/quantum-observable-universe/lean</code>,
+tracking <code>namespace</code> / <code>section</code> / <code>end</code>: <strong>38 fully-qualified names are
+declared in more than one module.</strong> Each is a module pair (or triple) that is
+mutually un-importable.</p>
+<p>A sample, to show it is not one corner of the tree:</p>
+<table>
+<thead>
+<tr>
+<th>FQN</th>
+<th>modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.Archimedean.R_q</code></td>
+<td><code>Archimedean/GroundRing.lean</code>, <code>Archimedean/WeierstrassProjection.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.Archimedean.T_pp</code>, <code>T_nn</code></td>
+<td><code>Archimedean/TransferMatrix.lean</code>, <code>Archimedean/beta_decay_transfer_matrix.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.qInt</code></td>
+<td><code>BraidKnot/ZeqNRhoCorrection.lean</code>, <code>BraidKnot/wedderburn_trace_identity.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidsAndKnots.PartitionOf5</code></td>
+<td>three modules</td>
+</tr>
+<tr>
+<td><code>QOU.BraidsKnots.S3</code>, <code>cyclic_perm</code>, <code>resolvent</code></td>
+<td><code>BraidsKnots/RamifiedDiscFusion.lean</code>, <code>QOU/scratch_fusion.lean</code></td>
+</tr>
+</tbody>
+</table>
+<h3>The one that is not merely a collision — <code>QOU.R_q</code> denotes two different rings</h3>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/BraidKnot/CasimirShared.lean:46</code></td>
+<td><code>abbrev R_q := RatFunc ℚ</code></td>
+</tr>
+<tr>
+<td><code>QOU/CategoricalDqSquared.lean:60</code></td>
+<td><code>abbrev R_q := LaurentPolynomial ℤ</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same fully-qualified name, <strong>a field of rational functions in one and a Laurent
+polynomial ring in the other</strong>. Anything written "over <code>R_q</code>" in namespace <code>QOU</code>
+means whichever one the importer happened to reach. <code>CasimirShared.lean</code> also
+declares <code>QOU.Braiding.R_q := LaurentPolynomial ℤ</code> further down, so that one
+file supplies two different <code>R_q</code>s under two namespaces.</p>
+<p>Corpus-wide there are <strong>100</strong> <code>abbrev R_q</code> declarations across library and
+siblings.</p>
+<h3>Why nothing catches it</h3>
+<ul>
+<li><strong>The whole-tree build passes.</strong> <code>scripts/lean-direct-cone.sh --all</code> compiles
+each module against its own import cone; no <em>existing</em> module imports both
+halves of any colliding pair, so nothing ever trips. Measured 2026-08-23:
+2029/2040 modules, <code>err=0</code>. A green tree is not evidence here.</li>
+<li><strong><code>check-mirror-drift</code> reports <code>duplicatesInLibrary: 0</code></strong> — it tracks
+<code>structure</code>/<code>class</code> only, so <code>def</code>/<code>abbrev</code> collisions are outside it.</li>
+<li>The failure appears only when someone writes a <strong>new</strong> module needing both,
+which is exactly how this surfaced.</li>
+</ul>
+<h3>What it cost, concretely</h3>
+<p><code>qou-u87j</code>'s <code>QOU.CategoricalQExtDeriv</code> pair needs <code>R_q</code> in
+<code>lean/QOU/QuantumObservableUniverse/Instanton.lean</code>. There is no "the" <code>R_q</code> to
+import: five library declarations under three namespaces, two of them
+disagreeing about the ring. That fix is parked on this bean.</p>
+<h3>Options</h3>
+<ol>
+<li><strong>One canonical <code>R_q</code>.</strong> <code>QOU.Archimedean.GroundRing</code> already looks intended
+as the home (<code>abbrev R_q := LaurentPolynomial ℤ</code>, and its own docstring is
+referenced from siblings as "the compiled definition"). Point everything at
+it and delete the rest. The <code>RatFunc ℚ</code> one needs a different name — it is a
+different object, not a duplicate.</li>
+<li><strong>Gate it.</strong> Extend <code>check-mirror-drift</code>'s <code>duplicate-in-library</code> finding to
+<code>def</code>/<code>abbrev</code>, or add a standalone check. Cheap, and it is the only thing
+that stops 38 becoming 40.</li>
+<li><strong>Both.</strong> 2 first — it is small and it stops the growth while 1 is decided.</li>
+</ol>
+<h3>Related</h3>
+<ul>
+<li><a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a> — where this surfaced; the <code>CategoricalQExtDeriv</code> fix is blocked on it.</li>
+<li><code>qou-ooeb</code> (completed) is a <em>different</em> thing: redundant <code>QOU.Foo.</code> prefixes on declarations inside <code>namespace QOU.Foo</code>, a style warning. These are hard import errors.</li>
+</ul>
+<p>Not started.</p>
+<h2>Correction and gate 2026-08-23 — 65 FQNs / 64 pairs, and the first count was wrong</h2>
+<p><strong>The 38 above is superseded, and so is the 80 I replaced it with.</strong> Both came
+from ad-hoc scans; the checker now exists and its figure is:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declarations scanned</td>
+<td>33 798</td>
+</tr>
+<tr>
+<td><strong>FQNs declared in >1 module</strong></td>
+<td><strong>65</strong></td>
+</tr>
+<tr>
+<td><strong>mutually un-importable module pairs</strong></td>
+<td><strong>64</strong> (across 70 modules)</td>
+</tr>
+</tbody>
+</table>
+<p>Three passes, three numbers, and the corrections are the interesting part:</p>
+<ol>
+<li><strong>38</strong> — first ad-hoc scan, <code>def</code>/<code>abbrev</code> only. Undercounted by ignoring
+every other declaration kind, and the import error does not care which kind
+collided.</li>
+<li><strong>80 / 99 pairs</strong> — all kinds, but the name capture stopped at the first dot.
+So <code>theorem SurrealField.IsFinite.pow</code> read as a redeclaration of
+<code>class SurrealField</code>, and <code>def SurrealField.finiteSubring</code> as a third. That
+manufactured a three-module collision in <code>AppendixSurreals</code> out of nothing —
+and <code>SurrealField</code> is a class this batch's own <code>SpectralNormalForm</code> work
+depends on, so it was a plausible-looking false alarm in exactly the wrong
+place.</li>
+<li><strong>65 / 64</strong> — dotted names captured whole. Pinned by a test.</li>
+</ol>
+<p>The <code>QOU.R_q</code> / <code>QOU.q_param</code> finding survives all three unchanged, because it
+was verified by compiling rather than by counting:</p>
+<pre><code>QOU.R_q      abbrev  BraidKnot/CasimirShared.lean:46      (RatFunc ℚ)
+QOU.R_q      abbrev  CategoricalDqSquared.lean:60         (LaurentPolynomial ℤ)
+QOU.q_param  def     BraidKnot/CasimirShared.lean:49
+QOU.q_param  def     CategoricalDqSquared.lean:61
+</code></pre>
+<h3>Option 2 is built</h3>
+<p><strong>folio-assistant <code>scripts/check-duplicate-decls.ts</code></strong>, with 12 scanner tests.
+Growth gate: <code>--baseline 65</code> (exit 3), <code>--max 0</code> for the end state, <code>--json</code> /
+<code>--tsv</code> for the list. Verified: exit 2 over <code>--max</code>, 0 at <code>--baseline 65</code>, 64 on
+an unknown package.</p>
+<pre><code class="language-sh">bun run &#x3C;folio-assistant>/scripts/check-duplicate-decls.ts --package qou --baseline 65
+</code></pre>
+<p>Not yet wired into <code>prepare-merge</code>; that is a one-paragraph addition next to
+§4a when someone wants it.</p>
+<p>Documented limits, reported rather than silently filtered: <code>private</code>
+declarations are counted though they do not really collide, and a declaration
+head that wraps before its name is missed. <strong>Verify any finding with the
+two-line import before acting on it</strong> — that is how the one case that mattered
+was established, and it is the only method here that has not been wrong yet.</p>
+<p>Option 1 (one canonical <code>R_q</code>) is untouched.</p>
+<h2>Triage 2026-08-23 — 2 of 65 are mechanical, and one of those is already done</h2>
+<p>Compared the head-line definition text of every duplicated FQN:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>definitions <strong>byte-identical</strong> — safe mechanical dedup</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>definitions differ — needs judgement</td>
+<td>63</td>
+</tr>
+</tbody>
+</table>
+<p>So this bean has no mechanical subset either, which is the same conclusion
+<code>qou-u87j</code> option 3 reached about mirror drift, arrived at independently. Two
+scans of two different populations, same answer: <strong>the duplication is not
+clerical.</strong></p>
+<h3>Done: <code>QOU/scratch_fusion.lean</code> deleted</h3>
+<p>Forty lines, literally named "scratch", imported by nothing, in no <code>lean.ref</code>,
+not in the <code>QOU.lean</code> umbrella — and all five of its declarations already live
+in <code>QOU/BraidsKnots/RamifiedDiscFusion.lean</code> under the same FQNs, with
+docstrings and the label <code>prop:ramified-disc-fusion</code> the scratch copy lacks.</p>
+<p><strong>65 → 60 duplicated FQNs, 64 → 63 pairs, 70 → 68 modules.</strong>
+<code>prepare-merge</code> §4a baseline lowered to 60 in the same change.</p>
+<h3>Not done: <code>QOU.Archimedean.R_q</code>, and why it is not a one-liner</h3>
+<p>The other byte-identical case is <code>abbrev R_q := LaurentPolynomial ℤ</code> in both
+<code>Archimedean/GroundRing.lean:33</code> and <code>Archimedean/WeierstrassProjection.lean:26</code>.
+<code>WeierstrassProjection</code> also duplicates <code>q_param</code> and <code>q_inv_param</code>, and <strong>uses</strong>
+its copies — 14 references. So it cannot simply drop them.</p>
+<p>The obvious move, importing <code>GroundRing</code>, has a cost worth stating rather than
+paying silently: <code>WeierstrassProjection.lean</code> currently has <strong>three</strong> Mathlib
+imports, while <code>GroundRing.lean</code> pulls <code>Mathlib.Tactic</code> and
+<code>QOU.MathlibExt.QIntegerCanonical</code>. Pointing a light module at a heavy one to
+fix a three-line duplication is a build-cost regression, not a cleanup.</p>
+<p>What this actually wants is a <strong>minimal ground-ring module</strong> — <code>R_q</code>,
+<code>q_param</code>, <code>q_inv_param</code> and nothing else — that both import, with
+<code>GroundRing.lean</code> keeping its tactic-heavy material on top. That is a module-
+layout decision, so it is option 1 and it is the owner's, not something to
+invent at the tail of a session. No cycle blocks it: <code>GroundRing</code> does not
+import <code>WeierstrassProjection</code>.</p>
+<p>Corpus-wide there are still 100 <code>abbrev R_q</code> declarations, so whatever module
+gets created is the target for a much wider sweep than these two.</p>
+<h2>2026-08-23 — the minimal ground-ring module exists, and unblocked <code>qou-u87j</code></h2>
+<p>The owner call this bean deferred has been taken: <code>QOU/GroundRingCore.lean</code>
+is the minimal module it described — <code>R_q</code>, <code>q_param</code>, <code>q_inv_param</code>,
+<code>q_param_mul_inv</code>, and <strong>one</strong> Mathlib import
+(<code>Mathlib.Algebra.Polynomial.Laurent</code>). So pointing a light module at it costs
+nothing, which was the objection to importing <code>Archimedean/GroundRing.lean</code>.</p>
+<p>Four modules import it now: <code>Archimedean/WeierstrassProjection.lean</code> (its three
+duplicate declarations are gone — the <code>abbrev R_q</code> at line 25 is a comment
+recording the removal), <code>QuantumObservableUniverse/SubstrateParameter.lean</code>,
+<code>QuantumObservableUniverse/Instanton.lean</code>, and <code>CategoricalDqSquared.lean</code>.</p>
+<p>No <code>R_q</code>, <code>q_param</code> or <code>q_inv_param</code> appears in the duplicate report any more.</p>
+<h3>Counts, re-measured against <strong>current</strong> <code>origin/main</code> (797db0ebf7)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>main @797db0ebf7</th>
+<th>this branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>duplicated FQNs</td>
+<td>66</td>
+<td><strong>56</strong></td>
+</tr>
+<tr>
+<td>un-importable module pairs</td>
+<td>65</td>
+<td><strong>61</strong></td>
+</tr>
+<tr>
+<td>modules involved</td>
+<td>72</td>
+<td><strong>64</strong></td>
+</tr>
+<tr>
+<td>total declarations scanned</td>
+<td>34138</td>
+<td>33793</td>
+</tr>
+</tbody>
+</table>
+<p>Earlier entries in this bean quoted 65 → 60 and 64 → 63 against the
+<strong>merge-base</strong>; <code>main</code> has moved 1206 commits since, hence the re-measurement.
+<code>prepare-merge</code> §4a baseline updated to 56 in the same change.</p>
+<h3>Still open</h3>
+<p><code>Archimedean/GroundRing.lean:33</code> still declares its own
+<code>abbrev R_q := LaurentPolynomial ℤ</code>. It is not a <em>duplicate</em> — the FQN is
+<code>QOU.Archimedean.R_q</code>, distinct from <code>QOU.GroundRing.R_q</code> — so no checker
+flags it and nothing is un-importable. It is redundancy, not breakage: two
+names for one ring. Corpus-wide there remain ~100 <code>abbrev R_q</code> declarations,
+and <code>GroundRingCore</code> is now the module they should collapse into.</p>
+<h2>2026-08-23 — after merging <code>main</code>: 56 → 57, and the +1 is not ours</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>main</code> @797db0ebf7</th>
+<th>this branch, pre-merge</th>
+<th>merged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declarations scanned</td>
+<td>34 138</td>
+<td>33 793</td>
+<td>34 136</td>
+</tr>
+<tr>
+<td>duplicated FQNs</td>
+<td>66</td>
+<td>56</td>
+<td><strong>57</strong></td>
+</tr>
+<tr>
+<td>un-importable module pairs</td>
+<td>65</td>
+<td>61</td>
+<td>62</td>
+</tr>
+<tr>
+<td>modules involved</td>
+<td>72</td>
+<td>64</td>
+<td>66</td>
+</tr>
+</tbody>
+</table>
+<p>Set-differenced the pre- and post-merge FQN lists rather than reading the
+totals: <strong>1 new, 0 gone.</strong> The new one is
+<code>QOU.Mathlib.Schensted.wordOfPerm_injective</code>, a <code>theorem</code> at both
+<code>QOU/Mathlib/SchenstedPermInjective.lean:42</code> and
+<code>QOU/Mathlib/SchenstedRSKPairInjective.lean:68</code>, which arrived with <code>main</code>'s
+RSK–Burnside work.</p>
+<p><code>prepare-merge</code> §4a baseline <strong>raised</strong> 56 → 57 with that reason stated in the
+file — a ratchet loosening should never be silent. Put it back to 56 when that
+pair is resolved.</p>
+<hr>
+<h2>RE-MEASURED 2026-08-30 — 26 compiler-confirmed pairs, not 38, and the guard is now committed (PR #6191)</h2>
+<p><strong>Do not quote the 38.</strong> It was a parse-only count with one compiler
+spot-check. Today's figure is <strong>26 module pairs over 22 distinct
+fully-qualified names</strong>, every one confirmed by writing a two-line probe
+that imports both modules and running <code>lean</code> on it. Propose stage offered
+28; the compiler rejected 2.</p>
+<p><strong>The 38 → 26 difference is NOT attributed, and it is both things at once.</strong>
+Real drain: <code>QOU/scratch_fusion.lean</code> no longer exists, so the
+<code>QOU.BraidsKnots.S3 / cyclic_perm / resolvent</code> rows are gone, and the
+<code>QOU.Archimedean.R_q</code> row was fixed today (PR #6140). Detector change: four
+false-positive classes were found and fixed while calibrating, listed below.
+I did not separate the two contributions and the numbers should not be read
+as though I had.</p>
+<p><strong>This bean's own headline example has drained.</strong> <code>import QOU.BraidKnot.CasimirShared</code> + <code>import QOU.CategoricalDqSquared</code> — quoted
+above as the motivating error — <strong>compiles clean today</strong>. Re-run it before
+citing it.</p>
+<h3>The four detector defects, because each was a wrong count first</h3>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>what it did before the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import</code> indented inside a docstring</td>
+<td>made <code>GroundRingCore</code> look like it imported <code>CasimirShared</code>, inventing a cross-module <code>R_q</code> shadow in <code>WeierstrassProjection</code> that the compiler denies outright (<code>QOU.R_q</code> is not in scope there at all)</td>
+</tr>
+<tr>
+<td><code>namespace</code> / <code>abbrev</code> inside <code>/- -/</code></td>
+<td>corrupted namespace stacks</td>
+</tr>
+<tr>
+<td><code>section ... end</code> popping the namespace stack</td>
+<td>same</td>
+</tr>
+<tr>
+<td><strong>dotted decl name truncated at its first component</strong> — <code>def A5Irrep.dim</code> read as <code>A5Irrep</code></td>
+<td>manufactured a duplicate out of every inductive's namespace; the propose stage claimed <strong>5 live errors</strong> on a corpus that compiles green</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the lesson: <strong>a propose-stage count that contradicts a green
+build is a bug in the detector.</strong> It happened twice before it was believed.</p>
+<h3>Guard</h3>
+<p><a href="scripts/lean-duplicate-fqn-audit.py"><code>scripts/lean-duplicate-fqn-audit.py</code></a>
+— <code>--verify</code> runs the compiler per pair; <code>--check-baseline</code> is a drain-only
+ratchet against
+<a href="docs/audits/lean-duplicate-fqn-baseline.json"><code>docs/audits/lean-duplicate-fqn-baseline.json</code></a>.
+Both controls run: clean baseline exits 0; removing two entries exits 1
+naming exactly those two.</p>
+<h3>Still open (what this bean now tracks)</h3>
+<p>Draining the 26. Each needs a per-pair judgement — which name is canonical,
+whether the two bodies are meant to be the same object — so it was
+deliberately kept out of the guard PR. None is a live error today: no module
+imports both halves of any pair. They are latent, each one waiting for
+whoever writes the module that needs both.</p>
+<h2>Drain triage + the thing that was actually holding the 26 apart (2026-08-30)</h2>
+<p><a href="docs/audits/2026-08-30-duplicate-fqn-drain-triage.md"><code>docs/audits/2026-08-30-duplicate-fqn-drain-triage.md</code></a>.</p>
+<p><strong><code>QOU.lean</code> reaches 1290 of the 2389 modules under <code>QOU/</code> — 1099 (46 %) are
+outside the root build.</strong> Of the 26 pairs, <strong>0</strong> have both modules reachable
+from it, 19 have exactly one, 7 have neither. That is the consistency test:
+a pair with both sides in the root build would make <code>lean QOU.lean</code> fail, and
+it exits 0. <code>QOU.Mathlib.addCell</code> is the worked case — <code>YoungDiagramAddable</code>
+is imported by <code>QOU.lean</code>, <code>YoungDiagramAddCell</code> is not.</p>
+<p><strong>So <code>lean QOU.lean</code> exit 0 is not a corpus-wide gate</strong> and must not be quoted
+as one. The corpus-wide measurement is <code>lean_cone_triage.py</code> over every module
+(2128 up-to-date / 210 ok / 0 blocked after #6140); that is what "180 → 0"
+rests on, and it is unaffected.</p>
+<p>Drain shape: <strong>11</strong> names have a zero-importer side, <strong>10</strong> have zero
+importers on both sides, and only <strong>3</strong> need a judgement about which
+definition is canonical — <code>QOU.BraidKnot.writhe</code>, <code>QOU.Mathlib.addCell</code>,
+<code>QOU.Mathlib.IsAddableCell</code>, the last two being one decision (same module
+pair). Rename rather than delete: no direct importer under <code>QOU/</code> does not
+mean dead, since a content-block <code>.lean</code> sibling can still resolve from it.</p>
+<h3>WITHDRAWN: "the 21 mechanical renames are safe to batch"</h3>
+<p>Opening the first pair refutes it. <code>QOU.Archimedean.T_pp</code> exists <strong>three</strong>
+times, not twice: the two library modules the audit reports, plus
+<code>mass-theory/beta-decay-transfer-matrix.lean</code> — a <strong>content-block sibling in
+the same namespace</strong>, drifted from the library copy (195 lines vs 97, a
+bespoke <code>TM</code> vs <code>Matrix (Fin 2) (Fin 2) ℝ</code>). Its <code>.ts</code> sets
+<code>lean: { ref: "qou:QOU.Archimedean.beta_decay_transfer_matrix", validation: "not_checked" }</code>, and the sibling wins candidate-1 resolution — so the sibling
+is what the block's checkers audit while the library file is what collides.</p>
+<p>Renaming in the library file to drain a collision would push a drifted mirror
+further apart. <strong>The drain is entangled with <code>qou-u87j</code></strong> (mirror drift,
+<code>check-mirror-drift.ts</code>, 141 same-FQN pairs / 35 drifted). Each pair needs a
+content-sibling check first; there is no safe blind batch.</p>
+<p>The audit scans <code>lean/QOU/</code> only — recorded as a SCOPE section in the script
+docstring. A clean run is <strong>not</strong> evidence a name is unambiguous corpus-wide.</p>
+<h2>DRAINED 2026-08-30: 26 pairs → 7</h2>
+<p>19 of 24 names gone, all library-only (no content-block sibling), which is
+what the surface audit established and why the drain waited for the join.
+Method: nest the enclosing namespace one level deeper in the zero-importer
+module (11 modules); <code>NuclearGroebnerReduction</code> renamed <code>BraidWord</code> →
+<code>NuclearBraidWord</code> instead, because a live <code>lean.ref</code> names
+<code>QOU.Archimedean.nuclear_groebner_reduction</code> in that file. Compiler-verified
+throughout: each module <code>lean</code>-direct exit 0 with olean rebuilt,
+<code>lean QOU.lean</code> exit 0, <code>--verify</code> 26 → 7, baseline regenerated and passing.</p>
+<p><strong>The 7 left are decisions.</strong> Five entangled with a sibling (<code>T_pp</code>, <code>T_nn</code>,
+<code>BraidKnot.heckeH</code>, <code>qInt</code>, <code>writhe</code>) — drain with <code>qou-u87j</code>. Two are one
+call over one module pair: <code>addCell</code> / <code>IsAddableCell</code>,
+<code>YoungDiagramAddCell</code> (2 importers) vs <code>YoungDiagramAddable</code> (1, in the root
+build), both consumed.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-16 — Canonical Namespace &#x26; GroundRingCore Audit (PR #8157)</h2>
+<ul>
+<li>Verified <code>QOU/GroundRingCore.lean</code> (<code>QOU.GroundRing.R_q</code>, <code>q_param</code>, <code>q_inv_param</code>, <code>q_param_mul_inv</code>) and isolated <code>QOU.Foundations.FrobeniusHopfMarkovBridge</code> in its own conflict-free namespace wired into <code>QOU.lean</code> (0 duplicate FQNs).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <code>16f8c01498462170d1ad98f5b5426233d3feea7d</code>). Status kept <code>in-progress</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

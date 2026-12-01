@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>main is RED at QOU.Mathlib.Summary — triv_hecke/triv_wedderburn demoted to def, inferInstance left behind (qou-1lb8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1lb8",
+  "dcterms:title": "main is RED at QOU.Mathlib.Summary — triv_hecke/triv_wedderburn demoted to def, inferInstance left behind",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-24T15:00:40Z",
+  "dcterms:modified": "2026-09-13T17:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1lb8--main-is-red-at-qoumathlibsummary-triv-hecketriv-we.md"
+  },
+  "dcterms:description": "`lake build QOU` fails on origin/main (8367fafb26) at QOU/Mathlib/Summary.lean:100 — `failed to synthesize IwahoriHeckeAlgebra R 2 q`. Surfaced by /prepare-merge on claude/fivetwo-level7-ladder-numerators; inherited, not merge damage.\n\n## The finding\n\n`lake build QOU` **fails on `origin/main`** (8367fafb26):\n\n```\n✖ [5791/5797] Building QOU.Mathlib.Summary (4.0s)\nerror: QOU/Mathlib/Summary.lean:100:21: failed to synthesize\n  IwahoriHeckeAlgebra R 2 q\n```\n\nLine 100 is inside `inventory_check`, whose proof term is\n`⟨⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩, …⟩`.\n\n## Cause\n\nCommit **9a41a7ca57** — *\"lean(HeckeAlgebra): demote triv_hecke and triv_wedderburn to `def` —\nthey discharged two chain steps globally\"* — removed the two instances that those\n`inferInstance` calls resolved against. `Summary.lean` was not updated in the same commit.\n\n⚠ **Do not fix by handing `inventory_check` the trivial witnesses explicitly.** That would\nreinstate precisely what 9a41a7ca57 removed, and it removed them for a stated reason: they\n\"discharged two chain steps globally\", i.e. they were a vacuity. `inventory_check`'s\n`Nonempty (IwahoriHeckeAlgebra R 2 q)` conjunct is asserting that a Hecke algebra structure\n*exists* for arbitrary `R`, `q` — which, with the trivial instance gone, may simply no longer\nbe true at that generality. The right repair is a decision about what `inventory_check` should\nclaim, and it belongs to whoever owns the Hecke work, not to a passing branch.\n\n## How it was found, and that it is inherited\n\nSurfaced by `/prepare-merge` on `claude/fivetwo-level7-ladder-numerators` (the Roth arc), after\nmerging `origin/main` (420 commits). Confirmed inherited rather than merge damage:\n\n- `Summary.lean` and `HeckeAlgebra.lean` are **byte-identical to `origin/main`** on the merged\n  branch (`git diff origin/main -- <both>` empty);\n- `Summary.lean`'s **82-module transitive QOU import closure has zero overlap** with the\n  branch's seven changed `.lean` files (all Roth/Wronskian modules);\n- `Summary.lean` itself did not change in `dd6565ba51..origin/main`, so the breakage arrived\n  through its dependency.\n\n## Why this keeps happening\n\nSame shape as `qou-mnrd` (main red on its own float64 ratchet) and as the `lean-orphan-gate`\nheader's story of 37 modules silently ceasing to compile: **every workflow in this repo is\n`workflow_dispatch`-only**, so nothing builds `main` unless a human or an agent asks. A\ndemotion from `instance` to `def` is exactly the change that breaks a distant `inferInstance`\nand nothing local, which is what an unrun build is worst at catching.\n\nThe branch that found it is green in its own modules: all seven rebuilt with `.olean`s deleted,\nexit 0, no errors, no warnings.\n\n\n## 🟩 STALE — re-measured 2026-09-13, `QOU.Mathlib.Summary` COMPILES (bean qou-g5sp)\n\nThis bean has stood `in-progress` as a `bug` since 2026-08-24 asserting that\n`main` is RED at `QOU.Mathlib.Summary`. It is not, and has not been for some\ntime.\n\n**Measured**, on `main` `16ccc3f7e2`, quiesced container, `lean`-direct via\n`scripts/lean-library-sweep.py --all --only-exact QOU.Mathlib.Summary`:\n\n```\n=== library sweep: 54 ok, 0 RED, 0 TIMEOUT + 0 UNVERIFIED, 0 skipped, 337s ===\n  [54/54] ok   QOU.Mathlib.Summary\n```\n\n`--all` means **nothing is trusted**: every one of the 54 modules in the\nclosure was rebuilt from source into a hardlinked shadow, so this is not a\nstale-olean green. The whole-corpus run the same day\n(`docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md`) reaches\nthe same verdict from the other direction — 2836 of 2836 modules judged, 0 RED,\n`QOU.Mathlib.Summary` among them.\n\n**The closure is 54 modules, not the 82 quoted above.** Different measure or\ndifferent date; recorded so the next reader does not treat the mismatch as a\nmissed module.\n\n## The repair was the one this bean asked for, and someone made it\n\nThe bean's ⚠ said: do **not** fix by handing `inventory_check` the trivial\nwitnesses explicitly, because 9a41a7ca57 removed them as a vacuity; the right\nrepair is a decision about what `inventory_check` should claim.\n\n`QOU/Mathlib/Summary.lean`'s own docstring now records exactly that decision:\n\n> Conditional on `[IwahoriHeckeAlgebra R 2 q]` (§3b-cond): the trivial global\n> `IwahoriHeckeAlgebra` instance was deliberately removed on 2026-08-23\n> (anti-laundering — a content-free `carrier = PUnit` instance must not be\n> fabricated to close it), so `Nonempty (IwahoriHeckeAlgebra R 2 q)` is honestly\n> available only *given* the class.\n\nSo the `inferInstance` was not re-satisfied by refabricating the instance; the\nclaim was weakened to a conditional and the hypothesis moved into the signature.\nThat is the §3b-cond pattern, and it is the honest disposition.\n\nThe same docstring goes further than this bean asked, flagging\n`GBFiltrationCollapsesAtE2 R` as the *remaining* instance of the same shape — an\nunconditional instance whose only model is the trivial spectral sequence, so\n`[GBFiltrationCollapsesAtE2 R]` would be free for every `R` and every downstream\nresult taking it as a hypothesis unconditional on a collapse nobody proved.\n\n**🛑 And that paragraph of Summary.lean is itself STALE — I repeated it before\nchecking, which is the error this bean is about, one file over.** Measured on\n`main` `16ccc3f7e2`:\n\n- `QOU/Mathlib/SpectralSequence.lean:136` declares `def canonicalTrivial`, not\n  `instance`. It was demoted on **2026-08-24** (bean `qou-fngs`), and its\n  docstring says why in terms: *\"that is exactly why this is a `def` and not an\n  `instance` … it must now be supplied by hand.\"*\n- A tree-wide grep for `instance.*GBFiltrationCollapsesAtE2` and\n  `: GBFiltrationCollapsesAtE2` finds **no instance anywhere** — only the class\n  declaration and that `def`.\n- `inventory_check`'s own proof term is the demonstration: it discharges the\n  `GBFiltrationCollapsesAtE2` conjunct with `⟨canonicalTrivial R⟩`, applied\n  explicitly, while the `WedderburnIsomorphism` conjunct beside it still uses\n  `inferInstance`.\n\nSo the vacuity was fixed three weeks before this bean was re-measured, and\nSummary.lean's docstring — which even says *\"Recorded rather than fixed here …\na scoped change and not a merge-time edit\"* — was never updated when the scoped\nchange landed. The code below it was. Corrected in the same PR as this append.\n\nThis is worth more than the compile result. The stale reading is not merely out\nof date, it is wrong in the direction that destroys work: it tells a reader that\nlive §3b-cond conditional results are unconditional-and-vacuous, which invites\ndeleting or weakening them.\n\n## Why this bean outlived its subject\n\nIts own \"Why this keeps happening\" section names the cause and it applies to the\nbean as well as to the breakage: **every workflow in this repo is\n`workflow_dispatch`-only**, so nothing re-runs the build that would have said\n\"this is green now\" any more than it said \"this went red\". A bug bean whose\nsubject is a compile error has no closing signal in a repo with no automatic\nbuild — it closes only when an agent happens to re-measure.\n\nStatus → completed. The `GBFiltrationCollapsesAtE2` vacuity noted above is a\nseparate subject and should get its own bean if it does not already have one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1lb8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>main is RED at QOU.Mathlib.Summary — triv_hecke/triv_wedderburn demoted to def, inferInstance left behind</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1lb8--main-is-red-at-qoumathlibsummary-triv-hecketriv-we.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1lb8--main-is-red-at-qoumathlibsummary-triv-hecketriv-we.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1lb8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T15:00:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T17:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>lake build QOU</code> fails on origin/main (8367fafb26) at QOU/Mathlib/Summary.lean:100 — <code>failed to synthesize IwahoriHeckeAlgebra R 2 q</code>. Surfaced by /prepare-merge on claude/fivetwo-level7-ladder-numerators; inherited, not merge damage.</p>
+<h2>The finding</h2>
+<p><code>lake build QOU</code> <strong>fails on <code>origin/main</code></strong> (8367fafb26):</p>
+<pre><code>✖ [5791/5797] Building QOU.Mathlib.Summary (4.0s)
+error: QOU/Mathlib/Summary.lean:100:21: failed to synthesize
+  IwahoriHeckeAlgebra R 2 q
+</code></pre>
+<p>Line 100 is inside <code>inventory_check</code>, whose proof term is
+<code>⟨⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩, …⟩</code>.</p>
+<h2>Cause</h2>
+<p>Commit <strong>9a41a7ca57</strong> — <em>"lean(HeckeAlgebra): demote triv_hecke and triv_wedderburn to <code>def</code> —
+they discharged two chain steps globally"</em> — removed the two instances that those
+<code>inferInstance</code> calls resolved against. <code>Summary.lean</code> was not updated in the same commit.</p>
+<p>⚠ <strong>Do not fix by handing <code>inventory_check</code> the trivial witnesses explicitly.</strong> That would
+reinstate precisely what 9a41a7ca57 removed, and it removed them for a stated reason: they
+"discharged two chain steps globally", i.e. they were a vacuity. <code>inventory_check</code>'s
+<code>Nonempty (IwahoriHeckeAlgebra R 2 q)</code> conjunct is asserting that a Hecke algebra structure
+<em>exists</em> for arbitrary <code>R</code>, <code>q</code> — which, with the trivial instance gone, may simply no longer
+be true at that generality. The right repair is a decision about what <code>inventory_check</code> should
+claim, and it belongs to whoever owns the Hecke work, not to a passing branch.</p>
+<h2>How it was found, and that it is inherited</h2>
+<p>Surfaced by <code>/prepare-merge</code> on <code>claude/fivetwo-level7-ladder-numerators</code> (the Roth arc), after
+merging <code>origin/main</code> (420 commits). Confirmed inherited rather than merge damage:</p>
+<ul>
+<li><code>Summary.lean</code> and <code>HeckeAlgebra.lean</code> are <strong>byte-identical to <code>origin/main</code></strong> on the merged
+branch (<code>git diff origin/main -- &#x3C;both></code> empty);</li>
+<li><code>Summary.lean</code>'s <strong>82-module transitive QOU import closure has zero overlap</strong> with the
+branch's seven changed <code>.lean</code> files (all Roth/Wronskian modules);</li>
+<li><code>Summary.lean</code> itself did not change in <code>dd6565ba51..origin/main</code>, so the breakage arrived
+through its dependency.</li>
+</ul>
+<h2>Why this keeps happening</h2>
+<p>Same shape as <code>qou-mnrd</code> (main red on its own float64 ratchet) and as the <code>lean-orphan-gate</code>
+header's story of 37 modules silently ceasing to compile: <strong>every workflow in this repo is
+<code>workflow_dispatch</code>-only</strong>, so nothing builds <code>main</code> unless a human or an agent asks. A
+demotion from <code>instance</code> to <code>def</code> is exactly the change that breaks a distant <code>inferInstance</code>
+and nothing local, which is what an unrun build is worst at catching.</p>
+<p>The branch that found it is green in its own modules: all seven rebuilt with <code>.olean</code>s deleted,
+exit 0, no errors, no warnings.</p>
+<h2>🟩 STALE — re-measured 2026-09-13, <code>QOU.Mathlib.Summary</code> COMPILES (bean qou-g5sp)</h2>
+<p>This bean has stood <code>in-progress</code> as a <code>bug</code> since 2026-08-24 asserting that
+<code>main</code> is RED at <code>QOU.Mathlib.Summary</code>. It is not, and has not been for some
+time.</p>
+<p><strong>Measured</strong>, on <code>main</code> <code>16ccc3f7e2</code>, quiesced container, <code>lean</code>-direct via
+<code>scripts/lean-library-sweep.py --all --only-exact QOU.Mathlib.Summary</code>:</p>
+<pre><code>=== library sweep: 54 ok, 0 RED, 0 TIMEOUT + 0 UNVERIFIED, 0 skipped, 337s ===
+  [54/54] ok   QOU.Mathlib.Summary
+</code></pre>
+<p><code>--all</code> means <strong>nothing is trusted</strong>: every one of the 54 modules in the
+closure was rebuilt from source into a hardlinked shadow, so this is not a
+stale-olean green. The whole-corpus run the same day
+(<code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code>) reaches
+the same verdict from the other direction — 2836 of 2836 modules judged, 0 RED,
+<code>QOU.Mathlib.Summary</code> among them.</p>
+<p><strong>The closure is 54 modules, not the 82 quoted above.</strong> Different measure or
+different date; recorded so the next reader does not treat the mismatch as a
+missed module.</p>
+<h2>The repair was the one this bean asked for, and someone made it</h2>
+<p>The bean's ⚠ said: do <strong>not</strong> fix by handing <code>inventory_check</code> the trivial
+witnesses explicitly, because 9a41a7ca57 removed them as a vacuity; the right
+repair is a decision about what <code>inventory_check</code> should claim.</p>
+<p><code>QOU/Mathlib/Summary.lean</code>'s own docstring now records exactly that decision:</p>
+<blockquote>
+<p>Conditional on <code>[IwahoriHeckeAlgebra R 2 q]</code> (§3b-cond): the trivial global
+<code>IwahoriHeckeAlgebra</code> instance was deliberately removed on 2026-08-23
+(anti-laundering — a content-free <code>carrier = PUnit</code> instance must not be
+fabricated to close it), so <code>Nonempty (IwahoriHeckeAlgebra R 2 q)</code> is honestly
+available only <em>given</em> the class.</p>
+</blockquote>
+<p>So the <code>inferInstance</code> was not re-satisfied by refabricating the instance; the
+claim was weakened to a conditional and the hypothesis moved into the signature.
+That is the §3b-cond pattern, and it is the honest disposition.</p>
+<p>The same docstring goes further than this bean asked, flagging
+<code>GBFiltrationCollapsesAtE2 R</code> as the <em>remaining</em> instance of the same shape — an
+unconditional instance whose only model is the trivial spectral sequence, so
+<code>[GBFiltrationCollapsesAtE2 R]</code> would be free for every <code>R</code> and every downstream
+result taking it as a hypothesis unconditional on a collapse nobody proved.</p>
+<p><strong>🛑 And that paragraph of Summary.lean is itself STALE — I repeated it before
+checking, which is the error this bean is about, one file over.</strong> Measured on
+<code>main</code> <code>16ccc3f7e2</code>:</p>
+<ul>
+<li><code>QOU/Mathlib/SpectralSequence.lean:136</code> declares <code>def canonicalTrivial</code>, not
+<code>instance</code>. It was demoted on <strong>2026-08-24</strong> (bean <code>qou-fngs</code>), and its
+docstring says why in terms: <em>"that is exactly why this is a <code>def</code> and not an
+<code>instance</code> … it must now be supplied by hand."</em></li>
+<li>A tree-wide grep for <code>instance.*GBFiltrationCollapsesAtE2</code> and
+<code>: GBFiltrationCollapsesAtE2</code> finds <strong>no instance anywhere</strong> — only the class
+declaration and that <code>def</code>.</li>
+<li><code>inventory_check</code>'s own proof term is the demonstration: it discharges the
+<code>GBFiltrationCollapsesAtE2</code> conjunct with <code>⟨canonicalTrivial R⟩</code>, applied
+explicitly, while the <code>WedderburnIsomorphism</code> conjunct beside it still uses
+<code>inferInstance</code>.</li>
+</ul>
+<p>So the vacuity was fixed three weeks before this bean was re-measured, and
+Summary.lean's docstring — which even says <em>"Recorded rather than fixed here …
+a scoped change and not a merge-time edit"</em> — was never updated when the scoped
+change landed. The code below it was. Corrected in the same PR as this append.</p>
+<p>This is worth more than the compile result. The stale reading is not merely out
+of date, it is wrong in the direction that destroys work: it tells a reader that
+live §3b-cond conditional results are unconditional-and-vacuous, which invites
+deleting or weakening them.</p>
+<h2>Why this bean outlived its subject</h2>
+<p>Its own "Why this keeps happening" section names the cause and it applies to the
+bean as well as to the breakage: <strong>every workflow in this repo is
+<code>workflow_dispatch</code>-only</strong>, so nothing re-runs the build that would have said
+"this is green now" any more than it said "this went red". A bug bean whose
+subject is a compile error has no closing signal in a repo with no automatic
+build — it closes only when an agent happens to re-measure.</p>
+<p>Status → completed. The <code>GBFiltrationCollapsesAtE2</code> vacuity noted above is a
+separate subject and should get its own bean if it does not already have one.</p>
+
+</section>
+</body>
+</html>

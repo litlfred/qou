@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap (qou-wg3c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wg3c",
+  "dcterms:title": "GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-11T07:35:00Z",
+  "dcterms:modified": "2026-11-21T15:51:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wg3c--gap-three-inconsistent-wigner-coefficients-and-the-k5.md"
+  },
+  "dcterms:description": "Found 2026-10-11 while testing whether the Wigner term derives `a_asym`\n(bean `qou-nxvg`; it does not). Opened on owner instruction.\n\n## The three coefficients (proton q0, mp.dps 30)\n\n    prop:wigner-np-pairing             Delta_(2,2) = m_e [3]_q [2]_q^2      6.2893 MeV\n    prop:wigner-coefficient-derivation [5]_q! m_e                           67.1008 MeV\n    prop:wigner-2-coefficient          C_(2,2) = w h/2, w = dim_q^2/[4]_q!  0.017357 (dimensionless)\n\n`dim_q(2,2) = 2.04371`, `w_(2,2) = 0.166049`, `h = q - 1/q`. All three are\nnamed \"the Wigner coefficient\" for `-Delta_W T(T+1)/A`. They differ in value\nand in q-form, so at most one can be the coefficient of that term, unless\nthey are proven to be different objects (e.g. a dimensionless shadow price\nvs its MeV realisation) with a stated map between them.\n\n## The k = 5 conflict\n\n`prop:wigner-coefficient-derivation` sets the scale at Hecke level k = 5\n(`[5]_q!`). Under convention D the row cap `l(lambda) <= 2` admits no\nself-conjugate shape at k >= 5 (`qou-a5jk`, `no_selfConj_two_row_of_five_le`,\nsorry-free), and `w = 0 -> C = 0 -> u* = 0` (`qou-w06d`). So a level-5\nself-conjugate Wigner shadow price is zero. The block's proof asserts the\nk = 5 scale (\"set by the Hecke-level scale at k = 5\") and supports it by\nagreement with a fitted 68.9 MeV, which is not a derivation.\n\n## Open (owner decision before any edit)\n\n1. Which, if any, of the three is the canonical Wigner coefficient.\n2. Whether the [5]_q! block should be scoped as superseded by the k=4 cap.\n\nNothing edited. Status stays todo: this tracks an open identification.\n\n\n---\n\n# 2026-10-11 — CORRECTION to the table above (my own error)\n\nThe third row is mislabelled. `prop:wigner-2-coefficient` is not a (2,2)\ncoefficient. It is a general theorem for self-conjugate shapes,\n`tr(sigma_g^lambda)/dim(lambda) = h/2` (Lean `paired_sum_identity`,\n`self_conjugate_trace`), with headline case `[3,2,1]` at k = 6, and its\ninterpretation block says `[3,2,1]` scales as `(Z-N)(A-1)`, not `T(T+1)`. So\nit is a different term (\"Wigner-2\"). The 0.017357 figure is that formula\nevaluated at (2,2) by me, not a value the block states. Under convention D\n`[3,2,1]` has three rows, so its Markov weight is zero as well.\n\nLean status of the other two, measured:\n\n- `prop:wigner-np-pairing` -> `ConfinedKnotBinding.wigner_energy_from_22`\n  is `w*v*a*Z = a*w*Z*v := by ring`, a commutativity identity that says\n  nothing about `[3]_q[2]_q^2`. `uses: []`. The value is stated, not derived.\n- `prop:wigner-coefficient-derivation` -> `wigner_coefficient` is discharged\n  by `wigner_coefficient_axiom`, an axiom asserting\n  `|[5]_q! m_e - 68.896|/68.896 < 0.03` at the muon-era q0. That is an\n  empirical comparison inside a formal proof.\n\n\n---\n\n# 2026-10-11 — Can either candidate be derived? (owner: \"explore 1 2\"; 3 stands)\n\n**Neither, from the corpus as it stands.** And the comparison exposes the root:\nthe corpus gives the symbol `C_lambda` **two inconsistent definitions**.\n\n    unified-iterative-correction-proof.md:5   C_lambda = m_e . H_q(lambda)      (hook product)\n    mass-coefficient-shadow-price.lean:94     C_eq : C lam = w lam * (h/2)       (class field)\n\nAt (2,2): `m_e H_q = m_e [3][2]^2 = 6.2893 MeV` versus `m_e w h/2 = 0.00887 MeV`.\nSince `w = dim_q^2/[4]!` and `dim_q = [4]!/H_q`, the hook product is\n`H_q = dim_q / w`, so the two are not related by any scale the corpus states.\n\n## Route 1 (shadow price) — not derived\n\n- `h/2 = tr(sigma)/dim` for self-conjugate shapes is a real theorem\n  (`self_conjugate_trace`). `w` is a definition. So `C = w h/2` is fine **as a\n  definition**.\n- The step that makes it a binding coefficient, `u*_lambda = C_lambda S_lambda(Z,N,A)`,\n  is the class field `factor`, not a theorem. It cannot come from the stated\n  program: the dual constraints are `u_0 + (w/d) u_lambda <= w/d`,\n  `u_lambda >= 0`, which contain **no nuclear datum**. The dual optimum is\n  `u_0* = min_lambda (w/d)` with the `u_lambda*` degenerate, the same set for\n  every (Z, N). So no `S_lambda(Z,N,A)` is produced by this LP. The block's own\n  note agrees: the compute it names \"solves no program\".\n- `S_lambda`'s form (`T(T+1)/A^p` for content sum 0) and its normalisation are\n  asserted. With `S` normalised to `T(T+1)/A`, the MeV coefficient would be\n  `0.00887 MeV`.\n\n## Route 2 (hook product) — not derived\n\n- The selection of (2,2) **is** derived given \"isospin class at the quartet\n  level\": it is the only content-zero partition of 4 (`qou-ld2a`,\n  `IsospinClassSingleton.lean`).\n- The value `C = m_e H_q(lambda)` is asserted as universal and fails for 6 of\n  the 7 BW coefficients (`qou-orjl`); the bridge that might rescue it,\n  `wedderburnEmbed`, is `opaque` and registers as an extra axiom (`qou-qb7p`).\n- `m_e [2]^2[3]` is also the corpus's **shell** coefficient `delta_S`. The same\n  number is used for two terms.\n- The scaling shape is not settled either: `derived-mass-formula-light-isotopes.md:18`\n  uses `min(Z,N)/A`, the Wigner blocks use `T(T+1)/A`.\n\n## Successor\n\nThe sharp question is no longer \"which Wigner coefficient\" but **which\ndefinition of `C_lambda` the corpus means**. Owner decision; nothing edited.\n\n\n---\n\n# 2026-10-11 — Option 3 applied (owner \"1 2\")\n\nCaveat authorNotes added to `prop:wigner-np-pairing`, `prop:wigner-coefficient-derivation`,\n`prop:wigner-2-coefficient`, `prop:mass-coefficient-shadow-price` and\n`prop:unified-iterative-correction`. No values, statements or Lean changed. Validate: valid\n(11 pre-existing warnings). Stays todo: which definition of C_lambda is meant is open.\n\n\n---\n\n# 2026-10-11 — Can a shadow price that depends on (Z, N) give the Wigner term? (owner option 2)\n\nA program whose data carry the nucleus exists: `aK_via_lp_dual_full.py`,\n`min sum_lambda x_lambda t_lambda`, `t_lambda = w_lambda chi^lambda(W_atom)`,\n`sum x = 1`, `x >= 0`, at `n = 3A` strands. Its dual is\n`u_0* = min t`, `u_lambda* = t_lambda - u_0*`, which does depend on the atom.\n\nIt cannot carry the Wigner term, for a structural reason and a measured one.\n\n1. **Structural (scope b, Lean, sorry-free, lean-direct exit 0).** New in\n   `QOU/Hecke/IsospinClassSingleton.lean`: `contentDoubled_eq_zero_iff` — the\n   content-zero two-row shapes are exactly `∅, (1), (2,1), (2,2)` — and\n   `no_contentZero_two_row_at_nuclear_level`: at `n = 3A` with `A >= 2` no\n   two-row block has content sum zero. So the isospin-type class is empty at\n   every nuclear level past the nucleon, and `(2,2)` (n = 4) is never a block\n   of the atomic program. Every content-zero block there has >= 3 rows and\n   zero convention-D weight (measured: y ~ 1e-74 in the witness).\n2. **Measured.** In `a-K-via-lp-dual-full.witness.json` each atom's\n   `u_lambda*` takes only two values (`1` and one other: 536.98 at 2H,\n   46.27 at 3H, 88.93 at 3He, 6.33 at 4He), so the dual has no\n   per-partition structure to read a Wigner price from.\n\nSo the (2,2) price can only arise in a program posed at level 4 (the UIC's\nper-step k), whose data is not a nuclear word. Scope-(a) negative for this\nroute; the question of which C_lambda definition is meant stays open.\n\n\n## Progress Checklist (Round 56 — PR #8192)\n- [x] Non-vacuous Lean 4 formalization in `QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning` (`0` `sorry`, `0` vacuity audit findings)\n- [x] 50-dps `mpmath` probe `computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py` and stamped witness `computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json` (`allPassed: true`, `scriptHash: d2a06f0c494a`, `scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874`)\n- [x] Opened PR `litlfred/qou#8192` (`82fe2aa092fb7be41555f2084a2891bcea71c295`)\n- [ ] Awaiting merge and final closure verification\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-10-12: \"qou-wg3c: neither Wigner candidate is derived; C_lambda has two definitions\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-21 (honesty-audits sibling, PR #8888)\n\n`axiom wigner_coefficient_axiom` (|[5]_q!·m_e − 68.896|/68.896 < 0.03 at the retired CODATA-2018 muon q₀) is deleted. `wigner_coefficient` now proves only the product expansion `[5]_q!·m_e = [1][2][3][4][5]·m_e`, sorry-free. The proof .md no longer quotes 67.1 vs 68.9, and its false header Σ_λ dim_q(λ)² = [n]_q! is corrected. The gap this bean records (three inconsistent coefficients, k = 5 row cap) is NOT resolved; stays todo."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wg3c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wg3c--gap-three-inconsistent-wigner-coefficients-and-the-k5.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wg3c--gap-three-inconsistent-wigner-coefficients-and-the-k5.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wg3c</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-11T07:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T15:51:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-10-11 while testing whether the Wigner term derives <code>a_asym</code>
+(bean <code>qou-nxvg</code>; it does not). Opened on owner instruction.</p>
+<h2>The three coefficients (proton q0, mp.dps 30)</h2>
+<pre><code>prop:wigner-np-pairing             Delta_(2,2) = m_e [3]_q [2]_q^2      6.2893 MeV
+prop:wigner-coefficient-derivation [5]_q! m_e                           67.1008 MeV
+prop:wigner-2-coefficient          C_(2,2) = w h/2, w = dim_q^2/[4]_q!  0.017357 (dimensionless)
+</code></pre>
+<p><code>dim_q(2,2) = 2.04371</code>, <code>w_(2,2) = 0.166049</code>, <code>h = q - 1/q</code>. All three are
+named "the Wigner coefficient" for <code>-Delta_W T(T+1)/A</code>. They differ in value
+and in q-form, so at most one can be the coefficient of that term, unless
+they are proven to be different objects (e.g. a dimensionless shadow price
+vs its MeV realisation) with a stated map between them.</p>
+<h2>The k = 5 conflict</h2>
+<p><code>prop:wigner-coefficient-derivation</code> sets the scale at Hecke level k = 5
+(<code>[5]_q!</code>). Under convention D the row cap <code>l(lambda) &#x3C;= 2</code> admits no
+self-conjugate shape at k >= 5 (<code>qou-a5jk</code>, <code>no_selfConj_two_row_of_five_le</code>,
+sorry-free), and <code>w = 0 -> C = 0 -> u* = 0</code> (<code>qou-w06d</code>). So a level-5
+self-conjugate Wigner shadow price is zero. The block's proof asserts the
+k = 5 scale ("set by the Hecke-level scale at k = 5") and supports it by
+agreement with a fitted 68.9 MeV, which is not a derivation.</p>
+<h2>Open (owner decision before any edit)</h2>
+<ol>
+<li>Which, if any, of the three is the canonical Wigner coefficient.</li>
+<li>Whether the [5]_q! block should be scoped as superseded by the k=4 cap.</li>
+</ol>
+<p>Nothing edited. Status stays todo: this tracks an open identification.</p>
+<hr>
+<h1>2026-10-11 — CORRECTION to the table above (my own error)</h1>
+<p>The third row is mislabelled. <code>prop:wigner-2-coefficient</code> is not a (2,2)
+coefficient. It is a general theorem for self-conjugate shapes,
+<code>tr(sigma_g^lambda)/dim(lambda) = h/2</code> (Lean <code>paired_sum_identity</code>,
+<code>self_conjugate_trace</code>), with headline case <code>[3,2,1]</code> at k = 6, and its
+interpretation block says <code>[3,2,1]</code> scales as <code>(Z-N)(A-1)</code>, not <code>T(T+1)</code>. So
+it is a different term ("Wigner-2"). The 0.017357 figure is that formula
+evaluated at (2,2) by me, not a value the block states. Under convention D
+<code>[3,2,1]</code> has three rows, so its Markov weight is zero as well.</p>
+<p>Lean status of the other two, measured:</p>
+<ul>
+<li><code>prop:wigner-np-pairing</code> -> <code>ConfinedKnotBinding.wigner_energy_from_22</code>
+is <code>w*v*a*Z = a*w*Z*v := by ring</code>, a commutativity identity that says
+nothing about <code>[3]_q[2]_q^2</code>. <code>uses: []</code>. The value is stated, not derived.</li>
+<li><code>prop:wigner-coefficient-derivation</code> -> <code>wigner_coefficient</code> is discharged
+by <code>wigner_coefficient_axiom</code>, an axiom asserting
+<code>|[5]_q! m_e - 68.896|/68.896 &#x3C; 0.03</code> at the muon-era q0. That is an
+empirical comparison inside a formal proof.</li>
+</ul>
+<hr>
+<h1>2026-10-11 — Can either candidate be derived? (owner: "explore 1 2"; 3 stands)</h1>
+<p><strong>Neither, from the corpus as it stands.</strong> And the comparison exposes the root:
+the corpus gives the symbol <code>C_lambda</code> <strong>two inconsistent definitions</strong>.</p>
+<pre><code>unified-iterative-correction-proof.md:5   C_lambda = m_e . H_q(lambda)      (hook product)
+mass-coefficient-shadow-price.lean:94     C_eq : C lam = w lam * (h/2)       (class field)
+</code></pre>
+<p>At (2,2): <code>m_e H_q = m_e [3][2]^2 = 6.2893 MeV</code> versus <code>m_e w h/2 = 0.00887 MeV</code>.
+Since <code>w = dim_q^2/[4]!</code> and <code>dim_q = [4]!/H_q</code>, the hook product is
+<code>H_q = dim_q / w</code>, so the two are not related by any scale the corpus states.</p>
+<h2>Route 1 (shadow price) — not derived</h2>
+<ul>
+<li><code>h/2 = tr(sigma)/dim</code> for self-conjugate shapes is a real theorem
+(<code>self_conjugate_trace</code>). <code>w</code> is a definition. So <code>C = w h/2</code> is fine <strong>as a
+definition</strong>.</li>
+<li>The step that makes it a binding coefficient, <code>u*_lambda = C_lambda S_lambda(Z,N,A)</code>,
+is the class field <code>factor</code>, not a theorem. It cannot come from the stated
+program: the dual constraints are <code>u_0 + (w/d) u_lambda &#x3C;= w/d</code>,
+<code>u_lambda >= 0</code>, which contain <strong>no nuclear datum</strong>. The dual optimum is
+<code>u_0* = min_lambda (w/d)</code> with the <code>u_lambda*</code> degenerate, the same set for
+every (Z, N). So no <code>S_lambda(Z,N,A)</code> is produced by this LP. The block's own
+note agrees: the compute it names "solves no program".</li>
+<li><code>S_lambda</code>'s form (<code>T(T+1)/A^p</code> for content sum 0) and its normalisation are
+asserted. With <code>S</code> normalised to <code>T(T+1)/A</code>, the MeV coefficient would be
+<code>0.00887 MeV</code>.</li>
+</ul>
+<h2>Route 2 (hook product) — not derived</h2>
+<ul>
+<li>The selection of (2,2) <strong>is</strong> derived given "isospin class at the quartet
+level": it is the only content-zero partition of 4 (<code>qou-ld2a</code>,
+<code>IsospinClassSingleton.lean</code>).</li>
+<li>The value <code>C = m_e H_q(lambda)</code> is asserted as universal and fails for 6 of
+the 7 BW coefficients (<code>qou-orjl</code>); the bridge that might rescue it,
+<code>wedderburnEmbed</code>, is <code>opaque</code> and registers as an extra axiom (<code>qou-qb7p</code>).</li>
+<li><code>m_e [2]^2[3]</code> is also the corpus's <strong>shell</strong> coefficient <code>delta_S</code>. The same
+number is used for two terms.</li>
+<li>The scaling shape is not settled either: <code>derived-mass-formula-light-isotopes.md:18</code>
+uses <code>min(Z,N)/A</code>, the Wigner blocks use <code>T(T+1)/A</code>.</li>
+</ul>
+<h2>Successor</h2>
+<p>The sharp question is no longer "which Wigner coefficient" but <strong>which
+definition of <code>C_lambda</code> the corpus means</strong>. Owner decision; nothing edited.</p>
+<hr>
+<h1>2026-10-11 — Option 3 applied (owner "1 2")</h1>
+<p>Caveat authorNotes added to <code>prop:wigner-np-pairing</code>, <code>prop:wigner-coefficient-derivation</code>,
+<code>prop:wigner-2-coefficient</code>, <code>prop:mass-coefficient-shadow-price</code> and
+<code>prop:unified-iterative-correction</code>. No values, statements or Lean changed. Validate: valid
+(11 pre-existing warnings). Stays todo: which definition of C_lambda is meant is open.</p>
+<hr>
+<h1>2026-10-11 — Can a shadow price that depends on (Z, N) give the Wigner term? (owner option 2)</h1>
+<p>A program whose data carry the nucleus exists: <code>aK_via_lp_dual_full.py</code>,
+<code>min sum_lambda x_lambda t_lambda</code>, <code>t_lambda = w_lambda chi^lambda(W_atom)</code>,
+<code>sum x = 1</code>, <code>x >= 0</code>, at <code>n = 3A</code> strands. Its dual is
+<code>u_0* = min t</code>, <code>u_lambda* = t_lambda - u_0*</code>, which does depend on the atom.</p>
+<p>It cannot carry the Wigner term, for a structural reason and a measured one.</p>
+<ol>
+<li><strong>Structural (scope b, Lean, sorry-free, lean-direct exit 0).</strong> New in
+<code>QOU/Hecke/IsospinClassSingleton.lean</code>: <code>contentDoubled_eq_zero_iff</code> — the
+content-zero two-row shapes are exactly <code>∅, (1), (2,1), (2,2)</code> — and
+<code>no_contentZero_two_row_at_nuclear_level</code>: at <code>n = 3A</code> with <code>A >= 2</code> no
+two-row block has content sum zero. So the isospin-type class is empty at
+every nuclear level past the nucleon, and <code>(2,2)</code> (n = 4) is never a block
+of the atomic program. Every content-zero block there has >= 3 rows and
+zero convention-D weight (measured: y ~ 1e-74 in the witness).</li>
+<li><strong>Measured.</strong> In <code>a-K-via-lp-dual-full.witness.json</code> each atom's
+<code>u_lambda*</code> takes only two values (<code>1</code> and one other: 536.98 at 2H,
+46.27 at 3H, 88.93 at 3He, 6.33 at 4He), so the dual has no
+per-partition structure to read a Wigner price from.</li>
+</ol>
+<p>So the (2,2) price can only arise in a program posed at level 4 (the UIC's
+per-step k), whose data is not a nuclear word. Scope-(a) negative for this
+route; the question of which C_lambda definition is meant stays open.</p>
+<h2>Progress Checklist (Round 56 — PR #8192)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <code>litlfred/qou#8192</code> (<code>82fe2aa092fb7be41555f2084a2891bcea71c295</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-12: "qou-wg3c: neither Wigner candidate is derived; C_lambda has two definitions"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-21 (honesty-audits sibling, PR #8888)</h2>
+<p><code>axiom wigner_coefficient_axiom</code> (|[5]_q!·m_e − 68.896|/68.896 &#x3C; 0.03 at the retired CODATA-2018 muon q₀) is deleted. <code>wigner_coefficient</code> now proves only the product expansion <code>[5]_q!·m_e = [1][2][3][4][5]·m_e</code>, sorry-free. The proof .md no longer quotes 67.1 vs 68.9, and its false header Σ_λ dim_q(λ)² = [n]_q! is corrected. The gap this bean records (three inconsistent coefficients, k = 5 row cap) is NOT resolved; stays todo.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-x631 routes 8-9: the quadratic twist is conjugation -- it proves the odd-class vanishing but is sign-blind (qou-rh0m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rh0m",
+  "dcterms:title": "qou-x631 routes 8-9: the quadratic twist is conjugation -- it proves the odd-class vanishing but is sign-blind",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T04:29:23Z",
+  "dcterms:modified": "2026-09-26T11:03:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rh0m--qou-x631-routes-8-9-the-quadratic-twist-is-conjuga.md"
+  },
+  "dcterms:description": "Asked directly: is there a **quadratic twist** in the self-duality / Frobenius\npairing picture? **Yes — and it is the only one `S_k` has.** This settles what it\nbuys and what it cannot.\n\n## The twist\n\nTwisting by the sign character — the unique quadratic character of `S_k` — sends\n`S^λ ↦ S^λ ⊗ sgn = S^{λ'}`. So the twist involution *is* transposition of the\nYoung diagram, and **self-dual = self-conjugate**. On symmetric functions it is\n`ω`, with `ω(s_λ) = s_{λ'}` and `ω(p_μ) = ε_μ p_μ`, `ε_μ = sgn(μ)`.\n\n## What it gives (1): a one-line proof of the odd-class vanishing\n\nLet `P_k := Σ_λ (f^λ)² s_λ`, so `S_μ = ⟨p_μ, P_k⟩` in the Frobenius (Hall)\npairing. Since `f^{λ'} = f^λ`, `P_k` is **ω-invariant**; `p_μ` is\n**ω-anti-invariant** for odd μ; and **ω is an isometry**. Hence\n\n    S_μ = ⟨ω p_μ, ω P_k⟩ = ε_μ S_μ   ⟹   S_μ = 0 whenever ε_μ = −1.\n\nThis is orthogonality of the two ω-eigenspaces — cleaner than the term-pairing\nargument in `qou-cze8`, and the right way to state it.\n\n## What it gives (2): two-sided bounds, from positivity\n\n`A := Σ_λ f^λ e_λ` acts on the λ-block by `f^λ > 0`, so `A` is a **positive**\nelement of `ℂ[S_k]` and `σ ↦ A(σ) = T_{type(σ)}/k!` is positive-definite.\nRestriction to a subgroup preserves that, so `Σ_{h∈H} A(h) ≥ 0`:\n\n| H | constraint |\n|---|---|\n| `⟨3-cycle⟩ ≅ ℤ/3` | `M(k) + 2·T₃(k) ≥ 0` |\n| `A₄` | `M(k) + 3·T_{(2,2,1^{k−4})}(k) + 8·T₃(k) ≥ 0` |\n\nwith `M(k) = Σ_λ (f^λ)³`. Both verified, k ≤ 13. Cauchy–Schwarz on the same\npositivity gives `|S_μ| ≤ M(k)`.\n\n## What it does NOT give — the point\n\n**Every constraint positivity yields is a LOWER bound on `T₃`.** The conjecture\nis an **upper** bound. The quadratic structure is **sign-blind in the direction\nneeded**, and not close: at k = 13, `T₃ ≈ −5.1×10¹¹` against a ℤ/3 bound of\n`−4.4×10¹³` — two orders of magnitude of slack.\n\n## Route 8, eliminated: splitting by the twist orbit\n\nThe refinement self-duality actually suggests is `T₃ = SC + PR` — self-dual\nshapes versus 2-element twist orbits — proving each negative. **Both change\nsign:**\n\n    SC > 0  at k = 7 (+800), k = 9 (+38416)\n    PR > 0  at k = 3, 4, 6 (+252), k = 10 (+3015552)\n\nSo no argument treating self-dual and paired shapes separately can work; `T₃ ≤ 0`\nis a genuine cancellation *between* the twist orbits. Distinct from the epic's\nearlier \"sub-family sign-definiteness\" elimination, which concerned shape\nfamilies (two-row, hooks) rather than the twist orbit.\n\n## Where this leaves the search\n\nConsistent with `qou-ujil`: the effect is an O(1) correlation at the CLT scale.\nNeither the twist nor positivity sees a correlation — both are exact-algebraic\nand scale-free, while the signal is asymptotic and sits at `k^{3/2}`. That is why\nthey give equalities (odd classes) and inequalities of the wrong sense, but never\nthe conjecture."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rh0m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-x631 routes 8-9: the quadratic twist is conjugation -- it proves the odd-class vanishing but is sign-blind</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rh0m--qou-x631-routes-8-9-the-quadratic-twist-is-conjuga.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rh0m--qou-x631-routes-8-9-the-quadratic-twist-is-conjuga.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rh0m</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T04:29:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Asked directly: is there a <strong>quadratic twist</strong> in the self-duality / Frobenius
+pairing picture? <strong>Yes — and it is the only one <code>S_k</code> has.</strong> This settles what it
+buys and what it cannot.</p>
+<h2>The twist</h2>
+<p>Twisting by the sign character — the unique quadratic character of <code>S_k</code> — sends
+<code>S^λ ↦ S^λ ⊗ sgn = S^{λ'}</code>. So the twist involution <em>is</em> transposition of the
+Young diagram, and <strong>self-dual = self-conjugate</strong>. On symmetric functions it is
+<code>ω</code>, with <code>ω(s_λ) = s_{λ'}</code> and <code>ω(p_μ) = ε_μ p_μ</code>, <code>ε_μ = sgn(μ)</code>.</p>
+<h2>What it gives (1): a one-line proof of the odd-class vanishing</h2>
+<p>Let <code>P_k := Σ_λ (f^λ)² s_λ</code>, so <code>S_μ = ⟨p_μ, P_k⟩</code> in the Frobenius (Hall)
+pairing. Since <code>f^{λ'} = f^λ</code>, <code>P_k</code> is <strong>ω-invariant</strong>; <code>p_μ</code> is
+<strong>ω-anti-invariant</strong> for odd μ; and <strong>ω is an isometry</strong>. Hence</p>
+<pre><code>S_μ = ⟨ω p_μ, ω P_k⟩ = ε_μ S_μ   ⟹   S_μ = 0 whenever ε_μ = −1.
+</code></pre>
+<p>This is orthogonality of the two ω-eigenspaces — cleaner than the term-pairing
+argument in <code>qou-cze8</code>, and the right way to state it.</p>
+<h2>What it gives (2): two-sided bounds, from positivity</h2>
+<p><code>A := Σ_λ f^λ e_λ</code> acts on the λ-block by <code>f^λ > 0</code>, so <code>A</code> is a <strong>positive</strong>
+element of <code>ℂ[S_k]</code> and <code>σ ↦ A(σ) = T_{type(σ)}/k!</code> is positive-definite.
+Restriction to a subgroup preserves that, so <code>Σ_{h∈H} A(h) ≥ 0</code>:</p>
+<table>
+<thead>
+<tr>
+<th>H</th>
+<th>constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⟨3-cycle⟩ ≅ ℤ/3</code></td>
+<td><code>M(k) + 2·T₃(k) ≥ 0</code></td>
+</tr>
+<tr>
+<td><code>A₄</code></td>
+<td><code>M(k) + 3·T_{(2,2,1^{k−4})}(k) + 8·T₃(k) ≥ 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>with <code>M(k) = Σ_λ (f^λ)³</code>. Both verified, k ≤ 13. Cauchy–Schwarz on the same
+positivity gives <code>|S_μ| ≤ M(k)</code>.</p>
+<h2>What it does NOT give — the point</h2>
+<p><strong>Every constraint positivity yields is a LOWER bound on <code>T₃</code>.</strong> The conjecture
+is an <strong>upper</strong> bound. The quadratic structure is <strong>sign-blind in the direction
+needed</strong>, and not close: at k = 13, <code>T₃ ≈ −5.1×10¹¹</code> against a ℤ/3 bound of
+<code>−4.4×10¹³</code> — two orders of magnitude of slack.</p>
+<h2>Route 8, eliminated: splitting by the twist orbit</h2>
+<p>The refinement self-duality actually suggests is <code>T₃ = SC + PR</code> — self-dual
+shapes versus 2-element twist orbits — proving each negative. <strong>Both change
+sign:</strong></p>
+<pre><code>SC > 0  at k = 7 (+800), k = 9 (+38416)
+PR > 0  at k = 3, 4, 6 (+252), k = 10 (+3015552)
+</code></pre>
+<p>So no argument treating self-dual and paired shapes separately can work; <code>T₃ ≤ 0</code>
+is a genuine cancellation <em>between</em> the twist orbits. Distinct from the epic's
+earlier "sub-family sign-definiteness" elimination, which concerned shape
+families (two-row, hooks) rather than the twist orbit.</p>
+<h2>Where this leaves the search</h2>
+<p>Consistent with <code>qou-ujil</code>: the effect is an O(1) correlation at the CLT scale.
+Neither the twist nor positivity sees a correlation — both are exact-algebraic
+and scale-free, while the signal is asymptotic and sits at <code>k^{3/2}</code>. That is why
+they give equalities (odd classes) and inequalities of the wrong sense, but never
+the conjecture.</p>
+
+</section>
+</body>
+</html>

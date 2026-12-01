@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyhecke_native in this container is a 2026-08-09 wheel, two weeks behind source — it still exports the deleted gram_inverse (qou-nm6y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nm6y",
+  "dcterms:title": "pyhecke_native in this container is a 2026-08-09 wheel, two weeks behind source — it still exports the deleted gram_inverse",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T16:43:53Z",
+  "dcterms:modified": "2026-11-15T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nm6y--pyhecke-native-in-this-container-is-a-2026-08-09-w.md"
+  },
+  "dcterms:description": "`pyhecke_native` installed in this container is **version 0.9.0, built 2026-08-09**.\nThe repository source is two weeks ahead of it. The gap is not cosmetic — at least\none function was deliberately DELETED in between.\n\n## The concrete case\n\n`tools/pyhecke-native/src/lib.rs:53`:\n\n> REPLACES `gram_inverse`, which is gone (2026-08-15). With the correct\n> `TR_M[5] = h*z^2 + z` the Markov-Gram form is singular under convention D, so a\n> 6x6 inverse does not exist. ... Python callers of `pyhecke_native.gram_inverse`\n> now get AttributeError, **which is the intended outcome**.\n\nBut in this container:\n\n    hasattr(pyhecke_native, 'gram_inverse')   -> True\n\nSo `delta_lambda_full_variance_phase5e_1.py:317` calls a function the source\ndeleted, gets a 6x6 \"inverse\" of a matrix that **has no inverse**, and writes 37\nfloat64 values into its witness. On a correctly-built machine the call raises\nAttributeError, its `try/except` catches it, and the fields are correctly absent —\nwhich is exactly why main's committed witness lacks them.\n\nI initially read main's witness as stale and mine as the correction. It is the\nother way round.\n\n## Blast radius\n\n**12 witnesses** regenerated in `a0ee2ac5e` come from producers importing\n`pyhecke_native`, so every one was computed against native code two weeks behind\nthe source:\n\n    atom-vhyp-bar-trace-test              chi-lambda-he4-full-partition-table\n    atomic-chirality-residue              chi-lambda-multi-block-first-measurement\n    cap-free-trm-prototype                delta-lambda-fr-identity-phase5c\n    delta-lambda-full-variance-phase5e-1  he4-stage2-ranking-seminormal-xcheck\n    option-e-a4-full-reconciliation       qbeta-jacobi-anger-tower-general\n    torus-knot-markov-trace-generalized   yekutieli-volume-join\n\nAll twelve are reverted to their pre-regeneration content. Only `gram_inverse` is\nconfirmed removed; the other native entry points may or may not have changed, and\nwithout a rebuild there is no way to tell which results are trustworthy — so the\nconservative move is to trust none of them.\n\n## The real fix\n\n`cargo` and `scripts/build-pyhecke-native.sh` are both present here, so the wheel\nCAN be rebuilt from source. That should happen before any witness touching\n`pyhecke_native` is regenerated again. Until then, treat this container as unable\nto produce native-backed witnesses.\n\n## Why nothing caught it\n\nNo gate compares the installed native wheel against the source it was built from.\nA stale wheel produces plausible numbers from stale mathematics, and every ratchet\nreads those as ordinary values. The `try/except` around the call makes it worse:\non a correct machine the removal is silently swallowed, so neither configuration\nannounces itself.\n\nWorth a version/commit stamp on the wheel, checked at import, so a producer using\nnative code against a mismatched build fails loudly instead of quietly computing\nthe wrong thing.\n\n\n\n---\n\n## RESOLVED — wheel rebuilt, and the diagnosis is confirmed exactly\n\n`scripts/build-pyhecke-native.sh` succeeded in this container (~4 min; the script\nis written for this sandbox and handles the Clarabel git-fork rewrite itself).\n\n    before rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> True\n    after  rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> False\n\nThe rebuilt wheel no longer exports the function the source deleted on 2026-08-15,\nwhich is the intended AttributeError behaviour. That confirms the whole chain: the\nold wheel was stale, `delta_lambda_full_variance_phase5e_1` really was calling a\nremoved function and receiving a 6x6 'inverse' of a singular form, and the 12\nreverts in 7ce3014c3 were correct.\n\n**Native-backed regeneration is unblocked from here** — anything re-run in this\ncontainer after this point uses native code matching the source.\n\n## Closed 2026-11-15 (owner tap, E1 bean triage)\n\nThe body records that the wheel was rebuilt and native regeneration is unblocked. This was container-scoped, and nothing is owed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nm6y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>pyhecke_native in this container is a 2026-08-09 wheel, two weeks behind source — it still exports the deleted gram_inverse</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nm6y--pyhecke-native-in-this-container-is-a-2026-08-09-w.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nm6y--pyhecke-native-in-this-container-is-a-2026-08-09-w.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nm6y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T16:43:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>pyhecke_native</code> installed in this container is <strong>version 0.9.0, built 2026-08-09</strong>.
+The repository source is two weeks ahead of it. The gap is not cosmetic — at least
+one function was deliberately DELETED in between.</p>
+<h2>The concrete case</h2>
+<p><code>tools/pyhecke-native/src/lib.rs:53</code>:</p>
+<blockquote>
+<p>REPLACES <code>gram_inverse</code>, which is gone (2026-08-15). With the correct
+<code>TR_M[5] = h*z^2 + z</code> the Markov-Gram form is singular under convention D, so a
+6x6 inverse does not exist. ... Python callers of <code>pyhecke_native.gram_inverse</code>
+now get AttributeError, <strong>which is the intended outcome</strong>.</p>
+</blockquote>
+<p>But in this container:</p>
+<pre><code>hasattr(pyhecke_native, 'gram_inverse')   -> True
+</code></pre>
+<p>So <code>delta_lambda_full_variance_phase5e_1.py:317</code> calls a function the source
+deleted, gets a 6x6 "inverse" of a matrix that <strong>has no inverse</strong>, and writes 37
+float64 values into its witness. On a correctly-built machine the call raises
+AttributeError, its <code>try/except</code> catches it, and the fields are correctly absent —
+which is exactly why main's committed witness lacks them.</p>
+<p>I initially read main's witness as stale and mine as the correction. It is the
+other way round.</p>
+<h2>Blast radius</h2>
+<p><strong>12 witnesses</strong> regenerated in <code>a0ee2ac5e</code> come from producers importing
+<code>pyhecke_native</code>, so every one was computed against native code two weeks behind
+the source:</p>
+<pre><code>atom-vhyp-bar-trace-test              chi-lambda-he4-full-partition-table
+atomic-chirality-residue              chi-lambda-multi-block-first-measurement
+cap-free-trm-prototype                delta-lambda-fr-identity-phase5c
+delta-lambda-full-variance-phase5e-1  he4-stage2-ranking-seminormal-xcheck
+option-e-a4-full-reconciliation       qbeta-jacobi-anger-tower-general
+torus-knot-markov-trace-generalized   yekutieli-volume-join
+</code></pre>
+<p>All twelve are reverted to their pre-regeneration content. Only <code>gram_inverse</code> is
+confirmed removed; the other native entry points may or may not have changed, and
+without a rebuild there is no way to tell which results are trustworthy — so the
+conservative move is to trust none of them.</p>
+<h2>The real fix</h2>
+<p><code>cargo</code> and <code>scripts/build-pyhecke-native.sh</code> are both present here, so the wheel
+CAN be rebuilt from source. That should happen before any witness touching
+<code>pyhecke_native</code> is regenerated again. Until then, treat this container as unable
+to produce native-backed witnesses.</p>
+<h2>Why nothing caught it</h2>
+<p>No gate compares the installed native wheel against the source it was built from.
+A stale wheel produces plausible numbers from stale mathematics, and every ratchet
+reads those as ordinary values. The <code>try/except</code> around the call makes it worse:
+on a correct machine the removal is silently swallowed, so neither configuration
+announces itself.</p>
+<p>Worth a version/commit stamp on the wheel, checked at import, so a producer using
+native code against a mismatched build fails loudly instead of quietly computing
+the wrong thing.</p>
+<hr>
+<h2>RESOLVED — wheel rebuilt, and the diagnosis is confirmed exactly</h2>
+<p><code>scripts/build-pyhecke-native.sh</code> succeeded in this container (~4 min; the script
+is written for this sandbox and handles the Clarabel git-fork rewrite itself).</p>
+<pre><code>before rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> True
+after  rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> False
+</code></pre>
+<p>The rebuilt wheel no longer exports the function the source deleted on 2026-08-15,
+which is the intended AttributeError behaviour. That confirms the whole chain: the
+old wheel was stale, <code>delta_lambda_full_variance_phase5e_1</code> really was calling a
+removed function and receiving a 6x6 'inverse' of a singular form, and the 12
+reverts in 7ce3014c3 were correct.</p>
+<p><strong>Native-backed regeneration is unblocked from here</strong> — anything re-run in this
+container after this point uses native code matching the source.</p>
+<h2>Closed 2026-11-15 (owner tap, E1 bean triage)</h2>
+<p>The body records that the wheel was rebuilt and native regeneration is unblocked. This was container-scoped, and nothing is owed.</p>
+
+</section>
+</body>
+</html>

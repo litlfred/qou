@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ms5a",
+  "dcterms:title": "close-1ppq: attempt to close the 1 ppQ precision goal — FIRST read docs/precision-goals.md + L1/L2 dashboards to determine exact current state and what closing needs, THEN attempt the most tractable advance or report the concrete blocker (anti-fit: no fitting a number to close it)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T05:28:45Z",
+  "dcterms:modified": "2026-07-20T05:34:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ms5a--close-1ppq-attempt-to-close-the-1-ppq-precision-go.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which prime closure carries the many-body cumulants: the all-pairs band routing is not a chain (qou-bygw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bygw",
+  "dcterms:title": "Which prime closure carries the many-body cumulants: the all-pairs band routing is not a chain",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T20:24:04Z",
+  "dcterms:modified": "2026-09-05T06:15:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bygw--which-prime-closure-carries-the-many-body-cumulant.md"
+  },
+  "dcterms:description": "Opened from `qou-m3sh` (2026-09-03), which ended with two theorems that\nbetween them relocate the binding-gap search:\n\n1. **The canonical closure is a chain** (linear connected sum of `(2, odd)`-\n   torus knots, `prop:canonical-closure-torus-chain`), so its Markov trace is\n   a PRODUCT of two-strand factors `z + d` (checked to 1e-59 at A ≤ 4,\n   `the_canonical_mass_trace_factorises_over_the_chain_probe`; factor algebra\n   in `QOU.Mass.ChainTraceFactor`). Its `L` is exactly additive over\n   interfaces: the canonical closure carries NO many-body binding, by theorem.\n2. The many-body cumulants the binding arc measures — `c₃ < 0`, `c₄ < 0`,\n   `c₅ > 0`, the order-six datum (`qou-wx83`, `prop:subset-cumulant-recursion`)\n   — belong to the ALL-PAIRS bond model, whose band-routed bonds interleave\n   generators across blocks and destroy the chain form.\n\nSo the question is no longer \"which invariant carries the twist\" (answered:\nnone of the knot type, `rem:frenet-framing-is-not-an-invariant`) but **which\nprime closure carries the cumulants.** Concretely:\n\n- [ ] Take the all-pairs bond word for A = 3, 4 (both classical branches of\n      the averaged letters, as in the chain probe) and decide whether its\n      closure is composite. Test: does the Jones/HOMFLY polynomial factor as a\n      product of the per-component or per-bond torus-link polynomials? Does\n      the linking graph stop being a path? A prime, non-split closure is the\n      first thing that COULD carry `c₃`.\n- [ ] **BLOCKED on a modelling decision, not on a computation.** Identifying\n      the link needs a word, and the model supplies only a multiset. Three ways\n      out, none of them mine to take: name a canonical bond ordering and defend\n      it physically; symmetrise over orderings (a choice, not a derivation, and\n      it does not obviously close under the Markov trace); or drop the\n      braid-word presentation, since pairwise bonds applied *simultaneously*\n      are not a braid word at all. Once an ordering is fixed this item is a\n      short spherogram run.\n- [ ] Which cumulant order first fails to factor is a topological statement\n      about the closure (a `k`-body term needs a sublink on `k` blocks that\n      is not a connected sum); compare with the arc's sign pattern `+ − − + −`.\n- [ ] Borromean-type linking (pairwise-unlinked, triple-linked) versus\n      chain-type: `atom_closure_milnor_indeterminacy_probe` already showed the\n      canonical closure is neither Brunnian nor unknotted per component. Redo\n      that census on the all-pairs closure.\n\nNot the question: any new bond model. The all-pairs model is the one whose\ncumulants exist; this asks what link it is.\n\n## Two things found on the way that are not about links\n\n**The `3H` all-pairs agreement with AME is an ordering artifact.**\n`pairwise_ceiling_is_overstated_probe` reports `AME/allpairs = 1.00418` for\n`3H` and hedges it heavily as \"one number out of three\". There is now a\nmechanism: across the six bond orderings the ratio spans **0.9675 … 1.0598**.\nThe 1.004 belongs to the four-ordering majority class; a single reordering\nmoves it to 1.060. The hedge was right and the reason is now concrete.\n\n**At A = 2 the model inverts the physics, with no convention in play.**\nOne bond, one word, no ordering or arrangement to choose:\n\n| system | bond | L | B (MeV) | reality |\n|---|---|---|---|---|\n| ²He | pp | 0.489899 | 2.0507 | UNBOUND (no bound diproton) |\n| ²H  | pn | 0.676822 | 2.8332 | BOUND, 2.22452 MeV |\n| 2n  | nn | 0.907262 | 3.7978 | UNBOUND (no bound dineutron) |\n\nThe model ranks `nn > pn > pp`; reality binds only `pn`. The sibling's charge\nterm `−(e/2)log(1−h) = +0.1173 e` raises pp and pn and leaves nn alone, so it\ndeepens the inversion rather than repairing it. Honest caveat: this arc's `L`\ncarries no spin, and the real distinction is a spin one — the deuteron binds\nin the triplet channel and every ¹S₀ two-body system is unbound — so a\nspinless bond constant cannot be expected to separate them. What it can be\nexpected not to do is rank the unbound `nn` system above the bound `pn` one.\nWorth its own bean; it is upstream of every cumulant question.\n\n\n## Convergence with the sibling arc (2026-09-04)\n\nMerging `main` surfaced `docs/audits/2026-09-04-monotone-word-trace-factorizes-derived-link-map.md`\n(beans `qou-kru4`, `qou-5vhf`), which reaches this bean's central finding from\nthe algebra side and supplies the closed form this bean only measured:\n\n    content_reorder_defect:\n    tr(g0 g1 g0 g2 g1) = (product over the same content) + z (z^2 - h z - 1)\n\n\"same letters, non-ascending order, cross term\" is exactly \"the bond multiset\ndoes not determine a word\". They also prove the complement — a MONOTONE word\nalways factorizes — which is the `qou-m3sh` chain form and the control here.\n\nComplementary, not duplicated. Theirs: the exact `n = 4` cross term. Ours: the\nlink-level consequence (three distinct Jones polynomials, so different links),\nthe `A = 4` magnitude (15 % of helium-4), and the reconciliation of the corpus's\ntwo published `A = 3` numbers. The cross term is `-0.4612` at `q_0` — negative,\nagreeing in sign with `c_3 = -0.34`, though a different word, so the two are not\nthe same quantity.\n\n**This strengthens the bean's blocked verdict rather than unblocking it.** Two\nindependent routes now say the all-pairs word's trace depends on ordering. The\nopen item is still a modelling decision, not a computation.\n\n## RETIRED (owner decision B3, 2026-09-05)\n\nThe all-pairs bond model is retired as **ill-posed**, not parked as blocked. The\ndeciding argument is new and it removes the option that looked cheapest.\n\n### Why \"declare a canonical ordering\" has no candidate\n\nThe sibling arc proves that **monotone** words — ascending, one run per\ngenerator — always factorise\n(`docs/audits/2026-09-04-monotone-word-trace-factorizes-derived-link-map.md`).\nThat is the only ordering class with a factorisation theorem, so it is the only\nprincipled place to declare a convention. But the band generator's own sequence\nis\n\n    band(0,2) = [5, 4, 3, 2, 3, 4, 5]\n\nwith generators 3, 4 and 5 each appearing **twice, in two separate runs, inside\na single bond**. No reordering of the bonds can merge them, because they belong\nto one bond. **The all-pairs word can never be monotone.**\n\nSo the principled ordering class is unreachable, and where it IS reachable the\nword is the chain — which `qou-m3sh` proved is a connected sum carrying no\nmany-body binding at all. **The principled choice and the wanted answer exclude\neach other.**\n\n### What that means\n\nThe ambiguity is not a technicality standing between us and the cumulants. It\nis the model telling us that a set of pairwise bonds applied *simultaneously* is\nnot a braid word, so \"the all-pairs closure\" does not name an algebra element,\nand the cumulants measured from it were artifacts of a non-canonical choice —\n33 distinct values across 40 sampled orderings at `A = 4`, spanning 15 % of\nhelium-4's binding.\n\n### What is retired, and what is not\n\n**Retired:** the all-pairs bond model as a source of many-body binding; the\n`c_3 = -0.34` cumulants read off it; the search for \"which prime closure carries\nthe cumulants\", which presupposed a closure exists.\n\n**Kept, all independent of this:** the chain closure and its connected-sum\ntheorem (`qou-m3sh`); the affine interface law and its closed forms\n(`QOU.Mass.ChainTraceFactor`, sorry-free); the Fary-Milnor curvature floor\n`2 pi (2A+1)` and the Frenet-framing jump; and this bean's own measurements,\nwhich stand as a correct statement about braid words rather than about binding\n— three distinct Jones polynomials from one bond multiset is a fact whatever\none thinks of the model.\n\n**Not claimed:** that no algebraic home exists for simultaneous pairwise\nbonding. Only that the braid-word presentation is not it, and nobody has a\ncandidate. If someone finds one, this reopens as a new bean rather than this\none.\n\n## Summary of Changes\n\nInvestigated fully and retired on the evidence:\n\n- `the_all_pairs_closure_is_not_one_link_probe` (13/13): six bond orderings give\n  three distinct Markov traces and three distinct Jones polynomials at identical\n  letter multiset, exponent sum and strand count; a second, independent\n  arrangement ambiguity (`ppn` vs `pnp`, worth 0.0699 in `L`); the corpus's two\n  published `A = 3` numbers reconciled as two different conventions; and the\n  `A = 4` spread of 0.9924 in `L` = 4.15 MeV = 14.7 % of `B_AME(4He)`.\n- Convergence with the sibling arc's `content_reorder_defect`, which supplies\n  the exact `n = 4` cross term `z(z^2 - hz - 1)` this bean only measured.\n- The monotone argument above, which is what turns \"blocked\" into \"retired\"."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bygw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Which prime closure carries the many-body cumulants: the all-pairs band routing is not a chain</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bygw--which-prime-closure-carries-the-many-body-cumulant.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bygw--which-prime-closure-carries-the-many-body-cumulant.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bygw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T20:24:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T06:15:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Opened from <code>qou-m3sh</code> (2026-09-03), which ended with two theorems that
+between them relocate the binding-gap search:</p>
+<ol>
+<li><strong>The canonical closure is a chain</strong> (linear connected sum of <code>(2, odd)</code>-
+torus knots, <code>prop:canonical-closure-torus-chain</code>), so its Markov trace is
+a PRODUCT of two-strand factors <code>z + d</code> (checked to 1e-59 at A ≤ 4,
+<code>the_canonical_mass_trace_factorises_over_the_chain_probe</code>; factor algebra
+in <code>QOU.Mass.ChainTraceFactor</code>). Its <code>L</code> is exactly additive over
+interfaces: the canonical closure carries NO many-body binding, by theorem.</li>
+<li>The many-body cumulants the binding arc measures — <code>c₃ &#x3C; 0</code>, <code>c₄ &#x3C; 0</code>,
+<code>c₅ > 0</code>, the order-six datum (<code>qou-wx83</code>, <code>prop:subset-cumulant-recursion</code>)
+— belong to the ALL-PAIRS bond model, whose band-routed bonds interleave
+generators across blocks and destroy the chain form.</li>
+</ol>
+<p>So the question is no longer "which invariant carries the twist" (answered:
+none of the knot type, <code>rem:frenet-framing-is-not-an-invariant</code>) but <strong>which
+prime closure carries the cumulants.</strong> Concretely:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Take the all-pairs bond word for A = 3, 4 (both classical branches of
+the averaged letters, as in the chain probe) and decide whether its
+closure is composite. Test: does the Jones/HOMFLY polynomial factor as a
+product of the per-component or per-bond torus-link polynomials? Does
+the linking graph stop being a path? A prime, non-split closure is the
+first thing that COULD carry <code>c₃</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>BLOCKED on a modelling decision, not on a computation.</strong> Identifying
+the link needs a word, and the model supplies only a multiset. Three ways
+out, none of them mine to take: name a canonical bond ordering and defend
+it physically; symmetrise over orderings (a choice, not a derivation, and
+it does not obviously close under the Markov trace); or drop the
+braid-word presentation, since pairwise bonds applied <em>simultaneously</em>
+are not a braid word at all. Once an ordering is fixed this item is a
+short spherogram run.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Which cumulant order first fails to factor is a topological statement
+about the closure (a <code>k</code>-body term needs a sublink on <code>k</code> blocks that
+is not a connected sum); compare with the arc's sign pattern <code>+ − − + −</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Borromean-type linking (pairwise-unlinked, triple-linked) versus
+chain-type: <code>atom_closure_milnor_indeterminacy_probe</code> already showed the
+canonical closure is neither Brunnian nor unknotted per component. Redo
+that census on the all-pairs closure.</li>
+</ul>
+<p>Not the question: any new bond model. The all-pairs model is the one whose
+cumulants exist; this asks what link it is.</p>
+<h2>Two things found on the way that are not about links</h2>
+<p><strong>The <code>3H</code> all-pairs agreement with AME is an ordering artifact.</strong>
+<code>pairwise_ceiling_is_overstated_probe</code> reports <code>AME/allpairs = 1.00418</code> for
+<code>3H</code> and hedges it heavily as "one number out of three". There is now a
+mechanism: across the six bond orderings the ratio spans <strong>0.9675 … 1.0598</strong>.
+The 1.004 belongs to the four-ordering majority class; a single reordering
+moves it to 1.060. The hedge was right and the reason is now concrete.</p>
+<p><strong>At A = 2 the model inverts the physics, with no convention in play.</strong>
+One bond, one word, no ordering or arrangement to choose:</p>
+<table>
+<thead>
+<tr>
+<th>system</th>
+<th>bond</th>
+<th>L</th>
+<th>B (MeV)</th>
+<th>reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>²He</td>
+<td>pp</td>
+<td>0.489899</td>
+<td>2.0507</td>
+<td>UNBOUND (no bound diproton)</td>
+</tr>
+<tr>
+<td>²H</td>
+<td>pn</td>
+<td>0.676822</td>
+<td>2.8332</td>
+<td>BOUND, 2.22452 MeV</td>
+</tr>
+<tr>
+<td>2n</td>
+<td>nn</td>
+<td>0.907262</td>
+<td>3.7978</td>
+<td>UNBOUND (no bound dineutron)</td>
+</tr>
+</tbody>
+</table>
+<p>The model ranks <code>nn > pn > pp</code>; reality binds only <code>pn</code>. The sibling's charge
+term <code>−(e/2)log(1−h) = +0.1173 e</code> raises pp and pn and leaves nn alone, so it
+deepens the inversion rather than repairing it. Honest caveat: this arc's <code>L</code>
+carries no spin, and the real distinction is a spin one — the deuteron binds
+in the triplet channel and every ¹S₀ two-body system is unbound — so a
+spinless bond constant cannot be expected to separate them. What it can be
+expected not to do is rank the unbound <code>nn</code> system above the bound <code>pn</code> one.
+Worth its own bean; it is upstream of every cumulant question.</p>
+<h2>Convergence with the sibling arc (2026-09-04)</h2>
+<p>Merging <code>main</code> surfaced <code>docs/audits/2026-09-04-monotone-word-trace-factorizes-derived-link-map.md</code>
+(beans <code>qou-kru4</code>, <code>qou-5vhf</code>), which reaches this bean's central finding from
+the algebra side and supplies the closed form this bean only measured:</p>
+<pre><code>content_reorder_defect:
+tr(g0 g1 g0 g2 g1) = (product over the same content) + z (z^2 - h z - 1)
+</code></pre>
+<p>"same letters, non-ascending order, cross term" is exactly "the bond multiset
+does not determine a word". They also prove the complement — a MONOTONE word
+always factorizes — which is the <code>qou-m3sh</code> chain form and the control here.</p>
+<p>Complementary, not duplicated. Theirs: the exact <code>n = 4</code> cross term. Ours: the
+link-level consequence (three distinct Jones polynomials, so different links),
+the <code>A = 4</code> magnitude (15 % of helium-4), and the reconciliation of the corpus's
+two published <code>A = 3</code> numbers. The cross term is <code>-0.4612</code> at <code>q_0</code> — negative,
+agreeing in sign with <code>c_3 = -0.34</code>, though a different word, so the two are not
+the same quantity.</p>
+<p><strong>This strengthens the bean's blocked verdict rather than unblocking it.</strong> Two
+independent routes now say the all-pairs word's trace depends on ordering. The
+open item is still a modelling decision, not a computation.</p>
+<h2>RETIRED (owner decision B3, 2026-09-05)</h2>
+<p>The all-pairs bond model is retired as <strong>ill-posed</strong>, not parked as blocked. The
+deciding argument is new and it removes the option that looked cheapest.</p>
+<h3>Why "declare a canonical ordering" has no candidate</h3>
+<p>The sibling arc proves that <strong>monotone</strong> words — ascending, one run per
+generator — always factorise
+(<code>docs/audits/2026-09-04-monotone-word-trace-factorizes-derived-link-map.md</code>).
+That is the only ordering class with a factorisation theorem, so it is the only
+principled place to declare a convention. But the band generator's own sequence
+is</p>
+<pre><code>band(0,2) = [5, 4, 3, 2, 3, 4, 5]
+</code></pre>
+<p>with generators 3, 4 and 5 each appearing <strong>twice, in two separate runs, inside
+a single bond</strong>. No reordering of the bonds can merge them, because they belong
+to one bond. <strong>The all-pairs word can never be monotone.</strong></p>
+<p>So the principled ordering class is unreachable, and where it IS reachable the
+word is the chain — which <code>qou-m3sh</code> proved is a connected sum carrying no
+many-body binding at all. <strong>The principled choice and the wanted answer exclude
+each other.</strong></p>
+<h3>What that means</h3>
+<p>The ambiguity is not a technicality standing between us and the cumulants. It
+is the model telling us that a set of pairwise bonds applied <em>simultaneously</em> is
+not a braid word, so "the all-pairs closure" does not name an algebra element,
+and the cumulants measured from it were artifacts of a non-canonical choice —
+33 distinct values across 40 sampled orderings at <code>A = 4</code>, spanning 15 % of
+helium-4's binding.</p>
+<h3>What is retired, and what is not</h3>
+<p><strong>Retired:</strong> the all-pairs bond model as a source of many-body binding; the
+<code>c_3 = -0.34</code> cumulants read off it; the search for "which prime closure carries
+the cumulants", which presupposed a closure exists.</p>
+<p><strong>Kept, all independent of this:</strong> the chain closure and its connected-sum
+theorem (<code>qou-m3sh</code>); the affine interface law and its closed forms
+(<code>QOU.Mass.ChainTraceFactor</code>, sorry-free); the Fary-Milnor curvature floor
+<code>2 pi (2A+1)</code> and the Frenet-framing jump; and this bean's own measurements,
+which stand as a correct statement about braid words rather than about binding
+— three distinct Jones polynomials from one bond multiset is a fact whatever
+one thinks of the model.</p>
+<p><strong>Not claimed:</strong> that no algebraic home exists for simultaneous pairwise
+bonding. Only that the braid-word presentation is not it, and nobody has a
+candidate. If someone finds one, this reopens as a new bean rather than this
+one.</p>
+<h2>Summary of Changes</h2>
+<p>Investigated fully and retired on the evidence:</p>
+<ul>
+<li><code>the_all_pairs_closure_is_not_one_link_probe</code> (13/13): six bond orderings give
+three distinct Markov traces and three distinct Jones polynomials at identical
+letter multiset, exponent sum and strand count; a second, independent
+arrangement ambiguity (<code>ppn</code> vs <code>pnp</code>, worth 0.0699 in <code>L</code>); the corpus's two
+published <code>A = 3</code> numbers reconciled as two different conventions; and the
+<code>A = 4</code> spread of 0.9924 in <code>L</code> = 4.15 MeV = 14.7 % of <code>B_AME(4He)</code>.</li>
+<li>Convergence with the sibling arc's <code>content_reorder_defect</code>, which supplies
+the exact <code>n = 4</code> cross term <code>z(z^2 - hz - 1)</code> this bean only measured.</li>
+<li>The monotone argument above, which is what turns "blocked" into "retired".</li>
+</ul>
+
+</section>
+</body>
+</html>

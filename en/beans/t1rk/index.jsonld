@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "t1rk",
+  "dcterms:title": "Diagnose 5.9% cosh mirror-asymmetry in ³H/³He q-Reeb split (artifact vs physical CSB)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T21:28:21Z",
+  "dcterms:modified": "2026-06-22T21:36:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/t1rk--diagnose-59-cosh-mirror-asymmetry-in-hhe-q-reeb-sp.md"
+  },
+  "dcterms:description": ""
+}

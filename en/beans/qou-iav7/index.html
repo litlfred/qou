@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>threerow_isospin_parity_probe has the same C/D straddle as qou-qdtk, and emits NO witness (qou-iav7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iav7",
+  "dcterms:title": "threerow_isospin_parity_probe has the same C/D straddle as qou-qdtk, and emits NO witness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T19:29:30Z",
+  "dcterms:modified": "2026-11-15T17:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iav7--threerow-isospin-parity-probe-has-the-same-cd-stra.md"
+  },
+  "dcterms:description": "FOUND 2026-08-25 while draining `qou-qdtk` (PR for that is in flight). Not previously\nidentified by the #5762 audit or by `qou-qdtk`'s own diagnosis — it is a FOURTH\ninstance of the class, reached by grepping for the symbols `qou-qdtk` removed.\n\n## The defect — identical straddle, independently hardcoded\n\n`computations/deltalambda/threerow_isospin_parity_probe.py`:\n\n```\n  82  U_STAR = mp.findroot(lambda u: -u**6 - u**4 + u**3 + u**2 + 1, mp.mpf(\"1.13\"))\n  83  Q_STAR = U_STAR ** 2                          <- convention C's pole\n 101      Q, QR = _wenzl_constants(q)               <- convention D, r = 2\n 159      print(f\" real-level branch (1, q*), q* = ...; ray (q*, 4] is DIAGNOSTIC\")\n 198      br  = scan(f, Q_LO, Q_STAR * (1 - 1e-5), ...)\n 199      ray = scan(f, Q_STAR * (1 + 1e-5), Q_RAY_MAX, ...)\n```\n\nIt does NOT import these from `threerow_qcross_trend_probe` — it is an independent\ncopy of the same convention-C constant. So fixing that probe does not fix this one,\nand a grep for importers finds nothing.\n\nIts object is again the ≥3-row sign crossing, which convention D sets to zero\n(`schurPrincipal_eq_zero_iff`, `wenzlLevel_conventionD`). Under D there is no pole, so\nthe \"real-level branch (1, q*)\" and the \"DIAGNOSTIC ray (q*, 4]\" are a partition of\n`q > 0` into two halves either side of a point with no significance — and the crossings\nbeing scanned for are round-off in an identically-zero object.\n\n## Why this one is WORSE than qou-qdtk, and should not just be copied over\n\n**It emits no witness.** `find computations -name \"*isospin-parity*\"` returns nothing.\nPer AGENTS.md's probe discipline, that is the more dangerous case, not the safer one:\n*\"a witness is a number that gets re-derived; a probe conclusion is an ARGUMENT that\ngets written into a bean, an audit doc, a PR body and a content block, where nothing\nre-derives it.\"* So there is no green-but-vacuous witness to correct here — the damage,\nif any, is already downstream in prose. **Whoever takes this must first grep for where\nits conclusions landed** (bean `qou-prjo`, #4832, and any audit doc citing an\nisospin-dependent crossing) rather than starting from the file.\n\n## Its own thesis may be independently sound — check before retiring\n\nUnlike `qou-qdtk`, this probe's headline argument is a *confound* argument: that among\n{D(1,1), T(1,2), ³He(2,1), ⁴He(2,2)} isospin and strand count move together, so the\nfour points cannot separate \"Z=N\" from \"n an even multiple of 6\". That reasoning is\ncombinatorial and does not depend on the convention at all — it may survive intact even\nthough the numerical crossing scan beneath it does not. Retiring the whole file would\ndiscard it. Read the two apart.\n\nIts cost table (Σ_λ (dim V_λ)² = n! exactly; n=18 ≈ 14 years/grid point) is likewise\nconvention-independent and worth keeping.\n\n## Not attempted here\n\n`qou-qdtk`'s PR rewrites one probe; this is a second full rewrite with a different\nthesis, so it is recorded rather than bundled. Scope-(a), about this probe.\n\n\n## CORRECTION 2026-08-25 — \"emits no witness\" was the right observation, wrong reason\n\nThis bean says the probe **emits no witness**, and infers from that its conclusions\nlive only in prose. The observation stands — `find computations -name \"*isospin-parity*\"`\nreturns nothing — but the reason I gave was wrong, and the difference matters.\n\nThe probe **does** build one: `WitnessBuilder(\"threerow-isospin-parity\", ...)` at line\n241, `w.save()` at line 297. It is not witness-less by design. **It never gets there.**\nMeasured: the ⁴He leg reports `ETA 1248s` at grid point 2 of 26, and the file's own\ncost table gives `Sum_lam (dim V_lam)^2 = n!` exactly, i.e. n=18 at ~14 years per grid\npoint.\n\nSo it is an **unfinishable** probe whose witness is absent because the run never\ncompletes — not a probe that chose to record nothing. Practical consequences for\nwhoever takes this:\n\n- Its conclusions still reach beans and docs unverified, so the \"grep for where its\n  conclusions landed first\" instruction above is unchanged.\n- But there is no stale committed witness to correct, and there never was one to go\n  stale. Do not go looking for it.\n- Any repair must decide what the probe is FOR at a runtime it can actually reach.\n  Re-running it to regenerate a record is not an available option.\n\nRelated: its one self-fulfilling assertion (`isospin_pattern_survives_fixed_n_control`,\n`add_assertion(name, holds, holds)`) is fixed in the `qou-ploj` PR — patched by AST and\nverified well-formed, but **not executed**, because the probe cannot be run to\ncompletion here. Flagged rather than claimed as verified.\n\n\n## RESOLVED 2026-08-25 — it now completes in 0.8 s, and says something true\n\nRepaired rather than retired: two of its three parts are convention-independent and\nwere worth keeping. It runs to completion and emits the witness it never previously\nreached.\n\n**Corrected figure from this bean.** Above I wrote \"n=18 ≈ 14 years/grid point\",\ncarried from the probe's own table. That table hardcoded `32.0 s/pt` at n=12. Measured\non this container: **54.5 s/pt** (one grid point, ⁴He at q₀). Every projection was\nunderstated by ~1.7×, so n=18 is **23.1 yr/grid point**, not 14. The conclusion —\n⁶Li/⁷Li out of reach by orders of magnitude — is unaffected.\n\n### What it cannot do, measured\n\n`F_iso` sums only `len(lam) >= 3`, which convention D sets to zero for every `n`. So the\ncontrolled test returns the same answer for every isospin class *because it returns\nnothing*. Whole n=6 control, 0.6 s:\n\n```\n case  (Z,N)  class    F(1.001)   F(1.05)   F(q0)    F(1.2)     F(2)\n D     (1,1)  Z=N      0.0        0.0       0.0      7.42e-51   1.88e-46\n pp    (2,0)  Z!=N     0.0        0.0       0.0      4.60e-51   2.12e-46\n nn    (0,2)  Z!=N     0.0        0.0       0.0      7.41e-51   1.57e-46\n```\n\n### The trap, and it is this probe's own design that builds it\n\nThose residuals are round-off, they are **(Z,N)-dependent** — the braid word is by\nconstruction the only varying input, so the noise is exactly what varies with isospin —\nand the ordering is **not stable in q**: `D > nn > pp` at q=1.2 inverts to\n`pp > D > nn` at q=2.0. A bisect-on-sign-change over that yields isospin-correlated\ncrossings that are artifact, and the old verdict (`predicted == observed` over\n`crosses_below_q0`) would have reported them as a surviving pattern.\n\n**A well-designed control over a null object manufactures precisely the correlation it\nwas built to test for.** That is the generalisable lesson, and it is worse than an\nordinary stale record: the better the control, the more convincing the artifact.\n\n### The unfinishable leg is unnecessary, not merely expensive\n\nThe n=12 sweep is ~71 min measured. It is not run — and does not need to be, because\nthe vanishing is proved for **all** n, so no compute returns anything but zero. 70 of\n77 partitions at n=12 are weight-zero. That is the resolution to \"what can it compute\nat a runtime that exists\": the expensive part was never the part that carried the\nanswer.\n\n### Kept, dropped, added\n\n- **Kept**: the confound argument (Z=N ⟺ A even across all six — verified, assertion),\n  the cost law `Σ dim² = n!`, the interface census.\n- **Dropped**: C's `U_STAR`/`Q_STAR`, the \"real-level branch\", the \"diagnostic ray\", the\n  crossing sweep, `scan()`/`bisect()`, and the verdict-from-noise.\n- **Added**: four real assertions with independent expectations —\n  `wenzl_level_is_constant_two`, `controlled_object_is_structural_zero` (null tolerance\n  1e-30, chosen once against the C-era O(1) magnitudes and f64 noise),\n  `residual_ordering_is_unstable_in_q`, `a_ladder_confound_holds`.\n\n### One thing I nearly shipped\n\nMaking the probe finish meant its cost table finally reached a witness — and the\nraw-float64 ratchet flagged **26 raw float64 fields** that had been latent in the file\nall along, invisible only because it never completed. `Σ dim²` and `n!` are exact\nintegers, so `float(21!)` was discarding precision for nothing; they are now `int`, and\nthe ratios/projections are `mpf`. Zero raw float64 in the emitted witness.\n\n**Scope-(a), about this instrument.** The isospin question is neither answered nor\nrefuted. A probe that could address it must be built on an object D does not annihilate.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-11-15 closed (owner card)\n\nThe convention-D repair landed 2026-08-25. The last defect was a crash: an `mpf` in an\nf-string with `:.0f` stopped the probe before `w.save()`. Fixed in PR #7932 (commit\n799617af8): exit 0, 0.5 s, 4/4 assertions. Instrument bean only — the isospin question\nitself stays open; this probe cannot address it under convention D."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-iav7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>threerow_isospin_parity_probe has the same C/D straddle as qou-qdtk, and emits NO witness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iav7--threerow-isospin-parity-probe-has-the-same-cd-stra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-iav7--threerow-isospin-parity-probe-has-the-same-cd-stra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-iav7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T19:29:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T17:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>FOUND 2026-08-25 while draining <code>qou-qdtk</code> (PR for that is in flight). Not previously
+identified by the #5762 audit or by <code>qou-qdtk</code>'s own diagnosis — it is a FOURTH
+instance of the class, reached by grepping for the symbols <code>qou-qdtk</code> removed.</p>
+<h2>The defect — identical straddle, independently hardcoded</h2>
+<p><code>computations/deltalambda/threerow_isospin_parity_probe.py</code>:</p>
+<pre><code>  82  U_STAR = mp.findroot(lambda u: -u**6 - u**4 + u**3 + u**2 + 1, mp.mpf("1.13"))
+  83  Q_STAR = U_STAR ** 2                          &#x3C;- convention C's pole
+ 101      Q, QR = _wenzl_constants(q)               &#x3C;- convention D, r = 2
+ 159      print(f" real-level branch (1, q*), q* = ...; ray (q*, 4] is DIAGNOSTIC")
+ 198      br  = scan(f, Q_LO, Q_STAR * (1 - 1e-5), ...)
+ 199      ray = scan(f, Q_STAR * (1 + 1e-5), Q_RAY_MAX, ...)
+</code></pre>
+<p>It does NOT import these from <code>threerow_qcross_trend_probe</code> — it is an independent
+copy of the same convention-C constant. So fixing that probe does not fix this one,
+and a grep for importers finds nothing.</p>
+<p>Its object is again the ≥3-row sign crossing, which convention D sets to zero
+(<code>schurPrincipal_eq_zero_iff</code>, <code>wenzlLevel_conventionD</code>). Under D there is no pole, so
+the "real-level branch (1, q*)" and the "DIAGNOSTIC ray (q*, 4]" are a partition of
+<code>q > 0</code> into two halves either side of a point with no significance — and the crossings
+being scanned for are round-off in an identically-zero object.</p>
+<h2>Why this one is WORSE than qou-qdtk, and should not just be copied over</h2>
+<p><strong>It emits no witness.</strong> <code>find computations -name "*isospin-parity*"</code> returns nothing.
+Per AGENTS.md's probe discipline, that is the more dangerous case, not the safer one:
+<em>"a witness is a number that gets re-derived; a probe conclusion is an ARGUMENT that
+gets written into a bean, an audit doc, a PR body and a content block, where nothing
+re-derives it."</em> So there is no green-but-vacuous witness to correct here — the damage,
+if any, is already downstream in prose. <strong>Whoever takes this must first grep for where
+its conclusions landed</strong> (bean <code>qou-prjo</code>, #4832, and any audit doc citing an
+isospin-dependent crossing) rather than starting from the file.</p>
+<h2>Its own thesis may be independently sound — check before retiring</h2>
+<p>Unlike <code>qou-qdtk</code>, this probe's headline argument is a <em>confound</em> argument: that among
+{D(1,1), T(1,2), ³He(2,1), ⁴He(2,2)} isospin and strand count move together, so the
+four points cannot separate "Z=N" from "n an even multiple of 6". That reasoning is
+combinatorial and does not depend on the convention at all — it may survive intact even
+though the numerical crossing scan beneath it does not. Retiring the whole file would
+discard it. Read the two apart.</p>
+<p>Its cost table (Σ_λ (dim V_λ)² = n! exactly; n=18 ≈ 14 years/grid point) is likewise
+convention-independent and worth keeping.</p>
+<h2>Not attempted here</h2>
+<p><code>qou-qdtk</code>'s PR rewrites one probe; this is a second full rewrite with a different
+thesis, so it is recorded rather than bundled. Scope-(a), about this probe.</p>
+<h2>CORRECTION 2026-08-25 — "emits no witness" was the right observation, wrong reason</h2>
+<p>This bean says the probe <strong>emits no witness</strong>, and infers from that its conclusions
+live only in prose. The observation stands — <code>find computations -name "*isospin-parity*"</code>
+returns nothing — but the reason I gave was wrong, and the difference matters.</p>
+<p>The probe <strong>does</strong> build one: <code>WitnessBuilder("threerow-isospin-parity", ...)</code> at line
+241, <code>w.save()</code> at line 297. It is not witness-less by design. <strong>It never gets there.</strong>
+Measured: the ⁴He leg reports <code>ETA 1248s</code> at grid point 2 of 26, and the file's own
+cost table gives <code>Sum_lam (dim V_lam)^2 = n!</code> exactly, i.e. n=18 at ~14 years per grid
+point.</p>
+<p>So it is an <strong>unfinishable</strong> probe whose witness is absent because the run never
+completes — not a probe that chose to record nothing. Practical consequences for
+whoever takes this:</p>
+<ul>
+<li>Its conclusions still reach beans and docs unverified, so the "grep for where its
+conclusions landed first" instruction above is unchanged.</li>
+<li>But there is no stale committed witness to correct, and there never was one to go
+stale. Do not go looking for it.</li>
+<li>Any repair must decide what the probe is FOR at a runtime it can actually reach.
+Re-running it to regenerate a record is not an available option.</li>
+</ul>
+<p>Related: its one self-fulfilling assertion (<code>isospin_pattern_survives_fixed_n_control</code>,
+<code>add_assertion(name, holds, holds)</code>) is fixed in the <code>qou-ploj</code> PR — patched by AST and
+verified well-formed, but <strong>not executed</strong>, because the probe cannot be run to
+completion here. Flagged rather than claimed as verified.</p>
+<h2>RESOLVED 2026-08-25 — it now completes in 0.8 s, and says something true</h2>
+<p>Repaired rather than retired: two of its three parts are convention-independent and
+were worth keeping. It runs to completion and emits the witness it never previously
+reached.</p>
+<p><strong>Corrected figure from this bean.</strong> Above I wrote "n=18 ≈ 14 years/grid point",
+carried from the probe's own table. That table hardcoded <code>32.0 s/pt</code> at n=12. Measured
+on this container: <strong>54.5 s/pt</strong> (one grid point, ⁴He at q₀). Every projection was
+understated by ~1.7×, so n=18 is <strong>23.1 yr/grid point</strong>, not 14. The conclusion —
+⁶Li/⁷Li out of reach by orders of magnitude — is unaffected.</p>
+<h3>What it cannot do, measured</h3>
+<p><code>F_iso</code> sums only <code>len(lam) >= 3</code>, which convention D sets to zero for every <code>n</code>. So the
+controlled test returns the same answer for every isospin class <em>because it returns
+nothing</em>. Whole n=6 control, 0.6 s:</p>
+<pre><code> case  (Z,N)  class    F(1.001)   F(1.05)   F(q0)    F(1.2)     F(2)
+ D     (1,1)  Z=N      0.0        0.0       0.0      7.42e-51   1.88e-46
+ pp    (2,0)  Z!=N     0.0        0.0       0.0      4.60e-51   2.12e-46
+ nn    (0,2)  Z!=N     0.0        0.0       0.0      7.41e-51   1.57e-46
+</code></pre>
+<h3>The trap, and it is this probe's own design that builds it</h3>
+<p>Those residuals are round-off, they are <strong>(Z,N)-dependent</strong> — the braid word is by
+construction the only varying input, so the noise is exactly what varies with isospin —
+and the ordering is <strong>not stable in q</strong>: <code>D > nn > pp</code> at q=1.2 inverts to
+<code>pp > D > nn</code> at q=2.0. A bisect-on-sign-change over that yields isospin-correlated
+crossings that are artifact, and the old verdict (<code>predicted == observed</code> over
+<code>crosses_below_q0</code>) would have reported them as a surviving pattern.</p>
+<p><strong>A well-designed control over a null object manufactures precisely the correlation it
+was built to test for.</strong> That is the generalisable lesson, and it is worse than an
+ordinary stale record: the better the control, the more convincing the artifact.</p>
+<h3>The unfinishable leg is unnecessary, not merely expensive</h3>
+<p>The n=12 sweep is ~71 min measured. It is not run — and does not need to be, because
+the vanishing is proved for <strong>all</strong> n, so no compute returns anything but zero. 70 of
+77 partitions at n=12 are weight-zero. That is the resolution to "what can it compute
+at a runtime that exists": the expensive part was never the part that carried the
+answer.</p>
+<h3>Kept, dropped, added</h3>
+<ul>
+<li><strong>Kept</strong>: the confound argument (Z=N ⟺ A even across all six — verified, assertion),
+the cost law <code>Σ dim² = n!</code>, the interface census.</li>
+<li><strong>Dropped</strong>: C's <code>U_STAR</code>/<code>Q_STAR</code>, the "real-level branch", the "diagnostic ray", the
+crossing sweep, <code>scan()</code>/<code>bisect()</code>, and the verdict-from-noise.</li>
+<li><strong>Added</strong>: four real assertions with independent expectations —
+<code>wenzl_level_is_constant_two</code>, <code>controlled_object_is_structural_zero</code> (null tolerance
+1e-30, chosen once against the C-era O(1) magnitudes and f64 noise),
+<code>residual_ordering_is_unstable_in_q</code>, <code>a_ladder_confound_holds</code>.</li>
+</ul>
+<h3>One thing I nearly shipped</h3>
+<p>Making the probe finish meant its cost table finally reached a witness — and the
+raw-float64 ratchet flagged <strong>26 raw float64 fields</strong> that had been latent in the file
+all along, invisible only because it never completed. <code>Σ dim²</code> and <code>n!</code> are exact
+integers, so <code>float(21!)</code> was discarding precision for nothing; they are now <code>int</code>, and
+the ratios/projections are <code>mpf</code>. Zero raw float64 in the emitted witness.</p>
+<p><strong>Scope-(a), about this instrument.</strong> The isospin question is neither answered nor
+refuted. A probe that could address it must be built on an object D does not annihilate.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-15 closed (owner card)</h2>
+<p>The convention-D repair landed 2026-08-25. The last defect was a crash: an <code>mpf</code> in an
+f-string with <code>:.0f</code> stopped the probe before <code>w.save()</code>. Fixed in PR #7932 (commit
+799617af8): exit 0, 0.5 s, 4/4 assertions. Instrument bean only — the isospin question
+itself stays open; this probe cannot address it under convention D.</p>
+
+</section>
+</body>
+</html>

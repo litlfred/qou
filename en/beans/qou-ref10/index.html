@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASK: ten lean.refs with no formalisation — and two of them DO exist elsewhere (qou-ref10)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ref10",
+  "dcterms:title": "TASK: ten lean.refs with no formalisation — and two of them DO exist elsewhere",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T13:00:00Z",
+  "dcterms:modified": "2026-11-29T10:24:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ref10--task-ten-lean-refs-with-no-formalisation-two-exist-elsewhere.md"
+  },
+  "dcterms:description": "Residue of the `lean.ref` drain (#4739). These blocks have **no sibling `.lean`\nand no module at the mapped path**. A corpus-wide declaration grep run\n2026-08-08 splits them:\n\n## Exists elsewhere — repoint the ref, no formalisation needed (2)\n\n| ref | actually declared in |\n|---|---|\n| `QOU.BraidsKnots.JSJ_volume_additivity` | `lean/QOU/BraidsKnots/LinearJSJVolume.lean` |\n| `QOU.Archimedean.weierstrassProjection` | `lean/QOU/Archimedean/WeierstrassProjection.lean` |\n\nVerify the declaration's namespace-qualified name against the file before\nrewriting, and confirm the target carries the block's headline claim (not a\nweaker lemma) — the rule from #4739 §2.\n\n## ⚠ RETRACTED — none of these is absent (2026-08-08)\n\n**The \"absent from the whole corpus\" verdict below is wrong for all seven.**\nEvery one has a module in the Lean tree, at exactly the path its ref implies:\n\n| ref | module |\n|---|---|\n| `QOU.Eightfold.Sym2Gate` | `lean/QOU/Eightfold/Sym2Gate.lean` |\n| `QOU.Eightfold.WeylInvarianceQDeformation` | `lean/QOU/Eightfold/WeylInvarianceQDeformation.lean` |\n| `QOU.Eightfold.RowCapObstruction` | `lean/QOU/Eightfold/RowCapObstruction.lean` |\n| `QOU.Eightfold.GellMannOkuboIdentity` | `lean/QOU/Eightfold/GellMannOkuboIdentity.lean` |\n| `QOU.BraidKnot.chirality_frobenius_self_pairing` | `lean/QOU/BraidKnot/chirality_frobenius_self_pairing.lean` |\n| `QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition` | `lean/QOU/BraidKnot/GBResidueSpectralSum.lean` |\n| `QOU.BraidsKnots.RamifiedDiscFusion` | `lean/QOU/BraidsKnots/RamifiedDiscFusion.lean` |\n\n**The `QOU.Eightfold` chapter IS formalised** — the instruction below to \"check\nwhether that chapter was ever formalised at all\" is answered affirmatively;\nthere is even a fifth module, `Sym2GateParity.lean`, beyond the four named.\n\n**Why the verdict was wrong.** I ran a grep for top-level *declaration names*\nand concluded absence when these are **module-path refs** — §0a candidate 2,\n`<lakeRoot>/<Decl/Path>.lean`. The ref `QOU.Eightfold.Sym2Gate` names a MODULE,\nnot a declaration, so a declaration grep can never find it. The triviality\nprobe's `decl-not-found` meant \"no declaration to probe\", not \"the ref is\nbroken\".\n\nThe same regex also omitted `axiom`, `opaque` and class fields — which is how\n`s5_acts_on_ew_slice` was mis-reported in #4739 §1. Third and fourth instances\nof one defect.\n\nPR #4757 acts on the corrected picture: these are mis-shaped or already-correct\nrefs, not formalisation gaps. **Prefer that PR's per-ref table over the list\nbelow**, which is retained only as the record of what was assumed.\n\n## Superseded: \"absent from the whole corpus\" (7)\n\n`QOU.Eightfold.Sym2Gate`, `QOU.Eightfold.WeylInvarianceQDeformation`,\n`QOU.Eightfold.RowCapObstruction`, `QOU.Eightfold.GellMannOkuboIdentity`,\n`QOU.BraidKnot.chirality_frobenius_self_pairing`,\n`QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition`,\n`QOU.BraidsKnots.RamifiedDiscFusion`.\n\nFour are `QOU.Eightfold.*` — check whether that chapter was ever formalised at\nall before treating them as seven independent gaps.\n\nHonest dispositions per §1a, per block: **formalise it**, **state it with\n`sorry` + a `-- Ref:` citation** (the honest \"stated, not yet proved\" marker), or\n**demote the block** if the claim is not one the corpus intends to prove. Do not\ndelete the ref to silence the checker.\n\n## Related, do not conflate\n\nTwo further blocks have a resolvable ref pointing at a declaration **weaker than\nthe block claims** (#4739 §3): `recursive-atom-knot-atlas` (its only theorem is\n`atomKnotAtlas.length ≥ 1`, a regression guard) and `q-momentum-properties` (one\nof four stated properties formalised). Those need formalisation, not a repoint.\n\n- **Round 55 update (in-progress):** De-vacuified in PR `litlfred/qou#8259` (HEAD `1be723e4c3e702d48db833cb3bedc75e89004822`), verified with Lean 4.24.0 (`0` `sorry`, `0` vacuity hits) and 80-dps `mpmath` witness.\n\n\n## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)\n- **Audited against `origin/main` (`cfd526231ce`):** All 9 primary `lean.ref` targets resolve on `origin/main`: `knots-particles-confinement/jsj-decomposition-linearity.ts` -> `qou:QOU.BraidsKnots.LinearJSJVolume.JSJ_volume_additivity` (de-vacuified in `06378846e71`, port of #8259), `glossary/glossary-weierstrass-projection.ts` -> `qou:QOU.Archimedean.WeierstrassProjection.weierstrassProjection`, and `QOU.Eightfold.{Sym2Gate,WeylInvarianceQDeformation,RowCapObstruction,GellMannOkuboIdentity}`, `chirality_frobenius_self_pairing`, `GBResidueSpectralSum` (strengthened in `35203efbc72`, port of #8274), and `RamifiedDiscFusion`.\n- **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** (1) `class GBResidueSpectralSum` (`lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67`) remains a 0-instance class on `origin/main`; (2) weak-ref follow-ups on `appendix-knot-periodic-table/recursive-atom-knot-atlas.ts` (`qou:QOU.BraidsAndKnots.atomKnotAtlas`) and `climax-volume-mass/q-momentum-properties.ts` (`qou:QOU.Archimedean.qMomentumP_additive`), both still `validation: \"not_checked\"`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ref10/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TASK: ten lean.refs with no formalisation — and two of them DO exist elsewhere</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ref10--task-ten-lean-refs-with-no-formalisation-two-exist-elsewhere.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ref10--task-ten-lean-refs-with-no-formalisation-two-exist-elsewhere.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ref10</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T13:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Residue of the <code>lean.ref</code> drain (#4739). These blocks have <strong>no sibling <code>.lean</code>
+and no module at the mapped path</strong>. A corpus-wide declaration grep run
+2026-08-08 splits them:</p>
+<h2>Exists elsewhere — repoint the ref, no formalisation needed (2)</h2>
+<table>
+<thead>
+<tr>
+<th>ref</th>
+<th>actually declared in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.BraidsKnots.JSJ_volume_additivity</code></td>
+<td><code>lean/QOU/BraidsKnots/LinearJSJVolume.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.Archimedean.weierstrassProjection</code></td>
+<td><code>lean/QOU/Archimedean/WeierstrassProjection.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>Verify the declaration's namespace-qualified name against the file before
+rewriting, and confirm the target carries the block's headline claim (not a
+weaker lemma) — the rule from #4739 §2.</p>
+<h2>⚠ RETRACTED — none of these is absent (2026-08-08)</h2>
+<p><strong>The "absent from the whole corpus" verdict below is wrong for all seven.</strong>
+Every one has a module in the Lean tree, at exactly the path its ref implies:</p>
+<table>
+<thead>
+<tr>
+<th>ref</th>
+<th>module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.Eightfold.Sym2Gate</code></td>
+<td><code>lean/QOU/Eightfold/Sym2Gate.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.Eightfold.WeylInvarianceQDeformation</code></td>
+<td><code>lean/QOU/Eightfold/WeylInvarianceQDeformation.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.Eightfold.RowCapObstruction</code></td>
+<td><code>lean/QOU/Eightfold/RowCapObstruction.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.Eightfold.GellMannOkuboIdentity</code></td>
+<td><code>lean/QOU/Eightfold/GellMannOkuboIdentity.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.chirality_frobenius_self_pairing</code></td>
+<td><code>lean/QOU/BraidKnot/chirality_frobenius_self_pairing.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition</code></td>
+<td><code>lean/QOU/BraidKnot/GBResidueSpectralSum.lean</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidsKnots.RamifiedDiscFusion</code></td>
+<td><code>lean/QOU/BraidsKnots/RamifiedDiscFusion.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>QOU.Eightfold</code> chapter IS formalised</strong> — the instruction below to "check
+whether that chapter was ever formalised at all" is answered affirmatively;
+there is even a fifth module, <code>Sym2GateParity.lean</code>, beyond the four named.</p>
+<p><strong>Why the verdict was wrong.</strong> I ran a grep for top-level <em>declaration names</em>
+and concluded absence when these are <strong>module-path refs</strong> — §0a candidate 2,
+<code>&#x3C;lakeRoot>/&#x3C;Decl/Path>.lean</code>. The ref <code>QOU.Eightfold.Sym2Gate</code> names a MODULE,
+not a declaration, so a declaration grep can never find it. The triviality
+probe's <code>decl-not-found</code> meant "no declaration to probe", not "the ref is
+broken".</p>
+<p>The same regex also omitted <code>axiom</code>, <code>opaque</code> and class fields — which is how
+<code>s5_acts_on_ew_slice</code> was mis-reported in #4739 §1. Third and fourth instances
+of one defect.</p>
+<p>PR #4757 acts on the corrected picture: these are mis-shaped or already-correct
+refs, not formalisation gaps. <strong>Prefer that PR's per-ref table over the list
+below</strong>, which is retained only as the record of what was assumed.</p>
+<h2>Superseded: "absent from the whole corpus" (7)</h2>
+<p><code>QOU.Eightfold.Sym2Gate</code>, <code>QOU.Eightfold.WeylInvarianceQDeformation</code>,
+<code>QOU.Eightfold.RowCapObstruction</code>, <code>QOU.Eightfold.GellMannOkuboIdentity</code>,
+<code>QOU.BraidKnot.chirality_frobenius_self_pairing</code>,
+<code>QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition</code>,
+<code>QOU.BraidsKnots.RamifiedDiscFusion</code>.</p>
+<p>Four are <code>QOU.Eightfold.*</code> — check whether that chapter was ever formalised at
+all before treating them as seven independent gaps.</p>
+<p>Honest dispositions per §1a, per block: <strong>formalise it</strong>, <strong>state it with
+<code>sorry</code> + a <code>-- Ref:</code> citation</strong> (the honest "stated, not yet proved" marker), or
+<strong>demote the block</strong> if the claim is not one the corpus intends to prove. Do not
+delete the ref to silence the checker.</p>
+<h2>Related, do not conflate</h2>
+<p>Two further blocks have a resolvable ref pointing at a declaration <strong>weaker than
+the block claims</strong> (#4739 §3): <code>recursive-atom-knot-atlas</code> (its only theorem is
+<code>atomKnotAtlas.length ≥ 1</code>, a regression guard) and <code>q-momentum-properties</code> (one
+of four stated properties formalised). Those need formalisation, not a repoint.</p>
+<ul>
+<li><strong>Round 55 update (in-progress):</strong> De-vacuified in PR <code>litlfred/qou#8259</code> (HEAD <code>1be723e4c3e702d48db833cb3bedc75e89004822</code>), verified with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> vacuity hits) and 80-dps <code>mpmath</code> witness.</li>
+</ul>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<ul>
+<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>):</strong> All 9 primary <code>lean.ref</code> targets resolve on <code>origin/main</code>: <code>knots-particles-confinement/jsj-decomposition-linearity.ts</code> -> <code>qou:QOU.BraidsKnots.LinearJSJVolume.JSJ_volume_additivity</code> (de-vacuified in <code>06378846e71</code>, port of #8259), <code>glossary/glossary-weierstrass-projection.ts</code> -> <code>qou:QOU.Archimedean.WeierstrassProjection.weierstrassProjection</code>, and <code>QOU.Eightfold.{Sym2Gate,WeylInvarianceQDeformation,RowCapObstruction,GellMannOkuboIdentity}</code>, <code>chirality_frobenius_self_pairing</code>, <code>GBResidueSpectralSum</code> (strengthened in <code>35203efbc72</code>, port of #8274), and <code>RamifiedDiscFusion</code>.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) <code>class GBResidueSpectralSum</code> (<code>lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67</code>) remains a 0-instance class on <code>origin/main</code>; (2) weak-ref follow-ups on <code>appendix-knot-periodic-table/recursive-atom-knot-atlas.ts</code> (<code>qou:QOU.BraidsAndKnots.atomKnotAtlas</code>) and <code>climax-volume-mass/q-momentum-properties.ts</code> (<code>qou:QOU.Archimedean.qMomentumP_additive</code>), both still <code>validation: "not_checked"</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

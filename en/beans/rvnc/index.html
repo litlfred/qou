@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivin concavity of the volume functional — qou-krvm (iv), the last untouched hypothesis (rvnc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rvnc",
+  "dcterms:title": "Rivin concavity of the volume functional — qou-krvm (iv), the last untouched hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-09T19:15:46Z",
+  "dcterms:modified": "2026-09-26T11:07:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-krvm/",
+    "dcterms:identifier": "qou-krvm",
+    "dcterms:title": "GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rvnc--rivin-concavity-of-the-volume-functional-qou-krvm-i.md"
+  },
+  "dcterms:description": "`M004AngleStructure.lean` lists four hypotheses of `SymmetricOptimum.optima_coincide`\nthat bean `qou-krvm` needs discharged. (i) is settled for m004, (ii) was **refuted\nas stated** and repaired, (iii) is done. **(iv) is untouched**: \"the volume functional\nis concave and invariant (Rivin; not in Mathlib)\".\n\nThis is the single gate on the Casson–Rivin route to `Vol(5₂) = 3·D(y₁)` — and it is\nnot knot-specific, so discharging it unblocks m004, L6a4, m015 and every future anchor\nat once. Highest leverage item in the volume lane.\n\n**Why it is more tractable than its reputation.** It is not an analysis problem; it is\na Hessian sign. The volume functional on an angle structure is `Σ Λ(θᵢ)` with `Λ` the\nLobachevsky function, and `Λ″(θ) = −cot θ`. On the *linear* affine slice cut out by the\ngluing equations, concavity is the statement that a specific quadratic form is negative\nsemidefinite. That reduces to algebra plus the sign of `cot` on `(0, π)`.\n\n**The corpus already has the pieces** — contrary to the note in `M004AngleStructure.lean`\nthat \"Mathlib has no ideal-tetrahedron volume theory\". True of Mathlib, false of QOU:\n`QOU/Archimedean/BlochWignerLobachevsky.lean` has `Cl_2`, `Lob`, `tetAngle₁/₂/₃`,\n`tetAngles_sum_eq_pi`, `BlochWigner_lob`, and `Vol(S(z)) = Λ(α)+Λ(β)+Λ(γ) = D(z)` as a\ntheorem. That note should be narrowed when this lands — the missing piece is concavity,\nnot the volume theory.\n\n**The exact statement, checked numerically 2026-08-09 before this bean was written.**\n`Λ` is **NOT** globally concave on `(0, π)`: `Λ″(θ) = −cot θ`, so `Λ` is concave on\n`(0, π/2)` and **convex** on `(π/2, π)`. Do not state or attempt the global claim.\n\nWhat is true is concavity of the *sum* on the simplex. With `α+β+γ = π`, the Hessian of\n`Λ(α)+Λ(β)+Λ(γ)` is `diag(−cot α, −cot β, −cot γ)` restricted to the tangent space\n`{u+v+w = 0}`, so the target is exactly\n\n    u + v + w = 0,  α + β + γ = π,  α,β,γ ∈ (0,π),  (u,v,w) ≠ 0\n      ⟹   cot α·u² + cot β·v² + cot γ·w²  >  0\n\nAt most one angle can be `≥ π/2`, so at most one `cot` is `≤ 0` — that is the whole\nmechanism, and it is a `nlinarith`-shaped fact, not analysis.\n\nSanity check: 300k random samples of `(α,β,γ,u,v)` at 30 dps give normalised\n`Q = 0.00093…` as the minimum, strictly positive, approached only at the degenerate\ncorner `α → π`. Note the corollary for formalisation: strict concavity holds pointwise\non the **open** simplex but the bound is **not uniform** — it degenerates at the\nboundary. Any proof that wants a uniform constant will fail; keep it pointwise.\n\n**Control.** The trefoil `3₁` is not hyperbolic (`KnotRegistry.trefoil_volume_zero`,\n`Vol_q(β_{3₁}) = 0`). Any concavity/optimum machinery must yield *no positively-oriented\nsolution* for `3₁`. If a route hands the trefoil a volume, the route is wrong.\n\n---\n**2026-08-09 — the algebraic half is DONE.** `QOU/Knot/RivinConcavity.lean`,\nsorry-free, axioms `[propext, Classical.choice, Quot.sound]`, `lake build` exit 0\nat 3089 jobs with the `.olean` deleted first, zero warnings.\n\n* `sos_identity` — the sum-of-squares identity as pure algebra (no trig, no\n  angles): `field_simp; ring`. Verified symbolically in sympy (exact, residual 0)\n  before being written, which is why it went in first try.\n* `cot_quadratic_pos` — **the Hessian fact**: for `α,β,γ > 0` summing to `π` and\n  `u+v+w = 0` not all zero, `cot α·u² + cot β·v² + cot γ·w² > 0`. No case split\n  on which angle is obtuse — the SOS absorbs it.\n\nThat is the negative-definiteness of the Hessian of `Λ(α)+Λ(β)+Λ(γ)` on the\ntangent space of the constraint, i.e. the mathematical content of Rivin\nconcavity for one tetrahedron.\n\n**2026-08-09 later — the ANALYTIC half is done too** (`mlgp` Gap 2 closed), in\nthe same file:\n\n* `hasDerivAt_Lob` — `Λ′(t) = −log(2 sin t)` on `(0, π)`, by chain rule on\n  `Λ(t) = Cl₂(2t)/2` through the corpus's `QOU.Knot.hasDerivAt_Cl_2_series`.\n  The inner factor `2` cancels the `/2` in the normalisation — which is why\n  that normalisation is the standard one.\n* `hasDerivAt_deriv_Lob` — **`Λ″(t) = −cot t`** on `(0, π)`.\n* `deriv_deriv_Lob` — the same as a `deriv` equation.\n\nSo the quadratic form in `cot_quadratic_pos` really **is** the Hessian, not a\nform asserted to be one. Verified: `lake build` exit 0 / 3157 jobs with the\n`.olean` deleted first; `#print axioms` standard on all of\n`hasDerivAt_Lob`, `hasDerivAt_deriv_Lob`, `deriv_deriv_Lob`,\n`cot_quadratic_pos` — **and on the corpus inputs I leaned on**,\n`QOU.Knot.hasDerivAt_Cl_2_series` and `QOU.Knot.clausen_eq_series`, which I\nchecked rather than took from their docstrings.\n\n**What is STILL owed, and it is now Gap 3 not Gap 2.** The step from \"Hessian\nnegative definite on the tangent space, pointwise\" to \"strictly concave on the\nangle-structure polytope\". That wants a lemma about concavity on an affine\nslice; check `Mathlib.Analysis.Convex.*` before writing one. Remember the bound\nis pointwise and degenerates at the boundary, so anything wanting a uniform\nmodulus will not apply.\n\nSo `qou-krvm` (iv) is **not** discharged — but what remains is assembly, not the\nmathematical content, which is done.\n\nCLAIMED 2026-09-03 (session back-to-math). Plan: formalize single-ideal-tetrahedron concavity — Hessian on the slice gamma=pi-alpha-beta is [[-cotA-cotG,-cotG],[-cotG,-cotB-cotG]]; det = cotA cotB + cotB cotG + cotG cotA = 1 (triangle cotangent identity for A+B+G=pi), diagonal -cotA-cotG = -sinB/(sinA sinG) < 0 => negative definite. Then block-diagonal over tets + restriction to gluing slice preserves NSD. Verifying against M004AngleStructure hypothesis (iv) + BlochWignerLobachevsky (has Lob, Cl_2, tetAngle).\n\n── UPDATE 2026-09-03 (session back-to-math), corpus-grep before writing new Lean ──\n\n(iv)'s CONCAVITY is ALREADY DISCHARGED in the corpus — this bean was stale. The\nqou-7425 / qou-idvt cluster did the multi-tet lift while this bean still called\n(iv) 'untouched':\n\n • QOU.Archimedean.tetVol_strictConcaveOn — single ideal tet, the real Lobachevsky\n   volume, StrictConcaveOn on the 2-D tetSimplex. Independent of my line-route\n   RivinConcavity.strictConcaveOn_tetVolLine (SOS Hessian). TWO proofs of the core.\n • MultiTetVolumeConcave.totalVol_strictConcaveOn — block-diagonal sum over tets on\n   any convex block-in-simplex polytope (exactly this bean's planned lift).\n • MultiTetVolumeConcave.m004Vol_maximizer_unique / convex_m004Polytope — concrete\n   figure-eight: unique volume maximiser. Uniqueness needs NO symmetry (strict\n   concavity alone), so (iv)'s 'invariant' half is not required to close m004.\n\nAll verified sorry-free this session via lean-direct + #print axioms\n([propext, Classical.choice, Quot.sound]) against the restored v4-24-0 cache.\n\nWHAT I ADDED (not a re-derivation — the wiring/hygiene the bean's plan called for):\n • MultiTetVolumeConcave.m004Vol_concaveOn : ConcaveOn ℝ m004Polytope totalVol —\n   the concrete (iv)-concave-half in the exact form SymmetricOptimum.optima_coincide\n   consumes as hf₂, greppable by the hypothesis framing. sorry-free.\n • Narrowed the two stale '(iv) is untouched' notes in M004AngleStructure.lean to\n   point at the cluster and name the corpus's own tetVol volume theory.\n\nWHAT GENUINELY REMAINS OPEN (NOT concavity — do not re-attack that): the GEOMETRIC\nIDENTIFICATION that the analytic totalVol IS the hyperbolic volume of the ideal\nsimplex (Mostow/Thurston; Mathlib has no ideal-tet geometry). That is beans\nqou-7y3g / qou-idvt T2, a large geometric-realization item, out of rvnc's scope.\nrvnc (the Rivin CONCAVITY) is done."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/rvnc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Rivin concavity of the volume functional — qou-krvm (iv), the last untouched hypothesis</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rvnc--rivin-concavity-of-the-volume-functional-qou-krvm-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/rvnc--rivin-concavity-of-the-volume-functional-qou-krvm-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>rvnc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-krvm/">GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes</a> <code>qou-krvm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T19:15:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:07:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>M004AngleStructure.lean</code> lists four hypotheses of <code>SymmetricOptimum.optima_coincide</code>
+that bean <code>qou-krvm</code> needs discharged. (i) is settled for m004, (ii) was <strong>refuted
+as stated</strong> and repaired, (iii) is done. <strong>(iv) is untouched</strong>: "the volume functional
+is concave and invariant (Rivin; not in Mathlib)".</p>
+<p>This is the single gate on the Casson–Rivin route to <code>Vol(5₂) = 3·D(y₁)</code> — and it is
+not knot-specific, so discharging it unblocks m004, L6a4, m015 and every future anchor
+at once. Highest leverage item in the volume lane.</p>
+<p><strong>Why it is more tractable than its reputation.</strong> It is not an analysis problem; it is
+a Hessian sign. The volume functional on an angle structure is <code>Σ Λ(θᵢ)</code> with <code>Λ</code> the
+Lobachevsky function, and <code>Λ″(θ) = −cot θ</code>. On the <em>linear</em> affine slice cut out by the
+gluing equations, concavity is the statement that a specific quadratic form is negative
+semidefinite. That reduces to algebra plus the sign of <code>cot</code> on <code>(0, π)</code>.</p>
+<p><strong>The corpus already has the pieces</strong> — contrary to the note in <code>M004AngleStructure.lean</code>
+that "Mathlib has no ideal-tetrahedron volume theory". True of Mathlib, false of QOU:
+<code>QOU/Archimedean/BlochWignerLobachevsky.lean</code> has <code>Cl_2</code>, <code>Lob</code>, <code>tetAngle₁/₂/₃</code>,
+<code>tetAngles_sum_eq_pi</code>, <code>BlochWigner_lob</code>, and <code>Vol(S(z)) = Λ(α)+Λ(β)+Λ(γ) = D(z)</code> as a
+theorem. That note should be narrowed when this lands — the missing piece is concavity,
+not the volume theory.</p>
+<p><strong>The exact statement, checked numerically 2026-08-09 before this bean was written.</strong>
+<code>Λ</code> is <strong>NOT</strong> globally concave on <code>(0, π)</code>: <code>Λ″(θ) = −cot θ</code>, so <code>Λ</code> is concave on
+<code>(0, π/2)</code> and <strong>convex</strong> on <code>(π/2, π)</code>. Do not state or attempt the global claim.</p>
+<p>What is true is concavity of the <em>sum</em> on the simplex. With <code>α+β+γ = π</code>, the Hessian of
+<code>Λ(α)+Λ(β)+Λ(γ)</code> is <code>diag(−cot α, −cot β, −cot γ)</code> restricted to the tangent space
+<code>{u+v+w = 0}</code>, so the target is exactly</p>
+<pre><code>u + v + w = 0,  α + β + γ = π,  α,β,γ ∈ (0,π),  (u,v,w) ≠ 0
+  ⟹   cot α·u² + cot β·v² + cot γ·w²  >  0
+</code></pre>
+<p>At most one angle can be <code>≥ π/2</code>, so at most one <code>cot</code> is <code>≤ 0</code> — that is the whole
+mechanism, and it is a <code>nlinarith</code>-shaped fact, not analysis.</p>
+<p>Sanity check: 300k random samples of <code>(α,β,γ,u,v)</code> at 30 dps give normalised
+<code>Q = 0.00093…</code> as the minimum, strictly positive, approached only at the degenerate
+corner <code>α → π</code>. Note the corollary for formalisation: strict concavity holds pointwise
+on the <strong>open</strong> simplex but the bound is <strong>not uniform</strong> — it degenerates at the
+boundary. Any proof that wants a uniform constant will fail; keep it pointwise.</p>
+<p><strong>Control.</strong> The trefoil <code>3₁</code> is not hyperbolic (<code>KnotRegistry.trefoil_volume_zero</code>,
+<code>Vol_q(β_{3₁}) = 0</code>). Any concavity/optimum machinery must yield <em>no positively-oriented
+solution</em> for <code>3₁</code>. If a route hands the trefoil a volume, the route is wrong.</p>
+<hr>
+<p><strong>2026-08-09 — the algebraic half is DONE.</strong> <code>QOU/Knot/RivinConcavity.lean</code>,
+sorry-free, axioms <code>[propext, Classical.choice, Quot.sound]</code>, <code>lake build</code> exit 0
+at 3089 jobs with the <code>.olean</code> deleted first, zero warnings.</p>
+<ul>
+<li><code>sos_identity</code> — the sum-of-squares identity as pure algebra (no trig, no
+angles): <code>field_simp; ring</code>. Verified symbolically in sympy (exact, residual 0)
+before being written, which is why it went in first try.</li>
+<li><code>cot_quadratic_pos</code> — <strong>the Hessian fact</strong>: for <code>α,β,γ > 0</code> summing to <code>π</code> and
+<code>u+v+w = 0</code> not all zero, <code>cot α·u² + cot β·v² + cot γ·w² > 0</code>. No case split
+on which angle is obtuse — the SOS absorbs it.</li>
+</ul>
+<p>That is the negative-definiteness of the Hessian of <code>Λ(α)+Λ(β)+Λ(γ)</code> on the
+tangent space of the constraint, i.e. the mathematical content of Rivin
+concavity for one tetrahedron.</p>
+<p><strong>2026-08-09 later — the ANALYTIC half is done too</strong> (<code>mlgp</code> Gap 2 closed), in
+the same file:</p>
+<ul>
+<li><code>hasDerivAt_Lob</code> — <code>Λ′(t) = −log(2 sin t)</code> on <code>(0, π)</code>, by chain rule on
+<code>Λ(t) = Cl₂(2t)/2</code> through the corpus's <code>QOU.Knot.hasDerivAt_Cl_2_series</code>.
+The inner factor <code>2</code> cancels the <code>/2</code> in the normalisation — which is why
+that normalisation is the standard one.</li>
+<li><code>hasDerivAt_deriv_Lob</code> — <strong><code>Λ″(t) = −cot t</code></strong> on <code>(0, π)</code>.</li>
+<li><code>deriv_deriv_Lob</code> — the same as a <code>deriv</code> equation.</li>
+</ul>
+<p>So the quadratic form in <code>cot_quadratic_pos</code> really <strong>is</strong> the Hessian, not a
+form asserted to be one. Verified: <code>lake build</code> exit 0 / 3157 jobs with the
+<code>.olean</code> deleted first; <code>#print axioms</code> standard on all of
+<code>hasDerivAt_Lob</code>, <code>hasDerivAt_deriv_Lob</code>, <code>deriv_deriv_Lob</code>,
+<code>cot_quadratic_pos</code> — <strong>and on the corpus inputs I leaned on</strong>,
+<code>QOU.Knot.hasDerivAt_Cl_2_series</code> and <code>QOU.Knot.clausen_eq_series</code>, which I
+checked rather than took from their docstrings.</p>
+<p><strong>What is STILL owed, and it is now Gap 3 not Gap 2.</strong> The step from "Hessian
+negative definite on the tangent space, pointwise" to "strictly concave on the
+angle-structure polytope". That wants a lemma about concavity on an affine
+slice; check <code>Mathlib.Analysis.Convex.*</code> before writing one. Remember the bound
+is pointwise and degenerates at the boundary, so anything wanting a uniform
+modulus will not apply.</p>
+<p>So <code>qou-krvm</code> (iv) is <strong>not</strong> discharged — but what remains is assembly, not the
+mathematical content, which is done.</p>
+<p>CLAIMED 2026-09-03 (session back-to-math). Plan: formalize single-ideal-tetrahedron concavity — Hessian on the slice gamma=pi-alpha-beta is [[-cotA-cotG,-cotG],[-cotG,-cotB-cotG]]; det = cotA cotB + cotB cotG + cotG cotA = 1 (triangle cotangent identity for A+B+G=pi), diagonal -cotA-cotG = -sinB/(sinA sinG) &#x3C; 0 => negative definite. Then block-diagonal over tets + restriction to gluing slice preserves NSD. Verifying against M004AngleStructure hypothesis (iv) + BlochWignerLobachevsky (has Lob, Cl_2, tetAngle).</p>
+<p>── UPDATE 2026-09-03 (session back-to-math), corpus-grep before writing new Lean ──</p>
+<p>(iv)'s CONCAVITY is ALREADY DISCHARGED in the corpus — this bean was stale. The
+qou-7425 / qou-idvt cluster did the multi-tet lift while this bean still called
+(iv) 'untouched':</p>
+<p>• QOU.Archimedean.tetVol_strictConcaveOn — single ideal tet, the real Lobachevsky
+volume, StrictConcaveOn on the 2-D tetSimplex. Independent of my line-route
+RivinConcavity.strictConcaveOn_tetVolLine (SOS Hessian). TWO proofs of the core.
+• MultiTetVolumeConcave.totalVol_strictConcaveOn — block-diagonal sum over tets on
+any convex block-in-simplex polytope (exactly this bean's planned lift).
+• MultiTetVolumeConcave.m004Vol_maximizer_unique / convex_m004Polytope — concrete
+figure-eight: unique volume maximiser. Uniqueness needs NO symmetry (strict
+concavity alone), so (iv)'s 'invariant' half is not required to close m004.</p>
+<p>All verified sorry-free this session via lean-direct + #print axioms
+([propext, Classical.choice, Quot.sound]) against the restored v4-24-0 cache.</p>
+<p>WHAT I ADDED (not a re-derivation — the wiring/hygiene the bean's plan called for):
+• MultiTetVolumeConcave.m004Vol_concaveOn : ConcaveOn ℝ m004Polytope totalVol —
+the concrete (iv)-concave-half in the exact form SymmetricOptimum.optima_coincide
+consumes as hf₂, greppable by the hypothesis framing. sorry-free.
+• Narrowed the two stale '(iv) is untouched' notes in M004AngleStructure.lean to
+point at the cluster and name the corpus's own tetVol volume theory.</p>
+<p>WHAT GENUINELY REMAINS OPEN (NOT concavity — do not re-attack that): the GEOMETRIC
+IDENTIFICATION that the analytic totalVol IS the hyperbolic volume of the ideal
+simplex (Mostow/Thurston; Mathlib has no ideal-tet geometry). That is beans
+qou-7y3g / qou-idvt T2, a large geometric-realization item, out of rvnc's scope.
+rvnc (the Rivin CONCAVITY) is done.</p>
+
+</section>
+</body>
+</html>

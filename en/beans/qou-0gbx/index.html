@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap (qou-0gbx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0gbx",
+  "dcterms:title": "The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T07:50:02Z",
+  "dcterms:modified": "2026-11-29T10:25:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0gbx--the-flavour-splits-1%E2%84%8F-q-is-posited-not-derived-a.md"
+  },
+  "dcterms:description": "## The question this came from\n\n*\"Why only leading order? We should have ALL terms. Even if negligible within the\ncurrent error, mathematical accuracy is more important. Is there a closed form?\"*\n\nThe corpus carries the flavour split `δ = Δm_pn/M_N` as\n\n```\nδ_leading   = (q-1)²(1-q⁻⁴)/3\nδ_canonical = δ_leading · (1 + ℏ_q³)\n```\n\nand `(1 + ℏ_q³)` is the first two terms of `1/(1 - ℏ_q³)`. There is a closed form\nfor the resummation, and it does not help.\n\n## 🛑 Most of this was already in the corpus — cite the predecessor, not me\n\n`computations/probes/flavor_split_geometric_closure_probe.py` asked the same\nquestion and got most of the answer: `(1+ℏ³)` and `1/(1−ℏ³)` differ only at\n`O(ℏ⁶)`; neither reaches CODATA; `(1+ℏ³)` supplies **76.07 %** of the needed\ncorrection; the exact demanded coefficient is `(C_true−1)/ℏ³ = 1.31459`, which is\nthe `c` at `k = 3` below to five figures; and its verdict was already *\"NOT the\nclosure — a partial, posited factor, not merely unproven\"*. **None of that is new\nhere.** What this bean adds is (i) the tail-vs-gap ratio `K = 323`, which turns\n\"does not close it\" into a bound on what any resummation could ever be worth,\n(ii) the sweep at `k = 1, 2, 4` and the required exponent `k = 2.8822`, and\n(iii) the Lean statement. The open question below is the predecessor's, restated\nwith a formal bound attached.\n\n## What was measured\n\n`computations/qbeta/qbeta_flavour_split_series_probe.py` (all assertions pass,\nfloat64-guard clean), with `x = ℏ_q³ = 9.7266e-4`:\n\n| quantity | value |\n|---|---:|\n| whole tail past two terms, `(1-x)⁻¹ - (1+x) = x²/(1-x)` | `9.4707e-7` |\n| gap between the two-term form and measured `Δm_pn/M_N` | `3.0598e-4` |\n| **`K` = gap / tail** | **`323.07`** |\n\nSumming every remaining term to infinity closes **one three-hundredth** of what\nis missing. And resumming does not rescue it at any exponent or coefficient:\n\n- solving `δ_leading/(1 - ℏ_q^k) = δ_CODATA` needs `k = 2.8822`, not `3`\n  (4.09 % away);\n- `1 + c·ℏ_q^k` needs `c = 0.012905, 0.130249, 1.314562, 13.26745` at\n  `k = 1, 2, 3, 4` — none of them `1`, and none a simple rational.\n\n**The missing 0.03 % is not in this tower at any order.**\n\n## Formalised\n\n`folio/quantum-observable-universe/lean/QOU/Hecke/GeometricTailBound.lean`,\n5 declarations, sorry-free, registered in `QOU.lean`:\n\n- `tail_eq` — `(1-x)⁻¹ - (1+x) = x²/(1-x)` for `x ≠ 1`;\n- `tail_pos`, `tail_le` — the tail is positive and at most `2x²` on `[0, 1/2]`;\n- `summing_cannot_close` — if the outstanding gap is `K > 1` tails wide, the FULL\n  sum still undershoots the target;\n- `gap_le_tail_of_summing_closes` — the contrapositive, which is how the\n  measurement is used.\n\nPure ordered-field algebra with no substrate constant in it; the measurement\nenters only as the hypothesis `K > 1`.\n\n## What is actually open — the reason this bean exists\n\nThe numbers above justify the TRUNCATION. They do not justify the FACTOR.\n\n`(1 + ℏ_q³)` is *labelled* a 3-loop substrate-Planck correction\n(`docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md`,\nParts B and C) and **nothing derives it**. Reading two terms as the head of a\ngeometric series and summing them is the clean-formula move the anti-fit\ndiscipline exists to catch — which is why this bean records the resummation as\nrefuted rather than adopting it.\n\n**To close:** either derive `(1 + ℏ_q³)` from the substrate (a 3-loop count that\npredicts the exponent 3 and the coefficient 1, not a form chosen to fit), or\ndemote it to a stated posit in every block that consumes it. The measured\n`k = 2.8822` and `c = 1.3146` are the numbers a derivation must MISS or MATCH —\nthey are a target to check a future derivation against, never a criterion to\nsearch on.\n\n## Status 2026-09-05 — measurement half LANDED, derivation half OPEN\n\nLanded on `claude/q407-self-assuming-projections-2026-08-21` (commit\n\"Coulomb and surface are one defect; the flavour-split tail is 323x too small\"):\nthe probe, the Lean file, and the citation of the predecessor probe. Returned to\n`todo` rather than left `in-progress` so a sibling is not blocked — nobody is\nworking the derivation.\n\n- **Round 56 Progress (`2026-11-16T21:20:58Z`)**: Opened [`litlfred/qou#8207`](https://github.com/litlfred/qou/pull/8207) (`cfc03c4131df1ea758c17554768f2274e708f38b`, Commit 1 `0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd`). Keeping bean at `status: in-progress` pending owner review.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0gbx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0gbx--the-flavour-splits-1%E2%84%8F-q-is-posited-not-derived-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0gbx--the-flavour-splits-1%E2%84%8F-q-is-posited-not-derived-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0gbx</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T07:50:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The question this came from</h2>
+<p><em>"Why only leading order? We should have ALL terms. Even if negligible within the
+current error, mathematical accuracy is more important. Is there a closed form?"</em></p>
+<p>The corpus carries the flavour split <code>δ = Δm_pn/M_N</code> as</p>
+<pre><code>δ_leading   = (q-1)²(1-q⁻⁴)/3
+δ_canonical = δ_leading · (1 + ℏ_q³)
+</code></pre>
+<p>and <code>(1 + ℏ_q³)</code> is the first two terms of <code>1/(1 - ℏ_q³)</code>. There is a closed form
+for the resummation, and it does not help.</p>
+<h2>🛑 Most of this was already in the corpus — cite the predecessor, not me</h2>
+<p><code>computations/probes/flavor_split_geometric_closure_probe.py</code> asked the same
+question and got most of the answer: <code>(1+ℏ³)</code> and <code>1/(1−ℏ³)</code> differ only at
+<code>O(ℏ⁶)</code>; neither reaches CODATA; <code>(1+ℏ³)</code> supplies <strong>76.07 %</strong> of the needed
+correction; the exact demanded coefficient is <code>(C_true−1)/ℏ³ = 1.31459</code>, which is
+the <code>c</code> at <code>k = 3</code> below to five figures; and its verdict was already <em>"NOT the
+closure — a partial, posited factor, not merely unproven"</em>. <strong>None of that is new
+here.</strong> What this bean adds is (i) the tail-vs-gap ratio <code>K = 323</code>, which turns
+"does not close it" into a bound on what any resummation could ever be worth,
+(ii) the sweep at <code>k = 1, 2, 4</code> and the required exponent <code>k = 2.8822</code>, and
+(iii) the Lean statement. The open question below is the predecessor's, restated
+with a formal bound attached.</p>
+<h2>What was measured</h2>
+<p><code>computations/qbeta/qbeta_flavour_split_series_probe.py</code> (all assertions pass,
+float64-guard clean), with <code>x = ℏ_q³ = 9.7266e-4</code>:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th align="right">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>whole tail past two terms, <code>(1-x)⁻¹ - (1+x) = x²/(1-x)</code></td>
+<td align="right"><code>9.4707e-7</code></td>
+</tr>
+<tr>
+<td>gap between the two-term form and measured <code>Δm_pn/M_N</code></td>
+<td align="right"><code>3.0598e-4</code></td>
+</tr>
+<tr>
+<td><strong><code>K</code> = gap / tail</strong></td>
+<td align="right"><strong><code>323.07</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Summing every remaining term to infinity closes <strong>one three-hundredth</strong> of what
+is missing. And resumming does not rescue it at any exponent or coefficient:</p>
+<ul>
+<li>solving <code>δ_leading/(1 - ℏ_q^k) = δ_CODATA</code> needs <code>k = 2.8822</code>, not <code>3</code>
+(4.09 % away);</li>
+<li><code>1 + c·ℏ_q^k</code> needs <code>c = 0.012905, 0.130249, 1.314562, 13.26745</code> at
+<code>k = 1, 2, 3, 4</code> — none of them <code>1</code>, and none a simple rational.</li>
+</ul>
+<p><strong>The missing 0.03 % is not in this tower at any order.</strong></p>
+<h2>Formalised</h2>
+<p><code>folio/quantum-observable-universe/lean/QOU/Hecke/GeometricTailBound.lean</code>,
+5 declarations, sorry-free, registered in <code>QOU.lean</code>:</p>
+<ul>
+<li><code>tail_eq</code> — <code>(1-x)⁻¹ - (1+x) = x²/(1-x)</code> for <code>x ≠ 1</code>;</li>
+<li><code>tail_pos</code>, <code>tail_le</code> — the tail is positive and at most <code>2x²</code> on <code>[0, 1/2]</code>;</li>
+<li><code>summing_cannot_close</code> — if the outstanding gap is <code>K > 1</code> tails wide, the FULL
+sum still undershoots the target;</li>
+<li><code>gap_le_tail_of_summing_closes</code> — the contrapositive, which is how the
+measurement is used.</li>
+</ul>
+<p>Pure ordered-field algebra with no substrate constant in it; the measurement
+enters only as the hypothesis <code>K > 1</code>.</p>
+<h2>What is actually open — the reason this bean exists</h2>
+<p>The numbers above justify the TRUNCATION. They do not justify the FACTOR.</p>
+<p><code>(1 + ℏ_q³)</code> is <em>labelled</em> a 3-loop substrate-Planck correction
+(<code>docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md</code>,
+Parts B and C) and <strong>nothing derives it</strong>. Reading two terms as the head of a
+geometric series and summing them is the clean-formula move the anti-fit
+discipline exists to catch — which is why this bean records the resummation as
+refuted rather than adopting it.</p>
+<p><strong>To close:</strong> either derive <code>(1 + ℏ_q³)</code> from the substrate (a 3-loop count that
+predicts the exponent 3 and the coefficient 1, not a form chosen to fit), or
+demote it to a stated posit in every block that consumes it. The measured
+<code>k = 2.8822</code> and <code>c = 1.3146</code> are the numbers a derivation must MISS or MATCH —
+they are a target to check a future derivation against, never a criterion to
+search on.</p>
+<h2>Status 2026-09-05 — measurement half LANDED, derivation half OPEN</h2>
+<p>Landed on <code>claude/q407-self-assuming-projections-2026-08-21</code> (commit
+"Coulomb and surface are one defect; the flavour-split tail is 323x too small"):
+the probe, the Lean file, and the citation of the predecessor probe. Returned to
+<code>todo</code> rather than left <code>in-progress</code> so a sibling is not blocked — nobody is
+working the derivation.</p>
+<ul>
+<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<code>cfc03c4131df1ea758c17554768f2274e708f38b</code>, Commit 1 <code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

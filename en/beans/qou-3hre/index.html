@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phase-transition assertion name claims gap ratio ~6-10x but the script computes 4.26-6.45x (qou-3hre)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3hre",
+  "dcterms:title": "phase-transition assertion name claims gap ratio ~6-10x but the script computes 4.26-6.45x",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:45:18Z",
+  "dcterms:modified": "2026-08-30T09:51:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3hre--phase-transition-assertion-name-claims-gap-ratio-6.md"
+  },
+  "dcterms:description": "## The measurement\n\n`computations/phase_transition_q_ideal_gas.py` computes boil gap ratios and\nthen reports a band that does not contain them.\n\n| material | T_boil pred | obs | gap ratio |\n|---|---|---|---|\n| H2O | 2405.0 K | 373.1 K | **6.45x** |\n| HF  | 1477.0 K | 293.1 K | **5.04x** |\n| NH3 | 1022.1 K | 239.8 K | **4.26x** |\n\nMeasured range **4.26–6.45x**. Only H2O falls inside the claimed 6–10x, and\nnothing anywhere near 10x exists — the melt ratios are lower still (1.38x,\n2.56x, 1.72x).\n\n## It is stated in three places, all wrong the same way\n\n1. the assertion name — `\"Direct substitution of [2]_q yields gap ratio\n   ~6-10x\"`;\n2. `set_description(...)` — \"over-predicts the temperatures by a factor of\n   6.4x to 10x\";\n3. `add_data(\"finding\", ...)` — \"over-predicts T_boil and T_melt by 6-10x\".\n\n## Why it survived\n\nThe assertion was `computed=True, expected=True` — a literal on both sides\n(bean `qou-26f2`), so no value of any ratio could contradict it. The band\nlived only in prose that nothing checked. Draining the constant is what\nsurfaced it: the first falsifiable form of the claim failed immediately, 1 of\n3 in band.\n\n## Not resolved here — deliberately\n\nWidening the band to fit the observation is exactly the move this file's own\nheader forbids (\"NO fitted scales are used to force the temperatures\"). And\nwhich of the two is wrong is an author call:\n\n* the **band** is a stale number and the model is behaving as expected, in\n  which case all three sites want correcting to 4.26–6.45x; or\n* the **model** has drifted since the band was written — `Q0` now comes from\n  `q_at()` rather than a hardcoded literal (see the excised fallback in the\n  same file), so the ratios may genuinely have moved.\n\nThe second is worth checking before the first: this file's history shows a\n`Q0 = 1.1099780333553254` literal was removed for sitting ~500 ppb from either\npin, and the recorded band may predate that fix.\n\nWhat this branch asserts instead is the over-prediction finding itself — every\nratio > 1, counted — which is what the probe actually establishes and still\nfails if the geometric mapping ever starts working.\n\n## RESOLVED 2026-08-30 — the band was wrong when written, not stale\n\nThe bean posed two candidates and said the second was worth checking first:\nthe band is stale, or the model drifted since it was written. Both were\ntested; **neither is \"the model drifted\"**.\n\n**q₀ is not the explanation.** This file's history includes the excision of a\nhardcoded `Q0 = 1.1099780333553254`, removed for sitting ~495 ppb from the\nproton pin, and the bean flagged that the band might predate that fix.\nComputing the ratios at both values:\n\n    excised literal 1.1099780333553254 : H2O 6.44x  HF 5.04x  NH3 4.26x\n    current q_at()  1.1099785827513808 : H2O 6.45x  HF 5.04x  NH3 4.26x\n\nA 495 ppb shift in q₀ moves these ratios by 0.01x. One of three sits in\n\"6-10x\" either way.\n\n**The inputs are not the explanation either.** `git log -p --follow` shows\n`MOLECULES` and the cohesion formula introduced once and never modified since.\nEvery later commit touching this file is the float64 excision\n(`874431aeba0`), the q₀ fallback hardening (`3d726190c31`), the mpf-source\nrefresh (`ebc21d1ae73`), or the `qou-26f2` drain.\n\nSo the computation has produced 4.26-6.45x for its whole recorded history, and\nthe \"6-10x\" in the prose never described it.\n\n## What was corrected, and why it is not a fit\n\nAll three sites now carry the measured range:\n\n* the assertion — already replaced during the drain by the over-prediction\n  claim, which is true and falsifiable (3 of 3 ratios > 1);\n* `set_description` — \"6.4x to 10x\" -> \"4.26x to 6.45x (H2O 6.45, HF 5.04,\n  NH3 4.26)\", and the melt band added at 1.38-2.56x, which was never stated;\n* `add_data(\"finding\", ...)` — same correction.\n\nThe bean held this back as an author call because widening a band to fit an\nobservation is exactly what this file's \"NO fitted scales\" header forbids.\nThat concern was right about *fitting the model*, and does not apply to\n*correcting a description*: nothing in the model was adjusted, and the numbers\nbeing described did not change. The direction matters — the prose was moved to\nthe computation, not the computation to the prose.\n\n`boil_ratio_range` in the witness records `previously_claimed_band: \"6-10x\"`\nso the correction is visible in the artefact rather than only in git."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3hre/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>phase-transition assertion name claims gap ratio ~6-10x but the script computes 4.26-6.45x</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3hre--phase-transition-assertion-name-claims-gap-ratio-6.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3hre--phase-transition-assertion-name-claims-gap-ratio-6.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3hre</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T07:45:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T09:51:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The measurement</h2>
+<p><code>computations/phase_transition_q_ideal_gas.py</code> computes boil gap ratios and
+then reports a band that does not contain them.</p>
+<table>
+<thead>
+<tr>
+<th>material</th>
+<th>T_boil pred</th>
+<th>obs</th>
+<th>gap ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H2O</td>
+<td>2405.0 K</td>
+<td>373.1 K</td>
+<td><strong>6.45x</strong></td>
+</tr>
+<tr>
+<td>HF</td>
+<td>1477.0 K</td>
+<td>293.1 K</td>
+<td><strong>5.04x</strong></td>
+</tr>
+<tr>
+<td>NH3</td>
+<td>1022.1 K</td>
+<td>239.8 K</td>
+<td><strong>4.26x</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Measured range <strong>4.26–6.45x</strong>. Only H2O falls inside the claimed 6–10x, and
+nothing anywhere near 10x exists — the melt ratios are lower still (1.38x,
+2.56x, 1.72x).</p>
+<h2>It is stated in three places, all wrong the same way</h2>
+<ol>
+<li>the assertion name — <code>"Direct substitution of [2]_q yields gap ratio ~6-10x"</code>;</li>
+<li><code>set_description(...)</code> — "over-predicts the temperatures by a factor of
+6.4x to 10x";</li>
+<li><code>add_data("finding", ...)</code> — "over-predicts T_boil and T_melt by 6-10x".</li>
+</ol>
+<h2>Why it survived</h2>
+<p>The assertion was <code>computed=True, expected=True</code> — a literal on both sides
+(bean <code>qou-26f2</code>), so no value of any ratio could contradict it. The band
+lived only in prose that nothing checked. Draining the constant is what
+surfaced it: the first falsifiable form of the claim failed immediately, 1 of
+3 in band.</p>
+<h2>Not resolved here — deliberately</h2>
+<p>Widening the band to fit the observation is exactly the move this file's own
+header forbids ("NO fitted scales are used to force the temperatures"). And
+which of the two is wrong is an author call:</p>
+<ul>
+<li>the <strong>band</strong> is a stale number and the model is behaving as expected, in
+which case all three sites want correcting to 4.26–6.45x; or</li>
+<li>the <strong>model</strong> has drifted since the band was written — <code>Q0</code> now comes from
+<code>q_at()</code> rather than a hardcoded literal (see the excised fallback in the
+same file), so the ratios may genuinely have moved.</li>
+</ul>
+<p>The second is worth checking before the first: this file's history shows a
+<code>Q0 = 1.1099780333553254</code> literal was removed for sitting ~500 ppb from either
+pin, and the recorded band may predate that fix.</p>
+<p>What this branch asserts instead is the over-prediction finding itself — every
+ratio > 1, counted — which is what the probe actually establishes and still
+fails if the geometric mapping ever starts working.</p>
+<h2>RESOLVED 2026-08-30 — the band was wrong when written, not stale</h2>
+<p>The bean posed two candidates and said the second was worth checking first:
+the band is stale, or the model drifted since it was written. Both were
+tested; <strong>neither is "the model drifted"</strong>.</p>
+<p><strong>q₀ is not the explanation.</strong> This file's history includes the excision of a
+hardcoded <code>Q0 = 1.1099780333553254</code>, removed for sitting ~495 ppb from the
+proton pin, and the bean flagged that the band might predate that fix.
+Computing the ratios at both values:</p>
+<pre><code>excised literal 1.1099780333553254 : H2O 6.44x  HF 5.04x  NH3 4.26x
+current q_at()  1.1099785827513808 : H2O 6.45x  HF 5.04x  NH3 4.26x
+</code></pre>
+<p>A 495 ppb shift in q₀ moves these ratios by 0.01x. One of three sits in
+"6-10x" either way.</p>
+<p><strong>The inputs are not the explanation either.</strong> <code>git log -p --follow</code> shows
+<code>MOLECULES</code> and the cohesion formula introduced once and never modified since.
+Every later commit touching this file is the float64 excision
+(<code>874431aeba0</code>), the q₀ fallback hardening (<code>3d726190c31</code>), the mpf-source
+refresh (<code>ebc21d1ae73</code>), or the <code>qou-26f2</code> drain.</p>
+<p>So the computation has produced 4.26-6.45x for its whole recorded history, and
+the "6-10x" in the prose never described it.</p>
+<h2>What was corrected, and why it is not a fit</h2>
+<p>All three sites now carry the measured range:</p>
+<ul>
+<li>the assertion — already replaced during the drain by the over-prediction
+claim, which is true and falsifiable (3 of 3 ratios > 1);</li>
+<li><code>set_description</code> — "6.4x to 10x" -> "4.26x to 6.45x (H2O 6.45, HF 5.04,
+NH3 4.26)", and the melt band added at 1.38-2.56x, which was never stated;</li>
+<li><code>add_data("finding", ...)</code> — same correction.</li>
+</ul>
+<p>The bean held this back as an author call because widening a band to fit an
+observation is exactly what this file's "NO fitted scales" header forbids.
+That concern was right about <em>fitting the model</em>, and does not apply to
+<em>correcting a description</em>: nothing in the model was adjusted, and the numbers
+being described did not change. The direction matters — the prose was moved to
+the computation, not the computation to the prose.</p>
+<p><code>boil_ratio_range</code> in the witness records <code>previously_claimed_band: "6-10x"</code>
+so the correction is visible in the artefact rather than only in git.</p>
+
+</section>
+</body>
+</html>

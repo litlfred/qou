@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4iy0",
+  "dcterms:title": "A_ω route 4: exact Φ_b state integral minus Borel sum — unsuppressed-instanton residual → numeric A_ω target datum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:20:36Z",
+  "dcterms:modified": "2026-10-04T15:16:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4iy0--a-%CF%89-route-4-exact-%CF%86-b-state-integral-minus-borel.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-ntef` (work-plan reorganisation 2026-10-04). Evidence: both: exact Φ_b minus Borel sum → A_ω residual [title]\nContent is untouched; only this work item is closed."
+}

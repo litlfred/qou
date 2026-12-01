@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unrecorded argv provenance: 4 confirmed producers whose flag changes the payload (qou-nok3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nok3",
+  "dcterms:title": "Unrecorded argv provenance: 4 confirmed producers whose flag changes the payload",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T23:15:31Z",
+  "dcterms:modified": "2026-11-24T11:20:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nok3--unrecorded-argv-provenance-4-confirmed-producers-w.md"
+  },
+  "dcterms:description": "## The class\n\n`provenance.rs` records, for the Rust binaries: *\"The parameters were not\nrecorded at all ... none of them wrote it down.\"* The same holds on the\nPython side, and it is not theoretical -- it was found by walking into it.\n\n**Worked case, measured (not inferred).** `whitehead_c0_mpmath.py` gates its\nN=12 data point behind an opt-in flag:\n\n    EXTEND_N12 = \"--n12\" in sys.argv        # line 47\n\nThe committed `whitehead-c0-mpmath.witness.json` CONTAINS N=12, so it was\ngenerated with `--n12`, and nothing in the witness says so. Re-running it the\nobvious way silently drops the point:\n\n    committed   \"10\": 7062.35924065477,  \"12\": 29287.27767465885\n    plain re-run \"10\": 7062.35924065477\n    factor       1.9678009716166576  ->  1.8973391741766672     (3.6%)\n\nThe verdict (\"nearest prediction: FACTOR 2; excludes factor 1 & 4\") survives,\nbut by luck rather than by design. I nearly committed that as a precision fix.\n\n## Scan: 4 confirmed, 6 to triage, 11 benign\n\nProducers with argv-gated behaviour that emit a COMMITTED witness which does\nnot record the flag:\n\n**AFFECTS PAYLOAD (4)** -- the flag's `if` body does more than return/exit:\n\n    computations/whitehead_c0_mpmath.py                  --n12        (MEASURED)\n    computations/em_linking_cusp_geometry_probe.py       --live\n    computations/he4_link_volume_braid_closure.py        --live\n    computations/probes/borromean_nz_adjoint_torsion.py  --recompute\n\n**INLINE, unclassified (6)** -- flag tested inline, needs manual reading:\n\n    computations/whitehead_c0_tower.py                    --hi\n    computations/whitehead_recurrence_hunt_fast.py        --nmax\n    computations/whitehead_diagonal_recurrence_hunt.py    --nmax\n    computations/takata_fig8_recurrence_hunt.py           --nmax\n    computations/derived_chi_catalogue_matrix_m_mpfr.py   --use-mu-n-blocks\n    computations/probes/borromean_cusp_framing_factor.py  --recompute\n\n**EXIT-CODE ONLY (11), benign** -- all `--strict` on `computations/audits/*`,\nwhere the flag only selects the return code and the payload is identical.\nThese are NOT defects and must not be counted as such.\n\n## Two heuristics over-flagged before the AST one worked\n\nRecording this because the wrong number was nearly the reported one:\n\n1. *\"Producer has argv-gated behaviour + committed witness lacking the flag\"*\n   -> **21**. Counts the 11 benign `--strict` audits.\n2. *\"Variable is used on a line without `return`\"* -> also flagged the\n   `--strict` set, because it matched the variable name inside DOCSTRINGS and\n   because `if strict and X: return 1` has the `return` on a different line\n   from the test. `stale_probe_audit.py`'s own docstring says\n   *\"With --strict, exits non-zero ... Without --strict, returns 0 and reports\n   the breakdown\"* -- i.e. the file states it is exit-code only, and the\n   heuristic flagged it anyway.\n3. AST: find `If` nodes testing the flag variable, check whether every\n   statement in the body is Return/Raise/Pass/sys.exit -> **4 payload,\n   11 exit-only, 6 inline**. Defensible.\n\nSame lesson as the hyperbolic-volume audit in bean `qou-ckbv`: a\nhigh-recall grep over \"has the feature\" is not a defect count, and the\nseparation has to be mechanical rather than assumed.\n\n## Fix shape (not yet applied)\n\nFor each of the 4: record the invocation in the witness. `Generation` in\n`tools/hecke-engine/src/provenance.rs` already does exactly this on the Rust\nside -- it stores raw `argv` plus a ready-to-run `reproduce` string, and its\ndesign note argues for argv over modelled per-flag fields precisely because\nmodelling silently drops what it does not know. The Python `WitnessBuilder`\nshould carry the same.\n\nThat is a `WitnessBuilder` change plus 4 regenerations, and the regenerations\nmust be done WITH the flags their committed witnesses imply, or they lose\ndata -- as demonstrated above.\n\n## Standing rule this yields\n\n**Before regenerating any witness, check its producer for argv-gated\nbehaviour, because the witness will not tell you.** Diffing the regenerated\noutput against the committed one is not sufficient either -- the difference\nlooks like ordinary drift.\n\n\n---\n\n## Update: the 6 \"inline, unclassified\" are ALL payload-affecting. 10, not 4.\n\nThe AST pass could not classify six sites because the flag is tested inline\nrather than bound to a variable. Read by hand, every one changes what is\ncomputed:\n\n| producer | flag | effect |\n|---|---|---|\n| `whitehead_c0_tower.py` | `--hi` | `Ns [6,8,10,12]` -> `[6,8,10,12,14]` |\n| `whitehead_recurrence_hunt_fast.py` | `--nmax` | tower depth, default 28 |\n| `whitehead_diagonal_recurrence_hunt.py` | `--nmax` | tower depth, default 12 |\n| `takata_fig8_recurrence_hunt.py` | `--nmax` | tower depth, default 26 |\n| `derived_chi_catalogue_matrix_m_mpfr.py` | `--use-mu-n-blocks` | `sys.exit(validate_mu_n_blocks())` instead of `sys.exit(main())` -- an entirely different function |\n| `probes/borromean_cusp_framing_factor.py` | `--recompute` | live SnapPy gluing equations instead of baked constants |\n\n**So the payload-affecting count is 10, not 4.** The AST classifier was\nhigh-precision and low-recall: it never mis-classified, but it declined on\na third of the population, and declining is not the same as clearing.\n\n## `whitehead_c0_tower --hi` is CONFIRMED by artifact evidence\n\nNot inferred from the source -- read out of the committed witness:\n\n    computations/whitehead-c0-tower.witness.json\n      \"Ns\": [6, 8, 10, 12, 14]\n\n`Ns` is `[6, 8, 10, 12]` by default and gains the 14 **only** under `--hi`.\nSo that witness was generated with the flag, and nothing in it records that.\nA plain re-run drops the N=14 point and moves `whitehead_factor` (committed\n2.308131318350451) exactly as `whitehead_c0_mpmath` moved 1.9678 -> 1.8973.\n\nBoth witnesses are dated **2026-07-25** and are siblings in the same\nWhitehead c_0 investigation, so this is one authoring session that left two\nun-reproducible artifacts, not two independent slips.\n\n**Two of ten are now confirmed against their own artifacts** (`--n12`\nmeasured by re-running, `--hi` by reading `Ns` out of the file). The other\neight are confirmed payload-affecting from source but their committed\nwitnesses have not been checked for whether the flag was used.\n\n## Method note\n\nThe `--nmax` family takes a VALUE, not just a presence. Recording raw argv\ncaptures `[\"...\", \"--nmax\", \"28\"]` and therefore the value too; a checker\nmodelling flags as booleans would record that the flag was present and lose\nwhich depth was run. That is the second concrete argument for the raw-argv\ndesign `provenance.rs` chose, alongside the one its own note gives.\n\n\n---\n\n## Complete picture: where the severity actually is\n\nChecked all ten committed witnesses for evidence of whether the flag was\nused. The population is NOT uniform, and lumping it together over-states\npart of it while under-stating the rest.\n\n### Confirmed the flag WAS used (5 of 10)\n\n| producer | flag | evidence in the witness |\n|---|---|---|\n| `whitehead_c0_mpmath` | `--n12` | `\"12\"` key present; also re-run both ways |\n| `whitehead_c0_tower` | `--hi` | `\"Ns\": [6,8,10,12,14]` |\n| `whitehead_recurrence_hunt_fast` | `--nmax` | `Nmax: 30` (default 28) |\n| `whitehead_diagonal_recurrence_hunt` | `--nmax` | `Nmax: 10` (default 12) |\n| `takata_fig8_recurrence_hunt` | `--nmax` | `Nmax: 60` (default 26) |\n\n### But 3 of those 5 are SELF-DOCUMENTING, and that matters\n\nThe three `--nmax` producers record `Nmax` at the top level of their own\nwitness. So the *value* is recoverable without any invocation block -- a\nreader sees `Nmax: 30` and knows to run `--nmax 30`. The invocation block\nmakes them uniform; it does not rescue them.\n\n**The two that are genuinely dangerous are `--n12` and `--hi`.** Neither\nrecords its parameter anywhere. `whitehead_c0_mpmath` gives no hint that\nN=12 was opt-in, and `whitehead_c0_tower`'s `Ns` list is only decodable if\nyou already know the default. Both are Whitehead c_0 siblings dated\n2026-07-25 -- one authoring session.\n\n### Undeterminable (5 of 10)\n\n`derived_chi_catalogue_matrix_m_mpfr --use-mu-n-blocks`,\n`em_linking_cusp_geometry_probe --live`,\n`he4_link_volume_braid_closure --live`,\n`probes/borromean_nz_adjoint_torsion --recompute`,\n`probes/borromean_cusp_framing_factor --recompute`.\n\nNo distinguishing evidence in the witness at all. These are the worst case\n-- not because a flag is known to have been used, but because it CANNOT BE\nDETERMINED either way, and no amount of reading the artifact will settle it.\nThat is precisely the state the invocation block ends for future runs, and\ncannot repair for these.\n\n### Revised severity summary\n\n    2   dangerous and confirmed  (--n12, --hi: flag used, value unrecoverable)\n    3   confirmed but self-documenting (--nmax family: value recoverable)\n    5   undeterminable\n    ---\n    10  payload-affecting, unrecorded invocation\n\nThe fix in PR #5438 prevents all ten going forward. For the existing\nartifacts it repairs nothing: the three self-documenting ones are already\nreadable, and the other seven need a human who remembers, or a re-run\nthat establishes a new baseline rather than reproducing the old one.\n\n\n---\n\n## RESOLVED 2026-08-22 (owner: \"y investigate and resolve\")\n\nAll five \"undeterminable\" cases are now determined, by inspection or by\nrunning both ways. None of them needed the invocation block to settle;\nwhat they needed was somebody to look.\n\n| producer | flag | verdict | how |\n|---|---|---|---|\n| `probes/borromean_cusp_framing_factor` | `--recompute` | **benign** — verification-only | the flag only runs `assert live == BOR_ROWS`; the payload is computed from `BOR_ROWS` either way |\n| `probes/borromean_nz_adjoint_torsion` | `--recompute` | **self-documenting; flag NOT used** | the witness records `parameters.snappy_recompute: False` |\n| `derived_chi_catalogue_matrix_m_mpfr` | `--use-mu-n-blocks` | **flag NOT used** | the two paths write DIFFERENT witness names (`...-m-mpfr` vs `...-m-mu-n-mpfr`); the committed file is `main()`'s |\n| `he4_link_volume_braid_closure` | `--live` | **benign** — verification-only | ran both ways, payloads byte-identical modulo ephemerals |\n| `em_linking_cusp_geometry_probe` | `--live` | **flag NOT used — AND the baked table is WRONG** | see below |\n\nSo the honest final tally for the ten:\n\n    2  flag used, value unrecoverable   (--n12, --hi)  <- the real defects\n    3  flag used, self-documenting      (--nmax family)\n    1  flag not used, self-documenting  (--recompute / nz_adjoint)\n    4  benign or flag-not-used          (rest)\n\n## The em_linking find — a wrong baked constant, caught by the flag nobody ran\n\n`em_linking_cusp_geometry_probe.py` carried a table headed\n\n    # Baked SnapPy 3.3.2 cusp geometry (2026-07-04; --live reproduces)\n\n`--live` does NOT reproduce it, and did not. Running both ways:\n\n    vol(8_11)/vol(L6a4)   baked  1.130818317293783\n                          live   1.1308171494762735\n\nThe SnapPy census settles which is right:\n\n    census                       1.1308171494762736\n    live  vs census    1.2e-16   ✓\n    baked vs census    1.03e-6   ✗\n\nThe baked values were rounded to **6 significant digits** (`\"vol\": 7.32772`),\nand the committed witness carried the rounded figures. The `--live` path that\nwould have caught it had apparently never been run — which is exactly the\nfailure mode this bean is about, showing up as a wrong NUMBER rather than as\na missing label.\n\n**Fixed**: the table is re-baked at full float precision, generated by\n`run_live()` itself rather than transcribed, so the header's claim is now\ntrue and re-checkable. Verified: plain and `--live` now agree byte-for-byte,\nand the ratio matches the census to the last digit.\n\nThe probe's CONCLUSION is unaffected — `allPassed` still true, no assertion\nflipped, the negative result (the 3.213 length-scale is not a cusp-geometry\nratio) stands. A 1e-6 correction cannot move a 3.2-vs-1.1 comparison. But the\nnumber in the corpus was wrong and now is not.\n\nVerified on origin/main (8ec51e68547): argv provenance wired in tools/qou-substrate/python/qou_substrate/witness.py + test_invocation_provenance.py (c53fe8218e8), --n12 witness regenerated (b342ef1a3e1), and 5 undeterminable cases resolved (143cdca3d4e)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nok3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Unrecorded argv provenance: 4 confirmed producers whose flag changes the payload</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nok3--unrecorded-argv-provenance-4-confirmed-producers-w.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nok3--unrecorded-argv-provenance-4-confirmed-producers-w.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nok3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T23:15:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The class</h2>
+<p><code>provenance.rs</code> records, for the Rust binaries: <em>"The parameters were not
+recorded at all ... none of them wrote it down."</em> The same holds on the
+Python side, and it is not theoretical -- it was found by walking into it.</p>
+<p><strong>Worked case, measured (not inferred).</strong> <code>whitehead_c0_mpmath.py</code> gates its
+N=12 data point behind an opt-in flag:</p>
+<pre><code>EXTEND_N12 = "--n12" in sys.argv        # line 47
+</code></pre>
+<p>The committed <code>whitehead-c0-mpmath.witness.json</code> CONTAINS N=12, so it was
+generated with <code>--n12</code>, and nothing in the witness says so. Re-running it the
+obvious way silently drops the point:</p>
+<pre><code>committed   "10": 7062.35924065477,  "12": 29287.27767465885
+plain re-run "10": 7062.35924065477
+factor       1.9678009716166576  ->  1.8973391741766672     (3.6%)
+</code></pre>
+<p>The verdict ("nearest prediction: FACTOR 2; excludes factor 1 &#x26; 4") survives,
+but by luck rather than by design. I nearly committed that as a precision fix.</p>
+<h2>Scan: 4 confirmed, 6 to triage, 11 benign</h2>
+<p>Producers with argv-gated behaviour that emit a COMMITTED witness which does
+not record the flag:</p>
+<p><strong>AFFECTS PAYLOAD (4)</strong> -- the flag's <code>if</code> body does more than return/exit:</p>
+<pre><code>computations/whitehead_c0_mpmath.py                  --n12        (MEASURED)
+computations/em_linking_cusp_geometry_probe.py       --live
+computations/he4_link_volume_braid_closure.py        --live
+computations/probes/borromean_nz_adjoint_torsion.py  --recompute
+</code></pre>
+<p><strong>INLINE, unclassified (6)</strong> -- flag tested inline, needs manual reading:</p>
+<pre><code>computations/whitehead_c0_tower.py                    --hi
+computations/whitehead_recurrence_hunt_fast.py        --nmax
+computations/whitehead_diagonal_recurrence_hunt.py    --nmax
+computations/takata_fig8_recurrence_hunt.py           --nmax
+computations/derived_chi_catalogue_matrix_m_mpfr.py   --use-mu-n-blocks
+computations/probes/borromean_cusp_framing_factor.py  --recompute
+</code></pre>
+<p><strong>EXIT-CODE ONLY (11), benign</strong> -- all <code>--strict</code> on <code>computations/audits/*</code>,
+where the flag only selects the return code and the payload is identical.
+These are NOT defects and must not be counted as such.</p>
+<h2>Two heuristics over-flagged before the AST one worked</h2>
+<p>Recording this because the wrong number was nearly the reported one:</p>
+<ol>
+<li><em>"Producer has argv-gated behaviour + committed witness lacking the flag"</em>
+-> <strong>21</strong>. Counts the 11 benign <code>--strict</code> audits.</li>
+<li><em>"Variable is used on a line without <code>return</code>"</em> -> also flagged the
+<code>--strict</code> set, because it matched the variable name inside DOCSTRINGS and
+because <code>if strict and X: return 1</code> has the <code>return</code> on a different line
+from the test. <code>stale_probe_audit.py</code>'s own docstring says
+<em>"With --strict, exits non-zero ... Without --strict, returns 0 and reports
+the breakdown"</em> -- i.e. the file states it is exit-code only, and the
+heuristic flagged it anyway.</li>
+<li>AST: find <code>If</code> nodes testing the flag variable, check whether every
+statement in the body is Return/Raise/Pass/sys.exit -> <strong>4 payload,
+11 exit-only, 6 inline</strong>. Defensible.</li>
+</ol>
+<p>Same lesson as the hyperbolic-volume audit in bean <code>qou-ckbv</code>: a
+high-recall grep over "has the feature" is not a defect count, and the
+separation has to be mechanical rather than assumed.</p>
+<h2>Fix shape (not yet applied)</h2>
+<p>For each of the 4: record the invocation in the witness. <code>Generation</code> in
+<code>tools/hecke-engine/src/provenance.rs</code> already does exactly this on the Rust
+side -- it stores raw <code>argv</code> plus a ready-to-run <code>reproduce</code> string, and its
+design note argues for argv over modelled per-flag fields precisely because
+modelling silently drops what it does not know. The Python <code>WitnessBuilder</code>
+should carry the same.</p>
+<p>That is a <code>WitnessBuilder</code> change plus 4 regenerations, and the regenerations
+must be done WITH the flags their committed witnesses imply, or they lose
+data -- as demonstrated above.</p>
+<h2>Standing rule this yields</h2>
+<p><strong>Before regenerating any witness, check its producer for argv-gated
+behaviour, because the witness will not tell you.</strong> Diffing the regenerated
+output against the committed one is not sufficient either -- the difference
+looks like ordinary drift.</p>
+<hr>
+<h2>Update: the 6 "inline, unclassified" are ALL payload-affecting. 10, not 4.</h2>
+<p>The AST pass could not classify six sites because the flag is tested inline
+rather than bound to a variable. Read by hand, every one changes what is
+computed:</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>flag</th>
+<th>effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whitehead_c0_tower.py</code></td>
+<td><code>--hi</code></td>
+<td><code>Ns [6,8,10,12]</code> -> <code>[6,8,10,12,14]</code></td>
+</tr>
+<tr>
+<td><code>whitehead_recurrence_hunt_fast.py</code></td>
+<td><code>--nmax</code></td>
+<td>tower depth, default 28</td>
+</tr>
+<tr>
+<td><code>whitehead_diagonal_recurrence_hunt.py</code></td>
+<td><code>--nmax</code></td>
+<td>tower depth, default 12</td>
+</tr>
+<tr>
+<td><code>takata_fig8_recurrence_hunt.py</code></td>
+<td><code>--nmax</code></td>
+<td>tower depth, default 26</td>
+</tr>
+<tr>
+<td><code>derived_chi_catalogue_matrix_m_mpfr.py</code></td>
+<td><code>--use-mu-n-blocks</code></td>
+<td><code>sys.exit(validate_mu_n_blocks())</code> instead of <code>sys.exit(main())</code> -- an entirely different function</td>
+</tr>
+<tr>
+<td><code>probes/borromean_cusp_framing_factor.py</code></td>
+<td><code>--recompute</code></td>
+<td>live SnapPy gluing equations instead of baked constants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So the payload-affecting count is 10, not 4.</strong> The AST classifier was
+high-precision and low-recall: it never mis-classified, but it declined on
+a third of the population, and declining is not the same as clearing.</p>
+<h2><code>whitehead_c0_tower --hi</code> is CONFIRMED by artifact evidence</h2>
+<p>Not inferred from the source -- read out of the committed witness:</p>
+<pre><code>computations/whitehead-c0-tower.witness.json
+  "Ns": [6, 8, 10, 12, 14]
+</code></pre>
+<p><code>Ns</code> is <code>[6, 8, 10, 12]</code> by default and gains the 14 <strong>only</strong> under <code>--hi</code>.
+So that witness was generated with the flag, and nothing in it records that.
+A plain re-run drops the N=14 point and moves <code>whitehead_factor</code> (committed
+2.308131318350451) exactly as <code>whitehead_c0_mpmath</code> moved 1.9678 -> 1.8973.</p>
+<p>Both witnesses are dated <strong>2026-07-25</strong> and are siblings in the same
+Whitehead c_0 investigation, so this is one authoring session that left two
+un-reproducible artifacts, not two independent slips.</p>
+<p><strong>Two of ten are now confirmed against their own artifacts</strong> (<code>--n12</code>
+measured by re-running, <code>--hi</code> by reading <code>Ns</code> out of the file). The other
+eight are confirmed payload-affecting from source but their committed
+witnesses have not been checked for whether the flag was used.</p>
+<h2>Method note</h2>
+<p>The <code>--nmax</code> family takes a VALUE, not just a presence. Recording raw argv
+captures <code>["...", "--nmax", "28"]</code> and therefore the value too; a checker
+modelling flags as booleans would record that the flag was present and lose
+which depth was run. That is the second concrete argument for the raw-argv
+design <code>provenance.rs</code> chose, alongside the one its own note gives.</p>
+<hr>
+<h2>Complete picture: where the severity actually is</h2>
+<p>Checked all ten committed witnesses for evidence of whether the flag was
+used. The population is NOT uniform, and lumping it together over-states
+part of it while under-stating the rest.</p>
+<h3>Confirmed the flag WAS used (5 of 10)</h3>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>flag</th>
+<th>evidence in the witness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whitehead_c0_mpmath</code></td>
+<td><code>--n12</code></td>
+<td><code>"12"</code> key present; also re-run both ways</td>
+</tr>
+<tr>
+<td><code>whitehead_c0_tower</code></td>
+<td><code>--hi</code></td>
+<td><code>"Ns": [6,8,10,12,14]</code></td>
+</tr>
+<tr>
+<td><code>whitehead_recurrence_hunt_fast</code></td>
+<td><code>--nmax</code></td>
+<td><code>Nmax: 30</code> (default 28)</td>
+</tr>
+<tr>
+<td><code>whitehead_diagonal_recurrence_hunt</code></td>
+<td><code>--nmax</code></td>
+<td><code>Nmax: 10</code> (default 12)</td>
+</tr>
+<tr>
+<td><code>takata_fig8_recurrence_hunt</code></td>
+<td><code>--nmax</code></td>
+<td><code>Nmax: 60</code> (default 26)</td>
+</tr>
+</tbody>
+</table>
+<h3>But 3 of those 5 are SELF-DOCUMENTING, and that matters</h3>
+<p>The three <code>--nmax</code> producers record <code>Nmax</code> at the top level of their own
+witness. So the <em>value</em> is recoverable without any invocation block -- a
+reader sees <code>Nmax: 30</code> and knows to run <code>--nmax 30</code>. The invocation block
+makes them uniform; it does not rescue them.</p>
+<p><strong>The two that are genuinely dangerous are <code>--n12</code> and <code>--hi</code>.</strong> Neither
+records its parameter anywhere. <code>whitehead_c0_mpmath</code> gives no hint that
+N=12 was opt-in, and <code>whitehead_c0_tower</code>'s <code>Ns</code> list is only decodable if
+you already know the default. Both are Whitehead c_0 siblings dated
+2026-07-25 -- one authoring session.</p>
+<h3>Undeterminable (5 of 10)</h3>
+<p><code>derived_chi_catalogue_matrix_m_mpfr --use-mu-n-blocks</code>,
+<code>em_linking_cusp_geometry_probe --live</code>,
+<code>he4_link_volume_braid_closure --live</code>,
+<code>probes/borromean_nz_adjoint_torsion --recompute</code>,
+<code>probes/borromean_cusp_framing_factor --recompute</code>.</p>
+<p>No distinguishing evidence in the witness at all. These are the worst case
+-- not because a flag is known to have been used, but because it CANNOT BE
+DETERMINED either way, and no amount of reading the artifact will settle it.
+That is precisely the state the invocation block ends for future runs, and
+cannot repair for these.</p>
+<h3>Revised severity summary</h3>
+<pre><code>2   dangerous and confirmed  (--n12, --hi: flag used, value unrecoverable)
+3   confirmed but self-documenting (--nmax family: value recoverable)
+5   undeterminable
+---
+10  payload-affecting, unrecorded invocation
+</code></pre>
+<p>The fix in PR #5438 prevents all ten going forward. For the existing
+artifacts it repairs nothing: the three self-documenting ones are already
+readable, and the other seven need a human who remembers, or a re-run
+that establishes a new baseline rather than reproducing the old one.</p>
+<hr>
+<h2>RESOLVED 2026-08-22 (owner: "y investigate and resolve")</h2>
+<p>All five "undeterminable" cases are now determined, by inspection or by
+running both ways. None of them needed the invocation block to settle;
+what they needed was somebody to look.</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>flag</th>
+<th>verdict</th>
+<th>how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probes/borromean_cusp_framing_factor</code></td>
+<td><code>--recompute</code></td>
+<td><strong>benign</strong> — verification-only</td>
+<td>the flag only runs <code>assert live == BOR_ROWS</code>; the payload is computed from <code>BOR_ROWS</code> either way</td>
+</tr>
+<tr>
+<td><code>probes/borromean_nz_adjoint_torsion</code></td>
+<td><code>--recompute</code></td>
+<td><strong>self-documenting; flag NOT used</strong></td>
+<td>the witness records <code>parameters.snappy_recompute: False</code></td>
+</tr>
+<tr>
+<td><code>derived_chi_catalogue_matrix_m_mpfr</code></td>
+<td><code>--use-mu-n-blocks</code></td>
+<td><strong>flag NOT used</strong></td>
+<td>the two paths write DIFFERENT witness names (<code>...-m-mpfr</code> vs <code>...-m-mu-n-mpfr</code>); the committed file is <code>main()</code>'s</td>
+</tr>
+<tr>
+<td><code>he4_link_volume_braid_closure</code></td>
+<td><code>--live</code></td>
+<td><strong>benign</strong> — verification-only</td>
+<td>ran both ways, payloads byte-identical modulo ephemerals</td>
+</tr>
+<tr>
+<td><code>em_linking_cusp_geometry_probe</code></td>
+<td><code>--live</code></td>
+<td><strong>flag NOT used — AND the baked table is WRONG</strong></td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<p>So the honest final tally for the ten:</p>
+<pre><code>2  flag used, value unrecoverable   (--n12, --hi)  &#x3C;- the real defects
+3  flag used, self-documenting      (--nmax family)
+1  flag not used, self-documenting  (--recompute / nz_adjoint)
+4  benign or flag-not-used          (rest)
+</code></pre>
+<h2>The em_linking find — a wrong baked constant, caught by the flag nobody ran</h2>
+<p><code>em_linking_cusp_geometry_probe.py</code> carried a table headed</p>
+<pre><code># Baked SnapPy 3.3.2 cusp geometry (2026-07-04; --live reproduces)
+</code></pre>
+<p><code>--live</code> does NOT reproduce it, and did not. Running both ways:</p>
+<pre><code>vol(8_11)/vol(L6a4)   baked  1.130818317293783
+                      live   1.1308171494762735
+</code></pre>
+<p>The SnapPy census settles which is right:</p>
+<pre><code>census                       1.1308171494762736
+live  vs census    1.2e-16   ✓
+baked vs census    1.03e-6   ✗
+</code></pre>
+<p>The baked values were rounded to <strong>6 significant digits</strong> (<code>"vol": 7.32772</code>),
+and the committed witness carried the rounded figures. The <code>--live</code> path that
+would have caught it had apparently never been run — which is exactly the
+failure mode this bean is about, showing up as a wrong NUMBER rather than as
+a missing label.</p>
+<p><strong>Fixed</strong>: the table is re-baked at full float precision, generated by
+<code>run_live()</code> itself rather than transcribed, so the header's claim is now
+true and re-checkable. Verified: plain and <code>--live</code> now agree byte-for-byte,
+and the ratio matches the census to the last digit.</p>
+<p>The probe's CONCLUSION is unaffected — <code>allPassed</code> still true, no assertion
+flipped, the negative result (the 3.213 length-scale is not a cusp-geometry
+ratio) stands. A 1e-6 correction cannot move a 3.2-vs-1.1 comparison. But the
+number in the corpus was wrong and now is not.</p>
+<p>Verified on origin/main (8ec51e68547): argv provenance wired in tools/qou-substrate/python/qou_substrate/witness.py + test_invocation_provenance.py (c53fe8218e8), --n12 witness regenerated (b342ef1a3e1), and 5 undeterminable cases resolved (143cdca3d4e).</p>
+
+</section>
+</body>
+</html>

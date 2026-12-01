@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST: convention C survives in Lean under a square-root variable — the 2026-08-10 all-clear is false (qou-cxjq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cxjq",
+  "dcterms:title": "ROAST: convention C survives in Lean under a square-root variable — the 2026-08-10 all-clear is false",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T05:27:06Z",
+  "dcterms:modified": "2026-08-26T16:10:48Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cxjq--roast-convention-c-survives-in-lean-under-a-square.md"
+  },
+  "dcterms:description": "Found by the F1 agent (`qou-39bx`) while tracing where the deuteron's 27%\nlives. Verified independently by me before recording.\n\n## The finding\n\n`content/quantum-observable-universe/lean/QOU/Hecke/ClosedFormInterfaceFactors.lean`\nlines 14-20, verbatim:\n\n    To avoid `Real.sqrt` (which would cross the substrate->archimedean wall),\n    everything is stated in the square-root variable `s` with `q = s^2` [...]\n      z = s/(s^2+1) = 1/(s + s^-1)\n\n`s/(s^2+1)` with `q = s^2` IS `sqrt(q)/(q+1)`. **That is convention C**, excised\nby owner ruling R1 on 2026-08-15 and again on 2026-08-09.\n\nMeanwhile `QOU/MathlibExt/MarkovBondRule.lean` exports:\n\n    /-- The convention-D Markov parameter `z = q^3/(q^2+1)`. -/\n    noncomputable def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)\n\n**Two Lean modules. One name `markovZ`. Opposite conventions. Both live.**\n\nThe detector sees NEITHER: `scripts/convention-c-producer-audit.py` reports 7\nactionable, all in `computations/`, zero in `.lean`.\n\n## THE ROAST\n\n**1. AGENTS.md states an all-clear that is false, and states it twice.** It\nrecords the 2026-08-10 drain as `0 in .lean/.ts, which the drain did clear`.\nIt did not clear. A file whose own docstring says \"convention C\" in plain\nEnglish sat there through the drain, through R1, and through every subsequent\ncount. Every re-measurement since has been reported against a surface that was\nnever actually scanned.\n\n**2. This is the FOURTEENTH spelling**, and the taxonomy predicted it.\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md` catalogues thirteen\ndetector-blind spellings, *four of which were found by detectors written to\ncatch the previous blind spot*. We knew the class was open and kept quoting the\ncount anyway.\n\n**3. It hides by CHANGE OF VARIABLE, not change of form.** Every detector to\ndate greps the shape of `z` in `q`. This one is algebraically identical to C\nand lexically shares nothing with it -- no `sqrt`, no `q+1`, no half-power. A\ngrep-based detector cannot in principle catch it. **The counter-move already\nexists in AGENTS.md and we did not apply it**: *\"test the ANSWER, not the\nsource\"* -- the Markov peel's deuteron denominator factors as\n`192*q^23*(q^2+1)^3` under D, one `(q^2+1)` per peel, and C cannot produce it.\nA value cannot be re-spelled.\n\n**4. The specific cost is not hypothetical.** This module *looks* like the\nformal backing for the production deuteron number that F1 just spent a session\nproving is a parameter-free failure. Its theorems are correct FOR C. If anyone\nhad cited them as D-backing, the +27% analysis would have been built on a\ndifferent convention than the compute it describes.\n\n**5. My own reporting is implicated.** I quoted \"7 actionable, zero in .lean\"\nto the owner earlier this session as a measured fact. It was measured, and the\nmeasurement was against a surface with a hole in it. Measuring carefully with\nan instrument you have documented as blind is not the same as measuring.\n\n## Fix, in priority order\n\n1. **Correct the AGENTS.md all-clear.** It is load-bearing -- agents read it and\n   stop looking.\n2. **Add the square-root-variable spelling to the detector**, and to the\n   blindness taxonomy as #14.\n3. **Reconcile the two `markovZ` definitions.** Do NOT substitute `s^2 = q` --\n   the C theorems are correct for C and need re-deriving, not renaming.\n4. **Prefer the answer-shaped test** (`(q^2+1)` divides the denominator) over\n   any further source-shaped detector, per AGENTS.md's own guidance.\n\n\n---\n\n## RESOLVED — headline RETRACTED, two real findings replace it\n\n**The bean's headline is wrong and I am retracting it.** AGENTS.md carries no\nconvention-C all-clear for `.lean`. Its single \"**0** in `.lean`/`.ts`\" claim\n(line 1491) belongs to the **Λ vs Cl₂ / `Vol(4₁)` naming** guard — a different\ndefect class, a different drain, tracked as `qou-zdz5`. The convention-C section\nquotes the producer audit's 26 and a separate `content/` grep, neither of which\nis an `.lean` claim. Two adjacent passages, both about drains reported\n\"corpus-wide\", conflated **by shape rather than subject** — inside a bean whose\nwhole subject is detector blindness.\n\n**Finding 1 — the detector is Python-only, so no `.lean` count has ever\nexisted.** `convention-c-producer-audit.py` walks the tree four times and every\none is `rglob(\"*.py\")` (lines 635, 760, 785, 930). Its numbers are correct and\ncorrectly scoped; they are simply not about Lean, and nothing else covers Lean.\nSo this is an **absent** measurement, not a wrong one — which changes the fix\nfrom \"add a pattern to the detector\" to \"something must scan `.lean`\".\n\n**Finding 2 — 7 convention-C Markov-parameter sites across 6 `.lean` files, and\n`markovZ` is five declarations spanning both conventions.** Three C\n(`markov-trace-factorization`, `QBetaCategoricalPrecisionLadder`,\n`HoefsmitV21CosSymmetrization`) against two D (`MarkovBondRule`,\n`y-lambda-recipe-from-partition`). One name, opposite values:\n`z_C(q₀) = 0.49932…` vs `z_D(q₀) = 0.61268…`.\n\n**The mechanism claim also needed correcting.** The bean says a grep-based\ndetector \"cannot in principle\" catch this. True of **3** of the 7 (the\nsquare-root-variable forms). The other **4 write `Real.sqrt q` in plain sight**.\nThe surface is unscanned, not invisible-in-principle.\n\n**Worth carrying forward:** the Tier-2 migration that replaced `Real.sqrt q`\nwith a generic `markovZ (u : R)`, `u² = q`, **removed the square root — its\nstated goal — and left the convention untouched and harder to see**. A migration\ncan deepen the blindness while succeeding at its own purpose.\n\n**My own measurement discipline, recorded because it nearly shipped.** A first\nshape-narrowed grep returned **66 files**. That was a topic-locator, not a\nconvention detector — most hits are a golden-ratio threshold, a residue\nevaluation, or `q_half − 1/q_half`, which is `h` and not `z`. Every one of the 7\nwas opened and read before being tabled. Do not quote 66.\n\n**Landed:** AGENTS.md convention-C section records the Python-only scope, the\nmeasured Lean surface, and the non-existence of any `.lean` all-clear here or\nelsewhere in the document. Taxonomy entry **#14** added — *\"the file extension:\nthe tree the tool walks\"* — the first entry that is an absent measurement rather\nthan a wrong one.\n\n**Still open** (fix steps 2–4, not done here):\n- Something must scan `.lean` for the Markov shape, including the\n  `u/(u²+1)` / `s/(s²+1)` forms. **Not** the producer audit — wrong tool, wrong\n  tree.\n- Reconcile the five `markovZ` declarations. Re-derive under D; do **NOT**\n  substitute `s² = q` — the C theorems are correct for C.\n- Answer-shaped test (`(q²+1)` divides the Markov-peel denominator) for the 3\n  disguised sites; plain grep suffices for the other 4.\n\n**Not claimed:** that the C theorems are wrong, or that any production number is.\n`ClosedFormInterfaceFactors` *looks* like formal backing for the production\ndeuteron figure, but no citation of it as D-backing has been demonstrated — that\nis the hazard, and it is unmeasured.\n\nAudit: `docs/audits/2026-08-26-convention-c-in-lean-and-the-markovz-overload.md`.\n\n\n---\n\n## Step 3 STARTED (owner said go). The structural gate is proved; migration under way.\n\n**PR [#5828]. Branch restarted from main** — #5812 merged, so per the merged-PR\nrule this is a fresh change on the same branch name (force-with-lease over\nalready-merged history only).\n\n### The gate: conventions C and D are separated by the KERNEL'S RANGE\n\nBoth are built from one kernel `g u = u/(u²+1)` (the generic Tier-2 `markovZ`):\n\n    z_C q = √q/(q+1)   = g(√q)\n    z_D q = q³/(q²+1)  = q² · g(q)\n\n`g` is bounded by `1/2` (from `0 ≤ (u−1)²`); `z_D q − 1/2` has numerator\n`(q−1)(2q²+q+1)`, so `z_D q > 1/2` for every `q > 1`. Hence **for every q > 1 no\nreal `u` at all satisfies `g u = z_D q`** — D is outside the kernel's range, not\nat a different point of it. They touch only at `q = 1`.\n\n`QOU/BraidKnot/MarkovConventionSeparation.lean`, 9 declarations, `lean`-direct\nexit 0, `#print axioms` = `[propext, Classical.choice, Quot.sound]` on all six\ntheorems, no `sorryAx`.\n\n**Three consequences, in increasing order of work saved:**\n1. *\"Never substitute `s² = q`\"* is now a **theorem**, not a caution.\n2. **The Tier-2 migration baked C in structurally.** I had recorded it as\n   \"removed the square root and left C harder to see\". It is stronger: the shape\n   it migrated to has real range `[−1/2, 1/2]`, which **excludes** D for every\n   `q > 1`. The generic form is not convention-neutral.\n3. **The 9 `C-sqrtvar` sites cannot be repaired by re-instantiating** — the\n   definition *shape* must change, from `g` to `q²·g q`.\n\n### DESIGN DECISION — never mutate `markovZ` in place to mean D\n\nThe tempting migration is to edit each definition's body from C to D and stop.\n**That is the defect this whole bean is about**, one turn later: it would\nsilently change what every existing theorem *name* means, which is exactly how\nfive `markovZ` declarations came to span two conventions. So:\n\n- **A site with no dependent statements** may be migrated in place — but the\n  convention must be **named in the docstring**, never left to be inferred from\n  the formula.\n- **A site whose theorems depend on it** does NOT get an in-place body swap. The\n  C object keeps its name and its theorems (they are correct **for C**); D is\n  introduced under a **distinct** name; convention-sensitive results are\n  re-derived rather than renamed.\n\n### Progress\n\nSite 1/14 — `mass-theory/skein-polynomial-transfer-matrix.lean`\n`tracedVolumeFromMatrix`. Chosen first as the pattern-setter because it is the\nminimal case: **zero references anywhere in the tree**, and none of the file's\nthree theorems mentions it, so nothing silently changes meaning. Migrated in\nplace with the convention named and the separation theorem cited.\n\n13 sites remain (5 `C-sqrtvar`, 8 `C-plain`), ~3,600 lines and ~115 theorems.\nThis is genuinely multi-tranche work; the count is measured by\n`scripts/lean-markov-convention-audit.py --selftest`, which will drop as sites\nland and whose `KNOWN_C` must be edited in the same commit that migrates a site.\n\n\n## RESOLVED 2026-08-26 — actionable convention-C definitions in Lean: 14 -> 0\n\nPR #5828 (branch `claude/isotope-mass-binding-dashboard-kdvhz6`).\n\n**Step 1-2 (measure).** 22 convention-C *definitions* across 18 files, against\n24 in convention D — roughly half the Markov-parameter definitions in the Lean\ntree. Quote `defs`, not sites: the scanner reports 150 sites, but a `q³/(q²+1)`\nin a proof *mentions* a convention while one in a `def` body *defines* it.\nTriage 14 actionable / 8 deliberate. New instrument:\n`scripts/lean-markov-convention-audit.py` (the Python producer audit is four\n`rglob(\"*.py\")` calls and structurally cannot do this).\n\n**Step 3 (the gate, formalize-first).** `QOU/BraidKnot/MarkovConventionSeparation.lean`,\n9 declarations sorry-free. Both conventions are built from one kernel\n`g u = u/(u²+1)`: `z_C = g(√q)`, `z_D = q²·g(q)`. `g` has real range\n`[−1/2, 1/2]`; `z_D − 1/2` has numerator `(q−1)(2q²+q+1)`, so `z_D > 1/2` for\nevery `q > 1`. Hence **no real `u` at all** gives `g u = z_D q` above `q = 1`\n(`no_kernel_instantiation_is_conventionD`). Consequences: \"never substitute\n`s² = q`\" is a theorem; the 2026-08-03 Tier-2 migration baked C in\n*structurally* (the generic shape it migrated to cannot reach D); and a\n`C-sqrtvar` site needs a SHAPE change, not a re-instantiation.\n\n**Step 4 (migrate).** 13 sites migrated, `lean`-direct exit 0 and axiom-clean\non each. One scoped deliberate-C with its reason (`q-beta-cos-resummation` —\nits result needs `z` bar-even, which D is not). One left C by design\n(`BorromeanCanonicalTraceDerivation`, below).\n\n### What was learned, beyond the count\n\n- **D removes work.** It eliminates every `Real.sqrt` from the canonical Markov\n  tower; `z_pos` collapses to `positivity`, and a deferred rpow-normalisation\n  bridge collapsed to `field_simp; ring`.\n- **Theorems do not survive; proofs do not need patches.** Bar parity is the\n  recurring casualty: `z_C` bar-EVEN, `z_D` bar-COVARIANT of weight −4\n  (`z_D(1/q) = z_D(q)/q⁴`). Killed the bar-antisymmetry result in\n  `q-beta-cos-resummation` and the named `markovZ_bar` in\n  `ClosedFormInterfaceFactors`. Independently corroborated from the p-n side by\n  `qou-1oxx`.\n- **Two defects found that the convention change did NOT cause.**\n  (1) `ClosedFormInterfaceFactors` called `z − h/2` \"the bar-invariant average\"\n  using \"bar\" for two different involutions (`q ↦ q⁻¹` vs crossing reversal\n  `σ ↦ σ⁻¹`); it is invariant under NEITHER convention for the first, so the\n  epithet was wrong under C too. (2) Taxonomy #15: the detector could not see\n  `instance` field assignments, hiding `markovTraceTower_canonical` — the\n  canonical tower. The count went UP, 17 -> 18.\n\n### The last site: deliberate, not migrated\n\n`BorromeanCanonicalTraceDerivation.zMarkov` stays C. The file derives the C\nvalue so `conventionD_ne_conventionC` has something to compare against; its\n`wden`/`wnum*` are the solution of the 3×3 Markov system at THAT `z`. Fixed at\nthe source (the definition now announces itself) rather than by widening the\nscanner. Taxonomy #8/#16: intent stated in a module header or on a downstream\nconsumer is outside a walk-back window by construction.\n\n**A near-miss recorded in full** (`docs/audits/2026-08-15-detector-blindness-taxonomy.md`\nentry 8): that file's \"convention D\" is given as the TL/Jones weight triple, and\nreading `1/[2]` off its shape gives `q/(q²+1) = 0.49729`, not D's `0.61269` —\na complete Lean-backed argument that the corpus uses \"convention D\" for two\ndifferent objects, with a live mis-citation in `qou-mass` downstream. **It is\nwrong.** The `z` those weights actually imply, against the character values the\nfile itself uses, is `(q³+q)/(q+q⁻¹)² = q³/(q²+1)` — exactly D. Verified in\nexact sympy both directions before writing anything down. Nothing in the corpus\nis wrong.\n\n### Not closed by this bean\n\n- `qou-cds1` — the `c_k` ladder's NUMERICAL re-derivation under D lives in the\n  Python producers (`qbeta_ck_cache.py`). `QBetaCategoricalPrecisionLadder` now\n  *compiles* under D, which is much weaker than it sounds. Every `c_k`\n  conclusion stays C-conditional.\n- `ClosedFormInterfaceFactors` is still written in `s` with `q = s²`. That\n  apparatus existed solely to spell `√q` without `Real.sqrt`; D has no square\n  root, so it is vestigial. Rewriting 22 theorems in `q` is a separate change."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cxjq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROAST: convention C survives in Lean under a square-root variable — the 2026-08-10 all-clear is false</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cxjq--roast-convention-c-survives-in-lean-under-a-square.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cxjq--roast-convention-c-survives-in-lean-under-a-square.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cxjq</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T05:27:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T16:10:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found by the F1 agent (<code>qou-39bx</code>) while tracing where the deuteron's 27%
+lives. Verified independently by me before recording.</p>
+<h2>The finding</h2>
+<p><code>content/quantum-observable-universe/lean/QOU/Hecke/ClosedFormInterfaceFactors.lean</code>
+lines 14-20, verbatim:</p>
+<pre><code>To avoid `Real.sqrt` (which would cross the substrate->archimedean wall),
+everything is stated in the square-root variable `s` with `q = s^2` [...]
+  z = s/(s^2+1) = 1/(s + s^-1)
+</code></pre>
+<p><code>s/(s^2+1)</code> with <code>q = s^2</code> IS <code>sqrt(q)/(q+1)</code>. <strong>That is convention C</strong>, excised
+by owner ruling R1 on 2026-08-15 and again on 2026-08-09.</p>
+<p>Meanwhile <code>QOU/MathlibExt/MarkovBondRule.lean</code> exports:</p>
+<pre><code>/-- The convention-D Markov parameter `z = q^3/(q^2+1)`. -/
+noncomputable def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+</code></pre>
+<p><strong>Two Lean modules. One name <code>markovZ</code>. Opposite conventions. Both live.</strong></p>
+<p>The detector sees NEITHER: <code>scripts/convention-c-producer-audit.py</code> reports 7
+actionable, all in <code>computations/</code>, zero in <code>.lean</code>.</p>
+<h2>THE ROAST</h2>
+<p><strong>1. AGENTS.md states an all-clear that is false, and states it twice.</strong> It
+records the 2026-08-10 drain as <code>0 in .lean/.ts, which the drain did clear</code>.
+It did not clear. A file whose own docstring says "convention C" in plain
+English sat there through the drain, through R1, and through every subsequent
+count. Every re-measurement since has been reported against a surface that was
+never actually scanned.</p>
+<p><strong>2. This is the FOURTEENTH spelling</strong>, and the taxonomy predicted it.
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> catalogues thirteen
+detector-blind spellings, <em>four of which were found by detectors written to
+catch the previous blind spot</em>. We knew the class was open and kept quoting the
+count anyway.</p>
+<p><strong>3. It hides by CHANGE OF VARIABLE, not change of form.</strong> Every detector to
+date greps the shape of <code>z</code> in <code>q</code>. This one is algebraically identical to C
+and lexically shares nothing with it -- no <code>sqrt</code>, no <code>q+1</code>, no half-power. A
+grep-based detector cannot in principle catch it. <strong>The counter-move already
+exists in AGENTS.md and we did not apply it</strong>: <em>"test the ANSWER, not the
+source"</em> -- the Markov peel's deuteron denominator factors as
+<code>192*q^23*(q^2+1)^3</code> under D, one <code>(q^2+1)</code> per peel, and C cannot produce it.
+A value cannot be re-spelled.</p>
+<p><strong>4. The specific cost is not hypothetical.</strong> This module <em>looks</em> like the
+formal backing for the production deuteron number that F1 just spent a session
+proving is a parameter-free failure. Its theorems are correct FOR C. If anyone
+had cited them as D-backing, the +27% analysis would have been built on a
+different convention than the compute it describes.</p>
+<p><strong>5. My own reporting is implicated.</strong> I quoted "7 actionable, zero in .lean"
+to the owner earlier this session as a measured fact. It was measured, and the
+measurement was against a surface with a hole in it. Measuring carefully with
+an instrument you have documented as blind is not the same as measuring.</p>
+<h2>Fix, in priority order</h2>
+<ol>
+<li><strong>Correct the AGENTS.md all-clear.</strong> It is load-bearing -- agents read it and
+stop looking.</li>
+<li><strong>Add the square-root-variable spelling to the detector</strong>, and to the
+blindness taxonomy as #14.</li>
+<li><strong>Reconcile the two <code>markovZ</code> definitions.</strong> Do NOT substitute <code>s^2 = q</code> --
+the C theorems are correct for C and need re-deriving, not renaming.</li>
+<li><strong>Prefer the answer-shaped test</strong> (<code>(q^2+1)</code> divides the denominator) over
+any further source-shaped detector, per AGENTS.md's own guidance.</li>
+</ol>
+<hr>
+<h2>RESOLVED — headline RETRACTED, two real findings replace it</h2>
+<p><strong>The bean's headline is wrong and I am retracting it.</strong> AGENTS.md carries no
+convention-C all-clear for <code>.lean</code>. Its single "<strong>0</strong> in <code>.lean</code>/<code>.ts</code>" claim
+(line 1491) belongs to the <strong>Λ vs Cl₂ / <code>Vol(4₁)</code> naming</strong> guard — a different
+defect class, a different drain, tracked as <code>qou-zdz5</code>. The convention-C section
+quotes the producer audit's 26 and a separate <code>content/</code> grep, neither of which
+is an <code>.lean</code> claim. Two adjacent passages, both about drains reported
+"corpus-wide", conflated <strong>by shape rather than subject</strong> — inside a bean whose
+whole subject is detector blindness.</p>
+<p><strong>Finding 1 — the detector is Python-only, so no <code>.lean</code> count has ever
+existed.</strong> <code>convention-c-producer-audit.py</code> walks the tree four times and every
+one is <code>rglob("*.py")</code> (lines 635, 760, 785, 930). Its numbers are correct and
+correctly scoped; they are simply not about Lean, and nothing else covers Lean.
+So this is an <strong>absent</strong> measurement, not a wrong one — which changes the fix
+from "add a pattern to the detector" to "something must scan <code>.lean</code>".</p>
+<p><strong>Finding 2 — 7 convention-C Markov-parameter sites across 6 <code>.lean</code> files, and
+<code>markovZ</code> is five declarations spanning both conventions.</strong> Three C
+(<code>markov-trace-factorization</code>, <code>QBetaCategoricalPrecisionLadder</code>,
+<code>HoefsmitV21CosSymmetrization</code>) against two D (<code>MarkovBondRule</code>,
+<code>y-lambda-recipe-from-partition</code>). One name, opposite values:
+<code>z_C(q₀) = 0.49932…</code> vs <code>z_D(q₀) = 0.61268…</code>.</p>
+<p><strong>The mechanism claim also needed correcting.</strong> The bean says a grep-based
+detector "cannot in principle" catch this. True of <strong>3</strong> of the 7 (the
+square-root-variable forms). The other <strong>4 write <code>Real.sqrt q</code> in plain sight</strong>.
+The surface is unscanned, not invisible-in-principle.</p>
+<p><strong>Worth carrying forward:</strong> the Tier-2 migration that replaced <code>Real.sqrt q</code>
+with a generic <code>markovZ (u : R)</code>, <code>u² = q</code>, <strong>removed the square root — its
+stated goal — and left the convention untouched and harder to see</strong>. A migration
+can deepen the blindness while succeeding at its own purpose.</p>
+<p><strong>My own measurement discipline, recorded because it nearly shipped.</strong> A first
+shape-narrowed grep returned <strong>66 files</strong>. That was a topic-locator, not a
+convention detector — most hits are a golden-ratio threshold, a residue
+evaluation, or <code>q_half − 1/q_half</code>, which is <code>h</code> and not <code>z</code>. Every one of the 7
+was opened and read before being tabled. Do not quote 66.</p>
+<p><strong>Landed:</strong> AGENTS.md convention-C section records the Python-only scope, the
+measured Lean surface, and the non-existence of any <code>.lean</code> all-clear here or
+elsewhere in the document. Taxonomy entry <strong>#14</strong> added — <em>"the file extension:
+the tree the tool walks"</em> — the first entry that is an absent measurement rather
+than a wrong one.</p>
+<p><strong>Still open</strong> (fix steps 2–4, not done here):</p>
+<ul>
+<li>Something must scan <code>.lean</code> for the Markov shape, including the
+<code>u/(u²+1)</code> / <code>s/(s²+1)</code> forms. <strong>Not</strong> the producer audit — wrong tool, wrong
+tree.</li>
+<li>Reconcile the five <code>markovZ</code> declarations. Re-derive under D; do <strong>NOT</strong>
+substitute <code>s² = q</code> — the C theorems are correct for C.</li>
+<li>Answer-shaped test (<code>(q²+1)</code> divides the Markov-peel denominator) for the 3
+disguised sites; plain grep suffices for the other 4.</li>
+</ul>
+<p><strong>Not claimed:</strong> that the C theorems are wrong, or that any production number is.
+<code>ClosedFormInterfaceFactors</code> <em>looks</em> like formal backing for the production
+deuteron figure, but no citation of it as D-backing has been demonstrated — that
+is the hazard, and it is unmeasured.</p>
+<p>Audit: <code>docs/audits/2026-08-26-convention-c-in-lean-and-the-markovz-overload.md</code>.</p>
+<hr>
+<h2>Step 3 STARTED (owner said go). The structural gate is proved; migration under way.</h2>
+<p><strong>PR [#5828]. Branch restarted from main</strong> — #5812 merged, so per the merged-PR
+rule this is a fresh change on the same branch name (force-with-lease over
+already-merged history only).</p>
+<h3>The gate: conventions C and D are separated by the KERNEL'S RANGE</h3>
+<p>Both are built from one kernel <code>g u = u/(u²+1)</code> (the generic Tier-2 <code>markovZ</code>):</p>
+<pre><code>z_C q = √q/(q+1)   = g(√q)
+z_D q = q³/(q²+1)  = q² · g(q)
+</code></pre>
+<p><code>g</code> is bounded by <code>1/2</code> (from <code>0 ≤ (u−1)²</code>); <code>z_D q − 1/2</code> has numerator
+<code>(q−1)(2q²+q+1)</code>, so <code>z_D q > 1/2</code> for every <code>q > 1</code>. Hence <strong>for every q > 1 no
+real <code>u</code> at all satisfies <code>g u = z_D q</code></strong> — D is outside the kernel's range, not
+at a different point of it. They touch only at <code>q = 1</code>.</p>
+<p><code>QOU/BraidKnot/MarkovConventionSeparation.lean</code>, 9 declarations, <code>lean</code>-direct
+exit 0, <code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code> on all six
+theorems, no <code>sorryAx</code>.</p>
+<p><strong>Three consequences, in increasing order of work saved:</strong></p>
+<ol>
+<li><em>"Never substitute <code>s² = q</code>"</em> is now a <strong>theorem</strong>, not a caution.</li>
+<li><strong>The Tier-2 migration baked C in structurally.</strong> I had recorded it as
+"removed the square root and left C harder to see". It is stronger: the shape
+it migrated to has real range <code>[−1/2, 1/2]</code>, which <strong>excludes</strong> D for every
+<code>q > 1</code>. The generic form is not convention-neutral.</li>
+<li><strong>The 9 <code>C-sqrtvar</code> sites cannot be repaired by re-instantiating</strong> — the
+definition <em>shape</em> must change, from <code>g</code> to <code>q²·g q</code>.</li>
+</ol>
+<h3>DESIGN DECISION — never mutate <code>markovZ</code> in place to mean D</h3>
+<p>The tempting migration is to edit each definition's body from C to D and stop.
+<strong>That is the defect this whole bean is about</strong>, one turn later: it would
+silently change what every existing theorem <em>name</em> means, which is exactly how
+five <code>markovZ</code> declarations came to span two conventions. So:</p>
+<ul>
+<li><strong>A site with no dependent statements</strong> may be migrated in place — but the
+convention must be <strong>named in the docstring</strong>, never left to be inferred from
+the formula.</li>
+<li><strong>A site whose theorems depend on it</strong> does NOT get an in-place body swap. The
+C object keeps its name and its theorems (they are correct <strong>for C</strong>); D is
+introduced under a <strong>distinct</strong> name; convention-sensitive results are
+re-derived rather than renamed.</li>
+</ul>
+<h3>Progress</h3>
+<p>Site 1/14 — <code>mass-theory/skein-polynomial-transfer-matrix.lean</code>
+<code>tracedVolumeFromMatrix</code>. Chosen first as the pattern-setter because it is the
+minimal case: <strong>zero references anywhere in the tree</strong>, and none of the file's
+three theorems mentions it, so nothing silently changes meaning. Migrated in
+place with the convention named and the separation theorem cited.</p>
+<p>13 sites remain (5 <code>C-sqrtvar</code>, 8 <code>C-plain</code>), ~3,600 lines and ~115 theorems.
+This is genuinely multi-tranche work; the count is measured by
+<code>scripts/lean-markov-convention-audit.py --selftest</code>, which will drop as sites
+land and whose <code>KNOWN_C</code> must be edited in the same commit that migrates a site.</p>
+<h2>RESOLVED 2026-08-26 — actionable convention-C definitions in Lean: 14 -> 0</h2>
+<p>PR #5828 (branch <code>claude/isotope-mass-binding-dashboard-kdvhz6</code>).</p>
+<p><strong>Step 1-2 (measure).</strong> 22 convention-C <em>definitions</em> across 18 files, against
+24 in convention D — roughly half the Markov-parameter definitions in the Lean
+tree. Quote <code>defs</code>, not sites: the scanner reports 150 sites, but a <code>q³/(q²+1)</code>
+in a proof <em>mentions</em> a convention while one in a <code>def</code> body <em>defines</em> it.
+Triage 14 actionable / 8 deliberate. New instrument:
+<code>scripts/lean-markov-convention-audit.py</code> (the Python producer audit is four
+<code>rglob("*.py")</code> calls and structurally cannot do this).</p>
+<p><strong>Step 3 (the gate, formalize-first).</strong> <code>QOU/BraidKnot/MarkovConventionSeparation.lean</code>,
+9 declarations sorry-free. Both conventions are built from one kernel
+<code>g u = u/(u²+1)</code>: <code>z_C = g(√q)</code>, <code>z_D = q²·g(q)</code>. <code>g</code> has real range
+<code>[−1/2, 1/2]</code>; <code>z_D − 1/2</code> has numerator <code>(q−1)(2q²+q+1)</code>, so <code>z_D > 1/2</code> for
+every <code>q > 1</code>. Hence <strong>no real <code>u</code> at all</strong> gives <code>g u = z_D q</code> above <code>q = 1</code>
+(<code>no_kernel_instantiation_is_conventionD</code>). Consequences: "never substitute
+<code>s² = q</code>" is a theorem; the 2026-08-03 Tier-2 migration baked C in
+<em>structurally</em> (the generic shape it migrated to cannot reach D); and a
+<code>C-sqrtvar</code> site needs a SHAPE change, not a re-instantiation.</p>
+<p><strong>Step 4 (migrate).</strong> 13 sites migrated, <code>lean</code>-direct exit 0 and axiom-clean
+on each. One scoped deliberate-C with its reason (<code>q-beta-cos-resummation</code> —
+its result needs <code>z</code> bar-even, which D is not). One left C by design
+(<code>BorromeanCanonicalTraceDerivation</code>, below).</p>
+<h3>What was learned, beyond the count</h3>
+<ul>
+<li><strong>D removes work.</strong> It eliminates every <code>Real.sqrt</code> from the canonical Markov
+tower; <code>z_pos</code> collapses to <code>positivity</code>, and a deferred rpow-normalisation
+bridge collapsed to <code>field_simp; ring</code>.</li>
+<li><strong>Theorems do not survive; proofs do not need patches.</strong> Bar parity is the
+recurring casualty: <code>z_C</code> bar-EVEN, <code>z_D</code> bar-COVARIANT of weight −4
+(<code>z_D(1/q) = z_D(q)/q⁴</code>). Killed the bar-antisymmetry result in
+<code>q-beta-cos-resummation</code> and the named <code>markovZ_bar</code> in
+<code>ClosedFormInterfaceFactors</code>. Independently corroborated from the p-n side by
+<code>qou-1oxx</code>.</li>
+<li><strong>Two defects found that the convention change did NOT cause.</strong>
+(1) <code>ClosedFormInterfaceFactors</code> called <code>z − h/2</code> "the bar-invariant average"
+using "bar" for two different involutions (<code>q ↦ q⁻¹</code> vs crossing reversal
+<code>σ ↦ σ⁻¹</code>); it is invariant under NEITHER convention for the first, so the
+epithet was wrong under C too. (2) Taxonomy #15: the detector could not see
+<code>instance</code> field assignments, hiding <code>markovTraceTower_canonical</code> — the
+canonical tower. The count went UP, 17 -> 18.</li>
+</ul>
+<h3>The last site: deliberate, not migrated</h3>
+<p><code>BorromeanCanonicalTraceDerivation.zMarkov</code> stays C. The file derives the C
+value so <code>conventionD_ne_conventionC</code> has something to compare against; its
+<code>wden</code>/<code>wnum*</code> are the solution of the 3×3 Markov system at THAT <code>z</code>. Fixed at
+the source (the definition now announces itself) rather than by widening the
+scanner. Taxonomy #8/#16: intent stated in a module header or on a downstream
+consumer is outside a walk-back window by construction.</p>
+<p><strong>A near-miss recorded in full</strong> (<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>
+entry 8): that file's "convention D" is given as the TL/Jones weight triple, and
+reading <code>1/[2]</code> off its shape gives <code>q/(q²+1) = 0.49729</code>, not D's <code>0.61269</code> —
+a complete Lean-backed argument that the corpus uses "convention D" for two
+different objects, with a live mis-citation in <code>qou-mass</code> downstream. <strong>It is
+wrong.</strong> The <code>z</code> those weights actually imply, against the character values the
+file itself uses, is <code>(q³+q)/(q+q⁻¹)² = q³/(q²+1)</code> — exactly D. Verified in
+exact sympy both directions before writing anything down. Nothing in the corpus
+is wrong.</p>
+<h3>Not closed by this bean</h3>
+<ul>
+<li><code>qou-cds1</code> — the <code>c_k</code> ladder's NUMERICAL re-derivation under D lives in the
+Python producers (<code>qbeta_ck_cache.py</code>). <code>QBetaCategoricalPrecisionLadder</code> now
+<em>compiles</em> under D, which is much weaker than it sounds. Every <code>c_k</code>
+conclusion stays C-conditional.</li>
+<li><code>ClosedFormInterfaceFactors</code> is still written in <code>s</code> with <code>q = s²</code>. That
+apparatus existed solely to spell <code>√q</code> without <code>Real.sqrt</code>; D has no square
+root, so it is vestigial. Rewriting 22 theorems in <code>q</code> is a separate change.</li>
+</ul>
+
+</section>
+</body>
+</html>

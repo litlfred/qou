@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg (qou-ctzi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ctzi",
+  "dcterms:title": "CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:06:06Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ctzi--cite-nearly-kahler-homogeneous-classification-butr.md"
+  },
+  "dcterms:description": "**Class U — a classical coset identification with nothing behind it.**\n\nThe eightfold arc's `S⁶` leg (bean `qou-uq5x`,\n`docs/audits/2026-09-04-the-g2-frame.md`, and\n`lean/QOU/Eightfold/G2FrameDimensions.lean`) rests on the identification\n**`S⁶ = G₂/SU(3)`** and on the surrounding homogeneous nearly-Kähler picture —\n`G₂/SO(4)` being the other `G₂` quotient, excluded there on isotropy grounds.\n\n**Measured 2026-09-04.** `library/`, all four tiers: `nearly Kähler` **0**,\n`nearly-Kahler` **0**, `G_2 holonomy` **0**, `Wolf space` **0**,\n`quaternionic-Kähler` **0**, `exceptional holonomy` 1; `INDEX.md` 0 rows.\n`references.ts` (828 entries): no `gray`, no `fernandez`, no `butruille`, no\n`salamon`, no `joyce` on `G₂` (`joyce1982` is David Joyce, *A classifying invariant\nof knots, the knot quandle*, JPAA 23 — a different Joyce entirely, and a trap for\nanyone grepping the surname). `.beans/`: `Butruille` 0, `Bryant` 0.\n\n**Named works:**\n\n1. **Butruille, J.-B., *Classification des variétés approximativement kähleriennes\n   homogènes*, Ann. Global Anal. Geom. **27** (2005) 201–225**, arXiv\n   `math/0612655` — the classification of homogeneous nearly-Kähler 6-manifolds:\n   exactly four, `S⁶ = G₂/SU(3)`, `S³×S³`, `ℂP³`, `F₁,₂`. This is the paper that\n   makes \"`S⁶ = G₂/SU(3)` is *the* nearly-Kähler 6-sphere\" a theorem rather than an\n   example.\n2. **Gray, A., *Nearly Kähler manifolds*, J. Differential Geom. **4** (1970)\n   283–309** — the original definition.\n3. **Fernández, M. & Gray, A., *Riemannian manifolds with structure group `G₂`*,\n   Ann. Mat. Pura Appl. **132** (1982) 19–45** — the 16-class `G₂`-structure\n   taxonomy, if the arc goes past the coset.\n\nButruille alone is probably sufficient and is on arXiv, so it can be ingested.\n\n**Scope caution before anyone spends the upload.** The corpus already carries a\nstanding exclusion on the *next* step:\n`docs/coordination/s5-so3-keystone.md:31,47,51` — no compact / finite-dimensional\nSasakian or MTC arena can host `W_λ` at `q₀ ≈ 1.10998` (real `> 1`, not a root of\nunity). That is scope-**(a)** against a homogeneous-coset route (different\nconstruction, must be re-run), but it means an upload here buys *citability* for the\nframe, not a route to `W`. `docs/audits/2026-09-04-the-cr-dimension-decision-full-context.md`\n§5 says the same thing from the dimension side: no resolution of the CR-dimension\ndecision supplies `W`.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## Progress (2026-11-16, PR #8209)\n- [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/RankOneSpinSingletThreeGenerationsLadderChargeAndNearlyKahlerCosets.lean`\n- [x] 50-dps `mpmath` probe and witness stamped (`9c4fe9d8065c7167caac7a61ef4becd45df1573f`, `scriptHash: e6bdb7c63ac7`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8209`\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8209, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-denm-ctzi-rxen-kohno-butruille-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10193 (Kohno/Butruille OA library & citation wiring) (`e849925495fa1f583b5371ab536505c359067a7a`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ctzi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ctzi--cite-nearly-kahler-homogeneous-classification-butr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ctzi--cite-nearly-kahler-homogeneous-classification-butr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ctzi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:06:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class U — a classical coset identification with nothing behind it.</strong></p>
+<p>The eightfold arc's <code>S⁶</code> leg (bean <code>qou-uq5x</code>,
+<code>docs/audits/2026-09-04-the-g2-frame.md</code>, and
+<code>lean/QOU/Eightfold/G2FrameDimensions.lean</code>) rests on the identification
+<strong><code>S⁶ = G₂/SU(3)</code></strong> and on the surrounding homogeneous nearly-Kähler picture —
+<code>G₂/SO(4)</code> being the other <code>G₂</code> quotient, excluded there on isotropy grounds.</p>
+<p><strong>Measured 2026-09-04.</strong> <code>library/</code>, all four tiers: <code>nearly Kähler</code> <strong>0</strong>,
+<code>nearly-Kahler</code> <strong>0</strong>, <code>G_2 holonomy</code> <strong>0</strong>, <code>Wolf space</code> <strong>0</strong>,
+<code>quaternionic-Kähler</code> <strong>0</strong>, <code>exceptional holonomy</code> 1; <code>INDEX.md</code> 0 rows.
+<code>references.ts</code> (828 entries): no <code>gray</code>, no <code>fernandez</code>, no <code>butruille</code>, no
+<code>salamon</code>, no <code>joyce</code> on <code>G₂</code> (<code>joyce1982</code> is David Joyce, <em>A classifying invariant
+of knots, the knot quandle</em>, JPAA 23 — a different Joyce entirely, and a trap for
+anyone grepping the surname). <code>.beans/</code>: <code>Butruille</code> 0, <code>Bryant</code> 0.</p>
+<p><strong>Named works:</strong></p>
+<ol>
+<li><strong>Butruille, J.-B., <em>Classification des variétés approximativement kähleriennes
+homogènes</em>, Ann. Global Anal. Geom. <strong>27</strong> (2005) 201–225</strong>, arXiv
+<code>math/0612655</code> — the classification of homogeneous nearly-Kähler 6-manifolds:
+exactly four, <code>S⁶ = G₂/SU(3)</code>, <code>S³×S³</code>, <code>ℂP³</code>, <code>F₁,₂</code>. This is the paper that
+makes "<code>S⁶ = G₂/SU(3)</code> is <em>the</em> nearly-Kähler 6-sphere" a theorem rather than an
+example.</li>
+<li><strong>Gray, A., <em>Nearly Kähler manifolds</em>, J. Differential Geom. <strong>4</strong> (1970)
+283–309</strong> — the original definition.</li>
+<li><strong>Fernández, M. &#x26; Gray, A., <em>Riemannian manifolds with structure group <code>G₂</code></em>,
+Ann. Mat. Pura Appl. <strong>132</strong> (1982) 19–45</strong> — the 16-class <code>G₂</code>-structure
+taxonomy, if the arc goes past the coset.</li>
+</ol>
+<p>Butruille alone is probably sufficient and is on arXiv, so it can be ingested.</p>
+<p><strong>Scope caution before anyone spends the upload.</strong> The corpus already carries a
+standing exclusion on the <em>next</em> step:
+<code>docs/coordination/s5-so3-keystone.md:31,47,51</code> — no compact / finite-dimensional
+Sasakian or MTC arena can host <code>W_λ</code> at <code>q₀ ≈ 1.10998</code> (real <code>> 1</code>, not a root of
+unity). That is scope-<strong>(a)</strong> against a homogeneous-coset route (different
+construction, must be re-run), but it means an upload here buys <em>citability</em> for the
+frame, not a route to <code>W</code>. <code>docs/audits/2026-09-04-the-cr-dimension-decision-full-context.md</code>
+§5 says the same thing from the dimension side: no resolution of the CR-dimension
+decision supplies <code>W</code>.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>Progress (2026-11-16, PR #8209)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 theorem proved (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/RankOneSpinSingletThreeGenerationsLadderChargeAndNearlyKahlerCosets.lean</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe and witness stamped (<code>9c4fe9d8065c7167caac7a61ef4becd45df1573f</code>, <code>scriptHash: e6bdb7c63ac7</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <code>litlfred/qou#8209</code></li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8209, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-denm-ctzi-rxen-kohno-butruille-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10193 (Kohno/Butruille OA library &#x26; citation wiring) (<code>e849925495fa1f583b5371ab536505c359067a7a</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

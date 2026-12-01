@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ec48",
+  "dcterms:title": "Markov trace symmetries (survey group A): T for all n and traces, P and CPT refuted at sigma_0, mirror law",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-27T20:38:11Z",
+  "dcterms:modified": "2026-11-27T20:43:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ec48--markov-trace-symmetries-survey-group-a-t-for-all-n.md"
+  },
+  "dcterms:description": "T proved for all n and all traces, P and CPT refuted at sigma_0, mirror law (a,z)->(-a,z-a); PR #9673. Filed for the 'Prove Markov trace symmetries' thread, which has no beans mount. Mark completed when #9673 merges.\n\nMerged in #9673."
+}

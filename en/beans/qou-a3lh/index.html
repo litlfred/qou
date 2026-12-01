@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all? (qou-a3lh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a3lh",
+  "dcterms:title": "OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-12T20:15:44Z",
+  "dcterms:modified": "2026-11-29T10:25:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a3lh--owner-call-is-a-z-clustered-snappy-pseudo-volume-t.md"
+  },
+  "dcterms:description": "**This is an owner decision, not agent work**, and it is the successor to\n`qou-46ys` (the convention migration, which is complete — see PR #7240 §2).\n\n**The decision.** The `A(K)` factor that every A3/A4 binding probe rests on is\nproportional to a quantity the producers call `Vol_hyp`:\n\n```\nA(K) = VOL(K)/[8]_q · [3]_q^{2(Z−1)} · (√q + 1/√q)^{4N}\nVOL = { D: 12.776,  ³He: 12.554,  ⁴He: 12.554 }\n```\n\n**Should `VOL` be this quantity at all?** Three measured facts say the question\nis live (probe `a3_vol_is_pseudovolume_not_convention_probe.py`, 7/7):\n\n1. **It is not a hyperbolic volume.** `2026-05-19-delta-lambda-thread-closure.md`,\n   verbatim: *\"Not legitimate hyperbolic volumes (degenerate tetrahedra)\"*; they\n   are *\"SnapPy's pseudo-volume sum across the degenerate triangulation\"*,\n   encoding *\"a combinatorial-braid invariant of the simplification path, NOT a\n   Mostow-rigidity-protected hyperbolic invariant\"*. So its value depends on the\n   **triangulation simplification path**, which is not a knot invariant.\n2. **It clusters by `Z`, not by knot.** `VOL(³He) == VOL(⁴He)` *exactly* while\n   `VOL(D)` differs. `2026-06-05-gap-a4-L1-retrospective.md` already flagged this\n   as *\"suggesting they're not the genuine Path B `Vol(K)`\"* and asked for a\n   re-derivation. Unresolved since.\n3. **It is a different object from the one you retired.** Your 2026-08-29 ruling\n   retires `Vol(6₂) = 4.40083251612` and rules the canonical closure flat\n   (`Vol = 0`). `12.776` is neither, and `12.776/4.40083 = 2.9031` is not an\n   integer multiple — **so that ruling does not reach it.** Recorded because a\n   reader meeting *\"the deuteron binding is NOT a hyperbolic-volume term\"* beside\n   a variable named `Vol_hyp` will conclude it does.\n\n**The four options, and what each costs.**\n\n- **(A) Keep `VOL` as-is, relabel only.** *Means:* the pseudo-volume is accepted\n  as the intended combinatorial invariant; only the name was wrong. *Costs:* the\n  label fix is already done (#7240), so nothing further. *Risks:* a\n  simplification-path-dependent number stays load-bearing in every A3/A4 probe.\n  *Commits to:* defending \"SnapPy's simplification path\" as a derivation step.\n- **(B) Re-derive `VOL` from the canonical braid closure under the production\n  convention** — what the 2026-06-05 retrospective asked for. *Costs:* real\n  compute, SnapPy on the canonical closures, plus re-running every A3/A4 probe.\n  *Risks:* the values move, and every A3/A4 conclusion moves with them. *Commits\n  to:* a geometric input that is a genuine invariant.\n- **(C) Drop the volume factor entirely**, consistent with your 2026-08-29\n  corollary that deuteron binding is not a volume term. *Costs:* `A(K)` loses its\n  `VOL/[8]_q` factor and the whole A3/A4 family needs re-deriving. *Risks:*\n  largest blast radius here. *Commits to:* sourcing binding from the\n  Gram/Frobenius + confinement-SDP channel only, which is what that ruling names.\n- **(D) Do nothing.** *Default:* `VOL` stays, correctly labelled as a\n  pseudo-volume, and the A3/A4 probes keep reporting on it. Safe — nothing is\n  currently quoted as a live result off them, since the A3 overshoot is already\n  refuted and both its audits are bannered.\n\n**Blast radius in real terms.** `VOL_PHASE4_Z1/Z2` is hardcoded in **8+**\nproducers/probes: `gap_a3_overshoot_robustness_check.py`,\n`gap_a3_deuteron_A_D_overshoot.py`, `probes/gap_a3_plambda_bar_even_admissibility_probe.py`,\n`probes/gap_a4_He3_residual_probe.py` (+`_perknot_rerun`),\n`probes/gap_a4_cross_isotope_residual_probe.py`, `probes/gap_a4_S_K_additive_probe.py`.\nNone currently feeds a reader-facing prediction — the A3 overshoot is refuted and\nthe L2 dashboard's binding rows do not consume `A(K)`.\n\n**My judgement, not a finding:** **(D) for now, (B) when the binding arc next needs\na real `A(K)`.** The refutation already removed the thing `VOL` was supporting, so\nre-deriving it buys nothing until a live claim depends on it — and (C) is the\nlargest change of the four on the strength of an inference from a ruling that, as\nmeasured above, does not actually reach this input.\n\n**It also re-frames the A3 refutation:** if `VOL` is the wrong input, that negative\nis about the **route**, not merely the convention frame. Worth knowing before\nanyone re-attempts the trend.\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\nIn-progress in Round 99 PR litlfred/qou#8444.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a3lh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a3lh--owner-call-is-a-z-clustered-snappy-pseudo-volume-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a3lh--owner-call-is-a-z-clustered-snappy-pseudo-volume-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a3lh</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T20:15:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:30Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>This is an owner decision, not agent work</strong>, and it is the successor to
+<code>qou-46ys</code> (the convention migration, which is complete — see PR #7240 §2).</p>
+<p><strong>The decision.</strong> The <code>A(K)</code> factor that every A3/A4 binding probe rests on is
+proportional to a quantity the producers call <code>Vol_hyp</code>:</p>
+<pre><code>A(K) = VOL(K)/[8]_q · [3]_q^{2(Z−1)} · (√q + 1/√q)^{4N}
+VOL = { D: 12.776,  ³He: 12.554,  ⁴He: 12.554 }
+</code></pre>
+<p><strong>Should <code>VOL</code> be this quantity at all?</strong> Three measured facts say the question
+is live (probe <code>a3_vol_is_pseudovolume_not_convention_probe.py</code>, 7/7):</p>
+<ol>
+<li><strong>It is not a hyperbolic volume.</strong> <code>2026-05-19-delta-lambda-thread-closure.md</code>,
+verbatim: <em>"Not legitimate hyperbolic volumes (degenerate tetrahedra)"</em>; they
+are <em>"SnapPy's pseudo-volume sum across the degenerate triangulation"</em>,
+encoding <em>"a combinatorial-braid invariant of the simplification path, NOT a
+Mostow-rigidity-protected hyperbolic invariant"</em>. So its value depends on the
+<strong>triangulation simplification path</strong>, which is not a knot invariant.</li>
+<li><strong>It clusters by <code>Z</code>, not by knot.</strong> <code>VOL(³He) == VOL(⁴He)</code> <em>exactly</em> while
+<code>VOL(D)</code> differs. <code>2026-06-05-gap-a4-L1-retrospective.md</code> already flagged this
+as <em>"suggesting they're not the genuine Path B <code>Vol(K)</code>"</em> and asked for a
+re-derivation. Unresolved since.</li>
+<li><strong>It is a different object from the one you retired.</strong> Your 2026-08-29 ruling
+retires <code>Vol(6₂) = 4.40083251612</code> and rules the canonical closure flat
+(<code>Vol = 0</code>). <code>12.776</code> is neither, and <code>12.776/4.40083 = 2.9031</code> is not an
+integer multiple — <strong>so that ruling does not reach it.</strong> Recorded because a
+reader meeting <em>"the deuteron binding is NOT a hyperbolic-volume term"</em> beside
+a variable named <code>Vol_hyp</code> will conclude it does.</li>
+</ol>
+<p><strong>The four options, and what each costs.</strong></p>
+<ul>
+<li><strong>(A) Keep <code>VOL</code> as-is, relabel only.</strong> <em>Means:</em> the pseudo-volume is accepted
+as the intended combinatorial invariant; only the name was wrong. <em>Costs:</em> the
+label fix is already done (#7240), so nothing further. <em>Risks:</em> a
+simplification-path-dependent number stays load-bearing in every A3/A4 probe.
+<em>Commits to:</em> defending "SnapPy's simplification path" as a derivation step.</li>
+<li><strong>(B) Re-derive <code>VOL</code> from the canonical braid closure under the production
+convention</strong> — what the 2026-06-05 retrospective asked for. <em>Costs:</em> real
+compute, SnapPy on the canonical closures, plus re-running every A3/A4 probe.
+<em>Risks:</em> the values move, and every A3/A4 conclusion moves with them. <em>Commits
+to:</em> a geometric input that is a genuine invariant.</li>
+<li><strong>(C) Drop the volume factor entirely</strong>, consistent with your 2026-08-29
+corollary that deuteron binding is not a volume term. <em>Costs:</em> <code>A(K)</code> loses its
+<code>VOL/[8]_q</code> factor and the whole A3/A4 family needs re-deriving. <em>Risks:</em>
+largest blast radius here. <em>Commits to:</em> sourcing binding from the
+Gram/Frobenius + confinement-SDP channel only, which is what that ruling names.</li>
+<li><strong>(D) Do nothing.</strong> <em>Default:</em> <code>VOL</code> stays, correctly labelled as a
+pseudo-volume, and the A3/A4 probes keep reporting on it. Safe — nothing is
+currently quoted as a live result off them, since the A3 overshoot is already
+refuted and both its audits are bannered.</li>
+</ul>
+<p><strong>Blast radius in real terms.</strong> <code>VOL_PHASE4_Z1/Z2</code> is hardcoded in <strong>8+</strong>
+producers/probes: <code>gap_a3_overshoot_robustness_check.py</code>,
+<code>gap_a3_deuteron_A_D_overshoot.py</code>, <code>probes/gap_a3_plambda_bar_even_admissibility_probe.py</code>,
+<code>probes/gap_a4_He3_residual_probe.py</code> (+<code>_perknot_rerun</code>),
+<code>probes/gap_a4_cross_isotope_residual_probe.py</code>, <code>probes/gap_a4_S_K_additive_probe.py</code>.
+None currently feeds a reader-facing prediction — the A3 overshoot is refuted and
+the L2 dashboard's binding rows do not consume <code>A(K)</code>.</p>
+<p><strong>My judgement, not a finding:</strong> <strong>(D) for now, (B) when the binding arc next needs
+a real <code>A(K)</code>.</strong> The refutation already removed the thing <code>VOL</code> was supporting, so
+re-deriving it buys nothing until a live claim depends on it — and (C) is the
+largest change of the four on the strength of an inference from a ruling that, as
+measured above, does not actually reach this input.</p>
+<p><strong>It also re-frames the A3 refutation:</strong> if <code>VOL</code> is the wrong input, that negative
+is about the <strong>route</strong>, not merely the convention frame. Worth knowing before
+anyone re-attempts the trend.</p>
+<h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
+<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

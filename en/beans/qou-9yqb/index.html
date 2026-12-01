@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTRADICTION: prop:prolonged-periods-fixed-depth (n-independent kernel) is inconsistent with a_D^(n)=I(n)/n growing super-exponentially — at most one holds (qou-9yqb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9yqb",
+  "dcterms:title": "CONTRADICTION: prop:prolonged-periods-fixed-depth (n-independent kernel) is inconsistent with a_D^(n)=I(n)/n growing super-exponentially — at most one holds",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:16:24Z",
+  "dcterms:modified": "2026-08-30T07:48:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mhj9/",
+    "dcterms:identifier": "qou-mhj9",
+    "dcterms:title": "Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9yqb--contradiction-propprolonged-periods-fixed-depth-n.md"
+  },
+  "dcterms:description": "VERIFIED against primary sources 2026-08-30 (not from a sibling's prose).\n\n## The two claims\n\n(1) prop:prolonged-periods-fixed-depth (content/.../mass-theory/), verbatim:\n    \"a_D^(n+d) = SUM_{j<d} c_j a_D^(n+j), with **n-independent** kernel c, for\n    every n\", d <= rank V <= 2g = 8, derived by Cayley-Hamilton on the\n    jet-prolongation operator M acting on the Gauss-Manin period space V.\n\n(2) PR #6052 branch claude/arithmetic-upgrade-pending-543abd,\n    QOU/Mass/SWPeriodSuperExponential.lean (sorry-free):\n      involution_ratio_unbounded    -- I leaves EVERY geometric class\n      factorial_le_involution_two_mul -- n! <= I(2n)\n      classical_period_ratio_unbounded\n    reading a_D^(n)|_{q=1} = lw(n-1) = I(n)/n via prop:sw-classical-jet-exactness.\n\n## Why they cannot both hold\n\nA linear recurrence with CONSTANT coefficients has solutions\nSUM_i p_i(n)*lambda_i^n -- at most exponential growth. Elementary form:\n|a_{n+d}| <= (SUM_j |c_j|) * max_{j<d} |a_{n+j}| gives |a_n| <= M*K^n with\nK = max(1, SUM|c_j|). Super-exponential growth (ratio unbounded) contradicts it.\n\nTHE TELL IS IN THEIR OWN LOAD-BEARING STEP. involution_succ_succ reads\n\n    I(n+2) = I(n+1) + (n+1)*I(n)\n\n-- a depth-2 recurrence whose coefficient (n+1) is n-DEPENDENT, which is exactly\nwhat (1) forbids. The n-dependence is sitting in the coefficient, in plain view.\n\n## What must give (one of)\n\n  a. the identification a_D^(n) = I(n)/n (prop:sw-classical-jet-exactness); or\n  b. a_D^(n) = phi(M^n v_0) for a FIXED finite-rank M (prop:mi-sw-abelianisation)\n     -- if the periods grow super-exponentially they cannot be the orbit of a\n     fixed finite-rank operator, whatever V's rank; or\n  c. the \"n-independent\" in (1).\n\n## Status of each side\n\n(2)'s ARITHMETIC is solid and elementary: involution_ratio_unbounded follows from\nthe recurrence by omega. But (2)'s IDENTIFICATION is not proved -- their own\ndocstring says Sum_{lam|-n} f^lam = I(n) (RSK) \"is open in the corpus\", beans\nqou-m3xr and qou-jlam, both todo, both blocked on the missing Mathlib\nStandardYoungTableau layer. So route (a) is the cheapest suspect BY THEIR OWN\nSCOPE NOTE, not by my preference.\n\n## Relation to what already landed\n\nMerged #6059 QOU/MassTheory/BodyOrderRecurrenceDepth.no_equivariant_prolongation\nalready recorded that something in this cluster must give, via a DIFFERENT route\n(Schur on H1(Bring) = W_(4,1)^+2 forces d <= 2 against a proved d >= 3). This is\na SECOND independent crack in the same proposition, arrived at from growth rather\nthan from equivariance. Two independent routes now say the fixed-depth picture is\nin trouble.\n\n## Next unit (cheap, Lean)\n\nFormalize the elementary exponential bound\n  |a_n| <= M * K^n  for any depth-d constant-kernel recurrence\nand pair it with a super-exponential hypothesis to give False. That converts this\nbean from an argument into a machine-checked incompatibility. It does NOT decide\nwhich of (a)/(b)/(c) is wrong -- that is a corpus judgement.\n\nNOT MINE TO RESOLVE: (2) belongs to #6052. Flagged to them on that PR\n(issuecomment-5466412367); they were told explicitly I had not read their Lean at\nthe time. This bean records the verification I have since done.\n\n\n## LANDED + a CORRECTION TO MY OWN ARGUMENT (2026-08-30)\n\n> **SUPERSEDED 2026-08-30 (PR #6088, Copilot review) — the artifacts named in\n> this block DO NOT EXIST.** `QOU/MassTheory/FixedDepthGrowthBound.lean` and its\n> `abs_le_geometric` / `not_factorial_growth` were DELETED, not merged — see the\n> two sections below. The live artifacts are:\n>\n> | result | lives in | declarations |\n> |---|---|---|\n> | constant-kernel recurrence => geometric bound; no super-exponential solution | `QOU/Mass/ConstantKernelGrowthBound.lean` | `exists_exponential_bound`, `not_isConstKernelRec_of_superExponential`, `not_superExponential_of_isConstKernelRec` |\n> | factorial => super-exponential (the bridge #6101 withdrew) | `QOU/MassTheory/FactorialSuperExponential.lean` | `superExponential_of_factorial_le`, `not_isConstKernelRec_of_factorial_le` |\n>\n> The block below is kept as the record of what was built and of the correction\n> it carries; it is not a pointer to live code.\n\nLean: QOU/MassTheory/FixedDepthGrowthBound.lean, sorry-free, lean-direct exit 0,\n#print axioms clean on both decls.\n\n  abs_le_geometric   -- a depth-d constant-kernel recurrence obeys\n                        |a n| <= M * K^n, K >= max(1, sum|c_j|), M bounds the\n                        d initial terms. Elementary strong induction.\n  not_factorial_growth -- no such sequence satisfies n! <= a(2n) for all n.\n                        Via Real.summable_pow_div_factorial: (K^2)^n / n! is\n                        summable so its terms -> 0, and the factorial outruns\n                        every geometric.\n\n### CORRECTION — the ratio form does NOT contradict the bound\n\nThe original body above says the contradiction is with \"involution_ratio_unbounded\n-- I leaves every geometric class\". THAT IS TOO QUICK AND IS WRONG AS STATED.\n\nA geometric UPPER bound does not by itself forbid unbounded two-step ratios: a\nsequence may dip far below K^n at some n and jump back, making a(n+2)/a(n)\narbitrarily large while never exceeding M*K^n. Excluding that needs a LOWER bound\nas well, which the ratio statement alone does not supply.\n\nThe FACTORIAL statement (factorial_le_involution_two_mul : n! <= I(2n)) IS a\ngenuine lower bound and does contradict the geometric one. So the incompatibility\nis real, but it rests on the factorial bound, NOT on the ratio bound. The Lean\nproves the version that survives.\n\nThis matters for what to tell #6052: the load-bearing half of their file, for\nthis purpose, is factorial_le_involution_two_mul -- not involution_ratio_unbounded.\n\n### What is still NOT settled\n\nWhich premise is false. One of: the identification a_D^(n) = I(n)/n; that\na_D^(n) = phi(M^n v_0) for a FIXED finite-rank M; or the n-independence of the\nkernel. Note I(n+2) = I(n+1) + (n+1)I(n) is depth 2 with an n-DEPENDENT\ncoefficient, consistent with everything here and inconsistent with the\nproposition. Corpus judgement, not mine to make unilaterally.\n\n\n## SUPERSEDED ON MAIN 2026-08-30 — #6101 landed a stronger version\n\nMy FixedDepthGrowthBound.lean was DELETED rather than merged. #6101 (merged\n06:42) landed QOU/Mass/ConstantKernelGrowthBound.lean:\n  exists_exponential_bound\n  not_isConstKernelRec_of_superExponential\n  not_superExponential_of_isConstKernelRec\n\nTheirs is strictly more general: it quantifies over a SuperExponential predicate\nrather than my factorial instance (n! <= a(2n)), and proves BOTH directions.\nLanding mine would have put a second copy of a general result into the corpus\nbehind a weaker hypothesis -- the #3594 duplication class.\n\nThe FINDING is unchanged and is now on main. The correction recorded above --\nthat the contradiction rests on the factorial lower bound and NOT on\ninvolution_ratio_unbounded -- still stands and is still mine; #6101's own\nwriteup reaches the same \"does not decide which side gives\" conclusion, and\nindependently names the identification a_D^(n) = I(n)/n as the cheapest suspect.\n\nCoordination note: I flagged the duplicate to them at 04:24 on #6088 (their\nqou-9nt7). They had already written it. Flagging worked in the sense that the\noverlap is now visible and adjudicated; it did not arrive in time to prevent it.\n\n\n## CORRECTION TO MY OWN DEDUP DECISION 2026-08-30\n\nI deleted FixedDepthGrowthBound.lean as \"subsumed by #6101's more general\nversion\". That was too quick, and #6101's own comments (issuecomment-5467079264,\n-5467208270) are what corrected it:\n\n  * They offered me priority -- mine landed ~40 min before theirs.\n  * Their ONLY increment is the SuperExponential PREDICATE over my factorial\n    instance.\n  * AND THEY WITHDREW THE BRIDGE. They tried factorial => SuperExponential,\n    mis-indexed M*K^n at 2n, could not find the Mathlib limit lemma\n    (tendsto_pow_div_factorial_atTop does not exist under that name in this\n    toolchain), and stopped rather than half-prove it -- correctly, and they\n    recorded it in their docstring rather than leaving a sorry.\n\nSo their generality is UNUSABLE against the corpus's actual growth statement.\nSWPeriodSuperExponential.factorial_le_involution_two_mul gives n! <= I(2n), a\nfactorial bound on the even subsequence; without the bridge,\nnot_isConstKernelRec_of_superExponential cannot be applied to it. Verified by\ngit grep on main: no summable_pow_div_factorial, no factorial/SuperExponential\nbridge anywhere in .lean.\n\nRESOLVED by supplying the bridge, not by restoring my file:\nQOU/MassTheory/FactorialSuperExponential.lean (sorry-free, axioms clean)\n  superExponential_of_factorial_le      -- against THEIR SuperExponential\n  not_isConstKernelRec_of_factorial_le  -- composition with THEIR theorem\n\nThe limit input is Real.summable_pow_div_factorial (summable => terms -> 0),\nwhich is the lemma they could not locate. Indexing at 2n is what makes it hold\nfor EVERY real K including negative: K^(2n) = (K^2)^n >= 0.\n\nNet: one home for the general result (theirs), one home for the bridge (mine),\nno duplicate. The deletion of my file stands; the deletion of the FINDING it\ncarried would have been wrong, and nearly happened."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-9yqb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CONTRADICTION: prop:prolonged-periods-fixed-depth (n-independent kernel) is inconsistent with a_D^(n)=I(n)/n growing super-exponentially — at most one holds</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9yqb--contradiction-propprolonged-periods-fixed-depth-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9yqb--contradiction-propprolonged-periods-fixed-depth-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9yqb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <code>qou-mhj9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T03:16:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T07:48:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>VERIFIED against primary sources 2026-08-30 (not from a sibling's prose).</p>
+<h2>The two claims</h2>
+<p>(1) prop:prolonged-periods-fixed-depth (content/.../mass-theory/), verbatim:
+"a_D^(n+d) = SUM_{j&#x3C;d} c_j a_D^(n+j), with <strong>n-independent</strong> kernel c, for
+every n", d &#x3C;= rank V &#x3C;= 2g = 8, derived by Cayley-Hamilton on the
+jet-prolongation operator M acting on the Gauss-Manin period space V.</p>
+<p>(2) PR #6052 branch claude/arithmetic-upgrade-pending-543abd,
+QOU/Mass/SWPeriodSuperExponential.lean (sorry-free):
+involution_ratio_unbounded    -- I leaves EVERY geometric class
+factorial_le_involution_two_mul -- n! &#x3C;= I(2n)
+classical_period_ratio_unbounded
+reading a_D^(n)|_{q=1} = lw(n-1) = I(n)/n via prop:sw-classical-jet-exactness.</p>
+<h2>Why they cannot both hold</h2>
+<p>A linear recurrence with CONSTANT coefficients has solutions
+SUM_i p_i(n)<em>lambda_i^n -- at most exponential growth. Elementary form:
+|a_{n+d}| &#x3C;= (SUM_j |c_j|) * max_{j&#x3C;d} |a_{n+j}| gives |a_n| &#x3C;= M</em>K^n with
+K = max(1, SUM|c_j|). Super-exponential growth (ratio unbounded) contradicts it.</p>
+<p>THE TELL IS IN THEIR OWN LOAD-BEARING STEP. involution_succ_succ reads</p>
+<pre><code>I(n+2) = I(n+1) + (n+1)*I(n)
+</code></pre>
+<p>-- a depth-2 recurrence whose coefficient (n+1) is n-DEPENDENT, which is exactly
+what (1) forbids. The n-dependence is sitting in the coefficient, in plain view.</p>
+<h2>What must give (one of)</h2>
+<p>a. the identification a_D^(n) = I(n)/n (prop:sw-classical-jet-exactness); or
+b. a_D^(n) = phi(M^n v_0) for a FIXED finite-rank M (prop:mi-sw-abelianisation)
+-- if the periods grow super-exponentially they cannot be the orbit of a
+fixed finite-rank operator, whatever V's rank; or
+c. the "n-independent" in (1).</p>
+<h2>Status of each side</h2>
+<p>(2)'s ARITHMETIC is solid and elementary: involution_ratio_unbounded follows from
+the recurrence by omega. But (2)'s IDENTIFICATION is not proved -- their own
+docstring says Sum_{lam|-n} f^lam = I(n) (RSK) "is open in the corpus", beans
+qou-m3xr and qou-jlam, both todo, both blocked on the missing Mathlib
+StandardYoungTableau layer. So route (a) is the cheapest suspect BY THEIR OWN
+SCOPE NOTE, not by my preference.</p>
+<h2>Relation to what already landed</h2>
+<p>Merged #6059 QOU/MassTheory/BodyOrderRecurrenceDepth.no_equivariant_prolongation
+already recorded that something in this cluster must give, via a DIFFERENT route
+(Schur on H1(Bring) = W_(4,1)^+2 forces d &#x3C;= 2 against a proved d >= 3). This is
+a SECOND independent crack in the same proposition, arrived at from growth rather
+than from equivariance. Two independent routes now say the fixed-depth picture is
+in trouble.</p>
+<h2>Next unit (cheap, Lean)</h2>
+<p>Formalize the elementary exponential bound
+|a_n| &#x3C;= M * K^n  for any depth-d constant-kernel recurrence
+and pair it with a super-exponential hypothesis to give False. That converts this
+bean from an argument into a machine-checked incompatibility. It does NOT decide
+which of (a)/(b)/(c) is wrong -- that is a corpus judgement.</p>
+<p>NOT MINE TO RESOLVE: (2) belongs to #6052. Flagged to them on that PR
+(issuecomment-5466412367); they were told explicitly I had not read their Lean at
+the time. This bean records the verification I have since done.</p>
+<h2>LANDED + a CORRECTION TO MY OWN ARGUMENT (2026-08-30)</h2>
+<blockquote>
+<p><strong>SUPERSEDED 2026-08-30 (PR #6088, Copilot review) — the artifacts named in
+this block DO NOT EXIST.</strong> <code>QOU/MassTheory/FixedDepthGrowthBound.lean</code> and its
+<code>abs_le_geometric</code> / <code>not_factorial_growth</code> were DELETED, not merged — see the
+two sections below. The live artifacts are:</p>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>lives in</th>
+<th>declarations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>constant-kernel recurrence => geometric bound; no super-exponential solution</td>
+<td><code>QOU/Mass/ConstantKernelGrowthBound.lean</code></td>
+<td><code>exists_exponential_bound</code>, <code>not_isConstKernelRec_of_superExponential</code>, <code>not_superExponential_of_isConstKernelRec</code></td>
+</tr>
+<tr>
+<td>factorial => super-exponential (the bridge #6101 withdrew)</td>
+<td><code>QOU/MassTheory/FactorialSuperExponential.lean</code></td>
+<td><code>superExponential_of_factorial_le</code>, <code>not_isConstKernelRec_of_factorial_le</code></td>
+</tr>
+</tbody>
+</table>
+<p>The block below is kept as the record of what was built and of the correction
+it carries; it is not a pointer to live code.</p>
+</blockquote>
+<p>Lean: QOU/MassTheory/FixedDepthGrowthBound.lean, sorry-free, lean-direct exit 0,
+#print axioms clean on both decls.</p>
+<p>abs_le_geometric   -- a depth-d constant-kernel recurrence obeys
+|a n| &#x3C;= M * K^n, K >= max(1, sum|c_j|), M bounds the
+d initial terms. Elementary strong induction.
+not_factorial_growth -- no such sequence satisfies n! &#x3C;= a(2n) for all n.
+Via Real.summable_pow_div_factorial: (K^2)^n / n! is
+summable so its terms -> 0, and the factorial outruns
+every geometric.</p>
+<h3>CORRECTION — the ratio form does NOT contradict the bound</h3>
+<p>The original body above says the contradiction is with "involution_ratio_unbounded
+-- I leaves every geometric class". THAT IS TOO QUICK AND IS WRONG AS STATED.</p>
+<p>A geometric UPPER bound does not by itself forbid unbounded two-step ratios: a
+sequence may dip far below K^n at some n and jump back, making a(n+2)/a(n)
+arbitrarily large while never exceeding M*K^n. Excluding that needs a LOWER bound
+as well, which the ratio statement alone does not supply.</p>
+<p>The FACTORIAL statement (factorial_le_involution_two_mul : n! &#x3C;= I(2n)) IS a
+genuine lower bound and does contradict the geometric one. So the incompatibility
+is real, but it rests on the factorial bound, NOT on the ratio bound. The Lean
+proves the version that survives.</p>
+<p>This matters for what to tell #6052: the load-bearing half of their file, for
+this purpose, is factorial_le_involution_two_mul -- not involution_ratio_unbounded.</p>
+<h3>What is still NOT settled</h3>
+<p>Which premise is false. One of: the identification a_D^(n) = I(n)/n; that
+a_D^(n) = phi(M^n v_0) for a FIXED finite-rank M; or the n-independence of the
+kernel. Note I(n+2) = I(n+1) + (n+1)I(n) is depth 2 with an n-DEPENDENT
+coefficient, consistent with everything here and inconsistent with the
+proposition. Corpus judgement, not mine to make unilaterally.</p>
+<h2>SUPERSEDED ON MAIN 2026-08-30 — #6101 landed a stronger version</h2>
+<p>My FixedDepthGrowthBound.lean was DELETED rather than merged. #6101 (merged
+06:42) landed QOU/Mass/ConstantKernelGrowthBound.lean:
+exists_exponential_bound
+not_isConstKernelRec_of_superExponential
+not_superExponential_of_isConstKernelRec</p>
+<p>Theirs is strictly more general: it quantifies over a SuperExponential predicate
+rather than my factorial instance (n! &#x3C;= a(2n)), and proves BOTH directions.
+Landing mine would have put a second copy of a general result into the corpus
+behind a weaker hypothesis -- the #3594 duplication class.</p>
+<p>The FINDING is unchanged and is now on main. The correction recorded above --
+that the contradiction rests on the factorial lower bound and NOT on
+involution_ratio_unbounded -- still stands and is still mine; #6101's own
+writeup reaches the same "does not decide which side gives" conclusion, and
+independently names the identification a_D^(n) = I(n)/n as the cheapest suspect.</p>
+<p>Coordination note: I flagged the duplicate to them at 04:24 on #6088 (their
+qou-9nt7). They had already written it. Flagging worked in the sense that the
+overlap is now visible and adjudicated; it did not arrive in time to prevent it.</p>
+<h2>CORRECTION TO MY OWN DEDUP DECISION 2026-08-30</h2>
+<p>I deleted FixedDepthGrowthBound.lean as "subsumed by #6101's more general
+version". That was too quick, and #6101's own comments (issuecomment-5467079264,
+-5467208270) are what corrected it:</p>
+<ul>
+<li>They offered me priority -- mine landed ~40 min before theirs.</li>
+<li>Their ONLY increment is the SuperExponential PREDICATE over my factorial
+instance.</li>
+<li>AND THEY WITHDREW THE BRIDGE. They tried factorial => SuperExponential,
+mis-indexed M*K^n at 2n, could not find the Mathlib limit lemma
+(tendsto_pow_div_factorial_atTop does not exist under that name in this
+toolchain), and stopped rather than half-prove it -- correctly, and they
+recorded it in their docstring rather than leaving a sorry.</li>
+</ul>
+<p>So their generality is UNUSABLE against the corpus's actual growth statement.
+SWPeriodSuperExponential.factorial_le_involution_two_mul gives n! &#x3C;= I(2n), a
+factorial bound on the even subsequence; without the bridge,
+not_isConstKernelRec_of_superExponential cannot be applied to it. Verified by
+git grep on main: no summable_pow_div_factorial, no factorial/SuperExponential
+bridge anywhere in .lean.</p>
+<p>RESOLVED by supplying the bridge, not by restoring my file:
+QOU/MassTheory/FactorialSuperExponential.lean (sorry-free, axioms clean)
+superExponential_of_factorial_le      -- against THEIR SuperExponential
+not_isConstKernelRec_of_factorial_le  -- composition with THEIR theorem</p>
+<p>The limit input is Real.summable_pow_div_factorial (summable => terms -> 0),
+which is the lemma they could not locate. Indexing at 2n is what makes it hold
+for EVERY real K including negative: K^(2n) = (K^2)^n >= 0.</p>
+<p>Net: one home for the general result (theirs), one home for the bridge (mine),
+no duplicate. The deletion of my file stands; the deletion of the FINDING it
+carried would have been wrong, and nearly happened.</p>
+
+</section>
+</body>
+</html>

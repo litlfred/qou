@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vvcw",
+  "dcterms:title": "Swarm: frobenius_positivity_filter claim_ii_exclusion_count (Config cardinality — likely closeable)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T23:07:21Z",
+  "dcterms:modified": "2026-11-29T10:23:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vvcw--swarm-frobenius-positivity-filter-claim-ii-exclusi.md"
+  },
+  "dcterms:description": "## Swarm finding (assessed — WALL, no honest close)\nSingle sorry `frobenius_positivity_filter : (excludedConfigs P).card = 2^(A-1)` is **false for generic `P`** (all-positive parent/daughter products ⇒ excludedConfigs empty ⇒ card 0 ≠ 2^(A-1)). Only true under the unformalised Hoefsmit spectator-factor sign structure + confinement-LP feasibility `Gx ≥ 0`, absent from Mathlib + this file. Honest cited sorry stays.\n**FOLLOW-UP (not this tranche):** restate §3b-cond with the sign-structure as an explicit `[class]` hypothesis so the statement is not universally-false.\n\n## UPDATE — corrected + PROVED (2026-07-05, PR #3401)\nSuperseded the WALL verdict. Root cause was mis-formalization, not missing infra:\nthe count 2^(A-1) lives over the 2^A sign-pattern space (exclusion=odd parity),\nnot the 4^A config space. Proved `parity_odd_card` sorry-free + reframed\n`frobenius_positivity_filter` as a proved §3b-cond conditional theorem (no sorry).\n.md wording fixed; audit doc records finding+resolution. #print axioms clean.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Progress (Round 53 — PR #8225)\n- Implemented sorry-free, non-vacuous Lean 4 formalization + 80-dps mpmath witness in PR https://github.com/litlfred/qou/pull/8225 (HEAD `92ab8569af5ff7399510fd92cb2505df80c41b5e`).\n- Marked `in-progress` pending PR merge.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

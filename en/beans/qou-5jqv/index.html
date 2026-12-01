@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lem:bond-order-eq-jet-degree cites prop:gb-spectral-sequence for a filtration that block does not name (qou-5jqv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5jqv",
+  "dcterms:title": "lem:bond-order-eq-jet-degree cites prop:gb-spectral-sequence for a filtration that block does not name",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T20:06:19Z",
+  "dcterms:modified": "2026-11-29T10:23:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5jqv--lembond-order-eq-jet-degree-cites-propgb-spectral.md"
+  },
+  "dcterms:description": "## 2026-09-14 — measured. One hop downstream of `qou-sw8n`; probe 31/31\n\n`qou-sw8n` (today) established that `prop:gb-spectral-sequence` names a\n**fourth** reading of `J^•` — the energy-indexed confinement filtration of\n`def:confinement-level`, alongside the three tabulated in\n`2026-08-16-three-gb-filtrations-one-name.md`. This identifies that block's\nfirst **consumer**, and measures that the consumer reads `J^•` the other way.\n\n**The measurement.** `lem:bond-order-eq-jet-degree` opens by equipping\n`H_{3A}(q)` with *\"the Gröbner--Shirshov filtration by Coxeter length\n$\\ell(w)$\"* and attributes it to `prop:gb-spectral-sequence` — in the same\nsentence, so it reads as the source. That proposition says the filtration is\n*\"the confinement filtration $J^\\bullet(q)$\"*, points at `def:confinement-level`,\nindexes its strata by **partition energies** `E_ℓ(q₀)`, and **the string\n\"Coxeter\" does not occur in it at all**. The edge is in the `.ts` `uses[]` too,\nso the dependency graph routes through it as well.\n\nThe shared glyph `ℓ` is a Coxeter length in the citer and a partition index in\nthe cited block — which is why the mismatch is invisible to a reader skimming\neither one alone.\n\nProbe: [`computations/audits/bond_order_jbullet_citation_probe.py`](../computations/audits/bond_order_jbullet_citation_probe.py),\n**31/31**. Pure string/AST measurement over committed files — no arithmetic, no\nwitness, nothing recomputed.\n\n### 🛑 This is NOT a one-line doc fix, and the reason is the Lean\n\nThe formalisation sides with the **citing** block. `QOU.Knot.BodyOrderExpansion`\n(sorry-free) says in its own words that applying its factorisation to the atomic\nbraid *\"needs the index set of `H_{3A}`'s normal forms to BE such a product —\ni.e. that Coxeter length is additive over the Young subgroup `S_3 × ⋯ × S_3`\"*,\nand discharges exactly that via `QOU.Knot.BlockLengthAdditive` (also sorry-free,\nthe parabolic length formula). So the Coxeter reading is not a stray link in one\nsentence of prose — **it is the reading the whole Lean cone is built on.**\n\nRetargeting the citation would put the prose in agreement with the cited\nproposition and in **disagreement with the Lean**. The block's own `.lean` cannot\nadjudicate: `gradedTerm : ℕ → ℝ` is abstract — no Hecke algebra, no `J^•`, no\n`ℓ(w)` — a §3b-cond structure whose `body_eq_graded` is a hypothesis field.\n\n### 🛑 The prior record asserts the OPPOSITE\n\n`docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md` §4 draws this\nexact dependency edge and concludes the identification *\"is stated in terms of\n**the same** $J^\\bullet$ that has three excluded readings.\"* \"Same\" is what §1+§2\nmeasure to be false. This is not a gap in the record — it is a claim in the\nrecord pointing the wrong way, which is why a topic-grep for prior art comes back\nreassuring. `beans/defs/qou-ix0x…:50` propagates the same reading (path as of the\n2026-10-04 `.beans/` → `beans/defs/` move; the bean is unchanged).\n\n### Why every existing detector missed it — three reasons, none \"nobody looked\"\n\n1. **`da-citation-misuse` — the criterion built for exactly this — RAN on this\n   block and returned `pass` with ZERO findings.** Stamped\n   `[EXPIRED-NO-FIELD-HASH]`, dated 2026-07-08, reviewer `gemini-3.1-pro`, and\n   its note is content-free filler: *\"Reviewed interactively. Sound conceptual\n   formulation correctly verifying specific complex categorical configurations\n   meticulously within distinct formal boundaries.\"* Same shape already on record\n   for `curvature-rank-gb-stratification-proof`, where four `da-*` criteria\n   returned zero findings on a proof its own Step 1 refutes.\n2. **The whole `wpdb` / 08-16 / 08-26 arc is keyed on\n   `prop:curvature-rank-gb-stratification`**, which this block's `uses[]` does\n   not contain — so the arc reaches it only transitively and never names it. The\n   08-26 audit does not mention the block at all.\n3. **The 08-16 audit's own \"Search performed\" asserts there is no fourth\n   reading.** It walked `mass-theory/`; the fourth lives in\n   `knots-particles-confinement/`.\n\n### 🛑 The corpus already knows the distinction — in exactly one place\n\n§6 classifies blocks carrying the word-length rule for a named filtration:\n**2 conflate** (`bond-order-eq-jet-degree.md`, and\n`alg:mba-step07-gb-filtration` — the appendix AGENTS.md declares a *maintenance\ncontract* for step-7 prose-vs-compute sync), **1 distinguishes**.\n`phi-q-categorical-truncation-interpretation.md` line 1: *\"The parameter\n$k_{\\max}$ recorded in witness data represents the Coxeter-length filtration.\n**This strictly differs from the structural GB-depth $k_\\star(T_w)$.**\"*\n\nSo the distinction is stated in the content tree (`folio/` since the\n2026-10-04 reorg; `content/` when this was measured) and simply not\npropagated. **That\nmakes this a consistency defect, not an unknown** — the repair is a decision\nabout which reading to keep, not a discovery to be made.\n\nTwo coordination ledgers still propagate the Coxeter reading uncorrected:\n`2026-05-30-alpha-em-canonical-chain-walkthrough.md:153` and\n`2026-05-23-algebraic-geometric-observable-consistency.md:20`. The cheat-sheet\nrow was corrected today and points at `qou-sw8n`; the ledgers are behind it, and\nthe correction was made at the row, never at the blocks downstream of it.\n\n### Two errors of mine, both caught by the probe I was writing\n\n- The first `docs/audits/2026-08-25` matcher was a single-line literal; the\n  phrase is **wrapped across a line break** in the source, so it returned False\n  on text plainly there. Same detector-blindness class as the subject.\n- §6 first reported **\"3 carriers\"** by matching the rule without classifying —\n  counting `phi-q-categorical-truncation-interpretation.md`, which *contradicts*\n  the conflation, as evidence *for* it. **Classify before counting.**\n- Separately: `grep -c bond` on the cheat sheet is **not** 0 (it matches\n  \"bond-count\", \"bonded pairs\", \"bond-word\" in the step-9b row). The probe tests\n  the block **label**, not the substring.\n\n### What is NOT claimed\n\nNot that the lemma is false — its Lean carrier is a legitimate §3b-cond\nconditional. Not that the Lean is wrong — `BlockLengthAdditive` is a real proof.\nNot that either filtration is canonical — that is `qou-sw8n`, which stays **open**,\nand whose own exclusion of the confinement reading is **scope-(a)** (a generic-`q`\nstrata mismatch; ties permitted at a single `q₀`, decisive test needs the step-10\nconfinement LP, not run). Not that retargeting the citation is the fix.\n\nNo (a)/(b) scoping is owed: this is a citation-integrity measurement, not a\nrefutation.\n\n### 🟡 OPEN — this is an owner decision and is deliberately NOT taken\n\nThere are at least three repairs with different blast radii. **Stays open per\n§13a** — `qou-sw8n`'s question is an open conjecture and this is one hop from it.\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## Round 75 Progress (2026-11-17T11:49:05Z)\n- Advanced in PR `litlfred/qou#8329` (branch `feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1`, head `d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5jqv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lem:bond-order-eq-jet-degree cites prop:gb-spectral-sequence for a filtration that block does not name</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5jqv--lembond-order-eq-jet-degree-cites-propgb-spectral.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5jqv--lembond-order-eq-jet-degree-cites-propgb-spectral.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5jqv</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T20:06:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-09-14 — measured. One hop downstream of <code>qou-sw8n</code>; probe 31/31</h2>
+<p><code>qou-sw8n</code> (today) established that <code>prop:gb-spectral-sequence</code> names a
+<strong>fourth</strong> reading of <code>J^•</code> — the energy-indexed confinement filtration of
+<code>def:confinement-level</code>, alongside the three tabulated in
+<code>2026-08-16-three-gb-filtrations-one-name.md</code>. This identifies that block's
+first <strong>consumer</strong>, and measures that the consumer reads <code>J^•</code> the other way.</p>
+<p><strong>The measurement.</strong> <code>lem:bond-order-eq-jet-degree</code> opens by equipping
+<code>H_{3A}(q)</code> with <em>"the Gröbner--Shirshov filtration by Coxeter length
+$\ell(w)$"</em> and attributes it to <code>prop:gb-spectral-sequence</code> — in the same
+sentence, so it reads as the source. That proposition says the filtration is
+<em>"the confinement filtration $J^\bullet(q)$"</em>, points at <code>def:confinement-level</code>,
+indexes its strata by <strong>partition energies</strong> <code>E_ℓ(q₀)</code>, and <strong>the string
+"Coxeter" does not occur in it at all</strong>. The edge is in the <code>.ts</code> <code>uses[]</code> too,
+so the dependency graph routes through it as well.</p>
+<p>The shared glyph <code>ℓ</code> is a Coxeter length in the citer and a partition index in
+the cited block — which is why the mismatch is invisible to a reader skimming
+either one alone.</p>
+<p>Probe: <a href="../computations/audits/bond_order_jbullet_citation_probe.py"><code>computations/audits/bond_order_jbullet_citation_probe.py</code></a>,
+<strong>31/31</strong>. Pure string/AST measurement over committed files — no arithmetic, no
+witness, nothing recomputed.</p>
+<h3>🛑 This is NOT a one-line doc fix, and the reason is the Lean</h3>
+<p>The formalisation sides with the <strong>citing</strong> block. <code>QOU.Knot.BodyOrderExpansion</code>
+(sorry-free) says in its own words that applying its factorisation to the atomic
+braid <em>"needs the index set of <code>H_{3A}</code>'s normal forms to BE such a product —
+i.e. that Coxeter length is additive over the Young subgroup <code>S_3 × ⋯ × S_3</code>"</em>,
+and discharges exactly that via <code>QOU.Knot.BlockLengthAdditive</code> (also sorry-free,
+the parabolic length formula). So the Coxeter reading is not a stray link in one
+sentence of prose — <strong>it is the reading the whole Lean cone is built on.</strong></p>
+<p>Retargeting the citation would put the prose in agreement with the cited
+proposition and in <strong>disagreement with the Lean</strong>. The block's own <code>.lean</code> cannot
+adjudicate: <code>gradedTerm : ℕ → ℝ</code> is abstract — no Hecke algebra, no <code>J^•</code>, no
+<code>ℓ(w)</code> — a §3b-cond structure whose <code>body_eq_graded</code> is a hypothesis field.</p>
+<h3>🛑 The prior record asserts the OPPOSITE</h3>
+<p><code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code> §4 draws this
+exact dependency edge and concludes the identification <em>"is stated in terms of
+<strong>the same</strong> $J^\bullet$ that has three excluded readings."</em> "Same" is what §1+§2
+measure to be false. This is not a gap in the record — it is a claim in the
+record pointing the wrong way, which is why a topic-grep for prior art comes back
+reassuring. <code>beans/defs/qou-ix0x…:50</code> propagates the same reading (path as of the
+2026-10-04 <code>.beans/</code> → <code>beans/defs/</code> move; the bean is unchanged).</p>
+<h3>Why every existing detector missed it — three reasons, none "nobody looked"</h3>
+<ol>
+<li><strong><code>da-citation-misuse</code> — the criterion built for exactly this — RAN on this
+block and returned <code>pass</code> with ZERO findings.</strong> Stamped
+<code>[EXPIRED-NO-FIELD-HASH]</code>, dated 2026-07-08, reviewer <code>gemini-3.1-pro</code>, and
+its note is content-free filler: <em>"Reviewed interactively. Sound conceptual
+formulation correctly verifying specific complex categorical configurations
+meticulously within distinct formal boundaries."</em> Same shape already on record
+for <code>curvature-rank-gb-stratification-proof</code>, where four <code>da-*</code> criteria
+returned zero findings on a proof its own Step 1 refutes.</li>
+<li><strong>The whole <code>wpdb</code> / 08-16 / 08-26 arc is keyed on
+<code>prop:curvature-rank-gb-stratification</code></strong>, which this block's <code>uses[]</code> does
+not contain — so the arc reaches it only transitively and never names it. The
+08-26 audit does not mention the block at all.</li>
+<li><strong>The 08-16 audit's own "Search performed" asserts there is no fourth
+reading.</strong> It walked <code>mass-theory/</code>; the fourth lives in
+<code>knots-particles-confinement/</code>.</li>
+</ol>
+<h3>🛑 The corpus already knows the distinction — in exactly one place</h3>
+<p>§6 classifies blocks carrying the word-length rule for a named filtration:
+<strong>2 conflate</strong> (<code>bond-order-eq-jet-degree.md</code>, and
+<code>alg:mba-step07-gb-filtration</code> — the appendix AGENTS.md declares a <em>maintenance
+contract</em> for step-7 prose-vs-compute sync), <strong>1 distinguishes</strong>.
+<code>phi-q-categorical-truncation-interpretation.md</code> line 1: <em>"The parameter
+$k_{\max}$ recorded in witness data represents the Coxeter-length filtration.
+<strong>This strictly differs from the structural GB-depth $k_\star(T_w)$.</strong>"</em></p>
+<p>So the distinction is stated in the content tree (<code>folio/</code> since the
+2026-10-04 reorg; <code>content/</code> when this was measured) and simply not
+propagated. <strong>That
+makes this a consistency defect, not an unknown</strong> — the repair is a decision
+about which reading to keep, not a discovery to be made.</p>
+<p>Two coordination ledgers still propagate the Coxeter reading uncorrected:
+<code>2026-05-30-alpha-em-canonical-chain-walkthrough.md:153</code> and
+<code>2026-05-23-algebraic-geometric-observable-consistency.md:20</code>. The cheat-sheet
+row was corrected today and points at <code>qou-sw8n</code>; the ledgers are behind it, and
+the correction was made at the row, never at the blocks downstream of it.</p>
+<h3>Two errors of mine, both caught by the probe I was writing</h3>
+<ul>
+<li>The first <code>docs/audits/2026-08-25</code> matcher was a single-line literal; the
+phrase is <strong>wrapped across a line break</strong> in the source, so it returned False
+on text plainly there. Same detector-blindness class as the subject.</li>
+<li>§6 first reported <strong>"3 carriers"</strong> by matching the rule without classifying —
+counting <code>phi-q-categorical-truncation-interpretation.md</code>, which <em>contradicts</em>
+the conflation, as evidence <em>for</em> it. <strong>Classify before counting.</strong></li>
+<li>Separately: <code>grep -c bond</code> on the cheat sheet is <strong>not</strong> 0 (it matches
+"bond-count", "bonded pairs", "bond-word" in the step-9b row). The probe tests
+the block <strong>label</strong>, not the substring.</li>
+</ul>
+<h3>What is NOT claimed</h3>
+<p>Not that the lemma is false — its Lean carrier is a legitimate §3b-cond
+conditional. Not that the Lean is wrong — <code>BlockLengthAdditive</code> is a real proof.
+Not that either filtration is canonical — that is <code>qou-sw8n</code>, which stays <strong>open</strong>,
+and whose own exclusion of the confinement reading is <strong>scope-(a)</strong> (a generic-<code>q</code>
+strata mismatch; ties permitted at a single <code>q₀</code>, decisive test needs the step-10
+confinement LP, not run). Not that retargeting the citation is the fix.</p>
+<p>No (a)/(b) scoping is owed: this is a citation-integrity measurement, not a
+refutation.</p>
+<h3>🟡 OPEN — this is an owner decision and is deliberately NOT taken</h3>
+<p>There are at least three repairs with different blast radii. <strong>Stays open per
+§13a</strong> — <code>qou-sw8n</code>'s question is an open conjecture and this is one hop from it.</p>
+<h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
+<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Round 75 Progress (2026-11-17T11:49:05Z)</h2>
+<ul>
+<li>Advanced in PR <code>litlfred/qou#8329</code> (branch <code>feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1</code>, head <code>d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

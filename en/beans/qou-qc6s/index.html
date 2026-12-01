@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:mass-identity — categorical-trace mass over R is unformalised; audit corpus for conflated 'categorical mass' terminology (qou-qc6s)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qc6s",
+  "dcterms:title": "def:mass-identity — categorical-trace mass over R is unformalised; audit corpus for conflated 'categorical mass' terminology",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T23:26:00Z",
+  "dcterms:modified": "2026-08-15T23:29:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ywyq/",
+    "dcterms:identifier": "qou-ywyq",
+    "dcterms:title": "GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qc6s--defmass-identity-categorical-trace-mass-over-r-is.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-15 — the ref pointed at the wrong declaration entirely\n\n`mass-endomorphism/mass-identity.ts` carried `qou:QOU.categoricalMass`. That is not this block's declaration, and it never was.\n\n**The canonical declaration is `QOU.Torsion.MassIdentity`** (`QOU/Torsion/MassIdentity.lean:17`), which carries the block's **own LaTeX label**:\n\n```lean\n/-- **Mass Identity**: `m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖`.\n    LaTeX: `\\label{def:mass-identity}` -/\nstructure MassIdentity (M : Type*) where\n```\n\nCorroborated by the sibling blocks in the same chapter, which already point into this family: `mass-identity-C.ts` → `QOU.MassIdentityC`, `mass-identity-exists.ts` → `QOU.MassIdentity.exists`, `mass-identity-unique.ts` → `QOU.MassIdentity.unique`. This block was the odd one out. Repointed to `qou:QOU.Torsion.MassIdentity` (namespace-accurate; verified through the canonical resolver → `QOU/Torsion/MassIdentity.lean`).\n\nWhy no earlier pass caught it: every matcher keyed on the ref's own name (`categoricalMass`), so it searched for the wrong thing. The label was the evidence, not the name.\n\n## Terminology audit — \"categorical mass\" names **four** distinct constructs\n\nThe conflation the owner suspected is real. In the Lean tree:\n\n| declaration | what it is | ring |\n|---|---|---|\n| `QOU.PhotonThreading.categoricalMass` | `m_H = (q−1)²·E_H` from crossing energy | `ℝ` |\n| `QOU.BraidKnot.MassFormulaCategorical.categoricalMass` | `M(T_w) = ρ·m_e·|tr_M(T_w)|` (cat units) | `ℝ` |\n| `QOU.Torsion.CategoricalMassDecomposition` | decomposition structure (`TopologicalMass.lean`) | — |\n| `QOU.CategoricalMassMarkov` | Markov-trace mass **endomorphism** carrier | generic `[Ring A]` |\n\nPlus `categoricalMassMeV`, `categorical_mass_ge_descended`, `categorical_mass_pos_of_transient`. **Nothing is wrong with any of them individually** — they are different objects in different namespaces, so Lean sees no clash. The hazard is referential: a `lean.ref` (or a reader) saying \"categorical mass\" does not identify a declaration, which is exactly how this block acquired a wrong ref that then resolved to the import aggregator and passed vacuously.\n\n`QOU.CategoricalMassMarkov` is already the canonical declaration for a *different* block (`mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.ts`, per its own docstring), so it was never a candidate here.\n\n## Open, recorded — a §7c gap between this block and its Lean\n\nThe block's `.md` is explicit that the pre-archimedean mass is **valued in the generic ground ring `R`** (\"the Frobenius norm `‖x‖_F = ⟨x,x⟩_F` stays in `R`\"), with a named post-τ realisation `R → ℝ`. The Lean `MassIdentity` structure is `ℝ`-valued (`connectionGradient : M → ℝ`, `leviCurvatureCoupling : M → ℝ`), and the `.md`'s named identifiers `frobeniusMass` / `scalarMass` **do not exist** in the tree (only `frobeniusMassSquared` in `HeckeMassElement.lean`).\n\nSo the ref is now correct, but the formalisation is a **different formulation** (nonabelian multiplicative integration) from the one the prose defines (Frobenius–Hopf categorical trace), and it sits on the wrong side of §7c relative to the prose. Recorded, not silently reconciled — closing that gap is a formalisation task, not a ref edit."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qc6s/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>def:mass-identity — categorical-trace mass over R is unformalised; audit corpus for conflated 'categorical mass' terminology</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qc6s--defmass-identity-categorical-trace-mass-over-r-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qc6s--defmass-identity-categorical-trace-mass-over-r-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qc6s</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T23:26:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:29:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESOLVED 2026-08-15 — the ref pointed at the wrong declaration entirely</h2>
+<p><code>mass-endomorphism/mass-identity.ts</code> carried <code>qou:QOU.categoricalMass</code>. That is not this block's declaration, and it never was.</p>
+<p><strong>The canonical declaration is <code>QOU.Torsion.MassIdentity</code></strong> (<code>QOU/Torsion/MassIdentity.lean:17</code>), which carries the block's <strong>own LaTeX label</strong>:</p>
+<pre><code class="language-lean">/-- **Mass Identity**: `m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖`.
+    LaTeX: `\label{def:mass-identity}` -/
+structure MassIdentity (M : Type*) where
+</code></pre>
+<p>Corroborated by the sibling blocks in the same chapter, which already point into this family: <code>mass-identity-C.ts</code> → <code>QOU.MassIdentityC</code>, <code>mass-identity-exists.ts</code> → <code>QOU.MassIdentity.exists</code>, <code>mass-identity-unique.ts</code> → <code>QOU.MassIdentity.unique</code>. This block was the odd one out. Repointed to <code>qou:QOU.Torsion.MassIdentity</code> (namespace-accurate; verified through the canonical resolver → <code>QOU/Torsion/MassIdentity.lean</code>).</p>
+<p>Why no earlier pass caught it: every matcher keyed on the ref's own name (<code>categoricalMass</code>), so it searched for the wrong thing. The label was the evidence, not the name.</p>
+<h2>Terminology audit — "categorical mass" names <strong>four</strong> distinct constructs</h2>
+<p>The conflation the owner suspected is real. In the Lean tree:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>what it is</th>
+<th>ring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.PhotonThreading.categoricalMass</code></td>
+<td><code>m_H = (q−1)²·E_H</code> from crossing energy</td>
+<td><code>ℝ</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.MassFormulaCategorical.categoricalMass</code></td>
+<td>`M(T_w) = ρ·m_e·</td>
+<td>tr_M(T_w)</td>
+</tr>
+<tr>
+<td><code>QOU.Torsion.CategoricalMassDecomposition</code></td>
+<td>decomposition structure (<code>TopologicalMass.lean</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>QOU.CategoricalMassMarkov</code></td>
+<td>Markov-trace mass <strong>endomorphism</strong> carrier</td>
+<td>generic <code>[Ring A]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Plus <code>categoricalMassMeV</code>, <code>categorical_mass_ge_descended</code>, <code>categorical_mass_pos_of_transient</code>. <strong>Nothing is wrong with any of them individually</strong> — they are different objects in different namespaces, so Lean sees no clash. The hazard is referential: a <code>lean.ref</code> (or a reader) saying "categorical mass" does not identify a declaration, which is exactly how this block acquired a wrong ref that then resolved to the import aggregator and passed vacuously.</p>
+<p><code>QOU.CategoricalMassMarkov</code> is already the canonical declaration for a <em>different</em> block (<code>mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.ts</code>, per its own docstring), so it was never a candidate here.</p>
+<h2>Open, recorded — a §7c gap between this block and its Lean</h2>
+<p>The block's <code>.md</code> is explicit that the pre-archimedean mass is <strong>valued in the generic ground ring <code>R</code></strong> ("the Frobenius norm <code>‖x‖_F = ⟨x,x⟩_F</code> stays in <code>R</code>"), with a named post-τ realisation <code>R → ℝ</code>. The Lean <code>MassIdentity</code> structure is <code>ℝ</code>-valued (<code>connectionGradient : M → ℝ</code>, <code>leviCurvatureCoupling : M → ℝ</code>), and the <code>.md</code>'s named identifiers <code>frobeniusMass</code> / <code>scalarMass</code> <strong>do not exist</strong> in the tree (only <code>frobeniusMassSquared</code> in <code>HeckeMassElement.lean</code>).</p>
+<p>So the ref is now correct, but the formalisation is a <strong>different formulation</strong> (nonabelian multiplicative integration) from the one the prose defines (Frobenius–Hopf categorical trace), and it sits on the wrong side of §7c relative to the prose. Recorded, not silently reconciled — closing that gap is a formalisation task, not a ref edit.</p>
+
+</section>
+</body>
+</html>

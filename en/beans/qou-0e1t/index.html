@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six computations/ scripts cannot run standalone: import _path_bridge precedes the sys.path bootstrap that resolves it (qou-0e1t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0e1t",
+  "dcterms:title": "Six computations/ scripts cannot run standalone: import _path_bridge precedes the sys.path bootstrap that resolves it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T01:24:53Z",
+  "dcterms:modified": "2026-08-29T01:30:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0e1t--six-computations-scripts-cannot-run-standalone-imp.md"
+  },
+  "dcterms:description": "## What was broken\n\n`_path_bridge` lives in `computations/`. A script in a cluster subdirectory has\n`sys.path[0]` set to its OWN directory, so `import _path_bridge` resolves only\nif something already put `computations/` on the path. Six scripts import it\nBEFORE that bootstrap (one had it two lines later; one had no `sys.path` setup\nat all), so they raise `ModuleNotFoundError` and cannot be run.\n\n    computations/deltalambda/carrier_table_convention_d_rederivation.py\n    computations/meson/meson_braid_syllable_bound_probe.py\n    computations/probes/np_splitting_residual_probe.py\n    computations/qbeta/qbeta_d_frame_trace_baseline_probe.py\n    computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py\n    computations/qbeta/qbeta_ladder_convention_fee_probe.py\n\nPlus `qbeta_delta_element_fork_pricing_probe.py` on the cds1 branch, which is\nwhere this was found (fixed there, PR #5897).\n\n**Why it went unnoticed: the failure is silent in normal agent use.** A caller\nthat has already set `PYTHONPATH`, or that imports rather than executes, masks\nit completely. The fork-pricing probe's recorded \"15/15\" was obtained exactly\nthat way.\n\n`qbeta_d_frame_trace_baseline_probe.py` matters most: its\n`gap_over_ladder_ratio = 92.1058` is what the fork-pricing probe calibrates\nagainst, and it could not be re-run to check.\n\n## The committed witnesses were never wrong\n\nAll five that emit one reproduce with **no numeric value moved** — only\n`environment` fields (mpmath 1.3.0 -> 1.4.1, added scipy/clarabel/numpy/sympy).\nSo this is a *runnability* defect, not a correctness one. Witnesses restored\nrather than committed, keeping the diff to six one-hunk source changes.\n\n## 28 -> 6: the count was wrong first, and by the usual mechanism\n\nThe first scan matched only `sys.path.insert(` and reported **28**. Sampling\nthree by hand: all three ran fine — they bootstrap with `sys.path[:0] = [...]`,\na spelling the regex did not know. **22 false positives from one missing\nspelling**, the detector-blindness class in\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`. True count 6, each\nconfirmed by EXECUTING it.\n\n## Guard added\n\n`computations/audits/path_bridge_bootstrap_audit.py` — patterns only to\n*narrow to candidates*, then **runs each one** and judges on whether the\ninterpreter really raises. Strips `PYTHONPATH` first, since that inheritance is\nthe masking bug itself. Self-tested: revert one file -> exit 1 naming it;\nrestore -> exit 0. It is not reporting clean vacuously.\n\n\n## 2026-08-29 — this class is INVISIBLE to the corpus's documented producer-runner\n\nAGENTS.md's producer-runner recipe lists seven requirements, the first being\n*\"set `PYTHONPATH`\"*. That is necessary for the runner to reach the corpus's\nbare-name imports — and it is **exactly what masks this defect**.\n\nMeasured on the SAME file at the SAME commit, varying only the environment:\n\n    env -u PYTHONPATH  python3 qbeta_ladder_convention_fee_probe.py\n      -> ModuleNotFoundError: No module named '_path_bridge'\n\n    PYTHONPATH=computations python3 qbeta_ladder_convention_fee_probe.py\n      -> 4/4 checks passed, witness written\n\nSo AGENTS.md's *\"2 producers are genuinely broken, not 14\"* (2026-08-24) is\n**structurally blind to these six**: the runner that produced that figure set\n`PYTHONPATH` by its own rule, so none of them could ever appear. The 2 should\nbe read as \"2 that survive a PYTHONPATH-equipped runner\", not \"2 that a user\ncan run\". Note added to AGENTS.md beside that figure rather than changing it —\nthe 2 is correct for what it measured."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0e1t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Six computations/ scripts cannot run standalone: import _path_bridge precedes the sys.path bootstrap that resolves it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0e1t--six-computations-scripts-cannot-run-standalone-imp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0e1t--six-computations-scripts-cannot-run-standalone-imp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0e1t</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T01:24:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T01:30:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was broken</h2>
+<p><code>_path_bridge</code> lives in <code>computations/</code>. A script in a cluster subdirectory has
+<code>sys.path[0]</code> set to its OWN directory, so <code>import _path_bridge</code> resolves only
+if something already put <code>computations/</code> on the path. Six scripts import it
+BEFORE that bootstrap (one had it two lines later; one had no <code>sys.path</code> setup
+at all), so they raise <code>ModuleNotFoundError</code> and cannot be run.</p>
+<pre><code>computations/deltalambda/carrier_table_convention_d_rederivation.py
+computations/meson/meson_braid_syllable_bound_probe.py
+computations/probes/np_splitting_residual_probe.py
+computations/qbeta/qbeta_d_frame_trace_baseline_probe.py
+computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py
+computations/qbeta/qbeta_ladder_convention_fee_probe.py
+</code></pre>
+<p>Plus <code>qbeta_delta_element_fork_pricing_probe.py</code> on the cds1 branch, which is
+where this was found (fixed there, PR #5897).</p>
+<p><strong>Why it went unnoticed: the failure is silent in normal agent use.</strong> A caller
+that has already set <code>PYTHONPATH</code>, or that imports rather than executes, masks
+it completely. The fork-pricing probe's recorded "15/15" was obtained exactly
+that way.</p>
+<p><code>qbeta_d_frame_trace_baseline_probe.py</code> matters most: its
+<code>gap_over_ladder_ratio = 92.1058</code> is what the fork-pricing probe calibrates
+against, and it could not be re-run to check.</p>
+<h2>The committed witnesses were never wrong</h2>
+<p>All five that emit one reproduce with <strong>no numeric value moved</strong> — only
+<code>environment</code> fields (mpmath 1.3.0 -> 1.4.1, added scipy/clarabel/numpy/sympy).
+So this is a <em>runnability</em> defect, not a correctness one. Witnesses restored
+rather than committed, keeping the diff to six one-hunk source changes.</p>
+<h2>28 -> 6: the count was wrong first, and by the usual mechanism</h2>
+<p>The first scan matched only <code>sys.path.insert(</code> and reported <strong>28</strong>. Sampling
+three by hand: all three ran fine — they bootstrap with <code>sys.path[:0] = [...]</code>,
+a spelling the regex did not know. <strong>22 false positives from one missing
+spelling</strong>, the detector-blindness class in
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>. True count 6, each
+confirmed by EXECUTING it.</p>
+<h2>Guard added</h2>
+<p><code>computations/audits/path_bridge_bootstrap_audit.py</code> — patterns only to
+<em>narrow to candidates</em>, then <strong>runs each one</strong> and judges on whether the
+interpreter really raises. Strips <code>PYTHONPATH</code> first, since that inheritance is
+the masking bug itself. Self-tested: revert one file -> exit 1 naming it;
+restore -> exit 0. It is not reporting clean vacuously.</p>
+<h2>2026-08-29 — this class is INVISIBLE to the corpus's documented producer-runner</h2>
+<p>AGENTS.md's producer-runner recipe lists seven requirements, the first being
+<em>"set <code>PYTHONPATH</code>"</em>. That is necessary for the runner to reach the corpus's
+bare-name imports — and it is <strong>exactly what masks this defect</strong>.</p>
+<p>Measured on the SAME file at the SAME commit, varying only the environment:</p>
+<pre><code>env -u PYTHONPATH  python3 qbeta_ladder_convention_fee_probe.py
+  -> ModuleNotFoundError: No module named '_path_bridge'
+
+PYTHONPATH=computations python3 qbeta_ladder_convention_fee_probe.py
+  -> 4/4 checks passed, witness written
+</code></pre>
+<p>So AGENTS.md's <em>"2 producers are genuinely broken, not 14"</em> (2026-08-24) is
+<strong>structurally blind to these six</strong>: the runner that produced that figure set
+<code>PYTHONPATH</code> by its own rule, so none of them could ever appear. The 2 should
+be read as "2 that survive a PYTHONPATH-equipped runner", not "2 that a user
+can run". Note added to AGENTS.md beside that figure rather than changing it —
+the 2 is correct for what it measured.</p>
+
+</section>
+</body>
+</html>

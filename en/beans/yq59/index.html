@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He-4 alpha-cluster 4-body binding term — derive-or-refute (opt 1) (yq59)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yq59",
+  "dcterms:title": "He-4 alpha-cluster 4-body binding term — derive-or-refute (opt 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T16:39:31Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yq59--he-4-alpha-cluster-4-body-binding-term-derive-or-r.md"
+  },
+  "dcterms:description": "## Triage verdict (2026-06-20, background Explore) — NO non-fit probe to add\n\nCorpus already settles the question:\n- **Beyond pairwise — proven.** B_sym linear-chain = exact 3A-strand Markov trace\n  to 50 dps ⇒ bare trace adds ZERO cooperative binding (sibling formalized the\n  additivity in Lean, bean 6z40, `fc30c04179`). The α-residual must come from a\n  *different* categorical object.\n- **Residual pinned, not fitted:** 20.9 MeV (signed-trace standard / `derive-binding-chain-cooperative.witness.json`), 16.3 (log), 12.7 (Pauli exploratory).\n- **Four ansätze REFUTED — do not re-walk:** q-factorial ratio (PR #1386 retracted),\n  `[2]_{q^½}`, per-nucleon `δ_int` fit, naive LR-fusion scalar extraction\n  (`2026-06-01-he4-multi-nucleon-interface-research-state.md`). `ρ_F=2` in the\n  magic-A formula is owner-gated §3b-cond.\n- **Open piece = n=4 body-order jet / SW-period residue** (`docs/coordination/2026-06-05-step9-binding-closure.md`) — owner-gated research frontier, fit-trap-prone.\n\n**DECISION: hold.** No honest non-fit deliverable without explicit owner direction.\n\n## n=4 ρ_F finding (2026-06-20) — open item RECLASSIFIED: definition, not compute\n\nScoped attempt at ν_SDP(⁴He) found the audit chain's \"only numerical verification\nremains\" framing is STALE (corpus-grep discipline):\n- **No solver computes ν_SDP for any atom.** D/T/³He = 1,2,2 are HARDCODED\n  (\"manual-historical-volume-match\" in joint_tower_sdp_solver_v2.py); the H₃\n  sdp_feasibility check is a per-block boolean, not a multiplicity producer.\n  The Rust witness rho_factor = 0,1,1 ≠ canonical 1,2,2 (different, unvalidated).\n- **Extrapolated ⁴He=2 not uniquely forced:** max(Z,N)→2, A−1→3 both fit the\n  confirmed 1,2,2 (T,³He both A=3); they diverge exactly at ⁴He.\n- **Real gate:** pin an operational ν_SDP definition (saturating SDP active-set\n  count) that REPRODUCES D/³He=1,2 at H₃, THEN extend to ⁴He (H₁₂ Hoefsmit, the\n  1-2-session Rust extension). Do NOT run H₁₂ on a guessed definition (rainbow).\n\nAudit: docs/audits/2026-06-20-he4-nu-sdp-not-computed-definition-gate.md.\nNo fit, no forced number. ρ_F less settled than the magic-A wireup states.\n\n## Candidate ν_SDP definition VALIDATED on B₃ atoms (2026-06-20)\n\nTook the formalize-first first step. Candidate operational definition:\n  ν_SDP = #{ λ≠(n) : ρ_λ(T_w) PSD }  (exclude always-positive trivial rep).\nReproduces BOTH confirmed B₃ atoms: D→1 (only sign PSD; std (2,1) indefinite\n[−0.89,+0.03]), ³He→2 (std+sign PSD). Naive total PSD count (2,3) does NOT match;\nexcluding trivial does. Discriminator block = std (2,1).\nProbe: computations/probes/he_nu_sdp_definition_b3_validation.py (exit 0).\nCAVEAT: 2 points, both B₃ — coincides with (#PSD−1) here. T (8_11, B₅) at H₅ is\nthe discriminator; ⁴He needs H₁₂. No fit, no forced ⁴He number.\nUpgrades open item: no-definition → candidate validated 2/3, T@H₅ discriminates.\n\n## Per-block-PSD ν_SDP candidate REFUTED by T (8_11) at H₅ (2026-06-20)\n\nOut-of-sample test in the canonical orthogonal Hoefsmit form: the candidate\nν_SDP = #{non-trivial PSD Wedderburn blocks of ρ_λ(T_w)} gives D=1✓, ³He=2✓ but\nT=1✗ (only the (1⁵) sign rep PSD; all 5 higher-dim non-triv blocks indefinite).\nCanonical ν(T)=2. The 2-point B₃ agreement was coincidental. (\"exclude trivial\" ≡\n\"(#PSD)−1\" identically — trivial = q^writhe>0 always PSD; no two readings.)\n⇒ ν_SDP is NOT a per-block PSD sign test; needs the operator-selection SDP\n(t, G, n_target), no per-atom spec reproducing 1,2,2 in corpus. #2552 finding\nsharpened. Probe: computations/probes/he_nu_sdp_psd_count_test.py (REFUTED, exit 0).\nNo fit, no forced ⁴He number.\n\n## Option 2 (operator-selection SDP active-set) ALSO blocked (2026-06-20)\n\nChecked deuteron_real_sdp.py (the genuine per-atom SDP: P_λ projectors, t_λ=y_λχ^λ,\nG=diag(tr_M P_λ), n_target=tr_M β_D). Recorded witness:\n- frobenius_gram_indefinite=True, strong_duality_holds=False, well_posed=False —\n  bare program UNBOUNDED at q₀ (negative-norm forbidden blocks).\n- active_set = 7 blocks (positive-norm subspace), NOT ν=1. Bounded only after\n  choosing 1 of 6 Phase-B encodings; canonical doesn't close binding (Δ_λ gate).\nSo \"ν_SDP = SDP active-set\" gives 7≠1 for D. BOTH operational definitions fail\n(PSD-count→1,2,1; SDP-active→7). ν_SDP has NO computable definition reproducing\n1,2,2 — values are manual. ρ_F=2 for ⁴He unconfirmable; task not well-posed without\na derivation of ν_SDP. No fit. FINAL landing for the ν_SDP line.\n\n## \"Derive ν_SDP\" attempt — self-conjugate candidate, mechanism refuted (2026-06-20)\n\nkashaev def: ν_SDP = dim of saturating projection (MacMahon partition count).\n- Deuteron BAR-FOLD SDP (principled §7b, no-fit) supports a SINGLE block (3,2,1) =\n  the unique self-conjugate partition of 6. Other encodings rail to ±1e6.\n- CANDIDATE: ν_SDP = #{self-conjugate λ⊢3A} = #{distinct-odd-part partitions of 3A}.\n  Matches D(n6)=1, T(n9)=2, ³He(n9)=2 (all confirmed). Predicts ⁴He(n12)=3.\n- PROBLEMS: (1) mechanism REFUTED — conjugate pairs do NOT cancel in the H₆ Gram\n  (sums nonzero); (2) ⁴He=3 CONFLICTS with magic-A ρ_F=2 (ρ_F=3→+59% vs AME).\n- VERDICT: not a derivation. Decisive next test = T/³He bar-fold support vs their 2\n  self-conj blocks (needs y_λ, χ^λ at H₉). No fit, no forced number.\nAudit: docs/audits/2026-06-20-nu-sdp-selfconjugate-candidate-and-binding-tension.md.\n\n(1+q)/2: REFUTED near-match (PR #1707, bean cbnf) — NOT re-attempted; live non-fit\ndirection is GAP-A-3 P_λ, separate from this ν_SDP line.\n\n## DECISIVE H₉ test: self-conjugate ν_SDP candidate REFUTED (2026-06-21)\n\nRan the bar-fold SDP support at H₉ (y_λ Wenzl bridge + χ^λ hoefsmit_numpy + bar-fold LP;\nvalidated by reproducing deuteron support {(3,2,1)} first):\n- D: bounded support {(3,2,1)} → 1 ✓\n- ³He: bounded support {(5,1⁴)} → 1 (4 others ±1e6 RAILS) ✗ (ν=2)\n- T: bounded support ∅ → 0 (all railed) ✗ (ν=2)\n|bar-fold support|=(1,1,0) ≠ ν=(1,2,2). Bar-fold regularises ONLY the deuteron; A≥3\nrails (indefinite-Gram unboundedness, #2552 pathology). #self-conj match was COINCIDENCE.\nWeaker survivor: bounded support ⊆ self-conjugate blocks. Self-conjugate avenue CLOSED;\nν_SDP derivation remains open. Probe: he_nu_sdp_barfold_h9_test.py. No fit.\n\n## CAPSTONE: SDP-saturation derivation OBSTRUCTED + critical-distance flag (2026-06-21)\n\nTested the bare operator-selection SDP saturation in both principled regimes:\n- q→1⁺ (well-posed): single min-cost block → ν=1 for D,T,³He (never 1,2,2).\n- q₀ (indefinite): rail-degenerate (0/0/1). neg-norm blocks present at BOTH q→1 and q₀\n  ⇒ indefiniteness is structural, not a q₀ artifact.\nNO principled saturation yields 1,2,2. With per-block-PSD/active-set/bar-fold/self-conj\nall refuted, ν_SDP has NO first-principles SDP-saturation derivation.\nCRITICAL-DISTANCE FLAG: ρ_F=ν_SDP is a naming of a hand-assigned value; ρ_F=2 (⁴He)\nlooks fitted (lands +5.87%; ρ_F=3→+59%) — an acknowledged input, not a derivation.\nAudit: docs/audits/2026-06-21-nu-sdp-saturation-obstruction-and-critical-distance.md.\nProbe: he_nu_sdp_saturation_obstruction.py. No fit. ν_SDP line CLOSED as open+flagged."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/yq59/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>He-4 alpha-cluster 4-body binding term — derive-or-refute (opt 1)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yq59--he-4-alpha-cluster-4-body-binding-term-derive-or-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/yq59--he-4-alpha-cluster-4-body-binding-term-derive-or-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>yq59</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-20T16:39:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-21T19:39:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Triage verdict (2026-06-20, background Explore) — NO non-fit probe to add</h2>
+<p>Corpus already settles the question:</p>
+<ul>
+<li><strong>Beyond pairwise — proven.</strong> B_sym linear-chain = exact 3A-strand Markov trace
+to 50 dps ⇒ bare trace adds ZERO cooperative binding (sibling formalized the
+additivity in Lean, bean 6z40, <code>fc30c04179</code>). The α-residual must come from a
+<em>different</em> categorical object.</li>
+<li><strong>Residual pinned, not fitted:</strong> 20.9 MeV (signed-trace standard / <code>derive-binding-chain-cooperative.witness.json</code>), 16.3 (log), 12.7 (Pauli exploratory).</li>
+<li><strong>Four ansätze REFUTED — do not re-walk:</strong> q-factorial ratio (PR #1386 retracted),
+<code>[2]_{q^½}</code>, per-nucleon <code>δ_int</code> fit, naive LR-fusion scalar extraction
+(<code>2026-06-01-he4-multi-nucleon-interface-research-state.md</code>). <code>ρ_F=2</code> in the
+magic-A formula is owner-gated §3b-cond.</li>
+<li><strong>Open piece = n=4 body-order jet / SW-period residue</strong> (<code>docs/coordination/2026-06-05-step9-binding-closure.md</code>) — owner-gated research frontier, fit-trap-prone.</li>
+</ul>
+<p><strong>DECISION: hold.</strong> No honest non-fit deliverable without explicit owner direction.</p>
+<h2>n=4 ρ_F finding (2026-06-20) — open item RECLASSIFIED: definition, not compute</h2>
+<p>Scoped attempt at ν_SDP(⁴He) found the audit chain's "only numerical verification
+remains" framing is STALE (corpus-grep discipline):</p>
+<ul>
+<li><strong>No solver computes ν_SDP for any atom.</strong> D/T/³He = 1,2,2 are HARDCODED
+("manual-historical-volume-match" in joint_tower_sdp_solver_v2.py); the H₃
+sdp_feasibility check is a per-block boolean, not a multiplicity producer.
+The Rust witness rho_factor = 0,1,1 ≠ canonical 1,2,2 (different, unvalidated).</li>
+<li><strong>Extrapolated ⁴He=2 not uniquely forced:</strong> max(Z,N)→2, A−1→3 both fit the
+confirmed 1,2,2 (T,³He both A=3); they diverge exactly at ⁴He.</li>
+<li><strong>Real gate:</strong> pin an operational ν_SDP definition (saturating SDP active-set
+count) that REPRODUCES D/³He=1,2 at H₃, THEN extend to ⁴He (H₁₂ Hoefsmit, the
+1-2-session Rust extension). Do NOT run H₁₂ on a guessed definition (rainbow).</li>
+</ul>
+<p>Audit: docs/audits/2026-06-20-he4-nu-sdp-not-computed-definition-gate.md.
+No fit, no forced number. ρ_F less settled than the magic-A wireup states.</p>
+<h2>Candidate ν_SDP definition VALIDATED on B₃ atoms (2026-06-20)</h2>
+<p>Took the formalize-first first step. Candidate operational definition:
+ν_SDP = #{ λ≠(n) : ρ_λ(T_w) PSD }  (exclude always-positive trivial rep).
+Reproduces BOTH confirmed B₃ atoms: D→1 (only sign PSD; std (2,1) indefinite
+[−0.89,+0.03]), ³He→2 (std+sign PSD). Naive total PSD count (2,3) does NOT match;
+excluding trivial does. Discriminator block = std (2,1).
+Probe: computations/probes/he_nu_sdp_definition_b3_validation.py (exit 0).
+CAVEAT: 2 points, both B₃ — coincides with (#PSD−1) here. T (8_11, B₅) at H₅ is
+the discriminator; ⁴He needs H₁₂. No fit, no forced ⁴He number.
+Upgrades open item: no-definition → candidate validated 2/3, T@H₅ discriminates.</p>
+<h2>Per-block-PSD ν_SDP candidate REFUTED by T (8_11) at H₅ (2026-06-20)</h2>
+<p>Out-of-sample test in the canonical orthogonal Hoefsmit form: the candidate
+ν_SDP = #{non-trivial PSD Wedderburn blocks of ρ_λ(T_w)} gives D=1✓, ³He=2✓ but
+T=1✗ (only the (1⁵) sign rep PSD; all 5 higher-dim non-triv blocks indefinite).
+Canonical ν(T)=2. The 2-point B₃ agreement was coincidental. ("exclude trivial" ≡
+"(#PSD)−1" identically — trivial = q^writhe>0 always PSD; no two readings.)
+⇒ ν_SDP is NOT a per-block PSD sign test; needs the operator-selection SDP
+(t, G, n_target), no per-atom spec reproducing 1,2,2 in corpus. #2552 finding
+sharpened. Probe: computations/probes/he_nu_sdp_psd_count_test.py (REFUTED, exit 0).
+No fit, no forced ⁴He number.</p>
+<h2>Option 2 (operator-selection SDP active-set) ALSO blocked (2026-06-20)</h2>
+<p>Checked deuteron_real_sdp.py (the genuine per-atom SDP: P_λ projectors, t_λ=y_λχ^λ,
+G=diag(tr_M P_λ), n_target=tr_M β_D). Recorded witness:</p>
+<ul>
+<li>frobenius_gram_indefinite=True, strong_duality_holds=False, well_posed=False —
+bare program UNBOUNDED at q₀ (negative-norm forbidden blocks).</li>
+<li>active_set = 7 blocks (positive-norm subspace), NOT ν=1. Bounded only after
+choosing 1 of 6 Phase-B encodings; canonical doesn't close binding (Δ_λ gate).
+So "ν_SDP = SDP active-set" gives 7≠1 for D. BOTH operational definitions fail
+(PSD-count→1,2,1; SDP-active→7). ν_SDP has NO computable definition reproducing
+1,2,2 — values are manual. ρ_F=2 for ⁴He unconfirmable; task not well-posed without
+a derivation of ν_SDP. No fit. FINAL landing for the ν_SDP line.</li>
+</ul>
+<h2>"Derive ν_SDP" attempt — self-conjugate candidate, mechanism refuted (2026-06-20)</h2>
+<p>kashaev def: ν_SDP = dim of saturating projection (MacMahon partition count).</p>
+<ul>
+<li>Deuteron BAR-FOLD SDP (principled §7b, no-fit) supports a SINGLE block (3,2,1) =
+the unique self-conjugate partition of 6. Other encodings rail to ±1e6.</li>
+<li>CANDIDATE: ν_SDP = #{self-conjugate λ⊢3A} = #{distinct-odd-part partitions of 3A}.
+Matches D(n6)=1, T(n9)=2, ³He(n9)=2 (all confirmed). Predicts ⁴He(n12)=3.</li>
+<li>PROBLEMS: (1) mechanism REFUTED — conjugate pairs do NOT cancel in the H₆ Gram
+(sums nonzero); (2) ⁴He=3 CONFLICTS with magic-A ρ_F=2 (ρ_F=3→+59% vs AME).</li>
+<li>VERDICT: not a derivation. Decisive next test = T/³He bar-fold support vs their 2
+self-conj blocks (needs y_λ, χ^λ at H₉). No fit, no forced number.
+Audit: docs/audits/2026-06-20-nu-sdp-selfconjugate-candidate-and-binding-tension.md.</li>
+</ul>
+<p>(1+q)/2: REFUTED near-match (PR #1707, bean cbnf) — NOT re-attempted; live non-fit
+direction is GAP-A-3 P_λ, separate from this ν_SDP line.</p>
+<h2>DECISIVE H₉ test: self-conjugate ν_SDP candidate REFUTED (2026-06-21)</h2>
+<p>Ran the bar-fold SDP support at H₉ (y_λ Wenzl bridge + χ^λ hoefsmit_numpy + bar-fold LP;
+validated by reproducing deuteron support {(3,2,1)} first):</p>
+<ul>
+<li>D: bounded support {(3,2,1)} → 1 ✓</li>
+<li>³He: bounded support {(5,1⁴)} → 1 (4 others ±1e6 RAILS) ✗ (ν=2)</li>
+<li>T: bounded support ∅ → 0 (all railed) ✗ (ν=2)
+|bar-fold support|=(1,1,0) ≠ ν=(1,2,2). Bar-fold regularises ONLY the deuteron; A≥3
+rails (indefinite-Gram unboundedness, #2552 pathology). #self-conj match was COINCIDENCE.
+Weaker survivor: bounded support ⊆ self-conjugate blocks. Self-conjugate avenue CLOSED;
+ν_SDP derivation remains open. Probe: he_nu_sdp_barfold_h9_test.py. No fit.</li>
+</ul>
+<h2>CAPSTONE: SDP-saturation derivation OBSTRUCTED + critical-distance flag (2026-06-21)</h2>
+<p>Tested the bare operator-selection SDP saturation in both principled regimes:</p>
+<ul>
+<li>q→1⁺ (well-posed): single min-cost block → ν=1 for D,T,³He (never 1,2,2).</li>
+<li>q₀ (indefinite): rail-degenerate (0/0/1). neg-norm blocks present at BOTH q→1 and q₀
+⇒ indefiniteness is structural, not a q₀ artifact.
+NO principled saturation yields 1,2,2. With per-block-PSD/active-set/bar-fold/self-conj
+all refuted, ν_SDP has NO first-principles SDP-saturation derivation.
+CRITICAL-DISTANCE FLAG: ρ_F=ν_SDP is a naming of a hand-assigned value; ρ_F=2 (⁴He)
+looks fitted (lands +5.87%; ρ_F=3→+59%) — an acknowledged input, not a derivation.
+Audit: docs/audits/2026-06-21-nu-sdp-saturation-obstruction-and-critical-distance.md.
+Probe: he_nu_sdp_saturation_obstruction.py. No fit. ν_SDP line CLOSED as open+flagged.</li>
+</ul>
+
+</section>
+</body>
+</html>

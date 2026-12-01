@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8975",
+  "dcterms:title": "Repair five dangling lean.refs from QOU chapter consolidation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-25T11:37:55Z",
+  "dcterms:modified": "2026-11-25T11:37:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8975--repair-five-dangling-leanrefs-from-qou-chapter-con.md"
+  },
+  "dcterms:description": "PR litlfred/qou#9425. Refs 1,2,3,5 retargeted to <Library>.<Module>.<decl> locator form (true FQNs do not resolve under lean-coverage after 559a7210b); #4 sibling renamed t-beta-markov-collapse-general-lift.lean -> t-beta-markov-frobenius-collapse-general.lean. All 5 lean-direct exit 0, no sorryAx. Authors' note 721/726. Open owner question: should lean.ref carry true FQNs (needs folio-assistant resolver fix)?"
+}

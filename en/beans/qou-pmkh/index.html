@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: convention-D re-derivation for the four C-premised computations sites (qou-pmkh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pmkh",
+  "dcterms:title": "GAP: convention-D re-derivation for the four C-premised computations sites",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T08:04:34Z",
+  "dcterms:modified": "2026-11-24T09:21:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pmkh--gap-convention-d-re-derivation-for-the-four-c-prem.md"
+  },
+  "dcterms:description": "Four convention-C sites in computations/ that must NOT stay on C but CANNOT be\nmigrated by substituting z_D, because the substitution changes what the site\nASSERTS. Same class as the seven already in `blocked_on_rederivation` in\ndocs/coordination/trace-convention-registry.json. Found while draining the\n2026-08-29 excision (PR #5972); all four are invisible to\nscripts/convention-c-producer-audit.py.\n\n1-2. THE GRAM PAIR — under convention D the determinant is IDENTICALLY ZERO.\n   computations/gram_h3_det_factorization.py:55   (e[(0,1)] = e[(0,2)] = u/(u^2+1))\n   computations/gram_h3_symbolic_regression.py:72 (same entries, mpmath)\n\n   MEASURED with sympy on the det factorisation recorded in\n   content/.../nuclear-interactions/gram-matrix-h3-symbolic.md item 2:\n\n       det G(q,z) = -(z-q)^5 (qz+1)^5 ((q^2+1)z - q^3) (q^3 z + qz + 1) / q^8\n\n   The third factor is `(q^2+1)z - q^3`, which at z_D = q^3/(q^2+1) is exactly 0\n   for every q. So det G == 0 under D; under C it is nonzero (-0.1892 at q0).\n   That is not a numerical accident to be worked around: it IS the D Gram\n   singularity that bean qou-cds2 tracks, and the whole purpose of\n   gram_h3_det_factorization.py is to emit the symbolic factorisation for the\n   Lean `gramMatrix_det_ne_zero` discharge. Substituting z_D turns that\n   discharge into a proof of a false statement.\n\n   The honest disposition is a registry row (blocked_on_rederivation, blocked on\n   qou-cds2) plus an in-source note saying the C is deliberate and why. What\n   replaces `gramMatrix_det_ne_zero` under D -- rank 5, radical spanned by the\n   three-strand q-antisymmetriser -- is the re-derivation, and it is real work.\n\n3. THE BAR-PARITY PROBE — z_C is bar-even, z_D is bar-NEITHER.\n   computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py:131,137\n\n   MEASURED symbolically:\n       bar(z_C) - z_C = 0                      -> z_C IS bar-even\n       bar(z_D)       = 1/(q^3 + q)\n       bar(z_D) - z_D = 1/q - q = -h           -> neither even nor odd\n\n   (The relation `bar(z_D) = z_D - h` is worth keeping; it is what a D-frame\n   re-derivation of the bar decomposition has to be built on.)\n\n   The probe asserts `z_naive_bar_even` and its subject is the bar-even B4\n   magnitude. Substituting z_D flips that assertion False and the probe then\n   reports a fact about a premise it no longer has. I applied the substitution,\n   saw this, and REVERTED it -- the file is unchanged on the branch.\n\n4. THE TWO qbeta c_3 PROBES — the C-frame ladder, blocked on qou-cds1.\n   computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py:86\n   computations/qbeta/qbeta_c3_cross_anchor_exactness_probe.py:55\n\n   Both build `TR_M = [1,z,z,z^2,z^2,z^3]` / the ladder phase `alpha=(z-1)h/2`\n   from z_C. AGENTS.md already scopes the whole Q_beta c_k ladder as\n   convention-C-frame pending qou-cds1, and\n   QOU.QBeta.decayLadder_zC_threeRow_ne_zero makes the C-frame ladder and the\n   mass channel three-row forcing mutually exclusive -- so a z-swap here is not\n   a valid move, by a sorry-free Lean result. Same disposition as the six\n   qbeta rows already registered: blocked on qou-cds1, accounted not excused.\n\nNEXT HONEST STEP: add four rows to `blocked_on_rederivation` (2 on qou-cds2,\n1 new, 2 on qou-cds1) with this evidence, so the standing audit accounts for\nthem instead of being blind to them. Then the re-derivations are four separate\npieces of research, not a sweep.\n\n## 2026-08-30 (PR #6110)\n\n- **Registration COMPLETE.** The sixth line-site (`deltalambda_bareven_b4_magnitude_probe.py` `z_bar`, :137) was never registered — and was double-counted, listed among qou-t9r1's *migratable* sites while described there as \"the partner of the blocked site above\". Now a `blocked_on_rederivation` row.\n- **All four dispositions re-verified symbolically**, not cited: `((q²+1)z−q³)|_{z_D} = 0`; `det G|_{z_C,q₀} = −0.1892052191`; `bar(z_C)−z_C = 0`; `bar(z_D)−z_D = −h`.\n- **Gram item: the replacement theorem is DERIVED** — see qou-cds2 above. That was the largest of the four.\n- Two c₃ items remain blocked on qou-cds1; the bar-decomposition item (the only one pmkh owns outright) is still open, and must be built on `bar(z_D) = z_D − h`.\n\n\n\n2026-11-15: moved under epic `qou-wxhi` (c_k ladder under convention D). Previous parent kept in history.\n\n\n## Round 44 Update (2026-11-15 — Owner Ruling `Q-WXHI-2 = 1`, PR `litlfred/qou#8058`)\n\n- **Ruling executed (`Q-WXHI-2 = 1`)**: Built the canonical Convention-D bar-parity decomposition $\\bar{z}_D = 1/(q^3+q) = z_D - h$ ($z_D = z_D^{\\text{even}} + z_D^{\\text{odd}}$ with $z_D^{\\text{even}} = (q^4+1)/(2q(q^2+1)) = z_D - h/2 = 0.508158$ and $z_D^{\\text{odd}} = +h/2 = 0.104530$) and evaluated Vector 3 across Routes D1 ($z_D^{\\text{even}}$), D2 ($\\frac12(b_A(z_D)+b_A(z_D-h))$), and D3 ($z_D^{\\text{odd}} = h/2$) in `computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py`, regenerating `computations/deltalambda/deltalambda-bareven-b4-magnitude.witness.json` (`13/13` assertions pass, `0` raw float64s).\n- **PR**: [`litlfred/qou#8058`](https://github.com/litlfred/qou/pull/8058) (`cc8046889bb857a933d60f20c74e29d4c8739d8a`). Status kept `in-progress` pending PR merge.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pmkh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: convention-D re-derivation for the four C-premised computations sites</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pmkh--gap-convention-d-re-derivation-for-the-four-c-prem.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pmkh--gap-convention-d-re-derivation-for-the-four-c-prem.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pmkh</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T08:04:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Four convention-C sites in computations/ that must NOT stay on C but CANNOT be
+migrated by substituting z_D, because the substitution changes what the site
+ASSERTS. Same class as the seven already in <code>blocked_on_rederivation</code> in
+docs/coordination/trace-convention-registry.json. Found while draining the
+2026-08-29 excision (PR #5972); all four are invisible to
+scripts/convention-c-producer-audit.py.</p>
+<p>1-2. THE GRAM PAIR — under convention D the determinant is IDENTICALLY ZERO.
+computations/gram_h3_det_factorization.py:55   (e[(0,1)] = e[(0,2)] = u/(u^2+1))
+computations/gram_h3_symbolic_regression.py:72 (same entries, mpmath)</p>
+<p>MEASURED with sympy on the det factorisation recorded in
+content/.../nuclear-interactions/gram-matrix-h3-symbolic.md item 2:</p>
+<pre><code>   det G(q,z) = -(z-q)^5 (qz+1)^5 ((q^2+1)z - q^3) (q^3 z + qz + 1) / q^8
+</code></pre>
+<p>The third factor is <code>(q^2+1)z - q^3</code>, which at z_D = q^3/(q^2+1) is exactly 0
+for every q. So det G == 0 under D; under C it is nonzero (-0.1892 at q0).
+That is not a numerical accident to be worked around: it IS the D Gram
+singularity that bean qou-cds2 tracks, and the whole purpose of
+gram_h3_det_factorization.py is to emit the symbolic factorisation for the
+Lean <code>gramMatrix_det_ne_zero</code> discharge. Substituting z_D turns that
+discharge into a proof of a false statement.</p>
+<p>The honest disposition is a registry row (blocked_on_rederivation, blocked on
+qou-cds2) plus an in-source note saying the C is deliberate and why. What
+replaces <code>gramMatrix_det_ne_zero</code> under D -- rank 5, radical spanned by the
+three-strand q-antisymmetriser -- is the re-derivation, and it is real work.</p>
+<ol start="3">
+<li>
+<p>THE BAR-PARITY PROBE — z_C is bar-even, z_D is bar-NEITHER.
+computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py:131,137</p>
+<p>MEASURED symbolically:
+bar(z_C) - z_C = 0                      -> z_C IS bar-even
+bar(z_D)       = 1/(q^3 + q)
+bar(z_D) - z_D = 1/q - q = -h           -> neither even nor odd</p>
+<p>(The relation <code>bar(z_D) = z_D - h</code> is worth keeping; it is what a D-frame
+re-derivation of the bar decomposition has to be built on.)</p>
+<p>The probe asserts <code>z_naive_bar_even</code> and its subject is the bar-even B4
+magnitude. Substituting z_D flips that assertion False and the probe then
+reports a fact about a premise it no longer has. I applied the substitution,
+saw this, and REVERTED it -- the file is unchanged on the branch.</p>
+</li>
+<li>
+<p>THE TWO qbeta c_3 PROBES — the C-frame ladder, blocked on qou-cds1.
+computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py:86
+computations/qbeta/qbeta_c3_cross_anchor_exactness_probe.py:55</p>
+<p>Both build <code>TR_M = [1,z,z,z^2,z^2,z^3]</code> / the ladder phase <code>alpha=(z-1)h/2</code>
+from z_C. AGENTS.md already scopes the whole Q_beta c_k ladder as
+convention-C-frame pending qou-cds1, and
+QOU.QBeta.decayLadder_zC_threeRow_ne_zero makes the C-frame ladder and the
+mass channel three-row forcing mutually exclusive -- so a z-swap here is not
+a valid move, by a sorry-free Lean result. Same disposition as the six
+qbeta rows already registered: blocked on qou-cds1, accounted not excused.</p>
+</li>
+</ol>
+<p>NEXT HONEST STEP: add four rows to <code>blocked_on_rederivation</code> (2 on qou-cds2,
+1 new, 2 on qou-cds1) with this evidence, so the standing audit accounts for
+them instead of being blind to them. Then the re-derivations are four separate
+pieces of research, not a sweep.</p>
+<h2>2026-08-30 (PR #6110)</h2>
+<ul>
+<li><strong>Registration COMPLETE.</strong> The sixth line-site (<code>deltalambda_bareven_b4_magnitude_probe.py</code> <code>z_bar</code>, :137) was never registered — and was double-counted, listed among qou-t9r1's <em>migratable</em> sites while described there as "the partner of the blocked site above". Now a <code>blocked_on_rederivation</code> row.</li>
+<li><strong>All four dispositions re-verified symbolically</strong>, not cited: <code>((q²+1)z−q³)|_{z_D} = 0</code>; <code>det G|_{z_C,q₀} = −0.1892052191</code>; <code>bar(z_C)−z_C = 0</code>; <code>bar(z_D)−z_D = −h</code>.</li>
+<li><strong>Gram item: the replacement theorem is DERIVED</strong> — see qou-cds2 above. That was the largest of the four.</li>
+<li>Two c₃ items remain blocked on qou-cds1; the bar-decomposition item (the only one pmkh owns outright) is still open, and must be built on <code>bar(z_D) = z_D − h</code>.</li>
+</ul>
+<p>2026-11-15: moved under epic <code>qou-wxhi</code> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 44 Update (2026-11-15 — Owner Ruling <code>Q-WXHI-2 = 1</code>, PR <code>litlfred/qou#8058</code>)</h2>
+<ul>
+<li><strong>Ruling executed (<code>Q-WXHI-2 = 1</code>)</strong>: Built the canonical Convention-D bar-parity decomposition $\bar{z}_D = 1/(q^3+q) = z_D - h$ ($z_D = z_D^{\text{even}} + z_D^{\text{odd}}$ with $z_D^{\text{even}} = (q^4+1)/(2q(q^2+1)) = z_D - h/2 = 0.508158$ and $z_D^{\text{odd}} = +h/2 = 0.104530$) and evaluated Vector 3 across Routes D1 ($z_D^{\text{even}}$), D2 ($\frac12(b_A(z_D)+b_A(z_D-h))$), and D3 ($z_D^{\text{odd}} = h/2$) in <code>computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py</code>, regenerating <code>computations/deltalambda/deltalambda-bareven-b4-magnitude.witness.json</code> (<code>13/13</code> assertions pass, <code>0</code> raw float64s).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8058"><code>litlfred/qou#8058</code></a> (<code>cc8046889bb857a933d60f20c74e29d4c8739d8a</code>). Status kept <code>in-progress</code> pending PR merge.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab).</p>
+
+</section>
+</body>
+</html>

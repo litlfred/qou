@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-check Equations_aux_q-differences.pdf at folio/quantum-observable-universe/lean/QOU/QBeta… (qou-ipnr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ipnr",
+  "dcterms:title": "Cross-check Equations_aux_q-differences.pdf at folio/quantum-observable-universe/lean/QOU/QBeta…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:37:31Z",
+  "dcterms:modified": "2026-11-21T15:14:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8hur/",
+    "dcterms:identifier": "qou-8hur",
+    "dcterms:title": "Cross-check queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ipnr--cross-check-equations-aux-q-differencespdf-at-cont.md"
+  },
+  "dcterms:description": "Re-run the attack plan's degree-budget table against the Sec. 4.4 example: compare the corpus's residual (deg c_n = n^2 against t_n = q^{C(n,2)}) with the 'order exactly two' q-Borel growth Rmk 4.12 computes, and record whether the C1 series is, up to gauge, of the multi-level type that example exhibits. This is a comparison to run, not a result to adopt.\n\nSource: `library/equations-aux-q-differences/Equations_aux_q-differences.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/equations-aux-q-differences/  ->  [divizio-ramis-sauloy-zhang]\n  Équations aux q-différences\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [divizio-ramis-sauloy-zhang] as the citation key when you do it.\n\n## Progress (2026-11-18, PR #8380)\n- [x] Non-vacuous Lean 4.24.0 theorems proved (`0` `sorry`, `0` `axiom`, `0` directory-mode audit advisories)\n- [x] 80-dps `mpmath` probe and 2-commit witness stamped (`35b03645ad735c533bdb60a9a19a56165e5833fa`, `scriptHash: 197841ead85d03085a06e8bf1a078fa708f1da7e60c96d98a12ad24512b472a1`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8380`\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8380, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21T15:14:21Z cross-check result\n\nProbe: computations/probes/drsz_two_level_qborel_vs_c1_degree_budget_probe.py (commit 3e07cf2a70b, branch claude/expo-cite-xcheck-wave2-2026-11-21). Exact sympy plus mpmath 400 dps. ALL PASS with one amendment, thresholds unchanged. Cite key [divizio-ramis-sauloy-zhang].\n\n- Thm 4.13: Delta = (x s - 1)(x^2 s - 1) and Delta Y = 1 + x hold exactly. The product rule for B_{q;1} holds (B(Y)_n = sum_k q^{-k(n-k)}).\n- Source finding 1: (4.11.5) is short by a factor 2. P(q^m) = 2 (-1)^m q^{m(3m+1)/2}(q^-1;q^-1)_m (q^-1;q^-1)_inf for m = 0..5 at q = 2, to 1e-40. The factor comes from the k <-> n-k symmetry of B(Y). Page image (PDF p. 24) read: printed as transcribed.\n- Source finding 2: Ex 4.11(2) drops the sign (-1)^n in the Taylor coefficients of prod(1 - q^-n xi) (Euler). Page image read. Harmless for the growth claim, which uses |a_n|.\n- The order >= 3 growth claim holds: log2|p_n|/n^2 -> -1/6.\n- Corpus comparison: C1's operator has ONE Newton slope at infinity (1/2); DRSZ's Delta has TWO at 0 (1, 2). Newton slopes are invariant under analytic gauge (DRSZ Sec 3), so the C1 series is NOT of the example's multi-level type, up to gauge. The two obstructions also differ in kind: Y's coefficients have level-1 growth deg_q = C(n,2), absorbed exactly by t_n, and its second level shows only as order-2 growth in the Borel plane; C1's coefficients have deg_q = n^2, which no unramified level absorbs (corpus result: ramify, then level 2; ramified_qBorel_budget). Consistent with the closure audit 2026-08-08-rsz-c1-infinity-route-closed.md (\"C1 has one slope at infinity\").\n- Owner rulings: the attack plan carries the convention-C scope note (qou-h6o3); nothing here depends on the c_k ladder or Q_beta, so no superseded premise is used."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ipnr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cross-check Equations_aux_q-differences.pdf at folio/quantum-observable-universe/lean/QOU/QBeta…</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ipnr--cross-check-equations-aux-q-differencespdf-at-cont.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ipnr--cross-check-equations-aux-q-differencespdf-at-cont.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ipnr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8hur/">Cross-check queue (P5.EXPO)</a> <code>qou-8hur</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T23:37:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T15:14:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Re-run the attack plan's degree-budget table against the Sec. 4.4 example: compare the corpus's residual (deg c_n = n^2 against t_n = q^{C(n,2)}) with the 'order exactly two' q-Borel growth Rmk 4.12 computes, and record whether the C1 series is, up to gauge, of the multi-level type that example exhibits. This is a comparison to run, not a result to adopt.</p>
+<p>Source: <code>library/equations-aux-q-differences/Equations_aux_q-differences.pdf</code> — no <code>references.ts</code> entry yet
+Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
+<p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
+<p>STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no <code>references.ts</code> entry yet'. There is one:</p>
+<p>library/equations-aux-q-differences/  ->  [divizio-ramis-sauloy-zhang]
+Équations aux q-différences</p>
+<p>The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [divizio-ramis-sauloy-zhang] as the citation key when you do it.</p>
+<h2>Progress (2026-11-18, PR #8380)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4.24.0 theorems proved (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> directory-mode audit advisories)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 80-dps <code>mpmath</code> probe and 2-commit witness stamped (<code>35b03645ad735c533bdb60a9a19a56165e5833fa</code>, <code>scriptHash: 197841ead85d03085a06e8bf1a078fa708f1da7e60c96d98a12ad24512b472a1</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <code>litlfred/qou#8380</code></li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8380, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21T15:14:21Z cross-check result</h2>
+<p>Probe: computations/probes/drsz_two_level_qborel_vs_c1_degree_budget_probe.py (commit 3e07cf2a70b, branch claude/expo-cite-xcheck-wave2-2026-11-21). Exact sympy plus mpmath 400 dps. ALL PASS with one amendment, thresholds unchanged. Cite key [divizio-ramis-sauloy-zhang].</p>
+<ul>
+<li>Thm 4.13: Delta = (x s - 1)(x^2 s - 1) and Delta Y = 1 + x hold exactly. The product rule for B_{q;1} holds (B(Y)_n = sum_k q^{-k(n-k)}).</li>
+<li>Source finding 1: (4.11.5) is short by a factor 2. P(q^m) = 2 (-1)^m q^{m(3m+1)/2}(q^-1;q^-1)_m (q^-1;q^-1)_inf for m = 0..5 at q = 2, to 1e-40. The factor comes from the k &#x3C;-> n-k symmetry of B(Y). Page image (PDF p. 24) read: printed as transcribed.</li>
+<li>Source finding 2: Ex 4.11(2) drops the sign (-1)^n in the Taylor coefficients of prod(1 - q^-n xi) (Euler). Page image read. Harmless for the growth claim, which uses |a_n|.</li>
+<li>The order >= 3 growth claim holds: log2|p_n|/n^2 -> -1/6.</li>
+<li>Corpus comparison: C1's operator has ONE Newton slope at infinity (1/2); DRSZ's Delta has TWO at 0 (1, 2). Newton slopes are invariant under analytic gauge (DRSZ Sec 3), so the C1 series is NOT of the example's multi-level type, up to gauge. The two obstructions also differ in kind: Y's coefficients have level-1 growth deg_q = C(n,2), absorbed exactly by t_n, and its second level shows only as order-2 growth in the Borel plane; C1's coefficients have deg_q = n^2, which no unramified level absorbs (corpus result: ramify, then level 2; ramified_qBorel_budget). Consistent with the closure audit 2026-08-08-rsz-c1-infinity-route-closed.md ("C1 has one slope at infinity").</li>
+<li>Owner rulings: the attack plan carries the convention-C scope note (qou-h6o3); nothing here depends on the c_k ladder or Q_beta, so no superseded premise is used.</li>
+</ul>
+
+</section>
+</body>
+</html>

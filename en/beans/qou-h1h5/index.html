@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: qbeta_cos_resummation_d_probe fails its own assertion after refresh (qou-h1h5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h1h5",
+  "dcterms:title": "GAP: qbeta_cos_resummation_d_probe fails its own assertion after refresh",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-24T20:49:38Z",
+  "dcterms:modified": "2026-11-25T01:04:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h1h5--gap-qbeta-cos-resummation-d-probe-fails-its-own-as.md"
+  },
+  "dcterms:description": "Found by the 2026-11-24 paper-compute refresh (PR #9395, branch `claude/compute-refresh-2026-11-24`, main `dd5f163edbd`). `computations/qbeta/qbeta-cos-resummation-d.witness.json` was self-stale. Re-running the current producer `computations/qbeta/qbeta_cos_resummation_d_probe.py` **exits 1** and writes `allPassed: false` (\"5 assertions, FAILURES\"). The refreshed witness was **NOT committed** (owner decision 2026-11-24, \"D2 commit all 42\": hold producers that fail their own assertion).\n\nBefore (committed) → after (fresh run):\n\n- assertion 1 `reproduces_block_published_ppm` (expected 0, tolerance 0.051; \"residuals quoted to 0.1 ppm in the block\"): computed `0.04662413485460241588` → `0.23497564896469417239`, **passed True → False**\n- assertion 4 computed: `0.0` → `1.77e-74` (precision floor, still passes)\n- cell residuals moved by ~0.1–0.2 ppm, e.g. `cells/0/eps_Q_ppm` `-431571.753375865` → `-431571.861861588`; `cells/2/eps_Q_ppm` `1677.567847475` → `1677.376675211`; `cells/4/eps_Q_ppm` `306.048717722` → `305.857807215`\n\nThe movement (~0.19 ppm in `eps_Q` on every cell) matches the shift a muon-anchor re-pin produces. That is consistent with the probe's inputs having moved under it while its content block still quotes the old ppm figures. Not established: whether the block or the producer is the one to correct. Related: `qou-zuva` (M6 redo of the q-beta cos-resummation family in convention D).\n\nLog: `/tmp/claude-0/-home-user/ab2f8fab-d324-5bfe-8e05-335069a715bd/scratchpad/logs/qbeta_cos_resummation_d_probe.py.log`. It is in session scratchpad and may not survive; re-run with `PYTHONPATH=computations:tools/qou-substrate/python:tools/pyhecke/python python3 -u computations/qbeta/qbeta_cos_resummation_d_probe.py`.\n\nNext honest step: identify which input moved (anchor vs `E₀`), then update the block's quoted ppm from the producer. Do not widen the 0.051 tolerance to fit.\n\n## 2026-11-24 root cause (agent, session 01Eucf, claimed)\nNot the anchor (proton pin unchanged) and not E0: every Q value is identical (max |value-published| = 4.65e-11). Only the reference moved: Q_BETA_MEV went from 0.78233341 (AME2020) to 0.78233355931 (CODATA 2022) in a887b738d50 (owner ruling 2026-11-20, cal-3-q-beta.witness.json), which is +0.19 ppm on every eps_Q. Corpus-derived fix (exemption 2): update the block's published ppm and its stated 'CODATA 0.78233341' to the producer output. Do not widen the 0.051 tolerance.\n\n## 2026-11-24 fixed in PR https://github.com/litlfred/qou/pull/9401 (cf53560dce3)\nThe block, its table-data and the probe's PUBLISHED_PPM now carry the producer's output against CODATA 2022: -431571.9 / -432037.7 / +1677.4 / +856.6 ppm; current-pin C cell +305.86. Tolerance 0.051 unchanged; the probe passes 5/5 (max offset 0.047). Complete when merged.\n\nMerged in #9401 (2026-11-25)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-h1h5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: qbeta_cos_resummation_d_probe fails its own assertion after refresh</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h1h5--gap-qbeta-cos-resummation-d-probe-fails-its-own-as.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h1h5--gap-qbeta-cos-resummation-d-probe-fails-its-own-as.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h1h5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-24T20:49:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-25T01:04:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found by the 2026-11-24 paper-compute refresh (PR #9395, branch <code>claude/compute-refresh-2026-11-24</code>, main <code>dd5f163edbd</code>). <code>computations/qbeta/qbeta-cos-resummation-d.witness.json</code> was self-stale. Re-running the current producer <code>computations/qbeta/qbeta_cos_resummation_d_probe.py</code> <strong>exits 1</strong> and writes <code>allPassed: false</code> ("5 assertions, FAILURES"). The refreshed witness was <strong>NOT committed</strong> (owner decision 2026-11-24, "D2 commit all 42": hold producers that fail their own assertion).</p>
+<p>Before (committed) → after (fresh run):</p>
+<ul>
+<li>assertion 1 <code>reproduces_block_published_ppm</code> (expected 0, tolerance 0.051; "residuals quoted to 0.1 ppm in the block"): computed <code>0.04662413485460241588</code> → <code>0.23497564896469417239</code>, <strong>passed True → False</strong></li>
+<li>assertion 4 computed: <code>0.0</code> → <code>1.77e-74</code> (precision floor, still passes)</li>
+<li>cell residuals moved by ~0.1–0.2 ppm, e.g. <code>cells/0/eps_Q_ppm</code> <code>-431571.753375865</code> → <code>-431571.861861588</code>; <code>cells/2/eps_Q_ppm</code> <code>1677.567847475</code> → <code>1677.376675211</code>; <code>cells/4/eps_Q_ppm</code> <code>306.048717722</code> → <code>305.857807215</code></li>
+</ul>
+<p>The movement (~0.19 ppm in <code>eps_Q</code> on every cell) matches the shift a muon-anchor re-pin produces. That is consistent with the probe's inputs having moved under it while its content block still quotes the old ppm figures. Not established: whether the block or the producer is the one to correct. Related: <code>qou-zuva</code> (M6 redo of the q-beta cos-resummation family in convention D).</p>
+<p>Log: <code>/tmp/claude-0/-home-user/ab2f8fab-d324-5bfe-8e05-335069a715bd/scratchpad/logs/qbeta_cos_resummation_d_probe.py.log</code>. It is in session scratchpad and may not survive; re-run with <code>PYTHONPATH=computations:tools/qou-substrate/python:tools/pyhecke/python python3 -u computations/qbeta/qbeta_cos_resummation_d_probe.py</code>.</p>
+<p>Next honest step: identify which input moved (anchor vs <code>E₀</code>), then update the block's quoted ppm from the producer. Do not widen the 0.051 tolerance to fit.</p>
+<h2>2026-11-24 root cause (agent, session 01Eucf, claimed)</h2>
+<p>Not the anchor (proton pin unchanged) and not E0: every Q value is identical (max |value-published| = 4.65e-11). Only the reference moved: Q_BETA_MEV went from 0.78233341 (AME2020) to 0.78233355931 (CODATA 2022) in a887b738d50 (owner ruling 2026-11-20, cal-3-q-beta.witness.json), which is +0.19 ppm on every eps_Q. Corpus-derived fix (exemption 2): update the block's published ppm and its stated 'CODATA 0.78233341' to the producer output. Do not widen the 0.051 tolerance.</p>
+<h2>2026-11-24 fixed in PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> (cf53560dce3)</h2>
+<p>The block, its table-data and the probe's PUBLISHED_PPM now carry the producer's output against CODATA 2022: -431571.9 / -432037.7 / +1677.4 / +856.6 ppm; current-pin C cell +305.86. Tolerance 0.051 unchanged; the probe passes 5/5 (max offset 0.047). Complete when merged.</p>
+<p>Merged in #9401 (2026-11-25).</p>
+
+</section>
+</body>
+</html>

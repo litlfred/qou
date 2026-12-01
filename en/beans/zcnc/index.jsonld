@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "zcnc",
+  "dcterms:title": "gram-h3 det Lean tactic — det_fin_six / reflection to close gramMatrix_det_eq_factorization sorry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T11:50:09Z",
+  "dcterms:modified": "2026-06-20T12:44:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/zcnc--gram-h3-det-lean-tactic-det-fin-six-reflection-to.md"
+  },
+  "dcterms:description": ""
+}

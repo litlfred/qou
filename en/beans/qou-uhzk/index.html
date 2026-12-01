@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge graph was empty: generate it, and the two generator defects that found (qou-uhzk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uhzk",
+  "dcterms:title": "Knowledge graph was empty: generate it, and the two generator defects that found",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:07:44Z",
+  "dcterms:modified": "2026-09-05T09:58:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uhzk--knowledge-graph-was-empty-generate-it-and-the-two.md"
+  },
+  "dcterms:description": "Done on `claude/rag-document-ingestion-options-orasrw` (qou 40538dbcfc, fa d07c325).\n\n**The graph was empty.** 3595 authored blocks, 576 library documents, **zero\n`.jsonld`**. Every graph-backed query returned nothing and returned it as \"no\nresults\" rather than \"nothing was indexed\" — the failure mode the whole\n`emptyRoots` reporting in `graph-search` exists to prevent, sitting live in\nthe folio the tooling was written for.\n\nGenerated: **3573** authored siblings, **19181** library nodes across 576\ndocuments (38938 files). Committed, per the design: a sandboxed session with\nno toolchain can read them, and `--check` is the gate against the `.ts` and\nthe `.jsonld` becoming two truths.\n\n**Running it against real data found two defects that fixtures could not.**\n\n1. **`graph-search` lost the edge term on every backwards hop** (fa fdae09b).\n   `neighbors` orients an edge by the GRAPH (`from` -> `to`), not by travel, so\n   under the default `direction: \"both\"` an incoming edge arrives with the\n   newly-reached node as `from`. The path reconstruction keyed on `to` alone.\n   Measured: 20 of 50 graph-reached nodes on a 1-hop \"Temperley-Lieb\" search\n   rendered `via ?`. Incoming was the LARGER half (`~uses` 16 vs `uses` 6).\n   Fixed, and each path step now carries `dir`: the edge vocabulary is\n   asymmetric, so rendering \"A uses B\" and \"B uses A\" identically collapsed the\n   one distinction an impact question needs.\n\n2. **A prefix-less reference was refused, deleting 35 real edges** (fa\n   d07c325). All 35 pointed at blocks that exist — seven `prose`/`example`\n   blocks in the transfer-matrix appendix and braids-and-knots, prefix-less\n   because `prose` requires no prefix. `parseReference` now returns a\n   `bare-label` form; it resolves through the same helper `mintNodeId` uses, so\n   a reference and its target agree by construction. The two genuinely\n   ambiguous cases (unknown prefix, empty slug) stay strict.\n\n   The old contract's stated reason was that forgiveness \"would mask every\n   typo\". It does the opposite, and there is a test for it now: a typo mints an\n   IRI no node claims, so the edge is emitted and shows as **dangling** when the\n   graph is walked — whereas refusing it deleted the edge, and a missing edge is\n   what nobody notices.\n\nCorpus after: **0 dangling**, 35 prefix-less reported in their own list (kept\napart from dangling because one is data loss and the other is a naming nit).\n\n**One finding worth its own item.** `graph-search \"Wenzl\"` returns 20 authored\nseeds and **0 ingested**. Wenzl 1988 is not in `library/` — so every Wenzl-weight\nresult in this corpus is unbacked by the source it cites, and the provenance\nsplit is now what makes that visible at a glance rather than something you have\nto already suspect. Same for Jones 1987.\n\n\n---\n\n## Wired up (2026-09-03) — the graph is now reachable from the checklist\n\nThe graph was correct and unused: `graphSearch` lived in a pipeline module with\na CLI, and the discipline an agent actually follows is a list of greps. A\ncapability behind a script path and a flag spelling is not on that list.\n\n**`corpus_search` (MCP)** — folio-assistant `6d79ff4`. Added to\n`adapters/mcp-server/tools/graph.ts` beside `search_graph` / `get_neighbors`,\nwhich are deliberately disjoint (one answers \"which nodes contain these words\",\nthe other \"what is adjacent\") so that using them together meant search → copy\nan id → walk → repeat, and the graph contributed nothing to a search. I first\nwrote it as a separate tool in the document adapter and undid that: the graph\ntools share a lazily-built index measured at 29,780 nodes on this corpus, and a\nseparate tool would have rebuilt it per call.\n\n**`AGENTS.md` step 0** — qou `85be360bea`. Placed BEFORE the six greps, not as\na seventh path, because it is not another sample of the same kind: all six are\ngreps and they share one blind spot — a grep finds prior work only if it used\nYOUR words. It also says what to read in the answer (`why` / `~` for a\nbackwards edge, `seedsByProvenance`, `emptyRoots`), that it does not replace\nthe six, and that it is not a gate.\n\n**`emptyRoots` got its own TRAP** in `corpus-grepper`'s memory, because it is\nthis same failure one level up: before today qou had 3595 blocks, 576 library\ndocuments and zero `.jsonld`, so every graph query returned nothing in the\nshape of \"no results\" rather than \"nothing was indexed\".\n\nMemory hit 230 lines against the 200-line injection cap, so two sections\nalready duplicated in the sibling became pointers and the 29-line resolved-\ntopics lookup split into `resolved-topics.md` (198 now). The sibling carried\none heading twice; removed.\n\nVerified on a live question: `corpus_search \"Hoefsmit\"` → 20 seeds, 47\ngraph-reached, `byProvenance {\"authored\": 67}` — **zero ingested**, which is\n`hoefsmit1974` (83 citations, source not held) visible in one line.\n\n\n---\n\n## Correction (2026-09-05, `qou-3i7m` / PR #6819) — the seven targets are all `prose`\n\nThis bean says the 35 prefix-less refs point at *\"seven `prose`/`example`\nblocks in the transfer-matrix appendix and braids-and-knots\"*. Re-measured by\nloading every block and reading its `kind`: **all seven are `prose`. None is an\n`example`.** Minor, but `kind` is exactly the field that decides whether a bare\nlabel is legitimate, so an `example` in that list would have been a real\nconvention break rather than a nit.\n\nThe rest of the entry verifies: 35 refs in 34 blocks, 7 distinct targets, all\nresolving to blocks that exist, **0 dangling** corpus-wide.\n\n**One reframing worth carrying forward.** \"prefix-less because `prose` requires\nno prefix\" reads as though bare prose labels were the norm. They are the\nexception: of 324 prose blocks in the paper **315 are prefixed**\n(`sec`/`prose`/`ssec`/`subsec`) and **9 are bare** — and those 9 are the only\nbare labels among all 3526 blocks. The permission exists and 97.2 % of prose\ndeclines it.\n\nRe-derive with `bun run content/pipeline/prefixless-ref-audit.ts` (added by\nPR #6819) rather than by re-reading either bean — it reports per-target\nexistence and kind, and exits non-zero only on a genuinely missing target."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uhzk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Knowledge graph was empty: generate it, and the two generator defects that found</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uhzk--knowledge-graph-was-empty-generate-it-and-the-two.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uhzk--knowledge-graph-was-empty-generate-it-and-the-two.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-uhzk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:07:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:58:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Done on <code>claude/rag-document-ingestion-options-orasrw</code> (qou 40538dbcfc, fa d07c325).</p>
+<p><strong>The graph was empty.</strong> 3595 authored blocks, 576 library documents, <strong>zero
+<code>.jsonld</code></strong>. Every graph-backed query returned nothing and returned it as "no
+results" rather than "nothing was indexed" — the failure mode the whole
+<code>emptyRoots</code> reporting in <code>graph-search</code> exists to prevent, sitting live in
+the folio the tooling was written for.</p>
+<p>Generated: <strong>3573</strong> authored siblings, <strong>19181</strong> library nodes across 576
+documents (38938 files). Committed, per the design: a sandboxed session with
+no toolchain can read them, and <code>--check</code> is the gate against the <code>.ts</code> and
+the <code>.jsonld</code> becoming two truths.</p>
+<p><strong>Running it against real data found two defects that fixtures could not.</strong></p>
+<ol>
+<li>
+<p><strong><code>graph-search</code> lost the edge term on every backwards hop</strong> (fa fdae09b).
+<code>neighbors</code> orients an edge by the GRAPH (<code>from</code> -> <code>to</code>), not by travel, so
+under the default <code>direction: "both"</code> an incoming edge arrives with the
+newly-reached node as <code>from</code>. The path reconstruction keyed on <code>to</code> alone.
+Measured: 20 of 50 graph-reached nodes on a 1-hop "Temperley-Lieb" search
+rendered <code>via ?</code>. Incoming was the LARGER half (<code>~uses</code> 16 vs <code>uses</code> 6).
+Fixed, and each path step now carries <code>dir</code>: the edge vocabulary is
+asymmetric, so rendering "A uses B" and "B uses A" identically collapsed the
+one distinction an impact question needs.</p>
+</li>
+<li>
+<p><strong>A prefix-less reference was refused, deleting 35 real edges</strong> (fa
+d07c325). All 35 pointed at blocks that exist — seven <code>prose</code>/<code>example</code>
+blocks in the transfer-matrix appendix and braids-and-knots, prefix-less
+because <code>prose</code> requires no prefix. <code>parseReference</code> now returns a
+<code>bare-label</code> form; it resolves through the same helper <code>mintNodeId</code> uses, so
+a reference and its target agree by construction. The two genuinely
+ambiguous cases (unknown prefix, empty slug) stay strict.</p>
+<p>The old contract's stated reason was that forgiveness "would mask every
+typo". It does the opposite, and there is a test for it now: a typo mints an
+IRI no node claims, so the edge is emitted and shows as <strong>dangling</strong> when the
+graph is walked — whereas refusing it deleted the edge, and a missing edge is
+what nobody notices.</p>
+</li>
+</ol>
+<p>Corpus after: <strong>0 dangling</strong>, 35 prefix-less reported in their own list (kept
+apart from dangling because one is data loss and the other is a naming nit).</p>
+<p><strong>One finding worth its own item.</strong> <code>graph-search "Wenzl"</code> returns 20 authored
+seeds and <strong>0 ingested</strong>. Wenzl 1988 is not in <code>library/</code> — so every Wenzl-weight
+result in this corpus is unbacked by the source it cites, and the provenance
+split is now what makes that visible at a glance rather than something you have
+to already suspect. Same for Jones 1987.</p>
+<hr>
+<h2>Wired up (2026-09-03) — the graph is now reachable from the checklist</h2>
+<p>The graph was correct and unused: <code>graphSearch</code> lived in a pipeline module with
+a CLI, and the discipline an agent actually follows is a list of greps. A
+capability behind a script path and a flag spelling is not on that list.</p>
+<p><strong><code>corpus_search</code> (MCP)</strong> — folio-assistant <code>6d79ff4</code>. Added to
+<code>adapters/mcp-server/tools/graph.ts</code> beside <code>search_graph</code> / <code>get_neighbors</code>,
+which are deliberately disjoint (one answers "which nodes contain these words",
+the other "what is adjacent") so that using them together meant search → copy
+an id → walk → repeat, and the graph contributed nothing to a search. I first
+wrote it as a separate tool in the document adapter and undid that: the graph
+tools share a lazily-built index measured at 29,780 nodes on this corpus, and a
+separate tool would have rebuilt it per call.</p>
+<p><strong><code>AGENTS.md</code> step 0</strong> — qou <code>85be360bea</code>. Placed BEFORE the six greps, not as
+a seventh path, because it is not another sample of the same kind: all six are
+greps and they share one blind spot — a grep finds prior work only if it used
+YOUR words. It also says what to read in the answer (<code>why</code> / <code>~</code> for a
+backwards edge, <code>seedsByProvenance</code>, <code>emptyRoots</code>), that it does not replace
+the six, and that it is not a gate.</p>
+<p><strong><code>emptyRoots</code> got its own TRAP</strong> in <code>corpus-grepper</code>'s memory, because it is
+this same failure one level up: before today qou had 3595 blocks, 576 library
+documents and zero <code>.jsonld</code>, so every graph query returned nothing in the
+shape of "no results" rather than "nothing was indexed".</p>
+<p>Memory hit 230 lines against the 200-line injection cap, so two sections
+already duplicated in the sibling became pointers and the 29-line resolved-
+topics lookup split into <code>resolved-topics.md</code> (198 now). The sibling carried
+one heading twice; removed.</p>
+<p>Verified on a live question: <code>corpus_search "Hoefsmit"</code> → 20 seeds, 47
+graph-reached, <code>byProvenance {"authored": 67}</code> — <strong>zero ingested</strong>, which is
+<code>hoefsmit1974</code> (83 citations, source not held) visible in one line.</p>
+<hr>
+<h2>Correction (2026-09-05, <code>qou-3i7m</code> / PR #6819) — the seven targets are all <code>prose</code></h2>
+<p>This bean says the 35 prefix-less refs point at <em>"seven <code>prose</code>/<code>example</code>
+blocks in the transfer-matrix appendix and braids-and-knots"</em>. Re-measured by
+loading every block and reading its <code>kind</code>: <strong>all seven are <code>prose</code>. None is an
+<code>example</code>.</strong> Minor, but <code>kind</code> is exactly the field that decides whether a bare
+label is legitimate, so an <code>example</code> in that list would have been a real
+convention break rather than a nit.</p>
+<p>The rest of the entry verifies: 35 refs in 34 blocks, 7 distinct targets, all
+resolving to blocks that exist, <strong>0 dangling</strong> corpus-wide.</p>
+<p><strong>One reframing worth carrying forward.</strong> "prefix-less because <code>prose</code> requires
+no prefix" reads as though bare prose labels were the norm. They are the
+exception: of 324 prose blocks in the paper <strong>315 are prefixed</strong>
+(<code>sec</code>/<code>prose</code>/<code>ssec</code>/<code>subsec</code>) and <strong>9 are bare</strong> — and those 9 are the only
+bare labels among all 3526 blocks. The permission exists and 97.2 % of prose
+declines it.</p>
+<p>Re-derive with <code>bun run content/pipeline/prefixless-ref-audit.ts</code> (added by
+PR #6819) rather than by re-reading either bean — it reports per-target
+existence and kind, and exits non-zero only on a genuinely missing target.</p>
+
+</section>
+</body>
+</html>

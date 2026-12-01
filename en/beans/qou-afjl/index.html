@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mass_per_knot_density's equivalence assertion has been RED on main since 2026-08-21 — a commit called it a rename, but the old name now means a different density (qou-afjl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-afjl",
+  "dcterms:title": "mass_per_knot_density's equivalence assertion has been RED on main since 2026-08-21 — a commit called it a rename, but the old name now means a different density",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T04:49:12Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afjl--mass-per-knot-densitys-equivalence-assertion-has-b.md"
+  },
+  "dcterms:description": "## The claim\n\n`computations/mass-per-knot-density.witness.json` has carried\n`allPassed: false` on `main` since **2026-08-21**, on one assertion,\n`per_knot_density_equiv_per_knot_density`, at a byte-identical\n**`|Δ| = 1139.0`** against a tolerance of `1e-40`. It passed at\n**`2.737e-48`** on 2026-06-28. Nobody has looked at it in the seventeen days\nsince.\n\n**It is NOT a consequence of the 2026-09-06 chi-cache regeneration** — the\nfigure is identical before and after (`git show 3cc4b2aab1~1:<witness>` and\n`origin/main:<witness>` both read `1139.0`). It was found while triaging the\n24 witnesses that fail after that regeneration, and it does not belong to that\npopulation.\n\n## What the assertion compares, measured today\n\n```\neq = abs(vol_density_borromean(q) - per_knot_density_vd(vol_borromean(), q))\n```\n\n| side | value at the proton q₀ | what it is |\n|---|---|---|\n| `vol_density_borromean(q)` | **1890.512344814298** | `Vol(𝓑₃)/ℏ_q²` × the **GLOBAL scalar** `linking_weight_family_a(q) = (3q²+4+3q⁻²)/4 ≈ 2.53` |\n| `per_knot_density_vd(vol, q)` | **751.4417392804925** | `Vol(𝓑₃)·ρ/ℏ_q²` with `ρ` defaulting to `borromean_markov_trace_h2` — the **PER-BLOCK** H₃ Markov trace |\n| ratio | **2.5158468660850124** | |\n\n`_li_2_q_util.py:545`'s own docstring says these two differ **by design**:\n\n> *\"This routine multiplies the bare hyperbolic `Geom_leading = Vol(𝓑₃)/ℏ_q²`\n> by a GLOBAL scalar … it is NOT the paper's Stage-4 per-block character sum …\n> The two differ by ≈ 2.38×; this routine therefore does NOT compute the\n> formula in `prop:hoefsmit-scattering-pipeline` Stage 4.\"*\n\nSo the assertion asserts an equality the module's own documentation denies. The\nmeasured 2.5158 against the docstring's \"≈ 2.38\" is a second, smaller\ndiscrepancy that this bean does not resolve.\n\n## The cause, and why the commit message is misleading\n\n`dfc1cfcde2` (2026-08-21, *\"fix: three deferred breaks — a **documented\nrename**, and a NameError tested not guessed\"*) changed the left side:\n\n```diff\n-    eq = abs(per_knot_density_borromean(q) - per_knot_density_vd(...))\n+    eq = abs(vol_density_borromean(q)      - per_knot_density_vd(...))\n```\n\n**That is not a rename.** Verified at that commit: `_li_2_q_util.py` defines\n`vol_density_borromean` at line 402 with the global-scalar docstring, and\n`per_knot_density_borromean` **does not exist in the file at all**. The old\nname was re-added later as an alias — today\n`per_knot_density_borromean is vol_density_borromean` returns `True`, one\nfunction object, and calling the old name emits a `DeprecationWarning` naming\nit \"the λ_A fit\".\n\nSo a name that produced the per-block value on 2026-06-28 produces the\nglobal-scalar value today. The rename was semantics-preserving *for the new\nname*; it was not semantics-preserving *for the old one*.\n\n## What I did NOT establish, and it matters\n\nI have **not** shown what `per_knot_density_borromean` returned on 2026-06-28.\nThe measured facts are: the two sides agreed to `2.737e-48` then, differ by\n`2.5158×` now, and the only edit to the assertion in between is which function\nthe left side names. That the old name *meant* the per-block density is the\nnatural reading and is **inferred, not measured** — checking it needs the\n2026-06-28 `_li_2_q_util.py`, which I did not read.\n\n## Blast radius — flagged, not asserted\n\n**29 tracked `.py` files** import or call `per_knot_density_borromean`\n(`git grep -ln`, excluding `_deprecated`), among them `canonical_mass.py`,\n`canonical_mass_status_guard.py`, `build_proton_mass_50dps_chain.py`,\n`m_p_borromean_verification_50dps.py` and `mass_vol_density.py`.\n\n**Do not read that as 29 defects.** Files written *after* the meaning changed\nmay want the global scalar, and AGENTS.md's own mass banner deprecates\n`vol_density_borromean` / `linking_weight_family_a` for absolute mass while\nkeeping `vol_density_per_block` valid for binding ratios — so several callers\nare plausibly correct as they stand. The count is the surface to triage, not a\nfinding.\n\n## Dispositions\n\n1. **Re-scope the assertion to the ratio.** Assert\n   `vol_density_borromean / per_knot_density_vd` against a recorded value with\n   a real tolerance, turning a permanently-red equality into a live guard on\n   the SU(2) density gap — which is what `compare_density_readings`, already in\n   this module, exists to measure. Also settles whether the gap is 2.38 or\n   2.5158.\n2. **Restore the comparison.** Point the left side back at the per-block\n   density, if that is what the assertion was for.\n3. **Delete it.** It asserts something the docstring denies.\n4. **Leave it red** as a marker.\n\n**Recommendation (judgement, not a finding): 1.** It is the only option that\nconverts the red into information, it needs no decision about what the old name\nshould mean, and it forces the 2.38-vs-2.5158 question into the open. What it\ndoes not do is address the 29 callers, which is the larger and separate\nquestion of whether the alias should exist at all.\n\n**Default if nothing is done:** the witness stays red on `main`, and\n`check-sidecars.sh` keeps reporting `mass-per-knot-density` for anyone who\ntouches a file near it — which is how this was found.\n\n\n\n## APPLIED 2026-09-07 — owner disposition: re-scope to the ratio\n\nWitness green for the first time since 2026-08-21: **8 assertions, all\npassed**.\n\n### Asserted STRUCTURALLY, not against a pinned numeral\n\n`Vol(𝓑₃)/ℏ_q²` is common to both readings and cancels, so the gap is\n**exactly**\n\n    global / per-block  =  linking_weight_family_a(q) / borromean_markov_trace_h2(q)\n\nVerified at 60 dps: residual **6.2e-61**. The new assertion\n`su2_density_gap_eq_lw_over_trM` checks that identity rather than a recorded\nconstant — nothing is fitted, it holds for every `q`, and a change in\n**either** density function breaks it. That is a strictly stronger guard than\npinning 2.5158 would have been, and it needs no tolerance argument.\n\nThe assertion was **renamed**: `per_knot_density_equiv_per_knot_density` no\nlonger exists, because what it asserted was false and keeping the name over a\ndifferent claim is how this arc started.\n\n### The second discrepancy is now IN the witness, not buried\n\nNew `su2_density_gap` data block records the measured **2.515846866085011803**\nbeside the docstring's claimed **≈ 2.38**, with a note saying the two disagree\nand are **UNRESOLVED**. Both figures are in the corpus and neither cites the\nother; that is left open deliberately rather than silently reconciled.\n\n### Also fixed\n\nA `print` at line 378 still computed the old equality and reported\n`|Δ| = 1.14e+3` on every run — the same stale-literal class this bean is\nabout. It now prints the gap.\n\n### NOT done, and still open\n\nThe **29 callers** of `per_knot_density_borromean`. The name resolves to the\nglobal-scalar function and emits a `DeprecationWarning`; whether each caller\nwants that reading is untriaged, and files written after the meaning changed\nmay be correct as they stand.\n\n## The 29 callers are 17, and my own first classification of them was wrong (2026-09-07)\n\nTwo corrections, both to figures I was carrying.\n\n**\"29 callers\" is 29 files MENTIONING THE NAME.** By an AST test — an\n`ImportFrom` of the name, a `Call` on it, or a `FunctionDef` of it — the real\nfigure is **17**. The other **12** carry the name only in a docstring or a\ncomment, and several do so *precisely because they are documenting that it is\ndeprecated for absolute mass*: `canonical_mass.py`,\n`noncanonical_reentry_audit.py`, `canonical_mass_status_guard.py`. Counting\nthose as callers inverts what they are. Checked for the forms a bare-name AST\ntest would miss — attribute calls (`mod.per_knot_density_borromean(...)`),\naliased imports, `getattr` — and there are **0**, so 17 is not an undercount\nfrom that direction.\n\n**My first classification of the 29 was a regex, and it over-flagged.** It put\n5 in an \"absolute-mass, deprecated route\" bucket. Spot-checking three of them\ndissolved the bucket:\n\n| flagged file | what it actually is |\n|---|---|\n| `entanglement_emitted_energy.py` | **self-declaring** — its own header says \"DEPRECATED for absolute mass by the 2026-06-24 ruling … it is not the framework's live m_p\". Not a defect; the file is honest about exactly this. |\n| `casimir_hoefsmit_additivity_probe.py` | **not a caller at all** — the name appears once, in a docstring. |\n| `per_knot_density_borromean_q_locality_probe.py` | divides it out: `per_knot_density_borromean(q) / geom_leading`. That is a **ratio**, extracting the linking weight. Flagged only because the file mentions MeV. |\n| `vol_density_borromean_q_locality_probe.py` | same shape, same division. |\n\nSo the \"5 on the deprecated absolute-mass route\" figure is **withdrawn**. What\nthe classifier keyed on was the *word* MeV, not the *use*, which is the same\nname-versus-use error as the paragraph above, one level up.\n\n**What remains genuinely open is unchanged and is not a caller question.** The\ndocstring asserts the global and per-block readings differ by \"≈ 2.38×\"; the\nmeasured ratio is **2.515846866085011803**\n(`su2_density_gap_eq_lw_over_trM` in `mass_per_knot_density.py`, recorded in the\n`su2_density_gap` data block, 8/8). That 5.7 % disagreement between a docstring\nand its own function is UNRESOLVED and is the substance of this bean. Re-triaging\ncallers does not touch it.\n\n## The 2.38 is `lw / 1.065` — and naming it does not close the question (2026-09-07)\n\nMeasured at the proton q₀, 50 dps. The docstring's \"≈ 2.38×\" is exactly\n`linking_weight_family_a / 1.065 = 2.37819686`. So it is not a bad\napproximation of the measured 2.5158 — it is quoting a **different tr_M(𝓑₃)**,\nnamely **1.065**, which is claimant #4 in the `qou-soj6` tr_M census, recorded\nthere as UNEXPLAINED and not matched by the cache since 2026-08-29.\n\n**That does not settle which tr_M is right, because there are four computed\ncandidates and no two agree.** All four come from the *same* Jones polynomial\n`V(q²)` of the Borromean rings, over four different normalisers:\n\n| normalisation | tr_M(𝓑₃) | lw / tr_M |\n|---|---|---|\n| jones `q+2+q⁻¹` = `1/z_C²` | 1.0067304535 | 2.5158468661 |\n| wenzl `[2]_q²` | 0.9985621638 | 2.5364266223 |\n| `1/z_D²` = `(q²+1)²/q⁶` | 1.5157706817 | 1.6709517389 |\n| Lean `trM_borromean(h)`, sorry-free closed form | 0.9999276581 | 2.5329630470 |\n| *docstring's quoted value* | *1.065* | *2.3781968605* |\n\n### A defect in my own re-scoping, found by checking the name\n\n`mass_per_knot_density`'s `su2_gap_closed_form` uses **the first row**, and that\nis the **excised convention C**. `borromean_markov_trace_h2`'s own docstring\nsays so and says it is kept **deliberately** as \"the ALTERNATIVE-normalisation\ncomparison column … this function's job IS to be the non-canonical column.\"\nI reached for it last session because the name contains `borromean_markov_trace`\nand did not read past that.\n\n**The identity itself is sound** — both sides call the same function, so\n`per_knot_density_borromean/per_knot_density_vd == lw/trM` holds under any\nnormalisation. What inherits convention C is its *interpretation* as \"the SU(2)\ndensity gap\".\n\n**Not switched to wenzl.** That would swap one unexplained value for another,\nand would be exactly the \"closest wins\" move the anti-fit discipline forbids.\nRecorded instead, with the normalisation named in the witness.\n\n### The Lean row is why \"wenzl is canonical\" is not the answer either\n\n`QOU.BraidsAndKnots.trM_borromean` is **sorry-free** and closed-form,\n`(4 + h² − 3h⁴ − h⁶)/(h² + 4)` at `h = 1 − 1/q`. It agrees with **none** of the\nthree numerically. Wenzl is merely *closest*, at **0.137 %** relative. A\nsorry-free closed form sitting 0.137 % from the evaluation it is supposed to be\na closed form **of** is a finding, not a rounding.\n\nAll five coincide at `q = 1` — every normaliser equals 4 there and `V(1) = 4` —\nso the entire disagreement is an **O(h²) effect** with `h ≈ 0.0991`. That is\nconsistent with a genuine normalisation difference rather than an arithmetic\nslip in any one of them, and it means the discriminator has to be structural,\nnot numerical.\n\n**Still open**, and now sharper than \"a docstring disagrees with its function\":\nwhich normaliser does `tr_M(𝓑₃)` take in the canonical chain, and why does the\nsorry-free Lean closed form not reproduce it? The table is computed in\n`mass_per_knot_density.py` rather than quoted, so it cannot go stale against the\nfunctions it describes.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-afjl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>mass_per_knot_density's equivalence assertion has been RED on main since 2026-08-21 — a commit called it a rename, but the old name now means a different density</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afjl--mass-per-knot-densitys-equivalence-assertion-has-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-afjl--mass-per-knot-densitys-equivalence-assertion-has-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-afjl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T04:49:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim</h2>
+<p><code>computations/mass-per-knot-density.witness.json</code> has carried
+<code>allPassed: false</code> on <code>main</code> since <strong>2026-08-21</strong>, on one assertion,
+<code>per_knot_density_equiv_per_knot_density</code>, at a byte-identical
+<strong><code>|Δ| = 1139.0</code></strong> against a tolerance of <code>1e-40</code>. It passed at
+<strong><code>2.737e-48</code></strong> on 2026-06-28. Nobody has looked at it in the seventeen days
+since.</p>
+<p><strong>It is NOT a consequence of the 2026-09-06 chi-cache regeneration</strong> — the
+figure is identical before and after (<code>git show 3cc4b2aab1~1:&#x3C;witness></code> and
+<code>origin/main:&#x3C;witness></code> both read <code>1139.0</code>). It was found while triaging the
+24 witnesses that fail after that regeneration, and it does not belong to that
+population.</p>
+<h2>What the assertion compares, measured today</h2>
+<pre><code>eq = abs(vol_density_borromean(q) - per_knot_density_vd(vol_borromean(), q))
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>side</th>
+<th>value at the proton q₀</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vol_density_borromean(q)</code></td>
+<td><strong>1890.512344814298</strong></td>
+<td><code>Vol(𝓑₃)/ℏ_q²</code> × the <strong>GLOBAL scalar</strong> <code>linking_weight_family_a(q) = (3q²+4+3q⁻²)/4 ≈ 2.53</code></td>
+</tr>
+<tr>
+<td><code>per_knot_density_vd(vol, q)</code></td>
+<td><strong>751.4417392804925</strong></td>
+<td><code>Vol(𝓑₃)·ρ/ℏ_q²</code> with <code>ρ</code> defaulting to <code>borromean_markov_trace_h2</code> — the <strong>PER-BLOCK</strong> H₃ Markov trace</td>
+</tr>
+<tr>
+<td>ratio</td>
+<td><strong>2.5158468660850124</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>_li_2_q_util.py:545</code>'s own docstring says these two differ <strong>by design</strong>:</p>
+<blockquote>
+<p><em>"This routine multiplies the bare hyperbolic <code>Geom_leading = Vol(𝓑₃)/ℏ_q²</code>
+by a GLOBAL scalar … it is NOT the paper's Stage-4 per-block character sum …
+The two differ by ≈ 2.38×; this routine therefore does NOT compute the
+formula in <code>prop:hoefsmit-scattering-pipeline</code> Stage 4."</em></p>
+</blockquote>
+<p>So the assertion asserts an equality the module's own documentation denies. The
+measured 2.5158 against the docstring's "≈ 2.38" is a second, smaller
+discrepancy that this bean does not resolve.</p>
+<h2>The cause, and why the commit message is misleading</h2>
+<p><code>dfc1cfcde2</code> (2026-08-21, <em>"fix: three deferred breaks — a <strong>documented
+rename</strong>, and a NameError tested not guessed"</em>) changed the left side:</p>
+<pre><code class="language-diff">-    eq = abs(per_knot_density_borromean(q) - per_knot_density_vd(...))
++    eq = abs(vol_density_borromean(q)      - per_knot_density_vd(...))
+</code></pre>
+<p><strong>That is not a rename.</strong> Verified at that commit: <code>_li_2_q_util.py</code> defines
+<code>vol_density_borromean</code> at line 402 with the global-scalar docstring, and
+<code>per_knot_density_borromean</code> <strong>does not exist in the file at all</strong>. The old
+name was re-added later as an alias — today
+<code>per_knot_density_borromean is vol_density_borromean</code> returns <code>True</code>, one
+function object, and calling the old name emits a <code>DeprecationWarning</code> naming
+it "the λ_A fit".</p>
+<p>So a name that produced the per-block value on 2026-06-28 produces the
+global-scalar value today. The rename was semantics-preserving <em>for the new
+name</em>; it was not semantics-preserving <em>for the old one</em>.</p>
+<h2>What I did NOT establish, and it matters</h2>
+<p>I have <strong>not</strong> shown what <code>per_knot_density_borromean</code> returned on 2026-06-28.
+The measured facts are: the two sides agreed to <code>2.737e-48</code> then, differ by
+<code>2.5158×</code> now, and the only edit to the assertion in between is which function
+the left side names. That the old name <em>meant</em> the per-block density is the
+natural reading and is <strong>inferred, not measured</strong> — checking it needs the
+2026-06-28 <code>_li_2_q_util.py</code>, which I did not read.</p>
+<h2>Blast radius — flagged, not asserted</h2>
+<p><strong>29 tracked <code>.py</code> files</strong> import or call <code>per_knot_density_borromean</code>
+(<code>git grep -ln</code>, excluding <code>_deprecated</code>), among them <code>canonical_mass.py</code>,
+<code>canonical_mass_status_guard.py</code>, <code>build_proton_mass_50dps_chain.py</code>,
+<code>m_p_borromean_verification_50dps.py</code> and <code>mass_vol_density.py</code>.</p>
+<p><strong>Do not read that as 29 defects.</strong> Files written <em>after</em> the meaning changed
+may want the global scalar, and AGENTS.md's own mass banner deprecates
+<code>vol_density_borromean</code> / <code>linking_weight_family_a</code> for absolute mass while
+keeping <code>vol_density_per_block</code> valid for binding ratios — so several callers
+are plausibly correct as they stand. The count is the surface to triage, not a
+finding.</p>
+<h2>Dispositions</h2>
+<ol>
+<li><strong>Re-scope the assertion to the ratio.</strong> Assert
+<code>vol_density_borromean / per_knot_density_vd</code> against a recorded value with
+a real tolerance, turning a permanently-red equality into a live guard on
+the SU(2) density gap — which is what <code>compare_density_readings</code>, already in
+this module, exists to measure. Also settles whether the gap is 2.38 or
+2.5158.</li>
+<li><strong>Restore the comparison.</strong> Point the left side back at the per-block
+density, if that is what the assertion was for.</li>
+<li><strong>Delete it.</strong> It asserts something the docstring denies.</li>
+<li><strong>Leave it red</strong> as a marker.</li>
+</ol>
+<p><strong>Recommendation (judgement, not a finding): 1.</strong> It is the only option that
+converts the red into information, it needs no decision about what the old name
+should mean, and it forces the 2.38-vs-2.5158 question into the open. What it
+does not do is address the 29 callers, which is the larger and separate
+question of whether the alias should exist at all.</p>
+<p><strong>Default if nothing is done:</strong> the witness stays red on <code>main</code>, and
+<code>check-sidecars.sh</code> keeps reporting <code>mass-per-knot-density</code> for anyone who
+touches a file near it — which is how this was found.</p>
+<h2>APPLIED 2026-09-07 — owner disposition: re-scope to the ratio</h2>
+<p>Witness green for the first time since 2026-08-21: <strong>8 assertions, all
+passed</strong>.</p>
+<h3>Asserted STRUCTURALLY, not against a pinned numeral</h3>
+<p><code>Vol(𝓑₃)/ℏ_q²</code> is common to both readings and cancels, so the gap is
+<strong>exactly</strong></p>
+<pre><code>global / per-block  =  linking_weight_family_a(q) / borromean_markov_trace_h2(q)
+</code></pre>
+<p>Verified at 60 dps: residual <strong>6.2e-61</strong>. The new assertion
+<code>su2_density_gap_eq_lw_over_trM</code> checks that identity rather than a recorded
+constant — nothing is fitted, it holds for every <code>q</code>, and a change in
+<strong>either</strong> density function breaks it. That is a strictly stronger guard than
+pinning 2.5158 would have been, and it needs no tolerance argument.</p>
+<p>The assertion was <strong>renamed</strong>: <code>per_knot_density_equiv_per_knot_density</code> no
+longer exists, because what it asserted was false and keeping the name over a
+different claim is how this arc started.</p>
+<h3>The second discrepancy is now IN the witness, not buried</h3>
+<p>New <code>su2_density_gap</code> data block records the measured <strong>2.515846866085011803</strong>
+beside the docstring's claimed <strong>≈ 2.38</strong>, with a note saying the two disagree
+and are <strong>UNRESOLVED</strong>. Both figures are in the corpus and neither cites the
+other; that is left open deliberately rather than silently reconciled.</p>
+<h3>Also fixed</h3>
+<p>A <code>print</code> at line 378 still computed the old equality and reported
+<code>|Δ| = 1.14e+3</code> on every run — the same stale-literal class this bean is
+about. It now prints the gap.</p>
+<h3>NOT done, and still open</h3>
+<p>The <strong>29 callers</strong> of <code>per_knot_density_borromean</code>. The name resolves to the
+global-scalar function and emits a <code>DeprecationWarning</code>; whether each caller
+wants that reading is untriaged, and files written after the meaning changed
+may be correct as they stand.</p>
+<h2>The 29 callers are 17, and my own first classification of them was wrong (2026-09-07)</h2>
+<p>Two corrections, both to figures I was carrying.</p>
+<p><strong>"29 callers" is 29 files MENTIONING THE NAME.</strong> By an AST test — an
+<code>ImportFrom</code> of the name, a <code>Call</code> on it, or a <code>FunctionDef</code> of it — the real
+figure is <strong>17</strong>. The other <strong>12</strong> carry the name only in a docstring or a
+comment, and several do so <em>precisely because they are documenting that it is
+deprecated for absolute mass</em>: <code>canonical_mass.py</code>,
+<code>noncanonical_reentry_audit.py</code>, <code>canonical_mass_status_guard.py</code>. Counting
+those as callers inverts what they are. Checked for the forms a bare-name AST
+test would miss — attribute calls (<code>mod.per_knot_density_borromean(...)</code>),
+aliased imports, <code>getattr</code> — and there are <strong>0</strong>, so 17 is not an undercount
+from that direction.</p>
+<p><strong>My first classification of the 29 was a regex, and it over-flagged.</strong> It put
+5 in an "absolute-mass, deprecated route" bucket. Spot-checking three of them
+dissolved the bucket:</p>
+<table>
+<thead>
+<tr>
+<th>flagged file</th>
+<th>what it actually is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entanglement_emitted_energy.py</code></td>
+<td><strong>self-declaring</strong> — its own header says "DEPRECATED for absolute mass by the 2026-06-24 ruling … it is not the framework's live m_p". Not a defect; the file is honest about exactly this.</td>
+</tr>
+<tr>
+<td><code>casimir_hoefsmit_additivity_probe.py</code></td>
+<td><strong>not a caller at all</strong> — the name appears once, in a docstring.</td>
+</tr>
+<tr>
+<td><code>per_knot_density_borromean_q_locality_probe.py</code></td>
+<td>divides it out: <code>per_knot_density_borromean(q) / geom_leading</code>. That is a <strong>ratio</strong>, extracting the linking weight. Flagged only because the file mentions MeV.</td>
+</tr>
+<tr>
+<td><code>vol_density_borromean_q_locality_probe.py</code></td>
+<td>same shape, same division.</td>
+</tr>
+</tbody>
+</table>
+<p>So the "5 on the deprecated absolute-mass route" figure is <strong>withdrawn</strong>. What
+the classifier keyed on was the <em>word</em> MeV, not the <em>use</em>, which is the same
+name-versus-use error as the paragraph above, one level up.</p>
+<p><strong>What remains genuinely open is unchanged and is not a caller question.</strong> The
+docstring asserts the global and per-block readings differ by "≈ 2.38×"; the
+measured ratio is <strong>2.515846866085011803</strong>
+(<code>su2_density_gap_eq_lw_over_trM</code> in <code>mass_per_knot_density.py</code>, recorded in the
+<code>su2_density_gap</code> data block, 8/8). That 5.7 % disagreement between a docstring
+and its own function is UNRESOLVED and is the substance of this bean. Re-triaging
+callers does not touch it.</p>
+<h2>The 2.38 is <code>lw / 1.065</code> — and naming it does not close the question (2026-09-07)</h2>
+<p>Measured at the proton q₀, 50 dps. The docstring's "≈ 2.38×" is exactly
+<code>linking_weight_family_a / 1.065 = 2.37819686</code>. So it is not a bad
+approximation of the measured 2.5158 — it is quoting a <strong>different tr_M(𝓑₃)</strong>,
+namely <strong>1.065</strong>, which is claimant #4 in the <code>qou-soj6</code> tr_M census, recorded
+there as UNEXPLAINED and not matched by the cache since 2026-08-29.</p>
+<p><strong>That does not settle which tr_M is right, because there are four computed
+candidates and no two agree.</strong> All four come from the <em>same</em> Jones polynomial
+<code>V(q²)</code> of the Borromean rings, over four different normalisers:</p>
+<table>
+<thead>
+<tr>
+<th>normalisation</th>
+<th>tr_M(𝓑₃)</th>
+<th>lw / tr_M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jones <code>q+2+q⁻¹</code> = <code>1/z_C²</code></td>
+<td>1.0067304535</td>
+<td>2.5158468661</td>
+</tr>
+<tr>
+<td>wenzl <code>[2]_q²</code></td>
+<td>0.9985621638</td>
+<td>2.5364266223</td>
+</tr>
+<tr>
+<td><code>1/z_D²</code> = <code>(q²+1)²/q⁶</code></td>
+<td>1.5157706817</td>
+<td>1.6709517389</td>
+</tr>
+<tr>
+<td>Lean <code>trM_borromean(h)</code>, sorry-free closed form</td>
+<td>0.9999276581</td>
+<td>2.5329630470</td>
+</tr>
+<tr>
+<td><em>docstring's quoted value</em></td>
+<td><em>1.065</em></td>
+<td><em>2.3781968605</em></td>
+</tr>
+</tbody>
+</table>
+<h3>A defect in my own re-scoping, found by checking the name</h3>
+<p><code>mass_per_knot_density</code>'s <code>su2_gap_closed_form</code> uses <strong>the first row</strong>, and that
+is the <strong>excised convention C</strong>. <code>borromean_markov_trace_h2</code>'s own docstring
+says so and says it is kept <strong>deliberately</strong> as "the ALTERNATIVE-normalisation
+comparison column … this function's job IS to be the non-canonical column."
+I reached for it last session because the name contains <code>borromean_markov_trace</code>
+and did not read past that.</p>
+<p><strong>The identity itself is sound</strong> — both sides call the same function, so
+<code>per_knot_density_borromean/per_knot_density_vd == lw/trM</code> holds under any
+normalisation. What inherits convention C is its <em>interpretation</em> as "the SU(2)
+density gap".</p>
+<p><strong>Not switched to wenzl.</strong> That would swap one unexplained value for another,
+and would be exactly the "closest wins" move the anti-fit discipline forbids.
+Recorded instead, with the normalisation named in the witness.</p>
+<h3>The Lean row is why "wenzl is canonical" is not the answer either</h3>
+<p><code>QOU.BraidsAndKnots.trM_borromean</code> is <strong>sorry-free</strong> and closed-form,
+<code>(4 + h² − 3h⁴ − h⁶)/(h² + 4)</code> at <code>h = 1 − 1/q</code>. It agrees with <strong>none</strong> of the
+three numerically. Wenzl is merely <em>closest</em>, at <strong>0.137 %</strong> relative. A
+sorry-free closed form sitting 0.137 % from the evaluation it is supposed to be
+a closed form <strong>of</strong> is a finding, not a rounding.</p>
+<p>All five coincide at <code>q = 1</code> — every normaliser equals 4 there and <code>V(1) = 4</code> —
+so the entire disagreement is an <strong>O(h²) effect</strong> with <code>h ≈ 0.0991</code>. That is
+consistent with a genuine normalisation difference rather than an arithmetic
+slip in any one of them, and it means the discriminator has to be structural,
+not numerical.</p>
+<p><strong>Still open</strong>, and now sharper than "a docstring disagrees with its function":
+which normaliser does <code>tr_M(𝓑₃)</code> take in the canonical chain, and why does the
+sorry-free Lean closed form not reproduce it? The table is computed in
+<code>mass_per_knot_density.py</code> rather than quoted, so it cannot go stale against the
+functions it describes.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

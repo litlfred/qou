@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToroidalHarmonicODE and WeberODE are Prop := True — only an in-body comment discloses it (qou-a06k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a06k",
+  "dcterms:title": "ToroidalHarmonicODE and WeberODE are Prop := True — only an in-body comment discloses it",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:40:57Z",
+  "dcterms:modified": "2026-08-24T19:45:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a06k--toroidalharmonicode-and-weberode-are-prop-true-onl.md"
+  },
+  "dcterms:description": "`QOU/QBeta/ToroidalHarmonicsBasis.lean:89-105`.\n\n## Not an instance — two `def ... : Prop := True`\n\n```\n/-- The exact Toroidal Harmonic ODE parameterised by degree n and order m. -/\ndef ToroidalHarmonicODE (n m : R) (_F : R -> R) (eta : R) : Prop :=\n  let V := n^2 - 1/4 + (m^2 - 1/4) / (Real.sinh eta)^2\n  True\n\n/-- The local Parabolic Cylinder (Weber) limit in coordinate u. -/\ndef WeberODE (A B C : R) (_F : R -> R) (u : R) : Prop :=\n  True\n```\n\nBoth ignore every argument. `ToroidalHarmonicODE` even computes the potential\n`V` and then discards it. So they are the same proposition as each other and as\nevery other tautology, and\n\n```\ntheorem liouville_green_weber_limit (n m A B C : R) (hA : A = 2) (hC : C = -22) :\n    exists T, forall _F eta, ToroidalHarmonicODE n m _F eta <-> WeberODE A B C (_F o T) eta\n```\n\nis `True <-> True`, closed by `Iff.rfl` with `T := id`. `hA` and `hC` are unused,\nwhich is the quickest way to see that nothing asymptotic is happening: the\n\"phenomenological constants map to A=2, B~12.13, C=-22\" is decoration on a\nstatement that holds for every `A`, `B`, `C`.\n\n## The defect being fixed here is disclosure, not the stub\n\nThe stub itself is legitimate and already tracked: **`qou-p3pl`** carries\n`liouville_green_weber_limit` as a cited sorry, tier P, \"blocked on in-repo\nscaffolding (not Mathlib) ... do NOT weaken the statement\". That bean stays\nopen and this one does not replace it.\n\nWhat was wrong is that the *disclosure lived only in the theorem's proof body*:\n\n```\n  -- `WeberODE` above is the opaque operator stub pending the Mathlib\n  --   ODE-formalism bridge, so this asymptotic limit is stated, not yet\n  --   derived in Lean.\n```\n\nAn in-body comment is invisible to `#print axioms`, to the generated docs, to\nhover, and to anyone reading the module header — where the two defs are\nadvertised as *\"`ToroidalHarmonicODE`: The exact ODE in the toroidal coordinate\neta\"* and *\"`WeberODE`: The local Parabolic Cylinder ODE limit\"*. Both docstrings\nsaid \"the ... ODE\" with no hint that the body is `True`.\n\n## Fixed 2026-08-24 (branch `claude/mt7r-archimedean-eval-2026-08-24`)\n\nDocstrings on `ToroidalHarmonicODE`, `WeberODE` and `liouville_green_weber_limit`\nnow state that the bodies are `True`, that the equivalence is `Iff.rfl`, that\n`hA`/`hC` are unused, and that `qou-p3pl` carries the real obligation. **No code\nchanged** — the stubs, the theorem statement and the proof are untouched, so\n`qou-p3pl` is unaffected and the statement was not weakened.\n\nGates: `scripts/lean-direct-cone.sh QOU.QBeta.ToroidalHarmonicsBasis` exit 0;\n`bun run scripts/run-validate.ts` **Valid — 26 issues, 0 errors** (baseline,\nunchanged).\n\n## Left alone deliberately\n\nThe unused `let V` binding is a real smell (it is the only trace of the intended\npotential) but removing it is a code change to a stub whose replacement is\n`qou-p3pl`'s job, and the unused-variable sweep `qou-tb7c` already lists this\nfile. Left for whoever does either."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a06k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ToroidalHarmonicODE and WeberODE are Prop := True — only an in-body comment discloses it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a06k--toroidalharmonicode-and-weberode-are-prop-true-onl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a06k--toroidalharmonicode-and-weberode-are-prop-true-onl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a06k</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:40:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:45:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/QBeta/ToroidalHarmonicsBasis.lean:89-105</code>.</p>
+<h2>Not an instance — two <code>def ... : Prop := True</code></h2>
+<pre><code>/-- The exact Toroidal Harmonic ODE parameterised by degree n and order m. -/
+def ToroidalHarmonicODE (n m : R) (_F : R -> R) (eta : R) : Prop :=
+  let V := n^2 - 1/4 + (m^2 - 1/4) / (Real.sinh eta)^2
+  True
+
+/-- The local Parabolic Cylinder (Weber) limit in coordinate u. -/
+def WeberODE (A B C : R) (_F : R -> R) (u : R) : Prop :=
+  True
+</code></pre>
+<p>Both ignore every argument. <code>ToroidalHarmonicODE</code> even computes the potential
+<code>V</code> and then discards it. So they are the same proposition as each other and as
+every other tautology, and</p>
+<pre><code>theorem liouville_green_weber_limit (n m A B C : R) (hA : A = 2) (hC : C = -22) :
+    exists T, forall _F eta, ToroidalHarmonicODE n m _F eta &#x3C;-> WeberODE A B C (_F o T) eta
+</code></pre>
+<p>is <code>True &#x3C;-> True</code>, closed by <code>Iff.rfl</code> with <code>T := id</code>. <code>hA</code> and <code>hC</code> are unused,
+which is the quickest way to see that nothing asymptotic is happening: the
+"phenomenological constants map to A=2, B~12.13, C=-22" is decoration on a
+statement that holds for every <code>A</code>, <code>B</code>, <code>C</code>.</p>
+<h2>The defect being fixed here is disclosure, not the stub</h2>
+<p>The stub itself is legitimate and already tracked: <strong><code>qou-p3pl</code></strong> carries
+<code>liouville_green_weber_limit</code> as a cited sorry, tier P, "blocked on in-repo
+scaffolding (not Mathlib) ... do NOT weaken the statement". That bean stays
+open and this one does not replace it.</p>
+<p>What was wrong is that the <em>disclosure lived only in the theorem's proof body</em>:</p>
+<pre><code>  -- `WeberODE` above is the opaque operator stub pending the Mathlib
+  --   ODE-formalism bridge, so this asymptotic limit is stated, not yet
+  --   derived in Lean.
+</code></pre>
+<p>An in-body comment is invisible to <code>#print axioms</code>, to the generated docs, to
+hover, and to anyone reading the module header — where the two defs are
+advertised as <em>"<code>ToroidalHarmonicODE</code>: The exact ODE in the toroidal coordinate
+eta"</em> and <em>"<code>WeberODE</code>: The local Parabolic Cylinder ODE limit"</em>. Both docstrings
+said "the ... ODE" with no hint that the body is <code>True</code>.</p>
+<h2>Fixed 2026-08-24 (branch <code>claude/mt7r-archimedean-eval-2026-08-24</code>)</h2>
+<p>Docstrings on <code>ToroidalHarmonicODE</code>, <code>WeberODE</code> and <code>liouville_green_weber_limit</code>
+now state that the bodies are <code>True</code>, that the equivalence is <code>Iff.rfl</code>, that
+<code>hA</code>/<code>hC</code> are unused, and that <code>qou-p3pl</code> carries the real obligation. <strong>No code
+changed</strong> — the stubs, the theorem statement and the proof are untouched, so
+<code>qou-p3pl</code> is unaffected and the statement was not weakened.</p>
+<p>Gates: <code>scripts/lean-direct-cone.sh QOU.QBeta.ToroidalHarmonicsBasis</code> exit 0;
+<code>bun run scripts/run-validate.ts</code> <strong>Valid — 26 issues, 0 errors</strong> (baseline,
+unchanged).</p>
+<h2>Left alone deliberately</h2>
+<p>The unused <code>let V</code> binding is a real smell (it is the only trace of the intended
+potential) but removing it is a code change to a stub whose replacement is
+<code>qou-p3pl</code>'s job, and the unused-variable sweep <code>qou-tb7c</code> already lists this
+file. Left for whoever does either.</p>
+
+</section>
+</body>
+</html>

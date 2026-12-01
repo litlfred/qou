@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library: DeTurck-Gluck (0406276v1) sectionised to 4510 chars of 40 pages — the paper defining the EM-linking kernel is ungreppable (qou-b6ti)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b6ti",
+  "dcterms:title": "Library: DeTurck-Gluck (0406276v1) sectionised to 4510 chars of 40 pages — the paper defining the EM-linking kernel is ungreppable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T08:20:08Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b6ti--library-deturck-gluck-0406276v1-sectionised-to-451.md"
+  },
+  "dcterms:description": "Found 2026-09-07 by a six-path corpus-grep on the EM-linking front\n(`qou-17mq`). Verified directly, not inferred.\n\n`library/0406276v1/` is **DeTurck & Gluck, _The Gauss Linking Integral on the\n3-Sphere and in Hyperbolic 3-Space_** — the paper this whole front reads its\nkernel off. Thm 1(3) is where `phi_0(alpha) = -coth(alpha)/4pi` comes from;\nit is cited at `content/schema/references.ts:10125`.\n\nMeasured on the committed tree:\n\n    structure.json: pages 40, chars_total 4510, sections 1, toc_entries 1\n                    pages_without_text 0, likely_scanned FALSE\n    sections/:      sec-000-references.md (4888 B) + sec-000.jsonld only\n    grep -rl coth library/0406276v1/  ->  NO HIT\n\n~113 characters per page extracted, and the one section file is the\n**bibliography** (pages 38-40 of 40). So corpus-grep **path 5 cannot be cited\nas evidence about this kernel's literature at all** — a `sections/` grep for\n`coth`, `linking integral`, or `hyperbolic Green` misses the defining source\nand returns a clean bill.\n\n## Why this is a NEW sub-class\n\nNot the `thurston1978` held-but-partial class (a scanning failure). Here\n`pages_without_text = 0` and `likely_scanned = false` — **the text extracts\nfine; the SECTIONISER produced one section and kept only the references.**\nThe `ocr/` fourth tier does not help either: there is no `ocr/` directory,\nbecause nothing thought this document needed one.\n\nDetection shape worth generalising: `chars_total / pages` far below the\ncorpus norm while `likely_scanned` is false is a sectionisation failure that\nno existing guard looks for. A tier-4 `ocr/` sweep will not catch it.\n\n## Fix\n\nRe-ingest this one PDF (`scripts/pdf-structure.py`). Highest-leverage single\nlibrary action on the EM-linking front: it is the only held primary source\nfor the kernel, and `qou-17mq` / `qou-zp6a` / `qou-o6ml` all reason from\nThm 1(3) without being able to grep it.\n\n## Also observed, separately\n\n`library/` INDEX.md is behind again: 655 directories, 609 rows, 23\nduplicate-marked, leaving **23 real documents with no index row**. Tier 1 is\nnot a clean bill until `python3 scripts/summarize-library.py --apply` runs.\nRecorded here rather than beaned separately — this is the recurring class\nAGENTS.md already documents.\n\n\n## 🛑 RETRACTED, same day: the cause is SECTIONING, not extraction. And the 8.9x was my measurement error.\n\nThe text above says `pypdf.extract_text()` fails on this PDF and that\n`pdfminer.six` recovers 12.1x more, generalising to a class of 9 documents\n\"recoverable 8.9x by an extractor swap\". **Both halves are wrong.**\n\n**What I did wrong.** I compared pdfminer's RAW output against pypdf's\nPOST-SECTIONING output — `diagnostics.chars_total` is\n`sum(s.n_chars for s in sections)`, not the page text. Measured raw-to-raw:\n\n    doc                         sectioned   pypdf RAW  pdfminer RAW  ratio  sec  toc\n    0406276v1                        4510       53937         54418  1.01x    1    1\n    1-s20-0040938387900097-main      2079       27714         32996  1.19x    1    1\n    67-6-1860                        1647        1632          3536  2.17x    1    0\n    90-1-219                         4506       43222         48559  1.12x    3    3\n    arxiv-nucl-th-0409040v2          2213       20713         20774  1.00x    1    2\n    neumann-zagier-1985 (x2)         5437       55012         63793  1.16x    2    2\n    procrsoclondona92                1597        1580          1716  1.09x    1    0\n    the-period-matrix-of-brings      8674       28861         30543  1.06x    2    6\n\n**pypdf reads these documents fine** — 1.00x to 1.19x of pdfminer on seven of\nnine. The DeTurck-Gluck text it returns is clean and includes the defining\nline verbatim. What is lost is lost afterwards: 53937 -> 4510 is **92%\ndiscarded by `split_sections`**, and the same is true at 90%, 90%, 93%, 89%,\n70% for the others.\n\n**The actual bug**, at `scripts/pdf-structure.py:589` in `folio-assistant`:\n\n    marks.sort(...)\n    if not marks:\n        whole = \"\\n\".join(pages).strip()\n        return [Section(\"sec-000-document\", ..., whole)]     # keeps EVERYTHING\n    for i, (pi, li, e) in enumerate(marks):                  # starts at marks[0]\n        ...\n\nSections are emitted starting at the FIRST heading mark. **Text before\n`marks[0]` is never emitted.** `0406276v1`'s heading inference finds exactly\none heading — \"References\", on page 38 of 40 — so pages 1-37 are silently\ndiscarded.\n\nThe shape is perverse and is why this went unnoticed: a document with **zero**\nheadings hits the `if not marks` branch and keeps all its text, while a\ndocument with **one late** heading loses everything before it. Correct when it\nfinds nothing; broken when it finds one thing.\n\n**This also re-splits the class.** The two documents with `toc = 0` —\n`procrsoclondona92` (1597 kept of 1580 raw) and `67-6-1860` (1647 of 1632) —\nare NOT sectioning losses at all. They keep ~100% of what pypdf finds and are\ngenuinely low-text (scans); `procrsoclondona92` already has its `ocr/` tier,\nexactly as AGENTS.md describes. So the sectioning-loss class is **7**, not 9,\nand the extractor is not implicated in any of them.\n\n**The fix I wrote first was the wrong fix and is reverted.** A pdfminer\nfallback in `page_texts` would not have fired here anyway: its trigger reads\nthe RAW yield, which is healthy at 1348 chars/page.\n\n**What the fix is:** emit a leading section for the text before `marks[0]`.\nWhether that should apply corpus-wide is being measured — nearly every paper\nhas a title and abstract before its first heading, so this may mean the whole\nlibrary is losing its front matter, not just these seven. That measurement is\nrunning; do not act on the \"7\" until it lands.\n\nDetection shape, corrected: NOT chars/page (which measures the extractor).\nThe signal is **`chars_total` divided by the raw page-text total** — a\nsectioning-retention ratio. Nothing in the corpus computes it today.\n\n\n## MEASURED, and FIXED upstream: not corpus-wide, but 18 documents keep under 50%\n\nThe retraction above left one thing open — whether the `split_sections`\nprefix-drop is 7 documents or the whole library. Measured across **623\ndocuments**, as the fraction of raw pypdf page text surviving sectioning:\n\n    median 0.977, mean 0.945\n      <50%:  18 docs\n    50-90%:  26 docs\n    90-99%: 499 docs\n     >=99%:  80 docs\n\n**Not systemic** — most documents keep essentially everything. But the tail is\nsevere and lands on primary sources: Kauffman's *State models and the Jones\npolynomial* (7.5% kept), DeTurck-Gluck (8.4%), Neumann-Zagier x2 (9.9%),\n`90-1-219` (10.4%), `arxiv-1304.4737v1` (28.9%).\n\n**My chars/page detector was the wrong detector and I said so before measuring\n— now confirmed.** It found 9 documents and MISSED five that lose 70-85%:\n`arxiv-1508.01458v1` (15.5%), `arxiv-1304.4737v1` (28.9%),\n`arxiv-1909.06744v1` (29.2%), `arxiv-alg-geom-9408004v1` (29.6%), `kirbycal`\n(32.5%). They keep enough text to clear 400 chars/page while losing most of\nthe document. The retention ratio is the right signal.\n\n**`arxiv-1304.4737v1` is the clearest case and shows the failure compounding.**\nIts TOC is inferred CORRECTLY — six headings, \"I Introduction\" p2 through\n\"References\" p15 — but only one is located by the title match, and that one is\n\"Acknowledgements\" on page 14 of 18. So `sections` is exactly\n`[Acknowledgements 14-18]` and the entire paper is dropped. Marks failing to\nlocate (the +/-2-page window, the 44-char prefix match) is a SEPARATE\nweakness; the prefix-drop is what turns it into data loss.\n\n## Fixed upstream\n\nlitlfred/folio-assistant#167 (issue #166), commit `f933f87` — emit a leading\nsection for everything before `marks[0]`. Id is **`sec-front-matter`,\ndeliberately non-numeric**: numbering it `sec-000` would shift every following\nsection id, and section ids are cited from `docs/audits/*` in THIS repo.\n\nVerified before -> after `chars_total`: 2079 -> 27711 (13.3x), 4510 -> 53954\n(12.0x), 5437 -> 54993 (10.1x), 4506 -> 43175 (9.6x), 8170 -> 28231 (3.5x).\nOn three healthy controls every pre-existing section id is preserved and only\n`sec-front-matter` is added.\n\n**Even healthy documents were losing their abstracts.** The controls recover\n858-6278 chars each — the title/author/abstract block. That is the ~2% the\n0.977 median represents, and it is the part a reader searches for.\n\nEnd-to-end, the thing this bean was opened for: `grep coth` on the\nDeTurck-Gluck sections now returns the defining line verbatim,\n\n    ϕ0(α)  =  (—1/(4π)) coth α\n\ni.e. Thm 1(3), the kernel the whole EM-linking front reads off. Corpus-grep\npath 5 works on it.\n\n## Still open (do not close)\n\n1. **Re-sectioning the affected library documents in THIS repo.** The upstream\n   fix changes the producer; the committed `library/*/sections/` trees are\n   still the old ones. Mechanical, but it is a real tranche — and it should\n   wait until #167 lands and `.folio-assistant-pin` advances, since this repo\n   validates against the pinned SHA (currently `428ca5c`), not upstream main.\n2. **Marks failing to locate** — 1 of 6 correct headings found on\n   `arxiv-1304.4737v1`. Not addressed by #167 and not measured here.\n\n\n## Both open items closed — pin advanced, 18 documents re-sectioned (#7071)\n\n**Pin `428ca5c` -> `df28d02`.** Measured as the pin file's header demands, both\nplatforms against the SAME corpus (today's main, not the `9d6fa7f2c8` the old\nnote quotes — a before/after at different corpus commits is not a comparison,\nbean `vbase`):\n\n    428ca5c  ->  6 issue lines printed, \"9 issue(s)\" reported\n    df28d02  ->  3 issue lines printed, \"3 issue(s)\" reported\n\nThe three that clear are the `Unknown field` warnings — `computation` on\n`knot-periodic-table`, `authorNotes` on `tm-interaction-completeness` and\n`millennium-bounds-via-surreals-intro`. Those were being SILENTLY DROPPED at\nthe old pin, i.e. this bump RESTORES author-facing content already on disk.\nIt also confirms AGENTS.md §4d's live-state claim from the qou side: against\nthe pinned platform the fields really were still dropped.\n\nIncidental: the old platform's printed list and its own count disagreed by 3\n(6 shown, 9 claimed); the new one's agree.\n\n**Re-sectioned the 18: 162,280 -> 669,287 chars (+507,007, 4.1x)**, range\n2.2x-13.3x. The goal was greppability and it holds: `grep -rl coth\nlibrary/0406276v1/` now hits `sections/sec-front-matter.md` — Thm 1(3),\n`phi_0(alpha) = -coth(alpha)/4pi`, the kernel the EM-linking front reads off\nand which path 5 previously reported as absent.\n\nScope was checked BEFORE running: `pdf-structure` derives `doc_id` from the\narXiv stamp while the directory is named from the filename, so a mismatch\nwrites a new tree and orphans the old one (the `qou-cvx9` trap). All 18\nmatched; exactly 18 dirs touched, no orphan.\n\n**Attribution is NOT all #167, and I checked rather than assumed.** The pin\nalso carried 172 commits, some touching heading inference. 16 of 18 gained\nexactly `sec-front-matter` and nothing else (that is #167 alone). Two\nexceptions: `bujack` 2->2 sections yet 2.5x text — both old sections started\nat p7, so the entire paper (34,032 chars) was dropped; #167 added it AND the\nnewer platform rejected a bogus figure-caption mark. `arxiv-hep-th-0006111v2`\n5->7, where the extra is a further MIS-INFERRED heading.\n\n## Still open (do not close)\n\n1. **Heading inference mis-locating.** #167 stops the prefix-drop becoming\n   data loss; it does not fix the inference. `arxiv-1304.4737v1` is the type\n   case — TOC inferred CORRECTLY (six headings, \"I Introduction\" p2 through\n   \"References\" p15) and only one located, the second-to-last.\n   `arxiv-hep-th-0006111v2`'s section titles are formula fragments\n   (`(zeta, {mu}) = zeta`). Not addressed here or upstream.\n2. **The other ~605 documents.** Median retention 0.977, but that residual\n   ~2 % is the title/author/abstract block, which the same fix recovers\n   (858-6,278 chars measured on three healthy controls). A 600-document diff\n   and its own reviewable decision.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10205 (DeTurck-Gluck `0406276v1`/`0510388v1` verified & wired) (`221f27296d7b303da28a5b787ae758e61e91b4bd`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b6ti/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Library: DeTurck-Gluck (0406276v1) sectionised to 4510 chars of 40 pages — the paper defining the EM-linking kernel is ungreppable</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b6ti--library-deturck-gluck-0406276v1-sectionised-to-451.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b6ti--library-deturck-gluck-0406276v1-sectionised-to-451.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b6ti</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T08:20:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-07 by a six-path corpus-grep on the EM-linking front
+(<code>qou-17mq</code>). Verified directly, not inferred.</p>
+<p><code>library/0406276v1/</code> is <strong>DeTurck &#x26; Gluck, <em>The Gauss Linking Integral on the
+3-Sphere and in Hyperbolic 3-Space</em></strong> — the paper this whole front reads its
+kernel off. Thm 1(3) is where <code>phi_0(alpha) = -coth(alpha)/4pi</code> comes from;
+it is cited at <code>content/schema/references.ts:10125</code>.</p>
+<p>Measured on the committed tree:</p>
+<pre><code>structure.json: pages 40, chars_total 4510, sections 1, toc_entries 1
+                pages_without_text 0, likely_scanned FALSE
+sections/:      sec-000-references.md (4888 B) + sec-000.jsonld only
+grep -rl coth library/0406276v1/  ->  NO HIT
+</code></pre>
+<p>~113 characters per page extracted, and the one section file is the
+<strong>bibliography</strong> (pages 38-40 of 40). So corpus-grep <strong>path 5 cannot be cited
+as evidence about this kernel's literature at all</strong> — a <code>sections/</code> grep for
+<code>coth</code>, <code>linking integral</code>, or <code>hyperbolic Green</code> misses the defining source
+and returns a clean bill.</p>
+<h2>Why this is a NEW sub-class</h2>
+<p>Not the <code>thurston1978</code> held-but-partial class (a scanning failure). Here
+<code>pages_without_text = 0</code> and <code>likely_scanned = false</code> — <strong>the text extracts
+fine; the SECTIONISER produced one section and kept only the references.</strong>
+The <code>ocr/</code> fourth tier does not help either: there is no <code>ocr/</code> directory,
+because nothing thought this document needed one.</p>
+<p>Detection shape worth generalising: <code>chars_total / pages</code> far below the
+corpus norm while <code>likely_scanned</code> is false is a sectionisation failure that
+no existing guard looks for. A tier-4 <code>ocr/</code> sweep will not catch it.</p>
+<h2>Fix</h2>
+<p>Re-ingest this one PDF (<code>scripts/pdf-structure.py</code>). Highest-leverage single
+library action on the EM-linking front: it is the only held primary source
+for the kernel, and <code>qou-17mq</code> / <code>qou-zp6a</code> / <code>qou-o6ml</code> all reason from
+Thm 1(3) without being able to grep it.</p>
+<h2>Also observed, separately</h2>
+<p><code>library/</code> INDEX.md is behind again: 655 directories, 609 rows, 23
+duplicate-marked, leaving <strong>23 real documents with no index row</strong>. Tier 1 is
+not a clean bill until <code>python3 scripts/summarize-library.py --apply</code> runs.
+Recorded here rather than beaned separately — this is the recurring class
+AGENTS.md already documents.</p>
+<h2>🛑 RETRACTED, same day: the cause is SECTIONING, not extraction. And the 8.9x was my measurement error.</h2>
+<p>The text above says <code>pypdf.extract_text()</code> fails on this PDF and that
+<code>pdfminer.six</code> recovers 12.1x more, generalising to a class of 9 documents
+"recoverable 8.9x by an extractor swap". <strong>Both halves are wrong.</strong></p>
+<p><strong>What I did wrong.</strong> I compared pdfminer's RAW output against pypdf's
+POST-SECTIONING output — <code>diagnostics.chars_total</code> is
+<code>sum(s.n_chars for s in sections)</code>, not the page text. Measured raw-to-raw:</p>
+<pre><code>doc                         sectioned   pypdf RAW  pdfminer RAW  ratio  sec  toc
+0406276v1                        4510       53937         54418  1.01x    1    1
+1-s20-0040938387900097-main      2079       27714         32996  1.19x    1    1
+67-6-1860                        1647        1632          3536  2.17x    1    0
+90-1-219                         4506       43222         48559  1.12x    3    3
+arxiv-nucl-th-0409040v2          2213       20713         20774  1.00x    1    2
+neumann-zagier-1985 (x2)         5437       55012         63793  1.16x    2    2
+procrsoclondona92                1597        1580          1716  1.09x    1    0
+the-period-matrix-of-brings      8674       28861         30543  1.06x    2    6
+</code></pre>
+<p><strong>pypdf reads these documents fine</strong> — 1.00x to 1.19x of pdfminer on seven of
+nine. The DeTurck-Gluck text it returns is clean and includes the defining
+line verbatim. What is lost is lost afterwards: 53937 -> 4510 is <strong>92%
+discarded by <code>split_sections</code></strong>, and the same is true at 90%, 90%, 93%, 89%,
+70% for the others.</p>
+<p><strong>The actual bug</strong>, at <code>scripts/pdf-structure.py:589</code> in <code>folio-assistant</code>:</p>
+<pre><code>marks.sort(...)
+if not marks:
+    whole = "\n".join(pages).strip()
+    return [Section("sec-000-document", ..., whole)]     # keeps EVERYTHING
+for i, (pi, li, e) in enumerate(marks):                  # starts at marks[0]
+    ...
+</code></pre>
+<p>Sections are emitted starting at the FIRST heading mark. <strong>Text before
+<code>marks[0]</code> is never emitted.</strong> <code>0406276v1</code>'s heading inference finds exactly
+one heading — "References", on page 38 of 40 — so pages 1-37 are silently
+discarded.</p>
+<p>The shape is perverse and is why this went unnoticed: a document with <strong>zero</strong>
+headings hits the <code>if not marks</code> branch and keeps all its text, while a
+document with <strong>one late</strong> heading loses everything before it. Correct when it
+finds nothing; broken when it finds one thing.</p>
+<p><strong>This also re-splits the class.</strong> The two documents with <code>toc = 0</code> —
+<code>procrsoclondona92</code> (1597 kept of 1580 raw) and <code>67-6-1860</code> (1647 of 1632) —
+are NOT sectioning losses at all. They keep ~100% of what pypdf finds and are
+genuinely low-text (scans); <code>procrsoclondona92</code> already has its <code>ocr/</code> tier,
+exactly as AGENTS.md describes. So the sectioning-loss class is <strong>7</strong>, not 9,
+and the extractor is not implicated in any of them.</p>
+<p><strong>The fix I wrote first was the wrong fix and is reverted.</strong> A pdfminer
+fallback in <code>page_texts</code> would not have fired here anyway: its trigger reads
+the RAW yield, which is healthy at 1348 chars/page.</p>
+<p><strong>What the fix is:</strong> emit a leading section for the text before <code>marks[0]</code>.
+Whether that should apply corpus-wide is being measured — nearly every paper
+has a title and abstract before its first heading, so this may mean the whole
+library is losing its front matter, not just these seven. That measurement is
+running; do not act on the "7" until it lands.</p>
+<p>Detection shape, corrected: NOT chars/page (which measures the extractor).
+The signal is <strong><code>chars_total</code> divided by the raw page-text total</strong> — a
+sectioning-retention ratio. Nothing in the corpus computes it today.</p>
+<h2>MEASURED, and FIXED upstream: not corpus-wide, but 18 documents keep under 50%</h2>
+<p>The retraction above left one thing open — whether the <code>split_sections</code>
+prefix-drop is 7 documents or the whole library. Measured across <strong>623
+documents</strong>, as the fraction of raw pypdf page text surviving sectioning:</p>
+<pre><code>median 0.977, mean 0.945
+  &#x3C;50%:  18 docs
+50-90%:  26 docs
+90-99%: 499 docs
+ >=99%:  80 docs
+</code></pre>
+<p><strong>Not systemic</strong> — most documents keep essentially everything. But the tail is
+severe and lands on primary sources: Kauffman's <em>State models and the Jones
+polynomial</em> (7.5% kept), DeTurck-Gluck (8.4%), Neumann-Zagier x2 (9.9%),
+<code>90-1-219</code> (10.4%), <code>arxiv-1304.4737v1</code> (28.9%).</p>
+<p><strong>My chars/page detector was the wrong detector and I said so before measuring
+— now confirmed.</strong> It found 9 documents and MISSED five that lose 70-85%:
+<code>arxiv-1508.01458v1</code> (15.5%), <code>arxiv-1304.4737v1</code> (28.9%),
+<code>arxiv-1909.06744v1</code> (29.2%), <code>arxiv-alg-geom-9408004v1</code> (29.6%), <code>kirbycal</code>
+(32.5%). They keep enough text to clear 400 chars/page while losing most of
+the document. The retention ratio is the right signal.</p>
+<p><strong><code>arxiv-1304.4737v1</code> is the clearest case and shows the failure compounding.</strong>
+Its TOC is inferred CORRECTLY — six headings, "I Introduction" p2 through
+"References" p15 — but only one is located by the title match, and that one is
+"Acknowledgements" on page 14 of 18. So <code>sections</code> is exactly
+<code>[Acknowledgements 14-18]</code> and the entire paper is dropped. Marks failing to
+locate (the +/-2-page window, the 44-char prefix match) is a SEPARATE
+weakness; the prefix-drop is what turns it into data loss.</p>
+<h2>Fixed upstream</h2>
+<p>litlfred/folio-assistant#167 (issue #166), commit <code>f933f87</code> — emit a leading
+section for everything before <code>marks[0]</code>. Id is <strong><code>sec-front-matter</code>,
+deliberately non-numeric</strong>: numbering it <code>sec-000</code> would shift every following
+section id, and section ids are cited from <code>docs/audits/*</code> in THIS repo.</p>
+<p>Verified before -> after <code>chars_total</code>: 2079 -> 27711 (13.3x), 4510 -> 53954
+(12.0x), 5437 -> 54993 (10.1x), 4506 -> 43175 (9.6x), 8170 -> 28231 (3.5x).
+On three healthy controls every pre-existing section id is preserved and only
+<code>sec-front-matter</code> is added.</p>
+<p><strong>Even healthy documents were losing their abstracts.</strong> The controls recover
+858-6278 chars each — the title/author/abstract block. That is the ~2% the
+0.977 median represents, and it is the part a reader searches for.</p>
+<p>End-to-end, the thing this bean was opened for: <code>grep coth</code> on the
+DeTurck-Gluck sections now returns the defining line verbatim,</p>
+<pre><code>ϕ0(α)  =  (—1/(4π)) coth α
+</code></pre>
+<p>i.e. Thm 1(3), the kernel the whole EM-linking front reads off. Corpus-grep
+path 5 works on it.</p>
+<h2>Still open (do not close)</h2>
+<ol>
+<li><strong>Re-sectioning the affected library documents in THIS repo.</strong> The upstream
+fix changes the producer; the committed <code>library/*/sections/</code> trees are
+still the old ones. Mechanical, but it is a real tranche — and it should
+wait until #167 lands and <code>.folio-assistant-pin</code> advances, since this repo
+validates against the pinned SHA (currently <code>428ca5c</code>), not upstream main.</li>
+<li><strong>Marks failing to locate</strong> — 1 of 6 correct headings found on
+<code>arxiv-1304.4737v1</code>. Not addressed by #167 and not measured here.</li>
+</ol>
+<h2>Both open items closed — pin advanced, 18 documents re-sectioned (#7071)</h2>
+<p><strong>Pin <code>428ca5c</code> -> <code>df28d02</code>.</strong> Measured as the pin file's header demands, both
+platforms against the SAME corpus (today's main, not the <code>9d6fa7f2c8</code> the old
+note quotes — a before/after at different corpus commits is not a comparison,
+bean <code>vbase</code>):</p>
+<pre><code>428ca5c  ->  6 issue lines printed, "9 issue(s)" reported
+df28d02  ->  3 issue lines printed, "3 issue(s)" reported
+</code></pre>
+<p>The three that clear are the <code>Unknown field</code> warnings — <code>computation</code> on
+<code>knot-periodic-table</code>, <code>authorNotes</code> on <code>tm-interaction-completeness</code> and
+<code>millennium-bounds-via-surreals-intro</code>. Those were being SILENTLY DROPPED at
+the old pin, i.e. this bump RESTORES author-facing content already on disk.
+It also confirms AGENTS.md §4d's live-state claim from the qou side: against
+the pinned platform the fields really were still dropped.</p>
+<p>Incidental: the old platform's printed list and its own count disagreed by 3
+(6 shown, 9 claimed); the new one's agree.</p>
+<p><strong>Re-sectioned the 18: 162,280 -> 669,287 chars (+507,007, 4.1x)</strong>, range
+2.2x-13.3x. The goal was greppability and it holds: <code>grep -rl coth library/0406276v1/</code> now hits <code>sections/sec-front-matter.md</code> — Thm 1(3),
+<code>phi_0(alpha) = -coth(alpha)/4pi</code>, the kernel the EM-linking front reads off
+and which path 5 previously reported as absent.</p>
+<p>Scope was checked BEFORE running: <code>pdf-structure</code> derives <code>doc_id</code> from the
+arXiv stamp while the directory is named from the filename, so a mismatch
+writes a new tree and orphans the old one (the <code>qou-cvx9</code> trap). All 18
+matched; exactly 18 dirs touched, no orphan.</p>
+<p><strong>Attribution is NOT all #167, and I checked rather than assumed.</strong> The pin
+also carried 172 commits, some touching heading inference. 16 of 18 gained
+exactly <code>sec-front-matter</code> and nothing else (that is #167 alone). Two
+exceptions: <code>bujack</code> 2->2 sections yet 2.5x text — both old sections started
+at p7, so the entire paper (34,032 chars) was dropped; #167 added it AND the
+newer platform rejected a bogus figure-caption mark. <code>arxiv-hep-th-0006111v2</code>
+5->7, where the extra is a further MIS-INFERRED heading.</p>
+<h2>Still open (do not close)</h2>
+<ol>
+<li><strong>Heading inference mis-locating.</strong> #167 stops the prefix-drop becoming
+data loss; it does not fix the inference. <code>arxiv-1304.4737v1</code> is the type
+case — TOC inferred CORRECTLY (six headings, "I Introduction" p2 through
+"References" p15) and only one located, the second-to-last.
+<code>arxiv-hep-th-0006111v2</code>'s section titles are formula fragments
+(<code>(zeta, {mu}) = zeta</code>). Not addressed here or upstream.</li>
+<li><strong>The other ~605 documents.</strong> Median retention 0.977, but that residual
+~2 % is the title/author/abstract block, which the same fix recovers
+(858-6,278 chars measured on three healthy controls). A 600-document diff
+and its own reviewable decision.</li>
+</ol>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10205 (DeTurck-Gluck <code>0406276v1</code>/<code>0510388v1</code> verified &#x26; wired) (<code>221f27296d7b303da28a5b787ae758e61e91b4bd</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

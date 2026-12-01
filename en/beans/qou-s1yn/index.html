@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECISION: 3 producers are dead by construction — deprecate, delete, or keep as tombstones? (qou-s1yn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s1yn",
+  "dcterms:title": "DECISION: 3 producers are dead by construction — deprecate, delete, or keep as tombstones?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:56:18Z",
+  "dcterms:modified": "2026-11-15T09:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s1yn--decision-3-producers-are-dead-by-construction-depr.md"
+  },
+  "dcterms:description": "## Three producers cannot run, and none can be repaired mechanically\n\nFound by cost-checking the `qou-tekx` \"merely stale\" bucket. All three now\n**fail with an honest message** instead of a bare crash; the disposition below\nis the owner's.\n\n### 1-2. `compound_binding_via_differences.py`, `neutron_error_diagnostic.py`\n\nBoth need `atomic-braid-mass-table.witness.json`, **deleted 2026-05-19 by commit\n`7f30a57924d` on an explicit owner directive** — *\"get rid of/fix what led you\nastray. it should be removed.\"* It was one of 11 legacy mass-compute artifacts\nremoved together **because they misled**: that witness carried the six-term\nformula at **24–54 % error** and an off-main commitSha, and agents were citing\nits values as canonical. Its producer was deleted in the same commit.\n\nThat commit repointed **two content files** to\n`canonical-mass-table-extended.witness.json`. It did not repoint the Python\nconsumers, and these are two of eight that still reference the removed name.\n\n**Repointing is structurally unavailable.** Both need the six-term decomposition\nfields (`term1_atomic_total` and siblings). Measured: `term1_atomic_total`,\n`term1` and `six_term` are **all absent** from the canonical witness, whose rows\ncarry a different schema entirely (`B_AME_MeV`, `err_ppb`, `knot_operators`, …).\nThat is not an oversight — both scripts **say so themselves**:\n*\"the resolved formula `M(K) = ρ_K·m_e·|tr_M(K)|` does not have an additive\nsix-term structure\"* and *\"All are legacy-only\"*.\n\nSo they are **dead by construction**: the only possible input was removed on\npurpose, and reconstructing it means resurrecting the 24–54 %-error table the\nowner ordered removed. **Do not do that.**\n\n### 3. `probes/lambda_scale_homflypt_skein_recursion_probe.py`\n\nImports `homflypt_borromean_at_az` from\n`lambda_scale_alt_g_skein_polynomial_direct`, which was moved to\n`_deprecated/strategy-spikes/` and then **deleted from there too**.\n`git ls-tree -r origin/main` returns no file of that name and the function is\ndefined in **no file on main**. The probe has been **unrunnable — not slow, not\nenv-dependent, unrunnable** — since that deletion, failing at import before a\nline of its own body runs.\n\n**Not repointable:** the function is gone, not moved. Reviving it means\nre-deriving the Borromean HOMFLYPT closed form, or recovering the deleted file\nand judging whether it was deleted for cause.\n\n## The decision\n\n| option | what it means | cost | risk | commits to |\n|---|---|---|---|---|\n| **A. keep as tombstones** (current state) | they stay, failing with a message naming the commit, the directive, and why no repoint exists | nil, done | a reader still finds three scripts that cannot run | nothing; reversible |\n| **B. move to `computations/_deprecated/`** | follows the repo's existing convention for retired compute | ~3 file moves + import checks | `_deprecated` is excluded from several audits, so they stop being counted | that they are retired, not merely broken |\n| **C. delete** | removes them | small | irreversible in effect; the diagnostic *intent* of `neutron_error_diagnostic` (localising an 8.3 % error gap) is lost | that the六-term line is closed for good |\n\n**Recommendation (my judgement, not a finding): B for 1–2, A for 3.** The two\nmass-table consumers are unambiguously retired by an owner directive, and\n`_deprecated/` is where the repo already puts that. The HOMFLYPT probe is\ndifferent — its input was deleted with no recorded rationale I could find, so\n\"retired\" is an assumption rather than a fact, and a tombstone keeps the\nquestion visible.\n\n**Default if nothing is decided:** state A holds for all three. They fail\nhonestly, cost nothing, and mislead no one.\n\n## 2026-11-15 — decided and implemented (owner: \"s1yn per recommendation\")\n\n- **1-2 → B.** `compound_binding_via_differences.py` and `neutron_error_diagnostic.py`,\n  with their witnesses and `script-qa/neutron_error_diagnostic.script-qa.json`, are\n  parked byte-identical on the store branch `cat/cat-harness/fsh-guts` under\n  `fsh-guts/deprecated/computations/` (commit `b48da959ae8`, same layout as the\n  2026-10-10 cut-over, bean `qou-6u3n`) and removed from main. Read them with\n  `scripts/mount-fsh-guts.sh`.\n- **3 → A.** `probes/lambda_scale_homflypt_skein_recursion_probe.py` stays on main as a\n  tombstone; its deleted input has no recorded rationale, so the question stays visible.\n\nA fourth script with the same deleted input, `audits/deuteron_delta_i_audit.py`, was\nnot in this bean. Owner chose option C for it the same day: rewritten as a probe of\nΔ_I(D) = tr_M(D)/(tr_M(p)·tr_M(n)) = 0.50823 = z_D + d_pn on canonical traces."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-s1yn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DECISION: 3 producers are dead by construction — deprecate, delete, or keep as tombstones?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s1yn--decision-3-producers-are-dead-by-construction-depr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s1yn--decision-3-producers-are-dead-by-construction-depr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-s1yn</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:56:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T09:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Three producers cannot run, and none can be repaired mechanically</h2>
+<p>Found by cost-checking the <code>qou-tekx</code> "merely stale" bucket. All three now
+<strong>fail with an honest message</strong> instead of a bare crash; the disposition below
+is the owner's.</p>
+<h3>1-2. <code>compound_binding_via_differences.py</code>, <code>neutron_error_diagnostic.py</code></h3>
+<p>Both need <code>atomic-braid-mass-table.witness.json</code>, <strong>deleted 2026-05-19 by commit
+<code>7f30a57924d</code> on an explicit owner directive</strong> — <em>"get rid of/fix what led you
+astray. it should be removed."</em> It was one of 11 legacy mass-compute artifacts
+removed together <strong>because they misled</strong>: that witness carried the six-term
+formula at <strong>24–54 % error</strong> and an off-main commitSha, and agents were citing
+its values as canonical. Its producer was deleted in the same commit.</p>
+<p>That commit repointed <strong>two content files</strong> to
+<code>canonical-mass-table-extended.witness.json</code>. It did not repoint the Python
+consumers, and these are two of eight that still reference the removed name.</p>
+<p><strong>Repointing is structurally unavailable.</strong> Both need the six-term decomposition
+fields (<code>term1_atomic_total</code> and siblings). Measured: <code>term1_atomic_total</code>,
+<code>term1</code> and <code>six_term</code> are <strong>all absent</strong> from the canonical witness, whose rows
+carry a different schema entirely (<code>B_AME_MeV</code>, <code>err_ppb</code>, <code>knot_operators</code>, …).
+That is not an oversight — both scripts <strong>say so themselves</strong>:
+<em>"the resolved formula <code>M(K) = ρ_K·m_e·|tr_M(K)|</code> does not have an additive
+six-term structure"</em> and <em>"All are legacy-only"</em>.</p>
+<p>So they are <strong>dead by construction</strong>: the only possible input was removed on
+purpose, and reconstructing it means resurrecting the 24–54 %-error table the
+owner ordered removed. <strong>Do not do that.</strong></p>
+<h3>3. <code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code></h3>
+<p>Imports <code>homflypt_borromean_at_az</code> from
+<code>lambda_scale_alt_g_skein_polynomial_direct</code>, which was moved to
+<code>_deprecated/strategy-spikes/</code> and then <strong>deleted from there too</strong>.
+<code>git ls-tree -r origin/main</code> returns no file of that name and the function is
+defined in <strong>no file on main</strong>. The probe has been <strong>unrunnable — not slow, not
+env-dependent, unrunnable</strong> — since that deletion, failing at import before a
+line of its own body runs.</p>
+<p><strong>Not repointable:</strong> the function is gone, not moved. Reviving it means
+re-deriving the Borromean HOMFLYPT closed form, or recovering the deleted file
+and judging whether it was deleted for cause.</p>
+<h2>The decision</h2>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>what it means</th>
+<th>cost</th>
+<th>risk</th>
+<th>commits to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. keep as tombstones</strong> (current state)</td>
+<td>they stay, failing with a message naming the commit, the directive, and why no repoint exists</td>
+<td>nil, done</td>
+<td>a reader still finds three scripts that cannot run</td>
+<td>nothing; reversible</td>
+</tr>
+<tr>
+<td><strong>B. move to <code>computations/_deprecated/</code></strong></td>
+<td>follows the repo's existing convention for retired compute</td>
+<td>~3 file moves + import checks</td>
+<td><code>_deprecated</code> is excluded from several audits, so they stop being counted</td>
+<td>that they are retired, not merely broken</td>
+</tr>
+<tr>
+<td><strong>C. delete</strong></td>
+<td>removes them</td>
+<td>small</td>
+<td>irreversible in effect; the diagnostic <em>intent</em> of <code>neutron_error_diagnostic</code> (localising an 8.3 % error gap) is lost</td>
+<td>that the六-term line is closed for good</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation (my judgement, not a finding): B for 1–2, A for 3.</strong> The two
+mass-table consumers are unambiguously retired by an owner directive, and
+<code>_deprecated/</code> is where the repo already puts that. The HOMFLYPT probe is
+different — its input was deleted with no recorded rationale I could find, so
+"retired" is an assumption rather than a fact, and a tombstone keeps the
+question visible.</p>
+<p><strong>Default if nothing is decided:</strong> state A holds for all three. They fail
+honestly, cost nothing, and mislead no one.</p>
+<h2>2026-11-15 — decided and implemented (owner: "s1yn per recommendation")</h2>
+<ul>
+<li><strong>1-2 → B.</strong> <code>compound_binding_via_differences.py</code> and <code>neutron_error_diagnostic.py</code>,
+with their witnesses and <code>script-qa/neutron_error_diagnostic.script-qa.json</code>, are
+parked byte-identical on the store branch <code>cat/cat-harness/fsh-guts</code> under
+<code>fsh-guts/deprecated/computations/</code> (commit <code>b48da959ae8</code>, same layout as the
+2026-10-10 cut-over, bean <code>qou-6u3n</code>) and removed from main. Read them with
+<code>scripts/mount-fsh-guts.sh</code>.</li>
+<li><strong>3 → A.</strong> <code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code> stays on main as a
+tombstone; its deleted input has no recorded rationale, so the question stays visible.</li>
+</ul>
+<p>A fourth script with the same deleted input, <code>audits/deuteron_delta_i_audit.py</code>, was
+not in this bean. Owner chose option C for it the same day: rewritten as a probe of
+Δ_I(D) = tr_M(D)/(tr_M(p)·tr_M(n)) = 0.50823 = z_D + d_pn on canonical traces.</p>
+
+</section>
+</body>
+</html>

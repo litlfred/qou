@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5wq0",
+  "dcterms:title": "W2: Kashaev-point sign analysis + numeric rate probe -> 4G (feasibility gate for the bricks)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-27T02:53:05Z",
+  "dcterms:modified": "2026-08-02T08:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5wq0--w2-kashaev-point-sign-analysis-numeric-rate-probe.md"
+  },
+  "dcterms:description": "DONE (PR #4400). Verdict: b>=2 chains at odd N have |J| = N^b (sum_k\nS_{M,k})^{c+d} EXACTLY (phase-free positive sum) -> elementary 1D\nsqueeze on W_{0,2,1,0}, target 4G. b=1 W-link needs vdV Lemma 4\nGaussian non-cancellation -> deferred/conditional-class. Rate probe:\nchain fit 3.66396 vs 4G (err 9.3e-5). Full route doc:\ndocs/audits/2026-08-02-whitehead-chain-positive-sum-route.md"
+}

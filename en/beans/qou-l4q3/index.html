@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: qbeta_habiro_integrality_kill_test's hardcoded N3_WITNESS_* constants are stale (qou-l4q3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l4q3",
+  "dcterms:title": "GAP: qbeta_habiro_integrality_kill_test's hardcoded N3_WITNESS_* constants are stale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:43:39Z",
+  "dcterms:modified": "2026-09-06T12:40:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l4q3--gap-qbeta-habiro-integrality-kill-tests-hardcoded.md"
+  },
+  "dcterms:description": "Re-running `qbeta_habiro_integrality_kill_test` (one of the `qou-tekx` \"merely\nstale\" 11) **flips three of its six assertions from passed to FAILED**, with\nvalues moving 41–59 orders of magnitude:\n\n    b_matches_N3_witness            1.8111358157653425e-71  -> 2.280110649365846e-12\n    QN2_matches_N3_witness         -8.656884150198534e-52   -> 0.00047030329121502756\n    c3_matches_N3_witness_additive -6.568668276257924e-44   -> -972.0518295477506\n\n**This is not a pin shift** — 11.5 ppb cannot do that.\n\n**The split is diagnostic.** The three assertions that still PASS are the\nself-contained symbolic ones (`b_squared_three_forms_agree_symbolically` 1.0,\n`basis_invariance_h_hbar_verified` 1.0,\n`bare_alpha4_equals_minus_three_quarters_exact` −0.75). **All three that fail\nare the `*_matches_N3_witness` cross-checks.** So the producer's own\nmathematics is intact; what has moved is its agreement with an external\nreference.\n\n**Mechanism:** those references are **hardcoded constants** in the script —\n`N3_WITNESS_B`, `N3_WITNESS_QN2`, `N3_WITNESS_C3` — frozen from the N3 producer\nchain as it stood on 2026-07-11, while the script computes that chain live at\nthe current anchor. Same frozen-companion shape as\n`keystone_wrt_schurweyl_plancherel_4count_probe` (bean `qou-tekx`).\n`scriptHash` has also moved `bb3c24b120f2` → `a3a021205a8d`, so the script\nitself changed since the witness was written.\n\n**The producer is not defective — it is correctly detecting that its frozen\nreferences are stale.** The guard is working.\n\n**The failing witness was NOT committed.** Refreshing the three constants means\nrunning the N3 chain and adopting its current values, which moves numbers and\nneeds its own diff; do not do it as an idle refresh.\n\nNote the upstream was corrected in `126edfa8929` (\"a float64 q_0 in the Habiro\nwitness — the gate went RED, fixed at the producer\"), which is a plausible\nproximate cause but is **not** established here as the whole of it, since the\nscript changed too.\n\n\n## Independently reproduced 2026-09-06, and a second staleness alongside it\n\nHit this while draining bucket B of the raw-float64 backlog (`qou-r47m`). A\nfresh run of the **unmodified** producer on `main` reproduces all three\nfailures with the same deltas — `b_matches_N3_witness` 2.28e-12,\n`QN2_matches_N3_witness` 0.00047, `c3_matches_N3_witness_additive` 972.0\nagainst tolerances of 1e-25 / 1e-25 / 1e-20 — so this is not container drift\nand not the pin.\n\n**Second staleness, not previously recorded here:** the committed witness is\nalso stale in its raw-float64 count. `raw-float64-baseline.json` carries\n**241** for it; a fresh run writes **323**. So the file on `main` is behind its\nown producer in two independent dimensions at once.\n\n**Consequence for a precision drain, which is why this bean blocked one.** The\nproducer's `sigma_exp` / `sigma_anchor` / `dist_to_Z` / `dist_to_ZSqrt3` rows\nand its `empirical_c3` block route cleanly through `fmt` — that patch takes it\n**241 -> 15** (the residue is the `ASSERTIONS` tuples). But landing the drain\nmeans committing a regenerated witness whose `allPassed` flips **True ->\nFalse**, i.e. burying a substantive assertion regression inside a\nserialization commit. Held back deliberately; the drain is ready and should\nland *after* this bean, not before, so the flip is reviewed on its own terms.\n\nThe honest reading of `main` today: this witness asserts `allPassed: true` for\nthree cross-checks its own producer fails.\n\n\n## RESOLVED 2026-09-06 — root cause is an ANCHOR MISMATCH, not stale copies alone\n\nThe frozen-constants diagnosis above is right about the mechanism and\nincomplete about the cause. Measured from primary sources:\n\n**The N3 witness this probe cross-checks against is PROTON-pinned; the probe\nwas comparing its MUON chain to it.** `q-beta-operator-valued-N3.witness.json`\nmoved to the experimental pin under the 2026-08-07 owner directive and this\nprobe never followed. That is the layer straddle AGENTS.md forbids, sitting\ninside a cross-check.\n\nDecisive measurement — the probe's own `chain()` against the committed N3\nwitness, at 60 dps:\n\n| quantity | at the muon anchor | at the proton anchor |\n|---|---|---|\n| `b` | 3.44e-10 | **1.6e-61** |\n| `QN2` | -2.38e-8 | **-8.7e-52** |\n| `c3` | 0.0497 | **-2.3e-43** |\n\nSo the probe's chain reproduces that witness *exactly* at proton and misses at\nmuon by the μ–p separation. The three \"failures\" were one root cause.\n\n**And the frozen literals were a THIRD anchor.** `b` at the *retired*\nself-certified muon pin is `0.86758406730714238696`, matching the frozen\n`N3_WITNESS_B` to **5.3e-19** — so the constants were snapshotted from the\nchain at a pin that has since been retired twice over. Three vintages of \"the\nmuon q₀\" were in play at once, which is exactly the trap\n`muon_pin_three_values_probe` exists to name.\n\n**Fix (both halves).** Cross-checks now compare `CH[\"proton\"]`, and the three\nreference values are **read from the committed N3 witness at run time** instead\nof frozen as literals — a copy cannot track its source, which is what let this\ngo stale silently.\n\n**No tolerance was widened.** The floors are unchanged at 1e-25 / 1e-25 /\n1e-20 and the residuals clear them by 20+ orders of magnitude: 5.43e-71,\n8.66e-52, 2.33e-43. All 6 assertions pass.\n\n**The bean's own reading was correct and worth keeping**: *\"the producer is not\ndefective — it is correctly detecting that its frozen references are stale.\"*\nThe guard did its job for two months; what was missing was the anchor.\n\nThe drain this blocked is landed with it: **241 -> 0** raw-float64 fields."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-l4q3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: qbeta_habiro_integrality_kill_test's hardcoded N3_WITNESS_* constants are stale</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l4q3--gap-qbeta-habiro-integrality-kill-tests-hardcoded.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l4q3--gap-qbeta-habiro-integrality-kill-tests-hardcoded.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-l4q3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:43:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-06T12:40:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Re-running <code>qbeta_habiro_integrality_kill_test</code> (one of the <code>qou-tekx</code> "merely
+stale" 11) <strong>flips three of its six assertions from passed to FAILED</strong>, with
+values moving 41–59 orders of magnitude:</p>
+<pre><code>b_matches_N3_witness            1.8111358157653425e-71  -> 2.280110649365846e-12
+QN2_matches_N3_witness         -8.656884150198534e-52   -> 0.00047030329121502756
+c3_matches_N3_witness_additive -6.568668276257924e-44   -> -972.0518295477506
+</code></pre>
+<p><strong>This is not a pin shift</strong> — 11.5 ppb cannot do that.</p>
+<p><strong>The split is diagnostic.</strong> The three assertions that still PASS are the
+self-contained symbolic ones (<code>b_squared_three_forms_agree_symbolically</code> 1.0,
+<code>basis_invariance_h_hbar_verified</code> 1.0,
+<code>bare_alpha4_equals_minus_three_quarters_exact</code> −0.75). <strong>All three that fail
+are the <code>*_matches_N3_witness</code> cross-checks.</strong> So the producer's own
+mathematics is intact; what has moved is its agreement with an external
+reference.</p>
+<p><strong>Mechanism:</strong> those references are <strong>hardcoded constants</strong> in the script —
+<code>N3_WITNESS_B</code>, <code>N3_WITNESS_QN2</code>, <code>N3_WITNESS_C3</code> — frozen from the N3 producer
+chain as it stood on 2026-07-11, while the script computes that chain live at
+the current anchor. Same frozen-companion shape as
+<code>keystone_wrt_schurweyl_plancherel_4count_probe</code> (bean <code>qou-tekx</code>).
+<code>scriptHash</code> has also moved <code>bb3c24b120f2</code> → <code>a3a021205a8d</code>, so the script
+itself changed since the witness was written.</p>
+<p><strong>The producer is not defective — it is correctly detecting that its frozen
+references are stale.</strong> The guard is working.</p>
+<p><strong>The failing witness was NOT committed.</strong> Refreshing the three constants means
+running the N3 chain and adopting its current values, which moves numbers and
+needs its own diff; do not do it as an idle refresh.</p>
+<p>Note the upstream was corrected in <code>126edfa8929</code> ("a float64 q_0 in the Habiro
+witness — the gate went RED, fixed at the producer"), which is a plausible
+proximate cause but is <strong>not</strong> established here as the whole of it, since the
+script changed too.</p>
+<h2>Independently reproduced 2026-09-06, and a second staleness alongside it</h2>
+<p>Hit this while draining bucket B of the raw-float64 backlog (<code>qou-r47m</code>). A
+fresh run of the <strong>unmodified</strong> producer on <code>main</code> reproduces all three
+failures with the same deltas — <code>b_matches_N3_witness</code> 2.28e-12,
+<code>QN2_matches_N3_witness</code> 0.00047, <code>c3_matches_N3_witness_additive</code> 972.0
+against tolerances of 1e-25 / 1e-25 / 1e-20 — so this is not container drift
+and not the pin.</p>
+<p><strong>Second staleness, not previously recorded here:</strong> the committed witness is
+also stale in its raw-float64 count. <code>raw-float64-baseline.json</code> carries
+<strong>241</strong> for it; a fresh run writes <strong>323</strong>. So the file on <code>main</code> is behind its
+own producer in two independent dimensions at once.</p>
+<p><strong>Consequence for a precision drain, which is why this bean blocked one.</strong> The
+producer's <code>sigma_exp</code> / <code>sigma_anchor</code> / <code>dist_to_Z</code> / <code>dist_to_ZSqrt3</code> rows
+and its <code>empirical_c3</code> block route cleanly through <code>fmt</code> — that patch takes it
+<strong>241 -> 15</strong> (the residue is the <code>ASSERTIONS</code> tuples). But landing the drain
+means committing a regenerated witness whose <code>allPassed</code> flips <strong>True ->
+False</strong>, i.e. burying a substantive assertion regression inside a
+serialization commit. Held back deliberately; the drain is ready and should
+land <em>after</em> this bean, not before, so the flip is reviewed on its own terms.</p>
+<p>The honest reading of <code>main</code> today: this witness asserts <code>allPassed: true</code> for
+three cross-checks its own producer fails.</p>
+<h2>RESOLVED 2026-09-06 — root cause is an ANCHOR MISMATCH, not stale copies alone</h2>
+<p>The frozen-constants diagnosis above is right about the mechanism and
+incomplete about the cause. Measured from primary sources:</p>
+<p><strong>The N3 witness this probe cross-checks against is PROTON-pinned; the probe
+was comparing its MUON chain to it.</strong> <code>q-beta-operator-valued-N3.witness.json</code>
+moved to the experimental pin under the 2026-08-07 owner directive and this
+probe never followed. That is the layer straddle AGENTS.md forbids, sitting
+inside a cross-check.</p>
+<p>Decisive measurement — the probe's own <code>chain()</code> against the committed N3
+witness, at 60 dps:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>at the muon anchor</th>
+<th>at the proton anchor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b</code></td>
+<td>3.44e-10</td>
+<td><strong>1.6e-61</strong></td>
+</tr>
+<tr>
+<td><code>QN2</code></td>
+<td>-2.38e-8</td>
+<td><strong>-8.7e-52</strong></td>
+</tr>
+<tr>
+<td><code>c3</code></td>
+<td>0.0497</td>
+<td><strong>-2.3e-43</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the probe's chain reproduces that witness <em>exactly</em> at proton and misses at
+muon by the μ–p separation. The three "failures" were one root cause.</p>
+<p><strong>And the frozen literals were a THIRD anchor.</strong> <code>b</code> at the <em>retired</em>
+self-certified muon pin is <code>0.86758406730714238696</code>, matching the frozen
+<code>N3_WITNESS_B</code> to <strong>5.3e-19</strong> — so the constants were snapshotted from the
+chain at a pin that has since been retired twice over. Three vintages of "the
+muon q₀" were in play at once, which is exactly the trap
+<code>muon_pin_three_values_probe</code> exists to name.</p>
+<p><strong>Fix (both halves).</strong> Cross-checks now compare <code>CH["proton"]</code>, and the three
+reference values are <strong>read from the committed N3 witness at run time</strong> instead
+of frozen as literals — a copy cannot track its source, which is what let this
+go stale silently.</p>
+<p><strong>No tolerance was widened.</strong> The floors are unchanged at 1e-25 / 1e-25 /
+1e-20 and the residuals clear them by 20+ orders of magnitude: 5.43e-71,
+8.66e-52, 2.33e-43. All 6 assertions pass.</p>
+<p><strong>The bean's own reading was correct and worth keeping</strong>: <em>"the producer is not
+defective — it is correctly detecting that its frozen references are stale."</em>
+The guard did its job for two months; what was missing was the anchor.</p>
+<p>The drain this blocked is landed with it: <strong>241 -> 0</strong> raw-float64 fields.</p>
+
+</section>
+</body>
+</html>

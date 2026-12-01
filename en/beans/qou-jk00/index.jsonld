@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jk00",
+  "dcterms:title": "Session: 3-front — abstract Ocneanu cyclicity (1) + F3/F1 Mathlib-infra builds (2,3)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-19T17:13:51Z",
+  "dcterms:modified": "2026-07-19T17:13:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jk00--session-3-front-abstract-ocneanu-cyclicity-1-f3f1.md"
+  },
+  "dcterms:description": ""
+}

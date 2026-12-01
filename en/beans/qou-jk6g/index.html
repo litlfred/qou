@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3: L at braid/framing level + check L=0 on a single quark (qou-jk6g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jk6g",
+  "dcterms:title": "V3: L at braid/framing level + check L=0 on a single quark",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T18:23:24Z",
+  "dcterms:modified": "2026-11-29T10:24:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-h0zz/",
+      "dcterms:identifier": "qou-h0zz",
+      "dcterms:title": "V6: braid words per chiral fermion -- the actual blocker for T(t)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jk6g--v3-l-at-braidframing-level-check-l0-on-a-single-qu.md"
+  },
+  "dcterms:description": "Follows LeptonNumberCarrierChirality.lean: L cannot factor through the UNFRAMED\nknot type (mirror must move the carrier; unknot is amphichiral). Corpus already\nworks at braid level -- AntiparticleCrossingReversalContext's mirror is\nsigma_i -> sigma_i^-1 on BRAID WORDS and records that the mirror preserves the\nknot type. So define L on braid words / framed objects and check it returns 0 on\na single quark (the B-L = 1/3 quark row currently has nothing behind it -- the\ncorpus's L table lists only leptons, 'hadrons L=0' is prose).\nBLOCKED BY V2: if L needs framing while Y needs framing-independence, they cannot\nbe the same datum.\n\n\n## Correction 2026-10-10 — this bean's recorded blocker was DISSOLVED two months ago\n\nIts last line reads:\n\n> BLOCKED BY V2: if L needs framing while Y needs framing-independence, they\n> cannot be the same datum.\n\n**`qou-h0zz`'s 2026-08-10 result addresses exactly that, and says so in as many\nwords:**\n\n> KEY CONSEQUENCE for the writhe-independence tension: `L = sign(w)` is\n> writhe-DEPENDENT, and that is FINE. `Y = B − L` still does not factor through\n> `w` because `B` varies at fixed `w`. So the \"second invariant independent of\n> the writhe\" is **B** (μ̄₁₂₃), NOT L. **The apparent L-needs-framing vs\n> Y-needs-independence collision dissolves:** L needs the BRAID WORD (which\n> carries writhe), not a free framing datum.\n\nSo the stated blocker is not a blocker: nothing requires `L` and `Y` to be the\nsame datum, and `L` never needed a *free framing* — only the braid word, which\nalready carries the writhe. Two months of this bean reading as blocked on a\ntension the corpus had resolved.\n\n**And `qou-h0zz` supplies this bean's own ask as a candidate**, which the body\nasks for and does not know exists:\n\n> CANDIDATE FOUND: `L(β) = sign(writhe(β))`, parameter-free, matches **6/6**\n> corpus rows (both leptons, both antileptons, baryon, gluon unit).\n\nThat is `L` defined **on braid words**, which is precisely what this bean's\ntitle asks for (\"V3: L at braid/framing level\"). It is in the Lean:\n`leptonNumber (β : BraidWord) : ℤ := Int.sign (writhe β)`\n(`ChiralFermionBraidWords.lean:100`).\n\n### So what is actually left — and the title's second half is where it lives\n\nThe title asks two things. The first (\"L at braid/framing level\") is **done**.\nThe second — **\"check L = 0 on a single quark\"** — is **not**, and it is\nblocked, but for a different reason than recorded:\n\n- `L = sign(writhe)`, so `L = 0` ⟺ `writhe = 0`. The check is therefore the\n  question *\"is the quark braid word writhe-balanced?\"*\n- **There is no quark braid word.** `qou-h0zz` caveat 2, verbatim: *\"The QUARK\n  braid word is still NOT in the corpus; `w = 0` is ASSUMED (motivated by the\n  gluon unit being writhe-balanced). **Every quark row rests on it.**\"*\n\nSo the honest blocker is `htw2` / `qou-h0zz` (no per-chiral-fermion braid word),\nnot V2's framing tension. Re-pointed: `blocked-by qou-h0zz`.\n\n**And the body's own premise is now the sharp part.** It says *\"the B−L = 1/3\nquark row currently has nothing behind it — the corpus's L table lists only\nleptons, 'hadrons L = 0' is prose.\"* With `L = sign(writhe)` in hand, that row\nrests on an **assumed** `w = 0` for a word that does not exist — so it is worse\nthan \"nothing behind it\": it has an assumption standing in for the object.\n\nAlso carried forward, since it constrains any fix: `L` cannot factor through the\n**unframed** knot type (`LeptonNumberCarrierChirality.lean` — the mirror must\nmove the carrier and the unknot is amphichiral), and `L = sign(writhe)` respects\nthat, since `ν = σ₁¹` and `ν̄ = σ₁⁻¹` are different braid words with `w = ±1`\nthat both close to the unknot.\n\n**Not a closure** — `sign()` is still a choice of function, not derived\n(`qou-h0zz` caveat 1). Tagged `8f-open`.\n\n## Implementation Note (PR #8229)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-jk6g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>V3: L at braid/framing level + check L=0 on a single quark</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jk6g--v3-l-at-braidframing-level-check-l0-on-a-single-qu.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jk6g--v3-l-at-braidframing-level-check-l0-on-a-single-qu.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jk6g</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-h0zz/">V6: braid words per chiral fermion -- the actual blocker for T(t)</a> <code>qou-h0zz</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T18:23:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follows LeptonNumberCarrierChirality.lean: L cannot factor through the UNFRAMED
+knot type (mirror must move the carrier; unknot is amphichiral). Corpus already
+works at braid level -- AntiparticleCrossingReversalContext's mirror is
+sigma_i -> sigma_i^-1 on BRAID WORDS and records that the mirror preserves the
+knot type. So define L on braid words / framed objects and check it returns 0 on
+a single quark (the B-L = 1/3 quark row currently has nothing behind it -- the
+corpus's L table lists only leptons, 'hadrons L=0' is prose).
+BLOCKED BY V2: if L needs framing while Y needs framing-independence, they cannot
+be the same datum.</p>
+<h2>Correction 2026-10-10 — this bean's recorded blocker was DISSOLVED two months ago</h2>
+<p>Its last line reads:</p>
+<blockquote>
+<p>BLOCKED BY V2: if L needs framing while Y needs framing-independence, they
+cannot be the same datum.</p>
+</blockquote>
+<p><strong><code>qou-h0zz</code>'s 2026-08-10 result addresses exactly that, and says so in as many
+words:</strong></p>
+<blockquote>
+<p>KEY CONSEQUENCE for the writhe-independence tension: <code>L = sign(w)</code> is
+writhe-DEPENDENT, and that is FINE. <code>Y = B − L</code> still does not factor through
+<code>w</code> because <code>B</code> varies at fixed <code>w</code>. So the "second invariant independent of
+the writhe" is <strong>B</strong> (μ̄₁₂₃), NOT L. <strong>The apparent L-needs-framing vs
+Y-needs-independence collision dissolves:</strong> L needs the BRAID WORD (which
+carries writhe), not a free framing datum.</p>
+</blockquote>
+<p>So the stated blocker is not a blocker: nothing requires <code>L</code> and <code>Y</code> to be the
+same datum, and <code>L</code> never needed a <em>free framing</em> — only the braid word, which
+already carries the writhe. Two months of this bean reading as blocked on a
+tension the corpus had resolved.</p>
+<p><strong>And <code>qou-h0zz</code> supplies this bean's own ask as a candidate</strong>, which the body
+asks for and does not know exists:</p>
+<blockquote>
+<p>CANDIDATE FOUND: <code>L(β) = sign(writhe(β))</code>, parameter-free, matches <strong>6/6</strong>
+corpus rows (both leptons, both antileptons, baryon, gluon unit).</p>
+</blockquote>
+<p>That is <code>L</code> defined <strong>on braid words</strong>, which is precisely what this bean's
+title asks for ("V3: L at braid/framing level"). It is in the Lean:
+<code>leptonNumber (β : BraidWord) : ℤ := Int.sign (writhe β)</code>
+(<code>ChiralFermionBraidWords.lean:100</code>).</p>
+<h3>So what is actually left — and the title's second half is where it lives</h3>
+<p>The title asks two things. The first ("L at braid/framing level") is <strong>done</strong>.
+The second — <strong>"check L = 0 on a single quark"</strong> — is <strong>not</strong>, and it is
+blocked, but for a different reason than recorded:</p>
+<ul>
+<li><code>L = sign(writhe)</code>, so <code>L = 0</code> ⟺ <code>writhe = 0</code>. The check is therefore the
+question <em>"is the quark braid word writhe-balanced?"</em></li>
+<li><strong>There is no quark braid word.</strong> <code>qou-h0zz</code> caveat 2, verbatim: <em>"The QUARK
+braid word is still NOT in the corpus; <code>w = 0</code> is ASSUMED (motivated by the
+gluon unit being writhe-balanced). <strong>Every quark row rests on it.</strong>"</em></li>
+</ul>
+<p>So the honest blocker is <code>htw2</code> / <code>qou-h0zz</code> (no per-chiral-fermion braid word),
+not V2's framing tension. Re-pointed: <code>blocked-by qou-h0zz</code>.</p>
+<p><strong>And the body's own premise is now the sharp part.</strong> It says <em>"the B−L = 1/3
+quark row currently has nothing behind it — the corpus's L table lists only
+leptons, 'hadrons L = 0' is prose."</em> With <code>L = sign(writhe)</code> in hand, that row
+rests on an <strong>assumed</strong> <code>w = 0</code> for a word that does not exist — so it is worse
+than "nothing behind it": it has an assumption standing in for the object.</p>
+<p>Also carried forward, since it constrains any fix: <code>L</code> cannot factor through the
+<strong>unframed</strong> knot type (<code>LeptonNumberCarrierChirality.lean</code> — the mirror must
+move the carrier and the unknot is amphichiral), and <code>L = sign(writhe)</code> respects
+that, since <code>ν = σ₁¹</code> and <code>ν̄ = σ₁⁻¹</code> are different braid words with <code>w = ±1</code>
+that both close to the unknot.</p>
+<p><strong>Not a closure</strong> — <code>sign()</code> is still a choice of function, not derived
+(<code>qou-h0zz</code> caveat 1). Tagged <code>8f-open</code>.</p>
+<h2>Implementation Note (PR #8229)</h2>
+<ul>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean</code> and <code>computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py</code> (witness <code>computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json</code>, <code>f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

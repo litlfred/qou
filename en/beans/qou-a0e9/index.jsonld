@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a0e9",
+  "dcterms:title": "Session: na-Stokes path-ordering resolves dilog Part-B MQ1 + curvature route to -pi^2/3",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-26T12:23:35Z",
+  "dcterms:modified": "2026-07-26T12:23:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a0e9--session-na-stokes-path-ordering-resolves-dilog-par.md"
+  },
+  "dcterms:description": ""
+}

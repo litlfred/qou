@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fook",
+  "dcterms:title": "Numerical probe: can S=Im V_41(u(q0)) reproduce the sign-flip (S_mu>0>S_proton) under #3773's surviving u-constraint (one component crosses 0 linearly at q*, other anchor-const)? derive-or-refute the channel identity, honest scope-(a)/(b)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T20:31:56Z",
+  "dcterms:modified": "2026-07-26T20:54:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fook--numerical-probe-can-sim-v-41uq0-reproduce-the-sign.md"
+  },
+  "dcterms:description": ""
+}

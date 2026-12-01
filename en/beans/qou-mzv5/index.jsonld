@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mzv5",
+  "dcterms:title": "CITE: library/0803219 (Murakami, Introduction to the Volume Conjecture) is held but unregistered — M — qou-ic22 has no key to cite",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:04:09Z",
+  "dcterms:modified": "2026-11-15T13:27:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mzv5--cite-library0803219-murakami-introduction-to-the-v.md"
+  },
+  "dcterms:description": "**Class M — held, greppable, and unciteable because it has no key.**\n\n`library/0803219/` is **Murakami, Hitoshi, *An introduction to the volume\nconjecture and its generalizations*, Acta Mathematica Vietnamica** (the `INDEX.md`\nrow reads \"ACTA MATHEMATICA VIETNAMICA 219 AN INTRODUCTION TO THE VOLUME\nCONJECTURE AND ITS GENERALIZATIONS\"). It is ingested with sections\n(`1 Preliminaries`, `1.1 colored Jones polynomial`, `1.2 SL(2,C) character\nvariety`, `1.3 Volume and the Chern–Simons invariant`, …) and is greppable:\n`Murakami` 16 section files, `colored Jones` 10, `simplicial volume` 2,\n`Gromov norm` 1.\n\n**`grep -n \"0803219\" content/schema/references.ts` returns nothing.** The document\nis held and has no `ref()` entry, so nothing in the corpus can cite it — the same\nclass as the `milnor1982` case, whose own note records *\"the library held this\npaper unlinked, so it read as an unregistered document\"*.\n\n**Where it bites.** Bean `qou-ic22` (*\"KVC DISCHARGE: cite Murakami 3.3 per-knot\nfor 4_1 Borromean 5_2 6_2 torus/Hopf — the anchors are all PROVED, this is\nbookkeeping\"*, `todo`, parent `qou-9ot5`, empty body) is a locator task against\n**§3.3 of this survey**, and there is no key to write. It is also the natural\nsurvey-level companion at every `[murakami-murakami2001]` site, which matters\nbecause that primary is **not held** (sibling bean).\n\n**Fix:** add a `ref()` entry with `library: { docId: \"0803219\", dir:\n\"library/0803219\", … }`. Check the `INDEX.md` row's mangled title against the PDF\nfirst — the extractor has taken page furniture as title elsewhere in this library\n(`thurston1978`'s note records exactly that failure).\n\n**Do not assume this is the only one.** This was found incidentally; a systematic\n`library/<docId>` ↔ `references.ts library.docId` reconciliation was NOT run.\n`references.ts` has 828 entries of which **394 carry a `docId`**, against **576\nlibrary directories** — the residual is unmeasured and includes duplicates, so the\ngap is not simply 182.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\nDone 2026-11-15 on branch claude/library-reingest-kg-2026-11-15: key `murakami2008-acta-vietnam` (Acta Math. Vietnam. 33(3), 219-253, 2008) registered against library/0803219/, metadata from the PDF's page 1. qou-ic22 can now cite it."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8jf3",
+  "dcterms:title": "S1: infinitesimal calculus infra — Infinitesimal/Finite predicates in a generic LinearOrderedField + closure lemmas (add, mul-by-finite)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T17:32:38Z",
+  "dcterms:modified": "2026-07-24T20:37:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ohre/",
+    "dcterms:identifier": "qou-ohre",
+    "dcterms:title": "Session: surreal enstrophy — build Ω(1−ε) ∈ \\U0001D40D\\U0001D428 from the q-NS spectral tower (close half of B2)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8jf3--s1-infinitesimal-calculus-infra-infinitesimalfinit.md"
+  },
+  "dcterms:description": ""
+}

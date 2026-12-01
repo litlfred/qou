@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>main is RED on staleness-gates.sh — 3 gates, invisible because --changed was skipping (qou-p8lx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p8lx",
+  "dcterms:title": "main is RED on staleness-gates.sh — 3 gates, invisible because --changed was skipping",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T21:04:36Z",
+  "dcterms:modified": "2026-08-28T15:06:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p8lx--main-is-red-on-staleness-gatessh-3-gates-invisible.md"
+  },
+  "dcterms:description": "Found on PR #5474 immediately after fixing the `--changed` predicate\n(qou-s2gm defect 1) so the script actually examines committed work.\n\nMEASURED on a pristine origin/main worktree, full run (not --changed):\n\n  git worktree add --detach /tmp/mainwt origin/main\n  (cd /tmp/mainwt && bash scripts/staleness-gates.sh)   -> exit 1\n\n  RED: scriptHash + upstream drift\n       q0 constant staleness\n       qou-mass vendor mirror\n  ADVISORY: dependency coverage\n\nIdentical set on the #5474 branch, so these are INHERITED, not caused by\nthat branch. Attribution is by measurement on a clean worktree, not by\nassertion.\n\n## Why this was invisible\n\n`scripts/staleness-gates.sh --changed` collected its relevant-file set from\n`git diff --name-only HEAD` + `--cached` + `ls-files --others` — the working\ntree only. Once a change is committed the set is empty, so it printed\n\"no witness or computations/ script touched — skipped\" and exited 0.\nAGENTS.md tells every agent to commit early and often, so that is the\ncommon case. The gate has been red for an unknown length of time with\nnothing reporting it.\n\nDISTINCT FROM qou-mnrd, which tracks main being red on the raw-float64\nratchet (a precision-gates gate). These three are staleness-gates gates\nand were not previously recorded.\n\n## Do not\n\n* do not narrow the `--changed` predicate again to make this quiet — that\n  re-opens the hole #5474 closed;\n* do not baseline the offenders — the ratchets drain and never grow\n  (AGENTS.md).\n\n## Next step\n\nTriage the three separately; they are unrelated backlogs.\n`qou-mass vendor mirror` is `scripts/sync-qou-mass-vendor.py --check` and\nmay be a one-command `--apply` (the mirror is GENERATED — see AGENTS.md,\nall 14 copies had drifted when the sync script was written), so start\nthere. The other two are corpus-scale.\n\n\n## RE-MEASURED 2026-08-23 — this bean OVER-CLAIMED one of its three\n\n`qou-mass vendor mirror` was NOT a backlog. It was a TRANSIENT mid-arc state.\n\nReproduced the original red to confirm it was real: at e9fd81a633,\n`sync-qou-mass-vendor.py --check` exits 1 on three drifted witness JSONs\n(atomic-tr-m-mpfr-50dps, canonical-mass-table-extended,\nm-p-borromean-verification-50dps). So the measurement was correct.\n\nBut it belonged to the qou-ishr float64 drain, mid-flight: 945b2edf2f\n(\"m_p_borromean 17 -> 0\") and e005856e18 (\"canonical_isotope_witness ...\n43,901 float64 -> 0\") rewrote the SOURCE witnesses, drifting the vendored\nmirror; that same arc's follow-ups re-synced it (09571f1b3f, c1c8f34bfa).\nOn current main the checker exits 0 — \"42 modules, 18 witness JSON, 122\npackage-data witness JSON in sync\".\n\nTHE LESSON: a red measured once on main may be MID-ARC, not persistent. A\nsibling landing a source change in one commit and its derived artifact in\nthe next is red in between, and a snapshot taken there is indistinguishable\nfrom a standing backlog. Re-measure before treating a red here as work.\nRecorded in the script's own header so the next reader gets it for free.\n\n## The two that remain, characterised\n\n`q0 constant staleness` — 6 witnesses, and they are TWO different things:\n2 are self-consistent muon-declared (the gated qou-1c4y migration, not to be\ndrained here); 4 declare one anchor and carry another. The 4 are split out\nas bean qou-bdkx and are actionable without the gated migration.\n\n`scriptHash + upstream drift` — dominated by sha256_mismatch against\nq-pinning-50-digit.witness.json, i.e. the same q0 migration root. Per\nAGENTS.md §4 the self-stale class is ~0% safe to refresh, so this one is red\nBY DESIGN and cannot be drained.\n\n## Consequence worth the owner's attention\n\nTwo of staleness-gates.sh's BLOCKING gates measure backlogs that policy says\nnot to drain. So the array cannot go green on main until qou-1c4y runs — a\npermanently-red blocking gate, which is precisely the \"a gate red on arrival\ngets skipped\" failure precision-gates.sh warns about at its top. Visible to\nevery agent now that #5474/#5495 made the gate actually run.\n\n\n## CLOSED 2026-08-28 — all three dispositioned, and this bean over-claimed twice\n\nRe-measured on main cdbdc84af1. Final state of the three reds this bean\nopened on:\n\n  qou-mass vendor mirror   GREEN. Went red TWICE from unrelated causes.\n      2026-08-22 was TRANSIENT (the qou-ishr drain mid-flight; that arc's own\n      follow-ups re-synced it). 2026-08-23 was STANDING and REAL: char_fast\n      moved to computations/substrate/ and gained a q-pinning guard in\n      6a8d41bf89 while the mirror sat 8 days stale, so the packaged qou-mass\n      shipped a char_fast WITHOUT it. Re-synced via --apply in PR #5511.\n\n  q0 constant staleness    6 -> 2, and the 2 are not defects. Four closed:\n      three by bean qou-bdkx / PR #5532 (producers that hardcoded the muon\n      literal under a proton declaration), and knot-volumes by a SIBLING's\n      derived-output exemption (53aafb7795) -- the disposition I had diagnosed\n      but not implemented. The 2 survivors declare `q0Anchor: muon` AND carry\n      a muon q0Value: self-consistent, valid as recorded, owned by qou-1c4y.\n\n  scriptHash + upstream drift  492 self-stale of 3170 (was 624/3031),\n      dominated by sha256_mismatch against q-pinning-50-digit.witness.json --\n      the same q0-migration root. AGENTS.md §4 measures this class as ~0% safe\n      to refresh: red by design.\n\n## The permanently-red-blocking-gate concern is RESOLVED (owner, 2026-08-28)\n\nThis bean's one live owner-facing question -- two BLOCKING gates measuring\nbacklogs policy forbids draining, so the array could never go green -- was\nanswered: demote both to advisory until qou-1c4y lands. Done; the array now\nexits 0 with both still running and still reporting. Flip-back condition and\nthe demotion-time measurements are recorded in the GATES array itself.\n\n## Two things this bean got wrong, both worth keeping\n\n1. It recorded three STANDING reds. One was a photograph of a sibling's\n   work-in-progress. A red measured once on main may be mid-arc.\n2. It treated the q0 gate's 6 as one backlog. They were three dispositions:\n   2 consistent-and-gated, 3 declaration/payload contradictions, 1 derived\n   output that was never a pin at all.\n\nBoth errors were of the same shape -- a single measurement generalised into\na standing category without checking whether its members differed.\n\n---\n\n## 2026-08-28 (later) — a third thing this bean got wrong, and it was in the demotion itself\n\nThe demotion note recorded, of the q0 gate's two survivors:\n\n> Both survivors declare `q0Anchor: muon` AND carry a muon q0Value —\n> self-consistent and valid as recorded; they are the migration, not defects.\n\n**That is true of one of them.** `lever1-binding-core-characterization` did *not*\ncarry a muon `q0Value` in the sense that matters: its `params.q0` held the\n**PROTON** pin while `q0Anchor`/`q0Value` declared **muon**. The declaration and\nthe payload disagreed — a provenance stamp asserting a layer its numbers do not\nbelong to, which AGENTS.md forbids \"regardless of size\". That is a defect, not\nthe migration.\n\nRoot cause was the `qou-7vm4` shape in a second file: `try:` the proton constant\n/ `except:` a hardcoded muon literal, so the physics layer depended on whether an\nimport succeeded. Fixed at the producer (fallback removed — this producer's whole\noutput is an evaluation *at* the pin, so a run that cannot read it has nothing to\nsay), manifest re-tagged `ambiguous → physical_proton`, re-run: all three fields\nagree on proton and **no number moved**.\n\nThe other survivor, `lever1_binding_habiro_single_element_test`, genuinely IS the\nmigration — and is now exempted **structurally** rather than incidentally. The\ngate hardcodes \"live q₀\" as proton, but `q_parameter` resolves a\nmanifest-declared `ideal_muon` stem *to muon*, so it was reading a correct\nideal-layer witness as a stale physical-layer one, and its prescribed remedy\n(re-run) would have destroyed the declared pin — the regeneration reverted in\nPR #5436. `declared_ideal_muon_exempt` requires both the witness declaring muon\nand the manifest declaring the producer `ideal_muon`, fails closed, and\ndeliberately does not accept `ambiguous`.\n\n### Consequence, and what is NOT being done about it\n\n`q0 constant staleness` now reports **q₀-stale: 0 on its own merits**, not by\ndemotion. It is tempting to flip it back to blocking on that basis. **I have not,\nand the gate's own note is why**: *\"FLIP BOTH BACK TO BLOCKING when qou-1c4y\ncompletes. That is the whole condition — not 'when the counts look better'.\"*\nThat rule is right and a green count is exactly the argument it pre-empts.\n\nWhat HAS changed is the demotion's *premise* for this one gate — \"both are the\nmigration\" no longer describes it. Recorded in the GATES array beside the\noriginal measurement so whoever holds `qou-1c4y` can see it may be promotable\nahead of `scriptHash + upstream drift`. Owner call.\n\n### The pattern this bean is tracking, one more time\n\nIts own closing lesson — *\"a single measurement generalised into a standing\ncategory without checking whether its members differed\"* — describes the\ndemotion note too. Two witnesses were called one thing; they were two.\n\n### Correction to my reporting\n\nI told the author twice that the third red \"needs your decision\". It did not: the\ndecision was made and shipped the same day in `8df1883353`, and the array already\nexited 0. I was reading a stale measurement of my own and repeating it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-p8lx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>main is RED on staleness-gates.sh — 3 gates, invisible because --changed was skipping</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p8lx--main-is-red-on-staleness-gatessh-3-gates-invisible.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p8lx--main-is-red-on-staleness-gatessh-3-gates-invisible.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-p8lx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T21:04:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-28T15:06:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found on PR #5474 immediately after fixing the <code>--changed</code> predicate
+(qou-s2gm defect 1) so the script actually examines committed work.</p>
+<p>MEASURED on a pristine origin/main worktree, full run (not --changed):</p>
+<p>git worktree add --detach /tmp/mainwt origin/main
+(cd /tmp/mainwt &#x26;&#x26; bash scripts/staleness-gates.sh)   -> exit 1</p>
+<p>RED: scriptHash + upstream drift
+q0 constant staleness
+qou-mass vendor mirror
+ADVISORY: dependency coverage</p>
+<p>Identical set on the #5474 branch, so these are INHERITED, not caused by
+that branch. Attribution is by measurement on a clean worktree, not by
+assertion.</p>
+<h2>Why this was invisible</h2>
+<p><code>scripts/staleness-gates.sh --changed</code> collected its relevant-file set from
+<code>git diff --name-only HEAD</code> + <code>--cached</code> + <code>ls-files --others</code> — the working
+tree only. Once a change is committed the set is empty, so it printed
+"no witness or computations/ script touched — skipped" and exited 0.
+AGENTS.md tells every agent to commit early and often, so that is the
+common case. The gate has been red for an unknown length of time with
+nothing reporting it.</p>
+<p>DISTINCT FROM qou-mnrd, which tracks main being red on the raw-float64
+ratchet (a precision-gates gate). These three are staleness-gates gates
+and were not previously recorded.</p>
+<h2>Do not</h2>
+<ul>
+<li>do not narrow the <code>--changed</code> predicate again to make this quiet — that
+re-opens the hole #5474 closed;</li>
+<li>do not baseline the offenders — the ratchets drain and never grow
+(AGENTS.md).</li>
+</ul>
+<h2>Next step</h2>
+<p>Triage the three separately; they are unrelated backlogs.
+<code>qou-mass vendor mirror</code> is <code>scripts/sync-qou-mass-vendor.py --check</code> and
+may be a one-command <code>--apply</code> (the mirror is GENERATED — see AGENTS.md,
+all 14 copies had drifted when the sync script was written), so start
+there. The other two are corpus-scale.</p>
+<h2>RE-MEASURED 2026-08-23 — this bean OVER-CLAIMED one of its three</h2>
+<p><code>qou-mass vendor mirror</code> was NOT a backlog. It was a TRANSIENT mid-arc state.</p>
+<p>Reproduced the original red to confirm it was real: at e9fd81a633,
+<code>sync-qou-mass-vendor.py --check</code> exits 1 on three drifted witness JSONs
+(atomic-tr-m-mpfr-50dps, canonical-mass-table-extended,
+m-p-borromean-verification-50dps). So the measurement was correct.</p>
+<p>But it belonged to the qou-ishr float64 drain, mid-flight: 945b2edf2f
+("m_p_borromean 17 -> 0") and e005856e18 ("canonical_isotope_witness ...
+43,901 float64 -> 0") rewrote the SOURCE witnesses, drifting the vendored
+mirror; that same arc's follow-ups re-synced it (09571f1b3f, c1c8f34bfa).
+On current main the checker exits 0 — "42 modules, 18 witness JSON, 122
+package-data witness JSON in sync".</p>
+<p>THE LESSON: a red measured once on main may be MID-ARC, not persistent. A
+sibling landing a source change in one commit and its derived artifact in
+the next is red in between, and a snapshot taken there is indistinguishable
+from a standing backlog. Re-measure before treating a red here as work.
+Recorded in the script's own header so the next reader gets it for free.</p>
+<h2>The two that remain, characterised</h2>
+<p><code>q0 constant staleness</code> — 6 witnesses, and they are TWO different things:
+2 are self-consistent muon-declared (the gated qou-1c4y migration, not to be
+drained here); 4 declare one anchor and carry another. The 4 are split out
+as bean qou-bdkx and are actionable without the gated migration.</p>
+<p><code>scriptHash + upstream drift</code> — dominated by sha256_mismatch against
+q-pinning-50-digit.witness.json, i.e. the same q0 migration root. Per
+AGENTS.md §4 the self-stale class is ~0% safe to refresh, so this one is red
+BY DESIGN and cannot be drained.</p>
+<h2>Consequence worth the owner's attention</h2>
+<p>Two of staleness-gates.sh's BLOCKING gates measure backlogs that policy says
+not to drain. So the array cannot go green on main until qou-1c4y runs — a
+permanently-red blocking gate, which is precisely the "a gate red on arrival
+gets skipped" failure precision-gates.sh warns about at its top. Visible to
+every agent now that #5474/#5495 made the gate actually run.</p>
+<h2>CLOSED 2026-08-28 — all three dispositioned, and this bean over-claimed twice</h2>
+<p>Re-measured on main cdbdc84af1. Final state of the three reds this bean
+opened on:</p>
+<p>qou-mass vendor mirror   GREEN. Went red TWICE from unrelated causes.
+2026-08-22 was TRANSIENT (the qou-ishr drain mid-flight; that arc's own
+follow-ups re-synced it). 2026-08-23 was STANDING and REAL: char_fast
+moved to computations/substrate/ and gained a q-pinning guard in
+6a8d41bf89 while the mirror sat 8 days stale, so the packaged qou-mass
+shipped a char_fast WITHOUT it. Re-synced via --apply in PR #5511.</p>
+<p>q0 constant staleness    6 -> 2, and the 2 are not defects. Four closed:
+three by bean qou-bdkx / PR #5532 (producers that hardcoded the muon
+literal under a proton declaration), and knot-volumes by a SIBLING's
+derived-output exemption (53aafb7795) -- the disposition I had diagnosed
+but not implemented. The 2 survivors declare <code>q0Anchor: muon</code> AND carry
+a muon q0Value: self-consistent, valid as recorded, owned by qou-1c4y.</p>
+<p>scriptHash + upstream drift  492 self-stale of 3170 (was 624/3031),
+dominated by sha256_mismatch against q-pinning-50-digit.witness.json --
+the same q0-migration root. AGENTS.md §4 measures this class as ~0% safe
+to refresh: red by design.</p>
+<h2>The permanently-red-blocking-gate concern is RESOLVED (owner, 2026-08-28)</h2>
+<p>This bean's one live owner-facing question -- two BLOCKING gates measuring
+backlogs policy forbids draining, so the array could never go green -- was
+answered: demote both to advisory until qou-1c4y lands. Done; the array now
+exits 0 with both still running and still reporting. Flip-back condition and
+the demotion-time measurements are recorded in the GATES array itself.</p>
+<h2>Two things this bean got wrong, both worth keeping</h2>
+<ol>
+<li>It recorded three STANDING reds. One was a photograph of a sibling's
+work-in-progress. A red measured once on main may be mid-arc.</li>
+<li>It treated the q0 gate's 6 as one backlog. They were three dispositions:
+2 consistent-and-gated, 3 declaration/payload contradictions, 1 derived
+output that was never a pin at all.</li>
+</ol>
+<p>Both errors were of the same shape -- a single measurement generalised into
+a standing category without checking whether its members differed.</p>
+<hr>
+<h2>2026-08-28 (later) — a third thing this bean got wrong, and it was in the demotion itself</h2>
+<p>The demotion note recorded, of the q0 gate's two survivors:</p>
+<blockquote>
+<p>Both survivors declare <code>q0Anchor: muon</code> AND carry a muon q0Value —
+self-consistent and valid as recorded; they are the migration, not defects.</p>
+</blockquote>
+<p><strong>That is true of one of them.</strong> <code>lever1-binding-core-characterization</code> did <em>not</em>
+carry a muon <code>q0Value</code> in the sense that matters: its <code>params.q0</code> held the
+<strong>PROTON</strong> pin while <code>q0Anchor</code>/<code>q0Value</code> declared <strong>muon</strong>. The declaration and
+the payload disagreed — a provenance stamp asserting a layer its numbers do not
+belong to, which AGENTS.md forbids "regardless of size". That is a defect, not
+the migration.</p>
+<p>Root cause was the <code>qou-7vm4</code> shape in a second file: <code>try:</code> the proton constant
+/ <code>except:</code> a hardcoded muon literal, so the physics layer depended on whether an
+import succeeded. Fixed at the producer (fallback removed — this producer's whole
+output is an evaluation <em>at</em> the pin, so a run that cannot read it has nothing to
+say), manifest re-tagged <code>ambiguous → physical_proton</code>, re-run: all three fields
+agree on proton and <strong>no number moved</strong>.</p>
+<p>The other survivor, <code>lever1_binding_habiro_single_element_test</code>, genuinely IS the
+migration — and is now exempted <strong>structurally</strong> rather than incidentally. The
+gate hardcodes "live q₀" as proton, but <code>q_parameter</code> resolves a
+manifest-declared <code>ideal_muon</code> stem <em>to muon</em>, so it was reading a correct
+ideal-layer witness as a stale physical-layer one, and its prescribed remedy
+(re-run) would have destroyed the declared pin — the regeneration reverted in
+PR #5436. <code>declared_ideal_muon_exempt</code> requires both the witness declaring muon
+and the manifest declaring the producer <code>ideal_muon</code>, fails closed, and
+deliberately does not accept <code>ambiguous</code>.</p>
+<h3>Consequence, and what is NOT being done about it</h3>
+<p><code>q0 constant staleness</code> now reports <strong>q₀-stale: 0 on its own merits</strong>, not by
+demotion. It is tempting to flip it back to blocking on that basis. <strong>I have not,
+and the gate's own note is why</strong>: <em>"FLIP BOTH BACK TO BLOCKING when qou-1c4y
+completes. That is the whole condition — not 'when the counts look better'."</em>
+That rule is right and a green count is exactly the argument it pre-empts.</p>
+<p>What HAS changed is the demotion's <em>premise</em> for this one gate — "both are the
+migration" no longer describes it. Recorded in the GATES array beside the
+original measurement so whoever holds <code>qou-1c4y</code> can see it may be promotable
+ahead of <code>scriptHash + upstream drift</code>. Owner call.</p>
+<h3>The pattern this bean is tracking, one more time</h3>
+<p>Its own closing lesson — <em>"a single measurement generalised into a standing
+category without checking whether its members differed"</em> — describes the
+demotion note too. Two witnesses were called one thing; they were two.</p>
+<h3>Correction to my reporting</h3>
+<p>I told the author twice that the third red "needs your decision". It did not: the
+decision was made and shipped the same day in <code>8df1883353</code>, and the array already
+exited 0. I was reading a stale measurement of my own and repeating it.</p>
+
+</section>
+</body>
+</html>

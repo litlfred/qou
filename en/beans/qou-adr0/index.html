@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option (a): sum the derived letters at their own range instead of truncating at first contact (qou-adr0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-adr0",
+  "dcterms:title": "Option (a): sum the derived letters at their own range instead of truncating at first contact",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T09:04:32Z",
+  "dcterms:modified": "2026-09-05T09:09:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-adr0--option-a-sum-the-derived-letters-at-their-own-rang.md"
+  },
+  "dcterms:description": "Branch `claude/q407-self-assuming-projections-2026-08-21`. Option (a) of\n`qou-556v`, on the owner's instruction. **Result: NOT ADOPTED**, with two real\nfindings and one clean refutation.\n\n## The law tested\n\nA pair at chain distance `d` gets weight `L_type . b_type^(d-1)`, so `d = 1`\nreproduces the contact law exactly and longer pairs decay at that letter's own\nrate. **No new parameter.**\n\n⚠ The identification `mu = -ln b` -- that the same `b` suppressing the trace per\nbond also sets the range -- is a MODELLING CHOICE, not derived. Labelled in the\nprobe, the witness and here.\n\nControl: the closed-form pair census `min(Z,d,N,A-d)` for p-n was checked\nagainst a brute-force enumeration over all 49 `(Z,N)` layouts with `Z,N <= 7`\nand every distance -- 0 mismatches. That step was the one that could quietly be\nwrong.\n\n## Finding 1 — it FIXES THE LIGHT END, which is where the contact law is worst\n\nScale-normalised median `B_AME/S` by mass bin, 2548 nuclides:\n\n| A | n | contact | full range | shift |\n|---|---:|---:|---:|---:|\n| **2-20** | 101 | **0.827248** | **0.884621** | **+6.94 %** |\n| 21-60 | 334 | 1.070252 | 1.067485 | -0.26 % |\n| 61-120 | 667 | 1.059157 | 1.048899 | -0.97 % |\n| 121-180 | 764 | 0.997911 | 0.993040 | -0.49 % |\n| 181-300 | 682 | 0.940301 | 0.935169 | -0.55 % |\n\nLight nuclei have few bonds, so a contact law under-counts them most, and the\nmissing pairs are exactly what the range restores. Everything else drifts under\n1 %.\n\n## Finding 2 — it WASHES OUT THE LAYOUT\n\nThe segregated-vs-alternating p5-p95 gap goes **0.4589 % -> -0.03037 %**, 15x\nsmaller. Once every pair contributes, the ORDER of the nucleons stops mattering.\nAn independent route to `qou-48is`'s \"the layout is nearly irrelevant to B\".\n\n## Finding 3 — but it does NOT repair the law\n\n| law | p25-p75 | p5-p95 | full |\n|---|---:|---:|---:|\n| segregated chain, contact | 1.09530 | 1.22497 | 10.1815 |\n| segregated chain, FULL RANGE | 1.09512 | **1.20727** | **10.7082** |\n| alternating chain, contact | 1.09688 | 1.23059 | 10.3997 |\n| alternating chain, FULL RANGE | 1.09420 | 1.20690 | 10.9511 |\n| **layout-free (A-1)** | **1.08425** | **1.18085** | **8.17344** |\n\np5-p95 improves ~1.4 % while the FULL spread worsens 5.2 %, and p25-p75 is\nunchanged to four figures. **Layout-free `(A-1)` still beats full range on BOTH\nmeasures**, with no isospin structure at all. Scale: full range over-binds by a\nfurther **1.904x** (median `B_AME/S` 11.242 -> 5.904), as predicted from\n`1/(1-b)` = 2.58 / 2.03 / 1.68.\n\n## What this establishes\n\nThe 14.4x truncation self-inconsistency measured in `qou-556v` is real and worth\nrecording -- **but the truncation is not what the residual is made of.** By the\nbrief's own falsifier that indicts the LETTERS, or the identification\n`mu = -ln b`, not the range treatment. Consistent with `qou-q7ga`: the\nisospin-resolved letters cost more than any range treatment recovers, which is\nwhy the isospin-blind `(A-1)` keeps winning.\n\n**Live successor:** the light-end gain is the one piece worth keeping. If a\nfuture letter set is found that does not lose to `(A-1)`, re-run this probe\nagainst it -- the range extension costs nothing and demonstrably helps exactly\nthe regime (`A <= 20`) where the contact law is furthest off.\n\nArtifact: `computations/qbeta/qbeta_full_range_bond_sum_probe.py` (6/6, 30 dps,\nfloat64-guard clean)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-adr0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Option (a): sum the derived letters at their own range instead of truncating at first contact</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-adr0--option-a-sum-the-derived-letters-at-their-own-rang.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-adr0--option-a-sum-the-derived-letters-at-their-own-rang.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-adr0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T09:04:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:09:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>. Option (a) of
+<code>qou-556v</code>, on the owner's instruction. <strong>Result: NOT ADOPTED</strong>, with two real
+findings and one clean refutation.</p>
+<h2>The law tested</h2>
+<p>A pair at chain distance <code>d</code> gets weight <code>L_type . b_type^(d-1)</code>, so <code>d = 1</code>
+reproduces the contact law exactly and longer pairs decay at that letter's own
+rate. <strong>No new parameter.</strong></p>
+<p>⚠ The identification <code>mu = -ln b</code> -- that the same <code>b</code> suppressing the trace per
+bond also sets the range -- is a MODELLING CHOICE, not derived. Labelled in the
+probe, the witness and here.</p>
+<p>Control: the closed-form pair census <code>min(Z,d,N,A-d)</code> for p-n was checked
+against a brute-force enumeration over all 49 <code>(Z,N)</code> layouts with <code>Z,N &#x3C;= 7</code>
+and every distance -- 0 mismatches. That step was the one that could quietly be
+wrong.</p>
+<h2>Finding 1 — it FIXES THE LIGHT END, which is where the contact law is worst</h2>
+<p>Scale-normalised median <code>B_AME/S</code> by mass bin, 2548 nuclides:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th align="right">n</th>
+<th align="right">contact</th>
+<th align="right">full range</th>
+<th align="right">shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2-20</strong></td>
+<td align="right">101</td>
+<td align="right"><strong>0.827248</strong></td>
+<td align="right"><strong>0.884621</strong></td>
+<td align="right"><strong>+6.94 %</strong></td>
+</tr>
+<tr>
+<td>21-60</td>
+<td align="right">334</td>
+<td align="right">1.070252</td>
+<td align="right">1.067485</td>
+<td align="right">-0.26 %</td>
+</tr>
+<tr>
+<td>61-120</td>
+<td align="right">667</td>
+<td align="right">1.059157</td>
+<td align="right">1.048899</td>
+<td align="right">-0.97 %</td>
+</tr>
+<tr>
+<td>121-180</td>
+<td align="right">764</td>
+<td align="right">0.997911</td>
+<td align="right">0.993040</td>
+<td align="right">-0.49 %</td>
+</tr>
+<tr>
+<td>181-300</td>
+<td align="right">682</td>
+<td align="right">0.940301</td>
+<td align="right">0.935169</td>
+<td align="right">-0.55 %</td>
+</tr>
+</tbody>
+</table>
+<p>Light nuclei have few bonds, so a contact law under-counts them most, and the
+missing pairs are exactly what the range restores. Everything else drifts under
+1 %.</p>
+<h2>Finding 2 — it WASHES OUT THE LAYOUT</h2>
+<p>The segregated-vs-alternating p5-p95 gap goes <strong>0.4589 % -> -0.03037 %</strong>, 15x
+smaller. Once every pair contributes, the ORDER of the nucleons stops mattering.
+An independent route to <code>qou-48is</code>'s "the layout is nearly irrelevant to B".</p>
+<h2>Finding 3 — but it does NOT repair the law</h2>
+<table>
+<thead>
+<tr>
+<th>law</th>
+<th align="right">p25-p75</th>
+<th align="right">p5-p95</th>
+<th align="right">full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>segregated chain, contact</td>
+<td align="right">1.09530</td>
+<td align="right">1.22497</td>
+<td align="right">10.1815</td>
+</tr>
+<tr>
+<td>segregated chain, FULL RANGE</td>
+<td align="right">1.09512</td>
+<td align="right"><strong>1.20727</strong></td>
+<td align="right"><strong>10.7082</strong></td>
+</tr>
+<tr>
+<td>alternating chain, contact</td>
+<td align="right">1.09688</td>
+<td align="right">1.23059</td>
+<td align="right">10.3997</td>
+</tr>
+<tr>
+<td>alternating chain, FULL RANGE</td>
+<td align="right">1.09420</td>
+<td align="right">1.20690</td>
+<td align="right">10.9511</td>
+</tr>
+<tr>
+<td><strong>layout-free (A-1)</strong></td>
+<td align="right"><strong>1.08425</strong></td>
+<td align="right"><strong>1.18085</strong></td>
+<td align="right"><strong>8.17344</strong></td>
+</tr>
+</tbody>
+</table>
+<p>p5-p95 improves ~1.4 % while the FULL spread worsens 5.2 %, and p25-p75 is
+unchanged to four figures. <strong>Layout-free <code>(A-1)</code> still beats full range on BOTH
+measures</strong>, with no isospin structure at all. Scale: full range over-binds by a
+further <strong>1.904x</strong> (median <code>B_AME/S</code> 11.242 -> 5.904), as predicted from
+<code>1/(1-b)</code> = 2.58 / 2.03 / 1.68.</p>
+<h2>What this establishes</h2>
+<p>The 14.4x truncation self-inconsistency measured in <code>qou-556v</code> is real and worth
+recording -- <strong>but the truncation is not what the residual is made of.</strong> By the
+brief's own falsifier that indicts the LETTERS, or the identification
+<code>mu = -ln b</code>, not the range treatment. Consistent with <code>qou-q7ga</code>: the
+isospin-resolved letters cost more than any range treatment recovers, which is
+why the isospin-blind <code>(A-1)</code> keeps winning.</p>
+<p><strong>Live successor:</strong> the light-end gain is the one piece worth keeping. If a
+future letter set is found that does not lose to <code>(A-1)</code>, re-run this probe
+against it -- the range extension costs nothing and demonstrably helps exactly
+the regime (<code>A &#x3C;= 20</code>) where the contact law is furthest off.</p>
+<p>Artifact: <code>computations/qbeta/qbeta_full_range_bond_sum_probe.py</code> (6/6, 30 dps,
+float64-guard clean).</p>
+
+</section>
+</body>
+</html>

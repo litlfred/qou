@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "16ax",
+  "dcterms:title": "Derive b_pred A->inf closed form (mirror slope of binding_canonical)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T15:21:56Z",
+  "dcterms:modified": "2026-07-02T15:38:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/16ax--derive-b-pred-a-inf-closed-form-mirror-slope-of-bi.md"
+  },
+  "dcterms:description": ""
+}

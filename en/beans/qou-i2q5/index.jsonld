@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i2q5",
+  "dcterms:title": "13 references to computations/_deprecated/hecke_core_legacy.py — a path that never existed, from a split blocked on owner OK since 2026-05-24",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T14:51:30Z",
+  "dcterms:modified": "2026-11-24T09:20:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i2q5--13-references-to-computations-deprecatedhecke-core.md"
+  },
+  "dcterms:description": "## The path 13 sites point at does not exist\n\n`computations/_deprecated/hecke_core_legacy.py` is referenced in **13 places\nacross 8 files** and has never existed. The live file is\n`computations/hecke_core_legacy.py`.\n\nThe cause is not rot — it is a **stalled plan documented as though it had\nlanded**. From\n[`docs/coordination/2026-05-24-library-reuse-production-readiness.md:46`](docs/coordination/2026-05-24-library-reuse-production-readiness.md):\n\n> **PR #1072 hecke_core split implementation** — the audit is done; the actual\n> move-to-`_deprecated/hecke_core_legacy.py` for 29 EXPLORATORY + 12\n> utility-of-exploratory functions is the next branch\n> (`claude/hecke-core-split-2026-05-24` or similar). **Blocked on owner OK of\n> the classification table.**\n\nDated 2026-05-24. Three months on, the move has not happened and the block has\nnot been lifted.\n\n## The two halves need different treatment — do not sweep them together\n\n| where | n | status |\n|---|---|---|\n| `docs/audits`, `docs/coordination`, `docs/workplans` | 5 | **historically accurate** — they describe a proposed destination. Leave them. |\n| `tools/pyhecke/python/pyhecke/{partition,tower,trace,wedderburn}.py`, `computations/{hecke_core_legacy,phase5/phase3_triton_binding_convention_b}.py` | 8 | **wrong as of now** — shipped package docstrings and producer comments name a destination as if the move were done |\n\nThe `pyhecke` ones are the ones that matter: that is the **current Layer-2b\npackage**, and a reader following its docstring lands nowhere.\n\n## Why this blocks nothing but misleads everything\n\n`hecke_core_legacy` is **not legacy in practice**. Measured:\n\n- **9 real importers** (`^\\s*(from|import)\\s+hecke_core_legacy`, excluding\n  worktrees, `_deprecated`, and the file itself) — **three of them inside the\n  shipped `pyhecke` package**: `partition.py:15`, `tower.py:19`, `trace.py:16`.\n- `wedderburn.py` mentions it only in comments — I nearly counted that as a\n  dependency, which is the prose-vs-code error this corpus keeps re-learning.\n\n## What this settles for `qou-n7ue`\n\nThat bean floats *\"the cheapest fix may be retargeting the consumer rather than\nrepairing the legacy path.\"* **That option does not exist.** `binding_energy`\n(:2314) and `classify_nuclear_knot` (:165) are defined **only** in\n`hecke_core_legacy`; neither `computations/substrate/hecke_core.py` nor the\ngenerated `qou-mass/_internal/hecke_core.py` has them. There is nothing to\nretarget to, and repairing the path — which is what landed — was the only\nroute.\n\n## Do NOT just do the move\n\nIt is blocked on **owner OK of a classification table**, not on someone finding\nthe time. The tractable, unblocked piece is the 8 code-side references: correct\nthem to `computations/hecke_core_legacy.py` so the shipped package stops\npointing at a file that does not exist. That is a documentation fix and does not\ntouch the classification question.\n\n\n## Round 55 Update (2026-11-17, PR #8307)\n\nUpdated the module docstrings and comments in `tools/pyhecke/python/pyhecke/{partition,tower,trace,wedderburn}.py` from the nonexistent `_deprecated/hecke_core_legacy.py` path to `computations/hecke_core_legacy.py` (PR #8307, commit `cf8ca11962518083f27bc0a2ce60447359b28381`).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}

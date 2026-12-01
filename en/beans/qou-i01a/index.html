@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The symmetry energy's sign is locked by AM-GM: the log-sum wants a geometric mean and the construction delivers an arithmetic one (qou-i01a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i01a",
+  "dcterms:title": "The symmetry energy's sign is locked by AM-GM: the log-sum wants a geometric mean and the construction delivers an arithmetic one",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T08:25:28Z",
+  "dcterms:modified": "2026-09-05T08:32:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i01a--the-symmetry-energys-sign-is-locked-by-am-gm-the-l.md"
+  },
+  "dcterms:description": "Branch `claude/q407-self-assuming-projections-2026-08-21`. Follows PRs #6777 and\n#6783; unifies `qou-q7ga`, `qou-y2np` and the sibling's\n`pn-bond-cannot-be-extremal.md` (merged 2026-09-04).\n\n## The reduction\n\nA bond sum is additive in `L = -log b`. For ANY graph and ANY proton/neutron\nassignment, with `E = E_pp + E_pn + E_nn`,\n\n    Sigma = (L_pp+L_nn)/2 . E  +  (L_pp-L_nn)/2 . (E_pp - E_nn)  +  delta . E_pn\n    delta = L_pn - (L_pp+L_nn)/2\n\nHolding `E` and the imbalance fixed, `Sigma` is affine in `E_pn` with slope\n`delta`. A symmetric nucleus maximises `E_pn`, an asymmetric one minimises it, so\nthe law binds symmetric nuclei more -- the SEMF sign -- exactly when\n`delta > 0`. **No layout, graph or scale enters.**\n\nAnd `delta > 0` is exactly `b_pn < sqrt(b_pp b_nn)`: the log-additive law\ncompares against a GEOMETRIC mean. The construction delivers an ARITHMETIC one.\n\n## Three exact facts\n\n| quantity | closed form | value at q0 |\n|---|---|---:|\n| geometric mean | `1/[2]_q` | 0.497290545605 |\n| arithmetic mean | `[2]_q/2 - 1/[2]_q` | 0.508155… |\n| AM - GM | `([2]_q^2-4)/(2[2]_q) = h^2/(2[2]_q)` | 0.010867342144 |\n\n`h = q - 1/q` is the Hecke parameter itself, so **the AM-GM gap IS the\ndeformation**. That is `qou-q7ga`'s \"the q-deformation is net-negative on\nbinding\" with a mechanism rather than a measurement.\n\n## The crossing weight, and how far off the corpus is\n\n`b_pn = w.b_pp + (1-w).b_nn` with a convex `w` (the sibling's result; verified\nnumerically here as `0 < w < 1`, not assumed). With the pinned\n`b_pp = q^2/[2]_q`, `b_nn = q^-2/[2]_q`:\n\n    delta <= 0   <=>   w >= 1/(q^2 + 1)\n\n    threshold 1/(q0^2+1) = 0.448018144974\n    corpus    w          = 0.500343927702   ( = 1/2 + delta_flavour/4 to 6 dp )\n    ratio                = 1.1168           -> 11.7 % ABOVE, wrong sign\n\n`1/(q^2+1)` is `1/2` at `q = 1` and strictly below it for every `q > 1`: **the\ndeformation moves the threshold down and the construction holds the weight at a\nhalf.** So no re-derivation of `q` rescues an equal-weight p-n bond.\n\n## And `qou-y2np`'s bar branch is this family's endpoints\n\n`delta(w=0) = +2 log q0 = +0.20868144063904` and `delta(w=1) = -2 log q0`,\nmatching that bean's exact figure. Its \"one bit\" is two points of a continuum,\nand the continuum has a derived crossing between them -- which is the finer\nobject and the one a repair has to hit.\n\n## Artifacts\n\n- `content/quantum-observable-universe/lean/QOU/Hecke/SymmetrySignAmGm.lean`,\n  registered in `QOU.lean`. 7 decls, all `[propext, Classical.choice,\n  Quot.sound]`, `lean`-direct exit 0, no warnings: `delta_nonpos_iff`,\n  `sqrt_mul_le_midpoint`, `delta_midpoint_nonpos`, `crossing_weight`,\n  `convex_strictMono`, `crossing_lt_half`, `am_sub_gm_eq`.\n- `computations/qbeta/qbeta_symmetry_sign_is_am_gm_locked_probe.py` (9/9,\n  40 dps, float64-guard clean).\n\n## What is NOT claimed, and where a successor picks up\n\nThe **power**. Turning `E_pn` into the SEMF's `(N-Z)^2/A` needs a well-mixed\nassignment (`E_pn ~ 2E.ZN/A^2`), which is a mean-field MODEL. The corpus's\ncanonical layout is segregated, with `E_pn = 1` and no symmetry term at all. The\nsign result needs none of that; the power does.\n\n**Open:** derive the convex weight `w` rather than inherit it. It is `1/2 +\ndelta_flavour/4` because `d_pn` is built as a centred average of `d_pp` and\n`d_nn`; nothing derives that the centring should be at a half. If a derivation\nput it below `1/(q^2+1)` the symmetry energy would appear with the SEMF sign for\nfree. **`w = 1/(q^2+1)` is a target to check a future derivation AGAINST, never\na criterion to search ON.**\n\n## 2026-09-05 (owner: \"derive w\") — w IS derived; the open premise is the flat 1/2\n\n**`w` is not a free parameter anywhere in the corpus.** The three interface\nfactors are `f_pp = z` (positive crossing, Markov axiom), `f_nn = z - h`\n(negative crossing, Hecke skein) and `f_pn = z - h(1/2 - d/4)`\n(`bring_color_weighted`, the default since 2026-06-01). Solving\n`f_pn = w.f_pp + (1-w).f_nn` gives `(1-w)h = h(1/2 - d/4)` **identically**, so\n`w = 1/2 + d/4`. Verified: `z - h(1/2 - d/4)` equals the corpus's degree-10\nclosed form for `b_pn` to **0.0 at 40 dps**.\n\nSo \"derive w\" reduces entirely to **deriving the flat 1/2** in\n`sigma_avg = (sigma + sigma^-1)/2` (`prop:averaging-resonance-rule`).\n\n## And the flat half is the whole miss\n\n    w - w* = (q^2-1)/(2(q^2+1)) + d/4\n             0.051981855026      0.000343927702      ratio 151.14\n\nThe ONE derived ingredient in `w` -- the flavour split -- is 151x too small to\nmatter. The entire miss is an undeformed average used in a deformed algebra.\n\n## Which means could work: exactly those below the geometric\n\n`M_p . M_-p = b_pp.b_nn = GM^2` for every `p`, so `delta(-p) = -delta(p)`.\n\n| p | 3 | 2 | 1 | 0.5 | 0 | -0.5 | -1 | -2 | -3 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| delta | -0.0615 | -0.0423 | **-0.0216** | -0.0109 | 0 | +0.0109 | **+0.0216** | +0.0423 | +0.0615 |\n\nThe convention sits at `p = +1`; the HARMONIC mean at `p = -1` is its exact\nmirror. `M_p` increases in `p` and `M_0` is geometric, so the SEMF sign needs\n`p < 0` -- **strictly below the geometric mean, where no average with `p >= 0`\ncan go.** That closes \"just pick a better average\" for the whole `p >= 0` half,\nincluding the multiplicative/geometric one that the corpus's own connected-sum\nfactorisation might otherwise suggest (it gives `delta = 0` exactly -- neutral,\nnot SEMF).\n\nAll three classical means have clean `[2]` forms (`[2]_x = x + 1/x`):\n\n    AM = [2]_{q^2}/(2[2]_q)     GM = 1/[2]_q     HM = 2/([2]_q [2]_{q^2})\n\nand `AM.HM = GM^2` closes the triple.\n\n## ⚠ A pattern I tested and it is NOT one\n\nThe three weights are `1/2`, `q^-1/[2]_q`, `q^-2/[2]_{q^2}` -- which look like a\nladder `q^-k/[2]_{q^k}`. **They are not.** At `p = 2` the formula predicts\n0.551982 against the true 0.550893, and it fails at every non-classical `p`\ntested (0.5, -2, -3). A coincidence of the three classical means. Pinned as a\nprobe assertion so nobody re-derives it as structure -- this is exactly the\nnear-pattern the anti-fit discipline exists for, and I would have shipped it had\nI not tested off the classical points.\n\n## Artifacts (added to the existing two)\n\n`SymmetrySignAmGm.lean` grows to 14 decls, all axiom-clean: `weight_of_convention`,\n`weight_miss`, `harmonic_mul_arithmetic`, `delta_harmonic_eq_neg_delta_arithmetic`,\n`delta_harmonic_nonneg`, `arithmetic_pinned`, `harmonic_pinned`. Probe 9/9 -> 16/16.\n\n**Still open, and now sharply stated:** derive the averaging rule, not `w`. A\nrule with `p < 0` gives the SEMF sign; `p >= 0` cannot. `p < 0` is a TARGET to\ncheck a derivation AGAINST, never a criterion to search ON, and nothing here\nadopts the harmonic mean.\n\n\n## 2026-09-05 (later) — the open half is ANSWERED: bar symmetry does not pin w\n\n\"Derive the averaging rule\" resolves to: **it cannot be, from its own stated\njustification.** Bar invariance of `f_pn = w.b_pp + (1-w).b_nn` reduces to\n`wbar = 1 - w` — one equation — and the family `w_k = q^-k/[2]_{q^k}` satisfies\nit for every `k`. The corpus's `1/2` is the `k = 0` member; what pins it is the\nunstated assumption that `w` carries no `q`.\n\n`delta(w_k)` vanishes at exactly `k = 1` (the geometric mean, `w_1 = 1/(q^2+1)`)\nand is odd about it, so `k = 0`'s exact mirror is `k = 2`. The SEMF sign is the\nregion `k > 1`. Full detail and artifacts: `qou-79wa`.\n\n**So this bean's \"derive the averaging rule, not w\" is discharged**, and the\nresidual is one scalar `k` with a derived admissible region rather than an\nopen-ended convention question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-i01a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The symmetry energy's sign is locked by AM-GM: the log-sum wants a geometric mean and the construction delivers an arithmetic one</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i01a--the-symmetry-energys-sign-is-locked-by-am-gm-the-l.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-i01a--the-symmetry-energys-sign-is-locked-by-am-gm-the-l.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-i01a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T08:25:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T08:32:25Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>. Follows PRs #6777 and
+#6783; unifies <code>qou-q7ga</code>, <code>qou-y2np</code> and the sibling's
+<code>pn-bond-cannot-be-extremal.md</code> (merged 2026-09-04).</p>
+<h2>The reduction</h2>
+<p>A bond sum is additive in <code>L = -log b</code>. For ANY graph and ANY proton/neutron
+assignment, with <code>E = E_pp + E_pn + E_nn</code>,</p>
+<pre><code>Sigma = (L_pp+L_nn)/2 . E  +  (L_pp-L_nn)/2 . (E_pp - E_nn)  +  delta . E_pn
+delta = L_pn - (L_pp+L_nn)/2
+</code></pre>
+<p>Holding <code>E</code> and the imbalance fixed, <code>Sigma</code> is affine in <code>E_pn</code> with slope
+<code>delta</code>. A symmetric nucleus maximises <code>E_pn</code>, an asymmetric one minimises it, so
+the law binds symmetric nuclei more -- the SEMF sign -- exactly when
+<code>delta > 0</code>. <strong>No layout, graph or scale enters.</strong></p>
+<p>And <code>delta > 0</code> is exactly <code>b_pn &#x3C; sqrt(b_pp b_nn)</code>: the log-additive law
+compares against a GEOMETRIC mean. The construction delivers an ARITHMETIC one.</p>
+<h2>Three exact facts</h2>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>closed form</th>
+<th align="right">value at q0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>geometric mean</td>
+<td><code>1/[2]_q</code></td>
+<td align="right">0.497290545605</td>
+</tr>
+<tr>
+<td>arithmetic mean</td>
+<td><code>[2]_q/2 - 1/[2]_q</code></td>
+<td align="right">0.508155…</td>
+</tr>
+<tr>
+<td>AM - GM</td>
+<td><code>([2]_q^2-4)/(2[2]_q) = h^2/(2[2]_q)</code></td>
+<td align="right">0.010867342144</td>
+</tr>
+</tbody>
+</table>
+<p><code>h = q - 1/q</code> is the Hecke parameter itself, so <strong>the AM-GM gap IS the
+deformation</strong>. That is <code>qou-q7ga</code>'s "the q-deformation is net-negative on
+binding" with a mechanism rather than a measurement.</p>
+<h2>The crossing weight, and how far off the corpus is</h2>
+<p><code>b_pn = w.b_pp + (1-w).b_nn</code> with a convex <code>w</code> (the sibling's result; verified
+numerically here as <code>0 &#x3C; w &#x3C; 1</code>, not assumed). With the pinned
+<code>b_pp = q^2/[2]_q</code>, <code>b_nn = q^-2/[2]_q</code>:</p>
+<pre><code>delta &#x3C;= 0   &#x3C;=>   w >= 1/(q^2 + 1)
+
+threshold 1/(q0^2+1) = 0.448018144974
+corpus    w          = 0.500343927702   ( = 1/2 + delta_flavour/4 to 6 dp )
+ratio                = 1.1168           -> 11.7 % ABOVE, wrong sign
+</code></pre>
+<p><code>1/(q^2+1)</code> is <code>1/2</code> at <code>q = 1</code> and strictly below it for every <code>q > 1</code>: <strong>the
+deformation moves the threshold down and the construction holds the weight at a
+half.</strong> So no re-derivation of <code>q</code> rescues an equal-weight p-n bond.</p>
+<h2>And <code>qou-y2np</code>'s bar branch is this family's endpoints</h2>
+<p><code>delta(w=0) = +2 log q0 = +0.20868144063904</code> and <code>delta(w=1) = -2 log q0</code>,
+matching that bean's exact figure. Its "one bit" is two points of a continuum,
+and the continuum has a derived crossing between them -- which is the finer
+object and the one a repair has to hit.</p>
+<h2>Artifacts</h2>
+<ul>
+<li><code>content/quantum-observable-universe/lean/QOU/Hecke/SymmetrySignAmGm.lean</code>,
+registered in <code>QOU.lean</code>. 7 decls, all <code>[propext, Classical.choice, Quot.sound]</code>, <code>lean</code>-direct exit 0, no warnings: <code>delta_nonpos_iff</code>,
+<code>sqrt_mul_le_midpoint</code>, <code>delta_midpoint_nonpos</code>, <code>crossing_weight</code>,
+<code>convex_strictMono</code>, <code>crossing_lt_half</code>, <code>am_sub_gm_eq</code>.</li>
+<li><code>computations/qbeta/qbeta_symmetry_sign_is_am_gm_locked_probe.py</code> (9/9,
+40 dps, float64-guard clean).</li>
+</ul>
+<h2>What is NOT claimed, and where a successor picks up</h2>
+<p>The <strong>power</strong>. Turning <code>E_pn</code> into the SEMF's <code>(N-Z)^2/A</code> needs a well-mixed
+assignment (<code>E_pn ~ 2E.ZN/A^2</code>), which is a mean-field MODEL. The corpus's
+canonical layout is segregated, with <code>E_pn = 1</code> and no symmetry term at all. The
+sign result needs none of that; the power does.</p>
+<p><strong>Open:</strong> derive the convex weight <code>w</code> rather than inherit it. It is <code>1/2 + delta_flavour/4</code> because <code>d_pn</code> is built as a centred average of <code>d_pp</code> and
+<code>d_nn</code>; nothing derives that the centring should be at a half. If a derivation
+put it below <code>1/(q^2+1)</code> the symmetry energy would appear with the SEMF sign for
+free. <strong><code>w = 1/(q^2+1)</code> is a target to check a future derivation AGAINST, never
+a criterion to search ON.</strong></p>
+<h2>2026-09-05 (owner: "derive w") — w IS derived; the open premise is the flat 1/2</h2>
+<p><strong><code>w</code> is not a free parameter anywhere in the corpus.</strong> The three interface
+factors are <code>f_pp = z</code> (positive crossing, Markov axiom), <code>f_nn = z - h</code>
+(negative crossing, Hecke skein) and <code>f_pn = z - h(1/2 - d/4)</code>
+(<code>bring_color_weighted</code>, the default since 2026-06-01). Solving
+<code>f_pn = w.f_pp + (1-w).f_nn</code> gives <code>(1-w)h = h(1/2 - d/4)</code> <strong>identically</strong>, so
+<code>w = 1/2 + d/4</code>. Verified: <code>z - h(1/2 - d/4)</code> equals the corpus's degree-10
+closed form for <code>b_pn</code> to <strong>0.0 at 40 dps</strong>.</p>
+<p>So "derive w" reduces entirely to <strong>deriving the flat 1/2</strong> in
+<code>sigma_avg = (sigma + sigma^-1)/2</code> (<code>prop:averaging-resonance-rule</code>).</p>
+<h2>And the flat half is the whole miss</h2>
+<pre><code>w - w* = (q^2-1)/(2(q^2+1)) + d/4
+         0.051981855026      0.000343927702      ratio 151.14
+</code></pre>
+<p>The ONE derived ingredient in <code>w</code> -- the flavour split -- is 151x too small to
+matter. The entire miss is an undeformed average used in a deformed algebra.</p>
+<h2>Which means could work: exactly those below the geometric</h2>
+<p><code>M_p . M_-p = b_pp.b_nn = GM^2</code> for every <code>p</code>, so <code>delta(-p) = -delta(p)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>p</th>
+<th align="right">3</th>
+<th align="right">2</th>
+<th align="right">1</th>
+<th align="right">0.5</th>
+<th align="right">0</th>
+<th align="right">-0.5</th>
+<th align="right">-1</th>
+<th align="right">-2</th>
+<th align="right">-3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>delta</td>
+<td align="right">-0.0615</td>
+<td align="right">-0.0423</td>
+<td align="right"><strong>-0.0216</strong></td>
+<td align="right">-0.0109</td>
+<td align="right">0</td>
+<td align="right">+0.0109</td>
+<td align="right"><strong>+0.0216</strong></td>
+<td align="right">+0.0423</td>
+<td align="right">+0.0615</td>
+</tr>
+</tbody>
+</table>
+<p>The convention sits at <code>p = +1</code>; the HARMONIC mean at <code>p = -1</code> is its exact
+mirror. <code>M_p</code> increases in <code>p</code> and <code>M_0</code> is geometric, so the SEMF sign needs
+<code>p &#x3C; 0</code> -- <strong>strictly below the geometric mean, where no average with <code>p >= 0</code>
+can go.</strong> That closes "just pick a better average" for the whole <code>p >= 0</code> half,
+including the multiplicative/geometric one that the corpus's own connected-sum
+factorisation might otherwise suggest (it gives <code>delta = 0</code> exactly -- neutral,
+not SEMF).</p>
+<p>All three classical means have clean <code>[2]</code> forms (<code>[2]_x = x + 1/x</code>):</p>
+<pre><code>AM = [2]_{q^2}/(2[2]_q)     GM = 1/[2]_q     HM = 2/([2]_q [2]_{q^2})
+</code></pre>
+<p>and <code>AM.HM = GM^2</code> closes the triple.</p>
+<h2>⚠ A pattern I tested and it is NOT one</h2>
+<p>The three weights are <code>1/2</code>, <code>q^-1/[2]_q</code>, <code>q^-2/[2]_{q^2}</code> -- which look like a
+ladder <code>q^-k/[2]_{q^k}</code>. <strong>They are not.</strong> At <code>p = 2</code> the formula predicts
+0.551982 against the true 0.550893, and it fails at every non-classical <code>p</code>
+tested (0.5, -2, -3). A coincidence of the three classical means. Pinned as a
+probe assertion so nobody re-derives it as structure -- this is exactly the
+near-pattern the anti-fit discipline exists for, and I would have shipped it had
+I not tested off the classical points.</p>
+<h2>Artifacts (added to the existing two)</h2>
+<p><code>SymmetrySignAmGm.lean</code> grows to 14 decls, all axiom-clean: <code>weight_of_convention</code>,
+<code>weight_miss</code>, <code>harmonic_mul_arithmetic</code>, <code>delta_harmonic_eq_neg_delta_arithmetic</code>,
+<code>delta_harmonic_nonneg</code>, <code>arithmetic_pinned</code>, <code>harmonic_pinned</code>. Probe 9/9 -> 16/16.</p>
+<p><strong>Still open, and now sharply stated:</strong> derive the averaging rule, not <code>w</code>. A
+rule with <code>p &#x3C; 0</code> gives the SEMF sign; <code>p >= 0</code> cannot. <code>p &#x3C; 0</code> is a TARGET to
+check a derivation AGAINST, never a criterion to search ON, and nothing here
+adopts the harmonic mean.</p>
+<h2>2026-09-05 (later) — the open half is ANSWERED: bar symmetry does not pin w</h2>
+<p>"Derive the averaging rule" resolves to: <strong>it cannot be, from its own stated
+justification.</strong> Bar invariance of <code>f_pn = w.b_pp + (1-w).b_nn</code> reduces to
+<code>wbar = 1 - w</code> — one equation — and the family <code>w_k = q^-k/[2]_{q^k}</code> satisfies
+it for every <code>k</code>. The corpus's <code>1/2</code> is the <code>k = 0</code> member; what pins it is the
+unstated assumption that <code>w</code> carries no <code>q</code>.</p>
+<p><code>delta(w_k)</code> vanishes at exactly <code>k = 1</code> (the geometric mean, <code>w_1 = 1/(q^2+1)</code>)
+and is odd about it, so <code>k = 0</code>'s exact mirror is <code>k = 2</code>. The SEMF sign is the
+region <code>k > 1</code>. Full detail and artifacts: <code>qou-79wa</code>.</p>
+<p><strong>So this bean's "derive the averaging rule, not w" is discharged</strong>, and the
+residual is one scalar <code>k</code> with a derived admissible region rather than an
+open-ended convention question.</p>
+
+</section>
+</body>
+</html>

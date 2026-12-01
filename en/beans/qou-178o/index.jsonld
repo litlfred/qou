@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-178o",
+  "dcterms:title": "Ch9 §1 intro overclaims: 'forced by the braiding rather than assumed' — the hexagon IS an axiom",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:14:51Z",
+  "dcterms:modified": "2026-08-15T00:16:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-178o--ch9-1-intro-overclaims-forced-by-the-braiding-rath.md"
+  },
+  "dcterms:description": ""
+}

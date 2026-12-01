@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: the H_3 TR_M weight vector [1,z,z,z2,z2,z3] is NOT A TRACE — not cyclic (qou-isu5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-isu5",
+  "dcterms:title": "DEFECT: the H_3 TR_M weight vector [1,z,z,z2,z2,z3] is NOT A TRACE — not cyclic",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:58:36Z",
+  "dcterms:modified": "2026-11-23T00:30:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-isu5--defect-the-h-3-tr-m-weight-vector-1zzz2z2z3-is-not.md"
+  },
+  "dcterms:description": "## What is ESTABLISHED (two independent proofs)\n\nThe H_3 Markov-trace weight vector used across the corpus,\n\n    TR_M = [1, z, z, z^2, z^2, z^3]\n\non the NF basis [(), (0,), (1,), (0,1), (1,0), (0,1,0)], is **not a trace**.\n\n**Proof 1 — not cyclic.** With x = T_s0 and y = T_s1 T_s0, computed in the H_3\nregular representation:\n\n    tr(xy) - tr(yx) = z (z - q) (q z + 1) / q\n\nwhich is nonzero: -0.426952471076 at z_C and -0.461171580324 at z_D. A trace is\ncyclic by definition. (Note the factor: it IS cyclic exactly at z = q and\nz = -1/q, the two degenerate roots -- which is why this can hide.)\n\n**Proof 2 — not a class function.** Solving TR_M = y_3 chi^(3) + y_21 chi^(2,1)\n+ y_111 chi^(1^3) over the three irreducible characters returns NO SOLUTION.\nBy Wedderburn any trace on H_3 must decompose that way.\n\n## The correct value, and where it comes from\n\nFrom the DEFINING Markov property tr(x T_n y) = z tr(x y) plus the Hecke\nrelation T^2 = h T + 1:\n\n    tr(T_{s1 s2 s1}) = z * tr(T_{s1}^2) = z (h z + 1)      NOT z^3\n\n`z^3` is what you get from assuming tr(T_w) = z^{len(w)}, which holds for\nlen <= 2 in H_3 and fails at len 3 because the Hecke relation kicks in. The\ncomment at hecke_core_symbolic.py:160 says exactly that: \"Word lengths\n0,1,1,2,2,3\".\n\n**Convention-INDEPENDENT.** Both steps hold whatever value z takes, so this is\nwrong under C and under D alike. It is not the excision question.\n\n## Cross-check against the corpus's own record\n\nWith z(hz+1) the solve reproduces `y-lambda-symbolic-witness.json` EXACTLY at\nz_D -- y_(3) = (q^4+1)/(q^2+1)^2, y_(2,1) = q^2/(q^2+1)^2, y_(1^3) = 0. With\nz^3 there is no solution at all. So the corpus already holds the correct\nweights in one place while computing with the incorrect ones in another.\n\nCorroborating: `h4_markov_weights_closed_form.py` DOES carry Hecke corrections\nthroughout (h*z^2 + z, h*z^3 + z^2, h^2*z^3 + ...), and its `h*z**2 + z` entry\nis precisely z(hz+1).\n\n## Blast radius — MEASURED IN PART, NOT COMPLETE\n\n`substrate/hecke_core_symbolic.py:161` defines TR_M_SYM with z^3 and is\nIMPORTED by `shift_from_nf_basis.py`, which computes\n`tr_q = sum(nf_list[i] * TR_M_SYM[i])` and describes it as \"canonical Markov\nvia TR_M_SYM\".\n\n13 further live files carry the same literal (atom_mass_derived:102,\nbasis_knot_tables:54, ch-bond-writhe-lp:30, compound_shift_nf:257,\nh4_markov_character_decomposition:111, h4_markov_weights_closed_form:111,\nhh-trefoil-corrected:51, intermediate_knot_detection:31, jet_knot_invariants:56,\nphoton_operator_table:60, probes/markov_reduction_h3_to_h4_verify:115,\nprobes/nucleon-lp-convention-probe:91), plus 14 in _deprecated/.\n\n**NOT established: that every downstream number is wrong.** A use whose words\nnever reach the 6th basis element is unaffected, and I have not checked which\ndo. Do not quote \"13 broken producers\" -- quote \"13 live sites carry it;\nconsumption not yet traced\".\n\n## How I found it\n\nChasing why the convention-D migration of compound_shift_nf moved 95 fields. I\nnoticed the 6th weight looked wrong, and deliberately did NOT conflate it with\nthe migration. It turns out to be the larger of the two problems, and it means\nthe migration measurement was of a doubly-wrong quantity.\n\n## THIS IS THE ROOT CAUSE OF qou-6hm4 PART (i)\n\n`qou-6hm4` (open, 2026-08-22) records the SYMPTOM: the committed\n`confinement-topological-proof` Gram is not symmetric, `max|G - G^T| = 0.4269`,\nwith `G[1][3] = 0.551443` against `G[3][1] = 0.124491`. It attributes this to a\nrow ordering artefact -- \"Rows 3 and 4 are transposed relative to the columns\".\n\nThose are exactly the two values of the 6th Markov weight, at that witness's\nown q0 = 1.1099785955541805 and z_C:\n\n    z(h z + 1) = 0.551443419919830   -> qou-6hm4's G[1][3] = 0.551443\n    z^3        = 0.124490943129969   -> qou-6hm4's G[3][1] = 0.124491\n    difference = 0.4270              -> qou-6hm4's max|G - G^T| = 0.4269\n    and the cyclicity defect z(z-q)(qz+1)/q = -0.42695248 at the same point\n\nThree independent figures agreeing to six significant digits.\n\n**The mechanism.** G_{ij} = tr(b_i b_j) is symmetric ONLY because tr(ab) =\ntr(ba). The z^3 functional is not cyclic, so G comes out asymmetric, and the\nasymmetry is precisely the amount by which z^3 differs from z(hz+1) on the\nwords that reach the longest element. It is not a row swap: it is the weight\nvector not being a trace.\n\nThat also explains qou-6hm4's other observation -- that permuting rows to\n(0,1,2,4,3,5) makes it \"exactly symmetric\" while leaving the RANK wrong (6\ninstead of the required 5). A permutation can hide an asymmetry without fixing\nthe underlying functional, and the rank is the tell that it was never a trace\nform.\n\nSo qou-6hm4 part (i) should be re-scoped from \"wrong row order in one 2026-05-02\nwitness\" to \"the H_3 weight vector is not a trace, corpus-wide\". This bean is\nthat cause; qou-6hm4 is one of its symptoms.\n\n\n## 2026-08-30 — BLAST RADIUS MEASURED (not inferred)\n\nMethod: perturb ONLY the 6th weight (z^3 -> z^3 * 1.5) at each live site, in a\ndetached worktree, and see whether the producer's output moves. MOVES = the 6th\nbasis element is genuinely reached.\n\n### CONFIRMED AFFECTED — 8\n\n    ch-bond-writhe-lp.py:30\n    compound_shift_nf.py:257\n    h4_markov_character_decomposition.py:111        (also exits 0 -> 1)\n    hh-trefoil-corrected.py:51\n    intermediate_knot_detection.py:31\n    probes/markov_reduction_h3_to_h4_verify.py:115  (also exits 0 -> 1)\n    probes/nucleon-lp-convention-probe.py:91\n    substrate/hecke_core_symbolic.py:161            -> via shift_from_nf_basis.py\n\nThe last one needed a second measurement and is the important one. Run\nstandalone it reports \"no-move\", because it is a DEFINITION module -- executing\nit computes nothing. That is the same harness artefact that made qbeta_utils\nlook INERT earlier in this bean, and I nearly recorded it the same way.\nPerturbing the definition and running its CONSUMER, `shift_from_nf_basis.py`,\ngives MOVES. So the core module's defect does propagate.\n\n### CARRIES THE LITERAL BUT DOES NOT REACH IT — 3\n\n    basis_knot_tables.py:54\n    jet_knot_invariants.py:56\n    photon_operator_table.py:60\n\nStill worth fixing (the literal is wrong and will bite the next reader), but no\ncommitted number depends on it.\n\n### NOT MEASURED — 1\n\n    atom_mass_derived.py   (timeout at 240 s)\n\n### So the count is 8 affected, 3 inert-but-wrong, 1 unmeasured\n\nNOT \"13 broken producers\", which is what a grep alone would have suggested, and\nnot \"1 live file\", which is what my first too-narrow grep suggested. Two of the\neight also FAIL outright under perturbation (exit 0 -> 1), which means their own\nassertions are sensitive to this weight -- those are the two most likely to\nreveal what the correct value does.\n\n\n## CORRECTION 2026-08-30 — this was NOT a new finding\n\nTwo claims made when this bean was opened were re-derivations of corpus-held\nfacts, and the corpus-grep checklist should have caught both:\n\n- `docs/audits/2026-05-19-trm5-markov-bug.md` (2026-05-19) already states the\n  defect, the `h*z^2 + z` derivation and the \"not a trace\" reasoning.\n- `computations/probes/confinement_b3_enumeration_recheck_probe.py` already\n  records the qou-6hm4 link: \"stale power rule -> max|G-G^T| = 0.46, rank 6 ...\n  qou/6hm4 first diagnosed it as one [a row-ordering bug] -- a coincidence in\n  the numbers.\"\n\n## What IS this bean's contribution\n\nTRAP, and the durable half: `trm5_zcubed_live_producer_audit.py` checked a\nhardcoded five-file LIVE_SITES list and printed \"all five fixed: True\" while\nSEVEN other files on the same H_3 NF basis carried the bug. Two of the seven\n(`z ** 3` inside np.array; `z * z * z`) were in spellings no pattern in the\nguard could match. Guard now backed by a shape-keyed corpus scan with a\n--selftest that fails unless all four spellings are detected.\n\n12 sites total; all 12 correct as of f1047c2f9c. Rust (gram.rs:146) was already\ncorrect -- the pyhecke test docstring claiming otherwise was stale.\n\nDownstream consequence worth carrying: the corrected trace WITHDRAWS the\nscope-(a) negative published by qbeta_c3_barodd_hs_matrix_resolvent_probe. Its\nfinding 2 (\"the pairing is bar-even\") is falsified at mu=0 (BAR-ODD, 18.38 vs\n6.86); finding 3's test goes degenerate because the correct Gram is singular.\nNot a positive result either -- that probe is still convention C and inverts a\nsingular Gram in float64. Re-run belongs to qou-cds1.\n\n\n## 2026-08-30 — the fix has a DOWNSTREAM population this PR has not re-run\n\nSurfaced by the import-cone audit, not by the z³ work itself.\n\n`computations/substrate/hecke_core_symbolic.py` carries the corrected constant:\n\n    -TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]\n    +TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]        (6b149f4379)\n\nThat is a **value change in a symbolic constant**, not a comment. Measured:\n**11 direct importers**, and `witness_import_cone_staleness_audit` flags\n**121 committed witnesses** whose producer cone reaches it.\n\n**None of those 121 has been re-run.** The z³ tranche fixed the 12 source sites\nand verified them; it did not follow the witnesses computed against the old\nconstant. They are import-cone stale — the class SELF and UPSTREAM cannot see,\nso nothing else will report them either.\n\n**Do not bulk-refresh.** AGENTS.md caps witness refreshes per idle pass, several\nof the 11 importers are long-compute, and `qou-a2q5` measured that ~77 % of a\ncone-stale population can be false positives resolved by reading one module\ndiff. Here the diff is read and the constant genuinely moved, so the false-\npositive argument does NOT apply — but the *cost* argument still does. This\nneeds a scoped pass with the long-compute members identified first.\n\nRecorded rather than done, and stated on PR #6144 so it is not silently\ninherited by whoever merges it.\n\n\n### 🛑 CORRECTION, same day — \"none of those 121 has been re-run\" is WRONG\n\nThe entry above says the z³ tranche *\"fixed the 12 source sites and verified\nthem; it did not follow the witnesses computed against the old constant.\"*\n**Measured, that is false**, and I published it on PR #6144 before checking.\n\nThe commit's diff to `hecke_core_symbolic.py` is **one line of code plus five\nlines of comment**:\n\n    -TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]\n    +# 6th weight is the Ocneanu value on the longest element … Bean qou-isu5.\n    +TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]\n\n`TR_M_SYM` is therefore the ONLY changed symbol. Of the 11 direct importers,\n**exactly one references it** — `computations/shift_from_nf_basis.py`, 10\noccurrences; the other seven import `_phi1_from_ordering_sym`,\n`_ground_state_ordering` and similar, none of which the commit touched.\n\nAnd that one consumer **was re-run in the same commit**:\n\n    shift-from-nf-basis.witness.json  computedAt 2026-08-30T09:19:53Z\n    6b149f4379                       committed  2026-08-30T09:21:41Z\n    `git log origin/main..HEAD -- <witness>` -> 6b149f4379\n\nRe-ran it again now to confirm: 4/4 assertions, **not one non-ephemeral field\nmoved**, witness restored rather than committed.\n\n**So the 121 are false positives**, by exactly the mechanism `qou-a2q5`\ndocuments: read the module diff, and a witness-level count collapses. I quoted\nthat bean's rule in the same PR comment and then failed to apply it to my own\nmodule — I reasoned \"the constant genuinely moved, so the false-positive\nargument does not apply\", which conflates *the module changed* with *the changed\nsymbol reaches these consumers*.\n\n**No scoped pass is needed. Nothing is owed here.** What the audit flagged is\nthe module's mtime, not a stale number.\n\n### Progress Update (Round 68 — PR litlfred/qou#8356)\n- **PR:** https://github.com/litlfred/qou/pull/8356 (`2c058b5e380e076d0aec9233aad57fa6af43d018`)\n- **Lean 4 Module:** `QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py` & `computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json` (`COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb`, `scriptHash = 326bd13833f0`, `allPassed = True`, `dps = 80`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8356, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-22: applicability review (hecke-schur-weyl-lean drain)\nStill applies. The defect is convention-independent, so convention D and today's rulings leave it standing. computations/probes/trm5_zcubed_live_producer_audit.py records that five computations/ producers still carry z**3 and that fixing the weight alone exposes the singular D-frame Gram. That is a compute change with downstream numbers; it waits on the owner (ask-owner rule), not done here.\n\n## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): NEEDS-OWNER. Convention-independent defect, still live in 5 producers; fixing it moves downstream numbers and exposes the singular D-frame Gram.\n\n## 2026-11-22 CORRECTION to my two notes above (hecke-schur-weyl-lean drain): verdict is ALREADY-DONE, not NEEDS-OWNER\nI wrote 'still live in 5 producers' from the probe's docstring, which describes the state before the 2026-08-30 fix. Measured today on main 3c4c98fcc:\n- The shape-keyed scan in trm5_zcubed_live_producer_audit.py finds 0 live sites with z^3 as the sixth weight; all 13 remaining hits are under fsh-guts/deprecated/computations/.\n- All 12 live sites carry h*z^2 + z (checked by hand, incl. compound_shift_nf.py:323, substrate/hecke_core_symbolic.py:166).\n- Re-ran the affected producers that write witnesses: compound_shift_nf, h4_markov_character_decomposition, probes/markov_reduction_h3_to_h4_verify, shift_from_nf_basis. No numeric field moved (only scriptHash/environment/new provenance keys); restored, nothing committed.\n- atom-mass-derived.witness.json was computed 2026-09-04, after the fix. Its producer currently crashes on an mpf format string (line 396), unrelated to the weight.\n- The other affected scripts are print-only and write no witness.\nSo nothing would move. Not closed here; waiting on the owner's card.\n\n## 2026-11-23: closed completed on the owner's card (option A, 'Close as already done')\nEvidence in the 2026-11-22 correction above. Deprecated copies under fsh-guts/deprecated/ left unchanged."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-isu5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: the H_3 TR_M weight vector [1,z,z,z2,z2,z3] is NOT A TRACE — not cyclic</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-isu5--defect-the-h-3-tr-m-weight-vector-1zzz2z2z3-is-not.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-isu5--defect-the-h-3-tr-m-weight-vector-1zzz2z2z3-is-not.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-isu5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T08:58:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-23T00:30:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is ESTABLISHED (two independent proofs)</h2>
+<p>The H_3 Markov-trace weight vector used across the corpus,</p>
+<pre><code>TR_M = [1, z, z, z^2, z^2, z^3]
+</code></pre>
+<p>on the NF basis [(), (0,), (1,), (0,1), (1,0), (0,1,0)], is <strong>not a trace</strong>.</p>
+<p><strong>Proof 1 — not cyclic.</strong> With x = T_s0 and y = T_s1 T_s0, computed in the H_3
+regular representation:</p>
+<pre><code>tr(xy) - tr(yx) = z (z - q) (q z + 1) / q
+</code></pre>
+<p>which is nonzero: -0.426952471076 at z_C and -0.461171580324 at z_D. A trace is
+cyclic by definition. (Note the factor: it IS cyclic exactly at z = q and
+z = -1/q, the two degenerate roots -- which is why this can hide.)</p>
+<p><strong>Proof 2 — not a class function.</strong> Solving TR_M = y_3 chi^(3) + y_21 chi^(2,1)</p>
+<ul>
+<li>y_111 chi^(1^3) over the three irreducible characters returns NO SOLUTION.
+By Wedderburn any trace on H_3 must decompose that way.</li>
+</ul>
+<h2>The correct value, and where it comes from</h2>
+<p>From the DEFINING Markov property tr(x T_n y) = z tr(x y) plus the Hecke
+relation T^2 = h T + 1:</p>
+<pre><code>tr(T_{s1 s2 s1}) = z * tr(T_{s1}^2) = z (h z + 1)      NOT z^3
+</code></pre>
+<p><code>z^3</code> is what you get from assuming tr(T_w) = z^{len(w)}, which holds for
+len &#x3C;= 2 in H_3 and fails at len 3 because the Hecke relation kicks in. The
+comment at hecke_core_symbolic.py:160 says exactly that: "Word lengths
+0,1,1,2,2,3".</p>
+<p><strong>Convention-INDEPENDENT.</strong> Both steps hold whatever value z takes, so this is
+wrong under C and under D alike. It is not the excision question.</p>
+<h2>Cross-check against the corpus's own record</h2>
+<p>With z(hz+1) the solve reproduces <code>y-lambda-symbolic-witness.json</code> EXACTLY at
+z_D -- y_(3) = (q^4+1)/(q^2+1)^2, y_(2,1) = q^2/(q^2+1)^2, y_(1^3) = 0. With
+z^3 there is no solution at all. So the corpus already holds the correct
+weights in one place while computing with the incorrect ones in another.</p>
+<p>Corroborating: <code>h4_markov_weights_closed_form.py</code> DOES carry Hecke corrections
+throughout (h<em>z^2 + z, h</em>z^3 + z^2, h^2*z^3 + ...), and its <code>h*z**2 + z</code> entry
+is precisely z(hz+1).</p>
+<h2>Blast radius — MEASURED IN PART, NOT COMPLETE</h2>
+<p><code>substrate/hecke_core_symbolic.py:161</code> defines TR_M_SYM with z^3 and is
+IMPORTED by <code>shift_from_nf_basis.py</code>, which computes
+<code>tr_q = sum(nf_list[i] * TR_M_SYM[i])</code> and describes it as "canonical Markov
+via TR_M_SYM".</p>
+<p>13 further live files carry the same literal (atom_mass_derived:102,
+basis_knot_tables:54, ch-bond-writhe-lp:30, compound_shift_nf:257,
+h4_markov_character_decomposition:111, h4_markov_weights_closed_form:111,
+hh-trefoil-corrected:51, intermediate_knot_detection:31, jet_knot_invariants:56,
+photon_operator_table:60, probes/markov_reduction_h3_to_h4_verify:115,
+probes/nucleon-lp-convention-probe:91), plus 14 in _deprecated/.</p>
+<p><strong>NOT established: that every downstream number is wrong.</strong> A use whose words
+never reach the 6th basis element is unaffected, and I have not checked which
+do. Do not quote "13 broken producers" -- quote "13 live sites carry it;
+consumption not yet traced".</p>
+<h2>How I found it</h2>
+<p>Chasing why the convention-D migration of compound_shift_nf moved 95 fields. I
+noticed the 6th weight looked wrong, and deliberately did NOT conflate it with
+the migration. It turns out to be the larger of the two problems, and it means
+the migration measurement was of a doubly-wrong quantity.</p>
+<h2>THIS IS THE ROOT CAUSE OF qou-6hm4 PART (i)</h2>
+<p><code>qou-6hm4</code> (open, 2026-08-22) records the SYMPTOM: the committed
+<code>confinement-topological-proof</code> Gram is not symmetric, <code>max|G - G^T| = 0.4269</code>,
+with <code>G[1][3] = 0.551443</code> against <code>G[3][1] = 0.124491</code>. It attributes this to a
+row ordering artefact -- "Rows 3 and 4 are transposed relative to the columns".</p>
+<p>Those are exactly the two values of the 6th Markov weight, at that witness's
+own q0 = 1.1099785955541805 and z_C:</p>
+<pre><code>z(h z + 1) = 0.551443419919830   -> qou-6hm4's G[1][3] = 0.551443
+z^3        = 0.124490943129969   -> qou-6hm4's G[3][1] = 0.124491
+difference = 0.4270              -> qou-6hm4's max|G - G^T| = 0.4269
+and the cyclicity defect z(z-q)(qz+1)/q = -0.42695248 at the same point
+</code></pre>
+<p>Three independent figures agreeing to six significant digits.</p>
+<p><strong>The mechanism.</strong> G_{ij} = tr(b_i b_j) is symmetric ONLY because tr(ab) =
+tr(ba). The z^3 functional is not cyclic, so G comes out asymmetric, and the
+asymmetry is precisely the amount by which z^3 differs from z(hz+1) on the
+words that reach the longest element. It is not a row swap: it is the weight
+vector not being a trace.</p>
+<p>That also explains qou-6hm4's other observation -- that permuting rows to
+(0,1,2,4,3,5) makes it "exactly symmetric" while leaving the RANK wrong (6
+instead of the required 5). A permutation can hide an asymmetry without fixing
+the underlying functional, and the rank is the tell that it was never a trace
+form.</p>
+<p>So qou-6hm4 part (i) should be re-scoped from "wrong row order in one 2026-05-02
+witness" to "the H_3 weight vector is not a trace, corpus-wide". This bean is
+that cause; qou-6hm4 is one of its symptoms.</p>
+<h2>2026-08-30 — BLAST RADIUS MEASURED (not inferred)</h2>
+<p>Method: perturb ONLY the 6th weight (z^3 -> z^3 * 1.5) at each live site, in a
+detached worktree, and see whether the producer's output moves. MOVES = the 6th
+basis element is genuinely reached.</p>
+<h3>CONFIRMED AFFECTED — 8</h3>
+<pre><code>ch-bond-writhe-lp.py:30
+compound_shift_nf.py:257
+h4_markov_character_decomposition.py:111        (also exits 0 -> 1)
+hh-trefoil-corrected.py:51
+intermediate_knot_detection.py:31
+probes/markov_reduction_h3_to_h4_verify.py:115  (also exits 0 -> 1)
+probes/nucleon-lp-convention-probe.py:91
+substrate/hecke_core_symbolic.py:161            -> via shift_from_nf_basis.py
+</code></pre>
+<p>The last one needed a second measurement and is the important one. Run
+standalone it reports "no-move", because it is a DEFINITION module -- executing
+it computes nothing. That is the same harness artefact that made qbeta_utils
+look INERT earlier in this bean, and I nearly recorded it the same way.
+Perturbing the definition and running its CONSUMER, <code>shift_from_nf_basis.py</code>,
+gives MOVES. So the core module's defect does propagate.</p>
+<h3>CARRIES THE LITERAL BUT DOES NOT REACH IT — 3</h3>
+<pre><code>basis_knot_tables.py:54
+jet_knot_invariants.py:56
+photon_operator_table.py:60
+</code></pre>
+<p>Still worth fixing (the literal is wrong and will bite the next reader), but no
+committed number depends on it.</p>
+<h3>NOT MEASURED — 1</h3>
+<pre><code>atom_mass_derived.py   (timeout at 240 s)
+</code></pre>
+<h3>So the count is 8 affected, 3 inert-but-wrong, 1 unmeasured</h3>
+<p>NOT "13 broken producers", which is what a grep alone would have suggested, and
+not "1 live file", which is what my first too-narrow grep suggested. Two of the
+eight also FAIL outright under perturbation (exit 0 -> 1), which means their own
+assertions are sensitive to this weight -- those are the two most likely to
+reveal what the correct value does.</p>
+<h2>CORRECTION 2026-08-30 — this was NOT a new finding</h2>
+<p>Two claims made when this bean was opened were re-derivations of corpus-held
+facts, and the corpus-grep checklist should have caught both:</p>
+<ul>
+<li><code>docs/audits/2026-05-19-trm5-markov-bug.md</code> (2026-05-19) already states the
+defect, the <code>h*z^2 + z</code> derivation and the "not a trace" reasoning.</li>
+<li><code>computations/probes/confinement_b3_enumeration_recheck_probe.py</code> already
+records the qou-6hm4 link: "stale power rule -> max|G-G^T| = 0.46, rank 6 ...
+qou/6hm4 first diagnosed it as one [a row-ordering bug] -- a coincidence in
+the numbers."</li>
+</ul>
+<h2>What IS this bean's contribution</h2>
+<p>TRAP, and the durable half: <code>trm5_zcubed_live_producer_audit.py</code> checked a
+hardcoded five-file LIVE_SITES list and printed "all five fixed: True" while
+SEVEN other files on the same H_3 NF basis carried the bug. Two of the seven
+(<code>z ** 3</code> inside np.array; <code>z * z * z</code>) were in spellings no pattern in the
+guard could match. Guard now backed by a shape-keyed corpus scan with a
+--selftest that fails unless all four spellings are detected.</p>
+<p>12 sites total; all 12 correct as of f1047c2f9c. Rust (gram.rs:146) was already
+correct -- the pyhecke test docstring claiming otherwise was stale.</p>
+<p>Downstream consequence worth carrying: the corrected trace WITHDRAWS the
+scope-(a) negative published by qbeta_c3_barodd_hs_matrix_resolvent_probe. Its
+finding 2 ("the pairing is bar-even") is falsified at mu=0 (BAR-ODD, 18.38 vs
+6.86); finding 3's test goes degenerate because the correct Gram is singular.
+Not a positive result either -- that probe is still convention C and inverts a
+singular Gram in float64. Re-run belongs to qou-cds1.</p>
+<h2>2026-08-30 — the fix has a DOWNSTREAM population this PR has not re-run</h2>
+<p>Surfaced by the import-cone audit, not by the z³ work itself.</p>
+<p><code>computations/substrate/hecke_core_symbolic.py</code> carries the corrected constant:</p>
+<pre><code>-TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]
++TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]        (6b149f4379)
+</code></pre>
+<p>That is a <strong>value change in a symbolic constant</strong>, not a comment. Measured:
+<strong>11 direct importers</strong>, and <code>witness_import_cone_staleness_audit</code> flags
+<strong>121 committed witnesses</strong> whose producer cone reaches it.</p>
+<p><strong>None of those 121 has been re-run.</strong> The z³ tranche fixed the 12 source sites
+and verified them; it did not follow the witnesses computed against the old
+constant. They are import-cone stale — the class SELF and UPSTREAM cannot see,
+so nothing else will report them either.</p>
+<p><strong>Do not bulk-refresh.</strong> AGENTS.md caps witness refreshes per idle pass, several
+of the 11 importers are long-compute, and <code>qou-a2q5</code> measured that ~77 % of a
+cone-stale population can be false positives resolved by reading one module
+diff. Here the diff is read and the constant genuinely moved, so the false-
+positive argument does NOT apply — but the <em>cost</em> argument still does. This
+needs a scoped pass with the long-compute members identified first.</p>
+<p>Recorded rather than done, and stated on PR #6144 so it is not silently
+inherited by whoever merges it.</p>
+<h3>🛑 CORRECTION, same day — "none of those 121 has been re-run" is WRONG</h3>
+<p>The entry above says the z³ tranche <em>"fixed the 12 source sites and verified
+them; it did not follow the witnesses computed against the old constant."</em>
+<strong>Measured, that is false</strong>, and I published it on PR #6144 before checking.</p>
+<p>The commit's diff to <code>hecke_core_symbolic.py</code> is <strong>one line of code plus five
+lines of comment</strong>:</p>
+<pre><code>-TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]
++# 6th weight is the Ocneanu value on the longest element … Bean qou-isu5.
++TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]
+</code></pre>
+<p><code>TR_M_SYM</code> is therefore the ONLY changed symbol. Of the 11 direct importers,
+<strong>exactly one references it</strong> — <code>computations/shift_from_nf_basis.py</code>, 10
+occurrences; the other seven import <code>_phi1_from_ordering_sym</code>,
+<code>_ground_state_ordering</code> and similar, none of which the commit touched.</p>
+<p>And that one consumer <strong>was re-run in the same commit</strong>:</p>
+<pre><code>shift-from-nf-basis.witness.json  computedAt 2026-08-30T09:19:53Z
+6b149f4379                       committed  2026-08-30T09:21:41Z
+`git log origin/main..HEAD -- &#x3C;witness>` -> 6b149f4379
+</code></pre>
+<p>Re-ran it again now to confirm: 4/4 assertions, <strong>not one non-ephemeral field
+moved</strong>, witness restored rather than committed.</p>
+<p><strong>So the 121 are false positives</strong>, by exactly the mechanism <code>qou-a2q5</code>
+documents: read the module diff, and a witness-level count collapses. I quoted
+that bean's rule in the same PR comment and then failed to apply it to my own
+module — I reasoned "the constant genuinely moved, so the false-positive
+argument does not apply", which conflates <em>the module changed</em> with <em>the changed
+symbol reaches these consumers</em>.</p>
+<p><strong>No scoped pass is needed. Nothing is owed here.</strong> What the audit flagged is
+the module's mtime, not a stale number.</p>
+<h3>Progress Update (Round 68 — PR litlfred/qou#8356)</h3>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<code>2c058b5e380e076d0aec9233aad57fa6af43d018</code>)</li>
+<li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</li>
+<li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8356, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-22: applicability review (hecke-schur-weyl-lean drain)</h2>
+<p>Still applies. The defect is convention-independent, so convention D and today's rulings leave it standing. computations/probes/trm5_zcubed_live_producer_audit.py records that five computations/ producers still carry z**3 and that fixing the weight alone exposes the singular D-frame Gram. That is a compute change with downstream numbers; it waits on the owner (ask-owner rule), not done here.</p>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): NEEDS-OWNER. Convention-independent defect, still live in 5 producers; fixing it moves downstream numbers and exposes the singular D-frame Gram.</h2>
+<h2>2026-11-22 CORRECTION to my two notes above (hecke-schur-weyl-lean drain): verdict is ALREADY-DONE, not NEEDS-OWNER</h2>
+<p>I wrote 'still live in 5 producers' from the probe's docstring, which describes the state before the 2026-08-30 fix. Measured today on main 3c4c98fcc:</p>
+<ul>
+<li>The shape-keyed scan in trm5_zcubed_live_producer_audit.py finds 0 live sites with z^3 as the sixth weight; all 13 remaining hits are under fsh-guts/deprecated/computations/.</li>
+<li>All 12 live sites carry h*z^2 + z (checked by hand, incl. compound_shift_nf.py:323, substrate/hecke_core_symbolic.py:166).</li>
+<li>Re-ran the affected producers that write witnesses: compound_shift_nf, h4_markov_character_decomposition, probes/markov_reduction_h3_to_h4_verify, shift_from_nf_basis. No numeric field moved (only scriptHash/environment/new provenance keys); restored, nothing committed.</li>
+<li>atom-mass-derived.witness.json was computed 2026-09-04, after the fix. Its producer currently crashes on an mpf format string (line 396), unrelated to the weight.</li>
+<li>The other affected scripts are print-only and write no witness.
+So nothing would move. Not closed here; waiting on the owner's card.</li>
+</ul>
+<h2>2026-11-23: closed completed on the owner's card (option A, 'Close as already done')</h2>
+<p>Evidence in the 2026-11-22 correction above. Deprecated copies under fsh-guts/deprecated/ left unchanged.</p>
+
+</section>
+</body>
+</html>

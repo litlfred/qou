@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yt3w",
+  "dcterms:title": "Fix narrative-proof maths errors, batch 1 (58 items / 56 proofs)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T15:32:09Z",
+  "dcterms:modified": "2026-11-29T15:52:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yt3w--fix-narrative-proof-maths-errors-batch-1-58-items.md"
+  },
+  "dcterms:description": "Branch claude/narrative-proof-mathfix-2026-11-29 (worktree /home/claude/qou-mathfix), pushed at claim. 4 agents, one per batches/math-1..4.json (14 proofs each); results to /mnt/project-files/narrative-proofs-2026-11-29/mathfix/batch-N.json.\n\nMerged as #10356 (e51b5ef). 66 claims: 63 real; 44 fixed, 17 sketch; 28 owner items in /mnt/project-files/narrative-proofs-2026-11-29/mathfix/owner-items.md."
+}

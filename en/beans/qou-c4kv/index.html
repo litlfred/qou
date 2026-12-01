@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 45 class-(a) q0 literal transcriptions blocked on the A-&gt;C muon re-pin (#5500) (qou-c4kv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c4kv",
+  "dcterms:title": "GAP: 45 class-(a) q0 literal transcriptions blocked on the A->C muon re-pin (#5500)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T09:37:26Z",
+  "dcterms:modified": "2026-11-29T10:24:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c4kv--gap-45-class-a-q0-literal-transcriptions-blocked-o.md"
+  },
+  "dcterms:description": "Ledger: computations/audits/q0-literal-classification.json (45 rows, substate a-blocked). Validator: computations/audits/q0_literal_classification_audit.py --strict. Audit doc: docs/audits/2026-08-23-q0-literal-transcription-classification.md. Opened by PR #5535.\n\nBLOCKED ON: owner ruling 2026-08-22 (#5500) moves the muon anchor A -> C (CODATA 2022). 66 of the 69 live divergent literals are B (CODATA 2018), which #5500 declares out of its own scope. Migrating them now pins them to a superseded value and collides with #5500's 53-witness regeneration.\n\nWHEN #5500 LANDS: (1) re-run hardcoded_q0_literal_families_audit -- its reference becomes C, so the 222 currently-'clean' A-prefix transcriptions become divergent and BASELINE_DIVERGENT must be re-baselined; (2) migrate the 45 to read the anchor, not to retype C; (3) fix the two mislabels (habiro_interpolation_wlambda Q0_PROTON, brane_tower_full_channel_trace_audit) and gap_a3_overshoot_robustness_check's now-expired 'do not fix this' comment in the same pass.\n\n\nCORRECTED under review (same PR, before merge). The title says 45; the measured\nnumber is 37, and the original blanket reason -- 'blocked on #5500' -- was\nwrong. It argues against TRANSCRIBING C; it does not argue against READING the\nanchor, which is what the migration is. Re-measured, the 45 split three ways:\n\n  migratable now  10 -> 8 migrated here.  Emits NO witness, so reading the\n                  anchor costs no regeneration at all and nothing deferred it.\n                  Established by scanning for WitnessBuilder / json.dump /\n                  .save( , not assumed from the family label. All 8 re-run at\n                  exit 0, assertions intact, no witness file touched.\n  cost-deferred   32.  Emits a witness: reading the anchor regenerates it B->A\n                  now and #5500 regenerates it A->C, i.e. twice, and each\n                  regeneration is a place an unexplained number slips through\n                  (measured happening 3x in this PR).\n  correctness     5.  Reading the anchor does NOT close the defect: 2 carry a\n                  frozen tr_M from the same run (moving q0 alone CREATES a\n                  straddle -- gap_a3_overshoot_robustness_check says so in its\n                  own comment, and I migrated then reverted it), 2 read\n                  y_lambda from a B-built witness, 1 computes nothing.\n\nSo THIS BEAN now covers the 32 cost-deferred only. The 5 correctness cases are\nindependent of #5500 and need their frozen companions recomputed, not a re-pin.\nRatchet 71 -> 61.\n\n## Progress Update (2026-11-16, PR #8184)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py` and stamped witness `computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8184`](https://github.com/litlfred/qou/pull/8184) (`0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c4kv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: 45 class-(a) q0 literal transcriptions blocked on the A-&gt;C muon re-pin (#5500)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c4kv--gap-45-class-a-q0-literal-transcriptions-blocked-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c4kv--gap-45-class-a-q0-literal-transcriptions-blocked-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-c4kv</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T09:37:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Ledger: computations/audits/q0-literal-classification.json (45 rows, substate a-blocked). Validator: computations/audits/q0_literal_classification_audit.py --strict. Audit doc: docs/audits/2026-08-23-q0-literal-transcription-classification.md. Opened by PR #5535.</p>
+<p>BLOCKED ON: owner ruling 2026-08-22 (#5500) moves the muon anchor A -> C (CODATA 2022). 66 of the 69 live divergent literals are B (CODATA 2018), which #5500 declares out of its own scope. Migrating them now pins them to a superseded value and collides with #5500's 53-witness regeneration.</p>
+<p>WHEN #5500 LANDS: (1) re-run hardcoded_q0_literal_families_audit -- its reference becomes C, so the 222 currently-'clean' A-prefix transcriptions become divergent and BASELINE_DIVERGENT must be re-baselined; (2) migrate the 45 to read the anchor, not to retype C; (3) fix the two mislabels (habiro_interpolation_wlambda Q0_PROTON, brane_tower_full_channel_trace_audit) and gap_a3_overshoot_robustness_check's now-expired 'do not fix this' comment in the same pass.</p>
+<p>CORRECTED under review (same PR, before merge). The title says 45; the measured
+number is 37, and the original blanket reason -- 'blocked on #5500' -- was
+wrong. It argues against TRANSCRIBING C; it does not argue against READING the
+anchor, which is what the migration is. Re-measured, the 45 split three ways:</p>
+<p>migratable now  10 -> 8 migrated here.  Emits NO witness, so reading the
+anchor costs no regeneration at all and nothing deferred it.
+Established by scanning for WitnessBuilder / json.dump /
+.save( , not assumed from the family label. All 8 re-run at
+exit 0, assertions intact, no witness file touched.
+cost-deferred   32.  Emits a witness: reading the anchor regenerates it B->A
+now and #5500 regenerates it A->C, i.e. twice, and each
+regeneration is a place an unexplained number slips through
+(measured happening 3x in this PR).
+correctness     5.  Reading the anchor does NOT close the defect: 2 carry a
+frozen tr_M from the same run (moving q0 alone CREATES a
+straddle -- gap_a3_overshoot_robustness_check says so in its
+own comment, and I migrated then reverted it), 2 read
+y_lambda from a B-built witness, 1 computes nothing.</p>
+<p>So THIS BEAN now covers the 32 cost-deferred only. The 5 correctness cases are
+independent of #5500 and need their frozen companions recomputed, not a re-pin.
+Ratchet 71 -> 61.</p>
+<h2>Progress Update (2026-11-16, PR #8184)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py</code> and stamped witness <code>computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

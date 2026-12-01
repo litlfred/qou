@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hecke-engine v8 write_lean_witness APPENDS — a re-run duplicates Lean decls into a non-compiling witness (qou-qwsj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qwsj",
+  "dcterms:title": "hecke-engine v8 write_lean_witness APPENDS — a re-run duplicates Lean decls into a non-compiling witness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T21:12:37Z",
+  "dcterms:modified": "2026-08-21T21:27:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qwsj--hecke-engine-v8-write-lean-witness-appends-a-re-ru.md"
+  },
+  "dcterms:description": "FOUND 2026-08-19 while running the hecke-engine binaries for the qou-8q0u\nbefore/after output verification (PR #5344). Not fixed there -- out of that\nPR's scope (it is an anchor change, this is an IO bug).\n\nDEFECT. tools/hecke-engine/src/bin/v8.rs:749-750 --\n\n    let mut file = std::fs::OpenOptions::new()\n        .create(true).append(true).open(&filename).unwrap();\n\nwrite_lean_witness APPENDS unconditionally and dedups on nothing. So running\nthe same nucleus twice writes a SECOND copy of every declaration into the\ncommitted witness-<nuc>.lean. Observed concretely: one `hecke-engine 2 2` run appended 50 lines to tools/hecke-engine/witness-4he.lean, re-declaring\ntr_alt_4he / net_4he / observable_4he / color_4he which were already there.\nDuplicate declarations in one Lean file do not compile -- so the emitted\nwitness is broken by the second run, silently, with exit 0.\n\nThe committed witness-4he.lean is currently CLEAN (the accidental append was\nreverted, not committed). The bug is latent, not live in the tree.\n\nRELATED, same run, possibly a separate issue: `hecke-engine 2 2` also rewrote\ncheckpoint-4he.json with materially different content -- n_words 12 -> 10,\ntr_alt_n_terms 22 -> 5, wholly different coefficient lists. Those are INTEGER\nLaurent coefficients, so they cannot move with the q0 anchor; the committed\ncheckpoint must have come from a different invocation or an older version.\nWorth establishing which invocation is canonical before trusting either.\n\nFIX SKETCH. Either truncate (.write(true).truncate(true)) so a re-run replaces,\nor read-then-skip-if-present so the file accumulates one block per nucleus as\nthe append presumably intended. Decide which behaviour is wanted first -- the\nfilename is per-nucleus (witness-4he.lean), which argues for truncate.\n\n\nFIXED 2026-08-21. v8.rs write_lean_witness now opens with\n.create(true).write(true).truncate(true) instead of .append(true).\n\nThe decision this bean flagged as open was not actually ambiguous once the code\nwas read: the filename is per-nucleus (witness-{A}{sym}.lean) and every\ndeclaration written is NAME-KEYED to that nucleus (tr_alt_4he, net_4he, ...), so\nappending on a re-run emits a second copy of the same names -- duplicate\ndefinitions, a witness that cannot compile. Truncate is the only coherent\nbehaviour; accumulate was never a real option.\n\nVERIFIED empirically: hecke-engine 2 2 run TWICE now yields 5 declarations with\n0 duplicate names (pre-fix it duplicated, which is how the bug was found)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qwsj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>hecke-engine v8 write_lean_witness APPENDS — a re-run duplicates Lean decls into a non-compiling witness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qwsj--hecke-engine-v8-write-lean-witness-appends-a-re-ru.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qwsj--hecke-engine-v8-write-lean-witness-appends-a-re-ru.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qwsj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T21:12:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T21:27:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>FOUND 2026-08-19 while running the hecke-engine binaries for the qou-8q0u
+before/after output verification (PR #5344). Not fixed there -- out of that
+PR's scope (it is an anchor change, this is an IO bug).</p>
+<p>DEFECT. tools/hecke-engine/src/bin/v8.rs:749-750 --</p>
+<pre><code>let mut file = std::fs::OpenOptions::new()
+    .create(true).append(true).open(&#x26;filename).unwrap();
+</code></pre>
+<p>write_lean_witness APPENDS unconditionally and dedups on nothing. So running
+the same nucleus twice writes a SECOND copy of every declaration into the
+committed witness-.lean. Observed concretely: one <code>hecke-engine 2 2</code> run appended 50 lines to tools/hecke-engine/witness-4he.lean, re-declaring
+tr_alt_4he / net_4he / observable_4he / color_4he which were already there.
+Duplicate declarations in one Lean file do not compile -- so the emitted
+witness is broken by the second run, silently, with exit 0.</p>
+<p>The committed witness-4he.lean is currently CLEAN (the accidental append was
+reverted, not committed). The bug is latent, not live in the tree.</p>
+<p>RELATED, same run, possibly a separate issue: <code>hecke-engine 2 2</code> also rewrote
+checkpoint-4he.json with materially different content -- n_words 12 -> 10,
+tr_alt_n_terms 22 -> 5, wholly different coefficient lists. Those are INTEGER
+Laurent coefficients, so they cannot move with the q0 anchor; the committed
+checkpoint must have come from a different invocation or an older version.
+Worth establishing which invocation is canonical before trusting either.</p>
+<p>FIX SKETCH. Either truncate (.write(true).truncate(true)) so a re-run replaces,
+or read-then-skip-if-present so the file accumulates one block per nucleus as
+the append presumably intended. Decide which behaviour is wanted first -- the
+filename is per-nucleus (witness-4he.lean), which argues for truncate.</p>
+<p>FIXED 2026-08-21. v8.rs write_lean_witness now opens with
+.create(true).write(true).truncate(true) instead of .append(true).</p>
+<p>The decision this bean flagged as open was not actually ambiguous once the code
+was read: the filename is per-nucleus (witness-{A}{sym}.lean) and every
+declaration written is NAME-KEYED to that nucleus (tr_alt_4he, net_4he, ...), so
+appending on a re-run emits a second copy of the same names -- duplicate
+definitions, a witness that cannot compile. Truncate is the only coherent
+behaviour; accumulate was never a real option.</p>
+<p>VERIFIED empirically: hecke-engine 2 2 run TWICE now yields 5 declarations with
+0 duplicate names (pre-fix it duplicated, which is how the bug was found).</p>
+
+</section>
+</body>
+</html>

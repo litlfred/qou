@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine .md the 52c68267f2 bulk import dropped: 2 restored, 2 need an authoring call, 5 are probably not blocks (qou-cauj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cauj",
+  "dcterms:title": "Nine .md the 52c68267f2 bulk import dropped: 2 restored, 2 need an authoring call, 5 are probably not blocks",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T08:44:25Z",
+  "dcterms:modified": "2026-08-23T09:19:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cauj--nine-md-the-52c68267f2-bulk-import-dropped-2-resto.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-23 while draining the last validate errors.\n\n`52c68267f2` (2026-08-15, Claude) added **3,593 content `.md` and 3,650 `.ts`**\nin one commit. **Nine `.md` came through with no manifest** — 0.25%, which is\nimport breakage rather than curation. Four of the nine also got a `.qa.json`,\nwhich is what made them visible: `run-validate` reports them as\n`orphan QA sidecar: X.qa.json has no sibling X.ts`.\n\nI had previously called these \"the owner's content call, not a mechanical\none\". For two of them the commit history says otherwise, and that is corrected.\n\n## RESTORED (6d4bb17ccc) — determined, not judged\n\n* `predicted-spectra/spectral-decomposition-qvalue-interpretation` ->\n  `rem:…`, `interprets: cor:spectral-decomposition-qvalue`. Its `.md`, its\n  `.qa.json` and **every sibling's `.ts`** landed in that same commit; only\n  this manifest was omitted. Shape fixed by six registered siblings plus\n  `rj-inner-product-interpretation` two entries above it in the same section.\n* `mass-theory/q-clt-jsj-mass-scaling` -> `rem:…`,\n  `interprets: conj:jsj-decomposition-linearity`. The `.md`'s own front-matter\n  titled it \"Remark: …\" and its subject is exactly that conjecture (leading\n  mass term linear in (Z,N) because volume is additive under torus gluing).\n\nBoth needed their YAML front-matter and H1 stripped into the manifest: **0/400**\nsampled registered blocks carry front-matter, **0/60** registered remarks open\nwith an H1, and `render-latex.ts` strips neither.\n\n## STILL FAILING — a genuine authoring call, do not \"just register\" these\n\nBoth are written in **audit register**, so registering as-is lands a one-voice\nviolation:\n\n* `mass-theory/qbeta-fmap-structural-form` — sections titled \"Exploratory\n  Series: The Pole Obstruction\", \"Derivation pathways\", \"What remains open\".\n  It also carries a durable **refutation** — \"**Conclusion: The f-map cannot be\n  a scalar operator**\" — which under §\"Before declaring refuted\" needs an\n  (a)/(b) scope label it does not have. (Its argument looks like a real (b):\n  a `1/w` pole against a series in `u = O(w²)`. But it is unlabelled.)\n* `mass-theory/q-beta-c3-continuum-geometry` — opens with a dated\n  `> **⚠ CORRECTION (2026-07-11) — …over-scoped**` banner, i.e. §4d\n  `authorNotes` material sitting in prose.\n\nDisposition for each is: clean up and register, or move to `docs/audits/`.\nBoth are real content — not superseded, checked — so **deleting the sidecar\nand walking away would lose authored work**.\n\n## THE OTHER FIVE — no sidecar, so validate never mentions them\n\n* `fluid-dynamics/ns-kummer-specialisation-divisibility.md` — kebab-case in a\n  chapter dir; looks like a block that lost its manifest. Same class as the two\n  restored above; worth checking for a sibling family.\n* `PieceACornerInduction.md`, `PieceASpechtCharacter.md`, `bring_tetraplectic.md`\n  — at the PAPER ROOT, CamelCase / snake_case, i.e. not the kebab-case block\n  convention. Probably working notes, not blocks.\n* `lean/AUDIT-REPORT.md` — an audit report. Not a block. It has a `.qa.json`\n  and is the fifth swept orphan; validate does not flag it only because it sits\n  under `lean/`.\n\n## Why this is worth a bean rather than a one-off\n\nNothing detects an unregistered `.md`. The orphan-sidecar error is a *proxy* —\nit fires only when a file happened to get QA-swept. Five of the nine are\ninvisible to every gate. A checker for \"content `.md` with no `.ts` and not\nunder `*/audit/`\" would be ~10 lines and would have caught all nine on the day\nof the import.\n\nvalidate on this branch: 4 errors -> 2 (30 issues).\n\n\n---\n\n## CORRECTION (same day) — it is EIGHT, not nine, and I found it by testing my own gate\n\nThe list above names\n`fluid-dynamics/ns-kummer-specialisation-divisibility.md` as one of the five\nwith no sidecar. **That file does not exist.** It was added by the import and\nresolved afterwards: the directory now holds `ns-kummer-specialisation.md` and\n`ns-kummer-specialisation-consequence.md`, both with manifests, both\nregistered. My list was built from the import commit's added-files and never\nchecked which of those paths are still live.\n\nSo: **8 dropped**, 2 restored, 2 needing an authoring call, and **4** — not\nfive — that are probably not blocks (`PieceACornerInduction.md`,\n`PieceASpechtCharacter.md`, `bring_tetraplectic.md`, `lean/AUDIT-REPORT.md`).\n\nA corpus scan confirms only **two** unregistered chapter-level `.md` remain,\nand they are exactly the two audit-register files this bean already flags as\nneeding a call.\n\n## The gate is written — and its first bug was this same mistake\n\n`scripts/check-sidecars.sh` now flags a changed `content/<paper>/<chapter>/*.md`\nwith no `.ts` sibling (skipping `*/audit/`, `*/lean/`, `*.qa.md`), scoped to\nchanged files.\n\nIts first version reported the deleted path above. `files` comes from\n`git diff --name-only`, which lists **deletions**, and a removed `.md` has no\n`.ts` either — so every file deletion would have been reported as an\nunregistered block. Guarded with `[ -f \"$m\" ] || continue`. Verified: the\ndeleted path is now passed over, `qbeta-fmap-structural-form.md` is still\ncaught, and registered blocks / audit docs / `lean/AUDIT-REPORT.md` are not.\n\n\n---\n\n## CLOSED 2026-08-23 — all four dispositioned; `run-validate` exits 0\n\n`✓ Valid — 28 issue(s)`, **zero errors**, against 52 issues / 11 errors on clean\n`origin/main`. Every chapter-level `.md` in the corpus is now registered, so the\ngate added in `4cea7a3883` starts from a clean baseline rather than a backlog.\n\n| file | disposition |\n|---|---|\n| `spectral-decomposition-qvalue-interpretation` | registered — `rem:`, shape fixed by 6 siblings |\n| `q-clt-jsj-mass-scaling` | registered — `rem:`, interprets `conj:jsj-decomposition-linearity` |\n| `q-beta-c3-continuum-geometry` | registered — `rem:`, and its **broken** `.lean` fixed |\n| `qbeta-fmap-structural-form` | moved to `docs/audits/`, refutation labelled (b) |\n\n### The finding that mattered most\n\n`q-beta-c3-continuum-geometry.lean` **had not compiled**, and nothing said so.\nNo manifest means no gate ever built it. Two errors:\n`intervalIntegrable_log'` is namespaced under `intervalIntegral`, and the\n`convert` in `f_integrable` left `log (2*|s|) = log (2*s)` — which needs\n`← Real.log_abs` and `abs_mul`, not the `simp [Real.log_abs]` that was there.\nNow sorry-free, `#print axioms` clean on all five declarations.\n\nIts own CORRECTION note was **stale in two places** — items (c) \"the\nintegrability facts are `axiom`s\" and (d) \"the capstone is `: True := by\ntrivial`\" were both true in July and both false now. That staleness is *how the\nbreakage hid*: a reader who opened the file saw a note describing worse problems\nthan the real ones and stopped there. Marked discharged, not deleted.\n\nSo the class was worse than \"four manifests missing\": one of the four was\ncarrying a red Lean file into the corpus, invisibly, for eight days.\n\n### What `qbeta-fmap-structural-form` turned out to be\n\nNot a block that lost its manifest — a workplan. \"Exploratory Series\",\n\"Derivation pathways A/B/C\", \"What remains open\". Registering it would land a\none-voice violation whatever the mathematics is worth, and the mathematics is\nworth something: its refutation is a **valid scope-(b)** on an\norder-of-vanishing invariant (`ord_w` ratio `= −1`; any power series in\n`u = O(w²)` has `ord_w ≥ 0`), it just carried no (a)/(b) label. Labelled, then\nmoved to `docs/audits/` intact.\n\n**Worth promoting later:** the pole obstruction itself is a real, checkable\nstructural result and would make a good `remark`. Splitting it out from the\nroutes-and-open-questions material is an authoring decision, deliberately not\ntaken here.\n\n### Still true, and not fixed by any of this\n\nThe four remaining non-block `.md` (`PieceACornerInduction`,\n`PieceASpechtCharacter`, `bring_tetraplectic` at the paper root, and\n`lean/AUDIT-REPORT.md`) are untouched. None is a block; none is flagged; the new\ngate correctly skips them.\n\n## 2026-08-24 — three of the four \"not blocks\" were an authoring call, and it went the other way\n\nThis bean's last section says the four remaining paper-root `.md` are untouched,\nnone is a block, and the new gate correctly skips them. The owner ruled\notherwise for three of them (bean `qou-wy6d`):\n\n| file | disposition |\n|---|---|\n| `PieceACornerInduction.md` | -> `lem:piece-a-corner-removal-obligation` + proof, `mass-theory` |\n| `PieceASpechtCharacter.md` | -> `lem:piece-a-specht-character-trace` + proof, `mass-theory` |\n| `bring_tetraplectic.md` | -> six blocks in `brings-surface` §`sec:spectral-gauge` |\n| `lean/AUDIT-REPORT.md` | unchanged — an audit report, still not a block |\n\nThe judgement that read them as \"working notes, not blocks\" was made from\nfilename convention (CamelCase / snake_case at the paper root) rather than from\ncontent. Two things the content showed once opened:\n`PieceASpechtCharacter.md`'s three named Lean declarations all exist and are\nsorry-free, and `bring_tetraplectic.md` was the only thing in the corpus\nreferencing two other sorry-free Lean files. Naming convention was the wrong\nsignal to stop on.\n\nStill true, and still not fixed by any of this: nothing detects an unregistered\n`.md` outside the changed-files scope of `check-sidecars.sh`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cauj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Nine .md the 52c68267f2 bulk import dropped: 2 restored, 2 need an authoring call, 5 are probably not blocks</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cauj--nine-md-the-52c68267f2-bulk-import-dropped-2-resto.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cauj--nine-md-the-52c68267f2-bulk-import-dropped-2-resto.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cauj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T08:44:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T09:19:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-08-23 while draining the last validate errors.</p>
+<p><code>52c68267f2</code> (2026-08-15, Claude) added <strong>3,593 content <code>.md</code> and 3,650 <code>.ts</code></strong>
+in one commit. <strong>Nine <code>.md</code> came through with no manifest</strong> — 0.25%, which is
+import breakage rather than curation. Four of the nine also got a <code>.qa.json</code>,
+which is what made them visible: <code>run-validate</code> reports them as
+<code>orphan QA sidecar: X.qa.json has no sibling X.ts</code>.</p>
+<p>I had previously called these "the owner's content call, not a mechanical
+one". For two of them the commit history says otherwise, and that is corrected.</p>
+<h2>RESTORED (6d4bb17ccc) — determined, not judged</h2>
+<ul>
+<li><code>predicted-spectra/spectral-decomposition-qvalue-interpretation</code> ->
+<code>rem:…</code>, <code>interprets: cor:spectral-decomposition-qvalue</code>. Its <code>.md</code>, its
+<code>.qa.json</code> and <strong>every sibling's <code>.ts</code></strong> landed in that same commit; only
+this manifest was omitted. Shape fixed by six registered siblings plus
+<code>rj-inner-product-interpretation</code> two entries above it in the same section.</li>
+<li><code>mass-theory/q-clt-jsj-mass-scaling</code> -> <code>rem:…</code>,
+<code>interprets: conj:jsj-decomposition-linearity</code>. The <code>.md</code>'s own front-matter
+titled it "Remark: …" and its subject is exactly that conjecture (leading
+mass term linear in (Z,N) because volume is additive under torus gluing).</li>
+</ul>
+<p>Both needed their YAML front-matter and H1 stripped into the manifest: <strong>0/400</strong>
+sampled registered blocks carry front-matter, <strong>0/60</strong> registered remarks open
+with an H1, and <code>render-latex.ts</code> strips neither.</p>
+<h2>STILL FAILING — a genuine authoring call, do not "just register" these</h2>
+<p>Both are written in <strong>audit register</strong>, so registering as-is lands a one-voice
+violation:</p>
+<ul>
+<li><code>mass-theory/qbeta-fmap-structural-form</code> — sections titled "Exploratory
+Series: The Pole Obstruction", "Derivation pathways", "What remains open".
+It also carries a durable <strong>refutation</strong> — "<strong>Conclusion: The f-map cannot be
+a scalar operator</strong>" — which under §"Before declaring refuted" needs an
+(a)/(b) scope label it does not have. (Its argument looks like a real (b):
+a <code>1/w</code> pole against a series in <code>u = O(w²)</code>. But it is unlabelled.)</li>
+<li><code>mass-theory/q-beta-c3-continuum-geometry</code> — opens with a dated
+<code>> **⚠ CORRECTION (2026-07-11) — …over-scoped**</code> banner, i.e. §4d
+<code>authorNotes</code> material sitting in prose.</li>
+</ul>
+<p>Disposition for each is: clean up and register, or move to <code>docs/audits/</code>.
+Both are real content — not superseded, checked — so <strong>deleting the sidecar
+and walking away would lose authored work</strong>.</p>
+<h2>THE OTHER FIVE — no sidecar, so validate never mentions them</h2>
+<ul>
+<li><code>fluid-dynamics/ns-kummer-specialisation-divisibility.md</code> — kebab-case in a
+chapter dir; looks like a block that lost its manifest. Same class as the two
+restored above; worth checking for a sibling family.</li>
+<li><code>PieceACornerInduction.md</code>, <code>PieceASpechtCharacter.md</code>, <code>bring_tetraplectic.md</code>
+— at the PAPER ROOT, CamelCase / snake_case, i.e. not the kebab-case block
+convention. Probably working notes, not blocks.</li>
+<li><code>lean/AUDIT-REPORT.md</code> — an audit report. Not a block. It has a <code>.qa.json</code>
+and is the fifth swept orphan; validate does not flag it only because it sits
+under <code>lean/</code>.</li>
+</ul>
+<h2>Why this is worth a bean rather than a one-off</h2>
+<p>Nothing detects an unregistered <code>.md</code>. The orphan-sidecar error is a <em>proxy</em> —
+it fires only when a file happened to get QA-swept. Five of the nine are
+invisible to every gate. A checker for "content <code>.md</code> with no <code>.ts</code> and not
+under <code>*/audit/</code>" would be ~10 lines and would have caught all nine on the day
+of the import.</p>
+<p>validate on this branch: 4 errors -> 2 (30 issues).</p>
+<hr>
+<h2>CORRECTION (same day) — it is EIGHT, not nine, and I found it by testing my own gate</h2>
+<p>The list above names
+<code>fluid-dynamics/ns-kummer-specialisation-divisibility.md</code> as one of the five
+with no sidecar. <strong>That file does not exist.</strong> It was added by the import and
+resolved afterwards: the directory now holds <code>ns-kummer-specialisation.md</code> and
+<code>ns-kummer-specialisation-consequence.md</code>, both with manifests, both
+registered. My list was built from the import commit's added-files and never
+checked which of those paths are still live.</p>
+<p>So: <strong>8 dropped</strong>, 2 restored, 2 needing an authoring call, and <strong>4</strong> — not
+five — that are probably not blocks (<code>PieceACornerInduction.md</code>,
+<code>PieceASpechtCharacter.md</code>, <code>bring_tetraplectic.md</code>, <code>lean/AUDIT-REPORT.md</code>).</p>
+<p>A corpus scan confirms only <strong>two</strong> unregistered chapter-level <code>.md</code> remain,
+and they are exactly the two audit-register files this bean already flags as
+needing a call.</p>
+<h2>The gate is written — and its first bug was this same mistake</h2>
+<p><code>scripts/check-sidecars.sh</code> now flags a changed <code>content/&#x3C;paper>/&#x3C;chapter>/*.md</code>
+with no <code>.ts</code> sibling (skipping <code>*/audit/</code>, <code>*/lean/</code>, <code>*.qa.md</code>), scoped to
+changed files.</p>
+<p>Its first version reported the deleted path above. <code>files</code> comes from
+<code>git diff --name-only</code>, which lists <strong>deletions</strong>, and a removed <code>.md</code> has no
+<code>.ts</code> either — so every file deletion would have been reported as an
+unregistered block. Guarded with <code>[ -f "$m" ] || continue</code>. Verified: the
+deleted path is now passed over, <code>qbeta-fmap-structural-form.md</code> is still
+caught, and registered blocks / audit docs / <code>lean/AUDIT-REPORT.md</code> are not.</p>
+<hr>
+<h2>CLOSED 2026-08-23 — all four dispositioned; <code>run-validate</code> exits 0</h2>
+<p><code>✓ Valid — 28 issue(s)</code>, <strong>zero errors</strong>, against 52 issues / 11 errors on clean
+<code>origin/main</code>. Every chapter-level <code>.md</code> in the corpus is now registered, so the
+gate added in <code>4cea7a3883</code> starts from a clean baseline rather than a backlog.</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spectral-decomposition-qvalue-interpretation</code></td>
+<td>registered — <code>rem:</code>, shape fixed by 6 siblings</td>
+</tr>
+<tr>
+<td><code>q-clt-jsj-mass-scaling</code></td>
+<td>registered — <code>rem:</code>, interprets <code>conj:jsj-decomposition-linearity</code></td>
+</tr>
+<tr>
+<td><code>q-beta-c3-continuum-geometry</code></td>
+<td>registered — <code>rem:</code>, and its <strong>broken</strong> <code>.lean</code> fixed</td>
+</tr>
+<tr>
+<td><code>qbeta-fmap-structural-form</code></td>
+<td>moved to <code>docs/audits/</code>, refutation labelled (b)</td>
+</tr>
+</tbody>
+</table>
+<h3>The finding that mattered most</h3>
+<p><code>q-beta-c3-continuum-geometry.lean</code> <strong>had not compiled</strong>, and nothing said so.
+No manifest means no gate ever built it. Two errors:
+<code>intervalIntegrable_log'</code> is namespaced under <code>intervalIntegral</code>, and the
+<code>convert</code> in <code>f_integrable</code> left <code>log (2*|s|) = log (2*s)</code> — which needs
+<code>← Real.log_abs</code> and <code>abs_mul</code>, not the <code>simp [Real.log_abs]</code> that was there.
+Now sorry-free, <code>#print axioms</code> clean on all five declarations.</p>
+<p>Its own CORRECTION note was <strong>stale in two places</strong> — items (c) "the
+integrability facts are <code>axiom</code>s" and (d) "the capstone is <code>: True := by trivial</code>" were both true in July and both false now. That staleness is <em>how the
+breakage hid</em>: a reader who opened the file saw a note describing worse problems
+than the real ones and stopped there. Marked discharged, not deleted.</p>
+<p>So the class was worse than "four manifests missing": one of the four was
+carrying a red Lean file into the corpus, invisibly, for eight days.</p>
+<h3>What <code>qbeta-fmap-structural-form</code> turned out to be</h3>
+<p>Not a block that lost its manifest — a workplan. "Exploratory Series",
+"Derivation pathways A/B/C", "What remains open". Registering it would land a
+one-voice violation whatever the mathematics is worth, and the mathematics is
+worth something: its refutation is a <strong>valid scope-(b)</strong> on an
+order-of-vanishing invariant (<code>ord_w</code> ratio <code>= −1</code>; any power series in
+<code>u = O(w²)</code> has <code>ord_w ≥ 0</code>), it just carried no (a)/(b) label. Labelled, then
+moved to <code>docs/audits/</code> intact.</p>
+<p><strong>Worth promoting later:</strong> the pole obstruction itself is a real, checkable
+structural result and would make a good <code>remark</code>. Splitting it out from the
+routes-and-open-questions material is an authoring decision, deliberately not
+taken here.</p>
+<h3>Still true, and not fixed by any of this</h3>
+<p>The four remaining non-block <code>.md</code> (<code>PieceACornerInduction</code>,
+<code>PieceASpechtCharacter</code>, <code>bring_tetraplectic</code> at the paper root, and
+<code>lean/AUDIT-REPORT.md</code>) are untouched. None is a block; none is flagged; the new
+gate correctly skips them.</p>
+<h2>2026-08-24 — three of the four "not blocks" were an authoring call, and it went the other way</h2>
+<p>This bean's last section says the four remaining paper-root <code>.md</code> are untouched,
+none is a block, and the new gate correctly skips them. The owner ruled
+otherwise for three of them (bean <code>qou-wy6d</code>):</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PieceACornerInduction.md</code></td>
+<td>-> <code>lem:piece-a-corner-removal-obligation</code> + proof, <code>mass-theory</code></td>
+</tr>
+<tr>
+<td><code>PieceASpechtCharacter.md</code></td>
+<td>-> <code>lem:piece-a-specht-character-trace</code> + proof, <code>mass-theory</code></td>
+</tr>
+<tr>
+<td><code>bring_tetraplectic.md</code></td>
+<td>-> six blocks in <code>brings-surface</code> §<code>sec:spectral-gauge</code></td>
+</tr>
+<tr>
+<td><code>lean/AUDIT-REPORT.md</code></td>
+<td>unchanged — an audit report, still not a block</td>
+</tr>
+</tbody>
+</table>
+<p>The judgement that read them as "working notes, not blocks" was made from
+filename convention (CamelCase / snake_case at the paper root) rather than from
+content. Two things the content showed once opened:
+<code>PieceASpechtCharacter.md</code>'s three named Lean declarations all exist and are
+sorry-free, and <code>bring_tetraplectic.md</code> was the only thing in the corpus
+referencing two other sorry-free Lean files. Naming convention was the wrong
+signal to stop on.</p>
+<p>Still true, and still not fixed by any of this: nothing detects an unregistered
+<code>.md</code> outside the changed-files scope of <code>check-sidecars.sh</code>.</p>
+
+</section>
+</body>
+</html>

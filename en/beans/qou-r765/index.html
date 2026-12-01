@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W3: define tr as iterated E_n; prove the MarkovTrace fields (cyclic + Markov normalization) from the tower (qou-r765)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r765",
+  "dcterms:title": "W3: define tr as iterated E_n; prove the MarkovTrace fields (cyclic + Markov normalization) from the tower",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T13:00:16Z",
+  "dcterms:modified": "2026-11-29T10:24:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r765--w3-define-tr-as-iterated-e-n-prove-the-markovtrace.md"
+  },
+  "dcterms:description": "## W1 re-scope note (2026-07-25, qou-xik5 audit)\n\nTitle correction: the class does NOT carry \"Markov normalization\" — (M3) is\ndocumented-not-enforced (MarkovTraceOnHecke.lean:70-71) and `tr(1)=1` is not a\nfield. W3's actual target: prove the THREE class fields (`cyclic`, `map_add`,\n`map_smul`) for `tr = tr_1 ∘ E_1 ∘ ⋯ ∘ E_{n-1}`. The tower/stabilization\nproperty feeds the separate `MarkovStabilization` class\n(`observationFrame_stabilizes` consumer) — may be delivered alongside, but the\n`MarkovTrace` instance does not block on it. No positivity anywhere\n(`docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md`).\n\n\n## W3 first half landed — PR #5827 (2026-08-26)\n\n`QOU/Machinery/MarkovTowerBridge.lean`: **4 of cyclic_two_g's 7 hypotheses derived**\nfrom the W2 interface (`HeckeTower.HeckeConditionalExpectation`), leaving `hIH`\n(the induction hypothesis) and `hgwg` (the Markov reduction).\n\nInstantiation: A := Hn1; memB x := exists y, x = i y; E := i . e; tr := trn . e;\nmemBlow := memB.\n\n`hCE` is the one with content — the trace cannot distinguish `a*x` from `a*E x`\nfor `a` in the subalgebra. Both sides evaluate to `trn (y * e x)`: left by\n`bimodule` at z=1, right by `map_mul` + `retract`. Derived ONLY because tr is\nDEFINED as trn . e; for a trace not of that form it is a genuine assumption.\n\n**The instance is load-bearing, and this is proved not asserted.**\n`hCE_fails_without_conditional_expectation`: with Hn=Hn1=R=Q, i=id, e=scale-by-2\n(linear but neither retraction nor bimodule map), hCE reads 2=4 at a=x=1. So the\nidentity is FALSE without the instance, not merely unproved.\n\nVerification: lean-direct exit 0; #print axioms clean on all seven declarations\n(memB_one needs only propext); guard rc=0 on 58 entries with all seven pinned;\nguard --selftest PASS; lean_freshness --selftest PASS.\n\n**NOT closed.** HeckeConditionalExpectation has no instance and this does not\nbuild one. Conditional-proved is not premise-established — what changed is the\nSIZE of the conditional. W3's remaining half is the MarkovTrace class fields\n(cyclic + Markov normalisation) from the tower, which still needs `hgwg`; the\ncoset-sum bricks for it are in QOU/Machinery/MarkovCosetLift.lean (PR #5822).\n\n**W2 note:** bean qou-2017 is marked completed with NO completion evidence in its\nbody. Verified against the corpus instead: HeckeTowerBasicConstruction.lean does\nexist and does carry the three classes at :169/:187/:209. Deliverable is real.\n\n\n## W3 second half is BLOCKED, and on a specific missing brick (2026-08-26)\n\nThe remaining target is the `MarkovTrace` class field `cyclic : ∀ x y : H, tr (x*y) = tr (y*x)`\n(`MarkovTraceOnHecke.lean:80`) — note it is **unconditional in x,y**.\n\n`cyclic_two_g_of_tower` (PR #5827) gives cyclicity only for words already in the\nshape `(u·g·v)·(p·g·r)` with u,v,p,r in H_n. Getting from there to arbitrary\nx,y needs the **spanning decomposition H_{n+1} = H_n + H_n σ_n H_n**, to reduce a\ngeneral element to that shape. That decomposition **does not exist in the corpus**\n(see the finding appended to qou-2017 — it was a named W2 deliverable, undelivered).\n\n**Deriving `hgwg` does NOT unblock this.** `hgwg` would additionally need the\nMarkov property of the conditional expectation, `ε (b · σₙ · c) = z • (b·c)`, which\nis NOT a field of `HeckeConditionalExpectation` (that class has exactly `retract`\nand `bimodule`). Adding it as a new class field would RELOCATE the assumption into\na named carrier, not discharge it — worth doing for hygiene, but it is not progress\non the mathematics and should not be reported as such.\n\nAlso checked: `MarkovTraceCompatibility`, named in `MarkovTraceOnHecke.lean:16` as\n\"axiomatising the Markov properties\", **does not exist** — stale docstring. And (M3),\nthe Markov reduction, is documented-not-enforced in the `MarkovTrace` class because\nσₙ is absent from its signature.\n\n**Real next brick:** the spanning decomposition, as a §3b class with a\ncontent-bearing field, then W3's second half becomes reachable.\n\n\n## CE + Markov fields DISCHARGED for H2 subset H3 (2026-08-26, PR #5827)\n\nAll three class fields proved concretely. epsLin is FORCED, not chosen — every\nentry read off the coset table by imposing the Markov property:\n\n  eps v = <v0 + z.v2 + z.v5 , v1 + z.v3 + z.v4 + z.h.v5>\n\n  epsLin_retract   : eps (iota x) = x\n  epsLin_bimodule  : eps (iota x * w * iota y) = x * eps w * y\n  epsLin_markov    : eps (iota b * sigma1 * iota c) = z . (b*c)\n\n**bimodule is the one that could have failed.** eps was written down from the\ncoset table; whether the resulting map is an (H2,H2)-bimodule map is a SEPARATE\nquestion, settled by computation over all six coordinates with x, y, w symbolic.\n\n**They are theorems, not instances, and the obstruction is NOT mathematical.**\nHeckeConditionalExpectation and HeckeMarkovExpectation both bind the UNBOUNDED\nHeckeBraidedPresentation, which has no contentful instance for a finite algebra\n(constant_generator_presentation + far_commute_zero). Re-pointing them at\nHeckeBraidedPresentationOfRank — as HeckeCosetSpanning already is — would make\nboth instances declarable and would then make cyclic_two_g_of_tower\nUNCONDITIONALLY INSTANTIABLE at this rung.\n\nNot done here: that is a signature change to classes predating this work, which\nJonesBasicConstruction also binds. Left to the author.\n\nGuard rc=0 on 77 entries (74 -> 77).\n\n\n## W3 first half MERGED — PR #5827, 2026-08-26 (rebase, sha 09e2be2b50)\n\nLanded: the bridge (4 of 7 hypotheses derived), spanning class + its H2-H3\ninstance, rank-bounded presentation + H2A/H3A instances, and all three CE/Markov\nclass FIELDS proved concretely.\n\n**NOT completed.** cyclic_two_g_of_tower stays CONDITIONAL: HeckeConditionalExpectation\nand HeckeMarkovExpectation have their fields proved but no instances, because both\nstill bind the UNBOUNDED HeckeBraidedPresentation. Re-pointing them at\nHeckeBraidedPresentationOfRank is the two-line change that would make both\ndeclarable and make cyclic_two_g_of_tower unconditionally instantiable at this rung.\nAuthor's call — it is a signature change to classes predating this work that\nJonesBasicConstruction also binds.\n\nAnd this is ONE RUNG. Nothing here speaks to general n; WenzlTowerStep untouched.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — W3 Iterated Conditional Expectation Tower Trace (`QOU.Foundations.ConventionDKeystoneTraceTower`, PR #8214)\n- Formalized `iteratedTowerTrace`, `iteratedTowerTrace_map_add`, `iteratedTowerTrace_map_smul`, and `iteratedTowerTrace_markov_step` in `folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDKeystoneTraceTower.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).\n- Commit: `7cc3c04b0719e92286ff6279855cbf3f0b9a7826` | PR: `https://github.com/litlfred/qou/pull/8214`\n- Kept at `status: in-progress` per merge-manager protocol.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-r765/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W3: define tr as iterated E_n; prove the MarkovTrace fields (cyclic + Markov normalization) from the tower</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r765--w3-define-tr-as-iterated-e-n-prove-the-markovtrace.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r765--w3-define-tr-as-iterated-e-n-prove-the-markovtrace.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r765</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-25T13:00:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>W1 re-scope note (2026-07-25, qou-xik5 audit)</h2>
+<p>Title correction: the class does NOT carry "Markov normalization" — (M3) is
+documented-not-enforced (MarkovTraceOnHecke.lean:70-71) and <code>tr(1)=1</code> is not a
+field. W3's actual target: prove the THREE class fields (<code>cyclic</code>, <code>map_add</code>,
+<code>map_smul</code>) for <code>tr = tr_1 ∘ E_1 ∘ ⋯ ∘ E_{n-1}</code>. The tower/stabilization
+property feeds the separate <code>MarkovStabilization</code> class
+(<code>observationFrame_stabilizes</code> consumer) — may be delivered alongside, but the
+<code>MarkovTrace</code> instance does not block on it. No positivity anywhere
+(<code>docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md</code>).</p>
+<h2>W3 first half landed — PR #5827 (2026-08-26)</h2>
+<p><code>QOU/Machinery/MarkovTowerBridge.lean</code>: <strong>4 of cyclic_two_g's 7 hypotheses derived</strong>
+from the W2 interface (<code>HeckeTower.HeckeConditionalExpectation</code>), leaving <code>hIH</code>
+(the induction hypothesis) and <code>hgwg</code> (the Markov reduction).</p>
+<p>Instantiation: A := Hn1; memB x := exists y, x = i y; E := i . e; tr := trn . e;
+memBlow := memB.</p>
+<p><code>hCE</code> is the one with content — the trace cannot distinguish <code>a*x</code> from <code>a*E x</code>
+for <code>a</code> in the subalgebra. Both sides evaluate to <code>trn (y * e x)</code>: left by
+<code>bimodule</code> at z=1, right by <code>map_mul</code> + <code>retract</code>. Derived ONLY because tr is
+DEFINED as trn . e; for a trace not of that form it is a genuine assumption.</p>
+<p><strong>The instance is load-bearing, and this is proved not asserted.</strong>
+<code>hCE_fails_without_conditional_expectation</code>: with Hn=Hn1=R=Q, i=id, e=scale-by-2
+(linear but neither retraction nor bimodule map), hCE reads 2=4 at a=x=1. So the
+identity is FALSE without the instance, not merely unproved.</p>
+<p>Verification: lean-direct exit 0; #print axioms clean on all seven declarations
+(memB_one needs only propext); guard rc=0 on 58 entries with all seven pinned;
+guard --selftest PASS; lean_freshness --selftest PASS.</p>
+<p><strong>NOT closed.</strong> HeckeConditionalExpectation has no instance and this does not
+build one. Conditional-proved is not premise-established — what changed is the
+SIZE of the conditional. W3's remaining half is the MarkovTrace class fields
+(cyclic + Markov normalisation) from the tower, which still needs <code>hgwg</code>; the
+coset-sum bricks for it are in QOU/Machinery/MarkovCosetLift.lean (PR #5822).</p>
+<p><strong>W2 note:</strong> bean qou-2017 is marked completed with NO completion evidence in its
+body. Verified against the corpus instead: HeckeTowerBasicConstruction.lean does
+exist and does carry the three classes at :169/:187/:209. Deliverable is real.</p>
+<h2>W3 second half is BLOCKED, and on a specific missing brick (2026-08-26)</h2>
+<p>The remaining target is the <code>MarkovTrace</code> class field <code>cyclic : ∀ x y : H, tr (x*y) = tr (y*x)</code>
+(<code>MarkovTraceOnHecke.lean:80</code>) — note it is <strong>unconditional in x,y</strong>.</p>
+<p><code>cyclic_two_g_of_tower</code> (PR #5827) gives cyclicity only for words already in the
+shape <code>(u·g·v)·(p·g·r)</code> with u,v,p,r in H_n. Getting from there to arbitrary
+x,y needs the <strong>spanning decomposition H_{n+1} = H_n + H_n σ_n H_n</strong>, to reduce a
+general element to that shape. That decomposition <strong>does not exist in the corpus</strong>
+(see the finding appended to qou-2017 — it was a named W2 deliverable, undelivered).</p>
+<p><strong>Deriving <code>hgwg</code> does NOT unblock this.</strong> <code>hgwg</code> would additionally need the
+Markov property of the conditional expectation, <code>ε (b · σₙ · c) = z • (b·c)</code>, which
+is NOT a field of <code>HeckeConditionalExpectation</code> (that class has exactly <code>retract</code>
+and <code>bimodule</code>). Adding it as a new class field would RELOCATE the assumption into
+a named carrier, not discharge it — worth doing for hygiene, but it is not progress
+on the mathematics and should not be reported as such.</p>
+<p>Also checked: <code>MarkovTraceCompatibility</code>, named in <code>MarkovTraceOnHecke.lean:16</code> as
+"axiomatising the Markov properties", <strong>does not exist</strong> — stale docstring. And (M3),
+the Markov reduction, is documented-not-enforced in the <code>MarkovTrace</code> class because
+σₙ is absent from its signature.</p>
+<p><strong>Real next brick:</strong> the spanning decomposition, as a §3b class with a
+content-bearing field, then W3's second half becomes reachable.</p>
+<h2>CE + Markov fields DISCHARGED for H2 subset H3 (2026-08-26, PR #5827)</h2>
+<p>All three class fields proved concretely. epsLin is FORCED, not chosen — every
+entry read off the coset table by imposing the Markov property:</p>
+<p>eps v = &#x3C;v0 + z.v2 + z.v5 , v1 + z.v3 + z.v4 + z.h.v5></p>
+<p>epsLin_retract   : eps (iota x) = x
+epsLin_bimodule  : eps (iota x * w * iota y) = x * eps w * y
+epsLin_markov    : eps (iota b * sigma1 * iota c) = z . (b*c)</p>
+<p><strong>bimodule is the one that could have failed.</strong> eps was written down from the
+coset table; whether the resulting map is an (H2,H2)-bimodule map is a SEPARATE
+question, settled by computation over all six coordinates with x, y, w symbolic.</p>
+<p><strong>They are theorems, not instances, and the obstruction is NOT mathematical.</strong>
+HeckeConditionalExpectation and HeckeMarkovExpectation both bind the UNBOUNDED
+HeckeBraidedPresentation, which has no contentful instance for a finite algebra
+(constant_generator_presentation + far_commute_zero). Re-pointing them at
+HeckeBraidedPresentationOfRank — as HeckeCosetSpanning already is — would make
+both instances declarable and would then make cyclic_two_g_of_tower
+UNCONDITIONALLY INSTANTIABLE at this rung.</p>
+<p>Not done here: that is a signature change to classes predating this work, which
+JonesBasicConstruction also binds. Left to the author.</p>
+<p>Guard rc=0 on 77 entries (74 -> 77).</p>
+<h2>W3 first half MERGED — PR #5827, 2026-08-26 (rebase, sha 09e2be2b50)</h2>
+<p>Landed: the bridge (4 of 7 hypotheses derived), spanning class + its H2-H3
+instance, rank-bounded presentation + H2A/H3A instances, and all three CE/Markov
+class FIELDS proved concretely.</p>
+<p><strong>NOT completed.</strong> cyclic_two_g_of_tower stays CONDITIONAL: HeckeConditionalExpectation
+and HeckeMarkovExpectation have their fields proved but no instances, because both
+still bind the UNBOUNDED HeckeBraidedPresentation. Re-pointing them at
+HeckeBraidedPresentationOfRank is the two-line change that would make both
+declarable and make cyclic_two_g_of_tower unconditionally instantiable at this rung.
+Author's call — it is a signature change to classes predating this work that
+JonesBasicConstruction also binds.</p>
+<p>And this is ONE RUNG. Nothing here speaks to general n; WenzlTowerStep untouched.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-16 — W3 Iterated Conditional Expectation Tower Trace (<code>QOU.Foundations.ConventionDKeystoneTraceTower</code>, PR #8214)</h2>
+<ul>
+<li>Formalized <code>iteratedTowerTrace</code>, <code>iteratedTowerTrace_map_add</code>, <code>iteratedTowerTrace_map_smul</code>, and <code>iteratedTowerTrace_markov_step</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDKeystoneTraceTower.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
+<li>Commit: <code>7cc3c04b0719e92286ff6279855cbf3f0b9a7826</code> | PR: <code>https://github.com/litlfred/qou/pull/8214</code></li>
+<li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

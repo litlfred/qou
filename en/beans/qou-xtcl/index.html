@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The 'odd primes' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n&gt;=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation. (qou-xtcl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xtcl",
+  "dcterms:title": "GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The 'odd primes' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n>=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T22:05:54Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-x4qm/",
+      "dcterms:identifier": "qou-x4qm",
+      "dcterms:title": "GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xtcl--gap-what-excludes-t29-the-three-generation-count-r.md"
+  },
+  "dcterms:description": "**Title-only until 2026-10-10 (654 chars, body entirely empty), and it is the\nkeystone of the `8f-gen` front** — `qou-x4qm` names it as the front's one lemma\nand is `blocked-by` it. Body written during the front triage.\n\n## The question, restated so it can be answered\n\nThe genus bound admits four odd windings in the `T(2,·)` family. Three\ngenerations requires excluding exactly one. **Which one, and on what grounds?**\n\n## 🛑 There are THREE filters in the corpus, and they give THREE different counts\n\n`qou-x4qm`'s roast says *\"two filters, two counts, is the live defect.\"*\nMeasured 2026-10-10, it is **three**:\n\n| # | filter | admits | count | status |\n|---|---|---|---:|---|\n| 1 | Seifert genus `g(T_{m,n}) = (m−1)(n−1)/2 ≤ 4` | `{3, 5, 7, 9}` | **4** | derived; `torus_knot_genus_four_unique` is a real theorem (`interval_cases` + coprimality, sorry-free) |\n| 2 | continuant divisibility `b_a ∣ b_n ⟺ a ∣ n`, singling out `9 = 3·3` | `{3, 5, 7}` | **3** | Lean sorry-free, but **the criterion is unrelated to generation counting** (`qou-a5os`, completed) |\n| 3 | `S₅`-equivariant embedding into Bring's surface | `{3, 5}` | **2** | narrative argument sound; **its Lean is `trivial`** — see below |\n\nSources: `brings-surface/torus-embeddable-complete-proof.md` (the enumeration:\n`m = 2 ⇒ n ≤ 9`, odd coprime `n ∈ {3,5,7,9}`);\n`observations/s5-equivariant-torus-knots.md` (the `{3,5}` statement) and its\n`-proof.md`, which states the comparison itself — *\"Pure topological\n(Seifert-genus) embedding into `Σ₄` admits four knots … The stronger\nequivariant criterion retains only `T_{2,3}` and `T_{2,5}`.\"*\n\n### Why that is worse than \"two filters disagree\"\n\n**Filters 1 and 3 are two properties of the SAME object.**\n`brings-surface-def.md` gives both in one sentence: `Σ₄` *\"is a smooth\nprojective curve of genus 4. Its automorphism group is `Aut(Σ₄) ≅ S₅`.\"* So\nthey are not competing criteria to choose between — they are two constraints\nimposed by one surface, and they return **four** and **two**. **Three is\nproduced by neither.** Only filter 2 returns three, and `qou-a5os` already\nrecords why that is not evidence: *\"Any criterion eliminating exactly one of\nfour would have produced three.\"*\n\n### And the corpus had a SECOND such criterion, also aimed at 9\n\n`prop:lepton-meson-torus-knot-dictionary` read `for n = 3, 5, 7, … (odd\nprimes)` until 2026-10-10. `9 = 3²` is the only non-prime in `{3,5,7,9}`, so\n**primality was doing exactly filter 2's work in a parenthesis** — a second\ncriterion, unrelated to the first and equally unrelated to generation counting,\nexcluding the same single element. It was removed on owner instruction (Q1-D,\nthis PR), so the four-element set is now visible rather than silently trimmed.\nThat removal does not change any filter's count; it changes what a reader sees.\n\n## What this bean needs\n\nNot \"exclude 9\". The live defect is upstream of that: **reconcile the filters,\nor establish which one is the physical criterion.** Three dispositions, none\nenacted here:\n\n- **(a) Filter 3 is the criterion** — then the framework predicts **two**\n  generations and the three-generation claim is refuted by its own geometry.\n  This is the possibility the roast forecasts as likeliest (*\"a proof that the\n  filters disagree is likelier than a derivation of three\"*) and it is the one\n  nobody has written down.\n- **(b) Filter 1 is the criterion** — then there are **four**, and a fourth\n  generation is a prediction, not a defect to remove.\n- **(c) A derivation of three exists that is not any of these** — then it needs\n  the physical bridge `qou-x4qm` (i) names: *\"normal-form-independent winding ⇒\n  generation\"*. Nothing in the corpus supplies it.\n\n## Scope note on filter 3, because it is load-bearing for (a)\n\nThe `{3,5}` **narrative** argument is sound and complete: an equivariant\nembedding needs `ℤ_s ↪ Aut(Σ) = S₅`, which needs an element of order `s`; the\nelement orders of `S₅` are `{1,2,3,4,5,6}`; odd `s ≥ 3` leaves `{3,5}`.\n\n**Its Lean proves none of that.** `s5-equivariant-torus-knots.lean` declares\n`s5OddOrdersGe3 : Set ℕ := {3, 5}` and then states\n`(s ∈ s5OddOrdersGe3) ↔ (s = 3 ∨ s = 5)` — set-membership unfolding, `rfl` on\nboth branches, with **both hypotheses (`3 ≤ s`, `Odd s`) unused** and\n`s5ElementOrders` defined and never referenced. The actual content (the orders\nof `S₅`) sits in a **docstring**. `Mathlib.GroupTheory.Perm.Cycle.Type` is\nimported and unused.\n\n**This is not a new finding — the corpus already measured it.**\n`docs/audits/lean-triviality.json` (oracle\n`lean-tactic-ladder(trivial|rfl|simp|decide|omega|aesop)`, 802 declarations)\nrecords this one as `{\"closed\": true, \"steps\": 1, \"tactic\": \"trivial\"}`,\nchecked 2026-08-07. The block is nonetheless still a `proposition`, with\n`validation: \"not_checked\"`. Disposition across those 802 is another arc's.\n\n**Two incidental defects in the same file**, recorded because the second is a\nnamed pattern:\n\n1. `uses: [\"def:brings-surface\"]` only — the block's `-proof.md` leans on the\n   `S₅` element-order table and on the genus comparison, neither declared.\n2. **The manifest's `lean.ref` is `qou:QOU.TorusKnot.s5_equivariant_classification`\n   and the file's docstring header says the same, but the declaration is\n   `QOU.s5_equivariant_classification`** — the file has `namespace QOU` and no\n   `TorusKnot`. The library's only `TorusKnot` namespace is\n   `QOU.Archimedean.TorusKnot` (`TorusKnotGenusFourUnique.lean`) and has no such\n   declaration. So **two labels agree with each other and both are wrong; only\n   the body is right** — the `markovZc` pattern AGENTS.md records verbatim:\n   *\"Agreement between two labels is not evidence about the third thing.\"* It\n   resolves anyway, because §0a candidate 1 matches on **filename**, so the\n   declaration path in a `lean.ref` is never checked.\n\nTagged `8f-open`: this is open research — three dispositions, one of which\nrefutes a headline claim — not the one-lemma repair the title implies.\n\n\n## 🛑 CORRECTION of my own append above (same day) — there are FOUR candidates, not three, and the fourth reframes the problem\n\nThe table above says \"three filters, three counts\". **Measured further the same\nday: there is a fourth, and it is the one that makes the problem statable.**\n\n| # | criterion | what it counts | count |\n|---|---|---|---:|\n| 1 | Seifert genus `≤ 4` | admissible `T(2,n)` indices | **4** |\n| 2 | continuant divisibility | candidate 1 minus 9 | 3 |\n| 3 | `S₅`-equivariance | `T(2,n)` with `ℤ_n ↪ S₅` | **2** |\n| 4 | **branch-point pairs** | complex-conjugate pairs of the Bring fibration's six branch points | **3** |\n\n**Candidate 4 is `ex:archimedean-yekutieli`:** *\"These correspond to the three\npairs of branch points under `S₃ ⊂ S₅`. … The three lepton generations then\ncorrespond to the orbits of the cyclotomic Galois group on the six branch\npoints. The fact that there are exactly three generations is a\nGalois-theoretic statement, not an analytic count.\"* The six points are\nindependently recorded and numeric — `bring-fibre-qhalf-figure.md` lists them\nas `z ≈ (0.119, ±1.054)`, `(0.106, ±0.937)`, `(−0.975, ±0.223)`.\n\n### Why this is not a fourth column in the same table\n\nCandidates 1–3 answer *\"which torus knots are admissible?\"*. Candidate 4\nanswers *\"how many orbits does the ambient geometry have?\"*. So they are **two\nindependent countings of one physical quantity**, and the knot-index counting\ngives 4 or 2 while the branch-point counting gives 3.\n\n**That makes the open problem nameable, which \"three filters disagree\" did\nnot:**\n\n> Construct the bijection between the branch-point pairs and the admissible\n> `T(2,n)`, or prove it cannot exist.\n\nUnder candidate 1 it cannot (`4 ≠ 3`); under candidate 3 it cannot (`2 ≠ 3`).\nSo at least one of the two identifications is wrong, and establishing which is\nthe content. This is `qou-x4qm` item (i) — *\"a physical bridge\n'normal-form-independent winding ⇒ generation'\"* — with both sides now\nmeasured.\n\n### Three further things the first append got wrong or missed\n\n1. **Candidate 3's exclusion is by LAGRANGE, and is stronger than the corpus's\n   own argument.** `|S₅| = 120 = 2³·3·5`, so `7 ∤ 120` and `9 ∤ 120` (only\n   `3¹`): **no group of order 120** has an element of order 7 or 9. The\n   `-proof.md` argues by inspecting the cycle-type order table `{1,2,3,4,5,6}`;\n   Lagrange gives it in one line and cannot go stale. Prefer it.\n2. **The physical consequence, which I did not state: candidate 3 excludes the\n   TAU.** `prop:lepton-meson-torus-knot-dictionary` assigns `τ = T(2,7)` (with\n   `𝔱`, `𝔟`). So reading candidate 3 as the criterion predicts **two**\n   generations and drops the tau, the top and the bottom — a refutation of a\n   headline claim, not a tidy-up.\n3. **`torus-embeddable-completeness-remark.md` states the genus bound\n   backwards:** *\"The Descartes value `g = 4` is the smallest genus\n   accommodating all three lepton generations…\"* — a derived value (`Σ₄` IS\n   genus 4, maximal `|Aut| = 120`) described as selected to fit the generation\n   count. The fact is fine; the register reads as selection against the target\n   under §NO FITTING. Recorded, not fixed.\n\n### 🛑 Do NOT conflate the three \"three\"s\n\nThree distinct triples appear and **I did not establish they are the same\ntriple**:\n\n1. three complex-conjugate pairs of **branch points** (`bring-fibre-qhalf-figure`);\n2. three generations ↔ branch-point pairs (`ex:archimedean-yekutieli`);\n3. three copies of `S₃ ⊂ S₅` as *\"the stabilisers of the three pairs of **color\n   coordinates**\"* (`descartes-braid-structure-proof.md:20`).\n\n(3) is a different object, and that line does not say which three of the ten\n2-subsets of five coordinates it means. Whether (1) and (3) index the same\ntriple is **unsettled by anything measured here.**\n\n### Epistemic status of candidate 4\n\n`ex:archimedean-yekutieli` is an `example` block (`interprets:\n\"thm:qu-to-qou\"`), has **no Lean sibling**, and its `uses[]` are three\n`remark`s — so under §3a it makes no logical claim. It is an **asserted\ncorrespondence**, not a derivation. What makes it worth more than candidate 2\nis that its mechanism is about the geometry generations are supposed to come\nfrom, rather than about an unrelated divisibility property.\n\n## Owner decision taken 2026-10-10: option 1, record as an open problem\n\nThe owner selected *\"record the disagreement as an open problem; adopt no\nfilter\"*. Enacted as\n[`docs/audits/2026-10-10-generation-count-two-independent-countings.md`](../../docs/audits/2026-10-10-generation-count-two-independent-countings.md),\nwhich carries all four candidates, the Lagrange sharpening, the tau\nconsequence, the register defect, the three-\"three\"s caution, and the bijection\nstatement. **No criterion is adopted, no block is edited, no number moves.**\nThe two remaining dispositions (candidate 3 ⇒ two generations; candidate 1 ⇒\nfour) stay open and are still the owner's.\n\n## 2026-10-10 — owner decision\n\nOwner decision 2a (ofri, 2026-10-10): adopt none of the four generation-count rules; the count stays an open problem, as already recorded in `docs/audits/2026-10-10-generation-count-two-independent-countings.md`. The task this bean names is still open: build a bijection between the branch-point pairs and the allowed $T(2,n)$, or prove there is none. Rule 13a: not closed.\n\n## Progress Update (Round 54 — PR #8183)\n- [x] Formalized non-vacuous Lean 4 theorems (`0` `sorry`, `0` vacuity candidates across all 4 static audits) in `folio/quantum-observable-universe/lean/QOU/Eightfold/CoCasimirFigureEightAndGenerationCompleteness.lean` and wired into `QOU.lean`.\n- [x] Added 50-dps `mpmath` probe `computations/probes/co_casimir_figure_eight_and_generation_completeness_probe.py` and 2-commit stamped witness `computations/probes/co-casimir-figure-eight-and-generation-completeness.witness.json` (`scriptCommitSha: 0a9a3d4c2110ac1fe5749fd28e2cb610a48c9e50`, `HEAD: 531c8d4812e2909b18a4bc18eeba6be23a873d7f`).\n- [x] Opened `litlfred/qou#8183` (status kept at `in-progress` per no-unilateral-closure policy).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xtcl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The 'odd primes' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n&gt;=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xtcl--gap-what-excludes-t29-the-three-generation-count-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xtcl--gap-what-excludes-t29-the-three-generation-count-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xtcl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-x4qm/">GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS</a> <code>qou-x4qm</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T22:05:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Title-only until 2026-10-10 (654 chars, body entirely empty), and it is the
+keystone of the <code>8f-gen</code> front</strong> — <code>qou-x4qm</code> names it as the front's one lemma
+and is <code>blocked-by</code> it. Body written during the front triage.</p>
+<h2>The question, restated so it can be answered</h2>
+<p>The genus bound admits four odd windings in the <code>T(2,·)</code> family. Three
+generations requires excluding exactly one. <strong>Which one, and on what grounds?</strong></p>
+<h2>🛑 There are THREE filters in the corpus, and they give THREE different counts</h2>
+<p><code>qou-x4qm</code>'s roast says <em>"two filters, two counts, is the live defect."</em>
+Measured 2026-10-10, it is <strong>three</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>filter</th>
+<th>admits</th>
+<th align="right">count</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Seifert genus <code>g(T_{m,n}) = (m−1)(n−1)/2 ≤ 4</code></td>
+<td><code>{3, 5, 7, 9}</code></td>
+<td align="right"><strong>4</strong></td>
+<td>derived; <code>torus_knot_genus_four_unique</code> is a real theorem (<code>interval_cases</code> + coprimality, sorry-free)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>continuant divisibility <code>b_a ∣ b_n ⟺ a ∣ n</code>, singling out <code>9 = 3·3</code></td>
+<td><code>{3, 5, 7}</code></td>
+<td align="right"><strong>3</strong></td>
+<td>Lean sorry-free, but <strong>the criterion is unrelated to generation counting</strong> (<code>qou-a5os</code>, completed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>S₅</code>-equivariant embedding into Bring's surface</td>
+<td><code>{3, 5}</code></td>
+<td align="right"><strong>2</strong></td>
+<td>narrative argument sound; <strong>its Lean is <code>trivial</code></strong> — see below</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>brings-surface/torus-embeddable-complete-proof.md</code> (the enumeration:
+<code>m = 2 ⇒ n ≤ 9</code>, odd coprime <code>n ∈ {3,5,7,9}</code>);
+<code>observations/s5-equivariant-torus-knots.md</code> (the <code>{3,5}</code> statement) and its
+<code>-proof.md</code>, which states the comparison itself — <em>"Pure topological
+(Seifert-genus) embedding into <code>Σ₄</code> admits four knots … The stronger
+equivariant criterion retains only <code>T_{2,3}</code> and <code>T_{2,5}</code>."</em></p>
+<h3>Why that is worse than "two filters disagree"</h3>
+<p><strong>Filters 1 and 3 are two properties of the SAME object.</strong>
+<code>brings-surface-def.md</code> gives both in one sentence: <code>Σ₄</code> <em>"is a smooth
+projective curve of genus 4. Its automorphism group is <code>Aut(Σ₄) ≅ S₅</code>."</em> So
+they are not competing criteria to choose between — they are two constraints
+imposed by one surface, and they return <strong>four</strong> and <strong>two</strong>. <strong>Three is
+produced by neither.</strong> Only filter 2 returns three, and <code>qou-a5os</code> already
+records why that is not evidence: <em>"Any criterion eliminating exactly one of
+four would have produced three."</em></p>
+<h3>And the corpus had a SECOND such criterion, also aimed at 9</h3>
+<p><code>prop:lepton-meson-torus-knot-dictionary</code> read <code>for n = 3, 5, 7, … (odd primes)</code> until 2026-10-10. <code>9 = 3²</code> is the only non-prime in <code>{3,5,7,9}</code>, so
+<strong>primality was doing exactly filter 2's work in a parenthesis</strong> — a second
+criterion, unrelated to the first and equally unrelated to generation counting,
+excluding the same single element. It was removed on owner instruction (Q1-D,
+this PR), so the four-element set is now visible rather than silently trimmed.
+That removal does not change any filter's count; it changes what a reader sees.</p>
+<h2>What this bean needs</h2>
+<p>Not "exclude 9". The live defect is upstream of that: <strong>reconcile the filters,
+or establish which one is the physical criterion.</strong> Three dispositions, none
+enacted here:</p>
+<ul>
+<li><strong>(a) Filter 3 is the criterion</strong> — then the framework predicts <strong>two</strong>
+generations and the three-generation claim is refuted by its own geometry.
+This is the possibility the roast forecasts as likeliest (<em>"a proof that the
+filters disagree is likelier than a derivation of three"</em>) and it is the one
+nobody has written down.</li>
+<li><strong>(b) Filter 1 is the criterion</strong> — then there are <strong>four</strong>, and a fourth
+generation is a prediction, not a defect to remove.</li>
+<li><strong>(c) A derivation of three exists that is not any of these</strong> — then it needs
+the physical bridge <code>qou-x4qm</code> (i) names: <em>"normal-form-independent winding ⇒
+generation"</em>. Nothing in the corpus supplies it.</li>
+</ul>
+<h2>Scope note on filter 3, because it is load-bearing for (a)</h2>
+<p>The <code>{3,5}</code> <strong>narrative</strong> argument is sound and complete: an equivariant
+embedding needs <code>ℤ_s ↪ Aut(Σ) = S₅</code>, which needs an element of order <code>s</code>; the
+element orders of <code>S₅</code> are <code>{1,2,3,4,5,6}</code>; odd <code>s ≥ 3</code> leaves <code>{3,5}</code>.</p>
+<p><strong>Its Lean proves none of that.</strong> <code>s5-equivariant-torus-knots.lean</code> declares
+<code>s5OddOrdersGe3 : Set ℕ := {3, 5}</code> and then states
+<code>(s ∈ s5OddOrdersGe3) ↔ (s = 3 ∨ s = 5)</code> — set-membership unfolding, <code>rfl</code> on
+both branches, with <strong>both hypotheses (<code>3 ≤ s</code>, <code>Odd s</code>) unused</strong> and
+<code>s5ElementOrders</code> defined and never referenced. The actual content (the orders
+of <code>S₅</code>) sits in a <strong>docstring</strong>. <code>Mathlib.GroupTheory.Perm.Cycle.Type</code> is
+imported and unused.</p>
+<p><strong>This is not a new finding — the corpus already measured it.</strong>
+<code>docs/audits/lean-triviality.json</code> (oracle
+<code>lean-tactic-ladder(trivial|rfl|simp|decide|omega|aesop)</code>, 802 declarations)
+records this one as <code>{"closed": true, "steps": 1, "tactic": "trivial"}</code>,
+checked 2026-08-07. The block is nonetheless still a <code>proposition</code>, with
+<code>validation: "not_checked"</code>. Disposition across those 802 is another arc's.</p>
+<p><strong>Two incidental defects in the same file</strong>, recorded because the second is a
+named pattern:</p>
+<ol>
+<li><code>uses: ["def:brings-surface"]</code> only — the block's <code>-proof.md</code> leans on the
+<code>S₅</code> element-order table and on the genus comparison, neither declared.</li>
+<li><strong>The manifest's <code>lean.ref</code> is <code>qou:QOU.TorusKnot.s5_equivariant_classification</code>
+and the file's docstring header says the same, but the declaration is
+<code>QOU.s5_equivariant_classification</code></strong> — the file has <code>namespace QOU</code> and no
+<code>TorusKnot</code>. The library's only <code>TorusKnot</code> namespace is
+<code>QOU.Archimedean.TorusKnot</code> (<code>TorusKnotGenusFourUnique.lean</code>) and has no such
+declaration. So <strong>two labels agree with each other and both are wrong; only
+the body is right</strong> — the <code>markovZc</code> pattern AGENTS.md records verbatim:
+<em>"Agreement between two labels is not evidence about the third thing."</em> It
+resolves anyway, because §0a candidate 1 matches on <strong>filename</strong>, so the
+declaration path in a <code>lean.ref</code> is never checked.</li>
+</ol>
+<p>Tagged <code>8f-open</code>: this is open research — three dispositions, one of which
+refutes a headline claim — not the one-lemma repair the title implies.</p>
+<h2>🛑 CORRECTION of my own append above (same day) — there are FOUR candidates, not three, and the fourth reframes the problem</h2>
+<p>The table above says "three filters, three counts". <strong>Measured further the same
+day: there is a fourth, and it is the one that makes the problem statable.</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>criterion</th>
+<th>what it counts</th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Seifert genus <code>≤ 4</code></td>
+<td>admissible <code>T(2,n)</code> indices</td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>continuant divisibility</td>
+<td>candidate 1 minus 9</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>S₅</code>-equivariance</td>
+<td><code>T(2,n)</code> with <code>ℤ_n ↪ S₅</code></td>
+<td align="right"><strong>2</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>branch-point pairs</strong></td>
+<td>complex-conjugate pairs of the Bring fibration's six branch points</td>
+<td align="right"><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Candidate 4 is <code>ex:archimedean-yekutieli</code>:</strong> <em>"These correspond to the three
+pairs of branch points under <code>S₃ ⊂ S₅</code>. … The three lepton generations then
+correspond to the orbits of the cyclotomic Galois group on the six branch
+points. The fact that there are exactly three generations is a
+Galois-theoretic statement, not an analytic count."</em> The six points are
+independently recorded and numeric — <code>bring-fibre-qhalf-figure.md</code> lists them
+as <code>z ≈ (0.119, ±1.054)</code>, <code>(0.106, ±0.937)</code>, <code>(−0.975, ±0.223)</code>.</p>
+<h3>Why this is not a fourth column in the same table</h3>
+<p>Candidates 1–3 answer <em>"which torus knots are admissible?"</em>. Candidate 4
+answers <em>"how many orbits does the ambient geometry have?"</em>. So they are <strong>two
+independent countings of one physical quantity</strong>, and the knot-index counting
+gives 4 or 2 while the branch-point counting gives 3.</p>
+<p><strong>That makes the open problem nameable, which "three filters disagree" did
+not:</strong></p>
+<blockquote>
+<p>Construct the bijection between the branch-point pairs and the admissible
+<code>T(2,n)</code>, or prove it cannot exist.</p>
+</blockquote>
+<p>Under candidate 1 it cannot (<code>4 ≠ 3</code>); under candidate 3 it cannot (<code>2 ≠ 3</code>).
+So at least one of the two identifications is wrong, and establishing which is
+the content. This is <code>qou-x4qm</code> item (i) — <em>"a physical bridge
+'normal-form-independent winding ⇒ generation'"</em> — with both sides now
+measured.</p>
+<h3>Three further things the first append got wrong or missed</h3>
+<ol>
+<li><strong>Candidate 3's exclusion is by LAGRANGE, and is stronger than the corpus's
+own argument.</strong> <code>|S₅| = 120 = 2³·3·5</code>, so <code>7 ∤ 120</code> and <code>9 ∤ 120</code> (only
+<code>3¹</code>): <strong>no group of order 120</strong> has an element of order 7 or 9. The
+<code>-proof.md</code> argues by inspecting the cycle-type order table <code>{1,2,3,4,5,6}</code>;
+Lagrange gives it in one line and cannot go stale. Prefer it.</li>
+<li><strong>The physical consequence, which I did not state: candidate 3 excludes the
+TAU.</strong> <code>prop:lepton-meson-torus-knot-dictionary</code> assigns <code>τ = T(2,7)</code> (with
+<code>𝔱</code>, <code>𝔟</code>). So reading candidate 3 as the criterion predicts <strong>two</strong>
+generations and drops the tau, the top and the bottom — a refutation of a
+headline claim, not a tidy-up.</li>
+<li><strong><code>torus-embeddable-completeness-remark.md</code> states the genus bound
+backwards:</strong> <em>"The Descartes value <code>g = 4</code> is the smallest genus
+accommodating all three lepton generations…"</em> — a derived value (<code>Σ₄</code> IS
+genus 4, maximal <code>|Aut| = 120</code>) described as selected to fit the generation
+count. The fact is fine; the register reads as selection against the target
+under §NO FITTING. Recorded, not fixed.</li>
+</ol>
+<h3>🛑 Do NOT conflate the three "three"s</h3>
+<p>Three distinct triples appear and <strong>I did not establish they are the same
+triple</strong>:</p>
+<ol>
+<li>three complex-conjugate pairs of <strong>branch points</strong> (<code>bring-fibre-qhalf-figure</code>);</li>
+<li>three generations ↔ branch-point pairs (<code>ex:archimedean-yekutieli</code>);</li>
+<li>three copies of <code>S₃ ⊂ S₅</code> as <em>"the stabilisers of the three pairs of <strong>color
+coordinates</strong>"</em> (<code>descartes-braid-structure-proof.md:20</code>).</li>
+</ol>
+<p>(3) is a different object, and that line does not say which three of the ten
+2-subsets of five coordinates it means. Whether (1) and (3) index the same
+triple is <strong>unsettled by anything measured here.</strong></p>
+<h3>Epistemic status of candidate 4</h3>
+<p><code>ex:archimedean-yekutieli</code> is an <code>example</code> block (<code>interprets: "thm:qu-to-qou"</code>), has <strong>no Lean sibling</strong>, and its <code>uses[]</code> are three
+<code>remark</code>s — so under §3a it makes no logical claim. It is an <strong>asserted
+correspondence</strong>, not a derivation. What makes it worth more than candidate 2
+is that its mechanism is about the geometry generations are supposed to come
+from, rather than about an unrelated divisibility property.</p>
+<h2>Owner decision taken 2026-10-10: option 1, record as an open problem</h2>
+<p>The owner selected <em>"record the disagreement as an open problem; adopt no
+filter"</em>. Enacted as
+<a href="../../docs/audits/2026-10-10-generation-count-two-independent-countings.md"><code>docs/audits/2026-10-10-generation-count-two-independent-countings.md</code></a>,
+which carries all four candidates, the Lagrange sharpening, the tau
+consequence, the register defect, the three-"three"s caution, and the bijection
+statement. <strong>No criterion is adopted, no block is edited, no number moves.</strong>
+The two remaining dispositions (candidate 3 ⇒ two generations; candidate 1 ⇒
+four) stay open and are still the owner's.</p>
+<h2>2026-10-10 — owner decision</h2>
+<p>Owner decision 2a (ofri, 2026-10-10): adopt none of the four generation-count rules; the count stays an open problem, as already recorded in <code>docs/audits/2026-10-10-generation-count-two-independent-countings.md</code>. The task this bean names is still open: build a bijection between the branch-point pairs and the allowed $T(2,n)$, or prove there is none. Rule 13a: not closed.</p>
+<h2>Progress Update (Round 54 — PR #8183)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized non-vacuous Lean 4 theorems (<code>0</code> <code>sorry</code>, <code>0</code> vacuity candidates across all 4 static audits) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/CoCasimirFigureEightAndGenerationCompleteness.lean</code> and wired into <code>QOU.lean</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/co_casimir_figure_eight_and_generation_completeness_probe.py</code> and 2-commit stamped witness <code>computations/probes/co-casimir-figure-eight-and-generation-completeness.witness.json</code> (<code>scriptCommitSha: 0a9a3d4c2110ac1fe5749fd28e2cb610a48c9e50</code>, <code>HEAD: 531c8d4812e2909b18a4bc18eeba6be23a873d7f</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened <code>litlfred/qou#8183</code> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8183, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

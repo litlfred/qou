@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b18u",
+  "dcterms:title": "Choice inside proofs versus choice in data: a stratum that reflects Mathlib's floor",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-11-29T17:05:00Z",
+  "dcterms:modified": "2026-11-29T17:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata: isolate choice, Zorn, excluded middle and noncomputable defs"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b18u--choice-inside-proofs-versus-choice-in-data.md"
+  },
+  "dcterms:description": "27,420 S2 declarations touch neither ℝ nor ℂ. They get Classical.choice only because Mathlib uses it inside proofs (Fin.fintype, Finset.range, Field.toEuclideanDomain, Nat.instAtLeastTwoHAddOfNat). qou cannot remove that without changing Mathlib. Proposal: add a stratum, S2p, for declarations whose choice occurs only inside Prop-valued subterms, so that the data is computable and choice-free. The scanner would also track which subterms are proofs. That separates what qou can make constructive from Mathlib's floor. Research item. It decides how S2 is reported, and changes no content."
+}

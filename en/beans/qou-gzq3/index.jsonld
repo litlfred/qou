@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gzq3",
+  "dcterms:title": "MI-3: consume the infra — prove θ=½·C(m,2) (Tier-2 #4) + the C1≠GGM scope-(b) no-identity theorem (distinct sub-leading theta invariants)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T04:49:53Z",
+  "dcterms:modified": "2026-07-20T05:46:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gzq3--mi-3-consume-the-infra-prove-%CE%B8cm2-tier-2-4-the-c1.md"
+  },
+  "dcterms:description": ""
+}

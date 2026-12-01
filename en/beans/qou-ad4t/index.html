@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>111 committed witnesses carry a recorded assertion failure and nothing reads them (qou-ad4t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ad4t",
+  "dcterms:title": "111 committed witnesses carry a recorded assertion failure and nothing reads them",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:08:23Z",
+  "dcterms:modified": "2026-11-29T10:25:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ad4t--108-committed-witnesses-carry-allpassedfalse-and-n.md"
+  },
+  "dcterms:description": "Found while fixing `qou-4e5k`: the witness whose assertion named that defect had\nbeen sitting on main, failing, for twelve days. It is not alone.\n\n## Measured on origin/main, 2026-08-21\n\nScanned every `*.witness.json` under `computations/` excluding `_deprecated/`:\n\n    2681 dict-shaped witnesses scanned\n     108 carry allPassed == false   (4.0%)\n\nBy month of `computedAt`:\n\n    2026-05:  1      2026-06: 38      2026-07: 25      2026-08: 44\n\nThese are not detector *gaps*. The detectors fired, wrote a correct verdict to\ndisk, and the file was committed with the failure recorded in it. Nothing\nconsumes the field.\n\n## The instance that proves it matters\n\n`computations/tr-m-algebraic-q.witness.json`, computedAt 2026-08-09:\n\n    allPassed: false\n    symbolic_delta_matches_li2q   computed=1.3381598e-06  tol=1e-12  passed=FALSE\n\nThat assertion names, precisely and numerically, a real defect: two definitions\nof the colour split δ disagreeing by exactly ℏ³. I rediscovered it independently\ntwelve days later by measuring a deuteron trace, having no idea the repo had\nalready written it down. Fixed under `qou-4e5k`; the same witness now reports\n6.51e-19 and `allPassed: true`.\n\nIts sibling assertion is the other half of the lesson. `algebraic_q0_matches_transfer`\nwas **passing** at `6.88e-08` against `tolerance=1e-07` — 69% of a budget whose\n`source` string explained the residual away as a *\"~1e-8 float64-eval floor of\nthe exact ℚ(q) form\"*. It was not a floor; it was the same δ error. With δ\ncorrected the value is 3.50e-15, so the \"floor\" sat ~17 orders above the real\none. **A tolerance chosen to fit an unexplained gap converts a detector into a\nrationalisation**, and it will pass forever.\n\n## Why this is worth more than 108 individual fixes\n\nA recorded-but-unread failure is strictly worse than no check, because the\nexistence of the check is what stops anyone looking. Three of the four items in\nthis arc's PR were found by hand-measuring things the corpus had already\nmeasured.\n\nSample of what is sitting there (full list reproducible with the scan below):\n\n    2026-08-15  canonical-derivation-pipeline-compliance   contract: WitnessBuilder usage (P30)\n                                                           contract: Witness reproducibility (P32)\n    2026-08-15  chi-convention-audit                       no_unknown_convention\n                                                           no_unlabeled_chi_witness\n    2026-08-19  audits/fitted-labelled-canonical-audit     no_fitted_labelled_canonical\n    2026-08-10  probes/canonical-ordering-dof              closed_form_matches_full_trace\n\nThe `chi-convention-audit` and `fitted-labelled-canonical-audit` rows are\nespecially pointed: those are *the corpus's own discipline checks*, red, ignored.\n\n## Next step\n\nTwo things, in order:\n\n1. **A gate.** Something must fail when a witness with `allPassed: false` is\n   committed. `scripts/precision-gates.sh` is the established hand-run preflight\n   and has the right shape; a `--changed` mode makes it cheap. Note the standing\n   ruling (AGENTS.md, 2026-08-09) that `witness-staleness.yml` stays\n   `workflow_dispatch`-only — so this belongs in the preflight, not in CI, and\n   re-proposing the trigger is out of scope.\n2. **Triage the 108, oldest first.** Each is one of: a real defect (fix it), a\n   tolerance that was always wrong (fix the tolerance and say why), or a probe\n   recording an expected negative (which should not be using `allPassed` at all).\n   The third category is the one to identify first, because it is the reason the\n   field became ignorable.\n\n## Reproduce\n\n    python3 - <<'PY'\n    import json, pathlib\n    for p in sorted(pathlib.Path(\"computations\").rglob(\"*.witness.json\")):\n        if \"_deprecated\" in str(p): continue\n        try: w = json.loads(p.read_text())\n        except Exception: continue\n        if isinstance(w, dict) and w.get(\"allPassed\") is False:\n            fails = [a.get(\"name\") for a in (w.get(\"assertions\") or [])\n                     if isinstance(a, dict) and a.get(\"passed\") is False]\n            print(str(w.get(\"computedAt\",\"\"))[:10], p, fails)\n    PY\n\n## GATED 2026-08-21 — and the count was 111/137, not 108\n\n`computations/witness_failed_assertion_audit.py`, wired **blocking** into\n`scripts/precision-gates.sh`, baselined at 111 witnesses / 137 failed\nassertions. Self-test 8/8. Full suite: all blocking gates green, exit 0.\n\n**Correcting my own figure above.** I reported 108. The real count is **111\nwitnesses / 137 assertions**. My first scan keyed only on `allPassed is False`\nand therefore missed witnesses carrying a per-assertion `passed: false` **while\n`allPassed` is not set false** — an inconsistency that is itself worth\nsurfacing, and which the checker now reports. The bean's \"4.0%\" becomes 4.1% of\n2681. Low, not stale-high.\n\n### Why a ratchet and not a boolean\n\nA gate red on arrival gets skipped — `precision-gates.sh` records that reasoning\nin its own comments about the provenance audit, and that is exactly how a\nchecker goes quiet. So the backlog is baselined and tolerated, on the same terms\nas the raw-float64 and padding ratchets: **a witness not in the baseline that is\nred fails; a baselined witness whose count grows fails; counts shrink, never\ngrow.** The class stops growing today, and the drain proceeds on its own clock.\n\nThis is the mirror of `witness_hollowness_audit`, which catches `allPassed: true`\nwith `assertions: []` — green with nothing behind it. Nothing caught the\nopposite, which measures commoner.\n\n### What the checker deliberately does NOT catch, named where it will be looked for\n\nThe `tr-m-algebraic-q` sibling assertion that **passed** at `6.88e-08` against a\n`tolerance=1e-07` whose `source` explained the residual away as a \"~1e-8\nfloat64-eval floor\". It was a real defect; post-fix the value is `3.50e-15`, so\nthe claimed floor sat ~17 orders above the real one. No mechanical check sees a\ntolerance chosen to fit an unexplained gap. It is written into the module\ndocstring because that is where someone will go looking.\n\n### Distribution — the drain order this implies\n\n    66  (59.5%)  computations/ (top level)\n    17  (15.3%)  computations/probes/\n    14  (12.6%)  computations/qbeta/\n    11  ( 9.9%)  computations/audits/\n     2  ( 1.8%)  computations/markov/\n     1  ( 0.9%)  computations/substrate/\n\nI expected `audits/` to dominate and it does not — 11 of 111. But its *shape*\nis the structural finding, so check it first anyway: **all eleven assert\n`no_<something>`** —\n\n    content-block-label-audit        no_missing_labels\n    fitted-labelled-canonical-audit  no_fitted_labelled_canonical\n    float64-leak-audit               no_i8_violations\n    guarded-off-audit                no_guarded_off_candidates\n    hardcoded-literal-audit          no_hardcoded_registry_matches\n    i1-no-probe-audit                no_i1_no_probe_blocks\n    i2-probe-only-audit              no_i2_probe_only_witnesses\n    lean-ref-resolution-audit        ok_count_matches_total_minus_failures\n    stale-probe-audit                no_stale_probes\n    validation-as-input-audit        no_i11_violations\n    witness-provenance-audit         no_missing_provenance\n\n— i.e. each asserts \"this backlog is empty\" and is red because it is not. These\nare **backlog counters wearing a pass/fail assertion**, and they will stay red\nuntil their backlogs drain, which is category 3 of the module docstring. Eleven\npermanently-red discipline audits is a large share of the reason a reader learns\nthat a red witness is normal. Fixing them is a schema change (carry the count in\n`data`, assert on the ratchet), not a maths change, and it is the cheapest way\nto make the remaining 100 legible.\n\nThe top-level 66 are the real defect surface and need per-file reading.\n\n### Next step\n\n1. Re-schema the 11 `audits/` backlog counters so red means red.\n2. Then drain the 66 top-level, oldest first.\n\n## RETRACTION 2026-08-21 — my \"next step\" was wrong, and so was my reading of it\n\nI proposed re-schemaing the 11 `computations/audits/` witnesses as category 3,\n\"backlog counters wearing a pass/fail assertion\". **Retracted.** I checked three\nbefore touching them:\n\n    fitted-labelled-canonical-audit  no_fitted_labelled_canonical  computed=8   expected=0\n    witness-provenance-audit         no_missing_provenance         computed=10  expected=0\n    stale-probe-audit                no_stale_probes               computed=0.0 expected=1.0\n\nThese are **honest reds**. Each asserts a discipline invariant, and each is red\nbecause the invariant is violated — 8 real hardcoded-literal sites, 10 real\nmissing-provenance witnesses. Converting them to ratchets would turn \"no\nviolations\" into \"no NEW violations\", which is precisely the baseline-widening\nAGENTS.md forbids in the strongest terms. **The 11 audits are category 1 — fix\nthe violations — not category 3.** They are the system working, and the only\ncorrect response is to drain what they name.\n\nThat reclassification does not change the gate committed above: it is a\nmeta-check on the witness FILE, and baselining these 11 records them rather than\nexcusing them.\n\n## And I misread the thing I went to drain — twice over\n\nI opened `fitted-labelled-canonical-audit`'s 8 rows expecting anti-fit\nlaundering. They are **hardcoded q₀ literals** — a practice defect (type the\nnumber instead of importing `q_parameter`), not a fitted value passed off as\ncanonical. Already covered by the `q0-value drift ratchet` already wired into\n`precision-gates.sh`.\n\nThen, on two of them (`metallic_q_n4_character_sweep.py:59`,\n`metallic_q_wenzl_sign_sweep.py:61`), I measured the literal `1.1099785955541805`\nagainst the muon string in `q-pinning-50-digit.witness.json`, found a 2.84e-12\ngap, and drafted it as a **corrupted muon transcription**. It is the opposite.\nFrom `computations/q0_provenance_audit.py:44`:\n\n    Q_MUON = 1.1099785955541805        # <- the CANONICAL muon\n    Q_MUON_50 = \"1.10997859555418057528159407960950937799328227995870\"\n      \"DERIVED not typed: q_muon_at(60) from CODATA m_mu/m_e and Vol(4_1)\n       reproduces exactly this. Owner ruling 2026-08-15: the muon string is\n       the correct one.\"\n\nThe string I compared *against* — `1.10997859555733471989…`, carried by **243\nwitnesses** — is the NON-REPRODUCIBLE one. So the literal in those two sweeps is\nthe correct muon, and my \"corruption\" was me holding the wrong reference.\n\nWorth carrying forward, because that file already calibrates it and I would have\noverclaimed the same way: the 2.84e-12 gap is **431× smaller than the\nexperimental uncertainty on q_muon** (CODATA `m_mu/m_e = 206.7682830 ± 4.6e-6`\n→ 1.22e-9 relative). Both strings are physically meaningless past ~digit 8.\nWhat is wrong with the 243-witness string is **reproducibility, not accuracy** —\nit cannot be regenerated from the stated inputs.\n\nNet: the two sweeps are off-canon only by *pin choice* (proton is the compute\ndefault per the 2026-08-07 directive and R2), which is `qou-1c4y`'s migration and\nis explicitly not authorised as a bulk sweep. No unclaimed drain for me here.\n\n## Corrected next step\n\nNot the 11 audits as a schema change. Drain what they NAME, and the cheapest\nhonest unit is `witness-provenance-audit`'s 10 missing-provenance witnesses —\n`witness_provenance_audit.py` already ships `--strict`/`--list`, already runs\nadvisory in `precision-gates.sh`, and its offences are per-file and independently\nfixable. The top-level 66 remain the real defect surface and need per-file\nreading.\n\n## An unread red witness does not just sit there — it DECAYS\n\nWent to drain `witness-provenance-audit`, per the corrected next step. Re-ran it.\nThe result is the sharpest argument in this bean:\n\n    committed 2026-08-01   scanned 2296   missing 10   ratio 0.995209\n    re-run    2026-08-21   scanned 2682   missing 44   ratio 0.983221\n\nThe backlog grew **10 -> 44**, 4.4x, while 386 new witnesses landed. Nobody read\nthe red, so nobody re-ran the audit, so the audit's own witness went three weeks\nstale — and its stale number **understates the problem by 4.4x**. Anyone who\nfinally did read it would have been misled downward.\n\nThat is the second-order form of this bean's thesis. An unread failure is worse\nthan no check not only because the check's existence stops people looking, but\nbecause the recorded number rots toward optimism while it waits.\n\nCommitted the refresh. It stays RED (44 > 0) — this is not making a red green,\nit is making a stale understatement current. Failed-assertion count is unchanged\nat 1, so the ratchet granularity holds and the gate stays green.\n`completeness_ratio` was already a float in the committed version, so no new\nfloat64 enters.\n\n### The missing-provenance backlog is concentrated in the chi-* family\n\nOf the 44, the visible majority are `chi-*-at-q0-50dps*` — missing\n`['engine', 'scriptFile', 'commitSha']` or just `['scriptFile']`. That is the\nsame family carrying the nine colour-blind chi caches (`45789ddfa0`) and four of\nthe five remaining structurally-convention-C witnesses. A family with no\n`scriptFile` cannot be regenerated by `run_pipeline`, which is plausibly WHY its\nconvention staleness persisted: nothing downstream knew how to rebuild it.\nWorth checking as a common cause rather than a coincidence.\n\n### Hazard found on the way: two files share one basename\n\n`computations/audits/witness-provenance-audit.witness.json` records\n`scriptFile: witness_provenance_audit.py` — a bare basename, and there are TWO:\n\n    computations/witness_provenance_audit.py         verdicts WRITES / UNCONFIRMED /\n                                                     NOT_A_PRODUCER / SCRIPT_MISSING\n    computations/audits/witness_provenance_audit.py  prov_ok / prov_missing /\n                                                     no_missing_provenance\n\nThey are different tools. I resolved the claim to the first, ran it, got\n`NOT_A_PRODUCER 0 / SCRIPT_MISSING 0`, and had drafted \"the committed red is\nstale, a re-run turns it green\" — the opposite of the truth. The right script\nmakes it worse, not better.\n\nThe claim is not false, it is **under-qualified**, and the file it names is\nprecisely the checker whose job is to verify that `scriptFile` writes the\nwitness. `scriptFile` should be repo-relative wherever a basename is ambiguous;\nuntil it is, a provenance check that resolves by basename can confirm against\nthe wrong file. Worth its own small fix.\n\n## Correcting myself again, and the exemption that rhymes with the whole bean\n\n**\"The visible majority of the 44 are chi-*\" was wrong.** It is **14 of 44\n(32%)**. I read a `tail -25` of the audit output, which happened to show the chi\nblock contiguously, and generalised from a truncated sample. Fifth draft of mine\nthis session to invert or overstate under checking.\n\n### The regenerability hypothesis: confirmed for chi-matrix-m, NOT general\n\nTested directly — do the convention-stale witnesses lack `scriptFile`?\n\n    witness                                    PROV_MISSING?   scriptFile\n    chi-helium-3-h9-...-matrix-m               no (exempt)     ABSENT\n    chi-helium-4-h12-...-matrix-m              YES             ABSENT\n    chi-tritium-h9-...-matrix-m                YES             ABSENT\n    derived-chi-catalogue                      no              derived_chi_catalogue_build.py\n    y-lambda-macdonald-telescope               no              y_lambda_macdonald_telescope.py\n\n**3 of 3 `chi-*-matrix-m` convention-stale witnesses have no `scriptFile`**, so\n`run_pipeline` cannot regenerate them — a real mechanism for why their staleness\noutlived the migrations that reached other families. But it is **3 of 5**, not a\nuniversal cause: the two non-`matrix-m` entries both have working producers and\nare stale anyway. Do not carry this forward as \"the\" explanation.\n\n### The exemption is the finding\n\n`chi-helium-3-h9-at-q0-50dps-matrix-m` lacks `engine`, `scriptFile` AND\n`commitSha`, and is **not** counted in the 44. It sits in\n**`PROV_EXEMPT_NO_READER`** — exempted because nothing reads it.\n\nIt is read. `convention-c-witness-audit.py` reads it, and flags it as one of the\nfive witnesses still structurally on convention C (25 entries).\n\nAnd that bucket is not small:\n\n    PROV_OK                  2322\n    PROV_EXEMPT_NO_READER     239     <- 5x the flagged count\n    PROV_AUDIT_EXEMPT          74\n    PROV_MISSING               44\n    PROV_EXEMPT_ACKNOWLEDGED    2\n    PROV_PARSE_ERROR            1\n\nSo the headline \"44 missing provenance\" **excludes 239 witnesses that also lack\nprovenance**, on the grounds that nobody consumes them.\n\nThat exemption has the same shape as the defect this whole bean is about. \"No\nreader\" is a statement about the present, not about correctness — and a witness\nwith no reader and no provenance is exactly the one that will sit stale and\nwrong indefinitely, because nothing will prompt a re-run and `run_pipeline`\ncannot rebuild it. The exemption is applied precisely where the risk of silent\nrot is highest. Two of the five convention-C survivors are in that population.\n\nI am NOT claiming the 239 are all wrong, or that the exemption should be\ndeleted — an unread scratch witness genuinely does not need provenance. The\nclaim is narrower and testable: **`no_reader` is being used as a proxy for\n`doesn't matter`, and at least one member is demonstrably read by an audit.**\nThe exemption should key on \"no reader **and** no audit reads it\", which is a\ncheap change to the same scan.\n\n### Next step\n\nRe-scope `PROV_EXEMPT_NO_READER` to exclude witnesses that an audit reads, and\nre-measure. That is a one-predicate change and it will move witnesses from a\nsilent bucket into a counted one — the right direction, and it will make the\nnumber worse, which is the point.\n\n## My fix to the exemption was WRONG — measured, 10/10 false positives\n\nImplemented the \"no reader AND no audit reads it\" idea as: when a witness has no\n`scriptFile`, treat a single `.py` mention as a real reader rather than as its\nown producer (threshold `> 1` -> `>= 1`). Result:\n\n    PROV_EXEMPT_NO_READER   239 -> 72     (-167)\n    PROV_MISSING             44 -> 210    (+166)\n\nThen I sampled the newly-flagged class (no `scriptFile`, exactly 1 `.py`\nmention; 162 members) and asked whether that single mention WRITES the witness\nor reads it. **10 of 10 were writers** — filename-matched producers containing\n`WitnessBuilder` / `json.dump`:\n\n    qbeta-5two-route13-rogers-extension  <- qbeta_5two_route13_rogers_extension_probe.py\n    hh1-h5-bar-parity                    <- hh1_h5_bar_parity.py\n    c-knot-not-universal                 <- deltalambda/c_knot_not_universal_probe.py\n    ... 7 more, same shape\n\n**REVERTED.** My premise was a category error, and the same one I have now made\nrepeatedly today: `scriptFile` absent means *provenance was not recorded*, NOT\n*no producer exists*. Almost all of these have producers that simply never wrote\nthemselves down. The original `> 1` heuristic is right for them, and my change\nturned one true positive into ~162 false ones.\n\nThe `chi-helium-3-h9-...-matrix-m` miss is still real. The correct predicate is\nnot \"does a producer field exist\" but **\"does the single mentioning `.py`\nactually WRITE this witness?\"** — which is exactly the WRITES/UNCONFIRMED verdict\nthat `computations/witness_provenance_audit.py` (the *other* file of that name,\nsee the basename hazard above) already computes. Wiring that verdict into\n`has_reader` is the right fix and is not a one-predicate change; it needs the two\ntools joined.\n\n## And the count itself is not reproducible\n\nWhile reverting I re-ran on a clean tree, twice:\n\n    total scanned 2682   PROV_MISSING 55   PROV_EXEMPT_NO_READER 227   (stable, x2)\n\nMy commit two steps earlier recorded **44 / 239** from the same script on what\nshould have been the same tree, and I cannot reproduce it. I am not going to\nguess at the cause — `py_counts` is built from a `grep` over `computations/`,\nso anything that adds or removes a `.py` mention of a witness name shifts the\nexemption boundary, and this session added files. But that is a hypothesis, not\na finding.\n\nWhat it demonstrates is worth more than the number: **this audit's headline\ncount depends on the state of unrelated files**, so two honest runs days apart\ncan disagree without anything relevant having changed. A gate cannot be built on\nit until that is understood. Committing the reproducible 55/227.\n\nIn-progress in Round 99 PR litlfred/qou#8444.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ad4t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>111 committed witnesses carry a recorded assertion failure and nothing reads them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ad4t--108-committed-witnesses-carry-allpassedfalse-and-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ad4t--108-committed-witnesses-carry-allpassedfalse-and-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ad4t</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:08:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while fixing <code>qou-4e5k</code>: the witness whose assertion named that defect had
+been sitting on main, failing, for twelve days. It is not alone.</p>
+<h2>Measured on origin/main, 2026-08-21</h2>
+<p>Scanned every <code>*.witness.json</code> under <code>computations/</code> excluding <code>_deprecated/</code>:</p>
+<pre><code>2681 dict-shaped witnesses scanned
+ 108 carry allPassed == false   (4.0%)
+</code></pre>
+<p>By month of <code>computedAt</code>:</p>
+<pre><code>2026-05:  1      2026-06: 38      2026-07: 25      2026-08: 44
+</code></pre>
+<p>These are not detector <em>gaps</em>. The detectors fired, wrote a correct verdict to
+disk, and the file was committed with the failure recorded in it. Nothing
+consumes the field.</p>
+<h2>The instance that proves it matters</h2>
+<p><code>computations/tr-m-algebraic-q.witness.json</code>, computedAt 2026-08-09:</p>
+<pre><code>allPassed: false
+symbolic_delta_matches_li2q   computed=1.3381598e-06  tol=1e-12  passed=FALSE
+</code></pre>
+<p>That assertion names, precisely and numerically, a real defect: two definitions
+of the colour split δ disagreeing by exactly ℏ³. I rediscovered it independently
+twelve days later by measuring a deuteron trace, having no idea the repo had
+already written it down. Fixed under <code>qou-4e5k</code>; the same witness now reports
+6.51e-19 and <code>allPassed: true</code>.</p>
+<p>Its sibling assertion is the other half of the lesson. <code>algebraic_q0_matches_transfer</code>
+was <strong>passing</strong> at <code>6.88e-08</code> against <code>tolerance=1e-07</code> — 69% of a budget whose
+<code>source</code> string explained the residual away as a <em>"~1e-8 float64-eval floor of
+the exact ℚ(q) form"</em>. It was not a floor; it was the same δ error. With δ
+corrected the value is 3.50e-15, so the "floor" sat ~17 orders above the real
+one. <strong>A tolerance chosen to fit an unexplained gap converts a detector into a
+rationalisation</strong>, and it will pass forever.</p>
+<h2>Why this is worth more than 108 individual fixes</h2>
+<p>A recorded-but-unread failure is strictly worse than no check, because the
+existence of the check is what stops anyone looking. Three of the four items in
+this arc's PR were found by hand-measuring things the corpus had already
+measured.</p>
+<p>Sample of what is sitting there (full list reproducible with the scan below):</p>
+<pre><code>2026-08-15  canonical-derivation-pipeline-compliance   contract: WitnessBuilder usage (P30)
+                                                       contract: Witness reproducibility (P32)
+2026-08-15  chi-convention-audit                       no_unknown_convention
+                                                       no_unlabeled_chi_witness
+2026-08-19  audits/fitted-labelled-canonical-audit     no_fitted_labelled_canonical
+2026-08-10  probes/canonical-ordering-dof              closed_form_matches_full_trace
+</code></pre>
+<p>The <code>chi-convention-audit</code> and <code>fitted-labelled-canonical-audit</code> rows are
+especially pointed: those are <em>the corpus's own discipline checks</em>, red, ignored.</p>
+<h2>Next step</h2>
+<p>Two things, in order:</p>
+<ol>
+<li><strong>A gate.</strong> Something must fail when a witness with <code>allPassed: false</code> is
+committed. <code>scripts/precision-gates.sh</code> is the established hand-run preflight
+and has the right shape; a <code>--changed</code> mode makes it cheap. Note the standing
+ruling (AGENTS.md, 2026-08-09) that <code>witness-staleness.yml</code> stays
+<code>workflow_dispatch</code>-only — so this belongs in the preflight, not in CI, and
+re-proposing the trigger is out of scope.</li>
+<li><strong>Triage the 108, oldest first.</strong> Each is one of: a real defect (fix it), a
+tolerance that was always wrong (fix the tolerance and say why), or a probe
+recording an expected negative (which should not be using <code>allPassed</code> at all).
+The third category is the one to identify first, because it is the reason the
+field became ignorable.</li>
+</ol>
+<h2>Reproduce</h2>
+<pre><code>python3 - &#x3C;&#x3C;'PY'
+import json, pathlib
+for p in sorted(pathlib.Path("computations").rglob("*.witness.json")):
+    if "_deprecated" in str(p): continue
+    try: w = json.loads(p.read_text())
+    except Exception: continue
+    if isinstance(w, dict) and w.get("allPassed") is False:
+        fails = [a.get("name") for a in (w.get("assertions") or [])
+                 if isinstance(a, dict) and a.get("passed") is False]
+        print(str(w.get("computedAt",""))[:10], p, fails)
+PY
+</code></pre>
+<h2>GATED 2026-08-21 — and the count was 111/137, not 108</h2>
+<p><code>computations/witness_failed_assertion_audit.py</code>, wired <strong>blocking</strong> into
+<code>scripts/precision-gates.sh</code>, baselined at 111 witnesses / 137 failed
+assertions. Self-test 8/8. Full suite: all blocking gates green, exit 0.</p>
+<p><strong>Correcting my own figure above.</strong> I reported 108. The real count is <strong>111
+witnesses / 137 assertions</strong>. My first scan keyed only on <code>allPassed is False</code>
+and therefore missed witnesses carrying a per-assertion <code>passed: false</code> <strong>while
+<code>allPassed</code> is not set false</strong> — an inconsistency that is itself worth
+surfacing, and which the checker now reports. The bean's "4.0%" becomes 4.1% of
+2681. Low, not stale-high.</p>
+<h3>Why a ratchet and not a boolean</h3>
+<p>A gate red on arrival gets skipped — <code>precision-gates.sh</code> records that reasoning
+in its own comments about the provenance audit, and that is exactly how a
+checker goes quiet. So the backlog is baselined and tolerated, on the same terms
+as the raw-float64 and padding ratchets: <strong>a witness not in the baseline that is
+red fails; a baselined witness whose count grows fails; counts shrink, never
+grow.</strong> The class stops growing today, and the drain proceeds on its own clock.</p>
+<p>This is the mirror of <code>witness_hollowness_audit</code>, which catches <code>allPassed: true</code>
+with <code>assertions: []</code> — green with nothing behind it. Nothing caught the
+opposite, which measures commoner.</p>
+<h3>What the checker deliberately does NOT catch, named where it will be looked for</h3>
+<p>The <code>tr-m-algebraic-q</code> sibling assertion that <strong>passed</strong> at <code>6.88e-08</code> against a
+<code>tolerance=1e-07</code> whose <code>source</code> explained the residual away as a "~1e-8
+float64-eval floor". It was a real defect; post-fix the value is <code>3.50e-15</code>, so
+the claimed floor sat ~17 orders above the real one. No mechanical check sees a
+tolerance chosen to fit an unexplained gap. It is written into the module
+docstring because that is where someone will go looking.</p>
+<h3>Distribution — the drain order this implies</h3>
+<pre><code>66  (59.5%)  computations/ (top level)
+17  (15.3%)  computations/probes/
+14  (12.6%)  computations/qbeta/
+11  ( 9.9%)  computations/audits/
+ 2  ( 1.8%)  computations/markov/
+ 1  ( 0.9%)  computations/substrate/
+</code></pre>
+<p>I expected <code>audits/</code> to dominate and it does not — 11 of 111. But its <em>shape</em>
+is the structural finding, so check it first anyway: <strong>all eleven assert
+<code>no_&#x3C;something></code></strong> —</p>
+<pre><code>content-block-label-audit        no_missing_labels
+fitted-labelled-canonical-audit  no_fitted_labelled_canonical
+float64-leak-audit               no_i8_violations
+guarded-off-audit                no_guarded_off_candidates
+hardcoded-literal-audit          no_hardcoded_registry_matches
+i1-no-probe-audit                no_i1_no_probe_blocks
+i2-probe-only-audit              no_i2_probe_only_witnesses
+lean-ref-resolution-audit        ok_count_matches_total_minus_failures
+stale-probe-audit                no_stale_probes
+validation-as-input-audit        no_i11_violations
+witness-provenance-audit         no_missing_provenance
+</code></pre>
+<p>— i.e. each asserts "this backlog is empty" and is red because it is not. These
+are <strong>backlog counters wearing a pass/fail assertion</strong>, and they will stay red
+until their backlogs drain, which is category 3 of the module docstring. Eleven
+permanently-red discipline audits is a large share of the reason a reader learns
+that a red witness is normal. Fixing them is a schema change (carry the count in
+<code>data</code>, assert on the ratchet), not a maths change, and it is the cheapest way
+to make the remaining 100 legible.</p>
+<p>The top-level 66 are the real defect surface and need per-file reading.</p>
+<h3>Next step</h3>
+<ol>
+<li>Re-schema the 11 <code>audits/</code> backlog counters so red means red.</li>
+<li>Then drain the 66 top-level, oldest first.</li>
+</ol>
+<h2>RETRACTION 2026-08-21 — my "next step" was wrong, and so was my reading of it</h2>
+<p>I proposed re-schemaing the 11 <code>computations/audits/</code> witnesses as category 3,
+"backlog counters wearing a pass/fail assertion". <strong>Retracted.</strong> I checked three
+before touching them:</p>
+<pre><code>fitted-labelled-canonical-audit  no_fitted_labelled_canonical  computed=8   expected=0
+witness-provenance-audit         no_missing_provenance         computed=10  expected=0
+stale-probe-audit                no_stale_probes               computed=0.0 expected=1.0
+</code></pre>
+<p>These are <strong>honest reds</strong>. Each asserts a discipline invariant, and each is red
+because the invariant is violated — 8 real hardcoded-literal sites, 10 real
+missing-provenance witnesses. Converting them to ratchets would turn "no
+violations" into "no NEW violations", which is precisely the baseline-widening
+AGENTS.md forbids in the strongest terms. <strong>The 11 audits are category 1 — fix
+the violations — not category 3.</strong> They are the system working, and the only
+correct response is to drain what they name.</p>
+<p>That reclassification does not change the gate committed above: it is a
+meta-check on the witness FILE, and baselining these 11 records them rather than
+excusing them.</p>
+<h2>And I misread the thing I went to drain — twice over</h2>
+<p>I opened <code>fitted-labelled-canonical-audit</code>'s 8 rows expecting anti-fit
+laundering. They are <strong>hardcoded q₀ literals</strong> — a practice defect (type the
+number instead of importing <code>q_parameter</code>), not a fitted value passed off as
+canonical. Already covered by the <code>q0-value drift ratchet</code> already wired into
+<code>precision-gates.sh</code>.</p>
+<p>Then, on two of them (<code>metallic_q_n4_character_sweep.py:59</code>,
+<code>metallic_q_wenzl_sign_sweep.py:61</code>), I measured the literal <code>1.1099785955541805</code>
+against the muon string in <code>q-pinning-50-digit.witness.json</code>, found a 2.84e-12
+gap, and drafted it as a <strong>corrupted muon transcription</strong>. It is the opposite.
+From <code>computations/q0_provenance_audit.py:44</code>:</p>
+<pre><code>Q_MUON = 1.1099785955541805        # &#x3C;- the CANONICAL muon
+Q_MUON_50 = "1.10997859555418057528159407960950937799328227995870"
+  "DERIVED not typed: q_muon_at(60) from CODATA m_mu/m_e and Vol(4_1)
+   reproduces exactly this. Owner ruling 2026-08-15: the muon string is
+   the correct one."
+</code></pre>
+<p>The string I compared <em>against</em> — <code>1.10997859555733471989…</code>, carried by <strong>243
+witnesses</strong> — is the NON-REPRODUCIBLE one. So the literal in those two sweeps is
+the correct muon, and my "corruption" was me holding the wrong reference.</p>
+<p>Worth carrying forward, because that file already calibrates it and I would have
+overclaimed the same way: the 2.84e-12 gap is <strong>431× smaller than the
+experimental uncertainty on q_muon</strong> (CODATA <code>m_mu/m_e = 206.7682830 ± 4.6e-6</code>
+→ 1.22e-9 relative). Both strings are physically meaningless past ~digit 8.
+What is wrong with the 243-witness string is <strong>reproducibility, not accuracy</strong> —
+it cannot be regenerated from the stated inputs.</p>
+<p>Net: the two sweeps are off-canon only by <em>pin choice</em> (proton is the compute
+default per the 2026-08-07 directive and R2), which is <code>qou-1c4y</code>'s migration and
+is explicitly not authorised as a bulk sweep. No unclaimed drain for me here.</p>
+<h2>Corrected next step</h2>
+<p>Not the 11 audits as a schema change. Drain what they NAME, and the cheapest
+honest unit is <code>witness-provenance-audit</code>'s 10 missing-provenance witnesses —
+<code>witness_provenance_audit.py</code> already ships <code>--strict</code>/<code>--list</code>, already runs
+advisory in <code>precision-gates.sh</code>, and its offences are per-file and independently
+fixable. The top-level 66 remain the real defect surface and need per-file
+reading.</p>
+<h2>An unread red witness does not just sit there — it DECAYS</h2>
+<p>Went to drain <code>witness-provenance-audit</code>, per the corrected next step. Re-ran it.
+The result is the sharpest argument in this bean:</p>
+<pre><code>committed 2026-08-01   scanned 2296   missing 10   ratio 0.995209
+re-run    2026-08-21   scanned 2682   missing 44   ratio 0.983221
+</code></pre>
+<p>The backlog grew <strong>10 -> 44</strong>, 4.4x, while 386 new witnesses landed. Nobody read
+the red, so nobody re-ran the audit, so the audit's own witness went three weeks
+stale — and its stale number <strong>understates the problem by 4.4x</strong>. Anyone who
+finally did read it would have been misled downward.</p>
+<p>That is the second-order form of this bean's thesis. An unread failure is worse
+than no check not only because the check's existence stops people looking, but
+because the recorded number rots toward optimism while it waits.</p>
+<p>Committed the refresh. It stays RED (44 > 0) — this is not making a red green,
+it is making a stale understatement current. Failed-assertion count is unchanged
+at 1, so the ratchet granularity holds and the gate stays green.
+<code>completeness_ratio</code> was already a float in the committed version, so no new
+float64 enters.</p>
+<h3>The missing-provenance backlog is concentrated in the chi-* family</h3>
+<p>Of the 44, the visible majority are <code>chi-*-at-q0-50dps*</code> — missing
+<code>['engine', 'scriptFile', 'commitSha']</code> or just <code>['scriptFile']</code>. That is the
+same family carrying the nine colour-blind chi caches (<code>45789ddfa0</code>) and four of
+the five remaining structurally-convention-C witnesses. A family with no
+<code>scriptFile</code> cannot be regenerated by <code>run_pipeline</code>, which is plausibly WHY its
+convention staleness persisted: nothing downstream knew how to rebuild it.
+Worth checking as a common cause rather than a coincidence.</p>
+<h3>Hazard found on the way: two files share one basename</h3>
+<p><code>computations/audits/witness-provenance-audit.witness.json</code> records
+<code>scriptFile: witness_provenance_audit.py</code> — a bare basename, and there are TWO:</p>
+<pre><code>computations/witness_provenance_audit.py         verdicts WRITES / UNCONFIRMED /
+                                                 NOT_A_PRODUCER / SCRIPT_MISSING
+computations/audits/witness_provenance_audit.py  prov_ok / prov_missing /
+                                                 no_missing_provenance
+</code></pre>
+<p>They are different tools. I resolved the claim to the first, ran it, got
+<code>NOT_A_PRODUCER 0 / SCRIPT_MISSING 0</code>, and had drafted "the committed red is
+stale, a re-run turns it green" — the opposite of the truth. The right script
+makes it worse, not better.</p>
+<p>The claim is not false, it is <strong>under-qualified</strong>, and the file it names is
+precisely the checker whose job is to verify that <code>scriptFile</code> writes the
+witness. <code>scriptFile</code> should be repo-relative wherever a basename is ambiguous;
+until it is, a provenance check that resolves by basename can confirm against
+the wrong file. Worth its own small fix.</p>
+<h2>Correcting myself again, and the exemption that rhymes with the whole bean</h2>
+<p><strong>"The visible majority of the 44 are chi-*" was wrong.</strong> It is <strong>14 of 44
+(32%)</strong>. I read a <code>tail -25</code> of the audit output, which happened to show the chi
+block contiguously, and generalised from a truncated sample. Fifth draft of mine
+this session to invert or overstate under checking.</p>
+<h3>The regenerability hypothesis: confirmed for chi-matrix-m, NOT general</h3>
+<p>Tested directly — do the convention-stale witnesses lack <code>scriptFile</code>?</p>
+<pre><code>witness                                    PROV_MISSING?   scriptFile
+chi-helium-3-h9-...-matrix-m               no (exempt)     ABSENT
+chi-helium-4-h12-...-matrix-m              YES             ABSENT
+chi-tritium-h9-...-matrix-m                YES             ABSENT
+derived-chi-catalogue                      no              derived_chi_catalogue_build.py
+y-lambda-macdonald-telescope               no              y_lambda_macdonald_telescope.py
+</code></pre>
+<p><strong>3 of 3 <code>chi-*-matrix-m</code> convention-stale witnesses have no <code>scriptFile</code></strong>, so
+<code>run_pipeline</code> cannot regenerate them — a real mechanism for why their staleness
+outlived the migrations that reached other families. But it is <strong>3 of 5</strong>, not a
+universal cause: the two non-<code>matrix-m</code> entries both have working producers and
+are stale anyway. Do not carry this forward as "the" explanation.</p>
+<h3>The exemption is the finding</h3>
+<p><code>chi-helium-3-h9-at-q0-50dps-matrix-m</code> lacks <code>engine</code>, <code>scriptFile</code> AND
+<code>commitSha</code>, and is <strong>not</strong> counted in the 44. It sits in
+<strong><code>PROV_EXEMPT_NO_READER</code></strong> — exempted because nothing reads it.</p>
+<p>It is read. <code>convention-c-witness-audit.py</code> reads it, and flags it as one of the
+five witnesses still structurally on convention C (25 entries).</p>
+<p>And that bucket is not small:</p>
+<pre><code>PROV_OK                  2322
+PROV_EXEMPT_NO_READER     239     &#x3C;- 5x the flagged count
+PROV_AUDIT_EXEMPT          74
+PROV_MISSING               44
+PROV_EXEMPT_ACKNOWLEDGED    2
+PROV_PARSE_ERROR            1
+</code></pre>
+<p>So the headline "44 missing provenance" <strong>excludes 239 witnesses that also lack
+provenance</strong>, on the grounds that nobody consumes them.</p>
+<p>That exemption has the same shape as the defect this whole bean is about. "No
+reader" is a statement about the present, not about correctness — and a witness
+with no reader and no provenance is exactly the one that will sit stale and
+wrong indefinitely, because nothing will prompt a re-run and <code>run_pipeline</code>
+cannot rebuild it. The exemption is applied precisely where the risk of silent
+rot is highest. Two of the five convention-C survivors are in that population.</p>
+<p>I am NOT claiming the 239 are all wrong, or that the exemption should be
+deleted — an unread scratch witness genuinely does not need provenance. The
+claim is narrower and testable: <strong><code>no_reader</code> is being used as a proxy for
+<code>doesn't matter</code>, and at least one member is demonstrably read by an audit.</strong>
+The exemption should key on "no reader <strong>and</strong> no audit reads it", which is a
+cheap change to the same scan.</p>
+<h3>Next step</h3>
+<p>Re-scope <code>PROV_EXEMPT_NO_READER</code> to exclude witnesses that an audit reads, and
+re-measure. That is a one-predicate change and it will move witnesses from a
+silent bucket into a counted one — the right direction, and it will make the
+number worse, which is the point.</p>
+<h2>My fix to the exemption was WRONG — measured, 10/10 false positives</h2>
+<p>Implemented the "no reader AND no audit reads it" idea as: when a witness has no
+<code>scriptFile</code>, treat a single <code>.py</code> mention as a real reader rather than as its
+own producer (threshold <code>> 1</code> -> <code>>= 1</code>). Result:</p>
+<pre><code>PROV_EXEMPT_NO_READER   239 -> 72     (-167)
+PROV_MISSING             44 -> 210    (+166)
+</code></pre>
+<p>Then I sampled the newly-flagged class (no <code>scriptFile</code>, exactly 1 <code>.py</code>
+mention; 162 members) and asked whether that single mention WRITES the witness
+or reads it. <strong>10 of 10 were writers</strong> — filename-matched producers containing
+<code>WitnessBuilder</code> / <code>json.dump</code>:</p>
+<pre><code>qbeta-5two-route13-rogers-extension  &#x3C;- qbeta_5two_route13_rogers_extension_probe.py
+hh1-h5-bar-parity                    &#x3C;- hh1_h5_bar_parity.py
+c-knot-not-universal                 &#x3C;- deltalambda/c_knot_not_universal_probe.py
+... 7 more, same shape
+</code></pre>
+<p><strong>REVERTED.</strong> My premise was a category error, and the same one I have now made
+repeatedly today: <code>scriptFile</code> absent means <em>provenance was not recorded</em>, NOT
+<em>no producer exists</em>. Almost all of these have producers that simply never wrote
+themselves down. The original <code>> 1</code> heuristic is right for them, and my change
+turned one true positive into ~162 false ones.</p>
+<p>The <code>chi-helium-3-h9-...-matrix-m</code> miss is still real. The correct predicate is
+not "does a producer field exist" but <strong>"does the single mentioning <code>.py</code>
+actually WRITE this witness?"</strong> — which is exactly the WRITES/UNCONFIRMED verdict
+that <code>computations/witness_provenance_audit.py</code> (the <em>other</em> file of that name,
+see the basename hazard above) already computes. Wiring that verdict into
+<code>has_reader</code> is the right fix and is not a one-predicate change; it needs the two
+tools joined.</p>
+<h2>And the count itself is not reproducible</h2>
+<p>While reverting I re-ran on a clean tree, twice:</p>
+<pre><code>total scanned 2682   PROV_MISSING 55   PROV_EXEMPT_NO_READER 227   (stable, x2)
+</code></pre>
+<p>My commit two steps earlier recorded <strong>44 / 239</strong> from the same script on what
+should have been the same tree, and I cannot reproduce it. I am not going to
+guess at the cause — <code>py_counts</code> is built from a <code>grep</code> over <code>computations/</code>,
+so anything that adds or removes a <code>.py</code> mention of a witness name shifts the
+exemption boundary, and this session added files. But that is a hypothesis, not
+a finding.</p>
+<p>What it demonstrates is worth more than the number: <strong>this audit's headline
+count depends on the state of unrelated files</strong>, so two honest runs days apart
+can disagree without anything relevant having changed. A gate cannot be built on
+it until that is understood. Committing the reproducible 55/227.</p>
+<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

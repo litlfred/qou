@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST: the c1 arithmetic-sequence thread is weak and aimed at the wrong regime (qou-0ri8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ri8",
+  "dcterms:title": "ROAST: the c1 arithmetic-sequence thread is weak and aimed at the wrong regime",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T16:52:46Z",
+  "dcterms:modified": "2026-08-31T16:54:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ri8--roast-the-c1-arithmetic-sequence-thread-is-weak-an.md"
+  },
+  "dcterms:description": "## The claim being roasted\n\nI closed the previous turn with:\n\n> over a common denominator the three **bond** coefficients are `pp = 38/16`,\n> `pn = 37/16`, `nn = 36/16` — an exact arithmetic sequence, decreasing by\n> `1/16` per proton→neutron swap. That looks derivable the way `c₀` was, and if\n> `c₁(A)` has a closed form the same way, the **exact leading-order binding is\n> known for every A** — which is a much bigger piece of the primary goal than\n> anything else on the list.\n\nFour things wrong with it, in increasing order of seriousness.\n\n### 1. Three points, two parameters. One degree of freedom.\n\nAn \"arithmetic sequence\" through three values is fitted by (start, spacing) — two\nparameters for three numbers. That is **one** degree of freedom of evidence. And\nthere is no fourth bond type to test against: `pp`, `pn`, `nn` exhaust the\n2-nucleon flavour content, so the claim is **untestable at `A = 2` by\nconstruction**. I presented a 1-dof observation as a pattern.\n\n### 2. It does not generalise, and I already had the data that shows it\n\n`T = 163/64` and `³He = 85/32 = 170/64` differ by one proton→neutron swap, same\nas `pp → pn`. The increment there is **7/64**, not `1/16 = 4/64`.\n\nSo \"decreasing by `1/16` per proton→neutron swap\" is an `A = 2` coincidence, not\na rule, and the numbers refuting it were in the table I was reading from when I\nwrote the claim. The sign is consistent (more protons → larger `c₁`); the\nmagnitude is not. Any closed form would have to be more than linear in `N − Z`.\n\n### 3. \"Derivable the way `c₀` was\" was an analogy with nothing behind it\n\n`c₀` is derivable because it is a **character value**: at `q = 1` the Markov\ntrace is `2^{c(σ)−n}` by Schur–Weyl, and the cycle count is a permutation\ncomputation. That is a specific structural reason, not a general one.\n\n`c₁` is the first **derivative** of the trace in `ℏ_q`. It is not a character\nvalue of anything, and there is no corresponding representation-theoretic handle.\nI asserted the analogy because both are dyadic rationals. Being dyadic is a\nconsequence of denominators `2^{3A}`, which every coefficient in this expansion\nwill share — it is not evidence of a common derivation.\n\n### 4. The sharpest one: I proposed chasing the regime I had just shown is wrong\n\nIn the same report I established that the floor-corrected chain/atom ratios are\n`1.118 / 1.020 / 1.194` at `q₀` and `1.791 / 1.765 / 3.429` at **leading order**\n— i.e. the good agreement at `q₀` is higher-order terms cancelling a large\nleading-order error, and pairwise additivity is *not* a controlled approximation.\n\nThen I recommended investing in an exact closed form for the **leading-order**\ncoefficient. That is asking for an exact handle on the regime that demonstrably\ndoes not describe the physics at `q₀`. The two halves of my own report do not sit\ntogether.\n\n### And the payoff was oversold anyway\n\n\"The exact leading-order binding is known for every `A`\" would be, at best, the\nexact leading-order **trace**. It is not binding, and it does not touch the\nmagnitude: the chain gives `6.89 MeV` for ⁴He against AME `28.30` — `4.1×` short\nunder convention A, `22×` under B. **I checked, and it is not scale choice**, so\nknowing `c₁` exactly moves neither the `4.1×` nor the `23 MeV` α-residual.\n\n## The near-miss that this roast actually turned up\n\nThe `c₁` values went into `QOU/MassTheory/PairwiseChainLeadingOrder.lean` as\ndefinitions on the strength of a `limit_denominator(4096)` fit at `~1e-9`. That\nis a weak identification, and I committed it before checking.\n\nRe-checking at `η = 1e-12/1e-13` returned values **58–72 % away** from the\ncommitted ones, which taken at face value would have falsified the Lean file. It\nturned out the *re-check* was the artefact, not the commit — see `qou-v1cp`: the\ntrace routine is silently wrong below `η ≈ 1e-10` and returns flavour-degenerate\nvalues. **The committed numbers are correct.**\n\nBut the process was wrong twice over: the identification was under-evidenced when\nI made it, and I only verified it because a roast was asked for. The right time\nto scan several decades was before writing the definitions, not after.\n\n## What to do instead\n\n**Drop this thread.** It is a weak pattern, refuted in its generalisation by data\nalready in hand, aimed at the wrong regime, with an oversold payoff.\n\nThe binding gaps that are actually load-bearing, in order:\n\n1. **The `4.1×` magnitude shortfall at ⁴He.** Not scale choice (checked, both\n   conventions fail). This is the primary gap and nothing this session has moved\n   it.\n2. **The `~23 MeV` 4-body α-residual**, which `derive_binding_chain_cooperative`\n   already localises and which grew slightly under the floor correction. Whether\n   the α-unit has a categorical representation at all is the long-standing open\n   question (`t7qv`), and it is where the binding magnitude actually lives.\n3. **`qou-v1cp`** — fix the silent `η` failure, because every future `ℏ_q`-limit\n   measurement in this lane runs through the routine that has it.\n\nOf those, (3) is small and certain; (1) and (2) are the real physics and neither\nhas a cheap attack. **Say so rather than manufacture one** — the pattern this\nbean is roasting is exactly the manufacture of a cheap attack when the expensive\nones are the real work."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0ri8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROAST: the c1 arithmetic-sequence thread is weak and aimed at the wrong regime</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ri8--roast-the-c1-arithmetic-sequence-thread-is-weak-an.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0ri8--roast-the-c1-arithmetic-sequence-thread-is-weak-an.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0ri8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T16:52:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T16:54:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim being roasted</h2>
+<p>I closed the previous turn with:</p>
+<blockquote>
+<p>over a common denominator the three <strong>bond</strong> coefficients are <code>pp = 38/16</code>,
+<code>pn = 37/16</code>, <code>nn = 36/16</code> — an exact arithmetic sequence, decreasing by
+<code>1/16</code> per proton→neutron swap. That looks derivable the way <code>c₀</code> was, and if
+<code>c₁(A)</code> has a closed form the same way, the <strong>exact leading-order binding is
+known for every A</strong> — which is a much bigger piece of the primary goal than
+anything else on the list.</p>
+</blockquote>
+<p>Four things wrong with it, in increasing order of seriousness.</p>
+<h3>1. Three points, two parameters. One degree of freedom.</h3>
+<p>An "arithmetic sequence" through three values is fitted by (start, spacing) — two
+parameters for three numbers. That is <strong>one</strong> degree of freedom of evidence. And
+there is no fourth bond type to test against: <code>pp</code>, <code>pn</code>, <code>nn</code> exhaust the
+2-nucleon flavour content, so the claim is <strong>untestable at <code>A = 2</code> by
+construction</strong>. I presented a 1-dof observation as a pattern.</p>
+<h3>2. It does not generalise, and I already had the data that shows it</h3>
+<p><code>T = 163/64</code> and <code>³He = 85/32 = 170/64</code> differ by one proton→neutron swap, same
+as <code>pp → pn</code>. The increment there is <strong>7/64</strong>, not <code>1/16 = 4/64</code>.</p>
+<p>So "decreasing by <code>1/16</code> per proton→neutron swap" is an <code>A = 2</code> coincidence, not
+a rule, and the numbers refuting it were in the table I was reading from when I
+wrote the claim. The sign is consistent (more protons → larger <code>c₁</code>); the
+magnitude is not. Any closed form would have to be more than linear in <code>N − Z</code>.</p>
+<h3>3. "Derivable the way <code>c₀</code> was" was an analogy with nothing behind it</h3>
+<p><code>c₀</code> is derivable because it is a <strong>character value</strong>: at <code>q = 1</code> the Markov
+trace is <code>2^{c(σ)−n}</code> by Schur–Weyl, and the cycle count is a permutation
+computation. That is a specific structural reason, not a general one.</p>
+<p><code>c₁</code> is the first <strong>derivative</strong> of the trace in <code>ℏ_q</code>. It is not a character
+value of anything, and there is no corresponding representation-theoretic handle.
+I asserted the analogy because both are dyadic rationals. Being dyadic is a
+consequence of denominators <code>2^{3A}</code>, which every coefficient in this expansion
+will share — it is not evidence of a common derivation.</p>
+<h3>4. The sharpest one: I proposed chasing the regime I had just shown is wrong</h3>
+<p>In the same report I established that the floor-corrected chain/atom ratios are
+<code>1.118 / 1.020 / 1.194</code> at <code>q₀</code> and <code>1.791 / 1.765 / 3.429</code> at <strong>leading order</strong>
+— i.e. the good agreement at <code>q₀</code> is higher-order terms cancelling a large
+leading-order error, and pairwise additivity is <em>not</em> a controlled approximation.</p>
+<p>Then I recommended investing in an exact closed form for the <strong>leading-order</strong>
+coefficient. That is asking for an exact handle on the regime that demonstrably
+does not describe the physics at <code>q₀</code>. The two halves of my own report do not sit
+together.</p>
+<h3>And the payoff was oversold anyway</h3>
+<p>"The exact leading-order binding is known for every <code>A</code>" would be, at best, the
+exact leading-order <strong>trace</strong>. It is not binding, and it does not touch the
+magnitude: the chain gives <code>6.89 MeV</code> for ⁴He against AME <code>28.30</code> — <code>4.1×</code> short
+under convention A, <code>22×</code> under B. <strong>I checked, and it is not scale choice</strong>, so
+knowing <code>c₁</code> exactly moves neither the <code>4.1×</code> nor the <code>23 MeV</code> α-residual.</p>
+<h2>The near-miss that this roast actually turned up</h2>
+<p>The <code>c₁</code> values went into <code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code> as
+definitions on the strength of a <code>limit_denominator(4096)</code> fit at <code>~1e-9</code>. That
+is a weak identification, and I committed it before checking.</p>
+<p>Re-checking at <code>η = 1e-12/1e-13</code> returned values <strong>58–72 % away</strong> from the
+committed ones, which taken at face value would have falsified the Lean file. It
+turned out the <em>re-check</em> was the artefact, not the commit — see <code>qou-v1cp</code>: the
+trace routine is silently wrong below <code>η ≈ 1e-10</code> and returns flavour-degenerate
+values. <strong>The committed numbers are correct.</strong></p>
+<p>But the process was wrong twice over: the identification was under-evidenced when
+I made it, and I only verified it because a roast was asked for. The right time
+to scan several decades was before writing the definitions, not after.</p>
+<h2>What to do instead</h2>
+<p><strong>Drop this thread.</strong> It is a weak pattern, refuted in its generalisation by data
+already in hand, aimed at the wrong regime, with an oversold payoff.</p>
+<p>The binding gaps that are actually load-bearing, in order:</p>
+<ol>
+<li><strong>The <code>4.1×</code> magnitude shortfall at ⁴He.</strong> Not scale choice (checked, both
+conventions fail). This is the primary gap and nothing this session has moved
+it.</li>
+<li><strong>The <code>~23 MeV</code> 4-body α-residual</strong>, which <code>derive_binding_chain_cooperative</code>
+already localises and which grew slightly under the floor correction. Whether
+the α-unit has a categorical representation at all is the long-standing open
+question (<code>t7qv</code>), and it is where the binding magnitude actually lives.</li>
+<li><strong><code>qou-v1cp</code></strong> — fix the silent <code>η</code> failure, because every future <code>ℏ_q</code>-limit
+measurement in this lane runs through the routine that has it.</li>
+</ol>
+<p>Of those, (3) is small and certain; (1) and (2) are the real physics and neither
+has a cheap attack. <strong>Say so rather than manufacture one</strong> — the pattern this
+bean is roasting is exactly the manufacture of a cheap attack when the expensive
+ones are the real work.</p>
+
+</section>
+</body>
+</html>

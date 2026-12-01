@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean-prove CategoricalLagrangian -&gt; q-Laplacian / QNavierStokes -&gt; MassTraceIdentity / MassTraceMarkov -&gt; Two-Term Nucleon Splitting Bridge over real QOU types (qou-dl1k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dl1k",
+  "dcterms:title": "Lean-prove CategoricalLagrangian -> q-Laplacian / QNavierStokes -> MassTraceIdentity / MassTraceMarkov -> Two-Term Nucleon Splitting Bridge over real QOU types",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T19:52:23Z",
+  "dcterms:modified": "2026-11-18T20:19:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dl1k--lean-prove-categoricallagrangian-q-laplacian-qnavi.md"
+  },
+  "dcterms:description": "In `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean` (importing `QOU.QuantumObservableUniverses.QDifferentialGeometry`, `QOU.Torsion.MassTraceIdentity`, `QOU.Torsion.MassTraceMarkov`, and `QOU.MassTheory.NeutronProtonEMSign`):\n1. Prove directly on `QOU.CategoricalDiracOperator` and `QOU.CategoricalLagrangian` in any `R`-linear preadditive category `C` (`[Category C] [MonoidalCategory C] [BraidedCategory C] [Preadditive C] [Linear R C]`) that:\n   - `dirac.dirac ≫ dirac.dirac` expands bilinearly in `End_C(fh.obj)` into the 3-term `q`-Laplacian morphism sum `qinv² • (nabla ≫ nabla) + (qinv * (1 - qinv)) • (nabla ≫ reeb + reeb ≫ nabla) + (1 - qinv)² • (reeb ≫ reeb)`,\n   - `lagrangian` expands into the 5-term morphism sum in `End_C(fh.obj)` combining the 3-term bosonic square and the 2-term fermionic matter coupling `qinv • (costate ≫ state ≫ nabla) + (1 - qinv) • (costate ≫ state ≫ reeb)`,\n   - Any `R`-linear trace functional `τ : (fh.obj ⟶ fh.obj) →ₗ[R] R` maps `L.lagrangian` to the two-term additive sum `τ(𝒟_∇²) + τ(ψ* ⊗ 𝒟_∇ψ)`, and for two states `(ψ_n, ψ_p)` sharing the same connection `∇`, the bosonic term `τ(𝒟_∇²)` cancels in `τ(ℒ_q(∇, ψ_n)) - τ(ℒ_q(∇, ψ_p))` or isolates the spin-braid + charge-asymmetric difference!\n2. Connect via `MassTraceIdentity` (`yekutieli2015`, `broda2002`) and `MassTraceMarkov` (`pimsner-popa-1986`, `jones2015vonneumann`) to `NeutronProtonEMSign`.\n3. NO fake `Int`/`Bool` wrapper structs without `QOU` imports! If any sub-bridge is open, document the exact remaining Lean goal state on this bean.\n\n\n\n## Completion & Adversarial Verification Record (2026-11-18)\n- **Lean Module:** `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean`\n- **Verification:**\n  - `bash scripts/lean-verify.sh folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean`: `✓ exit 0 — checks` (`0` sorries, `0` warnings)\n  - `python3 scripts/lean-borrowed-name-audit.py --strict`: `0 CRITICAL, 0 major, 0 advisory`\n  - `python3 scripts/lean-definition-collapsed-audit.py --strict`: `0 CRITICAL, 0 advisory`\n  - Adversarial review (`qou-gt6w`, `lane-7b4f`): **PASS** (`#print axioms`: `⊆ [propext, Classical.choice, Quot.sound]`, `0` axioms on `trace_lagrangian_two_term_split`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-dl1k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean-prove CategoricalLagrangian -&gt; q-Laplacian / QNavierStokes -&gt; MassTraceIdentity / MassTraceMarkov -&gt; Two-Term Nucleon Splitting Bridge over real QOU types</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dl1k--lean-prove-categoricallagrangian-q-laplacian-qnavi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dl1k--lean-prove-categoricallagrangian-q-laplacian-qnavi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dl1k</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-18T19:52:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-18T20:19:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>In <code>folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean</code> (importing <code>QOU.QuantumObservableUniverses.QDifferentialGeometry</code>, <code>QOU.Torsion.MassTraceIdentity</code>, <code>QOU.Torsion.MassTraceMarkov</code>, and <code>QOU.MassTheory.NeutronProtonEMSign</code>):</p>
+<ol>
+<li>Prove directly on <code>QOU.CategoricalDiracOperator</code> and <code>QOU.CategoricalLagrangian</code> in any <code>R</code>-linear preadditive category <code>C</code> (<code>[Category C] [MonoidalCategory C] [BraidedCategory C] [Preadditive C] [Linear R C]</code>) that:
+<ul>
+<li><code>dirac.dirac ≫ dirac.dirac</code> expands bilinearly in <code>End_C(fh.obj)</code> into the 3-term <code>q</code>-Laplacian morphism sum <code>qinv² • (nabla ≫ nabla) + (qinv * (1 - qinv)) • (nabla ≫ reeb + reeb ≫ nabla) + (1 - qinv)² • (reeb ≫ reeb)</code>,</li>
+<li><code>lagrangian</code> expands into the 5-term morphism sum in <code>End_C(fh.obj)</code> combining the 3-term bosonic square and the 2-term fermionic matter coupling <code>qinv • (costate ≫ state ≫ nabla) + (1 - qinv) • (costate ≫ state ≫ reeb)</code>,</li>
+<li>Any <code>R</code>-linear trace functional <code>τ : (fh.obj ⟶ fh.obj) →ₗ[R] R</code> maps <code>L.lagrangian</code> to the two-term additive sum <code>τ(𝒟_∇²) + τ(ψ* ⊗ 𝒟_∇ψ)</code>, and for two states <code>(ψ_n, ψ_p)</code> sharing the same connection <code>∇</code>, the bosonic term <code>τ(𝒟_∇²)</code> cancels in <code>τ(ℒ_q(∇, ψ_n)) - τ(ℒ_q(∇, ψ_p))</code> or isolates the spin-braid + charge-asymmetric difference!</li>
+</ul>
+</li>
+<li>Connect via <code>MassTraceIdentity</code> (<code>yekutieli2015</code>, <code>broda2002</code>) and <code>MassTraceMarkov</code> (<code>pimsner-popa-1986</code>, <code>jones2015vonneumann</code>) to <code>NeutronProtonEMSign</code>.</li>
+<li>NO fake <code>Int</code>/<code>Bool</code> wrapper structs without <code>QOU</code> imports! If any sub-bridge is open, document the exact remaining Lean goal state on this bean.</li>
+</ol>
+<h2>Completion &#x26; Adversarial Verification Record (2026-11-18)</h2>
+<ul>
+<li><strong>Lean Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean</code></li>
+<li><strong>Verification:</strong>
+<ul>
+<li><code>bash scripts/lean-verify.sh folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean</code>: <code>✓ exit 0 — checks</code> (<code>0</code> sorries, <code>0</code> warnings)</li>
+<li><code>python3 scripts/lean-borrowed-name-audit.py --strict</code>: <code>0 CRITICAL, 0 major, 0 advisory</code></li>
+<li><code>python3 scripts/lean-definition-collapsed-audit.py --strict</code>: <code>0 CRITICAL, 0 advisory</code></li>
+<li>Adversarial review (<code>qou-gt6w</code>, <code>lane-7b4f</code>): <strong>PASS</strong> (<code>#print axioms</code>: <code>⊆ [propext, Classical.choice, Quot.sound]</code>, <code>0</code> axioms on <code>trace_lagrangian_two_term_split</code>).</li>
+</ul>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

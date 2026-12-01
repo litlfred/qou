@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-check [braden-disney-hogg-2022] at computations/alpha_em_b2_bring_period_matrix_probe.py (qou-1twx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1twx",
+  "dcterms:title": "Cross-check [braden-disney-hogg-2022] at computations/alpha_em_b2_bring_period_matrix_probe.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:32Z",
+  "dcterms:modified": "2026-11-24T16:29:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1twx--cross-check-braden-disney-hogg-2022-at-computation.md"
+  },
+  "dcterms:description": "The corpus recovers tau_0 to 50 dps by an exact SL_2(Z) word and reports a 6-digit match to this paper's 6 d.p. value. Recording that comparison against the printed j(tau_0) = -29^3 x 5/2^5 (rather than only against the derived -121945/32) closes the loop on the published input.\n\n**From the source**\n- section on the period matrix (j-invariant conditions) — tau_0 = -0.5 + 0.186676i to 6 d.p., characterised by j(tau_0) = -29^3 x 5/2^5 and j(5 tau_0) = -25/2; Riera-Rodriguez swapped the two values.\n  Use here: The published tau_Bring / j(E) input used by BringEllipticFactor.lean and the alpha_em period-matrix probes; also the authority for the swap correction the corpus records.\n\nSource: `library/arxiv-2208.13692v1/2208.13692v1.pdf` (`braden-disney-hogg-2022`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-24 — Resolved in PR #9371 (issue #9370)\n\n- Upgraded `computations/alpha_em_b2_bring_period_matrix_probe.py` to `mp.mp.dps = 80` (zero `float64`, dynamic sibling read via `record_upstream` from `alpha-em-b2-scalar-c.witness.json`) and added the explicit 80-dps cross-check against `[braden-disney-hogg-2022]` (`library/arxiv-2208.13692v1/2208.13692v1.pdf`).\n- Verified exact rational identity `-29^3 * 5 / 2^5 == -121945/32`, `|j(tau_0) - (-29^3 * 5 / 2^5)| = 1.30e-77`, and `|j(5*tau_0) - (-25/2)| = 1.35e-79` at `tau_0 = (tau_E - 3)/5 = -1/2 + 0.186676462462809923...i`, matching the printed 6 d.p. `-0.5 + 0.186676i` within `4.62e-7 < 5e-7` and resolving the earlier reflowed-PDF glyph misread (`allPassed: true`, `7/7` assertions pass)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1twx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cross-check [braden-disney-hogg-2022] at computations/alpha_em_b2_bring_period_matrix_probe.py</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1twx--cross-check-braden-disney-hogg-2022-at-computation.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1twx--cross-check-braden-disney-hogg-2022-at-computation.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1twx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T23:35:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T16:29:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The corpus recovers tau_0 to 50 dps by an exact SL_2(Z) word and reports a 6-digit match to this paper's 6 d.p. value. Recording that comparison against the printed j(tau_0) = -29^3 x 5/2^5 (rather than only against the derived -121945/32) closes the loop on the published input.</p>
+<p><strong>From the source</strong></p>
+<ul>
+<li>section on the period matrix (j-invariant conditions) — tau_0 = -0.5 + 0.186676i to 6 d.p., characterised by j(tau_0) = -29^3 x 5/2^5 and j(5 tau_0) = -25/2; Riera-Rodriguez swapped the two values.
+Use here: The published tau_Bring / j(E) input used by BringEllipticFactor.lean and the alpha_em period-matrix probes; also the authority for the swap correction the corpus records.</li>
+</ul>
+<p>Source: <code>library/arxiv-2208.13692v1/2208.13692v1.pdf</code> (<code>braden-disney-hogg-2022</code>)
+Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
+<p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-24 — Resolved in PR #9371 (issue #9370)</h2>
+<ul>
+<li>Upgraded <code>computations/alpha_em_b2_bring_period_matrix_probe.py</code> to <code>mp.mp.dps = 80</code> (zero <code>float64</code>, dynamic sibling read via <code>record_upstream</code> from <code>alpha-em-b2-scalar-c.witness.json</code>) and added the explicit 80-dps cross-check against <code>[braden-disney-hogg-2022]</code> (<code>library/arxiv-2208.13692v1/2208.13692v1.pdf</code>).</li>
+<li>Verified exact rational identity <code>-29^3 * 5 / 2^5 == -121945/32</code>, <code>|j(tau_0) - (-29^3 * 5 / 2^5)| = 1.30e-77</code>, and <code>|j(5*tau_0) - (-25/2)| = 1.35e-79</code> at <code>tau_0 = (tau_E - 3)/5 = -1/2 + 0.186676462462809923...i</code>, matching the printed 6 d.p. <code>-0.5 + 0.186676i</code> within <code>4.62e-7 &#x3C; 5e-7</code> and resolving the earlier reflowed-PDF glyph misread (<code>allPassed: true</code>, <code>7/7</code> assertions pass).</li>
+</ul>
+
+</section>
+</body>
+</html>

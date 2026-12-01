@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib gap SURVEY (verified): Bloch group, Borel regulator, polylogarithm — and why Route 9 is not formalizable (qou-mlbg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mlbg",
+  "dcterms:title": "Mathlib gap SURVEY (verified): Bloch group, Borel regulator, polylogarithm — and why Route 9 is not formalizable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T18:05:00Z",
+  "dcterms:modified": "2026-11-29T10:26:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mlbg--mathlib-gap-survey-bloch-group-borel-regulator-verified.md"
+  },
+  "dcterms:description": "## Why this bean exists\n\n`qou-b7cy` (Route 9) says the rationality of the 5₂ cyclotomic identity is\n**proved** — via `ξ = 2[w] + [−w] ∈ B(F)`, `F = ℚ(ζ₇)⁺` totally real, Borel ⟹\n`B(F)` torsion ⟹ Rogers `L(ξ) ∈ π²ℚ`.\n\nThat is proved **on paper, citing a classical theorem**. It is *not* formalizable,\nand this bean records exactly how far from formalizable it is — **measured, not\nasserted**, against Mathlib rev `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`\n(the rev `folio/quantum-observable-universe/lean/lakefile.toml` pins).\n\n## The survey — 6,996 Mathlib `.lean` files\n\n| searched | files matching |\n|---|---|\n| `Bloch` | **0** |\n| `Borel regulator` / `borelRegulator` | **0** |\n| `Polylog` / `polylog` | **0** |\n| `dilog` / `Dilog` | **1**, and it is a *docstring aside* |\n| `Rogers` | **0** |\n| `Steinberg` | **0** |\n| `Clausen` / `Lobachevsky` | **3**, all false positives |\n| `*KTheory*` path | **none — the directory does not exist** |\n\nDetails on the near-misses, so nobody re-checks them:\n\n* The single `dilog` hit is\n  `Mathlib/Analysis/SpecialFunctions/Integrals/LogTrigonometric.lean:12`, a\n  comment reading \"involves the dilogarithm, this can be seen as computing\n  special values of `Li₂`\". **There is no `Li₂`.**\n* The `Clausen` hits are the author name *Claus Clausen* on\n  `Probability/Distributions/Exponential.lean` and *Clausen–Scholze* condensed\n  mathematics. **There is no Clausen function `Cl₂`.**\n* `Lobachevsky` : zero.\n\n**What DOES exist and is usable:** exterior powers —\n`Mathlib/LinearAlgebra/ExteriorPower`, `Mathlib/LinearAlgebra/ExteriorAlgebra`,\n`Mathlib/Algebra/Category/ModuleCat/ExteriorPower.lean`. So the *target* of the\n`δ : ℤ[F♭] → ∧²F*` map has infrastructure. That is the only piece present.\n\n## ⚠ FALSE FRIEND — do not be misled by bean `el8w`\n\n`el8w` is **Borel *resummation*** (transform + sum, Watson/Nevanlinna–Sokal),\nstatus `completed`. That is an entirely different Borel from the Borel of\n*Borel's theorem on the rank of K-theory of number fields*. The name collision\nis a trap; `el8w` contributes nothing here.\n\nLikewise `cj2d5` (`BorelZagierQouVolumes`) is a §3b conjecture carrier on the\n**volume** side (Zagier conjecture, `ζ_F(2)` via Bloch–Wigner `D`). Adjacent, and\n**not** the real-part statement Route 9 needs. Same real-part-vs-volume caveat\nthat `qou-g2wr` closed the literature on.\n\n## 🔥 The roast — \"formalize Borel first\" is not a plan\n\nSay it plainly: **anyone who reads `qou-b7cy` and concludes \"so we formalize\nBorel's theorem and then Route 9 goes through in Lean\" has misread the cost.**\nThat path needs, at minimum:\n\n1. A polylogarithm — Mathlib has none, not even `Li₂` on ℝ. (QOU has its own;\n   see `qou-ph1k` / `qou-gkco`.)\n2. The Rogers dilogarithm and its five-term functional equation.\n3. The pre-Bloch group, the `δ` map, and the Bloch group `B(F)`.\n4. Algebraic K-theory of number fields, `K₃`, and Borel's rank theorem.\n\nItem 4 alone is a multi-year Mathlib project. **This is not a route to a Lean\nproof of the sum rule; it is a research programme with a different subject.**\n\nThe correct reading of Route 9 is narrower and still worth having: it explains\n*why* the value is rational and tells you what kind of object you are looking at.\nIt does **not** put the sum rule within reach of Lean.\n\n## What IS reachable in Lean today\n\nOnly the algebra, which is why it was split out into\n`QOU/QBeta/FiveTwoCyclotomicBloch.lean`: the two Route-8 Vieta products and\n`bloch_poly` / `bloch_key` (the identity `(1−w)²(1+w) − w² = w³ − 2w² − w + 1`,\nwhich is the minimal polynomial *identically*, hence a `linear_combination`\none-liner). Those are done and sorry-free. Everything above them is not.\n\n## Next step\n\n**Do not open a Borel-formalization bean.** See `qou-fivt` for the route that\navoids the Bloch group entirely — proving the three numerators `17, 5, −1`\ndirectly from five-term/Abel relations, which needs only a real `Li₂` and the\nRogers functional equations, both of which are within reach.\n\n## Refs\n\n* `qou-b7cy` (Route 9), `qou-8v3k` (Route 8), parent `qou-0yqu`\n* `qou-ph1k`, `qou-gkco` — the existing complex-`Li₂` Mathlib-gap beans\n* PR #4658\n\n---\n\n## ⚠ CORRECTION 2026-08-07 — the survey's conclusion was too broad\n\nThe counts above are right: Mathlib has **no** `Li₂`, no Bloch group, no Borel\nregulator. But I drew a wider conclusion than the data supported — that the\n`B₂`-Fourier half of Route 10 therefore needed new infrastructure. **It does not.\nMathlib already has it**, and searching for `Polylog`/`dilog` was the wrong query.\n\n`Mathlib/NumberTheory/ZetaValues.lean`:\n\n```lean\ntheorem hasSum_one_div_nat_pow_mul_cos {k : ℕ} (hk : k ≠ 0) {x : ℝ}\n    (hx : x ∈ Icc (0:ℝ) 1) :\n    HasSum (fun n : ℕ => 1 / (n:ℝ) ^ (2*k) * Real.cos (2*π*n*x))\n      ((-1)^(k+1) * (2*π)^(2*k) / 2 / (2*k)! *\n        (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli (2*k))).eval x)\n```\n\nAt `k = 1` the constants collapse to exactly `π²`:\n\n    (−1)²·(2π)²/2/2! = 4π²/4 = π²,   so   Σₙ cos(2πnx)/n² = π²·B₂(x)\n\nwhich **is** `Re Li₂(ζ₇^k) = π²·B₂(k/7)` — Route 10's gate G2 — with `x = k/7 ∈ [0,1]`.\n\n### Why this matters\n\n`Re Li₂` on the unit circle **is** that cosine series, so this half of Route 10\nis formalizable **today, from Mathlib, without any `Li₂` at all**. It does not\ndepend on `qou-clx8`, `qou-ph1k`, or `qou-gkco`.\n\n### The methodological lesson, worth more than the fact\n\nThe original survey searched for the **objects** (`Polylog`, `dilog`, `Rogers`,\n`Bloch`) and concluded from their absence. But Mathlib often has the **content**\nunder a different name — here, a Fourier/Bernoulli theorem in `NumberTheory`,\nnowhere near a file about polylogarithms. **Search for the statement you need,\nnot for the name you would have given it.** The zero-counts above remain\naccurate; treat them as \"these names are absent\", not \"this mathematics is\nabsent\".\n\n`Mathlib.NumberTheory.ZetaValues` is, incidentally, already an import of\n`QOU/Archimedean/DilogReflection.lean` — so it is in the corpus's dependency\ncone already.\n\n## Progress Update (PR litlfred/qou#8231)\n- **Status**: `in-progress` (awaiting PR merge)\n- **PR**: https://github.com/litlfred/qou/pull/8231 (`513987e80ae041a6d8bc835ffbdda5371ccac289`, scriptCommitSha `9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc`)\n- **Summary**: Added `LiTwo_reflection_diff_symm` and `LiTwo_sum_sub_two_LiTwo_half` in `QOU/Archimedean/DilogReflection.lean`, verified by 80-dps mpmath probe `hyperbolic_planck_oneloop_qint_dilog_probe.py` (`scriptHash: 83d59661279d`).\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nBloch / Borel-regulator side belongs to the sibling thread \"Work dilogarithm and Bloch beans\"; not worked here. The latest note above points at batch PR #8231, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-mlbg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Mathlib gap SURVEY (verified): Bloch group, Borel regulator, polylogarithm — and why Route 9 is not formalizable</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mlbg--mathlib-gap-survey-bloch-group-borel-regulator-verified.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mlbg--mathlib-gap-survey-bloch-group-borel-regulator-verified.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mlbg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T18:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why this bean exists</h2>
+<p><code>qou-b7cy</code> (Route 9) says the rationality of the 5₂ cyclotomic identity is
+<strong>proved</strong> — via <code>ξ = 2[w] + [−w] ∈ B(F)</code>, <code>F = ℚ(ζ₇)⁺</code> totally real, Borel ⟹
+<code>B(F)</code> torsion ⟹ Rogers <code>L(ξ) ∈ π²ℚ</code>.</p>
+<p>That is proved <strong>on paper, citing a classical theorem</strong>. It is <em>not</em> formalizable,
+and this bean records exactly how far from formalizable it is — <strong>measured, not
+asserted</strong>, against Mathlib rev <code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>
+(the rev <code>folio/quantum-observable-universe/lean/lakefile.toml</code> pins).</p>
+<h2>The survey — 6,996 Mathlib <code>.lean</code> files</h2>
+<table>
+<thead>
+<tr>
+<th>searched</th>
+<th>files matching</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bloch</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Borel regulator</code> / <code>borelRegulator</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Polylog</code> / <code>polylog</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>dilog</code> / <code>Dilog</code></td>
+<td><strong>1</strong>, and it is a <em>docstring aside</em></td>
+</tr>
+<tr>
+<td><code>Rogers</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Steinberg</code></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Clausen</code> / <code>Lobachevsky</code></td>
+<td><strong>3</strong>, all false positives</td>
+</tr>
+<tr>
+<td><code>*KTheory*</code> path</td>
+<td><strong>none — the directory does not exist</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Details on the near-misses, so nobody re-checks them:</p>
+<ul>
+<li>The single <code>dilog</code> hit is
+<code>Mathlib/Analysis/SpecialFunctions/Integrals/LogTrigonometric.lean:12</code>, a
+comment reading "involves the dilogarithm, this can be seen as computing
+special values of <code>Li₂</code>". <strong>There is no <code>Li₂</code>.</strong></li>
+<li>The <code>Clausen</code> hits are the author name <em>Claus Clausen</em> on
+<code>Probability/Distributions/Exponential.lean</code> and <em>Clausen–Scholze</em> condensed
+mathematics. <strong>There is no Clausen function <code>Cl₂</code>.</strong></li>
+<li><code>Lobachevsky</code> : zero.</li>
+</ul>
+<p><strong>What DOES exist and is usable:</strong> exterior powers —
+<code>Mathlib/LinearAlgebra/ExteriorPower</code>, <code>Mathlib/LinearAlgebra/ExteriorAlgebra</code>,
+<code>Mathlib/Algebra/Category/ModuleCat/ExteriorPower.lean</code>. So the <em>target</em> of the
+<code>δ : ℤ[F♭] → ∧²F*</code> map has infrastructure. That is the only piece present.</p>
+<h2>⚠ FALSE FRIEND — do not be misled by bean <code>el8w</code></h2>
+<p><code>el8w</code> is <strong>Borel <em>resummation</em></strong> (transform + sum, Watson/Nevanlinna–Sokal),
+status <code>completed</code>. That is an entirely different Borel from the Borel of
+<em>Borel's theorem on the rank of K-theory of number fields</em>. The name collision
+is a trap; <code>el8w</code> contributes nothing here.</p>
+<p>Likewise <code>cj2d5</code> (<code>BorelZagierQouVolumes</code>) is a §3b conjecture carrier on the
+<strong>volume</strong> side (Zagier conjecture, <code>ζ_F(2)</code> via Bloch–Wigner <code>D</code>). Adjacent, and
+<strong>not</strong> the real-part statement Route 9 needs. Same real-part-vs-volume caveat
+that <code>qou-g2wr</code> closed the literature on.</p>
+<h2>🔥 The roast — "formalize Borel first" is not a plan</h2>
+<p>Say it plainly: <strong>anyone who reads <code>qou-b7cy</code> and concludes "so we formalize
+Borel's theorem and then Route 9 goes through in Lean" has misread the cost.</strong>
+That path needs, at minimum:</p>
+<ol>
+<li>A polylogarithm — Mathlib has none, not even <code>Li₂</code> on ℝ. (QOU has its own;
+see <code>qou-ph1k</code> / <code>qou-gkco</code>.)</li>
+<li>The Rogers dilogarithm and its five-term functional equation.</li>
+<li>The pre-Bloch group, the <code>δ</code> map, and the Bloch group <code>B(F)</code>.</li>
+<li>Algebraic K-theory of number fields, <code>K₃</code>, and Borel's rank theorem.</li>
+</ol>
+<p>Item 4 alone is a multi-year Mathlib project. <strong>This is not a route to a Lean
+proof of the sum rule; it is a research programme with a different subject.</strong></p>
+<p>The correct reading of Route 9 is narrower and still worth having: it explains
+<em>why</em> the value is rational and tells you what kind of object you are looking at.
+It does <strong>not</strong> put the sum rule within reach of Lean.</p>
+<h2>What IS reachable in Lean today</h2>
+<p>Only the algebra, which is why it was split out into
+<code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code>: the two Route-8 Vieta products and
+<code>bloch_poly</code> / <code>bloch_key</code> (the identity <code>(1−w)²(1+w) − w² = w³ − 2w² − w + 1</code>,
+which is the minimal polynomial <em>identically</em>, hence a <code>linear_combination</code>
+one-liner). Those are done and sorry-free. Everything above them is not.</p>
+<h2>Next step</h2>
+<p><strong>Do not open a Borel-formalization bean.</strong> See <code>qou-fivt</code> for the route that
+avoids the Bloch group entirely — proving the three numerators <code>17, 5, −1</code>
+directly from five-term/Abel relations, which needs only a real <code>Li₂</code> and the
+Rogers functional equations, both of which are within reach.</p>
+<h2>Refs</h2>
+<ul>
+<li><code>qou-b7cy</code> (Route 9), <code>qou-8v3k</code> (Route 8), parent <code>qou-0yqu</code></li>
+<li><code>qou-ph1k</code>, <code>qou-gkco</code> — the existing complex-<code>Li₂</code> Mathlib-gap beans</li>
+<li>PR #4658</li>
+</ul>
+<hr>
+<h2>⚠ CORRECTION 2026-08-07 — the survey's conclusion was too broad</h2>
+<p>The counts above are right: Mathlib has <strong>no</strong> <code>Li₂</code>, no Bloch group, no Borel
+regulator. But I drew a wider conclusion than the data supported — that the
+<code>B₂</code>-Fourier half of Route 10 therefore needed new infrastructure. <strong>It does not.
+Mathlib already has it</strong>, and searching for <code>Polylog</code>/<code>dilog</code> was the wrong query.</p>
+<p><code>Mathlib/NumberTheory/ZetaValues.lean</code>:</p>
+<pre><code class="language-lean">theorem hasSum_one_div_nat_pow_mul_cos {k : ℕ} (hk : k ≠ 0) {x : ℝ}
+    (hx : x ∈ Icc (0:ℝ) 1) :
+    HasSum (fun n : ℕ => 1 / (n:ℝ) ^ (2*k) * Real.cos (2*π*n*x))
+      ((-1)^(k+1) * (2*π)^(2*k) / 2 / (2*k)! *
+        (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli (2*k))).eval x)
+</code></pre>
+<p>At <code>k = 1</code> the constants collapse to exactly <code>π²</code>:</p>
+<pre><code>(−1)²·(2π)²/2/2! = 4π²/4 = π²,   so   Σₙ cos(2πnx)/n² = π²·B₂(x)
+</code></pre>
+<p>which <strong>is</strong> <code>Re Li₂(ζ₇^k) = π²·B₂(k/7)</code> — Route 10's gate G2 — with <code>x = k/7 ∈ [0,1]</code>.</p>
+<h3>Why this matters</h3>
+<p><code>Re Li₂</code> on the unit circle <strong>is</strong> that cosine series, so this half of Route 10
+is formalizable <strong>today, from Mathlib, without any <code>Li₂</code> at all</strong>. It does not
+depend on <code>qou-clx8</code>, <code>qou-ph1k</code>, or <code>qou-gkco</code>.</p>
+<h3>The methodological lesson, worth more than the fact</h3>
+<p>The original survey searched for the <strong>objects</strong> (<code>Polylog</code>, <code>dilog</code>, <code>Rogers</code>,
+<code>Bloch</code>) and concluded from their absence. But Mathlib often has the <strong>content</strong>
+under a different name — here, a Fourier/Bernoulli theorem in <code>NumberTheory</code>,
+nowhere near a file about polylogarithms. <strong>Search for the statement you need,
+not for the name you would have given it.</strong> The zero-counts above remain
+accurate; treat them as "these names are absent", not "this mathematics is
+absent".</p>
+<p><code>Mathlib.NumberTheory.ZetaValues</code> is, incidentally, already an import of
+<code>QOU/Archimedean/DilogReflection.lean</code> — so it is in the corpus's dependency
+cone already.</p>
+<h2>Progress Update (PR litlfred/qou#8231)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8231">https://github.com/litlfred/qou/pull/8231</a> (<code>513987e80ae041a6d8bc835ffbdda5371ccac289</code>, scriptCommitSha <code>9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc</code>)</li>
+<li><strong>Summary</strong>: Added <code>LiTwo_reflection_diff_symm</code> and <code>LiTwo_sum_sub_two_LiTwo_half</code> in <code>QOU/Archimedean/DilogReflection.lean</code>, verified by 80-dps mpmath probe <code>hyperbolic_planck_oneloop_qint_dilog_probe.py</code> (<code>scriptHash: 83d59661279d</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>Bloch / Borel-regulator side belongs to the sibling thread "Work dilogarithm and Bloch beans"; not worked here. The latest note above points at batch PR #8231, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

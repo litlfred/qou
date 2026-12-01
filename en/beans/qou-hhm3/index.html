@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall-clock timing fields are not precision loss: split elapsed_sec out of the raw-float64 ratchet (same argument as qou-xt5l integral floats) (qou-hhm3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hhm3",
+  "dcterms:title": "Wall-clock timing fields are not precision loss: split elapsed_sec out of the raw-float64 ratchet (same argument as qou-xt5l integral floats)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:41:59Z",
+  "dcterms:modified": "2026-08-25T19:51:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hhm3--wall-clock-timing-fields-are-not-precision-loss-sp.md"
+  },
+  "dcterms:description": "## Found 2026-08-25 draining the 5 NEW raw-float64 witnesses on main\n\n`computations/deltalambda/sigma1cubed-seifert-surface-term.witness.json` is one\nof the five. It has **exactly one** raw float64 in the whole file:\n\n    /elapsed_sec = 0.001            <- round(time.perf_counter() - t0, 3)\n\nThe producer already computes in mpf throughout (`set_compute_dps()`, mpf\nconstants). Every mathematical quantity in that witness is clean. The only\nfinding is a wall-clock timer.\n\n## Why this is an over-flag, not a defect\n\n`witness_raw_float64_audit` asks one question: **did a value lose digits a double\ncannot hold?** A wall-clock duration answers **no** -- there is no higher-precision\nsource it was truncated from. `time.perf_counter()` returns a float; there is no\nmpf original.\n\nThis is the identical argument `qou-xt5l` (completed) made for integral floats,\nand it was accepted there: \"an integral float answers no, because integers are\nexact in binary64. It counted them anyway, so a JSON serialisation detail was\nindistinguishable from a dropped digit.\"\n\nAGENTS.md independently classes these fields as volatile and says to MASK them\nwhen comparing witnesses -- \"`timestamp`, `elapsed_seconds`, `measured_at`,\n`start_time_monotonic` ... all change every run\" -- so the corpus already treats\nthem as non-data in the one place it reasons about them.\n\n## Scope\n\n24 witnesses under `computations/` carry `elapsed_sec`. It is in NO schema\n(`qou-probe/v1` does not declare it); it is an ad-hoc convention.\n\n## Proposed fix (NOT applied here -- it changes a BLOCKING gate)\n\nFollow the qou-xt5l shape: a separate carve-out reported on its own line, not a\nsilent skip, so the count stays visible:\n\n    volatile-timing carve-out : N field(s) in M witness(es)\n      [NOT a precision finding -- no mpf source; see qou-hhm3]\n\nTwo cautions taken from qou-xt5l's own writeup:\n\n1. **Declare, do not infer.** qou-xt5l needed `witness-integer-fields.json`\n   because inferring integer intent from values would have been wrong ~99% of the\n   time. Timing fields are a much smaller and more clearly-named set\n   (`elapsed_sec`, `elapsed_seconds`, `wall_sec`, `runtime_sec`), but the name\n   list should still be explicit in the audit rather than pattern-matched on\n   `*_sec`, which would catch physical quantities measured in seconds\n   (a lifetime, a decay time) where precision very much does matter.\n2. **A carve-out is a form of widening.** AGENTS.md: \"DO NOT MAKE A RED RUN GREEN\n   BY WIDENING A BASELINE.\" This is not a baseline addition and not a\n   `--rebaseline`, but it does make the gate flag less, so it needs its own PR\n   with a self-test asserting a genuine finding in the same witness still fires.\n\n## Deliberately NOT done: deleting the field\n\nThe tempting local fix is to drop `elapsed_sec` from the producer, which would\nclear the finding in one line. Rejected: that treats a measurement artifact as a\ndefect and deletes diagnostic data to make a gate green. The field is not wrong;\nthe audit's classification of it is. Fixing it producer-side would also leave the\nother 23 inconsistent.\n\n## Does not unblock the gate on its own\n\nThe other remaining NEW witness, `deuteron-interface-handle-curvature` (42\nfields), is a REAL float64 finding blocked on bean `qou-8xb1`\n(`hecke_characters.build_seminormal_matrices` is f64-bound at the input). So the\nraw-float64 ratchet stays red on main until qou-8xb1 lands, whatever happens\nhere.\n\n\n## UPDATE 2026-08-25 — #5763 fixed the instance and handed this class fix over, with the scope understated 3.5x\n\n#5763 drained `sigma1cubed` by serializing `elapsed_sec` as a string, and its argument\nanswers my objection to touching it: the field is in qou-substrate's\n`_EPHEMERAL_META_FIELDS`, which strips **by name**, so a str-for-float swap is inert to the\nmask and no diagnostic value is lost. That is a better route than either of the two I\nweighed, and the instance is closed.\n\nIt explicitly leaves the CLASS fix here:\n\n  > \"The class fix -- teaching the audit to skip those names -- is left for you: exactly 4\n  >  witnesses corpus-wide carry `elapsed_sec` and all 4 are raw floats, but widening a gate\n  >  to turn a red green is the move AGENTS.md bans, so it isn't mine to take.\"\n\n**The \"exactly 4\" is wrong, and the real scope matters for testing the carve-out.** Measured\non this tree (main + 3 probe ports, none touching `elapsed_sec`):\n\n    distinct witness files carrying elapsed_sec at all      24\n      ... where SOME elapsed_sec value is a float           14   (3 of them under _deprecated/ => 11 live)\n      ... where ALL elapsed_sec values are floats           13\n\n    occurrences by JSON type (nesting counted, 106 total):\n      str 53   float 34   null 16   int 3\n\nSo it is 24 files / 14-with-floats, not 4 -- and the field already appears as **four\ndifferent JSON types**, including 16 nulls. Anyone implementing the skip against a\nbelieved-4 sample would not exercise the null or int cases at all.\n\nThe 14 with float values:\n\n    _deprecated/atom-sdp-gluon-search              a_operator/A-operator-extract-general\n    _deprecated/habiro-coefficients-atomic-fast    atom-nf-symbolic-D\n    _deprecated/validate-isotope-nf-stability      atomic-tr-m-helium4\n    delta-lambda-q-sweep-2row                      deltalambda/he4-binding-k-stage2\n    deltalambda/he4-stage2-ranking-seminormal-xcheck\n    deltalambda/sigma1cubed-seifert-surface-term   optimised-magic-verifier\n    option-e-probe1-derive-1plusq-over-2           per-irrep-pole-atom-crystal\n    tr-m-jones-markov-cross-check\n\nI have not established where \"4\" came from; possibly the subset that is BOTH float AND\ncurrently on the ratchet's dirty list, which is a different question from how many the\ncarve-out must handle. Re-measure before implementing rather than taking either number on\ntrust -- including mine.\n\n**The AGENTS.md concern #5763 raises is right and unchanged:** a carve-out makes a blocking\ngate flag less, so it needs its own PR with a self-test proving a genuine float64 finding in\nthe same witness still fires. Note this is NOT the `--rebaseline`/baseline-widening move the\ndirective bans (no baseline file is touched); it is a reclassification, the same shape\n`qou-xt5l` already landed for integral floats. But it deserves the same scrutiny.\n\n\n## CLOSED 2026-08-25 — carve-out landed, with the self-test this bean asked for\n\n`VOLATILE_TIMING_FIELDS` in `witness_raw_float64_audit.py`, reported on its own\nline, never silent. Declared by NAME (eight of them), never by a `*_sec`\npattern -- the caution this bean was filed with, and it earned its keep: the\nself-test now proves `half_life_sec`, `lifetime_seconds` and `tau_sec` are\nSTILL FLAGGED. A suffix rule would have silenced all three, and precision is\nthe entire point in those.\n\nSelf-test 30 -> 36 cases. The requirement this bean set -- \"a self-test proving\na genuine float64 finding in the same witness still fires\" -- is case\n`{\"elapsed_sec\": 0.001, \"some_measured_value\": 7.7777777} -> 1`. Also covered: all four\nJSON types the field actually occurs as (53 str / 34 float / 16 null / 3 int),\nnone of which may throw.\n\nMEASURED against main, every headline, so the change is fully accounted:\n\n                              main        with carve-out\n  witnesses carrying f64      1288   ->   1278\n  total raw float64 fields  258,324  ->  258,236   (-88)\n  f64-integrator carve-out     65/3  ->     65/3   unchanged\n  deprecated-f64 carve-out     97/1  ->     97/1   unchanged\n  LP-dual carve-out           429/21 ->   429/21   unchanged\n  integral-valued floats  224,823/836 -> 224,823/836  unchanged\n  volatile-timing              --    ->    88/31   NEW\n  NEW dirty / REGRESSED         0/0  ->      0/0\n\n## Corrections to this bean's own numbers\n\n**\"24 files / 14 with floats\" was the `elapsed_sec`-only measure.** With all\neight declared names the carve-out covers **31 witnesses / 88 fields**. Only\nfour names occur at all: `elapsed_sec` 33 occurrences in 13 files, `wall_sec`\n36/7, `elapsed_seconds` 16/6, `wall_seconds` 5/5. The other four are\nforward-looking and unexercised by the corpus -- said explicitly in the source\ncomment so eight names are not read as eight measured cases.\n\nSo BOTH earlier figures were narrow: #5763's \"exactly 4 witnesses\" and my \"24\".\nMine was closer and still not the number that matters, which is per-name.\n\n**An accounting bug I introduced and caught here:** the first version dropped\nthe integral count under a timing field, so an integral-valued timer vanished\nfrom both buckets (visible as a 90-vs-88 gap). Fixed to `integral += i`,\nmatching the LP-dual carve-out; the diff above shows integral-valued unchanged\nat 224,823 either way.\n\n## Why this was safe to do now, when it was not before\n\nThe ratchet was ALREADY green (NEW 0) before this change, so it cannot be the\nbanned \"make a red green by widening\" move -- and no baseline file is touched,\nso it is not a `--rebaseline` either. It is a reclassification, exactly the\nshape `qou-xt5l` landed. I deferred it on 2026-08-25 while the ratchet was red\nfor precisely this reason; #5763 draining the five is what made the moment.\n\n\n## CLOSED BY MAIN, NOT BY ME — and reopened for a measured residue (2026-08-25)\n\nA sibling landed the same carve-out first: `d9df357d69 feat(raw-float64 audit):\ncarve out runtime-duration fields — 42 in 19 witnesses`. I had claimed this bean\n`in-progress` and implemented it in parallel anyway, without re-checking whether\nanyone had picked it up in the interim. Second duplication of the day, same root\ncause. **Claiming a bean is not the same as holding it.**\n\n**Their implementation is better than mine, and not marginally.** It sources the\nnames from `qou_substrate.witness._EPHEMERAL_META_FIELDS` — the SAME mask the\nwitness-comparison path already uses — where I hand-declared a frozenset inside\nthe audit. Mine was a second list that would silently drift from the first; that\nis the exact defect class this corpus keeps re-finding. Theirs also covers\n`durationMs`, which mine missed, and carries the same guard case I set as the\nrequirement (a real finding in the same witness still fires).\n\nMine was dropped in the merge. No reconciliation needed.\n\n## RESIDUE — this is why the two counts differ, and it is real\n\n    main's carve-out : 42 fields / 19 witnesses\n    mine             : 88 fields / 31 witnesses\n\nThe gap is **`wall_sec` and `wall_seconds`, which are NOT in\n`_EPHEMERAL_META_FIELDS`**. Measured: `wall_sec` 36 occurrences in 7 files,\n`wall_seconds` 5 in 5, 48 occurrences total (incl. the prefixed\n`free_chi_wall_sec`).\n\nVerified they are genuinely wall-clock, at the producer, not by name:\n\n    whitehead_recurrence_hunt_fast.py:65      f\"{time.time() - t0:.3f}\"\n    binding_canonical.py:296                  \"wall_sec\": wall\n    threerow_isospin_parity_probe.py:213      round(time.time() - t0, 1)\n    borromean_sublink_channel_sum_probe.py    f\"{time.time() - t_start:.2f}\"\n\nEvery writer is `time.time()`/`perf_counter()` differencing. They pass every\ntest main's own comment applies. So today they are BOTH still counted by the\nratchet AND not stripped when witnesses are compared — the second half being\nthe more annoying one, since it produces spurious diffs on every re-run.\n\n**The fix belongs at the single source** (`_EPHEMERAL_META_FIELDS`), never as a\nsecond list in the audit — that is precisely what makes main's version the\nbetter one. Note it is NOT a two-line change: `tools/qou-substrate/tests/\ntest_ephemeral_mask_sync.py` guards this set, and AGENTS.md records that this\nvery test was once green only because the generated `qou-mass/_internal` mirror\nwas stale. So: add the names, re-run `sync-qou-mass-vendor.py`, and confirm the\nsync test is green for the right reason.\n\nAlso worth a look while there: `free_chi_wall_sec` is a PREFIXED variant, which\na name-set match cannot catch. Whether the mask should match by suffix is a real\ndesign question and the answer is probably no — a suffix rule is what this bean\nargued against for `*_sec` in the first place.\n\nNOT started here deliberately: it is a third scope item on a PR that already\ncarries two, and I have collided twice today by starting work without\nre-checking. Left as a clean pickup with the measurement done.\n\n\n## RETRACTION 2026-08-25 — my prescription above is WRONG, and the axis has an owner\n\nThe section above says the `wall_sec` fix \"belongs at the single source\n(`_EPHEMERAL_META_FIELDS`)\". **That would not work.** Measured on main\n(`ac458da7a0`):\n\n    _EPHEMERAL_META_FIELDS  : 9 names\n       commitSha, computedAt, durationMs, durationSeconds, duration_sec,\n       elapsed_sec, elapsed_seconds, environment, scriptCommitSha\n\n    what the audit CARVES   : 5 names\n       durationMs, durationSeconds, duration_sec, elapsed_sec, elapsed_seconds\n\nThe audit does not consume the mask whole. `_ephemeral_timing_fields()` filters\nit:\n\n    frozenset(n for n in _M if \"dur\" in n.lower() or \"elapsed\" in n.lower())\n\n`wall_sec` contains neither substring, so adding it to the mask leaves the\nratchet counting it exactly as before. It would improve witness-comparison\nstripping — a real but different benefit — and do nothing for the gate. I told\nthe owner \"the fix belongs at the mask\" and that was a code-read I did not\nfinish.\n\n## The axis is owned, and measured far better than mine\n\nBean `qou-ywee` / PR #5783 (`raw-float64 ratchet counts wall-clock elapsed_sec`)\ncovers this: **453 fields across 97 witnesses**, 40 of them dirty ONLY because\nof timings. My 48-occurrence `wall_sec` finding is a slice of a family they have\nalready enumerated: `walltime_sec` 99, `rust_secs` 46, `time_sec` 42,\n`compute_time_sec` 38, `wall_sec` 36, `solve_time_s` 33 — ~495 timing-shaped\nfields under names the mask does not declare.\n\n**And they explicitly warn against the obvious next step**, with a measurement I\ndid not have. Broadening the filter to `/time|wall|_sec|elapsed|dur/` matches 84\ndistinct names, 19 of which are physics or ratios, and would remove **361 REAL\nfloat64 fields** from the gate. The trap they name:\n\n    `_times_` is MULTIPLICATION. `y_times_chi` is the Frobenius pairing\n    y_lambda . chi_lambda -- 177 fields, the framework's central object.\n\nA `/time/` substring test excuses every one of them, silently, and the gate\nstays green while doing it. They wrote that regex first and the corpus caught\nit; those names are now self-test cases that must still count.\n\nSo the remaining work is neither \"add two names to the mask\" nor \"broaden the\nfilter\". It is a per-name adjudication of ~495 fields against a corpus where\ntiming-shaped names and physics names overlap, and it belongs to `qou-ywee`.\n\n## What this bean keeps\n\nNothing actionable. The carve-out landed via `d9df357d69`; the residue is\n`qou-ywee`'s. Closing rather than leaving a wrong prescription live — a stale\ninstruction in a bean is exactly the failure mode this corpus keeps re-finding,\nand this one was mine."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hhm3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Wall-clock timing fields are not precision loss: split elapsed_sec out of the raw-float64 ratchet (same argument as qou-xt5l integral floats)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hhm3--wall-clock-timing-fields-are-not-precision-loss-sp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hhm3--wall-clock-timing-fields-are-not-precision-loss-sp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hhm3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T16:41:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T19:51:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Found 2026-08-25 draining the 5 NEW raw-float64 witnesses on main</h2>
+<p><code>computations/deltalambda/sigma1cubed-seifert-surface-term.witness.json</code> is one
+of the five. It has <strong>exactly one</strong> raw float64 in the whole file:</p>
+<pre><code>/elapsed_sec = 0.001            &#x3C;- round(time.perf_counter() - t0, 3)
+</code></pre>
+<p>The producer already computes in mpf throughout (<code>set_compute_dps()</code>, mpf
+constants). Every mathematical quantity in that witness is clean. The only
+finding is a wall-clock timer.</p>
+<h2>Why this is an over-flag, not a defect</h2>
+<p><code>witness_raw_float64_audit</code> asks one question: <strong>did a value lose digits a double
+cannot hold?</strong> A wall-clock duration answers <strong>no</strong> -- there is no higher-precision
+source it was truncated from. <code>time.perf_counter()</code> returns a float; there is no
+mpf original.</p>
+<p>This is the identical argument <code>qou-xt5l</code> (completed) made for integral floats,
+and it was accepted there: "an integral float answers no, because integers are
+exact in binary64. It counted them anyway, so a JSON serialisation detail was
+indistinguishable from a dropped digit."</p>
+<p>AGENTS.md independently classes these fields as volatile and says to MASK them
+when comparing witnesses -- "<code>timestamp</code>, <code>elapsed_seconds</code>, <code>measured_at</code>,
+<code>start_time_monotonic</code> ... all change every run" -- so the corpus already treats
+them as non-data in the one place it reasons about them.</p>
+<h2>Scope</h2>
+<p>24 witnesses under <code>computations/</code> carry <code>elapsed_sec</code>. It is in NO schema
+(<code>qou-probe/v1</code> does not declare it); it is an ad-hoc convention.</p>
+<h2>Proposed fix (NOT applied here -- it changes a BLOCKING gate)</h2>
+<p>Follow the qou-xt5l shape: a separate carve-out reported on its own line, not a
+silent skip, so the count stays visible:</p>
+<pre><code>volatile-timing carve-out : N field(s) in M witness(es)
+  [NOT a precision finding -- no mpf source; see qou-hhm3]
+</code></pre>
+<p>Two cautions taken from qou-xt5l's own writeup:</p>
+<ol>
+<li><strong>Declare, do not infer.</strong> qou-xt5l needed <code>witness-integer-fields.json</code>
+because inferring integer intent from values would have been wrong ~99% of the
+time. Timing fields are a much smaller and more clearly-named set
+(<code>elapsed_sec</code>, <code>elapsed_seconds</code>, <code>wall_sec</code>, <code>runtime_sec</code>), but the name
+list should still be explicit in the audit rather than pattern-matched on
+<code>*_sec</code>, which would catch physical quantities measured in seconds
+(a lifetime, a decay time) where precision very much does matter.</li>
+<li><strong>A carve-out is a form of widening.</strong> AGENTS.md: "DO NOT MAKE A RED RUN GREEN
+BY WIDENING A BASELINE." This is not a baseline addition and not a
+<code>--rebaseline</code>, but it does make the gate flag less, so it needs its own PR
+with a self-test asserting a genuine finding in the same witness still fires.</li>
+</ol>
+<h2>Deliberately NOT done: deleting the field</h2>
+<p>The tempting local fix is to drop <code>elapsed_sec</code> from the producer, which would
+clear the finding in one line. Rejected: that treats a measurement artifact as a
+defect and deletes diagnostic data to make a gate green. The field is not wrong;
+the audit's classification of it is. Fixing it producer-side would also leave the
+other 23 inconsistent.</p>
+<h2>Does not unblock the gate on its own</h2>
+<p>The other remaining NEW witness, <code>deuteron-interface-handle-curvature</code> (42
+fields), is a REAL float64 finding blocked on bean <code>qou-8xb1</code>
+(<code>hecke_characters.build_seminormal_matrices</code> is f64-bound at the input). So the
+raw-float64 ratchet stays red on main until qou-8xb1 lands, whatever happens
+here.</p>
+<h2>UPDATE 2026-08-25 — #5763 fixed the instance and handed this class fix over, with the scope understated 3.5x</h2>
+<p>#5763 drained <code>sigma1cubed</code> by serializing <code>elapsed_sec</code> as a string, and its argument
+answers my objection to touching it: the field is in qou-substrate's
+<code>_EPHEMERAL_META_FIELDS</code>, which strips <strong>by name</strong>, so a str-for-float swap is inert to the
+mask and no diagnostic value is lost. That is a better route than either of the two I
+weighed, and the instance is closed.</p>
+<p>It explicitly leaves the CLASS fix here:</p>
+<blockquote>
+<p>"The class fix -- teaching the audit to skip those names -- is left for you: exactly 4
+witnesses corpus-wide carry <code>elapsed_sec</code> and all 4 are raw floats, but widening a gate
+to turn a red green is the move AGENTS.md bans, so it isn't mine to take."</p>
+</blockquote>
+<p><strong>The "exactly 4" is wrong, and the real scope matters for testing the carve-out.</strong> Measured
+on this tree (main + 3 probe ports, none touching <code>elapsed_sec</code>):</p>
+<pre><code>distinct witness files carrying elapsed_sec at all      24
+  ... where SOME elapsed_sec value is a float           14   (3 of them under _deprecated/ => 11 live)
+  ... where ALL elapsed_sec values are floats           13
+
+occurrences by JSON type (nesting counted, 106 total):
+  str 53   float 34   null 16   int 3
+</code></pre>
+<p>So it is 24 files / 14-with-floats, not 4 -- and the field already appears as <strong>four
+different JSON types</strong>, including 16 nulls. Anyone implementing the skip against a
+believed-4 sample would not exercise the null or int cases at all.</p>
+<p>The 14 with float values:</p>
+<pre><code>_deprecated/atom-sdp-gluon-search              a_operator/A-operator-extract-general
+_deprecated/habiro-coefficients-atomic-fast    atom-nf-symbolic-D
+_deprecated/validate-isotope-nf-stability      atomic-tr-m-helium4
+delta-lambda-q-sweep-2row                      deltalambda/he4-binding-k-stage2
+deltalambda/he4-stage2-ranking-seminormal-xcheck
+deltalambda/sigma1cubed-seifert-surface-term   optimised-magic-verifier
+option-e-probe1-derive-1plusq-over-2           per-irrep-pole-atom-crystal
+tr-m-jones-markov-cross-check
+</code></pre>
+<p>I have not established where "4" came from; possibly the subset that is BOTH float AND
+currently on the ratchet's dirty list, which is a different question from how many the
+carve-out must handle. Re-measure before implementing rather than taking either number on
+trust -- including mine.</p>
+<p><strong>The AGENTS.md concern #5763 raises is right and unchanged:</strong> a carve-out makes a blocking
+gate flag less, so it needs its own PR with a self-test proving a genuine float64 finding in
+the same witness still fires. Note this is NOT the <code>--rebaseline</code>/baseline-widening move the
+directive bans (no baseline file is touched); it is a reclassification, the same shape
+<code>qou-xt5l</code> already landed for integral floats. But it deserves the same scrutiny.</p>
+<h2>CLOSED 2026-08-25 — carve-out landed, with the self-test this bean asked for</h2>
+<p><code>VOLATILE_TIMING_FIELDS</code> in <code>witness_raw_float64_audit.py</code>, reported on its own
+line, never silent. Declared by NAME (eight of them), never by a <code>*_sec</code>
+pattern -- the caution this bean was filed with, and it earned its keep: the
+self-test now proves <code>half_life_sec</code>, <code>lifetime_seconds</code> and <code>tau_sec</code> are
+STILL FLAGGED. A suffix rule would have silenced all three, and precision is
+the entire point in those.</p>
+<p>Self-test 30 -> 36 cases. The requirement this bean set -- "a self-test proving
+a genuine float64 finding in the same witness still fires" -- is case
+<code>{"elapsed_sec": 0.001, "some_measured_value": 7.7777777} -> 1</code>. Also covered: all four
+JSON types the field actually occurs as (53 str / 34 float / 16 null / 3 int),
+none of which may throw.</p>
+<p>MEASURED against main, every headline, so the change is fully accounted:</p>
+<pre><code>                          main        with carve-out
+</code></pre>
+<p>witnesses carrying f64      1288   ->   1278
+total raw float64 fields  258,324  ->  258,236   (-88)
+f64-integrator carve-out     65/3  ->     65/3   unchanged
+deprecated-f64 carve-out     97/1  ->     97/1   unchanged
+LP-dual carve-out           429/21 ->   429/21   unchanged
+integral-valued floats  224,823/836 -> 224,823/836  unchanged
+volatile-timing              --    ->    88/31   NEW
+NEW dirty / REGRESSED         0/0  ->      0/0</p>
+<h2>Corrections to this bean's own numbers</h2>
+<p><strong>"24 files / 14 with floats" was the <code>elapsed_sec</code>-only measure.</strong> With all
+eight declared names the carve-out covers <strong>31 witnesses / 88 fields</strong>. Only
+four names occur at all: <code>elapsed_sec</code> 33 occurrences in 13 files, <code>wall_sec</code>
+36/7, <code>elapsed_seconds</code> 16/6, <code>wall_seconds</code> 5/5. The other four are
+forward-looking and unexercised by the corpus -- said explicitly in the source
+comment so eight names are not read as eight measured cases.</p>
+<p>So BOTH earlier figures were narrow: #5763's "exactly 4 witnesses" and my "24".
+Mine was closer and still not the number that matters, which is per-name.</p>
+<p><strong>An accounting bug I introduced and caught here:</strong> the first version dropped
+the integral count under a timing field, so an integral-valued timer vanished
+from both buckets (visible as a 90-vs-88 gap). Fixed to <code>integral += i</code>,
+matching the LP-dual carve-out; the diff above shows integral-valued unchanged
+at 224,823 either way.</p>
+<h2>Why this was safe to do now, when it was not before</h2>
+<p>The ratchet was ALREADY green (NEW 0) before this change, so it cannot be the
+banned "make a red green by widening" move -- and no baseline file is touched,
+so it is not a <code>--rebaseline</code> either. It is a reclassification, exactly the
+shape <code>qou-xt5l</code> landed. I deferred it on 2026-08-25 while the ratchet was red
+for precisely this reason; #5763 draining the five is what made the moment.</p>
+<h2>CLOSED BY MAIN, NOT BY ME — and reopened for a measured residue (2026-08-25)</h2>
+<p>A sibling landed the same carve-out first: <code>d9df357d69 feat(raw-float64 audit): carve out runtime-duration fields — 42 in 19 witnesses</code>. I had claimed this bean
+<code>in-progress</code> and implemented it in parallel anyway, without re-checking whether
+anyone had picked it up in the interim. Second duplication of the day, same root
+cause. <strong>Claiming a bean is not the same as holding it.</strong></p>
+<p><strong>Their implementation is better than mine, and not marginally.</strong> It sources the
+names from <code>qou_substrate.witness._EPHEMERAL_META_FIELDS</code> — the SAME mask the
+witness-comparison path already uses — where I hand-declared a frozenset inside
+the audit. Mine was a second list that would silently drift from the first; that
+is the exact defect class this corpus keeps re-finding. Theirs also covers
+<code>durationMs</code>, which mine missed, and carries the same guard case I set as the
+requirement (a real finding in the same witness still fires).</p>
+<p>Mine was dropped in the merge. No reconciliation needed.</p>
+<h2>RESIDUE — this is why the two counts differ, and it is real</h2>
+<pre><code>main's carve-out : 42 fields / 19 witnesses
+mine             : 88 fields / 31 witnesses
+</code></pre>
+<p>The gap is <strong><code>wall_sec</code> and <code>wall_seconds</code>, which are NOT in
+<code>_EPHEMERAL_META_FIELDS</code></strong>. Measured: <code>wall_sec</code> 36 occurrences in 7 files,
+<code>wall_seconds</code> 5 in 5, 48 occurrences total (incl. the prefixed
+<code>free_chi_wall_sec</code>).</p>
+<p>Verified they are genuinely wall-clock, at the producer, not by name:</p>
+<pre><code>whitehead_recurrence_hunt_fast.py:65      f"{time.time() - t0:.3f}"
+binding_canonical.py:296                  "wall_sec": wall
+threerow_isospin_parity_probe.py:213      round(time.time() - t0, 1)
+borromean_sublink_channel_sum_probe.py    f"{time.time() - t_start:.2f}"
+</code></pre>
+<p>Every writer is <code>time.time()</code>/<code>perf_counter()</code> differencing. They pass every
+test main's own comment applies. So today they are BOTH still counted by the
+ratchet AND not stripped when witnesses are compared — the second half being
+the more annoying one, since it produces spurious diffs on every re-run.</p>
+<p><strong>The fix belongs at the single source</strong> (<code>_EPHEMERAL_META_FIELDS</code>), never as a
+second list in the audit — that is precisely what makes main's version the
+better one. Note it is NOT a two-line change: <code>tools/qou-substrate/tests/ test_ephemeral_mask_sync.py</code> guards this set, and AGENTS.md records that this
+very test was once green only because the generated <code>qou-mass/_internal</code> mirror
+was stale. So: add the names, re-run <code>sync-qou-mass-vendor.py</code>, and confirm the
+sync test is green for the right reason.</p>
+<p>Also worth a look while there: <code>free_chi_wall_sec</code> is a PREFIXED variant, which
+a name-set match cannot catch. Whether the mask should match by suffix is a real
+design question and the answer is probably no — a suffix rule is what this bean
+argued against for <code>*_sec</code> in the first place.</p>
+<p>NOT started here deliberately: it is a third scope item on a PR that already
+carries two, and I have collided twice today by starting work without
+re-checking. Left as a clean pickup with the measurement done.</p>
+<h2>RETRACTION 2026-08-25 — my prescription above is WRONG, and the axis has an owner</h2>
+<p>The section above says the <code>wall_sec</code> fix "belongs at the single source
+(<code>_EPHEMERAL_META_FIELDS</code>)". <strong>That would not work.</strong> Measured on main
+(<code>ac458da7a0</code>):</p>
+<pre><code>_EPHEMERAL_META_FIELDS  : 9 names
+   commitSha, computedAt, durationMs, durationSeconds, duration_sec,
+   elapsed_sec, elapsed_seconds, environment, scriptCommitSha
+
+what the audit CARVES   : 5 names
+   durationMs, durationSeconds, duration_sec, elapsed_sec, elapsed_seconds
+</code></pre>
+<p>The audit does not consume the mask whole. <code>_ephemeral_timing_fields()</code> filters
+it:</p>
+<pre><code>frozenset(n for n in _M if "dur" in n.lower() or "elapsed" in n.lower())
+</code></pre>
+<p><code>wall_sec</code> contains neither substring, so adding it to the mask leaves the
+ratchet counting it exactly as before. It would improve witness-comparison
+stripping — a real but different benefit — and do nothing for the gate. I told
+the owner "the fix belongs at the mask" and that was a code-read I did not
+finish.</p>
+<h2>The axis is owned, and measured far better than mine</h2>
+<p>Bean <code>qou-ywee</code> / PR #5783 (<code>raw-float64 ratchet counts wall-clock elapsed_sec</code>)
+covers this: <strong>453 fields across 97 witnesses</strong>, 40 of them dirty ONLY because
+of timings. My 48-occurrence <code>wall_sec</code> finding is a slice of a family they have
+already enumerated: <code>walltime_sec</code> 99, <code>rust_secs</code> 46, <code>time_sec</code> 42,
+<code>compute_time_sec</code> 38, <code>wall_sec</code> 36, <code>solve_time_s</code> 33 — ~495 timing-shaped
+fields under names the mask does not declare.</p>
+<p><strong>And they explicitly warn against the obvious next step</strong>, with a measurement I
+did not have. Broadening the filter to <code>/time|wall|_sec|elapsed|dur/</code> matches 84
+distinct names, 19 of which are physics or ratios, and would remove <strong>361 REAL
+float64 fields</strong> from the gate. The trap they name:</p>
+<pre><code>`_times_` is MULTIPLICATION. `y_times_chi` is the Frobenius pairing
+y_lambda . chi_lambda -- 177 fields, the framework's central object.
+</code></pre>
+<p>A <code>/time/</code> substring test excuses every one of them, silently, and the gate
+stays green while doing it. They wrote that regex first and the corpus caught
+it; those names are now self-test cases that must still count.</p>
+<p>So the remaining work is neither "add two names to the mask" nor "broaden the
+filter". It is a per-name adjudication of ~495 fields against a corpus where
+timing-shaped names and physics names overlap, and it belongs to <code>qou-ywee</code>.</p>
+<h2>What this bean keeps</h2>
+<p>Nothing actionable. The carve-out landed via <code>d9df357d69</code>; the residue is
+<code>qou-ywee</code>'s. Closing rather than leaving a wrong prescription live — a stale
+instruction in a bean is exactly the failure mode this corpus keeps re-finding,
+and this one was mine.</p>
+
+</section>
+</body>
+</html>

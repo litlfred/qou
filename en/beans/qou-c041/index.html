@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-integer [n]_q has a canonical impl (qou_substrate.constants.q_int) used by 21 files while 192 define their own — no single place to fix a limit, precision or convention (qou-c041)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c041",
+  "dcterms:title": "q-integer [n]_q has a canonical impl (qou_substrate.constants.q_int) used by 21 files while 192 define their own — no single place to fix a limit, precision or convention",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T13:41:17Z",
+  "dcterms:modified": "2026-09-13T06:01:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c041--q-integer-n-q-has-a-canonical-impl-qou-substrateco.md"
+  },
+  "dcterms:description": "RESOLVED AS A DIFFERENT PROBLEM 2026-09-07 (audit sec 21). It is NOT gratuitous duplication — it is a CONVENTION SPLIT. Symbolic AST audit (computations/audits/q_integer_duplication_audit.py, compares in a sympy symbol q, never at q0): 366 definitions in 363 files; 179 q0-pinned (1 arg), 187 q-parametric; 158 symbolically comparable, 208 not. FOUR distinct forms: 126 SYMMETRIC (q^n-q^-n)/(q-q^-1); 30 CLASSICAL/Gaussian (q^n-1)/(q-1); 1 sqrt-normalised; 1 symmetric-in-q^2. Bridge identity, verified n=2,3,5,7 and Lean-proved at n=2,3: [n]_symm(q) = q^(1-n) [n]_clas(q^2). ROOT CAUSE: the canonical q_int(n) in qou_substrate/constants.py takes n ONLY, with Q/Q_INV/HA as module globals, so it is q0-pinned and cannot serve any q-parametric caller — which is why 366 local copies exist. Lean: QOU/Substrate/QIntegerConventions.lean, 8 theorems, lean-direct exit 0, 0 sorry, axioms {propext, Classical.choice, Quot.sound}.\n\nCLOSING 2026-09-07. The question this bean asks — is there a single place to fix a limit, precision or convention — is now ANSWERED, and the answer is that the premise was wrong twice over.\n\n(1) It is not duplication, it is a CONVENTION SPLIT: 126 symmetric against 30 classical under the same names q_int/qint/qb, measured symbolically rather than at q0.\n(2) The root cause is not neglect, it is the canonical function's SIGNATURE — q_int(n) reads Q/Q_INV/HA as module globals, so no q-parametric caller could ever have imported it.\n\nBoth are settled, and the fix for (2) landed as qou-4u10 (commit 872db2009, q_int_at / q_int_classical_at). So a single place to fix now exists, which is what this bean wanted.\n\nThe RESIDUAL is deliberately not held here — it is three separate questions, each with its own bean, because they need different work:\n  qou-gl58  29 remaining classical-convention files; a PER-FILE basis determination (T_w/Iwahori takes classical, normalised/quantum-dimension takes symmetric), NOT a sweep. term7_chi5_basis was identifiable only because its docstring names the quantity AND the notation register publishes a figure to test against; neither handle exists for most of the rest.\n  qou-b8vx  208 of 366 definitions symbolically unmeasured (q0-pinned, or need module globals).\n  qou-9nn0  the two outlier brackets (sqrt-q-normalised; symmetric-in-q^2).\n\nNo open conjecture in this bean's own scope — it is a measurement question and it has been measured — so AGENTS.md 13a does not gate closing it. One confirmed defect was found and fixed on the way out (qou-263a, term7_chi5_basis).\n\nCORRECTION 2026-09-13 (qou-9nn0): the 'FOUR distinct forms' recorded above is wrong -- there are TWO conventions, 128 symmetric / 30 classical / ZERO outliers. The '1 sqrt-normalised' and '1 symmetric-in-q^2' entries were the symmetric bracket spelled in a square-root variable; verified symbolically at n=2,3,5,7. The CONVENTION SPLIT this bean records is unaffected -- symmetric vs classical is real and is the point. Only the outlier count was wrong, because the audit compared representations without substituting each variable's definition (detector-blindness rows 17-21). Full account in qou-9nn0 and audit sec 25."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c041/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q-integer [n]_q has a canonical impl (qou_substrate.constants.q_int) used by 21 files while 192 define their own — no single place to fix a limit, precision or convention</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c041--q-integer-n-q-has-a-canonical-impl-qou-substrateco.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c041--q-integer-n-q-has-a-canonical-impl-qou-substrateco.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-c041</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T13:41:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T06:01:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED AS A DIFFERENT PROBLEM 2026-09-07 (audit sec 21). It is NOT gratuitous duplication — it is a CONVENTION SPLIT. Symbolic AST audit (computations/audits/q_integer_duplication_audit.py, compares in a sympy symbol q, never at q0): 366 definitions in 363 files; 179 q0-pinned (1 arg), 187 q-parametric; 158 symbolically comparable, 208 not. FOUR distinct forms: 126 SYMMETRIC (q^n-q^-n)/(q-q^-1); 30 CLASSICAL/Gaussian (q^n-1)/(q-1); 1 sqrt-normalised; 1 symmetric-in-q^2. Bridge identity, verified n=2,3,5,7 and Lean-proved at n=2,3: [n]_symm(q) = q^(1-n) [n]_clas(q^2). ROOT CAUSE: the canonical q_int(n) in qou_substrate/constants.py takes n ONLY, with Q/Q_INV/HA as module globals, so it is q0-pinned and cannot serve any q-parametric caller — which is why 366 local copies exist. Lean: QOU/Substrate/QIntegerConventions.lean, 8 theorems, lean-direct exit 0, 0 sorry, axioms {propext, Classical.choice, Quot.sound}.</p>
+<p>CLOSING 2026-09-07. The question this bean asks — is there a single place to fix a limit, precision or convention — is now ANSWERED, and the answer is that the premise was wrong twice over.</p>
+<p>(1) It is not duplication, it is a CONVENTION SPLIT: 126 symmetric against 30 classical under the same names q_int/qint/qb, measured symbolically rather than at q0.
+(2) The root cause is not neglect, it is the canonical function's SIGNATURE — q_int(n) reads Q/Q_INV/HA as module globals, so no q-parametric caller could ever have imported it.</p>
+<p>Both are settled, and the fix for (2) landed as qou-4u10 (commit 872db2009, q_int_at / q_int_classical_at). So a single place to fix now exists, which is what this bean wanted.</p>
+<p>The RESIDUAL is deliberately not held here — it is three separate questions, each with its own bean, because they need different work:
+qou-gl58  29 remaining classical-convention files; a PER-FILE basis determination (T_w/Iwahori takes classical, normalised/quantum-dimension takes symmetric), NOT a sweep. term7_chi5_basis was identifiable only because its docstring names the quantity AND the notation register publishes a figure to test against; neither handle exists for most of the rest.
+qou-b8vx  208 of 366 definitions symbolically unmeasured (q0-pinned, or need module globals).
+qou-9nn0  the two outlier brackets (sqrt-q-normalised; symmetric-in-q^2).</p>
+<p>No open conjecture in this bean's own scope — it is a measurement question and it has been measured — so AGENTS.md 13a does not gate closing it. One confirmed defect was found and fixed on the way out (qou-263a, term7_chi5_basis).</p>
+<p>CORRECTION 2026-09-13 (qou-9nn0): the 'FOUR distinct forms' recorded above is wrong -- there are TWO conventions, 128 symmetric / 30 classical / ZERO outliers. The '1 sqrt-normalised' and '1 symmetric-in-q^2' entries were the symmetric bracket spelled in a square-root variable; verified symbolically at n=2,3,5,7. The CONVENTION SPLIT this bean records is unaffected -- symmetric vs classical is real and is the point. Only the outlier count was wrong, because the audit compared representations without substituting each variable's definition (detector-blindness rows 17-21). Full account in qou-9nn0 and audit sec 25.</p>
+
+</section>
+</body>
+</html>

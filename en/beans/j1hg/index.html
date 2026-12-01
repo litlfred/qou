@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration: canonical watcher - over-count 3-input rollup (j1hg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "j1hg",
+  "dcterms:title": "Integration: canonical watcher - over-count 3-input rollup",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-21T21:44:26Z",
+  "dcterms:modified": "2026-06-30T16:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/j1hg--integration-canonical-watcher-over-count-3-input-r.md"
+  },
+  "dcterms:description": "## 2026-06-30 — audit refresh (canonical-watcher maintenance)\nRe-ran `computations/audits/canonical_script_input_audit.py`. The committed\nwitness was STALE; the over-count backlog SHRANK since the 2026-06-22 triage:\n  over_count_count        23 → 12   (11 of the 23 genuine cases resolved by\n                                      sibling refactors / deprecation)\n  canonical_3input_count  64 → 70\n  vol_hyp_fitted_count   149 → 163\nRefreshed `canonical-script-input-audit.witness.json` committed (pure static\nregex — no mpmath/env-skew). Remaining 12 (atomic_mass_via_rho_k,\nchannel_product_mass, hecke_core_legacy, iterative_lp_dual_h6_deuteron,\nper_knot_density_per_block_wiring, rho_k_h3a_{co_casimir,crystal,lp_dual,\nrefinement,wenzl_bridge}, …) are the OWNER-GATED value-changing refactor\n(rewrite to m_n = m_p + Q_β + m_e, sequenced with the q₀-repin sweep z5vu) —\nNOT a mechanical pass per docs/audits/2026-06-22-overcount-3input-triage.md.\n\n## 2026-06-30 — sequencing plan written (owner-gated execution)\nThe remaining 12 over-count scripts + the coupled z5vu q₀-migration are\nsequenced in docs/workplans/2026-06-30-j1hg-z5vu-overcount-q0repin-sequencing.md.\nKey blocker surfaced: the proton-q₀ solver embeds a purged Habiro fit, so z5vu\nneeds an owner decision — (A) pin a clean proton-q₀ constant, or (B) keep the\ncomputations/ layer muon-canonical and enforce the proton anchor only at the\nreporting layer (recommended; matches AGENTS.md rule 4). Awaiting owner sign-off.\n\n## 2026-06-30 — DRAINED to over_count_count 0 (disposition B execution)\nOwner chose B. Rigorous inspection of the 12 remaining flagged scripts: ALL are\nregex false-positives. 11 carry a vestigial M_N_MEV import (0 non-import uses;\ncompute with m_n_derived_3input = m_p+Q_β+m_e); per_knot_density uses M_N_MEV\nas a CODATA comparison reference only. Allowlisted in\ncanonical_script_input_audit.py with per-script rationale; over_count_count\n12 → 0 (PR #3171, merged). Audit: docs/audits/2026-06-30-j1hg-overcount-final-drain.md.\nVestigial-import cosmetic cleanup deferred to a canonical-env session\n(Hecke producers need pyhecke_native to regen witnesses)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/j1hg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Integration: canonical watcher - over-count 3-input rollup</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/j1hg--integration-canonical-watcher-over-count-3-input-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/j1hg--integration-canonical-watcher-over-count-3-input-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>j1hg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-21T21:44:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-30T16:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-06-30 — audit refresh (canonical-watcher maintenance)</h2>
+<p>Re-ran <code>computations/audits/canonical_script_input_audit.py</code>. The committed
+witness was STALE; the over-count backlog SHRANK since the 2026-06-22 triage:
+over_count_count        23 → 12   (11 of the 23 genuine cases resolved by
+sibling refactors / deprecation)
+canonical_3input_count  64 → 70
+vol_hyp_fitted_count   149 → 163
+Refreshed <code>canonical-script-input-audit.witness.json</code> committed (pure static
+regex — no mpmath/env-skew). Remaining 12 (atomic_mass_via_rho_k,
+channel_product_mass, hecke_core_legacy, iterative_lp_dual_h6_deuteron,
+per_knot_density_per_block_wiring, rho_k_h3a_{co_casimir,crystal,lp_dual,
+refinement,wenzl_bridge}, …) are the OWNER-GATED value-changing refactor
+(rewrite to m_n = m_p + Q_β + m_e, sequenced with the q₀-repin sweep z5vu) —
+NOT a mechanical pass per docs/audits/2026-06-22-overcount-3input-triage.md.</p>
+<h2>2026-06-30 — sequencing plan written (owner-gated execution)</h2>
+<p>The remaining 12 over-count scripts + the coupled z5vu q₀-migration are
+sequenced in docs/workplans/2026-06-30-j1hg-z5vu-overcount-q0repin-sequencing.md.
+Key blocker surfaced: the proton-q₀ solver embeds a purged Habiro fit, so z5vu
+needs an owner decision — (A) pin a clean proton-q₀ constant, or (B) keep the
+computations/ layer muon-canonical and enforce the proton anchor only at the
+reporting layer (recommended; matches AGENTS.md rule 4). Awaiting owner sign-off.</p>
+<h2>2026-06-30 — DRAINED to over_count_count 0 (disposition B execution)</h2>
+<p>Owner chose B. Rigorous inspection of the 12 remaining flagged scripts: ALL are
+regex false-positives. 11 carry a vestigial M_N_MEV import (0 non-import uses;
+compute with m_n_derived_3input = m_p+Q_β+m_e); per_knot_density uses M_N_MEV
+as a CODATA comparison reference only. Allowlisted in
+canonical_script_input_audit.py with per-script rationale; over_count_count
+12 → 0 (PR #3171, merged). Audit: docs/audits/2026-06-30-j1hg-overcount-final-drain.md.
+Vestigial-import cosmetic cleanup deferred to a canonical-env session
+(Hecke producers need pyhecke_native to regen witnesses).</p>
+
+</section>
+</body>
+</html>

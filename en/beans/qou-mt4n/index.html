@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 follow-up: make the hecke-gram schema contract actually execute (qou-mt4n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mt4n",
+  "dcterms:title": "S2 follow-up: make the hecke-gram schema contract actually execute",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T11:39:42Z",
+  "dcterms:modified": "2026-11-29T10:25:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mt4n--s2-follow-up-make-the-hecke-gram-schema-contract-a.md"
+  },
+  "dcterms:description": "Follow-up to `qou-cds2` (S2). Related: `qou-m7py` (the Rust/Python\nconvention split this contract is supposed to catch).\n\n## The finding, as relayed — and what re-measurement changed\n\nRelayed: *\"three tests covering the Rust/Python Gram contract skip in every\nenvironment, and a live schema break (Rust renamed `inverse` →\n`quotient_inverse` while `gram.schema.json` still required `inverse`)\nsurvived the entire C→D migration because of it. Two of the three also\nassert `G @ G_inv == I`, which convention D makes false.\"*\n\n**Re-measured 2026-08-16 before filing. Two of the three claims are already\nrepaired; the mechanism that hid them is not.** Recording the correction\nhere rather than filing the relayed text as-is:\n\n| claim | state today |\n|---|---|\n| schema still requires `inverse` | **FIXED.** `tools/hecke-engine/schemas/gram.schema.json` requires `quotient_inverse`; the property doc records the rename as deliberate *\"so a consumer keyed on the old name fails loudly\"*. |\n| two tests assert `G @ G_inv == I` | **FIXED.** Both were rewritten — `test_rust_gram.py:65` and `test_native.py:85` — and each docstring names the assertion it replaced. |\n| the tests skip in every environment | **LIVE.** Unchanged. |\n\nSo do **not** write this up as a live schema break. The live item is the\nthird row, and it is the one that matters: it is *why* the first two\nsurvived a whole migration.\n\n## The live mechanism\n\nThree test modules are skipped at **module level**, so every test in them\ndisappears when the Rust binary / native wheel is absent:\n\n    tools/pyhecke/tests/test_rust_gram.py:22   pytestmark = pytest.mark.skipif(not _rust_gram_available(), ...)\n    tools/pyhecke/tests/test_native.py\n    tools/pyhecke/tests/test_hecke_cli.py\n\n`test_rust_gram.py` alone carries **5** tests behind that one mark,\nincluding `test_rust_gram_validates_against_schema` — the check that would\nhave caught the rename the day it landed. Its sibling `test_native.py:89`\nsays so in as many words: *\"skips when the Rust binary is not built, so it\nnever ran to fail.\"*\n\nThe skip is defensible in isolation (`qou-m7py` records a container where\n`pyhecke_native` was simply not installed, and the package must work without\nit). What is not defensible is that this leaves the **entire** Rust/Python\ncontract surface unverified in the default environment, so a contract break\nis invisible until someone builds the engine by hand.\n\n## What to do\n\n1. Decide what the contract test is *for*. If it is meant to gate the\n   contract, it cannot be conditional on an optional build — build the\n   engine in the environment that runs it, or check in a recorded\n   certificate fixture and validate **that** against the schema\n   unconditionally.\n2. At minimum, split the module: schema-shape assertions can run against a\n   committed sample certificate with no binary present; only the\n   Rust-vs-Python numerical agreement genuinely needs the build.\n3. Make a skipped contract test **visible** rather than silent — a skip that\n   is structural (never runs anywhere) should not look like a skip that is\n   incidental (runs in CI, not locally).\n4. Re-check the two repaired claims above before assuming they are still\n   repaired; both were repaired only on 2026-08-15.\n\n## Provenance\n\nFiled 2026-08-16 from an agent that could not reach the `beans` CLI.\nRelayed text corrected against the tree at merge `36080a4e21`; the\ncorrection is deliberate — filing the stale version would have sent the next\nagent to fix a schema that is already right.\n\n## Progress (2026-11-17, PR #8248)\n\n- [x] Scope the `hecke-gram` binary skip mark to subprocess-invoking tests in `tools/pyhecke/tests/test_rust_gram.py` and add 3 unconditional contract tests (`test_gram_schema_is_valid_and_requires_convention_d_keys`, `test_rust_gram_struct_fields_match_schema_contract`, `test_python_gram_certificate_validates_against_schema`) (PR #8248, Commit 1 `d3dcd4c4757a988299ad0246ed502bd2358a90e4`).\n- [ ] Merge PR #8248 (`claude/round53-trd0-9nnz-fixes`, HEAD `b4185f1dac70a76b08299e291f3137fb9b60fe3c`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-mt4n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>S2 follow-up: make the hecke-gram schema contract actually execute</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mt4n--s2-follow-up-make-the-hecke-gram-schema-contract-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mt4n--s2-follow-up-make-the-hecke-gram-schema-contract-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mt4n</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T11:39:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-up to <code>qou-cds2</code> (S2). Related: <code>qou-m7py</code> (the Rust/Python
+convention split this contract is supposed to catch).</p>
+<h2>The finding, as relayed — and what re-measurement changed</h2>
+<p>Relayed: <em>"three tests covering the Rust/Python Gram contract skip in every
+environment, and a live schema break (Rust renamed <code>inverse</code> →
+<code>quotient_inverse</code> while <code>gram.schema.json</code> still required <code>inverse</code>)
+survived the entire C→D migration because of it. Two of the three also
+assert <code>G @ G_inv == I</code>, which convention D makes false."</em></p>
+<p><strong>Re-measured 2026-08-16 before filing. Two of the three claims are already
+repaired; the mechanism that hid them is not.</strong> Recording the correction
+here rather than filing the relayed text as-is:</p>
+<table>
+<thead>
+<tr>
+<th>claim</th>
+<th>state today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>schema still requires <code>inverse</code></td>
+<td><strong>FIXED.</strong> <code>tools/hecke-engine/schemas/gram.schema.json</code> requires <code>quotient_inverse</code>; the property doc records the rename as deliberate <em>"so a consumer keyed on the old name fails loudly"</em>.</td>
+</tr>
+<tr>
+<td>two tests assert <code>G @ G_inv == I</code></td>
+<td><strong>FIXED.</strong> Both were rewritten — <code>test_rust_gram.py:65</code> and <code>test_native.py:85</code> — and each docstring names the assertion it replaced.</td>
+</tr>
+<tr>
+<td>the tests skip in every environment</td>
+<td><strong>LIVE.</strong> Unchanged.</td>
+</tr>
+</tbody>
+</table>
+<p>So do <strong>not</strong> write this up as a live schema break. The live item is the
+third row, and it is the one that matters: it is <em>why</em> the first two
+survived a whole migration.</p>
+<h2>The live mechanism</h2>
+<p>Three test modules are skipped at <strong>module level</strong>, so every test in them
+disappears when the Rust binary / native wheel is absent:</p>
+<pre><code>tools/pyhecke/tests/test_rust_gram.py:22   pytestmark = pytest.mark.skipif(not _rust_gram_available(), ...)
+tools/pyhecke/tests/test_native.py
+tools/pyhecke/tests/test_hecke_cli.py
+</code></pre>
+<p><code>test_rust_gram.py</code> alone carries <strong>5</strong> tests behind that one mark,
+including <code>test_rust_gram_validates_against_schema</code> — the check that would
+have caught the rename the day it landed. Its sibling <code>test_native.py:89</code>
+says so in as many words: <em>"skips when the Rust binary is not built, so it
+never ran to fail."</em></p>
+<p>The skip is defensible in isolation (<code>qou-m7py</code> records a container where
+<code>pyhecke_native</code> was simply not installed, and the package must work without
+it). What is not defensible is that this leaves the <strong>entire</strong> Rust/Python
+contract surface unverified in the default environment, so a contract break
+is invisible until someone builds the engine by hand.</p>
+<h2>What to do</h2>
+<ol>
+<li>Decide what the contract test is <em>for</em>. If it is meant to gate the
+contract, it cannot be conditional on an optional build — build the
+engine in the environment that runs it, or check in a recorded
+certificate fixture and validate <strong>that</strong> against the schema
+unconditionally.</li>
+<li>At minimum, split the module: schema-shape assertions can run against a
+committed sample certificate with no binary present; only the
+Rust-vs-Python numerical agreement genuinely needs the build.</li>
+<li>Make a skipped contract test <strong>visible</strong> rather than silent — a skip that
+is structural (never runs anywhere) should not look like a skip that is
+incidental (runs in CI, not locally).</li>
+<li>Re-check the two repaired claims above before assuming they are still
+repaired; both were repaired only on 2026-08-15.</li>
+</ol>
+<h2>Provenance</h2>
+<p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI.
+Relayed text corrected against the tree at merge <code>36080a4e21</code>; the
+correction is deliberate — filing the stale version would have sent the next
+agent to fix a schema that is already right.</p>
+<h2>Progress (2026-11-17, PR #8248)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Scope the <code>hecke-gram</code> binary skip mark to subprocess-invoking tests in <code>tools/pyhecke/tests/test_rust_gram.py</code> and add 3 unconditional contract tests (<code>test_gram_schema_is_valid_and_requires_convention_d_keys</code>, <code>test_rust_gram_struct_fields_match_schema_contract</code>, <code>test_python_gram_certificate_validates_against_schema</code>) (PR #8248, Commit 1 <code>d3dcd4c4757a988299ad0246ed502bd2358a90e4</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Merge PR #8248 (<code>claude/round53-trd0-9nnz-fixes</code>, HEAD <code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code>)</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

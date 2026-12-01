@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN (not a verify-and-close): the SU(2) -&gt; SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification (qou-x0th)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x0th",
+  "dcterms:title": "OPEN (not a verify-and-close): the SU(2) -> SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:27:45Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x0th--verify-and-close-is-the-wigner-su2-gap-already-car.md"
+  },
+  "dcterms:description": "Split out of `qou-nmib` on 2026-10-10. **Probably a verify-and-close, not a\nformalisation** — read the two files below before writing any Lean.\n\n`qou-nmib` asked, in one title, for \"H3 Delta baryon map **and** Wigner SU(2)\ngap resolution\". The second half appears already carried. Two substantive\nsorry-free Lean files exist on the live tree, neither a stub:\n\n**1. `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean`**\nThe D11 carrier for `conj:wigner-su4-from-spin-isospin` — `SU(4) = SU(2)_S ×\nSU(2)_I` as the combined classical limit of the spin `SO(3)` fibre action (D10)\nand the canonical isospin `ℤ/2` swap (D9).\n\n- `class WignerSU4FromSpinIsospin` (line 100), **no instance provided** — the\n  honest open state for a conjecture per §3b.\n- `wignerSU4_occupancy_via_plancherel` (127).\n- `wignerSU4FromSpinIsospin_refutable` (139) / `_satisfiable` (152). **This pair\n  is the part worth not losing**: without it, a conjecture class is\n  indistinguishable from one that is vacuously unsatisfiable, and this file's own\n  history is exactly that failure — see below.\n\n**2. `folio/quantum-observable-universe/lean/QOU/Mass/WignerSU4RowBoundInactive.lean`**\nThe row-cap side: `rows`, `rows_le`, `SU4Admissible p := rows p ≤ 4`,\n`su4_inactive_of_le_four`, `su4_filter_eq_univ`, `su4_restricted_sum_eq`,\n`su4_no_magic_enhancement`, and `su4_active_at_five` as the non-vacuity witness\n(the bound bites only from `n = 5`, so the earlier theorems are applicable rather\nthan conditionally empty).\n\n## The trap this file already fell into, recorded so it is not re-introduced\n\nPer that file's own docstring: its two content-bearing fields once read\n\n```lean\ndynamic_capacity_from_plancherel_weight (A Z N : ℕ) (S W_lam E_gate E_0 : ℝ) :\n  E_gate = E_0 * Real.log (1 / W_lam)\n```\n\n— an equation between **four unrelated reals with no hypothesis linking them**.\nInstantiating `E_gate := 1`, `E_0 := 0` gives `1 = 0`, so\n`¬ Nonempty WignerSU4FromSpinIsospin` was **provable**: the class had no instance\n*and could not have one*. Repaired on an owner ruling, together with a `.ts` ref\nthat resolved to a **different**, vacuous `holds : Prop` stub — so the block was\nreading a carrier that asserted nothing while the one asserting something had no\nreader.\n\n## What this bean actually needs\n\n1. **State what \"the gap\" was.** `qou-nmib` never said; its title is the only\n   record. Candidates: the `SU(2)_S × SU(2)_I` factorisation itself, the\n   `su4_inactive_of_le_four` vacuity window (`n ≤ 4`), or the occupancy weight.\n   Corpus-grep `conj:wigner-su4-from-spin-isospin`'s consumers first.\n2. **Check it against the two files**, including `#print axioms` on the named\n   declarations.\n3. **Close with evidence, or re-scope to whatever is genuinely missing.**\n\n**Default if unanswered: nothing happens** — the two files stay as they are and\nremain correct; only the ledger stays unclear about whether the item is done.\n\n**Blast radius:** read-only unless step 3 finds a gap. No compute, no witness.\n\n\n## 2026-10-10 — NOT a verify-and-close. Re-scoped, stays open.\n\nWorked as step 1 of the bean's own plan (\"state what the gap was; check it\nagainst the two files\"). Both steps done. The answer to the title's question is\n**no**, and identifying the gap turned out to be the valuable part.\n\n### Step 1 — what \"the gap\" is, and the title's phrase is not the corpus's\n\n**The phrase \"SU(2) gap\" occurs in exactly two places in the repo: this bean,\nand one migration mapping TSV.** It is not corpus vocabulary; it came from\n`qou-nmib`'s title. What the corpus names is the **SU(2) → SO(3) architectural\ngap** — `docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md`,\nwhose own title carries it, triggered by the author's observation *\"there was\nsupposed to be h⁴ terms … but related to full SO(3) action. SU(2) picked up\nquadratic terms.\"*\n\nIn the duality tracker it is **D10** (spin `SU(2)_S`), whose row reads\n`⏳ scaffold` with *\"full SO(3) gap flagged in …\"*. So `qou-nmib` compressed\n\"Wigner SU(4) = SU(2)_S × SU(2)_I\" (D11) and \"the SO(3) gap\" (D10) into one\nphrase.\n\n### Step 2 — the two files are D11, so they CANNOT carry it\n\n`WignerSU4FromSpinIsospin.lean` and `WignerSU4RowBoundInactive.lean` are the\n**D11** carrier. The tracker's D11 row states its own precondition:\n*\"requires D9 + D10 both ✅ first\"*. D10 **is** the gap. A carrier downstream of\na gap does not close it, and this one is honest about its state — the class has\n**no instance**, which is the correct open representation.\n\n### The gap is OPEN, and its original mechanism is REFUTED\n\n`docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md` supersedes the 2026-05-24\ndoc (which now opens with a correction banner pointing at it). Its VERDICT,\nquoted because it is the live state:\n\n> The geometric fiber map is **NOT derivable** from the current structure. …\n> the conjecture's load-bearing premise — \"the S₃ truncation sees only ℓ≤1, so\n> ℓ=2 is the NEW thing the full SO(3) opens\" — **is FALSE**: the (2,1)/std irrep\n> that carries h⁴ already appears at BOTH ℓ=1 and ℓ=2 (multiplicities 1 and 2)\n> … The three correspondences FACTOR — they do not unify into one fiber action.\n> This is a CLEAN NEGATIVE.\n\nPer-correspondence: **SO(3)/h⁴ OPEN**, **SU(2)/spin PARTIALLY DERIVED**,\n**U(1)/hypercharge OPEN**.\n\n### 🛑 NEW FINDING — the Lean that audit calls \"DERIVED, sorry-free\" does not derive the falsification\n\n`folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean`\n— 885 lines, 37 theorems, **sorry-free** (its only `sorry` match is a docstring\nheading). Measured:\n\n- **Zero `import` lines.** No Mathlib. No `Subgroup`, `Perfect`, `commutator`\n  or `Equiv.Perm` anywhere outside docstrings.\n- **The only proof tactic in the file is `decide`** (5 occurrences, plus\n  `cases p <;> decide` and one `rfl`). Everything is a finite exhaustive check\n  over hand-encoded `List ℕ` data.\n\n**That is legitimate in itself** — AGENTS.md item 6 permits `decide` on a\ngenuinely decidable finite computation, and the file is better engineered than a\nfirst read suggests: `s3rot_branching_dim_check` constrains\n`s3RotBranchingMult` at every `ℓ ≤ 4` to satisfy\n`Σ_μ mult(μ) · dim(μ) = 2ℓ+1`, `s5_to_s3_restriction_dim_consistent` does the\nsame for the S₅→S₃ table, both guard `List.zipWith` against silent truncation\n(citing #2431), and a sibling script\n`scripts/s5so3_branching_backbone_verify.py` cross-checks embedding-independence.\n**My first reading was \"it derives nothing\", and that was too strong.**\n\n**The correct, narrower claim: the guards constrain the tables but do not PIN\nthem, and the falsification lives in exactly the unpinned coordinate.** With\n`s3IrrepDims = [1, 1, 2]`, the level-`ℓ` constraint is `a + b + 2c = 2ℓ+1`,\nwhich leaves the std multiplicity `c` free. Constructed and checked:\n\n| ℓ | committed | std mult | an alternative passing every guard | std mult |\n|---|---|---:|---|---:|\n| 0 | `[1,0,0]` | 0 | `[1,0,0]` | 0 |\n| 1 | `[0,1,1]` | **1** | `[3,0,0]` | **0** |\n| 2 | `[1,0,2]` | **2** | `[3,0,1]` | **1** |\n| 3 | `[1,2,2]` | 2 | `[5,0,1]` | 1 |\n| 4 | `[2,1,3]` | 3 | `[7,0,1]` | 1 |\n\nThe right-hand table satisfies `s3rot_branching_dim_check` at all five levels —\nand under it the std irrep appears at `ℓ = 2` and **not** at `ℓ = 1`, i.e. it\n**restores the very premise the audit reports as falsified.** So the Lean does\nnot establish the falsification; it restates a table whose correctness rests on\nstandard character theory checked in Python. (A second, milder degeneracy: the\ntrivial and sign multiplicities both have dimension 1, so swapping them at every\nlevel also passes every guard and leaves the std spot-check untouched — which\nmatters, because this same file carries a Δ_λ **chirality** section where\ntriv-vs-sign is the distinction.)\n\n**And one theorem is the item-8 case outright.** `spin_Z2_ne_sign_Z2`, which the\naudit names as the arc's *\"genuine derived structural result\"*, is:\n\n```lean\ntheorem spin_Z2_ne_sign_Z2 :\n    let binaryIcosahedralAbelianizationOrder : ℕ := 1   -- 2I is perfect\n    let s5AbelianizationOrder : ℕ := 2                  -- sign character\n    binaryIcosahedralAbelianizationOrder ≠ s5AbelianizationOrder := by\n  decide\n```\n\nIt proves `1 ≠ 2`. Both numerals are `let`-bound and the mathematics — that `2I`\nis perfect and that `S₅`'s abelianisation is `ℤ₂` — is in **comments**. Unlike\nthe branching tables, nothing constrains these two numerals at all. AGENTS.md\nStrict Lean Discipline item 8: *\"if the statement doesn't say something\nfalsifiable about the domain, it is not a theorem.\"*\n\n**None of this says the mathematics is wrong.** The branching multiplicities and\n`2I`-perfect are standard and are almost certainly right. The claim is the\n\"sorry-free ≠ derived\" one: the Lean restates them rather than establishing\nthem, so citing this file as having *derived* the falsification over-states it.\n**This is the second instance of that class in one session** — the first was\n`λ_C` / `a_asym` on `qou-opjb`, where the only two theorems are `unfold; ring`\nidentities over `noncomputable def`s.\n\n**Minor correction of the audit**: its Lean section says the facts were added\n*\"with `native_decide` / explicit data\"*. There is **zero** `native_decide` in\nthe file. So the anti-laundering concern item 6 raises about that tactic does not\narise here.\n\n### Two stale pointers, found en route\n\n- `docs/duality-tracker.md:40` links D11 at\n  `folio/quantum-observable-universe/braids-and-knots/wigner-su4-from-spin-isospin.md`.\n  **That file does not exist**; the block is under `nuclear-interactions/`.\n- The 2026-06-01 audit's Lean section cites\n  `folio/quantum-observable-universe/lean/...` — the **pre-rename** path\n  (`content/` → `folio/`).\n\nNeither fixed here: both are one-line edits in another arc's documents, and\nunder the ask-first rule a doc-path sweep is not mine to start.\n\n### Disposition\n\n**Stays `todo`.** Re-titled to name the gap the corpus names. What would close it\nis D10 — a derived map from the 5-strand `A₅ ⊂ S₅` fibre data to the 3-strand\n`S₃/H₃` Borromean trace — which the 2026-06-01 audit reports as not derivable\nfrom the current structure. **Do not pick this up expecting a repair**, and do\nnot cite `S5SO3FiberAction.lean` as having derived the falsification.\n\n\n## Progress Checklist (Round 56 — PR #8192)\n- [x] Non-vacuous Lean 4 formalization in `QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning` (`0` `sorry`, `0` vacuity audit findings)\n- [x] 50-dps `mpmath` probe `computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py` and stamped witness `computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json` (`allPassed: true`, `scriptHash: d2a06f0c494a`, `scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874`)\n- [x] Opened PR `litlfred/qou#8192` (`82fe2aa092fb7be41555f2084a2891bcea71c295`)\n- [ ] Awaiting merge and final closure verification\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-x0th/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>OPEN (not a verify-and-close): the SU(2) -&gt; SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x0th--verify-and-close-is-the-wigner-su2-gap-already-car.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x0th--verify-and-close-is-the-wigner-su2-gap-already-car.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x0th</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T08:27:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of <code>qou-nmib</code> on 2026-10-10. <strong>Probably a verify-and-close, not a
+formalisation</strong> — read the two files below before writing any Lean.</p>
+<p><code>qou-nmib</code> asked, in one title, for "H3 Delta baryon map <strong>and</strong> Wigner SU(2)
+gap resolution". The second half appears already carried. Two substantive
+sorry-free Lean files exist on the live tree, neither a stub:</p>
+<p><strong>1. <code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code></strong>
+The D11 carrier for <code>conj:wigner-su4-from-spin-isospin</code> — <code>SU(4) = SU(2)_S × SU(2)_I</code> as the combined classical limit of the spin <code>SO(3)</code> fibre action (D10)
+and the canonical isospin <code>ℤ/2</code> swap (D9).</p>
+<ul>
+<li><code>class WignerSU4FromSpinIsospin</code> (line 100), <strong>no instance provided</strong> — the
+honest open state for a conjecture per §3b.</li>
+<li><code>wignerSU4_occupancy_via_plancherel</code> (127).</li>
+<li><code>wignerSU4FromSpinIsospin_refutable</code> (139) / <code>_satisfiable</code> (152). <strong>This pair
+is the part worth not losing</strong>: without it, a conjecture class is
+indistinguishable from one that is vacuously unsatisfiable, and this file's own
+history is exactly that failure — see below.</li>
+</ul>
+<p><strong>2. <code>folio/quantum-observable-universe/lean/QOU/Mass/WignerSU4RowBoundInactive.lean</code></strong>
+The row-cap side: <code>rows</code>, <code>rows_le</code>, <code>SU4Admissible p := rows p ≤ 4</code>,
+<code>su4_inactive_of_le_four</code>, <code>su4_filter_eq_univ</code>, <code>su4_restricted_sum_eq</code>,
+<code>su4_no_magic_enhancement</code>, and <code>su4_active_at_five</code> as the non-vacuity witness
+(the bound bites only from <code>n = 5</code>, so the earlier theorems are applicable rather
+than conditionally empty).</p>
+<h2>The trap this file already fell into, recorded so it is not re-introduced</h2>
+<p>Per that file's own docstring: its two content-bearing fields once read</p>
+<pre><code class="language-lean">dynamic_capacity_from_plancherel_weight (A Z N : ℕ) (S W_lam E_gate E_0 : ℝ) :
+  E_gate = E_0 * Real.log (1 / W_lam)
+</code></pre>
+<p>— an equation between <strong>four unrelated reals with no hypothesis linking them</strong>.
+Instantiating <code>E_gate := 1</code>, <code>E_0 := 0</code> gives <code>1 = 0</code>, so
+<code>¬ Nonempty WignerSU4FromSpinIsospin</code> was <strong>provable</strong>: the class had no instance
+<em>and could not have one</em>. Repaired on an owner ruling, together with a <code>.ts</code> ref
+that resolved to a <strong>different</strong>, vacuous <code>holds : Prop</code> stub — so the block was
+reading a carrier that asserted nothing while the one asserting something had no
+reader.</p>
+<h2>What this bean actually needs</h2>
+<ol>
+<li><strong>State what "the gap" was.</strong> <code>qou-nmib</code> never said; its title is the only
+record. Candidates: the <code>SU(2)_S × SU(2)_I</code> factorisation itself, the
+<code>su4_inactive_of_le_four</code> vacuity window (<code>n ≤ 4</code>), or the occupancy weight.
+Corpus-grep <code>conj:wigner-su4-from-spin-isospin</code>'s consumers first.</li>
+<li><strong>Check it against the two files</strong>, including <code>#print axioms</code> on the named
+declarations.</li>
+<li><strong>Close with evidence, or re-scope to whatever is genuinely missing.</strong></li>
+</ol>
+<p><strong>Default if unanswered: nothing happens</strong> — the two files stay as they are and
+remain correct; only the ledger stays unclear about whether the item is done.</p>
+<p><strong>Blast radius:</strong> read-only unless step 3 finds a gap. No compute, no witness.</p>
+<h2>2026-10-10 — NOT a verify-and-close. Re-scoped, stays open.</h2>
+<p>Worked as step 1 of the bean's own plan ("state what the gap was; check it
+against the two files"). Both steps done. The answer to the title's question is
+<strong>no</strong>, and identifying the gap turned out to be the valuable part.</p>
+<h3>Step 1 — what "the gap" is, and the title's phrase is not the corpus's</h3>
+<p><strong>The phrase "SU(2) gap" occurs in exactly two places in the repo: this bean,
+and one migration mapping TSV.</strong> It is not corpus vocabulary; it came from
+<code>qou-nmib</code>'s title. What the corpus names is the <strong>SU(2) → SO(3) architectural
+gap</strong> — <code>docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md</code>,
+whose own title carries it, triggered by the author's observation <em>"there was
+supposed to be h⁴ terms … but related to full SO(3) action. SU(2) picked up
+quadratic terms."</em></p>
+<p>In the duality tracker it is <strong>D10</strong> (spin <code>SU(2)_S</code>), whose row reads
+<code>⏳ scaffold</code> with <em>"full SO(3) gap flagged in …"</em>. So <code>qou-nmib</code> compressed
+"Wigner SU(4) = SU(2)_S × SU(2)_I" (D11) and "the SO(3) gap" (D10) into one
+phrase.</p>
+<h3>Step 2 — the two files are D11, so they CANNOT carry it</h3>
+<p><code>WignerSU4FromSpinIsospin.lean</code> and <code>WignerSU4RowBoundInactive.lean</code> are the
+<strong>D11</strong> carrier. The tracker's D11 row states its own precondition:
+<em>"requires D9 + D10 both ✅ first"</em>. D10 <strong>is</strong> the gap. A carrier downstream of
+a gap does not close it, and this one is honest about its state — the class has
+<strong>no instance</strong>, which is the correct open representation.</p>
+<h3>The gap is OPEN, and its original mechanism is REFUTED</h3>
+<p><code>docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md</code> supersedes the 2026-05-24
+doc (which now opens with a correction banner pointing at it). Its VERDICT,
+quoted because it is the live state:</p>
+<blockquote>
+<p>The geometric fiber map is <strong>NOT derivable</strong> from the current structure. …
+the conjecture's load-bearing premise — "the S₃ truncation sees only ℓ≤1, so
+ℓ=2 is the NEW thing the full SO(3) opens" — <strong>is FALSE</strong>: the (2,1)/std irrep
+that carries h⁴ already appears at BOTH ℓ=1 and ℓ=2 (multiplicities 1 and 2)
+… The three correspondences FACTOR — they do not unify into one fiber action.
+This is a CLEAN NEGATIVE.</p>
+</blockquote>
+<p>Per-correspondence: <strong>SO(3)/h⁴ OPEN</strong>, <strong>SU(2)/spin PARTIALLY DERIVED</strong>,
+<strong>U(1)/hypercharge OPEN</strong>.</p>
+<h3>🛑 NEW FINDING — the Lean that audit calls "DERIVED, sorry-free" does not derive the falsification</h3>
+<p><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean</code>
+— 885 lines, 37 theorems, <strong>sorry-free</strong> (its only <code>sorry</code> match is a docstring
+heading). Measured:</p>
+<ul>
+<li><strong>Zero <code>import</code> lines.</strong> No Mathlib. No <code>Subgroup</code>, <code>Perfect</code>, <code>commutator</code>
+or <code>Equiv.Perm</code> anywhere outside docstrings.</li>
+<li><strong>The only proof tactic in the file is <code>decide</code></strong> (5 occurrences, plus
+<code>cases p &#x3C;;> decide</code> and one <code>rfl</code>). Everything is a finite exhaustive check
+over hand-encoded <code>List ℕ</code> data.</li>
+</ul>
+<p><strong>That is legitimate in itself</strong> — AGENTS.md item 6 permits <code>decide</code> on a
+genuinely decidable finite computation, and the file is better engineered than a
+first read suggests: <code>s3rot_branching_dim_check</code> constrains
+<code>s3RotBranchingMult</code> at every <code>ℓ ≤ 4</code> to satisfy
+<code>Σ_μ mult(μ) · dim(μ) = 2ℓ+1</code>, <code>s5_to_s3_restriction_dim_consistent</code> does the
+same for the S₅→S₃ table, both guard <code>List.zipWith</code> against silent truncation
+(citing #2431), and a sibling script
+<code>scripts/s5so3_branching_backbone_verify.py</code> cross-checks embedding-independence.
+<strong>My first reading was "it derives nothing", and that was too strong.</strong></p>
+<p><strong>The correct, narrower claim: the guards constrain the tables but do not PIN
+them, and the falsification lives in exactly the unpinned coordinate.</strong> With
+<code>s3IrrepDims = [1, 1, 2]</code>, the level-<code>ℓ</code> constraint is <code>a + b + 2c = 2ℓ+1</code>,
+which leaves the std multiplicity <code>c</code> free. Constructed and checked:</p>
+<table>
+<thead>
+<tr>
+<th>ℓ</th>
+<th>committed</th>
+<th align="right">std mult</th>
+<th>an alternative passing every guard</th>
+<th align="right">std mult</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>[1,0,0]</code></td>
+<td align="right">0</td>
+<td><code>[1,0,0]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>[0,1,1]</code></td>
+<td align="right"><strong>1</strong></td>
+<td><code>[3,0,0]</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>[1,0,2]</code></td>
+<td align="right"><strong>2</strong></td>
+<td><code>[3,0,1]</code></td>
+<td align="right"><strong>1</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>[1,2,2]</code></td>
+<td align="right">2</td>
+<td><code>[5,0,1]</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>[2,1,3]</code></td>
+<td align="right">3</td>
+<td><code>[7,0,1]</code></td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p>The right-hand table satisfies <code>s3rot_branching_dim_check</code> at all five levels —
+and under it the std irrep appears at <code>ℓ = 2</code> and <strong>not</strong> at <code>ℓ = 1</code>, i.e. it
+<strong>restores the very premise the audit reports as falsified.</strong> So the Lean does
+not establish the falsification; it restates a table whose correctness rests on
+standard character theory checked in Python. (A second, milder degeneracy: the
+trivial and sign multiplicities both have dimension 1, so swapping them at every
+level also passes every guard and leaves the std spot-check untouched — which
+matters, because this same file carries a Δ_λ <strong>chirality</strong> section where
+triv-vs-sign is the distinction.)</p>
+<p><strong>And one theorem is the item-8 case outright.</strong> <code>spin_Z2_ne_sign_Z2</code>, which the
+audit names as the arc's <em>"genuine derived structural result"</em>, is:</p>
+<pre><code class="language-lean">theorem spin_Z2_ne_sign_Z2 :
+    let binaryIcosahedralAbelianizationOrder : ℕ := 1   -- 2I is perfect
+    let s5AbelianizationOrder : ℕ := 2                  -- sign character
+    binaryIcosahedralAbelianizationOrder ≠ s5AbelianizationOrder := by
+  decide
+</code></pre>
+<p>It proves <code>1 ≠ 2</code>. Both numerals are <code>let</code>-bound and the mathematics — that <code>2I</code>
+is perfect and that <code>S₅</code>'s abelianisation is <code>ℤ₂</code> — is in <strong>comments</strong>. Unlike
+the branching tables, nothing constrains these two numerals at all. AGENTS.md
+Strict Lean Discipline item 8: <em>"if the statement doesn't say something
+falsifiable about the domain, it is not a theorem."</em></p>
+<p><strong>None of this says the mathematics is wrong.</strong> The branching multiplicities and
+<code>2I</code>-perfect are standard and are almost certainly right. The claim is the
+"sorry-free ≠ derived" one: the Lean restates them rather than establishing
+them, so citing this file as having <em>derived</em> the falsification over-states it.
+<strong>This is the second instance of that class in one session</strong> — the first was
+<code>λ_C</code> / <code>a_asym</code> on <code>qou-opjb</code>, where the only two theorems are <code>unfold; ring</code>
+identities over <code>noncomputable def</code>s.</p>
+<p><strong>Minor correction of the audit</strong>: its Lean section says the facts were added
+<em>"with <code>native_decide</code> / explicit data"</em>. There is <strong>zero</strong> <code>native_decide</code> in
+the file. So the anti-laundering concern item 6 raises about that tactic does not
+arise here.</p>
+<h3>Two stale pointers, found en route</h3>
+<ul>
+<li><code>docs/duality-tracker.md:40</code> links D11 at
+<code>folio/quantum-observable-universe/braids-and-knots/wigner-su4-from-spin-isospin.md</code>.
+<strong>That file does not exist</strong>; the block is under <code>nuclear-interactions/</code>.</li>
+<li>The 2026-06-01 audit's Lean section cites
+<code>folio/quantum-observable-universe/lean/...</code> — the <strong>pre-rename</strong> path
+(<code>content/</code> → <code>folio/</code>).</li>
+</ul>
+<p>Neither fixed here: both are one-line edits in another arc's documents, and
+under the ask-first rule a doc-path sweep is not mine to start.</p>
+<h3>Disposition</h3>
+<p><strong>Stays <code>todo</code>.</strong> Re-titled to name the gap the corpus names. What would close it
+is D10 — a derived map from the 5-strand <code>A₅ ⊂ S₅</code> fibre data to the 3-strand
+<code>S₃/H₃</code> Borromean trace — which the 2026-06-01 audit reports as not derivable
+from the current structure. <strong>Do not pick this up expecting a repair</strong>, and do
+not cite <code>S5SO3FiberAction.lean</code> as having derived the falsification.</p>
+<h2>Progress Checklist (Round 56 — PR #8192)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <code>litlfred/qou#8192</code> (<code>82fe2aa092fb7be41555f2084a2891bcea71c295</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

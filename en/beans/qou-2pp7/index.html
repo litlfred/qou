@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-check 9811173v1.pdf at computations/binding_link_volumes.py (qou-2pp7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2pp7",
+  "dcterms:title": "Cross-check 9811173v1.pdf at computations/binding_link_volumes.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:38Z",
+  "dcterms:modified": "2026-11-21T14:58:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8hur/",
+    "dcterms:identifier": "qou-8hur",
+    "dcterms:title": "Cross-check queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2pp7--cross-check-9811173v1pdf-at-computationsbinding-li.md"
+  },
+  "dcterms:description": "Cross-check the corpus's computed link/knot hyperbolic volumes against the published a/b rational invariants for the same complements. This is a cross-check only: any agreement corroborates, and no external number may be adopted into a witness on the strength of a match.\n\n**From the source**\n- abstract (the a/b formula) + the census tables — For a hyperbolic 3-manifold whose invariant trace field has a single complex place, the volume equals a rational multiple a/b of a normalised Dedekind zeta value at 2 for that field; 152 distinct such zeta values are identified across the censuses, with 91 manifolds having volumes reducible to pairs of them.\n  Use here: A published table of volume-to-zeta rational invariants to cross-check the corpus's link/knot volume computations and the Bring-natural number fields of the depth correspondence against.\n\nSource: `library/arxiv-hep-th-9811173v1/9811173v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-hep-th-9811173v1/  ->  [broadhurst1998]\n  Determinations of rational Dedekind-zeta invariants of hyperbolic manifolds and Feynman knots and links\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [broadhurst1998] as the citation key when you do it.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8347, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21T14:58:49Z cross-check result\n\nProbe computations/probes/broadhurst_dedekind_zeta_volume_probe.py (branch claude/expo-cite-xcheck-wave2-2026-11-21, head 06a66eeb823). ALL PASS. No external number was adopted into any witness.\n- Broadhurst's Z_K (eq ZK, via PARI zeta_K(2)) and his quadratic Clausen form (eq ZKq) agree to 60 digits for D = -3, -4, -7.\n- The source's a/b = 1 (4_1, 5^2_1) and a/b = 2 (6^3_1) are reproduced with SnapPy volumes to 1e-60.\n- Corpus binding-link-volumes witness: Vol_B3_8G = 8G gives a/b = 1/2 against Z_4 (rel 1.6e-17, limited by its 15 digits), and SnapPy L6a4 gives it exactly. The witness's 8_11 volume matches SnapPy to 10 digits.\n- 8_11 (the witness's 3H knot): its shape field is degree 10 with 5 complex places. Broadhurst's single-complex-place formula does not apply, so his tables cannot cross-check that volume.\nHarness note: cypari's Python-level lfun returns only ~19 digits regardless of realprecision, so the probe uses the string call. Documented as an amendment.\nPremise finding: the witness's binding rows assign vol_eff = Vol(B3) to the deuteron (Hopf, Vol 0) and use census picks 8_11 and L6a4. AGENTS.md records owner ruling A (2026-08-29: the deuteron binding is not a volume term) and the 2026-09-05 retirement of census selection. That witness's binding rows therefore rest on superseded premises. Its volumes are correct."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-2pp7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cross-check 9811173v1.pdf at computations/binding_link_volumes.py</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2pp7--cross-check-9811173v1pdf-at-computationsbinding-li.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2pp7--cross-check-9811173v1pdf-at-computationsbinding-li.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2pp7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8hur/">Cross-check queue (P5.EXPO)</a> <code>qou-8hur</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T23:36:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T14:58:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Cross-check the corpus's computed link/knot hyperbolic volumes against the published a/b rational invariants for the same complements. This is a cross-check only: any agreement corroborates, and no external number may be adopted into a witness on the strength of a match.</p>
+<p><strong>From the source</strong></p>
+<ul>
+<li>abstract (the a/b formula) + the census tables — For a hyperbolic 3-manifold whose invariant trace field has a single complex place, the volume equals a rational multiple a/b of a normalised Dedekind zeta value at 2 for that field; 152 distinct such zeta values are identified across the censuses, with 91 manifolds having volumes reducible to pairs of them.
+Use here: A published table of volume-to-zeta rational invariants to cross-check the corpus's link/knot volume computations and the Bring-natural number fields of the depth correspondence against.</li>
+</ul>
+<p>Source: <code>library/arxiv-hep-th-9811173v1/9811173v1.pdf</code> — no <code>references.ts</code> entry yet
+Relevance: <strong>supporting</strong> — agent assessment, not yet adjudicated.</p>
+<p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
+<p>STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no <code>references.ts</code> entry yet'. There is one:</p>
+<p>library/arxiv-hep-th-9811173v1/  ->  [broadhurst1998]
+Determinations of rational Dedekind-zeta invariants of hyperbolic manifolds and Feynman knots and links</p>
+<p>The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [broadhurst1998] as the citation key when you do it.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8347, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21T14:58:49Z cross-check result</h2>
+<p>Probe computations/probes/broadhurst_dedekind_zeta_volume_probe.py (branch claude/expo-cite-xcheck-wave2-2026-11-21, head 06a66eeb823). ALL PASS. No external number was adopted into any witness.</p>
+<ul>
+<li>Broadhurst's Z_K (eq ZK, via PARI zeta_K(2)) and his quadratic Clausen form (eq ZKq) agree to 60 digits for D = -3, -4, -7.</li>
+<li>The source's a/b = 1 (4_1, 5^2_1) and a/b = 2 (6^3_1) are reproduced with SnapPy volumes to 1e-60.</li>
+<li>Corpus binding-link-volumes witness: Vol_B3_8G = 8G gives a/b = 1/2 against Z_4 (rel 1.6e-17, limited by its 15 digits), and SnapPy L6a4 gives it exactly. The witness's 8_11 volume matches SnapPy to 10 digits.</li>
+<li>8_11 (the witness's 3H knot): its shape field is degree 10 with 5 complex places. Broadhurst's single-complex-place formula does not apply, so his tables cannot cross-check that volume.
+Harness note: cypari's Python-level lfun returns only ~19 digits regardless of realprecision, so the probe uses the string call. Documented as an amendment.
+Premise finding: the witness's binding rows assign vol_eff = Vol(B3) to the deuteron (Hopf, Vol 0) and use census picks 8_11 and L6a4. AGENTS.md records owner ruling A (2026-08-29: the deuteron binding is not a volume term) and the 2026-09-05 retirement of census selection. That witness's binding rows therefore rest on superseded premises. Its volumes are correct.</li>
+</ul>
+
+</section>
+</body>
+</html>

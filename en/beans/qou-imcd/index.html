@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST-M2: test the atomic-braid -&gt; nucleus map itself, not just the trace (qou-imcd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-imcd",
+  "dcterms:title": "ROAST-M2: test the atomic-braid -> nucleus map itself, not just the trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T08:37:56Z",
+  "dcterms:modified": "2026-08-31T03:03:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kemt/",
+    "dcterms:identifier": "qou-kemt",
+    "dcterms:title": "Session: L2 closure attacks — the missing non-EM terms (PR #4664)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-imcd--roast-m2-test-the-atomic-braid-nucleus-map-itself.md"
+  },
+  "dcterms:description": "All six options assume the missing piece is a TERM. The intensive/extensive obstruction might instead mean the A-nucleons-to-n-strands identification is the defective step. If the geometry is wrong, every add-a-term attack fails identically -- which is consistent with SIX ansatze having failed. Nobody has tested the map itself. Cheap first probe: does the framework's predicted A-scaling of ANY observable match, independent of magnitude?\n\n## 2026-08-31 — RUN. The exponent test **PASSES**, which refutes this bean's own hypothesis.\n\nProbe: `computations/probes/braid_nucleus_map_exponent_probe.py`\nWitness: `braid-nucleus-map-exponent-probe.witness.json` (2 assertions, both pass).\n\n**Result.** The 3-strands-per-nucleon map reproduces the extensive exponent exactly.\n\n| | |\n|---|---|\n| corpus normaliser | `Z(n) = (1 + q²)ⁿ` — **verified against `markov_weights_symbolic`'s own partition sum**, `n = 2…6`, not inferred |\n| strand rule | `n = 3A` (⁴He braid words carry `n_strands = 12`) |\n| A-exponent of `log Z(3A)` | **1.0**, exact |\n| SEMF volume-term exponent | 1 |\n| extensive coefficient | `3·log(1+q₀²)·m_e =` **1.2309 MeV/nucleon** |\n| shortfall vs `B/A` plateau (8.5) | **6.906×** |\n| shortfall vs SEMF `a_V` (15.8) | 12.836× |\n\n**So the map's A-scaling is not the defective step.** This bean proposed that six\nidentically-failing ansätze pointed at a wrong geometry; the cheap discriminator it\nspecified has now been run and the geometry passes it. The residual is a **pure\nmultiplicative constant, not a shape error** — which is the opposite of what a broken\nmap would produce.\n\n**The test also selects a reading, which is the useful part for A1 (`qou-78pt`).**\n`Z(3A)` itself is exponential in `A` (`5.5e16` at `A = 16`); only its *logarithm* is\nextensive. \"Stop discarding the normalisation\" therefore has to mean `log Z` enters the\nenergy, not `Z`. A1 was called *unfalsifiable as written* by the ROAST; it now has a\nfalsifiable form, and the number it must produce is 6.906.\n\n**The test is not vacuous.** The competing normaliser named in\n`markov_weights_symbolic`'s own header, `[n]_q!`, has measured A-exponent **1.674** on\n`A = 2…64`, rising to **1.995** on `A = 1024…4096` (asymptotically 2 — the linear term\nin `log [n]_q! ~ (log q)n²/2 − n·log(q − 1/q)` converges slowly). Not 1 either way. An\naffine strand rule `n = 3A + c`, `c ≠ 0`, would also break the exact slope.\n\n**Deliberately not done:** the constant 6.906 is reported and **not** matched to\nanything. ROAST §R0.1 found the memo's headline coincidence had been convention-shopped\n— a discipline stated in its §2.1 and violated in its §4.3. Hunting a structural origin\nfor this constant is that same failure mode.\n\n**One number corrected mid-run.** I first wrote the `[n]_q!` exponent as \"~2\" from the\nasymptotic form while the probe printed 1.674. The note now reports measured values\nacross widening windows instead of a predicted one.\n\n**Consequence for the ROAST's R3 ordering.** Item 3 (`qou-imcd`) resolves NEGATIVE for\nthe map hypothesis, so A1–A7 are *not* moot on those grounds and item 5 (`qou-78pt`,\npin the Markov normalisation from the axioms) is promoted: it is now the live one, with\na concrete target.\n\n---\n\n## 2026-08-31 — the exponent test STANDS; only the 6.906× residual is withdrawn.\n\nThe probe's MeV figures use `m_e` as the energy scale, unjustified; the corpus's\nbinding machinery uses `E₀ = m_e/(q₀(q₀−1))`, 8.1917611722× larger. Corrected,\nthe extensive coefficient is **10.086 MeV/nucleon** — 1.19× **over** the 8.5\nplateau and 1.57× short of `a_V`, not 6.906× short of anything.\n\n**None of that touches this bean's result.** A log–log slope is scale-free: a\nconstant multiplier cannot change it. So `log Z(3A)` is still exactly linear in\n`A`, the closed form `Z(n) = (1+q²)ⁿ` still holds, the `[n]_q!` control still\ngives exponent → 2 and not 1, and the conclusion stands — **the braid→nucleus\nmap is not the defective step**, its `A`-scaling is right.\n\nWhat is withdrawn is the framing that a large multiplicative residual remained\nto be explained. At `E₀` there is no residual of that size. Bean `qou-59j5`.\n\n## 2026-08-31 (later) — WHY this bean's test passed while every magnitude ansatz failed\n\n`qou-ap3d` supplies the explanation, and it is structural rather than numerical.\n`log Z(3A)` is a **graded log-dimension**: `Z(n) = Σ_k C(n,k)q^{2k}` is exactly\nthe weight generating function of `(ℂ²)^{⊗n}` and `Z(n)|_{q=1} = 2^n`. So the\nquantity whose A-exponent this bean measured is an **entropy**, not an energy.\n\nAn extensive entropy and an extensive energy have the **same A-scaling by\nconstruction**, so the exponent test cannot distinguish them — which is why it\npassed to all computed digits while six magnitude ansätze failed \"all in the\nsame way\". They were each fitting a conversion between two different *kinds* of\nquantity.\n\nThis bean's result is unaffected and is if anything sharper: the map's A-scaling\nis right, and the reason no magnitude followed is that there was never a\nmagnitude to find on that route without a temperature — which the framework does\nnot have (`qou-ap3d` §3)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-imcd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROAST-M2: test the atomic-braid -&gt; nucleus map itself, not just the trace</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-imcd--roast-m2-test-the-atomic-braid-nucleus-map-itself.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-imcd--roast-m2-test-the-atomic-braid-nucleus-map-itself.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-imcd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-kemt/">Session: L2 closure attacks — the missing non-EM terms (PR #4664)</a> <code>qou-kemt</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T08:37:56Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:03:05Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>All six options assume the missing piece is a TERM. The intensive/extensive obstruction might instead mean the A-nucleons-to-n-strands identification is the defective step. If the geometry is wrong, every add-a-term attack fails identically -- which is consistent with SIX ansatze having failed. Nobody has tested the map itself. Cheap first probe: does the framework's predicted A-scaling of ANY observable match, independent of magnitude?</p>
+<h2>2026-08-31 — RUN. The exponent test <strong>PASSES</strong>, which refutes this bean's own hypothesis.</h2>
+<p>Probe: <code>computations/probes/braid_nucleus_map_exponent_probe.py</code>
+Witness: <code>braid-nucleus-map-exponent-probe.witness.json</code> (2 assertions, both pass).</p>
+<p><strong>Result.</strong> The 3-strands-per-nucleon map reproduces the extensive exponent exactly.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>corpus normaliser</td>
+<td><code>Z(n) = (1 + q²)ⁿ</code> — <strong>verified against <code>markov_weights_symbolic</code>'s own partition sum</strong>, <code>n = 2…6</code>, not inferred</td>
+</tr>
+<tr>
+<td>strand rule</td>
+<td><code>n = 3A</code> (⁴He braid words carry <code>n_strands = 12</code>)</td>
+</tr>
+<tr>
+<td>A-exponent of <code>log Z(3A)</code></td>
+<td><strong>1.0</strong>, exact</td>
+</tr>
+<tr>
+<td>SEMF volume-term exponent</td>
+<td>1</td>
+</tr>
+<tr>
+<td>extensive coefficient</td>
+<td><code>3·log(1+q₀²)·m_e =</code> <strong>1.2309 MeV/nucleon</strong></td>
+</tr>
+<tr>
+<td>shortfall vs <code>B/A</code> plateau (8.5)</td>
+<td><strong>6.906×</strong></td>
+</tr>
+<tr>
+<td>shortfall vs SEMF <code>a_V</code> (15.8)</td>
+<td>12.836×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So the map's A-scaling is not the defective step.</strong> This bean proposed that six
+identically-failing ansätze pointed at a wrong geometry; the cheap discriminator it
+specified has now been run and the geometry passes it. The residual is a <strong>pure
+multiplicative constant, not a shape error</strong> — which is the opposite of what a broken
+map would produce.</p>
+<p><strong>The test also selects a reading, which is the useful part for A1 (<code>qou-78pt</code>).</strong>
+<code>Z(3A)</code> itself is exponential in <code>A</code> (<code>5.5e16</code> at <code>A = 16</code>); only its <em>logarithm</em> is
+extensive. "Stop discarding the normalisation" therefore has to mean <code>log Z</code> enters the
+energy, not <code>Z</code>. A1 was called <em>unfalsifiable as written</em> by the ROAST; it now has a
+falsifiable form, and the number it must produce is 6.906.</p>
+<p><strong>The test is not vacuous.</strong> The competing normaliser named in
+<code>markov_weights_symbolic</code>'s own header, <code>[n]_q!</code>, has measured A-exponent <strong>1.674</strong> on
+<code>A = 2…64</code>, rising to <strong>1.995</strong> on <code>A = 1024…4096</code> (asymptotically 2 — the linear term
+in <code>log [n]_q! ~ (log q)n²/2 − n·log(q − 1/q)</code> converges slowly). Not 1 either way. An
+affine strand rule <code>n = 3A + c</code>, <code>c ≠ 0</code>, would also break the exact slope.</p>
+<p><strong>Deliberately not done:</strong> the constant 6.906 is reported and <strong>not</strong> matched to
+anything. ROAST §R0.1 found the memo's headline coincidence had been convention-shopped
+— a discipline stated in its §2.1 and violated in its §4.3. Hunting a structural origin
+for this constant is that same failure mode.</p>
+<p><strong>One number corrected mid-run.</strong> I first wrote the <code>[n]_q!</code> exponent as "~2" from the
+asymptotic form while the probe printed 1.674. The note now reports measured values
+across widening windows instead of a predicted one.</p>
+<p><strong>Consequence for the ROAST's R3 ordering.</strong> Item 3 (<code>qou-imcd</code>) resolves NEGATIVE for
+the map hypothesis, so A1–A7 are <em>not</em> moot on those grounds and item 5 (<code>qou-78pt</code>,
+pin the Markov normalisation from the axioms) is promoted: it is now the live one, with
+a concrete target.</p>
+<hr>
+<h2>2026-08-31 — the exponent test STANDS; only the 6.906× residual is withdrawn.</h2>
+<p>The probe's MeV figures use <code>m_e</code> as the energy scale, unjustified; the corpus's
+binding machinery uses <code>E₀ = m_e/(q₀(q₀−1))</code>, 8.1917611722× larger. Corrected,
+the extensive coefficient is <strong>10.086 MeV/nucleon</strong> — 1.19× <strong>over</strong> the 8.5
+plateau and 1.57× short of <code>a_V</code>, not 6.906× short of anything.</p>
+<p><strong>None of that touches this bean's result.</strong> A log–log slope is scale-free: a
+constant multiplier cannot change it. So <code>log Z(3A)</code> is still exactly linear in
+<code>A</code>, the closed form <code>Z(n) = (1+q²)ⁿ</code> still holds, the <code>[n]_q!</code> control still
+gives exponent → 2 and not 1, and the conclusion stands — <strong>the braid→nucleus
+map is not the defective step</strong>, its <code>A</code>-scaling is right.</p>
+<p>What is withdrawn is the framing that a large multiplicative residual remained
+to be explained. At <code>E₀</code> there is no residual of that size. Bean <code>qou-59j5</code>.</p>
+<h2>2026-08-31 (later) — WHY this bean's test passed while every magnitude ansatz failed</h2>
+<p><code>qou-ap3d</code> supplies the explanation, and it is structural rather than numerical.
+<code>log Z(3A)</code> is a <strong>graded log-dimension</strong>: <code>Z(n) = Σ_k C(n,k)q^{2k}</code> is exactly
+the weight generating function of <code>(ℂ²)^{⊗n}</code> and <code>Z(n)|_{q=1} = 2^n</code>. So the
+quantity whose A-exponent this bean measured is an <strong>entropy</strong>, not an energy.</p>
+<p>An extensive entropy and an extensive energy have the <strong>same A-scaling by
+construction</strong>, so the exponent test cannot distinguish them — which is why it
+passed to all computed digits while six magnitude ansätze failed "all in the
+same way". They were each fitting a conversion between two different <em>kinds</em> of
+quantity.</p>
+<p>This bean's result is unaffected and is if anything sharper: the map's A-scaling
+is right, and the reason no magnitude followed is that there was never a
+magnitude to find on that route without a temperature — which the framework does
+not have (<code>qou-ap3d</code> §3).</p>
+
+</section>
+</body>
+</html>

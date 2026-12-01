@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: is chi(A) = -6 forced or read off Bring's surface? two corpus statements disagree (qou-51l1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-51l1",
+  "dcterms:title": "GAP: is chi(A) = -6 forced or read off Bring's surface? two corpus statements disagree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T19:59:53Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ddmn/",
+    "dcterms:identifier": "qou-ddmn",
+    "dcterms:title": "Physics-claim scope audits (CCC / TQFT / QG / cosmology)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-51l1--gap-is-chia-6-forced-or-read-off-brings-surface-tw.md"
+  },
+  "dcterms:description": "Raised 2026-09-14, session `claude/funny-faraday-nyyfla`. REPORT ONLY — no prose\nwas changed. The direction of the implication is a mathematical call and is the\nowner's.\n\n## The two statements, both verified verbatim\n\n1. `folio/quantum-observable-universe/introduction/chapter-overview.md:30`\n\n   > \"The lifting obstructions **force** the Descartes condition $\\chi(A) = -6$.\"\n\n2. `folio/quantum-observable-universe/information-theory/qou-p-neq-np.md:33`\n\n   > \"The third leg, the Riemann--Roch / branch-point chain that pins the scalar\n   > to $-6$ ([the $\\chi(A) = -6$ chain](#ex:chi-minus-six-derivation)), **reads\n   > its branch-point count off Bring's surface rather than deriving it, so the\n   > value is located within the axiom cone rather than forced by it**.\"\n\nThey are not two readings of one sentence: (1) asserts obstructions => chi, (2)\ndenies it.\n\n## What the corpus says — five artifacts, all against statement (1)\n\n**A. The definition block states the CONVERSE implication.**\n`folio/quantum-observable-universe/brings-surface/archimedean-condition.md:1-9`\n(`def:archimedean-condition`, kind `definition`):\n\n  > \"A quantum observable universe ... **satisfies the Descartes condition if**\n  > the categorical Euler characteristic takes the value chi(A) = tr(id_A) = -6\n  > ... By QU-to-QOU lifting(3--4), **this forces kappa_n != 0 for all n and\n  > produces 6 branch points** in the geometric descent.\"\n\nSo the corpus's own definition runs `chi = -6  =>  kappa_n != 0` and `=> 6\nbranch points`. `chapter-overview.md` states that arrow backwards.\n\n**B. The named derivation chain disclaims forcing, in its own first paragraph.**\n`folio/quantum-observable-universe/brings-surface/chi-minus-six-chain.md:1`\n(`ex:chi-minus-six-derivation`, the block BOTH prose sites point at):\n\n  > \"Steps 1--4 and 6--7 run forward from the QOU triple. **Step 5, which fixes\n  > the branch-point count at six, reads that count off the Weierstrass points\n  > of Bring's surface — the surface the chain then identifies at Step 7 — so\n  > the chain locates the value rather than deriving it from the axioms alone.**\"\n\nStep 5 reads: \"The Frobenius--Hopf structure forces the algebra to have exactly\n6 branch points ... (from the S_3 subset S_5 orbits on the 6 Weierstrass points\nof Bring's surface). This fixes |chi(A)| = 6.\" Step 7 reads: \"From chi(V) = 2 -\n2g = -6, we obtain g = 4 ... Bring's surface.\" Bring's surface is an input at\nstep 5 and the output at step 7.\n\n**C. There is NO Lean theorem deriving chi(A) = -6. It is a structure FIELD\neverywhere it appears** — the §\"Axiomatization is NOT a Proof\" shape.\n\n  - `brings-surface/archimedean-condition.lean:28-32`\n      structure ArchimedeanCondition (R : Type*) [CommRing R] where\n        euler_eq : eulerChar = -6          -- a HYPOTHESIS, not a conclusion\n  - `brings-surface/descartes.lean:27-28` — same, `DescartesUniverse.euler_eq`.\n  - Every downstream result takes it as an explicit hypothesis:\n      `descartes_genus_is_four (hchi : chi = -6) (hgb : 2 - 2*g = chi) : g = 4`\n      `branch_points_eq_six (chi : Z) (hchi : chi = -6) : ...`\n\n  Note the direction of `branch_points_eq_six`: the LEAN derives the branch\n  count FROM chi, while narrative Step 5 derives chi FROM the branch count.\n  Neither derives chi from the lifting obstructions.\n\n**D. A dated-TODAY audit names the cycle explicitly.**\n`docs/audits/2026-09-14-canonical-chain-condition-walk.md:222` quotes\n`why-b3.md`: *\"The Descartes condition chi(A) = -6 **forces** the gauge group to\nbe a quantum form of SU(2)\"*, against chain Step 1's *\"We have (C, A, tau) with\ngauge group G = SU(2)\"* — assumed outright. The audit's own verdict (:225):\n*\"the dependency runs step 4 -> step 1, against the direction the chain is\ndrawn\"*, and (:310) *\"all three genus routes sit INSIDE the cycle rather than\nentering it from outside.\"*\n\n**E. `docs/audits/2026-08-04-chi-A-rank-presupposition-av2.md`** treats chi(A) =\n-6 throughout as a GIVEN topological constraint (a premise that constrains the\nfibre gauge group), never as something the obstructions produce; its own finding\nis a separate hand-insertion of N=2 at `substrate-parameter-brings.md`.\n\n## Corpus-grep checklist (AGENTS.md §\"Before declaring open\"), as run\n\n- **path 0 `corpus_search` — NOT RUN, and this is a real gap in the search.**\n  The `paper-assistant` MCP server failed to connect this session (ENOENT on\n  `/home/litlfred/folio-assistant/scripts/start-folio-assistant.sh`), so the\n  knowledge-graph tier was unavailable. Everything below is greps, which find\n  prior work only if it used these words.\n- **path 1 `docs/audits/`** — 25 files hit; the two that bear are D and E above.\n- **path 2 `content/`** — ~110 files hit; A and B above are the deciding ones.\n- **path 3 `computations/`** — no producer computes or derives chi(A); the\n  matches are `_deprecated/lambda_descartes_q0.py` and audit witnesses.\n- **path 4 `docs/coordination/`** — 3 files, none on the direction question.\n- **path 5 `library/`** — `INDEX.md` has no \"Bring's surface\" / \"Descartes\n  condition\" row and the `ocr/` tier has none either. Expected: the term is\n  framework-internal, so no held source can settle a framework-internal\n  derivation. Treat this path as inapplicable rather than as evidence.\n- **path 6 `.beans/`** — 20 files hit. Two bear and NEITHER settles the\n  direction:\n  - `qou-7kfp` (completed) — proves the kappa_0 = chi(A) residual is exactly one\n    integer equation and that \"the structural inputs provably cannot close it\".\n    That is about the residual's closure, not about what forces the value -6.\n  - `qou-j0kz` (todo) — \"the chi(A) residue = the wall ... THE Millennium wall --\n    do not fabricate the instance.\"\n  Dedupe: no existing bean asks this question. `qou-0xmm` is Descartes knot\n  eigenbasis; `qou-e15u` is the millennium-table NS polarity row, a different\n  defect.\n\n## Assessment (mine, marked as judgement, not a finding)\n\nFive artifacts say located/assumed and one says forced, and the one that says\nforced is a one-line chapter summary of a block whose own first paragraph\ndisclaims forcing. On the evidence `chapter-overview.md:30` is the outlier.\n\nBut the DECISION is not \"which sentence wins\" — it is whether the framework\nintends chi(A) = -6 as a **derived consequence** or as a **defining condition**,\nand `archimedean-condition.md` is a `definition` block, which is the shape of an\nassumption. If that is the intent, then nothing is broken except one summary\nverb, and the fix is a one-word edit in `chapter-overview.md`. If instead a\nderivation is intended and merely unwritten, then the open item is a real one\n(supply an obstruction => chi argument that does not route through Bring's\nsurface) and `chapter-overview.md` is currently claiming it as done.\n\n## Options\n\n1. **Nothing** (the default if this is left). Both sentences stay; a reader\n   meeting the introduction first is told chi = -6 is forced, and only learns\n   otherwise ~50 blocks later. Costs nothing now; the introduction keeps making\n   a claim four other artifacts deny.\n2. **Re-word `chapter-overview.md:30` to match the definition block** — e.g.\n   \"The lifting obstructions are non-trivial precisely under the Descartes\n   condition chi(A) = -6\", which is what `archimedean-condition.md` actually\n   says. One line, one file, no Lean, no compute. Risk: if a derivation IS\n   intended, this records a weaker claim than the framework wants.\n3. **Open the derivation as a stated gap** — leave the prose, add an explicit\n   \"open: chi(A) = -6 is located, not derived\" note where the chain lives, and\n   track the derivation. Costs a paragraph; commits to the claim being open.\n\nBlast radius of option 2, in real terms: `chapter-overview.md` is the\nintroduction chapter that every reader meets first, and it renders into the PDF;\nit has a `.qa.json` sidecar which would go stale and need one `qa-sweep`. No\nLean file changes (the Lean already treats chi = -6 as a hypothesis, so it is\nalready consistent with option 2). No witness, no producer, no number moves.\n\n**My recommendation, as judgement:** option 2. It makes the introduction agree\nwith the definition block it is summarising, it is one line, and it is exactly\nreversible. But it states a weaker claim than the current text, which is why it\nis the owner's call and not mine.\n\n\n---\n\n## Corpus sweep, 2026-09-14 — the owner is right about the load-bearing half, and THREE of my own claims above were wrong\n\nFull six-path sweep run (path 0 `corpus_search` unavailable — `paper-assistant` MCP failed to connect, ENOENT). Verdict: **derived-modulo-a-named-input.** The SHAPE of chi(A) is an axiom consequence; the VALUE -6 is not.\n\n### Corrections to this bean's own claims\n\n1. **Claim C (\"There is NO Lean theorem deriving chi(A) = -6; it is a structure FIELD everywhere\") is FALSE.** Two counterexamples, both sorry-free:\n   - `QOU.Archimedean.bringTilingEuler_eq` (`lean/QOU/Archimedean/EmCouplingBringZeroMode.lean:206`) — `-6` genuinely **computed**, `114 - 360 + 240`, by `norm_num` from a face count. This is a class-(c) conclusion, not a field.\n   - `QOU.Information.chi_eq_neg_six` (`lean/QOU/Information/ChiMinusSix.lean:87`) — `-6` is the conclusion and the class carries no `-6` field (it is class (b), conditional on `[QOUObstruction]`).\n2. **Missed a completed bean** — `qou-uy5c`, the `ChiMinusSix.lean` bean. Path 6 hit 20 files and did not read it.\n3. **The circularity finding is DISSOLVED** by an artifact this bean did not check — see below.\n\n### What the axioms DO give (no chi input anywhere)\n\n- **chi(A) is a single scalar** — observability kills `HH^0`; Frobenius-Hopf self-duality + Van den Bergh/Yekutieli duality + Drinfeld rigidity give `HH^2 = k`.\n- **`dim V = 2`, `G subset SU(2)`** — **sorry-free, verified**:\n  `QOU.SU2EmergenceRankForced.su2_emergence_rank_forced` takes `hvol : exteriorSquareDim N = 1` (QOU axiom 5, the categorical volume constraint) + dagger + det, concludes `N = 2 AND G subset SU(N)`. Via `exteriorSquareDim_eq_one_iff` (`BraidsAndKnots/VolumeConstraintForcesFibreTwo.lean:151`). Re-verified independently: **0 real `sorry`** in either file (an earlier grep reported 2 and 3 — all the phrase \"sorry-free\" inside docstrings), and **zero** occurrences of chi / euler / genus / bring / -6.\n- **chi(A) = 2 - 2g** — Riemann-Roch given `dim V = 2` and `det V` trivial.\n- **g >= 1** — obstruction non-triviality needs `H^2(M_0, C*) != 0`.\n\n### The circularity in `docs/audits/2026-09-14-canonical-chain-condition-walk.md` is textual, not logical\n\nThat audit names a cycle: `why-b3.md` says chi = -6 forces SU(2); `chi-minus-six-chain.md` Step 1 starts from SU(2). It surveyed three **genus** routes and concluded all three sit inside the cycle. It never checked the **SU(2)** side — and `su2_emergence_rank_forced` enters from outside with no chi input. So Step 1 of the chain is not question-begging, and `why-b3`'s return arrow is a redundant second route rather than the only one.\n\n### The single missing step\n\n> a derivation of the **branch-point count 6** (equivalently the tiling face count 240, equivalently `g = 4`) from the five QOU axioms, without reading it off Bring's surface or off the particle spectrum.\n\nEvery existing route supplies that number from outside: the Weierstrass points of a surface identified two steps later; a classical `(2,4,5)` tiling count (`bringTilingFaces : N := 240`, a bare `def` with no corpus source — it is Riera-Rodriguez `[Gamma*:Gamma] = 120`, i.e. a **citation**, held at `library/pjm-v154-n1-p09-s/`); a knot-embedding pattern whose proof is a **comment** (`cohomological-embedding.lean:105-108`, the theorem at `:103` constructs a witness with `genus := 4` and closes by `rfl`); or a rank criterion that is measurably unmet (new bean).\n\n### Independent corroboration inside the corpus\n\n- `brings-surface/universality-general.md` treats chi as a **free parameter**: *\"For **any admissible Euler characteristic** chi ... Bring's curve **distinguishes** the Descartes case chi = -6, but analogous universal objects are **expected at other values of chi**.\"* If the axioms forced -6 no other chi would be admissible. Cleanest single piece of evidence, cited by neither this bean nor the audit.\n- `qou-1vau` (todo) reached the same conclusion first: the `{5,4}` map's `30 - 60 + 24 = -6` is *\"a consistency cross-check, **not a second derivation** of the branch-point count.\"*\n- `qou-uy5c` (completed) titles itself **\"conditional\"**: *\"Bring genus 4 ==> chi = 2-2g = -6\"* — genus is the input.\n\n### The `tr(id_A)` route is an `axiom`, and the symbol carries three incompatible values\n\n`descartes_trace` (`climax-volume-mass/vertex-algebra-relations.lean:236`) is an **`axiom`** asserting `MarkovTrace hp (singleton []) = -6` for **every** `n` and **every** `hp : HeckeParams` — and the `MarkovTrace` it constrains is itself an `axiom` (`:104`). Assumption on assumption; per AGENTS.md \"Axiomatization is NOT a Proof\" this is not a derivation. Three corpus sites give three values for the same symbol: `-6` (`brings-euler-characteristic.md`), `[2]_q = q + q^-1 ~ 2.011` (`knot-operator-selection-proof.md:66`), `chi(CP^1) = 2` (`quantum-characteristic-classes-su2.md:10`) — and `substrate-line-bundle-base-not-fibre.md:8` says chi(A) is *\"strictly independent of q\"*, contradicting the q_0-specialisation claim that `lem:brings-euler-characteristic`'s proof offers. Separating these is a separate job.\n\n### Disposition\n\nThe contradiction this bean reported is **real but smaller than stated**: `chapter-overview.md:30` (\"the lifting obstructions **force** chi(A) = -6\") overstates by exactly one step. Honest wording that is exactly what is proved:\n\n> *\"The lifting obstructions reduce the entire obstruction to a single scalar chi(A) = 2 - 2g with g >= 1; the Descartes condition fixes its value at -6.\"*\n\nNot enacting that edit — it is a content change outside the ask-first exemptions, and the author's reading of the chain is the one that decides it.\n\n## Progress (PR #8443)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityReadoutPartitionWeightBraidedTraceSurfaceGenusPolarizationPair.lean` (wired in `QOU.lean`).\n- 80-dps numerical witness stamped in `computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json` (`Commit 1` = `76eb5ed3bb589e3c0713062c1916ff3df6e16b60`, `HEAD` = `bd4d50a998e0b0519e966f309ff7ef17c810abac`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8443, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-15: \"beans(qou-51l1): chi(A) = -6 is derived-modulo-one-input; three of my own claims were wrong\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)\n\nResolved on main. `introduction/chapter-overview.md:30` now reads \"The lifting obstructions reduce to the genus of the base curve: χ_eu(M₀) = 2 − 2g with g ≥ 1, and the Descartes condition fixes g = 4\" — the honest wording this bean recommended (option 2). Whole-folio grep for \"force[sd] the Descartes\" returns nothing. The open mathematical item (derive the branch-point count 6 from the axioms without reading it off Bring) is unchanged and remains tracked elsewhere (qou-1vau / qou-uy5c lineage); this bean's question, the contradiction between the two prose sites, is closed. Audit: `docs/audits/2026-11-21-physics-claim-scope-recheck.md` on branch `claude/physics-scope-audit-2026-11-21` (4df574c79).\n\n## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)\n\nChecked against `docs/coordination/owner-rulings.md` on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-51l1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: is chi(A) = -6 forced or read off Bring's surface? two corpus statements disagree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-51l1--gap-is-chia-6-forced-or-read-off-brings-surface-tw.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-51l1--gap-is-chia-6-forced-or-read-off-brings-surface-tw.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-51l1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T19:59:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Raised 2026-09-14, session <code>claude/funny-faraday-nyyfla</code>. REPORT ONLY — no prose
+was changed. The direction of the implication is a mathematical call and is the
+owner's.</p>
+<h2>The two statements, both verified verbatim</h2>
+<ol>
+<li>
+<p><code>folio/quantum-observable-universe/introduction/chapter-overview.md:30</code></p>
+<blockquote>
+<p>"The lifting obstructions <strong>force</strong> the Descartes condition $\chi(A) = -6$."</p>
+</blockquote>
+</li>
+<li>
+<p><code>folio/quantum-observable-universe/information-theory/qou-p-neq-np.md:33</code></p>
+<blockquote>
+<p>"The third leg, the Riemann--Roch / branch-point chain that pins the scalar
+to $-6$ (<a href="#ex:chi-minus-six-derivation">the $\chi(A) = -6$ chain</a>), <strong>reads
+its branch-point count off Bring's surface rather than deriving it, so the
+value is located within the axiom cone rather than forced by it</strong>."</p>
+</blockquote>
+</li>
+</ol>
+<p>They are not two readings of one sentence: (1) asserts obstructions => chi, (2)
+denies it.</p>
+<h2>What the corpus says — five artifacts, all against statement (1)</h2>
+<p><strong>A. The definition block states the CONVERSE implication.</strong>
+<code>folio/quantum-observable-universe/brings-surface/archimedean-condition.md:1-9</code>
+(<code>def:archimedean-condition</code>, kind <code>definition</code>):</p>
+<blockquote>
+<p>"A quantum observable universe ... <strong>satisfies the Descartes condition if</strong>
+the categorical Euler characteristic takes the value chi(A) = tr(id_A) = -6
+... By QU-to-QOU lifting(3--4), <strong>this forces kappa_n != 0 for all n and
+produces 6 branch points</strong> in the geometric descent."</p>
+</blockquote>
+<p>So the corpus's own definition runs <code>chi = -6  =>  kappa_n != 0</code> and <code>=> 6 branch points</code>. <code>chapter-overview.md</code> states that arrow backwards.</p>
+<p><strong>B. The named derivation chain disclaims forcing, in its own first paragraph.</strong>
+<code>folio/quantum-observable-universe/brings-surface/chi-minus-six-chain.md:1</code>
+(<code>ex:chi-minus-six-derivation</code>, the block BOTH prose sites point at):</p>
+<blockquote>
+<p>"Steps 1--4 and 6--7 run forward from the QOU triple. <strong>Step 5, which fixes
+the branch-point count at six, reads that count off the Weierstrass points
+of Bring's surface — the surface the chain then identifies at Step 7 — so
+the chain locates the value rather than deriving it from the axioms alone.</strong>"</p>
+</blockquote>
+<p>Step 5 reads: "The Frobenius--Hopf structure forces the algebra to have exactly
+6 branch points ... (from the S_3 subset S_5 orbits on the 6 Weierstrass points
+of Bring's surface). This fixes |chi(A)| = 6." Step 7 reads: "From chi(V) = 2 -
+2g = -6, we obtain g = 4 ... Bring's surface." Bring's surface is an input at
+step 5 and the output at step 7.</p>
+<p><strong>C. There is NO Lean theorem deriving chi(A) = -6. It is a structure FIELD
+everywhere it appears</strong> — the §"Axiomatization is NOT a Proof" shape.</p>
+<ul>
+<li><code>brings-surface/archimedean-condition.lean:28-32</code>
+structure ArchimedeanCondition (R : Type*) [CommRing R] where
+euler_eq : eulerChar = -6          -- a HYPOTHESIS, not a conclusion</li>
+<li><code>brings-surface/descartes.lean:27-28</code> — same, <code>DescartesUniverse.euler_eq</code>.</li>
+<li>Every downstream result takes it as an explicit hypothesis:
+<code>descartes_genus_is_four (hchi : chi = -6) (hgb : 2 - 2*g = chi) : g = 4</code>
+<code>branch_points_eq_six (chi : Z) (hchi : chi = -6) : ...</code></li>
+</ul>
+<p>Note the direction of <code>branch_points_eq_six</code>: the LEAN derives the branch
+count FROM chi, while narrative Step 5 derives chi FROM the branch count.
+Neither derives chi from the lifting obstructions.</p>
+<p><strong>D. A dated-TODAY audit names the cycle explicitly.</strong>
+<code>docs/audits/2026-09-14-canonical-chain-condition-walk.md:222</code> quotes
+<code>why-b3.md</code>: <em>"The Descartes condition chi(A) = -6 <strong>forces</strong> the gauge group to
+be a quantum form of SU(2)"</em>, against chain Step 1's <em>"We have (C, A, tau) with
+gauge group G = SU(2)"</em> — assumed outright. The audit's own verdict (:225):
+<em>"the dependency runs step 4 -> step 1, against the direction the chain is
+drawn"</em>, and (:310) <em>"all three genus routes sit INSIDE the cycle rather than
+entering it from outside."</em></p>
+<p><strong>E. <code>docs/audits/2026-08-04-chi-A-rank-presupposition-av2.md</code></strong> treats chi(A) =
+-6 throughout as a GIVEN topological constraint (a premise that constrains the
+fibre gauge group), never as something the obstructions produce; its own finding
+is a separate hand-insertion of N=2 at <code>substrate-parameter-brings.md</code>.</p>
+<h2>Corpus-grep checklist (AGENTS.md §"Before declaring open"), as run</h2>
+<ul>
+<li><strong>path 0 <code>corpus_search</code> — NOT RUN, and this is a real gap in the search.</strong>
+The <code>paper-assistant</code> MCP server failed to connect this session (ENOENT on
+<code>/home/litlfred/folio-assistant/scripts/start-folio-assistant.sh</code>), so the
+knowledge-graph tier was unavailable. Everything below is greps, which find
+prior work only if it used these words.</li>
+<li><strong>path 1 <code>docs/audits/</code></strong> — 25 files hit; the two that bear are D and E above.</li>
+<li><strong>path 2 <code>content/</code></strong> — ~110 files hit; A and B above are the deciding ones.</li>
+<li><strong>path 3 <code>computations/</code></strong> — no producer computes or derives chi(A); the
+matches are <code>_deprecated/lambda_descartes_q0.py</code> and audit witnesses.</li>
+<li><strong>path 4 <code>docs/coordination/</code></strong> — 3 files, none on the direction question.</li>
+<li><strong>path 5 <code>library/</code></strong> — <code>INDEX.md</code> has no "Bring's surface" / "Descartes
+condition" row and the <code>ocr/</code> tier has none either. Expected: the term is
+framework-internal, so no held source can settle a framework-internal
+derivation. Treat this path as inapplicable rather than as evidence.</li>
+<li><strong>path 6 <code>.beans/</code></strong> — 20 files hit. Two bear and NEITHER settles the
+direction:
+<ul>
+<li><code>qou-7kfp</code> (completed) — proves the kappa_0 = chi(A) residual is exactly one
+integer equation and that "the structural inputs provably cannot close it".
+That is about the residual's closure, not about what forces the value -6.</li>
+<li><code>qou-j0kz</code> (todo) — "the chi(A) residue = the wall ... THE Millennium wall --
+do not fabricate the instance."
+Dedupe: no existing bean asks this question. <code>qou-0xmm</code> is Descartes knot
+eigenbasis; <code>qou-e15u</code> is the millennium-table NS polarity row, a different
+defect.</li>
+</ul>
+</li>
+</ul>
+<h2>Assessment (mine, marked as judgement, not a finding)</h2>
+<p>Five artifacts say located/assumed and one says forced, and the one that says
+forced is a one-line chapter summary of a block whose own first paragraph
+disclaims forcing. On the evidence <code>chapter-overview.md:30</code> is the outlier.</p>
+<p>But the DECISION is not "which sentence wins" — it is whether the framework
+intends chi(A) = -6 as a <strong>derived consequence</strong> or as a <strong>defining condition</strong>,
+and <code>archimedean-condition.md</code> is a <code>definition</code> block, which is the shape of an
+assumption. If that is the intent, then nothing is broken except one summary
+verb, and the fix is a one-word edit in <code>chapter-overview.md</code>. If instead a
+derivation is intended and merely unwritten, then the open item is a real one
+(supply an obstruction => chi argument that does not route through Bring's
+surface) and <code>chapter-overview.md</code> is currently claiming it as done.</p>
+<h2>Options</h2>
+<ol>
+<li><strong>Nothing</strong> (the default if this is left). Both sentences stay; a reader
+meeting the introduction first is told chi = -6 is forced, and only learns
+otherwise ~50 blocks later. Costs nothing now; the introduction keeps making
+a claim four other artifacts deny.</li>
+<li><strong>Re-word <code>chapter-overview.md:30</code> to match the definition block</strong> — e.g.
+"The lifting obstructions are non-trivial precisely under the Descartes
+condition chi(A) = -6", which is what <code>archimedean-condition.md</code> actually
+says. One line, one file, no Lean, no compute. Risk: if a derivation IS
+intended, this records a weaker claim than the framework wants.</li>
+<li><strong>Open the derivation as a stated gap</strong> — leave the prose, add an explicit
+"open: chi(A) = -6 is located, not derived" note where the chain lives, and
+track the derivation. Costs a paragraph; commits to the claim being open.</li>
+</ol>
+<p>Blast radius of option 2, in real terms: <code>chapter-overview.md</code> is the
+introduction chapter that every reader meets first, and it renders into the PDF;
+it has a <code>.qa.json</code> sidecar which would go stale and need one <code>qa-sweep</code>. No
+Lean file changes (the Lean already treats chi = -6 as a hypothesis, so it is
+already consistent with option 2). No witness, no producer, no number moves.</p>
+<p><strong>My recommendation, as judgement:</strong> option 2. It makes the introduction agree
+with the definition block it is summarising, it is one line, and it is exactly
+reversible. But it states a weaker claim than the current text, which is why it
+is the owner's call and not mine.</p>
+<hr>
+<h2>Corpus sweep, 2026-09-14 — the owner is right about the load-bearing half, and THREE of my own claims above were wrong</h2>
+<p>Full six-path sweep run (path 0 <code>corpus_search</code> unavailable — <code>paper-assistant</code> MCP failed to connect, ENOENT). Verdict: <strong>derived-modulo-a-named-input.</strong> The SHAPE of chi(A) is an axiom consequence; the VALUE -6 is not.</p>
+<h3>Corrections to this bean's own claims</h3>
+<ol>
+<li><strong>Claim C ("There is NO Lean theorem deriving chi(A) = -6; it is a structure FIELD everywhere") is FALSE.</strong> Two counterexamples, both sorry-free:
+<ul>
+<li><code>QOU.Archimedean.bringTilingEuler_eq</code> (<code>lean/QOU/Archimedean/EmCouplingBringZeroMode.lean:206</code>) — <code>-6</code> genuinely <strong>computed</strong>, <code>114 - 360 + 240</code>, by <code>norm_num</code> from a face count. This is a class-(c) conclusion, not a field.</li>
+<li><code>QOU.Information.chi_eq_neg_six</code> (<code>lean/QOU/Information/ChiMinusSix.lean:87</code>) — <code>-6</code> is the conclusion and the class carries no <code>-6</code> field (it is class (b), conditional on <code>[QOUObstruction]</code>).</li>
+</ul>
+</li>
+<li><strong>Missed a completed bean</strong> — <code>qou-uy5c</code>, the <code>ChiMinusSix.lean</code> bean. Path 6 hit 20 files and did not read it.</li>
+<li><strong>The circularity finding is DISSOLVED</strong> by an artifact this bean did not check — see below.</li>
+</ol>
+<h3>What the axioms DO give (no chi input anywhere)</h3>
+<ul>
+<li><strong>chi(A) is a single scalar</strong> — observability kills <code>HH^0</code>; Frobenius-Hopf self-duality + Van den Bergh/Yekutieli duality + Drinfeld rigidity give <code>HH^2 = k</code>.</li>
+<li><strong><code>dim V = 2</code>, <code>G subset SU(2)</code></strong> — <strong>sorry-free, verified</strong>:
+<code>QOU.SU2EmergenceRankForced.su2_emergence_rank_forced</code> takes <code>hvol : exteriorSquareDim N = 1</code> (QOU axiom 5, the categorical volume constraint) + dagger + det, concludes <code>N = 2 AND G subset SU(N)</code>. Via <code>exteriorSquareDim_eq_one_iff</code> (<code>BraidsAndKnots/VolumeConstraintForcesFibreTwo.lean:151</code>). Re-verified independently: <strong>0 real <code>sorry</code></strong> in either file (an earlier grep reported 2 and 3 — all the phrase "sorry-free" inside docstrings), and <strong>zero</strong> occurrences of chi / euler / genus / bring / -6.</li>
+<li><strong>chi(A) = 2 - 2g</strong> — Riemann-Roch given <code>dim V = 2</code> and <code>det V</code> trivial.</li>
+<li><strong>g >= 1</strong> — obstruction non-triviality needs <code>H^2(M_0, C*) != 0</code>.</li>
+</ul>
+<h3>The circularity in <code>docs/audits/2026-09-14-canonical-chain-condition-walk.md</code> is textual, not logical</h3>
+<p>That audit names a cycle: <code>why-b3.md</code> says chi = -6 forces SU(2); <code>chi-minus-six-chain.md</code> Step 1 starts from SU(2). It surveyed three <strong>genus</strong> routes and concluded all three sit inside the cycle. It never checked the <strong>SU(2)</strong> side — and <code>su2_emergence_rank_forced</code> enters from outside with no chi input. So Step 1 of the chain is not question-begging, and <code>why-b3</code>'s return arrow is a redundant second route rather than the only one.</p>
+<h3>The single missing step</h3>
+<blockquote>
+<p>a derivation of the <strong>branch-point count 6</strong> (equivalently the tiling face count 240, equivalently <code>g = 4</code>) from the five QOU axioms, without reading it off Bring's surface or off the particle spectrum.</p>
+</blockquote>
+<p>Every existing route supplies that number from outside: the Weierstrass points of a surface identified two steps later; a classical <code>(2,4,5)</code> tiling count (<code>bringTilingFaces : N := 240</code>, a bare <code>def</code> with no corpus source — it is Riera-Rodriguez <code>[Gamma*:Gamma] = 120</code>, i.e. a <strong>citation</strong>, held at <code>library/pjm-v154-n1-p09-s/</code>); a knot-embedding pattern whose proof is a <strong>comment</strong> (<code>cohomological-embedding.lean:105-108</code>, the theorem at <code>:103</code> constructs a witness with <code>genus := 4</code> and closes by <code>rfl</code>); or a rank criterion that is measurably unmet (new bean).</p>
+<h3>Independent corroboration inside the corpus</h3>
+<ul>
+<li><code>brings-surface/universality-general.md</code> treats chi as a <strong>free parameter</strong>: <em>"For <strong>any admissible Euler characteristic</strong> chi ... Bring's curve <strong>distinguishes</strong> the Descartes case chi = -6, but analogous universal objects are <strong>expected at other values of chi</strong>."</em> If the axioms forced -6 no other chi would be admissible. Cleanest single piece of evidence, cited by neither this bean nor the audit.</li>
+<li><code>qou-1vau</code> (todo) reached the same conclusion first: the <code>{5,4}</code> map's <code>30 - 60 + 24 = -6</code> is <em>"a consistency cross-check, <strong>not a second derivation</strong> of the branch-point count."</em></li>
+<li><code>qou-uy5c</code> (completed) titles itself <strong>"conditional"</strong>: <em>"Bring genus 4 ==> chi = 2-2g = -6"</em> — genus is the input.</li>
+</ul>
+<h3>The <code>tr(id_A)</code> route is an <code>axiom</code>, and the symbol carries three incompatible values</h3>
+<p><code>descartes_trace</code> (<code>climax-volume-mass/vertex-algebra-relations.lean:236</code>) is an <strong><code>axiom</code></strong> asserting <code>MarkovTrace hp (singleton []) = -6</code> for <strong>every</strong> <code>n</code> and <strong>every</strong> <code>hp : HeckeParams</code> — and the <code>MarkovTrace</code> it constrains is itself an <code>axiom</code> (<code>:104</code>). Assumption on assumption; per AGENTS.md "Axiomatization is NOT a Proof" this is not a derivation. Three corpus sites give three values for the same symbol: <code>-6</code> (<code>brings-euler-characteristic.md</code>), <code>[2]_q = q + q^-1 ~ 2.011</code> (<code>knot-operator-selection-proof.md:66</code>), <code>chi(CP^1) = 2</code> (<code>quantum-characteristic-classes-su2.md:10</code>) — and <code>substrate-line-bundle-base-not-fibre.md:8</code> says chi(A) is <em>"strictly independent of q"</em>, contradicting the q_0-specialisation claim that <code>lem:brings-euler-characteristic</code>'s proof offers. Separating these is a separate job.</p>
+<h3>Disposition</h3>
+<p>The contradiction this bean reported is <strong>real but smaller than stated</strong>: <code>chapter-overview.md:30</code> ("the lifting obstructions <strong>force</strong> chi(A) = -6") overstates by exactly one step. Honest wording that is exactly what is proved:</p>
+<blockquote>
+<p><em>"The lifting obstructions reduce the entire obstruction to a single scalar chi(A) = 2 - 2g with g >= 1; the Descartes condition fixes its value at -6."</em></p>
+</blockquote>
+<p>Not enacting that edit — it is a content change outside the ask-first exemptions, and the author's reading of the chain is the one that decides it.</p>
+<h2>Progress (PR #8443)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityReadoutPartitionWeightBraidedTraceSurfaceGenusPolarizationPair.lean</code> (wired in <code>QOU.lean</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json</code> (<code>Commit 1</code> = <code>76eb5ed3bb589e3c0713062c1916ff3df6e16b60</code>, <code>HEAD</code> = <code>bd4d50a998e0b0519e966f309ff7ef17c810abac</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8443, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-15: "beans(qou-51l1): chi(A) = -6 is derived-modulo-one-input; three of my own claims were wrong"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
+<p>Resolved on main. <code>introduction/chapter-overview.md:30</code> now reads "The lifting obstructions reduce to the genus of the base curve: χ_eu(M₀) = 2 − 2g with g ≥ 1, and the Descartes condition fixes g = 4" — the honest wording this bean recommended (option 2). Whole-folio grep for "force[sd] the Descartes" returns nothing. The open mathematical item (derive the branch-point count 6 from the axioms without reading it off Bring) is unchanged and remains tracked elsewhere (qou-1vau / qou-uy5c lineage); this bean's question, the contradiction between the two prose sites, is closed. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
+<p>Checked against <code>docs/coordination/owner-rulings.md</code> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
+
+</section>
+</body>
+</html>

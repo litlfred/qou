@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: compound_shift_nf is convention C while both sources it claims to match are D — migration moves TR_M by 22.7-50.6% (qou-ev2b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ev2b",
+  "dcterms:title": "GAP: compound_shift_nf is convention C while both sources it claims to match are D — migration moves TR_M by 22.7-50.6%",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T09:20:48Z",
+  "dcterms:modified": "2026-10-10T07:47:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ev2b--gap-compound-shift-nf-is-convention-c-while-both-s.md"
+  },
+  "dcterms:description": "## The finding\n\n`computations/compound_shift_nf.py:67` claims the NF basis \"matches\npyhecke.gram & hecke_core_symbolic conventions\". Measured 2026-08-30, **both\nnamed sources are convention D and this module is convention C**:\n\n| file | z | since |\n|---|---|---|\n| `tools/pyhecke/python/pyhecke/gram.py:199` | `q0**3/(q0**2+1)` — **D** | 2026-08-15 |\n| `computations/substrate/hecke_core_symbolic.py:105` | **D**, \"Was convention C ... excised\" | — |\n| `computations/compound_shift_nf.py:271` | `1/(sq + 1/sq)` — **C** | still |\n\n**This is the SECOND instance of the same defect shape in this one file.** The\nfirst was the TR_M[5] Markov bug (`qou-looi`, fixed on PR #6058): the file\nclaimed to match `pyhecke.gram` and returned `z**3` where the recursion gives\n`h*z**2 + z`, three months after gram.py was fixed. The claim at line 67 is\nload-bearing and has now been wrong twice, in two different ways.\n\n## Why it was NOT migrated on sight\n\nMeasured blast radius at the substrate pin — this is not drift:\n\n    z_C = 0.499320334184   z_D = 0.612688037146   ratio 1.227\n\n    TR_M[0]  1.0          -> 1.0            0 %\n    TR_M[1]  0.499320334  -> 0.612688037   +22.7 %\n    TR_M[2]  0.499320334  -> 0.612688037   +22.7 %\n    TR_M[3]  0.249320796  -> 0.375386631   +50.6 %\n    TR_M[4]  0.249320796  -> 0.375386631   +50.6 %\n    TR_M[5]  0.551443414  -> 0.691166478   +25.3 %\n\nThree reasons to decide rather than swap:\n\n1. **A z-swap is not always a valid migration.** `qou-cds1` records that the\n   C-frame ladder and the mass channel's three-row forcing are mutually\n   exclusive (`QOU.QBeta.decayLadder_zC_threeRow_ne_zero`, sorry-free), so\n   substituting z_D into a C-derived object can be incoherent rather than\n   merely different. Whether that applies to the compound shift specifically\n   is exactly what needs establishing.\n2. **This module's constants are convention-FROZEN, and a prior agent already\n   found that they LOOK convention-independent.** Lines 128-134 (qou-cds1,\n   2026-08-24): `SHIFT_NF_PROTON_H3` / `SHIFT_NF_NEUTRON_H3` are TRANSCRIBED\n   from `shift-from-nf-basis.witness.json`, so this module's own witness showed\n   \"0 fields moved\" under the D conversion — \"which read as\n   convention-INDEPENDENT and is actually convention-FROZEN\". So a post-swap\n   \"nothing moved\" result here would be evidence of nothing.\n3. It moves committed numbers by up to 50 %, on a PR that is otherwise ready.\n\n## Next step\n\nEstablish whether the compound shift is C-derived in the sense `qou-cds1`\nmeans, or merely evaluated at a z. If the latter, migrate and re-run; if the\nformer, it needs the same re-derivation the ladder does. Re-read\n`shift-from-nf-basis.witness.json` rather than trusting the transcribed\nconstants, per the in-file warning.\n\n## RESOLVED ON MAIN 2026-08-30 — a sibling made the call and migrated it\n\nSuperseded before it was worked. `main` now carries `compound_shift_nf.py` with\nBOTH halves:\n\n    :320  z = q0 ** 3 / (q0 ** 2 + 1)          <- convention D\n    :322  out = [..., h * z ** 2 + z]          <- the TR_M[5] fix\n\nSo the desync this bean reported is closed: the module now agrees with\n`pyhecke.gram` and `hecke_core_symbolic` on the convention, which is what the\nline-67 claim asserted all along. The bug documentation is retained in the file.\n\nTaken from `main` wholesale on the pre-merge integration rather than reconciled,\nsince main's version is strictly ahead of this branch's on both axes.\n\n`markov_trace_weights_wenzl.py` moved the same way (:291 and :497 are now\n`q ** 3 / (q ** 2 + 1)`), which invalidated this branch's ledger entry for it —\npruned rather than rehashed, because the site no longer carries convention C at\nall.\n\nWorth recording the shape: this bean asked for a decision on a 22.7-50.6 %\nnumeric move, and the answer arrived from a parallel agent while the question\nsat open. The measurement was still the right output — it is what made the\nincoming migration checkable rather than something to take on trust.\n\n\n## 2026-10-10 re-audit verdict: **CLOSE** (bean `qou-am5t`)\n\n`compound_shift_nf.py:321` now reads `z = q0 ** 3 / (q0 ** 2 + 1)` —\nconvention D. The module also carries a C-vs-D determinant comparison table at\n`:301-304` naming `z_D / h.z^2+z` as 'the true D form'. The bean's claim\n('both named sources are D and this module is C') is measurably false; the\nmodule migrated. It appears in no convention-C binding report.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ev2b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: compound_shift_nf is convention C while both sources it claims to match are D — migration moves TR_M by 22.7-50.6%</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ev2b--gap-compound-shift-nf-is-convention-c-while-both-s.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ev2b--gap-compound-shift-nf-is-convention-c-while-both-s.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ev2b</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T09:20:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T07:47:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding</h2>
+<p><code>computations/compound_shift_nf.py:67</code> claims the NF basis "matches
+pyhecke.gram &#x26; hecke_core_symbolic conventions". Measured 2026-08-30, <strong>both
+named sources are convention D and this module is convention C</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>z</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/pyhecke/python/pyhecke/gram.py:199</code></td>
+<td><code>q0**3/(q0**2+1)</code> — <strong>D</strong></td>
+<td>2026-08-15</td>
+</tr>
+<tr>
+<td><code>computations/substrate/hecke_core_symbolic.py:105</code></td>
+<td><strong>D</strong>, "Was convention C ... excised"</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>computations/compound_shift_nf.py:271</code></td>
+<td><code>1/(sq + 1/sq)</code> — <strong>C</strong></td>
+<td>still</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This is the SECOND instance of the same defect shape in this one file.</strong> The
+first was the TR_M[5] Markov bug (<code>qou-looi</code>, fixed on PR #6058): the file
+claimed to match <code>pyhecke.gram</code> and returned <code>z**3</code> where the recursion gives
+<code>h*z**2 + z</code>, three months after gram.py was fixed. The claim at line 67 is
+load-bearing and has now been wrong twice, in two different ways.</p>
+<h2>Why it was NOT migrated on sight</h2>
+<p>Measured blast radius at the substrate pin — this is not drift:</p>
+<pre><code>z_C = 0.499320334184   z_D = 0.612688037146   ratio 1.227
+
+TR_M[0]  1.0          -> 1.0            0 %
+TR_M[1]  0.499320334  -> 0.612688037   +22.7 %
+TR_M[2]  0.499320334  -> 0.612688037   +22.7 %
+TR_M[3]  0.249320796  -> 0.375386631   +50.6 %
+TR_M[4]  0.249320796  -> 0.375386631   +50.6 %
+TR_M[5]  0.551443414  -> 0.691166478   +25.3 %
+</code></pre>
+<p>Three reasons to decide rather than swap:</p>
+<ol>
+<li><strong>A z-swap is not always a valid migration.</strong> <code>qou-cds1</code> records that the
+C-frame ladder and the mass channel's three-row forcing are mutually
+exclusive (<code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code>, sorry-free), so
+substituting z_D into a C-derived object can be incoherent rather than
+merely different. Whether that applies to the compound shift specifically
+is exactly what needs establishing.</li>
+<li><strong>This module's constants are convention-FROZEN, and a prior agent already
+found that they LOOK convention-independent.</strong> Lines 128-134 (qou-cds1,
+2026-08-24): <code>SHIFT_NF_PROTON_H3</code> / <code>SHIFT_NF_NEUTRON_H3</code> are TRANSCRIBED
+from <code>shift-from-nf-basis.witness.json</code>, so this module's own witness showed
+"0 fields moved" under the D conversion — "which read as
+convention-INDEPENDENT and is actually convention-FROZEN". So a post-swap
+"nothing moved" result here would be evidence of nothing.</li>
+<li>It moves committed numbers by up to 50 %, on a PR that is otherwise ready.</li>
+</ol>
+<h2>Next step</h2>
+<p>Establish whether the compound shift is C-derived in the sense <code>qou-cds1</code>
+means, or merely evaluated at a z. If the latter, migrate and re-run; if the
+former, it needs the same re-derivation the ladder does. Re-read
+<code>shift-from-nf-basis.witness.json</code> rather than trusting the transcribed
+constants, per the in-file warning.</p>
+<h2>RESOLVED ON MAIN 2026-08-30 — a sibling made the call and migrated it</h2>
+<p>Superseded before it was worked. <code>main</code> now carries <code>compound_shift_nf.py</code> with
+BOTH halves:</p>
+<pre><code>:320  z = q0 ** 3 / (q0 ** 2 + 1)          &#x3C;- convention D
+:322  out = [..., h * z ** 2 + z]          &#x3C;- the TR_M[5] fix
+</code></pre>
+<p>So the desync this bean reported is closed: the module now agrees with
+<code>pyhecke.gram</code> and <code>hecke_core_symbolic</code> on the convention, which is what the
+line-67 claim asserted all along. The bug documentation is retained in the file.</p>
+<p>Taken from <code>main</code> wholesale on the pre-merge integration rather than reconciled,
+since main's version is strictly ahead of this branch's on both axes.</p>
+<p><code>markov_trace_weights_wenzl.py</code> moved the same way (:291 and :497 are now
+<code>q ** 3 / (q ** 2 + 1)</code>), which invalidated this branch's ledger entry for it —
+pruned rather than rehashed, because the site no longer carries convention C at
+all.</p>
+<p>Worth recording the shape: this bean asked for a decision on a 22.7-50.6 %
+numeric move, and the answer arrived from a parallel agent while the question
+sat open. The measurement was still the right output — it is what made the
+incoming migration checkable rather than something to take on trust.</p>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<p><code>compound_shift_nf.py:321</code> now reads <code>z = q0 ** 3 / (q0 ** 2 + 1)</code> —
+convention D. The module also carries a C-vs-D determinant comparison table at
+<code>:301-304</code> naming <code>z_D / h.z^2+z</code> as 'the true D form'. The bean's claim
+('both named sources are D and this module is C') is measurably false; the
+module migrated. It appears in no convention-C binding report.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+
+</section>
+</body>
+</html>

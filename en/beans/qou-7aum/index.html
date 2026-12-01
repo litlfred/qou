@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array (qou-7aum)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7aum",
+  "dcterms:title": "Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:46:27Z",
+  "dcterms:modified": "2026-10-04T15:14:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7aum--unrun-audit-witness-provenance-completeness-comput.md"
+  },
+  "dcterms:description": "## Which audit (the trap — read first)\n\nTwo audits share the filename `witness_provenance_audit.py` and are **not**\nforks. Be certain which you are running.\n\n| path | lines | asks | wired |\n|---|---|---|---|\n| `computations/witness_provenance_audit.py` | 529 | does `scriptFile` actually **WRITE** the witness? (CORRECTNESS) | BLOCKING (bean qou-w9s3) |\n| `computations/audits/witness_provenance_audit.py` | 292 | does the witness **DECLARE** engine/scriptFile/commitSha? (COMPLETENESS) | **this bean** — was unwired |\n\n## Measured 2026-08-21 (PR #5373)\n\n```\ntotal scanned 2682 | PROV_OK 2325 | AUDIT_EXEMPT 74 | EXEMPT_NO_READER 227\nEXEMPT_ACKNOWLEDGED 3 | PROV_MISSING 55 -> 52 | PROV_PARSE_ERROR 1 | ratio 0.980\n```\n\n**The committed witness was stale at 2296 / 10 (2026-08-01).** So the class grew\n**10 -> 55** and 386 witnesses landed with nothing observing either — the audit\nwas in no gate array and no workflow. Third instance of the qou-j6gb pattern.\n\n## Triage of the 55 — a count is not a work plan\n\n| class | n | what it is | disposition |\n|---|---|---|---|\n| **C1 near-miss** | 9 | 2 of 3 fields present. Six are `chi-*` caches, the most-read witnesses in the set (13–46 py mentions), missing **only** `scriptFile` while carrying `engine`+`commitSha`+`producer`+`scriptHash` | highest value / lowest risk, BUT re-running them is the H_9…H_18 markov_peel compute (AGENTS.md names ⁶Li at H_18 as 18 min). Needs the long-compute logging discipline, not an idle pass |\n| **C2 alt-convention** | 18 | carry `producer` + `scriptHash`/`scriptCommitSha` instead of the required triple — provenance EXISTS under other key names | **the real question**: is this a corpus convention the audit should recognise, or one that should be migrated? Answering it is worth more than draining C4. Do not silently widen the checker to accept `producer` without deciding |\n| **C3 audit-only-as-field** | 11 | declare `audit_only`/`auditOnly` as a **field**; the exemption is a **filename glob** (`*-audit`/`*-scan`/`*-compliance`), so these are structurally invisible to it | **NOT exempted, deliberately.** qou-w9s3 hit this exact question on the sibling audit: *\"I did NOT make the audit skip auditOnly witnesses — that would suppress a true finding by widening the checker.\"* Same call |\n| **C4 bare** | 17 | no provenance of any kind | mechanical WitnessBuilder migration at the producer. **3 drained in #5373** |\n\nPlus **1 PROV_PARSE_ERROR** (in none of the above): bean `qou-2ht2`.\n\n## Done in #5373\n\n- `completeness_ratio` carried as `mpf` + `_precision.fmt` — the audit was\n  tripping the raw-float64 ratchet **on its own output**. Corpus\n  dirty_witnesses 1539 -> 1538.\n- 3 C4 producers wired through `WitnessBuilder.wrap_legacy` and re-run\n  (55 -> 52). Verified zero lost keys, full `environment` (not the\n  stripped-env defect of qou-y0xk), `start_time` at import so `durationMs`\n  is real.\n- Wired **ADVISORY** into `scripts/precision-gates.sh`. Not blocking: it is\n  red on arrival, and that file's own header says a red-on-arrival gate gets\n  skipped. Flip to blocking at PROV_MISSING 0.\n- Corrected the stale all-clear in watcher-queue entry `63a90056cb57` + bean\n  `e4cz` (\"32 files, PROV_MISSING=0\" — no longer true).\n- Found + beaned `qou-j9yk`: `wrap_legacy` destroys a payload `computation`\n  method-description.\n\n## Next, in the order I would take it\n\n1. **C2 (18)** — decide the convention question. Highest leverage: it is a\n   third of the backlog and the answer is a ruling, not a sweep.\n2. **C1 (9)** — the six chi-* caches want only `scriptFile`. Check whether the\n   producer can stamp it without recomputing the payload; if it must re-run,\n   budget it as long-compute with a teed log.\n3. **C4 (14 remaining)** — mechanical, same wrap_legacy recipe as #5373, but\n   watch the `computation`-clobber (qou-j9yk) on each.\n4. **C3 (11)** — leave until 1–3 land; the disposition is a judgement about\n   what `audit_only` means, not a fix.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-2r42` (work-plan reorganisation 2026-10-04). Evidence: [M] same audit: witness provenance completeness red at 55, in no gate array, same day\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7aum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7aum--unrun-audit-witness-provenance-completeness-comput.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7aum--unrun-audit-witness-provenance-completeness-comput.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7aum</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:46:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:14:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Which audit (the trap — read first)</h2>
+<p>Two audits share the filename <code>witness_provenance_audit.py</code> and are <strong>not</strong>
+forks. Be certain which you are running.</p>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>lines</th>
+<th>asks</th>
+<th>wired</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/witness_provenance_audit.py</code></td>
+<td>529</td>
+<td>does <code>scriptFile</code> actually <strong>WRITE</strong> the witness? (CORRECTNESS)</td>
+<td>BLOCKING (bean qou-w9s3)</td>
+</tr>
+<tr>
+<td><code>computations/audits/witness_provenance_audit.py</code></td>
+<td>292</td>
+<td>does the witness <strong>DECLARE</strong> engine/scriptFile/commitSha? (COMPLETENESS)</td>
+<td><strong>this bean</strong> — was unwired</td>
+</tr>
+</tbody>
+</table>
+<h2>Measured 2026-08-21 (PR #5373)</h2>
+<pre><code>total scanned 2682 | PROV_OK 2325 | AUDIT_EXEMPT 74 | EXEMPT_NO_READER 227
+EXEMPT_ACKNOWLEDGED 3 | PROV_MISSING 55 -> 52 | PROV_PARSE_ERROR 1 | ratio 0.980
+</code></pre>
+<p><strong>The committed witness was stale at 2296 / 10 (2026-08-01).</strong> So the class grew
+<strong>10 -> 55</strong> and 386 witnesses landed with nothing observing either — the audit
+was in no gate array and no workflow. Third instance of the qou-j6gb pattern.</p>
+<h2>Triage of the 55 — a count is not a work plan</h2>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>n</th>
+<th>what it is</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1 near-miss</strong></td>
+<td>9</td>
+<td>2 of 3 fields present. Six are <code>chi-*</code> caches, the most-read witnesses in the set (13–46 py mentions), missing <strong>only</strong> <code>scriptFile</code> while carrying <code>engine</code>+<code>commitSha</code>+<code>producer</code>+<code>scriptHash</code></td>
+<td>highest value / lowest risk, BUT re-running them is the H_9…H_18 markov_peel compute (AGENTS.md names ⁶Li at H_18 as 18 min). Needs the long-compute logging discipline, not an idle pass</td>
+</tr>
+<tr>
+<td><strong>C2 alt-convention</strong></td>
+<td>18</td>
+<td>carry <code>producer</code> + <code>scriptHash</code>/<code>scriptCommitSha</code> instead of the required triple — provenance EXISTS under other key names</td>
+<td><strong>the real question</strong>: is this a corpus convention the audit should recognise, or one that should be migrated? Answering it is worth more than draining C4. Do not silently widen the checker to accept <code>producer</code> without deciding</td>
+</tr>
+<tr>
+<td><strong>C3 audit-only-as-field</strong></td>
+<td>11</td>
+<td>declare <code>audit_only</code>/<code>auditOnly</code> as a <strong>field</strong>; the exemption is a <strong>filename glob</strong> (<code>*-audit</code>/<code>*-scan</code>/<code>*-compliance</code>), so these are structurally invisible to it</td>
+<td><strong>NOT exempted, deliberately.</strong> qou-w9s3 hit this exact question on the sibling audit: <em>"I did NOT make the audit skip auditOnly witnesses — that would suppress a true finding by widening the checker."</em> Same call</td>
+</tr>
+<tr>
+<td><strong>C4 bare</strong></td>
+<td>17</td>
+<td>no provenance of any kind</td>
+<td>mechanical WitnessBuilder migration at the producer. <strong>3 drained in #5373</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Plus <strong>1 PROV_PARSE_ERROR</strong> (in none of the above): bean <code>qou-2ht2</code>.</p>
+<h2>Done in #5373</h2>
+<ul>
+<li><code>completeness_ratio</code> carried as <code>mpf</code> + <code>_precision.fmt</code> — the audit was
+tripping the raw-float64 ratchet <strong>on its own output</strong>. Corpus
+dirty_witnesses 1539 -> 1538.</li>
+<li>3 C4 producers wired through <code>WitnessBuilder.wrap_legacy</code> and re-run
+(55 -> 52). Verified zero lost keys, full <code>environment</code> (not the
+stripped-env defect of qou-y0xk), <code>start_time</code> at import so <code>durationMs</code>
+is real.</li>
+<li>Wired <strong>ADVISORY</strong> into <code>scripts/precision-gates.sh</code>. Not blocking: it is
+red on arrival, and that file's own header says a red-on-arrival gate gets
+skipped. Flip to blocking at PROV_MISSING 0.</li>
+<li>Corrected the stale all-clear in watcher-queue entry <code>63a90056cb57</code> + bean
+<code>e4cz</code> ("32 files, PROV_MISSING=0" — no longer true).</li>
+<li>Found + beaned <code>qou-j9yk</code>: <code>wrap_legacy</code> destroys a payload <code>computation</code>
+method-description.</li>
+</ul>
+<h2>Next, in the order I would take it</h2>
+<ol>
+<li><strong>C2 (18)</strong> — decide the convention question. Highest leverage: it is a
+third of the backlog and the answer is a ruling, not a sweep.</li>
+<li><strong>C1 (9)</strong> — the six chi-* caches want only <code>scriptFile</code>. Check whether the
+producer can stamp it without recomputing the payload; if it must re-run,
+budget it as long-compute with a teed log.</li>
+<li><strong>C4 (14 remaining)</strong> — mechanical, same wrap_legacy recipe as #5373, but
+watch the <code>computation</code>-clobber (qou-j9yk) on each.</li>
+<li><strong>C3 (11)</strong> — leave until 1–3 land; the disposition is a judgement about
+what <code>audit_only</code> means, not a fix.</li>
+</ol>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-2r42</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same audit: witness provenance completeness red at 55, in no gate array, same day
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

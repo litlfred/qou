@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "29r5",
+  "dcterms:title": "Remap stale imports: models-of-qous (5) + lifting-and-descent (5) + braids-and-knots (5) siblings",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T23:32:53Z",
+  "dcterms:modified": "2026-07-05T05:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/29r5--remap-stale-imports-models-of-qous-5-lifting-and-d.md"
+  },
+  "dcterms:description": "> **Resolved 2026-07-05 (swarm 1).** Mathlib import remaps applied + Lean-verified (0 stale imports remain). Merged in PR #3337.\n\n## 2026-07-03 — session diagnosis: import layer solved, all 12 remain deep-broken (reverted per #3191 precedent)\n\nValidated 7-module remap table (targets confirmed against the v4.24.0 cache):\n  BigOperators.Group.Finset → .Basic | GroupPower.Basic → Group.Basic |\n  Order.Ring.Lemmas → Order.Ring.Basic | Data.Int.Defs → Data.Int.Basic |\n  Geometry.Manifold.SmoothManifoldWithCorners → Geometry.Manifold.IsManifold.Basic |\n  LinearAlgebra.Basic → LinearAlgebra.Span.Basic | Tactic.Omega → Mathlib.Tactic\nPlus corpus-wide: Topology.ContinuousFunction.Basic → Topology.ContinuousMap.Basic (18 files).\nParse micro-fix (verified, re-revealed next layer): /-- doc comment on\n`noncomputable section` is illegal — demote to /- (quantum-dilogarithm.lean:34,\nskein-resolution-obstruction.lean:44).\n\nPost-remap first errors (all still RED — remaps REVERTED, ship only with full drains):\n  instanton / irreducible-connection / self-dual-curvature :: invalid field notation (API drift)\n  main-commutative-diagram-proof / q-yang-mills-levi :: function expected (API drift)\n  brane-boundary-structure :: simp made no progress (78:4)\n  quantum-dilogarithm :: failed to synthesize (45:7, after parse fix)\n  descent-lemma :: failed to synthesize (31:11)\n  chi-sym-alt-closed-form :: dependsOnNoncomputable (42:4)\n  chi-std-pernucleon-closed-form :: kernel invalid declaration (40:11)\n  skein-resolution-obstruction :: linarith failed (110:59, after parse fix)\n  frobenius-lepton-meson-bridge :: omega could not prove (21:64)\n\nRequires: restored lake-cache (2026-07-02 reseed: 859 QOU + full-library oleans;\nLEAN_PATH must include content/quantum-observable-universe/lean/.lake/build/lib/lean).\nNext session: drain file-by-file (remap + proof repair + verify green), 2-4 files per tranche."
+}

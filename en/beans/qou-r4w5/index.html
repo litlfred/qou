@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hadron_knot_table: the cost is brute-force SYT enumeration in hecke_core_legacy._count_syts_by_12_relation, and chi_lambda(sigma_1) has a closed form (qou-r4w5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r4w5",
+  "dcterms:title": "hadron_knot_table: the cost is brute-force SYT enumeration in hecke_core_legacy._count_syts_by_12_relation, and chi_lambda(sigma_1) has a closed form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T06:51:25Z",
+  "dcterms:modified": "2026-11-29T10:15:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r4w5--hadron-knot-table-the-cost-is-brute-force-syt-enum.md"
+  },
+  "dcterms:description": "Measured 2026-08-29 (PR #5962, item 6 of the q0 drain backlog). The backlog\nsaid: do not sink a session into this producer; if you can cheaply establish\n*why* it is slow, that is worth more than a completed run.\n\n## Method — a stack sampler, not a profiler\n\n`faulthandler.dump_traceback_later(25, repeat=True, exit=False)` over a 200 s\nbounded run. Needs no completion, no instrumentation, and costs nothing. Worth\nreusing on any producer AGENTS.md describes as \"runs, does not finish\".\n\n*(First attempt failed on `sys.path` — `runpy.run_path` does not reproduce the\nscript's own sys.path setup, so `_path_bridge` was missing. It looked exactly\nlike a producer defect. Third instance this corpus has recorded of an\nenvironment fault impersonating a finding; check the harness before the\nsubject.)*\n\n## The result\n\nThree A=1 atoms clear in ~25 s. Deuterium — the first bound atom — then runs\nindefinitely, and **every sample sits inside\n`hecke_core_legacy.unified_iterative_correction`**, reached from\n`binding_energy:2334` <- `hadron_knot_table.compute_atom:180`:\n\n| sample | innermost frame | route |\n|---|---|---|\n| 1 | `_count_syts_by_12_relation.fill` at **recursion depth 16** | `partition_character_sigma1:389` <- `_partition_table:436` <- `_ensure_ysn_attached:1167` <- `__iter__:488` <- `unified_iterative_correction:1364` |\n| 2 | `_matmul_dim:1102` | `unified_iterative_correction:1506` |\n\n## Why `fill` is the interesting one\n\n`_count_syts_by_12_relation` **enumerates every standard Young tableau** of a\nshape, one cell per recursion level, purely to bucket them by whether 1 and 2\nshare a row, a column, or neither. Depth 16 means shapes of >= 16 cells, and the\nwork is `Sum_lambda f^lambda` — the involution number, ~4.6e7 at n = 16.\n\nAnd it is **arithmetic-free**: pure Python lists and integers. No mpf, no numpy.\n\n**The closed form is already in the docstring** two lines above the call:\n\n    chi_lambda(sigma_1) = q*n_row + (-q^-1)*n_col + h*n_mix_pairs\n\nThe three counts are what the enumeration computes by brute force. `n_row` and\n`n_col` are classical hook-length quantities; nothing here requires listing the\ntableaux.\n\n## What is NOT claimed\n\nThat `fill` dominates the total. Three samples over 200 s of ONE atom is\nevidence about where this atom spends its first minutes, not a profile, and\nsample 2 landed in a dense matmul instead. Nothing here measures what a closed\nform or a memo would buy. Someone should profile one bound atom properly before\noptimising.\n\n## Two corrections to the surrounding record\n\n1. **It confirms and sharpens AGENTS.md.** That document names\n   `unified_iterative_correction` reached via `binding_energy` as the site;\n   these samples name the two calls inside it.\n2. **No `scipy.sparse` anywhere in any stack.** The sparse dtype-object\n   boundary bean `qou-q7lf` reported is not what this producer is doing — which\n   matches AGENTS.md's own note that `qou-q7lf` is stale and the sparse site was\n   fixed in `da645cf0f32` / `46dcfc62a57`.\n\n## 2026-10-13 — profiled properly; the SYT enumeration is no longer the cost\n\nBranch `claude/binding-energy-profile-2026-10-13`. cProfile of\n`binding_energy(1, 1)`, proton pin, no cvxpy, kernel live: **1052.0 s**, of which\n**1049.4 s (99.75 %)** is the Rust call\n`pyhecke_native.lp_accumulator_step_traces_mpfr`, 579 calls = 193 partitions x 3\npasses (UIC 333 s; Frobenius 719 s = inter + free). `_count_syts_by_12_relation`\nis now a `Fraction` closed form and does not appear. This bean's diagnosis is\n**superseded** for the live code (it was right about the 2026-08-29 code).\n\nWithin the kernel, >=3-row shapes take 96.0 % (k=8) / 98.5 % (k=9) of the time,\nbut this accumulator's weights (`lp_shadow_price`, Plancherel `w_lambda`) do\n**not** vanish there, so a convention-D skip would change the number. Not done.\n\nShipped instead: a byte-identical memo of the kernel call (the UIC, SDP and\nFrobenius-inter legs send the identical request). Verified `_mpf_`-equal for 2H,\n3H, and 2H-with-cvxpy. CPU 1654 -> 1091 s (3H), 1267 -> 628 s (2H + cvxpy).\nModel: cost ~ 15.5 s x total chain letters; whole 19-atom table ~ 64 h -> ~38 h.\nStill not runnable in one agent session.\n\nSide finding: `binding_energy(1,1)` = -15.8142 without cvxpy and +0.5381 with\nit (SDP leg silently 0 when `import cvxpy` fails); the witness `environment`\nstamp does not record cvxpy.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): The title is superseded on main: hecke_core_legacy.py:498 _count_syts_by_12_relation is now a Fraction closed form (with probes/syt_12_relation_closed_form_probe.py). The 2026-10-13 profile puts 99.75% of binding_energy time in the Rust kernel lp_accumulator_step_traces_mpfr (about 38 h for the whole table). The cvxpy side finding is fixed too: witness.py:635,662 records cvxpy even when absent.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-r4w5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>hadron_knot_table: the cost is brute-force SYT enumeration in hecke_core_legacy._count_syts_by_12_relation, and chi_lambda(sigma_1) has a closed form</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r4w5--hadron-knot-table-the-cost-is-brute-force-syt-enum.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r4w5--hadron-knot-table-the-cost-is-brute-force-syt-enum.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r4w5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T06:51:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:15:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-29 (PR #5962, item 6 of the q0 drain backlog). The backlog
+said: do not sink a session into this producer; if you can cheaply establish
+<em>why</em> it is slow, that is worth more than a completed run.</p>
+<h2>Method — a stack sampler, not a profiler</h2>
+<p><code>faulthandler.dump_traceback_later(25, repeat=True, exit=False)</code> over a 200 s
+bounded run. Needs no completion, no instrumentation, and costs nothing. Worth
+reusing on any producer AGENTS.md describes as "runs, does not finish".</p>
+<p><em>(First attempt failed on <code>sys.path</code> — <code>runpy.run_path</code> does not reproduce the
+script's own sys.path setup, so <code>_path_bridge</code> was missing. It looked exactly
+like a producer defect. Third instance this corpus has recorded of an
+environment fault impersonating a finding; check the harness before the
+subject.)</em></p>
+<h2>The result</h2>
+<p>Three A=1 atoms clear in ~25 s. Deuterium — the first bound atom — then runs
+indefinitely, and <strong>every sample sits inside
+<code>hecke_core_legacy.unified_iterative_correction</code></strong>, reached from
+<code>binding_energy:2334</code> &#x3C;- <code>hadron_knot_table.compute_atom:180</code>:</p>
+<table>
+<thead>
+<tr>
+<th>sample</th>
+<th>innermost frame</th>
+<th>route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>_count_syts_by_12_relation.fill</code> at <strong>recursion depth 16</strong></td>
+<td><code>partition_character_sigma1:389</code> &#x3C;- <code>_partition_table:436</code> &#x3C;- <code>_ensure_ysn_attached:1167</code> &#x3C;- <code>__iter__:488</code> &#x3C;- <code>unified_iterative_correction:1364</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>_matmul_dim:1102</code></td>
+<td><code>unified_iterative_correction:1506</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Why <code>fill</code> is the interesting one</h2>
+<p><code>_count_syts_by_12_relation</code> <strong>enumerates every standard Young tableau</strong> of a
+shape, one cell per recursion level, purely to bucket them by whether 1 and 2
+share a row, a column, or neither. Depth 16 means shapes of >= 16 cells, and the
+work is <code>Sum_lambda f^lambda</code> — the involution number, ~4.6e7 at n = 16.</p>
+<p>And it is <strong>arithmetic-free</strong>: pure Python lists and integers. No mpf, no numpy.</p>
+<p><strong>The closed form is already in the docstring</strong> two lines above the call:</p>
+<pre><code>chi_lambda(sigma_1) = q*n_row + (-q^-1)*n_col + h*n_mix_pairs
+</code></pre>
+<p>The three counts are what the enumeration computes by brute force. <code>n_row</code> and
+<code>n_col</code> are classical hook-length quantities; nothing here requires listing the
+tableaux.</p>
+<h2>What is NOT claimed</h2>
+<p>That <code>fill</code> dominates the total. Three samples over 200 s of ONE atom is
+evidence about where this atom spends its first minutes, not a profile, and
+sample 2 landed in a dense matmul instead. Nothing here measures what a closed
+form or a memo would buy. Someone should profile one bound atom properly before
+optimising.</p>
+<h2>Two corrections to the surrounding record</h2>
+<ol>
+<li><strong>It confirms and sharpens AGENTS.md.</strong> That document names
+<code>unified_iterative_correction</code> reached via <code>binding_energy</code> as the site;
+these samples name the two calls inside it.</li>
+<li><strong>No <code>scipy.sparse</code> anywhere in any stack.</strong> The sparse dtype-object
+boundary bean <code>qou-q7lf</code> reported is not what this producer is doing — which
+matches AGENTS.md's own note that <code>qou-q7lf</code> is stale and the sparse site was
+fixed in <code>da645cf0f32</code> / <code>46dcfc62a57</code>.</li>
+</ol>
+<h2>2026-10-13 — profiled properly; the SYT enumeration is no longer the cost</h2>
+<p>Branch <code>claude/binding-energy-profile-2026-10-13</code>. cProfile of
+<code>binding_energy(1, 1)</code>, proton pin, no cvxpy, kernel live: <strong>1052.0 s</strong>, of which
+<strong>1049.4 s (99.75 %)</strong> is the Rust call
+<code>pyhecke_native.lp_accumulator_step_traces_mpfr</code>, 579 calls = 193 partitions x 3
+passes (UIC 333 s; Frobenius 719 s = inter + free). <code>_count_syts_by_12_relation</code>
+is now a <code>Fraction</code> closed form and does not appear. This bean's diagnosis is
+<strong>superseded</strong> for the live code (it was right about the 2026-08-29 code).</p>
+<p>Within the kernel, >=3-row shapes take 96.0 % (k=8) / 98.5 % (k=9) of the time,
+but this accumulator's weights (<code>lp_shadow_price</code>, Plancherel <code>w_lambda</code>) do
+<strong>not</strong> vanish there, so a convention-D skip would change the number. Not done.</p>
+<p>Shipped instead: a byte-identical memo of the kernel call (the UIC, SDP and
+Frobenius-inter legs send the identical request). Verified <code>_mpf_</code>-equal for 2H,
+3H, and 2H-with-cvxpy. CPU 1654 -> 1091 s (3H), 1267 -> 628 s (2H + cvxpy).
+Model: cost ~ 15.5 s x total chain letters; whole 19-atom table ~ 64 h -> ~38 h.
+Still not runnable in one agent session.</p>
+<p>Side finding: <code>binding_energy(1,1)</code> = -15.8142 without cvxpy and +0.5381 with
+it (SDP leg silently 0 when <code>import cvxpy</code> fails); the witness <code>environment</code>
+stamp does not record cvxpy.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): The title is superseded on main: hecke_core_legacy.py:498 _count_syts_by_12_relation is now a Fraction closed form (with probes/syt_12_relation_closed_form_probe.py). The 2026-10-13 profile puts 99.75% of binding_energy time in the Rust kernel lp_accumulator_step_traces_mpfr (about 38 h for the whole table). The cvxpy side finding is fixed too: witness.py:635,662 records cvxpy even when absent.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

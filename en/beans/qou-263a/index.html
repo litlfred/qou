@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>term7_chi5_basis.py uses the CLASSICAL bracket in a q-hook-length dim_q — settle against its own consumer (NOT y_lambda_at, which is SU(2)-Markov not Plancherel) (qou-263a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-263a",
+  "dcterms:title": "term7_chi5_basis.py uses the CLASSICAL bracket in a q-hook-length dim_q — settle against its own consumer (NOT y_lambda_at, which is SU(2)-Markov not Plancherel)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T14:08:27Z",
+  "dcterms:modified": "2026-09-07T16:00:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-263a--term7-chi5-basispy-uses-the-classical-bracket-in-a.md"
+  },
+  "dcterms:description": "SETTLED 2026-09-07 (audit sec 23): term7_chi5_basis.py uses the WRONG bracket. Tested against AGENTS.md's recorded sum_lambda w_lambda(q) at the proton q0 — symmetric gives 0.9874/0.9822/0.9822/0.9911 at n=3/4/5/6 against the register's 0.987/0.982/0.982/0.991 (four for four to recorded precision); classical gives 0.9150/0.8829/0.8683/0.8746, 7-13% low, matching none. The test HAD to be at q0: at q=1 both give exactly 1 by Burnside (verified), so the easy point discriminates nothing. BLAST RADIUS: the witness only. It emits wedderburn_weight per partition via WitnessBuilder.wrap_legacy, so those committed numbers are off by 7-13%, but its two apparent importers are COMMENT references not imports (partition_utils.py docstring; unified_low_isotope_predictor.py comment). No code takes its numbers. NOTE: unified_low_isotope_predictor.py already names term7_chi5_basis.dim_q as one of several conflicting dim_q conventions and guards against silent selection — the corpus had flagged the class; this adds the measurement. REMAINING: one-line bracket change + re-run, then check whether the chi_5 conclusion moves.\n\nFIXED 2026-09-07 (audit sec 24). term7_chi5_basis.q_int now delegates to qou_substrate.constants.q_int_at (symmetric), so the file keeps no q-integer of its own — 366 local definitions became 365. The correction is LARGE and NON-UNIFORM: sum w_lambda goes 0.000611->0.001192 (1.951x) at A=2, 0.035772->0.046062 (1.288x) at A=3, 0.281684->0.264703 (0.940x) at A=4, 1.324423->0.907809 (0.685x) at A=5, 5.488341->2.730299 (0.497x) at A=6. The ratio crosses 1 between A=3 and A=4, so the SHAPE of the docstring's 'upper bound on |chi_5(T_w)|' across A changes, not just its scale; at A=6 the bound halves. Whether the downstream alpha_5 fit's conclusion moves is NOT assessed — no code imports these numbers, so nothing recomputes automatically. Verified: producer re-run, witness regenerated and parsing, raw-float64 ratchet 0 NEW. Bean COMPLETED: the bracket question is settled and fixed; the alpha_5 consequence is a separate question with no open conjecture attached to THIS file."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-263a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>term7_chi5_basis.py uses the CLASSICAL bracket in a q-hook-length dim_q — settle against its own consumer (NOT y_lambda_at, which is SU(2)-Markov not Plancherel)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-263a--term7-chi5-basispy-uses-the-classical-bracket-in-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-263a--term7-chi5-basispy-uses-the-classical-bracket-in-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-263a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T14:08:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T16:00:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>SETTLED 2026-09-07 (audit sec 23): term7_chi5_basis.py uses the WRONG bracket. Tested against AGENTS.md's recorded sum_lambda w_lambda(q) at the proton q0 — symmetric gives 0.9874/0.9822/0.9822/0.9911 at n=3/4/5/6 against the register's 0.987/0.982/0.982/0.991 (four for four to recorded precision); classical gives 0.9150/0.8829/0.8683/0.8746, 7-13% low, matching none. The test HAD to be at q0: at q=1 both give exactly 1 by Burnside (verified), so the easy point discriminates nothing. BLAST RADIUS: the witness only. It emits wedderburn_weight per partition via WitnessBuilder.wrap_legacy, so those committed numbers are off by 7-13%, but its two apparent importers are COMMENT references not imports (partition_utils.py docstring; unified_low_isotope_predictor.py comment). No code takes its numbers. NOTE: unified_low_isotope_predictor.py already names term7_chi5_basis.dim_q as one of several conflicting dim_q conventions and guards against silent selection — the corpus had flagged the class; this adds the measurement. REMAINING: one-line bracket change + re-run, then check whether the chi_5 conclusion moves.</p>
+<p>FIXED 2026-09-07 (audit sec 24). term7_chi5_basis.q_int now delegates to qou_substrate.constants.q_int_at (symmetric), so the file keeps no q-integer of its own — 366 local definitions became 365. The correction is LARGE and NON-UNIFORM: sum w_lambda goes 0.000611->0.001192 (1.951x) at A=2, 0.035772->0.046062 (1.288x) at A=3, 0.281684->0.264703 (0.940x) at A=4, 1.324423->0.907809 (0.685x) at A=5, 5.488341->2.730299 (0.497x) at A=6. The ratio crosses 1 between A=3 and A=4, so the SHAPE of the docstring's 'upper bound on |chi_5(T_w)|' across A changes, not just its scale; at A=6 the bound halves. Whether the downstream alpha_5 fit's conclusion moves is NOT assessed — no code imports these numbers, so nothing recomputes automatically. Verified: producer re-run, witness regenerated and parsing, raw-float64 ratchet 0 NEW. Bean COMPLETED: the bracket question is settled and fixed; the alpha_5 consequence is a separate question with no open conjecture attached to THIS file.</p>
+
+</section>
+</body>
+</html>

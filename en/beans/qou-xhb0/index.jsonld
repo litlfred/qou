@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xhb0",
+  "dcterms:title": "3A: Kontsevich-Soibelman wall-crossing formula (statement)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-30T01:05:37Z",
+  "dcterms:modified": "2026-07-31T20:35:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3zju/",
+    "dcterms:identifier": "qou-3zju",
+    "dcterms:title": "Session: q-Borel/resurgence/bar-transport Lean formalization"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xhb0--3a-kontsevich-soibelman-wall-crossing-formula-stat.md"
+  },
+  "dcterms:description": ""
+}

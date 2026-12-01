@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta(1232) quartet at N=2: the I_3 labelling is DONE and sorry-free; open only on a wiring decision (no content block cites QOU/EightfoldWay/) (qou-nmib)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nmib",
+  "dcterms:title": "Delta(1232) quartet at N=2: the I_3 labelling is DONE and sorry-free; open only on a wiring decision (no content block cites QOU/EightfoldWay/)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T00:46:28Z",
+  "dcterms:modified": "2026-10-10T12:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nmib--formalize-h3-delta-baryon-map-and-wigner-su2-gap-r.md"
+  },
+  "dcterms:description": "## Body written 2026-10-10 — this bean was TITLE-ONLY from 2026-07-20\n\nTwo items packed into one title, and **measuring them splits the bean**: one\nhalf is largely already done, the other is gated by the arc's own blocker — but\nonly partly, and the part that is not gated is startable now.\n\n## Half B first — \"Wigner `SU(2)` gap resolution\" looks LARGELY DONE\n\nTwo substantive Lean carriers exist on the live tree, neither of them a stub:\n\n- `folio/.../lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean` — the D11\n  carrier for `conj:wigner-su4-from-spin-isospin`, i.e. `SU(4) = SU(2)_S ×\n  SU(2)_I` as the combined classical limit of the spin `SO(3)` fibre action\n  (D10) and the canonical isospin `ℤ/2` swap (D9). `class\n  WignerSU4FromSpinIsospin` at line 100, **no instance provided** (the honest\n  open state, §3b), plus `wignerSU4_occupancy_via_plancherel` and — good\n  discipline worth not losing — a **`_refutable` / `_satisfiable` pair** at\n  lines 139 and 152, which is what distinguishes a content-bearing class from\n  one that is vacuously unsatisfiable.\n- `folio/.../lean/QOU/Mass/WignerSU4RowBoundInactive.lean` — the row-cap side:\n  `rows`, `rows_le`, `SU4Admissible p := rows p ≤ 4`,\n  `su4_inactive_of_le_four`, `su4_filter_eq_univ`, `su4_restricted_sum_eq`,\n  `su4_no_magic_enhancement`, and `su4_active_at_five` as the non-vacuity\n  witness (the bound bites only from `n = 5`).\n\n**That file's own docstring records a trap worth carrying forward**: its two\ncontent-bearing fields once asserted `E_gate = E_0 · log(1/W_λ)` **for all\nreals with no hypothesis relating them**, so instantiating `E_gate := 1`,\n`E_0 := 0` made `¬ Nonempty …` provable — the class had no instance *and could\nnot have one*. Repaired on an owner ruling, along with a `.ts` ref that pointed\nat a different, vacuous `holds : Prop` stub.\n\n**So half B is probably a verify-and-close, not a formalisation.** What it needs\nis someone to state what \"the gap\" was and check it against these two files. Do\nthat before writing any new Lean here.\n\n## Half A — \"`H₃` Delta baryon map\" — and it SPLITS by dimension\n\nThe content side exists: `prop:borromean-decuplet`\n(`folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md`)\ntabulates `Δ⁺⁺ (uuu)`, `Δ⁺ (uud)`, `Δ⁰ (udd)`, `Δ⁻ (ddd)` with `I₃` and\nstrangeness, alongside `Ω⁻ (sss)`. Its `lean.ref` is\n`qou:QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three` — i.e. it\npoints at the **obstruction**, not at a `Δ` map. There is no `Delta baryon` /\n`DeltaBaryon` / `delta_baryon` declaration anywhere in the Lean tree (measured).\n\n**The split, and it is the useful part of this bean.** Symmetric three-index\nrepresentations have `dim Sym³(k^N) = C(N+2, 3)`:\n\n| `N` | `dim Sym³` | multiplet |\n|---:|---:|---|\n| 2 | **4** | the `Δ(1232)` isospin quartet `Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻` |\n| 3 | **10** | the full flavour `SU(3)` decuplet (adds `Σ*, Ξ*, Ω⁻`) |\n\nSo:\n\n- **The `Δ` quartet alone needs only `N = 2`** and is therefore **not** gated by\n  `qou-j3w6`. It is `Sym³` of the existing fundamental, a finite construction,\n  and is startable today.\n- **The full decuplet needs `N = 3`** — `Ω⁻ (sss)` is strange, so it cannot\n  exist at `N = 2` — and is gated by `qou-j3w6`. The block's own line 12 names\n  `Δ⁺⁺(uuu)`, `Δ⁻(ddd)` and `Ω⁻(sss)` in one breath, which is how the two\n  scopes got bundled.\n- **And `RowCapObstruction.lean` already proves the gated half is blocked**, not\n  merely unstarted: at `N = 2` the alternating channel `dim V_(1³) = C(N,3)`\n  **vanishes**, so there is no singlet, hence no `8 ⊕ 1` and no `η′`, for\n  **any** `q`. Scope-(b), invariant cited (the Schur-Weyl row cap).\n\n## Options\n\n1. **Split this bean in three** — (a) verify-and-close half B against the two\n   existing files; (b) formalise the `Δ` isospin quartet as `Sym³` at `N = 2`,\n   ungated; (c) the full decuplet, `blocked-by qou-j3w6`. Cost: three beans, no\n   content change. **Recommended (agent judgement)** — it is the same fix\n   `qou-6766` needed, and (b) is the only genuinely startable piece here.\n2. **Do (a) only** and leave the rest as one bean. Cheapest; leaves a bundle.\n3. **Block the whole bean on `qou-j3w6`.** Wrong, and recorded as wrong so\n   nobody does it: it would park the `N = 2` quartet, which the gate does not\n   touch.\n4. **Nothing.**\n\n**Default if unanswered: (4).** The bean stays a two-item title that cannot be\nclaimed, which is why it has not moved since 2026-07-20.\n\n**Blast radius:** `prop:borromean-decuplet`, `conj:wigner-su4-from-spin-isospin`,\n`QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean`,\n`QOU/Mass/WignerSU4RowBoundInactive.lean`,\n`QOU/Eightfold/RowCapObstruction.lean`. No compute, no witness.\n\n\n## Split enacted 2026-10-10 — this bean is now the UNGATED `Δ`-quartet half only\n\nOption 1 of the options above, enacted. Retitled, and the other two halves moved\nout so each can be claimed:\n\n| half | bean | state |\n|---|---|---|\n| `Δ(1232)` isospin quartet, `Sym³` at `N = 2`, `dim = 4` | **this bean** | **startable today — the one genuinely ungated Lean item on the `8f-lean` front** |\n| \"Wigner `SU(2)` gap resolution\" | **`qou-x0th`** | probably a verify-and-close against two existing sorry-free files |\n| full flavour-`SU(3)` decuplet, `dim = 10`, needs `N = 3` | **`qou-3oi0`** | `blocked-by qou-j3w6` |\n\n**Scope of this bean, stated so it does not re-absorb the other two.** Formalise\n`Sym³` of the existing `N = 2` fundamental and the map onto the four quartet\nstates `Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻` indexed by `I₃ ∈ {+3/2, +1/2, −1/2, −3/2}`. The\ndimension is `C(N+2,3) = C(4,3) = 4` at `N = 2`, which is a finite computation.\n**Do not touch `Ω⁻`, `Σ*` or `Ξ*`** — they are strange, need `N = 3`, and belong\nto `qou-3oi0`.\n\nContent side already exists: `prop:borromean-decuplet` tabulates all four quartet\nstates with `I₃` and strangeness.\n\n**Watch the base ring (§7c).** `Sym³` over a generic `{R : Type*} [CommRing R]`\nis the right signature; there is no archimedean construct in a dimension count,\nso do not specialise to `ℝ`.\n\n\n## 2026-10-10 — LEAN HALF DONE. Stays open on a wiring decision, not on mathematics.\n\nWorked. The corpus-grep answered half of it before any Lean was written, which is\nthe headline.\n\n### Already existed — do not re-derive it\n\n`folio/quantum-observable-universe/lean/QOU/EightfoldWay/SymmetricChannelDimension.lean`\n(163 lines before this change, sorry-free) already proves the dimension content,\nand proves it **properly**:\n\n```\nfinrank_homogeneousSubmodule :\n  Module.finrank K (homogeneousSubmodule (Fin N) K n) = (N + n - 1).choose n\n```\n\ngeneral in `N`, `n` and the base ring, via an explicit `Equiv` from the weight\ndiagram to `Sym (Fin N) n` and Mathlib's `Sym.card_sym_eq_choose`, with\n`quadruplet_dim = 4` (**the Δ quartet, N = 2**) and `decuplet_dim = 10` as `rfl`\nconsequences, plus `decuplet_ne_quadruplet` as an explicit anti-fit guard.\n\n**This file is the standard the arc should be held to**, and it is worth saying\nnext to `qou-x0th`: real Mathlib imports, a real `Equiv`, real `Module.finrank`,\nnumerals as consequences of a general theorem. Compare `S5SO3FiberAction.lean`\n(same arc) — zero imports, `decide` over hardcoded tables, one theorem that is\n`1 ≠ 2`.\n\n### What was missing is exactly what this bean named: the I₃ map\n\nA dimension count does not say the four states **are** the isospin quartet. Six\ndeclarations added, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`:\n\n| declaration | content |\n|---|---|\n| `coordSum_of_mem` | `degree = n ⟹ n_u + n_d = n`, via `Finsupp.degree_eq_sum` |\n| `twoI3` | `2I₃ = n_u − n_d`, doubled to stay in `ℤ` (no division, no `ℝ`) |\n| `quartetPoint` / `_mem` | the explicit point `u^(3−k) d^k`, shown to lie in the diagram |\n| `twoI3_quartetPoint` | `2I₃ = 3 − 2k` — the ladder is **attained** |\n| `twoI3_mem_ladder` | every point carries one of `3, 1, −1, −3` — **closed** |\n| `twoI3_odd` | `2I₃` is odd everywhere — the half-integral/fermionic fact |\n| `twoI3_injOn` | distinct points ⟹ distinct `I₃` — the label is **faithful** |\n\nAttained + closed make the value set exactly those four. `injOn` is what upgrades\n`quadruplet_dim`'s 4 from \"four basis vectors\" to \"four isospin-labelled states\",\nwhich is the bean's actual ask.\n\n**Negative-controlled**, since this bean sits beside `qou-x0th`, where the\ncomplaint was precisely that theorems were not falsifiable. Two wrong versions\nwere written and confirmed to FAIL: the integer-weight ladder `{2, 0, −2}` at\ndegree 3 (`omega` fails on all four branches), and `twoI3_odd` restated at degree\n2 (fails — oddness is genuinely degree-dependent, not an artifact of the\nencoding). A first attempt at the controls errored on an unbound `n` under\n`autoImplicit=false`; **that was my harness and was nearly reported as the\nresult**, which is the `hadron_knot_table` trap one level down.\n\n### Scope held at N = 2\n\nThe new section's docstring **states and does not prove** that at three flavours\n`I₃` alone is not faithful (strangeness is an independent coordinate). That is\n`qou-3oi0`, is gated on `qou-j3w6`, and is deliberately not touched.\n\n### Verification\n\n- `lean` direct, `-DautoImplicit=false -s 65536`: **exit 0**, 7.2 s.\n- `scripts/lean-library-sweep.py --only-exact`: **1 ok, 0 RED**.\n- `scripts/check-sidecars.sh`: `[library Lean — no ℝ, generic OK]` (§7c).\n- `#print axioms` on all six plus `quadruplet_dim`: **no `sorryAx`**.\n- Zero `native_decide`, zero `sorry` in the file.\n\n### Why this bean STAYS OPEN — and it is not the mathematics\n\n`QOU/EightfoldWay/` holds two substantive sorry-free modules (this one and\n`MesonOctetTracelessSplit`) and **neither is imported in `QOU.lean`**, whose 931\nimports are all `QOU.Eightfold.*` — singular, a live 45-module directory sitting\nbeside a near-twin.\n\n**They ARE built**, so \"orphan\" is wrong about the build: the paper lakefile's\n`globs = [\"QOU\", \"QOU.+\"]` were widened for exactly this (bean `qou-rc7b`, whose\ncomment records that 785 of 1655 modules were previously never compiled). What is\ntrue, and is what matters, is that **no content block carries a `lean.ref` to\neither module**. A sorry-free derivation that no block cites does not reach the\npaper.\n\n**That is a content decision and so is the owner's**: `prop:borromean-decuplet`\ncurrently points its `lean.ref` at\n`QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three` — the *obstruction*\n— which is arguably the honest current state and may be deliberate. Pointing a\nblock at `quadruplet_dim` instead, or adding a block for the quartet, changes\nwhat a proposition claims. Not chosen here.\n\n**Default if unanswered: nothing changes.** The theorems stay built and\nuncited; no number moves anywhere.\n\n\n## 2026-10-10 — WIRED on owner decision 5b; completed\n\nOwner ruling 5b (ofri, 2026-10-10): add a NEW block, leave\n`prop:borromean-decuplet` alone. Done in `eb32650e65`:\n\n- `prop:delta-quartet-isospin-ladder` —\n  `folio/quantum-observable-universe/eightfold-way/delta-quartet-isospin-ladder.{ts,md}`,\n  in `sec:baryon-multiplets` directly after `borromean-decuplet-derivation`.\n- `lean.ref` = `qou:QOU.EightfoldWay.SymmetricChannelDimension.quadruplet_dim`\n  (real library decl, no shadowing sibling stub); the .md cites\n  `twoI3_quartetPoint`, `twoI3_mem_ladder`, `twoI3_odd`, `twoI3_injOn`.\n- `uses[]` = `[prop:schur-weyl-eightfold]`. Model register, no empirical claim,\n  not conditional on N = 3.\n- `prop:borromean-decuplet` claim and its `eightfold_channels_at_three` ref unchanged.\n\nCompleted because the only remaining task was the citation; this bean tracks\nno open conjecture (the Lean was already sorry-free). The N = 3 decuplet stays\nwith `qou-3oi0` (blocked by `qou-j3w6`), Wigner with `qou-x0th`.\n\nNot machine-validated: folio-assistant absent, so run-validate / render /\nqa-sweep / gen-block-jsonld not run; grep battery + expository pass done by hand."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nmib/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Delta(1232) quartet at N=2: the I_3 labelling is DONE and sorry-free; open only on a wiring decision (no content block cites QOU/EightfoldWay/)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nmib--formalize-h3-delta-baryon-map-and-wigner-su2-gap-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nmib--formalize-h3-delta-baryon-map-and-wigner-su2-gap-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nmib</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-20T00:46:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T12:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Body written 2026-10-10 — this bean was TITLE-ONLY from 2026-07-20</h2>
+<p>Two items packed into one title, and <strong>measuring them splits the bean</strong>: one
+half is largely already done, the other is gated by the arc's own blocker — but
+only partly, and the part that is not gated is startable now.</p>
+<h2>Half B first — "Wigner <code>SU(2)</code> gap resolution" looks LARGELY DONE</h2>
+<p>Two substantive Lean carriers exist on the live tree, neither of them a stub:</p>
+<ul>
+<li><code>folio/.../lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code> — the D11
+carrier for <code>conj:wigner-su4-from-spin-isospin</code>, i.e. <code>SU(4) = SU(2)_S × SU(2)_I</code> as the combined classical limit of the spin <code>SO(3)</code> fibre action
+(D10) and the canonical isospin <code>ℤ/2</code> swap (D9). <code>class WignerSU4FromSpinIsospin</code> at line 100, <strong>no instance provided</strong> (the honest
+open state, §3b), plus <code>wignerSU4_occupancy_via_plancherel</code> and — good
+discipline worth not losing — a <strong><code>_refutable</code> / <code>_satisfiable</code> pair</strong> at
+lines 139 and 152, which is what distinguishes a content-bearing class from
+one that is vacuously unsatisfiable.</li>
+<li><code>folio/.../lean/QOU/Mass/WignerSU4RowBoundInactive.lean</code> — the row-cap side:
+<code>rows</code>, <code>rows_le</code>, <code>SU4Admissible p := rows p ≤ 4</code>,
+<code>su4_inactive_of_le_four</code>, <code>su4_filter_eq_univ</code>, <code>su4_restricted_sum_eq</code>,
+<code>su4_no_magic_enhancement</code>, and <code>su4_active_at_five</code> as the non-vacuity
+witness (the bound bites only from <code>n = 5</code>).</li>
+</ul>
+<p><strong>That file's own docstring records a trap worth carrying forward</strong>: its two
+content-bearing fields once asserted <code>E_gate = E_0 · log(1/W_λ)</code> <strong>for all
+reals with no hypothesis relating them</strong>, so instantiating <code>E_gate := 1</code>,
+<code>E_0 := 0</code> made <code>¬ Nonempty …</code> provable — the class had no instance <em>and could
+not have one</em>. Repaired on an owner ruling, along with a <code>.ts</code> ref that pointed
+at a different, vacuous <code>holds : Prop</code> stub.</p>
+<p><strong>So half B is probably a verify-and-close, not a formalisation.</strong> What it needs
+is someone to state what "the gap" was and check it against these two files. Do
+that before writing any new Lean here.</p>
+<h2>Half A — "<code>H₃</code> Delta baryon map" — and it SPLITS by dimension</h2>
+<p>The content side exists: <code>prop:borromean-decuplet</code>
+(<code>folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md</code>)
+tabulates <code>Δ⁺⁺ (uuu)</code>, <code>Δ⁺ (uud)</code>, <code>Δ⁰ (udd)</code>, <code>Δ⁻ (ddd)</code> with <code>I₃</code> and
+strangeness, alongside <code>Ω⁻ (sss)</code>. Its <code>lean.ref</code> is
+<code>qou:QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three</code> — i.e. it
+points at the <strong>obstruction</strong>, not at a <code>Δ</code> map. There is no <code>Delta baryon</code> /
+<code>DeltaBaryon</code> / <code>delta_baryon</code> declaration anywhere in the Lean tree (measured).</p>
+<p><strong>The split, and it is the useful part of this bean.</strong> Symmetric three-index
+representations have <code>dim Sym³(k^N) = C(N+2, 3)</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="right"><code>N</code></th>
+<th align="right"><code>dim Sym³</code></th>
+<th>multiplet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">2</td>
+<td align="right"><strong>4</strong></td>
+<td>the <code>Δ(1232)</code> isospin quartet <code>Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right"><strong>10</strong></td>
+<td>the full flavour <code>SU(3)</code> decuplet (adds <code>Σ*, Ξ*, Ω⁻</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>So:</p>
+<ul>
+<li><strong>The <code>Δ</code> quartet alone needs only <code>N = 2</code></strong> and is therefore <strong>not</strong> gated by
+<code>qou-j3w6</code>. It is <code>Sym³</code> of the existing fundamental, a finite construction,
+and is startable today.</li>
+<li><strong>The full decuplet needs <code>N = 3</code></strong> — <code>Ω⁻ (sss)</code> is strange, so it cannot
+exist at <code>N = 2</code> — and is gated by <code>qou-j3w6</code>. The block's own line 12 names
+<code>Δ⁺⁺(uuu)</code>, <code>Δ⁻(ddd)</code> and <code>Ω⁻(sss)</code> in one breath, which is how the two
+scopes got bundled.</li>
+<li><strong>And <code>RowCapObstruction.lean</code> already proves the gated half is blocked</strong>, not
+merely unstarted: at <code>N = 2</code> the alternating channel <code>dim V_(1³) = C(N,3)</code>
+<strong>vanishes</strong>, so there is no singlet, hence no <code>8 ⊕ 1</code> and no <code>η′</code>, for
+<strong>any</strong> <code>q</code>. Scope-(b), invariant cited (the Schur-Weyl row cap).</li>
+</ul>
+<h2>Options</h2>
+<ol>
+<li><strong>Split this bean in three</strong> — (a) verify-and-close half B against the two
+existing files; (b) formalise the <code>Δ</code> isospin quartet as <code>Sym³</code> at <code>N = 2</code>,
+ungated; (c) the full decuplet, <code>blocked-by qou-j3w6</code>. Cost: three beans, no
+content change. <strong>Recommended (agent judgement)</strong> — it is the same fix
+<code>qou-6766</code> needed, and (b) is the only genuinely startable piece here.</li>
+<li><strong>Do (a) only</strong> and leave the rest as one bean. Cheapest; leaves a bundle.</li>
+<li><strong>Block the whole bean on <code>qou-j3w6</code>.</strong> Wrong, and recorded as wrong so
+nobody does it: it would park the <code>N = 2</code> quartet, which the gate does not
+touch.</li>
+<li><strong>Nothing.</strong></li>
+</ol>
+<p><strong>Default if unanswered: (4).</strong> The bean stays a two-item title that cannot be
+claimed, which is why it has not moved since 2026-07-20.</p>
+<p><strong>Blast radius:</strong> <code>prop:borromean-decuplet</code>, <code>conj:wigner-su4-from-spin-isospin</code>,
+<code>QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code>,
+<code>QOU/Mass/WignerSU4RowBoundInactive.lean</code>,
+<code>QOU/Eightfold/RowCapObstruction.lean</code>. No compute, no witness.</p>
+<h2>Split enacted 2026-10-10 — this bean is now the UNGATED <code>Δ</code>-quartet half only</h2>
+<p>Option 1 of the options above, enacted. Retitled, and the other two halves moved
+out so each can be claimed:</p>
+<table>
+<thead>
+<tr>
+<th>half</th>
+<th>bean</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Δ(1232)</code> isospin quartet, <code>Sym³</code> at <code>N = 2</code>, <code>dim = 4</code></td>
+<td><strong>this bean</strong></td>
+<td><strong>startable today — the one genuinely ungated Lean item on the <code>8f-lean</code> front</strong></td>
+</tr>
+<tr>
+<td>"Wigner <code>SU(2)</code> gap resolution"</td>
+<td><strong><code>qou-x0th</code></strong></td>
+<td>probably a verify-and-close against two existing sorry-free files</td>
+</tr>
+<tr>
+<td>full flavour-<code>SU(3)</code> decuplet, <code>dim = 10</code>, needs <code>N = 3</code></td>
+<td><strong><code>qou-3oi0</code></strong></td>
+<td><code>blocked-by qou-j3w6</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scope of this bean, stated so it does not re-absorb the other two.</strong> Formalise
+<code>Sym³</code> of the existing <code>N = 2</code> fundamental and the map onto the four quartet
+states <code>Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻</code> indexed by <code>I₃ ∈ {+3/2, +1/2, −1/2, −3/2}</code>. The
+dimension is <code>C(N+2,3) = C(4,3) = 4</code> at <code>N = 2</code>, which is a finite computation.
+<strong>Do not touch <code>Ω⁻</code>, <code>Σ*</code> or <code>Ξ*</code></strong> — they are strange, need <code>N = 3</code>, and belong
+to <code>qou-3oi0</code>.</p>
+<p>Content side already exists: <code>prop:borromean-decuplet</code> tabulates all four quartet
+states with <code>I₃</code> and strangeness.</p>
+<p><strong>Watch the base ring (§7c).</strong> <code>Sym³</code> over a generic <code>{R : Type*} [CommRing R]</code>
+is the right signature; there is no archimedean construct in a dimension count,
+so do not specialise to <code>ℝ</code>.</p>
+<h2>2026-10-10 — LEAN HALF DONE. Stays open on a wiring decision, not on mathematics.</h2>
+<p>Worked. The corpus-grep answered half of it before any Lean was written, which is
+the headline.</p>
+<h3>Already existed — do not re-derive it</h3>
+<p><code>folio/quantum-observable-universe/lean/QOU/EightfoldWay/SymmetricChannelDimension.lean</code>
+(163 lines before this change, sorry-free) already proves the dimension content,
+and proves it <strong>properly</strong>:</p>
+<pre><code>finrank_homogeneousSubmodule :
+  Module.finrank K (homogeneousSubmodule (Fin N) K n) = (N + n - 1).choose n
+</code></pre>
+<p>general in <code>N</code>, <code>n</code> and the base ring, via an explicit <code>Equiv</code> from the weight
+diagram to <code>Sym (Fin N) n</code> and Mathlib's <code>Sym.card_sym_eq_choose</code>, with
+<code>quadruplet_dim = 4</code> (<strong>the Δ quartet, N = 2</strong>) and <code>decuplet_dim = 10</code> as <code>rfl</code>
+consequences, plus <code>decuplet_ne_quadruplet</code> as an explicit anti-fit guard.</p>
+<p><strong>This file is the standard the arc should be held to</strong>, and it is worth saying
+next to <code>qou-x0th</code>: real Mathlib imports, a real <code>Equiv</code>, real <code>Module.finrank</code>,
+numerals as consequences of a general theorem. Compare <code>S5SO3FiberAction.lean</code>
+(same arc) — zero imports, <code>decide</code> over hardcoded tables, one theorem that is
+<code>1 ≠ 2</code>.</p>
+<h3>What was missing is exactly what this bean named: the I₃ map</h3>
+<p>A dimension count does not say the four states <strong>are</strong> the isospin quartet. Six
+declarations added, sorry-free, axioms <code>[propext, Classical.choice, Quot.sound]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coordSum_of_mem</code></td>
+<td><code>degree = n ⟹ n_u + n_d = n</code>, via <code>Finsupp.degree_eq_sum</code></td>
+</tr>
+<tr>
+<td><code>twoI3</code></td>
+<td><code>2I₃ = n_u − n_d</code>, doubled to stay in <code>ℤ</code> (no division, no <code>ℝ</code>)</td>
+</tr>
+<tr>
+<td><code>quartetPoint</code> / <code>_mem</code></td>
+<td>the explicit point <code>u^(3−k) d^k</code>, shown to lie in the diagram</td>
+</tr>
+<tr>
+<td><code>twoI3_quartetPoint</code></td>
+<td><code>2I₃ = 3 − 2k</code> — the ladder is <strong>attained</strong></td>
+</tr>
+<tr>
+<td><code>twoI3_mem_ladder</code></td>
+<td>every point carries one of <code>3, 1, −1, −3</code> — <strong>closed</strong></td>
+</tr>
+<tr>
+<td><code>twoI3_odd</code></td>
+<td><code>2I₃</code> is odd everywhere — the half-integral/fermionic fact</td>
+</tr>
+<tr>
+<td><code>twoI3_injOn</code></td>
+<td>distinct points ⟹ distinct <code>I₃</code> — the label is <strong>faithful</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Attained + closed make the value set exactly those four. <code>injOn</code> is what upgrades
+<code>quadruplet_dim</code>'s 4 from "four basis vectors" to "four isospin-labelled states",
+which is the bean's actual ask.</p>
+<p><strong>Negative-controlled</strong>, since this bean sits beside <code>qou-x0th</code>, where the
+complaint was precisely that theorems were not falsifiable. Two wrong versions
+were written and confirmed to FAIL: the integer-weight ladder <code>{2, 0, −2}</code> at
+degree 3 (<code>omega</code> fails on all four branches), and <code>twoI3_odd</code> restated at degree
+2 (fails — oddness is genuinely degree-dependent, not an artifact of the
+encoding). A first attempt at the controls errored on an unbound <code>n</code> under
+<code>autoImplicit=false</code>; <strong>that was my harness and was nearly reported as the
+result</strong>, which is the <code>hadron_knot_table</code> trap one level down.</p>
+<h3>Scope held at N = 2</h3>
+<p>The new section's docstring <strong>states and does not prove</strong> that at three flavours
+<code>I₃</code> alone is not faithful (strangeness is an independent coordinate). That is
+<code>qou-3oi0</code>, is gated on <code>qou-j3w6</code>, and is deliberately not touched.</p>
+<h3>Verification</h3>
+<ul>
+<li><code>lean</code> direct, <code>-DautoImplicit=false -s 65536</code>: <strong>exit 0</strong>, 7.2 s.</li>
+<li><code>scripts/lean-library-sweep.py --only-exact</code>: <strong>1 ok, 0 RED</strong>.</li>
+<li><code>scripts/check-sidecars.sh</code>: <code>[library Lean — no ℝ, generic OK]</code> (§7c).</li>
+<li><code>#print axioms</code> on all six plus <code>quadruplet_dim</code>: <strong>no <code>sorryAx</code></strong>.</li>
+<li>Zero <code>native_decide</code>, zero <code>sorry</code> in the file.</li>
+</ul>
+<h3>Why this bean STAYS OPEN — and it is not the mathematics</h3>
+<p><code>QOU/EightfoldWay/</code> holds two substantive sorry-free modules (this one and
+<code>MesonOctetTracelessSplit</code>) and <strong>neither is imported in <code>QOU.lean</code></strong>, whose 931
+imports are all <code>QOU.Eightfold.*</code> — singular, a live 45-module directory sitting
+beside a near-twin.</p>
+<p><strong>They ARE built</strong>, so "orphan" is wrong about the build: the paper lakefile's
+<code>globs = ["QOU", "QOU.+"]</code> were widened for exactly this (bean <code>qou-rc7b</code>, whose
+comment records that 785 of 1655 modules were previously never compiled). What is
+true, and is what matters, is that <strong>no content block carries a <code>lean.ref</code> to
+either module</strong>. A sorry-free derivation that no block cites does not reach the
+paper.</p>
+<p><strong>That is a content decision and so is the owner's</strong>: <code>prop:borromean-decuplet</code>
+currently points its <code>lean.ref</code> at
+<code>QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three</code> — the <em>obstruction</em>
+— which is arguably the honest current state and may be deliberate. Pointing a
+block at <code>quadruplet_dim</code> instead, or adding a block for the quartet, changes
+what a proposition claims. Not chosen here.</p>
+<p><strong>Default if unanswered: nothing changes.</strong> The theorems stay built and
+uncited; no number moves anywhere.</p>
+<h2>2026-10-10 — WIRED on owner decision 5b; completed</h2>
+<p>Owner ruling 5b (ofri, 2026-10-10): add a NEW block, leave
+<code>prop:borromean-decuplet</code> alone. Done in <code>eb32650e65</code>:</p>
+<ul>
+<li><code>prop:delta-quartet-isospin-ladder</code> —
+<code>folio/quantum-observable-universe/eightfold-way/delta-quartet-isospin-ladder.{ts,md}</code>,
+in <code>sec:baryon-multiplets</code> directly after <code>borromean-decuplet-derivation</code>.</li>
+<li><code>lean.ref</code> = <code>qou:QOU.EightfoldWay.SymmetricChannelDimension.quadruplet_dim</code>
+(real library decl, no shadowing sibling stub); the .md cites
+<code>twoI3_quartetPoint</code>, <code>twoI3_mem_ladder</code>, <code>twoI3_odd</code>, <code>twoI3_injOn</code>.</li>
+<li><code>uses[]</code> = <code>[prop:schur-weyl-eightfold]</code>. Model register, no empirical claim,
+not conditional on N = 3.</li>
+<li><code>prop:borromean-decuplet</code> claim and its <code>eightfold_channels_at_three</code> ref unchanged.</li>
+</ul>
+<p>Completed because the only remaining task was the citation; this bean tracks
+no open conjecture (the Lean was already sorry-free). The N = 3 decuplet stays
+with <code>qou-3oi0</code> (blocked by <code>qou-j3w6</code>), Wigner with <code>qou-x0th</code>.</p>
+<p>Not machine-validated: folio-assistant absent, so run-validate / render /
+qa-sweep / gen-block-jsonld not run; grep battery + expository pass done by hand.</p>
+
+</section>
+</body>
+</html>

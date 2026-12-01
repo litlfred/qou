@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRACTED: certificates ARE reproducible (f64 = eval/2^pn_count); repair script ready (qou-f9th)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f9th",
+  "dcterms:title": "RETRACTED: certificates ARE reproducible (f64 = eval/2^pn_count); repair script ready",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T04:05:44Z",
+  "dcterms:modified": "2026-10-04T15:24:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f9th--certificate-corpus-is-not-reproducible-51-files-no.md"
+  },
+  "dcterms:description": "## ⚠️ RETRACTED 2026-08-15 — the certificates ARE reproducible\n\n**Everything below the retraction line was wrong, and this bean's original\ntitle (\"closed question, do not retry\") is exactly the scope-(b)\nover-narrowing AGENTS.md forbids.** I turned a failed probe into a\nstructural exclusion and told the next agent not to look. Reopened.\n\n### What is actually true\n\n* **The 2-adic denominator is exactly `2^pn_count`** — an integer power of\n  two, matching `pn_count`, on all 9 certificates whose f64 still has >=8\n  valid digits (3,4,6,6,5,12,6,10,16). `pn_count` is IN the file. My original\n  hunch was right; I abandoned it one step early.\n* **The non-integer ratios are CATASTROPHIC CANCELLATION**, not a dropped\n  `mid_strip_threshold`. The sums are ill-conditioned to log10(cond) = **359**\n  (60Co), 187 (40Ar), 142 (40Ca). My headline evidence for the threshold story\n  — 11Li at \"13.35 against 24\" — is a number with ~0 valid digits. There was\n  never evidence for that story.\n* **Agreement tracks conditioning exactly**, which confirms both mechanisms:\n  2-3 valid digits -> reproduces to 1e-3; -1 -> 0.5-1.9; -5 -> 1.0.\n\n### Corrections to the retraction itself (review, 2026-08-15)\n\nThe retraction was right about the mechanism and wrong about three numbers.\n\n* **\"log10(cond) = 203\" is reproducible from nothing.** True value 359.2; the\n  script reported 52 because `conditioning()` measured the cancellation at the\n  precision the cancellation had already exhausted. A diagnostic cannot run at\n  the precision it is diagnosing. Fixed: precision is now chosen per file from\n  a high-precision scratch pass.\n* **\"15/35 retain ZERO valid digits\" is wrong for the one file it matters\n  most for.** v9 falls back to MPFR (`v9.rs:838`) when the normalised f64 eval\n  overflows, and those certificates have ACCURATE committed values. Measured:\n  exactly one took that path — 60Co, also the worst-conditioned. The repair\n  script would have overwritten the best data in the set with `-inf`.\n* **\"35 re-anchorable, 0 flagged\" asserted a check that never ran.** The\n  `--max-rel` guard was dead code: `max_rel` was never read inside\n  `process()` and no path returned `FLAG`, so `flagged: 0` was structurally\n  guaranteed. The guard is deleted rather than repaired — its premise (compare\n  against the committed value) was comparing against noise.\n\nCurrent, from a run: **22 re-anchorable, 12 blocked, 1 keep, 16 skipped.**\nThe 12 blocked carry a `tr_markov_f64` with no exact source (`tr_markov_cleared`\nexists in ONE certificate), so writing the other fields would leave a file\nstraddling two anchors. `--write` stays disabled — not for defects now, but\nbecause rewriting committed published data is an owner call.\n\n### Lesson\n\nI inferred a mechanism (term-dropping) instead of measuring one, then wrote\nit into a durable artifact as settled. The measurement that would have caught\nit — conditioning of the sum — took one command. Then I wrote the *correction*\nwith three unmeasured numbers in it, which is the same failure one level up.\n\n---\n\n## SUPERSEDED — original entry follows\n\n> **FALSE. Struck, not deleted, so the error stays visible.** Everything in\n> this section is withdrawn — see the retraction above. It is reproduced only\n> as a record of what was claimed.\n\n~~The 51 `tools/hecke-engine/certificate-*.json` **cannot be regenerated or\ncorrected from what is committed.** Do not attempt it; anyone who \"fixes\"\nthem is fabricating numbers. Recorded here because it looks like an\nobviously-doable chore and is not.~~\n\nThe imperative above survived the first retraction as running prose under a\n\"SUPERSEDED\" heading. A reader skimming for the answer would have found a\ndirect instruction not to look, with nothing in the sentence itself marking it\nas withdrawn — a heading does not neutralise an imperative underneath it.\nStruck inline for that reason.\n\n### Three independent blockers\n\n1. **Four different generators, different schemas.**\n\n       35  hecke-bigint (v9)   <- exact symbolic Laurent terms + parity\n        8  hecke-modular 0.11.0\n        7  hecke-crt 0.10.1\n        1  hecke-crt 0.10.0\n\n   Re-running the wrong one downgrades exact rational data to an f64\n   summary. Measured: a `hecke-crt` re-run of 10B emitted\n   `f_pauli_f64: 0.0` and dropped 4188 lines of exact terms.\n\n2. **Cutoff parameters never recorded.** 10He records\n   `elapsed_seconds = 0.0187`; the same isotope at `hecke-crt`'s default\n   threshold does not finish in 120 s in a RELEASE build (>6000x).\n\n3. **Even the exact data cannot be re-anchored.** The obvious safe path —\n   re-evaluate each file's own stored polynomial at the right q0 — was\n   built and FAILED on all 35:\n   * unrecorded 2-adic denominator (`2^(pn - v2)`); where log2(ratio) hits\n     `pn_count` that is the whole gap (10B 24.998 vs 25; 11C 29.994 vs 30)\n   * **non-integer** log2 elsewhere (10He 14.91 vs 16; 11Li 13.35 vs 24),\n     which cannot be a 2-adic factor — `mid_strip_threshold` dropped terms\n     during accumulation and was never recorded, so which terms survived is\n     unknowable.\n\n   Diagnostic retained: `tools/hecke-engine/scripts/reanchor_certificates.py`\n   (`--write` disabled — there is no correct value to write).\n\n### Also: a 1277 ppb anchor, now fixed forward\n\n`hecke-bigint` evaluated at `q0 = 1.10998` (5 significant digits) — 111x the\nmuon/proton gap. Every `*_f64` in those 35 carries it. The exact symbolic\nterms do NOT (they are exact in q). Fixed to `gram::Q_0` for future runs.\n\n### What IS actionable\n\nNothing on the existing files. Going forward, `crate::provenance::Generation`\nrecords binary + argv + reproduce + q0 + q0_pin on every new certificate, so\nthis class cannot recur. If the corpus is ever genuinely needed at the proton\npin, the answer is a fresh full run with the parameters chosen and recorded —\na new campaign, not a migration.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [B] RETRACTED: certificates are reproducible; repair script ready - finish or close"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-f9th/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RETRACTED: certificates ARE reproducible (f64 = eval/2^pn_count); repair script ready</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f9th--certificate-corpus-is-not-reproducible-51-files-no.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f9th--certificate-corpus-is-not-reproducible-51-files-no.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f9th</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T04:05:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:24:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>⚠️ RETRACTED 2026-08-15 — the certificates ARE reproducible</h2>
+<p><strong>Everything below the retraction line was wrong, and this bean's original
+title ("closed question, do not retry") is exactly the scope-(b)
+over-narrowing AGENTS.md forbids.</strong> I turned a failed probe into a
+structural exclusion and told the next agent not to look. Reopened.</p>
+<h3>What is actually true</h3>
+<ul>
+<li><strong>The 2-adic denominator is exactly <code>2^pn_count</code></strong> — an integer power of
+two, matching <code>pn_count</code>, on all 9 certificates whose f64 still has >=8
+valid digits (3,4,6,6,5,12,6,10,16). <code>pn_count</code> is IN the file. My original
+hunch was right; I abandoned it one step early.</li>
+<li><strong>The non-integer ratios are CATASTROPHIC CANCELLATION</strong>, not a dropped
+<code>mid_strip_threshold</code>. The sums are ill-conditioned to log10(cond) = <strong>359</strong>
+(60Co), 187 (40Ar), 142 (40Ca). My headline evidence for the threshold story
+— 11Li at "13.35 against 24" — is a number with ~0 valid digits. There was
+never evidence for that story.</li>
+<li><strong>Agreement tracks conditioning exactly</strong>, which confirms both mechanisms:
+2-3 valid digits -> reproduces to 1e-3; -1 -> 0.5-1.9; -5 -> 1.0.</li>
+</ul>
+<h3>Corrections to the retraction itself (review, 2026-08-15)</h3>
+<p>The retraction was right about the mechanism and wrong about three numbers.</p>
+<ul>
+<li><strong>"log10(cond) = 203" is reproducible from nothing.</strong> True value 359.2; the
+script reported 52 because <code>conditioning()</code> measured the cancellation at the
+precision the cancellation had already exhausted. A diagnostic cannot run at
+the precision it is diagnosing. Fixed: precision is now chosen per file from
+a high-precision scratch pass.</li>
+<li><strong>"15/35 retain ZERO valid digits" is wrong for the one file it matters
+most for.</strong> v9 falls back to MPFR (<code>v9.rs:838</code>) when the normalised f64 eval
+overflows, and those certificates have ACCURATE committed values. Measured:
+exactly one took that path — 60Co, also the worst-conditioned. The repair
+script would have overwritten the best data in the set with <code>-inf</code>.</li>
+<li><strong>"35 re-anchorable, 0 flagged" asserted a check that never ran.</strong> The
+<code>--max-rel</code> guard was dead code: <code>max_rel</code> was never read inside
+<code>process()</code> and no path returned <code>FLAG</code>, so <code>flagged: 0</code> was structurally
+guaranteed. The guard is deleted rather than repaired — its premise (compare
+against the committed value) was comparing against noise.</li>
+</ul>
+<p>Current, from a run: <strong>22 re-anchorable, 12 blocked, 1 keep, 16 skipped.</strong>
+The 12 blocked carry a <code>tr_markov_f64</code> with no exact source (<code>tr_markov_cleared</code>
+exists in ONE certificate), so writing the other fields would leave a file
+straddling two anchors. <code>--write</code> stays disabled — not for defects now, but
+because rewriting committed published data is an owner call.</p>
+<h3>Lesson</h3>
+<p>I inferred a mechanism (term-dropping) instead of measuring one, then wrote
+it into a durable artifact as settled. The measurement that would have caught
+it — conditioning of the sum — took one command. Then I wrote the <em>correction</em>
+with three unmeasured numbers in it, which is the same failure one level up.</p>
+<hr>
+<h2>SUPERSEDED — original entry follows</h2>
+<blockquote>
+<p><strong>FALSE. Struck, not deleted, so the error stays visible.</strong> Everything in
+this section is withdrawn — see the retraction above. It is reproduced only
+as a record of what was claimed.</p>
+</blockquote>
+<p><del>The 51 <code>tools/hecke-engine/certificate-*.json</code> <strong>cannot be regenerated or
+corrected from what is committed.</strong> Do not attempt it; anyone who "fixes"
+them is fabricating numbers. Recorded here because it looks like an
+obviously-doable chore and is not.</del></p>
+<p>The imperative above survived the first retraction as running prose under a
+"SUPERSEDED" heading. A reader skimming for the answer would have found a
+direct instruction not to look, with nothing in the sentence itself marking it
+as withdrawn — a heading does not neutralise an imperative underneath it.
+Struck inline for that reason.</p>
+<h3>Three independent blockers</h3>
+<ol>
+<li>
+<p><strong>Four different generators, different schemas.</strong></p>
+<pre><code>35  hecke-bigint (v9)   &#x3C;- exact symbolic Laurent terms + parity
+ 8  hecke-modular 0.11.0
+ 7  hecke-crt 0.10.1
+ 1  hecke-crt 0.10.0
+</code></pre>
+<p>Re-running the wrong one downgrades exact rational data to an f64
+summary. Measured: a <code>hecke-crt</code> re-run of 10B emitted
+<code>f_pauli_f64: 0.0</code> and dropped 4188 lines of exact terms.</p>
+</li>
+<li>
+<p><strong>Cutoff parameters never recorded.</strong> 10He records
+<code>elapsed_seconds = 0.0187</code>; the same isotope at <code>hecke-crt</code>'s default
+threshold does not finish in 120 s in a RELEASE build (>6000x).</p>
+</li>
+<li>
+<p><strong>Even the exact data cannot be re-anchored.</strong> The obvious safe path —
+re-evaluate each file's own stored polynomial at the right q0 — was
+built and FAILED on all 35:</p>
+<ul>
+<li>unrecorded 2-adic denominator (<code>2^(pn - v2)</code>); where log2(ratio) hits
+<code>pn_count</code> that is the whole gap (10B 24.998 vs 25; 11C 29.994 vs 30)</li>
+<li><strong>non-integer</strong> log2 elsewhere (10He 14.91 vs 16; 11Li 13.35 vs 24),
+which cannot be a 2-adic factor — <code>mid_strip_threshold</code> dropped terms
+during accumulation and was never recorded, so which terms survived is
+unknowable.</li>
+</ul>
+<p>Diagnostic retained: <code>tools/hecke-engine/scripts/reanchor_certificates.py</code>
+(<code>--write</code> disabled — there is no correct value to write).</p>
+</li>
+</ol>
+<h3>Also: a 1277 ppb anchor, now fixed forward</h3>
+<p><code>hecke-bigint</code> evaluated at <code>q0 = 1.10998</code> (5 significant digits) — 111x the
+muon/proton gap. Every <code>*_f64</code> in those 35 carries it. The exact symbolic
+terms do NOT (they are exact in q). Fixed to <code>gram::Q_0</code> for future runs.</p>
+<h3>What IS actionable</h3>
+<p>Nothing on the existing files. Going forward, <code>crate::provenance::Generation</code>
+records binary + argv + reproduce + q0 + q0_pin on every new certificate, so
+this class cannot recur. If the corpus is ever genuinely needed at the proton
+pin, the answer is a fresh full run with the parameters chosen and recorded —
+a new campaign, not a migration.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [B] RETRACTED: certificates are reproducible; repair script ready - finish or close</p>
+
+</section>
+</body>
+</html>

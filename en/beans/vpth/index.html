@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA sidecar `paths` pointed into a chapter directory that no longer exists — 598 dead entries across 252 files (vpth)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vpth",
+  "dcterms:title": "QA sidecar `paths` pointed into a chapter directory that no longer exists — 598 dead entries across 252 files",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T17:25:00Z",
+  "dcterms:modified": "2026-09-26T11:03:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vpth--qa-sidecar-paths-pointed-at-a-renamed-chapter.md"
+  },
+  "dcterms:description": "Claimed and finished on `claude/sidecar-path-drift-2026-08-08`.\n\nFallout from the same chapter rename that produced the undefined\n`chap:particle-interactions` warnings (#4786). Fixing those made this visible.\n\n## Measured\n\n    sidecars with at least one dead `paths` entry   252\n    dead entries                                    598\n      into particle-interactions/                   574\n      elsewhere (observations, braids-and-knots, …)  24\n\nResolving each dead path by basename against the corpus:\n\n    unique match   588\n    ambiguous        0\n    no match        10\n\n**Zero ambiguity**, which is what made the sweep safe to automate rather than\ntriage by hand.\n\n## Applied\n\n- **584 entries repointed** across 248 sidecars to the file's real location.\n- **2 dead `lean` entries dropped** — the block exists, the Lean sibling never\n  did.\n- **`linking-operations.qa.json` moved**, not deleted: it sat in the vanished\n  directory and was its block's **only** QA record. Now beside the block in\n  `knots-particles-confinement/`, with `paths` written from what actually\n  exists.\n- **`hecke-satisfies-blitvic-hypothesis`** had two sidecars, and the stale one\n  carried three criteria the live one lacked — `voice-statement-no-interpretation`,\n  `wall-side-statement`, `wall-side-proof`. Those were **merged into the live\n  sidecar before the stale copy was deleted.** Deleting first would have\n  silently dropped three verdicts.\n- **4 sidecars deleted**: two stale duplicates (the second, `trace-locality-meets-gs-nonlocality`,\n  carried nothing unique — checked, not assumed) and two whose block no longer\n  exists anywhere (`reading-a-conditional-linking-weight`,\n  `conj-chirality-ribbon-frobenius`).\n- **The unregistered `particle-interactions/` chapter manifest removed.** It\n  named 309 blocks; **all 309 exist elsewhere** — 156 in\n  `knots-particles-confinement`, 153 in `nuclear-interactions`. The chapter was\n  split into two live chapters and this is the pre-split original, absent from\n  the paper manifest. Nothing unique was lost, and leaving it guarantees the\n  next agent repeats the \"the chapter is missing\" confusion it caused here.\n\n## Deliberately NOT rewritten: 94 sidecars still name the old path\n\nThey name it inside `criteria.<axis>[].evidence` and `referee_argument` — e.g.\n\n    reviewed_at: 2026-07-07T14:26:57Z\n    reviewer:    QA Drain Agent (gemini-3.1-pro)\n    evidence:    content/…/particle-interactions/localized-hadron.ts:1\n\nThese are **dated verdicts citing the path as it stood when the review ran**,\nand on that date it was correct. Rewriting a reviewer's citation to a path that\ndid not exist at review time falsifies the audit trail.\n\nThe distinction that matters: `paths` is the **structural** pointer tooling\nfollows, and it is now correct everywhere. `evidence` is prose inside a\ntimestamped verdict, and it stays as written.\n\n## Verification\n\n    remaining dead `paths` entries corpus-wide: 0\n    validate: ✓ Valid — 5 issue(s)   (unchanged)\n    check-sidecars: clean"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/vpth/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QA sidecar `paths` pointed into a chapter directory that no longer exists — 598 dead entries across 252 files</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vpth--qa-sidecar-paths-pointed-at-a-renamed-chapter.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/vpth--qa-sidecar-paths-pointed-at-a-renamed-chapter.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>vpth</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T17:25:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:15Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Claimed and finished on <code>claude/sidecar-path-drift-2026-08-08</code>.</p>
+<p>Fallout from the same chapter rename that produced the undefined
+<code>chap:particle-interactions</code> warnings (#4786). Fixing those made this visible.</p>
+<h2>Measured</h2>
+<pre><code>sidecars with at least one dead `paths` entry   252
+dead entries                                    598
+  into particle-interactions/                   574
+  elsewhere (observations, braids-and-knots, …)  24
+</code></pre>
+<p>Resolving each dead path by basename against the corpus:</p>
+<pre><code>unique match   588
+ambiguous        0
+no match        10
+</code></pre>
+<p><strong>Zero ambiguity</strong>, which is what made the sweep safe to automate rather than
+triage by hand.</p>
+<h2>Applied</h2>
+<ul>
+<li><strong>584 entries repointed</strong> across 248 sidecars to the file's real location.</li>
+<li><strong>2 dead <code>lean</code> entries dropped</strong> — the block exists, the Lean sibling never
+did.</li>
+<li><strong><code>linking-operations.qa.json</code> moved</strong>, not deleted: it sat in the vanished
+directory and was its block's <strong>only</strong> QA record. Now beside the block in
+<code>knots-particles-confinement/</code>, with <code>paths</code> written from what actually
+exists.</li>
+<li><strong><code>hecke-satisfies-blitvic-hypothesis</code></strong> had two sidecars, and the stale one
+carried three criteria the live one lacked — <code>voice-statement-no-interpretation</code>,
+<code>wall-side-statement</code>, <code>wall-side-proof</code>. Those were <strong>merged into the live
+sidecar before the stale copy was deleted.</strong> Deleting first would have
+silently dropped three verdicts.</li>
+<li><strong>4 sidecars deleted</strong>: two stale duplicates (the second, <code>trace-locality-meets-gs-nonlocality</code>,
+carried nothing unique — checked, not assumed) and two whose block no longer
+exists anywhere (<code>reading-a-conditional-linking-weight</code>,
+<code>conj-chirality-ribbon-frobenius</code>).</li>
+<li><strong>The unregistered <code>particle-interactions/</code> chapter manifest removed.</strong> It
+named 309 blocks; <strong>all 309 exist elsewhere</strong> — 156 in
+<code>knots-particles-confinement</code>, 153 in <code>nuclear-interactions</code>. The chapter was
+split into two live chapters and this is the pre-split original, absent from
+the paper manifest. Nothing unique was lost, and leaving it guarantees the
+next agent repeats the "the chapter is missing" confusion it caused here.</li>
+</ul>
+<h2>Deliberately NOT rewritten: 94 sidecars still name the old path</h2>
+<p>They name it inside <code>criteria.&#x3C;axis>[].evidence</code> and <code>referee_argument</code> — e.g.</p>
+<pre><code>reviewed_at: 2026-07-07T14:26:57Z
+reviewer:    QA Drain Agent (gemini-3.1-pro)
+evidence:    content/…/particle-interactions/localized-hadron.ts:1
+</code></pre>
+<p>These are <strong>dated verdicts citing the path as it stood when the review ran</strong>,
+and on that date it was correct. Rewriting a reviewer's citation to a path that
+did not exist at review time falsifies the audit trail.</p>
+<p>The distinction that matters: <code>paths</code> is the <strong>structural</strong> pointer tooling
+follows, and it is now correct everywhere. <code>evidence</code> is prose inside a
+timestamped verdict, and it stays as written.</p>
+<h2>Verification</h2>
+<pre><code>remaining dead `paths` entries corpus-wide: 0
+validate: ✓ Valid — 5 issue(s)   (unchanged)
+check-sidecars: clean
+</code></pre>
+
+</section>
+</body>
+</html>

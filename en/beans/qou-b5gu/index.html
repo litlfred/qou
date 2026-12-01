@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: IwahoriHecke W R q imposes the quadratic relation on ALL of W, not on simple reflections (qou-b5gu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b5gu",
+  "dcterms:title": "DEFECT: IwahoriHecke W R q imposes the quadratic relation on ALL of W, not on simple reflections",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T02:57:30Z",
+  "dcterms:modified": "2026-08-30T03:21:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5gu--defect-iwahorihecke-w-r-q-imposes-the-quadratic-re.md"
+  },
+  "dcterms:description": "`content/quantum-observable-universe/lean/QOU/IwahoriHecke/Defn.lean:109`\n\n```lean\ndef IwahoriHecke (W : Type u) [Group W] [DecidableEq W]\n    (R : Type v) [CommRing R] (q : R) : Type (max u v) :=\n  QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot R q (Set.univ : Set W)\n```\n\n`IwahoriHeckeQuot R q S` builds `FreeAlgebra R ↥S` modulo `(T_s − q)(T_s + 1) = 0`\n**for every `s : ↥S`**. Passing `Set.univ : Set W` therefore imposes the quadratic\nrelation on **every element of the Coxeter group**, not on the simple reflections.\n\n## Why that is wrong, not merely loose\n\nIn the actual Iwahori–Hecke algebra `T_w` satisfies the quadratic relation exactly\nwhen `ℓ(w) = 1`. For `w = st` of order 3, `T_{st}` does not. So the object is not the\n\"quadratic-only intermediate\" its docstring claims — it is the free product over all\nof `W` of copies of `R[x]/((x − q)(x + 1))`, an algebra that has no natural map to or\nfrom the Hecke algebra.\n\nThe same over-quantification is in the predicate: `IsHeckeAlgebraMap q f` is\n`∀ s : W, (f s − q)(f s + 1) = 0`. Its docstring defends this by saying *\"the\nrestriction to `S : Set W` of simple reflections happens upstream ... the caller\npasses an `f` that is only nontrivial on `S`\"* — but that is a constraint on callers,\nnot on the predicate, and the **type** `IwahoriHecke W R q` has no upstream to be\nrestricted by.\n\n`IwahoriHeckeOfSn` does NOT have this defect: it passes\n`adjacentTranspositionIndex n : Set (Fin (n-1))`, the simple reflections, correctly.\n\n## The fix, and why it was not done in passing\n\nThe construction already takes an arbitrary `S : Set W`. The fix is to make the\nsimple-reflection set a parameter of `IwahoriHecke` rather than hard-coding\n`Set.univ`. That is a signature change, so it touches the consumers — five `.lean`\nfiles, all inside `QOU/IwahoriHecke/` (`Defn`, `Quotient`, `Tw`, `TypeA`,\n`AvgCrossing`); nothing outside that directory imports the cluster.\n\nLeft alone deliberately while building the real algebra\n(`QOU/MathlibExt/IwahoriHeckeAlgebra.lean`, bean `qou-phir`): rewiring a\nmis-parameterised legacy type and constructing its correct replacement are different\njobs, and doing both in one diff would have made neither reviewable.\n\n## Decide before fixing\n\nGiven that `HeckeAlgebra R q M` now exists and is correct, the honest question is\nwhether `IwahoriHecke W R q` should be **repaired or retired**. Retiring it is\nplausible — its five consumers are all in-directory, and `Tw`/`AvgCrossing` may be\nre-pointable at the new algebra. That is a judgement about what the cluster is for,\nwhich is why this bean stops at naming it rather than picking.\n\n\n---\n\n## FIXED 2026-08-30 — repaired, not retired\n\nThe bean framed this as \"repair or retire\" and left the choice open. **Repaired**, on\nthe owner's instruction to *\"fix up the correct algebra\"*.\n\n`IwahoriHecke W R q S` is now\n`QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q (coxeterMatrixOn S)` — the real algebra,\nboth relation families, with the simple-reflection set as a parameter instead of\n`Set.univ`.\n\n**The Coxeter matrix comes from the group itself:** `coxeterMatrixOn S s t =\norderOf ((s : W) * t)`. The blocker `Defn.lean` recorded for a year — the order\naccessor being *\"in flux in Mathlib's `CoxeterSystem` API\"* — **never applied**.\n`orderOf` is plain Mathlib group theory and needs no accessor. That claim gated the\nbraid relations out of this file for its whole life.\n\n### What changed, all of it a deletion of something wrong\n\n| before | after |\n|---|---|\n| `T` indexed by `W`, asserting a quadratic relation for every group element | `T` indexed by `S` |\n| `IsHeckeAlgebraMap`: quadratic only, `∀ s : W` | both families, `∀ s : S` |\n| `IsHeckeBraidedAlgebraMap` (the \"full\" predicate, unused) | gone — `IsHeckeAlgebraMap` *is* full |\n| `altProduct` (duplicate of MathlibExt's `altProd`) | gone |\n| `universal_property_existence` hand proof + the `axiom` for uniqueness | both from `exists_unique_lift` |\n| — | `T_braid`, `hom_ext`, `isUnit_T` are new |\n\nThe old predicate's docstring defended its over-quantification by saying the\nrestriction to simple reflections *\"happens upstream … the caller passes an `f` that\nis only nontrivial on `S`\"*. That is a constraint on callers, not on the predicate,\nand the **type** `IwahoriHecke W R q` had no upstream to be restricted by.\n\n### Why this was safe\n\nThe surface was contained, measured before touching anything: `IwahoriHecke`,\n`IsHeckeAlgebraMap`, `IsHeckeBraidedAlgebraMap` and `altProduct` had **no consumers\noutside `Defn.lean`**, and **no content-block `lean.ref` points at any of them** — the\nfour refs into this namespace target `TypeA.ReverseLimitQToInfinity`,\n`MarkovTrace.GradedMarkovTraceExistence`, `Hoefsmit.HoefsmitSeminormalBasis` and\n`Tw.HeckeAnyonicSubstrate`, none of which were touched.\n\nVerified: all six cluster files (`Defn`, `Quotient`, `Tw`, `TypeA`, `AvgCrossing`,\n`Hoefsmit`, `MarkovTrace`) `lean`-direct exit 0, zero errors. `#print axioms` clean on\nthe five new declarations. No `axiom`, `sorryAx` or `native_decide` anywhere in the\ncluster."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b5gu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: IwahoriHecke W R q imposes the quadratic relation on ALL of W, not on simple reflections</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5gu--defect-iwahorihecke-w-r-q-imposes-the-quadratic-re.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b5gu--defect-iwahorihecke-w-r-q-imposes-the-quadratic-re.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b5gu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T02:57:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T03:21:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>content/quantum-observable-universe/lean/QOU/IwahoriHecke/Defn.lean:109</code></p>
+<pre><code class="language-lean">def IwahoriHecke (W : Type u) [Group W] [DecidableEq W]
+    (R : Type v) [CommRing R] (q : R) : Type (max u v) :=
+  QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot R q (Set.univ : Set W)
+</code></pre>
+<p><code>IwahoriHeckeQuot R q S</code> builds <code>FreeAlgebra R ↥S</code> modulo <code>(T_s − q)(T_s + 1) = 0</code>
+<strong>for every <code>s : ↥S</code></strong>. Passing <code>Set.univ : Set W</code> therefore imposes the quadratic
+relation on <strong>every element of the Coxeter group</strong>, not on the simple reflections.</p>
+<h2>Why that is wrong, not merely loose</h2>
+<p>In the actual Iwahori–Hecke algebra <code>T_w</code> satisfies the quadratic relation exactly
+when <code>ℓ(w) = 1</code>. For <code>w = st</code> of order 3, <code>T_{st}</code> does not. So the object is not the
+"quadratic-only intermediate" its docstring claims — it is the free product over all
+of <code>W</code> of copies of <code>R[x]/((x − q)(x + 1))</code>, an algebra that has no natural map to or
+from the Hecke algebra.</p>
+<p>The same over-quantification is in the predicate: <code>IsHeckeAlgebraMap q f</code> is
+<code>∀ s : W, (f s − q)(f s + 1) = 0</code>. Its docstring defends this by saying <em>"the
+restriction to <code>S : Set W</code> of simple reflections happens upstream ... the caller
+passes an <code>f</code> that is only nontrivial on <code>S</code>"</em> — but that is a constraint on callers,
+not on the predicate, and the <strong>type</strong> <code>IwahoriHecke W R q</code> has no upstream to be
+restricted by.</p>
+<p><code>IwahoriHeckeOfSn</code> does NOT have this defect: it passes
+<code>adjacentTranspositionIndex n : Set (Fin (n-1))</code>, the simple reflections, correctly.</p>
+<h2>The fix, and why it was not done in passing</h2>
+<p>The construction already takes an arbitrary <code>S : Set W</code>. The fix is to make the
+simple-reflection set a parameter of <code>IwahoriHecke</code> rather than hard-coding
+<code>Set.univ</code>. That is a signature change, so it touches the consumers — five <code>.lean</code>
+files, all inside <code>QOU/IwahoriHecke/</code> (<code>Defn</code>, <code>Quotient</code>, <code>Tw</code>, <code>TypeA</code>,
+<code>AvgCrossing</code>); nothing outside that directory imports the cluster.</p>
+<p>Left alone deliberately while building the real algebra
+(<code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code>, bean <code>qou-phir</code>): rewiring a
+mis-parameterised legacy type and constructing its correct replacement are different
+jobs, and doing both in one diff would have made neither reviewable.</p>
+<h2>Decide before fixing</h2>
+<p>Given that <code>HeckeAlgebra R q M</code> now exists and is correct, the honest question is
+whether <code>IwahoriHecke W R q</code> should be <strong>repaired or retired</strong>. Retiring it is
+plausible — its five consumers are all in-directory, and <code>Tw</code>/<code>AvgCrossing</code> may be
+re-pointable at the new algebra. That is a judgement about what the cluster is for,
+which is why this bean stops at naming it rather than picking.</p>
+<hr>
+<h2>FIXED 2026-08-30 — repaired, not retired</h2>
+<p>The bean framed this as "repair or retire" and left the choice open. <strong>Repaired</strong>, on
+the owner's instruction to <em>"fix up the correct algebra"</em>.</p>
+<p><code>IwahoriHecke W R q S</code> is now
+<code>QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q (coxeterMatrixOn S)</code> — the real algebra,
+both relation families, with the simple-reflection set as a parameter instead of
+<code>Set.univ</code>.</p>
+<p><strong>The Coxeter matrix comes from the group itself:</strong> <code>coxeterMatrixOn S s t = orderOf ((s : W) * t)</code>. The blocker <code>Defn.lean</code> recorded for a year — the order
+accessor being <em>"in flux in Mathlib's <code>CoxeterSystem</code> API"</em> — <strong>never applied</strong>.
+<code>orderOf</code> is plain Mathlib group theory and needs no accessor. That claim gated the
+braid relations out of this file for its whole life.</p>
+<h3>What changed, all of it a deletion of something wrong</h3>
+<table>
+<thead>
+<tr>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T</code> indexed by <code>W</code>, asserting a quadratic relation for every group element</td>
+<td><code>T</code> indexed by <code>S</code></td>
+</tr>
+<tr>
+<td><code>IsHeckeAlgebraMap</code>: quadratic only, <code>∀ s : W</code></td>
+<td>both families, <code>∀ s : S</code></td>
+</tr>
+<tr>
+<td><code>IsHeckeBraidedAlgebraMap</code> (the "full" predicate, unused)</td>
+<td>gone — <code>IsHeckeAlgebraMap</code> <em>is</em> full</td>
+</tr>
+<tr>
+<td><code>altProduct</code> (duplicate of MathlibExt's <code>altProd</code>)</td>
+<td>gone</td>
+</tr>
+<tr>
+<td><code>universal_property_existence</code> hand proof + the <code>axiom</code> for uniqueness</td>
+<td>both from <code>exists_unique_lift</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>T_braid</code>, <code>hom_ext</code>, <code>isUnit_T</code> are new</td>
+</tr>
+</tbody>
+</table>
+<p>The old predicate's docstring defended its over-quantification by saying the
+restriction to simple reflections <em>"happens upstream … the caller passes an <code>f</code> that
+is only nontrivial on <code>S</code>"</em>. That is a constraint on callers, not on the predicate,
+and the <strong>type</strong> <code>IwahoriHecke W R q</code> had no upstream to be restricted by.</p>
+<h3>Why this was safe</h3>
+<p>The surface was contained, measured before touching anything: <code>IwahoriHecke</code>,
+<code>IsHeckeAlgebraMap</code>, <code>IsHeckeBraidedAlgebraMap</code> and <code>altProduct</code> had <strong>no consumers
+outside <code>Defn.lean</code></strong>, and <strong>no content-block <code>lean.ref</code> points at any of them</strong> — the
+four refs into this namespace target <code>TypeA.ReverseLimitQToInfinity</code>,
+<code>MarkovTrace.GradedMarkovTraceExistence</code>, <code>Hoefsmit.HoefsmitSeminormalBasis</code> and
+<code>Tw.HeckeAnyonicSubstrate</code>, none of which were touched.</p>
+<p>Verified: all six cluster files (<code>Defn</code>, <code>Quotient</code>, <code>Tw</code>, <code>TypeA</code>, <code>AvgCrossing</code>,
+<code>Hoefsmit</code>, <code>MarkovTrace</code>) <code>lean</code>-direct exit 0, zero errors. <code>#print axioms</code> clean on
+the five new declarations. No <code>axiom</code>, <code>sorryAx</code> or <code>native_decide</code> anywhere in the
+cluster.</p>
+
+</section>
+</body>
+</html>

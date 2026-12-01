@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chi-numpy-dtype-fix-benchmark flips allPassed under numpy 2.4.6 (qou-nz8e)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nz8e",
+  "dcterms:title": "chi-numpy-dtype-fix-benchmark flips allPassed under numpy 2.4.6",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T02:50:31Z",
+  "dcterms:modified": "2026-11-24T13:43:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nz8e--chi-numpy-dtype-fix-benchmark-flips-allpassed-unde.md"
+  },
+  "dcterms:description": "Found while draining `qou-kx04` (PR #5194). Not fixed — recorded, and the\ndamaged artifact was NOT committed.\n\n## What happened\n\n`computations/chi_numpy_dtype_fix_benchmark.py` re-run in a sandbox where\nnumpy had just been installed at **2.4.6**:\n\n```\nallPassed        true  -> false\n  (assertion)    computed: true, passed: true  ->  computed: false, passed: false\ndurationMs     408402  -> 32485       (~12x faster: work is being SKIPPED)\n```\n\nThe committed witness on `main` records `allPassed: true`. Nothing in the\nproducer changed between the two runs except the environment — my edit touched\nonly the `save()` call.\n\nThe 12x speedup alongside `computed: false` is the tell: the benchmark is not\nfailing a comparison, it is **declining to compute** under this numpy. A dtype\nthe benchmark exercises has most likely been removed or had its behaviour\nchanged in numpy 2.x, and the producer's guard takes a skip path that then\nreads as a failure.\n\n## Why it matters beyond this one file\n\nThe benchmark exists to pin a numpy **dtype** behaviour. A dtype-pinning\nbenchmark that silently stops computing under a newer numpy is the case where\na green-to-red flip is the least of the problem: the *skip* path is what\ndestroys the guarantee, and a run that skipped would look like a pass if the\nassertion had been written the other way round.\n\nAlso note `per_irrep_pole_deuteron_h6`, hit in the same pass: its committed\nwitness was built with **sympy 1.12 + scipy 1.17.1**, and this sandbox has\nsympy 1.14 and no scipy at all. Its assertions did not flip (the failing\n`deuteron_full_tr_M_u_pole_eq_shift_NF` is False on both sides, pre-existing),\nbut a symbolic producer re-run on a different symbolic stack is not evidence\nof anything and that witness was reverted too.\n\nSeparately: its committed witness records `scriptFile: per_irrep_pole_atom.py`\nwhile the producer that writes it is `per_irrep_pole_deuteron_h6.py` — a\nprovenance mismatch worth a look on its own.\n\n## What is needed\n\nA pinned environment (or a recorded numpy floor/ceiling in the producer) before\neither witness is regenerated. Neither should be re-run casually: both are now\nknown to move under an environment change rather than a code change.\n\n## What DID land\n\nThe two source-level `q0Anchor` declarations are correct and were verified by\n`resolve_q0_anchor` independently of any run — `chi_numpy_dtype_fix_benchmark`\nresolves **proton** (absent from the manifest, so it takes the 2026-08-07\nstanding default), `per_irrep_pole_deuteron_h6` resolves **ambiguous** (listed\nin the manifest's ambiguous set: both pin signatures present). The stamps will\nland on the next run in a sound environment.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise (a numpy dtype benchmark). Not re-run this pass; numpy here is 2.5.3.\n\nClosed post-merge: landed on origin/main in PR #9340 (14a7fdb8a34)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nz8e/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chi-numpy-dtype-fix-benchmark flips allPassed under numpy 2.4.6</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nz8e--chi-numpy-dtype-fix-benchmark-flips-allpassed-unde.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nz8e--chi-numpy-dtype-fix-benchmark-flips-allpassed-unde.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nz8e</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T02:50:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:43:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while draining <code>qou-kx04</code> (PR #5194). Not fixed — recorded, and the
+damaged artifact was NOT committed.</p>
+<h2>What happened</h2>
+<p><code>computations/chi_numpy_dtype_fix_benchmark.py</code> re-run in a sandbox where
+numpy had just been installed at <strong>2.4.6</strong>:</p>
+<pre><code>allPassed        true  -> false
+  (assertion)    computed: true, passed: true  ->  computed: false, passed: false
+durationMs     408402  -> 32485       (~12x faster: work is being SKIPPED)
+</code></pre>
+<p>The committed witness on <code>main</code> records <code>allPassed: true</code>. Nothing in the
+producer changed between the two runs except the environment — my edit touched
+only the <code>save()</code> call.</p>
+<p>The 12x speedup alongside <code>computed: false</code> is the tell: the benchmark is not
+failing a comparison, it is <strong>declining to compute</strong> under this numpy. A dtype
+the benchmark exercises has most likely been removed or had its behaviour
+changed in numpy 2.x, and the producer's guard takes a skip path that then
+reads as a failure.</p>
+<h2>Why it matters beyond this one file</h2>
+<p>The benchmark exists to pin a numpy <strong>dtype</strong> behaviour. A dtype-pinning
+benchmark that silently stops computing under a newer numpy is the case where
+a green-to-red flip is the least of the problem: the <em>skip</em> path is what
+destroys the guarantee, and a run that skipped would look like a pass if the
+assertion had been written the other way round.</p>
+<p>Also note <code>per_irrep_pole_deuteron_h6</code>, hit in the same pass: its committed
+witness was built with <strong>sympy 1.12 + scipy 1.17.1</strong>, and this sandbox has
+sympy 1.14 and no scipy at all. Its assertions did not flip (the failing
+<code>deuteron_full_tr_M_u_pole_eq_shift_NF</code> is False on both sides, pre-existing),
+but a symbolic producer re-run on a different symbolic stack is not evidence
+of anything and that witness was reverted too.</p>
+<p>Separately: its committed witness records <code>scriptFile: per_irrep_pole_atom.py</code>
+while the producer that writes it is <code>per_irrep_pole_deuteron_h6.py</code> — a
+provenance mismatch worth a look on its own.</p>
+<h2>What is needed</h2>
+<p>A pinned environment (or a recorded numpy floor/ceiling in the producer) before
+either witness is regenerated. Neither should be re-run casually: both are now
+known to move under an environment change rather than a code change.</p>
+<h2>What DID land</h2>
+<p>The two source-level <code>q0Anchor</code> declarations are correct and were verified by
+<code>resolve_q0_anchor</code> independently of any run — <code>chi_numpy_dtype_fix_benchmark</code>
+resolves <strong>proton</strong> (absent from the manifest, so it takes the 2026-08-07
+standing default), <code>per_irrep_pole_deuteron_h6</code> resolves <strong>ambiguous</strong> (listed
+in the manifest's ambiguous set: both pin signatures present). The stamps will
+land on the next run in a sound environment.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise (a numpy dtype benchmark). Not re-run this pass; numpy here is 2.5.3.</p>
+<p>Closed post-merge: landed on origin/main in PR #9340 (14a7fdb8a34).</p>
+
+</section>
+</body>
+</html>

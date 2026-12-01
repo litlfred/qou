@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The many-body term is located and has the wrong sign: the alpha-free 4He ceiling (qou-bc09)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bc09",
+  "dcterms:title": "The many-body term is located and has the wrong sign: the alpha-free 4He ceiling",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-01T05:07:55Z",
+  "dcterms:modified": "2026-09-01T05:08:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bc09--the-many-body-term-is-located-and-has-the-wrong-si.md"
+  },
+  "dcterms:description": "RESOLVED 2026-09-01 -- computations/probes/three_body_term_has_the_wrong_sign_probe.py,\n6/6. This is the negative result the arc was heading toward, and it bounds what\nthe bond graph can do.\n\nWHERE THE MANY-BODY TERM LIVES. Attaching nucleon 3 to a prefix on nucleons 1-2,\nas the functional P -> tr(P.A)/tr(P) over 20 random prefix words:\n\n  k=1 (chain, bonded to its neighbour only)  EXACTLY RANK ONE\n      one constant, spread < 1e-12, and it independently reproduces the arc's\n      recorded transfer scalar F_pp = 0.385581983466\n  k=2 (all-pairs, bonded to both)            NOT rank one\n      same prefixes give 0.196 .. 0.696\n\nMechanism, and it is mechanical: the 1-3 bond is the band generator\n(T5 T4 T3)(T2+d)(T3 T4 T5)^-1, which routes strand 2 THROUGH strands 3-5 -- the\nmiddle nucleon. It therefore does not commute past the prefix, and that failure\nto commute IS the three-body term. Nothing else in the construction makes one.\n\nTHE SIGN, AT EVERY A=3 ORDERING (L = log(tr_free/tr_atom); true K3 vs naive sum):\n\n  ppp -0.168557 (-11.47%)   pnp -0.166607  (-9.04%)\n  ppn -0.236512 (-12.83%)   pnn -0.243095 (-10.75%)\n  npp -0.236512 (-12.83%)   nnp -0.243095 (-10.75%)\n  npn -0.340054 (-15.04%)   nnn -0.362074 (-13.30%)\n\nNEGATIVE IN ALL EIGHT. Larger L is more binding, so the three-body term REMOVES\nbinding -- and 4He is the isotope that needs 62 % more.\n\nIT BREAKS A SYMMETRY THE NUCLEUS HAS. Reversal is exact (pnn vs nnp, 0.0e0) but\npermutation is not: pnp vs ppn 4.1686 %, npn vs nnp 5.0477 % -- identical bond\nmultisets, differing only in WHICH NUCLEON IS IN THE MIDDLE, the one the band\nrouting passes through. A physical nucleus has no middle, so that 4-5 % is a\nlabelling artifact of embedding the bond graph in a line. Same defect measured\nat ~4 % in chain_telescopes_and_ordering_sensitivity, now with its cause named.\n\nIT EXPLAINS NO-DISTANCE-DECAY RATHER THAN CONTRADICTING IT. The far p-n bond's\nown value matches the adjacent p-n bond to 1.11e-15 while the triangle defect is\n-0.236512: the bond's OWN invariant is routing-independent; its COMMUTATOR with\nwhat it passes through is not. One gives no decay, the other sub-additivity.\nTRAP: compare like with like -- in ppn the far bond is p-n, so it compares\nagainst gen 5, not the p-p bond at gen 2. Against the wrong one it reads as a\n0.187 discrepancy and looks like decay. A5 caught me making exactly that error.\n\nTHE alpha-FREE CEILING:\n  B(2H)  exact        2.833163 MeV   AME  2.224566   +27.36 %\n  B(4He) naive sum   17.181143 MeV   AME 28.295661   -39.28 %\n  model B(4He)/B(2H) <=  6.0643      AME 12.7196     short by 2.0975x\n\nalpha CANCELS in the ratio, so no normalisation fixes it. 2H is a single bond and\ntherefore exact -- no many-body term is possible at A=2. The 4He figure is the\nnaive pairwise sum, containing NO many-body term at all; to reach 12.72 those\nterms would have to be large and POSITIVE, where all eight measured are negative.\n\nCONSEQUENCE FOR L2 1PPQ. The target is 8 meV on 28.3 MeV. This construction is\nshort by 2.10x -- ~13 orders away -- and the all-pairs topology's correction over\nthe chain moves it further away. The remaining 4He binding is NOT in the bond\ngraph. The convention questions settled earlier in this arc (qou-6pt7, qou-kb25)\nmove 1-3 % and are irrelevant at this scale.\n\nCAVEAT ON THE BOUND: one-sided with one unmeasured input. B(2H) is exact and the\nnaive B(4He) has no many-body content, so it is an upper bound PROVIDED A=4\nmany-body terms are non-positive -- measured for all eight THREE-body terms at\nA=3, NOT measured for the genuine FOUR-body term, which needs H_12. The weaker\nunconditional statement is still sufficient: a pairwise sum with no many-body\ncontent gives 6.0643 against 12.7196."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bc09/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The many-body term is located and has the wrong sign: the alpha-free 4He ceiling</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bc09--the-many-body-term-is-located-and-has-the-wrong-si.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bc09--the-many-body-term-is-located-and-has-the-wrong-si.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bc09</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-01T05:07:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-01T05:08:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED 2026-09-01 -- computations/probes/three_body_term_has_the_wrong_sign_probe.py,
+6/6. This is the negative result the arc was heading toward, and it bounds what
+the bond graph can do.</p>
+<p>WHERE THE MANY-BODY TERM LIVES. Attaching nucleon 3 to a prefix on nucleons 1-2,
+as the functional P -> tr(P.A)/tr(P) over 20 random prefix words:</p>
+<p>k=1 (chain, bonded to its neighbour only)  EXACTLY RANK ONE
+one constant, spread &#x3C; 1e-12, and it independently reproduces the arc's
+recorded transfer scalar F_pp = 0.385581983466
+k=2 (all-pairs, bonded to both)            NOT rank one
+same prefixes give 0.196 .. 0.696</p>
+<p>Mechanism, and it is mechanical: the 1-3 bond is the band generator
+(T5 T4 T3)(T2+d)(T3 T4 T5)^-1, which routes strand 2 THROUGH strands 3-5 -- the
+middle nucleon. It therefore does not commute past the prefix, and that failure
+to commute IS the three-body term. Nothing else in the construction makes one.</p>
+<p>THE SIGN, AT EVERY A=3 ORDERING (L = log(tr_free/tr_atom); true K3 vs naive sum):</p>
+<p>ppp -0.168557 (-11.47%)   pnp -0.166607  (-9.04%)
+ppn -0.236512 (-12.83%)   pnn -0.243095 (-10.75%)
+npp -0.236512 (-12.83%)   nnp -0.243095 (-10.75%)
+npn -0.340054 (-15.04%)   nnn -0.362074 (-13.30%)</p>
+<p>NEGATIVE IN ALL EIGHT. Larger L is more binding, so the three-body term REMOVES
+binding -- and 4He is the isotope that needs 62 % more.</p>
+<p>IT BREAKS A SYMMETRY THE NUCLEUS HAS. Reversal is exact (pnn vs nnp, 0.0e0) but
+permutation is not: pnp vs ppn 4.1686 %, npn vs nnp 5.0477 % -- identical bond
+multisets, differing only in WHICH NUCLEON IS IN THE MIDDLE, the one the band
+routing passes through. A physical nucleus has no middle, so that 4-5 % is a
+labelling artifact of embedding the bond graph in a line. Same defect measured
+at ~4 % in chain_telescopes_and_ordering_sensitivity, now with its cause named.</p>
+<p>IT EXPLAINS NO-DISTANCE-DECAY RATHER THAN CONTRADICTING IT. The far p-n bond's
+own value matches the adjacent p-n bond to 1.11e-15 while the triangle defect is
+-0.236512: the bond's OWN invariant is routing-independent; its COMMUTATOR with
+what it passes through is not. One gives no decay, the other sub-additivity.
+TRAP: compare like with like -- in ppn the far bond is p-n, so it compares
+against gen 5, not the p-p bond at gen 2. Against the wrong one it reads as a
+0.187 discrepancy and looks like decay. A5 caught me making exactly that error.</p>
+<p>THE alpha-FREE CEILING:
+B(2H)  exact        2.833163 MeV   AME  2.224566   +27.36 %
+B(4He) naive sum   17.181143 MeV   AME 28.295661   -39.28 %
+model B(4He)/B(2H) &#x3C;=  6.0643      AME 12.7196     short by 2.0975x</p>
+<p>alpha CANCELS in the ratio, so no normalisation fixes it. 2H is a single bond and
+therefore exact -- no many-body term is possible at A=2. The 4He figure is the
+naive pairwise sum, containing NO many-body term at all; to reach 12.72 those
+terms would have to be large and POSITIVE, where all eight measured are negative.</p>
+<p>CONSEQUENCE FOR L2 1PPQ. The target is 8 meV on 28.3 MeV. This construction is
+short by 2.10x -- ~13 orders away -- and the all-pairs topology's correction over
+the chain moves it further away. The remaining 4He binding is NOT in the bond
+graph. The convention questions settled earlier in this arc (qou-6pt7, qou-kb25)
+move 1-3 % and are irrelevant at this scale.</p>
+<p>CAVEAT ON THE BOUND: one-sided with one unmeasured input. B(2H) is exact and the
+naive B(4He) has no many-body content, so it is an upper bound PROVIDED A=4
+many-body terms are non-positive -- measured for all eight THREE-body terms at
+A=3, NOT measured for the genuine FOUR-body term, which needs H_12. The weaker
+unconditional statement is still sufficient: a pairwise sum with no many-body
+content gives 6.0643 against 12.7196.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -&gt; H_n in Lean — build on the cyclicity bricks (#4126/#4110) (qou-2017)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2017",
+  "dcterms:title": "W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -> H_n in Lean — build on the cyclicity bricks (#4126/#4110)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T13:00:16Z",
+  "dcterms:modified": "2026-08-26T13:52:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-utb3/",
+    "dcterms:identifier": "qou-utb3",
+    "dcterms:title": "MarkovTrace general-n instance — Ocneanu tower route (unblocks TauFunctorReduction F-laws)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2017--w2-ocneanu-conditional-expectation-tower-e-n-h-n1.md"
+  },
+  "dcterms:description": "## W1 re-scope note (2026-07-25, qou-xik5 audit)\n\nWenzl positivity is SURPLUS to the `MarkovTrace` fields\n(`docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md`). Trim W2's\ndeliverable: build `E_n` + the basic-construction absorption + the spanning\ndecomposition `H_{n+1} = H_n + H_n σ_n H_n` (what Ocneanu cyclicity induction\nactually needs). Thread `HeckeConditionalExpectation` / `JonesBasicConstruction`\n(HeckeTowerBasicConstruction.lean:169/:187, both positivity-free) as §3b-cond\nhypotheses if needed; do NOT thread `WenzlTowerStep` (:209 — the\nnondegeneracy/semisimplicity ascent is a different deliverable, not needed for\nthe three class fields).\n\n\n## FINDING 2026-08-26 (from W3, PR #5827) — one of W2's three deliverables is missing\n\nThis bean is marked **completed**. Its own re-scope note names THREE deliverables:\n\n  1. `E_n` (the conditional expectation)          — DELIVERED (`HeckeConditionalExpectation`, :169)\n  2. basic-construction absorption                — DELIVERED (`JonesBasicConstruction`, :187)\n  3. the spanning decomposition H_{n+1} = H_n + H_n σ_n H_n — **NOT DELIVERED**\n\n`HeckeTowerBasicConstruction.lean` contains exactly three classes: the two above\nplus `WenzlTowerStep` (:209, explicitly out of scope per this note). Corpus-grepped\nthe whole `QOU/` tree for a spanning/coset decomposition of H_{n+1} over H_n — the\nonly hits are `MarkovInductiveCyclicity.lean:116` (a docstring describing the shape\nit ASSUMES) and `CoxeterParabolicInclusion.lean` (parabolic coset decomposition, a\ndifferent object). No class, no theorem.\n\n**Why it matters:** the note itself calls it \"what Ocneanu cyclicity induction\nactually needs\", and that is exactly right — it is what blocks W3's second half.\n\nNot reopening (status changes are the author's call); flagging so the next agent\ndoes not read `completed` as \"the tower is fully interfaced\"."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-2017/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -&gt; H_n in Lean — build on the cyclicity bricks (#4126/#4110)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2017--w2-ocneanu-conditional-expectation-tower-e-n-h-n1.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2017--w2-ocneanu-conditional-expectation-tower-e-n-h-n1.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2017</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-utb3/">MarkovTrace general-n instance — Ocneanu tower route (unblocks TauFunctorReduction F-laws)</a> <code>qou-utb3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-25T13:00:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T13:52:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>W1 re-scope note (2026-07-25, qou-xik5 audit)</h2>
+<p>Wenzl positivity is SURPLUS to the <code>MarkovTrace</code> fields
+(<code>docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md</code>). Trim W2's
+deliverable: build <code>E_n</code> + the basic-construction absorption + the spanning
+decomposition <code>H_{n+1} = H_n + H_n σ_n H_n</code> (what Ocneanu cyclicity induction
+actually needs). Thread <code>HeckeConditionalExpectation</code> / <code>JonesBasicConstruction</code>
+(HeckeTowerBasicConstruction.lean:169/:187, both positivity-free) as §3b-cond
+hypotheses if needed; do NOT thread <code>WenzlTowerStep</code> (:209 — the
+nondegeneracy/semisimplicity ascent is a different deliverable, not needed for
+the three class fields).</p>
+<h2>FINDING 2026-08-26 (from W3, PR #5827) — one of W2's three deliverables is missing</h2>
+<p>This bean is marked <strong>completed</strong>. Its own re-scope note names THREE deliverables:</p>
+<ol>
+<li><code>E_n</code> (the conditional expectation)          — DELIVERED (<code>HeckeConditionalExpectation</code>, :169)</li>
+<li>basic-construction absorption                — DELIVERED (<code>JonesBasicConstruction</code>, :187)</li>
+<li>the spanning decomposition H_{n+1} = H_n + H_n σ_n H_n — <strong>NOT DELIVERED</strong></li>
+</ol>
+<p><code>HeckeTowerBasicConstruction.lean</code> contains exactly three classes: the two above
+plus <code>WenzlTowerStep</code> (:209, explicitly out of scope per this note). Corpus-grepped
+the whole <code>QOU/</code> tree for a spanning/coset decomposition of H_{n+1} over H_n — the
+only hits are <code>MarkovInductiveCyclicity.lean:116</code> (a docstring describing the shape
+it ASSUMES) and <code>CoxeterParabolicInclusion.lean</code> (parabolic coset decomposition, a
+different object). No class, no theorem.</p>
+<p><strong>Why it matters:</strong> the note itself calls it "what Ocneanu cyclicity induction
+actually needs", and that is exactly right — it is what blocks W3's second half.</p>
+<p>Not reopening (status changes are the author's call); flagging so the next agent
+does not read <code>completed</code> as "the tower is fully interfaced".</p>
+
+</section>
+</body>
+</html>

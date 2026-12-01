@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the mass-channel two-row cap is transferred to the DECAY channel, and its own source forbids that (qou-vuaj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vuaj",
+  "dcterms:title": "GAP: the mass-channel two-row cap is transferred to the DECAY channel, and its own source forbids that",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T12:16:30Z",
+  "dcterms:modified": "2026-11-24T09:21:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vuaj--gap-the-mass-channel-two-row-cap-is-transferred-to.md"
+  },
+  "dcterms:description": "VERIFIED FROM PRIMARY SOURCES 2026-09-04. Surfaced by a sibling audit\n(docs/audits/2026-09-04-eigenphase-character-coordinate-and-the-slope-constraint.md,\nbean qou-pdix, section 6 item 2), which explicitly did NOT action it. Every claim\nbelow was then re-checked against the files, not taken from that audit.\n\nTHE DEFECT. computations/qbeta/qbeta_d_frame_terminus_probe.py:8-14 asserts:\n\n  \"The two-row cap is DERIVED, not a ruling: the mass fibre is 2-dimensional\n   (lem:feynman-eigenbasis-decomposition carries the row cap l(lambda) <= 2 in\n   its index set), and FibreDimensionForcesTL.lean proves fibre q-dimension ->\n   Ocneanu parameter -> y_(1^3) = 0, sorry-free. Bean qou-n1dj, resolved\n   2026-08-08. So z = z_D is FORCED\"\n\nand then uses that to fix g = y_(3)(z_D) = 0.5054042265 in the Q_beta DECAY\ndecomposition. The probe's headline verdict inherits it.\n\nTHREE INDEPENDENT CONTRADICTIONS, each checkable in one command:\n\n1. THE CITED DERIVATION IS MASS-SCOPED BY ITS OWN DOCSTRING. This is the\n   sharpest of the three and is stronger than the audit's phrasing.\n   QOU/BraidsAndKnots/FibreDimensionForcesTL.lean, section \"Where the input\n   comes from\": \"dim_q V = [2]_q is not assumed here for convenience -- it is\n   what the MASS CHAPTER already says. THE MASS CHANNEL's Schur-Weyl\n   decomposition (lem:feynman-eigenbasis-decomposition) reads ... with the row\n   cap l(lambda) <= 2 in the index set ... so y_(1^3) = 0 is forced.\"\n   Its input is the mass chapter. Nothing in it concerns the decay channel. The\n   probe's own sentence even says \"the MASS fibre is 2-dimensional\" and then\n   applies the conclusion to decay -- the transfer is visible in the probe text.\n\n2. A SORRY-FREE THEOREM SAYS THE DECAY CHANNEL CANNOT SEE IT.\n   QOU/QBeta/DecayFibreBarParity.lean:244 threeRow_undetermined_by_decay\n   (g t : R) : exists y3 y21 y111, y3 - y111 = g and y3 + 2*y21 + y111 = 1 and\n   y111 = t -- for ANY prescribed t there is a normalised triple with the given\n   decay pairing. Companion cap_member_of_family: \"the cap is a choice of\n   representative, not a consequence.\" The file's line 238 states the\n   determination \"must come from another channel, or a structural argument --\n   never from Q_beta itself.\"\n   NOTE THE CARE NEEDED HERE: point 2 ALONE does not refute the probe, because\n   line 238 concedes a structural argument could do it. It is point 1 that\n   closes that door -- the only structural argument on offer is mass-scoped.\n   Do not cite point 2 by itself as the refutation; that was the audit's\n   phrasing and it under-states what is wrong.\n\n3. THE BEAN THE PROBE CALLS RESOLVED IS OPEN. qou-n1dj status is `todo`, and\n   its title is \"GAP: does the MASS fibre functor land in Rep(SU_q(2))~TL or\n   full H_3(q)? (corpus self-contradiction, D vs C, 197 ppm on m_p)\" -- the MASS\n   fibre, unresolved. The probe says \"Bean qou-n1dj, resolved 2026-08-08\".\n\nWHAT THIS DOES AND DOES NOT ESTABLISH. Scope-(a). It shows the probe's warrant\nfor z = z_D in the decay channel is unsupported: the structural argument it\ncites does not reach that channel, the channel's own data provably cannot supply\nit, and the bean it cites as resolved is open. It does NOT show z = z_D is wrong\nfor decay, does NOT derive the correct g, and does NOT adjudicate the convention.\nThe discrepancy the probe reports may well survive a correct warrant.\n\nWHY IT IS NOT A ONE-LINE FIX, and why this is a bean rather than a PR. The\nprobe's headline is an ARC TERMINUS for qou-cds1, stated as a negative (\"all\nthree places are measured-negative\"). Removing the forcing does not just edit a\ndocstring -- it reopens whether g has freedom, which changes what the terminus\nclaims. Deciding that is research, not editing, and it interacts with qou-n1dj's\nopen question. Whoever takes it should decide the verdict first and edit second.\n\nFIRST STEP FOR WHOEVER TAKES THIS: re-read the probe's three-place decomposition\nwith y_(1^3) free rather than 0, and determine whether the \"measured-negative\"\nconclusion survives. If it does, the fix is warrant-only (cite nothing for the\ncap, state g as a choice) and cheap. If it does not, the terminus is withdrawn\nand qou-cds1's arc is not closed.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nThe mass-channel two-row cap transferred to the DECAY channel against its own\nsource. Live, and it is a correctness question about convention D's scope (the\nD7 ruling), not about residual C.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n\n2026-11-15: moved under epic `qou-wxhi` (c_k ladder under convention D). Previous parent kept in history.\n\n\n## Round 44 Update (2026-11-15 — Owner Ruling `Q-WXHI-1 = 1`, PR `litlfred/qou#8058`)\n\n- **Ruling executed (`Q-WXHI-1 = 1`)**: Parameterized `computations/qbeta/qbeta_d_frame_terminus_probe.py` across three explicit D-frame relaxation regimes withouthardcoding a fibre dimension $N$:\n  1. **Regime 1 (1-parameter Ocneanu Markov curve $Y_\\lambda(z)$)**: $g(z) = (2 q z - q^2 + 1)/(q^2 + 1)$ reaches $g_{\\text{req}} = 0.8891258104$ at $z_{\\text{req}} = 0.9985003026 \\in (z_D, q)$, where $Y_{(1^3)}(z_{\\text{req}}) = -0.0141306962 < 0$ violates weight positivity ($Y_{(1^3)}(z) < 0$ on all of $(z_D, q)$). Weight positivity ($Y_\\lambda \\ge 0$) + non-triviality ($Y_{(2,1)} > 0$) restricts $z \\in (-1/q, z_D]$, capping $g(z) \\le g(z_D) = 0.5054042265 < g_{\\text{req}}$.\n  2. **Regime 2 (1-parameter affine slice at fixed $y_{(2,1)}(z_D) = 1/[2]_q^2$)**: $g(t) = g(z_D) - 2t \\le g(z_D)$ for all $t = y_{(1^3)} \\ge 0$ ($t_{\\text{req}} = -0.1918607920 < 0$).\n  3. **Regime 3 (general 2-simplex abandoning both $z = z_D$ and the Ocneanu Markov relation)**: feasible for $t = y_{(1^3)} \\in [0, 0.0554370948]$.\n- Regenerated `computations/qbeta/qbeta-d-frame-terminus.witness.json` (`4/4` assertions pass, `0` raw float64s).\n- **PR**: [`litlfred/qou#8058`](https://github.com/litlfred/qou/pull/8058) (`cc8046889bb857a933d60f20c74e29d4c8739d8a`). Status kept `in-progress` pending PR merge.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vuaj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the mass-channel two-row cap is transferred to the DECAY channel, and its own source forbids that</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vuaj--gap-the-mass-channel-two-row-cap-is-transferred-to.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vuaj--gap-the-mass-channel-two-row-cap-is-transferred-to.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vuaj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T12:16:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>VERIFIED FROM PRIMARY SOURCES 2026-09-04. Surfaced by a sibling audit
+(docs/audits/2026-09-04-eigenphase-character-coordinate-and-the-slope-constraint.md,
+bean qou-pdix, section 6 item 2), which explicitly did NOT action it. Every claim
+below was then re-checked against the files, not taken from that audit.</p>
+<p>THE DEFECT. computations/qbeta/qbeta_d_frame_terminus_probe.py:8-14 asserts:</p>
+<p>"The two-row cap is DERIVED, not a ruling: the mass fibre is 2-dimensional
+(lem:feynman-eigenbasis-decomposition carries the row cap l(lambda) &#x3C;= 2 in
+its index set), and FibreDimensionForcesTL.lean proves fibre q-dimension ->
+Ocneanu parameter -> y_(1^3) = 0, sorry-free. Bean qou-n1dj, resolved
+2026-08-08. So z = z_D is FORCED"</p>
+<p>and then uses that to fix g = y_(3)(z_D) = 0.5054042265 in the Q_beta DECAY
+decomposition. The probe's headline verdict inherits it.</p>
+<p>THREE INDEPENDENT CONTRADICTIONS, each checkable in one command:</p>
+<ol>
+<li>
+<p>THE CITED DERIVATION IS MASS-SCOPED BY ITS OWN DOCSTRING. This is the
+sharpest of the three and is stronger than the audit's phrasing.
+QOU/BraidsAndKnots/FibreDimensionForcesTL.lean, section "Where the input
+comes from": "dim_q V = [2]<em>q is not assumed here for convenience -- it is
+what the MASS CHAPTER already says. THE MASS CHANNEL's Schur-Weyl
+decomposition (lem:feynman-eigenbasis-decomposition) reads ... with the row
+cap l(lambda) &#x3C;= 2 in the index set ... so y</em>(1^3) = 0 is forced."
+Its input is the mass chapter. Nothing in it concerns the decay channel. The
+probe's own sentence even says "the MASS fibre is 2-dimensional" and then
+applies the conclusion to decay -- the transfer is visible in the probe text.</p>
+</li>
+<li>
+<p>A SORRY-FREE THEOREM SAYS THE DECAY CHANNEL CANNOT SEE IT.
+QOU/QBeta/DecayFibreBarParity.lean:244 threeRow_undetermined_by_decay
+(g t : R) : exists y3 y21 y111, y3 - y111 = g and y3 + 2*y21 + y111 = 1 and
+y111 = t -- for ANY prescribed t there is a normalised triple with the given
+decay pairing. Companion cap_member_of_family: "the cap is a choice of
+representative, not a consequence." The file's line 238 states the
+determination "must come from another channel, or a structural argument --
+never from Q_beta itself."
+NOTE THE CARE NEEDED HERE: point 2 ALONE does not refute the probe, because
+line 238 concedes a structural argument could do it. It is point 1 that
+closes that door -- the only structural argument on offer is mass-scoped.
+Do not cite point 2 by itself as the refutation; that was the audit's
+phrasing and it under-states what is wrong.</p>
+</li>
+<li>
+<p>THE BEAN THE PROBE CALLS RESOLVED IS OPEN. qou-n1dj status is <code>todo</code>, and
+its title is "GAP: does the MASS fibre functor land in Rep(SU_q(2))~TL or
+full H_3(q)? (corpus self-contradiction, D vs C, 197 ppm on m_p)" -- the MASS
+fibre, unresolved. The probe says "Bean qou-n1dj, resolved 2026-08-08".</p>
+</li>
+</ol>
+<p>WHAT THIS DOES AND DOES NOT ESTABLISH. Scope-(a). It shows the probe's warrant
+for z = z_D in the decay channel is unsupported: the structural argument it
+cites does not reach that channel, the channel's own data provably cannot supply
+it, and the bean it cites as resolved is open. It does NOT show z = z_D is wrong
+for decay, does NOT derive the correct g, and does NOT adjudicate the convention.
+The discrepancy the probe reports may well survive a correct warrant.</p>
+<p>WHY IT IS NOT A ONE-LINE FIX, and why this is a bean rather than a PR. The
+probe's headline is an ARC TERMINUS for qou-cds1, stated as a negative ("all
+three places are measured-negative"). Removing the forcing does not just edit a
+docstring -- it reopens whether g has freedom, which changes what the terminus
+claims. Deciding that is research, not editing, and it interacts with qou-n1dj's
+open question. Whoever takes it should decide the verdict first and edit second.</p>
+<p>FIRST STEP FOR WHOEVER TAKES THIS: re-read the probe's three-place decomposition
+with y_(1^3) free rather than 0, and determine whether the "measured-negative"
+conclusion survives. If it does, the fix is warrant-only (cite nothing for the
+cap, state g as a choice) and cheap. If it does not, the terminus is withdrawn
+and qou-cds1's arc is not closed.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>The mass-channel two-row cap transferred to the DECAY channel against its own
+source. Live, and it is a correctness question about convention D's scope (the
+D7 ruling), not about residual C.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<p>2026-11-15: moved under epic <code>qou-wxhi</code> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 44 Update (2026-11-15 — Owner Ruling <code>Q-WXHI-1 = 1</code>, PR <code>litlfred/qou#8058</code>)</h2>
+<ul>
+<li><strong>Ruling executed (<code>Q-WXHI-1 = 1</code>)</strong>: Parameterized <code>computations/qbeta/qbeta_d_frame_terminus_probe.py</code> across three explicit D-frame relaxation regimes withouthardcoding a fibre dimension $N$:
+<ol>
+<li><strong>Regime 1 (1-parameter Ocneanu Markov curve $Y_\lambda(z)$)</strong>: $g(z) = (2 q z - q^2 + 1)/(q^2 + 1)$ reaches $g_{\text{req}} = 0.8891258104$ at $z_{\text{req}} = 0.9985003026 \in (z_D, q)$, where $Y_{(1^3)}(z_{\text{req}}) = -0.0141306962 &#x3C; 0$ violates weight positivity ($Y_{(1^3)}(z) &#x3C; 0$ on all of $(z_D, q)$). Weight positivity ($Y_\lambda \ge 0$) + non-triviality ($Y_{(2,1)} > 0$) restricts $z \in (-1/q, z_D]$, capping $g(z) \le g(z_D) = 0.5054042265 &#x3C; g_{\text{req}}$.</li>
+<li><strong>Regime 2 (1-parameter affine slice at fixed $y_{(2,1)}(z_D) = 1/[2]_q^2$)</strong>: $g(t) = g(z_D) - 2t \le g(z_D)$ for all $t = y_{(1^3)} \ge 0$ ($t_{\text{req}} = -0.1918607920 &#x3C; 0$).</li>
+<li><strong>Regime 3 (general 2-simplex abandoning both $z = z_D$ and the Ocneanu Markov relation)</strong>: feasible for $t = y_{(1^3)} \in [0, 0.0554370948]$.</li>
+</ol>
+</li>
+<li>Regenerated <code>computations/qbeta/qbeta-d-frame-terminus.witness.json</code> (<code>4/4</code> assertions pass, <code>0</code> raw float64s).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8058"><code>litlfred/qou#8058</code></a> (<code>cc8046889bb857a933d60f20c74e29d4c8739d8a</code>). Status kept <code>in-progress</code> pending PR merge.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab).</p>
+
+</section>
+</body>
+</html>

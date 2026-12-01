@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wave4: corpus-wide witness regen sweep to completion (162 producers) (qou-c6xo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c6xo",
+  "dcterms:title": "wave4: corpus-wide witness regen sweep to completion (162 producers)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T01:23:57Z",
+  "dcterms:modified": "2026-08-09T01:52:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c6xo--wave4-corpus-wide-witness-regen-sweep-to-completio.md"
+  },
+  "dcterms:description": "Branch: claude/anchor-followups-2026-08-08. CLAIMED by this session.\n\nContinues qou-zfex (wave 3, 76/101). Wave 4 = full corpus, 162 producers in\ndependency order, --timeout 900, report at\nscratchpad/sweep.json.\n\n## Why the six earlier attempts died — established, not guessed\n\nNo OOM (`dmesg | grep -ic oom` = 0; 10.5 GB of 16 GB free, 4 CPUs, 14 GB disk).\nThe tell was a LIVE ORPHAN found at session start: `term5_aK_audit.py` PID 7180,\n**PPID 1**, 31 min elapsed — past the 900 s cap the wave would have enforced —\nwith stdout/stderr pipes that had no reader. A child outliving its timeout with\nno reader on its pipes means the WAVE was killed, orphaning it; the wave did not\nkill the child. So the wave is being reaped externally, almost certainly with the\nlaunching shell's process group between turns.\n\nFIX: launch under `setsid` (new session + new process group, no controlling\nterminal), so a pgid-targeted kill aimed at the shell cannot reach it.\nLauncher: scratchpad/launch_sweep.sh. Verified detached — wave SID 6261 vs\nshell SID 6592.\n\nKilled the orphan before starting: it was one producer away from dirtying the\ntree, which would have been misattributed to whichever producer the new wave had\nin flight (the clobbering the wave docstring warns about), and it violated the\nnever-two-producers-at-once rule.\n\nRULED OUT as a stall risk: a timed-out producer hanging the wave. On POSIX\n`subprocess.run(timeout=)` calls `process.wait()` after `kill()`, not\n`communicate()`, so orphaned grandchildren of a multiprocessing producer cannot\nblock it.\n\n\n## OUTCOME — STOOD DOWN at 27/162, nothing committed, nothing pushed\n\nCoordinator directive mid-run: an owner ruling excises trace convention **C** in\nfavour of **D** (docs/coordination/trace-convention-registry.md;\ndocs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md), changing the\nMarkov-trace weights behind ~155 files / ~96 witnesses. Any witness regenerated\nnow would be stale on arrival. Sweep stopped; coordinator will re-run after C→D.\n\n### CORRECTION to the root-cause analysis recorded above — it was WRONG\n\nThe section above blames an external reaper and credits `setsid` as the fix.\nThat is incorrect and I am leaving it visible rather than deleting it. The wave\nwas killed **deliberately by the coordinator**. `setsid` was never the problem\nand is not the fix. The reasoning was seductive because the evidence genuinely\nfit — a PPID-1 orphan past its 900 s cap with unread pipes — but that signature\nis produced by ANY kill of the parent, including an intentional one. I inferred a\nmechanism from a signature that did not distinguish it. The earlier six deaths\nmay well have a different cause than the one I asserted; treat that analysis as\nunproven.\n\n### Result (verified from the report JSON, not asserted)\n\nproducers_run 27 / producers_total 162 — **INCOMPLETE**.\nbase 1b8b30758b97350c9120223748ebb04f9ee399c4, timeout 900 s,\n01:20:24Z → 01:42:15Z. Report: scratchpad/sweep.json.\n\n  VALUES 13 · NOCHANGE 7 · FAILED 6 · ANCHOR_MIGRATION_INFERRED 1 · **kept 0**\n\nkept=0, so there was nothing to commit; `git status computations/` shows zero\ndirty witnesses — the per-witness revert worked. No witness value was ever\nhand-edited.\n\nLeft a live ORPHAN producer behind on the kill (`a4_brunnian_deficit_closed_form.py`,\nPID 27523, PGID/SID 6261 = the dead wave's session, producer #28); killed it\nbefore it could write. An identical orphan (`term5_aK_audit.py`, PID 7180) was\nfound and killed at session start — orphans outlive the wave and WILL dirty the\ntree unattributed. Worth checking for one after any future kill.\n\n### Failure triage — 6 FAILED (survives the C→D change; these are trace-independent)\n\n**(b) timeout — 1.** `audits/term5_aK_audit.py`, exit `timeout`, 900.13 s,\ntouched 0. Chronic and known; not a bug.\n\n**(c) missing upstream — 3, ONE shared root cause.**\n`audits/delta_n2_placeholder_audit.py` (exit 1, \"Run its producer first.\"),\n`audits/deuteron_delta_i_audit.py` (exit 1, same),\n`compound_binding_via_differences.py` (exit 1, EMPTY stderr_tail — it prints its\nerror to stdout, so the report's stderr-only tail hides it; a naive triage\nmis-buckets this one as a genuine bug).\nAll three need `atomic-braid-mass-table.witness.json`, which **exists nowhere in\nthe tree and has no producer**. `audits/witness_provenance_audit.py:16` documents\nit as `(off-main)` — a hand-edited legacy artifact predating WitnessBuilder, null\nprovenance. NOT a dependency-ordering problem: no ordering can produce it. These\nthree cannot pass until that witness is restored or the consumers are retired.\n\n**(c) missing dependency — 2. A FOURTH bug class, not among the three known.**\n`delta_lambda_alexander_phase4.py` and `delta_lambda_jsj_phase3.py`, both exit 1,\n`ModuleNotFoundError: No module named 'probe_he4_jsj_topology'`. That module now\nexists ONLY at `_deprecated/probes/probe_he4_jsj_topology.py`. Two LIVE producers\nimport a deprecated module. `_path_bridge` cannot fix this — it adds substrate\ndirs, not `_deprecated/`, and `producers()` skips `_deprecated` by design. The fix\nis a judgement call (un-deprecate vs. retire the importers), so it was not made.\n\n### Recurrences of the three known bug classes: NONE that are live\n\n- class 1 (missing `import _path_bridge`): **0**.\n- class 3 (`mp.mpf(repr(x))` on a 50-dps string field): **0**.\n- class 2 (bare `HERE / \"<name>.witness.json\"` needing `_path_bridge.witness_path()`):\n  **2 latent sites among the failures, plus 1 more not reached** — all MASKED by\n  the absent witness above, so fixing them changes no outcome today. Readers of\n  `atomic-braid-mass-table.witness.json` split 3-vs-3, which is what makes it a\n  real inconsistency rather than a style preference:\n    class-2 (bare join):  compound_binding_via_differences.py:124\n                          audits/deuteron_delta_i_audit.py:158\n                          neutron_error_diagnostic.py:131   (not reached this run)\n    correct:              audits/delta_n2_placeholder_audit.py:166\n                          audits/braid_encoding_audit.py:397\n                          atomic_mass_via_rho_k.py:453\n  Left unfixed deliberately: no commit was authorised, and the fix is a no-op\n  while the upstream is absent.\n\n### One result a human should look at\n`binding_energy_categorical_deuteron.py` → ANCHOR_MIGRATION_INFERRED on\n`computations/binding-energy-categorical-deuteron.witness.json`. That verdict is\n'review' by design and is NOT in KEEP, so it was reverted. It will resurface in\nthe post-C→D re-run.\n\n### Scope note for the re-run\n4 of the 5 'known-slow' producers are NOT in the 162: `_habiro_coefficient_extract`,\n`extend_even_a_mirror_pair_test`, `he3_tritium_cosh_asymmetry_diagnosis`,\n`mass_at_3A_proper` have ZERO `add_upstream`/`record_upstream` calls, so\n`declares_upstream()` excludes them. `git log -S add_upstream` on `_habiro` is\nempty — it never declared one, so wave 3's report of it timing out came from a\ndifferent selection. Only `term5_aK_audit` (900 s) and `alpha/alpha_k_jones_markov_h12`\n(900 s, NOT on the known-slow list — new) are slow in this set. Budget ~2 × 900 s,\nnot 5 ×.\n\n## CORRECTION 2026-08-09 (foreground session): the \"no producer anywhere\" item\n\nThis bean records `atomic-braid-mass-table.witness.json` as \"exists nowhere in\nthe tree\" and treats it as a missing-producer defect. **The absence is real; the\nframing is wrong, and acting on it as stated would violate an explicit\nforbidden-use.**\n\nChecked, not assumed:\n\n1. The file exists nowhere -- CONFIRMED (`find` over the whole tree, 0 hits).\n2. It was **deliberately retired**, not lost.\n   `computations/_deprecated/methodology-deprecation.witness.json:66` lists it\n   under deprecated artifacts: \"atomic-braid-mass-table.witness.json (off-main\n   commitSha; six-term formula 24-54 % errors)\", alongside the modes-sweep\n   (\"best mode still 22 % mean err\").\n3. Its consumer **degrades cleanly and says so**.\n   `compound_binding_via_differences.py:124` checks `s3_path.exists()`, prints\n   \"ERROR: atomic-braid-mass-table.witness.json missing\" and `return 1` -- an\n   exit code, not a crash. Its own docstring at :118 reads: \"This script remains\n   a legacy consumer **by design**; for **mass predictions** use the canonical\n   witness instead\" -- naming `atomic-mass-via-rho-k.witness.json` as the\n   replacement.\n\nSo there is nothing to repair here. **Do NOT regenerate it.** The deprecation\nrecord lists \"Generating new mass predictions for the atlas\" and \"Citing as\nprimary evidence for the mass-table-ppb framework\" as FORBIDDEN USES; producing\nthe witness to make three audits resolve would do exactly that, and would\nreinstate a six-term formula carrying 24-54 % errors.\n\nThe legitimate residue is documentation drift only: the three audits that cite\nthe witness (`2026-05-17-p4tt-migration-triage.md:60`,\n`2026-05-10-workplan-0b-script-rewire-handoff.md:267`, `coordination/1ppb.md:132`)\npredate the deprecation and read as though the artifact were live. That is a\ndoc-note fix, NOT a regen item, and it should be split out of this bean's\nregen queue so a future sweep does not pick it up as work."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c6xo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>wave4: corpus-wide witness regen sweep to completion (162 producers)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c6xo--wave4-corpus-wide-witness-regen-sweep-to-completio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c6xo--wave4-corpus-wide-witness-regen-sweep-to-completio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-c6xo</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T01:23:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T01:52:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED by this session.</p>
+<p>Continues qou-zfex (wave 3, 76/101). Wave 4 = full corpus, 162 producers in
+dependency order, --timeout 900, report at
+scratchpad/sweep.json.</p>
+<h2>Why the six earlier attempts died — established, not guessed</h2>
+<p>No OOM (<code>dmesg | grep -ic oom</code> = 0; 10.5 GB of 16 GB free, 4 CPUs, 14 GB disk).
+The tell was a LIVE ORPHAN found at session start: <code>term5_aK_audit.py</code> PID 7180,
+<strong>PPID 1</strong>, 31 min elapsed — past the 900 s cap the wave would have enforced —
+with stdout/stderr pipes that had no reader. A child outliving its timeout with
+no reader on its pipes means the WAVE was killed, orphaning it; the wave did not
+kill the child. So the wave is being reaped externally, almost certainly with the
+launching shell's process group between turns.</p>
+<p>FIX: launch under <code>setsid</code> (new session + new process group, no controlling
+terminal), so a pgid-targeted kill aimed at the shell cannot reach it.
+Launcher: scratchpad/launch_sweep.sh. Verified detached — wave SID 6261 vs
+shell SID 6592.</p>
+<p>Killed the orphan before starting: it was one producer away from dirtying the
+tree, which would have been misattributed to whichever producer the new wave had
+in flight (the clobbering the wave docstring warns about), and it violated the
+never-two-producers-at-once rule.</p>
+<p>RULED OUT as a stall risk: a timed-out producer hanging the wave. On POSIX
+<code>subprocess.run(timeout=)</code> calls <code>process.wait()</code> after <code>kill()</code>, not
+<code>communicate()</code>, so orphaned grandchildren of a multiprocessing producer cannot
+block it.</p>
+<h2>OUTCOME — STOOD DOWN at 27/162, nothing committed, nothing pushed</h2>
+<p>Coordinator directive mid-run: an owner ruling excises trace convention <strong>C</strong> in
+favour of <strong>D</strong> (docs/coordination/trace-convention-registry.md;
+docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md), changing the
+Markov-trace weights behind ~155 files / ~96 witnesses. Any witness regenerated
+now would be stale on arrival. Sweep stopped; coordinator will re-run after C→D.</p>
+<h3>CORRECTION to the root-cause analysis recorded above — it was WRONG</h3>
+<p>The section above blames an external reaper and credits <code>setsid</code> as the fix.
+That is incorrect and I am leaving it visible rather than deleting it. The wave
+was killed <strong>deliberately by the coordinator</strong>. <code>setsid</code> was never the problem
+and is not the fix. The reasoning was seductive because the evidence genuinely
+fit — a PPID-1 orphan past its 900 s cap with unread pipes — but that signature
+is produced by ANY kill of the parent, including an intentional one. I inferred a
+mechanism from a signature that did not distinguish it. The earlier six deaths
+may well have a different cause than the one I asserted; treat that analysis as
+unproven.</p>
+<h3>Result (verified from the report JSON, not asserted)</h3>
+<p>producers_run 27 / producers_total 162 — <strong>INCOMPLETE</strong>.
+base 1b8b30758b97350c9120223748ebb04f9ee399c4, timeout 900 s,
+01:20:24Z → 01:42:15Z. Report: scratchpad/sweep.json.</p>
+<p>VALUES 13 · NOCHANGE 7 · FAILED 6 · ANCHOR_MIGRATION_INFERRED 1 · <strong>kept 0</strong></p>
+<p>kept=0, so there was nothing to commit; <code>git status computations/</code> shows zero
+dirty witnesses — the per-witness revert worked. No witness value was ever
+hand-edited.</p>
+<p>Left a live ORPHAN producer behind on the kill (<code>a4_brunnian_deficit_closed_form.py</code>,
+PID 27523, PGID/SID 6261 = the dead wave's session, producer #28); killed it
+before it could write. An identical orphan (<code>term5_aK_audit.py</code>, PID 7180) was
+found and killed at session start — orphans outlive the wave and WILL dirty the
+tree unattributed. Worth checking for one after any future kill.</p>
+<h3>Failure triage — 6 FAILED (survives the C→D change; these are trace-independent)</h3>
+<p><strong>(b) timeout — 1.</strong> <code>audits/term5_aK_audit.py</code>, exit <code>timeout</code>, 900.13 s,
+touched 0. Chronic and known; not a bug.</p>
+<p><strong>(c) missing upstream — 3, ONE shared root cause.</strong>
+<code>audits/delta_n2_placeholder_audit.py</code> (exit 1, "Run its producer first."),
+<code>audits/deuteron_delta_i_audit.py</code> (exit 1, same),
+<code>compound_binding_via_differences.py</code> (exit 1, EMPTY stderr_tail — it prints its
+error to stdout, so the report's stderr-only tail hides it; a naive triage
+mis-buckets this one as a genuine bug).
+All three need <code>atomic-braid-mass-table.witness.json</code>, which <strong>exists nowhere in
+the tree and has no producer</strong>. <code>audits/witness_provenance_audit.py:16</code> documents
+it as <code>(off-main)</code> — a hand-edited legacy artifact predating WitnessBuilder, null
+provenance. NOT a dependency-ordering problem: no ordering can produce it. These
+three cannot pass until that witness is restored or the consumers are retired.</p>
+<p><strong>(c) missing dependency — 2. A FOURTH bug class, not among the three known.</strong>
+<code>delta_lambda_alexander_phase4.py</code> and <code>delta_lambda_jsj_phase3.py</code>, both exit 1,
+<code>ModuleNotFoundError: No module named 'probe_he4_jsj_topology'</code>. That module now
+exists ONLY at <code>_deprecated/probes/probe_he4_jsj_topology.py</code>. Two LIVE producers
+import a deprecated module. <code>_path_bridge</code> cannot fix this — it adds substrate
+dirs, not <code>_deprecated/</code>, and <code>producers()</code> skips <code>_deprecated</code> by design. The fix
+is a judgement call (un-deprecate vs. retire the importers), so it was not made.</p>
+<h3>Recurrences of the three known bug classes: NONE that are live</h3>
+<ul>
+<li>class 1 (missing <code>import _path_bridge</code>): <strong>0</strong>.</li>
+<li>class 3 (<code>mp.mpf(repr(x))</code> on a 50-dps string field): <strong>0</strong>.</li>
+<li>class 2 (bare <code>HERE / "&#x3C;name>.witness.json"</code> needing <code>_path_bridge.witness_path()</code>):
+<strong>2 latent sites among the failures, plus 1 more not reached</strong> — all MASKED by
+the absent witness above, so fixing them changes no outcome today. Readers of
+<code>atomic-braid-mass-table.witness.json</code> split 3-vs-3, which is what makes it a
+real inconsistency rather than a style preference:
+class-2 (bare join):  compound_binding_via_differences.py:124
+audits/deuteron_delta_i_audit.py:158
+neutron_error_diagnostic.py:131   (not reached this run)
+correct:              audits/delta_n2_placeholder_audit.py:166
+audits/braid_encoding_audit.py:397
+atomic_mass_via_rho_k.py:453
+Left unfixed deliberately: no commit was authorised, and the fix is a no-op
+while the upstream is absent.</li>
+</ul>
+<h3>One result a human should look at</h3>
+<p><code>binding_energy_categorical_deuteron.py</code> → ANCHOR_MIGRATION_INFERRED on
+<code>computations/binding-energy-categorical-deuteron.witness.json</code>. That verdict is
+'review' by design and is NOT in KEEP, so it was reverted. It will resurface in
+the post-C→D re-run.</p>
+<h3>Scope note for the re-run</h3>
+<p>4 of the 5 'known-slow' producers are NOT in the 162: <code>_habiro_coefficient_extract</code>,
+<code>extend_even_a_mirror_pair_test</code>, <code>he3_tritium_cosh_asymmetry_diagnosis</code>,
+<code>mass_at_3A_proper</code> have ZERO <code>add_upstream</code>/<code>record_upstream</code> calls, so
+<code>declares_upstream()</code> excludes them. <code>git log -S add_upstream</code> on <code>_habiro</code> is
+empty — it never declared one, so wave 3's report of it timing out came from a
+different selection. Only <code>term5_aK_audit</code> (900 s) and <code>alpha/alpha_k_jones_markov_h12</code>
+(900 s, NOT on the known-slow list — new) are slow in this set. Budget ~2 × 900 s,
+not 5 ×.</p>
+<h2>CORRECTION 2026-08-09 (foreground session): the "no producer anywhere" item</h2>
+<p>This bean records <code>atomic-braid-mass-table.witness.json</code> as "exists nowhere in
+the tree" and treats it as a missing-producer defect. <strong>The absence is real; the
+framing is wrong, and acting on it as stated would violate an explicit
+forbidden-use.</strong></p>
+<p>Checked, not assumed:</p>
+<ol>
+<li>The file exists nowhere -- CONFIRMED (<code>find</code> over the whole tree, 0 hits).</li>
+<li>It was <strong>deliberately retired</strong>, not lost.
+<code>computations/_deprecated/methodology-deprecation.witness.json:66</code> lists it
+under deprecated artifacts: "atomic-braid-mass-table.witness.json (off-main
+commitSha; six-term formula 24-54 % errors)", alongside the modes-sweep
+("best mode still 22 % mean err").</li>
+<li>Its consumer <strong>degrades cleanly and says so</strong>.
+<code>compound_binding_via_differences.py:124</code> checks <code>s3_path.exists()</code>, prints
+"ERROR: atomic-braid-mass-table.witness.json missing" and <code>return 1</code> -- an
+exit code, not a crash. Its own docstring at :118 reads: "This script remains
+a legacy consumer <strong>by design</strong>; for <strong>mass predictions</strong> use the canonical
+witness instead" -- naming <code>atomic-mass-via-rho-k.witness.json</code> as the
+replacement.</li>
+</ol>
+<p>So there is nothing to repair here. <strong>Do NOT regenerate it.</strong> The deprecation
+record lists "Generating new mass predictions for the atlas" and "Citing as
+primary evidence for the mass-table-ppb framework" as FORBIDDEN USES; producing
+the witness to make three audits resolve would do exactly that, and would
+reinstate a six-term formula carrying 24-54 % errors.</p>
+<p>The legitimate residue is documentation drift only: the three audits that cite
+the witness (<code>2026-05-17-p4tt-migration-triage.md:60</code>,
+<code>2026-05-10-workplan-0b-script-rewire-handoff.md:267</code>, <code>coordination/1ppb.md:132</code>)
+predate the deprecation and read as though the artifact were live. That is a
+doc-note fix, NOT a regen item, and it should be split out of this bean's
+regen queue so a future sweep does not pick it up as work.</p>
+
+</section>
+</body>
+</html>

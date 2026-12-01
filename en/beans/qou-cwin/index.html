@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIGRATION: express the Q_beta c_k ladder in h = q - 1/q instead of u = b*hbar_q^2 (qou-cwin)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cwin",
+  "dcterms:title": "MIGRATION: express the Q_beta c_k ladder in h = q - 1/q instead of u = b*hbar_q^2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-16T12:45:00Z",
+  "dcterms:modified": "2026-08-18T05:39:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cwin--migration-express-the-q-beta-c-k-ladder-in-h-q-1q.md"
+  },
+  "dcterms:description": "Owner-authorised 2026-08-16: *\"bean up and start = express the ladder in h\"*.\nParent: `qou-cds1` (S1 of the convention ruling). Evidence for the decision is\non PR #5210.\n\n## Why (the reasons that survived measurement)\n\n- **Analyticity.** `u ~ h^2`, so reverting `u -> h` needs `sqrt(u)` and the\n  ladder is non-analytic at `u = 0` (corpus:\n  `qbeta_ck_from_operator_markov_trace_probe`). In `h` the same function is a\n  genuine power series: measured, `cos(alpha - u/2) = 1 + 0*s - s^2/8 +\n  ((1-sqrt3)/8)s^3 + ...` with `s = q-1`, integer powers throughout.\n- **Expressiveness.** Odd-order content is half-integer in `u` and therefore\n  structurally unrepresentable there. In `h` it is an ordinary rung. Note\n  `s^1 = 0` exactly, so the h-frame has no linear rung -- the `u^1` rung\n  (`a_1 = -sqrt(3)/12`) is an artifact of expanding in a squared variable.\n- **Literature alignment.** The Ohtsuki series is a power series in `q - 1`\n  with integral coefficients (Lawrence conj., Rozansky proof); the Habiro ring\n  is described as analytic functions at roots of unity.\n- **Channel consistency.** alpha_EM's Habiro element is ALREADY written in h:\n  `[2]_q * (1 - h^2 * a)`. Q_beta is the odd channel out.\n\n## Why NOT (measured, and it must not be over-sold)\n\n**The reframe does not fix anchor-instability.** Tested at matched\nmagnification (`h^k` chosen so `h^k ~ u^3`) in\n`qbeta_h_vs_u_frame_stability_probe`:\n\n    frame       proton         muon      rel swing\n      u^3    -2.069343    -2.020200      2.3748%\n      h^9    -1.676039    -1.636236      2.3748%\n    residual R                           2.3747%\n\nIdentical to five significant figures; the variables' own swings are ~1e-6.\nThe instability is in the RESIDUAL, not the coordinate. This refuted a\nhypothesis I had put in writing (that half-integer leakage drives the drift) --\nscope-(a), as the explanation of THIS drift at THESE anchors.\n\n**Cost: ~3x the rungs** for equal precision (7.2 -> 22.1 for 1e-15). It is\n3.045x rather than 2x because `u = 0.195 h^2`, and that prefactor costs about\nas much as an extra power at these magnitudes.\n\nSo this migration is **hygiene and expressiveness, not a fix.** Do not\ndescribe it as one in any PR, witness, or content block.\n\n## Blast radius\n\nEvery `c_k`-derived statement is u-frame and becomes a different number:\n`c_2`, `c_3`, `c_4...`, `S_leak = c_3 + Vol(4_1)`, `q*_S`,\n`c_3^even = -Vol(4_1)`, `[3]_q/25`, `J - hbar^2`. Plus AGENTS.md's truncation\nrule `N >= log10(1/eps)/2.07 - 1`, whose `2.07` is `-log10(u)`.\n\n## Ordered plan\n\n**T0 (FIRST, before any number moves) -- make the frame DECLARABLE.**\nAdd a `ladder_frame: \"u\" | \"h\"` field to every c_k-bearing witness and require\nit. This is the lesson from the convention C->D campaign, learned the hard\nway: PR #5210's own `--impact-vs-main` had to report *\"0 of 12 declare\n`markov_convention`, so the count is a lower bound.\"* A migration whose\nartifacts do not declare their frame cannot be measured, only guessed at. Do\nNOT skip this step to get to the interesting part.\n\n**T1** -- extract the h-frame rungs at both anchors; establish the h-ladder as\na computed object with a witness, alongside (not replacing) the u-ladder.\n\n**T2** -- registry: record the frame on every c_k row; pair with `qou-f09n`'s\n`c_2` / `\\tilde c_2` naming so a reader can tell which coefficient in which\nframe.\n\n**T3** -- re-derive the truncation-order rule in h and correct AGENTS.md\nline 1062. Owner sign-off required (STRICT banner, contested channel).\n\n**T4** -- downstream content blocks. NOT started without owner sign-off:\nchanges published statements.\n\n## Discipline\n\nThe anti-fit rules are unchanged. A rung obtained by matching a target is a\nfit regardless of which variable it is written in. `alpha` remains un-derived\nin both frames and this migration does not change that.\n\n---\n\n## T0.5 VERIFIED (2026-08-16) — and it re-scopes this migration substantially\n\n#5187's claim was flagged by the coordination sweep as \"worth reconciling\nbefore T1\". Checked. **It is confirmed, and it is stronger than stated.**\n\n### `c_4..c_7` are not zero — they are never computed\n\n`qbeta_ck_cache.py:139-146` extracts recursively:\n\n    for k in range(3, 8):\n        ratio_m1 = Q_codata / Q_prev - 1\n        if abs(ratio_m1) < EPS_RESIDUAL: break\n        ck_extracted = ratio_m1 / u ** k\n        Q_next = Q_prev * (1 + ck_extracted * u ** k)\n\n`Q_next = Q_prev * (1 + ratio_m1) = Q_prev * (Q_codata/Q_prev) = Q_codata`\n**exactly**. So `c_3` absorbs the entire residual by construction and the\nguard fires immediately. Run output, verbatim:\n\n    c_3 (extracted) =   -974.4318877\n    c_4: residual below compute precision (0.00e+00) — ladder converged\n\nResidual **exactly** `0.00e+00`. The `structural_candidates` entries for\nk = 4,5,6,7 (`c_3*b^4`, `-(b^2+1/2)`, `c_3^2*b^2`, `c_3^3 = -8`) are\n**unreachable dead code** — nothing is ever compared against them.\n\n### So the \"ladder\" has ONE extracted rung\n\n`c_2 = -1` is hardcoded and `c_3` is defined to make the product exact. That\nis a two-parameter model fitted through one point, not a convergent series.\n\n**This contradicts AGENTS.md line 1062**, which describes the ladder as *\"a\nconvergent series; N is the truncation order chosen by target precision\n(N >= log10(1/eps)/2.07 - 1)\"*. There is no truncation order to choose: the\nladder terminates at k=3 by construction, at every anchor, always.\n\nTo its credit the producer is honest in its own output — it labels `c_3+` as\n*\"extracted from Q_codata, CIRCULAR & q0-dependent ... NOT a prediction.\nNever counts toward a 100x/1x pass.\"* The defect is that the AGENTS.md\nframing does not match the producer.\n\n### Second finding: the producer is ALREADY convention D\n\n`qbeta_ck_cache.py:85` is `z = q**3 / (q**2 + 1)` — convention D. So its\ncommitted `c_3 = -974.43` is a D-frame value already on main, while\nAGENTS.md and the registry still carry the C-frame `c_3 ~ -2.07`. Those are\nnot competing measurements; they are the same quantity in two frames, and\nonly one of them is what the producer now emits.\n\n## Consequence: RE-SCOPE\n\n| justification | status after T0.5 |\n|---|---|\n| Analyticity in h | **stands** |\n| Ohtsuki / Habiro literature alignment | **stands** |\n| alpha_EM channel consistency | **stands** |\n| **Odd rungs become representable** | **VOID** — there are no higher rungs to represent |\n| Churn across `c_4...` | **VOID** — those values do not exist |\n\nThe migration is now materially smaller than advertised: it touches `c_2`,\n`c_3`, and the framing, not a tower. **The siblings told to expect `c_4...`\nchurn must be re-briefed** — that list was wrong, and it was my broadcast.\n\nThe strongest remaining reason to do it is no longer expressiveness. It is\nthat the h-frame makes the ladder's actual shape legible: a one-rung exact\ninterpolation is easier to recognise as such when it is not dressed as a\ntruncated series in a variable chosen to make it converge fast.\n\n## New follow-ups this surfaced\n\n- **AGENTS.md line 1062 is wrong on a second count** (beyond `qou-f09n`'s\n  \"PROVED Taylor-exact\"): the convergent-series / truncation-order framing\n  does not describe the producer. Owner sign-off needed — STRICT banner.\n- **`qbeta_ck_cache.py` emits 11 raw float64 fields** (the run warns:\n  `.assertions[0].computed/expected/tolerance`,\n  `.data.rows[*].err_ppb_after_this_rung`, `structural_candidates[*].err_pct`).\n  Pre-existing, not mine, worth its own bean.\n\n## Reconciled with main's red-team (e83e83ac9) — two extractors, both findings right\n\nMain landed an adversarial audit of the same ladder (bean `qou-cds1`) while\nthis branch was working. It says *\"c_6/c_7 imposed in extraction\n(self-consistency); c_8 pattern breaks\"*, which appears to contradict T0.5's\n\"c_4..c_7 are never computed\". Both are correct; there are **two** extractors:\n\n| producer | form | c_4+ |\n|---|---|---|\n| `qbeta_ck_cache.py` | greedy sequential, `Q_next = Q_prev(1 + c_k u^k)` | **never computed** — the loop breaks (T0.5; Lean-proved in `GreedyLadderTermination.lean`) |\n| `qbeta_ck_extraction_precision_floor.py` | product `R(u) = prod_k (1 + c_k u^k)` | **computed, but pure noise** |\n\nThe second carries a good bound worth citing rather than re-deriving:\n`sigma(c_k) = sigma_R / u^k` with `sigma_R ~ 6e-7` the AME relative precision\non Q_beta. Since `u^3 ~ 6.2e-7 ~ sigma_R`, `c_3` sits exactly AT the noise\nfloor and `c_4` (`u^4 ~ 5.3e-9`) is far below it. Only `c_2` (~0.8%) and\n`c_3` (~48%, marginal) are data-determined.\n\nSo the two findings are complementary, not competing: **structurally** the\ngreedy ladder cannot have a c_4 (proved), and **statistically** a product-form\nc_4 could not be measured even if it did.\n\n### An over-claim NOT made here, recorded so nobody makes it later\n\n`sigma(c_k) = sigma_R / h^k` with `h > u` gives every h-rung a bigger lever and\na smaller sigma than its u-index counterpart. It is tempting to read that as\n\"more rungs clear the noise floor in h\", i.e. the h frame extracting more\ninformation. **That is wrong.** There is ONE measured scalar (Q_beta), so one\ncombination is determined no matter the coordinate. Changing variables\nre-conditions the coefficients; it does not create information. The correct\nstatement is only that the h rungs are better *conditioned* per index.\n\nThis matters because it would have been the strongest-sounding argument for\nthe migration, and it is unsound.\n\n\n## T2 DONE (2026-08-16, PR #5258) — Lean first, then the registry\n\nPer the owner's 'go carefully. lean formalize and prove first', the theorem was\nwritten BEFORE the registry rows it justifies, so the naming rests on a proof\nrather than on a symbolic run.\n\nLean (both sorry-free, lean-direct exit 0, #print axioms clean on all 12 decls):\n  LadderFrameChange.lean          T1, generic Field  (4 theorems)\n  LadderCoeffNormalisation.lean   T2, R per §7c      (8 declarations)\n\nRegistry:\n  §2   c-tilde_k and c_2^even rows added\n  §9i  new subsection: theorem + three-way table + withdrawn contradiction\n  §3   FRAME DECLARATION, not a frame column -- every rung is u-frame and\n       factor-normalised, so a column repeating that 7x carries no information.\n       Replaced by the discipline: any row in a different frame or\n       normalisation must say so in its own cell.\n  notation-collisions.md   c_k / c-tilde_k / c_k^even split at the lookup point\n\nVerification: ck_dk_registry_validate.py OK (wired rungs ['2'], flip-flop guard\nsatisfied).  Content validate exit 0, 4 pre-existing warnings, none on the\ntouched block -- and the block IS in the chapter manifest (notation.ts:37), so\nthe render/AST gate genuinely covered it.\n\nRETRACTED mid-task: I briefly cited 'bun run render-latex.ts <block>' as a\npipeline render.  It validated nothing -- that module exits 0 on no arguments\nAND on a nonexistent path.  Caught by testing the negative controls before\nrecording the pass.  The real gate is scripts/run-validate.ts.\n\n## Remaining\n\nT3 (AGENTS.md line 1062) and T4 (downstream content blocks in F/h coordinate)\nboth need OWNER SIGN-OFF and are deliberately not started.\n\n\n## T3 + T4 DONE (2026-08-16, owner-authorised 'go t3 t4')\n\nT3 -- AGENTS.md line 1062 banner corrected.  Three claims examined; the\ndetailed record and the retraction are in qou-f09n.  Headline: only ONE of the\ntwo halves the bean named was actually wrong ('PROVED'), 'Taylor-exact' is\nunder-specified rather than false, and a third figure I expected to be stale\nturned out to be a normalisation difference and was LEFT ALONE.\n\nT4 -- downstream content blocks.  Scope was measured, not assumed: 13 sites\nacross 10 files carry 'Taylor-exact' on c_2.  The T4 shape CHANGED as a result\nof the T3 finding: it is NOT 'replace Taylor-exact everywhere' (that would have\ndeleted a correct claim from 12 published statements).  It is:\n\n  * 8 sites carrying 'proved/PROVED' -> reworded to 'structural' (real defect)\n  * 2 bare-'Taylor-exact' seed sites -> which-series pointer added\n  * 3 sites LEFT deliberately:\n      - phi-b-bar-parity-interpretation.md:32 is correct as written, and its\n        2.375% swing matches my own measurement exactly\n      - complex-volume-ladder-intro.md:3 names a DIFFERENT series (the\n        fibre-level complex V(q)); I cannot verify its normalisation, so I did\n        not touch it\n      - q-beta-q-eq-one-shadow-gate-proof.md:25 'a Taylor-exact constant' --\n        referent not confirmed\n\nAlso FIXED two artifacts I had landed earlier the same session which carried\nthe now-retracted framing: notation-collisions.md and registry §9i both said\n'Taylor-exact is wrong'.  Both now say it is under-specified.\n\nFLAGGED, not fixed: qbeta-ck-truncation-canonical.ts says 'cross-anchor 2.98%'\nwhere the registry §9g anchor pair gives 2.3748% (proton-normalised).  Dated\n2026-05-31, so plausibly pre-re-pin -- but NOT verified, and I had just been\nwrong about a 'stale' percentage, so it is recorded as a named open item rather\nthan silently corrected.\n\n\n## The flagged 2.98% is RESOLVED (2026-08-16)\n\nIt was the one loose thread I named at the end of T4.  Answer: STALE, not\nmis-normalised -- and my first sharper theory about it was wrong.\n\n  extracted c_3 proton  -2.06934258\n  extracted c_3 muon    -2.02020024   <- current\n  superseded muon value -2.0097       <- what 2.98% was computed against\n\n  swing                        /|c_p|      /2\n  CURRENT                     2.3748%   2.4571%\n  STALE (pre-#1422 muon)      2.8803%   2.9801%   <- the corpus's 2.88% and 2.98%\n\nSo 2.88% and 2.98% are ONE stale gap under two normalisations, exactly like the\n3.47%/3.35% pair for the proton gap and exactly like c_2 vs c-tilde_2.  Third\ninstance of the same trap in this bean.\n\nWRONG TURN, recorded: I first identified -2.0097 as the candidate model\nJ_Hopf - hbar_q^2 = -2.00981718, because all three published percentages\nreproduced from it to 3 s.f.  A corpus grep killed it -- the corpus value is\n-2.00973976, a DIFFERENT object that agrees to four decimals (differs at\n7.7e-5), and one doc explicitly labels it 'muon-pin (stale, pre-#1422)'.  My\nORIGINAL 'plausibly pre-re-pin' flag was right and I talked myself out of it.\nThe coincidence is now an explicit assertion in the probe so the next reader\ndoes not repeat it.\n\nVERDICT UNCHANGED (scope-(a)): 2.3748% is smaller than 2.98% but still vast\nbeside 1e-50 compute precision, so c_3 stays a q0-dependent NEAR-MATCH.  No\ntier moves.\n\nLanded: new probe + witness (3/3), the canonical framing audit (correction\nbanner + the FACT B rule list), the red-team doc dated today (which had the\nCORRECT anchor pair but the STALE percentage), the truncation-canonical\nauthorNote and its block title, and the AGENTS.md clause.\n\n## Also fixed: a float64-padding regression I committed in T1\n\nThe precision preflight went RED on my OWN T1 witness.  qbeta_h_frame_rungs_probe\ndid float(c) on the exact Q(sqrt 3) coefficients and then re-promoted with\nmp.mpf, serializing 50 digits of a float64.  Same regression class I had fixed\nin charge_symmetric_coulomb_binding earlier this session, committed again three\ncommits later.  Fixed at the producer with sp.N(c, 60); padding 18 -> 13\n(= baseline), NEW 0.  The h^3 digits now diverge from the old ones at digit 17,\nconfirming the old tail was fabricated."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cwin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MIGRATION: express the Q_beta c_k ladder in h = q - 1/q instead of u = b*hbar_q^2</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cwin--migration-express-the-q-beta-c-k-ladder-in-h-q-1q.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cwin--migration-express-the-q-beta-c-k-ladder-in-h-q-1q.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cwin</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T12:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-18T05:39:54Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner-authorised 2026-08-16: <em>"bean up and start = express the ladder in h"</em>.
+Parent: <code>qou-cds1</code> (S1 of the convention ruling). Evidence for the decision is
+on PR #5210.</p>
+<h2>Why (the reasons that survived measurement)</h2>
+<ul>
+<li><strong>Analyticity.</strong> <code>u ~ h^2</code>, so reverting <code>u -> h</code> needs <code>sqrt(u)</code> and the
+ladder is non-analytic at <code>u = 0</code> (corpus:
+<code>qbeta_ck_from_operator_markov_trace_probe</code>). In <code>h</code> the same function is a
+genuine power series: measured, <code>cos(alpha - u/2) = 1 + 0*s - s^2/8 + ((1-sqrt3)/8)s^3 + ...</code> with <code>s = q-1</code>, integer powers throughout.</li>
+<li><strong>Expressiveness.</strong> Odd-order content is half-integer in <code>u</code> and therefore
+structurally unrepresentable there. In <code>h</code> it is an ordinary rung. Note
+<code>s^1 = 0</code> exactly, so the h-frame has no linear rung -- the <code>u^1</code> rung
+(<code>a_1 = -sqrt(3)/12</code>) is an artifact of expanding in a squared variable.</li>
+<li><strong>Literature alignment.</strong> The Ohtsuki series is a power series in <code>q - 1</code>
+with integral coefficients (Lawrence conj., Rozansky proof); the Habiro ring
+is described as analytic functions at roots of unity.</li>
+<li><strong>Channel consistency.</strong> alpha_EM's Habiro element is ALREADY written in h:
+<code>[2]_q * (1 - h^2 * a)</code>. Q_beta is the odd channel out.</li>
+</ul>
+<h2>Why NOT (measured, and it must not be over-sold)</h2>
+<p><strong>The reframe does not fix anchor-instability.</strong> Tested at matched
+magnification (<code>h^k</code> chosen so <code>h^k ~ u^3</code>) in
+<code>qbeta_h_vs_u_frame_stability_probe</code>:</p>
+<pre><code>frame       proton         muon      rel swing
+  u^3    -2.069343    -2.020200      2.3748%
+  h^9    -1.676039    -1.636236      2.3748%
+residual R                           2.3747%
+</code></pre>
+<p>Identical to five significant figures; the variables' own swings are ~1e-6.
+The instability is in the RESIDUAL, not the coordinate. This refuted a
+hypothesis I had put in writing (that half-integer leakage drives the drift) --
+scope-(a), as the explanation of THIS drift at THESE anchors.</p>
+<p><strong>Cost: ~3x the rungs</strong> for equal precision (7.2 -> 22.1 for 1e-15). It is
+3.045x rather than 2x because <code>u = 0.195 h^2</code>, and that prefactor costs about
+as much as an extra power at these magnitudes.</p>
+<p>So this migration is <strong>hygiene and expressiveness, not a fix.</strong> Do not
+describe it as one in any PR, witness, or content block.</p>
+<h2>Blast radius</h2>
+<p>Every <code>c_k</code>-derived statement is u-frame and becomes a different number:
+<code>c_2</code>, <code>c_3</code>, <code>c_4...</code>, <code>S_leak = c_3 + Vol(4_1)</code>, <code>q*_S</code>,
+<code>c_3^even = -Vol(4_1)</code>, <code>[3]_q/25</code>, <code>J - hbar^2</code>. Plus AGENTS.md's truncation
+rule <code>N >= log10(1/eps)/2.07 - 1</code>, whose <code>2.07</code> is <code>-log10(u)</code>.</p>
+<h2>Ordered plan</h2>
+<p><strong>T0 (FIRST, before any number moves) -- make the frame DECLARABLE.</strong>
+Add a <code>ladder_frame: "u" | "h"</code> field to every c_k-bearing witness and require
+it. This is the lesson from the convention C->D campaign, learned the hard
+way: PR #5210's own <code>--impact-vs-main</code> had to report <em>"0 of 12 declare
+<code>markov_convention</code>, so the count is a lower bound."</em> A migration whose
+artifacts do not declare their frame cannot be measured, only guessed at. Do
+NOT skip this step to get to the interesting part.</p>
+<p><strong>T1</strong> -- extract the h-frame rungs at both anchors; establish the h-ladder as
+a computed object with a witness, alongside (not replacing) the u-ladder.</p>
+<p><strong>T2</strong> -- registry: record the frame on every c_k row; pair with <code>qou-f09n</code>'s
+<code>c_2</code> / <code>\tilde c_2</code> naming so a reader can tell which coefficient in which
+frame.</p>
+<p><strong>T3</strong> -- re-derive the truncation-order rule in h and correct AGENTS.md
+line 1062. Owner sign-off required (STRICT banner, contested channel).</p>
+<p><strong>T4</strong> -- downstream content blocks. NOT started without owner sign-off:
+changes published statements.</p>
+<h2>Discipline</h2>
+<p>The anti-fit rules are unchanged. A rung obtained by matching a target is a
+fit regardless of which variable it is written in. <code>alpha</code> remains un-derived
+in both frames and this migration does not change that.</p>
+<hr>
+<h2>T0.5 VERIFIED (2026-08-16) — and it re-scopes this migration substantially</h2>
+<p>#5187's claim was flagged by the coordination sweep as "worth reconciling
+before T1". Checked. <strong>It is confirmed, and it is stronger than stated.</strong></p>
+<h3><code>c_4..c_7</code> are not zero — they are never computed</h3>
+<p><code>qbeta_ck_cache.py:139-146</code> extracts recursively:</p>
+<pre><code>for k in range(3, 8):
+    ratio_m1 = Q_codata / Q_prev - 1
+    if abs(ratio_m1) &#x3C; EPS_RESIDUAL: break
+    ck_extracted = ratio_m1 / u ** k
+    Q_next = Q_prev * (1 + ck_extracted * u ** k)
+</code></pre>
+<p><code>Q_next = Q_prev * (1 + ratio_m1) = Q_prev * (Q_codata/Q_prev) = Q_codata</code>
+<strong>exactly</strong>. So <code>c_3</code> absorbs the entire residual by construction and the
+guard fires immediately. Run output, verbatim:</p>
+<pre><code>c_3 (extracted) =   -974.4318877
+c_4: residual below compute precision (0.00e+00) — ladder converged
+</code></pre>
+<p>Residual <strong>exactly</strong> <code>0.00e+00</code>. The <code>structural_candidates</code> entries for
+k = 4,5,6,7 (<code>c_3*b^4</code>, <code>-(b^2+1/2)</code>, <code>c_3^2*b^2</code>, <code>c_3^3 = -8</code>) are
+<strong>unreachable dead code</strong> — nothing is ever compared against them.</p>
+<h3>So the "ladder" has ONE extracted rung</h3>
+<p><code>c_2 = -1</code> is hardcoded and <code>c_3</code> is defined to make the product exact. That
+is a two-parameter model fitted through one point, not a convergent series.</p>
+<p><strong>This contradicts AGENTS.md line 1062</strong>, which describes the ladder as <em>"a
+convergent series; N is the truncation order chosen by target precision
+(N >= log10(1/eps)/2.07 - 1)"</em>. There is no truncation order to choose: the
+ladder terminates at k=3 by construction, at every anchor, always.</p>
+<p>To its credit the producer is honest in its own output — it labels <code>c_3+</code> as
+<em>"extracted from Q_codata, CIRCULAR &#x26; q0-dependent ... NOT a prediction.
+Never counts toward a 100x/1x pass."</em> The defect is that the AGENTS.md
+framing does not match the producer.</p>
+<h3>Second finding: the producer is ALREADY convention D</h3>
+<p><code>qbeta_ck_cache.py:85</code> is <code>z = q**3 / (q**2 + 1)</code> — convention D. So its
+committed <code>c_3 = -974.43</code> is a D-frame value already on main, while
+AGENTS.md and the registry still carry the C-frame <code>c_3 ~ -2.07</code>. Those are
+not competing measurements; they are the same quantity in two frames, and
+only one of them is what the producer now emits.</p>
+<h2>Consequence: RE-SCOPE</h2>
+<table>
+<thead>
+<tr>
+<th>justification</th>
+<th>status after T0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analyticity in h</td>
+<td><strong>stands</strong></td>
+</tr>
+<tr>
+<td>Ohtsuki / Habiro literature alignment</td>
+<td><strong>stands</strong></td>
+</tr>
+<tr>
+<td>alpha_EM channel consistency</td>
+<td><strong>stands</strong></td>
+</tr>
+<tr>
+<td><strong>Odd rungs become representable</strong></td>
+<td><strong>VOID</strong> — there are no higher rungs to represent</td>
+</tr>
+<tr>
+<td>Churn across <code>c_4...</code></td>
+<td><strong>VOID</strong> — those values do not exist</td>
+</tr>
+</tbody>
+</table>
+<p>The migration is now materially smaller than advertised: it touches <code>c_2</code>,
+<code>c_3</code>, and the framing, not a tower. <strong>The siblings told to expect <code>c_4...</code>
+churn must be re-briefed</strong> — that list was wrong, and it was my broadcast.</p>
+<p>The strongest remaining reason to do it is no longer expressiveness. It is
+that the h-frame makes the ladder's actual shape legible: a one-rung exact
+interpolation is easier to recognise as such when it is not dressed as a
+truncated series in a variable chosen to make it converge fast.</p>
+<h2>New follow-ups this surfaced</h2>
+<ul>
+<li><strong>AGENTS.md line 1062 is wrong on a second count</strong> (beyond <code>qou-f09n</code>'s
+"PROVED Taylor-exact"): the convergent-series / truncation-order framing
+does not describe the producer. Owner sign-off needed — STRICT banner.</li>
+<li><strong><code>qbeta_ck_cache.py</code> emits 11 raw float64 fields</strong> (the run warns:
+<code>.assertions[0].computed/expected/tolerance</code>,
+<code>.data.rows[*].err_ppb_after_this_rung</code>, <code>structural_candidates[*].err_pct</code>).
+Pre-existing, not mine, worth its own bean.</li>
+</ul>
+<h2>Reconciled with main's red-team (e83e83ac9) — two extractors, both findings right</h2>
+<p>Main landed an adversarial audit of the same ladder (bean <code>qou-cds1</code>) while
+this branch was working. It says <em>"c_6/c_7 imposed in extraction
+(self-consistency); c_8 pattern breaks"</em>, which appears to contradict T0.5's
+"c_4..c_7 are never computed". Both are correct; there are <strong>two</strong> extractors:</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>form</th>
+<th>c_4+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qbeta_ck_cache.py</code></td>
+<td>greedy sequential, <code>Q_next = Q_prev(1 + c_k u^k)</code></td>
+<td><strong>never computed</strong> — the loop breaks (T0.5; Lean-proved in <code>GreedyLadderTermination.lean</code>)</td>
+</tr>
+<tr>
+<td><code>qbeta_ck_extraction_precision_floor.py</code></td>
+<td>product <code>R(u) = prod_k (1 + c_k u^k)</code></td>
+<td><strong>computed, but pure noise</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The second carries a good bound worth citing rather than re-deriving:
+<code>sigma(c_k) = sigma_R / u^k</code> with <code>sigma_R ~ 6e-7</code> the AME relative precision
+on Q_beta. Since <code>u^3 ~ 6.2e-7 ~ sigma_R</code>, <code>c_3</code> sits exactly AT the noise
+floor and <code>c_4</code> (<code>u^4 ~ 5.3e-9</code>) is far below it. Only <code>c_2</code> (~0.8%) and
+<code>c_3</code> (~48%, marginal) are data-determined.</p>
+<p>So the two findings are complementary, not competing: <strong>structurally</strong> the
+greedy ladder cannot have a c_4 (proved), and <strong>statistically</strong> a product-form
+c_4 could not be measured even if it did.</p>
+<h3>An over-claim NOT made here, recorded so nobody makes it later</h3>
+<p><code>sigma(c_k) = sigma_R / h^k</code> with <code>h > u</code> gives every h-rung a bigger lever and
+a smaller sigma than its u-index counterpart. It is tempting to read that as
+"more rungs clear the noise floor in h", i.e. the h frame extracting more
+information. <strong>That is wrong.</strong> There is ONE measured scalar (Q_beta), so one
+combination is determined no matter the coordinate. Changing variables
+re-conditions the coefficients; it does not create information. The correct
+statement is only that the h rungs are better <em>conditioned</em> per index.</p>
+<p>This matters because it would have been the strongest-sounding argument for
+the migration, and it is unsound.</p>
+<h2>T2 DONE (2026-08-16, PR #5258) — Lean first, then the registry</h2>
+<p>Per the owner's 'go carefully. lean formalize and prove first', the theorem was
+written BEFORE the registry rows it justifies, so the naming rests on a proof
+rather than on a symbolic run.</p>
+<p>Lean (both sorry-free, lean-direct exit 0, #print axioms clean on all 12 decls):
+LadderFrameChange.lean          T1, generic Field  (4 theorems)
+LadderCoeffNormalisation.lean   T2, R per §7c      (8 declarations)</p>
+<p>Registry:
+§2   c-tilde_k and c_2^even rows added
+§9i  new subsection: theorem + three-way table + withdrawn contradiction
+§3   FRAME DECLARATION, not a frame column -- every rung is u-frame and
+factor-normalised, so a column repeating that 7x carries no information.
+Replaced by the discipline: any row in a different frame or
+normalisation must say so in its own cell.
+notation-collisions.md   c_k / c-tilde_k / c_k^even split at the lookup point</p>
+<p>Verification: ck_dk_registry_validate.py OK (wired rungs ['2'], flip-flop guard
+satisfied).  Content validate exit 0, 4 pre-existing warnings, none on the
+touched block -- and the block IS in the chapter manifest (notation.ts:37), so
+the render/AST gate genuinely covered it.</p>
+<p>RETRACTED mid-task: I briefly cited 'bun run render-latex.ts ' as a
+pipeline render.  It validated nothing -- that module exits 0 on no arguments
+AND on a nonexistent path.  Caught by testing the negative controls before
+recording the pass.  The real gate is scripts/run-validate.ts.</p>
+<h2>Remaining</h2>
+<p>T3 (AGENTS.md line 1062) and T4 (downstream content blocks in F/h coordinate)
+both need OWNER SIGN-OFF and are deliberately not started.</p>
+<h2>T3 + T4 DONE (2026-08-16, owner-authorised 'go t3 t4')</h2>
+<p>T3 -- AGENTS.md line 1062 banner corrected.  Three claims examined; the
+detailed record and the retraction are in qou-f09n.  Headline: only ONE of the
+two halves the bean named was actually wrong ('PROVED'), 'Taylor-exact' is
+under-specified rather than false, and a third figure I expected to be stale
+turned out to be a normalisation difference and was LEFT ALONE.</p>
+<p>T4 -- downstream content blocks.  Scope was measured, not assumed: 13 sites
+across 10 files carry 'Taylor-exact' on c_2.  The T4 shape CHANGED as a result
+of the T3 finding: it is NOT 'replace Taylor-exact everywhere' (that would have
+deleted a correct claim from 12 published statements).  It is:</p>
+<ul>
+<li>8 sites carrying 'proved/PROVED' -> reworded to 'structural' (real defect)</li>
+<li>2 bare-'Taylor-exact' seed sites -> which-series pointer added</li>
+<li>3 sites LEFT deliberately:
+<ul>
+<li>phi-b-bar-parity-interpretation.md:32 is correct as written, and its
+2.375% swing matches my own measurement exactly</li>
+<li>complex-volume-ladder-intro.md:3 names a DIFFERENT series (the
+fibre-level complex V(q)); I cannot verify its normalisation, so I did
+not touch it</li>
+<li>q-beta-q-eq-one-shadow-gate-proof.md:25 'a Taylor-exact constant' --
+referent not confirmed</li>
+</ul>
+</li>
+</ul>
+<p>Also FIXED two artifacts I had landed earlier the same session which carried
+the now-retracted framing: notation-collisions.md and registry §9i both said
+'Taylor-exact is wrong'.  Both now say it is under-specified.</p>
+<p>FLAGGED, not fixed: qbeta-ck-truncation-canonical.ts says 'cross-anchor 2.98%'
+where the registry §9g anchor pair gives 2.3748% (proton-normalised).  Dated
+2026-05-31, so plausibly pre-re-pin -- but NOT verified, and I had just been
+wrong about a 'stale' percentage, so it is recorded as a named open item rather
+than silently corrected.</p>
+<h2>The flagged 2.98% is RESOLVED (2026-08-16)</h2>
+<p>It was the one loose thread I named at the end of T4.  Answer: STALE, not
+mis-normalised -- and my first sharper theory about it was wrong.</p>
+<p>extracted c_3 proton  -2.06934258
+extracted c_3 muon    -2.02020024   &#x3C;- current
+superseded muon value -2.0097       &#x3C;- what 2.98% was computed against</p>
+<p>swing                        /|c_p|      /2
+CURRENT                     2.3748%   2.4571%
+STALE (pre-#1422 muon)      2.8803%   2.9801%   &#x3C;- the corpus's 2.88% and 2.98%</p>
+<p>So 2.88% and 2.98% are ONE stale gap under two normalisations, exactly like the
+3.47%/3.35% pair for the proton gap and exactly like c_2 vs c-tilde_2.  Third
+instance of the same trap in this bean.</p>
+<p>WRONG TURN, recorded: I first identified -2.0097 as the candidate model
+J_Hopf - hbar_q^2 = -2.00981718, because all three published percentages
+reproduced from it to 3 s.f.  A corpus grep killed it -- the corpus value is
+-2.00973976, a DIFFERENT object that agrees to four decimals (differs at
+7.7e-5), and one doc explicitly labels it 'muon-pin (stale, pre-#1422)'.  My
+ORIGINAL 'plausibly pre-re-pin' flag was right and I talked myself out of it.
+The coincidence is now an explicit assertion in the probe so the next reader
+does not repeat it.</p>
+<p>VERDICT UNCHANGED (scope-(a)): 2.3748% is smaller than 2.98% but still vast
+beside 1e-50 compute precision, so c_3 stays a q0-dependent NEAR-MATCH.  No
+tier moves.</p>
+<p>Landed: new probe + witness (3/3), the canonical framing audit (correction
+banner + the FACT B rule list), the red-team doc dated today (which had the
+CORRECT anchor pair but the STALE percentage), the truncation-canonical
+authorNote and its block title, and the AGENTS.md clause.</p>
+<h2>Also fixed: a float64-padding regression I committed in T1</h2>
+<p>The precision preflight went RED on my OWN T1 witness.  qbeta_h_frame_rungs_probe
+did float(c) on the exact Q(sqrt 3) coefficients and then re-promoted with
+mp.mpf, serializing 50 digits of a float64.  Same regression class I had fixed
+in charge_symmetric_coulomb_binding earlier this session, committed again three
+commits later.  Fixed at the producer with sp.N(c, 60); padding 18 -> 13
+(= baseline), NEW 0.  The h^3 digits now diverge from the old ones at digit 17,
+confirming the old tail was fabricated.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASURED: --check-ledger DOES gate proof-carrier-inhabited-by-probe (qou-jr5r leg refuted) (qou-f0lh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f0lh",
+  "dcterms:title": "MEASURED: --check-ledger DOES gate proof-carrier-inhabited-by-probe (qou-jr5r leg refuted)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T10:03:23Z",
+  "dcterms:modified": "2026-08-30T10:03:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f0lh--measured-check-ledger-does-gate-proof-carrier-inha.md"
+  },
+  "dcterms:description": "Cross-refs bean `qou-jr5r` (sibling), PR #6162 comment thread.\n\n## Claim under test\n\nA sibling reported a THIRD ledger hazard: `--check-ledger` \"does not gate the\n`proof-carrier-inhabited-by-probe` category at all\", evidenced by the string\n`carrier-inhabited-by-probe` appearing 0 times in the audit's output JSON and\nhaving no row in the per-category console summary, with a worked case\n(`QOU.AlgebraicSubstrate.BlowupYekutieli`) whose ledger `file_sha`\n`3f4362244eaf` was said to be stale against a live `4d855ce423f8`.\n\n## Measured on main — two of three legs do not hold\n\n**1. The category IS gated. Settled by FAULT INJECTION, not by reading.**\nCorrupted the `file_sha` on that exact entry in a ledger copy and re-ran:\n\n    real ledger      -> 3 candidates lack a fresh verdict\n    corrupted copy   -> 4, the extra being\n      ConditionalClasses.lean:203\n      [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses]\n      QOU.AlgebraicSubstrate.BlowupYekutieli\n\n**Where the inference went wrong.** The evidence is about the FINDINGS array;\nthe gate iterates the CANDIDATES array. `seedProbeInhabitedCandidates` pushes\ndirectly into `candidates` at `lean-vacuity-axiom-audit.ts:2985`, inside the\n`if (reviewLedger || checkLedger)` block at :2943 — so probe-seeded candidates\nnever traverse the scanner's findings pipeline. Their absence from the output\nJSON and from the summary is CORRECT and says nothing about gating.\n\n**2. Count is 21, not 5** — `genuine` 17, `legit` 4.\n\n**3. The worked case is FRESH on main** — ledger `3f4362244eaf` == live\n`3f4362244eaf`, and `git diff origin/main -- ConditionalClasses.lean` is empty.\nAll 21 in the category: fresh 21, stale 0, missing 0. The `4d855ce423f8` is\npresumably that file as modified on the sibling's own branch.\n\n## What I could NOT reproduce, and did not claim against them\n\nThey report `--check-ledger` exit 0. On main it exits **1**, on three\n`proof-dependent-conjecture-not-conditional` candidates in files byte-identical\nto main (inherited, not from #6162). A DIFFERENT hazard would explain an exit 0\nand is worth separating in `qou-jr5r`: if a probe-inhabited candidate stops\nbeing SEEDED (decl renamed, or the probe baseline no longer proving it\ninhabitable), it drops out of `candidates` and is never asked about again. That\nis a real gap with a different fix from \"the category is not gated\".\n\n## TRAP for the taxonomy\n\nAbsence from a detector's OUTPUT is not evidence about that detector's GATE\nwhen the two iterate different arrays. Same family as the arity conflation:\nthe measurement was sound; the thing measured was not the thing claimed.\n\n## Side effect worth knowing\n\nRunning the audit REWRITES `docs/audits/2026-06-17-lean-vacuity-axiom-audit.json`\n(+410/-37 vs main on a fresh run). Restore it after any investigative run or it\nlands in an unrelated PR."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-f0lh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MEASURED: --check-ledger DOES gate proof-carrier-inhabited-by-probe (qou-jr5r leg refuted)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f0lh--measured-check-ledger-does-gate-proof-carrier-inha.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f0lh--measured-check-ledger-does-gate-proof-carrier-inha.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f0lh</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T10:03:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T10:03:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Cross-refs bean <code>qou-jr5r</code> (sibling), PR #6162 comment thread.</p>
+<h2>Claim under test</h2>
+<p>A sibling reported a THIRD ledger hazard: <code>--check-ledger</code> "does not gate the
+<code>proof-carrier-inhabited-by-probe</code> category at all", evidenced by the string
+<code>carrier-inhabited-by-probe</code> appearing 0 times in the audit's output JSON and
+having no row in the per-category console summary, with a worked case
+(<code>QOU.AlgebraicSubstrate.BlowupYekutieli</code>) whose ledger <code>file_sha</code>
+<code>3f4362244eaf</code> was said to be stale against a live <code>4d855ce423f8</code>.</p>
+<h2>Measured on main — two of three legs do not hold</h2>
+<p><strong>1. The category IS gated. Settled by FAULT INJECTION, not by reading.</strong>
+Corrupted the <code>file_sha</code> on that exact entry in a ledger copy and re-ran:</p>
+<pre><code>real ledger      -> 3 candidates lack a fresh verdict
+corrupted copy   -> 4, the extra being
+  ConditionalClasses.lean:203
+  [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses]
+  QOU.AlgebraicSubstrate.BlowupYekutieli
+</code></pre>
+<p><strong>Where the inference went wrong.</strong> The evidence is about the FINDINGS array;
+the gate iterates the CANDIDATES array. <code>seedProbeInhabitedCandidates</code> pushes
+directly into <code>candidates</code> at <code>lean-vacuity-axiom-audit.ts:2985</code>, inside the
+<code>if (reviewLedger || checkLedger)</code> block at :2943 — so probe-seeded candidates
+never traverse the scanner's findings pipeline. Their absence from the output
+JSON and from the summary is CORRECT and says nothing about gating.</p>
+<p><strong>2. Count is 21, not 5</strong> — <code>genuine</code> 17, <code>legit</code> 4.</p>
+<p><strong>3. The worked case is FRESH on main</strong> — ledger <code>3f4362244eaf</code> == live
+<code>3f4362244eaf</code>, and <code>git diff origin/main -- ConditionalClasses.lean</code> is empty.
+All 21 in the category: fresh 21, stale 0, missing 0. The <code>4d855ce423f8</code> is
+presumably that file as modified on the sibling's own branch.</p>
+<h2>What I could NOT reproduce, and did not claim against them</h2>
+<p>They report <code>--check-ledger</code> exit 0. On main it exits <strong>1</strong>, on three
+<code>proof-dependent-conjecture-not-conditional</code> candidates in files byte-identical
+to main (inherited, not from #6162). A DIFFERENT hazard would explain an exit 0
+and is worth separating in <code>qou-jr5r</code>: if a probe-inhabited candidate stops
+being SEEDED (decl renamed, or the probe baseline no longer proving it
+inhabitable), it drops out of <code>candidates</code> and is never asked about again. That
+is a real gap with a different fix from "the category is not gated".</p>
+<h2>TRAP for the taxonomy</h2>
+<p>Absence from a detector's OUTPUT is not evidence about that detector's GATE
+when the two iterate different arrays. Same family as the arity conflation:
+the measurement was sound; the thing measured was not the thing claimed.</p>
+<h2>Side effect worth knowing</h2>
+<p>Running the audit REWRITES <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code>
+(+410/-37 vs main on a fresh run). Restore it after any investigative run or it
+lands in an unrelated PR.</p>
+
+</section>
+</body>
+</html>

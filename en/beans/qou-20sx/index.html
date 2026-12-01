@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y (qou-20sx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-20sx",
+  "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:10:31Z",
+  "dcterms:modified": "2026-11-29T10:25:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-xo43/",
+      "dcterms:identifier": "qou-xo43",
+      "dcterms:title": "W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 & Z-Removal"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-20sx--epic-weak-isospin-updown-type-grading-orthogonal-t.md"
+  },
+  "dcterms:description": "Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y\n\n## Scope (written 2026-10-10, owner decision 7b)\n\nThis node is the home for the **electroweak front** of the eightfold-way programme (epic `qou-8lxd`). Its target is a weak-isospin grading $T_3$ (up-type vs down-type) on the substrate states. That grading must be orthogonal to the generation winding (the torus knots $T(2,n)$ that index generations). With $T_3$ in hand, three things become assemblable:\n\n- hypercharge $Y = 2(Q - I_3)$, which also needs a lepton-number map for $Y = B - L$;\n- the $U(1)_Y$ normalisation, and with it $\\sin^2\\theta_W$;\n- the up/down split needed for charmed and strange hadron masses.\n\nIt is open research, so per AGENTS.md rule 13a this bean is not closed until the mathematics closes.\n\n**Children** (all `8f-ew`, reparented here 2026-10-10 from the epic):\n\n| bean | what it is |\n|---|---|\n| `qou-buxs` | test whether the chiral $T_3$ grading supplies the mixed sign of $\\Delta_\\lambda$ |\n| `qou-fbrp` | wire $T_3$ into $Y = 2(Q - I_3)$ and the $\\sin^2\\theta_W$ normalisation |\n| `qou-h72x` | $\\sin^2\\theta_W$ comparison (inconclusive; inherits open $Y$ and $N=3$) |\n| `qou-zd6l` | Weinberg angle: Higgs-vev automorphism not formalised |\n| `qou-ghwy` | `close_321_weinberg_gap.py` is float64 end to end |\n| `qou-kl39` | no state→$L$ map, so $Y = B - L$ cannot be assembled |\n| `qou-ukqh` | categorical Higgs mechanism not derived |\n| `qou-z3x8` | electroweak scale $v$: no derivation |\n| `qou-pj82` | CKM: no flavour basis, no mixing-matrix object |\n| `qou-y0mq` | PMNS: blocked on the flavour basis and the three-generation structure |\n| `qou-ud3o` | categorical Wick rotation ($i\\mapsto -i$ braiding flip) |\n\nThe brief that proposed this said 12 children; the measured count of open `8f-ew` beans other than this node and the epic is **11**. `qou-dnm1` (scrapped) and `qou-tdrd` (completed, the derived $T_3$ that `qou-buxs` consumes) are not reparented.\n\nUpstream dependencies are outside this node: flavour SU(3) (`qou-j3w6`, owner chose to leave it as is on 2026-10-10) and the generation count (`qou-xtcl`, kept open on 2026-10-10).\n\n## Round 66 Update (PR #8239)\n- Formalized in `WeakIsospinGradingColourFibreRoutesLightQuarkExtractionTauLogConvexityAndPmnsCarrier.lean` and verified via 80-dps `mpmath` witness in PR #8239.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8211, #8239, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## Session Intent (2026-11-23)\nClaimed by `claude/w2-h7-h8-hypercharge-zremoval-20261123` (W2: H7/H8 two-row Wedderburn pair identities, coideal Killing-norm hypercharge slope 1/2, and Z-channel Yukawa removal).\n\n\nClaimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)\n\n\n\n## Session Results (2026-11-23 — PR litlfred/qou#9216, Issue #9215)\n- **Branch:** `claude/w2-h7-h8-hypercharge-zremoval-20261123` (`b4948fad7d2` pre-registration -> `a9bdf696a8d` Lean + probe -> `e857686ddb1` witness).\n- **Lean (`QOU/QBeta/CrossNucleonPairWedderburnZRemoval.lean`):** 35 theorems, `0 sorry`, `0` custom axioms (`[propext, Classical.choice, Quot.sound]` only, `§7c` generic, zero empirical constants in `.lean`). Proves Convention-D two-row Wedderburn collapse on `H_7(q)` (`C_7 = 429`, corank `4,611`) and `H_8(q)` (`C_8 = 1,430`, corank `38,890`), quantum Schur–Weyl character decompositions, right-spectator `z_D`/`z_D_bar` factorization (`L7e`, `L8e`), inductive left-spectator weight-counting operator `L_{m+1}(q)` with `L_2(q) = (q^2+1) L_1(q) - q^2 I_2` (`L8s` vs `L7s`), all-`q` pinned pair identity `alpha_6(q) + beta_6(q) = 1` excluding pure Coulomb on Hecke insertions, split-bundle `F = V_2 (+) W_3^*` Killing norms (`Tr_F((2 T_3)^2) = 2`, `Tr_F((Y/2)^2) = 5/6`, `Tr_G(T_3^2) = 2`, `Tr_G((Y/2)^2) = 10/3`, `sin^2 theta_W^0 = 3/8`) fixing GMN slope `1/2` (`(q_u, q_d) = (2/3, -1/3)`, chiral anomaly cancellation), and separated-hadron `Z`-channel Yukawa suppression `< 10^-280` for `x >= 653`.\n- **80-dps Probe & Witness (`computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json`):** `19/19` assertions passed (`< 10^-78` agreement on `H_7(q_0)` and `H_8(q_0)` Hoefsmit character traces across `pp`, `pn`, `nn` dressings; `x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 < 10^-280`).\n- **Status:** Kept `in-progress` per Rule 13a / reviewer-separated closure discipline.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-20sx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-20sx--epic-weak-isospin-updown-type-grading-orthogonal-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-20sx--epic-weak-isospin-updown-type-grading-orthogonal-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-20sx</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-xo43/">W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 &amp; Z-Removal</a> <code>qou-xo43</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-buxs/">Delta_lambda binding sign = chiral T3 / Wigner-SU(4) grading (qou-20sx child). The 6 failed ansatze + retracted deuteron closure supplied non-negative MAGNITUDE (|Delta_lambda|=dim, gluonic/colour); the missing MIXED-SIGN structure sgn(w0^{S_lambda'}) (n=3:1+/2-, n=6:6+/5-, PROBE-4) is the chiral T3 grading (weak force is chiral). TEST: does the derived weak-isospin T3 (qou-tdrd) reproduce the mixed-sign Delta_lambda pattern? Would close Delta_lambda (Track-A blocker) + charm/strange + EW with ONE object. Framework hook: QOU.MassTheory.SU4SupermultipletGate. Chiral-EFT lit: arXiv:0811.1338 (Epelbaum-Hammer-Meissner RMP 2009), 1105.2919 (Machleidt-Entem).</a> <code>qou-buxs</code></li><li><a href="../qou-dnm1/">Third flavour grade (charm C / strangeness S) — resolve D-bar0 = K0 collision (qou-20sx child, from #4625). (n,T3) grades only by generation+weak-sign, so D-bar0{c-bar,u}={-5,+3} collides with K0{d-bar,s}={+3,-5} as a multiset. Needs a flavour Cartan (S,C) beyond isospin — the FLAVOUR SU(3)/SU(4) eightfold-way (DISTINCT from the excluded COLOUR SU(3) #4564; flavour is a global symmetry). Attack options: (1) extend GMN Y_f=B+S+C, derive S/C as higher Milnor/linking knot charges extending Y=B=mu-bar_123 #4597; (2) a third knot grading orthogonal to (n,T3); (3) flavour SU(3) weight lattice from Bring/icosahedral geometry (qou-d7h1 on #4600); (4) S/C as a q-graded/bar-grade flavour index. Owned partly by #4600 SU(3)/eightfold scope.</a> <code>qou-dnm1</code></li><li><a href="../qou-fbrp/">Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe-&gt;I3. Closes the electroweak-mixing leg of the convergence.</a> <code>qou-fbrp</code></li><li><a href="../qou-ghwy/">GAP: close_321_weinberg_gap.py is float64 end to end (sympy → np.complex128 → eigvals) under a witness declaring compute_dps 70; no precision gate covers the sympy→numpy route</a> <code>qou-ghwy</code></li><li><a href="../qou-h72x/">GAP: sin²θ_W — 64 % vs 0.127 % (inconclusive); the U(1)_Y normalisation inherits open Y and N=3</a> <code>qou-h72x</code></li><li><a href="../qou-kl39/">GAP: lepton number has no state-&gt;L map, so Y = B - L cannot be assembled</a> <code>qou-kl39</code></li><li><a href="../qou-myxi/">GAP: EW vev loop sign s=-1 and self-consistency alpha_loop = m_p/v are not derived</a> <code>qou-myxi</code></li><li><a href="../qou-pj82/">GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object</a> <code>qou-pj82</code></li><li><a href="../qou-rpt1/">GAP: EW vev tree term prefactor q*[2]_q/2 is not derived (only [4][6][8] is carrier-reachable)</a> <code>qou-rpt1</code></li><li><a href="../qou-ud3o/">GAP: categorical Wick rotation — consolidate + Lean the i↦-i braiding-flip / Laplace-Fourier collapse</a> <code>qou-ud3o</code></li><li><a href="../qou-ukqh/">GAP: categorical Higgs mechanism — Goldstone-eating linking, post-breaking Markov traces and the E_x·mu_0 scale are not derived (CategoricalHiggsMechanism has no instance)</a> <code>qou-ukqh</code></li><li><a href="../qou-y0mq/">GAP: PMNS sector (4) — blocked on flavour basis + three-generation structure</a> <code>qou-y0mq</code></li><li><a href="../qou-z3x8/">GAP: electroweak scale v — no derivation; candidate home = Higgs vacuum vortex morphism (conj:g-action-on-substrate)</a> <code>qou-z3x8</code></li><li><a href="../qou-zd6l/">GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)</a> <code>qou-zd6l</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T19:10:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</p>
+<h2>Scope (written 2026-10-10, owner decision 7b)</h2>
+<p>This node is the home for the <strong>electroweak front</strong> of the eightfold-way programme (epic <code>qou-8lxd</code>). Its target is a weak-isospin grading $T_3$ (up-type vs down-type) on the substrate states. That grading must be orthogonal to the generation winding (the torus knots $T(2,n)$ that index generations). With $T_3$ in hand, three things become assemblable:</p>
+<ul>
+<li>hypercharge $Y = 2(Q - I_3)$, which also needs a lepton-number map for $Y = B - L$;</li>
+<li>the $U(1)_Y$ normalisation, and with it $\sin^2\theta_W$;</li>
+<li>the up/down split needed for charmed and strange hadron masses.</li>
+</ul>
+<p>It is open research, so per AGENTS.md rule 13a this bean is not closed until the mathematics closes.</p>
+<p><strong>Children</strong> (all <code>8f-ew</code>, reparented here 2026-10-10 from the epic):</p>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qou-buxs</code></td>
+<td>test whether the chiral $T_3$ grading supplies the mixed sign of $\Delta_\lambda$</td>
+</tr>
+<tr>
+<td><code>qou-fbrp</code></td>
+<td>wire $T_3$ into $Y = 2(Q - I_3)$ and the $\sin^2\theta_W$ normalisation</td>
+</tr>
+<tr>
+<td><code>qou-h72x</code></td>
+<td>$\sin^2\theta_W$ comparison (inconclusive; inherits open $Y$ and $N=3$)</td>
+</tr>
+<tr>
+<td><code>qou-zd6l</code></td>
+<td>Weinberg angle: Higgs-vev automorphism not formalised</td>
+</tr>
+<tr>
+<td><code>qou-ghwy</code></td>
+<td><code>close_321_weinberg_gap.py</code> is float64 end to end</td>
+</tr>
+<tr>
+<td><code>qou-kl39</code></td>
+<td>no state→$L$ map, so $Y = B - L$ cannot be assembled</td>
+</tr>
+<tr>
+<td><code>qou-ukqh</code></td>
+<td>categorical Higgs mechanism not derived</td>
+</tr>
+<tr>
+<td><code>qou-z3x8</code></td>
+<td>electroweak scale $v$: no derivation</td>
+</tr>
+<tr>
+<td><code>qou-pj82</code></td>
+<td>CKM: no flavour basis, no mixing-matrix object</td>
+</tr>
+<tr>
+<td><code>qou-y0mq</code></td>
+<td>PMNS: blocked on the flavour basis and the three-generation structure</td>
+</tr>
+<tr>
+<td><code>qou-ud3o</code></td>
+<td>categorical Wick rotation ($i\mapsto -i$ braiding flip)</td>
+</tr>
+</tbody>
+</table>
+<p>The brief that proposed this said 12 children; the measured count of open <code>8f-ew</code> beans other than this node and the epic is <strong>11</strong>. <code>qou-dnm1</code> (scrapped) and <code>qou-tdrd</code> (completed, the derived $T_3$ that <code>qou-buxs</code> consumes) are not reparented.</p>
+<p>Upstream dependencies are outside this node: flavour SU(3) (<code>qou-j3w6</code>, owner chose to leave it as is on 2026-10-10) and the generation count (<code>qou-xtcl</code>, kept open on 2026-10-10).</p>
+<h2>Round 66 Update (PR #8239)</h2>
+<ul>
+<li>Formalized in <code>WeakIsospinGradingColourFibreRoutesLightQuarkExtractionTauLogConvexityAndPmnsCarrier.lean</code> and verified via 80-dps <code>mpmath</code> witness in PR #8239.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8211, #8239, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Session Intent (2026-11-23)</h2>
+<p>Claimed by <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (W2: H7/H8 two-row Wedderburn pair identities, coideal Killing-norm hypercharge slope 1/2, and Z-channel Yukawa removal).</p>
+<p>Claimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)</p>
+<h2>Session Results (2026-11-23 — PR litlfred/qou#9216, Issue #9215)</h2>
+<ul>
+<li><strong>Branch:</strong> <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (<code>b4948fad7d2</code> pre-registration -> <code>a9bdf696a8d</code> Lean + probe -> <code>e857686ddb1</code> witness).</li>
+<li><strong>Lean (<code>QOU/QBeta/CrossNucleonPairWedderburnZRemoval.lean</code>):</strong> 35 theorems, <code>0 sorry</code>, <code>0</code> custom axioms (<code>[propext, Classical.choice, Quot.sound]</code> only, <code>§7c</code> generic, zero empirical constants in <code>.lean</code>). Proves Convention-D two-row Wedderburn collapse on <code>H_7(q)</code> (<code>C_7 = 429</code>, corank <code>4,611</code>) and <code>H_8(q)</code> (<code>C_8 = 1,430</code>, corank <code>38,890</code>), quantum Schur–Weyl character decompositions, right-spectator <code>z_D</code>/<code>z_D_bar</code> factorization (<code>L7e</code>, <code>L8e</code>), inductive left-spectator weight-counting operator <code>L_{m+1}(q)</code> with <code>L_2(q) = (q^2+1) L_1(q) - q^2 I_2</code> (<code>L8s</code> vs <code>L7s</code>), all-<code>q</code> pinned pair identity <code>alpha_6(q) + beta_6(q) = 1</code> excluding pure Coulomb on Hecke insertions, split-bundle <code>F = V_2 (+) W_3^*</code> Killing norms (<code>Tr_F((2 T_3)^2) = 2</code>, <code>Tr_F((Y/2)^2) = 5/6</code>, <code>Tr_G(T_3^2) = 2</code>, <code>Tr_G((Y/2)^2) = 10/3</code>, <code>sin^2 theta_W^0 = 3/8</code>) fixing GMN slope <code>1/2</code> (<code>(q_u, q_d) = (2/3, -1/3)</code>, chiral anomaly cancellation), and separated-hadron <code>Z</code>-channel Yukawa suppression <code>&#x3C; 10^-280</code> for <code>x >= 653</code>.</li>
+<li><strong>80-dps Probe &#x26; Witness (<code>computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json</code>):</strong> <code>19/19</code> assertions passed (<code>&#x3C; 10^-78</code> agreement on <code>H_7(q_0)</code> and <code>H_8(q_0)</code> Hoefsmit character traces across <code>pp</code>, <code>pn</code>, <code>nn</code> dressings; <code>x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 &#x3C; 10^-280</code>).</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> per Rule 13a / reviewer-separated closure discipline.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

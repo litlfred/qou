@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uwyf",
+  "dcterms:title": "Lean audit snapshot gaps (2026-11-21 regeneration)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T09:20:13Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uwyf--lean-audit-snapshot-gaps-2026-11-21-regeneration.md"
+  },
+  "dcterms:description": "Gaps found when the triviality, ref-resolution and atlas snapshots were regenerated on main (PRs #8933 #8934 #8937; follow-up PR #8977). Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md. Each child is one dispatchable gap."
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: qbeta-ck-basis-constrained-pslq.witness.json is STALE and asserts allPassed:true for a chain that now FAILS (qou-u6cz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u6cz",
+  "dcterms:title": "GAP: qbeta-ck-basis-constrained-pslq.witness.json is STALE and asserts allPassed:true for a chain that now FAILS",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:14:19Z",
+  "dcterms:modified": "2026-10-04T15:20:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u6cz--gap-qbeta-ck-basis-constrained-pslqwitnessjson-is.md"
+  },
+  "dcterms:description": "## Finding\n\nRe-running `computations/probes/qbeta_ck_basis_constrained_pslq.py` **unmodified,\nat its committed source**, against current `main` reproduces neither the committed\nwitness nor its own assertion:\n\n| field | committed witness | re-run today |\n|---|---|---|\n| `c3_reproduced_canonical` | `-2.02018812814143945582016855395` | `-974.382476607697851630950275826` |\n| assertion `extraction_chain_reproduces_cache_c3` `computed` | `1.583530407934892e-30` | `972.3622884795565` |\n| assertion `passed` | `true` | **`false`** |\n| `allPassed` | `true` | **`false`** |\n| `sigma_Q_rel_needed_for_minimal_budget` | `7.88e-16` | `3.8e-13` |\n\nThe script is **pure** — `Q0_CANONICAL`, `M_E_MEV`, `Q_BETA_CODATA_MEV` and\n`C3_EMP_CACHE` are all hardcoded `mp.mpf` literals and `ladder_chain` is closed-form\narithmetic — so identical source must give identical output. The producer therefore\nchanged after the witness was written (witness `scriptCommitSha e6abd349`,\n`computedAt 2026-07-11`) and was never re-run. The Stage-1 verdict\n(`ENTROPY-BLOCKED`) is unchanged, but it is now reached through a\n`c_3` that is ~500× off the cache value it claims to reproduce.\n\n## Not a simple z-convention swap\n\nTested five candidate `z` at the canonical q₀ against the committed target\n`c_3 = -2.0201881…`; none is close:\n\n| z | value | c_3 | \\|Δ\\| |\n|---|---|---|---|\n| `q³/(q²+1)` (convention D — current source) | 0.612688 | −974.382 | 972.4 |\n| `q²/(q²+1)` | 0.551982 | −482.107 | 480.1 |\n| `q/(q²+1)` | 0.497291 | +17.472 | 19.5 |\n| `1/(q²+1)` | 0.448018 | +513.137 | 515.2 |\n| `q³/(q⁴+1)` | 0.543120 | −404.772 | 402.8 |\n\nSo `alpha` / `Q_N1` / `Q_A` structure moved, not just `z`.\n\n## Disposition\n\nBelongs to the Q_β trace-convention front (**PR #5111**, bean `qou-b3nk` —\n\"settle or register disputed\"), NOT to a drive-by witness refresh. Do **not**\nregenerate this witness to make it green: `allPassed:false` is the honest current\nstate, and committing it silently would land a red assertion whose cause is an\nunsettled convention.\n\nBlocks `qou-s6b9` (the `Vol(4_1)=2*Lambda(pi/3)` key mislabel at line 313 — a\ncorrect rename that cannot land until this witness can be regenerated validly).\n\nFound while completing the Vol(4₁) drain in PR #5119.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-v6wz` (work-plan reorganisation 2026-10-04). Evidence: same witness qbeta-ck-basis-constrained-pslq: u6cz=stale allPassed(08-15), v6wz=RED on re-run(09-14)\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u6cz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: qbeta-ck-basis-constrained-pslq.witness.json is STALE and asserts allPassed:true for a chain that now FAILS</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u6cz--gap-qbeta-ck-basis-constrained-pslqwitnessjson-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u6cz--gap-qbeta-ck-basis-constrained-pslqwitnessjson-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-u6cz</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T15:14:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:20:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Finding</h2>
+<p>Re-running <code>computations/probes/qbeta_ck_basis_constrained_pslq.py</code> <strong>unmodified,
+at its committed source</strong>, against current <code>main</code> reproduces neither the committed
+witness nor its own assertion:</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>committed witness</th>
+<th>re-run today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c3_reproduced_canonical</code></td>
+<td><code>-2.02018812814143945582016855395</code></td>
+<td><code>-974.382476607697851630950275826</code></td>
+</tr>
+<tr>
+<td>assertion <code>extraction_chain_reproduces_cache_c3</code> <code>computed</code></td>
+<td><code>1.583530407934892e-30</code></td>
+<td><code>972.3622884795565</code></td>
+</tr>
+<tr>
+<td>assertion <code>passed</code></td>
+<td><code>true</code></td>
+<td><strong><code>false</code></strong></td>
+</tr>
+<tr>
+<td><code>allPassed</code></td>
+<td><code>true</code></td>
+<td><strong><code>false</code></strong></td>
+</tr>
+<tr>
+<td><code>sigma_Q_rel_needed_for_minimal_budget</code></td>
+<td><code>7.88e-16</code></td>
+<td><code>3.8e-13</code></td>
+</tr>
+</tbody>
+</table>
+<p>The script is <strong>pure</strong> — <code>Q0_CANONICAL</code>, <code>M_E_MEV</code>, <code>Q_BETA_CODATA_MEV</code> and
+<code>C3_EMP_CACHE</code> are all hardcoded <code>mp.mpf</code> literals and <code>ladder_chain</code> is closed-form
+arithmetic — so identical source must give identical output. The producer therefore
+changed after the witness was written (witness <code>scriptCommitSha e6abd349</code>,
+<code>computedAt 2026-07-11</code>) and was never re-run. The Stage-1 verdict
+(<code>ENTROPY-BLOCKED</code>) is unchanged, but it is now reached through a
+<code>c_3</code> that is ~500× off the cache value it claims to reproduce.</p>
+<h2>Not a simple z-convention swap</h2>
+<p>Tested five candidate <code>z</code> at the canonical q₀ against the committed target
+<code>c_3 = -2.0201881…</code>; none is close:</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>value</th>
+<th>c_3</th>
+<th>|Δ|</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q³/(q²+1)</code> (convention D — current source)</td>
+<td>0.612688</td>
+<td>−974.382</td>
+<td>972.4</td>
+</tr>
+<tr>
+<td><code>q²/(q²+1)</code></td>
+<td>0.551982</td>
+<td>−482.107</td>
+<td>480.1</td>
+</tr>
+<tr>
+<td><code>q/(q²+1)</code></td>
+<td>0.497291</td>
+<td>+17.472</td>
+<td>19.5</td>
+</tr>
+<tr>
+<td><code>1/(q²+1)</code></td>
+<td>0.448018</td>
+<td>+513.137</td>
+<td>515.2</td>
+</tr>
+<tr>
+<td><code>q³/(q⁴+1)</code></td>
+<td>0.543120</td>
+<td>−404.772</td>
+<td>402.8</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>alpha</code> / <code>Q_N1</code> / <code>Q_A</code> structure moved, not just <code>z</code>.</p>
+<h2>Disposition</h2>
+<p>Belongs to the Q_β trace-convention front (<strong>PR #5111</strong>, bean <code>qou-b3nk</code> —
+"settle or register disputed"), NOT to a drive-by witness refresh. Do <strong>not</strong>
+regenerate this witness to make it green: <code>allPassed:false</code> is the honest current
+state, and committing it silently would land a red assertion whose cause is an
+unsettled convention.</p>
+<p>Blocks <code>qou-s6b9</code> (the <code>Vol(4_1)=2*Lambda(pi/3)</code> key mislabel at line 313 — a
+correct rename that cannot land until this witness can be regenerated validly).</p>
+<p>Found while completing the Vol(4₁) drain in PR #5119.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-v6wz</code> (work-plan reorganisation 2026-10-04). Evidence: same witness qbeta-ck-basis-constrained-pslq: u6cz=stale allPassed(08-15), v6wz=RED on re-run(09-14)
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

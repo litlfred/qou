@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "20vb",
+  "dcterms:title": "Session: wall-side ℝ+generic-R §7c cleanup (13 blocks + checker broaden)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T23:21:59Z",
+  "dcterms:modified": "2026-08-03T15:15:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/20vb--session-wall-side-%E2%84%9Dgeneric-r-7c-cleanup-13-block.md"
+  },
+  "dcterms:description": "Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)"
+}

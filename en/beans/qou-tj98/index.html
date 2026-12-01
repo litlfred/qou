@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO FLOAT64 sweep: 117 files launder an f64 substrate constant through mpf(str(...)) (qou-tj98)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tj98",
+  "dcterms:title": "NO FLOAT64 sweep: 117 files launder an f64 substrate constant through mpf(str(...))",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T19:43:43Z",
+  "dcterms:modified": "2026-08-08T19:46:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tj98--no-float64-sweep-117-files-launder-an-f64-substrat.md"
+  },
+  "dcterms:description": "`computations/f64_into_mpmath_audit.py` (added this session) finds 117 files doing `mpf(str(X))` where X is a float64 substrate constant — an mpf holding ~17 real digits, which then looks exact at every later inspection (type() says mpf, nstr(...,50) prints 50 digits).\n\nThese are DEFECTS, not candidates: if you want the value, read Q_50_DIGIT_STR or the _MP family. A further 119 files are F64_IMPORT (hold an f64 beside mpmath) — circumstantial, review individually, do not bulk-edit.\n\nFixed already in this session, as the worked examples: mass_at_3A_proper + pyhecke.atom (braid word), mass_binding_dashboard (incl. its q0^-1 leg), gram_qtrace_hutchinson_probe, gram_norm_binding_probe, test_nucleon_gen_chains_q_param, chi_convention_from_values_audit. Measured payoff on the chi chain: the dual-path cross-check went 1e-16 -> 1e-50.\n\nTwo entries worth doing first, both high blast radius:\n  * canonical_braid_crossings.py:76 — this is `_avg_color_delta()`, which AGENTS.md already documents as capping at ~5e-16, and it has 16 live consumers.\n  * borromean_binding_recompute.py:78,134 — feeds the mass dashboard's canonical mass m_can.\n\nDo NOT bulk-rewrite. Each fix changes witness values, so each needs its producer re-run and its witness classified under witness_regen_wave, same discipline as the anchor migration.\n\nGuard already in place: reject_float64_q() refuses a float64 q at the braid-word builders (including the laundered form, detected by float64 round-trip), so that path cannot regress. Nothing equivalent guards the other 117.\n\nAcceptance: `python3 computations/f64_into_mpmath_audit.py --tier LAUNDERED` exits 0.\n\n\n## DONE — LAUNDERED is zero\n\n`python3 computations/f64_into_mpmath_audit.py --tier LAUNDERED` exits 0.\n\nTwo passes. 102 files went as mechanical single-import swaps (`Q` -> `Q_MP`,\n`Q_INV` -> `Q_INV_MP`, `HA` -> `HA_MP`), each AST-classified, dry-run, re-parsed\nand re-scanned first. The remaining 15 used the alias in bare arithmetic and\nwere done one at a time.\n\nWorth recording from the second pass:\n\n- **`mp.nstr(Q, 50)` on a float prints 17 digits, not 50.** So\n  `he3_pairknot_composite_lp_probe` and `su2_spinor_multiplicity_resolution`\n  were writing 17-digit values into a field named `q_0_50dps`. That is a\n  witness-content defect, not cosmetics.\n- **`markov_peel`** substituted the f64 q into a symbolic expression and then\n  called `.evalf(50)` — 17 good digits dressed as 50. The file already carried\n  a \"float64 is EVIL\" note and a `compute_no_mpf_to_float_cast` QA criterion\n  aimed at exactly this.\n- **`set_q` takes `float | str`** and does `mp.mpf(str(...))` internally, so the\n  three `delta_lambda_*` / `proton_residual_rootcause` files now pass\n  `Q_50_DIGIT_STR` and get the full 50 digits. Their alias was renamed\n  `Q0_FLOAT` -> `Q0_STR`; a name asserting float over a string is the same\n  label defect in miniature.\n- **A wrong comment I wrote and then corrected.** I annotated three probes as\n  reading the muon `y-lambda-at-q0` cache — the mu3 straddle. Prompted to\n  actually read the gate, it is already fixed: it compares the caller's q\n  against the WITNESS's own recorded q0, not `q_parameter.Q`. |q_muon -\n  q_proton| = 1.28e-8 is 12810x the 1e-12 tolerance, so a proton caller misses\n  the muon cache and falls through to the live closed form. **AGENTS.md still\n  describes the old broken gate and is stale on this point.**\n\nBounds on that 1e-12, since it looked arbitrary: float64 ulp at q~1.11 is\n2.46e-16 and the anchor gap is 1.28e-8, so the tolerance sits ~4 orders above\nrepresentation jitter and ~4 orders below the thing it must not confuse.\n\nF64_IMPORT is now 152 (was 119): files whose laundering was fixed but which\nstill hold an f64 for a legitimate float purpose moved down a tier. That\nbucket is circumstantial by construction and is not a defect list.\n\nNOT DONE: the witnesses of every touched producer are stale against their\nsources. Each needs its producer re-run and its output classified under\n`witness_regen_wave`. That is a separate wave."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tj98/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NO FLOAT64 sweep: 117 files launder an f64 substrate constant through mpf(str(...))</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tj98--no-float64-sweep-117-files-launder-an-f64-substrat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tj98--no-float64-sweep-117-files-launder-an-f64-substrat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tj98</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T19:43:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T19:46:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>computations/f64_into_mpmath_audit.py</code> (added this session) finds 117 files doing <code>mpf(str(X))</code> where X is a float64 substrate constant — an mpf holding ~17 real digits, which then looks exact at every later inspection (type() says mpf, nstr(...,50) prints 50 digits).</p>
+<p>These are DEFECTS, not candidates: if you want the value, read Q_50_DIGIT_STR or the _MP family. A further 119 files are F64_IMPORT (hold an f64 beside mpmath) — circumstantial, review individually, do not bulk-edit.</p>
+<p>Fixed already in this session, as the worked examples: mass_at_3A_proper + pyhecke.atom (braid word), mass_binding_dashboard (incl. its q0^-1 leg), gram_qtrace_hutchinson_probe, gram_norm_binding_probe, test_nucleon_gen_chains_q_param, chi_convention_from_values_audit. Measured payoff on the chi chain: the dual-path cross-check went 1e-16 -> 1e-50.</p>
+<p>Two entries worth doing first, both high blast radius:</p>
+<ul>
+<li>canonical_braid_crossings.py:76 — this is <code>_avg_color_delta()</code>, which AGENTS.md already documents as capping at ~5e-16, and it has 16 live consumers.</li>
+<li>borromean_binding_recompute.py:78,134 — feeds the mass dashboard's canonical mass m_can.</li>
+</ul>
+<p>Do NOT bulk-rewrite. Each fix changes witness values, so each needs its producer re-run and its witness classified under witness_regen_wave, same discipline as the anchor migration.</p>
+<p>Guard already in place: reject_float64_q() refuses a float64 q at the braid-word builders (including the laundered form, detected by float64 round-trip), so that path cannot regress. Nothing equivalent guards the other 117.</p>
+<p>Acceptance: <code>python3 computations/f64_into_mpmath_audit.py --tier LAUNDERED</code> exits 0.</p>
+<h2>DONE — LAUNDERED is zero</h2>
+<p><code>python3 computations/f64_into_mpmath_audit.py --tier LAUNDERED</code> exits 0.</p>
+<p>Two passes. 102 files went as mechanical single-import swaps (<code>Q</code> -> <code>Q_MP</code>,
+<code>Q_INV</code> -> <code>Q_INV_MP</code>, <code>HA</code> -> <code>HA_MP</code>), each AST-classified, dry-run, re-parsed
+and re-scanned first. The remaining 15 used the alias in bare arithmetic and
+were done one at a time.</p>
+<p>Worth recording from the second pass:</p>
+<ul>
+<li><strong><code>mp.nstr(Q, 50)</code> on a float prints 17 digits, not 50.</strong> So
+<code>he3_pairknot_composite_lp_probe</code> and <code>su2_spinor_multiplicity_resolution</code>
+were writing 17-digit values into a field named <code>q_0_50dps</code>. That is a
+witness-content defect, not cosmetics.</li>
+<li><strong><code>markov_peel</code></strong> substituted the f64 q into a symbolic expression and then
+called <code>.evalf(50)</code> — 17 good digits dressed as 50. The file already carried
+a "float64 is EVIL" note and a <code>compute_no_mpf_to_float_cast</code> QA criterion
+aimed at exactly this.</li>
+<li><strong><code>set_q</code> takes <code>float | str</code></strong> and does <code>mp.mpf(str(...))</code> internally, so the
+three <code>delta_lambda_*</code> / <code>proton_residual_rootcause</code> files now pass
+<code>Q_50_DIGIT_STR</code> and get the full 50 digits. Their alias was renamed
+<code>Q0_FLOAT</code> -> <code>Q0_STR</code>; a name asserting float over a string is the same
+label defect in miniature.</li>
+<li><strong>A wrong comment I wrote and then corrected.</strong> I annotated three probes as
+reading the muon <code>y-lambda-at-q0</code> cache — the mu3 straddle. Prompted to
+actually read the gate, it is already fixed: it compares the caller's q
+against the WITNESS's own recorded q0, not <code>q_parameter.Q</code>. |q_muon -
+q_proton| = 1.28e-8 is 12810x the 1e-12 tolerance, so a proton caller misses
+the muon cache and falls through to the live closed form. <strong>AGENTS.md still
+describes the old broken gate and is stale on this point.</strong></li>
+</ul>
+<p>Bounds on that 1e-12, since it looked arbitrary: float64 ulp at q~1.11 is
+2.46e-16 and the anchor gap is 1.28e-8, so the tolerance sits ~4 orders above
+representation jitter and ~4 orders below the thing it must not confuse.</p>
+<p>F64_IMPORT is now 152 (was 119): files whose laundering was fixed but which
+still hold an f64 for a legitimate float purpose moved down a tier. That
+bucket is circumstantial by construction and is not a defect list.</p>
+<p>NOT DONE: the witnesses of every touched producer are stale against their
+sources. Each needs its producer re-run and its output classified under
+<code>witness_regen_wave</code>. That is a separate wave.</p>
+
+</section>
+</body>
+</html>

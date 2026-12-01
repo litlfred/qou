@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "m1j2",
+  "dcterms:title": "T2: Artin braid group B_n via PresentedGroup (if BraidLinkTypes incomplete)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:54Z",
+  "dcterms:modified": "2026-06-25T20:53:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/m1j2--t2-artin-braid-group-b-n-via-presentedgroup-if-bra.md"
+  },
+  "dcterms:description": "Check QOU/BraidKnot/BraidLinkTypes + IwahoriHecke for a real B_n presentation (σ_i, braid relations) via Mathlib PresentedGroup (cached). Build if absent. Feeds T1 JointGalois braid side + jet quotient braid.\n\nResolved-by-coordination 2026-06-25: do NOT build B_n via PresentedGroup — the 2026-05-30 iwahori-hecke workplan uses Coxeter S_n; braid action wired to Equiv.Perm (Fin n) instead (off-plan to add parallel B_n)."
+}

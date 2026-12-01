@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q68s",
+  "dcterms:title": "M6: redo skein-polynomial-transfer-matrix in convention D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:58:07Z",
+  "dcterms:modified": "2026-10-10T09:01:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d8c7/",
+    "dcterms:identifier": "qou-d8c7",
+    "dcterms:title": "Mass endomorphism"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q68s--m6-redo-skein-polynomial-transfer-matrix-in-conven.md"
+  },
+  "dcterms:description": "mass-theory/skein-polynomial-transfer-matrix.md:26 defines the Markov parameter as z_C (6 users). Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.\n\n\n2026-10-10: restated in D on PR #7562. Under z_D the z denominator does not cancel (pp crossing: V0 = (q^4+1)/(q^2+1)), so P_N is rational with denominator dividing (q^2+1)^(A-1); numerator span <= (A-1)(A+3), sympy-checked tight for A<=5 random crossings. Degree table recomputed (5,12,21,221,3245,44517). Lean sibling already D. Also coefficients live in Z[1/2][q^+-1] (mixed crossing), corrected."
+}

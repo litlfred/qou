@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third flavour grade (charm C / strangeness S) — resolve D-bar0 = K0 collision (qou-20sx child, from #4625). (n,T3) grades only by generation+weak-sign, so D-bar0{c-bar,u}={-5,+3} collides with K0{d-bar,s}={+3,-5} as a multiset. Needs a flavour Cartan (S,C) beyond isospin — the FLAVOUR SU(3)/SU(4) eightfold-way (DISTINCT from the excluded COLOUR SU(3) #4564; flavour is a global symmetry). Attack options: (1) extend GMN Y_f=B+S+C, derive S/C as higher Milnor/linking knot charges extending Y=B=mu-bar_123 #4597; (2) a third knot grading orthogonal to (n,T3); (3) flavour SU(3) weight lattice from Bring/icosahedral geometry (qou-d7h1 on #4600); (4) S/C as a q-graded/bar-grade flavour index. Owned partly by #4600 SU(3)/eightfold scope. (qou-dnm1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dnm1",
+  "dcterms:title": "Third flavour grade (charm C / strangeness S) — resolve D-bar0 = K0 collision (qou-20sx child, from #4625). (n,T3) grades only by generation+weak-sign, so D-bar0{c-bar,u}={-5,+3} collides with K0{d-bar,s}={+3,-5} as a multiset. Needs a flavour Cartan (S,C) beyond isospin — the FLAVOUR SU(3)/SU(4) eightfold-way (DISTINCT from the excluded COLOUR SU(3) #4564; flavour is a global symmetry). Attack options: (1) extend GMN Y_f=B+S+C, derive S/C as higher Milnor/linking knot charges extending Y=B=mu-bar_123 #4597; (2) a third knot grading orthogonal to (n,T3); (3) flavour SU(3) weight lattice from Bring/icosahedral geometry (qou-d7h1 on #4600); (4) S/C as a q-graded/bar-grade flavour index. Owned partly by #4600 SU(3)/eightfold scope.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T20:13:54Z",
+  "dcterms:modified": "2026-09-03T15:40:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-20sx/",
+    "dcterms:identifier": "qou-20sx",
+    "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dnm1--third-flavour-grade-charm-c-strangeness-s-resolve.md"
+  },
+  "dcterms:description": "## PREMISE VOID 2026-08-25 (qou-17mq) — no third flavour grade is missing\n\nSTATUS LEFT ALONE deliberately; closing is the author's call. But do not\nstart the four attack options in the title: they search for an object that\nis not absent.\n\norderedContent_injective is proved SORRY-FREE, 'by decide', on main\n(QOU/ParticleInteractions/MesonOperatorSelectionT3.lean:246):\n\n  def gradedContent  (m) : Multiset Z := {-writhe c1, writhe c2}   -- symmetric\n  def orderedContent (m) : Z x Z      := (-writhe c1, writhe c2)   -- keeps bar\n\n  theorem graded_D_K0_collide     : gradedContent D = gradedContent K0\n  theorem orderedContent_injective : Function.Injective orderedContent := by decide\n\nThis bean's own title writes the two states as D-bar0 = {-5,+3} and\nK0 = {+3,-5}. Those are DIFFERENT ORDERED PAIRS. They collide only as\nMULTISETS. And the ordering is not a bolted-on tiebreaker: it is the\nquark/antiquark strand orientation, the same signedWrithe datum that\nproduces T3 — 'topological strand-orientation data, not a fit' per the\ntheorem's own docstring.\n\nTHE ARITY SLIP. mass_from_graded_content_cannot_separate quantifies over\nf : Multiset Z -> Q, i.e. SYMMETRIC functions of the UNORDERED content. It\nsays no symmetric function of the multiset separates them. It does NOT say\nthe content cannot carry the mass — and the ordered complement is injective.\nFourth recorded instance of da-arity-conflation.\n\nWHY IT PROPAGATED. MesonOperatorSelectionT3.lean carries the error and its\ncorrection ADJACENT: the docstring on graded_D_K0_collide ends 'a further\nflavour grading (charm number vs strangeness) is the remaining missing\ndatum', and the VERY NEXT THEOREM refutes it. The section heading above it\nreads '### The honest remainder — residual content collision (needs a 3rd\ngrade)', which invites stopping exactly there.\n\nNOT ESTABLISHED, and the distinction is the point: that the D-meson mass is\nderived or derivable. Injectivity gives a FACTORISATION (an injection admits\na left inverse on its image), never a derivation of the factorising map.\nFitting through five injectively-labelled points is the per-state fit the\nJ/psi attack already recorded as worthless. sorry-free != derived.\n\nWHAT ACTUALLY REMAINS: qou-qpj9 Obstruction A — a canonical, parameter-free\nmap from the ordered content to a hyperbolic braid word at H_3(q). The\n(n,T3) content is Vol=0 torus-carrier data\n(MesonFluxTubeReduction.twoStrand_winding_bijective). GEOMETRIC, and NOT\ngated on 4-A / the N=3 problem — which is the ranking consequence: this\nbean's front was placed behind the framework's hardest open object by a\ndependency that does not exist.\n\nRECOMMEND: re-scope onto qou-qpj9 rather than continue options (1)-(4).\nqou-mesont3 reached this independently and recommended the same; that note\nnever reached this bean or the SM cheat sheet. Re-verified at source here,\nnot taken from that bean.\nAudit: docs/audits/2026-08-25-4c-no-third-flavour-grade-is-missing.md\n\n2026-09-03 (qou-bsu0): premise void per own body; superseded by qou-qneo (m_s/m_c per-term bean, gated on qou-qpj9). Closure left to the owner.\n\nScrapped 2026-09-03 on owner decision (session qou-ggdk): premise void — orderedContent_injective (by decide) shows no third flavour grade is missing; superseded by qou-qneo (m_s/m_c per-term bean, gated on qou-qpj9).\n\nClosed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): premise void (orderedContent_injective); superseded by qou-qneo."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-dnm1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Third flavour grade (charm C / strangeness S) — resolve D-bar0 = K0 collision (qou-20sx child, from #4625). (n,T3) grades only by generation+weak-sign, so D-bar0{c-bar,u}={-5,+3} collides with K0{d-bar,s}={+3,-5} as a multiset. Needs a flavour Cartan (S,C) beyond isospin — the FLAVOUR SU(3)/SU(4) eightfold-way (DISTINCT from the excluded COLOUR SU(3) #4564; flavour is a global symmetry). Attack options: (1) extend GMN Y_f=B+S+C, derive S/C as higher Milnor/linking knot charges extending Y=B=mu-bar_123 #4597; (2) a third knot grading orthogonal to (n,T3); (3) flavour SU(3) weight lattice from Bring/icosahedral geometry (qou-d7h1 on #4600); (4) S/C as a q-graded/bar-grade flavour index. Owned partly by #4600 SU(3)/eightfold scope.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dnm1--third-flavour-grade-charm-c-strangeness-s-resolve.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dnm1--third-flavour-grade-charm-c-strangeness-s-resolve.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dnm1</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T20:13:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T15:40:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>PREMISE VOID 2026-08-25 (qou-17mq) — no third flavour grade is missing</h2>
+<p>STATUS LEFT ALONE deliberately; closing is the author's call. But do not
+start the four attack options in the title: they search for an object that
+is not absent.</p>
+<p>orderedContent_injective is proved SORRY-FREE, 'by decide', on main
+(QOU/ParticleInteractions/MesonOperatorSelectionT3.lean:246):</p>
+<p>def gradedContent  (m) : Multiset Z := {-writhe c1, writhe c2}   -- symmetric
+def orderedContent (m) : Z x Z      := (-writhe c1, writhe c2)   -- keeps bar</p>
+<p>theorem graded_D_K0_collide     : gradedContent D = gradedContent K0
+theorem orderedContent_injective : Function.Injective orderedContent := by decide</p>
+<p>This bean's own title writes the two states as D-bar0 = {-5,+3} and
+K0 = {+3,-5}. Those are DIFFERENT ORDERED PAIRS. They collide only as
+MULTISETS. And the ordering is not a bolted-on tiebreaker: it is the
+quark/antiquark strand orientation, the same signedWrithe datum that
+produces T3 — 'topological strand-orientation data, not a fit' per the
+theorem's own docstring.</p>
+<p>THE ARITY SLIP. mass_from_graded_content_cannot_separate quantifies over
+f : Multiset Z -> Q, i.e. SYMMETRIC functions of the UNORDERED content. It
+says no symmetric function of the multiset separates them. It does NOT say
+the content cannot carry the mass — and the ordered complement is injective.
+Fourth recorded instance of da-arity-conflation.</p>
+<p>WHY IT PROPAGATED. MesonOperatorSelectionT3.lean carries the error and its
+correction ADJACENT: the docstring on graded_D_K0_collide ends 'a further
+flavour grading (charm number vs strangeness) is the remaining missing
+datum', and the VERY NEXT THEOREM refutes it. The section heading above it
+reads '### The honest remainder — residual content collision (needs a 3rd
+grade)', which invites stopping exactly there.</p>
+<p>NOT ESTABLISHED, and the distinction is the point: that the D-meson mass is
+derived or derivable. Injectivity gives a FACTORISATION (an injection admits
+a left inverse on its image), never a derivation of the factorising map.
+Fitting through five injectively-labelled points is the per-state fit the
+J/psi attack already recorded as worthless. sorry-free != derived.</p>
+<p>WHAT ACTUALLY REMAINS: qou-qpj9 Obstruction A — a canonical, parameter-free
+map from the ordered content to a hyperbolic braid word at H_3(q). The
+(n,T3) content is Vol=0 torus-carrier data
+(MesonFluxTubeReduction.twoStrand_winding_bijective). GEOMETRIC, and NOT
+gated on 4-A / the N=3 problem — which is the ranking consequence: this
+bean's front was placed behind the framework's hardest open object by a
+dependency that does not exist.</p>
+<p>RECOMMEND: re-scope onto qou-qpj9 rather than continue options (1)-(4).
+qou-mesont3 reached this independently and recommended the same; that note
+never reached this bean or the SM cheat sheet. Re-verified at source here,
+not taken from that bean.
+Audit: docs/audits/2026-08-25-4c-no-third-flavour-grade-is-missing.md</p>
+<p>2026-09-03 (qou-bsu0): premise void per own body; superseded by qou-qneo (m_s/m_c per-term bean, gated on qou-qpj9). Closure left to the owner.</p>
+<p>Scrapped 2026-09-03 on owner decision (session qou-ggdk): premise void — orderedContent_injective (by decide) shows no third flavour grade is missing; superseded by qou-qneo (m_s/m_c per-term bean, gated on qou-qpj9).</p>
+<p>Closed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): premise void (orderedContent_injective); superseded by qou-qneo.</p>
+
+</section>
+</body>
+</html>

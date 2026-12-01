@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice B of qou-wb99: clear the finrank uses that sit only inside proofs (qou-wb9b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wb9b",
+  "dcterms:title": "Slice B of qou-wb99: clear the finrank uses that sit only inside proofs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T19:40:00Z",
+  "dcterms:modified": "2026-11-29T19:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wb99/",
+    "dcterms:identifier": "qou-wb99",
+    "dcterms:title": "Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wb9b--finrank-proof-only-zorn-users.md"
+  },
+  "dcterms:description": "The owner chose option A on 2026-11-29 (\"A... but keep going on analysis and derivation\").\n\nMathlib defines `Module.finrank` through `Cardinal`, so any declaration whose statement names `finrank` reaches Zorn whatever its proof does. Of the 184 algebraic Zorn roots through `Module.finrank`, 134 name it in the statement. Leave those as they are: restating them with basis counts is option B and needs the owner.\n\nAbout 10 roots use `finrank` only inside the proof. Replace it there with `Fintype.card` of an explicit basis, following slices 1 and A (#10413, #10417):\n\n- QOU/MassTheory/brings_euler_characteristic.lean: hochschildEulerChar, hochschild_euler_eq_two_sub_two_genus\n- BraidKnotOctonion/OVTopAssembly.lean: snSpectralData\n- BraidKnotOctonion/PieceASpechtCharacter.lean: trace_centralC2_regular_rep\n- MathlibExt/MajStandardization.lean: SnWedderburnSpectralData.rank\n- BraidKnotOctonion/SnIsotypicSpechtSplitInstance.lean: instSnIsotypicSpechtSplit, matrixSplit_centralC2, matrixSplit_centralC2_sub_eq_zero\n- BraidKnotOctonion/OctonionicSu3RankObstruction.lean: no_faithful_generator_identification\n- MathlibExt/EulerCharacteristic.lean: imRank\n\nThen record `finrank` as the Zorn boundary in the strata report. The root list is /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json. The build-and-measure tooling is in scripts/lean/axiom-strata/, and an import-cone driver is described in #10417.\n\n## Done when\nThe proof-only roots above are S2 in an AxiomStrata scan, all affected cone modules build, and the PR is merged."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wb9b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Slice B of qou-wb99: clear the finrank uses that sit only inside proofs</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wb9b--finrank-proof-only-zorn-users.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wb9b--finrank-proof-only-zorn-users.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wb9b</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wb99/">Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)</a> <code>qou-wb99</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-29T19:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T19:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The owner chose option A on 2026-11-29 ("A... but keep going on analysis and derivation").</p>
+<p>Mathlib defines <code>Module.finrank</code> through <code>Cardinal</code>, so any declaration whose statement names <code>finrank</code> reaches Zorn whatever its proof does. Of the 184 algebraic Zorn roots through <code>Module.finrank</code>, 134 name it in the statement. Leave those as they are: restating them with basis counts is option B and needs the owner.</p>
+<p>About 10 roots use <code>finrank</code> only inside the proof. Replace it there with <code>Fintype.card</code> of an explicit basis, following slices 1 and A (#10413, #10417):</p>
+<ul>
+<li>QOU/MassTheory/brings_euler_characteristic.lean: hochschildEulerChar, hochschild_euler_eq_two_sub_two_genus</li>
+<li>BraidKnotOctonion/OVTopAssembly.lean: snSpectralData</li>
+<li>BraidKnotOctonion/PieceASpechtCharacter.lean: trace_centralC2_regular_rep</li>
+<li>MathlibExt/MajStandardization.lean: SnWedderburnSpectralData.rank</li>
+<li>BraidKnotOctonion/SnIsotypicSpechtSplitInstance.lean: instSnIsotypicSpechtSplit, matrixSplit_centralC2, matrixSplit_centralC2_sub_eq_zero</li>
+<li>BraidKnotOctonion/OctonionicSu3RankObstruction.lean: no_faithful_generator_identification</li>
+<li>MathlibExt/EulerCharacteristic.lean: imRank</li>
+</ul>
+<p>Then record <code>finrank</code> as the Zorn boundary in the strata report. The root list is /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json. The build-and-measure tooling is in scripts/lean/axiom-strata/, and an import-cone driver is described in #10417.</p>
+<h2>Done when</h2>
+<p>The proof-only roots above are S2 in an AxiomStrata scan, all affected cone modules build, and the PR is merged.</p>
+
+</section>
+</body>
+</html>

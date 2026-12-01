@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vfb2",
+  "dcterms:title": "Categorical: H3 algebra-object laws (braid + assoc + H2 rung) — F1/F2 concrete tier",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T01:50:41Z",
+  "dcterms:modified": "2026-07-19T01:50:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vfb2--categorical-h3-algebra-object-laws-braid-assoc-h2.md"
+  },
+  "dcterms:description": ""
+}

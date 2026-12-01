@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5o0l",
+  "dcterms:title": "GAP-1: evaluate Wenzl principal specialization s_lambda(1,q,...,q^{n-1}) as Delta_lambda against the deuteron g2/t split — the ONLY derived survivor of #4399's conjugation-symmetry exclusion; zero free parameters, pure derive-then-check (parent qou-xu6t)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T19:17:40Z",
+  "dcterms:modified": "2026-07-27T19:34:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5o0l--gap-1-evaluate-wenzl-principal-specialization-s-la.md"
+  },
+  "dcterms:description": ""
+}

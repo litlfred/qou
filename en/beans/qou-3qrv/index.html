@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class I: is the Borromean trace CONVENTION forced, or selected because it lands on CODATA? (qou-3qrv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3qrv",
+  "dcterms:title": "Class I: is the Borromean trace CONVENTION forced, or selected because it lands on CODATA?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T09:02:45Z",
+  "dcterms:modified": "2026-11-29T10:25:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3qrv--class-i-is-the-borromean-trace-convention-forced-o.md"
+  },
+  "dcterms:description": "> ## ANSWERED 2026-08-08 — `claude/3qrv-borromean-trace-convention-2026-08-08`\n>\n> Full write-up:\n> [`docs/audits/2026-08-08-borromean-trace-convention-forcing.md`](../docs/audits/2026-08-08-borromean-trace-convention-forcing.md).\n>\n> **1. The 6.7 % below is a FALSE ALARM — retract it.** It is not a trace\n> convention at all. `tr_M_atomic(1,0)` traces a **different braid word**: an\n> 11-crossing atomic word (confinement core *grouped* as `σ₀³σ₁⁻³`, plus 3\n> quark-pair and 2 gluon crossings), not the 6-letter `β_Bor`. Tracing the\n> **pure** `(σ₀σ₁⁻¹)³` through the *same* machinery gives\n> **0.998366622585716 = convention C exactly** (195.8 ppm from D), reproducing\n> the registry's documented D−C gap. The bean's phrase *\"convention D for the\n> same braid\"* is the error — the braids differ. `tr_M_atomic` is not a fifth\n> convention; it answers a different question.\n> (`computations/probe3qrv.py`)\n>\n> **2. Verdict on (a) vs (b): (a) for the mathematics, (b) for the premise.**\n>\n> *(a) — the forcing argument now exists and is proved.* A normalised Markov\n> trace on H₃(q) is fixed by `(tr 1, tr σ₀, tr σ₀σ₁) = (1, z, z²)`, so the\n> weights are a 3×3 solve in the Ocneanu parameter `z`. The Temperley–Lieb\n> condition `y_(1³)(z) = 0` has exactly **two** roots: `z = q`, degenerate\n> (weights `(1,0,0)` — it kills the 2-row block too, so it is not faithful on\n> TL₃), and `z = q³/(q²+1)`, whose weight vector is exactly\n> `([4]_q/[2]_q³, 1/[2]_q², 0)` = **convention D**. So **D is the unique Markov\n> trace factoring through TL₃ and faithful on it** — no residual freedom, no\n> CODATA anywhere in the chain. Sorry-free in\n> [`MarkovTraceTLUniqueness.lean`](../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean)\n> (`lean`-direct exit 0; `#print axioms` → `[propext, Classical.choice,\n> Quot.sound]`, no `sorryAx`). Now written into the `trM_borromean` docstring,\n> which previously asserted the convention with no justification.\n>\n> *(b) — the premise is NOT established, and the corpus contradicts itself.*\n> **This is the headline finding.** The scope note of\n> `prop:h3-markov-wenzl-weights`\n> ([`h3-markov-wenzl-weights-context.md`](../folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md))\n> says verbatim that the **mass and binding computations use the full-Hecke\n> Ocneanu trace** — convention **C** — while production uses **D**\n> (`canonical_mass.py:108` → `F_Bor` → `trM_borromean`). Switching to the trace\n> the paper names moves m_p by **−197 ppm**. The same note also claims the two\n> traces coincide on writhe-0/π=id braids so \"every physical mass prediction is\n> insensitive to the distinction\"; `β_Bor` **is** such a braid and `D−C =\n> 1.9554e-4` there exactly, so that sentence is false.\n>\n> **3. What is actually open** — one categorical fact, not a numerical\n> question: *does the mass fibre functor land in `Rep(SU_q(2)) ≃ TL₃` or in\n> full `H₃(q)`?* If TL, D is forced and the scope note needs correcting. If\n> full H₃, production is on the wrong trace by 197 ppm. **The answer must not\n> be read off which value matches CODATA.**\n>\n> **4. Also superseded:** `h3-markov-wenzl-weights-proof.md` §Step 3 derives\n> `y_(2,1) = 1/[2]_q²` *by comparing against the Borromean closed form* — fine\n> for its own purpose, but it cannot serve as a forcing argument because it\n> inputs the answer. The derivation above uses only the Markov axioms, the\n> character table, and TL.\n>\n> Nothing wired, no tier changed, no production value altered.\n\nSurfaced 2026-08-08 (PR #4727) while scoping Class I (the μ–p tension) per the\nowner's \"attack options class 1?\". **Flag, not a refutation** — raised under the\nstanding critical-distance license as a suspected hidden degree of freedom.\n\n## The numbers (reproduced at 50 dps, proton pin q₀ = 1.1099785827513808)\n\n`m_p/m_e = 2·(Vol(4₁)/ℏ_q²·F_Bor − 6)`, `F_Bor = |tr_M(β_Bor)|·[3]_q!/q³`.\n\n| Borromean trace | value at q₀ | ⇒ m_p/m_e | vs CODATA |\n|---|---|---|---|\n| **convention D** (Jones / Temperley–Lieb; the Lean closed form `(4+h²−3h⁴−h⁶)/(h²+4)`, used in production) | 0.998562163836787 | **1836.152673426** | **+1.35 ppb** |\n| `markov_peel.tr_M_atomic(1,0)` (the \"exact proton Markov trace\" of the 2026-05-28 audit) | **1.06530614425445** | 1959.67 | **+6.7 %** |\n\n**Recomputed from source, not quoted.** `tr_M_atomic(1,0)` returns a *sympy\nexpression in q* (a genuine categorical object, not a stored float); evaluating\nit at the proton-pin q₀ gives **1.06530614425445**, which reproduces the audit's\n`1.0653` to five significant figures. Gap vs convention D: **6.684 %**. So the\nfigure in\n[`2026-05-28-mu-p-tension-substrate-floor.md`](../docs/audits/2026-05-28-mu-p-tension-substrate-floor.md)\nis live, and it is a **trace-convention** difference, not arithmetic error and\nnot staleness.\n\n**It is not any of the four registered conventions.** Per the registry in\n[`2026-06-09-binding-trace-convention-split.md`](../docs/audits/2026-06-09-binding-trace-convention-split.md):\nD ≈ 0.9985622, the Wenzl-bridge z-trace ≈ 0.9983666, convention A's `tr_M` =\n1.332 (matrix-M parabolic, PR #2082), B is deprecated, C is\n`markov_trace_canonical.tr_M_element`. The C-vs-D split that registry analyses\nis ~195 ppm and does **not** explain 6.7 %. `tr_M_atomic` is a fifth object\nrelative to that table, and the table does not cover it.\n\n## The question\n\nProduction uses the convention whose value lands on CODATA to 1.35 ppb, while a\nnearby categorical object for \"the Borromean Markov trace\" sits 6.7 % away. Two\nreadings:\n\n- **(a) D is categorically forced.** The Jones/TL specialization is the right\n  object for this formula on independent grounds, and `tr_M_atomic` answers a\n  different question. Then there is no elephant, and the 1.35 ppb round-trip is\n  the honest residual.\n- **(b) The convention is a hidden discrete choice.** D was adopted *because* it\n  matches. Then the m_p \"derivation\" carries an undeclared DOF, and the μ–p\n  tension is being measured on a baseline selected by the answer.\n\n**What does not settle it:** `BorromeanMarkovTrace.lean` proves the *closed form\nfor convention D*. That is a theorem about D, not a proof that D is the correct\nconvention here — the same \"sorry-free ≠ derived\" distinction the registry warns\nabout. The docstring's citation of the Lean file must not be read as settling\nthe selection.\n\n## Next step\n\nSettle (a) vs (b) on **categorical** grounds only — which trace the Archimedean\nfunctor at q₀ actually induces on β_Bor — never by which value matches. If (a),\nwrite the forcing argument into the docstring, since the file currently asserts\nthe convention without justifying the choice. If (b), the m_p formula carries an\nundeclared DOF and Class I's 11.5 ppb framing needs restating.\n\nRelated: `2026-06-09-binding-trace-convention-split.md` (the D≠C analysis) and\n`probe_convention_d_vs_c_borromean.py`. This bean is about **D-vs-atomic**,\nwhich that split does not cover.\n\n## Scope\n\nNo probe beyond the reproduction above, no fit, nothing wired, no tier changed.\nScope-(a) observation: a convention discrepancy is documented and its selection\nis unjustified in-file — **not** a claim that the m_p formula is wrong.\n\n## Reproduce\n\n```python\n# from computations/ ; needs sympy + mpmath\nimport _path_bridge, sympy as sp, mpmath as mp\nfrom markov.markov_peel import tr_M_atomic\nfrom q_parameter import Q                      # proton pin, per the standing directive\nmp.mp.dps = 50\ne = tr_M_atomic(1, 0)                          # sympy Add in q\nq = list(e.free_symbols)[0]\nprint(sp.N(e.subs(q, sp.Float(str(Q), 50)), 30))   # 1.06530614425444993...\n```\n\nConvention D for the same braid at the same q₀:\n`trM_borromean(q) = |(4+h²−3h⁴−h⁶)/(h²+4)|`, `h = q − 1/q` → `0.998562163836787`.\n\n\n## 🛑 CORRECTION 2026-09-05 — this bean's `tr_M_atomic(1,0)` figure is PRE-MIGRATION\n\nThe snippet above prints `1.06530614425444993`. **That number is stale**, and so\nis the `docs/audits/2026-08-08-borromean-trace-convention-forcing.md` table it\nfed. Re-run today, the same code prints **`1.14575969245730086969`**.\n\n**Cause, attributed rather than guessed:** `c1a3299434` (2026-08-16, *\"markov_peel:\nthe docstring said convention C; the live path is D\"*) migrated the\n`word_to_element` path these numbers were traced through. This bean and that\naudit both predate it by ~8 days, so every figure measured through\n`markov_peel` here is a **convention-C** measurement wearing no C label.\n\nAll three of that audit's figures moved, and one conclusion **inverted** — it\nread *\"The pure Borromean word reproduces convention C exactly\"*; the word now\nreproduces **convention D** exactly, and `probe3qrv.py` prints its own verdict,\n`|interleaved beta_Bor| / D = 1.0000000000000000000`. The 195.8 ppm C-gap that\nsentence attributed to the Borromean word is gone. Corrected in place there.\n\n**What survives:** the qualitative result this bean and that audit were for —\nthe grouped core `σ₀³σ₁⁻³` is not β_Bor (0.1801 vs 0.9986, 82 % off), the\n11-letter atomic word is not β_Bor, and comparing `tr_M_atomic` to\n`tr_M(β_Bor)` is a category error. Only magnitudes and the C-label moved.\n\nRe-measured under `qou-hu1f` with an independent implementation (Frobenius\npairing `Σ_λ y_λ χ^λ`, mpmath 60 dps, Hoefsmit seminormal) that agrees with\n`tr_M_element` at **ratio 1.0** on both words:\n`computations/probes/nf_vs_canonical_word_order_probe.py`.\n\n## Round 70 Formalization Progress (PR #8297)\n- Formalized `QOU.BraidsAndKnots.markovWeights_jones_y3_cleared` (sorry-free, 0 advisories across all 6 static vacuity audits).\n- Verified at 80-dps `mpmath` (`computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py`, `scriptHash: 3ae4cba85e90`, Commit 1 `1f88e71305a6e71d41389edf2285daae1528f7d8`, Commit 2 / Witness `cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8`, PR `litlfred/qou#8297`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3qrv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Class I: is the Borromean trace CONVENTION forced, or selected because it lands on CODATA?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3qrv--class-i-is-the-borromean-trace-convention-forced-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3qrv--class-i-is-the-borromean-trace-convention-forced-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3qrv</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T09:02:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<blockquote>
+<h2>ANSWERED 2026-08-08 — <code>claude/3qrv-borromean-trace-convention-2026-08-08</code></h2>
+<p>Full write-up:
+<a href="../docs/audits/2026-08-08-borromean-trace-convention-forcing.md"><code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code></a>.</p>
+<p><strong>1. The 6.7 % below is a FALSE ALARM — retract it.</strong> It is not a trace
+convention at all. <code>tr_M_atomic(1,0)</code> traces a <strong>different braid word</strong>: an
+11-crossing atomic word (confinement core <em>grouped</em> as <code>σ₀³σ₁⁻³</code>, plus 3
+quark-pair and 2 gluon crossings), not the 6-letter <code>β_Bor</code>. Tracing the
+<strong>pure</strong> <code>(σ₀σ₁⁻¹)³</code> through the <em>same</em> machinery gives
+<strong>0.998366622585716 = convention C exactly</strong> (195.8 ppm from D), reproducing
+the registry's documented D−C gap. The bean's phrase <em>"convention D for the
+same braid"</em> is the error — the braids differ. <code>tr_M_atomic</code> is not a fifth
+convention; it answers a different question.
+(<code>computations/probe3qrv.py</code>)</p>
+<p><strong>2. Verdict on (a) vs (b): (a) for the mathematics, (b) for the premise.</strong></p>
+<p><em>(a) — the forcing argument now exists and is proved.</em> A normalised Markov
+trace on H₃(q) is fixed by <code>(tr 1, tr σ₀, tr σ₀σ₁) = (1, z, z²)</code>, so the
+weights are a 3×3 solve in the Ocneanu parameter <code>z</code>. The Temperley–Lieb
+condition <code>y_(1³)(z) = 0</code> has exactly <strong>two</strong> roots: <code>z = q</code>, degenerate
+(weights <code>(1,0,0)</code> — it kills the 2-row block too, so it is not faithful on
+TL₃), and <code>z = q³/(q²+1)</code>, whose weight vector is exactly
+<code>([4]_q/[2]_q³, 1/[2]_q², 0)</code> = <strong>convention D</strong>. So <strong>D is the unique Markov
+trace factoring through TL₃ and faithful on it</strong> — no residual freedom, no
+CODATA anywhere in the chain. Sorry-free in
+<a href="../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean"><code>MarkovTraceTLUniqueness.lean</code></a>
+(<code>lean</code>-direct exit 0; <code>#print axioms</code> → <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>). Now written into the <code>trM_borromean</code> docstring,
+which previously asserted the convention with no justification.</p>
+<p><em>(b) — the premise is NOT established, and the corpus contradicts itself.</em>
+<strong>This is the headline finding.</strong> The scope note of
+<code>prop:h3-markov-wenzl-weights</code>
+(<a href="../folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md"><code>h3-markov-wenzl-weights-context.md</code></a>)
+says verbatim that the <strong>mass and binding computations use the full-Hecke
+Ocneanu trace</strong> — convention <strong>C</strong> — while production uses <strong>D</strong>
+(<code>canonical_mass.py:108</code> → <code>F_Bor</code> → <code>trM_borromean</code>). Switching to the trace
+the paper names moves m_p by <strong>−197 ppm</strong>. The same note also claims the two
+traces coincide on writhe-0/π=id braids so "every physical mass prediction is
+insensitive to the distinction"; <code>β_Bor</code> <strong>is</strong> such a braid and <code>D−C = 1.9554e-4</code> there exactly, so that sentence is false.</p>
+<p><strong>3. What is actually open</strong> — one categorical fact, not a numerical
+question: <em>does the mass fibre functor land in <code>Rep(SU_q(2)) ≃ TL₃</code> or in
+full <code>H₃(q)</code>?</em> If TL, D is forced and the scope note needs correcting. If
+full H₃, production is on the wrong trace by 197 ppm. <strong>The answer must not
+be read off which value matches CODATA.</strong></p>
+<p><strong>4. Also superseded:</strong> <code>h3-markov-wenzl-weights-proof.md</code> §Step 3 derives
+<code>y_(2,1) = 1/[2]_q²</code> <em>by comparing against the Borromean closed form</em> — fine
+for its own purpose, but it cannot serve as a forcing argument because it
+inputs the answer. The derivation above uses only the Markov axioms, the
+character table, and TL.</p>
+<p>Nothing wired, no tier changed, no production value altered.</p>
+</blockquote>
+<p>Surfaced 2026-08-08 (PR #4727) while scoping Class I (the μ–p tension) per the
+owner's "attack options class 1?". <strong>Flag, not a refutation</strong> — raised under the
+standing critical-distance license as a suspected hidden degree of freedom.</p>
+<h2>The numbers (reproduced at 50 dps, proton pin q₀ = 1.1099785827513808)</h2>
+<p><code>m_p/m_e = 2·(Vol(4₁)/ℏ_q²·F_Bor − 6)</code>, <code>F_Bor = |tr_M(β_Bor)|·[3]_q!/q³</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Borromean trace</th>
+<th>value at q₀</th>
+<th>⇒ m_p/m_e</th>
+<th>vs CODATA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>convention D</strong> (Jones / Temperley–Lieb; the Lean closed form <code>(4+h²−3h⁴−h⁶)/(h²+4)</code>, used in production)</td>
+<td>0.998562163836787</td>
+<td><strong>1836.152673426</strong></td>
+<td><strong>+1.35 ppb</strong></td>
+</tr>
+<tr>
+<td><code>markov_peel.tr_M_atomic(1,0)</code> (the "exact proton Markov trace" of the 2026-05-28 audit)</td>
+<td><strong>1.06530614425445</strong></td>
+<td>1959.67</td>
+<td><strong>+6.7 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recomputed from source, not quoted.</strong> <code>tr_M_atomic(1,0)</code> returns a <em>sympy
+expression in q</em> (a genuine categorical object, not a stored float); evaluating
+it at the proton-pin q₀ gives <strong>1.06530614425445</strong>, which reproduces the audit's
+<code>1.0653</code> to five significant figures. Gap vs convention D: <strong>6.684 %</strong>. So the
+figure in
+<a href="../docs/audits/2026-05-28-mu-p-tension-substrate-floor.md"><code>2026-05-28-mu-p-tension-substrate-floor.md</code></a>
+is live, and it is a <strong>trace-convention</strong> difference, not arithmetic error and
+not staleness.</p>
+<p><strong>It is not any of the four registered conventions.</strong> Per the registry in
+<a href="../docs/audits/2026-06-09-binding-trace-convention-split.md"><code>2026-06-09-binding-trace-convention-split.md</code></a>:
+D ≈ 0.9985622, the Wenzl-bridge z-trace ≈ 0.9983666, convention A's <code>tr_M</code> =
+1.332 (matrix-M parabolic, PR #2082), B is deprecated, C is
+<code>markov_trace_canonical.tr_M_element</code>. The C-vs-D split that registry analyses
+is ~195 ppm and does <strong>not</strong> explain 6.7 %. <code>tr_M_atomic</code> is a fifth object
+relative to that table, and the table does not cover it.</p>
+<h2>The question</h2>
+<p>Production uses the convention whose value lands on CODATA to 1.35 ppb, while a
+nearby categorical object for "the Borromean Markov trace" sits 6.7 % away. Two
+readings:</p>
+<ul>
+<li><strong>(a) D is categorically forced.</strong> The Jones/TL specialization is the right
+object for this formula on independent grounds, and <code>tr_M_atomic</code> answers a
+different question. Then there is no elephant, and the 1.35 ppb round-trip is
+the honest residual.</li>
+<li><strong>(b) The convention is a hidden discrete choice.</strong> D was adopted <em>because</em> it
+matches. Then the m_p "derivation" carries an undeclared DOF, and the μ–p
+tension is being measured on a baseline selected by the answer.</li>
+</ul>
+<p><strong>What does not settle it:</strong> <code>BorromeanMarkovTrace.lean</code> proves the <em>closed form
+for convention D</em>. That is a theorem about D, not a proof that D is the correct
+convention here — the same "sorry-free ≠ derived" distinction the registry warns
+about. The docstring's citation of the Lean file must not be read as settling
+the selection.</p>
+<h2>Next step</h2>
+<p>Settle (a) vs (b) on <strong>categorical</strong> grounds only — which trace the Archimedean
+functor at q₀ actually induces on β_Bor — never by which value matches. If (a),
+write the forcing argument into the docstring, since the file currently asserts
+the convention without justifying the choice. If (b), the m_p formula carries an
+undeclared DOF and Class I's 11.5 ppb framing needs restating.</p>
+<p>Related: <code>2026-06-09-binding-trace-convention-split.md</code> (the D≠C analysis) and
+<code>probe_convention_d_vs_c_borromean.py</code>. This bean is about <strong>D-vs-atomic</strong>,
+which that split does not cover.</p>
+<h2>Scope</h2>
+<p>No probe beyond the reproduction above, no fit, nothing wired, no tier changed.
+Scope-(a) observation: a convention discrepancy is documented and its selection
+is unjustified in-file — <strong>not</strong> a claim that the m_p formula is wrong.</p>
+<h2>Reproduce</h2>
+<pre><code class="language-python"># from computations/ ; needs sympy + mpmath
+import _path_bridge, sympy as sp, mpmath as mp
+from markov.markov_peel import tr_M_atomic
+from q_parameter import Q                      # proton pin, per the standing directive
+mp.mp.dps = 50
+e = tr_M_atomic(1, 0)                          # sympy Add in q
+q = list(e.free_symbols)[0]
+print(sp.N(e.subs(q, sp.Float(str(Q), 50)), 30))   # 1.06530614425444993...
+</code></pre>
+<p>Convention D for the same braid at the same q₀:
+<code>trM_borromean(q) = |(4+h²−3h⁴−h⁶)/(h²+4)|</code>, <code>h = q − 1/q</code> → <code>0.998562163836787</code>.</p>
+<h2>🛑 CORRECTION 2026-09-05 — this bean's <code>tr_M_atomic(1,0)</code> figure is PRE-MIGRATION</h2>
+<p>The snippet above prints <code>1.06530614425444993</code>. <strong>That number is stale</strong>, and so
+is the <code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code> table it
+fed. Re-run today, the same code prints <strong><code>1.14575969245730086969</code></strong>.</p>
+<p><strong>Cause, attributed rather than guessed:</strong> <code>c1a3299434</code> (2026-08-16, <em>"markov_peel:
+the docstring said convention C; the live path is D"</em>) migrated the
+<code>word_to_element</code> path these numbers were traced through. This bean and that
+audit both predate it by ~8 days, so every figure measured through
+<code>markov_peel</code> here is a <strong>convention-C</strong> measurement wearing no C label.</p>
+<p>All three of that audit's figures moved, and one conclusion <strong>inverted</strong> — it
+read <em>"The pure Borromean word reproduces convention C exactly"</em>; the word now
+reproduces <strong>convention D</strong> exactly, and <code>probe3qrv.py</code> prints its own verdict,
+<code>|interleaved beta_Bor| / D = 1.0000000000000000000</code>. The 195.8 ppm C-gap that
+sentence attributed to the Borromean word is gone. Corrected in place there.</p>
+<p><strong>What survives:</strong> the qualitative result this bean and that audit were for —
+the grouped core <code>σ₀³σ₁⁻³</code> is not β_Bor (0.1801 vs 0.9986, 82 % off), the
+11-letter atomic word is not β_Bor, and comparing <code>tr_M_atomic</code> to
+<code>tr_M(β_Bor)</code> is a category error. Only magnitudes and the C-label moved.</p>
+<p>Re-measured under <code>qou-hu1f</code> with an independent implementation (Frobenius
+pairing <code>Σ_λ y_λ χ^λ</code>, mpmath 60 dps, Hoefsmit seminormal) that agrees with
+<code>tr_M_element</code> at <strong>ratio 1.0</strong> on both words:
+<code>computations/probes/nf_vs_canonical_word_order_probe.py</code>.</p>
+<h2>Round 70 Formalization Progress (PR #8297)</h2>
+<ul>
+<li>Formalized <code>QOU.BraidsAndKnots.markovWeights_jones_y3_cleared</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <code>1f88e71305a6e71d41389edf2285daae1528f7d8</code>, Commit 2 / Witness <code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code>, PR <code>litlfred/qou#8297</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

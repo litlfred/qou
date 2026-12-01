@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: GMO second-order coefficients are under-determined — two deviations, three coefficients, Y·d invisible (qou-s4h6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s4h6",
+  "dcterms:title": "GAP: GMO second-order coefficients are under-determined — two deviations, three coefficients, Y·d invisible",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T10:37:24Z",
+  "dcterms:modified": "2026-08-25T11:04:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s4h6--gap-gmo-second-order-coefficients-are-under-determ.md"
+  },
+  "dcterms:description": "**Measured 2026-08-25** (PR #5744). Lean:\n`content/quantum-observable-universe/lean/QOU/Eightfold/GellMannOkuboSecondOrder.lean`,\n`lean`-direct exit 0, sorry-free, standard axioms.\n\n**The finding, which is a negative.** The $\\approx 6\\%$ GMO deviation cannot be\n*predicted* from the second-order mass operator as currently posed, because two\nmeasurements do not determine three coefficients.\n\nWrite the general second-order mass term with coefficients $e, f, g$ on the\nthree quadratic Casimir-and-hypercharge invariants. Then, proved:\n\n- `gmo_second_order` — the octet GMO combination\n  $m_{16} = \\tfrac14(3 m_\\Lambda + m_\\Sigma) - \\tfrac12(m_N + m_\\Xi)$\n  evaluates to exactly $16(4e - 3f)$.\n- `gmo_blind_to_Yd` — **the $Y \\cdot d$ invariant is exactly invisible to GMO.**\n  Its coefficient drops out identically, not approximately. So the octet\n  deviation constrains one linear combination $4e - 3f$ and nothing else.\n- `decuplet_second_order` — the decuplet analogue is $8(4e + 9f + 6g)$, a\n  *different* combination, and it is the only other measurement available.\n- `decuplet_second_differences_equal` — the decuplet equal-spacing rule survives\n  at second order, so it supplies no third constraint.\n- Independence witnesses accompany each, so \"a different combination\" is proved\n  rather than eyeballed.\n\n**Consequence.** Two equations, three unknowns $(e, f, g)$. Matching both the\noctet $\\approx 6\\%$ and the decuplet deviation is therefore **a fit with one\nfree parameter left over, not a prediction**, and must be labelled as such\nanywhere it is reported. This is the anti-laundering rule applied to a case\nwhere the under-determination is provable rather than suspected.\n\n**What would close it.** A third, independent constraint on $(e, f, g)$ derived\nfrom the categorical side — not a third measurement. Candidates worth checking\nbefore anything else: whether the Wedderburn block structure forces a relation\namong the three invariants' coefficients, and whether $g$ is forced to vanish by\na parity or bar-symmetry argument (if $g = 0$ were *proved*, two equations would\ndetermine $e, f$ and the deviation would become a genuine prediction). Neither\nis attempted here.\n\n**Scope, per the (a)/(b) discipline.** This is scope-(a): the second-order mass\noperator *as posed*, alone, does not determine the deviation. It is **not** a\nstructural exclusion of a second-order account — a proved relation among the\ncoefficients would change the verdict, which is exactly what the \"what would\nclose it\" paragraph is asking for.\n\n\n\n---\n\n**CORRECTION, same day (2026-08-25). The bean above asked the wrong question, and\nthis is my own error being fixed within the hour.**\n\nI wrote that GMO is \"two equations, three unknowns\" and named \"a proof that\n$g = 0$\" as the third constraint that would turn the fit into a prediction.\n**Proving $g = 0$ would buy nothing**, because $g$ is not an independent\nparameter on either multiplet. Proved, sorry-free, in the same file:\n\n- `meson_octet_g_absorbed` — on the octet, $b \\mapsto b + g/2$ reproduces every\n  mass with $g = 0$. Exactly, all four states. Reason: hypercharge $\\pm 1$\n  forces $I = 1/2$, so $4I(I+1) - Y^2 = 2$ and $Y \\cdot d$ collapses to $2Y$.\n- `decuplet_g_absorbed` — on the decuplet, $b \\mapsto b + 2g$ and\n  $e \\mapsto e + 3g/2$. Reason: $I = 1 + Y/2$ along the ladder, so\n  $4I(I+1) - Y^2 = 8 + 6Y$ identically. The $3g/2$ matches the $6g$ already\n  visible in `decuplet_second_order`, checked against it.\n\nSo $g$ can be set to zero by reparametrisation and the leftover one-parameter\nfamily is a coordinate orbit, not a physical freedom.\n\n**And the real obstruction is stronger than under-determination.**\n`meson_octet_second_order_surjective`: at second order the even-in-$Y$\nstructures $1, Y^2, d^2$ already span **all** functions on the three independent\nmeson-octet masses ($\\pi$, $\\eta$, and the C-degenerate kaon). Explicit witness,\nwith $b = c = g = 0$ so it does not even need the odd sector. Hence\n`gmo_combination_surjective`: the GMO combination takes **every** value.\n\n**The verdict changes from \"a fit\" to \"not a prediction at all\".** There is no\nvalue of the deviation that would count as evidence for or against a second-order\nterm, because at second order the ansatz can produce any octet spectrum\nwhatsoever. Scope-**(b)** for *this ansatz*, with the invariant named: the rank\ncount, three independent structures on three independent masses. **Not** a claim\nabout $SU(3)$ breaking in general.\n\n**What would actually close it.** Not a third constraint on the coefficients, and\nnot a third measurement on these two multiplets: a **third multiplet in which\nisospin is not a function of hypercharge**. The baryon octet is one — $\\Lambda$\nand $\\Sigma$ share $Y = 0$ with different $I$ — which is why baryon GMO stays a\ngenuine relation where the meson one has gone vacuous. Formalising the baryon\ncase is the next step and is **not** done here.\n\nNote also that refining the *structure list* cannot help on the decuplet: since\n$d$ is affine in $Y$ there, adding cubic structures raises the polynomial degree\nand **destroys** the last surviving relation (`decuplet_second_differences_equal`)\nrather than creating a new one.\n\n\n\n---\n\n**SECOND CORRECTION, same session (2026-08-25). The \"third multiplet\" answer\nabove is wrong, and this retracts it.**\n\nThe correction immediately above closed the meson case and said the baryon octet\nwas where the relation survives, *\"which is why baryon GMO stays a genuine\nrelation where the meson one has gone vacuous.\"* Measured, then proved: **the\nbaryon octet is surjective too.** Both octets go vacuous at second order.\n\nMy reasoning was that $\\Lambda$ and $\\Sigma$ share $Y = 0$ with different $I$,\nso $d$ is not a function of $Y$ on the baryon octet. The premise is true; the\n**inference is backwards**. A two-dimensional $(I,Y)$ pattern makes the space of\navailable structures *larger*, and a larger structure space makes surjectivity\n**more** likely, not less. Rank counting:\n\n| multiplet | independent masses | rank of second-order structure space | relations |\n|---|---|---|---|\n| meson octet | 3 ($K^+ = K^-$ by C) | 3 | **0** |\n| baryon octet | 4 | 4 | **0** |\n| decuplet | 4 | 3 ($I = 1 + Y/2$ ⇒ quadratic in $Y$) | **1** |\n\nNew sorry-free declarations, all axiom-clean: `gmo_baryon_second_order` (the\nbaryon combination has the *same* value $16(4e-3f)$ — the two octets carry the\nsame $(I,Y)$ pattern), `baryon_octet_g_absorbed`,\n`baryon_octet_second_order_surjective`, `gmo_baryon_surjective`.\n\nAdversarial checks run: first-order baryon GMO **is** an identity (so there is a\nreal relation being destroyed, not a vacuous one); $N$ and $\\Xi$ genuinely split\nwhen $b \\neq 0$, so the fourth independent mass is real and this is not a\nrelabelled meson octet; and the surjectivity witness reaches $N = 5, \\Xi = 9$,\nso it is not secretly forcing degeneracy.\n\n**Corrected prescription — and it is not another multiplet.** Two routes:\n\n1. A multiplet with **more independent masses than the six available\n   structures**. Nothing in this corpus supplies one.\n2. **Derive $e, f, g$ categorically.** The rank counting says measurement can\n   *never* make the octet masses predictions at this order, in either octet: a\n   structure space that spans everything absorbs any spectrum. Only theory input\n   can. **This is the honest end state of front 4**, and it is a\n   formalize-first prune of the whole \"fit a second-order term to the deviation\"\n   programme rather than a task waiting to be done.\n\n**Three corrections on this one topic in one session** — \"prove $g=0$\" →\n\"$g$ is absorbable, but a third multiplet closes it\" → \"no multiplet closes it,\nonly a derivation does.\" Recording that rate because it is the useful signal: each\nstep was a rank/degeneracy count I could have done at the start, and did not.\n\n\n\n---\n\n**Closing this bean (2026-08-25).** The question it was opened on is answered,\nand the answer is a **prune**, not a task hand-off.\n\nFront 4 asked whether the $\\approx 6\\%$ GMO deviation can be predicted by a\nsecond-order mass term. The answer is **no, and not for want of a measurement**:\nat second order the structure space spans every function on the independent\nmasses of **both** octets, so any spectrum whatsoever is attainable and no value\nof the deviation is evidence either way. The only surviving $SU(3)$ mass\nrelation among the three multiplets is the decuplet's equal-second-differences\nrule, and refining the structure list destroys even that (cubic structures raise\nthe degree past the last relation).\n\nSo there is no \"third constraint\" to go find — the three successive answers this\nbean recorded (\"prove $g = 0$\", then \"a third multiplet\", then \"neither\") all\ncollapse to the same place. **The only route left is deriving $e, f, g$ from the\ncategorical side**, which is not a GMO sub-task at all: it is the framework's\nstanding anti-fit requirement applied to this observable, and it is gated by the\nsame open objects the SM surface is gated by\n(`content/quantum-observable-universe/appendix-standard-model/sm-gating-objects.md`).\nOpening a successor bean for \"derive the $SU(3)$-breaking coefficients\" would\nduplicate that surface rather than add to it.\n\nLean: `QOU/Eightfold/GellMannOkuboSecondOrder.lean`, 14 declarations, sorry-free,\naxiom-clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-s4h6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: GMO second-order coefficients are under-determined — two deviations, three coefficients, Y·d invisible</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s4h6--gap-gmo-second-order-coefficients-are-under-determ.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s4h6--gap-gmo-second-order-coefficients-are-under-determ.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-s4h6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T10:37:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T11:04:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-08-25</strong> (PR #5744). Lean:
+<code>content/quantum-observable-universe/lean/QOU/Eightfold/GellMannOkuboSecondOrder.lean</code>,
+<code>lean</code>-direct exit 0, sorry-free, standard axioms.</p>
+<p><strong>The finding, which is a negative.</strong> The $\approx 6%$ GMO deviation cannot be
+<em>predicted</em> from the second-order mass operator as currently posed, because two
+measurements do not determine three coefficients.</p>
+<p>Write the general second-order mass term with coefficients $e, f, g$ on the
+three quadratic Casimir-and-hypercharge invariants. Then, proved:</p>
+<ul>
+<li><code>gmo_second_order</code> — the octet GMO combination
+$m_{16} = \tfrac14(3 m_\Lambda + m_\Sigma) - \tfrac12(m_N + m_\Xi)$
+evaluates to exactly $16(4e - 3f)$.</li>
+<li><code>gmo_blind_to_Yd</code> — <strong>the $Y \cdot d$ invariant is exactly invisible to GMO.</strong>
+Its coefficient drops out identically, not approximately. So the octet
+deviation constrains one linear combination $4e - 3f$ and nothing else.</li>
+<li><code>decuplet_second_order</code> — the decuplet analogue is $8(4e + 9f + 6g)$, a
+<em>different</em> combination, and it is the only other measurement available.</li>
+<li><code>decuplet_second_differences_equal</code> — the decuplet equal-spacing rule survives
+at second order, so it supplies no third constraint.</li>
+<li>Independence witnesses accompany each, so "a different combination" is proved
+rather than eyeballed.</li>
+</ul>
+<p><strong>Consequence.</strong> Two equations, three unknowns $(e, f, g)$. Matching both the
+octet $\approx 6%$ and the decuplet deviation is therefore <strong>a fit with one
+free parameter left over, not a prediction</strong>, and must be labelled as such
+anywhere it is reported. This is the anti-laundering rule applied to a case
+where the under-determination is provable rather than suspected.</p>
+<p><strong>What would close it.</strong> A third, independent constraint on $(e, f, g)$ derived
+from the categorical side — not a third measurement. Candidates worth checking
+before anything else: whether the Wedderburn block structure forces a relation
+among the three invariants' coefficients, and whether $g$ is forced to vanish by
+a parity or bar-symmetry argument (if $g = 0$ were <em>proved</em>, two equations would
+determine $e, f$ and the deviation would become a genuine prediction). Neither
+is attempted here.</p>
+<p><strong>Scope, per the (a)/(b) discipline.</strong> This is scope-(a): the second-order mass
+operator <em>as posed</em>, alone, does not determine the deviation. It is <strong>not</strong> a
+structural exclusion of a second-order account — a proved relation among the
+coefficients would change the verdict, which is exactly what the "what would
+close it" paragraph is asking for.</p>
+<hr>
+<p><strong>CORRECTION, same day (2026-08-25). The bean above asked the wrong question, and
+this is my own error being fixed within the hour.</strong></p>
+<p>I wrote that GMO is "two equations, three unknowns" and named "a proof that
+$g = 0$" as the third constraint that would turn the fit into a prediction.
+<strong>Proving $g = 0$ would buy nothing</strong>, because $g$ is not an independent
+parameter on either multiplet. Proved, sorry-free, in the same file:</p>
+<ul>
+<li><code>meson_octet_g_absorbed</code> — on the octet, $b \mapsto b + g/2$ reproduces every
+mass with $g = 0$. Exactly, all four states. Reason: hypercharge $\pm 1$
+forces $I = 1/2$, so $4I(I+1) - Y^2 = 2$ and $Y \cdot d$ collapses to $2Y$.</li>
+<li><code>decuplet_g_absorbed</code> — on the decuplet, $b \mapsto b + 2g$ and
+$e \mapsto e + 3g/2$. Reason: $I = 1 + Y/2$ along the ladder, so
+$4I(I+1) - Y^2 = 8 + 6Y$ identically. The $3g/2$ matches the $6g$ already
+visible in <code>decuplet_second_order</code>, checked against it.</li>
+</ul>
+<p>So $g$ can be set to zero by reparametrisation and the leftover one-parameter
+family is a coordinate orbit, not a physical freedom.</p>
+<p><strong>And the real obstruction is stronger than under-determination.</strong>
+<code>meson_octet_second_order_surjective</code>: at second order the even-in-$Y$
+structures $1, Y^2, d^2$ already span <strong>all</strong> functions on the three independent
+meson-octet masses ($\pi$, $\eta$, and the C-degenerate kaon). Explicit witness,
+with $b = c = g = 0$ so it does not even need the odd sector. Hence
+<code>gmo_combination_surjective</code>: the GMO combination takes <strong>every</strong> value.</p>
+<p><strong>The verdict changes from "a fit" to "not a prediction at all".</strong> There is no
+value of the deviation that would count as evidence for or against a second-order
+term, because at second order the ansatz can produce any octet spectrum
+whatsoever. Scope-<strong>(b)</strong> for <em>this ansatz</em>, with the invariant named: the rank
+count, three independent structures on three independent masses. <strong>Not</strong> a claim
+about $SU(3)$ breaking in general.</p>
+<p><strong>What would actually close it.</strong> Not a third constraint on the coefficients, and
+not a third measurement on these two multiplets: a <strong>third multiplet in which
+isospin is not a function of hypercharge</strong>. The baryon octet is one — $\Lambda$
+and $\Sigma$ share $Y = 0$ with different $I$ — which is why baryon GMO stays a
+genuine relation where the meson one has gone vacuous. Formalising the baryon
+case is the next step and is <strong>not</strong> done here.</p>
+<p>Note also that refining the <em>structure list</em> cannot help on the decuplet: since
+$d$ is affine in $Y$ there, adding cubic structures raises the polynomial degree
+and <strong>destroys</strong> the last surviving relation (<code>decuplet_second_differences_equal</code>)
+rather than creating a new one.</p>
+<hr>
+<p><strong>SECOND CORRECTION, same session (2026-08-25). The "third multiplet" answer
+above is wrong, and this retracts it.</strong></p>
+<p>The correction immediately above closed the meson case and said the baryon octet
+was where the relation survives, <em>"which is why baryon GMO stays a genuine
+relation where the meson one has gone vacuous."</em> Measured, then proved: <strong>the
+baryon octet is surjective too.</strong> Both octets go vacuous at second order.</p>
+<p>My reasoning was that $\Lambda$ and $\Sigma$ share $Y = 0$ with different $I$,
+so $d$ is not a function of $Y$ on the baryon octet. The premise is true; the
+<strong>inference is backwards</strong>. A two-dimensional $(I,Y)$ pattern makes the space of
+available structures <em>larger</em>, and a larger structure space makes surjectivity
+<strong>more</strong> likely, not less. Rank counting:</p>
+<table>
+<thead>
+<tr>
+<th>multiplet</th>
+<th>independent masses</th>
+<th>rank of second-order structure space</th>
+<th>relations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>meson octet</td>
+<td>3 ($K^+ = K^-$ by C)</td>
+<td>3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>baryon octet</td>
+<td>4</td>
+<td>4</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>decuplet</td>
+<td>4</td>
+<td>3 ($I = 1 + Y/2$ ⇒ quadratic in $Y$)</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>New sorry-free declarations, all axiom-clean: <code>gmo_baryon_second_order</code> (the
+baryon combination has the <em>same</em> value $16(4e-3f)$ — the two octets carry the
+same $(I,Y)$ pattern), <code>baryon_octet_g_absorbed</code>,
+<code>baryon_octet_second_order_surjective</code>, <code>gmo_baryon_surjective</code>.</p>
+<p>Adversarial checks run: first-order baryon GMO <strong>is</strong> an identity (so there is a
+real relation being destroyed, not a vacuous one); $N$ and $\Xi$ genuinely split
+when $b \neq 0$, so the fourth independent mass is real and this is not a
+relabelled meson octet; and the surjectivity witness reaches $N = 5, \Xi = 9$,
+so it is not secretly forcing degeneracy.</p>
+<p><strong>Corrected prescription — and it is not another multiplet.</strong> Two routes:</p>
+<ol>
+<li>A multiplet with <strong>more independent masses than the six available
+structures</strong>. Nothing in this corpus supplies one.</li>
+<li><strong>Derive $e, f, g$ categorically.</strong> The rank counting says measurement can
+<em>never</em> make the octet masses predictions at this order, in either octet: a
+structure space that spans everything absorbs any spectrum. Only theory input
+can. <strong>This is the honest end state of front 4</strong>, and it is a
+formalize-first prune of the whole "fit a second-order term to the deviation"
+programme rather than a task waiting to be done.</li>
+</ol>
+<p><strong>Three corrections on this one topic in one session</strong> — "prove $g=0$" →
+"$g$ is absorbable, but a third multiplet closes it" → "no multiplet closes it,
+only a derivation does." Recording that rate because it is the useful signal: each
+step was a rank/degeneracy count I could have done at the start, and did not.</p>
+<hr>
+<p><strong>Closing this bean (2026-08-25).</strong> The question it was opened on is answered,
+and the answer is a <strong>prune</strong>, not a task hand-off.</p>
+<p>Front 4 asked whether the $\approx 6%$ GMO deviation can be predicted by a
+second-order mass term. The answer is <strong>no, and not for want of a measurement</strong>:
+at second order the structure space spans every function on the independent
+masses of <strong>both</strong> octets, so any spectrum whatsoever is attainable and no value
+of the deviation is evidence either way. The only surviving $SU(3)$ mass
+relation among the three multiplets is the decuplet's equal-second-differences
+rule, and refining the structure list destroys even that (cubic structures raise
+the degree past the last relation).</p>
+<p>So there is no "third constraint" to go find — the three successive answers this
+bean recorded ("prove $g = 0$", then "a third multiplet", then "neither") all
+collapse to the same place. <strong>The only route left is deriving $e, f, g$ from the
+categorical side</strong>, which is not a GMO sub-task at all: it is the framework's
+standing anti-fit requirement applied to this observable, and it is gated by the
+same open objects the SM surface is gated by
+(<code>content/quantum-observable-universe/appendix-standard-model/sm-gating-objects.md</code>).
+Opening a successor bean for "derive the $SU(3)$-breaking coefficients" would
+duplicate that surface rather than add to it.</p>
+<p>Lean: <code>QOU/Eightfold/GellMannOkuboSecondOrder.lean</code>, 14 declarations, sorry-free,
+axiom-clean.</p>
+
+</section>
+</body>
+</html>

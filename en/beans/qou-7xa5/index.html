@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>derive-binding-bond-type: the committed witness is a green PASS for a REFUTED law, and its numbers no longer reproduce (7.515 -&gt; 1.795, ordering flipped) (qou-7xa5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7xa5",
+  "dcterms:title": "derive-binding-bond-type: the committed witness is a green PASS for a REFUTED law, and its numbers no longer reproduce (7.515 -> 1.795, ordering flipped)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T12:21:32Z",
+  "dcterms:modified": "2026-11-21T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xa5--derive-binding-bond-type-the-committed-witness-is.md"
+  },
+  "dcterms:description": "Found 2026-09-26 while closing out `qou-udeg` (float64 upstream of a discrete\ndecision). `computations/derive_binding_bond_type.py` was the one candidate from\nthat arc I had NOT dismissed, because its T-vs-3He verdict is a float64-decided\nordering recorded as a bool. **The float64 concern is benign. Two larger defects\nsit next to it.**\n\n## 0. The float64 concern that brought me here: BENIGN, measured\n\nThe bond counts collapse the discriminator. T = (Z=1,N=2) gives\n`(n_pp,n_pn,n_nn) = (0,2,1)`; 3He = (Z=2,N=1) gives `(1,2,0)`. The `n_pn = 2`\nterm is common, so\n\n    B_T - B_3He  ==  B_nn - B_pp\n\nMeasured on a fresh run: `0.5635676573955835 - 0.6421150754085667 = -0.0785` MeV.\nA separation of ~8e-2 is fourteen orders above the binary64 floor, so the\n`float(Bk)` casts at lines 91 / 98 cannot flip the ordering. **Not a defect.\nDo not \"fix\" the casts on precision grounds** — they are display/serialization\nof a quantity whose decision margin is 1e13 x the arithmetic noise.\n\n## 1. DEFECT A (the big one): the producer implements the REFUTED Delta-tr law\n\n`bond_binding` (line 56-72) returns\n\n    E0 * (tr_f - tr_a)          # Delta_tr, with E0 = m_e/(q0(q0-1))\n\nwhere `tr_f` / `tr_a` come straight out of `binding_canonical.binding_canonical`.\nThat module's own banner, lines 4-5:\n\n    \"SUPERSEDED LAW - this module's `B_MeV` is `Q_beta . Delta_tr`, and that law\n     is REFUTED. It is kept for provenance and comparison; do not quote `B_MeV`\"\n\nand `f7851e7fc5`'s message states the scope precisely: *\"Only `Delta_tr =\ntr_free - tr_atom` scales with them, and that is the REFUTED law this file is\nmarked 'do not quote' for.\"*\n\n**Be precise about what is and is not claimed here.** This producer does NOT\nquote `B_MeV` — it takes the raw traces and builds Delta_tr itself with `E0`\nin place of `Q_beta`. So it evades the letter of the banner while implementing\nthe same refuted SHAPE. The live law is the log-RATIO\n\n    B = E_0 * log(tr_free / tr_atom)\n\nimplemented in `computations/binding_log_free_energy.py`, and independently\nvisible in `binding_single_pipeline_comparison._bond_type_L` (bean `qou-7i9u`),\nwhich computes `log(tf/ta)`.\n\nThe witness on `main` therefore records `allPassed: true` for a *discriminator\ncomputed under a refuted law*. A reader grepping for a green bond-type result\nfinds one.\n\n## 2. DEFECT B: the committed witness is STALE, and its verdict INVERTS\n\n`computations/derive-binding-bond-type.witness.json` on `main`:\n\n    computedAt        2026-06-22T04:26:20Z\n    scriptHash        7359da319a6e\n    scriptCommitSha   9e5351788e68\n    allPassed         true\n    B_T = 7.515056318972376   B_3He = 7.361247627849864   -> ordering MATCHES\n\nFresh run, this container, 2026-09-26:\n\n    scriptHash        f9ce3deb4636          <- self-stale, real producer edit\n    allPassed         FALSE\n    B_T = 1.7946369645162918  B_3He = 1.873184382529275   -> ordering MISMATCH\n\n    B_pp  2.3785162259 -> 0.6421150754\n    B_pn  2.4913657010 -> 0.6155346536\n    B_nn  2.5323249170 -> 0.5635676574\n\nThat is a ~4x move AND a **flipped bond ordering** (pp<pn<nn became pp>pn>nn).\nNo precision or environment change can flip an ordering; this is structural.\n\n## 3. WHAT MOVED IT: import-cone drift, and it is already-known drift\n\n`git diff 9e5351788e68 b4789d6023 -- derive_binding_bond_type.py` is hygiene\nonly and CANNOT produce 4x:\n\n  - `from q_parameter import Q as Q0` -> `Q_MP as Q0`   (mpf pin; ~1e-16)\n  - AME literals -> `codata_constants.AME_B_*_MEV_VALIDATION` (last-digit only:\n    8.4818 -> 8.4817962, 28.29566 -> 28.2956624)\n\nSo `git diff <producer>` — the check AGENTS.md tells you to run — says\n\"cosmetic\" and is WRONG here. This is textbook **import-cone drift**\n(`qou-e9pp`), in the very module AGENTS.md uses as its worked example.\n\nThe mover is `computations/mass_at_3A_proper.py`, which supplies\n`atom_braid_word_3A` — the word `binding_canonical` traces. Four commits since\nthe witness was computed, all in September, and two name the cause outright:\n\n    9cefcf6cf0  2026-09-13  retract(qou-5c64, qou-gjkv): \"the C->D component is\n                            measurably zero\" is FALSE -- the p-p bond IS z, and\n                            its residual is z_D/z_C\n    99e2ddc1d9  2026-09-13  correct(qou-5c64): \"grouped reproduces ANY\n                            pre-2026-09-05 number\" is measurably too strong --\n                            it misses 2026-06-15 by 1.151x / 1.481x\n\nA **convention C->D move on the p-p bond** is exactly the kind of change that\nre-orders pp vs nn, and a sibling has ALREADY MEASURED that pre-2026-09-05\nnumbers do not reproduce. This witness is 2026-06-22. So this is not a new\ndrift class — it is a known one with an un-swept consumer.\n\n`binding_canonical.py` itself changed only by COMMENT in that window\n(`f7851e7fc5`, \"DECLARED, not switched\", verified a no-op: word byte-identical,\n`tau_p = 1.145759692457300869689` unchanged). Do not blame it.\n\n## 4. DEFECT C (minor, display): the ordering line hardcodes its own `<`\n\nLine 81-82:\n\n    print(f\"  ordering: B_pp={float(B['pp']):.4f} < B_pn={float(B['pn']):.4f} \"\n          f\"< B_nn={float(B['nn']):.4f}\\n\")\n\nLive output: `ordering: B_pp=0.6421 < B_pn=0.6155 < B_nn=0.5636` — values that\nare DECREASING under asserted `<`. **Frame this honestly: the line was CORRECT\nwhen written** (June: 2.379 < 2.491 < 2.532) and was falsified by the cone move\nin defect 3. It is still a defect — a comparison operator should be computed,\nnot typed — and it is the same class AGENTS.md records for\n`qbeta_ck_truncation_order_analysis.py` (hardcoded prose disagreeing with its\nown computed table), but it is a stale assertion, not an author's error.\n\n## 5. DISPOSITION — nothing changed, deliberately\n\nThe regenerated witness was **reverted**; the tree is clean. Regenerating a\nderived artifact that belongs to someone else's arc (`qou-5c64` / `qou-gjkv` /\n`qou-t29k`) is NOT covered by either exemption of the 2026-09-07\nASK-THE-OWNER directive, and a witness whose verdict flips `passed: true ->\nfalse` is precisely the kind that wants framing rather than a quiet push.\n\n**Do NOT simply re-run and commit.** Committing the fresh run would replace a\ngreen PASS with a red FAIL for a discriminator that, per defect 1, is computed\nunder a refuted law — i.e. it would publish a red number that nobody should be\nreading in the first place. The three routes, for whoever picks this up:\n\n  (a) **Re-run and commit the red.** Cheapest (the producer is ~20 ms). Makes\n      the corpus honest about the drift. Cost: publishes a red assertion for a\n      refuted law, which invites someone to \"fix\" the law to make it green —\n      exactly the fitting the 2026-09-05 directive forbids.\n  (b) **Retire the producer to the log-ratio law.** Replace `E0*(tr_f-tr_a)`\n      with `E0*log(tr_f/tr_a)` per `binding_log_free_energy.py`. This is the\n      mathematically right move and is NOT mine to make: it changes what the\n      producer claims, and the bond-type T-vs-3He discriminator under the log\n      law has not been measured. Needs its own arc.\n  (c) **Mark the producer superseded**, as `binding_canonical` already is, and\n      leave the witness as the dated provenance record it is. Cheapest honest\n      option; loses nothing, because nothing should be quoting Delta_tr.\n\n**My judgement (not a finding): (c), then (b) as a separate arc.** (a) is the\nworst of the three — it spends a commit making a refuted quantity's failure\nofficial. Owner call.\n\n## 6. BLAST RADIUS\n\nMeasured: no `content/`, `docs/audits/` or `.beans/` file names\n`bond_type_reproduces_T_He3_ordering` or \"bond-type discriminator\", so the\ngreen verdict is not cited anywhere. The exposure is a future reader grepping\nwitnesses for a passing bond-type result. Related: `qou-7i9u` (float64 in\n`_bond_type_L`, the log-law sibling), `qou-e9pp` (import-cone drift class),\n`qou-5c64` / `qou-gjkv` (the C->D p-p bond move that caused this),\n`qou-udeg` (the float64-upstream-of-discrete arc this came out of).\n\n\n## 2026-09-27 — ROUTE (c) TAKEN: marked SUPERSEDED. Stays in-progress (rule 13a).\n\nOwner instruction \"resolve issues\". Of the three routes framed — (a) re-run and\ncommit the red, (b) migrate to the log-ratio law, (c) mark superseded — **(c)**,\nmirroring the banner `binding_canonical.py` already carries for the same law class.\n\n**TWO INDEPENDENT GROUNDS**, either sufficient, both checkable against a corpus\nartifact without re-running anything:\n\n1. **The FUNCTIONAL.** `B_xy = E_0·(tr_M_free − tr_M_atom)` is a constant times\n   Δtr — the class `binding_canonical.B_MeV` is already marked REFUTED for:\n   `tr_M` is multiplicative along the chain, binding is extensive, and\n   `Δtr/tr_free = 1 − exp(−S)` is within 7.7e-4 of 1 by A = 11, above which Δtr\n   does not mis-scale the binding, it does not *contain* it.\n\n2. **The BOND COMPOSITION.** `C(Z,2) + Z·N + C(N,2) = C(A,2)` — the complete\n   graph. `QOU.Mass.CoordinationSaturation.complete_graph_no_saturation`\n   (verified present: 4 theorems, **0 sorries**) proves `ε·C(A,2)/A` exceeds\n   every bound, so no `B/A` plateau exists and observed saturation refutes it\n   structurally, not merely at ⁴He.\n\n   **SCOPED:** that Lean is stated for a UNIFORM `ε` and this module has three\n   bond energies. The extension is a one-line monotonicity argument and it is\n   MINE, not the theorem's — with all three positive (measured 0.6421 / 0.6155 /\n   0.5636), `B(A) ≥ min·C(A,2)`, so the theorem applies at `ε = min`. Do not\n   restate this as though the Lean covered three types directly. The\n   replacement's composition is a CHAIN (`(Z−1), 1, (N−1)`; `A−1` bonds, bounded\n   degree), which matters as much as the `log` does.\n\n**DRIFT RE-MEASURED, and the headline assertion has FLIPPED.** Committed witness\n`computedAt` 2026-06-22, `allPassed: true`; fresh run reports FAILURES, and the\nmodule's whole purpose — the T-vs-³He discriminator — goes MATCHES → **MISMATCH**:\n\n    B_pp 2.3785 -> 0.6421    D   +12.0% -> -72.3%\n    B_pn 2.4914 -> 0.6155    T   -11.4% -> -78.8%\n    B_nn 2.5323 -> 0.5636    3He  -4.6% -> -75.7%\n                             4He -47.4% -> -87.0%\n\nBigger than the \"4×\" I reported earlier from a partial read.\n\n**NO REGENERATED WITNESS COMMITTED.** Ran it twice to measure, reverted both\ntimes. Publishing a red for a law already known wrong is noise, not a finding.\n\n**Also fixed (exemption 2, not tidying):** the `ordering:` line hardcoded `<`\nbetween all three bonds — true when written (2.379 < 2.491 < 2.532), false now\n(0.642 > 0.616 > 0.564). The producer printed a false statement one line below\nthe numbers refuting it. Operators now derived, comparing mpf not display floats.\nPrint-only, so no witness field moves.\n\n**NOT fixed:** the witness's 17 raw float64 fields (the run's own ratchet warns).\nSerializing them correctly only takes effect by regenerating the witness, which\nthe paragraph above forbids. Recorded in the banner instead.\n\n**Scope (a), not (b):** bond-TYPE decomposition is NOT excluded as an ingredient —\nthe three derived sub-braid traces are the same objects the log-ratio law\nconsumes. What is excluded is `constant × Δtr` summed over the complete graph.\n\n**STILL OPEN — route (b)** (port the bond-type decomposition onto the log-ratio\nlaw) is a separate arc and has not been taken. Bean stays in-progress.\n\nCommit `7df1e2f5f5`.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8296, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** the producer implements the REFUTED Δtr law and the old letters; route (c) (SUPERSEDED banner) is on main (`derive_binding_bond_type.py` line 2). Defect C (hardcoded `<`) is also fixed on main (line 156-161 computes the operator). Recommend: scrap, pointing at the banner; route (b) would be a new arc on the γγ word.\n\n## 2026-11-21 — owner cleanup (binding-hygiene, session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\n**Scrapped on owner approval** (tap \"Do all three\", 2026-11-21). Evidence: the bean asks to refresh a witness for a law the corpus has refuted (the Δtr bond-type law); `computations/derive_binding_bond_type.py` line 2 carries a SUPERSEDED banner; the code defect C it also names is already fixed on main (lines 156-161). Any redo belongs on the γγ-selected word (PR #7876), not this producer."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7xa5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>derive-binding-bond-type: the committed witness is a green PASS for a REFUTED law, and its numbers no longer reproduce (7.515 -&gt; 1.795, ordering flipped)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xa5--derive-binding-bond-type-the-committed-witness-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7xa5--derive-binding-bond-type-the-committed-witness-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7xa5</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T12:21:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T14:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-26 while closing out <code>qou-udeg</code> (float64 upstream of a discrete
+decision). <code>computations/derive_binding_bond_type.py</code> was the one candidate from
+that arc I had NOT dismissed, because its T-vs-3He verdict is a float64-decided
+ordering recorded as a bool. <strong>The float64 concern is benign. Two larger defects
+sit next to it.</strong></p>
+<h2>0. The float64 concern that brought me here: BENIGN, measured</h2>
+<p>The bond counts collapse the discriminator. T = (Z=1,N=2) gives
+<code>(n_pp,n_pn,n_nn) = (0,2,1)</code>; 3He = (Z=2,N=1) gives <code>(1,2,0)</code>. The <code>n_pn = 2</code>
+term is common, so</p>
+<pre><code>B_T - B_3He  ==  B_nn - B_pp
+</code></pre>
+<p>Measured on a fresh run: <code>0.5635676573955835 - 0.6421150754085667 = -0.0785</code> MeV.
+A separation of ~8e-2 is fourteen orders above the binary64 floor, so the
+<code>float(Bk)</code> casts at lines 91 / 98 cannot flip the ordering. <strong>Not a defect.
+Do not "fix" the casts on precision grounds</strong> — they are display/serialization
+of a quantity whose decision margin is 1e13 x the arithmetic noise.</p>
+<h2>1. DEFECT A (the big one): the producer implements the REFUTED Delta-tr law</h2>
+<p><code>bond_binding</code> (line 56-72) returns</p>
+<pre><code>E0 * (tr_f - tr_a)          # Delta_tr, with E0 = m_e/(q0(q0-1))
+</code></pre>
+<p>where <code>tr_f</code> / <code>tr_a</code> come straight out of <code>binding_canonical.binding_canonical</code>.
+That module's own banner, lines 4-5:</p>
+<pre><code>"SUPERSEDED LAW - this module's `B_MeV` is `Q_beta . Delta_tr`, and that law
+ is REFUTED. It is kept for provenance and comparison; do not quote `B_MeV`"
+</code></pre>
+<p>and <code>f7851e7fc5</code>'s message states the scope precisely: <em>"Only <code>Delta_tr = tr_free - tr_atom</code> scales with them, and that is the REFUTED law this file is
+marked 'do not quote' for."</em></p>
+<p><strong>Be precise about what is and is not claimed here.</strong> This producer does NOT
+quote <code>B_MeV</code> — it takes the raw traces and builds Delta_tr itself with <code>E0</code>
+in place of <code>Q_beta</code>. So it evades the letter of the banner while implementing
+the same refuted SHAPE. The live law is the log-RATIO</p>
+<pre><code>B = E_0 * log(tr_free / tr_atom)
+</code></pre>
+<p>implemented in <code>computations/binding_log_free_energy.py</code>, and independently
+visible in <code>binding_single_pipeline_comparison._bond_type_L</code> (bean <code>qou-7i9u</code>),
+which computes <code>log(tf/ta)</code>.</p>
+<p>The witness on <code>main</code> therefore records <code>allPassed: true</code> for a <em>discriminator
+computed under a refuted law</em>. A reader grepping for a green bond-type result
+finds one.</p>
+<h2>2. DEFECT B: the committed witness is STALE, and its verdict INVERTS</h2>
+<p><code>computations/derive-binding-bond-type.witness.json</code> on <code>main</code>:</p>
+<pre><code>computedAt        2026-06-22T04:26:20Z
+scriptHash        7359da319a6e
+scriptCommitSha   9e5351788e68
+allPassed         true
+B_T = 7.515056318972376   B_3He = 7.361247627849864   -> ordering MATCHES
+</code></pre>
+<p>Fresh run, this container, 2026-09-26:</p>
+<pre><code>scriptHash        f9ce3deb4636          &#x3C;- self-stale, real producer edit
+allPassed         FALSE
+B_T = 1.7946369645162918  B_3He = 1.873184382529275   -> ordering MISMATCH
+
+B_pp  2.3785162259 -> 0.6421150754
+B_pn  2.4913657010 -> 0.6155346536
+B_nn  2.5323249170 -> 0.5635676574
+</code></pre>
+<p>That is a ~4x move AND a <strong>flipped bond ordering</strong> (pp&#x3C;pnpn>nn).
+No precision or environment change can flip an ordering; this is structural.</p>
+<h2>3. WHAT MOVED IT: import-cone drift, and it is already-known drift</h2>
+<p><code>git diff 9e5351788e68 b4789d6023 -- derive_binding_bond_type.py</code> is hygiene
+only and CANNOT produce 4x:</p>
+<ul>
+<li><code>from q_parameter import Q as Q0</code> -> <code>Q_MP as Q0</code>   (mpf pin; ~1e-16)</li>
+<li>AME literals -> <code>codata_constants.AME_B_*_MEV_VALIDATION</code> (last-digit only:
+8.4818 -> 8.4817962, 28.29566 -> 28.2956624)</li>
+</ul>
+<p>So <code>git diff &#x3C;producer></code> — the check AGENTS.md tells you to run — says
+"cosmetic" and is WRONG here. This is textbook <strong>import-cone drift</strong>
+(<code>qou-e9pp</code>), in the very module AGENTS.md uses as its worked example.</p>
+<p>The mover is <code>computations/mass_at_3A_proper.py</code>, which supplies
+<code>atom_braid_word_3A</code> — the word <code>binding_canonical</code> traces. Four commits since
+the witness was computed, all in September, and two name the cause outright:</p>
+<pre><code>9cefcf6cf0  2026-09-13  retract(qou-5c64, qou-gjkv): "the C->D component is
+                        measurably zero" is FALSE -- the p-p bond IS z, and
+                        its residual is z_D/z_C
+99e2ddc1d9  2026-09-13  correct(qou-5c64): "grouped reproduces ANY
+                        pre-2026-09-05 number" is measurably too strong --
+                        it misses 2026-06-15 by 1.151x / 1.481x
+</code></pre>
+<p>A <strong>convention C->D move on the p-p bond</strong> is exactly the kind of change that
+re-orders pp vs nn, and a sibling has ALREADY MEASURED that pre-2026-09-05
+numbers do not reproduce. This witness is 2026-06-22. So this is not a new
+drift class — it is a known one with an un-swept consumer.</p>
+<p><code>binding_canonical.py</code> itself changed only by COMMENT in that window
+(<code>f7851e7fc5</code>, "DECLARED, not switched", verified a no-op: word byte-identical,
+<code>tau_p = 1.145759692457300869689</code> unchanged). Do not blame it.</p>
+<h2>4. DEFECT C (minor, display): the ordering line hardcodes its own <code>&#x3C;</code></h2>
+<p>Line 81-82:</p>
+<pre><code>print(f"  ordering: B_pp={float(B['pp']):.4f} &#x3C; B_pn={float(B['pn']):.4f} "
+      f"&#x3C; B_nn={float(B['nn']):.4f}\n")
+</code></pre>
+<p>Live output: <code>ordering: B_pp=0.6421 &#x3C; B_pn=0.6155 &#x3C; B_nn=0.5636</code> — values that
+are DECREASING under asserted <code>&#x3C;</code>. <strong>Frame this honestly: the line was CORRECT
+when written</strong> (June: 2.379 &#x3C; 2.491 &#x3C; 2.532) and was falsified by the cone move
+in defect 3. It is still a defect — a comparison operator should be computed,
+not typed — and it is the same class AGENTS.md records for
+<code>qbeta_ck_truncation_order_analysis.py</code> (hardcoded prose disagreeing with its
+own computed table), but it is a stale assertion, not an author's error.</p>
+<h2>5. DISPOSITION — nothing changed, deliberately</h2>
+<p>The regenerated witness was <strong>reverted</strong>; the tree is clean. Regenerating a
+derived artifact that belongs to someone else's arc (<code>qou-5c64</code> / <code>qou-gjkv</code> /
+<code>qou-t29k</code>) is NOT covered by either exemption of the 2026-09-07
+ASK-THE-OWNER directive, and a witness whose verdict flips <code>passed: true -> false</code> is precisely the kind that wants framing rather than a quiet push.</p>
+<p><strong>Do NOT simply re-run and commit.</strong> Committing the fresh run would replace a
+green PASS with a red FAIL for a discriminator that, per defect 1, is computed
+under a refuted law — i.e. it would publish a red number that nobody should be
+reading in the first place. The three routes, for whoever picks this up:</p>
+<p>(a) <strong>Re-run and commit the red.</strong> Cheapest (the producer is ~20 ms). Makes
+the corpus honest about the drift. Cost: publishes a red assertion for a
+refuted law, which invites someone to "fix" the law to make it green —
+exactly the fitting the 2026-09-05 directive forbids.
+(b) <strong>Retire the producer to the log-ratio law.</strong> Replace <code>E0*(tr_f-tr_a)</code>
+with <code>E0*log(tr_f/tr_a)</code> per <code>binding_log_free_energy.py</code>. This is the
+mathematically right move and is NOT mine to make: it changes what the
+producer claims, and the bond-type T-vs-3He discriminator under the log
+law has not been measured. Needs its own arc.
+(c) <strong>Mark the producer superseded</strong>, as <code>binding_canonical</code> already is, and
+leave the witness as the dated provenance record it is. Cheapest honest
+option; loses nothing, because nothing should be quoting Delta_tr.</p>
+<p><strong>My judgement (not a finding): (c), then (b) as a separate arc.</strong> (a) is the
+worst of the three — it spends a commit making a refuted quantity's failure
+official. Owner call.</p>
+<h2>6. BLAST RADIUS</h2>
+<p>Measured: no <code>content/</code>, <code>docs/audits/</code> or <code>.beans/</code> file names
+<code>bond_type_reproduces_T_He3_ordering</code> or "bond-type discriminator", so the
+green verdict is not cited anywhere. The exposure is a future reader grepping
+witnesses for a passing bond-type result. Related: <code>qou-7i9u</code> (float64 in
+<code>_bond_type_L</code>, the log-law sibling), <code>qou-e9pp</code> (import-cone drift class),
+<code>qou-5c64</code> / <code>qou-gjkv</code> (the C->D p-p bond move that caused this),
+<code>qou-udeg</code> (the float64-upstream-of-discrete arc this came out of).</p>
+<h2>2026-09-27 — ROUTE (c) TAKEN: marked SUPERSEDED. Stays in-progress (rule 13a).</h2>
+<p>Owner instruction "resolve issues". Of the three routes framed — (a) re-run and
+commit the red, (b) migrate to the log-ratio law, (c) mark superseded — <strong>(c)</strong>,
+mirroring the banner <code>binding_canonical.py</code> already carries for the same law class.</p>
+<p><strong>TWO INDEPENDENT GROUNDS</strong>, either sufficient, both checkable against a corpus
+artifact without re-running anything:</p>
+<ol>
+<li>
+<p><strong>The FUNCTIONAL.</strong> <code>B_xy = E_0·(tr_M_free − tr_M_atom)</code> is a constant times
+Δtr — the class <code>binding_canonical.B_MeV</code> is already marked REFUTED for:
+<code>tr_M</code> is multiplicative along the chain, binding is extensive, and
+<code>Δtr/tr_free = 1 − exp(−S)</code> is within 7.7e-4 of 1 by A = 11, above which Δtr
+does not mis-scale the binding, it does not <em>contain</em> it.</p>
+</li>
+<li>
+<p><strong>The BOND COMPOSITION.</strong> <code>C(Z,2) + Z·N + C(N,2) = C(A,2)</code> — the complete
+graph. <code>QOU.Mass.CoordinationSaturation.complete_graph_no_saturation</code>
+(verified present: 4 theorems, <strong>0 sorries</strong>) proves <code>ε·C(A,2)/A</code> exceeds
+every bound, so no <code>B/A</code> plateau exists and observed saturation refutes it
+structurally, not merely at ⁴He.</p>
+<p><strong>SCOPED:</strong> that Lean is stated for a UNIFORM <code>ε</code> and this module has three
+bond energies. The extension is a one-line monotonicity argument and it is
+MINE, not the theorem's — with all three positive (measured 0.6421 / 0.6155 /
+0.5636), <code>B(A) ≥ min·C(A,2)</code>, so the theorem applies at <code>ε = min</code>. Do not
+restate this as though the Lean covered three types directly. The
+replacement's composition is a CHAIN (<code>(Z−1), 1, (N−1)</code>; <code>A−1</code> bonds, bounded
+degree), which matters as much as the <code>log</code> does.</p>
+</li>
+</ol>
+<p><strong>DRIFT RE-MEASURED, and the headline assertion has FLIPPED.</strong> Committed witness
+<code>computedAt</code> 2026-06-22, <code>allPassed: true</code>; fresh run reports FAILURES, and the
+module's whole purpose — the T-vs-³He discriminator — goes MATCHES → <strong>MISMATCH</strong>:</p>
+<pre><code>B_pp 2.3785 -> 0.6421    D   +12.0% -> -72.3%
+B_pn 2.4914 -> 0.6155    T   -11.4% -> -78.8%
+B_nn 2.5323 -> 0.5636    3He  -4.6% -> -75.7%
+                         4He -47.4% -> -87.0%
+</code></pre>
+<p>Bigger than the "4×" I reported earlier from a partial read.</p>
+<p><strong>NO REGENERATED WITNESS COMMITTED.</strong> Ran it twice to measure, reverted both
+times. Publishing a red for a law already known wrong is noise, not a finding.</p>
+<p><strong>Also fixed (exemption 2, not tidying):</strong> the <code>ordering:</code> line hardcoded <code>&#x3C;</code>
+between all three bonds — true when written (2.379 &#x3C; 2.491 &#x3C; 2.532), false now
+(0.642 > 0.616 > 0.564). The producer printed a false statement one line below
+the numbers refuting it. Operators now derived, comparing mpf not display floats.
+Print-only, so no witness field moves.</p>
+<p><strong>NOT fixed:</strong> the witness's 17 raw float64 fields (the run's own ratchet warns).
+Serializing them correctly only takes effect by regenerating the witness, which
+the paragraph above forbids. Recorded in the banner instead.</p>
+<p><strong>Scope (a), not (b):</strong> bond-TYPE decomposition is NOT excluded as an ingredient —
+the three derived sub-braid traces are the same objects the log-ratio law
+consumes. What is excluded is <code>constant × Δtr</code> summed over the complete graph.</p>
+<p><strong>STILL OPEN — route (b)</strong> (port the bond-type decomposition onto the log-ratio
+law) is a separate arc and has not been taken. Bean stays in-progress.</p>
+<p>Commit <code>7df1e2f5f5</code>.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8296, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the producer implements the REFUTED Δtr law and the old letters; route (c) (SUPERSEDED banner) is on main (<code>derive_binding_bond_type.py</code> line 2). Defect C (hardcoded <code>&#x3C;</code>) is also fixed on main (line 156-161 computes the operator). Recommend: scrap, pointing at the banner; route (b) would be a new arc on the γγ word.</p>
+<h2>2026-11-21 — owner cleanup (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p><strong>Scrapped on owner approval</strong> (tap "Do all three", 2026-11-21). Evidence: the bean asks to refresh a witness for a law the corpus has refuted (the Δtr bond-type law); <code>computations/derive_binding_bond_type.py</code> line 2 carries a SUPERSEDED banner; the code defect C it also names is already fixed on main (lines 156-161). Any redo belongs on the γγ-selected word (PR #7876), not this producer.</p>
+
+</section>
+</body>
+</html>

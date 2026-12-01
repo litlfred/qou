@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: witness-reproducibility-check reports allPassed true while recording 4 drifting builders (qou-coyy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-coyy",
+  "dcterms:title": "GAP: witness-reproducibility-check reports allPassed true while recording 4 drifting builders",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:28:41Z",
+  "dcterms:modified": "2026-11-24T09:20:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-coyy--gap-witness-reproducibility-check-reports-allpasse.md"
+  },
+  "dcterms:description": "Found while draining `qou-srvu` slice C. LEFT in the baseline deliberately —\nthis one is not a witness that has nothing to say, it is a witness whose own\nrecorded data says the check FAILED while it reports green.\n\n## The finding\n\n`computations/witness-reproducibility-check.witness.json` reports\n\n    allPassed: true\n    assertions: []          <- none\n    data.by_status:  {\"pass\": 5, \"drift\": 4, \"skip\": 2}\n    data.pass_ratio: 0.5555555555555556\n\n`drift` is this checker's word for **the builder is non-deterministic**: its\ndocstring says it will *\"snapshot the on-disk output, re-run the builder, and\nassert the new output is byte-equal to the snapshot\"*. It never calls\n`add_assertion`, so `all([])` makes the witness green over four recorded\nfailures. Of every vacuous-green entry I triaged, this is the one where the\ngreen claim is most actively misleading — not \"nothing was checked\" but\n\"something was checked, it failed, and the verdict says pass\".\n\n## The four drifting builders\n\n    drift  build_markov_trace_assembly_deuteron_chain.py\n    drift  build_markov_trace_assembly_neutron_chain.py\n    drift  build_proton_mass_50dps_chain.py\n    drift  build_q0_anchor_chain.py\n    skip   build_neutron_mass_50dps_chain.py\n    skip   braid_encoding_audit.py\n\n`build_q0_anchor_chain.py` is the q0 anchor chain builder. A non-deterministic\nbuilder for a `*.derivation.json` that is committed and consumed downstream is\nexactly the failure the docstring says the check exists to catch:\n\n> *\"A non-deterministic builder silently rewrites them on every CI run,\n> polluting diffs and making git-blame meaningless.\"*\n\nThe witness is also **stale**: `computedAt: 2026-07-07T13:58:23Z`, so the four\ndrift verdicts are nearly two months old and may have grown or shrunk.\n\n## Why I did not drain it\n\nAdding the honest assertion (`drift == 0`) would make the witness report\n`allPassed: false`. That is the truthful state, but two things stop a drain\nagent doing it unilaterally:\n\n1. **It lands a RED witness on `main`.** `scripts/check-computation-status.py\n   --strict-unbacked` (bean `qou-vfy1`) gates what a paper CLAIMS on\n   `allPassed`, and about a dozen producers hand-roll\n   `return 0 if wit[\"allPassed\"] else 1`. Flipping this one to false is a\n   deliberate act with consumers, not witness hygiene.\n2. **Re-running it executes eleven other builders.** Each has a 600 s timeout\n   and writes its own `*.derivation.json`. The checker auto-restores, but that\n   is a large blast radius spanning other agents' slices, and the `qou-srvu`\n   partition rule is that a producer touching witnesses outside your slice is\n   not yours to re-run.\n\n## What closing this looks like\n\nEither fix the four builders' non-determinism (the docstring names the usual\ncauses: dict-iteration order, embedded timestamps, float-precision drift,\nPYTHONHASHSEED) and then add the assertion so it lands green — or add the\nassertion first, accept a red witness, and treat it as the tracking signal.\nThat is an owner-or-coordinator call, not an agent one, because it changes\nwhat a gate reads.\n\nEither way the assertion to add is:\n\n    reproducibility_no_builder_drifts\n      computed = by_status.get(\"drift\", 0)\n      expected = 0\n      guarded on len(registry) > 0\n\nRe-measure first: the recorded verdicts are from 2026-07-07.\n\n\n## Round 57 Implementation (PR #8350)\n- Implemented on branch `claude/round57-trd0-9nnz-fixes` (commit `35175f892e4827e826a23a3d007073dd800ff733`, https://github.com/litlfred/qou/pull/8350).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-coyy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: witness-reproducibility-check reports allPassed true while recording 4 drifting builders</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-coyy--gap-witness-reproducibility-check-reports-allpasse.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-coyy--gap-witness-reproducibility-check-reports-allpasse.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-coyy</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:28:41Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while draining <code>qou-srvu</code> slice C. LEFT in the baseline deliberately —
+this one is not a witness that has nothing to say, it is a witness whose own
+recorded data says the check FAILED while it reports green.</p>
+<h2>The finding</h2>
+<p><code>computations/witness-reproducibility-check.witness.json</code> reports</p>
+<pre><code>allPassed: true
+assertions: []          &#x3C;- none
+data.by_status:  {"pass": 5, "drift": 4, "skip": 2}
+data.pass_ratio: 0.5555555555555556
+</code></pre>
+<p><code>drift</code> is this checker's word for <strong>the builder is non-deterministic</strong>: its
+docstring says it will <em>"snapshot the on-disk output, re-run the builder, and
+assert the new output is byte-equal to the snapshot"</em>. It never calls
+<code>add_assertion</code>, so <code>all([])</code> makes the witness green over four recorded
+failures. Of every vacuous-green entry I triaged, this is the one where the
+green claim is most actively misleading — not "nothing was checked" but
+"something was checked, it failed, and the verdict says pass".</p>
+<h2>The four drifting builders</h2>
+<pre><code>drift  build_markov_trace_assembly_deuteron_chain.py
+drift  build_markov_trace_assembly_neutron_chain.py
+drift  build_proton_mass_50dps_chain.py
+drift  build_q0_anchor_chain.py
+skip   build_neutron_mass_50dps_chain.py
+skip   braid_encoding_audit.py
+</code></pre>
+<p><code>build_q0_anchor_chain.py</code> is the q0 anchor chain builder. A non-deterministic
+builder for a <code>*.derivation.json</code> that is committed and consumed downstream is
+exactly the failure the docstring says the check exists to catch:</p>
+<blockquote>
+<p><em>"A non-deterministic builder silently rewrites them on every CI run,
+polluting diffs and making git-blame meaningless."</em></p>
+</blockquote>
+<p>The witness is also <strong>stale</strong>: <code>computedAt: 2026-07-07T13:58:23Z</code>, so the four
+drift verdicts are nearly two months old and may have grown or shrunk.</p>
+<h2>Why I did not drain it</h2>
+<p>Adding the honest assertion (<code>drift == 0</code>) would make the witness report
+<code>allPassed: false</code>. That is the truthful state, but two things stop a drain
+agent doing it unilaterally:</p>
+<ol>
+<li><strong>It lands a RED witness on <code>main</code>.</strong> <code>scripts/check-computation-status.py --strict-unbacked</code> (bean <code>qou-vfy1</code>) gates what a paper CLAIMS on
+<code>allPassed</code>, and about a dozen producers hand-roll
+<code>return 0 if wit["allPassed"] else 1</code>. Flipping this one to false is a
+deliberate act with consumers, not witness hygiene.</li>
+<li><strong>Re-running it executes eleven other builders.</strong> Each has a 600 s timeout
+and writes its own <code>*.derivation.json</code>. The checker auto-restores, but that
+is a large blast radius spanning other agents' slices, and the <code>qou-srvu</code>
+partition rule is that a producer touching witnesses outside your slice is
+not yours to re-run.</li>
+</ol>
+<h2>What closing this looks like</h2>
+<p>Either fix the four builders' non-determinism (the docstring names the usual
+causes: dict-iteration order, embedded timestamps, float-precision drift,
+PYTHONHASHSEED) and then add the assertion so it lands green — or add the
+assertion first, accept a red witness, and treat it as the tracking signal.
+That is an owner-or-coordinator call, not an agent one, because it changes
+what a gate reads.</p>
+<p>Either way the assertion to add is:</p>
+<pre><code>reproducibility_no_builder_drifts
+  computed = by_status.get("drift", 0)
+  expected = 0
+  guarded on len(registry) > 0
+</code></pre>
+<p>Re-measure first: the recorded verdicts are from 2026-07-07.</p>
+<h2>Round 57 Implementation (PR #8350)</h2>
+<ul>
+<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <code>35175f892e4827e826a23a3d007073dd800ff733</code>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+
+</section>
+</body>
+</html>

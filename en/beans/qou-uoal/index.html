@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-7-gen: general dim H_n(q) ≤ n! (spanning, T_w basis) — Coxeter/Matsumoto infra (qou-uoal)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uoal",
+  "dcterms:title": "SW-7-gen: general dim H_n(q) ≤ n! (spanning, T_w basis) — Coxeter/Matsumoto infra",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T00:33:45Z",
+  "dcterms:modified": "2026-09-12T20:10:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-j6f9/",
+      "dcterms:identifier": "qou-j6f9",
+      "dcterms:title": "GAP HeckeCoset top-generator bubble reduction (spanning half dim H_n = n!)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uoal--sw-7-gen-general-dim-h-nq-n-spanning-t-w-basis-cox.md"
+  },
+  "dcterms:description": "Spanning half of the Iwahori–Hecke basis theorem dim H_n(q) = n! for general n: H_n(q) is spanned by {T_w : w ∈ S_n} (n! reduced words).\n\n## Mathlib assessment (2026-08-11)\nFoundations PRESENT: Mathlib.GroupTheory.Coxeter.{Basic,Length,Inversion,Matrix} — CoxeterSystem, length, IsReduced, inversions/exchange. ABSENT: Matsumoto's theorem (reduced-word independence / T_w well-definedness), any Hecke algebra, the T_w basis.\n\n## Route (multi-day)\n1. Symmetric group as CoxeterSystem (check Mathlib instance).\n2. Per w ∈ S_n choose reduced word; define T_w ∈ Hecke (product of σ's).\n3. Span-closure induction on length: T_s·T_w = T_{sw} (l up) or (q-q⁻¹)T_w + T_{sw} (l down) — the general form of the 12 reductions done concretely at n=3 in HeckeDim3.gen_mul_mem.\n4. adjoin{σ_i}=⊤ (as HeckeDim3.adjoin_gens_eq_top) ⇒ span{T_w}=⊤ ⇒ dim ≤ n!.\n\nThe lower bound dim ≥ n! (independence) needs ALL irreps = general Hoefsmit (qou-im9l). n=3 fully done (dim=6, PR #4963); this bean is the general-n spanning generalization.\n\n\n\n## Mathlib API footing (lean-direct probe, 2026-08-11)\nPRESENT in Mathlib.GroupTheory.Coxeter.{Length,Inversion}: CoxeterSystem.wordProd (List B → W), .length (W → ℕ), .IsReduced, .exists_reduced_word (∀ w, ∃ reduced ω, w = wordProd ω). So the reduced-word/length machinery EXISTS given a CoxeterSystem instance.\nMISSING: (a) the symmetric group Equiv.Perm (Fin n) wired as a CoxeterSystem instance (not found — likely must be built or use CoxeterMatrix Aₙ + the standard-gen isomorphism); (b) repo-side: a map Coxeter-word → Hecke element (product of σ's) + the span-closure induction on length (T_s·T_w = T_{sw} if l↑ else (q-q⁻¹)T_w + T_{sw}) — the general form of HeckeDim3.gen_mul_mem's 12 concrete reductions. NOTE: the SPANNING bound (dim≤n!) does NOT need Matsumoto/well-definedness — only that ≤|W| generator-products span. Matsumoto is needed only for the exact T_w BASIS (dim=n! both ways).\n\n\n\n## Landed on PR #4978 (2026-08-11, sorry-free, generic [CommRing K])\n- heckeIncl : Hecke K q qi n →ₐ[K] Hecke K q qi (n+1) (σ_i↦σ_i, Fin.castSucc) + heckeIncl_σ — the tower inclusion (HeckeInclusion.lean).\n- adjoin_range_σ_eq_top : Algebra.adjoin K (range σ) = ⊤ for all n (general form of HeckeDim3.adjoin_gens_eq_top).\n\n## Remaining CORE (multi-day, next agent picks up):\n1. Coset reps r_k = σ_{n-1}σ_{n-2}⋯σ_k (k=0..n-1) + r_n=1 ⇒ n+1 elements, as a Fin (n+1) → Hecke family.\n2. **Coset-spanning lemma** span_K (⋃_r range(heckeIncl)·r) = ⊤ — the crux. Right-mult-closure of the H_{n-1}-module span of {r_k} under each σ_i, via the quadratic + braid 'bubble' argument (moving σ_{n-1} rightward). General form of HeckeDim3.gen_mul_mem.\n3. finrank recursion: finrank H_n ≤ (n+1)·finrank H_{n-1} (spanning set = {incl(b)·r_k : b∈basis H_{n-1}, k}) ⇒ finrank H_n(q) ≤ (n+1)! by induction (base n=0: H_0 = K, finrank 1).\nNote (n+1)! because Hecke ... n = classical H_{n+1} (n generators, n+1 strands). Lower bound dim≥(n+1)! needs general Hoefsmit (qou-im9l).\n\n\n\n## CLOSED (verified 2026-08-18 by the originating session)\nfinrank_le_factorial : Module.finrank K (Hecke K q qi n) ≤ (n+1)! is SORRY-FREE on main (HeckeCoset.lean, 441 lines). Verified lean-direct exit 0 + #print axioms -> [propext, Classical.choice, Quot.sound] (no sorryAx) for finrank_le_factorial, span_cosetFam_eq_top, span_mul_gen_mem.\nKEY: the closure came via RIGHT-multiplication (span_mul_gen_mem + descProd_mul_σ_of_{add_lt,add_eq,add_eq_succ,le_add}) rather than the left-mult framing this bean originally scoped — r_j·σ_i reductions are tractable where σ_i·r_j was not. Child gap qou-j6f9 also completed. The general spanning half of the Iwahori-Hecke basis theorem is DONE.\n\n\n--------\n**2026-09-12: the closing note above is STALE. The lower bound is done.**\n\nThis bean's CLOSED section ends \"Lower bound dim>=(n+1)! needs general Hoefsmit\n(qou-im9l)\". That is no longer true, and the note is load-bearing: it is what a\nreader consults for the state of the Iwahori-Hecke basis theorem, and it sent a\n2026-09-12 session (bean qou-p8yg) looking to BUILD something that is on main.\n\n  QOU/SchurWeyl/HeckeWedderburnGeneral.lean:77\n    finrank_hecke_eq_factorial : Module.finrank K (Hecke K q q^-1 n) = (n+1)!\n\nis the EQUALITY -- both bounds -- for [Field K] [CharZero K], q != 0,\nNotRootOfUnity q. Sorry-free, measured raw and code-stripped (0 sorry, 0 axiom\ndeclarations). Per its own docstring the lower half is NOT proved by hand and does\nNOT need Hoefsmit: it is forced by heckeProduct_surjective onto the Wedderburn block\nproduct (finrank_blocks_eq_factorial <- sum_dLambda_sq <- RSK-Burnside). The\ndocstring says explicitly that the Groebner-Shirshov route (qou-auq3) \"is not on the\ncritical path for this statement\".\n\nThe bean stays COMPLETED -- its own subject, the spanning half, was and is done.\nThis note corrects only the forward-looking remark about what remained."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uoal/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SW-7-gen: general dim H_n(q) ≤ n! (spanning, T_w basis) — Coxeter/Matsumoto infra</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uoal--sw-7-gen-general-dim-h-nq-n-spanning-t-w-basis-cox.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uoal--sw-7-gen-general-dim-h-nq-n-spanning-t-w-basis-cox.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-uoal</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-j6f9/">GAP HeckeCoset top-generator bubble reduction (spanning half dim H_n = n!)</a> <code>qou-j6f9</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T00:33:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-12T20:10:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Spanning half of the Iwahori–Hecke basis theorem dim H_n(q) = n! for general n: H_n(q) is spanned by {T_w : w ∈ S_n} (n! reduced words).</p>
+<h2>Mathlib assessment (2026-08-11)</h2>
+<p>Foundations PRESENT: Mathlib.GroupTheory.Coxeter.{Basic,Length,Inversion,Matrix} — CoxeterSystem, length, IsReduced, inversions/exchange. ABSENT: Matsumoto's theorem (reduced-word independence / T_w well-definedness), any Hecke algebra, the T_w basis.</p>
+<h2>Route (multi-day)</h2>
+<ol>
+<li>Symmetric group as CoxeterSystem (check Mathlib instance).</li>
+<li>Per w ∈ S_n choose reduced word; define T_w ∈ Hecke (product of σ's).</li>
+<li>Span-closure induction on length: T_s·T_w = T_{sw} (l up) or (q-q⁻¹)T_w + T_{sw} (l down) — the general form of the 12 reductions done concretely at n=3 in HeckeDim3.gen_mul_mem.</li>
+<li>adjoin{σ_i}=⊤ (as HeckeDim3.adjoin_gens_eq_top) ⇒ span{T_w}=⊤ ⇒ dim ≤ n!.</li>
+</ol>
+<p>The lower bound dim ≥ n! (independence) needs ALL irreps = general Hoefsmit (qou-im9l). n=3 fully done (dim=6, PR #4963); this bean is the general-n spanning generalization.</p>
+<h2>Mathlib API footing (lean-direct probe, 2026-08-11)</h2>
+<p>PRESENT in Mathlib.GroupTheory.Coxeter.{Length,Inversion}: CoxeterSystem.wordProd (List B → W), .length (W → ℕ), .IsReduced, .exists_reduced_word (∀ w, ∃ reduced ω, w = wordProd ω). So the reduced-word/length machinery EXISTS given a CoxeterSystem instance.
+MISSING: (a) the symmetric group Equiv.Perm (Fin n) wired as a CoxeterSystem instance (not found — likely must be built or use CoxeterMatrix Aₙ + the standard-gen isomorphism); (b) repo-side: a map Coxeter-word → Hecke element (product of σ's) + the span-closure induction on length (T_s·T_w = T_{sw} if l↑ else (q-q⁻¹)T_w + T_{sw}) — the general form of HeckeDim3.gen_mul_mem's 12 concrete reductions. NOTE: the SPANNING bound (dim≤n!) does NOT need Matsumoto/well-definedness — only that ≤|W| generator-products span. Matsumoto is needed only for the exact T_w BASIS (dim=n! both ways).</p>
+<h2>Landed on PR #4978 (2026-08-11, sorry-free, generic [CommRing K])</h2>
+<ul>
+<li>heckeIncl : Hecke K q qi n →ₐ[K] Hecke K q qi (n+1) (σ_i↦σ_i, Fin.castSucc) + heckeIncl_σ — the tower inclusion (HeckeInclusion.lean).</li>
+<li>adjoin_range_σ_eq_top : Algebra.adjoin K (range σ) = ⊤ for all n (general form of HeckeDim3.adjoin_gens_eq_top).</li>
+</ul>
+<h2>Remaining CORE (multi-day, next agent picks up):</h2>
+<ol>
+<li>Coset reps r_k = σ_{n-1}σ_{n-2}⋯σ_k (k=0..n-1) + r_n=1 ⇒ n+1 elements, as a Fin (n+1) → Hecke family.</li>
+<li><strong>Coset-spanning lemma</strong> span_K (⋃<em>r range(heckeIncl)·r) = ⊤ — the crux. Right-mult-closure of the H</em>{n-1}-module span of {r_k} under each σ_i, via the quadratic + braid 'bubble' argument (moving σ_{n-1} rightward). General form of HeckeDim3.gen_mul_mem.</li>
+<li>finrank recursion: finrank H_n ≤ (n+1)·finrank H_{n-1} (spanning set = {incl(b)·r_k : b∈basis H_{n-1}, k}) ⇒ finrank H_n(q) ≤ (n+1)! by induction (base n=0: H_0 = K, finrank 1).
+Note (n+1)! because Hecke ... n = classical H_{n+1} (n generators, n+1 strands). Lower bound dim≥(n+1)! needs general Hoefsmit (qou-im9l).</li>
+</ol>
+<h2>CLOSED (verified 2026-08-18 by the originating session)</h2>
+<p>finrank_le_factorial : Module.finrank K (Hecke K q qi n) ≤ (n+1)! is SORRY-FREE on main (HeckeCoset.lean, 441 lines). Verified lean-direct exit 0 + #print axioms -> [propext, Classical.choice, Quot.sound] (no sorryAx) for finrank_le_factorial, span_cosetFam_eq_top, span_mul_gen_mem.
+KEY: the closure came via RIGHT-multiplication (span_mul_gen_mem + descProd_mul_σ_of_{add_lt,add_eq,add_eq_succ,le_add}) rather than the left-mult framing this bean originally scoped — r_j·σ_i reductions are tractable where σ_i·r_j was not. Child gap qou-j6f9 also completed. The general spanning half of the Iwahori-Hecke basis theorem is DONE.</p>
+<hr>
+<p><strong>2026-09-12: the closing note above is STALE. The lower bound is done.</strong></p>
+<p>This bean's CLOSED section ends "Lower bound dim>=(n+1)! needs general Hoefsmit
+(qou-im9l)". That is no longer true, and the note is load-bearing: it is what a
+reader consults for the state of the Iwahori-Hecke basis theorem, and it sent a
+2026-09-12 session (bean qou-p8yg) looking to BUILD something that is on main.</p>
+<p>QOU/SchurWeyl/HeckeWedderburnGeneral.lean:77
+finrank_hecke_eq_factorial : Module.finrank K (Hecke K q q^-1 n) = (n+1)!</p>
+<p>is the EQUALITY -- both bounds -- for [Field K] [CharZero K], q != 0,
+NotRootOfUnity q. Sorry-free, measured raw and code-stripped (0 sorry, 0 axiom
+declarations). Per its own docstring the lower half is NOT proved by hand and does
+NOT need Hoefsmit: it is forced by heckeProduct_surjective onto the Wedderburn block
+product (finrank_blocks_eq_factorial &#x3C;- sum_dLambda_sq &#x3C;- RSK-Burnside). The
+docstring says explicitly that the Groebner-Shirshov route (qou-auq3) "is not on the
+critical path for this statement".</p>
+<p>The bean stays COMPLETED -- its own subject, the spanning half, was and is done.
+This note corrects only the forward-looking remark about what remained.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q0-anchor-consistency audit witness was stale: the movement is newly-scanned files, NOT reclassification (closed 2026-08-25) (qou-82ur)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-82ur",
+  "dcterms:title": "q0-anchor-consistency audit witness was stale: the movement is newly-scanned files, NOT reclassification (closed 2026-08-25)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T12:56:54Z",
+  "dcterms:modified": "2026-09-08T07:45:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-82ur--q0-anchor-consistency-audit-witness-is-stale-on-ma.md"
+  },
+  "dcterms:description": "Surfaced by running scripts/precision-gates.sh on a clean checkout of main (PR #5229 branch, no relevant changes of my own — my new file is not even scanned; 'wenzl' appears 0 times in the diff). So this is PRE-EXISTING staleness on main, not branch drift.\n\nThree committed audit witnesses regenerate differently from their committed copies:\n  computations/audits/q0-anchor-consistency-audit.witness.json\n  computations/q0-value-drift-audit.witness.json\n  computations/witness-raw-float64-audit.witness.json\n\nCOUNTS moved, not just computedAt/commitSha/durationMs — so per the gate's own\nrule this is genuine staleness, not the ignorable drift class:\n  Q0_OK              653 -> 652\n  Q0_ANCHOR_MISSING 1885 -> 1886\n  Q0_INDEPENDENT       5 -> 6\n  (total scanned 2543 -> 2544, i.e. one newly-scanned file plus one\n   reclassification)\n\nThe two entries that moved are chi-tritium-h9.witness.json — which LOSES\n\"class\": \"proton-pin\" and its ppb_vs_canonical: -11.537117889987831 — and\nmarkov-identity-symbolic.witness.json, which is newly listed.\n\nDELIBERATELY NOT FIXED on PR #5229. That PR is a science PR the owner is\nreviewing (Wenzl level family); landing an unexplained q0-anchor\nRECLASSIFICATION inside it would be noise at best and a hidden change at worst.\nThe chi-tritium-h9 line in particular touches the muon/proton pin bookkeeping\n(-11.537 ppb is the mu-p substrate tension) and deserves its own look rather\nthan riding along in a diff about Hecke traces.\n\nNext step: work out which upstream commit changed chi-tritium-h9's anchor\nclassification, confirm the new counts are correct, then commit the regenerated\nwitnesses as a chore(witness) commit naming the counts.\n\n\n## Re-measured 2026-08-25 on `main` @ 5483aa95f — and the \"confirm the counts\" blocker is partly discharged\n\nReached independently while merge-verifying #5754, before finding this bean.\nThe staleness persists nine days on, and the corpus has moved underneath it, so\nthe 2026-08-16 figures above are themselves stale — do not chase them:\n\n    2026-08-16 (this bean)  Q0_OK  653 -> 652    total scanned 2543 -> 2544\n    2026-08-25 (today)      Q0_OK  963 -> 970    total scanned ~2758\n\n### The next step asks to \"confirm the new counts are correct\". Here is that confirmation, for one dimension.\n\nA sibling agent on PR #5770 reached `Q0_OK = 970` from an unrelated branch and\n**reverted** the regenerated witnesses, on the reading that a bare container had\ncontaminated them (no `numpy`/`scipy`/`sympy`/`clarabel` installed, `mpmath\n1.4.1` against the corpus's `1.3.0`).\n\nThat reading is right about the `environment` block and **wrong about the\ncounts**, which is the half that matters here. My container has a materially\ndifferent profile — `mpmath 1.3.0`, plus `numpy 2.4.6` / `scipy 1.17.1` /\n`sympy 1.14.0` all present — and reproduces **970** exactly. Two containers\ndisagreeing on four packages and an mpmath minor version, same number.\n\nStructurally they must, and this is the part worth keeping:\n\n  * `witness_raw_float64_audit.py` imports `argparse`, `json`, `sys`,\n    `pathlib`. Nothing else, no `subprocess`, no `importlib`.\n  * `q0_anchor_consistency_audit.py` imports the same four, plus\n    `witness_base.WitnessBuilder` and `qou_substrate.witness` to emit.\n\nNeither imports a numerical library; neither invokes a producer. They **scan\ncommitted JSON and count**. A count produced that way cannot vary with the\ninstalled package set, so the counts are corpus facts and `963` is simply\nstale.\n\n### What this changes about the fix\n\nThe instinct to revert from a bare container is backwards for these files.\nReverting preserves a wrong count, and every future bare container will keep\nre-deriving the same correct-but-unclaimable number. The right move is the one\nalready written above — regenerate and commit as `chore(witness)` naming the\ncounts — with one added constraint: do it from a container whose `environment`\nblock is faithful, so the counts land without the provenance lying beside them.\n\n### Still open, and deliberately not claimed\n\nI did not identify *which* 7 witnesses moved, and did not check whether\n`STALE 229 -> 228` shares the explanation. Both look like the same staleness;\nneither is measured. The `chi-tritium-h9` anchor-reclassification question in\nthe original finding is untouched and remains the substantive part of this\nbean — the environment argument above says the counts are trustworthy, not\nthat the reclassification is understood.\n\n\n## CLOSED 2026-08-25 — and the original premise was wrong\n\nRegenerated and committed on `main` @ `4399ec0a3`. All three of this bean's\nstrands are now settled, and the headline one is settled by **refutation**.\n\n### 1. There is no reclassification. There never was one, today.\n\nThe entry above frames this as an anchor RECLASSIFICATION and sets the next\nstep as *\"work out which upstream commit changed chi-tritium-h9's anchor\nclassification\"*. Diffed the committed `by_verdict` lists against a fresh run,\nper witness:\n\n    RECLASSIFIED        0\n    NO LONGER PRESENT   0\n    NEWLY SCANNED      19   ->  7 Q0_OK, 11 Q0_ANCHOR_MISSING, 1 Q0_AUDIT_EXEMPT\n\nwhich is exactly the `+7 / +11 / +1` deltas. **Every count movement is the\ncorpus growing under a stale audit witness.** Not one existing witness changed\nverdict.\n\nThe seven that made `Q0_OK 963 -> 970`:\n\n    binding-channel-convention-exposure      mu3-door-budget\n    binding-closed-form-c-vs-d               mu3-door-sign-c-vs-d\n    binding-production-route-c-vs-d-deut     qbeta-d-frame-eigenphase-window\n    binding-sum-c-vs-d-deut\n\n### 2. `chi-tritium-h9` is stable — the named next step has no live subject\n\n`Q0_ANCHOR_MISSING` in **both** the committed and the fresh classification, as\nis `chi-tritium-h9-at-qinv-50dps`; the two `-at-q0-50dps` siblings are `Q0_OK`\nin both. `markov-identity-symbolic` is `Q0_INDEPENDENT` in both. Whatever was\nseen on 2026-08-16, none of these is moving now, so there is no upstream commit\nto hunt. The file does carry no `q0Anchor`/`q0Value` — a separate, static\ncondition, not a reclassification.\n\n### 3. Regenerated from an environment-matched container\n\nThe remaining actionable step. The sibling warning on #5768 was that a bare\ncontainer writes a lying `environment` block. Checked rather than assumed: this\ncontainer was missing `clarabel` (committed `0.11.1`, mine absent), so\n`clarabel` was installed to `0.11.1` before the run that produced the committed\nartifact. Post-install the block matches the previous one on every key —\n`mpmath 1.3.0`, `numpy 2.4.6`, `scipy 1.17.1`, `sympy 1.14.0`,\n`python 3.11.15`, `pyhecke_native 0.9.0`, `clarabel 0.11.1` — with one\nexception, `pyhecke_native_build b843d058d29dcec6 -> c7ea7ebb0d76c4e2`. That is\na build hash of the *same* version of a locally-compiled extension; no second\ncontainer can reproduce it, and the recorded value is truthful.\n\nDiff: 19 added witness entries plus `computedAt` / `commitSha` / `durationMs` /\nthe build hash. `allPassed` stays true; the audit's only assertion,\n`no_q0_flip`, is 0 as before.\n\n### Checked and NOT a finding\n\n`Q0_ANCHOR_MISSING` is **1638 of 2758** (59 %) and the audit's sole assertion\npasses, so it is informational, not a defect verdict. I had suspected the five\nwitnesses drained earlier that day had lost their q0 provenance to the drain;\nthey had not — `q0Anchor` is absent in **all** their revisions including\noriginal creation (`f618127f3`), so the drain removed nothing. Recorded because\nit is the more interesting-sounding hypothesis and it is false.\n\n\n### Addendum — the refresh went stale inside 20 minutes, and that is the real lesson\n\nRebased to `main` @ `13fa0e0e3` before merge and re-ran. One witness had landed\nin the interval (`qbeta-route76-strategy-matrix`, no `q0Anchor`), so:\n\n    total              2758 -> 2759\n    Q0_ANCHOR_MISSING  1638 -> 1639\n    Q0_OK               970 (unchanged)\n\nCaught only because I re-checked. My first check missed it: I used the pathspec\n`'computations/**/*.witness.json'` with `--diff-filter=A`, which matched\nnothing and reported \"0 witnesses added\" — a **glob artifact read as a fact**,\nexactly the shape this bean is otherwise about. A plain `computations/`\npathspec found it immediately.\n\nThe substantive point: **this artifact is stale the moment any producer emits a\nwitness.** It was 9 days stale when the bean opened, and it went stale again in\nunder 20 minutes here. So \"regenerate the audit witness\" is a treadmill, not a\nfix, and the count in a committed audit witness should never be quoted without\nre-running — which is the same conclusion `qou-mnrd` reached from the other\nside, and the same missing enforcement: nothing regenerates this on a push\nbecause CI is `workflow_dispatch`-only.\n\nClosing this bean anyway. Its three stated strands are answered; what remains\nis not a q0-anchor question at all, it is the absent-enforcement item.\n\n## 2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with qou-5380 as a byte-identical pair. Diffed: NOT identical — 5380 records the single-count staleness (gswz_program_convention_immunity lacks a q0 anchor, 08-18); this bean records the general staleness of the q0-anchor-consistency audit witness and its 08-25 re-measurement. Same defect family (`qou-6sts`/`qou-sknx` cite it as such); both completed; cross-referenced, neither scrapped."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-82ur/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q0-anchor-consistency audit witness was stale: the movement is newly-scanned files, NOT reclassification (closed 2026-08-25)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-82ur--q0-anchor-consistency-audit-witness-is-stale-on-ma.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-82ur--q0-anchor-consistency-audit-witness-is-stale-on-ma.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-82ur</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T12:56:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T07:45:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced by running scripts/precision-gates.sh on a clean checkout of main (PR #5229 branch, no relevant changes of my own — my new file is not even scanned; 'wenzl' appears 0 times in the diff). So this is PRE-EXISTING staleness on main, not branch drift.</p>
+<p>Three committed audit witnesses regenerate differently from their committed copies:
+computations/audits/q0-anchor-consistency-audit.witness.json
+computations/q0-value-drift-audit.witness.json
+computations/witness-raw-float64-audit.witness.json</p>
+<p>COUNTS moved, not just computedAt/commitSha/durationMs — so per the gate's own
+rule this is genuine staleness, not the ignorable drift class:
+Q0_OK              653 -> 652
+Q0_ANCHOR_MISSING 1885 -> 1886
+Q0_INDEPENDENT       5 -> 6
+(total scanned 2543 -> 2544, i.e. one newly-scanned file plus one
+reclassification)</p>
+<p>The two entries that moved are chi-tritium-h9.witness.json — which LOSES
+"class": "proton-pin" and its ppb_vs_canonical: -11.537117889987831 — and
+markov-identity-symbolic.witness.json, which is newly listed.</p>
+<p>DELIBERATELY NOT FIXED on PR #5229. That PR is a science PR the owner is
+reviewing (Wenzl level family); landing an unexplained q0-anchor
+RECLASSIFICATION inside it would be noise at best and a hidden change at worst.
+The chi-tritium-h9 line in particular touches the muon/proton pin bookkeeping
+(-11.537 ppb is the mu-p substrate tension) and deserves its own look rather
+than riding along in a diff about Hecke traces.</p>
+<p>Next step: work out which upstream commit changed chi-tritium-h9's anchor
+classification, confirm the new counts are correct, then commit the regenerated
+witnesses as a chore(witness) commit naming the counts.</p>
+<h2>Re-measured 2026-08-25 on <code>main</code> @ 5483aa95f — and the "confirm the counts" blocker is partly discharged</h2>
+<p>Reached independently while merge-verifying #5754, before finding this bean.
+The staleness persists nine days on, and the corpus has moved underneath it, so
+the 2026-08-16 figures above are themselves stale — do not chase them:</p>
+<pre><code>2026-08-16 (this bean)  Q0_OK  653 -> 652    total scanned 2543 -> 2544
+2026-08-25 (today)      Q0_OK  963 -> 970    total scanned ~2758
+</code></pre>
+<h3>The next step asks to "confirm the new counts are correct". Here is that confirmation, for one dimension.</h3>
+<p>A sibling agent on PR #5770 reached <code>Q0_OK = 970</code> from an unrelated branch and
+<strong>reverted</strong> the regenerated witnesses, on the reading that a bare container had
+contaminated them (no <code>numpy</code>/<code>scipy</code>/<code>sympy</code>/<code>clarabel</code> installed, <code>mpmath 1.4.1</code> against the corpus's <code>1.3.0</code>).</p>
+<p>That reading is right about the <code>environment</code> block and <strong>wrong about the
+counts</strong>, which is the half that matters here. My container has a materially
+different profile — <code>mpmath 1.3.0</code>, plus <code>numpy 2.4.6</code> / <code>scipy 1.17.1</code> /
+<code>sympy 1.14.0</code> all present — and reproduces <strong>970</strong> exactly. Two containers
+disagreeing on four packages and an mpmath minor version, same number.</p>
+<p>Structurally they must, and this is the part worth keeping:</p>
+<ul>
+<li><code>witness_raw_float64_audit.py</code> imports <code>argparse</code>, <code>json</code>, <code>sys</code>,
+<code>pathlib</code>. Nothing else, no <code>subprocess</code>, no <code>importlib</code>.</li>
+<li><code>q0_anchor_consistency_audit.py</code> imports the same four, plus
+<code>witness_base.WitnessBuilder</code> and <code>qou_substrate.witness</code> to emit.</li>
+</ul>
+<p>Neither imports a numerical library; neither invokes a producer. They <strong>scan
+committed JSON and count</strong>. A count produced that way cannot vary with the
+installed package set, so the counts are corpus facts and <code>963</code> is simply
+stale.</p>
+<h3>What this changes about the fix</h3>
+<p>The instinct to revert from a bare container is backwards for these files.
+Reverting preserves a wrong count, and every future bare container will keep
+re-deriving the same correct-but-unclaimable number. The right move is the one
+already written above — regenerate and commit as <code>chore(witness)</code> naming the
+counts — with one added constraint: do it from a container whose <code>environment</code>
+block is faithful, so the counts land without the provenance lying beside them.</p>
+<h3>Still open, and deliberately not claimed</h3>
+<p>I did not identify <em>which</em> 7 witnesses moved, and did not check whether
+<code>STALE 229 -> 228</code> shares the explanation. Both look like the same staleness;
+neither is measured. The <code>chi-tritium-h9</code> anchor-reclassification question in
+the original finding is untouched and remains the substantive part of this
+bean — the environment argument above says the counts are trustworthy, not
+that the reclassification is understood.</p>
+<h2>CLOSED 2026-08-25 — and the original premise was wrong</h2>
+<p>Regenerated and committed on <code>main</code> @ <code>4399ec0a3</code>. All three of this bean's
+strands are now settled, and the headline one is settled by <strong>refutation</strong>.</p>
+<h3>1. There is no reclassification. There never was one, today.</h3>
+<p>The entry above frames this as an anchor RECLASSIFICATION and sets the next
+step as <em>"work out which upstream commit changed chi-tritium-h9's anchor
+classification"</em>. Diffed the committed <code>by_verdict</code> lists against a fresh run,
+per witness:</p>
+<pre><code>RECLASSIFIED        0
+NO LONGER PRESENT   0
+NEWLY SCANNED      19   ->  7 Q0_OK, 11 Q0_ANCHOR_MISSING, 1 Q0_AUDIT_EXEMPT
+</code></pre>
+<p>which is exactly the <code>+7 / +11 / +1</code> deltas. <strong>Every count movement is the
+corpus growing under a stale audit witness.</strong> Not one existing witness changed
+verdict.</p>
+<p>The seven that made <code>Q0_OK 963 -> 970</code>:</p>
+<pre><code>binding-channel-convention-exposure      mu3-door-budget
+binding-closed-form-c-vs-d               mu3-door-sign-c-vs-d
+binding-production-route-c-vs-d-deut     qbeta-d-frame-eigenphase-window
+binding-sum-c-vs-d-deut
+</code></pre>
+<h3>2. <code>chi-tritium-h9</code> is stable — the named next step has no live subject</h3>
+<p><code>Q0_ANCHOR_MISSING</code> in <strong>both</strong> the committed and the fresh classification, as
+is <code>chi-tritium-h9-at-qinv-50dps</code>; the two <code>-at-q0-50dps</code> siblings are <code>Q0_OK</code>
+in both. <code>markov-identity-symbolic</code> is <code>Q0_INDEPENDENT</code> in both. Whatever was
+seen on 2026-08-16, none of these is moving now, so there is no upstream commit
+to hunt. The file does carry no <code>q0Anchor</code>/<code>q0Value</code> — a separate, static
+condition, not a reclassification.</p>
+<h3>3. Regenerated from an environment-matched container</h3>
+<p>The remaining actionable step. The sibling warning on #5768 was that a bare
+container writes a lying <code>environment</code> block. Checked rather than assumed: this
+container was missing <code>clarabel</code> (committed <code>0.11.1</code>, mine absent), so
+<code>clarabel</code> was installed to <code>0.11.1</code> before the run that produced the committed
+artifact. Post-install the block matches the previous one on every key —
+<code>mpmath 1.3.0</code>, <code>numpy 2.4.6</code>, <code>scipy 1.17.1</code>, <code>sympy 1.14.0</code>,
+<code>python 3.11.15</code>, <code>pyhecke_native 0.9.0</code>, <code>clarabel 0.11.1</code> — with one
+exception, <code>pyhecke_native_build b843d058d29dcec6 -> c7ea7ebb0d76c4e2</code>. That is
+a build hash of the <em>same</em> version of a locally-compiled extension; no second
+container can reproduce it, and the recorded value is truthful.</p>
+<p>Diff: 19 added witness entries plus <code>computedAt</code> / <code>commitSha</code> / <code>durationMs</code> /
+the build hash. <code>allPassed</code> stays true; the audit's only assertion,
+<code>no_q0_flip</code>, is 0 as before.</p>
+<h3>Checked and NOT a finding</h3>
+<p><code>Q0_ANCHOR_MISSING</code> is <strong>1638 of 2758</strong> (59 %) and the audit's sole assertion
+passes, so it is informational, not a defect verdict. I had suspected the five
+witnesses drained earlier that day had lost their q0 provenance to the drain;
+they had not — <code>q0Anchor</code> is absent in <strong>all</strong> their revisions including
+original creation (<code>f618127f3</code>), so the drain removed nothing. Recorded because
+it is the more interesting-sounding hypothesis and it is false.</p>
+<h3>Addendum — the refresh went stale inside 20 minutes, and that is the real lesson</h3>
+<p>Rebased to <code>main</code> @ <code>13fa0e0e3</code> before merge and re-ran. One witness had landed
+in the interval (<code>qbeta-route76-strategy-matrix</code>, no <code>q0Anchor</code>), so:</p>
+<pre><code>total              2758 -> 2759
+Q0_ANCHOR_MISSING  1638 -> 1639
+Q0_OK               970 (unchanged)
+</code></pre>
+<p>Caught only because I re-checked. My first check missed it: I used the pathspec
+<code>'computations/**/*.witness.json'</code> with <code>--diff-filter=A</code>, which matched
+nothing and reported "0 witnesses added" — a <strong>glob artifact read as a fact</strong>,
+exactly the shape this bean is otherwise about. A plain <code>computations/</code>
+pathspec found it immediately.</p>
+<p>The substantive point: <strong>this artifact is stale the moment any producer emits a
+witness.</strong> It was 9 days stale when the bean opened, and it went stale again in
+under 20 minutes here. So "regenerate the audit witness" is a treadmill, not a
+fix, and the count in a committed audit witness should never be quoted without
+re-running — which is the same conclusion <code>qou-mnrd</code> reached from the other
+side, and the same missing enforcement: nothing regenerates this on a push
+because CI is <code>workflow_dispatch</code>-only.</p>
+<p>Closing this bean anyway. Its three stated strands are answered; what remains
+is not a q0-anchor question at all, it is the absent-enforcement item.</p>
+<h2>2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with qou-5380 as a byte-identical pair. Diffed: NOT identical — 5380 records the single-count staleness (gswz_program_convention_immunity lacks a q0 anchor, 08-18); this bean records the general staleness of the q0-anchor-consistency audit witness and its 08-25 re-measurement. Same defect family (<code>qou-6sts</code>/<code>qou-sknx</code> cite it as such); both completed; cross-referenced, neither scrapped.</h2>
+
+</section>
+</body>
+</html>

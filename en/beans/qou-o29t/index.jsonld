@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o29t",
+  "dcterms:title": "PROVE(lean): covariance_kernel_conjecture — theorem covariance_kernel_conjecture (k : ℕ) : kernelValue k ≤ 0  [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:04Z",
+  "dcterms:modified": "2026-10-04T15:22:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o29t--provelean-covariance-kernel-conjecture-theorem-cov.md"
+  },
+  "dcterms:description": "**File:** `QOU/BraidsAndKnots/YoungDiagramKernel.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidsAndKnots/YoungDiagramKernel.lean\n\n### `covariance_kernel_conjecture`  —  line 295  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem covariance_kernel_conjecture (k : ℕ) : kernelValue k ≤ 0 `\n- **Cited:** `[manuscript]`\n  - [manuscript] docs/audits/2026-07-18-deltalambda-covariance-kernel-frontier.md\n- **Tractability:** kernelValue k ≤ 0 stated as a conjecture (covariance-kernel negativity); open QOU claim.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n\n## RE-TRIAGED 2026-08-31 — OPEN QOU CONJECTURE — not a Mathlib gap\n\nThe `Next step` line above (\"Infra-blocked: needs Mathlib theory that does not exist. Track\nupstream\") is one verdict that was stamped on fourteen beans in six seconds, and is wrong here.\nFull audit: `docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md`.\n\n`covariance_kernel_conjecture`'s own docstring reads \"**CONJECTURE (OPEN).** ... verified\nk <= 30 computationally. Not proved.\", and its carrier is\n`class CovarianceKernelConjecture : Prop where nonpos : forall k, kernelValue k <= 0` with NO\ninstance -- precisely the honest representation AGENTS.md section-3b prescribes for an open\nprimary conjecture.\n\nNothing here is waiting on Mathlib, so \"Track upstream\" is wrong advice: no upstream release\ncloses a QOU conjecture. What would close it is a proof (or a refutation) of the conjecture.\n\nThe original text is kept above, not deleted: the Tractability line is per-item and is accurate;\nonly the Next-step verdict is being corrected.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-085a` (work-plan reorganisation 2026-10-04). Evidence: same decl covariance_kernel_conjecture in YoungDiagramKernel.lean [B]\nContent is untouched; only this work item is closed."
+}

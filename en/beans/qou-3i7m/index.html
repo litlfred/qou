@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconcile the 35 prefix-less references reported by gen-block-jsonld (qou-3i7m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3i7m",
+  "dcterms:title": "Reconcile the 35 prefix-less references reported by gen-block-jsonld",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T09:58:09Z",
+  "dcterms:modified": "2026-09-05T09:58:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3i7m--reconcile-the-35-prefix-less-references-reported-b.md"
+  },
+  "dcterms:description": "Done on `claude/prefixless-refs-2026-09-05`, PR #6819. **Zero content defects; no content block changed.**\n\n**The finding.** All 35 prefix-less references reported by\n`gen-block-jsonld --paper quantum-observable-universe` name a block that\nEXISTS, and all 7 distinct targets are `prose` — a kind the AGENTS.md\nType-system table gives no required label prefix. 0 dangling references in\nthe paper. Every inbound reference to a bare-labelled block is *itself*\nwritten bare, so referrer and target agree in all 35 cases and there is no\nrename-left-behind anywhere. The generator line is a convention report, not\na defect list.\n\n**This is a re-derivation** — `qou-uhzk` (completed 2026-09-03) established\nit when `parseReference` was changed to stop refusing prefix-less refs\n(\"deleted 35 real edges\"). Recorded because a negative that has to be\nre-derived each time the line is read is not yet a result.\n\n**37 vs 35: the generator is right.** The two extra are `//` line comments\nINSIDE a `uses:` array, not entries — a line-based extraction reads them as\nelements, the module import does not.\n`mba-sidecar-delta-lambda-closure.ts:24` (\"algorithms are downstream of\nmath\") and `p3-blowup-yekutieli.ts:10` (\"NS blowup <=> obstruction level\nn*\"). Both arrays are well-formed and fully prefixed; both comments record\nwhy a citation is or is not there, so deleting them would be audit-dodging.\n\n**New measurement the prior bean does not carry.** `prose` needs no prefix,\nbut the corpus convention is near-uniform prefixing: of 324 prose blocks\n**315 are prefixed** (`sec`/`prose`/`ssec`/`subsec`) and **9 are bare** —\nand those 9 are the ONLY bare labels among all 3526 blocks in the paper.\n8 are `appendix-transfer-matrices` bodies (its 5 intro prose blocks are\n`sec:`-prefixed, so prose splits by role inside one directory), the 9th is\n`braids-and-knots/fundamental-knots-operator-basis`. `tm-general-form` and\n`tm-inductive-construction` have 0 inbound refs and contribute nothing to\nthe 35.\n\n**Correction to `qou-uhzk`:** it says the 35 point at \"seven `prose`/`example`\nblocks\". All seven are `prose`; none is an `example`. The kind is the field\nthat decides legitimacy, so exactness matters here.\n\n**Shipped:** `content/pipeline/prefixless-ref-audit.ts` (print-only; per bare\nref reports target existence + kind, exits non-zero only on a missing target)\nplus `prefixless-ref-audit.test.ts` (7 tests — the audit's dangling and\nconvention-break branches never fire on this corpus, the `qou-t0wm` trap).\n\n**Open editorial call for the owner, NOT a defect.** Whether the 9 bare prose\nlabels should be normalised to `prose:`/`sec:`. Cost: rename 9 blocks + 35\nreferrers + 3526 regenerated `.jsonld`. Buys: a zero on a counter that is not\nreporting a problem. Default (do nothing) is safe — the edges are correct.\nMy judgement: leave them.\n\n**Verified** against folio-assistant `5618350` (fast-forwarded from `e7f5f55`\nfirst): validate exit 0, 3 issues before AND after (identical, all\npre-existing); `gen-block-jsonld --check` unchanged, 0 dangling, 3526\nsiblings up to date; 7/7 tests pass."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3i7m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Reconcile the 35 prefix-less references reported by gen-block-jsonld</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3i7m--reconcile-the-35-prefix-less-references-reported-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3i7m--reconcile-the-35-prefix-less-references-reported-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3i7m</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T09:58:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:58:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Done on <code>claude/prefixless-refs-2026-09-05</code>, PR #6819. <strong>Zero content defects; no content block changed.</strong></p>
+<p><strong>The finding.</strong> All 35 prefix-less references reported by
+<code>gen-block-jsonld --paper quantum-observable-universe</code> name a block that
+EXISTS, and all 7 distinct targets are <code>prose</code> — a kind the AGENTS.md
+Type-system table gives no required label prefix. 0 dangling references in
+the paper. Every inbound reference to a bare-labelled block is <em>itself</em>
+written bare, so referrer and target agree in all 35 cases and there is no
+rename-left-behind anywhere. The generator line is a convention report, not
+a defect list.</p>
+<p><strong>This is a re-derivation</strong> — <code>qou-uhzk</code> (completed 2026-09-03) established
+it when <code>parseReference</code> was changed to stop refusing prefix-less refs
+("deleted 35 real edges"). Recorded because a negative that has to be
+re-derived each time the line is read is not yet a result.</p>
+<p><strong>37 vs 35: the generator is right.</strong> The two extra are <code>//</code> line comments
+INSIDE a <code>uses:</code> array, not entries — a line-based extraction reads them as
+elements, the module import does not.
+<code>mba-sidecar-delta-lambda-closure.ts:24</code> ("algorithms are downstream of
+math") and <code>p3-blowup-yekutieli.ts:10</code> ("NS blowup &#x3C;=> obstruction level
+n*"). Both arrays are well-formed and fully prefixed; both comments record
+why a citation is or is not there, so deleting them would be audit-dodging.</p>
+<p><strong>New measurement the prior bean does not carry.</strong> <code>prose</code> needs no prefix,
+but the corpus convention is near-uniform prefixing: of 324 prose blocks
+<strong>315 are prefixed</strong> (<code>sec</code>/<code>prose</code>/<code>ssec</code>/<code>subsec</code>) and <strong>9 are bare</strong> —
+and those 9 are the ONLY bare labels among all 3526 blocks in the paper.
+8 are <code>appendix-transfer-matrices</code> bodies (its 5 intro prose blocks are
+<code>sec:</code>-prefixed, so prose splits by role inside one directory), the 9th is
+<code>braids-and-knots/fundamental-knots-operator-basis</code>. <code>tm-general-form</code> and
+<code>tm-inductive-construction</code> have 0 inbound refs and contribute nothing to
+the 35.</p>
+<p><strong>Correction to <code>qou-uhzk</code>:</strong> it says the 35 point at "seven <code>prose</code>/<code>example</code>
+blocks". All seven are <code>prose</code>; none is an <code>example</code>. The kind is the field
+that decides legitimacy, so exactness matters here.</p>
+<p><strong>Shipped:</strong> <code>content/pipeline/prefixless-ref-audit.ts</code> (print-only; per bare
+ref reports target existence + kind, exits non-zero only on a missing target)
+plus <code>prefixless-ref-audit.test.ts</code> (7 tests — the audit's dangling and
+convention-break branches never fire on this corpus, the <code>qou-t0wm</code> trap).</p>
+<p><strong>Open editorial call for the owner, NOT a defect.</strong> Whether the 9 bare prose
+labels should be normalised to <code>prose:</code>/<code>sec:</code>. Cost: rename 9 blocks + 35
+referrers + 3526 regenerated <code>.jsonld</code>. Buys: a zero on a counter that is not
+reporting a problem. Default (do nothing) is safe — the edges are correct.
+My judgement: leave them.</p>
+<p><strong>Verified</strong> against folio-assistant <code>5618350</code> (fast-forwarded from <code>e7f5f55</code>
+first): validate exit 0, 3 issues before AND after (identical, all
+pre-existing); <code>gen-block-jsonld --check</code> unchanged, 0 dangling, 3526
+siblings up to date; 7/7 tests pass.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: genus-filtration-ideal.lean carries two definitional-tautology decls the vacuity ledger never saw (qou-wcff)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wcff",
+  "dcterms:title": "GAP: genus-filtration-ideal.lean carries two definitional-tautology decls the vacuity ledger never saw",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T22:41:43Z",
+  "dcterms:modified": "2026-08-15T23:31:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pq8k/",
+    "dcterms:identifier": "qou-pq8k",
+    "dcterms:title": "Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wcff--gap-genus-filtration-ideallean-carries-two-definit.md"
+  },
+  "dcterms:description": "## What\n\nFound while judging the `qou-5r17` derivation-claim candidates (`qou-1tls`).\nThe prose side is fixed on this branch; this bean is the Lean side, which is\noutside that task's remit.\n\n[`content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean`](../content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean)\nhas two `theorem`s whose **docstrings carry the file's non-trivial content**\nand whose **statements carry none of it**:\n\n1. `chebyshev_degree_eq_genus` — docstring: *\"the polynomial degree of `a_p`\n   in `u = s²` equals `(p-1)/2`. This is the non-trivial content: the\n   algebraic complexity (Chebyshev degree) equals the topological complexity\n   (Seifert genus). Stated as an opaque axiom because the full polynomial ring\n   formalization is deferred.\"* The actual conclusion is\n   `seifertGenus_T2p p = (p - 1) / 2`, closed `by intros; rfl`. Since\n   `def seifertGenus_T2p (p : ℕ) : ℕ := (p - 1) / 2`, that is\n   `(p-1)/2 = (p-1)/2`. `heckeCoeff` and `s` are bound in the statement and\n   never appear in the conclusion.\n\n2. `leading_chebyshev_coeff_is_one` — docstring: *\"the coefficient of\n   `s^{p-1}` (equivalently `u^{(p-1)/2}`) in `heckeCoeff s p` is 1. Stated as\n   opaque axiom.\"* The actual conclusion is the `heckeCoeff` recurrence with\n   `- s^(p-1)` added to both sides, closed by `ring`. It is a rearrangement of\n   the defining equation and says nothing about a leading coefficient.\n\n## Why it escaped every checker\n\n`lean-vacuity-axiom-audit.ts` keys on **syntactic** tautologies (`: True`,\n`X = X := rfl`). These are **definitional** tautologies: `A = B` where `A`\nunfolds to `B`. Measured: `genus-filtration-ideal` appears **0 times** in\n[`docs/audits/lean-vacuity-review-ledger.json`](../docs/audits/lean-vacuity-review-ledger.json),\nand neither decl name appears at all. The file is a content-block sibling, so\nit is in scope — it simply does not trip the pattern.\n\nNote also that bean `491r` (\"Prove genus_filtration_ideal\", 2026-06-23) is\nmarked **completed** with an empty body, which reads as an all-clear over a\nfile whose two load-bearing declarations prove nothing.\n\n## Two things to do\n\n- **Instance:** discharge both honestly — state the real proposition (degree\n  in `u`, leading coefficient) and prove it, or state it with `sorry` +\n  `-- Ref:` per AGENTS.md §1. A docstring that says \"stated as an opaque\n  axiom\" beside a `theorem … := by rfl` is the §1a audit-dodge shape: it is\n  strictly worse than an `axiom`, because an `axiom` is visible to\n  `#print axioms` and this is not.\n- **Checker:** extend the vacuity detector to flag `theorem X : A = B` where\n  `A` and `B` are definitionally equal after unfolding the file's own `def`s\n  (whnf compare), not only where they are syntactically identical. This is a\n  recall gap, not a one-off.\n\nClaimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session qou-pq8k).\n\n\n## RESOLVED 2026-08-15 (PR #5164)\n\n**Instance — both decls proved, sorry-free.** Replaced with real statements\nover `ℤ[X]` (`heckeCoeff` is stated for an arbitrary `s : R_q`, the wrong\nshape for a degree claim):\n`heckePoly_monic_natDegree` (monic, degree n), `heckePoly_coeff_parity`\n(only degrees ≡ n mod 2 occupied), `chebyshev_degree_eq_genus` (deg_s a_p =\np-1 ∧ a_p even in s ∧ p-1 = 2·seifertGenus_T2p p ⇒ deg_u = genus),\n`leading_chebyshev_coeff_is_one` (leadingCoeff = 1 ∧ coeff (p-1) = 1).\nVerified: lean-direct exit 0; `#print axioms` on all five = exactly\n[propext, Classical.choice, Quot.sound], no sorryAx; 0 sorries.\n\n**Checker — two independent gaps, both closed.** (1) `RFL_BODY` did not list\n`intros`, so `by intros; rfl` failed the body test. (2) `detectUnusedHypothesisRfl`\nscans only parenthesised binders BEFORE the colon, so a ∀-telescope inside the\ntype left `head` empty and nothing was scanned. Added `telescopeParts` +\n`detectTelescopeVacuousRfl` (two new patterns on the existing criterion).\n\n**Measured, not overclaimed.** Fires on the pre-fix file with an accurate\ndiagnosis; corpus-wide the new patterns find **0** further instances, and no\nfirst-party .lean outside vendored .lake/packages carries the shape. The\nrecall gap was real (structurally invisible); the instance count was 1, now 0.\nDoes NOT cover `leading_chebyshev_coeff_is_one`, which was ring-closed — a\nrearrangement, not a definitional tautology, and a separate harder class.\n\n**CORRECTION to this bean's own framing.** The claim that bean `491r` is 'a\nstale all-clear over a file whose two load-bearing declarations prove nothing'\nconflated two files. `491r` is about the LIBRARY file\n`lean/QOU/Archimedean/genus_filtration_ideal.lean`, which carries neither\nvacuous decl (grep count 0) and whose self-assuming projection flagged in\n`docs/audits/2026-06-26-vacuity-candidate-triage.md` has already been\nrestructured into an honest conditional conjecture over the context. The two\nvacuous decls were in the SIBLING block file. `491r` remains arguably\nmislabelled (title 'Prove X', completed while X is a conjecture) but it is not\nthe all-clear this bean asserted.\n\n**Left open:** the checker has no test harness and the repo has no root\ntsconfig, so no regression fixture pins the new detector — its only evidence is\nthe pre-fix-file run recorded above."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wcff/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: genus-filtration-ideal.lean carries two definitional-tautology decls the vacuity ledger never saw</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wcff--gap-genus-filtration-ideallean-carries-two-definit.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wcff--gap-genus-filtration-ideallean-carries-two-definit.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wcff</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T22:41:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:31:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p>Found while judging the <code>qou-5r17</code> derivation-claim candidates (<code>qou-1tls</code>).
+The prose side is fixed on this branch; this bean is the Lean side, which is
+outside that task's remit.</p>
+<p><a href="../content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean"><code>content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean</code></a>
+has two <code>theorem</code>s whose <strong>docstrings carry the file's non-trivial content</strong>
+and whose <strong>statements carry none of it</strong>:</p>
+<ol>
+<li>
+<p><code>chebyshev_degree_eq_genus</code> — docstring: <em>"the polynomial degree of <code>a_p</code>
+in <code>u = s²</code> equals <code>(p-1)/2</code>. This is the non-trivial content: the
+algebraic complexity (Chebyshev degree) equals the topological complexity
+(Seifert genus). Stated as an opaque axiom because the full polynomial ring
+formalization is deferred."</em> The actual conclusion is
+<code>seifertGenus_T2p p = (p - 1) / 2</code>, closed <code>by intros; rfl</code>. Since
+<code>def seifertGenus_T2p (p : ℕ) : ℕ := (p - 1) / 2</code>, that is
+<code>(p-1)/2 = (p-1)/2</code>. <code>heckeCoeff</code> and <code>s</code> are bound in the statement and
+never appear in the conclusion.</p>
+</li>
+<li>
+<p><code>leading_chebyshev_coeff_is_one</code> — docstring: <em>"the coefficient of
+<code>s^{p-1}</code> (equivalently <code>u^{(p-1)/2}</code>) in <code>heckeCoeff s p</code> is 1. Stated as
+opaque axiom."</em> The actual conclusion is the <code>heckeCoeff</code> recurrence with
+<code>- s^(p-1)</code> added to both sides, closed by <code>ring</code>. It is a rearrangement of
+the defining equation and says nothing about a leading coefficient.</p>
+</li>
+</ol>
+<h2>Why it escaped every checker</h2>
+<p><code>lean-vacuity-axiom-audit.ts</code> keys on <strong>syntactic</strong> tautologies (<code>: True</code>,
+<code>X = X := rfl</code>). These are <strong>definitional</strong> tautologies: <code>A = B</code> where <code>A</code>
+unfolds to <code>B</code>. Measured: <code>genus-filtration-ideal</code> appears <strong>0 times</strong> in
+<a href="../docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a>,
+and neither decl name appears at all. The file is a content-block sibling, so
+it is in scope — it simply does not trip the pattern.</p>
+<p>Note also that bean <code>491r</code> ("Prove genus_filtration_ideal", 2026-06-23) is
+marked <strong>completed</strong> with an empty body, which reads as an all-clear over a
+file whose two load-bearing declarations prove nothing.</p>
+<h2>Two things to do</h2>
+<ul>
+<li><strong>Instance:</strong> discharge both honestly — state the real proposition (degree
+in <code>u</code>, leading coefficient) and prove it, or state it with <code>sorry</code> +
+<code>-- Ref:</code> per AGENTS.md §1. A docstring that says "stated as an opaque
+axiom" beside a <code>theorem … := by rfl</code> is the §1a audit-dodge shape: it is
+strictly worse than an <code>axiom</code>, because an <code>axiom</code> is visible to
+<code>#print axioms</code> and this is not.</li>
+<li><strong>Checker:</strong> extend the vacuity detector to flag <code>theorem X : A = B</code> where
+<code>A</code> and <code>B</code> are definitionally equal after unfolding the file's own <code>def</code>s
+(whnf compare), not only where they are syntactically identical. This is a
+recall gap, not a one-off.</li>
+</ul>
+<p>Claimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session qou-pq8k).</p>
+<h2>RESOLVED 2026-08-15 (PR #5164)</h2>
+<p><strong>Instance — both decls proved, sorry-free.</strong> Replaced with real statements
+over <code>ℤ[X]</code> (<code>heckeCoeff</code> is stated for an arbitrary <code>s : R_q</code>, the wrong
+shape for a degree claim):
+<code>heckePoly_monic_natDegree</code> (monic, degree n), <code>heckePoly_coeff_parity</code>
+(only degrees ≡ n mod 2 occupied), <code>chebyshev_degree_eq_genus</code> (deg_s a_p =
+p-1 ∧ a_p even in s ∧ p-1 = 2·seifertGenus_T2p p ⇒ deg_u = genus),
+<code>leading_chebyshev_coeff_is_one</code> (leadingCoeff = 1 ∧ coeff (p-1) = 1).
+Verified: lean-direct exit 0; <code>#print axioms</code> on all five = exactly
+[propext, Classical.choice, Quot.sound], no sorryAx; 0 sorries.</p>
+<p><strong>Checker — two independent gaps, both closed.</strong> (1) <code>RFL_BODY</code> did not list
+<code>intros</code>, so <code>by intros; rfl</code> failed the body test. (2) <code>detectUnusedHypothesisRfl</code>
+scans only parenthesised binders BEFORE the colon, so a ∀-telescope inside the
+type left <code>head</code> empty and nothing was scanned. Added <code>telescopeParts</code> +
+<code>detectTelescopeVacuousRfl</code> (two new patterns on the existing criterion).</p>
+<p><strong>Measured, not overclaimed.</strong> Fires on the pre-fix file with an accurate
+diagnosis; corpus-wide the new patterns find <strong>0</strong> further instances, and no
+first-party .lean outside vendored .lake/packages carries the shape. The
+recall gap was real (structurally invisible); the instance count was 1, now 0.
+Does NOT cover <code>leading_chebyshev_coeff_is_one</code>, which was ring-closed — a
+rearrangement, not a definitional tautology, and a separate harder class.</p>
+<p><strong>CORRECTION to this bean's own framing.</strong> The claim that bean <code>491r</code> is 'a
+stale all-clear over a file whose two load-bearing declarations prove nothing'
+conflated two files. <code>491r</code> is about the LIBRARY file
+<code>lean/QOU/Archimedean/genus_filtration_ideal.lean</code>, which carries neither
+vacuous decl (grep count 0) and whose self-assuming projection flagged in
+<code>docs/audits/2026-06-26-vacuity-candidate-triage.md</code> has already been
+restructured into an honest conditional conjecture over the context. The two
+vacuous decls were in the SIBLING block file. <code>491r</code> remains arguably
+mislabelled (title 'Prove X', completed while X is a conjecture) but it is not
+the all-clear this bean asserted.</p>
+<p><strong>Left open:</strong> the checker has no test harness and the repo has no root
+tsconfig, so no regression fixture pins the new detector — its only evidence is
+the pre-fix-file run recorded above.</p>
+
+</section>
+</body>
+</html>

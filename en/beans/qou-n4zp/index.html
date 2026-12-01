@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha-cluster scale must come from outside the trace channel: 20.6-33.8% supplied (qou-n4zp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n4zp",
+  "dcterms:title": "Alpha-cluster scale must come from outside the trace channel: 20.6-33.8% supplied",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:19:27Z",
+  "dcterms:modified": "2026-09-03T04:24:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n4zp--alpha-cluster-scale-must-come-from-outside-the-tra.md"
+  },
+  "dcterms:description": "## Measured 2026-09-03 — `alpha_scale_is_outside_the_trace_probe.py`, 4/4\n\nThe corpus's remaining extensive carrier is the alpha-cluster term\n(`2026-08-02-alpha-cluster-su4-extensive-term.md`): STRUCTURE derived via the\nproved SU(4) gate `dim [1^A] = C(4,A)`, **SCALE open** at ~29.8 MeV/alpha\n(B/n_alpha constant to CV 0.053 across 4He/8Be/12C/16O).\n\n**Can the trace channel supply that scale? No.**\n\n    A=4 chain (3 adjacent bonds)     ->   6.152 MeV\n    A=4 complete graph, best order   ->  10.083 MeV\n    alpha-cluster scale                  29.800 MeV/alpha\n\n    trace supplies 20.6 % to 33.8 % of ONE alpha\n\nand the upper figure already assumes the complete graph with every interference\nterm, which the preceding work showed is the most the bond topology can produce\n(additive capped at 20.649 MeV with per-bond values FREE; non-additive at 10.083\nwith the A=4 many-body sign measured NEGATIVE). **Two thirds to four fifths of\nevery alpha is not in this channel.**\n\n### A structural fact, already known, extended\n\nSchur-Weyl support is entirely two-row: nonzero/total = 2/3, 4/11, 5/30, 7/77,\n8/176 at n = 3,6,9,12,15, max rows 2 everywhere. **NOT NEW** — the t7qv witness\nrecords it (verified there at n=6, n=9); added here are n=3,12,15 and the counts.\n\n### The inference NOT drawn\n\n\"The trace is two-row, `[1^4]` is four-row, therefore the trace cannot carry\nit\" is **INVALID**. Two-row is about partitions of the STRAND count `n=3A`\n(Hecke); `[1^4]` is a partition of the NUCLEON count `A` (SU(4) spin-isospin).\nDifferent spaces — the arity/space conflation the corpus carries a STRICT\nsection on. The two-row fact is a candidate explanation only; the exclusion\nthat IS established is the numerical one, which needs no rep-theory bridge.\n\n### What it sharpens\n\n`[1^4]` is a four-body SU(4) object, not a bond-graph object, so neither the\nadditive cap nor the A=4 sign applies to it. The bond-topology exclusions\n**remove the bond graph as a competitor**, leaving the alpha-cluster term as the\ncarrier that must supply the missing bulk — and this bounds that bulk from\nbelow. **No mechanism proposed**; doing so on the strength of a ratio would be\nnumerology.\n\n\n## 🛑 CORRECTION same day — the target was the OBSERVED value, not the extensive one\n\nReading `QOU.Mass.SaturationPeakStructure` (landed 2026-08-30) after opening\n#6443 shows the comparison above answers the wrong question for an EXTENSIVE\nterm.\n\nThat file proves the per-nucleon curve `f(u) = a_V - a_S/u - a_C*u^2` **never\nattains** its bulk coefficient `a_V` — the surface term keeps it strictly below\nat every mass number — and records, in units of `hbar_q^2 * m_N`:\n\n    a_V  (bulk volume coefficient)   1.71  ->  15.762 MeV/nucleon\n    observed peak, 62Ni              0.954 ->   8.794\n    238U                             0.821 ->   7.568\n\n**So the `~8 MeV/nucleon` in the alpha-cluster audit is the OBSERVED peak.** An\nextensive term must supply `a_V`, 1.79x larger; surface and Coulomb then subtract\nto give the observed curve. Against the bulk requirement:\n\n    bulk for 4 nucleons   4 x 15.762 = 63.048 MeV\n    trace chain             6.152 MeV  ->   9.8 %\n    trace complete graph   10.083 MeV  ->  16.0 %\n\n**The exclusion is about TWICE as strong as first stated** — 9.8-16.0 % of the\nbulk, against 20.6-33.8 % of the observed 4He binding. Both framings are kept\nbecause they answer different questions; the bulk one is what an extensive term\nmust meet, and it is the stricter.\n\nNOT to be read into the 1.71: it is `a_V/(hbar_q^2*m_N)` computed FROM the\nempirical `a_V` — a re-expression of the SEMF constant in substrate units, not a\nderivation. `1.71 * hbar_q^2 * m_N ~ 15.8 MeV` is arithmetic, not a prediction.\n\n\n## 🛑 SECOND CORRECTION 2026-09-03 — the percentages are NOT scale-free; scope (a), not (b)\n\nThe \"go\" question: **are `a_V`, `a_S`, `a_C` derived anywhere in the framework?**\nCorpus-wide grep (content/, computations/, docs/, .beans/, lean): **no — all three\nare empirical imports**, and the corpus says so in four places:\n\n| where | what it says |\n|---|---|\n| `observations/bw-mass-decomposition-dictionary.md:7` | *\"The empirical `a_V ≈ 15.6` MeV and `a_S ≈ 17.2` MeV are **conjectured** to be artifact parameters of fitting a classical drop to a q-deformed Markov trace; deriving them from the trace (rather than fitting) is open.\"* |\n| `QOU/Mass/SaturationPeakStructure.lean` §Scope | *\"Nothing here derives `a_V`, `a_S` or `a_C`\"* — the file proves what follows FROM the SEMF shape |\n| `QOU/MassTheory/CoulombFromCrossingCounts.lean` §Scope | *\"`a_C` is nowhere, the `1/R` is not derived\"* |\n| `QOU/Mass/AffineCountIsNotASurfaceTerm.lean` | scope-(b) PROVED: the affine crossing count `12A−1` cannot be a surface term (`12m − m⁻²` strictly monotone, `no_constant_surface_coefficient`) |\n\n**And the energy scale itself is not derived either** — bean `qou-59j5`\n(2026-08-31, completed) established that `E₀ = m_e/(q₀(q₀−1))` is CAL-1, a\ncalibration, and that *\"no N× claim about the extensive term means anything\"*\nuntil a scale is pinned. **This bean is an N× claim about the extensive term.**\nIt inherits the defect.\n\nNew probe `extensive_carrier_scale_inversion_probe.py` (4/4) inverts the ratio\ninto the falsifiable form `E_req = T / L` and compares against every scale the\ncorpus carries:\n\n    close one alpha   29.800 MeV -> E_req = 12.372 MeV = 2.956 × E₀\n    close the bulk    63.048 MeV -> E_req = 26.175 MeV = 6.253 × E₀\n\n    m_e                 0.511 MeV   0.122 × E₀   no\n    E₀                  4.186 MeV   1.000 × E₀   no\n    ℏ_q²·m_N            9.218 MeV   2.202 × E₀   no   (SaturationPeakStructure's unit)\n    m_p/tr_M(proton) 1662.730 MeV 397.214 × E₀   YES  — excised (qou-exam), overshoots 134×\n\n**What changes:**\n- `20.6–33.8 %` and `9.8–16.0 %` are **E₀ figures**. At `ℏ_q²·m_N` the same\n  trace supplies **74.5 % of one alpha** and **35.2 % of the bulk**. \"Two thirds\n  to four fifths not in this channel\" is an E₀ statement; at the other live\n  scale it is \"one quarter\".\n- The exclusion **survives** every live scale (largest is 1.34× short of one\n  alpha, 2.84× short of bulk) — direction robust, numbers not.\n- A larger scale closes it and nothing bounds the scale from above ⇒ **scope\n  (a)**, not (b). Do not write \"the trace channel cannot carry the extensive\n  term\" without \"at any energy scale the corpus currently carries\".\n\nNo scale is derived here. `qou-59j5`'s open item stays open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-n4zp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Alpha-cluster scale must come from outside the trace channel: 20.6-33.8% supplied</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n4zp--alpha-cluster-scale-must-come-from-outside-the-tra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n4zp--alpha-cluster-scale-must-come-from-outside-the-tra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n4zp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:19:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T04:24:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-03 — <code>alpha_scale_is_outside_the_trace_probe.py</code>, 4/4</h2>
+<p>The corpus's remaining extensive carrier is the alpha-cluster term
+(<code>2026-08-02-alpha-cluster-su4-extensive-term.md</code>): STRUCTURE derived via the
+proved SU(4) gate <code>dim [1^A] = C(4,A)</code>, <strong>SCALE open</strong> at ~29.8 MeV/alpha
+(B/n_alpha constant to CV 0.053 across 4He/8Be/12C/16O).</p>
+<p><strong>Can the trace channel supply that scale? No.</strong></p>
+<pre><code>A=4 chain (3 adjacent bonds)     ->   6.152 MeV
+A=4 complete graph, best order   ->  10.083 MeV
+alpha-cluster scale                  29.800 MeV/alpha
+
+trace supplies 20.6 % to 33.8 % of ONE alpha
+</code></pre>
+<p>and the upper figure already assumes the complete graph with every interference
+term, which the preceding work showed is the most the bond topology can produce
+(additive capped at 20.649 MeV with per-bond values FREE; non-additive at 10.083
+with the A=4 many-body sign measured NEGATIVE). <strong>Two thirds to four fifths of
+every alpha is not in this channel.</strong></p>
+<h3>A structural fact, already known, extended</h3>
+<p>Schur-Weyl support is entirely two-row: nonzero/total = 2/3, 4/11, 5/30, 7/77,
+8/176 at n = 3,6,9,12,15, max rows 2 everywhere. <strong>NOT NEW</strong> — the t7qv witness
+records it (verified there at n=6, n=9); added here are n=3,12,15 and the counts.</p>
+<h3>The inference NOT drawn</h3>
+<p>"The trace is two-row, <code>[1^4]</code> is four-row, therefore the trace cannot carry
+it" is <strong>INVALID</strong>. Two-row is about partitions of the STRAND count <code>n=3A</code>
+(Hecke); <code>[1^4]</code> is a partition of the NUCLEON count <code>A</code> (SU(4) spin-isospin).
+Different spaces — the arity/space conflation the corpus carries a STRICT
+section on. The two-row fact is a candidate explanation only; the exclusion
+that IS established is the numerical one, which needs no rep-theory bridge.</p>
+<h3>What it sharpens</h3>
+<p><code>[1^4]</code> is a four-body SU(4) object, not a bond-graph object, so neither the
+additive cap nor the A=4 sign applies to it. The bond-topology exclusions
+<strong>remove the bond graph as a competitor</strong>, leaving the alpha-cluster term as the
+carrier that must supply the missing bulk — and this bounds that bulk from
+below. <strong>No mechanism proposed</strong>; doing so on the strength of a ratio would be
+numerology.</p>
+<h2>🛑 CORRECTION same day — the target was the OBSERVED value, not the extensive one</h2>
+<p>Reading <code>QOU.Mass.SaturationPeakStructure</code> (landed 2026-08-30) after opening
+#6443 shows the comparison above answers the wrong question for an EXTENSIVE
+term.</p>
+<p>That file proves the per-nucleon curve <code>f(u) = a_V - a_S/u - a_C*u^2</code> <strong>never
+attains</strong> its bulk coefficient <code>a_V</code> — the surface term keeps it strictly below
+at every mass number — and records, in units of <code>hbar_q^2 * m_N</code>:</p>
+<pre><code>a_V  (bulk volume coefficient)   1.71  ->  15.762 MeV/nucleon
+observed peak, 62Ni              0.954 ->   8.794
+238U                             0.821 ->   7.568
+</code></pre>
+<p><strong>So the <code>~8 MeV/nucleon</code> in the alpha-cluster audit is the OBSERVED peak.</strong> An
+extensive term must supply <code>a_V</code>, 1.79x larger; surface and Coulomb then subtract
+to give the observed curve. Against the bulk requirement:</p>
+<pre><code>bulk for 4 nucleons   4 x 15.762 = 63.048 MeV
+trace chain             6.152 MeV  ->   9.8 %
+trace complete graph   10.083 MeV  ->  16.0 %
+</code></pre>
+<p><strong>The exclusion is about TWICE as strong as first stated</strong> — 9.8-16.0 % of the
+bulk, against 20.6-33.8 % of the observed 4He binding. Both framings are kept
+because they answer different questions; the bulk one is what an extensive term
+must meet, and it is the stricter.</p>
+<p>NOT to be read into the 1.71: it is <code>a_V/(hbar_q^2*m_N)</code> computed FROM the
+empirical <code>a_V</code> — a re-expression of the SEMF constant in substrate units, not a
+derivation. <code>1.71 * hbar_q^2 * m_N ~ 15.8 MeV</code> is arithmetic, not a prediction.</p>
+<h2>🛑 SECOND CORRECTION 2026-09-03 — the percentages are NOT scale-free; scope (a), not (b)</h2>
+<p>The "go" question: <strong>are <code>a_V</code>, <code>a_S</code>, <code>a_C</code> derived anywhere in the framework?</strong>
+Corpus-wide grep (content/, computations/, docs/, .beans/, lean): <strong>no — all three
+are empirical imports</strong>, and the corpus says so in four places:</p>
+<table>
+<thead>
+<tr>
+<th>where</th>
+<th>what it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>observations/bw-mass-decomposition-dictionary.md:7</code></td>
+<td><em>"The empirical <code>a_V ≈ 15.6</code> MeV and <code>a_S ≈ 17.2</code> MeV are <strong>conjectured</strong> to be artifact parameters of fitting a classical drop to a q-deformed Markov trace; deriving them from the trace (rather than fitting) is open."</em></td>
+</tr>
+<tr>
+<td><code>QOU/Mass/SaturationPeakStructure.lean</code> §Scope</td>
+<td><em>"Nothing here derives <code>a_V</code>, <code>a_S</code> or <code>a_C</code>"</em> — the file proves what follows FROM the SEMF shape</td>
+</tr>
+<tr>
+<td><code>QOU/MassTheory/CoulombFromCrossingCounts.lean</code> §Scope</td>
+<td><em>"<code>a_C</code> is nowhere, the <code>1/R</code> is not derived"</em></td>
+</tr>
+<tr>
+<td><code>QOU/Mass/AffineCountIsNotASurfaceTerm.lean</code></td>
+<td>scope-(b) PROVED: the affine crossing count <code>12A−1</code> cannot be a surface term (<code>12m − m⁻²</code> strictly monotone, <code>no_constant_surface_coefficient</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>And the energy scale itself is not derived either</strong> — bean <code>qou-59j5</code>
+(2026-08-31, completed) established that <code>E₀ = m_e/(q₀(q₀−1))</code> is CAL-1, a
+calibration, and that <em>"no N× claim about the extensive term means anything"</em>
+until a scale is pinned. <strong>This bean is an N× claim about the extensive term.</strong>
+It inherits the defect.</p>
+<p>New probe <code>extensive_carrier_scale_inversion_probe.py</code> (4/4) inverts the ratio
+into the falsifiable form <code>E_req = T / L</code> and compares against every scale the
+corpus carries:</p>
+<pre><code>close one alpha   29.800 MeV -> E_req = 12.372 MeV = 2.956 × E₀
+close the bulk    63.048 MeV -> E_req = 26.175 MeV = 6.253 × E₀
+
+m_e                 0.511 MeV   0.122 × E₀   no
+E₀                  4.186 MeV   1.000 × E₀   no
+ℏ_q²·m_N            9.218 MeV   2.202 × E₀   no   (SaturationPeakStructure's unit)
+m_p/tr_M(proton) 1662.730 MeV 397.214 × E₀   YES  — excised (qou-exam), overshoots 134×
+</code></pre>
+<p><strong>What changes:</strong></p>
+<ul>
+<li><code>20.6–33.8 %</code> and <code>9.8–16.0 %</code> are <strong>E₀ figures</strong>. At <code>ℏ_q²·m_N</code> the same
+trace supplies <strong>74.5 % of one alpha</strong> and <strong>35.2 % of the bulk</strong>. "Two thirds
+to four fifths not in this channel" is an E₀ statement; at the other live
+scale it is "one quarter".</li>
+<li>The exclusion <strong>survives</strong> every live scale (largest is 1.34× short of one
+alpha, 2.84× short of bulk) — direction robust, numbers not.</li>
+<li>A larger scale closes it and nothing bounds the scale from above ⇒ <strong>scope
+(a)</strong>, not (b). Do not write "the trace channel cannot carry the extensive
+term" without "at any energy scale the corpus currently carries".</li>
+</ul>
+<p>No scale is derived here. <code>qou-59j5</code>'s open item stays open.</p>
+
+</section>
+</body>
+</html>

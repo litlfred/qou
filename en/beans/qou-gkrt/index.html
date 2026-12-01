@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docs site rendered 3017 of 3082 sources — RESOLVED, all 65 were audits/_deprecated/ (qou-gkrt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gkrt",
+  "dcterms:title": "docs site rendered 3017 of 3082 sources — RESOLVED, all 65 were audits/_deprecated/",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-09-26T19:52:40Z",
+  "dcterms:modified": "2026-09-26T20:15:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gkrt--docs-site-renders-3017-of-3082-sources-64-pages-un.md"
+  },
+  "dcterms:description": "The docs site builds and is correct as far as it goes — run\n[36266675464](https://github.com/litlfred/qou/actions/runs/36266675464) is green,\njust-the-docs v0.12.0, all assertions passed. But the numbers do not close:\n\n    staged markdown sources   3082\n    rendered HTML pages       3017\n    gap                         65\n\nThe workflow asserts only `> 2000`, so the gap passes the gate silently. **This is\nnot a regression from the PR that found it** (#7467) — it is a property of the\ndocs site as first built, and nothing is published yet (`docs-site.yml` is\n`workflow_dispatch`-only with `publish` defaulting false).\n\n## What is RULED OUT, measured locally against the staged tree\n\n| hypothesis | measured |\n|---|---|\n| output-path collisions (same dir + stem → same `.html`) | **0** |\n| case-insensitive stem collisions within a directory | **0** |\n| basenames with more than one dot | **1** |\n| `README.md` / `index.md` in the same directory | **1** — `docs/` itself |\n\nThe one README/index collision accounts for **one** page (`jekyll-readme-index`\nmaps `README.md` → `index.html`, and `docs/index.md` wants the same output path).\nSo **64 remain unexplained.**\n\n`docs/` holds 6 `README.md` total, which is nowhere near 64, and only the one in\n`docs/` collides.\n\n## What has NOT been tried, and why\n\nThe definitive method is to diff the build log's ~3,000 `Writing:` lines against\nthe staged `.md` list. Not done here: the full log is large enough to be worth a\ndeliberate pass rather than a side-quest, and the artifact cannot be downloaded\nfrom this container — `productionresultssa15.blob.core.windows.net` is refused by\nthe egress proxy (`connect_rejected`, organization policy), so\n`actions/upload-artifact`'s output is unreachable and `get_job_logs` with\n`return_content` is the only route.\n\n## Suggested fix — make the gap a tracked number, not an unknown\n\nReplace the `> 2000` floor with a **coverage comparison**: count staged `.md`,\ncount rendered `.html`, print both and the difference, and fail if coverage drops\nbelow a recorded floor. That converts an unexplained 65 into a number that cannot\ngrow silently — which is the same discipline AGENTS.md applies to the\nraw-float64 ratchet (baselines drain, never grow).\n\nDo that **before** publishing, since a published site missing 64 pages is worse\nthan an unpublished one: `nav_exclude`d audit pages are reached only by direct\nlink, so a missing one 404s with no sidebar entry to reveal it.\n\n## Blast radius if left\n\nBounded and low today: the site is not published. If published as-is, up to 64\n`docs/` pages would be unreachable, and because 2,584 of the 3,082 are\n`nav_exclude`d audits reached by link, a missing page is invisible to navigation —\nincluding `AUDIT-DEEP-2026-05.md`, which 19 `computations/*.witness.json`\n`\"audit_reference\"` fields point at.\n\n--------\n\n## RESOLVED 2026-09-26 — the 65 are `docs/audits/_deprecated/`, and the per-source step found it on its first run\n\n**Read the body above as the PRE-DIAGNOSIS state.** It says \"64 remain\nunexplained\" and proposes replacing the `> 2000` floor with a coverage\ncomparison. Both halves are now superseded: the count is **0**, and the gate\nthat replaced the floor is a different shape from the one proposed.\n\n### The cause\n\n| | |\n|---|---|\n| `docs/audits/_deprecated/` | **65** `.md` |\n| the page-count gap | **65** (3082 sources − 3017 rendered) |\n\nExactly the 65. **Jekyll skips any underscore-prefixed directory at ANY depth**,\nand `docs/_config.yml` listed only `_archive` under `include:`. The top-level\n`_archive` was known; a SECOND underscore directory one level down inside\n`audits/` was not.\n\nRun [36267907685](https://github.com/litlfred/qou/actions/runs/36267907685)\nnamed it in one line, and the by-directory grouping is why: the step was written\non the reasoning that *\"a systematic cause shows up as ONE directory and a\nscatter of one-offs does not\"*, and every miss came back under one directory.\nThe four local hypotheses in the body above — output-path collisions, case\ncollisions, multi-dot basenames, README/index contention — were all ruled out\nand none of them was the cause. **A page count could not have produced this\ndiagnosis; a per-source list grouped by directory produced it on its first run.**\n\n### Whether to render them was the corpus's call, not mine\n\n`docs/audits/_deprecated/README.md` states the intent in its own words: the\ndirectory *\"keeps the documents discoverable for archaeology while removing them\nfrom the top-level `docs/audits/` list\"*. That is `nav_exclude`, **not** \"do not\nrender\" — identical to the argument for `_archive` — and **13** files reference\npaths under it. So `_deprecated` is now in `include:`, and it was already\n`nav_exclude: true`: `front_matter()` keys that on `parts[0] == \"audits\"`, which\nthese paths are, verified by CALLING it rather than by reading it.\n\n### The gate is `--max-missing 0`, NOT the floor this bean proposed\n\nThe body above asks for \"a recorded floor\". That is the weaker instrument and the\nmeasurement is what showed it: **a floor on `covered` RISES when documents are\nadded**, so a newly-added source that renders to nothing slips straight past it.\nA cap on MISSES does not. `--floor` exists and is deliberately not passed.\n\nThe `> 2500` catastrophe floor stays, so a collapsed build still fails at the\ncheap check before the expensive one.\n\n### Verified, not assumed\n\nRun [36268479821](https://github.com/litlfred/qou/actions/runs/36268479821), the\ncoverage step's own output:\n\n    staged .md sources : 3082\n    covered by a page  : 3082\n    NOT covered        : 0\n    total .html in site: 3082\n\nAll 7 live steps green; `Publish to gh-pages/docs` correctly skipped\n(`publish: false`). `docs/index.md`'s 2,584 audits figure needed no correction —\n2,519 + 65 = 2,584, so `_deprecated` was always inside it; only the line naming\nwhere those 65 live was missing.\n\n### Completing this bean is legitimate under §13a\n\nAGENTS.md §13a forbids closing a bean whose subject is an **open conjecture**.\nThis one's subject is a build-coverage defect: cause identified, fix landed,\ninvariant asserted in CI at 0. No mathematics is open behind it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gkrt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>docs site rendered 3017 of 3082 sources — RESOLVED, all 65 were audits/_deprecated/</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gkrt--docs-site-renders-3017-of-3082-sources-64-pages-un.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gkrt--docs-site-renders-3017-of-3082-sources-64-pages-un.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gkrt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T19:52:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T20:15:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The docs site builds and is correct as far as it goes — run
+<a href="https://github.com/litlfred/qou/actions/runs/36266675464">36266675464</a> is green,
+just-the-docs v0.12.0, all assertions passed. But the numbers do not close:</p>
+<pre><code>staged markdown sources   3082
+rendered HTML pages       3017
+gap                         65
+</code></pre>
+<p>The workflow asserts only <code>> 2000</code>, so the gap passes the gate silently. <strong>This is
+not a regression from the PR that found it</strong> (#7467) — it is a property of the
+docs site as first built, and nothing is published yet (<code>docs-site.yml</code> is
+<code>workflow_dispatch</code>-only with <code>publish</code> defaulting false).</p>
+<h2>What is RULED OUT, measured locally against the staged tree</h2>
+<table>
+<thead>
+<tr>
+<th>hypothesis</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>output-path collisions (same dir + stem → same <code>.html</code>)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>case-insensitive stem collisions within a directory</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>basenames with more than one dot</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>README.md</code> / <code>index.md</code> in the same directory</td>
+<td><strong>1</strong> — <code>docs/</code> itself</td>
+</tr>
+</tbody>
+</table>
+<p>The one README/index collision accounts for <strong>one</strong> page (<code>jekyll-readme-index</code>
+maps <code>README.md</code> → <code>index.html</code>, and <code>docs/index.md</code> wants the same output path).
+So <strong>64 remain unexplained.</strong></p>
+<p><code>docs/</code> holds 6 <code>README.md</code> total, which is nowhere near 64, and only the one in
+<code>docs/</code> collides.</p>
+<h2>What has NOT been tried, and why</h2>
+<p>The definitive method is to diff the build log's ~3,000 <code>Writing:</code> lines against
+the staged <code>.md</code> list. Not done here: the full log is large enough to be worth a
+deliberate pass rather than a side-quest, and the artifact cannot be downloaded
+from this container — <code>productionresultssa15.blob.core.windows.net</code> is refused by
+the egress proxy (<code>connect_rejected</code>, organization policy), so
+<code>actions/upload-artifact</code>'s output is unreachable and <code>get_job_logs</code> with
+<code>return_content</code> is the only route.</p>
+<h2>Suggested fix — make the gap a tracked number, not an unknown</h2>
+<p>Replace the <code>> 2000</code> floor with a <strong>coverage comparison</strong>: count staged <code>.md</code>,
+count rendered <code>.html</code>, print both and the difference, and fail if coverage drops
+below a recorded floor. That converts an unexplained 65 into a number that cannot
+grow silently — which is the same discipline AGENTS.md applies to the
+raw-float64 ratchet (baselines drain, never grow).</p>
+<p>Do that <strong>before</strong> publishing, since a published site missing 64 pages is worse
+than an unpublished one: <code>nav_exclude</code>d audit pages are reached only by direct
+link, so a missing one 404s with no sidebar entry to reveal it.</p>
+<h2>Blast radius if left</h2>
+<p>Bounded and low today: the site is not published. If published as-is, up to 64
+<code>docs/</code> pages would be unreachable, and because 2,584 of the 3,082 are
+<code>nav_exclude</code>d audits reached by link, a missing page is invisible to navigation —
+including <code>AUDIT-DEEP-2026-05.md</code>, which 19 <code>computations/*.witness.json</code>
+<code>"audit_reference"</code> fields point at.</p>
+<hr>
+<h2>RESOLVED 2026-09-26 — the 65 are <code>docs/audits/_deprecated/</code>, and the per-source step found it on its first run</h2>
+<p><strong>Read the body above as the PRE-DIAGNOSIS state.</strong> It says "64 remain
+unexplained" and proposes replacing the <code>> 2000</code> floor with a coverage
+comparison. Both halves are now superseded: the count is <strong>0</strong>, and the gate
+that replaced the floor is a different shape from the one proposed.</p>
+<h3>The cause</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/audits/_deprecated/</code></td>
+<td><strong>65</strong> <code>.md</code></td>
+</tr>
+<tr>
+<td>the page-count gap</td>
+<td><strong>65</strong> (3082 sources − 3017 rendered)</td>
+</tr>
+</tbody>
+</table>
+<p>Exactly the 65. <strong>Jekyll skips any underscore-prefixed directory at ANY depth</strong>,
+and <code>docs/_config.yml</code> listed only <code>_archive</code> under <code>include:</code>. The top-level
+<code>_archive</code> was known; a SECOND underscore directory one level down inside
+<code>audits/</code> was not.</p>
+<p>Run <a href="https://github.com/litlfred/qou/actions/runs/36267907685">36267907685</a>
+named it in one line, and the by-directory grouping is why: the step was written
+on the reasoning that <em>"a systematic cause shows up as ONE directory and a
+scatter of one-offs does not"</em>, and every miss came back under one directory.
+The four local hypotheses in the body above — output-path collisions, case
+collisions, multi-dot basenames, README/index contention — were all ruled out
+and none of them was the cause. <strong>A page count could not have produced this
+diagnosis; a per-source list grouped by directory produced it on its first run.</strong></p>
+<h3>Whether to render them was the corpus's call, not mine</h3>
+<p><code>docs/audits/_deprecated/README.md</code> states the intent in its own words: the
+directory <em>"keeps the documents discoverable for archaeology while removing them
+from the top-level <code>docs/audits/</code> list"</em>. That is <code>nav_exclude</code>, <strong>not</strong> "do not
+render" — identical to the argument for <code>_archive</code> — and <strong>13</strong> files reference
+paths under it. So <code>_deprecated</code> is now in <code>include:</code>, and it was already
+<code>nav_exclude: true</code>: <code>front_matter()</code> keys that on <code>parts[0] == "audits"</code>, which
+these paths are, verified by CALLING it rather than by reading it.</p>
+<h3>The gate is <code>--max-missing 0</code>, NOT the floor this bean proposed</h3>
+<p>The body above asks for "a recorded floor". That is the weaker instrument and the
+measurement is what showed it: <strong>a floor on <code>covered</code> RISES when documents are
+added</strong>, so a newly-added source that renders to nothing slips straight past it.
+A cap on MISSES does not. <code>--floor</code> exists and is deliberately not passed.</p>
+<p>The <code>> 2500</code> catastrophe floor stays, so a collapsed build still fails at the
+cheap check before the expensive one.</p>
+<h3>Verified, not assumed</h3>
+<p>Run <a href="https://github.com/litlfred/qou/actions/runs/36268479821">36268479821</a>, the
+coverage step's own output:</p>
+<pre><code>staged .md sources : 3082
+covered by a page  : 3082
+NOT covered        : 0
+total .html in site: 3082
+</code></pre>
+<p>All 7 live steps green; <code>Publish to gh-pages/docs</code> correctly skipped
+(<code>publish: false</code>). <code>docs/index.md</code>'s 2,584 audits figure needed no correction —
+2,519 + 65 = 2,584, so <code>_deprecated</code> was always inside it; only the line naming
+where those 65 live was missing.</p>
+<h3>Completing this bean is legitimate under §13a</h3>
+<p>AGENTS.md §13a forbids closing a bean whose subject is an <strong>open conjecture</strong>.
+This one's subject is a build-coverage defect: cause identified, fix landed,
+invariant asserted in CI at 0. No mathematics is open behind it.</p>
+
+</section>
+</body>
+</html>

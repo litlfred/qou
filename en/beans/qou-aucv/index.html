@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20 (qou-aucv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aucv",
+  "dcterms:title": "CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:06:49Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aucv--cite-hyperbolic-triangle-area-angle-defect-b1-is-d.md"
+  },
+  "dcterms:description": "**Class M — the one geometric input under the Bring zero-mode chain that is neither\nproved nor cited, while sixteen held sources state it.**\n\n`lean/QOU/Archimedean/EmCouplingBringZeroMode.lean` is sorry-free and proves a\nclean chain — `bringSurfaceArea_eq_gaussBonnet` (`:132`), `bringTilingEuler_eq`\n(`:206`), `bringTiling_genus_four` (`:213`), `bringTiling_b1` (`:218`),\n`bringZeroMode_fully_tiling_derived` (`:232`, `b₁/Area = 2/(3π)`). But\n`gaussBonnetArea` (`:123`) is a **`def`**, `4π(g−1)`, and the proofs close by\n`ring`. It is arithmetic wearing geometric names, and the geometry underneath is\nassumed in a docstring:\n\n- **(B1)** that a hyperbolic triangle's area equals its angle defect\n  (Gauss–Bonnet for `ℍ²`) — docstring at `:88-89`, proved nowhere.\n- The narrative twin says it outright:\n  `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md:20`\n  — *\"The area evaluates under constant negative curvature −1 as\n  `Area = −2πχ = 4π(g−1) = 12π`.\"* Block kind **`proposition`**.\n\n**The file's `-- Ref:` lines (`:57-62`) are for a different leg**: `[suslin1991]`,\n`[bloch2000]`, `[thurston1978]` plus three `[manuscript]` labels — the\ndilogarithm/Bloch-group side. The `.ts` `cites: [\"jones1987\", \"kassel1995\",\n\"suslin1991\", \"bloch2000\"]` likewise. **Nothing points at Gauss–Bonnet.**\n\n**`references.ts` has no Gauss–Bonnet entry** (no `gauss`, no `bonnet` id over 828\nentries).\n\n**Sixteen held dirs state it** — `Gauss-Bonnet` (hyphen) **12**: `18`,\n`210811825v1`, `6gtx-j455`, `arxiv-1303.5278v1`, `arxiv-1512.04993v2`,\n`arxiv-1604.02688v1`, `arxiv-math-9907032v1`, `arxiv-math-9911033v1`,\n`bsmf-2002-130-3-457-0`, `disssubmission`, `ihpmay2025`,\n`topologicalinvariance3dindex`; `Gauss–Bonnet` (en dash) **4** more: `0307092v2`,\n`ant-v14-n7-s`, `ant-v14-n7-s-p05`, `ant-v14-n7-s-p10`. **Only the en-dash spelling\nappears in `INDEX.md` (1 row)** — a hyphen-only `INDEX.md` scan reports zero and\nreads as an absence.\n\n**Also worth checking while here:** `library/thurston/` Ch. 2 covers elliptic and\nhyperbolic geometry and hyperbolic trigonometry (sections `sec-008` … `sec-021`,\nincluding `cosh d(x,y)` and hyperplane distance). It may well contain B1 directly,\nwhich would make `[thurston1978]` — already cited in this very file — the right key\nafter all. **Check the held excerpt before adding a new source**; see the sibling\nbean on the Thurston excerpt for why its 33 pages cannot be assumed to cover a\ngiven chapter.\n\n**Companion facts, tracked separately:** (B2) the `240` and (B3) `B ≅ ℍ²/Γ` are the\nsubject of the Riera–Rodríguez §2 bean. This one is only B1.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8480, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)\n- **Holder:** Sibling 11 (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10190 (eightfold/RH/GB citation drain) (`612c9ba0da87aec44a35415df95545bd35476c1e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-aucv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aucv--cite-hyperbolic-triangle-area-angle-defect-b1-is-d.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aucv--cite-hyperbolic-triangle-area-angle-defect-b1-is-d.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-aucv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:06:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class M — the one geometric input under the Bring zero-mode chain that is neither
+proved nor cited, while sixteen held sources state it.</strong></p>
+<p><code>lean/QOU/Archimedean/EmCouplingBringZeroMode.lean</code> is sorry-free and proves a
+clean chain — <code>bringSurfaceArea_eq_gaussBonnet</code> (<code>:132</code>), <code>bringTilingEuler_eq</code>
+(<code>:206</code>), <code>bringTiling_genus_four</code> (<code>:213</code>), <code>bringTiling_b1</code> (<code>:218</code>),
+<code>bringZeroMode_fully_tiling_derived</code> (<code>:232</code>, <code>b₁/Area = 2/(3π)</code>). But
+<code>gaussBonnetArea</code> (<code>:123</code>) is a <strong><code>def</code></strong>, <code>4π(g−1)</code>, and the proofs close by
+<code>ring</code>. It is arithmetic wearing geometric names, and the geometry underneath is
+assumed in a docstring:</p>
+<ul>
+<li><strong>(B1)</strong> that a hyperbolic triangle's area equals its angle defect
+(Gauss–Bonnet for <code>ℍ²</code>) — docstring at <code>:88-89</code>, proved nowhere.</li>
+<li>The narrative twin says it outright:
+<code>folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md:20</code>
+— <em>"The area evaluates under constant negative curvature −1 as
+<code>Area = −2πχ = 4π(g−1) = 12π</code>."</em> Block kind <strong><code>proposition</code></strong>.</li>
+</ul>
+<p><strong>The file's <code>-- Ref:</code> lines (<code>:57-62</code>) are for a different leg</strong>: <code>[suslin1991]</code>,
+<code>[bloch2000]</code>, <code>[thurston1978]</code> plus three <code>[manuscript]</code> labels — the
+dilogarithm/Bloch-group side. The <code>.ts</code> <code>cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000"]</code> likewise. <strong>Nothing points at Gauss–Bonnet.</strong></p>
+<p><strong><code>references.ts</code> has no Gauss–Bonnet entry</strong> (no <code>gauss</code>, no <code>bonnet</code> id over 828
+entries).</p>
+<p><strong>Sixteen held dirs state it</strong> — <code>Gauss-Bonnet</code> (hyphen) <strong>12</strong>: <code>18</code>,
+<code>210811825v1</code>, <code>6gtx-j455</code>, <code>arxiv-1303.5278v1</code>, <code>arxiv-1512.04993v2</code>,
+<code>arxiv-1604.02688v1</code>, <code>arxiv-math-9907032v1</code>, <code>arxiv-math-9911033v1</code>,
+<code>bsmf-2002-130-3-457-0</code>, <code>disssubmission</code>, <code>ihpmay2025</code>,
+<code>topologicalinvariance3dindex</code>; <code>Gauss–Bonnet</code> (en dash) <strong>4</strong> more: <code>0307092v2</code>,
+<code>ant-v14-n7-s</code>, <code>ant-v14-n7-s-p05</code>, <code>ant-v14-n7-s-p10</code>. <strong>Only the en-dash spelling
+appears in <code>INDEX.md</code> (1 row)</strong> — a hyphen-only <code>INDEX.md</code> scan reports zero and
+reads as an absence.</p>
+<p><strong>Also worth checking while here:</strong> <code>library/thurston/</code> Ch. 2 covers elliptic and
+hyperbolic geometry and hyperbolic trigonometry (sections <code>sec-008</code> … <code>sec-021</code>,
+including <code>cosh d(x,y)</code> and hyperplane distance). It may well contain B1 directly,
+which would make <code>[thurston1978]</code> — already cited in this very file — the right key
+after all. <strong>Check the held excerpt before adding a new source</strong>; see the sibling
+bean on the Thurston excerpt for why its 33 pages cannot be assumed to cover a
+given chapter.</p>
+<p><strong>Companion facts, tracked separately:</strong> (B2) the <code>240</code> and (B3) <code>B ≅ ℍ²/Γ</code> are the
+subject of the Riera–Rodríguez §2 bean. This one is only B1.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8480, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 11 (<code>e98f8bcc</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10190 (eightfold/RH/GB citation drain) (<code>612c9ba0da87aec44a35415df95545bd35476c1e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

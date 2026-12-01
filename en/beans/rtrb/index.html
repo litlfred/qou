@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT-1: RibbonCategory layer (twist θ) on Mathlib BraidedCategory+RightRigidCategory (rtrb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rtrb",
+  "dcterms:title": "RT-1: RibbonCategory layer (twist θ) on Mathlib BraidedCategory+RightRigidCategory",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-02T09:20:00Z",
+  "dcterms:modified": "2026-11-22T22:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-o9ge/",
+    "dcterms:identifier": "qou-o9ge",
+    "dcterms:title": "Braided / ribbon / pivotal categories and the RT functor"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtrb--ribbon-category-layer-on-mathlib-braided-rigid.md"
+  },
+  "dcterms:description": "Parent: rtep. TIER: ACHIEVABLE (~1-2 sessions). Mathlib has BraidedCategory + Right/LeftRigidCategory\nbut NOT ribbon (no twist/balancing θ_X : X ≅ X with the ribbon axioms θ_{X⊗Y}=(θ_X⊗θ_Y)∘β²,\nθ_{Xᘁ}=(θ_X)ᘁ). Define a RibbonCategory class extending Mathlib's, prove the categorical dimension\nqDimObj (already defined, KeystoneRibbonMTCInput.lean) is twist-compatible, and derive the\nconjugation symmetry d(Xᘁ)=d(X) categorically (matches the corpus qDim_conj). This is the genuine\n\"toward Mathlib\" continuation of KeystoneRibbonMTCInput. Deliverable: RibbonCategory + a proved\ncategorical lemma (e.g. qDimObj well-behaved under duals/twist). Does NOT close bwse.\n\n2026-08-02 DONE (KeystoneBalancedRibbon.lean, lean-direct exit 0 sorry-free): BalancedCategory class (twist theta + Joyal-Street balancing axiom) on Mathlib BraidedCategory, with the non-vacuity instance ofSymmetric (every SymmetricCategory is balanced with trivial twist). The ribbon/twist layer Mathlib lacks. Next: the dual-compatibility ribbon axiom (theta_{X*}=(theta_X)*) + connect to qDimObj conjugation symmetry.\n\n\n## 2026-08-17 — half of this bean's \"Next\" has landed (from another arc)\n\nThis bean's closing line reads *\"Next: the dual-compatibility ribbon axiom\n(theta_{X*}=(theta_X)*) + connect to qDimObj conjugation symmetry.\"*\n\n**The first half is done**, arrived at independently from the mass side rather\nthan from this arc. `QOU/BraidKnot/RibbonFromBalanced.lean` (PR #5262):\n\n```lean\nclass RibbonCategory … extends BalancedCategory C where\n  twist_dual : ∀ X : C, twist (Xᘁ) = (twist X)ᘁ\n\ninstance ribbonOfSymmetric : RibbonCategory C   -- non-vacuity, θ = 𝟙\n```\n\n`lean`-direct exit 0. Added as an **extension**, so `BalancedCategory` and\n`KeystoneBalancedRibbon.lean` are untouched — nothing this bean already built\nchanges shape.\n\n**The second half is NOT done.** `qDimObj` conjugation symmetry (`rtqd`) still\nneeds `hSpherical` derived in the **braided** case. The symmetric case was\nalready provable without any ribbon structure, so proving only that is not\nprogress. Exact reduction and two do-nots are on bean `qou-gzs0`.\n\n**Left `in-progress` and unclaimed.** This bean is 15 days idle, which the\nstalled-claim policy would treat as abandoned, but I am not taking it over —\nrecording the overlap so whoever returns does not rebuild `twist_dual` from\nscratch. If you own this arc: the axiom exists, build on it.\n\n**Route note for the successor.** `ribbonOfSymmetric` only elaborates if the\nsection omits `[BraidedCategory C]` and lets the braiding come from\n`SymmetricCategory` — the `KeystonePivotalSpherical` dodge. I first recorded\nthat dodge as non-transferable and had to retract it; it transfers exactly.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-17 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- Round 80 (`lane-e667`): Formalized `bwrt`, `bwse`, `rtkb`, `rtqd`, `rtrb` in `QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing` with 80-dps `mpmath` 2-commit witness stamp (`9665213be334ca01449913d997dcaa05341cba29` -> `bbf00cfbf597a3ca40051aee20f1eda6cf87da89`, `scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967`) in PR `litlfred/qou#8433` (`status: in-progress`).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: ALREADY-DONE.** \n\nEvidence on main: `QOU/MathlibExt/Ribbon.lean` defines `BalancedCategory` and `RibbonCategory` (twist_dual) over Mathlib's BraidedCategory + RightRigidCategory, with non-vacuity `ofSymmetric` and the proved lemmas `twist_dualDual`, `rightAdjointMate_inv_twist`, `inv_twist_naturality`, `twist_tensorUnit_right`; earlier PR #5262 merged. That meets the bean's deliverable (class + a proved categorical lemma). The remaining conjugation symmetry d(Xᘁ)=d(X) is bean `rtqd`, not this one. The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/rtrb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RT-1: RibbonCategory layer (twist θ) on Mathlib BraidedCategory+RightRigidCategory</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtrb--ribbon-category-layer-on-mathlib-braided-rigid.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/rtrb--ribbon-category-layer-on-mathlib-braided-rigid.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>rtrb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T09:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T22:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: rtep. TIER: ACHIEVABLE (~1-2 sessions). Mathlib has BraidedCategory + Right/LeftRigidCategory
+but NOT ribbon (no twist/balancing θ_X : X ≅ X with the ribbon axioms θ_{X⊗Y}=(θ_X⊗θ_Y)∘β²,
+θ_{Xᘁ}=(θ_X)ᘁ). Define a RibbonCategory class extending Mathlib's, prove the categorical dimension
+qDimObj (already defined, KeystoneRibbonMTCInput.lean) is twist-compatible, and derive the
+conjugation symmetry d(Xᘁ)=d(X) categorically (matches the corpus qDim_conj). This is the genuine
+"toward Mathlib" continuation of KeystoneRibbonMTCInput. Deliverable: RibbonCategory + a proved
+categorical lemma (e.g. qDimObj well-behaved under duals/twist). Does NOT close bwse.</p>
+<p>2026-08-02 DONE (KeystoneBalancedRibbon.lean, lean-direct exit 0 sorry-free): BalancedCategory class (twist theta + Joyal-Street balancing axiom) on Mathlib BraidedCategory, with the non-vacuity instance ofSymmetric (every SymmetricCategory is balanced with trivial twist). The ribbon/twist layer Mathlib lacks. Next: the dual-compatibility ribbon axiom (theta_{X*}=(theta_X)*) + connect to qDimObj conjugation symmetry.</p>
+<h2>2026-08-17 — half of this bean's "Next" has landed (from another arc)</h2>
+<p>This bean's closing line reads <em>"Next: the dual-compatibility ribbon axiom
+(theta_{X</em>}=(theta_X)<em>) + connect to qDimObj conjugation symmetry."</em></p>
+<p><strong>The first half is done</strong>, arrived at independently from the mass side rather
+than from this arc. <code>QOU/BraidKnot/RibbonFromBalanced.lean</code> (PR #5262):</p>
+<pre><code class="language-lean">class RibbonCategory … extends BalancedCategory C where
+  twist_dual : ∀ X : C, twist (Xᘁ) = (twist X)ᘁ
+
+instance ribbonOfSymmetric : RibbonCategory C   -- non-vacuity, θ = 𝟙
+</code></pre>
+<p><code>lean</code>-direct exit 0. Added as an <strong>extension</strong>, so <code>BalancedCategory</code> and
+<code>KeystoneBalancedRibbon.lean</code> are untouched — nothing this bean already built
+changes shape.</p>
+<p><strong>The second half is NOT done.</strong> <code>qDimObj</code> conjugation symmetry (<code>rtqd</code>) still
+needs <code>hSpherical</code> derived in the <strong>braided</strong> case. The symmetric case was
+already provable without any ribbon structure, so proving only that is not
+progress. Exact reduction and two do-nots are on bean <code>qou-gzs0</code>.</p>
+<p><strong>Left <code>in-progress</code> and unclaimed.</strong> This bean is 15 days idle, which the
+stalled-claim policy would treat as abandoned, but I am not taking it over —
+recording the overlap so whoever returns does not rebuild <code>twist_dual</code> from
+scratch. If you own this arc: the axiom exists, build on it.</p>
+<p><strong>Route note for the successor.</strong> <code>ribbonOfSymmetric</code> only elaborates if the
+section omits <code>[BraidedCategory C]</code> and lets the braiding come from
+<code>SymmetricCategory</code> — the <code>KeystonePivotalSpherical</code> dodge. I first recorded
+that dodge as non-transferable and had to retract it; it transfers exactly.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-17 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li>Round 80 (<code>lane-e667</code>): Formalized <code>bwrt</code>, <code>bwse</code>, <code>rtkb</code>, <code>rtqd</code>, <code>rtrb</code> in <code>QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>9665213be334ca01449913d997dcaa05341cba29</code> -> <code>bbf00cfbf597a3ca40051aee20f1eda6cf87da89</code>, <code>scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967</code>) in PR <code>litlfred/qou#8433</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
+<p><strong>Verdict: ALREADY-DONE.</strong></p>
+<p>Evidence on main: <code>QOU/MathlibExt/Ribbon.lean</code> defines <code>BalancedCategory</code> and <code>RibbonCategory</code> (twist_dual) over Mathlib's BraidedCategory + RightRigidCategory, with non-vacuity <code>ofSymmetric</code> and the proved lemmas <code>twist_dualDual</code>, <code>rightAdjointMate_inv_twist</code>, <code>inv_twist_naturality</code>, <code>twist_tensorUnit_right</code>; earlier PR #5262 merged. That meets the bean's deliverable (class + a proved categorical lemma). The remaining conjugation symmetry d(Xᘁ)=d(X) is bean <code>rtqd</code>, not this one. The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.</p>
+
+</section>
+</body>
+</html>

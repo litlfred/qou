@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eupd",
+  "dcterms:title": "Audit: compute-axis opportunities (speed/accuracy via Borel-Pade/resurgence)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T11:47:42Z",
+  "dcterms:modified": "2026-07-12T11:48:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eupd--audit-compute-axis-opportunities-speedaccuracy-via.md"
+  },
+  "dcterms:description": ""
+}

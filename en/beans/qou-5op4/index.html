@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon q0 has no canonical home: 336 files carry a stranded literal, three values now live (qou-5op4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5op4",
+  "dcterms:title": "Muon q0 has no canonical home: 336 files carry a stranded literal, three values now live",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T19:59:35Z",
+  "dcterms:modified": "2026-11-29T10:26:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5op4--muon-q0-has-no-canonical-home-336-files-carry-a-st.md"
+  },
+  "dcterms:description": "## Standing on qou-khac, not replacing it\n\n`qou-khac` already establishes the root cause and its 2026-08-16 correction is\nthe load-bearing part:\n\n> The **proton** pin has exactly one home — `q_parameter.Q_50_DIGIT_STR`. The\n> **muon** pin has a derivation in the substrate and three independent\n> hand-typed copies with two different truncations. *\"A literal cannot drift\n> from a source it does not have — and these have none. That is this bean's\n> actual finding, and it is the opposite of 'someone typed a wrong number'.\"*\n\nThis bean adds two things `qou-khac` does not have: the **witness-side\npopulation**, and a **third live value** that has appeared since.\n\n## Measurement 1 — the population is 336 files, not 18\n\n`qou-khac` scanned hand-typed literals in `computations/**.py`: 18 near-misses,\n3 non-truncations. Fixed-string grep for the ancestor `1.1099785955541805`\nacross the live tree (excluding `.git`, `.claude`, `_deprecated`):\n\n| kind | files |\n|---|---|\n| `.json` | 222 |\n| `.py` | 73 |\n| `.md` | 41 |\n| **total** | **336** |\n\nThe `.json` share is the part nobody has looked at: those are **witnesses**,\nwhere the value is not a constant an author can relabel but a recorded\n`parameters.q0` that downstream consumers read as fact. Two examples found\nwhile draining tier C of the derivation-chain gap:\n\n- `computations/wenzl-y-lambda-h9/h12.witness.json` — feeds six live nuclear\n  consumers (`nucleus_real_sdp.py`, `probes/frobenius_gram_delta_lambda_probe.py`,\n  the two `habiro/habiro_h9_*`, the two `deltalambda/he4_binding_k_*`), i.e.\n  tritium and ³He at H₉, ⁴He at H₁₂\n- `computations/a_operator/A-operator-extract-h9-{pn,pp}.witness.json` —\n  `parameters.q_0`, `engine: numpy`\n\nEach pads the 17-digit ancestor to 50 digits with a **different** float64 noise\ntail (h9/h12 end `…7528159407960950937799328227995870`; the wenzl-bridge file\nends `…1695830018898879867637876138498395`), diverging at digit 18 — precisely\nwhere float64 runs out. So the 50-digit presentation is ~17 real digits and 33\ndigits of padding, and both h9/h12 entries are currently **suppressed** in\n`computations/q0-drift-baseline.json::parameters.q0`.\n\n## Measurement 2 — there are now THREE values, and the derived one has moved\n\n`qou-khac`'s correction reports that `q_muon_at()` returned the ancestor. **It\nno longer does.** Verified in this container at 60 dps:\n\n```\nfrozen literal (AGENTS.md, qou_substrate.witness)  1.10997859555733471989976322048322502665620840878015368660798114614493\ny_lambda / A-operator ancestor                     1.1099785955541805…\nq_muon_at() TODAY                                  1.10997859564273904668179512938000175270006556102901155697405\n```\n\n`rel(derived, frozen) = 7.69e-11`. `q_muon_at` is a live derivation —\n`q = 1/(1 − √(Vol(4₁)/(m_μ/m_e)))` over `vol_4_1_at()` and\n`MASS_RATIO_MU_E_STR` — so it re-values whenever those constants do, and they\nhave. That is the same stranding `qou-khac` diagnosed, one generation on.\n\nScale, so nobody mis-files this: 2.84e-12 relative is **0.00284 ppb** —\n~4000× *smaller* than the 11.5 ppb μ–p substrate tension (no layer is\nconfused), and ~2840× *larger* than the 1 ppQ (1e-15) L1 compute-precision\ntarget. A precision defect, not a physics one.\n\n## What I tried, and why it was reverted (PR #5584, `fc732af896`)\n\nI replaced the y_λ producer's fallback with the frozen 50-digit literal and\nregenerated — 254 weights moved, max 5.22e-11 at λ=(30). **Retracted.** It\nadds a fourth hand-typed copy of a literal that is itself stranded, which is\nexactly the anti-pattern `qou-khac` names. The full reasoning is in the revert\ncommit message.\n\nTwo reasons not to reland it as an *import* either:\n\n1. **PR #5500 is mid-migration** on the muon anchor to CODATA 2022 — audit\n   red, 53 witnesses outstanding. Moving muon-pinned `y_λ` values now walks\n   into a live sibling arc.\n2. Deriving at import time makes a witness **re-value itself** whenever CODATA\n   moves — non-reproducible against its own history. That is a real trade and\n   it needs deciding, not assuming.\n\n## Next — and the first step is a decision, not a patch\n\n1. **Give the muon pin a home.** Either a frozen `Q_MUON_50_DIGIT_STR` beside\n   `Q_50_DIGIT_STR` (reproducible, goes stale by design, needs a documented\n   refresh), or a rule that every muon consumer calls `q_muon_at()` (always\n   current, witnesses re-value). Both are defensible; the corpus currently has\n   *neither*, which is why there are three values.\n2. Convert the `.py` copies to imports of whichever wins. `qou-khac` lists\n   them.\n3. Only then touch the 222 `.json`. Sequence it behind #5500 and behind the\n   `qou-1c4y` migration, whose four constraints already cover \"do not split the\n   change\" and \"never re-pin an anchor-DEFINING witness\".\n4. When h9/h12 are corrected, **remove** their two `q0-drift-baseline.json`\n   lines rather than re-baselining — baselines drain, never grow.\n\n## Close condition\n\nThe muon pin has one named source; the `.py` copies import it; the witness\npopulation is either migrated or explicitly labelled as recording a superseded\npin; the two baseline lines are gone because the values are right.\n\n\n## The home EXISTS now — the migration does not (PR #5639, 2026-08-24)\n\nOwner picked both 'frozen constant' and 'consumers call q_muon_at()'. Reconciled:\nthe frozen string is the one named home; consumers reach a muon q through named\nsubstrate API rather than hand-typing — the constant when a value must stay\nreproducible, `q_muon_at()` when the caller wants today's CODATA-implied pin.\n\n**Landed:** `Q_MUON_50_DIGIT_STR` + `q_muon_frozen_at(dps)` in\n`qou_substrate.constants`. Frozen value matches the AGENTS.md literal EXACTLY\n(rel 0.0). Also present on the no-mpmath path, where the string survives intact\n(unlike Q_50_DIGIT_STR, which degrades to f64 there).\n\n**Deliberately NOT landed:** `q_muon_at()` semantics unchanged (flipping it moves\nevery muon producer by 7.694e-11), and the 336 files untouched. Both sequence\nbehind PR #5500 (muon anchor -> CODATA 2022, audit red, 53 witnesses) and behind\nqou-1c4y.\n\nClose condition is unchanged and now partly met: the pin HAS one named source.\nRemaining: the .py copies import it; the 222 .json migrated or labelled; the two\nq0-drift-baseline lines removed rather than re-baselined.\n\n**Side finding:** `sync-qou-mass-vendor.py --check` exits 1 on clean `main` —\n3 drifted entries. Verified by stashing. Fifth instance of 'the checker exists,\nis blocking, and main fails it anyway'.\n\n\n## Progress Update — 2026-11-16 (PR litlfred/qou#8176)\n\n- **Lean 4 Formalization (`0` `sorry`, `0` vacuity audit hits/advisories)**:\n  - `folio/quantum-observable-universe/lean/QOU/MassTheory/MuonAnchorInversionAndStraddleClassification.lean` (wired into `QOU.lean`) proves:\n    - `cal2MuonQ_roundtrip_and_excess`, `cal2MuonQ_secant_and_rel_shift`, and `cal2MuonQ_strict_three_value_ordering` (`qou-5op4`)\n    - `crossAnchor_drift_magnification_and_inv_hbar_sq_secant` (`qou-72rd`)\n    - `habiroSymbolicPayload_stamp_independent_and_secant` (`qou-mha1`)\n    - `markovZD_over_markovZC_and_diff` and `fourMethod_straddle_cross_ratio_and_rel_delta` (`qou-3zby`, `qou-dau6`)\n- **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:\n  - `computations/probes/muon_anchor_inversion_and_straddle_classification_probe.py` -> `computations/probes/muon-anchor-inversion-and-straddle-classification-probe.witness.json` (`allPassed: true`, 4/4 assertions, `scriptHash: 3b8c800c79a2`, `scriptCommitSha: 80719a03fb31a87a5718702e605db5cbed1f57ce`).\n- **PR**: `litlfred/qou#8176` (`0e75c0ddb6a55fd2ce17a4041ac822379106c89c`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5op4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Muon q0 has no canonical home: 336 files carry a stranded literal, three values now live</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5op4--muon-q0-has-no-canonical-home-336-files-carry-a-st.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5op4--muon-q0-has-no-canonical-home-336-files-carry-a-st.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5op4</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T19:59:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Standing on qou-khac, not replacing it</h2>
+<p><code>qou-khac</code> already establishes the root cause and its 2026-08-16 correction is
+the load-bearing part:</p>
+<blockquote>
+<p>The <strong>proton</strong> pin has exactly one home — <code>q_parameter.Q_50_DIGIT_STR</code>. The
+<strong>muon</strong> pin has a derivation in the substrate and three independent
+hand-typed copies with two different truncations. <em>"A literal cannot drift
+from a source it does not have — and these have none. That is this bean's
+actual finding, and it is the opposite of 'someone typed a wrong number'."</em></p>
+</blockquote>
+<p>This bean adds two things <code>qou-khac</code> does not have: the <strong>witness-side
+population</strong>, and a <strong>third live value</strong> that has appeared since.</p>
+<h2>Measurement 1 — the population is 336 files, not 18</h2>
+<p><code>qou-khac</code> scanned hand-typed literals in <code>computations/**.py</code>: 18 near-misses,
+3 non-truncations. Fixed-string grep for the ancestor <code>1.1099785955541805</code>
+across the live tree (excluding <code>.git</code>, <code>.claude</code>, <code>_deprecated</code>):</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.json</code></td>
+<td>222</td>
+</tr>
+<tr>
+<td><code>.py</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>336</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>.json</code> share is the part nobody has looked at: those are <strong>witnesses</strong>,
+where the value is not a constant an author can relabel but a recorded
+<code>parameters.q0</code> that downstream consumers read as fact. Two examples found
+while draining tier C of the derivation-chain gap:</p>
+<ul>
+<li><code>computations/wenzl-y-lambda-h9/h12.witness.json</code> — feeds six live nuclear
+consumers (<code>nucleus_real_sdp.py</code>, <code>probes/frobenius_gram_delta_lambda_probe.py</code>,
+the two <code>habiro/habiro_h9_*</code>, the two <code>deltalambda/he4_binding_k_*</code>), i.e.
+tritium and ³He at H₉, ⁴He at H₁₂</li>
+<li><code>computations/a_operator/A-operator-extract-h9-{pn,pp}.witness.json</code> —
+<code>parameters.q_0</code>, <code>engine: numpy</code></li>
+</ul>
+<p>Each pads the 17-digit ancestor to 50 digits with a <strong>different</strong> float64 noise
+tail (h9/h12 end <code>…7528159407960950937799328227995870</code>; the wenzl-bridge file
+ends <code>…1695830018898879867637876138498395</code>), diverging at digit 18 — precisely
+where float64 runs out. So the 50-digit presentation is ~17 real digits and 33
+digits of padding, and both h9/h12 entries are currently <strong>suppressed</strong> in
+<code>computations/q0-drift-baseline.json::parameters.q0</code>.</p>
+<h2>Measurement 2 — there are now THREE values, and the derived one has moved</h2>
+<p><code>qou-khac</code>'s correction reports that <code>q_muon_at()</code> returned the ancestor. <strong>It
+no longer does.</strong> Verified in this container at 60 dps:</p>
+<pre><code>frozen literal (AGENTS.md, qou_substrate.witness)  1.10997859555733471989976322048322502665620840878015368660798114614493
+y_lambda / A-operator ancestor                     1.1099785955541805…
+q_muon_at() TODAY                                  1.10997859564273904668179512938000175270006556102901155697405
+</code></pre>
+<p><code>rel(derived, frozen) = 7.69e-11</code>. <code>q_muon_at</code> is a live derivation —
+<code>q = 1/(1 − √(Vol(4₁)/(m_μ/m_e)))</code> over <code>vol_4_1_at()</code> and
+<code>MASS_RATIO_MU_E_STR</code> — so it re-values whenever those constants do, and they
+have. That is the same stranding <code>qou-khac</code> diagnosed, one generation on.</p>
+<p>Scale, so nobody mis-files this: 2.84e-12 relative is <strong>0.00284 ppb</strong> —
+~4000× <em>smaller</em> than the 11.5 ppb μ–p substrate tension (no layer is
+confused), and ~2840× <em>larger</em> than the 1 ppQ (1e-15) L1 compute-precision
+target. A precision defect, not a physics one.</p>
+<h2>What I tried, and why it was reverted (PR #5584, <code>fc732af896</code>)</h2>
+<p>I replaced the y_λ producer's fallback with the frozen 50-digit literal and
+regenerated — 254 weights moved, max 5.22e-11 at λ=(30). <strong>Retracted.</strong> It
+adds a fourth hand-typed copy of a literal that is itself stranded, which is
+exactly the anti-pattern <code>qou-khac</code> names. The full reasoning is in the revert
+commit message.</p>
+<p>Two reasons not to reland it as an <em>import</em> either:</p>
+<ol>
+<li><strong>PR #5500 is mid-migration</strong> on the muon anchor to CODATA 2022 — audit
+red, 53 witnesses outstanding. Moving muon-pinned <code>y_λ</code> values now walks
+into a live sibling arc.</li>
+<li>Deriving at import time makes a witness <strong>re-value itself</strong> whenever CODATA
+moves — non-reproducible against its own history. That is a real trade and
+it needs deciding, not assuming.</li>
+</ol>
+<h2>Next — and the first step is a decision, not a patch</h2>
+<ol>
+<li><strong>Give the muon pin a home.</strong> Either a frozen <code>Q_MUON_50_DIGIT_STR</code> beside
+<code>Q_50_DIGIT_STR</code> (reproducible, goes stale by design, needs a documented
+refresh), or a rule that every muon consumer calls <code>q_muon_at()</code> (always
+current, witnesses re-value). Both are defensible; the corpus currently has
+<em>neither</em>, which is why there are three values.</li>
+<li>Convert the <code>.py</code> copies to imports of whichever wins. <code>qou-khac</code> lists
+them.</li>
+<li>Only then touch the 222 <code>.json</code>. Sequence it behind #5500 and behind the
+<code>qou-1c4y</code> migration, whose four constraints already cover "do not split the
+change" and "never re-pin an anchor-DEFINING witness".</li>
+<li>When h9/h12 are corrected, <strong>remove</strong> their two <code>q0-drift-baseline.json</code>
+lines rather than re-baselining — baselines drain, never grow.</li>
+</ol>
+<h2>Close condition</h2>
+<p>The muon pin has one named source; the <code>.py</code> copies import it; the witness
+population is either migrated or explicitly labelled as recording a superseded
+pin; the two baseline lines are gone because the values are right.</p>
+<h2>The home EXISTS now — the migration does not (PR #5639, 2026-08-24)</h2>
+<p>Owner picked both 'frozen constant' and 'consumers call q_muon_at()'. Reconciled:
+the frozen string is the one named home; consumers reach a muon q through named
+substrate API rather than hand-typing — the constant when a value must stay
+reproducible, <code>q_muon_at()</code> when the caller wants today's CODATA-implied pin.</p>
+<p><strong>Landed:</strong> <code>Q_MUON_50_DIGIT_STR</code> + <code>q_muon_frozen_at(dps)</code> in
+<code>qou_substrate.constants</code>. Frozen value matches the AGENTS.md literal EXACTLY
+(rel 0.0). Also present on the no-mpmath path, where the string survives intact
+(unlike Q_50_DIGIT_STR, which degrades to f64 there).</p>
+<p><strong>Deliberately NOT landed:</strong> <code>q_muon_at()</code> semantics unchanged (flipping it moves
+every muon producer by 7.694e-11), and the 336 files untouched. Both sequence
+behind PR #5500 (muon anchor -> CODATA 2022, audit red, 53 witnesses) and behind
+qou-1c4y.</p>
+<p>Close condition is unchanged and now partly met: the pin HAS one named source.
+Remaining: the .py copies import it; the 222 .json migrated or labelled; the two
+q0-drift-baseline lines removed rather than re-baselined.</p>
+<p><strong>Side finding:</strong> <code>sync-qou-mass-vendor.py --check</code> exits 1 on clean <code>main</code> —
+3 drifted entries. Verified by stashing. Fifth instance of 'the checker exists,
+is blocking, and main fails it anyway'.</p>
+<h2>Progress Update — 2026-11-16 (PR litlfred/qou#8176)</h2>
+<ul>
+<li><strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
+<ul>
+<li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/MuonAnchorInversionAndStraddleClassification.lean</code> (wired into <code>QOU.lean</code>) proves:
+<ul>
+<li><code>cal2MuonQ_roundtrip_and_excess</code>, <code>cal2MuonQ_secant_and_rel_shift</code>, and <code>cal2MuonQ_strict_three_value_ordering</code> (<code>qou-5op4</code>)</li>
+<li><code>crossAnchor_drift_magnification_and_inv_hbar_sq_secant</code> (<code>qou-72rd</code>)</li>
+<li><code>habiroSymbolicPayload_stamp_independent_and_secant</code> (<code>qou-mha1</code>)</li>
+<li><code>markovZD_over_markovZC_and_diff</code> and <code>fourMethod_straddle_cross_ratio_and_rel_delta</code> (<code>qou-3zby</code>, <code>qou-dau6</code>)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>50-dps Verification Probe &#x26; Witness (<code>0</code> raw <code>float64</code> fields)</strong>:
+<ul>
+<li><code>computations/probes/muon_anchor_inversion_and_straddle_classification_probe.py</code> -> <code>computations/probes/muon-anchor-inversion-and-straddle-classification-probe.witness.json</code> (<code>allPassed: true</code>, 4/4 assertions, <code>scriptHash: 3b8c800c79a2</code>, <code>scriptCommitSha: 80719a03fb31a87a5718702e605db5cbed1f57ce</code>).</li>
+</ul>
+</li>
+<li><strong>PR</strong>: <code>litlfred/qou#8176</code> (<code>0e75c0ddb6a55fd2ce17a4041ac822379106c89c</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

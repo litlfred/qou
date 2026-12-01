@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: q-usage-audit.ts ignores its path argument and rewrites all 3573 sidecars (qou-fx71)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fx71",
+  "dcterms:title": "DEFECT: q-usage-audit.ts ignores its path argument and rewrites all 3573 sidecars",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T12:08:48Z",
+  "dcterms:modified": "2026-08-30T12:50:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fx71--defect-q-usage-auditts-ignores-its-path-argument-a.md"
+  },
+  "dcterms:description": "## What happened\n\nRan, intending to refresh ONE block's stale `q-usage-*` criteria:\n\n    bun run folio-assistant/content/pipeline/q-usage-audit.ts \\\n      content/quantum-observable-universe/braids-and-knots/why-b3.md\n\nIt **ignored the path** and swept the whole tree: **3,573 sidecars modified**,\nplus untracked `.qa.json` files created for blocks that had none, plus a witness\nat `docs/audits/2026-08-30-q-usage-audit.witness.json`.\n\nReverted in full (`git checkout -- .`, removed the untracked sidecars and the\nwitness), then redid only the 7 sanctioned `qa-sweep` blocks.\n\n## Two defects, and the second is the worse one\n\n1. **The path argument is ignored** — a caller who scopes the run gets a\n   corpus-wide rewrite. This is a mass-refresh, which AGENTS.md §4 forbids\n   (\"cap ≤ 10 sidecars / ≤ 3 witnesses per idle pass\"; \"Never mass-refresh\").\n   The tool makes the forbidden operation the *default* and gives no way to opt\n   out.\n\n2. **It audits vendored Mathlib.** The run reported findings against\n   `content/quantum-observable-universe/lean/.lake/packages/mathlib/Mathlib/Algebra/CharP/*.lean`\n   — e.g. *\"wall-base-ring-minimal … Algebraic-side field/inverse marker\"* — and\n   said \"…and 1474 more\". `.lake/packages/` is a build artifact holding a\n   third-party dependency; auditing it is meaningless and it inflates every\n   count the witness reports.\n\n## Why this matters beyond the annoyance\n\n`q-usage-*` is the **largest stale-script family in the corpus** — 7 criteria ×\n~1035 blocks ≈ 7,245 of the 42,873 stale script criterion entries (~17 %). And\n**`qa-sweep` does not run them**: sweeping a block emits 0 mentions of\n`q-usage`, and the criteria stay stale afterwards (verified on `why-b3`:\n7 stale before a full sweep, 7 stale after).\n\nSo the AGENTS.md §4 instruction — *\"refresh by … running `qa-sweep`\"* — **cannot\ndrain 17 % of the backlog**, and the only tool that can is the one that ignores\nits scope argument. That is the actual gap.\n\nNote two writers exist for this family: `script:q-usage-audit` (6,188 entries in\na 900-sidecar sample) and `script:content/pipeline/qa-checkers-q-usage.ts` (7).\nWhy the pipeline checker wrote only 7 is not established here.\n\n## Fix\n\nHonour the path argument, and exclude `.lake/` from the walk. Until then, do\n**not** run `q-usage-audit.ts` to drain a block — it is a corpus-wide operation\nwearing a per-file interface.\n\n\n## FIXED 2026-08-30 — litlfred/folio-assistant#157\n\nThe file lives in the **platform repo**, not qou (`folio-assistant/` is a\nsymlink to a separate checkout; 0 files tracked here). Attached that repo and\nfixed it there.\n\n### Defect 1 restated correctly\n\nThis bean said the tool *\"ignores its path argument\"*. Accurate in effect, but\nthe precise fact is sharper: **it has no positional interface and never has\nhad one.** Scoping is `--paper` / `--chapter` only; `args` is read solely via\n`.includes()` / `.indexOf()`. The defect is not a mishandled path — it is that\nan unrecognised argument is **silently discarded**, so a caller who believes\nthey scoped the run gets the corpus.\n\nFixed by rejecting unknown arguments with **`EX_USAGE` (64)** — not 2, because\nthis tool already exits 2 for \"no content repo found\" and a caller must be able\nto tell those apart. Argument validation also moved above\n`findContentRepoRoot()`, so it runs before any filesystem work.\n\n### Defect 2 confirmed, with a real number\n\n`listPackageLeanFiles` walked `.lake/`. Measured on qou, identical invocation,\n`--no-write`, fix off vs on:\n\n    files scanned   10,444  ->  2,431\n    .lake findings      80  ->      0\n\nThe 8,013 difference is exactly the count of `*.lean` under `.lake/` — **77 %\nof the Lake root**. This bean's \"…and 1474 more\" was the visible tip.\n\n### A wrong turn of mine, recorded because it nearly buried defect 2\n\nMy first comparison held `--paper` fixed and showed **0 `.lake` paths with and\nwithout the fix**, which reads as a refutation. The control cell was broken —\nthe fix-off run never emitted a `lean-tree-scanned` line, so I compared a real\n0 against a run that had not completed the orphan scan. Only the full 2×2\nseparated them. *A control that produces no output is not a control.*\n\n### What this does NOT fix\n\n`qa-sweep` still does not run the `q-usage-*` criteria (0 mentions in its\noutput; 7 stale before a full sweep and 7 after). This PR makes the corpus-wide\ntool safe to invoke and stops it auditing Mathlib; it does not give `qa-sweep`\na path to those criteria, so the ~17 % of the stale-script backlog they\nrepresent still needs `q-usage-audit.ts --paper <name>` run deliberately."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fx71/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: q-usage-audit.ts ignores its path argument and rewrites all 3573 sidecars</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fx71--defect-q-usage-auditts-ignores-its-path-argument-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fx71--defect-q-usage-auditts-ignores-its-path-argument-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fx71</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T12:08:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T12:50:05Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What happened</h2>
+<p>Ran, intending to refresh ONE block's stale <code>q-usage-*</code> criteria:</p>
+<pre><code>bun run folio-assistant/content/pipeline/q-usage-audit.ts \
+  content/quantum-observable-universe/braids-and-knots/why-b3.md
+</code></pre>
+<p>It <strong>ignored the path</strong> and swept the whole tree: <strong>3,573 sidecars modified</strong>,
+plus untracked <code>.qa.json</code> files created for blocks that had none, plus a witness
+at <code>docs/audits/2026-08-30-q-usage-audit.witness.json</code>.</p>
+<p>Reverted in full (<code>git checkout -- .</code>, removed the untracked sidecars and the
+witness), then redid only the 7 sanctioned <code>qa-sweep</code> blocks.</p>
+<h2>Two defects, and the second is the worse one</h2>
+<ol>
+<li>
+<p><strong>The path argument is ignored</strong> — a caller who scopes the run gets a
+corpus-wide rewrite. This is a mass-refresh, which AGENTS.md §4 forbids
+("cap ≤ 10 sidecars / ≤ 3 witnesses per idle pass"; "Never mass-refresh").
+The tool makes the forbidden operation the <em>default</em> and gives no way to opt
+out.</p>
+</li>
+<li>
+<p><strong>It audits vendored Mathlib.</strong> The run reported findings against
+<code>content/quantum-observable-universe/lean/.lake/packages/mathlib/Mathlib/Algebra/CharP/*.lean</code>
+— e.g. <em>"wall-base-ring-minimal … Algebraic-side field/inverse marker"</em> — and
+said "…and 1474 more". <code>.lake/packages/</code> is a build artifact holding a
+third-party dependency; auditing it is meaningless and it inflates every
+count the witness reports.</p>
+</li>
+</ol>
+<h2>Why this matters beyond the annoyance</h2>
+<p><code>q-usage-*</code> is the <strong>largest stale-script family in the corpus</strong> — 7 criteria ×
+~1035 blocks ≈ 7,245 of the 42,873 stale script criterion entries (~17 %). And
+<strong><code>qa-sweep</code> does not run them</strong>: sweeping a block emits 0 mentions of
+<code>q-usage</code>, and the criteria stay stale afterwards (verified on <code>why-b3</code>:
+7 stale before a full sweep, 7 stale after).</p>
+<p>So the AGENTS.md §4 instruction — <em>"refresh by … running <code>qa-sweep</code>"</em> — <strong>cannot
+drain 17 % of the backlog</strong>, and the only tool that can is the one that ignores
+its scope argument. That is the actual gap.</p>
+<p>Note two writers exist for this family: <code>script:q-usage-audit</code> (6,188 entries in
+a 900-sidecar sample) and <code>script:content/pipeline/qa-checkers-q-usage.ts</code> (7).
+Why the pipeline checker wrote only 7 is not established here.</p>
+<h2>Fix</h2>
+<p>Honour the path argument, and exclude <code>.lake/</code> from the walk. Until then, do
+<strong>not</strong> run <code>q-usage-audit.ts</code> to drain a block — it is a corpus-wide operation
+wearing a per-file interface.</p>
+<h2>FIXED 2026-08-30 — litlfred/folio-assistant#157</h2>
+<p>The file lives in the <strong>platform repo</strong>, not qou (<code>folio-assistant/</code> is a
+symlink to a separate checkout; 0 files tracked here). Attached that repo and
+fixed it there.</p>
+<h3>Defect 1 restated correctly</h3>
+<p>This bean said the tool <em>"ignores its path argument"</em>. Accurate in effect, but
+the precise fact is sharper: <strong>it has no positional interface and never has
+had one.</strong> Scoping is <code>--paper</code> / <code>--chapter</code> only; <code>args</code> is read solely via
+<code>.includes()</code> / <code>.indexOf()</code>. The defect is not a mishandled path — it is that
+an unrecognised argument is <strong>silently discarded</strong>, so a caller who believes
+they scoped the run gets the corpus.</p>
+<p>Fixed by rejecting unknown arguments with <strong><code>EX_USAGE</code> (64)</strong> — not 2, because
+this tool already exits 2 for "no content repo found" and a caller must be able
+to tell those apart. Argument validation also moved above
+<code>findContentRepoRoot()</code>, so it runs before any filesystem work.</p>
+<h3>Defect 2 confirmed, with a real number</h3>
+<p><code>listPackageLeanFiles</code> walked <code>.lake/</code>. Measured on qou, identical invocation,
+<code>--no-write</code>, fix off vs on:</p>
+<pre><code>files scanned   10,444  ->  2,431
+.lake findings      80  ->      0
+</code></pre>
+<p>The 8,013 difference is exactly the count of <code>*.lean</code> under <code>.lake/</code> — <strong>77 %
+of the Lake root</strong>. This bean's "…and 1474 more" was the visible tip.</p>
+<h3>A wrong turn of mine, recorded because it nearly buried defect 2</h3>
+<p>My first comparison held <code>--paper</code> fixed and showed <strong>0 <code>.lake</code> paths with and
+without the fix</strong>, which reads as a refutation. The control cell was broken —
+the fix-off run never emitted a <code>lean-tree-scanned</code> line, so I compared a real
+0 against a run that had not completed the orphan scan. Only the full 2×2
+separated them. <em>A control that produces no output is not a control.</em></p>
+<h3>What this does NOT fix</h3>
+<p><code>qa-sweep</code> still does not run the <code>q-usage-*</code> criteria (0 mentions in its
+output; 7 stale before a full sweep and 7 after). This PR makes the corpus-wide
+tool safe to invoke and stops it auditing Mathlib; it does not give <code>qa-sweep</code>
+a path to those criteria, so the ~17 % of the stale-script backlog they
+represent still needs <code>q-usage-audit.ts --paper &#x3C;name></code> run deliberately.</p>
+
+</section>
+</body>
+</html>

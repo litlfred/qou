@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 producers declared physical_proton but pin muon — disposition is per-file, not mechanical (qou-v90i)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v90i",
+  "dcterms:title": "5 producers declared physical_proton but pin muon — disposition is per-file, not mechanical",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T19:37:16Z",
+  "dcterms:modified": "2026-08-28T15:23:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v90i--5-producers-declared-physical-proton-but-pin-muon.md"
+  },
+  "dcterms:description": "Found while re-baselining `qou-1c4y`; measurement +\n`computations/audits/q0_muon_population_partition.py --list-contradictions`,\naudit `docs/audits/2026-08-22-q0-migration-worklist-partition.md`.\n\nFive producers are declared `physical_proton` in `q0_anchor_manifest.json`\nyet bind q0 straight out of the **muon-anchored**\n`q-pinning-50-digit.witness.json`, never importing `q_parameter`. Confirmed\nin both directions: the emitted witness is stamped `q0Anchor: proton` while\nrecording the muon value.\n\n## The disposition is NOT uniform — this is why the sweep needs judgement\n\n| producer | evidence | disposition |\n|---|---|---|\n| `b_over_m_order_probe` | docstring: *\"Computed at the **proton-pinned** q₀\"* | **read is the bug** — intent is proton |\n| `path4_rho_K_at_h3A` | compares against proton/neutron `ρ_K_CODATA`; experimental-layer | **read is the bug** (docstring also carries the `1.1097859` rounding) |\n| `q_beta_form_a_n1_extension` | comment: *\"Load **CAL-2** q_0 from canonical pinning witness\"* | **MANIFEST is the bug** — CAL-2 *is* the ideal muon layer; the code is right |\n| `q1_mass_gap_probe` | reads the witness as a **reference table** (`plancherel_weights_n3`, `[2]_q`) AND binds q0 from it; `:170` comments \"(proton anchor)\" | **mixed** — table read legitimate, q0 bind is the bug |\n| `aK_via_lp_dual_hecke_basis` | \"H_3 (proton, neutron)\" names the *particle*, not the pin; no pin statement | **ambiguous** — needs a call |\n\n## Why this matters beyond the five\n\nA mechanical \"re-pin everything declared `physical_proton`\" would have\n**broken** `q_beta_form_a_n1_extension`, which deliberately wants the\nideal CAL-2 pin. That is the same class of failure as `qou-m9xp` (the\nfirst sweep attempt, which broke main for 208 producers). Two of five\nhere need the *manifest* changed or a human call, not the code — so the\nper-file read is load-bearing, not ceremony.\n\n## Next\n\n1. Fix the two clear read-bugs (`b_over_m_order_probe`,\n   `path4_rho_K_at_h3A`): route through `q_parameter`, re-run, refresh\n   the witness. Precision preflight per AGENTS.md before commit.\n2. Fix the manifest entry for `q_beta_form_a_n1_extension`\n   (`physical_proton` -> `ideal_muon`).\n3. `q1_mass_gap_probe`: separate the two reads — keep the reference-table\n   read, bind q0 via `q_parameter`, drop the wrong \"(proton anchor)\"\n   comment at `:170`.\n4. `aK_via_lp_dual_hecke_basis`: needs an owner/author call on which layer\n   it belongs to.\n\nGate: `--list-contradictions` exits 1 while any remain, so it can be\nwired into a preflight once drained.\n\n\n## CORRECTION (same session) — the `q_beta_form_a_n1_extension` row was wrong\n\nI read its comment *\"Load **CAL-2** q_0 from canonical pinning witness\"* as\na deliberate ideal-layer choice and called the manifest the bug. Wrong.\n\nAGENTS.md §\"q₀ anchor convention\" states the 2026-08-07 directive *\"is about\nwhich **numerical evaluation** code defaults to, not about redefining the\n3-CAL triple\"* — the ideal CAL-2 definition is untouched while **compute\nevaluates at the proton pin**. Naming CAL-2 identifies *which calibration*,\nnot *which pin*. The manifest entry is correct; the read is the bug.\n\nCorrected: **three** plain read-bugs (`b_over_m_order_probe`,\n`path4_rho_K_at_h3A`, `q_beta_form_a_n1_extension`), one **dual-purpose\nread** (`q1_mass_gap_probe`), one with no stated intent\n(`aK_via_lp_dual_hecke_basis` — directive default applies, no call needed).\n\n**My \"a sweep would have broken this one\" argument does not survive** in the\nform I wrote it. Re-pinning `q_beta_form_a_n1_extension` to proton is the\n*correct* action.\n\nWhat survives is narrower and real: `q1_mass_gap_probe` reads\n`q-pinning-50-digit.witness.json` for **two** purposes — its q₀ bind *and*\nits recorded `plancherel_weights_n3` / `[2]_q` as a cross-check reference\ntable. A naive re-pin that redirects the whole read fixes the first and\nbreaks the second. The sweep hazard is **dual-purpose reads**, not\nlayer-intent conflicts.\n\n### Revised next steps\n\n1. Three read-bugs: route q₀ through `q_parameter`, re-run, refresh witness.\n   (`q_beta_form_a_n1_extension` re-runs in <180s, exit 0, and is\n   mathematically byte-identical on re-run — its 12 raw-float64 fields are\n   already baselined at exactly 12, so the ratchet is satisfied. It also\n   carries a pre-existing float64 defect worth a separate bean.)\n2. `q1_mass_gap_probe`: split the two reads before re-pinning either.\n3. `aK_via_lp_dual_hecke_basis`: apply the directive default; no author call\n   needed after all.\n\n\n## FIXED 1 of 5 (2026-08-22) — `b_over_m_order_probe`\n\nThe cleanest case: declared `physical_proton`, docstring says *\"Computed at the\n**proton-pinned** q₀\"*, single q₀ read, and **not** among the 21 dual-purpose\nreaders, so no co-read scalars to straddle.\n\nRead now goes through `q_parameter.Q_MP` — the proton pin at the **same 50 dps**,\nverified not a downgrade before the swap. Witness gained `q0_anchor`.\n\nVerification:\n- `q0_50dps` 1.10997859555733471… -> 1.10997858275138080…;\n  `q0_value_drift_audit` reclassified `canonical` -> `proton-pin` at\n  `ppb_vs_canonical: -11.537117889987831` — the μ–p tension, the right magnitude.\n- **Conclusion unchanged**: `n6_family_splitting_at_q0` moved in the 9th\n  significant digit. This is an order-of-magnitude probe; the fix corrects\n  *which pin it declares*, not any finding.\n- `scripts/precision-gates.sh --changed`: **all blocking gates green**.\n- **Environment restored first.** The initial run warned this container recorded\n  LESS than the committed witness (`clarabel` dropped, `mpmath` 1.4.1 -> 1.3.0).\n  Installed both and re-ran rather than commit weaker provenance.\n- Import is clean: it imports `plancherel_weight` from `q1_mass_gap_probe`\n  (another of the five), but that module's q₀ read is inside `main()`, so the\n  import triggers nothing.\n- `q0-anchor-consistency-audit.witness.json` **reverted** — its only diff was\n  `invocation.argv` gaining `--strict` from the gates wrapper. Drift.\n  `q0-value-drift-audit` committed, because a count genuinely moved.\n\nGate now reports **4** contradictions, still exit 1. Census 640 -> 639.\n\n### Remaining 4 — why each is NOT a one-liner\n\n- `path4_rho_K_at_h3A` + `q_beta_form_a_n1_extension`: **dual-purpose**\n  (`q_inv`, `hbar_q`). Re-pointing only the `[\"q\"]` read leaves the derived\n  scalars on muon — a straddle inside one producer.\n- `q1_mass_gap_probe`: reads the witness as a **reference table**\n  (`plancherel_weights_n3`, `[2]_q`) *and* binds q₀ from it. Separate the two\n  before re-pinning either.\n- `aK_via_lp_dual_hecke_basis`: states no pin intent; directive default applies,\n  but it has no docstring to confirm against.\n\n\n## ROOT CAUSE TRACED (2026-08-22) — a direct reader cannot be migrated by re-running it\n\nThe five are not independent slips. Tracing `a-K-via-lp-dual-hecke-basis`\nagainst the anchor-defining witness:\n\n| date | `q-pinning-50-digit` | the reader's witness |\n|---|---|---|\n| 08-11 `c3a7e16856` | **muon** | stamp muon, data muon — consistent |\n| 08-15 `9a9c6b31c7` | **proton** ← *re-pinned* | stamp proton, data proton — *looks migrated* |\n| 08-19 `2e4745448d` | **muon** restored | — |\n| 08-19 `da2968cc33` | muon | stamp proton, data **muon again** — contradiction |\n\nThe 08-15 sweep appeared to migrate them correctly **only because it re-pinned\n`q-pinning-50-digit.witness.json` itself** — the move AGENTS.md constraint 1\nforbids, and the one that broke main for 208 producers (`qou-m9xp`). When\n`2e4745448d` restored the muon anchor, every direct reader reverted to muon\ndata on its next run while the migration kept stamping `proton`.\n\n**General statement:**\n\n> A producer that reads `q-pinning-50-digit.witness.json` directly **cannot be\n> migrated by re-running it.** Its q₀ comes from the anchor-defining witness,\n> which by constraint 1 must stay muon. Re-running always yields muon data;\n> stamping it proton from the manifest always manufactures a contradiction.\n> **The only fix is to change the read.**\n\nThree of the five were flipped to `proton` **by the migration batches\nthemselves** (`1fead8dd49` \"batch to 172/254\", `a718727acd` \"batch to\n192/254\") with muon data already in place. `a718727acd` moved `computedAt`,\n`durationMs`, `q0Anchor` muon->proton and `q0Value` to the proton string, while\nthe producer's own `q_0_50dps` stayed muon. Label and data are written by\nindependent paths.\n\n**Implication:** the migration's progress counter cannot distinguish\n\"migrated\" from \"re-stamped while still on muon\" for this class.\n`--list-contradictions` is currently the only check that catches it — the\nanchor-consistency audit exempts `-audit`/`-scan` suffixes, and the flip-risk\naudit keys on `muon`-stamped witnesses, which these are not.\n\n\n**Attribution.** All four commits in the trace above — the 08-15 anchor re-pin\n(`9a9c6b31c7`, the `qou-m9xp` cause), `da2968cc33`, `1fead8dd49`,\n`a718727acd` — carry `session_011Xe8o5r85SzhndKso9hXVK`, **this session**. I\nwrote the sweep; it reported progress toward 254; for the direct-reader class\nthat progress was partly fictitious. Recording it as mine, not as a critique of\nsomeone else's mechanism.\n\n\n## 3 of 5 FIXED (2026-08-22, PR #5494)\n\n`path4_rho_K_at_h3A` and `q_beta_form_a_n1_extension` re-pointed to\n`q_parameter.Q_MP`. **Neither was dual-purpose** — that classification came from\na substring-matching bug in my own detector (21 -> 3 when measured by dict-key\nuse). Both were single-read fixes like `b_over_m_order_probe`.\n\nFull `precision-gates.sh`: all blocking gates green. Contradictions **4 -> 2**;\ncensus 639 -> 637. float64 at the baselined counts (7 and 12), 3 assertions\nstill pass on q_beta_form_a.\n\n**The drift audit only registered 1 of the 2**, and the reason is the finding\nagain: `q0_value_drift_audit` scans `q0Value` (the **stamp**) and not\n`q_pinned` (the **data**). A witness stamped proton with muon data counts as\n`proton-pin`, so that audit structurally cannot see a contradiction and its\n`canonical` count understates the muon population.\n\n### Remaining 2 — neither mechanical\n\n- `q1_mass_gap_probe`: genuinely dual-purpose (one of the real 3) — reads\n  `plancherel_weights_n3` + `two_q` as a reference table AND binds q₀.\n- `aK_via_lp_dual_hecke_basis`: registers the pin witness as a **declared\n  upstream** (`record_upstream` -> `add_upstream_records`). Re-pointing to\n  `Q_MP` swaps a file-hash-backed provenance record for a package constant — a\n  provenance-architecture call, on a producer with no stated pin intent. Not\n  mine to make unilaterally.\n\n\n## CLOSED 2026-08-28 — contradictions are ZERO on main\n\n`q0_muon_population_partition.py --list-contradictions` exits **0** with an empty\nlist. Was 11 when the class was first correctly measured, 2 when PR #5494 merged.\nThe remaining two (`q1_mass_gap_probe`, `aK_via_lp_dual_hecke_basis`) have since\nbeen resolved on main."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-v90i/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>5 producers declared physical_proton but pin muon — disposition is per-file, not mechanical</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v90i--5-producers-declared-physical-proton-but-pin-muon.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v90i--5-producers-declared-physical-proton-but-pin-muon.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v90i</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T19:37:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-28T15:23:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while re-baselining <code>qou-1c4y</code>; measurement +
+<code>computations/audits/q0_muon_population_partition.py --list-contradictions</code>,
+audit <code>docs/audits/2026-08-22-q0-migration-worklist-partition.md</code>.</p>
+<p>Five producers are declared <code>physical_proton</code> in <code>q0_anchor_manifest.json</code>
+yet bind q0 straight out of the <strong>muon-anchored</strong>
+<code>q-pinning-50-digit.witness.json</code>, never importing <code>q_parameter</code>. Confirmed
+in both directions: the emitted witness is stamped <code>q0Anchor: proton</code> while
+recording the muon value.</p>
+<h2>The disposition is NOT uniform — this is why the sweep needs judgement</h2>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>evidence</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b_over_m_order_probe</code></td>
+<td>docstring: <em>"Computed at the <strong>proton-pinned</strong> q₀"</em></td>
+<td><strong>read is the bug</strong> — intent is proton</td>
+</tr>
+<tr>
+<td><code>path4_rho_K_at_h3A</code></td>
+<td>compares against proton/neutron <code>ρ_K_CODATA</code>; experimental-layer</td>
+<td><strong>read is the bug</strong> (docstring also carries the <code>1.1097859</code> rounding)</td>
+</tr>
+<tr>
+<td><code>q_beta_form_a_n1_extension</code></td>
+<td>comment: <em>"Load <strong>CAL-2</strong> q_0 from canonical pinning witness"</em></td>
+<td><strong>MANIFEST is the bug</strong> — CAL-2 <em>is</em> the ideal muon layer; the code is right</td>
+</tr>
+<tr>
+<td><code>q1_mass_gap_probe</code></td>
+<td>reads the witness as a <strong>reference table</strong> (<code>plancherel_weights_n3</code>, <code>[2]_q</code>) AND binds q0 from it; <code>:170</code> comments "(proton anchor)"</td>
+<td><strong>mixed</strong> — table read legitimate, q0 bind is the bug</td>
+</tr>
+<tr>
+<td><code>aK_via_lp_dual_hecke_basis</code></td>
+<td>"H_3 (proton, neutron)" names the <em>particle</em>, not the pin; no pin statement</td>
+<td><strong>ambiguous</strong> — needs a call</td>
+</tr>
+</tbody>
+</table>
+<h2>Why this matters beyond the five</h2>
+<p>A mechanical "re-pin everything declared <code>physical_proton</code>" would have
+<strong>broken</strong> <code>q_beta_form_a_n1_extension</code>, which deliberately wants the
+ideal CAL-2 pin. That is the same class of failure as <code>qou-m9xp</code> (the
+first sweep attempt, which broke main for 208 producers). Two of five
+here need the <em>manifest</em> changed or a human call, not the code — so the
+per-file read is load-bearing, not ceremony.</p>
+<h2>Next</h2>
+<ol>
+<li>Fix the two clear read-bugs (<code>b_over_m_order_probe</code>,
+<code>path4_rho_K_at_h3A</code>): route through <code>q_parameter</code>, re-run, refresh
+the witness. Precision preflight per AGENTS.md before commit.</li>
+<li>Fix the manifest entry for <code>q_beta_form_a_n1_extension</code>
+(<code>physical_proton</code> -> <code>ideal_muon</code>).</li>
+<li><code>q1_mass_gap_probe</code>: separate the two reads — keep the reference-table
+read, bind q0 via <code>q_parameter</code>, drop the wrong "(proton anchor)"
+comment at <code>:170</code>.</li>
+<li><code>aK_via_lp_dual_hecke_basis</code>: needs an owner/author call on which layer
+it belongs to.</li>
+</ol>
+<p>Gate: <code>--list-contradictions</code> exits 1 while any remain, so it can be
+wired into a preflight once drained.</p>
+<h2>CORRECTION (same session) — the <code>q_beta_form_a_n1_extension</code> row was wrong</h2>
+<p>I read its comment <em>"Load <strong>CAL-2</strong> q_0 from canonical pinning witness"</em> as
+a deliberate ideal-layer choice and called the manifest the bug. Wrong.</p>
+<p>AGENTS.md §"q₀ anchor convention" states the 2026-08-07 directive <em>"is about
+which <strong>numerical evaluation</strong> code defaults to, not about redefining the
+3-CAL triple"</em> — the ideal CAL-2 definition is untouched while <strong>compute
+evaluates at the proton pin</strong>. Naming CAL-2 identifies <em>which calibration</em>,
+not <em>which pin</em>. The manifest entry is correct; the read is the bug.</p>
+<p>Corrected: <strong>three</strong> plain read-bugs (<code>b_over_m_order_probe</code>,
+<code>path4_rho_K_at_h3A</code>, <code>q_beta_form_a_n1_extension</code>), one <strong>dual-purpose
+read</strong> (<code>q1_mass_gap_probe</code>), one with no stated intent
+(<code>aK_via_lp_dual_hecke_basis</code> — directive default applies, no call needed).</p>
+<p><strong>My "a sweep would have broken this one" argument does not survive</strong> in the
+form I wrote it. Re-pinning <code>q_beta_form_a_n1_extension</code> to proton is the
+<em>correct</em> action.</p>
+<p>What survives is narrower and real: <code>q1_mass_gap_probe</code> reads
+<code>q-pinning-50-digit.witness.json</code> for <strong>two</strong> purposes — its q₀ bind <em>and</em>
+its recorded <code>plancherel_weights_n3</code> / <code>[2]_q</code> as a cross-check reference
+table. A naive re-pin that redirects the whole read fixes the first and
+breaks the second. The sweep hazard is <strong>dual-purpose reads</strong>, not
+layer-intent conflicts.</p>
+<h3>Revised next steps</h3>
+<ol>
+<li>Three read-bugs: route q₀ through <code>q_parameter</code>, re-run, refresh witness.
+(<code>q_beta_form_a_n1_extension</code> re-runs in &#x3C;180s, exit 0, and is
+mathematically byte-identical on re-run — its 12 raw-float64 fields are
+already baselined at exactly 12, so the ratchet is satisfied. It also
+carries a pre-existing float64 defect worth a separate bean.)</li>
+<li><code>q1_mass_gap_probe</code>: split the two reads before re-pinning either.</li>
+<li><code>aK_via_lp_dual_hecke_basis</code>: apply the directive default; no author call
+needed after all.</li>
+</ol>
+<h2>FIXED 1 of 5 (2026-08-22) — <code>b_over_m_order_probe</code></h2>
+<p>The cleanest case: declared <code>physical_proton</code>, docstring says <em>"Computed at the
+<strong>proton-pinned</strong> q₀"</em>, single q₀ read, and <strong>not</strong> among the 21 dual-purpose
+readers, so no co-read scalars to straddle.</p>
+<p>Read now goes through <code>q_parameter.Q_MP</code> — the proton pin at the <strong>same 50 dps</strong>,
+verified not a downgrade before the swap. Witness gained <code>q0_anchor</code>.</p>
+<p>Verification:</p>
+<ul>
+<li><code>q0_50dps</code> 1.10997859555733471… -> 1.10997858275138080…;
+<code>q0_value_drift_audit</code> reclassified <code>canonical</code> -> <code>proton-pin</code> at
+<code>ppb_vs_canonical: -11.537117889987831</code> — the μ–p tension, the right magnitude.</li>
+<li><strong>Conclusion unchanged</strong>: <code>n6_family_splitting_at_q0</code> moved in the 9th
+significant digit. This is an order-of-magnitude probe; the fix corrects
+<em>which pin it declares</em>, not any finding.</li>
+<li><code>scripts/precision-gates.sh --changed</code>: <strong>all blocking gates green</strong>.</li>
+<li><strong>Environment restored first.</strong> The initial run warned this container recorded
+LESS than the committed witness (<code>clarabel</code> dropped, <code>mpmath</code> 1.4.1 -> 1.3.0).
+Installed both and re-ran rather than commit weaker provenance.</li>
+<li>Import is clean: it imports <code>plancherel_weight</code> from <code>q1_mass_gap_probe</code>
+(another of the five), but that module's q₀ read is inside <code>main()</code>, so the
+import triggers nothing.</li>
+<li><code>q0-anchor-consistency-audit.witness.json</code> <strong>reverted</strong> — its only diff was
+<code>invocation.argv</code> gaining <code>--strict</code> from the gates wrapper. Drift.
+<code>q0-value-drift-audit</code> committed, because a count genuinely moved.</li>
+</ul>
+<p>Gate now reports <strong>4</strong> contradictions, still exit 1. Census 640 -> 639.</p>
+<h3>Remaining 4 — why each is NOT a one-liner</h3>
+<ul>
+<li><code>path4_rho_K_at_h3A</code> + <code>q_beta_form_a_n1_extension</code>: <strong>dual-purpose</strong>
+(<code>q_inv</code>, <code>hbar_q</code>). Re-pointing only the <code>["q"]</code> read leaves the derived
+scalars on muon — a straddle inside one producer.</li>
+<li><code>q1_mass_gap_probe</code>: reads the witness as a <strong>reference table</strong>
+(<code>plancherel_weights_n3</code>, <code>[2]_q</code>) <em>and</em> binds q₀ from it. Separate the two
+before re-pinning either.</li>
+<li><code>aK_via_lp_dual_hecke_basis</code>: states no pin intent; directive default applies,
+but it has no docstring to confirm against.</li>
+</ul>
+<h2>ROOT CAUSE TRACED (2026-08-22) — a direct reader cannot be migrated by re-running it</h2>
+<p>The five are not independent slips. Tracing <code>a-K-via-lp-dual-hecke-basis</code>
+against the anchor-defining witness:</p>
+<table>
+<thead>
+<tr>
+<th>date</th>
+<th><code>q-pinning-50-digit</code></th>
+<th>the reader's witness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-11 <code>c3a7e16856</code></td>
+<td><strong>muon</strong></td>
+<td>stamp muon, data muon — consistent</td>
+</tr>
+<tr>
+<td>08-15 <code>9a9c6b31c7</code></td>
+<td><strong>proton</strong> ← <em>re-pinned</em></td>
+<td>stamp proton, data proton — <em>looks migrated</em></td>
+</tr>
+<tr>
+<td>08-19 <code>2e4745448d</code></td>
+<td><strong>muon</strong> restored</td>
+<td>—</td>
+</tr>
+<tr>
+<td>08-19 <code>da2968cc33</code></td>
+<td>muon</td>
+<td>stamp proton, data <strong>muon again</strong> — contradiction</td>
+</tr>
+</tbody>
+</table>
+<p>The 08-15 sweep appeared to migrate them correctly <strong>only because it re-pinned
+<code>q-pinning-50-digit.witness.json</code> itself</strong> — the move AGENTS.md constraint 1
+forbids, and the one that broke main for 208 producers (<code>qou-m9xp</code>). When
+<code>2e4745448d</code> restored the muon anchor, every direct reader reverted to muon
+data on its next run while the migration kept stamping <code>proton</code>.</p>
+<p><strong>General statement:</strong></p>
+<blockquote>
+<p>A producer that reads <code>q-pinning-50-digit.witness.json</code> directly <strong>cannot be
+migrated by re-running it.</strong> Its q₀ comes from the anchor-defining witness,
+which by constraint 1 must stay muon. Re-running always yields muon data;
+stamping it proton from the manifest always manufactures a contradiction.
+<strong>The only fix is to change the read.</strong></p>
+</blockquote>
+<p>Three of the five were flipped to <code>proton</code> <strong>by the migration batches
+themselves</strong> (<code>1fead8dd49</code> "batch to 172/254", <code>a718727acd</code> "batch to
+192/254") with muon data already in place. <code>a718727acd</code> moved <code>computedAt</code>,
+<code>durationMs</code>, <code>q0Anchor</code> muon->proton and <code>q0Value</code> to the proton string, while
+the producer's own <code>q_0_50dps</code> stayed muon. Label and data are written by
+independent paths.</p>
+<p><strong>Implication:</strong> the migration's progress counter cannot distinguish
+"migrated" from "re-stamped while still on muon" for this class.
+<code>--list-contradictions</code> is currently the only check that catches it — the
+anchor-consistency audit exempts <code>-audit</code>/<code>-scan</code> suffixes, and the flip-risk
+audit keys on <code>muon</code>-stamped witnesses, which these are not.</p>
+<p><strong>Attribution.</strong> All four commits in the trace above — the 08-15 anchor re-pin
+(<code>9a9c6b31c7</code>, the <code>qou-m9xp</code> cause), <code>da2968cc33</code>, <code>1fead8dd49</code>,
+<code>a718727acd</code> — carry <code>session_011Xe8o5r85SzhndKso9hXVK</code>, <strong>this session</strong>. I
+wrote the sweep; it reported progress toward 254; for the direct-reader class
+that progress was partly fictitious. Recording it as mine, not as a critique of
+someone else's mechanism.</p>
+<h2>3 of 5 FIXED (2026-08-22, PR #5494)</h2>
+<p><code>path4_rho_K_at_h3A</code> and <code>q_beta_form_a_n1_extension</code> re-pointed to
+<code>q_parameter.Q_MP</code>. <strong>Neither was dual-purpose</strong> — that classification came from
+a substring-matching bug in my own detector (21 -> 3 when measured by dict-key
+use). Both were single-read fixes like <code>b_over_m_order_probe</code>.</p>
+<p>Full <code>precision-gates.sh</code>: all blocking gates green. Contradictions <strong>4 -> 2</strong>;
+census 639 -> 637. float64 at the baselined counts (7 and 12), 3 assertions
+still pass on q_beta_form_a.</p>
+<p><strong>The drift audit only registered 1 of the 2</strong>, and the reason is the finding
+again: <code>q0_value_drift_audit</code> scans <code>q0Value</code> (the <strong>stamp</strong>) and not
+<code>q_pinned</code> (the <strong>data</strong>). A witness stamped proton with muon data counts as
+<code>proton-pin</code>, so that audit structurally cannot see a contradiction and its
+<code>canonical</code> count understates the muon population.</p>
+<h3>Remaining 2 — neither mechanical</h3>
+<ul>
+<li><code>q1_mass_gap_probe</code>: genuinely dual-purpose (one of the real 3) — reads
+<code>plancherel_weights_n3</code> + <code>two_q</code> as a reference table AND binds q₀.</li>
+<li><code>aK_via_lp_dual_hecke_basis</code>: registers the pin witness as a <strong>declared
+upstream</strong> (<code>record_upstream</code> -> <code>add_upstream_records</code>). Re-pointing to
+<code>Q_MP</code> swaps a file-hash-backed provenance record for a package constant — a
+provenance-architecture call, on a producer with no stated pin intent. Not
+mine to make unilaterally.</li>
+</ul>
+<h2>CLOSED 2026-08-28 — contradictions are ZERO on main</h2>
+<p><code>q0_muon_population_partition.py --list-contradictions</code> exits <strong>0</strong> with an empty
+list. Was 11 when the class was first correctly measured, 2 when PR #5494 merged.
+The remaining two (<code>q1_mass_gap_probe</code>, <code>aK_via_lp_dual_hecke_basis</code>) have since
+been resolved on main.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cywi",
+  "dcterms:title": "Derive-or-refute the [Z>N] proton-excess gate of the h-power asymmetry model from the interface algebra; 4He -0.272 residual",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T00:20:51Z",
+  "dcterms:modified": "2026-07-03T00:42:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cywi--derive-or-refute-the-zn-proton-excess-gate-of-the.md"
+  },
+  "dcterms:description": ""
+}

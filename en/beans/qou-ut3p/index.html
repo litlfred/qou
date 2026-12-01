@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHLIB-INFRA: full row rank ⇒ nonzero maximal minor (rectangular) — absent from Mathlib (qou-ut3p)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ut3p",
+  "dcterms:title": "MATHLIB-INFRA: full row rank ⇒ nonzero maximal minor (rectangular) — absent from Mathlib",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T09:39:42Z",
+  "dcterms:modified": "2026-08-08T09:40:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ut3p--mathlib-infra-full-row-rank-nonzero-maximal-minor.md"
+  },
+  "dcterms:description": "**DONE in the same session it was opened** —\n`QOU/MathlibExt/RankMinor.lean`, 0 `sorry`, `lake build` green (1711 jobs),\nall four declarations axiom-clean (`propext, Classical.choice, Quot.sound`).\n\n## What it is\n\n    exists_selector_det_ne_zero (M : Matrix (Fin r) (Fin n) K)\n      (hM : LinearIndependent K M.row) :\n      ∃ f : Selector r n, (minorA M f).det ≠ 0\n\nover any field. Linearly independent rows force **some** strictly monotone\n`r`-column selection to have invertible square submatrix.\n\n## Why it exists — it is Cauchy–Binet's missing hypothesis\n\n`qou-8yph` delivered `CauchyBinet.det_gram_map_ne_zero`, which takes *\"one\n`r × r` minor of the integer matrix is nonzero\"* and returns *\"`det (N Nᵀ) ≠ 0`\nover every characteristic-zero field\"*. But a caller never has a minor in\nhand — it has **linear independence**. This file is the bridge, and the\ncomposite at the bottom is the statement a caller can actually discharge:\n\n    det_gram_map_ne_zero_of_linearIndependent\n      (M : Matrix (Fin r) (Fin n) ℤ)\n      (hM : LinearIndependent ℚ (M.map (Int.cast : ℤ → ℚ)).row) :\n      ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0\n\nfor any `[Field k] [CharZero k]`. Rank argument over `ℚ`, sum of squares over\n`ℤ`, and only the `≠ 0` crosses into `k` — `k` is never ordered.\n\n## Mathlib coverage — checked at the pinned rev, not assumed\n\n- `Matrix.linearIndependent_rows_iff_isUnit` / `_cols_iff_isUnit` — **square\n  only** (`{A : Matrix m m K}`).\n- `Matrix.rank`, `rank_eq_finrank_span_cols`, `rank_eq_finrank_span_row`,\n  `LinearIndependent.rank_matrix` — a rank API, but nothing tying rank to\n  minors.\n- Minors: the only files under `LinearAlgebra/Matrix/` mentioning them at all\n  are `Adjugate.lean` and `PosDef.lean`. There is no rectangular minor API.\n\nSo the rank ⇒ nonzero-minor direction is genuinely absent.\n\n## The one idea worth remembering\n\n**Stay in the index world.** The usual textbook argument — \"column rank is\n`r`, so pick `r` independent columns\" — extracts a set of *vectors*, and then\nyou have to convert it back into a set of column *indices*, which needs a\nsection of the column map and is where this proof normally bogs down in Lean.\n\n`exists_linearIndepOn_extension` avoids it entirely: it is stated for\n`LinearIndepOn K v b` with `b : Set ι`, so what comes back **is already a set\nof indices**. Three lines later `Finset.orderEmbOfFin` turns it into the\n`StrictMono` selector `Selector r n` wants. No section, no choice function,\nno vector-to-index step.\n\n## Friction (each cost a compile)\n\n- `Basis` is `Module.Basis` at this revision. The error is a bare\n  `Unknown identifier 'Basis'`, which reads like a missing import; the imports\n  were fine.\n- `RingHom.map_det` is stated with `f.mapMatrix`, which is `Matrix.map` on the\n  nose but not syntactically, so `rw` will not fire against a goal phrased with\n  `.map`. Bridge with `have hmm : f.mapMatrix A = A.map ⇑f := rfl` first — same\n  workaround as in CauchyBinet, worth knowing it recurs.\n- `Set.range (fun x : ↥b => f x)` vs `f '' b`: `← Set.image_eq_range` rewrites;\n  `Set.range_restrict` does not (the lambda is not syntactically\n  `Set.restrict`).\n\n## What this does NOT do\n\nIt does not close `sp01` / `qou-0xyc`. That still needs the Specht-specific\nplumbing: the explicit integer coordinate matrix of the standard polytabloids,\nand the identification of `bilinM` restricted to `S^μ` with `M Mᵀ`. What is\nnow available off the shelf is everything downstream of that identification.\n\nWorth recording: `SpechtIrreducible.lean`'s own Stage-2 docstring sketches a\nroute (ℚ positive-definiteness ⇒ `det G` a nonzero integer) that does **not**\nneed Cauchy–Binet. Both routes need the same plumbing; the Cauchy–Binet route\nadditionally avoids needing \"the Gram matrix of an independent set under a\npositive-definite bilinear form is invertible\", which `bilinM` does not get\nfor free (it is not an `InnerProductSpace`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ut3p/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MATHLIB-INFRA: full row rank ⇒ nonzero maximal minor (rectangular) — absent from Mathlib</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ut3p--mathlib-infra-full-row-rank-nonzero-maximal-minor.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ut3p--mathlib-infra-full-row-rank-nonzero-maximal-minor.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ut3p</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T09:39:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T09:40:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>DONE in the same session it was opened</strong> —
+<code>QOU/MathlibExt/RankMinor.lean</code>, 0 <code>sorry</code>, <code>lake build</code> green (1711 jobs),
+all four declarations axiom-clean (<code>propext, Classical.choice, Quot.sound</code>).</p>
+<h2>What it is</h2>
+<pre><code>exists_selector_det_ne_zero (M : Matrix (Fin r) (Fin n) K)
+  (hM : LinearIndependent K M.row) :
+  ∃ f : Selector r n, (minorA M f).det ≠ 0
+</code></pre>
+<p>over any field. Linearly independent rows force <strong>some</strong> strictly monotone
+<code>r</code>-column selection to have invertible square submatrix.</p>
+<h2>Why it exists — it is Cauchy–Binet's missing hypothesis</h2>
+<p><code>qou-8yph</code> delivered <code>CauchyBinet.det_gram_map_ne_zero</code>, which takes <em>"one
+<code>r × r</code> minor of the integer matrix is nonzero"</em> and returns <em>"<code>det (N Nᵀ) ≠ 0</code>
+over every characteristic-zero field"</em>. But a caller never has a minor in
+hand — it has <strong>linear independence</strong>. This file is the bridge, and the
+composite at the bottom is the statement a caller can actually discharge:</p>
+<pre><code>det_gram_map_ne_zero_of_linearIndependent
+  (M : Matrix (Fin r) (Fin n) ℤ)
+  (hM : LinearIndependent ℚ (M.map (Int.cast : ℤ → ℚ)).row) :
+  ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0
+</code></pre>
+<p>for any <code>[Field k] [CharZero k]</code>. Rank argument over <code>ℚ</code>, sum of squares over
+<code>ℤ</code>, and only the <code>≠ 0</code> crosses into <code>k</code> — <code>k</code> is never ordered.</p>
+<h2>Mathlib coverage — checked at the pinned rev, not assumed</h2>
+<ul>
+<li><code>Matrix.linearIndependent_rows_iff_isUnit</code> / <code>_cols_iff_isUnit</code> — <strong>square
+only</strong> (<code>{A : Matrix m m K}</code>).</li>
+<li><code>Matrix.rank</code>, <code>rank_eq_finrank_span_cols</code>, <code>rank_eq_finrank_span_row</code>,
+<code>LinearIndependent.rank_matrix</code> — a rank API, but nothing tying rank to
+minors.</li>
+<li>Minors: the only files under <code>LinearAlgebra/Matrix/</code> mentioning them at all
+are <code>Adjugate.lean</code> and <code>PosDef.lean</code>. There is no rectangular minor API.</li>
+</ul>
+<p>So the rank ⇒ nonzero-minor direction is genuinely absent.</p>
+<h2>The one idea worth remembering</h2>
+<p><strong>Stay in the index world.</strong> The usual textbook argument — "column rank is
+<code>r</code>, so pick <code>r</code> independent columns" — extracts a set of <em>vectors</em>, and then
+you have to convert it back into a set of column <em>indices</em>, which needs a
+section of the column map and is where this proof normally bogs down in Lean.</p>
+<p><code>exists_linearIndepOn_extension</code> avoids it entirely: it is stated for
+<code>LinearIndepOn K v b</code> with <code>b : Set ι</code>, so what comes back <strong>is already a set
+of indices</strong>. Three lines later <code>Finset.orderEmbOfFin</code> turns it into the
+<code>StrictMono</code> selector <code>Selector r n</code> wants. No section, no choice function,
+no vector-to-index step.</p>
+<h2>Friction (each cost a compile)</h2>
+<ul>
+<li><code>Basis</code> is <code>Module.Basis</code> at this revision. The error is a bare
+<code>Unknown identifier 'Basis'</code>, which reads like a missing import; the imports
+were fine.</li>
+<li><code>RingHom.map_det</code> is stated with <code>f.mapMatrix</code>, which is <code>Matrix.map</code> on the
+nose but not syntactically, so <code>rw</code> will not fire against a goal phrased with
+<code>.map</code>. Bridge with <code>have hmm : f.mapMatrix A = A.map ⇑f := rfl</code> first — same
+workaround as in CauchyBinet, worth knowing it recurs.</li>
+<li><code>Set.range (fun x : ↥b => f x)</code> vs <code>f '' b</code>: <code>← Set.image_eq_range</code> rewrites;
+<code>Set.range_restrict</code> does not (the lambda is not syntactically
+<code>Set.restrict</code>).</li>
+</ul>
+<h2>What this does NOT do</h2>
+<p>It does not close <code>sp01</code> / <code>qou-0xyc</code>. That still needs the Specht-specific
+plumbing: the explicit integer coordinate matrix of the standard polytabloids,
+and the identification of <code>bilinM</code> restricted to <code>S^μ</code> with <code>M Mᵀ</code>. What is
+now available off the shelf is everything downstream of that identification.</p>
+<p>Worth recording: <code>SpechtIrreducible.lean</code>'s own Stage-2 docstring sketches a
+route (ℚ positive-definiteness ⇒ <code>det G</code> a nonzero integer) that does <strong>not</strong>
+need Cauchy–Binet. Both routes need the same plumbing; the Cauchy–Binet route
+additionally avoids needing "the Gram matrix of an independent set under a
+positive-definite bilinear form is invertible", which <code>bilinM</code> does not get
+for free (it is not an <code>InnerProductSpace</code>).</p>
+
+</section>
+</body>
+</html>

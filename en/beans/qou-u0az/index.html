@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: threerow-crossing-a-dependence witness verdict contradicted its own data three ways (qou-u0az)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u0az",
+  "dcterms:title": "GAP: threerow-crossing-a-dependence witness verdict contradicted its own data three ways",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T01:00:36Z",
+  "dcterms:modified": "2026-08-30T03:17:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u0az--gap-threerow-crossing-a-dependence-witness-verdict.md"
+  },
+  "dcterms:description": "Parent: qou-5wng. Found by reading the highest-scoring remaining flagged file in\nthe y_λ triage. This is the sharpest instance of the arc: a **committed,\nconvention-D-era, `allPassed: true` witness whose headline verdict is\ncontradicted three separate ways by its own data**.\n\n## The committed verdict\n\n    verdict:      A_DEPENDENT_crossing_above_q0\n    verdict_text: \"A-DEPENDENT. The n=9 crossing EXISTS but lies ABOVE q₀ —\n                   the deuteron is NOT special; q₀ sits between the n=6 and\n                   n=9 crossings.\"\n    allPassed:    true    (with ZERO assertions)\n\n## Three contradictions, all from fields in the same file\n\n1. **\"the crossing EXISTS\"** — every measured F in the witness is zero:\n   `F_at_qlo = F_at_q0 = '0.0'` and `sign_qlo = sign_q0 = 0`, for D, T and ³He\n   alike; the character-free companion G is `0.0` at n = 6, 9, 12.\n\n2. **\"q₀ sits between the n=6 and n=9 crossings\"** — `crossings_below_or_at_q0`\n   is `[]` for every isotope. There is no n=6 crossing on the physical interval\n   for q₀ to sit above. The printed line even rendered it as\n   `crossing q: D (n=6) = []  [≤ q₀, PHYSICAL]`.\n\n3. **\"A-DEPENDENT\"** — D, T and ³He all give first crossing\n   **1.5378214048144982**, identical to 17 digits, and G finds the same value at\n   n = 6, 9 AND 12. That is A-INDEPENDENT, and a location identical across three\n   braid words, three n and two different objects is not a property of any of\n   them.\n\n## Why it happened\n\nThe verdict branches only on the diagnostic ray and on the physical interval\nbeing EMPTY:\n\n    n9_above = [... if diagnostic_first_crossing_above_q0 is not None]\n    n9_below = [... if crossings_below_or_at_q0]\n    if n9_above and not n9_below:\n        verdict = \"A_DEPENDENT_crossing_above_q0\"\n\nNothing checks whether F is nonzero at all, so **an identically-zero F lands in\nthe A-dependent branch by construction**, the moment round-off changes sign\nanywhere on the ray. The 2026-08-25 convention-D regeneration updated the\nMEASUREMENTS to 0.0 and left the VERDICT.\n\n## The measurement\n\nUnder D the Wenzl level is r = 2, so `y_λ = 0` for `ℓ(λ) > 2` **identically in\nq** — the diagnostic ray does not escape it. At 70 dps, max|y_λ| over the ℓ≥3\nstratum against the noise floor:\n\n    q                       max|y| ell>=3     floor\n    1.0001                  0.0               1.09e-63\n    1.1099785827513808      0.0               1.15e-63\n    1.5378214048144982      1.34e-72          2.08e-63   <- a \"located crossing\"\n    2.2810884055126934      9.77e-73          4.31e-63   <- another\n    4.0                     2.63e-74          7.41e-63\n\nNine orders below, everywhere. The located crossings are sign changes of\ncancellation residue.\n\n## NOT refuted: the convention-C result\n\n#4829's crossing at q ≈ 1.05365 with F(q₀) = −0.1950 was a real convention-C\nmeasurement. It is **out of frame, not wrong**. The defect is the regeneration\nkeeping a C-era verdict over D-era numbers.\n\n## Fixed on PR #6033\n\n* structural-zero guard runs BEFORE the verdict; new verdict\n  `structural_zero_no_crossing_exists` with text explaining that the question\n  has no answer because there is no crossing;\n* the `[≤ q₀, PHYSICAL]` line prints `NONE` rather than `[]`;\n* **the assertion this witness did not have** —\n  `verdict_does_not_claim_a_crossing_in_a_vanishing_object`. Zero assertions is\n  how `allPassed: true` sat over a refuted verdict.\n* A-independence recorded as data (`diagnostic_first_crossing_by_isotope`,\n  `diagnostic_first_crossing_is_isotope_INDEPENDENT: true`).\n\nNegative control: restoring the pre-fix branch order returns the verdict to\n`A_DEPENDENT_crossing_above_q0` and the witness records FAILURES.\n\n## Noted, not changed\n\nThe script exits 0 even when an assertion fails; `allPassed` in the witness is\nwhat carries it, which matches how this corpus reads the two honest `false`\nwitnesses on this same axis. Left alone rather than changing a signal other\nreaders may depend on."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u0az/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: threerow-crossing-a-dependence witness verdict contradicted its own data three ways</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u0az--gap-threerow-crossing-a-dependence-witness-verdict.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u0az--gap-threerow-crossing-a-dependence-witness-verdict.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-u0az</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T01:00:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T03:17:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: qou-5wng. Found by reading the highest-scoring remaining flagged file in
+the y_λ triage. This is the sharpest instance of the arc: a <strong>committed,
+convention-D-era, <code>allPassed: true</code> witness whose headline verdict is
+contradicted three separate ways by its own data</strong>.</p>
+<h2>The committed verdict</h2>
+<pre><code>verdict:      A_DEPENDENT_crossing_above_q0
+verdict_text: "A-DEPENDENT. The n=9 crossing EXISTS but lies ABOVE q₀ —
+               the deuteron is NOT special; q₀ sits between the n=6 and
+               n=9 crossings."
+allPassed:    true    (with ZERO assertions)
+</code></pre>
+<h2>Three contradictions, all from fields in the same file</h2>
+<ol>
+<li>
+<p><strong>"the crossing EXISTS"</strong> — every measured F in the witness is zero:
+<code>F_at_qlo = F_at_q0 = '0.0'</code> and <code>sign_qlo = sign_q0 = 0</code>, for D, T and ³He
+alike; the character-free companion G is <code>0.0</code> at n = 6, 9, 12.</p>
+</li>
+<li>
+<p><strong>"q₀ sits between the n=6 and n=9 crossings"</strong> — <code>crossings_below_or_at_q0</code>
+is <code>[]</code> for every isotope. There is no n=6 crossing on the physical interval
+for q₀ to sit above. The printed line even rendered it as
+<code>crossing q: D (n=6) = []  [≤ q₀, PHYSICAL]</code>.</p>
+</li>
+<li>
+<p><strong>"A-DEPENDENT"</strong> — D, T and ³He all give first crossing
+<strong>1.5378214048144982</strong>, identical to 17 digits, and G finds the same value at
+n = 6, 9 AND 12. That is A-INDEPENDENT, and a location identical across three
+braid words, three n and two different objects is not a property of any of
+them.</p>
+</li>
+</ol>
+<h2>Why it happened</h2>
+<p>The verdict branches only on the diagnostic ray and on the physical interval
+being EMPTY:</p>
+<pre><code>n9_above = [... if diagnostic_first_crossing_above_q0 is not None]
+n9_below = [... if crossings_below_or_at_q0]
+if n9_above and not n9_below:
+    verdict = "A_DEPENDENT_crossing_above_q0"
+</code></pre>
+<p>Nothing checks whether F is nonzero at all, so <strong>an identically-zero F lands in
+the A-dependent branch by construction</strong>, the moment round-off changes sign
+anywhere on the ray. The 2026-08-25 convention-D regeneration updated the
+MEASUREMENTS to 0.0 and left the VERDICT.</p>
+<h2>The measurement</h2>
+<p>Under D the Wenzl level is r = 2, so <code>y_λ = 0</code> for <code>ℓ(λ) > 2</code> <strong>identically in
+q</strong> — the diagnostic ray does not escape it. At 70 dps, max|y_λ| over the ℓ≥3
+stratum against the noise floor:</p>
+<pre><code>q                       max|y| ell>=3     floor
+1.0001                  0.0               1.09e-63
+1.1099785827513808      0.0               1.15e-63
+1.5378214048144982      1.34e-72          2.08e-63   &#x3C;- a "located crossing"
+2.2810884055126934      9.77e-73          4.31e-63   &#x3C;- another
+4.0                     2.63e-74          7.41e-63
+</code></pre>
+<p>Nine orders below, everywhere. The located crossings are sign changes of
+cancellation residue.</p>
+<h2>NOT refuted: the convention-C result</h2>
+<p>#4829's crossing at q ≈ 1.05365 with F(q₀) = −0.1950 was a real convention-C
+measurement. It is <strong>out of frame, not wrong</strong>. The defect is the regeneration
+keeping a C-era verdict over D-era numbers.</p>
+<h2>Fixed on PR #6033</h2>
+<ul>
+<li>structural-zero guard runs BEFORE the verdict; new verdict
+<code>structural_zero_no_crossing_exists</code> with text explaining that the question
+has no answer because there is no crossing;</li>
+<li>the <code>[≤ q₀, PHYSICAL]</code> line prints <code>NONE</code> rather than <code>[]</code>;</li>
+<li><strong>the assertion this witness did not have</strong> —
+<code>verdict_does_not_claim_a_crossing_in_a_vanishing_object</code>. Zero assertions is
+how <code>allPassed: true</code> sat over a refuted verdict.</li>
+<li>A-independence recorded as data (<code>diagnostic_first_crossing_by_isotope</code>,
+<code>diagnostic_first_crossing_is_isotope_INDEPENDENT: true</code>).</li>
+</ul>
+<p>Negative control: restoring the pre-fix branch order returns the verdict to
+<code>A_DEPENDENT_crossing_above_q0</code> and the witness records FAILURES.</p>
+<h2>Noted, not changed</h2>
+<p>The script exits 0 even when an assertion fails; <code>allPassed</code> in the witness is
+what carries it, which matches how this corpus reads the two honest <code>false</code>
+witnesses on this same axis. Left alone rather than changing a signal other
+readers may depend on.</p>
+
+</section>
+</body>
+</html>

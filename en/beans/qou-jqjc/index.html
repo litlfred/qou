@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBRE-F: complex-volume witness emits assertions:[] with allPassed -- machine surface reads as verified while nothing is checked (qou-jqjc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jqjc",
+  "dcterms:title": "FIBRE-F: complex-volume witness emits assertions:[] with allPassed -- machine surface reads as verified while nothing is checked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T14:21:19Z",
+  "dcterms:modified": "2026-08-23T17:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jqjc--fibre-f-complex-volume-witness-emits-assertions-wi.md"
+  },
+  "dcterms:description": "Evidence: computations/complex-volume-unification.witness.json has assertions:[] with allPassed set; a consumer reading allPassed sees a pass over zero checks. The PRODUCER DOCSTRING IS HONEST -- it states the single-frakV descent \"is the open conjecture, not proved here\" -- so this is a machine-surface defect, not a prose defect, and the fix must not be described as correcting a false claim. Im is ASSIGNED from q_beta_substrate, not derived from a trace. Fix: emit assertions for the checks that actually run (Re vs AME, Im vs CODATA) plus a verdict naming the descent unproved. Blocked by nothing; advances no physics. Doc: docs/audits/2026-08-19-frakv-fibre-workplan-options.md option F.\n\nDONE 2026-08-19. The witness now emits 2 real assertions and 3 caveats instead of assertions:[] under allPassed.\n\nWHAT IS ASSERTED, and only what is actually checked:\n  im_qbeta_matches_codata          0.7836458273746213 vs 0.7823334093100222, tol 0.2% -> PASS (0.168%)\n  im_channel_isotope_independent   spread 0.0 across 2H/3H/3He/4He, tol 1e-30 -> PASS\n\nWHAT IS DELIBERATELY NOT ASSERTED:\n * NO Re assertion. The log-trace binding is 22-69% from AME (2H 27.4%, 3H 21.8%, 3He 36.7%, 4He 69.3%). That is a recorded gap, not a passing test, and asserting it would be false.\n * NOT the single-frakV descent. Im is ASSIGNED from q_beta_substrate, not derived from a trace. A caveat now says so and says allPassed refers to the two assertions and nothing else.\n\nNO RATCHET REGRESSION. Values passed as STRINGS (the drained convention, qou-t0rf), so raw-float64 stayed at 47 -- unchanged. Gates: REGRESSED 0, shape guard \"no witness lost content\", the only RED is the pre-existing gswz witness.\n\nENVIRONMENT PRESERVED. scipy and clarabel were genuinely missing from this container, which is why an earlier regeneration would have dropped them. Installed at exactly the recorded versions (scipy 1.17.1, clarabel 0.11.1) BEFORE regenerating, per the witness writer own instruction to install rather than commit a weaker record. The environment block is byte-identical.\n\nSECOND FIX, found while doing this: the PRINTED bar-norm caveat still claimed \"the color-weighted word bakes q0 and cannot re-lift at q^-1\" -- which the table printed directly above it disproves, since the q0^-1 column is computed for every row. I had corrected the code COMMENT earlier in the session but missed this user-visible line. Now states the real reason: the product is NEGATIVE so it has no real square root, which is stronger than \"not yet computable\" and means the claim should be retired rather than repaired."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-jqjc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>FIBRE-F: complex-volume witness emits assertions:[] with allPassed -- machine surface reads as verified while nothing is checked</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jqjc--fibre-f-complex-volume-witness-emits-assertions-wi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jqjc--fibre-f-complex-volume-witness-emits-assertions-wi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jqjc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T14:21:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T17:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Evidence: computations/complex-volume-unification.witness.json has assertions:[] with allPassed set; a consumer reading allPassed sees a pass over zero checks. The PRODUCER DOCSTRING IS HONEST -- it states the single-frakV descent "is the open conjecture, not proved here" -- so this is a machine-surface defect, not a prose defect, and the fix must not be described as correcting a false claim. Im is ASSIGNED from q_beta_substrate, not derived from a trace. Fix: emit assertions for the checks that actually run (Re vs AME, Im vs CODATA) plus a verdict naming the descent unproved. Blocked by nothing; advances no physics. Doc: docs/audits/2026-08-19-frakv-fibre-workplan-options.md option F.</p>
+<p>DONE 2026-08-19. The witness now emits 2 real assertions and 3 caveats instead of assertions:[] under allPassed.</p>
+<p>WHAT IS ASSERTED, and only what is actually checked:
+im_qbeta_matches_codata          0.7836458273746213 vs 0.7823334093100222, tol 0.2% -> PASS (0.168%)
+im_channel_isotope_independent   spread 0.0 across 2H/3H/3He/4He, tol 1e-30 -> PASS</p>
+<p>WHAT IS DELIBERATELY NOT ASSERTED:</p>
+<ul>
+<li>NO Re assertion. The log-trace binding is 22-69% from AME (2H 27.4%, 3H 21.8%, 3He 36.7%, 4He 69.3%). That is a recorded gap, not a passing test, and asserting it would be false.</li>
+<li>NOT the single-frakV descent. Im is ASSIGNED from q_beta_substrate, not derived from a trace. A caveat now says so and says allPassed refers to the two assertions and nothing else.</li>
+</ul>
+<p>NO RATCHET REGRESSION. Values passed as STRINGS (the drained convention, qou-t0rf), so raw-float64 stayed at 47 -- unchanged. Gates: REGRESSED 0, shape guard "no witness lost content", the only RED is the pre-existing gswz witness.</p>
+<p>ENVIRONMENT PRESERVED. scipy and clarabel were genuinely missing from this container, which is why an earlier regeneration would have dropped them. Installed at exactly the recorded versions (scipy 1.17.1, clarabel 0.11.1) BEFORE regenerating, per the witness writer own instruction to install rather than commit a weaker record. The environment block is byte-identical.</p>
+<p>SECOND FIX, found while doing this: the PRINTED bar-norm caveat still claimed "the color-weighted word bakes q0 and cannot re-lift at q^-1" -- which the table printed directly above it disproves, since the q0^-1 column is computed for every row. I had corrected the code COMMENT earlier in the session but missed this user-visible line. Now states the real reason: the product is NEGATIVE so it has no real square root, which is stronger than "not yet computable" and means the claim should be retired rather than repaired.</p>
+
+</section>
+</body>
+</html>

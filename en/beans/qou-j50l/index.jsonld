@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j50l",
+  "dcterms:title": "Platform (litlfred/cat-harness): Formalize swarm-monitor skill, human-consumable milestone/epic status contract, & BPMN dispatch/monitor process",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T21:34:14Z",
+  "dcterms:modified": "2026-11-29T10:24:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j50l--platform-litlfredcat-harness-formalize-swarm-monit.md"
+  },
+  "dcterms:description": "Ready PR opened on litlfred/cat-harness: https://github.com/litlfred/cat-harness/pull/1397 (Closes #1396, head 7d635dcb298, held unmerged for owner OK). All BPMN detangle, diagramQuality (0 findings), checklist (100/100), 5-locale .pot, provenance, tsc, and platform-purity checks pass.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

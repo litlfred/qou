@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spectral_sequence_collapses_to_centre proves a class-field projection, not the collapse (qou-cq5g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cq5g",
+  "dcterms:title": "spectral_sequence_collapses_to_centre proves a class-field projection, not the collapse",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T21:16:54Z",
+  "dcterms:modified": "2026-09-06T07:25:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cq5g--spectral-sequence-collapses-to-centre-proves-a-cla.md"
+  },
+  "dcterms:description": "`QOU.WedderburnMass.spectral_sequence_collapses_to_centre`\n(`content/quantum-observable-universe/mass-theory/spectral-sequence-collapse.lean`)\nhas conclusion\n\n    forall i : I.central_idempotents, I.e i * I.e i = I.e i\n\nand body `fun i => I.e_idem i`. It re-exports a class field. It does not mention\nE_infinity, does not mention a filtration, and **never uses its own\n`[WhiteheadHH R A]` instance** — the hypothesis the whole result is supposed to\nturn on. The docstring immediately above states the E_infinity result, so the\ngap is docstring-vs-type, the §3b-cond item-5 self-assuming shape.\n\nThe block's `.ts` carries `validation: \"not_checked\"`.\n\n**It is not in `docs/audits/lean-vacuity-review-ledger.json`** — grepped\n2026-08-25, no entry — so no agent verdict has ever been recorded against it.\nThat is the actionable part: it is a library-adjacent declaration whose shape is\nexactly what the ledger exists to catch, and it has never been seeded.\n\n**Honest dispositions** (per the AGENTS.md rubric), in preference order:\n\n1. Rename to what it proves (`centralIdempotent_idem` or similar) and let the\n   collapse be stated separately — cheapest, and removes the mis-citation\n   without asserting anything new.\n2. State the real proposition with `sorry` + `-- Ref:` and mark `has_sorry`.\n3. Demote the collapse to a `conjecture` carrier alongside `WhiteheadHH`.\n\n**Do not \"fix\" it by proving the collapse.** Mathlib has no Hochschild-cohomology\nframework (the file says so), and — separately and more fundamentally — the\nfiltration whose collapse is asserted is not defined: all three corpus readings\nof `J^bullet` are excluded (`2026-08-16-three-gb-filtrations-one-name.md`). There\nis no spectral sequence here yet to collapse.\n\nAnalysis: `docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md` §2.\n\n\n## THIS WAS FOUND IN JUNE AND CLOSED ON A MISREADING (2026-08-25)\n\nMy original entry said this was a new finding, \"not in the vacuity review\nledger\", with \"no agent verdict ever recorded\". **That framing was too narrow and\nthe real story is worse.**\n\n**1. It was found on 2026-06-07.** `docs/audits/2026-06-12-qa-drain-r5r6-findings.md`\n§2.3 carries the row verbatim: *\"Lean only proves `e*e=e` idempotency\"*.\n\n**2. It was closed as stale, and the section is headed \"Superseded by `main`\n(do NOT re-file)\".** So the record actively instructed future agents not to look\nagain. Two and a half months.\n\n**3. The dismissal's evidence is all TRUE and all IRRELEVANT.** It reads:\n*\"Developed: now `class SemisimpleAlgebra`, `class WhiteheadHH`, real\n`innerDerivation`, `theorem spectral_sequence_collapses_to_centre`,\n`wedderburnWeight`/`plancherelWeight`. Finding is stale.\"* Every one of those\nadditions happened. **None changes what the theorem proves** — conclusion still\n`e*e = e`, body still `I.e_idem i`, `[WhiteheadHH R A]` still never used.\n\n**The failure mode, named:** scaffolding was added AROUND a vacuous theorem and\nthe theorem was given an impressive name; the drain then read the presence of a\nwell-named theorem as answering the complaint that the theorem is trivial. A\ndeclaration's NAME AND NEIGHBOURS ARE NOT ITS CONTENT — only its type and body\nare. This is the repo's own \"Axiomatization is NOT a Proof\" / \"sorry-free !=\nderived\" rule, failing from the inside of a QA drain.\n\n**4. A machine signal agreed with the finding the whole time.**\n`docs/audits/lean-triviality.json` carries the declaration with\n`\"closed\": false`, last checked `2026-08-07`. The audit never accepted the\nstaleness verdict. So the correct statement is not \"no verdict was ever\nrecorded\" — it is that a HUMAN-READABLE verdict said stale while the MACHINE\nverdict said open, and the human-readable one carried a do-not-re-file marker.\n\n**Correction landed** in the June audit doc: the row is struck through with the\nlive Lean quoted beneath it, and marked \"Do re-file.\" The other §2.3 rows are\nexplicitly left alone — each was assessed on its own evidence.\n\n**Consequence for the disposition options above:** unchanged in substance, but\nthis is no longer routine hygiene. A rename touching `spectral-sequence-collapse.ts`\n(`lean.ref`), `definition-index.md`, and a docstring cross-reference in\n`phi-q-categorical-truncation.lean` is a 3-source-file change with a 2.5-month\nhistory behind it, so it is worth the owner's eye rather than a silent drain.\n\n\n## DONE (2026-08-26) — disposition 1 taken, with the block-level question left open\n\nOwner picked options 1+2+3. This is 3.\n\n**Renamed** `QOU.WedderburnMass.spectral_sequence_collapses_to_centre` ->\n`centralIdempotent_idem`, the honest name for `forall i, e i * e i = e i`. The\n`[WhiteheadHH R A]` instance is KEPT in the signature — unused, deliberately, so\nthe rename is behaviour-preserving for any call site that supplies it, and so\nthe docstring can point at the fact that it is unused as the evidence.\n\n**Docstring rewritten** to say plainly what the theorem does not establish, and\nto carry the twice-found history so a third agent does not have to rediscover it.\n\n**A `-- GAP:` block added** stating why the collapse cannot honestly be written\nin Lean *yet*, with both reasons: (1) there is no defined filtration to collapse\n— all three `J^bullet` readings are excluded; (2) Mathlib has no\nHochschild-cohomology framework, so `E_infinity` has no type. Ends with \"Do not\nclose this by renaming a different theorem back\", which is precisely how it was\nclosed the first time. Carries `-- Ref: [cartan1956]`.\n\n**Three consumers updated:** the `.ts` `lean.ref`, the docstring cross-reference\nin `phi-q-categorical-truncation.lean`, and the row in `definition-index.md`. The\nonly surviving occurrence of the old name is inside the new history note, which\nquotes it deliberately.\n\n**`authorNotes` added to the `.ts`** (schema-checked: `AuthorNote` at\n`folio-assistant/schemas/types.ts:487`, `BlockBase.authorNotes` at :686) stating\nthat the Lean does not prove the block's `.md` statement.\n\n**STILL OPEN, and deliberately not decided here:** whether\n`prop:spectral-sequence-collapse` should remain a `proposition` at all. Its `.md`\nasserts a collapse its Lean does not prove. Demoting to `conjecture` would be\nhonest and would propagate under §3b to every consumer — a much larger change\nthan a rename, and an author call rather than an agent one. Recorded in the\nauthorNote so the block carries its own question.\n\nNote the underlying mathematics is NOT in doubt for the finite Hecke algebra —\nsemisimple at generic q, so Whitehead gives HH^k = 0 for k >= 1. Only the Lean\nstatement is missing, and (1) and (2) above block writing one.\n\n\n## ✅ RESOLVED by this bean's own option 1 (checked 2026-09-06)\n\nFound by `scripts/bean-staleness-triage.py` (7th of 284 artifact beans).\n\n`spectral-sequence-collapse.lean:95` now declares **`centralIdempotent_idem`**,\nnot `spectral_sequence_collapses_to_centre`. That is precisely the disposition\nthis bean listed first and preferred: *\"Rename to what it proves\n(`centralIdempotent_idem` or similar) and let the collapse be stated separately\n— cheapest, and removes the mis-citation without asserting anything new.\"*\n\nThe docstring above it now carries the history rather than the claim:\n\n> *\"…and a theorem **named** `spectral_sequence_collapses_to_centre`. All true;\n> none of it changed what the theorem proves. Corrected in\n> `docs/audits/2026-06-12-qa-drain-r5r6-findings.md`; rediscovered\n> independently in\n> `docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md`.\"*\n\n**The two consequences the bean asked about both follow, and both check out.**\n\n- **Not flagged by the vacuity audit** — 0 hits in a full run made today. That\n  is correct rather than a miss: a theorem *named for what it proves*, proving\n  it by projecting the class field it is named after, is not a mis-citation.\n  The §3b-cond item-5 shape needs a name or docstring promising more than the\n  type delivers, and the rename removed exactly that.\n- **Not in `lean-vacuity-review-ledger.json`** — also correct, and no longer\n  the actionable gap this bean framed it as. The ledger holds agent verdicts on\n  *candidates*; this declaration stopped being one when it was renamed.\n\nWorth noting for the parallel-work discipline: the docstring records that this\nwas **found twice independently**, two and a half months apart. That is the\npattern AGENTS.md endorses rather than a coordination failure — and here the\nsecond finding is what produced the fix.\n\nClosing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cq5g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>spectral_sequence_collapses_to_centre proves a class-field projection, not the collapse</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cq5g--spectral-sequence-collapses-to-centre-proves-a-cla.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cq5g--spectral-sequence-collapses-to-centre-proves-a-cla.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cq5g</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T21:16:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-06T07:25:37Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU.WedderburnMass.spectral_sequence_collapses_to_centre</code>
+(<code>content/quantum-observable-universe/mass-theory/spectral-sequence-collapse.lean</code>)
+has conclusion</p>
+<pre><code>forall i : I.central_idempotents, I.e i * I.e i = I.e i
+</code></pre>
+<p>and body <code>fun i => I.e_idem i</code>. It re-exports a class field. It does not mention
+E_infinity, does not mention a filtration, and <strong>never uses its own
+<code>[WhiteheadHH R A]</code> instance</strong> — the hypothesis the whole result is supposed to
+turn on. The docstring immediately above states the E_infinity result, so the
+gap is docstring-vs-type, the §3b-cond item-5 self-assuming shape.</p>
+<p>The block's <code>.ts</code> carries <code>validation: "not_checked"</code>.</p>
+<p><strong>It is not in <code>docs/audits/lean-vacuity-review-ledger.json</code></strong> — grepped
+2026-08-25, no entry — so no agent verdict has ever been recorded against it.
+That is the actionable part: it is a library-adjacent declaration whose shape is
+exactly what the ledger exists to catch, and it has never been seeded.</p>
+<p><strong>Honest dispositions</strong> (per the AGENTS.md rubric), in preference order:</p>
+<ol>
+<li>Rename to what it proves (<code>centralIdempotent_idem</code> or similar) and let the
+collapse be stated separately — cheapest, and removes the mis-citation
+without asserting anything new.</li>
+<li>State the real proposition with <code>sorry</code> + <code>-- Ref:</code> and mark <code>has_sorry</code>.</li>
+<li>Demote the collapse to a <code>conjecture</code> carrier alongside <code>WhiteheadHH</code>.</li>
+</ol>
+<p><strong>Do not "fix" it by proving the collapse.</strong> Mathlib has no Hochschild-cohomology
+framework (the file says so), and — separately and more fundamentally — the
+filtration whose collapse is asserted is not defined: all three corpus readings
+of <code>J^bullet</code> are excluded (<code>2026-08-16-three-gb-filtrations-one-name.md</code>). There
+is no spectral sequence here yet to collapse.</p>
+<p>Analysis: <code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code> §2.</p>
+<h2>THIS WAS FOUND IN JUNE AND CLOSED ON A MISREADING (2026-08-25)</h2>
+<p>My original entry said this was a new finding, "not in the vacuity review
+ledger", with "no agent verdict ever recorded". <strong>That framing was too narrow and
+the real story is worse.</strong></p>
+<p><strong>1. It was found on 2026-06-07.</strong> <code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code>
+§2.3 carries the row verbatim: <em>"Lean only proves <code>e*e=e</code> idempotency"</em>.</p>
+<p><strong>2. It was closed as stale, and the section is headed "Superseded by <code>main</code>
+(do NOT re-file)".</strong> So the record actively instructed future agents not to look
+again. Two and a half months.</p>
+<p><strong>3. The dismissal's evidence is all TRUE and all IRRELEVANT.</strong> It reads:
+<em>"Developed: now <code>class SemisimpleAlgebra</code>, <code>class WhiteheadHH</code>, real
+<code>innerDerivation</code>, <code>theorem spectral_sequence_collapses_to_centre</code>,
+<code>wedderburnWeight</code>/<code>plancherelWeight</code>. Finding is stale."</em> Every one of those
+additions happened. <strong>None changes what the theorem proves</strong> — conclusion still
+<code>e*e = e</code>, body still <code>I.e_idem i</code>, <code>[WhiteheadHH R A]</code> still never used.</p>
+<p><strong>The failure mode, named:</strong> scaffolding was added AROUND a vacuous theorem and
+the theorem was given an impressive name; the drain then read the presence of a
+well-named theorem as answering the complaint that the theorem is trivial. A
+declaration's NAME AND NEIGHBOURS ARE NOT ITS CONTENT — only its type and body
+are. This is the repo's own "Axiomatization is NOT a Proof" / "sorry-free !=
+derived" rule, failing from the inside of a QA drain.</p>
+<p><strong>4. A machine signal agreed with the finding the whole time.</strong>
+<code>docs/audits/lean-triviality.json</code> carries the declaration with
+<code>"closed": false</code>, last checked <code>2026-08-07</code>. The audit never accepted the
+staleness verdict. So the correct statement is not "no verdict was ever
+recorded" — it is that a HUMAN-READABLE verdict said stale while the MACHINE
+verdict said open, and the human-readable one carried a do-not-re-file marker.</p>
+<p><strong>Correction landed</strong> in the June audit doc: the row is struck through with the
+live Lean quoted beneath it, and marked "Do re-file." The other §2.3 rows are
+explicitly left alone — each was assessed on its own evidence.</p>
+<p><strong>Consequence for the disposition options above:</strong> unchanged in substance, but
+this is no longer routine hygiene. A rename touching <code>spectral-sequence-collapse.ts</code>
+(<code>lean.ref</code>), <code>definition-index.md</code>, and a docstring cross-reference in
+<code>phi-q-categorical-truncation.lean</code> is a 3-source-file change with a 2.5-month
+history behind it, so it is worth the owner's eye rather than a silent drain.</p>
+<h2>DONE (2026-08-26) — disposition 1 taken, with the block-level question left open</h2>
+<p>Owner picked options 1+2+3. This is 3.</p>
+<p><strong>Renamed</strong> <code>QOU.WedderburnMass.spectral_sequence_collapses_to_centre</code> ->
+<code>centralIdempotent_idem</code>, the honest name for <code>forall i, e i * e i = e i</code>. The
+<code>[WhiteheadHH R A]</code> instance is KEPT in the signature — unused, deliberately, so
+the rename is behaviour-preserving for any call site that supplies it, and so
+the docstring can point at the fact that it is unused as the evidence.</p>
+<p><strong>Docstring rewritten</strong> to say plainly what the theorem does not establish, and
+to carry the twice-found history so a third agent does not have to rediscover it.</p>
+<p><strong>A <code>-- GAP:</code> block added</strong> stating why the collapse cannot honestly be written
+in Lean <em>yet</em>, with both reasons: (1) there is no defined filtration to collapse
+— all three <code>J^bullet</code> readings are excluded; (2) Mathlib has no
+Hochschild-cohomology framework, so <code>E_infinity</code> has no type. Ends with "Do not
+close this by renaming a different theorem back", which is precisely how it was
+closed the first time. Carries <code>-- Ref: [cartan1956]</code>.</p>
+<p><strong>Three consumers updated:</strong> the <code>.ts</code> <code>lean.ref</code>, the docstring cross-reference
+in <code>phi-q-categorical-truncation.lean</code>, and the row in <code>definition-index.md</code>. The
+only surviving occurrence of the old name is inside the new history note, which
+quotes it deliberately.</p>
+<p><strong><code>authorNotes</code> added to the <code>.ts</code></strong> (schema-checked: <code>AuthorNote</code> at
+<code>folio-assistant/schemas/types.ts:487</code>, <code>BlockBase.authorNotes</code> at :686) stating
+that the Lean does not prove the block's <code>.md</code> statement.</p>
+<p><strong>STILL OPEN, and deliberately not decided here:</strong> whether
+<code>prop:spectral-sequence-collapse</code> should remain a <code>proposition</code> at all. Its <code>.md</code>
+asserts a collapse its Lean does not prove. Demoting to <code>conjecture</code> would be
+honest and would propagate under §3b to every consumer — a much larger change
+than a rename, and an author call rather than an agent one. Recorded in the
+authorNote so the block carries its own question.</p>
+<p>Note the underlying mathematics is NOT in doubt for the finite Hecke algebra —
+semisimple at generic q, so Whitehead gives HH^k = 0 for k >= 1. Only the Lean
+statement is missing, and (1) and (2) above block writing one.</p>
+<h2>✅ RESOLVED by this bean's own option 1 (checked 2026-09-06)</h2>
+<p>Found by <code>scripts/bean-staleness-triage.py</code> (7th of 284 artifact beans).</p>
+<p><code>spectral-sequence-collapse.lean:95</code> now declares <strong><code>centralIdempotent_idem</code></strong>,
+not <code>spectral_sequence_collapses_to_centre</code>. That is precisely the disposition
+this bean listed first and preferred: <em>"Rename to what it proves
+(<code>centralIdempotent_idem</code> or similar) and let the collapse be stated separately
+— cheapest, and removes the mis-citation without asserting anything new."</em></p>
+<p>The docstring above it now carries the history rather than the claim:</p>
+<blockquote>
+<p><em>"…and a theorem <strong>named</strong> <code>spectral_sequence_collapses_to_centre</code>. All true;
+none of it changed what the theorem proves. Corrected in
+<code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code>; rediscovered
+independently in
+<code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code>."</em></p>
+</blockquote>
+<p><strong>The two consequences the bean asked about both follow, and both check out.</strong></p>
+<ul>
+<li><strong>Not flagged by the vacuity audit</strong> — 0 hits in a full run made today. That
+is correct rather than a miss: a theorem <em>named for what it proves</em>, proving
+it by projecting the class field it is named after, is not a mis-citation.
+The §3b-cond item-5 shape needs a name or docstring promising more than the
+type delivers, and the rename removed exactly that.</li>
+<li><strong>Not in <code>lean-vacuity-review-ledger.json</code></strong> — also correct, and no longer
+the actionable gap this bean framed it as. The ledger holds agent verdicts on
+<em>candidates</em>; this declaration stopped being one when it was renamed.</li>
+</ul>
+<p>Worth noting for the parallel-work discipline: the docstring records that this
+was <strong>found twice independently</strong>, two and a half months apart. That is the
+pattern AGENTS.md endorses rather than a coordination failure — and here the
+second finding is what produced the fix.</p>
+<p>Closing.</p>
+
+</section>
+</body>
+</html>

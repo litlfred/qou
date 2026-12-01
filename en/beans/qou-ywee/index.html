@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64 ratchet counts wall-clock elapsed_sec as a precision finding (qou-ywee)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ywee",
+  "dcterms:title": "raw-float64 ratchet counts wall-clock elapsed_sec as a precision finding",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:55:44Z",
+  "dcterms:modified": "2026-08-25T21:04:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ywee--raw-float64-ratchet-counts-wall-clock-elapsed-sec.md"
+  },
+  "dcterms:description": "## CLOSED 2026-08-25 (PR #5783)\n\nFixed as a CLASSIFICATION, not a baseline widening — a fourth bucket beside\nintegral-valued floats, counted and reported on the console and in the witness\n(`wall_clock_carved_out_fields` / `_by_file` / `_field_names`).\n\n453 fields across 97 witnesses; 40 witnesses were dirty ONLY because of timings.\nBuckets stay disjoint (deprecated-f64 carve-out 97 -> 91, the 6 being timings).\n\n**The finding worth keeping:** an exact-name frozenset is MANDATORY here. The\nobvious regex /time|elapsed|wall|_sec$/ matches `y_times_chi` — 177 fields, the\nFrobenius pairing y_λ·χ_λ — because `_times_` is multiplication. A pattern-based\ncarve-out would have excused the framework's central object from the precision\ngate. I wrote that regex first; the corpus caught it. All of those names are now\nself-test cases that must still count (24 -> 34 cases).\n\n\n## CORRECTION 2026-08-25 — my implementation was retracted; a sibling's is better\n\nA sibling landed the same fix on main (`d9df357d69`, 42 fields in 19 witnesses)\nwhile PR #5783 was open. **My 73-name frozenset is retracted, not merged.**\n\nTheirs derives from `qou_substrate.witness._EPHEMERAL_META_FIELDS` — the list\nthat already DECLARES these names reserved for runtime metadata, guarded by\n`test_ephemeral_mask_sync`. That mask holds 9 names, 5 durations; they carve\nexactly those 5. It also fails CLOSED: an import error yields the empty set, so\nthe gate gets stricter, never looser.\n\nMine was hand-built from a corpus enumeration. Those 73 names are declared\nreserved **nowhere**, so carving them asserted on my own authority that\n`walltime_sec`, `rust_secs`, `time_sec` and 70 others are metadata — a wider\nclaim than any canonical source supports, in a hand-kept list that decays.\n\n## FOLLOW-UP, properly scoped (the part still open)\n\nTheir 5 declared names cover **42** fields. The corpus carries **~495**\ntiming-shaped float fields; the other ~411 sit under undeclared names —\n`walltime_sec` 99, `rust_secs` 46, `time_sec` 42, `compute_time_sec` 38,\n`wall_sec` 36, `solve_time_s` 33, and ~65 more.\n\n**The right home is `_EPHEMERAL_META_FIELDS` itself, not a second list in the\naudit.** Extending a shared reserved-names mask is a wider change than this\nbean and belongs with the module owning the declaration.\n\n## THE GUARD THAT MUST SURVIVE ANY SUCH WIDENING\n\nSix self-test cases landed (31 → 37). Measured: broadening the filter to\n`/time|wall|_sec|elapsed|dur/` matches **84** distinct names, of which **19**\nare physics or ratios, and excusing them removes **361 real float64 fields**\nfrom the gate — including `y_times_chi` (177) and `y_times_chi_abs` (93), the\nFrobenius pairing y_λ·χ_λ. `_times_` is MULTIPLICATION. The gate would stay\ngreen while excusing the framework's central object. I wrote that regex first\nand the corpus caught it.\n\n\n## CORRECTION 2026-08-25 (from qou-hhm3 / #5793) — the open follow-up above is a NO-OP as written\n\nThe \"FOLLOW-UP, properly scoped\" section says:\n\n  > **The right home is `_EPHEMERAL_META_FIELDS` itself, not a second list in\n  > the audit.**\n\nThe *architectural* half of that is right and this correction does not dispute\nit — a shared reserved-names mask beats a hand-kept list, which is exactly why\nyour implementation beat the sibling's 73-name frozenset. But as an\nINSTRUCTION to the next agent it does not work, and it fails silently.\n\n`_ephemeral_timing_fields()` does not consume the mask. It filters it:\n\n    frozenset(n for n in _M if \"dur\" in n.lower() or \"elapsed\" in n.lower())\n\nMeasured on main `ac458da7a0`:\n\n    _EPHEMERAL_META_FIELDS : 9 names\n    what the audit CARVES  : 5 names\n\nNone of the ~411 undeclared fields this bean lists would be carved by adding\nthem to the mask: `walltime_sec` (99), `rust_secs` (46), `time_sec` (42),\n`compute_time_sec` (38), `wall_sec` (36), `solve_time_s` (33) — not one\ncontains \"dur\" or \"elapsed\". An agent following this section would add ~70\nnames, re-run the audit, see the counts unchanged, and get no error and no\ndiff explaining why.\n\nI know because I wrote the same prescription on `qou-hhm3` for `wall_sec`, was\nabout to implement it, and caught it only by reading `_ephemeral_timing_fields`\nbefore editing. Retracted in #5793.\n\n**So widening coverage needs BOTH halves**: the name declared in the mask AND\nreachable by whatever selects from it here. Choosing how the second half works\nis the actual open question — and it is not \"broaden the substring test\", which\nthis bean's own guard section already refutes with the `y_times_chi` measurement\n(84 names matched, 19 physics, 361 real fields excused).\n\nOne option, offered not urged: drop the substring logic and have the audit carve\nan explicit adjudicated subset of the mask. A name is then carved iff it is\nlisted, `y_times_chi` can never match by accident, and the silent-no-op above\nbecomes impossible because the audit's list is the thing you edit. That is a\ndesign change, it is yours to make or reject, and nothing here is blocked on it.\n\nThe trap is now noted in `witness_raw_float64_audit.py` beside the filter, so\nit is visible where someone would hit it rather than only in this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ywee/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>raw-float64 ratchet counts wall-clock elapsed_sec as a precision finding</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ywee--raw-float64-ratchet-counts-wall-clock-elapsed-sec.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ywee--raw-float64-ratchet-counts-wall-clock-elapsed-sec.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ywee</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T16:55:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T21:04:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>CLOSED 2026-08-25 (PR #5783)</h2>
+<p>Fixed as a CLASSIFICATION, not a baseline widening — a fourth bucket beside
+integral-valued floats, counted and reported on the console and in the witness
+(<code>wall_clock_carved_out_fields</code> / <code>_by_file</code> / <code>_field_names</code>).</p>
+<p>453 fields across 97 witnesses; 40 witnesses were dirty ONLY because of timings.
+Buckets stay disjoint (deprecated-f64 carve-out 97 -> 91, the 6 being timings).</p>
+<p><strong>The finding worth keeping:</strong> an exact-name frozenset is MANDATORY here. The
+obvious regex /time|elapsed|wall|_sec$/ matches <code>y_times_chi</code> — 177 fields, the
+Frobenius pairing y_λ·χ_λ — because <code>_times_</code> is multiplication. A pattern-based
+carve-out would have excused the framework's central object from the precision
+gate. I wrote that regex first; the corpus caught it. All of those names are now
+self-test cases that must still count (24 -> 34 cases).</p>
+<h2>CORRECTION 2026-08-25 — my implementation was retracted; a sibling's is better</h2>
+<p>A sibling landed the same fix on main (<code>d9df357d69</code>, 42 fields in 19 witnesses)
+while PR #5783 was open. <strong>My 73-name frozenset is retracted, not merged.</strong></p>
+<p>Theirs derives from <code>qou_substrate.witness._EPHEMERAL_META_FIELDS</code> — the list
+that already DECLARES these names reserved for runtime metadata, guarded by
+<code>test_ephemeral_mask_sync</code>. That mask holds 9 names, 5 durations; they carve
+exactly those 5. It also fails CLOSED: an import error yields the empty set, so
+the gate gets stricter, never looser.</p>
+<p>Mine was hand-built from a corpus enumeration. Those 73 names are declared
+reserved <strong>nowhere</strong>, so carving them asserted on my own authority that
+<code>walltime_sec</code>, <code>rust_secs</code>, <code>time_sec</code> and 70 others are metadata — a wider
+claim than any canonical source supports, in a hand-kept list that decays.</p>
+<h2>FOLLOW-UP, properly scoped (the part still open)</h2>
+<p>Their 5 declared names cover <strong>42</strong> fields. The corpus carries <strong>~495</strong>
+timing-shaped float fields; the other ~411 sit under undeclared names —
+<code>walltime_sec</code> 99, <code>rust_secs</code> 46, <code>time_sec</code> 42, <code>compute_time_sec</code> 38,
+<code>wall_sec</code> 36, <code>solve_time_s</code> 33, and ~65 more.</p>
+<p><strong>The right home is <code>_EPHEMERAL_META_FIELDS</code> itself, not a second list in the
+audit.</strong> Extending a shared reserved-names mask is a wider change than this
+bean and belongs with the module owning the declaration.</p>
+<h2>THE GUARD THAT MUST SURVIVE ANY SUCH WIDENING</h2>
+<p>Six self-test cases landed (31 → 37). Measured: broadening the filter to
+<code>/time|wall|_sec|elapsed|dur/</code> matches <strong>84</strong> distinct names, of which <strong>19</strong>
+are physics or ratios, and excusing them removes <strong>361 real float64 fields</strong>
+from the gate — including <code>y_times_chi</code> (177) and <code>y_times_chi_abs</code> (93), the
+Frobenius pairing y_λ·χ_λ. <code>_times_</code> is MULTIPLICATION. The gate would stay
+green while excusing the framework's central object. I wrote that regex first
+and the corpus caught it.</p>
+<h2>CORRECTION 2026-08-25 (from qou-hhm3 / #5793) — the open follow-up above is a NO-OP as written</h2>
+<p>The "FOLLOW-UP, properly scoped" section says:</p>
+<blockquote>
+<p><strong>The right home is <code>_EPHEMERAL_META_FIELDS</code> itself, not a second list in
+the audit.</strong></p>
+</blockquote>
+<p>The <em>architectural</em> half of that is right and this correction does not dispute
+it — a shared reserved-names mask beats a hand-kept list, which is exactly why
+your implementation beat the sibling's 73-name frozenset. But as an
+INSTRUCTION to the next agent it does not work, and it fails silently.</p>
+<p><code>_ephemeral_timing_fields()</code> does not consume the mask. It filters it:</p>
+<pre><code>frozenset(n for n in _M if "dur" in n.lower() or "elapsed" in n.lower())
+</code></pre>
+<p>Measured on main <code>ac458da7a0</code>:</p>
+<pre><code>_EPHEMERAL_META_FIELDS : 9 names
+what the audit CARVES  : 5 names
+</code></pre>
+<p>None of the ~411 undeclared fields this bean lists would be carved by adding
+them to the mask: <code>walltime_sec</code> (99), <code>rust_secs</code> (46), <code>time_sec</code> (42),
+<code>compute_time_sec</code> (38), <code>wall_sec</code> (36), <code>solve_time_s</code> (33) — not one
+contains "dur" or "elapsed". An agent following this section would add ~70
+names, re-run the audit, see the counts unchanged, and get no error and no
+diff explaining why.</p>
+<p>I know because I wrote the same prescription on <code>qou-hhm3</code> for <code>wall_sec</code>, was
+about to implement it, and caught it only by reading <code>_ephemeral_timing_fields</code>
+before editing. Retracted in #5793.</p>
+<p><strong>So widening coverage needs BOTH halves</strong>: the name declared in the mask AND
+reachable by whatever selects from it here. Choosing how the second half works
+is the actual open question — and it is not "broaden the substring test", which
+this bean's own guard section already refutes with the <code>y_times_chi</code> measurement
+(84 names matched, 19 physics, 361 real fields excused).</p>
+<p>One option, offered not urged: drop the substring logic and have the audit carve
+an explicit adjudicated subset of the mask. A name is then carved iff it is
+listed, <code>y_times_chi</code> can never match by accident, and the silent-no-op above
+becomes impossible because the audit's list is the thing you edit. That is a
+design change, it is yours to make or reject, and nothing here is blocked on it.</p>
+<p>The trap is now noted in <code>witness_raw_float64_audit.py</code> beside the filter, so
+it is visible where someone would hit it rather than only in this bean.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gap-9b FR frontier: producer→witness q₀ refactor (prereq) + H_{3A} Borromean FR driver (yfvb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yfvb",
+  "dcterms:title": "gap-9b FR frontier: producer→witness q₀ refactor (prereq) + H_{3A} Borromean FR driver",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:25:00Z",
+  "dcterms:modified": "2026-09-03T20:39:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yfvb--gap-9b-fr-frontier-producerwitness-q-refactor-prer.md"
+  },
+  "dcterms:description": "## Context (2026-07-06)\n\nThe Step-9b FR-projector compute is now **unblocked** — adding `litlfred/Clarabel.rs`\nto session scope cleared the metadata-time 403; the `pyhecke_native` wheel builds\n(`maturin build --no-default-features`, rug builds GMP/MPFR from source) and imports.\nRecipe + κ-leg formalization landed on PR #3404\n(`docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md`).\n\nTwo prerequisites remain before the **H_{3A} Borromean per-partition FR test** can\nproduce a *committable* result:\n\n### Prereq 1 — producer→witness q₀ refactor (the real blocker; bean `tnjb`-adjacent)\n`computations/substrate/q_parameter.py` re-exports the **proton-pinned**\n`qou_substrate.constants`, but the ~840 committed `computations/*.witness.json` are\n**muon-q₀ canonical** (q₀ = 1.10997859555733471…, in `q-pinning-50-digit.witness.json`).\nRe-running any producer in this sandbox drifts its witness proton-ward by ~11.5 ppb.\n\nA runtime wrapper that patches `q_parameter.Q/Q_INV/HA` was tried and **FAILED**\n(produced an 88× wrong B_MeV): q-derived constants (dim_q/[n]_q tables, χ caches, and\nmpf literals whose binary precision depends on dps-at-import) are baked at import time,\nso a post-import patch does not faithfully reproduce the canonical compute. The robust\nfix is to have producers **source q₀ (and q_inv, ℏ_q) from the q-pinning witness**\nrather than `q_parameter.Q`. Owner-gated (touches ~72 producers); scope formalize-first.\n\n### Prereq 2 — new H_{3A} Borromean FR driver (not turn-key)\nNo existing script runs `fr_pullback` over Borromean **atom words**. `fr_pullback_k3_test.py`\noperates on H_3 *knot* words (4_1/5_2/6_1) only. A new driver is needed:\nBorromean atom-word construction (A nucleons → 3A strands) → per-partition χ via\n`compute_atom_chi_rust` / `pyhecke_native` → fr_pullback weight redistribution → vs B_AME.\nA ≤ 4 cheap; A ≥ 5 hours. Author per `compute-author` skill (algebraic preflight,\ncross-checks).\n\n### What is already validated (does NOT need redoing)\n- Compute unblocked (wheel builds + imports).\n- k3 FR result is scientifically sound (partial FR support: 4_1 best 1.55×, paper's\n  6_1 NOT best) — the variance ratios are q₀-insensitive at the 11.5 ppb level.\n  **AMENDED 2026-09-05 (qou-9b50): that line is family-relative and must not be\n  read as a knot identification.** \"4_1 best 1.55×\" is the ranking under the\n  textbook weight w_λ = dim_q²/[n]_q!. The k=3 ranking is NOT weight-family-\n  invariant: dim_q²/[n]_q! ranks 4_1 best; the self-normalised dim_q²/Σ_μ dim_q²\n  ranks 6_1 best (so \"paper's 6_1 NOT best\" reverses under it); the Molien weight\n  f^λ q^{−κ_λ} dim_q(λ)/[n]_q! ranks 5_2 best; and under y_λ the depth-3 stratum\n  is identically zero (SU(N) row cap), so the test is vacuous. Which family Φ_k\n  requires is OPEN (qou-oots). The q₀-insensitivity claim is unaffected — it is a\n  statement about the anchor, not the weight.\n  Ref: docs/audits/2026-09-05-phi-k-weight-family.md,\n       docs/audits/2026-09-05-k3-weight-family-labelling.md\n- κ-leg asymptote formalized sorry-free (`QOU/Mass/KappaWritheAsymptote.lean`, PR #3404).\n\n**Order:** do Prereq 1 (owner sign-off) → Prereq 2 driver → run A≤4 → commit muon witness.\n\n## Investigation findings (2026-07-06) — de-risking Prereq 1\n\nDesign doc: `docs/audits/2026-07-06-q0-producer-muon-refactor-design.md`. Key traps found:\n\n- **The canonical q₀ matches NEITHER current code path.** Committed witnesses use\n  `q-pinning-50-digit.witness.json` q = 1.10997859555733471…; `q_at()` is proton\n  (…8275138), `q_muon_at()` is a *different* muon closed form (…5541806, differs at\n  digit ~11). **The witness is the only faithful source — do NOT recompute via q_muon_at.**\n- **Closure trap:** `q_int`/`log_q`/`q_int_err` close over `qou_substrate.constants`'\n  proton globals; a `q_parameter.Q` override does NOT fix them (13 scripts use `q_int`).\n  The override must re-define these too.\n- **≥22-constant family** (f64 + `_MP` + `Q_50_DIGIT_STR`) must be re-derived consistently;\n  a partial patch gave an 88× B_MeV error.\n- **`mass_at_3A_proper`** is a second choke point (re-exports Q).\n\n**Merge gate:** requires a full re-run+diff sweep of ALL producers vs committed witnesses\n(provenance-drift-filtered) — NOT sample-validatable; a missed constant silently corrupts\nthe canonical layer. Focused-session task with the harness in the design doc.\n\n\n## CLOSE-OUT 2026-09-03 (arc update)\n\nClosed as **superseded**, not delivered-in-full. Both legs resolved, neither\nby this bean finishing its original scope.\n\n**Leg 1 — producer/witness q0 refactor (the ~72-producer prereq): DISSOLVED.**\nload_q_50dps() flipped to the proton default on 2026-08-22 (bean qou-dkm2), so\n'witness q0' and 'runtime proton q' are now the same anchor and the\ninconsistency this leg existed to fix no longer exists. The bean's Prereq-1\nfinding (committed atom-chi caches sat at the runtime proton q) was TRUE when\nmeasured 2026-07-06 and is preserved as dated historical data in the driver's\nwitness. Its assertion committed_atomchi_is_proton_q was RETIRED today: its\nsecond clause (visible drift at the witness q0) can no longer be satisfied by\nany input, so it could only ever FAIL. The broader migration continues under\nqou-1c4y / qou-6p3b.\n\n**Leg 2 — H_3A Borromean FR driver: RAN, refuted-(a), now ABSORBED.**\nThe beta_Bor FR proxy trimmed the light-series spread only 1.190 -> 1.142 and\nlost to the 4_1 proxy (1.1355), so 'the nucleon's own knot supplies the weight'\nfailed on its own terms. Stronger later work subsumes it: the per-lambda\nDelta_lambda VALUE was proved 2026-08-02 (sorry-free), and the 2026-08-30\ncheat-sheet banner relocates the gate to the assembly functional — no per-block\nweight can turn an intensive quantity into an extensive one.\n\n**Why this sat in-progress for two months:** the deliverables were committed to\nclaude/cheat-sheet-derivation-gaps-0ykco4 AFTER PR #3440 merged, stranding four\ncommits (tip 3409f9df39) that never reached main. Restored today, with\nsupersession banners.\n\n**Live residue, tracked separately:** the balanced-convention normalization\nfinding (dim_q^2/[n]_q! is not a probability measure; c_n up to 1.517 at H_12),\nstill unregistered in the trace-convention registry."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/yfvb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>gap-9b FR frontier: producer→witness q₀ refactor (prereq) + H_{3A} Borromean FR driver</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yfvb--gap-9b-fr-frontier-producerwitness-q-refactor-prer.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/yfvb--gap-9b-fr-frontier-producerwitness-q-refactor-prer.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>yfvb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-06T04:25:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T20:39:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context (2026-07-06)</h2>
+<p>The Step-9b FR-projector compute is now <strong>unblocked</strong> — adding <code>litlfred/Clarabel.rs</code>
+to session scope cleared the metadata-time 403; the <code>pyhecke_native</code> wheel builds
+(<code>maturin build --no-default-features</code>, rug builds GMP/MPFR from source) and imports.
+Recipe + κ-leg formalization landed on PR #3404
+(<code>docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md</code>).</p>
+<p>Two prerequisites remain before the <strong>H_{3A} Borromean per-partition FR test</strong> can
+produce a <em>committable</em> result:</p>
+<h3>Prereq 1 — producer→witness q₀ refactor (the real blocker; bean <code>tnjb</code>-adjacent)</h3>
+<p><code>computations/substrate/q_parameter.py</code> re-exports the <strong>proton-pinned</strong>
+<code>qou_substrate.constants</code>, but the ~840 committed <code>computations/*.witness.json</code> are
+<strong>muon-q₀ canonical</strong> (q₀ = 1.10997859555733471…, in <code>q-pinning-50-digit.witness.json</code>).
+Re-running any producer in this sandbox drifts its witness proton-ward by ~11.5 ppb.</p>
+<p>A runtime wrapper that patches <code>q_parameter.Q/Q_INV/HA</code> was tried and <strong>FAILED</strong>
+(produced an 88× wrong B_MeV): q-derived constants (dim_q/[n]_q tables, χ caches, and
+mpf literals whose binary precision depends on dps-at-import) are baked at import time,
+so a post-import patch does not faithfully reproduce the canonical compute. The robust
+fix is to have producers <strong>source q₀ (and q_inv, ℏ_q) from the q-pinning witness</strong>
+rather than <code>q_parameter.Q</code>. Owner-gated (touches ~72 producers); scope formalize-first.</p>
+<h3>Prereq 2 — new H_{3A} Borromean FR driver (not turn-key)</h3>
+<p>No existing script runs <code>fr_pullback</code> over Borromean <strong>atom words</strong>. <code>fr_pullback_k3_test.py</code>
+operates on H_3 <em>knot</em> words (4_1/5_2/6_1) only. A new driver is needed:
+Borromean atom-word construction (A nucleons → 3A strands) → per-partition χ via
+<code>compute_atom_chi_rust</code> / <code>pyhecke_native</code> → fr_pullback weight redistribution → vs B_AME.
+A ≤ 4 cheap; A ≥ 5 hours. Author per <code>compute-author</code> skill (algebraic preflight,
+cross-checks).</p>
+<h3>What is already validated (does NOT need redoing)</h3>
+<ul>
+<li>Compute unblocked (wheel builds + imports).</li>
+<li>k3 FR result is scientifically sound (partial FR support: 4_1 best 1.55×, paper's
+6_1 NOT best) — the variance ratios are q₀-insensitive at the 11.5 ppb level.
+<strong>AMENDED 2026-09-05 (qou-9b50): that line is family-relative and must not be
+read as a knot identification.</strong> "4_1 best 1.55×" is the ranking under the
+textbook weight w_λ = dim_q²/[n]_q!. The k=3 ranking is NOT weight-family-
+invariant: dim_q²/[n]_q! ranks 4_1 best; the self-normalised dim_q²/Σ_μ dim_q²
+ranks 6_1 best (so "paper's 6_1 NOT best" reverses under it); the Molien weight
+f^λ q^{−κ_λ} dim_q(λ)/[n]_q! ranks 5_2 best; and under y_λ the depth-3 stratum
+is identically zero (SU(N) row cap), so the test is vacuous. Which family Φ_k
+requires is OPEN (qou-oots). The q₀-insensitivity claim is unaffected — it is a
+statement about the anchor, not the weight.
+Ref: docs/audits/2026-09-05-phi-k-weight-family.md,
+docs/audits/2026-09-05-k3-weight-family-labelling.md</li>
+<li>κ-leg asymptote formalized sorry-free (<code>QOU/Mass/KappaWritheAsymptote.lean</code>, PR #3404).</li>
+</ul>
+<p><strong>Order:</strong> do Prereq 1 (owner sign-off) → Prereq 2 driver → run A≤4 → commit muon witness.</p>
+<h2>Investigation findings (2026-07-06) — de-risking Prereq 1</h2>
+<p>Design doc: <code>docs/audits/2026-07-06-q0-producer-muon-refactor-design.md</code>. Key traps found:</p>
+<ul>
+<li><strong>The canonical q₀ matches NEITHER current code path.</strong> Committed witnesses use
+<code>q-pinning-50-digit.witness.json</code> q = 1.10997859555733471…; <code>q_at()</code> is proton
+(…8275138), <code>q_muon_at()</code> is a <em>different</em> muon closed form (…5541806, differs at
+digit ~11). <strong>The witness is the only faithful source — do NOT recompute via q_muon_at.</strong></li>
+<li><strong>Closure trap:</strong> <code>q_int</code>/<code>log_q</code>/<code>q_int_err</code> close over <code>qou_substrate.constants</code>'
+proton globals; a <code>q_parameter.Q</code> override does NOT fix them (13 scripts use <code>q_int</code>).
+The override must re-define these too.</li>
+<li><strong>≥22-constant family</strong> (f64 + <code>_MP</code> + <code>Q_50_DIGIT_STR</code>) must be re-derived consistently;
+a partial patch gave an 88× B_MeV error.</li>
+<li><strong><code>mass_at_3A_proper</code></strong> is a second choke point (re-exports Q).</li>
+</ul>
+<p><strong>Merge gate:</strong> requires a full re-run+diff sweep of ALL producers vs committed witnesses
+(provenance-drift-filtered) — NOT sample-validatable; a missed constant silently corrupts
+the canonical layer. Focused-session task with the harness in the design doc.</p>
+<h2>CLOSE-OUT 2026-09-03 (arc update)</h2>
+<p>Closed as <strong>superseded</strong>, not delivered-in-full. Both legs resolved, neither
+by this bean finishing its original scope.</p>
+<p><strong>Leg 1 — producer/witness q0 refactor (the ~72-producer prereq): DISSOLVED.</strong>
+load_q_50dps() flipped to the proton default on 2026-08-22 (bean qou-dkm2), so
+'witness q0' and 'runtime proton q' are now the same anchor and the
+inconsistency this leg existed to fix no longer exists. The bean's Prereq-1
+finding (committed atom-chi caches sat at the runtime proton q) was TRUE when
+measured 2026-07-06 and is preserved as dated historical data in the driver's
+witness. Its assertion committed_atomchi_is_proton_q was RETIRED today: its
+second clause (visible drift at the witness q0) can no longer be satisfied by
+any input, so it could only ever FAIL. The broader migration continues under
+qou-1c4y / qou-6p3b.</p>
+<p><strong>Leg 2 — H_3A Borromean FR driver: RAN, refuted-(a), now ABSORBED.</strong>
+The beta_Bor FR proxy trimmed the light-series spread only 1.190 -> 1.142 and
+lost to the 4_1 proxy (1.1355), so 'the nucleon's own knot supplies the weight'
+failed on its own terms. Stronger later work subsumes it: the per-lambda
+Delta_lambda VALUE was proved 2026-08-02 (sorry-free), and the 2026-08-30
+cheat-sheet banner relocates the gate to the assembly functional — no per-block
+weight can turn an intensive quantity into an extensive one.</p>
+<p><strong>Why this sat in-progress for two months:</strong> the deliverables were committed to
+claude/cheat-sheet-derivation-gaps-0ykco4 AFTER PR #3440 merged, stranding four
+commits (tip 3409f9df39) that never reached main. Restored today, with
+supersession banners.</p>
+<p><strong>Live residue, tracked separately:</strong> the balanced-convention normalization
+finding (dim_q^2/[n]_q! is not a probability measure; c_n up to 1.517 at H_12),
+still unregistered in the trace-convention registry.</p>
+
+</section>
+</body>
+</html>

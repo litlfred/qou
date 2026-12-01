@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hlp5",
+  "dcterms:title": "Pre-existing RED: raw-float64 ratchet (new_not_baselined=4) + 2 stale q0 audit witnesses on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:28:22Z",
+  "dcterms:modified": "2026-11-24T11:20:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hlp5--pre-existing-red-raw-float64-ratchet-new-not-basel.md"
+  },
+  "dcterms:description": "## Found 2026-08-14 (side finding of PR #5022 / bean qou-u5l3) — NOT caused by that PR\n\n`bash scripts/precision-gates.sh` on a **clean tree** (stash-verified, no local\nedits) reports:\n\n    ADVISORY (not gating): no-free-parameter cert\n    RED: raw-float64 ratchet\n\nSo the ratchet is red on `main` independently of any branch work. Regenerating\nthe audits shows real COUNT movement against the committed copies:\n\n  witness-raw-float64-audit.witness.json\n      dirty_witnesses      1572 -> 1575\n      total_fields       536570 -> 536585\n      new_not_baselined       0 -> 4      <-- this is the RED\n      drained_files           0 -> 2\n\n  q0-value-drift-audit.witness.json\n      STALE                 320 -> 318\n      proton-pin            745 -> 749\n      canonical             616 -> 614\n      (also: q0 value string 50 -> 68 digits; ppb_vs_canonical 4.17e-41 -> 0.0)\n\n`new_not_baselined = 4` means four witnesses carry raw float64 that is in no\nbaseline. Per AGENTS.md the fix is AT THE PRODUCER — carry the value as\n`mpmath.mpf` from source and serialize with `_precision.fmt`. Do NOT add them to\n`raw-float64-baseline.json` and do NOT `--rebaseline`; baselines drain, never\ngrow. `drained_files = 2` is the good direction and should be committed once the\n4 are fixed.\n\nWHY NOT FIXED IN #5022: (a) out of that PR's scope (a c_3 registry adjudication),\n(b) the sandbox there lacked numpy/scipy/sympy/clarabel — visible as the\ndependency list SHRINKING in the regenerated\n`q0-anchor-consistency-audit.witness.json` — so any witness regenerated there\nwould have been written under a degraded environment and could not be trusted.\nAll three regenerated witnesses were therefore REVERTED, not committed.\n\nNEXT: on a full-dependency environment, (1) re-run the two audits and confirm\nthe counts, (2) identify the 4 `new_not_baselined` witnesses, (3) fix each at\nits producer, (4) commit the regenerated audits naming which counts moved.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nVerified on origin/main (8ec51e68547): stale q0/provenance audit witnesses refreshed in full-dependency environment in 426749c2733 and live witness_raw_float64_audit.py exits 0 with new_not_baselined = 0 and REGRESSED = 0."
+}

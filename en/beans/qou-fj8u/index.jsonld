@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fj8u",
+  "dcterms:title": "PROVE(lean): numSYT_mul_hookProduct — theorem numSYT_mul_hookProduct (μ : YoungDiagram) : numSYT μ * hookProduct μ = (μ.card).fa [cited sagan2001]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:03Z",
+  "dcterms:modified": "2026-10-04T15:22:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fj8u--provelean-numsyt-mul-hookproduct-theorem-numsyt-mu.md"
+  },
+  "dcterms:description": "**File:** `QOU/BraidKnot/StandardYoungTableau.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidKnot/StandardYoungTableau.lean\n\n### `numSYT_mul_hookProduct`  —  line 113  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem numSYT_mul_hookProduct (μ : YoungDiagram) : numSYT μ * hookProduct μ = (μ.card).factorial `\n- **Cited:** `[sagan2001]`\n  - [sagan2001] Sagan (2001), *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions* — (no DOI/URL)\n- **Tractability:** Hook-length formula numSYT·hookProduct = n!; Mathlib has no hook-length formula.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n\n## RE-TRIAGED 2026-08-31 — MATHLIB LACKS IT (true) BUT IT IS BUILDABLE IN-REPO — do not track upstream\n\nThe `Next step` line above (\"Infra-blocked: needs Mathlib theory that does not exist. Track\nupstream\") is one verdict that was stamped on fourteen beans in six seconds, and is wrong here.\nFull audit: `docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md`.\n\nThe absence claim is correct: Mathlib has no hook-length formula. The INFERENCE is what is\nwrong. The corpus already carries `YoungDiagram`, `StandardYoungTableau`, the branching rule\n(`numStandardYoungTableaux_branching`) and, since #6164, `upSum_eq`. `numSYT_bot` in the same\nfile is already proved properly.\n\n\"Track upstream\" tells the next agent to wait for something nobody is building. This is\nin-repo work -- substantial, but in-repo.\n\nThe original text is kept above, not deleted: the Tractability line is per-item and is accurate;\nonly the Next-step verdict is being corrected.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] numSYT_mul_hookProduct: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, which i"
+}

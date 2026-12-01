@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note (qou-xbs1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xbs1",
+  "dcterms:title": "BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T22:36:29Z",
+  "dcterms:modified": "2026-10-04T15:16:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xbs1--bib-referencests-is-never-typechecked-so-a-duplica.md"
+  },
+  "dcterms:description": "## The defect, and how it was found\n\n`content/schema/references.ts` entry `yekutieli2008` (on `origin/main`,\nlines 1295-1296 before this fix) carried **two `note:` keys**:\n\n```ts\n    note: \"arXiv:0801.3233\",\n    note: \"PDF library/arxiv-0801.3233v4/0801.3233v4.pdf (ingested 2026-09-05, owner upload 8a730706). …\",\n```\n\nIn a JS/TS object literal the second wins, so the first was discarded at\nload. Verified, not assumed: `getRef(\"yekutieli2008\").note` returned the\nlong provenance string with no arXiv id in front.\n\n**It is reader-visible.** `export-bibtex.ts:236` emits `note` straight into\nBibTeX, so the printed bibliography for this entry carried a\n~400-character provenance paragraph — an ingest date, an owner upload id,\nand a bean number — in place of `arXiv:0801.3233`.\n\nFound by accident: `folio-assistant`'s `tsc --noEmit` picked the file up\nthrough the gitignored symlinks `content/schema/references.ts` and\n`schemas/references.ts` (`.gitignore:57`, `:69`) and reported **TS1117 —\n\"An object literal cannot have multiple properties with the same name\"**.\nNothing in qou's own gates reports it.\n\n## Why nothing caught it\n\n- **`validate-references.ts:101` passes by accident.** It asks\n  `entry.note?.toLowerCase().includes(\"arxiv\")` — and the *surviving* note\n  happens to contain \"arXiv:0905.0488\" and the string \"arxiv\" in a path. So\n  the one check that reads this field was satisfied by a different arXiv id\n  than the one that was lost.\n- **No typecheck runs over `content/schema/`.** TypeScript diagnoses this\n  class exactly (TS1117, compile-time, zero false positives) and is never\n  invoked on it here.\n\n## Scope — measured, not estimated\n\n`yekutieli2008` is the **only** entry in the file with a duplicated\ntop-level key. Measured by brace-depth scan over every `ref({ … })` block:\n1 of them, 1 duplicated key. So this is a single-instance fix, not a drain.\n\n## Fixed\n\nBoth facts kept, arXiv id first, matching the convention of the other **94**\nentries whose note is an arXiv id. Corpus-derived (AGENTS.md exemption 2):\nthe entry's own `library.arxiv: \"0801.3233v4\"` and `URL` already fix the\nvalue, and the 94 siblings fix the placement.\n\n## Open — the gate, which is what actually matters\n\nThe fix removes the instance; nothing stops the next one. Options, none\nenacted (§ASK THE OWNER):\n\n1. **Add `content/schema/` to a qou typecheck gate.** Catches TS1117 and\n   every other type error in the bibliography. Cost: a new gate and whatever\n   pre-existing errors it surfaces on first run — unmeasured.\n2. **Add a duplicate-key check to `validate-bib.ts`.** Narrow, cheap, no new\n   tooling; catches only this class.\n3. **Nothing.** The instance is fixed; the class recurs silently the next\n   time an ingest run appends a `note` to an entry that has one. Given ingest\n   *does* append notes (this one is dated 2026-09-05), this is the likely\n   recurrence path.\n\nRecommendation (judgement, not a finding): **2**. It is the cheap one, it\nlives where bibliography rules already live, and it needs no answer to the\nquestion option 1 opens."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xbs1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xbs1--bib-referencests-is-never-typechecked-so-a-duplica.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xbs1--bib-referencests-is-never-typechecked-so-a-duplica.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xbs1</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-15T22:36:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:16:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect, and how it was found</h2>
+<p><code>content/schema/references.ts</code> entry <code>yekutieli2008</code> (on <code>origin/main</code>,
+lines 1295-1296 before this fix) carried <strong>two <code>note:</code> keys</strong>:</p>
+<pre><code class="language-ts">    note: "arXiv:0801.3233",
+    note: "PDF library/arxiv-0801.3233v4/0801.3233v4.pdf (ingested 2026-09-05, owner upload 8a730706). …",
+</code></pre>
+<p>In a JS/TS object literal the second wins, so the first was discarded at
+load. Verified, not assumed: <code>getRef("yekutieli2008").note</code> returned the
+long provenance string with no arXiv id in front.</p>
+<p><strong>It is reader-visible.</strong> <code>export-bibtex.ts:236</code> emits <code>note</code> straight into
+BibTeX, so the printed bibliography for this entry carried a
+~400-character provenance paragraph — an ingest date, an owner upload id,
+and a bean number — in place of <code>arXiv:0801.3233</code>.</p>
+<p>Found by accident: <code>folio-assistant</code>'s <code>tsc --noEmit</code> picked the file up
+through the gitignored symlinks <code>content/schema/references.ts</code> and
+<code>schemas/references.ts</code> (<code>.gitignore:57</code>, <code>:69</code>) and reported <strong>TS1117 —
+"An object literal cannot have multiple properties with the same name"</strong>.
+Nothing in qou's own gates reports it.</p>
+<h2>Why nothing caught it</h2>
+<ul>
+<li><strong><code>validate-references.ts:101</code> passes by accident.</strong> It asks
+<code>entry.note?.toLowerCase().includes("arxiv")</code> — and the <em>surviving</em> note
+happens to contain "arXiv:0905.0488" and the string "arxiv" in a path. So
+the one check that reads this field was satisfied by a different arXiv id
+than the one that was lost.</li>
+<li><strong>No typecheck runs over <code>content/schema/</code>.</strong> TypeScript diagnoses this
+class exactly (TS1117, compile-time, zero false positives) and is never
+invoked on it here.</li>
+</ul>
+<h2>Scope — measured, not estimated</h2>
+<p><code>yekutieli2008</code> is the <strong>only</strong> entry in the file with a duplicated
+top-level key. Measured by brace-depth scan over every <code>ref({ … })</code> block:
+1 of them, 1 duplicated key. So this is a single-instance fix, not a drain.</p>
+<h2>Fixed</h2>
+<p>Both facts kept, arXiv id first, matching the convention of the other <strong>94</strong>
+entries whose note is an arXiv id. Corpus-derived (AGENTS.md exemption 2):
+the entry's own <code>library.arxiv: "0801.3233v4"</code> and <code>URL</code> already fix the
+value, and the 94 siblings fix the placement.</p>
+<h2>Open — the gate, which is what actually matters</h2>
+<p>The fix removes the instance; nothing stops the next one. Options, none
+enacted (§ASK THE OWNER):</p>
+<ol>
+<li><strong>Add <code>content/schema/</code> to a qou typecheck gate.</strong> Catches TS1117 and
+every other type error in the bibliography. Cost: a new gate and whatever
+pre-existing errors it surfaces on first run — unmeasured.</li>
+<li><strong>Add a duplicate-key check to <code>validate-bib.ts</code>.</strong> Narrow, cheap, no new
+tooling; catches only this class.</li>
+<li><strong>Nothing.</strong> The instance is fixed; the class recurs silently the next
+time an ingest run appends a <code>note</code> to an entry that has one. Given ingest
+<em>does</em> append notes (this one is dated 2026-09-05), this is the likely
+recurrence path.</li>
+</ol>
+<p>Recommendation (judgement, not a finding): <strong>2</strong>. It is the cheap one, it
+lives where bibliography rules already live, and it needs no answer to the
+question option 1 opens.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wigner coefficient's menu is a singleton: (2,2) is the only partition of 4 with content sum zero (qou-ld2a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ld2a",
+  "dcterms:title": "The Wigner coefficient's menu is a singleton: (2,2) is the only partition of 4 with content sum zero",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T12:56:37Z",
+  "dcterms:modified": "2026-09-05T13:02:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ld2a--the-wigner-coefficients-menu-is-a-singleton-22-is.md"
+  },
+  "dcterms:description": "Branch `claude/q407-self-assuming-projections-2026-08-21`. Answers `qou-w06d`'s\nsuccessor: **is `(2,2)` alone enough to reproduce the Wigner term?**\n\n## For the IMPLEMENTED term the question does not arise\n\n`derived-mass-formula-light-isotopes.md` already uses `(2,2)` alone:\n\n    Delta_W = -m_e . H_q((2,2)) . min(Z,N)/A\n\nso the row cap leaves it untouched. **What carries `(3,1,1)` is the `T(T+1)/A`\nform in `unified-iterative-correction-proof.md`**, whose `k = 5` half is now\nknown to price nothing (`qou-w06d`). That block should be re-stated over `k = 4`\nalone, or its `k = 5` term dropped. Recorded as the concrete follow-up.\n\n## 🛑 THE NUMBER IS NOT THE RESULT, AND THE CORPUS SAID SO FIRST\n\n`m_e . H_q((2,2)) = m_e [3]_q [2]_q^2 = 6.289300` MeV against an empirically\nextracted `Delta_W ~ 6.3` MeV (Satula-Nazarewicz 1997) — 0.17 %. **Already in\nthe corpus** (`pn-bond-cannot-be-extremal.md:64` records 6.2894), so it is not\nnew, and the QA note on `mass-formula-regime-switching-table1-data` already\njudged the whole family correctly:\n\n> \"seven coefficients each written as a short product of q-integers drawn from a\n> large menu, agreeing with known LDM values at the 1-6 % level, **is the shape a\n> fit takes**; nothing in the table or its parent derives which product goes with\n> which coefficient\"\n\nThat objection is right and is not answered by a good number.\n\n## WHAT IS NEW: on this row the menu has ONE item\n\n`mass-coefficient-shadow-price-proof.md`'s own rule classifies by content sum —\n`c > 0` volume, **`c = 0` isospin-type `T(T+1)/A^p`**, `c < 0` charge. The\nWigner energy is T=0 isoscalar pn pairing, a QUARTET correlation, so `n = 4`.\nAt that level:\n\n| lambda | c | class |\n|---|---:|---|\n| (4) | 6 | volume |\n| (3,1) | 2 | volume |\n| **(2,2)** | **0** | **ISOSPIN — the only one** |\n| (2,1,1) | -2 | charge |\n| (1,1,1,1) | -6 | charge |\n\nSay \"isospin-type\" and \"quartet\" and the partition is **forced**, with no\nfreedom left to fit. **That is exactly the derivation the fit-shape objection\nasks for, on this one row.** It is one row of seven; the objection stands for\nthe other six and nothing here touches them.\n\n## And the row cap empties the class above n = 4\n\n`c = 0 AND ell <= 2` is a singleton at n = 1, 3, 4 and **empty at every\nn >= 5** (checked to n = 14). So convention D allows exactly three isospin-type\ncontributions, and only `(2,2)` sits at the quartet level. Measured alongside:\nevery `c = 0` shape found is self-conjugate — reported as a measurement to\nn = 14, not proved (`c(lambda') = -c(lambda)` gives one direction; the converse\nis observed).\n\n## Artifacts\n\n`QOU/Hecke/IsospinClassSingleton.lean`, registered in `QOU.lean`: 5 decls, all\nby `decide` and **depending on NO axioms at all**. `lean`-direct exit 0.\n`computations/qbeta/qbeta_isospin_class_singleton_probe.py` (7/7, 40 dps).\n\n**The division stated rather than hidden:** the Lean proves the content sums and\nuniqueness *within an explicit list*; that the list is all of the partitions of 4\nis the standard `p(4) = 5`, verified in the probe rather than in Lean —\nformalising partition enumeration over `Nat.Partition` is disproportionate here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ld2a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The Wigner coefficient's menu is a singleton: (2,2) is the only partition of 4 with content sum zero</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ld2a--the-wigner-coefficients-menu-is-a-singleton-22-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ld2a--the-wigner-coefficients-menu-is-a-singleton-22-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ld2a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T12:56:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T13:02:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>. Answers <code>qou-w06d</code>'s
+successor: <strong>is <code>(2,2)</code> alone enough to reproduce the Wigner term?</strong></p>
+<h2>For the IMPLEMENTED term the question does not arise</h2>
+<p><code>derived-mass-formula-light-isotopes.md</code> already uses <code>(2,2)</code> alone:</p>
+<pre><code>Delta_W = -m_e . H_q((2,2)) . min(Z,N)/A
+</code></pre>
+<p>so the row cap leaves it untouched. <strong>What carries <code>(3,1,1)</code> is the <code>T(T+1)/A</code>
+form in <code>unified-iterative-correction-proof.md</code></strong>, whose <code>k = 5</code> half is now
+known to price nothing (<code>qou-w06d</code>). That block should be re-stated over <code>k = 4</code>
+alone, or its <code>k = 5</code> term dropped. Recorded as the concrete follow-up.</p>
+<h2>🛑 THE NUMBER IS NOT THE RESULT, AND THE CORPUS SAID SO FIRST</h2>
+<p><code>m_e . H_q((2,2)) = m_e [3]_q [2]_q^2 = 6.289300</code> MeV against an empirically
+extracted <code>Delta_W ~ 6.3</code> MeV (Satula-Nazarewicz 1997) — 0.17 %. <strong>Already in
+the corpus</strong> (<code>pn-bond-cannot-be-extremal.md:64</code> records 6.2894), so it is not
+new, and the QA note on <code>mass-formula-regime-switching-table1-data</code> already
+judged the whole family correctly:</p>
+<blockquote>
+<p>"seven coefficients each written as a short product of q-integers drawn from a
+large menu, agreeing with known LDM values at the 1-6 % level, <strong>is the shape a
+fit takes</strong>; nothing in the table or its parent derives which product goes with
+which coefficient"</p>
+</blockquote>
+<p>That objection is right and is not answered by a good number.</p>
+<h2>WHAT IS NEW: on this row the menu has ONE item</h2>
+<p><code>mass-coefficient-shadow-price-proof.md</code>'s own rule classifies by content sum —
+<code>c > 0</code> volume, <strong><code>c = 0</code> isospin-type <code>T(T+1)/A^p</code></strong>, <code>c &#x3C; 0</code> charge. The
+Wigner energy is T=0 isoscalar pn pairing, a QUARTET correlation, so <code>n = 4</code>.
+At that level:</p>
+<table>
+<thead>
+<tr>
+<th>lambda</th>
+<th align="right">c</th>
+<th>class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(4)</td>
+<td align="right">6</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>(3,1)</td>
+<td align="right">2</td>
+<td>volume</td>
+</tr>
+<tr>
+<td><strong>(2,2)</strong></td>
+<td align="right"><strong>0</strong></td>
+<td><strong>ISOSPIN — the only one</strong></td>
+</tr>
+<tr>
+<td>(2,1,1)</td>
+<td align="right">-2</td>
+<td>charge</td>
+</tr>
+<tr>
+<td>(1,1,1,1)</td>
+<td align="right">-6</td>
+<td>charge</td>
+</tr>
+</tbody>
+</table>
+<p>Say "isospin-type" and "quartet" and the partition is <strong>forced</strong>, with no
+freedom left to fit. <strong>That is exactly the derivation the fit-shape objection
+asks for, on this one row.</strong> It is one row of seven; the objection stands for
+the other six and nothing here touches them.</p>
+<h2>And the row cap empties the class above n = 4</h2>
+<p><code>c = 0 AND ell &#x3C;= 2</code> is a singleton at n = 1, 3, 4 and <strong>empty at every
+n >= 5</strong> (checked to n = 14). So convention D allows exactly three isospin-type
+contributions, and only <code>(2,2)</code> sits at the quartet level. Measured alongside:
+every <code>c = 0</code> shape found is self-conjugate — reported as a measurement to
+n = 14, not proved (<code>c(lambda') = -c(lambda)</code> gives one direction; the converse
+is observed).</p>
+<h2>Artifacts</h2>
+<p><code>QOU/Hecke/IsospinClassSingleton.lean</code>, registered in <code>QOU.lean</code>: 5 decls, all
+by <code>decide</code> and <strong>depending on NO axioms at all</strong>. <code>lean</code>-direct exit 0.
+<code>computations/qbeta/qbeta_isospin_class_singleton_probe.py</code> (7/7, 40 dps).</p>
+<p><strong>The division stated rather than hidden:</strong> the Lean proves the content sums and
+uniqueness <em>within an explicit list</em>; that the list is all of the partitions of 4
+is the standard <code>p(4) = 5</code>, verified in the probe rather than in Lean —
+formalising partition enumeration over <code>Nat.Partition</code> is disproportionate here.</p>
+
+</section>
+</body>
+</html>

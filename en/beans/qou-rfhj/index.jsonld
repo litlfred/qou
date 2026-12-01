@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rfhj",
+  "dcterms:title": "STALE PREMISE: he4 Omega2 probe docstring says A=3 P<0 'NO flip vs A=2'; both committed and fresh triton witnesses say sign=+1, sign_flip_vs_A2=True",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-08T06:44:54Z",
+  "dcterms:modified": "2026-09-14T08:08:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9c80/",
+    "dcterms:identifier": "qou-9c80",
+    "dcterms:title": "Session: stalled-agent takeover round 3 — ratchet false stop, paper-tree olean gap, 4He Ω₂, far-commutativity port"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rfhj--stale-premise-he4-omega2-probe-docstring-says-a3-p.md"
+  },
+  "dcterms:description": "## Measured 2026-09-08\n\n`he4_magnus_omega2_sign_sparse_probe.py` docstring:\n\n    A=3 (triton_magnus_omega2_sign_probe.py, PR #6107): P<0 — NO flip vs A=2. The\n         simple \"negative→positive at A≥3\" reading fails at the triton.\n    A=4 (this probe...): does P(A=4) continue the negative run, or does the sign\n         finally move at the alpha particle?\n\nBoth the COMMITTED and a FRESH 30/30 run of the triton probe report:\n\n    P_total      = 2.470192708298933...   P_total_sign = +1\n    A2_P_total_sign = -1                  sign_flip_vs_A2 = True\n    [verdict] SIGN FLIP CONFIRMED — P(A=3) is POSITIVE while P(A=2) was NEGATIVE.\n\nSo the flip happens at A=3, not \"fails at the triton\". The he4 probe's framing\nquestion (\"does A=4 continue the negative run\") is built on the stale premise:\nthere is no negative run past A=2 to continue. The live question is whether A=4\nSTAYS positive or flips back.\n\nCorroboration: the he4 probe's own gate2 reproduces the committed triton datum\nas `sparse P_total = 2.4701927083 ... sign sparse=+1 committed=+1`. The probe\ntherefore CONTRADICTS ITS OWN DOCSTRING at run time, in its own output.\n\n## Fix deferred, deliberately\n\nThe he4 probe is mid-run and its checkpoint is source-blind (qou-z3q9), so\nediting the file risks a later resume mixing code versions. Docstring-only edits\ncannot move a number, but the hazard is exactly the one qou-z3q9 documents, so\nthe edit waits for 77/77 rather than relying on \"it's only a comment\".\n\n\n## RESOLVED 2026-09-11 — and the premise had reached the GENERATED VERDICT\n\nNot just the docstring. Both verdict branches hardcoded \"A=2 and A=3 were both\nnegative\", so the A=4 run emitted, beside its own printed `A2=-1 A3=+1 A4=+1`:\n\n  \"NO MOVE — P(A=4) has the SAME sign as A=2 and A=3 (all positive; A2=-1 ...)\n   the 'flips positive at A>=3' reading fails not just at the triton but at He4 too\"\n\nThree errors: A=2 does not share the sign; they are not all positive (contradicted\ninside the same string); and A=3,A=4 both positive CONFIRMS \"flips positive at\nA>=3\" rather than failing it. The comparison logic was always right\n(flip = P_sign != a3_sign) — only the prose asserted an unchecked claim about A=2.\nVerdict now derived from the measured signs; docstring corrected with the measured\nA=3 value and the A=4 result.\n\n## CLOSED 2026-09-14 — verified on main, status was the only thing left open\n\nThe body has said RESOLVED since 2026-09-11; the `status:` field never moved.\nVerified before closing, not taken on the body's word:\n\n  dee94bf5bf  fix(qou-rfhj, qou-z3q9): derive the verdict from measured signs,\n              stop reporting an absence as zero, stamp both caches on source\n\nis an ancestor of origin/main, and the only surviving mention of the stale\npremise in computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py is a\ncomment DESCRIBING the fix (line 14: 'which asserted \"A=2 and A=3 were both\nnegative\" without checking. Fixed').\n\nRule 13a checked: the subject is a stale docstring and a hardcoded verdict\nstring — mechanical, no conjecture is being closed."
+}

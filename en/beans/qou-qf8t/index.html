@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOOL: does the projected class field's TYPE equal the theorem's conclusion (the computable half of the 3b-cond reading) (qou-qf8t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qf8t",
+  "dcterms:title": "TOOL: does the projected class field's TYPE equal the theorem's conclusion (the computable half of the 3b-cond reading)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T11:12:58Z",
+  "dcterms:modified": "2026-08-30T11:29:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qf8t--tool-does-the-projected-class-fields-type-equal-th.md"
+  },
+  "dcterms:description": "## Candidate 2 measured and REFUTED — and it explains candidate 1\n\nHypothesis: AGENTS.md §3b-cond rule 5 states both forms — degenerate is *\"the\nclass carries the block's own conclusion as a field\"* (read out ONE field);\nsanctioned is *\"carry the two directions of an iff as hypotheses, derive it by\n`Iff.intro`\"* (compose TWO OR MORE). So the count of distinct local field\nprojections should discriminate.\n\nMeasured, same 297 theorems / 18 modules / 29 ledger verdicts as `qou-eqt3`:\n\n    legit   (false alarm)  n=11   1 projection × 11   — ALL of them\n    genuine (real defect)  n=18   1 ×15,  2 ×1,  5 ×2\n\n**Every single `legit` reads exactly one field, and so do 15 of 18 `genuine`.**\nThe premise is false: composition does not occur in the `legit` population at\nall. Best threshold 62 % = the always-flag baseline.\n\n## The pair is the result\n\nTwo independent structural proxies, both landing at exactly baseline, and the\nreason is now MEASURED rather than inferred: on every structural axis tried the\ntwo populations are IDENTICAL — one local field projection, few external\nconstants — and differ only in what that one field MEANS (a hypothesis of the\nclaim, or the claim itself).\n\nThat upgrades `valueOnlyProjects`'s own docstring from caveat to finding:\n*\"what separates the two is whether the class carries the conclusion or its\ninputs, and that is a reading, not a computation.\"* Two attempts to make it a\ncomputation have failed for the same measured reason.\n\n## The remaining candidate, stated precisely so it is not mis-built\n\nAsk the semantic question directly: is the projected field's instantiated type\nthe conclusion? **It is NOT `isDefEq fieldType conclusion`** — `q_hecke_eigenvalue`\nprojects `∀ a b, a.sp = b.sp → … → a = b` and applies it, so the types differ\nwhile the declaration is still degenerate. The shape to test is closer to\n\"the projection is applied only to bound variables and their projections\", i.e.\nthe proof introduces no term of its own. Not attempted here; NOT known to work.\n\nBoth counters kept and emitted (`substantive_external`, `local_proj_count`) with\ntheir refutations in the docstrings, marked DO NOT THRESHOLD, so neither is\nrebuilt by an agent who reads a bean and not the code.\n\n\n## Candidate 3 was ALREADY IMPLEMENTED — my \"not attempted\" was a corpus-grep failure\n\nI wrote in the kernel docstring and in PR #6195 that the direct semantic check\nwas \"not attempted here\". I did not grep before saying so, in a PR about\nmeasurement discipline. It is attempted:\n[`scripts/lean-self-assuming-audit.py`](scripts/lean-self-assuming-audit.py)\n**Rule 2** — *\"the proof projects a class field whose DECLARED TYPE is the\nconclusion\"* — matching `norm(ftype) == conclusion`, in the tree since `qou-q407`.\n\nIt is the `isDefEq fieldType conclusion` variant I had already ruled out on the\ngrounds that `q_hecke_eigenvalue` projects `∀ a b, a.sp = b.sp → … → a = b` and\napplies it, so the types differ while the declaration is degenerate. **Measured\nagainst the ledger, the ruling-out is correct and the variant is worse than\ndoing nothing:**\n\n    flags 14 corpus-wide     genuine 5, legit 9\n    precision  36 %          vs 85 % base rate (112 genuine / 132 verdicts)\n    recall      4 %          (5 of the 112 genuine already adjudicated)\n\n**So all three structural candidates now measure at or below baseline, by three\ndifferent mechanisms** — ornamentation (`substantive_external`), composition\ncount (`local_proj_count`), and declared-type equality (Rule 2).\n\nGenuinely unattempted, and the one I actually proposed: the projection is\napplied only to BOUND VARIABLES and their projections — the proof introduces no\nterm of its own. Distinct from Rule 2, which compares types."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qf8t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TOOL: does the projected class field's TYPE equal the theorem's conclusion (the computable half of the 3b-cond reading)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qf8t--tool-does-the-projected-class-fields-type-equal-th.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qf8t--tool-does-the-projected-class-fields-type-equal-th.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qf8t</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T11:12:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T11:29:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Candidate 2 measured and REFUTED — and it explains candidate 1</h2>
+<p>Hypothesis: AGENTS.md §3b-cond rule 5 states both forms — degenerate is <em>"the
+class carries the block's own conclusion as a field"</em> (read out ONE field);
+sanctioned is <em>"carry the two directions of an iff as hypotheses, derive it by
+<code>Iff.intro</code>"</em> (compose TWO OR MORE). So the count of distinct local field
+projections should discriminate.</p>
+<p>Measured, same 297 theorems / 18 modules / 29 ledger verdicts as <code>qou-eqt3</code>:</p>
+<pre><code>legit   (false alarm)  n=11   1 projection × 11   — ALL of them
+genuine (real defect)  n=18   1 ×15,  2 ×1,  5 ×2
+</code></pre>
+<p><strong>Every single <code>legit</code> reads exactly one field, and so do 15 of 18 <code>genuine</code>.</strong>
+The premise is false: composition does not occur in the <code>legit</code> population at
+all. Best threshold 62 % = the always-flag baseline.</p>
+<h2>The pair is the result</h2>
+<p>Two independent structural proxies, both landing at exactly baseline, and the
+reason is now MEASURED rather than inferred: on every structural axis tried the
+two populations are IDENTICAL — one local field projection, few external
+constants — and differ only in what that one field MEANS (a hypothesis of the
+claim, or the claim itself).</p>
+<p>That upgrades <code>valueOnlyProjects</code>'s own docstring from caveat to finding:
+<em>"what separates the two is whether the class carries the conclusion or its
+inputs, and that is a reading, not a computation."</em> Two attempts to make it a
+computation have failed for the same measured reason.</p>
+<h2>The remaining candidate, stated precisely so it is not mis-built</h2>
+<p>Ask the semantic question directly: is the projected field's instantiated type
+the conclusion? <strong>It is NOT <code>isDefEq fieldType conclusion</code></strong> — <code>q_hecke_eigenvalue</code>
+projects <code>∀ a b, a.sp = b.sp → … → a = b</code> and applies it, so the types differ
+while the declaration is still degenerate. The shape to test is closer to
+"the projection is applied only to bound variables and their projections", i.e.
+the proof introduces no term of its own. Not attempted here; NOT known to work.</p>
+<p>Both counters kept and emitted (<code>substantive_external</code>, <code>local_proj_count</code>) with
+their refutations in the docstrings, marked DO NOT THRESHOLD, so neither is
+rebuilt by an agent who reads a bean and not the code.</p>
+<h2>Candidate 3 was ALREADY IMPLEMENTED — my "not attempted" was a corpus-grep failure</h2>
+<p>I wrote in the kernel docstring and in PR #6195 that the direct semantic check
+was "not attempted here". I did not grep before saying so, in a PR about
+measurement discipline. It is attempted:
+<a href="scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a>
+<strong>Rule 2</strong> — <em>"the proof projects a class field whose DECLARED TYPE is the
+conclusion"</em> — matching <code>norm(ftype) == conclusion</code>, in the tree since <code>qou-q407</code>.</p>
+<p>It is the <code>isDefEq fieldType conclusion</code> variant I had already ruled out on the
+grounds that <code>q_hecke_eigenvalue</code> projects <code>∀ a b, a.sp = b.sp → … → a = b</code> and
+applies it, so the types differ while the declaration is degenerate. <strong>Measured
+against the ledger, the ruling-out is correct and the variant is worse than
+doing nothing:</strong></p>
+<pre><code>flags 14 corpus-wide     genuine 5, legit 9
+precision  36 %          vs 85 % base rate (112 genuine / 132 verdicts)
+recall      4 %          (5 of the 112 genuine already adjudicated)
+</code></pre>
+<p><strong>So all three structural candidates now measure at or below baseline, by three
+different mechanisms</strong> — ornamentation (<code>substantive_external</code>), composition
+count (<code>local_proj_count</code>), and declared-type equality (Rule 2).</p>
+<p>Genuinely unattempted, and the one I actually proposed: the projection is
+applied only to BOUND VARIABLES and their projections — the proof introduces no
+term of its own. Distinct from Rule 2, which compares types.</p>
+
+</section>
+</body>
+</html>

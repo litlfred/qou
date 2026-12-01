@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected (qou-sycn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sycn",
+  "dcterms:title": "Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:47:19Z",
+  "dcterms:modified": "2026-11-29T10:26:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sycn--vacuity-ledger-is-detector-seeded-my-23-carriers-c.md"
+  },
+  "dcterms:description": "Resolves the \"two parallel records\" question raised on qou-hjf4.\n\n## The two records\n\n- `docs/audits/vacuous-prop-carrier-baseline.json` -- 23 self-contained Prop\n  carriers, fully adjudicated (22 proved-vacuous, 1 uninhabitable-by-design,\n  0 undecided), gated by `vacuous-prop-carrier-probe.py --check`.\n- `docs/audits/lean-vacuity-review-ledger.json` -- 268 entries over 187 files\n  (160 genuine / 81 legit / 27 advisory), gated by\n  `lean-vacuity-axiom-audit.ts --check-ledger`.\n\n**Shared entries: zero.**\n\n## I ASSUMED THIS WAS SCOPE. IT IS NOT -- corrected 2026-08-29.\n\nI previously reported the ledger holds \"268 entries and none of them are\nlibrary files\", and proposed asking whether the ledger is meant to cover\nlibrary files at all. **That measurement was wrong**: I read `v.get('file')`,\na field the entries do not have -- the path is the ledger KEY\n(`<path>::<decl>::<criterion>`). Re-measured off the keys, the ledger covers\n**144 files under `/lean/QOU/`** against 43 content-siblings. Library\ncoverage is its main business, so there is no scope question to ask, and the\ngap is squarely in scope.\n\n## The actual mechanism, and why \"promote mine in\" is incoherent\n\n`lean-vacuity-axiom-audit.ts`: `--review-ledger` SEEDS entries from the\naudit's own criteria (new + file-changed candidates -> `needs-agent`);\n`--check-ledger` fails unless every candidate carries a fresh verdict. So\nledger membership is DEFINED BY WHICH CRITERIA FIRE. My 23 are absent because\n**no shipped criterion detects them** -- documented in\ndocs/audits/2026-08-24-shape-of-claim-is-not-content.md, which measured\nConditionalClasses.lean raising 0 lines in a fresh audit run.\n\nHand-adding them would be defeated by the next `--review-ledger` pass and\nwould misrepresent a hand-written baseline as detector output.\n\n## The honest fix\n\nWire the inhabitation test into `lean-vacuity-axiom-audit.ts` as a criterion\n-- attempt to inhabit each self-contained `Prop` carrier with a generic\ntactic list; a success is a candidate. Then the 23 seed naturally and get\nadjudicated through the standard flow, and the separate baseline can be\nretired or kept purely as the ratchet.\n\nTwo constraints learned building the probe, which the criterion must inherit:\n1. **Every `first` alternative needs `done`.** `norm_num` rewriting\n   `exists q : R, q > 0` makes progress without closing, and `first`\n   commits to it. Adding `done` moved the generic list 8 -> 12 of 23.\n2. **A probe FAILURE settles nothing.** It means the tactic list found no\n   witness, not that the carrier has content -- three of the five\n   ConditionalClasses carriers are provable yet the generic list misses them.\n   The criterion must therefore be high-recall-on-success only, and must\n   never report \"has content\" from a failure.\n\nSibling context: a sibling's `limit-claim-encoding-audit.py` (c41485dc0d3)\nnames this detector class explicitly -- *\"an inhabitability-by-zero detector\nis structurally blind to it\"* -- so the two are complements, not duplicates.\n\nBlocks nothing; enables qou-rq9n's five to enter the tracked population.\n\n## Round 86 Formalization (`litlfred/qou#8463`)\n- Formalized in `QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking` (`folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`8c2d0febf29bb89e22f415f36e99b433db4a6e8c` -> `7db0f2c21353c4c150810bb9822c963b3c0ed80d`, `scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290`).\n- PR: https://github.com/litlfred/qou/pull/8463\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-sycn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sycn--vacuity-ledger-is-detector-seeded-my-23-carriers-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sycn--vacuity-ledger-is-detector-seeded-my-23-carriers-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sycn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T19:47:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Resolves the "two parallel records" question raised on qou-hjf4.</p>
+<h2>The two records</h2>
+<ul>
+<li><code>docs/audits/vacuous-prop-carrier-baseline.json</code> -- 23 self-contained Prop
+carriers, fully adjudicated (22 proved-vacuous, 1 uninhabitable-by-design,
+0 undecided), gated by <code>vacuous-prop-carrier-probe.py --check</code>.</li>
+<li><code>docs/audits/lean-vacuity-review-ledger.json</code> -- 268 entries over 187 files
+(160 genuine / 81 legit / 27 advisory), gated by
+<code>lean-vacuity-axiom-audit.ts --check-ledger</code>.</li>
+</ul>
+<p><strong>Shared entries: zero.</strong></p>
+<h2>I ASSUMED THIS WAS SCOPE. IT IS NOT -- corrected 2026-08-29.</h2>
+<p>I previously reported the ledger holds "268 entries and none of them are
+library files", and proposed asking whether the ledger is meant to cover
+library files at all. <strong>That measurement was wrong</strong>: I read <code>v.get('file')</code>,
+a field the entries do not have -- the path is the ledger KEY
+(<code>&#x3C;path>::&#x3C;decl>::&#x3C;criterion></code>). Re-measured off the keys, the ledger covers
+<strong>144 files under <code>/lean/QOU/</code></strong> against 43 content-siblings. Library
+coverage is its main business, so there is no scope question to ask, and the
+gap is squarely in scope.</p>
+<h2>The actual mechanism, and why "promote mine in" is incoherent</h2>
+<p><code>lean-vacuity-axiom-audit.ts</code>: <code>--review-ledger</code> SEEDS entries from the
+audit's own criteria (new + file-changed candidates -> <code>needs-agent</code>);
+<code>--check-ledger</code> fails unless every candidate carries a fresh verdict. So
+ledger membership is DEFINED BY WHICH CRITERIA FIRE. My 23 are absent because
+<strong>no shipped criterion detects them</strong> -- documented in
+docs/audits/2026-08-24-shape-of-claim-is-not-content.md, which measured
+ConditionalClasses.lean raising 0 lines in a fresh audit run.</p>
+<p>Hand-adding them would be defeated by the next <code>--review-ledger</code> pass and
+would misrepresent a hand-written baseline as detector output.</p>
+<h2>The honest fix</h2>
+<p>Wire the inhabitation test into <code>lean-vacuity-axiom-audit.ts</code> as a criterion
+-- attempt to inhabit each self-contained <code>Prop</code> carrier with a generic
+tactic list; a success is a candidate. Then the 23 seed naturally and get
+adjudicated through the standard flow, and the separate baseline can be
+retired or kept purely as the ratchet.</p>
+<p>Two constraints learned building the probe, which the criterion must inherit:</p>
+<ol>
+<li><strong>Every <code>first</code> alternative needs <code>done</code>.</strong> <code>norm_num</code> rewriting
+<code>exists q : R, q > 0</code> makes progress without closing, and <code>first</code>
+commits to it. Adding <code>done</code> moved the generic list 8 -> 12 of 23.</li>
+<li><strong>A probe FAILURE settles nothing.</strong> It means the tactic list found no
+witness, not that the carrier has content -- three of the five
+ConditionalClasses carriers are provable yet the generic list misses them.
+The criterion must therefore be high-recall-on-success only, and must
+never report "has content" from a failure.</li>
+</ol>
+<p>Sibling context: a sibling's <code>limit-claim-encoding-audit.py</code> (c41485dc0d3)
+names this detector class explicitly -- <em>"an inhabitability-by-zero detector
+is structurally blind to it"</em> -- so the two are complements, not duplicates.</p>
+<p>Blocks nothing; enables qou-rq9n's five to enter the tracked population.</p>
+<h2>Round 86 Formalization (<code>litlfred/qou#8463</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>8c2d0febf29bb89e22f415f36e99b433db4a6e8c</code> -> <code>7db0f2c21353c4c150810bb9822c963b3c0ed80d</code>, <code>scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8463">https://github.com/litlfred/qou/pull/8463</a></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

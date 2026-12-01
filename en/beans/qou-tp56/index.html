@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo-wide autoImplicit=false in qou Lake leanOptions (Mathlib-standard hygiene; prevents the zeta-notation auto-bound trap) — needs a FULL lake build to validate, CI or non-sandbox (qou-tp56)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tp56",
+  "dcterms:title": "Repo-wide autoImplicit=false in qou Lake leanOptions (Mathlib-standard hygiene; prevents the zeta-notation auto-bound trap) — needs a FULL lake build to validate, CI or non-sandbox",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T03:14:24Z",
+  "dcterms:modified": "2026-11-22T21:40:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tp56--repo-wide-autoimplicitfalse-in-qou-lake-leanoption.md"
+  },
+  "dcterms:description": "## 2026-08-15 first attempt (dispatched agent, terminated at session limit)\n\nBaseline `lake build QOU UGB Fred2005` in a worktree ran ~75 min to\n[4687/4840] before the agent hit the session limit; the flip itself was\nNEVER applied or committed (agent was classifying reds first), branch\nnever pushed. Findings that survive: only 2 red modules in the whole\nbaseline (QJucysMurphy ring_nf regressions + CompositionLemma), both\nPRE-EXISTING — and main has since fixed q-JM (628b5c965). One tail\nmodule cost 3120s of typeclass inference under CPU contention (two\nconcurrent builds). Relaunched fresh on current main 20:2x UTC.\n\n## 2026-08-19 state — FLIP IS ON MAIN; four days of live validation\n\nAttempt 2 (2026-08-15 evening) applied the flip, pushed branch\nclaude/tp56-autoimplicit-flip-2026-08-15 immediately (567b9b2), and got\nits validation build to ~68% of the Mathlib closure (0 fails to that\npoint) before dying at the session limit. Meanwhile the flip itself\nLANDED ON MAIN (root lakefile.toml:53 + all three paper-package\nlakefiles carry `autoImplicit = false`), and main has since accumulated\n~964 commits of sibling work built against the flipped config —\nincluding Lean landings — with no autoImplicit regression reported.\n\nREMAINING (the only open item): one full green\n`lake build QOU UGB Fred2005` on an uncontended / CI-capable\nenvironment as the formal validation record, plus seeding\nlake-cache/qou-v4-24-0-autoimplicit-off from it (two sandbox attempts\ndied at session limits at ~75 min each; do not run concurrently with\nanother build). The four-day live soak is strong evidence but is not\nthe recorded gate.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-19 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 87 Formalization (`litlfred/qou#8469`)\n- Formalized in `QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene` (`folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`5ba819e89853dd16d98b7a750bedb3288386e5e6` -> `c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f`, `scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91`).\n- PR: https://github.com/litlfred/qou/pull/8469\n\n## 2026-11-22 — CLOSED: the flip is on main and the full build record now exists (bean-hygiene wave 2, pass 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `9f883a2d02`.\n\n**Applicability:** a Lean hygiene setting, no physics premise; still wanted (AGENTS.md requires `-DautoImplicit=false` for lean-direct to match the lakefile).\n\nThe flip is on main: `autoImplicit = false` at `lakefile.toml:53` and line 5 of all three paper lakefiles. The one item left open on 2026-08-19 was a full green `lake build QOU UGB Fred2005` as the formal record. That now exists: the 2026-11-21 cache reseed (bean qou-56qy, AGENTS.md line ~5802) records `lake build QOU UGB Fred2005` at main `9428c3511c`, 7464 jobs green, and that commit's root lakefile carries `autoImplicit = false` at line 53. A separate `-autoimplicit-off` cache branch is no longer needed, because the main cache `lake-cache/qou-v4-24-0` was built with the flag on.\n\nThe \"Round 87\" note above (PR #8469) is one of the vacuous batch PRs closed 2026-11-20 and is not evidence either way."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tp56/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Repo-wide autoImplicit=false in qou Lake leanOptions (Mathlib-standard hygiene; prevents the zeta-notation auto-bound trap) — needs a FULL lake build to validate, CI or non-sandbox</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tp56--repo-wide-autoimplicitfalse-in-qou-lake-leanoption.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tp56--repo-wide-autoimplicitfalse-in-qou-lake-leanoption.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tp56</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T03:14:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:40:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-15 first attempt (dispatched agent, terminated at session limit)</h2>
+<p>Baseline <code>lake build QOU UGB Fred2005</code> in a worktree ran ~75 min to
+[4687/4840] before the agent hit the session limit; the flip itself was
+NEVER applied or committed (agent was classifying reds first), branch
+never pushed. Findings that survive: only 2 red modules in the whole
+baseline (QJucysMurphy ring_nf regressions + CompositionLemma), both
+PRE-EXISTING — and main has since fixed q-JM (628b5c965). One tail
+module cost 3120s of typeclass inference under CPU contention (two
+concurrent builds). Relaunched fresh on current main 20:2x UTC.</p>
+<h2>2026-08-19 state — FLIP IS ON MAIN; four days of live validation</h2>
+<p>Attempt 2 (2026-08-15 evening) applied the flip, pushed branch
+claude/tp56-autoimplicit-flip-2026-08-15 immediately (567b9b2), and got
+its validation build to ~68% of the Mathlib closure (0 fails to that
+point) before dying at the session limit. Meanwhile the flip itself
+LANDED ON MAIN (root lakefile.toml:53 + all three paper-package
+lakefiles carry <code>autoImplicit = false</code>), and main has since accumulated
+~964 commits of sibling work built against the flipped config —
+including Lean landings — with no autoImplicit regression reported.</p>
+<p>REMAINING (the only open item): one full green
+<code>lake build QOU UGB Fred2005</code> on an uncontended / CI-capable
+environment as the formal validation record, plus seeding
+lake-cache/qou-v4-24-0-autoimplicit-off from it (two sandbox attempts
+died at session limits at ~75 min each; do not run concurrently with
+another build). The four-day live soak is strong evidence but is not
+the recorded gate.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-19 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 87 Formalization (<code>litlfred/qou#8469</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>5ba819e89853dd16d98b7a750bedb3288386e5e6</code> -> <code>c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f</code>, <code>scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8469">https://github.com/litlfred/qou/pull/8469</a></li>
+</ul>
+<h2>2026-11-22 — CLOSED: the flip is on main and the full build record now exists (bean-hygiene wave 2, pass 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<p><strong>Applicability:</strong> a Lean hygiene setting, no physics premise; still wanted (AGENTS.md requires <code>-DautoImplicit=false</code> for lean-direct to match the lakefile).</p>
+<p>The flip is on main: <code>autoImplicit = false</code> at <code>lakefile.toml:53</code> and line 5 of all three paper lakefiles. The one item left open on 2026-08-19 was a full green <code>lake build QOU UGB Fred2005</code> as the formal record. That now exists: the 2026-11-21 cache reseed (bean qou-56qy, AGENTS.md line ~5802) records <code>lake build QOU UGB Fred2005</code> at main <code>9428c3511c</code>, 7464 jobs green, and that commit's root lakefile carries <code>autoImplicit = false</code> at line 53. A separate <code>-autoimplicit-off</code> cache branch is no longer needed, because the main cache <code>lake-cache/qou-v4-24-0</code> was built with the flag on.</p>
+<p>The "Round 87" note above (PR #8469) is one of the vacuous batch PRs closed 2026-11-20 and is not evidence either way.</p>
+
+</section>
+</body>
+</html>

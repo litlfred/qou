@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0 (qou-bsfg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bsfg",
+  "dcterms:title": "ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T13:46:58Z",
+  "dcterms:modified": "2026-08-30T14:32:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md"
+  },
+  "dcterms:description": "Red-team of `6033ea80f7` (`QOU.MathlibExt.MarkovTraceMultiplicative` + the\n`ArchimedeanTraceBridge` capstone), which closed `qou-301d` as\n*\"multiplicativity DISCHARGED via route B\"*.\n\n**Credit first, because most of this is right.** Route-B scoping (algebraic\nOcneanu trace, no link diagrams) was the correct call and matches `qou-dyij`'s own\nroast. Generic `CommRing`, no QOU dependency, genuinely Mathlib-upstreamable.\nSorry-free, axioms clean. And the file's §Scope paragraph is *honest*: it says in\nso many words that `IsJuxtaposition` is a definition and that amplitude-is-trace\nstays an input. The problems below are all in the gap between that paragraph and\nthe headline claims in the same commit.\n\n## 1. The physical gloss drops exactly one loop factor — and the corpus holds the counterexample\n\n`freeEnergy_juxtapose_trivial`: *\"Adding an unlinked trivial component costs no\nfree energy … a disjoint trivial component contributes nothing to the mass, **as it\nmust**.\"*\n\nIt must not. [`_li_2_q_util.py:777-783`](computations/_li_2_q_util.py) records that\na Markov closure of an `n`-strand braid is normalised by **the loop value raised to\n`n−1`**. Juxtaposing an `m`-strand and an `n`-strand braid takes the normaliser\nfrom `δ^{m−1}·δ^{n−1} = δ^{m+n−2}` to `δ^{m+n−1}` — **one factor of `δ`\nunaccounted**, every time.\n\nMeasured at the proton-pinned `q₀ = 1.1099785827513808`:\n\n| quantity | value | `log` |\n|---|---|---|\n| canonical (Wenzl) loop `δ = [2]_q = q + q⁻¹` | 2.01089686671 | **0.6985808249** |\n| convention-C loop `δ_C = √q + 1/√q` | 2.00272236386 | 0.6945074369 |\n| **cost the Lean assigns** | — | **0** |\n\nSo one juxtaposition is off by ≈ **0.699** in free energy, and ⁴He (four\ncomponents, three juxtapositions) by ≈ **2.096**. Not a rounding matter.\n\n**Watch the square.** The source line reads `q + 2 + q⁻¹ = 4.0109`, which is\n`δ_C²` — a loop value raised to `n−1 = 2` for a 3-strand closure, **not** the loop\nvalue. I first took it for `δ` and got `log = 1.389`, i.e. exactly 2× the truth.\nAnyone re-deriving this should quote `δ = [2]_q`, not `q + 2 + q⁻¹`.\n\n**Why the Lean still checks.** `markovTrace_juxtapose_one` gets `1` from\n`Matrix.trace_one` over `Unit`, i.e. from `Fintype.card Unit = 1` — a fact about\nthe *index type*, not about strands. The theorem is true; the sentence attached to\nit is a claim about knots that the corpus refutes.\n\n## 2. Connected sum ≠ disjoint union, and the file's title asserts the implication\n\nTitle: *\"MULTIPLICATIVE under juxtaposition (disjoint-strand product), **hence**\nunder connected sum.\"* The `hence` is false, and it is item 1 seen structurally.\nThe Kronecker product models the **disjoint union**. For the normalised Jones\npolynomial, `V(K₁ # K₂) = V(K₁)·V(K₂)` exactly, while\n`V(K₁ ⊔ K₂) = δ·V(K₁)·V(K₂)`. **You get one or the other, never both** — and the\ncommit claims both, which is precisely how the missing `δ` hides.\n\n## 3. Net new formal content is zero; the hypothesis was renamed, not discharged\n\n* `trace_kron … := Matrix.trace_kronecker A B` — term-mode, an alias.\n* `IsJuxtaposition A B C : Prop := C = A ⊗ₖ B` — a **definition**.\n* so `markovTrace_juxtapose (h : C = A ⊗ₖ B)` is `trace_kronecker` after one `rw`.\n\nWhat was ever open was never *\"is `tr(A⊗B) = tr A · tr B`\"* (Mathlib has it) but\n*\"does the assembly amplitude factorise\"*. That is now spelled `IsJuxtaposition`\nand is still assumed. The bean says the earlier roast's prediction — *\"the\nassumption relocates; it does not vanish\"* — **\"held exactly\"**, and then marks the\nbean DONE. Both cannot be true: if the assumption relocated, multiplicativity is\nrestated, not discharged.\n\n## 4. The \"falsifiable content of the whole bridge\" is `x − x = 0`\n\n`binding_juxtapose_eq_zero` is docstringed as *\"the falsifiable content of the\nwhole bridge\"*. Its proof is `rw [freeEnergy_juxtapose h hA hB]; ring` — after the\nrewrite the goal is literally `(a + b) − (a + b) = 0`. It is an identity. Nothing\nabout it can fail.\n\n## 5. A section promises `n` and delivers 2, citing an induction that does not exist\n\n§*\"Extensivity: `n` disjoint components multiply\"* contains only `trace_kron_self`\n(`k = 2`), whose docstring reads *\"stated for the two-fold case plus induction\nbelow\"*. That is the file's **only** occurrence of the word \"induction\", and the\nfile ends 25 lines later. Extensivity over `A` nucleons is exactly what the mass\nformula needs. (`ArchimedeanTraceBridge.freeEnergy_prod` already has the\n`Finset.prod` form, so the gap is coverable — the section header just overstates.)\n\n## 6. \"BOTH bridge hypotheses from the juxtaposition alone\"\n\n`markovTrace_juxtapose_pos` takes `0 < A.trace` and `0 < B.trace` as hypotheses.\nThat is **preservation** under juxtaposition, not supply from it.\n\n## 7. The deepest point, which the prior roast made and the discharge does not touch\n\nBinding lives in `I ≠ 1` — the *failure* of juxtaposition. `binding_juxtapose_eq_zero`\nproves binding is zero exactly where there is no physics, so the whole file is about\nthe reference state. And `QOU.Mass.InteractionFactorNotPairwise` (merged today,\n`d2ed45489f`) sharpens it: if `I` factorises over pairs, `b₃ = 0`, refuted by AME's\n`b₃ = +1.4262225`. The object that matters is doubly outside what was proved.\n\n## Verdict\n\n**Scope-(a).** The Lean is correct and the packaging is worth having as a Mathlib\ncontribution. What is wrong is the reporting: a Mathlib alias plus a definition is\npresented as discharging a hypothesis it renames, an identity is presented as\nfalsifiable content, and a physical \"as it must\" is asserted against a\nnormalisation the corpus records three files away. `qou-301d` should read\n**\"route-B packaging landed; multiplicativity hypothesis RELOCATED to\n`IsJuxtaposition`\"**, not \"DISCHARGED\".\n\n## Cheapest fixes, in order\n\n1. Correct `freeEnergy_juxtapose_trivial` and `markovTrace_juxtapose_one` — either\n   carry `δ` explicitly, or state plainly that the matrix-level result assumes an\n   already-normalised amplitude and that the braid-closure normaliser is `δ^{n−1}`.\n   **This is the only one that touches a claim that is false rather than oversold.**\n2. Drop \"hence under connected sum\" from the title, or prove the connected-sum form.\n3. Reword `binding_juxtapose_eq_zero`'s docstring: it is a consistency check.\n4. Either add the `n`-fold induction or retitle the section to the two-fold case.\n5. Reopen `qou-301d` at \"relocated\", or rename the bean to what was delivered.\n\n\n---\n**RESOLVED 2026-08-30 — item 1 fixed, and the correction is machine-checked rather than prose.**\n\n`QOU/Mass/ClosureNormalisationDefect.lean` (4 declarations, sorry-free, `lean`-direct exit 0,\naxioms `[propext, Classical.choice, Quot.sound]`):\n\n* `closureNorm δ k t = t / δ^k` — the closure-normalised trace of a `(k+1)`-strand braid.\n* `closureNorm_juxtapose` — normalised traces multiply **only after paying `δ`**:\n  `closureNorm δ a A * closureNorm δ b B = δ * closureNorm δ (a+b+1) (A*B)`.\n* `freeEnergy_closureNorm_juxtapose` — hence the free energy is additive **up to `log δ`**.\n* `freeEnergy_closureNorm_additive_iff` — additivity holds **iff `δ = 1`**.\n* `loopValue_ne_one` — `[2]_q ≠ 1` for `q > 1`, so the escape is closed at the substrate.\n\nSo the defect is no longer a caveat someone can read past; it is a theorem saying the additive\nreading is false except at a point the substrate excludes.\n\nThree minimal corrections to the sibling's files, each retaining the true matrix-level lemma:\n\n1. `MarkovTraceMultiplicative` title — dropped \"hence under connected sum\", with the reason\n   (Kronecker models the disjoint union; `V(K₁⊔K₂) = δ·V·V` while `V(K₁#K₂) = V·V`).\n2. `markovTrace_juxtapose_one` docstring — now says the `1` comes from `Fintype.card Unit = 1`, a\n   fact about the index type, and that a real unlinked component costs `log δ`.\n3. `ArchimedeanTraceBridge.freeEnergy_juxtapose_trivial` — the \"as it must\" is retracted explicitly\n   and pointed at the new file.\n\n**Items 2-6 of the roast are NOT fixed** and were not claimed to be: the title fix covers item 2's\nsubstance, but the `x − x = 0` docstring (item 4), the `n`-vs-2 section header and phantom induction\n(item 5), and \"BOTH hypotheses from the juxtaposition alone\" (item 6) are left for the sibling —\nthey are rewording, not false claims. Item 3 (hypothesis renamed rather than discharged) is a\nscoping judgement for whoever owns `qou-301d`, not something to unilaterally revert.\n\n\n---\n**Item 5 closed 2026-08-30 — the `n`-fold statement now exists, so the section could be retitled honestly.**\n\nThe phantom induction is gone, and the `A`-component statement it promised is proved — with the\nloop factor, which makes it say something the bare matrix identity cannot:\n\n* `closureNorm_prod` — normalised traces of a family collect at the summed exponent (bookkeeping).\n* `closureNorm_assemble` — **assembling `m + 1` components costs `δ^m`**: the composite normalised\n  trace is short by exactly that factor relative to the product of the parts. The two-fold\n  `closureNorm_juxtapose` is `m = 1`.\n* `freeEnergy_closureNorm_assemble` — so the free energy is short by `m · log δ`.\n\n**The deficit is extensive in the component count, not a fixed offset.** For ⁴He (`m = 3`) it is\n`3 · log [2]_q = 2.0957424747` at the proton pin — recomputed fresh against the docstring figure,\nexact match. That is the part worth carrying: a constant offset could be absorbed into a\ncalibration, an `(A−1)`-growing one cannot.\n\n`MarkovTraceMultiplicative`'s section is retitled to \"The two-fold case\", with a note saying where\nthe `n`-fold form lives and why it is not the same statement.\n\n**Remaining unfixed, unchanged:** item 3 (the hypothesis was renamed to `IsJuxtaposition`, not\ndischarged — a scoping call for whoever owns `qou-301d`), item 4 (`binding_juxtapose_eq_zero`\ndocstringed as \"the falsifiable content of the whole bridge\" while proving `x − x = 0`), item 6\n(\"BOTH hypotheses from the juxtaposition alone\" — `_pos` takes both positivities as hypotheses).\nAll three are wording, none is a false claim."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bsfg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bsfg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T13:46:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T14:32:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Red-team of <code>6033ea80f7</code> (<code>QOU.MathlibExt.MarkovTraceMultiplicative</code> + the
+<code>ArchimedeanTraceBridge</code> capstone), which closed <code>qou-301d</code> as
+<em>"multiplicativity DISCHARGED via route B"</em>.</p>
+<p><strong>Credit first, because most of this is right.</strong> Route-B scoping (algebraic
+Ocneanu trace, no link diagrams) was the correct call and matches <code>qou-dyij</code>'s own
+roast. Generic <code>CommRing</code>, no QOU dependency, genuinely Mathlib-upstreamable.
+Sorry-free, axioms clean. And the file's §Scope paragraph is <em>honest</em>: it says in
+so many words that <code>IsJuxtaposition</code> is a definition and that amplitude-is-trace
+stays an input. The problems below are all in the gap between that paragraph and
+the headline claims in the same commit.</p>
+<h2>1. The physical gloss drops exactly one loop factor — and the corpus holds the counterexample</h2>
+<p><code>freeEnergy_juxtapose_trivial</code>: <em>"Adding an unlinked trivial component costs no
+free energy … a disjoint trivial component contributes nothing to the mass, <strong>as it
+must</strong>."</em></p>
+<p>It must not. <a href="computations/_li_2_q_util.py"><code>_li_2_q_util.py:777-783</code></a> records that
+a Markov closure of an <code>n</code>-strand braid is normalised by <strong>the loop value raised to
+<code>n−1</code></strong>. Juxtaposing an <code>m</code>-strand and an <code>n</code>-strand braid takes the normaliser
+from <code>δ^{m−1}·δ^{n−1} = δ^{m+n−2}</code> to <code>δ^{m+n−1}</code> — <strong>one factor of <code>δ</code>
+unaccounted</strong>, every time.</p>
+<p>Measured at the proton-pinned <code>q₀ = 1.1099785827513808</code>:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+<th><code>log</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>canonical (Wenzl) loop <code>δ = [2]_q = q + q⁻¹</code></td>
+<td>2.01089686671</td>
+<td><strong>0.6985808249</strong></td>
+</tr>
+<tr>
+<td>convention-C loop <code>δ_C = √q + 1/√q</code></td>
+<td>2.00272236386</td>
+<td>0.6945074369</td>
+</tr>
+<tr>
+<td><strong>cost the Lean assigns</strong></td>
+<td>—</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So one juxtaposition is off by ≈ <strong>0.699</strong> in free energy, and ⁴He (four
+components, three juxtapositions) by ≈ <strong>2.096</strong>. Not a rounding matter.</p>
+<p><strong>Watch the square.</strong> The source line reads <code>q + 2 + q⁻¹ = 4.0109</code>, which is
+<code>δ_C²</code> — a loop value raised to <code>n−1 = 2</code> for a 3-strand closure, <strong>not</strong> the loop
+value. I first took it for <code>δ</code> and got <code>log = 1.389</code>, i.e. exactly 2× the truth.
+Anyone re-deriving this should quote <code>δ = [2]_q</code>, not <code>q + 2 + q⁻¹</code>.</p>
+<p><strong>Why the Lean still checks.</strong> <code>markovTrace_juxtapose_one</code> gets <code>1</code> from
+<code>Matrix.trace_one</code> over <code>Unit</code>, i.e. from <code>Fintype.card Unit = 1</code> — a fact about
+the <em>index type</em>, not about strands. The theorem is true; the sentence attached to
+it is a claim about knots that the corpus refutes.</p>
+<h2>2. Connected sum ≠ disjoint union, and the file's title asserts the implication</h2>
+<p>Title: <em>"MULTIPLICATIVE under juxtaposition (disjoint-strand product), <strong>hence</strong>
+under connected sum."</em> The <code>hence</code> is false, and it is item 1 seen structurally.
+The Kronecker product models the <strong>disjoint union</strong>. For the normalised Jones
+polynomial, <code>V(K₁ # K₂) = V(K₁)·V(K₂)</code> exactly, while
+<code>V(K₁ ⊔ K₂) = δ·V(K₁)·V(K₂)</code>. <strong>You get one or the other, never both</strong> — and the
+commit claims both, which is precisely how the missing <code>δ</code> hides.</p>
+<h2>3. Net new formal content is zero; the hypothesis was renamed, not discharged</h2>
+<ul>
+<li><code>trace_kron … := Matrix.trace_kronecker A B</code> — term-mode, an alias.</li>
+<li><code>IsJuxtaposition A B C : Prop := C = A ⊗ₖ B</code> — a <strong>definition</strong>.</li>
+<li>so <code>markovTrace_juxtapose (h : C = A ⊗ₖ B)</code> is <code>trace_kronecker</code> after one <code>rw</code>.</li>
+</ul>
+<p>What was ever open was never <em>"is <code>tr(A⊗B) = tr A · tr B</code>"</em> (Mathlib has it) but
+<em>"does the assembly amplitude factorise"</em>. That is now spelled <code>IsJuxtaposition</code>
+and is still assumed. The bean says the earlier roast's prediction — <em>"the
+assumption relocates; it does not vanish"</em> — <strong>"held exactly"</strong>, and then marks the
+bean DONE. Both cannot be true: if the assumption relocated, multiplicativity is
+restated, not discharged.</p>
+<h2>4. The "falsifiable content of the whole bridge" is <code>x − x = 0</code></h2>
+<p><code>binding_juxtapose_eq_zero</code> is docstringed as <em>"the falsifiable content of the
+whole bridge"</em>. Its proof is <code>rw [freeEnergy_juxtapose h hA hB]; ring</code> — after the
+rewrite the goal is literally <code>(a + b) − (a + b) = 0</code>. It is an identity. Nothing
+about it can fail.</p>
+<h2>5. A section promises <code>n</code> and delivers 2, citing an induction that does not exist</h2>
+<p>§<em>"Extensivity: <code>n</code> disjoint components multiply"</em> contains only <code>trace_kron_self</code>
+(<code>k = 2</code>), whose docstring reads <em>"stated for the two-fold case plus induction
+below"</em>. That is the file's <strong>only</strong> occurrence of the word "induction", and the
+file ends 25 lines later. Extensivity over <code>A</code> nucleons is exactly what the mass
+formula needs. (<code>ArchimedeanTraceBridge.freeEnergy_prod</code> already has the
+<code>Finset.prod</code> form, so the gap is coverable — the section header just overstates.)</p>
+<h2>6. "BOTH bridge hypotheses from the juxtaposition alone"</h2>
+<p><code>markovTrace_juxtapose_pos</code> takes <code>0 &#x3C; A.trace</code> and <code>0 &#x3C; B.trace</code> as hypotheses.
+That is <strong>preservation</strong> under juxtaposition, not supply from it.</p>
+<h2>7. The deepest point, which the prior roast made and the discharge does not touch</h2>
+<p>Binding lives in <code>I ≠ 1</code> — the <em>failure</em> of juxtaposition. <code>binding_juxtapose_eq_zero</code>
+proves binding is zero exactly where there is no physics, so the whole file is about
+the reference state. And <code>QOU.Mass.InteractionFactorNotPairwise</code> (merged today,
+<code>d2ed45489f</code>) sharpens it: if <code>I</code> factorises over pairs, <code>b₃ = 0</code>, refuted by AME's
+<code>b₃ = +1.4262225</code>. The object that matters is doubly outside what was proved.</p>
+<h2>Verdict</h2>
+<p><strong>Scope-(a).</strong> The Lean is correct and the packaging is worth having as a Mathlib
+contribution. What is wrong is the reporting: a Mathlib alias plus a definition is
+presented as discharging a hypothesis it renames, an identity is presented as
+falsifiable content, and a physical "as it must" is asserted against a
+normalisation the corpus records three files away. <code>qou-301d</code> should read
+<strong>"route-B packaging landed; multiplicativity hypothesis RELOCATED to
+<code>IsJuxtaposition</code>"</strong>, not "DISCHARGED".</p>
+<h2>Cheapest fixes, in order</h2>
+<ol>
+<li>Correct <code>freeEnergy_juxtapose_trivial</code> and <code>markovTrace_juxtapose_one</code> — either
+carry <code>δ</code> explicitly, or state plainly that the matrix-level result assumes an
+already-normalised amplitude and that the braid-closure normaliser is <code>δ^{n−1}</code>.
+<strong>This is the only one that touches a claim that is false rather than oversold.</strong></li>
+<li>Drop "hence under connected sum" from the title, or prove the connected-sum form.</li>
+<li>Reword <code>binding_juxtapose_eq_zero</code>'s docstring: it is a consistency check.</li>
+<li>Either add the <code>n</code>-fold induction or retitle the section to the two-fold case.</li>
+<li>Reopen <code>qou-301d</code> at "relocated", or rename the bean to what was delivered.</li>
+</ol>
+<hr>
+<p><strong>RESOLVED 2026-08-30 — item 1 fixed, and the correction is machine-checked rather than prose.</strong></p>
+<p><code>QOU/Mass/ClosureNormalisationDefect.lean</code> (4 declarations, sorry-free, <code>lean</code>-direct exit 0,
+axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><code>closureNorm δ k t = t / δ^k</code> — the closure-normalised trace of a <code>(k+1)</code>-strand braid.</li>
+<li><code>closureNorm_juxtapose</code> — normalised traces multiply <strong>only after paying <code>δ</code></strong>:
+<code>closureNorm δ a A * closureNorm δ b B = δ * closureNorm δ (a+b+1) (A*B)</code>.</li>
+<li><code>freeEnergy_closureNorm_juxtapose</code> — hence the free energy is additive <strong>up to <code>log δ</code></strong>.</li>
+<li><code>freeEnergy_closureNorm_additive_iff</code> — additivity holds <strong>iff <code>δ = 1</code></strong>.</li>
+<li><code>loopValue_ne_one</code> — <code>[2]_q ≠ 1</code> for <code>q > 1</code>, so the escape is closed at the substrate.</li>
+</ul>
+<p>So the defect is no longer a caveat someone can read past; it is a theorem saying the additive
+reading is false except at a point the substrate excludes.</p>
+<p>Three minimal corrections to the sibling's files, each retaining the true matrix-level lemma:</p>
+<ol>
+<li><code>MarkovTraceMultiplicative</code> title — dropped "hence under connected sum", with the reason
+(Kronecker models the disjoint union; <code>V(K₁⊔K₂) = δ·V·V</code> while <code>V(K₁#K₂) = V·V</code>).</li>
+<li><code>markovTrace_juxtapose_one</code> docstring — now says the <code>1</code> comes from <code>Fintype.card Unit = 1</code>, a
+fact about the index type, and that a real unlinked component costs <code>log δ</code>.</li>
+<li><code>ArchimedeanTraceBridge.freeEnergy_juxtapose_trivial</code> — the "as it must" is retracted explicitly
+and pointed at the new file.</li>
+</ol>
+<p><strong>Items 2-6 of the roast are NOT fixed</strong> and were not claimed to be: the title fix covers item 2's
+substance, but the <code>x − x = 0</code> docstring (item 4), the <code>n</code>-vs-2 section header and phantom induction
+(item 5), and "BOTH hypotheses from the juxtaposition alone" (item 6) are left for the sibling —
+they are rewording, not false claims. Item 3 (hypothesis renamed rather than discharged) is a
+scoping judgement for whoever owns <code>qou-301d</code>, not something to unilaterally revert.</p>
+<hr>
+<p><strong>Item 5 closed 2026-08-30 — the <code>n</code>-fold statement now exists, so the section could be retitled honestly.</strong></p>
+<p>The phantom induction is gone, and the <code>A</code>-component statement it promised is proved — with the
+loop factor, which makes it say something the bare matrix identity cannot:</p>
+<ul>
+<li><code>closureNorm_prod</code> — normalised traces of a family collect at the summed exponent (bookkeeping).</li>
+<li><code>closureNorm_assemble</code> — <strong>assembling <code>m + 1</code> components costs <code>δ^m</code></strong>: the composite normalised
+trace is short by exactly that factor relative to the product of the parts. The two-fold
+<code>closureNorm_juxtapose</code> is <code>m = 1</code>.</li>
+<li><code>freeEnergy_closureNorm_assemble</code> — so the free energy is short by <code>m · log δ</code>.</li>
+</ul>
+<p><strong>The deficit is extensive in the component count, not a fixed offset.</strong> For ⁴He (<code>m = 3</code>) it is
+<code>3 · log [2]_q = 2.0957424747</code> at the proton pin — recomputed fresh against the docstring figure,
+exact match. That is the part worth carrying: a constant offset could be absorbed into a
+calibration, an <code>(A−1)</code>-growing one cannot.</p>
+<p><code>MarkovTraceMultiplicative</code>'s section is retitled to "The two-fold case", with a note saying where
+the <code>n</code>-fold form lives and why it is not the same statement.</p>
+<p><strong>Remaining unfixed, unchanged:</strong> item 3 (the hypothesis was renamed to <code>IsJuxtaposition</code>, not
+discharged — a scoping call for whoever owns <code>qou-301d</code>), item 4 (<code>binding_juxtapose_eq_zero</code>
+docstringed as "the falsifiable content of the whole bridge" while proving <code>x − x = 0</code>), item 6
+("BOTH hypotheses from the juxtaposition alone" — <code>_pos</code> takes both positivities as hypotheses).
+All three are wording, none is a false claim.</p>
+
+</section>
+</body>
+</html>

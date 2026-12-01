@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ntz0",
+  "dcterms:title": "A (float64): drain the 5 NEW dirty witnesses at the producer (96 fields)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:31:28Z",
+  "dcterms:modified": "2026-08-25T18:27:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ntz0--a-float64-drain-the-5-new-dirty-witnesses-at-the-p.md"
+  },
+  "dcterms:description": "## SUPERSEDED 2026-08-25 — a sibling landed the same drain on main first\n\nReopened from completed to record the correction. This bean's work did NOT land:\nmain's 147aeb66c / e1114b1b2 / a97d415bd drained the same four float64 witnesses\nand migrated the same pauli_young hand-copy while PR #5767 was open. The merge\ntook THEIRS on all ten conflicting files, correctly — theirs evaluates F_q(1) at\nthe exact classical Young form (mine used an eps=1e-30 offset), verified the\nninths to 22 digits and found them conjugation-symmetric, and separated the pin\nquestion from the precision question instead of moving both at once.\n\nAlso dropped my `young_seminormal.seminormal_sigma_symmetric` — main's\n`hecke_characters.build_seminormal_matrices_mp` is the same object placed better.\n\nWHAT SURVIVES as measurement, independent of whose code landed:\n- '5 NEW dirty witnesses' was 4 defects + 1 false positive (`elapsed_sec`,\n  a wall-clock timing; bean qou-ywee).\n- The 258k headline is not a drain target: 224,863 are integral-valued floats.\n- Four producers hardcoded the MUON literal, one labelled it proton-pinned —\n  the stamp and the arithmetic are independently settable."
+}

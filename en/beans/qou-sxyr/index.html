@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beans citing a Lean declaration go stale silently: 6 of 10 in sp00 were open while proved (qou-sxyr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sxyr",
+  "dcterms:title": "Beans citing a Lean declaration go stale silently: 6 of 10 in sp00 were open while proved",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T10:27:08Z",
+  "dcterms:modified": "2026-11-29T10:07:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sxyr--beans-citing-a-lean-declaration-go-stale-silently.md"
+  },
+  "dcterms:description": "Found while planning attacks on `sp08` (Okounkov–Vershik) and the Specht standard\nbasis. Both were already proved. So were four of their siblings.\n\n## The measurement\n\n`sp00` is a ten-brick epic, phase-ordered, each brick naming one Lean declaration.\nRe-measured 2026-09-06 with `#print axioms` against freshly-rebuilt oleans:\n**all ten are proved and axiom-clean**, and **six were recorded `todo`** —\n`sp02`, `sp04`, `sp05`, `sp07`, `sp08`, `sp10`. The epic itself was\n`in-progress` while complete.\n\nFour bricks (`sp01`, `sp03`, `sp06`, `sp09`) *were* updated by hand when they\nclosed. That asymmetry is the diagnosis: the process is manual, so it works\nexactly as often as someone remembers.\n\n## Why this is worth a mechanism and not just a sweep\n\nThe cost is not tidiness. It is:\n\n1. **Wasted starts.** Two \"famous, absent from Mathlib, HARD\" bricks were the\n   obvious next research targets in this repo. Any agent picking them up spends\n   its opening hours re-deriving something already in the tree.\n2. **Wrong priors about the corpus.** `sp10` read \"Mathlib has no RSK. Famous.\"\n   — true, and beside the point, because the corpus built RSK **in-repo** across\n   ~48 `Schensted*` modules. A reader trusting the bean concludes the identity is\n   unavailable when it is unconditional and clean.\n3. **It is exactly the defect class this session kept finding**, one layer up:\n   `wedderburnEmbed_posSemidef` advertised but absent; `wenzlBridge` advertised at\n   the wrong strength; a `sorryAx` registry entry a month out of date; an axiom\n   gate blind for a month. Every one was a *record* that outlived the *fact*, and\n   every one was found by measuring rather than reading.\n\n## Proposed mechanism (not built here)\n\nA bean whose body names a fully-qualified Lean declaration is machine-checkable\nagainst that declaration's real status. Sketch:\n\n- extract `QOU.…` identifiers from non-completed beans;\n- resolve each against the environment (as `lean-axiom-guard.py` already does);\n- report beans that are open while their declaration exists and is `sorryAx`-free.\n\nThree properties it must have, each learned the hard way in this session:\n\n- **Verify by artifact, not by parsing prose.** A grep for \"sorry-free\" in a\n  docstring is the failure mode, not the check.\n- **\"Could not resolve\" is a third state**, never rendered as \"still open\" and\n  never as \"done\". A declaration that does not exist is a *renamed or deleted*\n  one, which is its own finding.\n- **A class binder means the check is not finished.** `sp07` and `sp10` are clean\n  *and* carry `[SnIsotypicSpechtSplit]`; whether that is established depends on\n  an instance existing. Any such tool must report the binder rather than call\n  clean \"done\" — this exact distinction went the wrong way twice in one session\n  before being caught.\n\n## Scope note\n\nNot built here deliberately. The measurement above is a one-off audit of one\nepic; whether the mechanism earns its keep depends on how many other beans cite\ndeclarations, which is itself unmeasured. Someone should count that first.\n\n## Counted, then built (2026-09-06)\n\nThe scope note above said someone should count first. Counted: **248\nnon-completed beans cite 456 distinct `QOU.*` dotted identifiers.** That\njustified the tool, so `scripts/bean-declaration-audit.py` exists.\n\nOf the 456, **118 resolve now** (their owning module has an olean); 97 own a\nmodule that is not built, and 79 match no module prefix. Probing those 118:\n\n| verdict | n | meaning |\n|---|---|---|\n| CLEAN | **14** | proved theorem, no instance binder — citing bean is a **candidate stale** |\n| REVIEW | 21 | proved, but the type carries an instance binder — clean does not settle it (see `sp07`) |\n| SORRY | **0** | genuinely open |\n| ABSENT | 44 | does not resolve — renamed, deleted, or namespace ≠ module |\n| DEF | 39 | a **definition**, not a theorem |\n\n**13 candidate-stale beans.** Raw output kept at\n`docs/audits/2026-09-06-bean-declaration-audit.txt`.\n\n## The correction that mattered most was to my own tool\n\nThe first version reported **42 CLEAN and 29 candidate-stale beans**. It counted\nany resolvable constant as \"proved\". Spot-checking one — `qou-6dzi` cites\n`Wedderburn.WedderburnDecomposition`, an `abbrev` for a type — showed the flaw:\na definition *exists*; that says nothing about whether the bean's work is done.\nRestricting to `thmInfo` dropped CLEAN 42 → 14 and the bean count 29 → 13.\n\n**The first version would have overstated the finding threefold**, in a tool\nwhose entire purpose is to catch records that overstate. Recorded because the\ntemptation is structural: a checker that resolves names will happily resolve\nnames that were never claims.\n\nTwo smaller ones, same session: a string test on the pretty-printed type for\ninstance binders (does not parse, and the printed form is not a reliable carrier\n— replaced by walking `binderInfo`), and a summary line calling the no-module\nbucket \"renamed, deleted, or never existed\" when it mostly holds the ordinary\ncase of a namespace differing from its module.\n\n## Deliberately not done: bulk-closing the 13\n\nThe tool prints \"candidate, not verdict\" and means it. A bean can legitimately\nstay open for wiring, a consumer, or documentation after its core theorem lands —\n`sp00`'s own children did exactly that. Closing 13 beans on a script's say-so\nwould be the same failure this bean exists to name, pointed the other way.\n\n## One incidental finding\n\n`QOU.Archimedean.R_q` is declared by **both** `Archimedean.GroundRing` and\n`Archimedean.WeierstrassProjection`, so those two modules can never be\nco-imported — a single probe importing every owning module fails outright. That\nis why the tool emits one probe per module. Not chased further here.\n\n## The ABSENT bucket, split — and four more corrections to my own tool\n\nThe previous pass left 44 identifiers unresolved and I called them \"beans citing\ndeclarations that no longer exist — a worse record than a stale one\". That framing\nwas too strong. Split properly:\n\n| | n | |\n|---|---|---|\n| relocated | 27 | namespace ≠ my module guess — a **resolver** limitation, not a corpus defect |\n| rename drift | 12 | shortlist; the matcher over-fires and this needs a human |\n| no near match | 17 | most likely names a declaration the bean intends to **create** |\n\n**The case I nearly got wrong: a bean naming work it intends to do SHOULD cite a\nname that does not exist yet.** Reporting those as defects would manufacture ~17\nfindings out of ordinary planning. That distinction is now in the tool's docstring\nso the next reader does not have to rediscover it.\n\n### Four fixes, all to code I wrote in the previous pass\n\n1. **Cross-product namespace index.** `fullname_index` paired every namespace in a\n   file with every declaration in it, so a file with `namespace A … namespace B`\n   manufactured `A.<decl from B>`. Those phantoms then **matched themselves** in\n   the drift shortlist — `cites: X / near: X` for 10+ entries. A tool inventing\n   the evidence for its own finding. Fixed with a namespace stack.\n2. **Resolver precedence.** The prefix rule ran before the index and won for the\n   wrong reason whenever a namespace shares a name with a module that does not\n   declare the constant: `JucysMurphy.syt_adjacentSwap_connected` is declared in\n   `JucysMurphyOV`, so the prefix rule imported `JucysMurphy` and reported ABSENT\n   for a theorem that exists. Index first, prefix as fallback.\n3. **`--classify-absent` read the wrong bucket** — the pre-probe unresolved list\n   rather than the probe's own ABSENT lines. An identifier that never resolved was\n   never asked about, so it is not evidence of anything.\n4. **Possessive capture.** Lean allows `'` in identifiers, so the extractor pulled\n   `QOU.Hecke.Wedderburn's` out of English prose.\n\nNet effect of (1) + (2): identifiers probed **118 → 184**, ABSENT **44 → 29**.\n\n## Standing limitation, stated rather than fixed\n\nSome NO-NEAR-MATCH entries do exist in source — `WeierstrassProjection.weierstrassProjection`\nis an `opaque` in the file of that name — but were ABSENT from the built olean.\nThe tool does not distinguish \"not in the source\" from \"not in the artifact\nbecause the artifact is stale\", and conflating those is the exact confusion\n`qou-pdgc` was opened for. Cross-checking against\n`lean-olean-staleness-audit.py` would close it; not done here.\n\nCurrent: **184 probed, 41 CLEAN, 35 REVIEW, 0 SORRY, 29 ABSENT, 79 DEF; 34\ncandidate-stale beans.** Raw output in `docs/audits/`.\n\n## Standing limitation closed: ABSENT cross-checked against olean freshness\n\nThe previous pass shipped with a stated gap — the tool could not tell *\"the\nconstant is not in the corpus\"* from *\"the constant is not in the artifact because\nthe artifact is stale\"*. `--cross-check` closes it, and the result changes the\nfinding again:\n\n| of 29 ABSENT | n | meaning |\n|---|---|---|\n| **artifact CURRENT** | **8** | the module is up to date, so the name really is not there |\n| artifact STALE/MISSING | **21** | ABSENT says nothing — the probe read an environment older than the source |\n\n**So the trustworthy count is 8, not 29, and not the 44 I first reported.** Three\nsuccessive corrections, each shrinking the claim: 44 → 29 (resolver fixes) → 8\n(freshness cross-check).\n\nThe validation worth recording: `Archimedean.WeierstrassProjection.weierstrassProjection`\nis the case I identified *by hand* last pass as the limitation — it exists in\nsource as an `opaque` yet probed ABSENT. The cross-check now files it under\nSTALE automatically, which is the right answer for the right reason.\n\nThe freshness rule is **imported from `lean_freshness`**, the same module the\naxiom guard and the cone rebuilder use, not reimplemented. A freshness rule two\ntools compute differently is the deadlock `qou-5v24` records, and this session\nalready reverted one batched reimplementation for disagreeing on 1 of 40 samples.\n\nIncidental: `QOU.HeckeAlgebra.MarkovTrace` is in the stale bucket — the module\nrebuilt this morning under `qou-1knw`. `main` moved underneath it within hours.\nThat is the churn rate the standing bean `qou-8jjo` exists to live with, measured\nrather than assumed.\n\nRaw output: `docs/audits/2026-09-06-bean-audit-cross-check.txt`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): scripts/bean-declaration-audit.py exists on main (BEANS=beans/defs at :72); outputs docs/audits/2026-09-06-bean-declaration-audit.txt and -bean-audit-cross-check.txt. The mechanism the bean proposes (CLEAN/REVIEW/SORRY/ABSENT/DEF, --cross-check freshness) is built.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-sxyr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Beans citing a Lean declaration go stale silently: 6 of 10 in sp00 were open while proved</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sxyr--beans-citing-a-lean-declaration-go-stale-silently.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sxyr--beans-citing-a-lean-declaration-go-stale-silently.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sxyr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T10:27:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:07:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while planning attacks on <code>sp08</code> (Okounkov–Vershik) and the Specht standard
+basis. Both were already proved. So were four of their siblings.</p>
+<h2>The measurement</h2>
+<p><code>sp00</code> is a ten-brick epic, phase-ordered, each brick naming one Lean declaration.
+Re-measured 2026-09-06 with <code>#print axioms</code> against freshly-rebuilt oleans:
+<strong>all ten are proved and axiom-clean</strong>, and <strong>six were recorded <code>todo</code></strong> —
+<code>sp02</code>, <code>sp04</code>, <code>sp05</code>, <code>sp07</code>, <code>sp08</code>, <code>sp10</code>. The epic itself was
+<code>in-progress</code> while complete.</p>
+<p>Four bricks (<code>sp01</code>, <code>sp03</code>, <code>sp06</code>, <code>sp09</code>) <em>were</em> updated by hand when they
+closed. That asymmetry is the diagnosis: the process is manual, so it works
+exactly as often as someone remembers.</p>
+<h2>Why this is worth a mechanism and not just a sweep</h2>
+<p>The cost is not tidiness. It is:</p>
+<ol>
+<li><strong>Wasted starts.</strong> Two "famous, absent from Mathlib, HARD" bricks were the
+obvious next research targets in this repo. Any agent picking them up spends
+its opening hours re-deriving something already in the tree.</li>
+<li><strong>Wrong priors about the corpus.</strong> <code>sp10</code> read "Mathlib has no RSK. Famous."
+— true, and beside the point, because the corpus built RSK <strong>in-repo</strong> across
+~48 <code>Schensted*</code> modules. A reader trusting the bean concludes the identity is
+unavailable when it is unconditional and clean.</li>
+<li><strong>It is exactly the defect class this session kept finding</strong>, one layer up:
+<code>wedderburnEmbed_posSemidef</code> advertised but absent; <code>wenzlBridge</code> advertised at
+the wrong strength; a <code>sorryAx</code> registry entry a month out of date; an axiom
+gate blind for a month. Every one was a <em>record</em> that outlived the <em>fact</em>, and
+every one was found by measuring rather than reading.</li>
+</ol>
+<h2>Proposed mechanism (not built here)</h2>
+<p>A bean whose body names a fully-qualified Lean declaration is machine-checkable
+against that declaration's real status. Sketch:</p>
+<ul>
+<li>extract <code>QOU.…</code> identifiers from non-completed beans;</li>
+<li>resolve each against the environment (as <code>lean-axiom-guard.py</code> already does);</li>
+<li>report beans that are open while their declaration exists and is <code>sorryAx</code>-free.</li>
+</ul>
+<p>Three properties it must have, each learned the hard way in this session:</p>
+<ul>
+<li><strong>Verify by artifact, not by parsing prose.</strong> A grep for "sorry-free" in a
+docstring is the failure mode, not the check.</li>
+<li><strong>"Could not resolve" is a third state</strong>, never rendered as "still open" and
+never as "done". A declaration that does not exist is a <em>renamed or deleted</em>
+one, which is its own finding.</li>
+<li><strong>A class binder means the check is not finished.</strong> <code>sp07</code> and <code>sp10</code> are clean
+<em>and</em> carry <code>[SnIsotypicSpechtSplit]</code>; whether that is established depends on
+an instance existing. Any such tool must report the binder rather than call
+clean "done" — this exact distinction went the wrong way twice in one session
+before being caught.</li>
+</ul>
+<h2>Scope note</h2>
+<p>Not built here deliberately. The measurement above is a one-off audit of one
+epic; whether the mechanism earns its keep depends on how many other beans cite
+declarations, which is itself unmeasured. Someone should count that first.</p>
+<h2>Counted, then built (2026-09-06)</h2>
+<p>The scope note above said someone should count first. Counted: <strong>248
+non-completed beans cite 456 distinct <code>QOU.*</code> dotted identifiers.</strong> That
+justified the tool, so <code>scripts/bean-declaration-audit.py</code> exists.</p>
+<p>Of the 456, <strong>118 resolve now</strong> (their owning module has an olean); 97 own a
+module that is not built, and 79 match no module prefix. Probing those 118:</p>
+<table>
+<thead>
+<tr>
+<th>verdict</th>
+<th>n</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLEAN</td>
+<td><strong>14</strong></td>
+<td>proved theorem, no instance binder — citing bean is a <strong>candidate stale</strong></td>
+</tr>
+<tr>
+<td>REVIEW</td>
+<td>21</td>
+<td>proved, but the type carries an instance binder — clean does not settle it (see <code>sp07</code>)</td>
+</tr>
+<tr>
+<td>SORRY</td>
+<td><strong>0</strong></td>
+<td>genuinely open</td>
+</tr>
+<tr>
+<td>ABSENT</td>
+<td>44</td>
+<td>does not resolve — renamed, deleted, or namespace ≠ module</td>
+</tr>
+<tr>
+<td>DEF</td>
+<td>39</td>
+<td>a <strong>definition</strong>, not a theorem</td>
+</tr>
+</tbody>
+</table>
+<p><strong>13 candidate-stale beans.</strong> Raw output kept at
+<code>docs/audits/2026-09-06-bean-declaration-audit.txt</code>.</p>
+<h2>The correction that mattered most was to my own tool</h2>
+<p>The first version reported <strong>42 CLEAN and 29 candidate-stale beans</strong>. It counted
+any resolvable constant as "proved". Spot-checking one — <code>qou-6dzi</code> cites
+<code>Wedderburn.WedderburnDecomposition</code>, an <code>abbrev</code> for a type — showed the flaw:
+a definition <em>exists</em>; that says nothing about whether the bean's work is done.
+Restricting to <code>thmInfo</code> dropped CLEAN 42 → 14 and the bean count 29 → 13.</p>
+<p><strong>The first version would have overstated the finding threefold</strong>, in a tool
+whose entire purpose is to catch records that overstate. Recorded because the
+temptation is structural: a checker that resolves names will happily resolve
+names that were never claims.</p>
+<p>Two smaller ones, same session: a string test on the pretty-printed type for
+instance binders (does not parse, and the printed form is not a reliable carrier
+— replaced by walking <code>binderInfo</code>), and a summary line calling the no-module
+bucket "renamed, deleted, or never existed" when it mostly holds the ordinary
+case of a namespace differing from its module.</p>
+<h2>Deliberately not done: bulk-closing the 13</h2>
+<p>The tool prints "candidate, not verdict" and means it. A bean can legitimately
+stay open for wiring, a consumer, or documentation after its core theorem lands —
+<code>sp00</code>'s own children did exactly that. Closing 13 beans on a script's say-so
+would be the same failure this bean exists to name, pointed the other way.</p>
+<h2>One incidental finding</h2>
+<p><code>QOU.Archimedean.R_q</code> is declared by <strong>both</strong> <code>Archimedean.GroundRing</code> and
+<code>Archimedean.WeierstrassProjection</code>, so those two modules can never be
+co-imported — a single probe importing every owning module fails outright. That
+is why the tool emits one probe per module. Not chased further here.</p>
+<h2>The ABSENT bucket, split — and four more corrections to my own tool</h2>
+<p>The previous pass left 44 identifiers unresolved and I called them "beans citing
+declarations that no longer exist — a worse record than a stale one". That framing
+was too strong. Split properly:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>n</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>relocated</td>
+<td>27</td>
+<td>namespace ≠ my module guess — a <strong>resolver</strong> limitation, not a corpus defect</td>
+</tr>
+<tr>
+<td>rename drift</td>
+<td>12</td>
+<td>shortlist; the matcher over-fires and this needs a human</td>
+</tr>
+<tr>
+<td>no near match</td>
+<td>17</td>
+<td>most likely names a declaration the bean intends to <strong>create</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The case I nearly got wrong: a bean naming work it intends to do SHOULD cite a
+name that does not exist yet.</strong> Reporting those as defects would manufacture ~17
+findings out of ordinary planning. That distinction is now in the tool's docstring
+so the next reader does not have to rediscover it.</p>
+<h3>Four fixes, all to code I wrote in the previous pass</h3>
+<ol>
+<li><strong>Cross-product namespace index.</strong> <code>fullname_index</code> paired every namespace in a
+file with every declaration in it, so a file with <code>namespace A … namespace B</code>
+manufactured <code>A.&#x3C;decl from B></code>. Those phantoms then <strong>matched themselves</strong> in
+the drift shortlist — <code>cites: X / near: X</code> for 10+ entries. A tool inventing
+the evidence for its own finding. Fixed with a namespace stack.</li>
+<li><strong>Resolver precedence.</strong> The prefix rule ran before the index and won for the
+wrong reason whenever a namespace shares a name with a module that does not
+declare the constant: <code>JucysMurphy.syt_adjacentSwap_connected</code> is declared in
+<code>JucysMurphyOV</code>, so the prefix rule imported <code>JucysMurphy</code> and reported ABSENT
+for a theorem that exists. Index first, prefix as fallback.</li>
+<li><strong><code>--classify-absent</code> read the wrong bucket</strong> — the pre-probe unresolved list
+rather than the probe's own ABSENT lines. An identifier that never resolved was
+never asked about, so it is not evidence of anything.</li>
+<li><strong>Possessive capture.</strong> Lean allows <code>'</code> in identifiers, so the extractor pulled
+<code>QOU.Hecke.Wedderburn's</code> out of English prose.</li>
+</ol>
+<p>Net effect of (1) + (2): identifiers probed <strong>118 → 184</strong>, ABSENT <strong>44 → 29</strong>.</p>
+<h2>Standing limitation, stated rather than fixed</h2>
+<p>Some NO-NEAR-MATCH entries do exist in source — <code>WeierstrassProjection.weierstrassProjection</code>
+is an <code>opaque</code> in the file of that name — but were ABSENT from the built olean.
+The tool does not distinguish "not in the source" from "not in the artifact
+because the artifact is stale", and conflating those is the exact confusion
+<code>qou-pdgc</code> was opened for. Cross-checking against
+<code>lean-olean-staleness-audit.py</code> would close it; not done here.</p>
+<p>Current: <strong>184 probed, 41 CLEAN, 35 REVIEW, 0 SORRY, 29 ABSENT, 79 DEF; 34
+candidate-stale beans.</strong> Raw output in <code>docs/audits/</code>.</p>
+<h2>Standing limitation closed: ABSENT cross-checked against olean freshness</h2>
+<p>The previous pass shipped with a stated gap — the tool could not tell <em>"the
+constant is not in the corpus"</em> from <em>"the constant is not in the artifact because
+the artifact is stale"</em>. <code>--cross-check</code> closes it, and the result changes the
+finding again:</p>
+<table>
+<thead>
+<tr>
+<th>of 29 ABSENT</th>
+<th>n</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>artifact CURRENT</strong></td>
+<td><strong>8</strong></td>
+<td>the module is up to date, so the name really is not there</td>
+</tr>
+<tr>
+<td>artifact STALE/MISSING</td>
+<td><strong>21</strong></td>
+<td>ABSENT says nothing — the probe read an environment older than the source</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So the trustworthy count is 8, not 29, and not the 44 I first reported.</strong> Three
+successive corrections, each shrinking the claim: 44 → 29 (resolver fixes) → 8
+(freshness cross-check).</p>
+<p>The validation worth recording: <code>Archimedean.WeierstrassProjection.weierstrassProjection</code>
+is the case I identified <em>by hand</em> last pass as the limitation — it exists in
+source as an <code>opaque</code> yet probed ABSENT. The cross-check now files it under
+STALE automatically, which is the right answer for the right reason.</p>
+<p>The freshness rule is <strong>imported from <code>lean_freshness</code></strong>, the same module the
+axiom guard and the cone rebuilder use, not reimplemented. A freshness rule two
+tools compute differently is the deadlock <code>qou-5v24</code> records, and this session
+already reverted one batched reimplementation for disagreeing on 1 of 40 samples.</p>
+<p>Incidental: <code>QOU.HeckeAlgebra.MarkovTrace</code> is in the stale bucket — the module
+rebuilt this morning under <code>qou-1knw</code>. <code>main</code> moved underneath it within hours.
+That is the churn rate the standing bean <code>qou-8jjo</code> exists to live with, measured
+rather than assumed.</p>
+<p>Raw output: <code>docs/audits/2026-09-06-bean-audit-cross-check.txt</code>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): scripts/bean-declaration-audit.py exists on main (BEANS=beans/defs at :72); outputs docs/audits/2026-09-06-bean-declaration-audit.txt and -bean-audit-cross-check.txt. The mechanism the bean proposes (CLEAN/REVIEW/SORRY/ABSENT/DEF, --cross-check freshness) is built.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

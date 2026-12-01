@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bring M1b: finite groups of holomorphic germs fixing a point are cyclic (discharges hstabA/hstabS of genus_eq_four_of_cellular) (qou-m1bg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m1bg",
+  "dcterms:title": "Bring M1b: finite groups of holomorphic germs fixing a point are cyclic (discharges hstabA/hstabS of genus_eq_four_of_cellular)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T19:26:09Z",
+  "dcterms:modified": "2026-11-20T08:48:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qhcr/",
+    "dcterms:identifier": "qou-qhcr",
+    "dcterms:title": "GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m1bg--bring-m1b-analytic-germs-cyclic-stabilisers.md"
+  },
+  "dcterms:description": "**For agy.** Written 2026-11-18 by the Bring-foundations thread at ofri's request (\"bean up for agy to do: C + A\"). Parent bean `qou-qhcr` must never be closed.\n\n## Context\n\nBranch `claude/bring-foundations-handover-2026-11-17` (draft PR litlfred/qou#8365). The capstone `genus_eq_four_of_cellular` in `folio/quantum-observable-universe/lean/QOU/BringsSurface/RiemannHurwitzCellular.lean` takes as hypotheses `hstabA`, `hstabS`: every point stabiliser has order 1, 2, 3, 5 (for A5), or 1–6 (for S5). Those follow once a stabiliser is known to be **cyclic**: its order is then an element order of the group.\n\nM1 is done and sorry-free in `folio/quantum-observable-universe/lean/QOU/RiemannSurface/TangentJetRigidity.lean`:\n- `JetEq`, `jet_comp`, `jet_iterate`: the formal-power-series algebra of jets X + a·X^k under composition;\n- `eq_X_of_finite_order`: in characteristic 0, a finite-order jet tangent to the identity is the identity;\n- `isCyclic_of_injective_derivative`: a finite group whose derivative map into the units of a domain is injective is cyclic (via Mathlib `isCyclic_of_subgroup_isDomain`).\n\nSo M1 is the **formal** statement. M1b lifts it to actual holomorphic germs.\n\n## Task\n\nProve: if a finite group G acts by holomorphic maps on a neighbourhood of 0 in ℂ, fixing 0, then g ↦ g′(0) is injective, so G is cyclic.\n\nSub-steps:\n1. **Taylor coefficients of a composition.** For f, g analytic at 0 with f(0) = g(0) = 0, the low-order Taylor coefficients of f ∘ g follow the jet rule in `jet_comp`. Use Mathlib `HasFPowerSeriesAt`, `FormalMultilinearSeries.comp`, and `HasFPowerSeriesAt.comp`.\n2. **Kernel is trivial.** If g′(0) = 1 and g has finite order, the first non-zero higher coefficient contradicts `eq_X_of_finite_order`. So g agrees with id to all orders at 0.\n3. **Identity theorem.** Then g = id near 0. Use `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` or the `HasFPowerSeriesAt.eq_formalMultilinearSeries` route.\n4. Conclude with `isCyclic_of_injective_derivative`. Then derive `hstabA` / `hstabS` from \"cyclic subgroup of A5 / S5 has order in {1,2,3,5} / {1,…,6}\" (a `decide`-able fact about element orders, given concrete A5/S5 — or keep it as the named hypothesis if the group is abstract).\n\nThe chart step, that a holomorphic action on a Riemann surface is locally such a germ action, is out of scope here. Keep it a hypothesis and say so.\n\n## Rules\n\nSame as qou-m3tr. Sorry-free or `-- Ref:`-cited. No axioms standing in for proofs. Report exactly what is proved. Ask ofri before opening a math PR; merge only on his tap.\n\n## How to verify\n\nSame recipe as qou-m3tr: GitHub-release Lean 4.24.0, Mathlib oleans from `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`, `lean -DautoImplicit=false -s 65536`, `#print axioms`. The Mathlib analytic files (Analysis.Analytic.Composition, Analysis.Analytic.Uniqueness) may not be in the restored cache. If so, build them lean-direct into a scratch dir, not with lake.\n\n## 2026-11-20 — W9 (session_01VQDpPcjxVSqN8ELUBjiBHk): proved, PR #8532\n\n`folio/quantum-observable-universe/lean/QOU/RiemannSurface/GermStabiliserCyclic.lean`, sorry-free. `lean -DautoImplicit=false -s 65536` exit 0; axioms `[propext, Classical.choice, Quot.sound]`.\n\n- `GermAction` (local `=ᶠ[𝓝 0]` laws, strict derivative at 0, any complete char-0 nontrivially normed field); `ofAnalytic` builds one from analytic germs.\n- `derivHom : G →* 𝕜` (chain rule); `eventuallyEq_id_of_deriv_eq_one` (kernel acts trivially near 0); `isCyclic` (effective ⇒ cyclic).\n- Route: Cartan averaging linearizer `φ = Σ g'(0)⁻¹ g` plus the inverse function theorem, not power-series composition. It does not import #8365's `TangentJetRigidity`.\n- `card_cyclic_of_A5` / `card_cyclic_of_S5`: a cyclic subgroup of a group `≅ A₅`/`≅ S₅` has order `1|2|3|5` / `1..6`. These are the `hstabA`/`hstabS` shapes. Element orders are proved by kernel `decide` (about 14 s).\n\n**Still hypotheses (M2):** (1) the chart step, i.e. a point stabiliser on a Riemann surface gives a `GermAction`; (2) germ-effectiveness `heff`, i.e. the identity theorem on a connected surface. Wiring into `genus_eq_four_of_cellular` waits for #8365 to merge.\n\nStatus `in-progress` until #8532 merges.\n\n## 2026-11-20 — merged\n\nPR #8532 merged to main (`4a81d794d`). This completes the task as the bean scoped it. The chart step and germ-effectiveness stay hypotheses; they belong to M2 and are out of scope here. Parent `qou-qhcr` stays open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-m1bg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bring M1b: finite groups of holomorphic germs fixing a point are cyclic (discharges hstabA/hstabS of genus_eq_four_of_cellular)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m1bg--bring-m1b-analytic-germs-cyclic-stabilisers.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m1bg--bring-m1b-analytic-germs-cyclic-stabilisers.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m1bg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qhcr/">GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain)</a> <code>qou-qhcr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-18T19:26:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:48:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>For agy.</strong> Written 2026-11-18 by the Bring-foundations thread at ofri's request ("bean up for agy to do: C + A"). Parent bean <code>qou-qhcr</code> must never be closed.</p>
+<h2>Context</h2>
+<p>Branch <code>claude/bring-foundations-handover-2026-11-17</code> (draft PR litlfred/qou#8365). The capstone <code>genus_eq_four_of_cellular</code> in <code>folio/quantum-observable-universe/lean/QOU/BringsSurface/RiemannHurwitzCellular.lean</code> takes as hypotheses <code>hstabA</code>, <code>hstabS</code>: every point stabiliser has order 1, 2, 3, 5 (for A5), or 1–6 (for S5). Those follow once a stabiliser is known to be <strong>cyclic</strong>: its order is then an element order of the group.</p>
+<p>M1 is done and sorry-free in <code>folio/quantum-observable-universe/lean/QOU/RiemannSurface/TangentJetRigidity.lean</code>:</p>
+<ul>
+<li><code>JetEq</code>, <code>jet_comp</code>, <code>jet_iterate</code>: the formal-power-series algebra of jets X + a·X^k under composition;</li>
+<li><code>eq_X_of_finite_order</code>: in characteristic 0, a finite-order jet tangent to the identity is the identity;</li>
+<li><code>isCyclic_of_injective_derivative</code>: a finite group whose derivative map into the units of a domain is injective is cyclic (via Mathlib <code>isCyclic_of_subgroup_isDomain</code>).</li>
+</ul>
+<p>So M1 is the <strong>formal</strong> statement. M1b lifts it to actual holomorphic germs.</p>
+<h2>Task</h2>
+<p>Prove: if a finite group G acts by holomorphic maps on a neighbourhood of 0 in ℂ, fixing 0, then g ↦ g′(0) is injective, so G is cyclic.</p>
+<p>Sub-steps:</p>
+<ol>
+<li><strong>Taylor coefficients of a composition.</strong> For f, g analytic at 0 with f(0) = g(0) = 0, the low-order Taylor coefficients of f ∘ g follow the jet rule in <code>jet_comp</code>. Use Mathlib <code>HasFPowerSeriesAt</code>, <code>FormalMultilinearSeries.comp</code>, and <code>HasFPowerSeriesAt.comp</code>.</li>
+<li><strong>Kernel is trivial.</strong> If g′(0) = 1 and g has finite order, the first non-zero higher coefficient contradicts <code>eq_X_of_finite_order</code>. So g agrees with id to all orders at 0.</li>
+<li><strong>Identity theorem.</strong> Then g = id near 0. Use <code>AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq</code> or the <code>HasFPowerSeriesAt.eq_formalMultilinearSeries</code> route.</li>
+<li>Conclude with <code>isCyclic_of_injective_derivative</code>. Then derive <code>hstabA</code> / <code>hstabS</code> from "cyclic subgroup of A5 / S5 has order in {1,2,3,5} / {1,…,6}" (a <code>decide</code>-able fact about element orders, given concrete A5/S5 — or keep it as the named hypothesis if the group is abstract).</li>
+</ol>
+<p>The chart step, that a holomorphic action on a Riemann surface is locally such a germ action, is out of scope here. Keep it a hypothesis and say so.</p>
+<h2>Rules</h2>
+<p>Same as qou-m3tr. Sorry-free or <code>-- Ref:</code>-cited. No axioms standing in for proofs. Report exactly what is proved. Ask ofri before opening a math PR; merge only on his tap.</p>
+<h2>How to verify</h2>
+<p>Same recipe as qou-m3tr: GitHub-release Lean 4.24.0, Mathlib oleans from <code>cat/folio-assistant-sci/lake-cache/qou-v4-24-0</code>, <code>lean -DautoImplicit=false -s 65536</code>, <code>#print axioms</code>. The Mathlib analytic files (Analysis.Analytic.Composition, Analysis.Analytic.Uniqueness) may not be in the restored cache. If so, build them lean-direct into a scratch dir, not with lake.</p>
+<h2>2026-11-20 — W9 (session_01VQDpPcjxVSqN8ELUBjiBHk): proved, PR #8532</h2>
+<p><code>folio/quantum-observable-universe/lean/QOU/RiemannSurface/GermStabiliserCyclic.lean</code>, sorry-free. <code>lean -DautoImplicit=false -s 65536</code> exit 0; axioms <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<ul>
+<li><code>GermAction</code> (local <code>=ᶠ[𝓝 0]</code> laws, strict derivative at 0, any complete char-0 nontrivially normed field); <code>ofAnalytic</code> builds one from analytic germs.</li>
+<li><code>derivHom : G →* 𝕜</code> (chain rule); <code>eventuallyEq_id_of_deriv_eq_one</code> (kernel acts trivially near 0); <code>isCyclic</code> (effective ⇒ cyclic).</li>
+<li>Route: Cartan averaging linearizer <code>φ = Σ g'(0)⁻¹ g</code> plus the inverse function theorem, not power-series composition. It does not import #8365's <code>TangentJetRigidity</code>.</li>
+<li><code>card_cyclic_of_A5</code> / <code>card_cyclic_of_S5</code>: a cyclic subgroup of a group <code>≅ A₅</code>/<code>≅ S₅</code> has order <code>1|2|3|5</code> / <code>1..6</code>. These are the <code>hstabA</code>/<code>hstabS</code> shapes. Element orders are proved by kernel <code>decide</code> (about 14 s).</li>
+</ul>
+<p><strong>Still hypotheses (M2):</strong> (1) the chart step, i.e. a point stabiliser on a Riemann surface gives a <code>GermAction</code>; (2) germ-effectiveness <code>heff</code>, i.e. the identity theorem on a connected surface. Wiring into <code>genus_eq_four_of_cellular</code> waits for #8365 to merge.</p>
+<p>Status <code>in-progress</code> until #8532 merges.</p>
+<h2>2026-11-20 — merged</h2>
+<p>PR #8532 merged to main (<code>4a81d794d</code>). This completes the task as the bean scoped it. The chart step and germ-effectiveness stay hypotheses; they belong to M2 and are out of scope here. Parent <code>qou-qhcr</code> stays open.</p>
+
+</section>
+</body>
+</html>

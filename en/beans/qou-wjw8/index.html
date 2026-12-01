@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H2 molecular binding was a +3.2% parameter-free match under convention C; under D it is -80.7% (qou-wjw8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wjw8",
+  "dcterms:title": "H2 molecular binding was a +3.2% parameter-free match under convention C; under D it is -80.7%",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T16:42:54Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wjw8--h2-molecular-binding-was-a-32-parameter-free-match.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-23 while triaging `qou-bm4i` (blocks marked `verified` whose\nwitness failed). This one is not a stale witness and not a wrong number in a\nblock — it is a **convention-frame casualty**, and it belongs with the other\nconvention-D re-derivation items (`qou-cds1`, `qou-102c`).\n\n## The measurement\n\n`prop:h2-lp-dual-binding` predicts the H₂ dissociation energy with **no fitted\nparameters** — `ΔΦ₁ × E_hartree / [2]_q²`, where `E_hartree = m_e·α²`.\n\n    convention C   4.6231 eV   vs observed D₀(H₂) = 4.478 eV    **+3.2 %**\n    convention D   0.8645 eV   vs observed D₀(H₂) = 4.478 eV    **-80.7 %**\n\nA factor of **5.35**.\n\n## It is the convention, not the pin and not the producer\n\nDiffing the witness parameters across the 2026-08-21 migration\n(`52c68267f2` -> `e5d44bfb17`), exactly one input moves by more than ppb:\n\n    z          0.49932033403356124  ->  0.6126880371464652     <-- C to D\n    q          1.1099785955573347   ->  1.1099785827513808     (muon->proton, 11.5 ppb)\n    alpha_EM, E_hartree_eV, HA, TWO_Q, E_mol_scale_eV          (all ppb)\n\nand `0.499320334…` / `0.612688037…` are exactly `√q/(q+1)` and `q³/(q²+1)` —\nthe two values AGENTS.md quotes verbatim for C and D. The producer is\n**byte-identical** across the migration (`git diff` on\n`h2-molecular-binding.py` is empty), and the 11.5 ppb pin change cannot move an\nobservable by 5.35×.\n\nReproducible: a fresh run gives `0.864536457714344` byte-for-byte, and the\nproducer prints `Error = -80.7%` in its own summary.\n\n## What this is and is NOT\n\nIt is **NOT** an argument against the 2026-08-15 ruling. D is canonical; that is\nsettled and not reopened here.\n\nIt IS the same situation AGENTS.md already records for the Q_β `c_k` ladder:\n*\"The values above are correct for C and are kept as recorded — they need\nscoping, not correction. The ladder must be RE-DERIVED under D.\"* H₂ binding is\nanother C-frame result in exactly that position, and as far as I can find it is\nnot yet on any convention-D tranche list.\n\nWhat makes it worth its own item: the `c_k` ladder is an internal precision\nladder, while this is a **direct comparison to an experimental number with no\nfitted parameters**. A parameter-free 3 % match to D₀(H₂) is the kind of result\na referee would look at first, and right now the corpus contains a producer that\nprints `-80.7%` while the block that cites it says nothing about the frame.\n\n## State\n\n* Block `status` is `failed` (set in `cd19e98ac8`) — correct, leave it.\n* Witness untouched; my re-run was byte-identical and I reverted the provenance\n  drift.\n* The block's own claims — binding is positive, interleaved ordering optimal —\n  both still PASS under D. Only the magnitude is frame-dependent.\n\n## Next\n\n1. Re-derive the H₂ `Φ₁` construction under `z = q³/(q²+1)` and see whether the\n   5.35× is recoverable, or whether the C-frame agreement was coincidental.\n2. Either way, the `.md` needs a convention-frame note like the one added to\n   `rem:q-beta-c3-continuum-geometry` — a reader currently has no way to know\n   the quoted physics is frame-dependent.\n3. Worth a sweep: how many other observables compare against experiment through\n   `z`? This one was found only because its assertion happened to be a pass/fail\n   gate against a measured value.\n\n\n---\n\n## The sweep question, answered — 25 of 43 witnesses are still convention C\n\nAGENTS.md says of the remaining C surface: *\"treat the remaining C surface as\nUNMEASURED rather than clear.\"* Here is one slice of it, measured — witness\n`parameters.z`, filtered to `0 < z < 1` so atomic numbers do not pollute the\ncount:\n\n    witnesses carrying a Markov z    43\n      convention C  (0.49932033…)    25\n      convention D  (0.61268804…)    16\n      neither                         2   (0.49932008…, i.e. C at an older q₀)\n\nSo **~60 % of the witness surface is still convention C**, nine days after the\n2026-08-15 ruling. Still on C:\n\n    binding-fast-pipeline          confinement-lp           confinement-sdp\n    confinement-operator-selection nuclear-binding-lp       nuclear-braid-level1\n    brane-tower-finite-laurent     deuterium-derived        derived-bond-graph-binding\n    four-term-photon-to-atoms      gram-matrix-dual         jet-lifted-hecke\n    hadron-knot-table              mass-from-q-symbolic     pentagon-reduction-li2q\n    garside-irrep-qvalues          delta-q-decoration       rho-k-pair-gen-extension\n    rho-k-pair-gen-v2-wedderburn   t35-exact-halflife       t35-full-calculation\n    t35-transfer-matrix            t35-weak-vertex          v-hat-z-transfer-phase5d-4\n    validate-isotope-nf-stability\n\n**This is a measurement, NOT a work order.** AGENTS.md is explicit: *\"do not\nlaunch a corpus-wide sweep off any of these numbers.\"* Recorded so the tranche\nhas a figure to plan against, not so anyone re-runs 25 producers.\n\n### The lead worth following first\n\n`hadron-knot-table.witness.json` is on that list **and** is one of the 12\n`verified`-but-failing blocks in `qou-bm4i` (`rem:hadron-level-knot-table`,\nfailing `LP_stable` for c14, o16, ne20, si28, ca40, fe56). Two independent\nsymptoms landing on one witness is the strongest signal in either bean: it is\nprobably the same convention story as H₂, and it is the cheapest way to find\nout whether this class has one cause or several.\n\n`confinement-lp`, `confinement-sdp`, `confinement-operator-selection` and\n`nuclear-binding-lp` being on C matters more than their count suggests — those\nare core machinery, not probes.\n\n## Progress Update (Round 94 — PR #8360)\n\n- **Lean 4.24.0 Brick**: `folio/quantum-observable-universe/lean/QOU/QBeta/MagnitudeAssemblyAndConventionFrameBrick.lean` (`0` `sorry`, `0` `axiom`, `0` warnings; `0 CRITICAL, 0 major, 0 advisory` across all 7 directory-mode AST audits).\n- **80-dps Probe & Witness**:\n  - Probe: `computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.py` (Commit 1: `f052782a9424286a40e40154d7ef1d0ab55a6d3e`, `scriptHash = 35f305f18243`).\n  - Witness: `computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.witness.json` (Commit 2 / HEAD: `687a015fcc42c84733dfecead6ca9f6e13e3d31d`, `allPassed = true`, `rawFloatCount = 0`).\n- **PR**: `litlfred/qou#8360` (`feat/qou-b9cj-w49j-wjw8-wuxx-wy2h-xs2c`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8360, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wjw8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>H2 molecular binding was a +3.2% parameter-free match under convention C; under D it is -80.7%</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wjw8--h2-molecular-binding-was-a-32-parameter-free-match.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wjw8--h2-molecular-binding-was-a-32-parameter-free-match.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wjw8</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T16:42:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-08-23 while triaging <code>qou-bm4i</code> (blocks marked <code>verified</code> whose
+witness failed). This one is not a stale witness and not a wrong number in a
+block — it is a <strong>convention-frame casualty</strong>, and it belongs with the other
+convention-D re-derivation items (<code>qou-cds1</code>, <code>qou-102c</code>).</p>
+<h2>The measurement</h2>
+<p><code>prop:h2-lp-dual-binding</code> predicts the H₂ dissociation energy with <strong>no fitted
+parameters</strong> — <code>ΔΦ₁ × E_hartree / [2]_q²</code>, where <code>E_hartree = m_e·α²</code>.</p>
+<pre><code>convention C   4.6231 eV   vs observed D₀(H₂) = 4.478 eV    **+3.2 %**
+convention D   0.8645 eV   vs observed D₀(H₂) = 4.478 eV    **-80.7 %**
+</code></pre>
+<p>A factor of <strong>5.35</strong>.</p>
+<h2>It is the convention, not the pin and not the producer</h2>
+<p>Diffing the witness parameters across the 2026-08-21 migration
+(<code>52c68267f2</code> -> <code>e5d44bfb17</code>), exactly one input moves by more than ppb:</p>
+<pre><code>z          0.49932033403356124  ->  0.6126880371464652     &#x3C;-- C to D
+q          1.1099785955573347   ->  1.1099785827513808     (muon->proton, 11.5 ppb)
+alpha_EM, E_hartree_eV, HA, TWO_Q, E_mol_scale_eV          (all ppb)
+</code></pre>
+<p>and <code>0.499320334…</code> / <code>0.612688037…</code> are exactly <code>√q/(q+1)</code> and <code>q³/(q²+1)</code> —
+the two values AGENTS.md quotes verbatim for C and D. The producer is
+<strong>byte-identical</strong> across the migration (<code>git diff</code> on
+<code>h2-molecular-binding.py</code> is empty), and the 11.5 ppb pin change cannot move an
+observable by 5.35×.</p>
+<p>Reproducible: a fresh run gives <code>0.864536457714344</code> byte-for-byte, and the
+producer prints <code>Error = -80.7%</code> in its own summary.</p>
+<h2>What this is and is NOT</h2>
+<p>It is <strong>NOT</strong> an argument against the 2026-08-15 ruling. D is canonical; that is
+settled and not reopened here.</p>
+<p>It IS the same situation AGENTS.md already records for the Q_β <code>c_k</code> ladder:
+<em>"The values above are correct for C and are kept as recorded — they need
+scoping, not correction. The ladder must be RE-DERIVED under D."</em> H₂ binding is
+another C-frame result in exactly that position, and as far as I can find it is
+not yet on any convention-D tranche list.</p>
+<p>What makes it worth its own item: the <code>c_k</code> ladder is an internal precision
+ladder, while this is a <strong>direct comparison to an experimental number with no
+fitted parameters</strong>. A parameter-free 3 % match to D₀(H₂) is the kind of result
+a referee would look at first, and right now the corpus contains a producer that
+prints <code>-80.7%</code> while the block that cites it says nothing about the frame.</p>
+<h2>State</h2>
+<ul>
+<li>Block <code>status</code> is <code>failed</code> (set in <code>cd19e98ac8</code>) — correct, leave it.</li>
+<li>Witness untouched; my re-run was byte-identical and I reverted the provenance
+drift.</li>
+<li>The block's own claims — binding is positive, interleaved ordering optimal —
+both still PASS under D. Only the magnitude is frame-dependent.</li>
+</ul>
+<h2>Next</h2>
+<ol>
+<li>Re-derive the H₂ <code>Φ₁</code> construction under <code>z = q³/(q²+1)</code> and see whether the
+5.35× is recoverable, or whether the C-frame agreement was coincidental.</li>
+<li>Either way, the <code>.md</code> needs a convention-frame note like the one added to
+<code>rem:q-beta-c3-continuum-geometry</code> — a reader currently has no way to know
+the quoted physics is frame-dependent.</li>
+<li>Worth a sweep: how many other observables compare against experiment through
+<code>z</code>? This one was found only because its assertion happened to be a pass/fail
+gate against a measured value.</li>
+</ol>
+<hr>
+<h2>The sweep question, answered — 25 of 43 witnesses are still convention C</h2>
+<p>AGENTS.md says of the remaining C surface: <em>"treat the remaining C surface as
+UNMEASURED rather than clear."</em> Here is one slice of it, measured — witness
+<code>parameters.z</code>, filtered to <code>0 &#x3C; z &#x3C; 1</code> so atomic numbers do not pollute the
+count:</p>
+<pre><code>witnesses carrying a Markov z    43
+  convention C  (0.49932033…)    25
+  convention D  (0.61268804…)    16
+  neither                         2   (0.49932008…, i.e. C at an older q₀)
+</code></pre>
+<p>So <strong>~60 % of the witness surface is still convention C</strong>, nine days after the
+2026-08-15 ruling. Still on C:</p>
+<pre><code>binding-fast-pipeline          confinement-lp           confinement-sdp
+confinement-operator-selection nuclear-binding-lp       nuclear-braid-level1
+brane-tower-finite-laurent     deuterium-derived        derived-bond-graph-binding
+four-term-photon-to-atoms      gram-matrix-dual         jet-lifted-hecke
+hadron-knot-table              mass-from-q-symbolic     pentagon-reduction-li2q
+garside-irrep-qvalues          delta-q-decoration       rho-k-pair-gen-extension
+rho-k-pair-gen-v2-wedderburn   t35-exact-halflife       t35-full-calculation
+t35-transfer-matrix            t35-weak-vertex          v-hat-z-transfer-phase5d-4
+validate-isotope-nf-stability
+</code></pre>
+<p><strong>This is a measurement, NOT a work order.</strong> AGENTS.md is explicit: <em>"do not
+launch a corpus-wide sweep off any of these numbers."</em> Recorded so the tranche
+has a figure to plan against, not so anyone re-runs 25 producers.</p>
+<h3>The lead worth following first</h3>
+<p><code>hadron-knot-table.witness.json</code> is on that list <strong>and</strong> is one of the 12
+<code>verified</code>-but-failing blocks in <code>qou-bm4i</code> (<code>rem:hadron-level-knot-table</code>,
+failing <code>LP_stable</code> for c14, o16, ne20, si28, ca40, fe56). Two independent
+symptoms landing on one witness is the strongest signal in either bean: it is
+probably the same convention story as H₂, and it is the cheapest way to find
+out whether this class has one cause or several.</p>
+<p><code>confinement-lp</code>, <code>confinement-sdp</code>, <code>confinement-operator-selection</code> and
+<code>nuclear-binding-lp</code> being on C matters more than their count suggests — those
+are core machinery, not probes.</p>
+<h2>Progress Update (Round 94 — PR #8360)</h2>
+<ul>
+<li><strong>Lean 4.24.0 Brick</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/MagnitudeAssemblyAndConventionFrameBrick.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings; <code>0 CRITICAL, 0 major, 0 advisory</code> across all 7 directory-mode AST audits).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>:
+<ul>
+<li>Probe: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.py</code> (Commit 1: <code>f052782a9424286a40e40154d7ef1d0ab55a6d3e</code>, <code>scriptHash = 35f305f18243</code>).</li>
+<li>Witness: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.witness.json</code> (Commit 2 / HEAD: <code>687a015fcc42c84733dfecead6ca9f6e13e3d31d</code>, <code>allPassed = true</code>, <code>rawFloatCount = 0</code>).</li>
+</ul>
+</li>
+<li><strong>PR</strong>: <code>litlfred/qou#8360</code> (<code>feat/qou-b9cj-w49j-wjw8-wuxx-wy2h-xs2c</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8360, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

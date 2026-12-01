@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level-locality of the binding producer's braid words (unified_iterative_correction / hecke_core_legacy): if the per-atom words factor by seminormal level, apply the #7160 path-sum and collapse the O(dim³) wall of qou-sv7h (qou-hxz4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hxz4",
+  "dcterms:title": "Level-locality of the binding producer's braid words (unified_iterative_correction / hecke_core_legacy): if the per-atom words factor by seminormal level, apply the #7160 path-sum and collapse the O(dim³) wall of qou-sv7h",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T07:51:54Z",
+  "dcterms:modified": "2026-09-08T08:18:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vyvt/",
+    "dcterms:identifier": "qou-vyvt",
+    "dcterms:title": "Session: agent-consolidation-binding 2026-09-07 — stalled-agent takeover (round 2), merge sweep, chi scaling, Q_β elements, binding SHAPE toward L2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hxz4--level-locality-of-the-binding-producers-braid-word.md"
+  },
+  "dcterms:description": "Continues qou-sv7h (binding compute cannot scale; 11/11 py-spy samples in hecke_core_legacy.py:1102 dense matmul). #7160 proved χ^λ(T_β) = Σ_{T∈SYT(λ)} Π_j ⟨T|F_j|T⟩ for LEVEL-LOCAL words (each seminormal level touched in one contiguous factor) and shipped computations/chi_path_sum_seminormal.py (raises NotLevelLocal otherwise). Task: (1) extract the exact braid words unified_iterative_correction builds per atom (D, T, ³He, ⁴He at least); (2) test level-locality with the shipped checker; (3) if local, route the binding trace through the path-sum and cross-check against the existing dense route on the atoms it can finish (≤1e-40); (4) if NOT local, state precisely which letters break it and whether a conjugation/reordering restores it (proved, not assumed — Markov trace is conjugation-invariant, the seminormal product is not). mpmath 70 dps, proton pin, no float64. Honest negative is a result.\n\n\n## ANSWERED 2026-09-08 (bind-local, branch claude/binding-word-level-locality-2026-09-08) — NOT level-local; no trace-preserving reordering restores it; honest negative\n\nProbe `computations/probes/uic_word_level_locality_probe.py` (11/11, 29 s, mpmath 70 dps, proton pin as string); audit `docs/audits/2026-09-08-binding-word-not-level-local.md`.\n\n**Words, captured by instrumenting `_lp_kernel_steps`** (the exact `(c, d, gen)` triples the Rust kernel receives; identical for every partition of a given `k`, equal to `_step_chain_generic(ordering[i], ordering[:i], k-1)`). `L = 11A + C(A,2)`: ²H 23, ³H/³He 36, ⁴He 50, ⁵Li 65. `c = 1` throughout, `d ∈ {0, −h, −h/2, _PN_D_MP}` (pn is the colour-weighted `−0.104458…`, not `−h/2`). Generator index cycles `g mod (k−1)` through every letter of every step: first step at k=4 is `1 2 3 1 2 3 1 2 3 1 2`.\n\n**Level-locality: NO for every atom and every k = 3..11.** `segments_of` returns ONE segment covering all k−1 generators; the first break is letter k (σ_1 recurring after σ_2…σ_{k−1}); every adjacent pair (g, g+1) interleaves, so far-commutation cannot separate any of them.\n\n**Reorderings, both trace identities tested and excluded.**\n- Cyclic rotation (tr AB = tr BA): 0 of L rotations has > 1 segment, all atoms, all k. Analytic reason: every window of k−1 consecutive letters holds every generator and L > 2(k−1).\n- Hecke-relation rewriting (seminormal rep is a homomorphism): the T_w-support of the word's element lies in NO 2-block parabolic product W_J·W_K / W_K·W_J — min support-outside 2/6, 12/24, 72/120, 480/720, 3600/5040 at k=3..7 (²H smaller supports, still all positive: 2, 6, 46, 334, 480); every rotation at k ≤ 5 likewise. Invariant: supp(T_u T_v) ⊆ {u′v′ : u′ ≤ u, v′ ≤ v}, so a ≥2-interval product's support sits in a 2-block set (reduction checked exhaustively k ≤ 6). scope-(b) for k ≤ 7 and for rotations at every k; scope-(a) for rewriting at k ≥ 8. NOTE the T_{w0}-coefficient test alone is NOT decisive — it is zero for ²H at k=6,7 (23 letters cannot reach w0) — which is why the support test is the one asserted.\n\n**Cost of the degenerate route:** on a single-segment word the path-sum is the O(L·dim²) direct seminormal trace in mpmath — 23×/30×/40× SLOWER than the Rust kernel at k=6/7/8 (dim 16/35/90). It reproduces the kernel to 8.6e-50 (k ≤ 6, D/T/³He/⁴He) — that validates the transcription and buys nothing. Nothing wired, no flag, no recorded number moves.\n\n**Why, structurally:** the producer embeds all crossings of an A-nucleon atom into a FIXED H_k(q), k ≤ 11, by cycling the generator index; a level-local word needs each nucleon on its own strands (n = 3A, the `atom_braid_word_3A` family), which is a DIFFERENT Hecke element with different traces — a re-derivation of the binding producer, not an optimisation.\n\n**Decision framed for the owner (default = no-op):** (1) leave as is — the wall stays at kernel speed (deuterium 942 s kernel-live); (2) re-embed the binding word on 3A strands and use the path-sum — a new producer, every recorded binding number moves (hadron-knot-table, the A-series −7.27…−8.14), the fixed partition table and C_λ / Pass-2 gate need re-definition on λ ⊢ 3A; whether the 3A-strand element is the right binding object is the owner's call and NOT chosen here because it is faster; (3) kernel-side speedups per qou-sv7h. Judgement: 1 now, 2 only as owner-authorised re-derivation.\n\nCalibration: reversing the cycle (s_i ↦ s_{k−i}, conjugation by T_{w0}) preserves every χ^λ to ≤ 3e-50 on the kernel — a genuine trace identity, and still single-segment.\n\nPR: https://github.com/litlfred/qou/pull/7173"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hxz4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Level-locality of the binding producer's braid words (unified_iterative_correction / hecke_core_legacy): if the per-atom words factor by seminormal level, apply the #7160 path-sum and collapse the O(dim³) wall of qou-sv7h</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hxz4--level-locality-of-the-binding-producers-braid-word.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hxz4--level-locality-of-the-binding-producers-braid-word.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hxz4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-vyvt/">Session: agent-consolidation-binding 2026-09-07 — stalled-agent takeover (round 2), merge sweep, chi scaling, Q_β elements, binding SHAPE toward L2</a> <code>qou-vyvt</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-08T07:51:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T08:18:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Continues qou-sv7h (binding compute cannot scale; 11/11 py-spy samples in hecke_core_legacy.py:1102 dense matmul). #7160 proved χ^λ(T_β) = Σ_{T∈SYT(λ)} Π_j ⟨T|F_j|T⟩ for LEVEL-LOCAL words (each seminormal level touched in one contiguous factor) and shipped computations/chi_path_sum_seminormal.py (raises NotLevelLocal otherwise). Task: (1) extract the exact braid words unified_iterative_correction builds per atom (D, T, ³He, ⁴He at least); (2) test level-locality with the shipped checker; (3) if local, route the binding trace through the path-sum and cross-check against the existing dense route on the atoms it can finish (≤1e-40); (4) if NOT local, state precisely which letters break it and whether a conjugation/reordering restores it (proved, not assumed — Markov trace is conjugation-invariant, the seminormal product is not). mpmath 70 dps, proton pin, no float64. Honest negative is a result.</p>
+<h2>ANSWERED 2026-09-08 (bind-local, branch claude/binding-word-level-locality-2026-09-08) — NOT level-local; no trace-preserving reordering restores it; honest negative</h2>
+<p>Probe <code>computations/probes/uic_word_level_locality_probe.py</code> (11/11, 29 s, mpmath 70 dps, proton pin as string); audit <code>docs/audits/2026-09-08-binding-word-not-level-local.md</code>.</p>
+<p><strong>Words, captured by instrumenting <code>_lp_kernel_steps</code></strong> (the exact <code>(c, d, gen)</code> triples the Rust kernel receives; identical for every partition of a given <code>k</code>, equal to <code>_step_chain_generic(ordering[i], ordering[:i], k-1)</code>). <code>L = 11A + C(A,2)</code>: ²H 23, ³H/³He 36, ⁴He 50, ⁵Li 65. <code>c = 1</code> throughout, <code>d ∈ {0, −h, −h/2, _PN_D_MP}</code> (pn is the colour-weighted <code>−0.104458…</code>, not <code>−h/2</code>). Generator index cycles <code>g mod (k−1)</code> through every letter of every step: first step at k=4 is <code>1 2 3 1 2 3 1 2 3 1 2</code>.</p>
+<p><strong>Level-locality: NO for every atom and every k = 3..11.</strong> <code>segments_of</code> returns ONE segment covering all k−1 generators; the first break is letter k (σ_1 recurring after σ_2…σ_{k−1}); every adjacent pair (g, g+1) interleaves, so far-commutation cannot separate any of them.</p>
+<p><strong>Reorderings, both trace identities tested and excluded.</strong></p>
+<ul>
+<li>Cyclic rotation (tr AB = tr BA): 0 of L rotations has > 1 segment, all atoms, all k. Analytic reason: every window of k−1 consecutive letters holds every generator and L > 2(k−1).</li>
+<li>Hecke-relation rewriting (seminormal rep is a homomorphism): the T_w-support of the word's element lies in NO 2-block parabolic product W_J·W_K / W_K·W_J — min support-outside 2/6, 12/24, 72/120, 480/720, 3600/5040 at k=3..7 (²H smaller supports, still all positive: 2, 6, 46, 334, 480); every rotation at k ≤ 5 likewise. Invariant: supp(T_u T_v) ⊆ {u′v′ : u′ ≤ u, v′ ≤ v}, so a ≥2-interval product's support sits in a 2-block set (reduction checked exhaustively k ≤ 6). scope-(b) for k ≤ 7 and for rotations at every k; scope-(a) for rewriting at k ≥ 8. NOTE the T_{w0}-coefficient test alone is NOT decisive — it is zero for ²H at k=6,7 (23 letters cannot reach w0) — which is why the support test is the one asserted.</li>
+</ul>
+<p><strong>Cost of the degenerate route:</strong> on a single-segment word the path-sum is the O(L·dim²) direct seminormal trace in mpmath — 23×/30×/40× SLOWER than the Rust kernel at k=6/7/8 (dim 16/35/90). It reproduces the kernel to 8.6e-50 (k ≤ 6, D/T/³He/⁴He) — that validates the transcription and buys nothing. Nothing wired, no flag, no recorded number moves.</p>
+<p><strong>Why, structurally:</strong> the producer embeds all crossings of an A-nucleon atom into a FIXED H_k(q), k ≤ 11, by cycling the generator index; a level-local word needs each nucleon on its own strands (n = 3A, the <code>atom_braid_word_3A</code> family), which is a DIFFERENT Hecke element with different traces — a re-derivation of the binding producer, not an optimisation.</p>
+<p><strong>Decision framed for the owner (default = no-op):</strong> (1) leave as is — the wall stays at kernel speed (deuterium 942 s kernel-live); (2) re-embed the binding word on 3A strands and use the path-sum — a new producer, every recorded binding number moves (hadron-knot-table, the A-series −7.27…−8.14), the fixed partition table and C_λ / Pass-2 gate need re-definition on λ ⊢ 3A; whether the 3A-strand element is the right binding object is the owner's call and NOT chosen here because it is faster; (3) kernel-side speedups per qou-sv7h. Judgement: 1 now, 2 only as owner-authorised re-derivation.</p>
+<p>Calibration: reversing the cycle (s_i ↦ s_{k−i}, conjugation by T_{w0}) preserves every χ^λ to ≤ 3e-50 on the kernel — a genuine trace identity, and still single-segment.</p>
+<p>PR: <a href="https://github.com/litlfred/qou/pull/7173">https://github.com/litlfred/qou/pull/7173</a></p>
+
+</section>
+</body>
+</html>

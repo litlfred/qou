@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "pmcj",
+  "dcterms:title": "Verify build and proofs using scripts/lean-verify.sh",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T14:07:47Z",
+  "dcterms:modified": "2026-06-24T14:08:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../7ap5/",
+    "dcterms:identifier": "7ap5",
+    "dcterms:title": "Session: Prove Rosso-Jones Non-degenerate Proofs"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pmcj--verify-build-and-proofs-using-scriptslean-verifysh.md"
+  },
+  "dcterms:description": ""
+}

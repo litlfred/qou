@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two producers write per-irrep-pole-deuteron-h6.witness.json (schema-lossy collision) (qou-okl8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-okl8",
+  "dcterms:title": "Two producers write per-irrep-pole-deuteron-h6.witness.json (schema-lossy collision)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T21:23:41Z",
+  "dcterms:modified": "2026-08-16T23:14:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-okl8--two-producers-write-per-irrep-pole-deuteron-h6witn.md"
+  },
+  "dcterms:description": "## Evidence (found while draining the deuteron chi cache, PR #5260)\n\nTwo producers emit the SAME witness filename with DIFFERENT schemas:\n\n| producer | line | name emitted |\n|---|---|---|\n| `per_irrep_pole_atom.py` | 364 | `f\"per-irrep-pole-{atom_name}-h{n}\"` -> `per-irrep-pole-deuteron-h6` |\n| `per_irrep_pole_deuteron_h6.py` | 226 | `\"per-irrep-pole-deuteron-h6\"` |\n\nWhichever runs last wins, and the atom producer's schema is strictly richer.\nRunning the deuteron-specific script over a committed atom-produced witness\nDELETES, among others:\n\n    cemetery_class_signed_power_projection   net_signed_power\n    is_pure_power_in_cemetery                per-gen_idx crossing breakdown\n    sigma / sigma_inv / averaged counts       total_crossings\n\nMeasured on this branch: 230 deletions vs 39 insertions. I triggered it, caught\nit in the diff, and restored from HEAD; nothing was lost. But nothing WARNED —\n`WitnessBuilder` happily overwrites, so the loss is silent and the next agent\nmay not diff before committing.\n\nNote the two agree on the physics (both give per-term poles 46/42/30/10 for the\ncolour-weighted word), so this is purely a schema/ownership defect, not a\nnumerical disagreement.\n\n**Fix options:** (a) give the deuteron-specific script a distinct name, e.g.\n`per-irrep-pole-deuteron-h6-poleonly`; (b) delete it as superseded by the\ngeneralised atom producer (its docstring already says \"same recipe as\nper_irrep_pole_proton_h3 / per_irrep_pole_deuteron_h6\"); (c) have\n`WitnessBuilder.save()` refuse to shrink a witness whose committed copy carries\nkeys the new payload lacks, unless passed an explicit override. (c) is the\ngeneral guard and would catch the whole class.\n\n\n---\n\n## RESOLVED (PR #5260, 2026-08-16)\n\nFixed in two parts, and **my own proposed fix (c) was wrong on its keying**.\n\nThis bean proposed: *\"(c) have `WitnessBuilder.save()` refuse to shrink a\nwitness whose committed copy carries keys the new payload lacks... (c) is the\ngeneral guard and would catch the whole class.\"* Refusing to **shrink** is the\nwrong rule — ordinary schema evolution drops fields, so a shrink-guard fires\nconstantly on legitimate work and gets silenced. The signal is **ownership\nchange**, which `scriptFile` already records on every witness. Shipped guard\nrequires BOTH: a different `scriptFile`, AND field loss. A different producer\nwriting an equal-or-richer witness is a legitimate consolidation and passes\nwith a note.\n\nThe bean also called this \"the whole class\". Measured: a scan of every\n`WitnessBuilder(...)` name in `computations/` found **zero** literal-vs-literal\ncollisions and exactly **two** template-vs-literal ones — both the same\ngeneralised-supersedes-specific shape (`per-irrep-pole-deuteron-h6`,\n`per-irrep-pole-proton-h3`). A small bounded family, not a widespread class, so\nthe guard is written to stay quiet.\n\n**Measured false-positive risk before committing, not after a bug report:**\n`save()` writes a bare `.name`, but 32 committed witnesses carry a\npath-qualified `scriptFile` (`computations/foo.py`), 29 of which still resolve\nto a live file. Raw string comparison would have flagged all 29 on their next\nrun. Comparison normalises to basename; regression test pins it. Nested payload\nkeys are deliberately not walked — per-partition tables change shape run to run.\n\nPart 2: the two superseded scripts now **delegate** to\n`per_irrep_pole_atom.run_atom(Z, N)` rather than colliding. The guard alone\nwould have left them permanently unable to write. `negative_q_pole_order` stays\nat module level in the proton file — `per_irrep_pole_atom.py:69` imports it, so\nthat file is a library for the very producer that supersedes it as a script;\nremoving it broke the atom producer's import, which is how the dependency was\nfound.\n\nBoth docstrings' \"**Verified result**\" claims were stale and were removed\nrather than carried: the deuteron named λ=(4,1,1) as maximizer (three rows ⇒\ny_λ ≡ 0 ⇒ pole 0; actual (4,2) at 46), the proton claimed ord = 19 (actual 18).\nBoth are INCONCLUSIVE, not verified.\n\nEscape hatch: `QOU_WITNESS_ALLOW_PRODUCER_TAKEOVER=1`.\n7 new tests; full qou-substrate suite 59 passed; blocking precision gates green.\n\n**Noted, not fixed (out of scope):** `scripts/sync-qou-mass-vendor.py --check`\nreports 5 pre-existing drifted modules + 1 missing data file. Confirmed\npre-existing by re-running with this branch's changes stashed; none of the\ndrifted modules were touched here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-okl8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two producers write per-irrep-pole-deuteron-h6.witness.json (schema-lossy collision)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-okl8--two-producers-write-per-irrep-pole-deuteron-h6witn.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-okl8--two-producers-write-per-irrep-pole-deuteron-h6witn.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-okl8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T21:23:41Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T23:14:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Evidence (found while draining the deuteron chi cache, PR #5260)</h2>
+<p>Two producers emit the SAME witness filename with DIFFERENT schemas:</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>line</th>
+<th>name emitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>per_irrep_pole_atom.py</code></td>
+<td>364</td>
+<td><code>f"per-irrep-pole-{atom_name}-h{n}"</code> -> <code>per-irrep-pole-deuteron-h6</code></td>
+</tr>
+<tr>
+<td><code>per_irrep_pole_deuteron_h6.py</code></td>
+<td>226</td>
+<td><code>"per-irrep-pole-deuteron-h6"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Whichever runs last wins, and the atom producer's schema is strictly richer.
+Running the deuteron-specific script over a committed atom-produced witness
+DELETES, among others:</p>
+<pre><code>cemetery_class_signed_power_projection   net_signed_power
+is_pure_power_in_cemetery                per-gen_idx crossing breakdown
+sigma / sigma_inv / averaged counts       total_crossings
+</code></pre>
+<p>Measured on this branch: 230 deletions vs 39 insertions. I triggered it, caught
+it in the diff, and restored from HEAD; nothing was lost. But nothing WARNED —
+<code>WitnessBuilder</code> happily overwrites, so the loss is silent and the next agent
+may not diff before committing.</p>
+<p>Note the two agree on the physics (both give per-term poles 46/42/30/10 for the
+colour-weighted word), so this is purely a schema/ownership defect, not a
+numerical disagreement.</p>
+<p><strong>Fix options:</strong> (a) give the deuteron-specific script a distinct name, e.g.
+<code>per-irrep-pole-deuteron-h6-poleonly</code>; (b) delete it as superseded by the
+generalised atom producer (its docstring already says "same recipe as
+per_irrep_pole_proton_h3 / per_irrep_pole_deuteron_h6"); (c) have
+<code>WitnessBuilder.save()</code> refuse to shrink a witness whose committed copy carries
+keys the new payload lacks, unless passed an explicit override. (c) is the
+general guard and would catch the whole class.</p>
+<hr>
+<h2>RESOLVED (PR #5260, 2026-08-16)</h2>
+<p>Fixed in two parts, and <strong>my own proposed fix (c) was wrong on its keying</strong>.</p>
+<p>This bean proposed: <em>"(c) have <code>WitnessBuilder.save()</code> refuse to shrink a
+witness whose committed copy carries keys the new payload lacks... (c) is the
+general guard and would catch the whole class."</em> Refusing to <strong>shrink</strong> is the
+wrong rule — ordinary schema evolution drops fields, so a shrink-guard fires
+constantly on legitimate work and gets silenced. The signal is <strong>ownership
+change</strong>, which <code>scriptFile</code> already records on every witness. Shipped guard
+requires BOTH: a different <code>scriptFile</code>, AND field loss. A different producer
+writing an equal-or-richer witness is a legitimate consolidation and passes
+with a note.</p>
+<p>The bean also called this "the whole class". Measured: a scan of every
+<code>WitnessBuilder(...)</code> name in <code>computations/</code> found <strong>zero</strong> literal-vs-literal
+collisions and exactly <strong>two</strong> template-vs-literal ones — both the same
+generalised-supersedes-specific shape (<code>per-irrep-pole-deuteron-h6</code>,
+<code>per-irrep-pole-proton-h3</code>). A small bounded family, not a widespread class, so
+the guard is written to stay quiet.</p>
+<p><strong>Measured false-positive risk before committing, not after a bug report:</strong>
+<code>save()</code> writes a bare <code>.name</code>, but 32 committed witnesses carry a
+path-qualified <code>scriptFile</code> (<code>computations/foo.py</code>), 29 of which still resolve
+to a live file. Raw string comparison would have flagged all 29 on their next
+run. Comparison normalises to basename; regression test pins it. Nested payload
+keys are deliberately not walked — per-partition tables change shape run to run.</p>
+<p>Part 2: the two superseded scripts now <strong>delegate</strong> to
+<code>per_irrep_pole_atom.run_atom(Z, N)</code> rather than colliding. The guard alone
+would have left them permanently unable to write. <code>negative_q_pole_order</code> stays
+at module level in the proton file — <code>per_irrep_pole_atom.py:69</code> imports it, so
+that file is a library for the very producer that supersedes it as a script;
+removing it broke the atom producer's import, which is how the dependency was
+found.</p>
+<p>Both docstrings' "<strong>Verified result</strong>" claims were stale and were removed
+rather than carried: the deuteron named λ=(4,1,1) as maximizer (three rows ⇒
+y_λ ≡ 0 ⇒ pole 0; actual (4,2) at 46), the proton claimed ord = 19 (actual 18).
+Both are INCONCLUSIVE, not verified.</p>
+<p>Escape hatch: <code>QOU_WITNESS_ALLOW_PRODUCER_TAKEOVER=1</code>.
+7 new tests; full qou-substrate suite 59 passed; blocking precision gates green.</p>
+<p><strong>Noted, not fixed (out of scope):</strong> <code>scripts/sync-qou-mass-vendor.py --check</code>
+reports 5 pre-existing drifted modules + 1 missing data file. Confirmed
+pre-existing by re-running with this branch's changes stashed; none of the
+drifted modules were touched here.</p>
+
+</section>
+</body>
+</html>

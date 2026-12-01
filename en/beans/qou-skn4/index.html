@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3: gerbes banded by an abelian sheaf; torsor gerbe; carry T2 residuals (qou-skn4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-skn4",
+  "dcterms:title": "T3: gerbes banded by an abelian sheaf; torsor gerbe; carry T2 residuals",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-10-12T19:48:14Z",
+  "dcterms:modified": "2026-11-29T10:23:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-533l/",
+    "dcterms:identifier": "qou-533l",
+    "dcterms:title": "Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skn4--t3-gerbes-banded-by-an-abelian-sheaf-torsor-gerbe.md"
+  },
+  "dcterms:description": "Tier T3 of qou-533l.\n\n**Carried from T2.**\n- (a) Port `cechObstruction_lift_change` to the presheaf setting (independence of the local lift ξ).\n- (b) Refinement of covers, then the colimit over covering families for a Grothendieck topology. Mathlib's H1 file lists the same colimit as a TODO.\n\n**Main.** Gerbes banded by an abelian sheaf A: groupoid-valued stacks, locally nonempty and locally connected, with automorphism sheaves identified with A. Then a central extension of gerbes in the sense of Yekutieli Def 3.21 (`library/arxiv-0801.0083v4`, sec-002 :671).\n\n**First milestone.** The torsor gerbe Tors(G) (exa:27), recovering T2b. Mathlib has no stacks. Scope the minimal 2-categorical structure first, and ask the owner before committing to a large design.\n\n## 2026-10-12: residual (a) done\n`PresheafCentralExtension.obstruction_lift_change`: two local lifts ξ, ξ' give obstructions differing by the coboundary of a 1-cochain of 𝒜, so the class is independent of ξ. Sorry-free; lean-direct exit 0, no warnings; axioms [propext, Classical.choice, Quot.sound].\n\n**Next:** residual (b), refinement of covers and the colimit over covers, then gerbes. Gerbes need a design decision, since Mathlib has no stacks. That decision goes to the owner before any large build; per this bean, scope it first.\n\n## 2026-10-12: residual (b), part 1, done: refinement\n`pullOneCochain`, `pullOneCocycle`, `pullTwoCochain`, and `obstruction_pull`: pulling γ and ξ back along a refinement f : V j ⟶ U (r j) pulls the obstruction back. Lean-direct exits 0 with no warnings; axioms are standard.\n\n**Remaining for (b):** the colimit over covering families of a Grothendieck topology, i.e. a well-defined class independent of the cover. Then gerbes.\n\n## 2026-10-12: class-level vanishing done\n- `IsCoboundary`: a 2-cochain is a coboundary.\n- `isCoboundary_obstruction_iff`: whether the obstruction vanishes does not depend on the local lift ξ.\n- `isCoboundary_pull`: vanishing survives refinement.\nLean-direct exits 0; standard axioms.\n\n**Not done.** The CONVERSE, that vanishing on a refinement implies vanishing on the coarser cover, needs 𝓔 (or 𝒜) to be a SHEAF so that lifts glue. That is the real content of the colimit over covers, and the presheaf framework cannot supply it. Next: add the sheaf condition (Mathlib `Presheaf.IsSheaf` over a Grothendieck topology), then gerbes. The design goes to the owner first.\n\n## 2026-11-15 (session 01Qmmkt7): G1 started, R3 scoped\n- PR #7945 (issue #7944): `QOU/MathlibExt/CechColimit.lean`, sorry-free. Refinement map on Čech H², a colimit `CechH2` over admissible covers, and the T2b lifting obstruction as a cover-independent class (`cechObstruction`, `_indep_lift`, `_pull`, `_eq_one_of_lift`).\n- Still open: the converse (trivial in colimit ⇒ lift on a refinement) needs filtered covers (G1b). The scope note's degree-2 injectivity claim was not claimed.\n- R3 plan: /mnt/project-files/qou-leftovers/r3-cohomology-route.md. The Kummer class is δ(T_S) for 1→μ_n→𝒪*→𝒪*→1, and δ(L) = deg L mod n. Missing pieces: H²(S,μ_n)≅ℤ/n (no Čech–singular comparison in Mathlib) and the Kummer sequence on a Riemann surface.\n\n## 2026-11-15 G1b and R3 landed on PR #7945 (still open, not merged)\n\n- G1b `CechColimitConverse.lean`, sorry-free. It has the prism homotopy, `Cover.meet` from pullbacks, and `isCoverDirected_topology` (the covers of a Grothendieck topology with pullbacks are directed). It proves `cechClass_eq_one_iff` (trivial in the colimit iff a coboundary on a refinement) and `cechObstruction_eq_one_iff` (lifts on a finer cover iff the class is trivial).\n- R3 `CechKummerSurface.lean` has `CechH2.map` and `cechKummer_eq_map_chern`, both sorry-free. Conditional on `KummerSurfaceData`: trivial iff n ∣ χ, and χ = −6 gives n ∣ 6.\n- Still open: the Čech–singular comparison and orientation (`KummerSurfaceData`), Poincaré–Hopf `deg c₁(T_S) = χ`, and local real lifts of the tangent cocycle. Not planned (Mathlib-scale).\n\n2026-11-15 (session_01Qmmkt7arrvA9y98dYdLsLV): KummerSurfaceData consistency check, branch claude/gerbe-kummer-data-point-2026-11-15, file QOU/MathlibExt/CechDominantCover.lean, sorry-free. In a thin category, a cocycle on a family with a dominant member is a coboundary, so Ȟ² is a point when every admissible cover contains the whole space. On a one-point space with the open-cover predicate, every field of KummerSurfaceData is proved (both degrees are 0). This shows the class is satisfiable. It does NOT give the surface case: hχ forces χ=0. Still open: Ȟ²(S,ℤ)≅ℤ and Ȟ²(S,μn)≅ℤ/n for a closed surface (Čech–singular comparison). Bean stays open.\n\n## 2026-11-15 (later): surface steps S1 and S2, plus R2\n- S1 is proved: Čech H² of any finite (Alexandrov-discrete) space equals the H² of its minimal cover. See `cechH2EquivMinimal` in `QOU/MathlibExt/CechCofinalCover.lean`, branch `claude/c5a-r2-surface-2026-11-15`, issue #7958. It is sorry-free.\n- S2 is negative. On the 6-point finite S², the Čech H² of the minimal cover is 0, measured exactly mod 2, mod 3 and mod 1000003, with locally constant ℤ coefficients. The sanity check passes: the 4-point S¹ gives H¹ = 1. So no finite model of this type gives a non-trivial KummerSurfaceData. Notes are in /mnt/project-files/qou-leftovers/s2-finite-sphere-negative.md.\n- A real surface still needs the Čech = singular comparison, which is Mathlib-scale. This bean stays OPEN.\n- R2, reading A, is proved to fail for every z: `StrandTowerObstruction.lean`. Reading B (root of unity) has no derivation in the corpus.\n\n## 2026-11-15 — surface case C1 done at cover level; C2 OPEN (PR #7964)\n\nLanded, sorry-free, on `claude/c5a-r2-surface-2026-11-15`:\n- `CechNerveTetrahedron.lean`: for a four-set open cover with nonempty preconnected\n  overlaps of at most three members and discrete abelian G, the alternating face\n  product is a degree on H²(cover) that detects the trivial class, is natural in G,\n  and (when no point lies in all four) is a bijection `H²(U,G) ≃ G`.\n- `CechSphereHemispheres.lean`: the four open hemispheres of S² centred at the\n  tetrahedron vertices are such a cover; `cechH2SphereHemiEquiv`, and the\n  cover-level `kummerSurfaceData_sphereHemi`.\n\nSTILL OPEN (do not close this bean): C2, that the hemisphere cover computes the\nfull open-cover colimit Ȟ²(S², G). Needs either Leray (Čech H¹ = H² = 0 on the\nconvex-cone slices of S²) or a triangulation argument for fine covers; neither is\nin the repo or Mathlib. Estimated 5–10 sessions. C3 (full instance, χ = 2) waits on C2.\n\n## 2026-11-15 — D3 `StackGerbe.lean` Milestones 2 & 3 landed (PR #7985, commit `c9b5c7d59272bea9b0afd42852a09253e27ad54c`)\n\nPer owner ruling `Q-VO9T-1 = 3` (session `session_012EE90758AE4945AC814D43`), proved sorry-free in `QOU/MathlibExt/StackGerbe.lean` (0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]`):\n- **Milestone 2 (`Hom = Iso` on `A`-torsors, fibre groupoid, band isomorphism):**\n  - `SheafTorsor J A P`, `equivariantHom_injective`, `equivariantHom_surjective`, `isIso_of_equivariantHom_torsor`, `inv_mem_equivariantHom`\n  - `trivialSheafTorsor`, `trivialTorsorEndEquiv : (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X)`\n  - `TorsorFibre J A X`, `torsorFibreCategory`, `torsorFibreGroupoid`, `torsorPullback`, `torsorPullback_id`, `torsorPullback_comp`\n- **Milestone 3 (genuine `SiteGerbeData` over `(C, J)` and `Tors(A)` instantiation):**\n  - `equivariantHom_of_sections`, `localIsoSieve`, `torsor_locallyConnected`\n  - `SiteGerbeData J A` and `torsorSiteGerbe J A hA hAsheaf`\n- **Still open (keep `status: in-progress`, do NOT close):** C2/C3 surface colimit and effective descent of objects / central extension of gerbes (Yekutieli Def 3.21 / Thm 4.17).\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nNot recorded above: step C2 is DONE. PR #7969 (merged 2026-11-15 22:09, commit ae9bfdc319) proves the four-hemisphere cover computes Ȟ²(S², G) over all open covers for every discrete commutative G, without Leray: CechNerveValues (P1), CechSplit (P2), CechSameNerve + CechSphereBoxes (P3a/b), CechSphereFine (P3c/d), CechSphereGood (P4, Lebesgue number) and CechGoodRefinement (generic reduction). C3 (kummerSurfaceData_sphere') is therefore unconditional on S². Open: the genus-4 analogue (a cover of Σ₄ with connected overlaps and Ȟ²(Σ₄, G) ≅ G); this needs a model of Σ_g that neither Mathlib nor the repo has. Effective descent of objects and the central extension of gerbes remain open (qou-t1dx, qou-0xk8).\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. No commits since 2026-11-20 on the gerbe files. Carried residual (a) and the Grothendieck-topology colimit remain.\n\nCorrected stale note: KummerSurfaceData is inhabited on origin/main (point, S^2 #7969, genus-4 #8863 c7bc0b57687); open residual is effective SheafTorsor descent & stack-level Yekutieli.\n\n## 2026-11-27 (thread \"Build the brane-tower gerbes\", PR #9740)\n\nEffective descent of objects, gluing half: MathlibExt/CocycleTorsor.lean. On a small site with U covering the final object and A a sheaf of groups, a 1-cocycle g gives cocycleTorsor g : MulSheafTorsor J A (isSheaf_twistedPresheaf, isPseudoTorsor_twistedAction, locallyNonempty_twistedPresheaf), whose canonical sections have transition cocycle g (cocycleSection_transition). Sorry-free, standard axioms.\nStill open: the converse (a torsor trivial on each U i is isomorphic to the torsor of its cocycle) and comparison with Mathlib's GrpCat-valued H¹.\n\n## 2026-11-27 (later, PR #9748)\n\nConverse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-skn4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T3: gerbes banded by an abelian sheaf; torsor gerbe; carry T2 residuals</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skn4--t3-gerbes-banded-by-an-abelian-sheaf-torsor-gerbe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-skn4--t3-gerbes-banded-by-an-abelian-sheaf-torsor-gerbe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-skn4</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T19:48:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Tier T3 of qou-533l.</p>
+<p><strong>Carried from T2.</strong></p>
+<ul>
+<li>(a) Port <code>cechObstruction_lift_change</code> to the presheaf setting (independence of the local lift ξ).</li>
+<li>(b) Refinement of covers, then the colimit over covering families for a Grothendieck topology. Mathlib's H1 file lists the same colimit as a TODO.</li>
+</ul>
+<p><strong>Main.</strong> Gerbes banded by an abelian sheaf A: groupoid-valued stacks, locally nonempty and locally connected, with automorphism sheaves identified with A. Then a central extension of gerbes in the sense of Yekutieli Def 3.21 (<code>library/arxiv-0801.0083v4</code>, sec-002 :671).</p>
+<p><strong>First milestone.</strong> The torsor gerbe Tors(G) (exa:27), recovering T2b. Mathlib has no stacks. Scope the minimal 2-categorical structure first, and ask the owner before committing to a large design.</p>
+<h2>2026-10-12: residual (a) done</h2>
+<p><code>PresheafCentralExtension.obstruction_lift_change</code>: two local lifts ξ, ξ' give obstructions differing by the coboundary of a 1-cochain of 𝒜, so the class is independent of ξ. Sorry-free; lean-direct exit 0, no warnings; axioms [propext, Classical.choice, Quot.sound].</p>
+<p><strong>Next:</strong> residual (b), refinement of covers and the colimit over covers, then gerbes. Gerbes need a design decision, since Mathlib has no stacks. That decision goes to the owner before any large build; per this bean, scope it first.</p>
+<h2>2026-10-12: residual (b), part 1, done: refinement</h2>
+<p><code>pullOneCochain</code>, <code>pullOneCocycle</code>, <code>pullTwoCochain</code>, and <code>obstruction_pull</code>: pulling γ and ξ back along a refinement f : V j ⟶ U (r j) pulls the obstruction back. Lean-direct exits 0 with no warnings; axioms are standard.</p>
+<p><strong>Remaining for (b):</strong> the colimit over covering families of a Grothendieck topology, i.e. a well-defined class independent of the cover. Then gerbes.</p>
+<h2>2026-10-12: class-level vanishing done</h2>
+<ul>
+<li><code>IsCoboundary</code>: a 2-cochain is a coboundary.</li>
+<li><code>isCoboundary_obstruction_iff</code>: whether the obstruction vanishes does not depend on the local lift ξ.</li>
+<li><code>isCoboundary_pull</code>: vanishing survives refinement.
+Lean-direct exits 0; standard axioms.</li>
+</ul>
+<p><strong>Not done.</strong> The CONVERSE, that vanishing on a refinement implies vanishing on the coarser cover, needs 𝓔 (or 𝒜) to be a SHEAF so that lifts glue. That is the real content of the colimit over covers, and the presheaf framework cannot supply it. Next: add the sheaf condition (Mathlib <code>Presheaf.IsSheaf</code> over a Grothendieck topology), then gerbes. The design goes to the owner first.</p>
+<h2>2026-11-15 (session 01Qmmkt7): G1 started, R3 scoped</h2>
+<ul>
+<li>PR #7945 (issue #7944): <code>QOU/MathlibExt/CechColimit.lean</code>, sorry-free. Refinement map on Čech H², a colimit <code>CechH2</code> over admissible covers, and the T2b lifting obstruction as a cover-independent class (<code>cechObstruction</code>, <code>_indep_lift</code>, <code>_pull</code>, <code>_eq_one_of_lift</code>).</li>
+<li>Still open: the converse (trivial in colimit ⇒ lift on a refinement) needs filtered covers (G1b). The scope note's degree-2 injectivity claim was not claimed.</li>
+<li>R3 plan: /mnt/project-files/qou-leftovers/r3-cohomology-route.md. The Kummer class is δ(T_S) for 1→μ_n→𝒪*→𝒪*→1, and δ(L) = deg L mod n. Missing pieces: H²(S,μ_n)≅ℤ/n (no Čech–singular comparison in Mathlib) and the Kummer sequence on a Riemann surface.</li>
+</ul>
+<h2>2026-11-15 G1b and R3 landed on PR #7945 (still open, not merged)</h2>
+<ul>
+<li>G1b <code>CechColimitConverse.lean</code>, sorry-free. It has the prism homotopy, <code>Cover.meet</code> from pullbacks, and <code>isCoverDirected_topology</code> (the covers of a Grothendieck topology with pullbacks are directed). It proves <code>cechClass_eq_one_iff</code> (trivial in the colimit iff a coboundary on a refinement) and <code>cechObstruction_eq_one_iff</code> (lifts on a finer cover iff the class is trivial).</li>
+<li>R3 <code>CechKummerSurface.lean</code> has <code>CechH2.map</code> and <code>cechKummer_eq_map_chern</code>, both sorry-free. Conditional on <code>KummerSurfaceData</code>: trivial iff n ∣ χ, and χ = −6 gives n ∣ 6.</li>
+<li>Still open: the Čech–singular comparison and orientation (<code>KummerSurfaceData</code>), Poincaré–Hopf <code>deg c₁(T_S) = χ</code>, and local real lifts of the tangent cocycle. Not planned (Mathlib-scale).</li>
+</ul>
+<p>2026-11-15 (session_01Qmmkt7arrvA9y98dYdLsLV): KummerSurfaceData consistency check, branch claude/gerbe-kummer-data-point-2026-11-15, file QOU/MathlibExt/CechDominantCover.lean, sorry-free. In a thin category, a cocycle on a family with a dominant member is a coboundary, so Ȟ² is a point when every admissible cover contains the whole space. On a one-point space with the open-cover predicate, every field of KummerSurfaceData is proved (both degrees are 0). This shows the class is satisfiable. It does NOT give the surface case: hχ forces χ=0. Still open: Ȟ²(S,ℤ)≅ℤ and Ȟ²(S,μn)≅ℤ/n for a closed surface (Čech–singular comparison). Bean stays open.</p>
+<h2>2026-11-15 (later): surface steps S1 and S2, plus R2</h2>
+<ul>
+<li>S1 is proved: Čech H² of any finite (Alexandrov-discrete) space equals the H² of its minimal cover. See <code>cechH2EquivMinimal</code> in <code>QOU/MathlibExt/CechCofinalCover.lean</code>, branch <code>claude/c5a-r2-surface-2026-11-15</code>, issue #7958. It is sorry-free.</li>
+<li>S2 is negative. On the 6-point finite S², the Čech H² of the minimal cover is 0, measured exactly mod 2, mod 3 and mod 1000003, with locally constant ℤ coefficients. The sanity check passes: the 4-point S¹ gives H¹ = 1. So no finite model of this type gives a non-trivial KummerSurfaceData. Notes are in /mnt/project-files/qou-leftovers/s2-finite-sphere-negative.md.</li>
+<li>A real surface still needs the Čech = singular comparison, which is Mathlib-scale. This bean stays OPEN.</li>
+<li>R2, reading A, is proved to fail for every z: <code>StrandTowerObstruction.lean</code>. Reading B (root of unity) has no derivation in the corpus.</li>
+</ul>
+<h2>2026-11-15 — surface case C1 done at cover level; C2 OPEN (PR #7964)</h2>
+<p>Landed, sorry-free, on <code>claude/c5a-r2-surface-2026-11-15</code>:</p>
+<ul>
+<li><code>CechNerveTetrahedron.lean</code>: for a four-set open cover with nonempty preconnected
+overlaps of at most three members and discrete abelian G, the alternating face
+product is a degree on H²(cover) that detects the trivial class, is natural in G,
+and (when no point lies in all four) is a bijection <code>H²(U,G) ≃ G</code>.</li>
+<li><code>CechSphereHemispheres.lean</code>: the four open hemispheres of S² centred at the
+tetrahedron vertices are such a cover; <code>cechH2SphereHemiEquiv</code>, and the
+cover-level <code>kummerSurfaceData_sphereHemi</code>.</li>
+</ul>
+<p>STILL OPEN (do not close this bean): C2, that the hemisphere cover computes the
+full open-cover colimit Ȟ²(S², G). Needs either Leray (Čech H¹ = H² = 0 on the
+convex-cone slices of S²) or a triangulation argument for fine covers; neither is
+in the repo or Mathlib. Estimated 5–10 sessions. C3 (full instance, χ = 2) waits on C2.</p>
+<h2>2026-11-15 — D3 <code>StackGerbe.lean</code> Milestones 2 &#x26; 3 landed (PR #7985, commit <code>c9b5c7d59272bea9b0afd42852a09253e27ad54c</code>)</h2>
+<p>Per owner ruling <code>Q-VO9T-1 = 3</code> (session <code>session_012EE90758AE4945AC814D43</code>), proved sorry-free in <code>QOU/MathlibExt/StackGerbe.lean</code> (0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><strong>Milestone 2 (<code>Hom = Iso</code> on <code>A</code>-torsors, fibre groupoid, band isomorphism):</strong>
+<ul>
+<li><code>SheafTorsor J A P</code>, <code>equivariantHom_injective</code>, <code>equivariantHom_surjective</code>, <code>isIso_of_equivariantHom_torsor</code>, <code>inv_mem_equivariantHom</code></li>
+<li><code>trivialSheafTorsor</code>, <code>trivialTorsorEndEquiv : (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X)</code></li>
+<li><code>TorsorFibre J A X</code>, <code>torsorFibreCategory</code>, <code>torsorFibreGroupoid</code>, <code>torsorPullback</code>, <code>torsorPullback_id</code>, <code>torsorPullback_comp</code></li>
+</ul>
+</li>
+<li><strong>Milestone 3 (genuine <code>SiteGerbeData</code> over <code>(C, J)</code> and <code>Tors(A)</code> instantiation):</strong>
+<ul>
+<li><code>equivariantHom_of_sections</code>, <code>localIsoSieve</code>, <code>torsor_locallyConnected</code></li>
+<li><code>SiteGerbeData J A</code> and <code>torsorSiteGerbe J A hA hAsheaf</code></li>
+</ul>
+</li>
+<li><strong>Still open (keep <code>status: in-progress</code>, do NOT close):</strong> C2/C3 surface colimit and effective descent of objects / central extension of gerbes (Yekutieli Def 3.21 / Thm 4.17).</li>
+</ul>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
+Not recorded above: step C2 is DONE. PR #7969 (merged 2026-11-15 22:09, commit ae9bfdc319) proves the four-hemisphere cover computes Ȟ²(S², G) over all open covers for every discrete commutative G, without Leray: CechNerveValues (P1), CechSplit (P2), CechSameNerve + CechSphereBoxes (P3a/b), CechSphereFine (P3c/d), CechSphereGood (P4, Lebesgue number) and CechGoodRefinement (generic reduction). C3 (kummerSurfaceData_sphere') is therefore unconditional on S². Open: the genus-4 analogue (a cover of Σ₄ with connected overlaps and Ȟ²(Σ₄, G) ≅ G); this needs a model of Σ_g that neither Mathlib nor the repo has. Effective descent of objects and the central extension of gerbes remain open (qou-t1dx, qou-0xk8).</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. No commits since 2026-11-20 on the gerbe files. Carried residual (a) and the Grothendieck-topology colimit remain.</p>
+<p>Corrected stale note: KummerSurfaceData is inhabited on origin/main (point, S^2 #7969, genus-4 #8863 c7bc0b57687); open residual is effective SheafTorsor descent &#x26; stack-level Yekutieli.</p>
+<h2>2026-11-27 (thread "Build the brane-tower gerbes", PR #9740)</h2>
+<p>Effective descent of objects, gluing half: MathlibExt/CocycleTorsor.lean. On a small site with U covering the final object and A a sheaf of groups, a 1-cocycle g gives cocycleTorsor g : MulSheafTorsor J A (isSheaf_twistedPresheaf, isPseudoTorsor_twistedAction, locallyNonempty_twistedPresheaf), whose canonical sections have transition cocycle g (cocycleSection_transition). Sorry-free, standard axioms.
+Still open: the converse (a torsor trivial on each U i is isomorphic to the torsor of its cocycle) and comparison with Mathlib's GrpCat-valued H¹.</p>
+<h2>2026-11-27 (later, PR #9748)</h2>
+<p>Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

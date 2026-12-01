@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESEARCH: fix the Moebius classical-limit constant to a knot-type invariant (qou-uh5f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uh5f",
+  "dcterms:title": "RESEARCH: fix the Moebius classical-limit constant to a knot-type invariant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T20:01:59Z",
+  "dcterms:modified": "2026-11-29T10:24:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uh5f--research-fix-the-moebius-classical-limit-constant.md"
+  },
+  "dcterms:description": "## What is open\n\n`CategoricalMobiusEnergy` (`folio/quantum-observable-universe/lean/QOU/MobiusEnergy.lean`)\nencodes the classical limit as\n\n    classicalLimit : energy = (1 / 4) * classicalEnergy.value + classicalLimitConst\n\nwith `classicalLimitConst : ℝ` a **free field of the same structure**. As of\n2026-09-15 that is not a suspicion, it is proved sorry-free in the same file:\n\n- `shiftEnergy cme d` adds a real `d` to `energy`, to `energyUnderMobius` and to\n  `classicalLimitConst`, and re-derives both `mobiusInvariant` and\n  `classicalLimit`. So the shift is an endomorphism of the structure.\n- `classicalLimitConst_surjective` — for any `k : ℝ` there is an instance with\n  the SAME `classicalEnergy` and `classicalLimitConst = k`.\n- `no_universal_classicalLimitConst` — `¬ ∃ k, ∀ c, c.classicalLimitConst = k`.\n\nAxioms on all of them: `[propext, Classical.choice, Quot.sound]`.\n\nThe `.md` and an `authorNotes` entry on `mobius-energy.ts` now state the scope:\nthe block establishes the **shape** of the limit (affine in the classical Möbius\nenergy, slope 1/4), not a topological normalisation.\n\n## The research target\n\nGive the categorical Möbius energy an additive zero, so that `const` becomes a\nfunction of the knot type of ϱ rather than a free parameter. Equivalently: find\nthe structure that `CategoricalMobiusEnergy` is missing.\n\n**Why this is not a Lean exercise.** The theorem above says the constant is\nunconstrained *as the structure is encoded*. Adding a field `constIsTopological :\nclassicalLimitConst = f (knotType knot)` would make it constrained by fiat and is\nthe §\"Axiomatization is NOT a Proof\" move — it assumes exactly the content at\nissue. What is wanted is a construction in which the zero is forced.\n\n**Candidate routes, none tested here.**\n\n1. **Normalise at the round circle.** The classical Möbius energy has\n   `E(unknot round circle) = 4` (O'Hara / Freedman–He–Wang). If `E_cat` inherits\n   a value there from the categorical side, the constant is determined by one\n   equation. Needs: an `E_cat` of the round circle computed from the\n   Frobenius–Hopf kernel, not assumed.\n2. **Self-energy subtraction as the zero.** Step 3 of the Proposition's own proof\n   sketch says the diagonal regularisation matches the arc-length subtraction via\n   the antipode `S`. If that matching is exact rather than up to a constant, the\n   constant is 0 and the claim is stronger than the block states. If it is only\n   up to a constant, the constant is whatever that regularisation leaves.\n3. **`q → 1` continuity.** The limit is stated as `q → 1`; the structure carries\n   `q_gt_one` and a single `energy`, so the limit is not actually taken. A\n   formulation with a `q`-family and a genuine limit may force the constant from\n   the family's behaviour.\n\n## Status / how to know when it is closed\n\nClosed when a sorry-free Lean declaration derives `classicalLimitConst` from data\nalready in the structure (or from a construction that supplies the missing\ndatum), WITHOUT a field asserting it. Until then the `.md` scoping stands and is\nthe honest statement.\n\n**Do not close this bean on documentation work** — the subject is open\nmathematics (AGENTS.md §13a). The scoping edit is a body-append, not a\ncompletion.\n\n## Related\n\n- `qou-pzsi` — the arc this came out of (no map from a braid word to a curve).\n- `qou-6xt9` — knot-energy literature ingest (O'Hara, FHW). Route 1 above needs\n  `E(round circle) = 4` cited from held text, and FHW's Theorem B is already\n  established as inapplicable to the scored elements (all 2-component links).\n- `qou-15oa` / `vta3` / `ne0m` — the Frobenius–Hopf kernel, which route 2 needs\n  explicitly.\n\n## 2026-10-10 — regulator universality proved (sorry-free); constant is a scheme datum\n\nNew library file `folio/quantum-observable-universe/lean/QOU/MobiusRegulator.lean`\n(Mathlib-only imports, imported by nothing). lean-direct\n`lean -DautoImplicit=false -s 65536` exit 0; `#print axioms` on all eight\ndeclarations: `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.\n\n- `bfhw_regularization_integral`: `∫₀^l 2∫_ε^{l/2} v⁻² = 2l/ε − 4` (l, ε > 0).\n  **Sign checked against `library/arxiv-math-9301212v1` eqs. (1),(3):** the\n  integral as printed equals `2l/ε − 4`; BFHW's \"`= 4 − 2l/ε`\" is the signed\n  contribution of the subtracted `−∬D⁻²` term (`bfhw_regularization_term`).\n- `regulator_difference` / `regEnergy_sub` / `regEnergy_sub_indep`: if\n  `E_R(γ) = lim_{ε→0⁺}(A_ε(γ) − R(ε,L(γ)))` and `R₁ − R₂ → c`, then\n  `E_{R₁}(γ) − E_{R₂}(γ) = −c` for every γ where both limits exist, same for all γ.\n- `bfhw_minus_minimalSubtraction`: `E_BFHW(γ) = E_{2l/ε}(γ) + 4` for every curve of\n  positive length where both limits exist — the round-circle \"4\" is exactly the\n  finite part of the BFHW regulator.\n- `regulator_shift`: `R − k` is an admissible regulator with the same divergent\n  part and moves every energy by `+k`.\n\n**What this does and does not settle.** It shows, at the classical level, that an\nadditive classical-limit constant is fixed by the choice of the regulator's finite\npart and by nothing in the energy density — the classical-side counterpart of\n`classicalLimitConst_surjective`. It does NOT derive `classicalLimitConst` for\n`CategoricalMobiusEnergy`: that still needs the categorical side to *supply* a\nregulator (route 2: is the antipode/diagonal subtraction exactly `R_BFHW`, or\n`R_BFHW` up to a constant?). Bean stays open.\n\n## Round 68 Formalization Progress (PR #8285)\n- Formalized `QOU.MobiusRegulator.bfhwRegulator_sub_msRegulator_eq_neg_four` (sorry-free, 0 advisories across all 6 static vacuity audits).\n- Verified at 80-dps `mpmath` (`computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py`, `scriptHash: 39a564805d3e`, Commit 1 `70bec575bb493c7f91cf1b39cb54e58ef8343777`, Commit 2 / Witness `250465c60a6cea44d9f569e88cc79ee2c8d8051b`, PR `litlfred/qou#8285`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uh5f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RESEARCH: fix the Moebius classical-limit constant to a knot-type invariant</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uh5f--research-fix-the-moebius-classical-limit-constant.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uh5f--research-fix-the-moebius-classical-limit-constant.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-uh5f</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-15T20:01:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is open</h2>
+<p><code>CategoricalMobiusEnergy</code> (<code>folio/quantum-observable-universe/lean/QOU/MobiusEnergy.lean</code>)
+encodes the classical limit as</p>
+<pre><code>classicalLimit : energy = (1 / 4) * classicalEnergy.value + classicalLimitConst
+</code></pre>
+<p>with <code>classicalLimitConst : ℝ</code> a <strong>free field of the same structure</strong>. As of
+2026-09-15 that is not a suspicion, it is proved sorry-free in the same file:</p>
+<ul>
+<li><code>shiftEnergy cme d</code> adds a real <code>d</code> to <code>energy</code>, to <code>energyUnderMobius</code> and to
+<code>classicalLimitConst</code>, and re-derives both <code>mobiusInvariant</code> and
+<code>classicalLimit</code>. So the shift is an endomorphism of the structure.</li>
+<li><code>classicalLimitConst_surjective</code> — for any <code>k : ℝ</code> there is an instance with
+the SAME <code>classicalEnergy</code> and <code>classicalLimitConst = k</code>.</li>
+<li><code>no_universal_classicalLimitConst</code> — <code>¬ ∃ k, ∀ c, c.classicalLimitConst = k</code>.</li>
+</ul>
+<p>Axioms on all of them: <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>The <code>.md</code> and an <code>authorNotes</code> entry on <code>mobius-energy.ts</code> now state the scope:
+the block establishes the <strong>shape</strong> of the limit (affine in the classical Möbius
+energy, slope 1/4), not a topological normalisation.</p>
+<h2>The research target</h2>
+<p>Give the categorical Möbius energy an additive zero, so that <code>const</code> becomes a
+function of the knot type of ϱ rather than a free parameter. Equivalently: find
+the structure that <code>CategoricalMobiusEnergy</code> is missing.</p>
+<p><strong>Why this is not a Lean exercise.</strong> The theorem above says the constant is
+unconstrained <em>as the structure is encoded</em>. Adding a field <code>constIsTopological : classicalLimitConst = f (knotType knot)</code> would make it constrained by fiat and is
+the §"Axiomatization is NOT a Proof" move — it assumes exactly the content at
+issue. What is wanted is a construction in which the zero is forced.</p>
+<p><strong>Candidate routes, none tested here.</strong></p>
+<ol>
+<li><strong>Normalise at the round circle.</strong> The classical Möbius energy has
+<code>E(unknot round circle) = 4</code> (O'Hara / Freedman–He–Wang). If <code>E_cat</code> inherits
+a value there from the categorical side, the constant is determined by one
+equation. Needs: an <code>E_cat</code> of the round circle computed from the
+Frobenius–Hopf kernel, not assumed.</li>
+<li><strong>Self-energy subtraction as the zero.</strong> Step 3 of the Proposition's own proof
+sketch says the diagonal regularisation matches the arc-length subtraction via
+the antipode <code>S</code>. If that matching is exact rather than up to a constant, the
+constant is 0 and the claim is stronger than the block states. If it is only
+up to a constant, the constant is whatever that regularisation leaves.</li>
+<li><strong><code>q → 1</code> continuity.</strong> The limit is stated as <code>q → 1</code>; the structure carries
+<code>q_gt_one</code> and a single <code>energy</code>, so the limit is not actually taken. A
+formulation with a <code>q</code>-family and a genuine limit may force the constant from
+the family's behaviour.</li>
+</ol>
+<h2>Status / how to know when it is closed</h2>
+<p>Closed when a sorry-free Lean declaration derives <code>classicalLimitConst</code> from data
+already in the structure (or from a construction that supplies the missing
+datum), WITHOUT a field asserting it. Until then the <code>.md</code> scoping stands and is
+the honest statement.</p>
+<p><strong>Do not close this bean on documentation work</strong> — the subject is open
+mathematics (AGENTS.md §13a). The scoping edit is a body-append, not a
+completion.</p>
+<h2>Related</h2>
+<ul>
+<li><code>qou-pzsi</code> — the arc this came out of (no map from a braid word to a curve).</li>
+<li><code>qou-6xt9</code> — knot-energy literature ingest (O'Hara, FHW). Route 1 above needs
+<code>E(round circle) = 4</code> cited from held text, and FHW's Theorem B is already
+established as inapplicable to the scored elements (all 2-component links).</li>
+<li><code>qou-15oa</code> / <code>vta3</code> / <code>ne0m</code> — the Frobenius–Hopf kernel, which route 2 needs
+explicitly.</li>
+</ul>
+<h2>2026-10-10 — regulator universality proved (sorry-free); constant is a scheme datum</h2>
+<p>New library file <code>folio/quantum-observable-universe/lean/QOU/MobiusRegulator.lean</code>
+(Mathlib-only imports, imported by nothing). lean-direct
+<code>lean -DautoImplicit=false -s 65536</code> exit 0; <code>#print axioms</code> on all eight
+declarations: <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>.</p>
+<ul>
+<li><code>bfhw_regularization_integral</code>: <code>∫₀^l 2∫_ε^{l/2} v⁻² = 2l/ε − 4</code> (l, ε > 0).
+<strong>Sign checked against <code>library/arxiv-math-9301212v1</code> eqs. (1),(3):</strong> the
+integral as printed equals <code>2l/ε − 4</code>; BFHW's "<code>= 4 − 2l/ε</code>" is the signed
+contribution of the subtracted <code>−∬D⁻²</code> term (<code>bfhw_regularization_term</code>).</li>
+<li><code>regulator_difference</code> / <code>regEnergy_sub</code> / <code>regEnergy_sub_indep</code>: if
+<code>E_R(γ) = lim_{ε→0⁺}(A_ε(γ) − R(ε,L(γ)))</code> and <code>R₁ − R₂ → c</code>, then
+<code>E_{R₁}(γ) − E_{R₂}(γ) = −c</code> for every γ where both limits exist, same for all γ.</li>
+<li><code>bfhw_minus_minimalSubtraction</code>: <code>E_BFHW(γ) = E_{2l/ε}(γ) + 4</code> for every curve of
+positive length where both limits exist — the round-circle "4" is exactly the
+finite part of the BFHW regulator.</li>
+<li><code>regulator_shift</code>: <code>R − k</code> is an admissible regulator with the same divergent
+part and moves every energy by <code>+k</code>.</li>
+</ul>
+<p><strong>What this does and does not settle.</strong> It shows, at the classical level, that an
+additive classical-limit constant is fixed by the choice of the regulator's finite
+part and by nothing in the energy density — the classical-side counterpart of
+<code>classicalLimitConst_surjective</code>. It does NOT derive <code>classicalLimitConst</code> for
+<code>CategoricalMobiusEnergy</code>: that still needs the categorical side to <em>supply</em> a
+regulator (route 2: is the antipode/diagonal subtraction exactly <code>R_BFHW</code>, or
+<code>R_BFHW</code> up to a constant?). Bean stays open.</p>
+<h2>Round 68 Formalization Progress (PR #8285)</h2>
+<ul>
+<li>Formalized <code>QOU.MobiusRegulator.bfhwRegulator_sub_msRegulator_eq_neg_four</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code>, Commit 2 / Witness <code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, PR <code>litlfred/qou#8285</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

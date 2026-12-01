@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1: does the Braden-Northover real structure on Jac(Bring) induce a real structure on S_p that fixes lambda without a choice? (qou-r1bn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r1bn",
+  "dcterms:title": "R1: does the Braden-Northover real structure on Jac(Bring) induce a real structure on S_p that fixes lambda without a choice?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T09:00:00Z",
+  "dcterms:modified": "2026-11-29T10:24:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r1bn--r1-braden-northover-real-structure-on-sp.md"
+  },
+  "dcterms:description": "Owner 2026-11-15 (\"work R1\"), via coordinator session_01M5GA1LmsEf8tSMxFjMkmnn (tracker #7735).\nFollows stream 6b (draft PR #7825): the polarization dictionary (phi0,phi1) -> [phi1 : lambda phi0]\nhas a free lambda in U(1); the cone carries a U(1) of real structures p -> u p u-bar, u = c j + d k,\nand selects none. The Braden-Northover real structure on Jac(Bring) was the one untested candidate.\n\nQuestion: does it induce an antilinear involution on S_p, and does that fix lambda without a choice?\n\nBranch: claude/r1-braden-northover-real-structure-2026-11-15 (stacked on #7825).\nAudit: docs/audits/2026-11-15-r1-braden-northover-real-structure-on-sp.md\nLean: QOU/StandardModel/BringRealStructureTransport.lean\n\n## Result (2026-11-15)\n\nVerdict: NO. The Braden-Northover real structure does not fix lambda without a choice. Draft PR #7834, stacked on #7825.\n1. Scope (a): the corpus has no map from Bring's curve B, Jac(B) or H^1(B) to S_p.\n2. Even with such a map, lambda stays free. Bring's one natural P^1 is P(H^1(E)), where H^1(B) = H^1(E) (x) std.\n   - Hodge conjugation kappa swaps the Hodge pair. Matched to the chart centres, it becomes the reflection with normal i, which is lambda-invariant.\n   - kappa.sigma* fixes the Hodge pair, so it lands in the #7825 family. But the circle it selects rotates with the phase of the identification, so arg lambda becomes that phase (moved, not removed).\n   - All 26 real structures c.g of B induce the same map on P(H^1(E)). Only c commutes with S5.\nLean: BringRealStructureTransport.lean, lean-direct exit 0, no sorryAx (12 declarations).\nThe task is answered. The bean stays in-progress until #7834's disposition. No conjecture is closed here.\n\n## 2026-11-21 — restored to the bean mount; core ported to main\nThis bean existed only on PR #7834's branch (`beans/` moved to the branch mount, issue #7642), so it was copied\nhere verbatim from that branch tip `bd78f30278`. The audit and `QOU/StandardModel/BringRealStructureTransport.lean`\nare cherry-picked (-x) onto `claude/port-unowned-leftovers-2026-11-21` (thread \"Port unowned leftover QOU PRs\",\nsession https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr). #7834 closes only after the owner taps close.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-r1bn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>R1: does the Braden-Northover real structure on Jac(Bring) induce a real structure on S_p that fixes lambda without a choice?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r1bn--r1-braden-northover-real-structure-on-sp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r1bn--r1-braden-northover-real-structure-on-sp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r1bn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T09:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner 2026-11-15 ("work R1"), via coordinator session_01M5GA1LmsEf8tSMxFjMkmnn (tracker #7735).
+Follows stream 6b (draft PR #7825): the polarization dictionary (phi0,phi1) -> [phi1 : lambda phi0]
+has a free lambda in U(1); the cone carries a U(1) of real structures p -> u p u-bar, u = c j + d k,
+and selects none. The Braden-Northover real structure on Jac(Bring) was the one untested candidate.</p>
+<p>Question: does it induce an antilinear involution on S_p, and does that fix lambda without a choice?</p>
+<p>Branch: claude/r1-braden-northover-real-structure-2026-11-15 (stacked on #7825).
+Audit: docs/audits/2026-11-15-r1-braden-northover-real-structure-on-sp.md
+Lean: QOU/StandardModel/BringRealStructureTransport.lean</p>
+<h2>Result (2026-11-15)</h2>
+<p>Verdict: NO. The Braden-Northover real structure does not fix lambda without a choice. Draft PR #7834, stacked on #7825.</p>
+<ol>
+<li>Scope (a): the corpus has no map from Bring's curve B, Jac(B) or H^1(B) to S_p.</li>
+<li>Even with such a map, lambda stays free. Bring's one natural P^1 is P(H^1(E)), where H^1(B) = H^1(E) (x) std.
+<ul>
+<li>Hodge conjugation kappa swaps the Hodge pair. Matched to the chart centres, it becomes the reflection with normal i, which is lambda-invariant.</li>
+<li>kappa.sigma* fixes the Hodge pair, so it lands in the #7825 family. But the circle it selects rotates with the phase of the identification, so arg lambda becomes that phase (moved, not removed).</li>
+<li>All 26 real structures c.g of B induce the same map on P(H^1(E)). Only c commutes with S5.
+Lean: BringRealStructureTransport.lean, lean-direct exit 0, no sorryAx (12 declarations).
+The task is answered. The bean stays in-progress until #7834's disposition. No conjecture is closed here.</li>
+</ul>
+</li>
+</ol>
+<h2>2026-11-21 — restored to the bean mount; core ported to main</h2>
+<p>This bean existed only on PR #7834's branch (<code>beans/</code> moved to the branch mount, issue #7642), so it was copied
+here verbatim from that branch tip <code>bd78f30278</code>. The audit and <code>QOU/StandardModel/BringRealStructureTransport.lean</code>
+are cherry-picked (-x) onto <code>claude/port-unowned-leftovers-2026-11-21</code> (thread "Port unowned leftover QOU PRs",
+session <a href="https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr">https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr</a>). #7834 closes only after the owner taps close.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

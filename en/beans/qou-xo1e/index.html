@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: surreal_enstrophy_finite_modes.lean is red on main — add/neg declared twice in QOU.FluidDynamics (qou-xo1e)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xo1e",
+  "dcterms:title": "GAP: surreal_enstrophy_finite_modes.lean is red on main — add/neg declared twice in QOU.FluidDynamics",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-09T00:03:26Z",
+  "dcterms:modified": "2026-08-09T21:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xo1e--gap-surreal-enstrophy-finite-modeslean-is-red-on-m.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-09 — fixed upstream, verified, site migrated\n\n**The bean never needed working.** Commit `a8450681a9`\n(*\"fix(lean): Infinitesimal.*, PosSemidef row/col, GradedTraceResidueSplit\"*)\nhad already landed the exact repair proposed below — the four theorems are now\n`Infinitesimal.neg` / `Infinitesimal.add` / `IsFinite.add` / `IsFinite.neg`,\nqualified into per-predicate namespaces, and the dot-notation cascade resolves.\nThe open worry that `def … : Prop := ∃ …` might still unfold to `Exists` did not\nmaterialise: Lean resolves dot notation against the *declared* head symbol, so\n`IsFinite.mul` and `IsFinite.pow` (line 861) bind correctly.\n\nConfirmed rather than assumed: `lean`-direct on the pristine file at current\n`main`, **exit 0**, no errors and no `sorry`.\n\n**Blocked site released.** `qInt` (line 192) is now tied by\n`qInt_eq_canonical_geo`. It goes to **`qIntGeo`**, not `qIntBal` — the body is\n`∑_{j<k} q^j`, the geometric form, and tying it to the balanced bracket would be\nprecisely the mis-consolidation `QIntegerCanonical` warns about. The equation is\n`rfl` and unconditional: `qIntGeo` needs only a `CommRing`, which `K` has as a\n`Field`, and neither side divides. Census: **47 → 48 of 55**, and the blocked row\nis gone rather than restated.\n\n**Worth keeping from the original report.** The correction recorded below — that\nthe `QIntegerCanonical` import was blamed for a breakage it had only renumbered\n— is the reason this bean was checked against pristine `main` before being\ndeclared resolved, instead of the reverse error.\n\n---\n\n\n## The breakage\n\n`content/quantum-observable-universe/lean/QOU/FluidDynamics/surreal_enstrophy_finite_modes.lean`\ndoes **not compile on `main`** — 15 errors from `lean`-direct, all traceable to\none root cause.\n\n`add` and `neg` are each declared **twice**, both times directly inside\n`namespace QOU.FluidDynamics` (opened at line 62, closed at 1158) with **no\nnested namespace** to separate them:\n\n| line | declaration | intended subject |\n|---|---|---|\n| 83  | `theorem neg` | `Infinitesimal` |\n| 87  | `theorem add` | `Infinitesimal` |\n| 144 | `theorem add` | `IsFinite` |\n| 156 | `theorem neg` | `IsFinite` |\n\nSo the second pair collides:\n\n```\n144:8: error: `QOU.FluidDynamics.add` has already been declared\n156:8: error: `QOU.FluidDynamics.neg` has already been declared\n```\n\nThe remaining 13 errors are the cascade: call sites use dot notation\n(`hx.add`, `.mul`, `.pow`) on hypotheses of type `IsFinite x` / `Infinitesimal x`,\nwhich resolves against the *unfolded* `∃ …`, giving\n`Exists.add` / `Exists.mul` / `Exists.pow` / `Function.add` — none of which exist.\nTwo `rcases` failures at 877 and 938 follow from the same unresolved terms.\n\n## Likely fix (unverified — needs someone who knows this file)\n\nQualify the four theorems into per-predicate namespaces so dot notation\nresolves: `Infinitesimal.neg` / `Infinitesimal.add` and `IsFinite.add` /\n`IsFinite.neg`, plus whatever `IsFinite.mul` / `IsFinite.pow` the call sites at\n628–938 expect. Because `IsFinite` and `Infinitesimal` are plain\n`def … : Prop := ∃ …`, dot notation may still unfold to `Exists`; if so the\npredicates need to be non-reducible or restructured. **That is a judgment call\nabout the file's intended API, not a mechanical rename** — hence this bean\nrather than a drive-by fix.\n\n## How it was found, and one correction\n\nSurfaced by the `qou-qint` q-integer consolidation sweep (PR #4838): the\nmigration's auto-revert refused this file. My first reading was that *adding*\n`import QOU.MathlibExt.QIntegerCanonical` caused the collision, i.e. that the\ncanonical module's import cone declared a competing `QOU.FluidDynamics.add`.\n\n**That was wrong.** Verifying the **pristine** file — no import, no edit — gives\nthe identical 15 errors, one line earlier. The import had only shifted line\nnumbers. The file was already broken and the canonical module is innocent.\nRecorded because the misreading was one step from a false bug report against\nQIntegerCanonical.\n\n## Blocks\n\nThe `qInt` at line 192 (`∑ j ∈ range k, q ^ j`, an exact `qIntGeo` duplicate)\ncannot be consolidated until the file compiles. It is the only site in its\nbatch left unmigrated.\n\n## Related\n\nFourth red-or-unchecked file surfaced by this line of work:\n\n- `QOU/Archimedean/QMomentum.lean` — `writhe` outside its namespace; **fixed** in #4791.\n- `braids-and-knots/chi-std-pernucleon-closed-form.lean` — red on main, still open.\n- `qou-orph` / `qou-k448` — the orphan-module class.\n- `qou-87ms` — why the preflight does not catch these (working-tree-only scope)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xo1e/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: surreal_enstrophy_finite_modes.lean is red on main — add/neg declared twice in QOU.FluidDynamics</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xo1e--gap-surreal-enstrophy-finite-modeslean-is-red-on-m.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xo1e--gap-surreal-enstrophy-finite-modeslean-is-red-on-m.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xo1e</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T00:03:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T21:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESOLVED 2026-08-09 — fixed upstream, verified, site migrated</h2>
+<p><strong>The bean never needed working.</strong> Commit <code>a8450681a9</code>
+(<em>"fix(lean): Infinitesimal.</em>, PosSemidef row/col, GradedTraceResidueSplit"*)
+had already landed the exact repair proposed below — the four theorems are now
+<code>Infinitesimal.neg</code> / <code>Infinitesimal.add</code> / <code>IsFinite.add</code> / <code>IsFinite.neg</code>,
+qualified into per-predicate namespaces, and the dot-notation cascade resolves.
+The open worry that <code>def … : Prop := ∃ …</code> might still unfold to <code>Exists</code> did not
+materialise: Lean resolves dot notation against the <em>declared</em> head symbol, so
+<code>IsFinite.mul</code> and <code>IsFinite.pow</code> (line 861) bind correctly.</p>
+<p>Confirmed rather than assumed: <code>lean</code>-direct on the pristine file at current
+<code>main</code>, <strong>exit 0</strong>, no errors and no <code>sorry</code>.</p>
+<p><strong>Blocked site released.</strong> <code>qInt</code> (line 192) is now tied by
+<code>qInt_eq_canonical_geo</code>. It goes to <strong><code>qIntGeo</code></strong>, not <code>qIntBal</code> — the body is
+<code>∑_{j&#x3C;k} q^j</code>, the geometric form, and tying it to the balanced bracket would be
+precisely the mis-consolidation <code>QIntegerCanonical</code> warns about. The equation is
+<code>rfl</code> and unconditional: <code>qIntGeo</code> needs only a <code>CommRing</code>, which <code>K</code> has as a
+<code>Field</code>, and neither side divides. Census: <strong>47 → 48 of 55</strong>, and the blocked row
+is gone rather than restated.</p>
+<p><strong>Worth keeping from the original report.</strong> The correction recorded below — that
+the <code>QIntegerCanonical</code> import was blamed for a breakage it had only renumbered
+— is the reason this bean was checked against pristine <code>main</code> before being
+declared resolved, instead of the reverse error.</p>
+<hr>
+<h2>The breakage</h2>
+<p><code>content/quantum-observable-universe/lean/QOU/FluidDynamics/surreal_enstrophy_finite_modes.lean</code>
+does <strong>not compile on <code>main</code></strong> — 15 errors from <code>lean</code>-direct, all traceable to
+one root cause.</p>
+<p><code>add</code> and <code>neg</code> are each declared <strong>twice</strong>, both times directly inside
+<code>namespace QOU.FluidDynamics</code> (opened at line 62, closed at 1158) with <strong>no
+nested namespace</strong> to separate them:</p>
+<table>
+<thead>
+<tr>
+<th>line</th>
+<th>declaration</th>
+<th>intended subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>83</td>
+<td><code>theorem neg</code></td>
+<td><code>Infinitesimal</code></td>
+</tr>
+<tr>
+<td>87</td>
+<td><code>theorem add</code></td>
+<td><code>Infinitesimal</code></td>
+</tr>
+<tr>
+<td>144</td>
+<td><code>theorem add</code></td>
+<td><code>IsFinite</code></td>
+</tr>
+<tr>
+<td>156</td>
+<td><code>theorem neg</code></td>
+<td><code>IsFinite</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the second pair collides:</p>
+<pre><code>144:8: error: `QOU.FluidDynamics.add` has already been declared
+156:8: error: `QOU.FluidDynamics.neg` has already been declared
+</code></pre>
+<p>The remaining 13 errors are the cascade: call sites use dot notation
+(<code>hx.add</code>, <code>.mul</code>, <code>.pow</code>) on hypotheses of type <code>IsFinite x</code> / <code>Infinitesimal x</code>,
+which resolves against the <em>unfolded</em> <code>∃ …</code>, giving
+<code>Exists.add</code> / <code>Exists.mul</code> / <code>Exists.pow</code> / <code>Function.add</code> — none of which exist.
+Two <code>rcases</code> failures at 877 and 938 follow from the same unresolved terms.</p>
+<h2>Likely fix (unverified — needs someone who knows this file)</h2>
+<p>Qualify the four theorems into per-predicate namespaces so dot notation
+resolves: <code>Infinitesimal.neg</code> / <code>Infinitesimal.add</code> and <code>IsFinite.add</code> /
+<code>IsFinite.neg</code>, plus whatever <code>IsFinite.mul</code> / <code>IsFinite.pow</code> the call sites at
+628–938 expect. Because <code>IsFinite</code> and <code>Infinitesimal</code> are plain
+<code>def … : Prop := ∃ …</code>, dot notation may still unfold to <code>Exists</code>; if so the
+predicates need to be non-reducible or restructured. <strong>That is a judgment call
+about the file's intended API, not a mechanical rename</strong> — hence this bean
+rather than a drive-by fix.</p>
+<h2>How it was found, and one correction</h2>
+<p>Surfaced by the <code>qou-qint</code> q-integer consolidation sweep (PR #4838): the
+migration's auto-revert refused this file. My first reading was that <em>adding</em>
+<code>import QOU.MathlibExt.QIntegerCanonical</code> caused the collision, i.e. that the
+canonical module's import cone declared a competing <code>QOU.FluidDynamics.add</code>.</p>
+<p><strong>That was wrong.</strong> Verifying the <strong>pristine</strong> file — no import, no edit — gives
+the identical 15 errors, one line earlier. The import had only shifted line
+numbers. The file was already broken and the canonical module is innocent.
+Recorded because the misreading was one step from a false bug report against
+QIntegerCanonical.</p>
+<h2>Blocks</h2>
+<p>The <code>qInt</code> at line 192 (<code>∑ j ∈ range k, q ^ j</code>, an exact <code>qIntGeo</code> duplicate)
+cannot be consolidated until the file compiles. It is the only site in its
+batch left unmigrated.</p>
+<h2>Related</h2>
+<p>Fourth red-or-unchecked file surfaced by this line of work:</p>
+<ul>
+<li><code>QOU/Archimedean/QMomentum.lean</code> — <code>writhe</code> outside its namespace; <strong>fixed</strong> in #4791.</li>
+<li><code>braids-and-knots/chi-std-pernucleon-closed-form.lean</code> — red on main, still open.</li>
+<li><code>qou-orph</code> / <code>qou-k448</code> — the orphan-module class.</li>
+<li><code>qou-87ms</code> — why the preflight does not catch these (working-tree-only scope).</li>
+</ul>
+
+</section>
+</body>
+</html>

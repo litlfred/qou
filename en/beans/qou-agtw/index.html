@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity: re-run the three two-row Markov tower witnesses (about 7 h) so they carry q0Anchor (qou-agtw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-agtw",
+  "dcterms:title": "Antigravity: re-run the three two-row Markov tower witnesses (about 7 h) so they carry q0Anchor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T07:45:00Z",
+  "dcterms:modified": "2026-11-24T13:03:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agtw--antigravity-rerun-the-three-markov-tower-witnesses.md"
+  },
+  "dcterms:description": "Owner ruling 2026-11-21: work that fails here on time or resource limits goes\nto a bean for Antigravity. Found while draining the q0-anchor refill ratchet\n(PR #8751).\n\nThese three witnesses have no top-level `q0Anchor`, so they stay on the\nratchet. All three are proton-pinned (`Q0_STR` = the 50-digit proton pin):\n\n| witness | producer | last recorded cost |\n|---|---|---|\n| `computations/probes/markov-trace-two-row-tower-rust.witness.json` | `tools/hecke-engine/src/bin/tower_trace.rs` (`hecke-tower-trace`) | Z=9: 799 s, Z=10: 3511 s, Z=10 (A=21): 9438 s at main dps; check dps about the same again |\n| `computations/probes/markov-trace-two-row-tower-colwise.witness.json` | `tools/hecke-engine/src/bin/two_row_tower_trace.rs` | per-isotope JSONs, assembled outside the repo |\n| `computations/probes/markov-trace-two-row-tower.witness.json` | `computations/probes/markov_trace_two_row_tower_probe.py` chains, collected by `markov_trace_two_row_tower_collect.py` | chain JSONs are not committed |\n\nAlready done in #8751: both Rust binaries now write `q0Anchor` / `q0Value`\n(they wrote only snake_case `q0_anchor`); the Python probe and collector\nalready carry it. `cargo check --features mpfr` passes.\n\n## To do\n1. `cargo build --release --features mpfr --bin hecke-tower-trace` and\n   re-run with the arguments recorded in the witness (`--compare` against the\n   Python reference). Same for `two_row_tower_trace`, then reassemble colwise.\n2. Re-run the Python chains and collect into\n   `markov-trace-two-row-tower.witness.json`.\n3. Confirm every `tr_markov_d` is unchanged against the committed values\n   (they are pin-identical; only the stamp should move), then commit.\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): markov-trace-two-row-tower{-rust,-colwise,}.witness.json all carry q0Anchor='proton' (#9104, 15b3481ab06 & 7d9d4799d08) and q0_anchor_ratchet.py --strict exits 0 (NEW: 0)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-agtw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Antigravity: re-run the three two-row Markov tower witnesses (about 7 h) so they carry q0Anchor</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agtw--antigravity-rerun-the-three-markov-tower-witnesses.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-agtw--antigravity-rerun-the-three-markov-tower-witnesses.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-agtw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T07:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner ruling 2026-11-21: work that fails here on time or resource limits goes
+to a bean for Antigravity. Found while draining the q0-anchor refill ratchet
+(PR #8751).</p>
+<p>These three witnesses have no top-level <code>q0Anchor</code>, so they stay on the
+ratchet. All three are proton-pinned (<code>Q0_STR</code> = the 50-digit proton pin):</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>producer</th>
+<th>last recorded cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/probes/markov-trace-two-row-tower-rust.witness.json</code></td>
+<td><code>tools/hecke-engine/src/bin/tower_trace.rs</code> (<code>hecke-tower-trace</code>)</td>
+<td>Z=9: 799 s, Z=10: 3511 s, Z=10 (A=21): 9438 s at main dps; check dps about the same again</td>
+</tr>
+<tr>
+<td><code>computations/probes/markov-trace-two-row-tower-colwise.witness.json</code></td>
+<td><code>tools/hecke-engine/src/bin/two_row_tower_trace.rs</code></td>
+<td>per-isotope JSONs, assembled outside the repo</td>
+</tr>
+<tr>
+<td><code>computations/probes/markov-trace-two-row-tower.witness.json</code></td>
+<td><code>computations/probes/markov_trace_two_row_tower_probe.py</code> chains, collected by <code>markov_trace_two_row_tower_collect.py</code></td>
+<td>chain JSONs are not committed</td>
+</tr>
+</tbody>
+</table>
+<p>Already done in #8751: both Rust binaries now write <code>q0Anchor</code> / <code>q0Value</code>
+(they wrote only snake_case <code>q0_anchor</code>); the Python probe and collector
+already carry it. <code>cargo check --features mpfr</code> passes.</p>
+<h2>To do</h2>
+<ol>
+<li><code>cargo build --release --features mpfr --bin hecke-tower-trace</code> and
+re-run with the arguments recorded in the witness (<code>--compare</code> against the
+Python reference). Same for <code>two_row_tower_trace</code>, then reassemble colwise.</li>
+<li>Re-run the Python chains and collect into
+<code>markov-trace-two-row-tower.witness.json</code>.</li>
+<li>Confirm every <code>tr_markov_d</code> is unchanged against the committed values
+(they are pin-identical; only the stamp should move), then commit.</li>
+</ol>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): markov-trace-two-row-tower{-rust,-colwise,}.witness.json all carry q0Anchor='proton' (#9104, 15b3481ab06 &#x26; 7d9d4799d08) and q0_anchor_ratchet.py --strict exits 0 (NEW: 0).</p>
+
+</section>
+</body>
+</html>

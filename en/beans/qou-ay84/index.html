@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3c: Borromean 3-cusp deformation — proton/neutron effective κ and ϑ (qou-ay84)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ay84",
+  "dcterms:title": "T3c: Borromean 3-cusp deformation — proton/neutron effective κ and ϑ",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-30T16:59:40Z",
+  "dcterms:modified": "2026-11-24T09:21:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ay84--t3c-borromean-3-cusp-deformation-protonneutron-eff.md"
+  },
+  "dcterms:description": "The proton is 𝔹₃ (Borromean, 3 cusps, τ=2i per cusp). The deformation space is 6D (3 complex u's), not 2D. At the symmetric point u₁=u₂=u₃=u the binding formula has cross-terms beyond 3×κ_per_cusp. Compute the full NZ Hessian for the Borromean link. Literature: Neumann-Zagier for links, Champanerkar-Kofman-Purcell.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** Open, well-posed geometry. Absorb qou-mcus here. Its \"proton ϑ\" comparison target is not determined by data (sign_flip_resolved=False).\n\nEvidence: No commits or probes. The Borromean NZ Hessian is a well-posed computation.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n\n## 2026-11-15 — executed under owner ruling `Q-AVTQ-2 = 1` (PR #8063, absorbing `qou-mcus`)\n\n- **Probe & Witness:** `computations/qbeta/borromean_three_cusp_nz_hessian_probe.py` & `computations/qbeta/borromean-three-cusp-nz-hessian.witness.json` (exact Gaussian-rational `GFrac` linear algebra + 60-dps `mpmath` 8-variable Newton solver on the SnapPy 3.3.2 `L6a4` rectangular gluing equations).\n- **Exact NZ Gluing Jacobian & Longitude Hessian:** At the complete regular-octahedral structure $Z_k^{(0)} = \\frac{1+i}{2}$ ($\\det M_{\\mathrm{sys}} = -64i$), the scaled first-order shape variation $4\\,\\partial Z_k/\\partial u_j\\big|_{u=0} \\in \\{\\pm 1 \\pm i\\}$ is completely dense across all 8 octahedral tetrahedra and all 3 cusps (`scaledZ1_normSq_eq_two`), yet the $3 \\times 3$ longitude Jacobian is **strictly diagonal**:\n  $$\\left.\\frac{\\partial v_i}{\\partial u_j}\\right|_{u=0} = -2i\\,\\delta_{ij}, \\qquad \\tau_{ij} = \\frac{\\partial^2 \\Phi}{\\partial u_i \\partial u_j}(0) = +2i\\,\\delta_{ij},$$\n  with all 6 off-diagonal entries identically zero (`scaledLonJac_offDiag_zero`, forced by $\\mathrm{lk}(K_i, K_j) = 0$ and $(\\mathbb{Z}/2\\mathbb{Z})^3$ component-reversal parity $u_j \\mapsto -u_j$).\n- **Quadratic vs Quartic Coupling Verdict (`sign_flip_resolved = False` at 2nd order):** Under symmetric 3-cusp deformation $u = (\\delta, \\delta, \\delta)$, $\\kappa_{\\mathrm{Bor}}^{\\mathrm{sym}} = 3\\,\\kappa_{\\text{per-cusp}} + 6\\,\\kappa_{\\text{off-diag}} = 3\\,\\kappa_{\\text{per-cusp}}$ ($-12 < 0$ in NZ frame $u = \\tfrac{1}{2}\\ln M$; $+3/2 > 0$ in SnapPy log-holonomy frame $U = \\ln M = 2u$). Inter-cusp coupling from shared octahedral tetrahedra first enters at **3rd order in $v_i(u)$** (quartic order $O(u^4)$ in $\\mathrm{CVol}$):\n  $$\\frac{\\partial^3 v_i}{\\partial u_i^3}(0) = +\\frac{i}{2}, \\qquad \\frac{\\partial^3 v_i}{\\partial u_i \\partial u_j^2}(0) = -\\frac{i}{2}\\quad (j \\neq i),$$\n  flipping the cubic longitude coefficient from $+\\frac{i}{12}$ on the single-cusp slice $(u,0,0)$ to $\\frac{i}{12} - \\frac{i}{2} = -\\frac{5i}{12}$ on the symmetric locus $(u,u,u)$ (`borromeanCubicSymCoeff_eq_neg_five_twelfths`, confirmed at 60 dps to $5.21 \\times 10^{-43}$).\n- **Lean 4 Formalization:** `folio/quantum-observable-universe/lean/QOU/QBeta/BorromeanThreeCuspNZHessian.lean` (12 sorry-free theorems, wired into `QOU.lean`, compiled with `0` errors / `0` warnings / `0` `sorry`). Held at `status: in-progress` pending PR #8063 merge and owner closure review.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8063 (50b246419cd)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ay84/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T3c: Borromean 3-cusp deformation — proton/neutron effective κ and ϑ</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ay84--t3c-borromean-3-cusp-deformation-protonneutron-eff.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ay84--t3c-borromean-3-cusp-deformation-protonneutron-eff.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ay84</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-30T16:59:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The proton is 𝔹₃ (Borromean, 3 cusps, τ=2i per cusp). The deformation space is 6D (3 complex u's), not 2D. At the symmetric point u₁=u₂=u₃=u the binding formula has cross-terms beyond 3×κ_per_cusp. Compute the full NZ Hessian for the Borromean link. Literature: Neumann-Zagier for links, Champanerkar-Kofman-Purcell.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: OPEN.</strong> Open, well-posed geometry. Absorb qou-mcus here. Its "proton ϑ" comparison target is not determined by data (sign_flip_resolved=False).</p>
+<p>Evidence: No commits or probes. The Borromean NZ Hessian is a well-posed computation.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-15 — executed under owner ruling <code>Q-AVTQ-2 = 1</code> (PR #8063, absorbing <code>qou-mcus</code>)</h2>
+<ul>
+<li><strong>Probe &#x26; Witness:</strong> <code>computations/qbeta/borromean_three_cusp_nz_hessian_probe.py</code> &#x26; <code>computations/qbeta/borromean-three-cusp-nz-hessian.witness.json</code> (exact Gaussian-rational <code>GFrac</code> linear algebra + 60-dps <code>mpmath</code> 8-variable Newton solver on the SnapPy 3.3.2 <code>L6a4</code> rectangular gluing equations).</li>
+<li><strong>Exact NZ Gluing Jacobian &#x26; Longitude Hessian:</strong> At the complete regular-octahedral structure $Z_k^{(0)} = \frac{1+i}{2}$ ($\det M_{\mathrm{sys}} = -64i$), the scaled first-order shape variation $4,\partial Z_k/\partial u_j\big|<em>{u=0} \in {\pm 1 \pm i}$ is completely dense across all 8 octahedral tetrahedra and all 3 cusps (<code>scaledZ1_normSq_eq_two</code>), yet the $3 \times 3$ longitude Jacobian is <strong>strictly diagonal</strong>:
+$$\left.\frac{\partial v_i}{\partial u_j}\right|</em>{u=0} = -2i,\delta_{ij}, \qquad \tau_{ij} = \frac{\partial^2 \Phi}{\partial u_i \partial u_j}(0) = +2i,\delta_{ij},$$
+with all 6 off-diagonal entries identically zero (<code>scaledLonJac_offDiag_zero</code>, forced by $\mathrm{lk}(K_i, K_j) = 0$ and $(\mathbb{Z}/2\mathbb{Z})^3$ component-reversal parity $u_j \mapsto -u_j$).</li>
+<li><strong>Quadratic vs Quartic Coupling Verdict (<code>sign_flip_resolved = False</code> at 2nd order):</strong> Under symmetric 3-cusp deformation $u = (\delta, \delta, \delta)$, $\kappa_{\mathrm{Bor}}^{\mathrm{sym}} = 3,\kappa_{\text{per-cusp}} + 6,\kappa_{\text{off-diag}} = 3,\kappa_{\text{per-cusp}}$ ($-12 &#x3C; 0$ in NZ frame $u = \tfrac{1}{2}\ln M$; $+3/2 > 0$ in SnapPy log-holonomy frame $U = \ln M = 2u$). Inter-cusp coupling from shared octahedral tetrahedra first enters at <strong>3rd order in $v_i(u)$</strong> (quartic order $O(u^4)$ in $\mathrm{CVol}$):
+$$\frac{\partial^3 v_i}{\partial u_i^3}(0) = +\frac{i}{2}, \qquad \frac{\partial^3 v_i}{\partial u_i \partial u_j^2}(0) = -\frac{i}{2}\quad (j \neq i),$$
+flipping the cubic longitude coefficient from $+\frac{i}{12}$ on the single-cusp slice $(u,0,0)$ to $\frac{i}{12} - \frac{i}{2} = -\frac{5i}{12}$ on the symmetric locus $(u,u,u)$ (<code>borromeanCubicSymCoeff_eq_neg_five_twelfths</code>, confirmed at 60 dps to $5.21 \times 10^{-43}$).</li>
+<li><strong>Lean 4 Formalization:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/BorromeanThreeCuspNZHessian.lean</code> (12 sorry-free theorems, wired into <code>QOU.lean</code>, compiled with <code>0</code> errors / <code>0</code> warnings / <code>0</code> <code>sorry</code>). Held at <code>status: in-progress</code> pending PR #8063 merge and owner closure review.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8063 (50b246419cd).</p>
+
+</section>
+</body>
+</html>

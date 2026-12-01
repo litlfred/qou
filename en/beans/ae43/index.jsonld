@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ae43",
+  "dcterms:title": "Evaluate Option E binding formula closure for A=4",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-06-23T10:35:58Z",
+  "dcterms:modified": "2026-06-29T11:59:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../ae4b/",
+    "dcterms:identifier": "ae4b",
+    "dcterms:title": "Session: Option-E A=4 interface operator and S5-SO3 fiber action"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ae43--evaluate-option-e-closure.md"
+  },
+  "dcterms:description": "Run probes and evaluate closure."
+}

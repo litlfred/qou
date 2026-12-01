@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side (60iz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "60iz",
+  "dcterms:title": "T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:54Z",
+  "dcterms:modified": "2026-11-29T10:23:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/60iz--t3-blocked-jones-polynomial-knot-invariant-infra-j.md"
+  },
+  "dcterms:description": "jonesQuotient abstract; no Mathlib knot-invariant / Kauffman-bracket infra. Could build on Markov trace (Braiding/HnMarkovTrace) long-term; scoped as research-grade.\n\nCOORDINATION (2026-06-25): Jones layer = H_n(q) Markov-trace→knot-invariant, complementary to #2743's k[S_n] (q=1) Wedderburn build (MaschkeSnSemisimple/WedderburnSn, sorry-free Σ𝔫ᵢ²=n!). Main KnotRegistry/photon-Hecke also assembling knot+Hecke blocks. Intent+boundary posted #2743 (issuecomment-4805045194); build held pending their scope answer. Verifiable deps: HnMarkovTrace+BraidLinkTypes cached; IwahoriHecke/MarkovTrace NOT cached. Ledger: docs/coordination/keystone-infra.md.\n\nPARTIAL (2026-06-25): built JonesViaMarkovTrace.lean — jonesHopf (Jones value of Hopf link via Markov trace) + PROVED jonesHopf_invariant (stabilisation ⇒ link invariant) + PROVED jonesHopf_canonical closed form. Sorry-free, in-build (BraidKnot aggregator), lean-direct exit 0. First layer; full arbitrary-braid Jones still needs IwahoriHecke (uncached). Complementary to #2743 q=1 Wedderburn.\n\n\n\n[2026-06-26] Hopf layer LANDED on main (#2815, SHA 247c2e87): JonesViaMarkovTrace.lean sorry-free in-build — jonesHopf + jonesHopf_invariant (stabilisation⇒link-invariant) + jonesHopf_canonical + jonesHopf_pos. REMAINING blocked: jet_filtered_knot_factor.jonesQuotient wire needs IwahoriHecke olean (uncached). Epic 08a2 Tier-3 at drainable boundary.\n\n\n\n[2026-06-26 WALL LARGELY DOWN — owner option-3] Sibling landed abstract IwahoriHeckeAPI (c2035fb1/1fe4bc37): H_n(q) element algebra (sigma, markov_trace) + MarkovTraceCyclic + MarkovTraceStabilisation + proved markovTrace_stab_comm (Markov move I). Authored MarkovTraceLinkInvariance.lean on it: jonesOfBraid (arbitrary-braid-word Jones = tr_M(∏σ)) + markovTrace_conj_invariant (Markov move II). Moves I+II ⇒ tr_M is a link invariant at general n. REMAINING for jonesQuotient wire: only the (Z,N)→braid-word map (research-grade, not infra). Verification CI-gated: IwahoriHeckeAPI cone needs Nat.Dist/RingTheory.Idempotents oleans absent from sandbox cache (0 mathlib source, network blocked) — authored against fully-read API, CI verifies.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-06-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 91 Lean 4 + 80-dps Witness Formalization (PR #8487)\n- Module: `QOU.Foundations.SeminormalInversionDescentBranchingBridgeHypothesisLinkStabilisationConjugationFourComponentOperFiltrationJointPeriodBraidSplit`\n- Commit 1 (code + probe): `ac300d2c8e5f49854ec28ab33d09e033225201c1`\n- Commit 2 (`.witness.json`): `e92637de21c829df89a2f80bfc1da64dc805a438`\n- PR: https://github.com/litlfred/qou/pull/8487\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES.** `BraidKnot/JonesViaMarkovTrace.lean` is on main; `KnotTheory/JonesPolynomial.lean` still has `opaque jonesAt`. The Round-91 note cites open batch PR #8487, not evidence.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/60iz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/60iz--t3-blocked-jones-polynomial-knot-invariant-infra-j.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/60iz--t3-blocked-jones-polynomial-knot-invariant-infra-j.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>60iz</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-25T17:06:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>jonesQuotient abstract; no Mathlib knot-invariant / Kauffman-bracket infra. Could build on Markov trace (Braiding/HnMarkovTrace) long-term; scoped as research-grade.</p>
+<p>COORDINATION (2026-06-25): Jones layer = H_n(q) Markov-trace→knot-invariant, complementary to #2743's k[S_n] (q=1) Wedderburn build (MaschkeSnSemisimple/WedderburnSn, sorry-free Σ𝔫ᵢ²=n!). Main KnotRegistry/photon-Hecke also assembling knot+Hecke blocks. Intent+boundary posted #2743 (issuecomment-4805045194); build held pending their scope answer. Verifiable deps: HnMarkovTrace+BraidLinkTypes cached; IwahoriHecke/MarkovTrace NOT cached. Ledger: docs/coordination/keystone-infra.md.</p>
+<p>PARTIAL (2026-06-25): built JonesViaMarkovTrace.lean — jonesHopf (Jones value of Hopf link via Markov trace) + PROVED jonesHopf_invariant (stabilisation ⇒ link invariant) + PROVED jonesHopf_canonical closed form. Sorry-free, in-build (BraidKnot aggregator), lean-direct exit 0. First layer; full arbitrary-braid Jones still needs IwahoriHecke (uncached). Complementary to #2743 q=1 Wedderburn.</p>
+<p>[2026-06-26] Hopf layer LANDED on main (#2815, SHA 247c2e87): JonesViaMarkovTrace.lean sorry-free in-build — jonesHopf + jonesHopf_invariant (stabilisation⇒link-invariant) + jonesHopf_canonical + jonesHopf_pos. REMAINING blocked: jet_filtered_knot_factor.jonesQuotient wire needs IwahoriHecke olean (uncached). Epic 08a2 Tier-3 at drainable boundary.</p>
+<p>[2026-06-26 WALL LARGELY DOWN — owner option-3] Sibling landed abstract IwahoriHeckeAPI (c2035fb1/1fe4bc37): H_n(q) element algebra (sigma, markov_trace) + MarkovTraceCyclic + MarkovTraceStabilisation + proved markovTrace_stab_comm (Markov move I). Authored MarkovTraceLinkInvariance.lean on it: jonesOfBraid (arbitrary-braid-word Jones = tr_M(∏σ)) + markovTrace_conj_invariant (Markov move II). Moves I+II ⇒ tr_M is a link invariant at general n. REMAINING for jonesQuotient wire: only the (Z,N)→braid-word map (research-grade, not infra). Verification CI-gated: IwahoriHeckeAPI cone needs Nat.Dist/RingTheory.Idempotents oleans absent from sandbox cache (0 mathlib source, network blocked) — authored against fully-read API, CI verifies.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-06-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 91 Lean 4 + 80-dps Witness Formalization (PR #8487)</h2>
+<ul>
+<li>Module: <code>QOU.Foundations.SeminormalInversionDescentBranchingBridgeHypothesisLinkStabilisationConjugationFourComponentOperFiltrationJointPeriodBraidSplit</code></li>
+<li>Commit 1 (code + probe): <code>ac300d2c8e5f49854ec28ab33d09e033225201c1</code></li>
+<li>Commit 2 (<code>.witness.json</code>): <code>e92637de21c829df89a2f80bfc1da64dc805a438</code></li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8487">https://github.com/litlfred/qou/pull/8487</a></li>
+</ul>
+<h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
+<p><strong>Verdict: APPLIES.</strong> <code>BraidKnot/JonesViaMarkovTrace.lean</code> is on main; <code>KnotTheory/JonesPolynomial.lean</code> still has <code>opaque jonesAt</code>. The Round-91 note cites open batch PR #8487, not evidence.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

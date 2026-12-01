@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness (qou-v6so)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v6so",
+  "dcterms:title": "WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T17:56:12Z",
+  "dcterms:modified": "2026-10-04T15:15:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-s028/",
+      "dcterms:identifier": "qou-s028",
+      "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v6so--witness-substitutionalignmentcoexistence-1-danglin.md"
+  },
+  "dcterms:description": "Owner, 2026-09-26: *\"one of the biggest issue ... witness variable\nsubstution/alignement/coexistence\"*.\n\nMeasured by **loading `content/values/registry.ts` as a module**, not by grepping it —\ntwo regex passes over the TypeScript gave wrong per-entry answers before that (the\nfields appear in a different order than a forward scan assumes, so `witnessFile` was\nattributed to the previous entry). Flat counts from a regex are fine; per-entry\nassociation is not. Ground truth below.\n\n## The mechanism, for the record\n\n`content/values/registry.ts` maps a stable `name` → (`witnessFile`, dotted `path`).\nProse cites `:val[name]`; the render pipeline substitutes the live witness value, so\n\"the paper cannot drift away from its computations\" (the file's own docstring).\n`needsReview: true` means *the canonical witness is not yet identified* and the\npointer is an admitted placeholder at \"the closest existing witness\".\n\n**68 entries over 17 witness files.**\n\n## 1. SUBSTITUTION — one entry cannot resolve at all\n\n    inv_alpha  ->  computations/alpha/alpha-high-precision.witness.json   MISSING\n\nThe file does not exist. So `:val[inv_alpha]` has no value to substitute. This is\nnot a marginal symbol: `inv_alpha` is α_em⁻¹, which AGENTS.md records as an L2\ndashboard row **added 2026-09-07** (`d626761a34`, 238.3×) and which its §\"Precision\ngoals\" leans on when it states the scoreable denominator moved 5 → 6. A headline\nconstant with a broken substitution source.\n\n## 2. ALIGNMENT — 5 of 68 point at a witness that is admittedly not theirs\n\n    inv_alpha   ->  computations/alpha/alpha-high-precision.witness.json  (also missing)\n    c_q         ->  computations/q-pinning-50-digit.witness.json\n    eta_q       ->  computations/q-pinning-50-digit.witness.json\n    chi_q       ->  computations/q-pinning-50-digit.witness.json\n    d_H         ->  computations/q-pinning-50-digit.witness.json\n\nFour of the five name the **anchor-defining** q₀ witness as a placeholder — not\nbecause those quantities live there, but because it was the closest file to hand.\n`c_q`, `eta_q`, `chi_q` and `d_H` are substrate quantities with their own producers;\npointing them at the pin file means a change to the pin re-renders numbers that do\nnot depend on the pin.\n\n## 3. COEXISTENCE — this is the structural one, and the registry cannot express it\n\n`q-pinning-50-digit.witness.json` carries **19 of the 68 (28 %)**:\n\n    q_0, q_inv, H_A, hbar_q, hbar_q_sq, two_q, qint_3, qint_4, qint_5,\n    z_markov, rho_q, s_skein, codata_rel_unc, Vol_4_1, m_mu_over_e,\n    c_q, eta_q, chi_q, d_H\n\nThat file is the one AGENTS.md singles out as **ANCHOR-DEFINING** —\n`witness._q0_value_for_anchor(\"muon\")` reads it, and re-pinning it in a bulk pass\ntook `main` red in 2026-08-19 (262 witnesses flipped to `Q0_FLIP`). So **28 % of\nevery witnessed number in the paper substitutes from the single file at the centre\nof the two-pin question.**\n\n**The schema is one `name` → one `witnessFile`.** But this corpus has quantities\nthat are genuinely two-valued *at the same time*:\n\n- **q₀ has two live pins** — ideal CAL-2 (muon) and experimental (proton), 11.6 ppb\n  apart, and AGENTS.md is explicit that both are correct at their own layer and that\n  mixing them inside one computed number is a defect.\n- **The Markov parameter has two conventions** — C (`√q/(q+1)`, excised but recorded)\n  and D (`q³/(q²+1)`, canonical). `z_markov` is in the list above, as ONE entry.\n\nSo `:val[z_markov]` renders one number where the corpus holds two, and `:val[q_0]`\ncannot say which layer it means. That is not a stale pointer to fix; it is a missing\ndimension in the registry's key. The straddle AGENTS.md forbids (\"never straddle the\ntwo layers inside one quantity\") is *unrepresentable* rather than merely discouraged,\nwhich means prose cannot even state the pair correctly through the mechanism designed\nto keep prose honest.\n\n## Options — not started, and 3 needs the owner\n\n1. **Fix `inv_alpha`** — find the real α_em witness and re-point it. Cheap, isolated,\n   pure win. Needs no decision.\n2. **Re-point the 4 placeholder entries** to their actual producers. Per-entry\n   research (each has a real home); mechanical once identified.\n3. **Give the key a convention/anchor dimension** — e.g. `:val[q_0]{pin=proton}`,\n   or `name` + `variant`. This is a schema change to a platform-consumed registry\n   and a change to how every `:val` site reads. **Owner's call**, and it is the only\n   one that addresses coexistence rather than working around it.\n\n**Default if nothing is done:** `inv_alpha` keeps failing to substitute, the 4 stay\nmis-aimed, and `q_0`/`z_markov` keep rendering one of two correct values with nothing\nin the prose to say which. Nothing breaks loudly — which is the problem.\n\n## Related, and NOT the same thing\n\n`qou-cite` covers the bibliography half of the owner's message (`manuscript` is not a\nheld entry while ~3.8k Lean `-- Ref:` sites cite it). Keep them separate: one is about\nnumbers substituting from witnesses, the other about keys resolving to references."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-v6so/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v6so--witness-substitutionalignmentcoexistence-1-danglin.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v6so--witness-substitutionalignmentcoexistence-1-danglin.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v6so</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-7p89/">VS-3 (P1 Dashboards &amp; Status Docs): Wire Live Wave-2 Compute and Liquid Variable Substitution Across Status Scorecards &amp; Appendix Dashboards</a> <code>qou-7p89</code></li><li><a href="../qou-h1lc/">Fix High-Impact Wrong-Edition &amp; Stale Prose Blocks via Liquid Variable Substitution</a> <code>qou-h1lc</code></li><li><a href="../qou-h59j/">VS-1 (Pipeline): Subdirectory Witness Resolution in liquid-values.ts, :val[...] Markdown Site Rendering, and ValueRegistry Repair</a> <code>qou-h59j</code></li><li><a href="../qou-t0fc/">VS-4 (P2/P3 Manuscript Tables &amp; 119 Isotope Atlas Witnesses): Migrate 440 Unwired Table-Data Blocks and Regenerate Z00..Z118 Isotope Witnesses</a> <code>qou-t0fc</code></li><li><a href="../qou-w1u2/">Regenerate 4 drifted upstream dashboard witnesses, drain 4 raw-f64 fields &amp; wire add_upstream() across all 7</a> <code>qou-w1u2</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T17:56:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner, 2026-09-26: <em>"one of the biggest issue ... witness variable
+substution/alignement/coexistence"</em>.</p>
+<p>Measured by <strong>loading <code>content/values/registry.ts</code> as a module</strong>, not by grepping it —
+two regex passes over the TypeScript gave wrong per-entry answers before that (the
+fields appear in a different order than a forward scan assumes, so <code>witnessFile</code> was
+attributed to the previous entry). Flat counts from a regex are fine; per-entry
+association is not. Ground truth below.</p>
+<h2>The mechanism, for the record</h2>
+<p><code>content/values/registry.ts</code> maps a stable <code>name</code> → (<code>witnessFile</code>, dotted <code>path</code>).
+Prose cites <code>:val[name]</code>; the render pipeline substitutes the live witness value, so
+"the paper cannot drift away from its computations" (the file's own docstring).
+<code>needsReview: true</code> means <em>the canonical witness is not yet identified</em> and the
+pointer is an admitted placeholder at "the closest existing witness".</p>
+<p><strong>68 entries over 17 witness files.</strong></p>
+<h2>1. SUBSTITUTION — one entry cannot resolve at all</h2>
+<pre><code>inv_alpha  ->  computations/alpha/alpha-high-precision.witness.json   MISSING
+</code></pre>
+<p>The file does not exist. So <code>:val[inv_alpha]</code> has no value to substitute. This is
+not a marginal symbol: <code>inv_alpha</code> is α_em⁻¹, which AGENTS.md records as an L2
+dashboard row <strong>added 2026-09-07</strong> (<code>d626761a34</code>, 238.3×) and which its §"Precision
+goals" leans on when it states the scoreable denominator moved 5 → 6. A headline
+constant with a broken substitution source.</p>
+<h2>2. ALIGNMENT — 5 of 68 point at a witness that is admittedly not theirs</h2>
+<pre><code>inv_alpha   ->  computations/alpha/alpha-high-precision.witness.json  (also missing)
+c_q         ->  computations/q-pinning-50-digit.witness.json
+eta_q       ->  computations/q-pinning-50-digit.witness.json
+chi_q       ->  computations/q-pinning-50-digit.witness.json
+d_H         ->  computations/q-pinning-50-digit.witness.json
+</code></pre>
+<p>Four of the five name the <strong>anchor-defining</strong> q₀ witness as a placeholder — not
+because those quantities live there, but because it was the closest file to hand.
+<code>c_q</code>, <code>eta_q</code>, <code>chi_q</code> and <code>d_H</code> are substrate quantities with their own producers;
+pointing them at the pin file means a change to the pin re-renders numbers that do
+not depend on the pin.</p>
+<h2>3. COEXISTENCE — this is the structural one, and the registry cannot express it</h2>
+<p><code>q-pinning-50-digit.witness.json</code> carries <strong>19 of the 68 (28 %)</strong>:</p>
+<pre><code>q_0, q_inv, H_A, hbar_q, hbar_q_sq, two_q, qint_3, qint_4, qint_5,
+z_markov, rho_q, s_skein, codata_rel_unc, Vol_4_1, m_mu_over_e,
+c_q, eta_q, chi_q, d_H
+</code></pre>
+<p>That file is the one AGENTS.md singles out as <strong>ANCHOR-DEFINING</strong> —
+<code>witness._q0_value_for_anchor("muon")</code> reads it, and re-pinning it in a bulk pass
+took <code>main</code> red in 2026-08-19 (262 witnesses flipped to <code>Q0_FLIP</code>). So <strong>28 % of
+every witnessed number in the paper substitutes from the single file at the centre
+of the two-pin question.</strong></p>
+<p><strong>The schema is one <code>name</code> → one <code>witnessFile</code>.</strong> But this corpus has quantities
+that are genuinely two-valued <em>at the same time</em>:</p>
+<ul>
+<li><strong>q₀ has two live pins</strong> — ideal CAL-2 (muon) and experimental (proton), 11.6 ppb
+apart, and AGENTS.md is explicit that both are correct at their own layer and that
+mixing them inside one computed number is a defect.</li>
+<li><strong>The Markov parameter has two conventions</strong> — C (<code>√q/(q+1)</code>, excised but recorded)
+and D (<code>q³/(q²+1)</code>, canonical). <code>z_markov</code> is in the list above, as ONE entry.</li>
+</ul>
+<p>So <code>:val[z_markov]</code> renders one number where the corpus holds two, and <code>:val[q_0]</code>
+cannot say which layer it means. That is not a stale pointer to fix; it is a missing
+dimension in the registry's key. The straddle AGENTS.md forbids ("never straddle the
+two layers inside one quantity") is <em>unrepresentable</em> rather than merely discouraged,
+which means prose cannot even state the pair correctly through the mechanism designed
+to keep prose honest.</p>
+<h2>Options — not started, and 3 needs the owner</h2>
+<ol>
+<li><strong>Fix <code>inv_alpha</code></strong> — find the real α_em witness and re-point it. Cheap, isolated,
+pure win. Needs no decision.</li>
+<li><strong>Re-point the 4 placeholder entries</strong> to their actual producers. Per-entry
+research (each has a real home); mechanical once identified.</li>
+<li><strong>Give the key a convention/anchor dimension</strong> — e.g. <code>:val[q_0]{pin=proton}</code>,
+or <code>name</code> + <code>variant</code>. This is a schema change to a platform-consumed registry
+and a change to how every <code>:val</code> site reads. <strong>Owner's call</strong>, and it is the only
+one that addresses coexistence rather than working around it.</li>
+</ol>
+<p><strong>Default if nothing is done:</strong> <code>inv_alpha</code> keeps failing to substitute, the 4 stay
+mis-aimed, and <code>q_0</code>/<code>z_markov</code> keep rendering one of two correct values with nothing
+in the prose to say which. Nothing breaks loudly — which is the problem.</p>
+<h2>Related, and NOT the same thing</h2>
+<p><code>qou-cite</code> covers the bibliography half of the owner's message (<code>manuscript</code> is not a
+held entry while ~3.8k Lean <code>-- Ref:</code> sites cite it). Keep them separate: one is about
+numbers substituting from witnesses, the other about keys resolving to references.</p>
+
+</section>
+</body>
+</html>

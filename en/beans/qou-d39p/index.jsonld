@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d39p",
+  "dcterms:title": "Substrate-regime Φ_b: pin b-map sign convention + validate contour evaluator at q₀ (shift eqs + compact/dual decomposition)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T12:22:07Z",
+  "dcterms:modified": "2026-07-11T17:03:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rwwa/",
+    "dcterms:identifier": "qou-rwwa",
+    "dcterms:title": "Session: Φ_b substrate-regime build + S-value argument search (faddeev-phi-b-construction)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d39p--substrate-regime-%CF%86-b-pin-b-map-sign-convention-va.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The measured crossing counts break the b3=0 locus, then miss on sign by 8.11x (qou-n6im)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n6im",
+  "dcterms:title": "The measured crossing counts break the b3=0 locus, then miss on sign by 8.11x",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T03:07:18Z",
+  "dcterms:modified": "2026-08-31T03:18:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n6im--the-measured-crossing-counts-break-the-b30-locus-t.md"
+  },
+  "dcterms:description": "Runs `qou-6vu3`'s acceptance test against the corpus's **measured** crossing\ncounts, with zero freedom, and turns the outcome into a one-dimensional target.\n\n## Setup — no fit anywhere\n\n`QOU.MassTheory.CrossingCountAffine` records, from\n`level3_em_channel_parity_probe.py` across **12 nuclei to `A = 39`**:\n\n    n₊ = 5A − 1 + 2Z,    n₋ = 5A − 1 − 2Z\n\nso the count multiplicity is `μ(A) = ½(n₊+n₋) = 5A − 1`, charge-free — and that\nis *exactly* the multiplicity `BrunnianBindingChannel.countChannel` carries. Not a\nguess, not a fit: it is what the canonical atomic braids measure.\n\n## It passes the test, then fails on sign\n\n| | |\n|---|---|\n| `μ(2), μ(3), μ(4)` | 9, 14, 19 |\n| acceptance test `μ_t = 3·μ_p`? | **14 ≠ 27 — breaks the locus, passes** |\n| model `b₃/b₂` | **−13/9 = −1.4444** |\n| measured `b₃/b₂` | **+0.6411239316** |\n\nSo it escapes the pair-local degeneracy the Hopf/Borromean carriers sat on — the\nfirst carrier in this arc to do so — and lands on the wrong side.\n\n## The constraint that makes this useful\n\nFor **any** affine `μ(A) = αA + β` the cumulant is exact,\n`b₃ = μ(3) − 3μ(2) = −(3α + 2β)`, so with `b₂ = 2α + β > 0`:\n\n    b₃ > 0  ⟺  2β < −3α    ⟺    −2α < β < −³⁄₂α\n\nand — the load-bearing part — **`b₃/b₂` depends only on `r = β/α`**, not on the\nslope (`b3_ratio_depends_only_on_intercept_ratio`, checked in the probe by\nrescaling the slope 10× with `r` fixed). So the search is **one-dimensional**:\n\n| | `r = β/α` |\n|---|---|\n| `b₃ > 0` window | `(−2, −1.5)` |\n| measured model | **−0.2** (outside) |\n| required | **−1.6214** (inside) |\n| off by | **8.11×** |\n\n**The gap is not the functional form.** Affine works — the required `r` sits\ninside the window and `window_is_inhabited` exhibits `(α,β) = (5,−8)` with\n`b₃ > 0`. What fails is one ratio, and its required value is now known to six\nfigures.\n\n## The honest limit, which is the interesting part\n\n**`b₄` is not reproduced either** — model `17/9 = 1.889` against measured\n`4.155` — and an affine `μ` has only *one* ratio, so tuning `r` to match `b₃`\ndoes **not** free a second parameter for `b₄`. That is the right way to use this:\n`r` is fixed by `b₃`, and **`b₄` then becomes a genuine prediction**, not a\nsecond fit. Anyone matching `b₃` with an affine count owes that check.\n\n## Artifacts\n\n* `QOU/Mass/AffineCountMultiplicityWindow.lean` — 11 declarations, sorry-free,\n  `lean`-direct exit 0, zero `sorryAx`.\n* `computations/probes/affine_count_intercept_window_probe.py` — 5/5, exact\n  `Fraction` arithmetic, zero free parameters.\n\n## Scope — (a), and it excludes nothing structural\n\nNeither the count channel nor affine models are excluded. `brunnian_binding_survives`\nis untouched. What is measured is that the corpus's own crossing counts miss the\nrequired intercept ratio by 8.11×.\n\n**Caveat:** `μ = 5A − 1` is charge-free, so it cannot distinguish ³H from ³He —\nconsistent with using the isospin-averaged `B̄(3)` here, but it also means the\nmodel says nothing about the mirror splitting. And the 12-nucleus measurement\nbehind `(5, −1)` is the sibling's, not re-derived here; if those counts are\nrevised the verdict moves.\n\n## Related\n\n`qou-brng` (parent), `qou-6vu3` (the acceptance test), `qou-vudb`/`qou-toul`\n(the crossing-count measurement), `qou-w6vh`.\n\n\n---\n**🛑 RETRACTED, same session, before merge — the identification was wrong.**\n\nThis bean claimed `μ(A) = 5A − 1` from `QOU.MassTheory.CrossingCountAffine` is\n*\"exactly the multiplicity `BrunnianBindingChannel.countChannel` carries\"*, and\nbuilt the `−13/9` result and the 8.11× intercept gap on it. **The identification\nis wrong and everything downstream of it is withdrawn.** The PR was still\nunmerged, so nothing reached `main`.\n\n**Two independent reasons, either fatal.**\n\n1. **Total vs inter-component.** `countChannel`'s `n₊, n₋` are *inter-component*\n   crossings — `minimal_brunnian_bond` fixes them from *\"the pairwise crossing\n   pattern inside `L6a4`\"*. The `5A − 1` count runs over **every** letter of the\n   `A`-nucleon word, self-crossings included. In the construction the\n   inter-nucleon letters are only the `A − 1` chain interfaces (`atom_braid_word_3A`\n   appends one per adjacent pair, gated by `include_inter`); everything else is\n   the per-nucleon words.\n2. **They are not crossing numbers at all.** `atom_braid_word_3A`'s own docstring:\n   *\"this does NOT return a braid word … the returned object lies in `H_n(q)` and\n   is NOT in the image of `ρ : B_n → H_n(q)` … there is NO SINGLE LINK behind it …\n   **so NO TOPOLOGICAL quantity may be read off it — not a volume, not a crossing\n   number, not a genus**.\"* `n₊, n₋` count Hecke **letter types** by their `d`\n   coefficient; `tr_M` there is a weighted sum of `2^{2A+1}` link invariants (32\n   for `²H`), not one link's.\n\n**What survives.** The general affine result is untouched and stays: `b₃ =\n−(3α + 2β)` exactly, `b₃ > 0 ⟺ −2α < β < −³⁄₂α`, and the ratio depends only on\n`r = β/α`. The Lean keeps those and is **instantiated at nothing**. The\nnon-vacuity witness `(5, −8)` is a bare example, not a carrier.\n\n**What does not survive:** `−13/9`, the `r = −0.2`, the 8.11× gap, \"the first\ncarrier in this arc to break the locus\", and the whole probe — deleted, not\nre-scoped, because every number in it flowed from the bad identification.\n\n**`CrossingCountAffine` is NOT impugned.** It feeds these counts to the *linear*\nfunctional `E = n₊q − n₋q⁻¹`, which linearity transports legitimately. Reading a\n*link crossing number* off them is the forbidden step, and that step was mine.\nThe counts themselves are sound: `n₊ + n₋ = 10A − 2` and `n₊ − n₋ = 4Z` check\nexactly against the docstring's `²H` figures (23 letters, 11 `σ`, 7 `σ⁻¹`, 5\naveraged `= 2A + 1`).\n\n**The lesson, which is the durable part.** Two objects named `n₊`/`n₋`, both with\na `(n₊+n₋)/2` \"count multiplicity\", one a link crossing count and one a Hecke\nletter-type count. Same name, same formula, different object — the arity/identity\nconflation AGENTS.md's `da-arity-conflation` criterion names. I checked that the\nformula matched and not that the *object* did.\n\n**Consequence for `qou-brng`, and it is not small.** The natural move — read\ncrossing numbers off the canonical atom word and feed them to the binding channel\n— is **blocked at the source**, not merely wrong-valued. Any derivation of carrier\ncrossing numbers must come from an object that *has* a link behind it. The\n`A − 1` chain interfaces are the only inter-component structure the construction\ncarries, and a chain is what `QOU.MassTheory.ChainBondOrderDependence` already\nflags as arrangement-dependent."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-n6im/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The measured crossing counts break the b3=0 locus, then miss on sign by 8.11x</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n6im--the-measured-crossing-counts-break-the-b30-locus-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n6im--the-measured-crossing-counts-break-the-b30-locus-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n6im</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T03:07:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:18:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Runs <code>qou-6vu3</code>'s acceptance test against the corpus's <strong>measured</strong> crossing
+counts, with zero freedom, and turns the outcome into a one-dimensional target.</p>
+<h2>Setup — no fit anywhere</h2>
+<p><code>QOU.MassTheory.CrossingCountAffine</code> records, from
+<code>level3_em_channel_parity_probe.py</code> across <strong>12 nuclei to <code>A = 39</code></strong>:</p>
+<pre><code>n₊ = 5A − 1 + 2Z,    n₋ = 5A − 1 − 2Z
+</code></pre>
+<p>so the count multiplicity is <code>μ(A) = ½(n₊+n₋) = 5A − 1</code>, charge-free — and that
+is <em>exactly</em> the multiplicity <code>BrunnianBindingChannel.countChannel</code> carries. Not a
+guess, not a fit: it is what the canonical atomic braids measure.</p>
+<h2>It passes the test, then fails on sign</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>μ(2), μ(3), μ(4)</code></td>
+<td>9, 14, 19</td>
+</tr>
+<tr>
+<td>acceptance test <code>μ_t = 3·μ_p</code>?</td>
+<td><strong>14 ≠ 27 — breaks the locus, passes</strong></td>
+</tr>
+<tr>
+<td>model <code>b₃/b₂</code></td>
+<td><strong>−13/9 = −1.4444</strong></td>
+</tr>
+<tr>
+<td>measured <code>b₃/b₂</code></td>
+<td><strong>+0.6411239316</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So it escapes the pair-local degeneracy the Hopf/Borromean carriers sat on — the
+first carrier in this arc to do so — and lands on the wrong side.</p>
+<h2>The constraint that makes this useful</h2>
+<p>For <strong>any</strong> affine <code>μ(A) = αA + β</code> the cumulant is exact,
+<code>b₃ = μ(3) − 3μ(2) = −(3α + 2β)</code>, so with <code>b₂ = 2α + β > 0</code>:</p>
+<pre><code>b₃ > 0  ⟺  2β &#x3C; −3α    ⟺    −2α &#x3C; β &#x3C; −³⁄₂α
+</code></pre>
+<p>and — the load-bearing part — <strong><code>b₃/b₂</code> depends only on <code>r = β/α</code></strong>, not on the
+slope (<code>b3_ratio_depends_only_on_intercept_ratio</code>, checked in the probe by
+rescaling the slope 10× with <code>r</code> fixed). So the search is <strong>one-dimensional</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>r = β/α</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b₃ > 0</code> window</td>
+<td><code>(−2, −1.5)</code></td>
+</tr>
+<tr>
+<td>measured model</td>
+<td><strong>−0.2</strong> (outside)</td>
+</tr>
+<tr>
+<td>required</td>
+<td><strong>−1.6214</strong> (inside)</td>
+</tr>
+<tr>
+<td>off by</td>
+<td><strong>8.11×</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The gap is not the functional form.</strong> Affine works — the required <code>r</code> sits
+inside the window and <code>window_is_inhabited</code> exhibits <code>(α,β) = (5,−8)</code> with
+<code>b₃ > 0</code>. What fails is one ratio, and its required value is now known to six
+figures.</p>
+<h2>The honest limit, which is the interesting part</h2>
+<p><strong><code>b₄</code> is not reproduced either</strong> — model <code>17/9 = 1.889</code> against measured
+<code>4.155</code> — and an affine <code>μ</code> has only <em>one</em> ratio, so tuning <code>r</code> to match <code>b₃</code>
+does <strong>not</strong> free a second parameter for <code>b₄</code>. That is the right way to use this:
+<code>r</code> is fixed by <code>b₃</code>, and <strong><code>b₄</code> then becomes a genuine prediction</strong>, not a
+second fit. Anyone matching <code>b₃</code> with an affine count owes that check.</p>
+<h2>Artifacts</h2>
+<ul>
+<li><code>QOU/Mass/AffineCountMultiplicityWindow.lean</code> — 11 declarations, sorry-free,
+<code>lean</code>-direct exit 0, zero <code>sorryAx</code>.</li>
+<li><code>computations/probes/affine_count_intercept_window_probe.py</code> — 5/5, exact
+<code>Fraction</code> arithmetic, zero free parameters.</li>
+</ul>
+<h2>Scope — (a), and it excludes nothing structural</h2>
+<p>Neither the count channel nor affine models are excluded. <code>brunnian_binding_survives</code>
+is untouched. What is measured is that the corpus's own crossing counts miss the
+required intercept ratio by 8.11×.</p>
+<p><strong>Caveat:</strong> <code>μ = 5A − 1</code> is charge-free, so it cannot distinguish ³H from ³He —
+consistent with using the isospin-averaged <code>B̄(3)</code> here, but it also means the
+model says nothing about the mirror splitting. And the 12-nucleus measurement
+behind <code>(5, −1)</code> is the sibling's, not re-derived here; if those counts are
+revised the verdict moves.</p>
+<h2>Related</h2>
+<p><code>qou-brng</code> (parent), <code>qou-6vu3</code> (the acceptance test), <code>qou-vudb</code>/<code>qou-toul</code>
+(the crossing-count measurement), <code>qou-w6vh</code>.</p>
+<hr>
+<p><strong>🛑 RETRACTED, same session, before merge — the identification was wrong.</strong></p>
+<p>This bean claimed <code>μ(A) = 5A − 1</code> from <code>QOU.MassTheory.CrossingCountAffine</code> is
+<em>"exactly the multiplicity <code>BrunnianBindingChannel.countChannel</code> carries"</em>, and
+built the <code>−13/9</code> result and the 8.11× intercept gap on it. <strong>The identification
+is wrong and everything downstream of it is withdrawn.</strong> The PR was still
+unmerged, so nothing reached <code>main</code>.</p>
+<p><strong>Two independent reasons, either fatal.</strong></p>
+<ol>
+<li><strong>Total vs inter-component.</strong> <code>countChannel</code>'s <code>n₊, n₋</code> are <em>inter-component</em>
+crossings — <code>minimal_brunnian_bond</code> fixes them from <em>"the pairwise crossing
+pattern inside <code>L6a4</code>"</em>. The <code>5A − 1</code> count runs over <strong>every</strong> letter of the
+<code>A</code>-nucleon word, self-crossings included. In the construction the
+inter-nucleon letters are only the <code>A − 1</code> chain interfaces (<code>atom_braid_word_3A</code>
+appends one per adjacent pair, gated by <code>include_inter</code>); everything else is
+the per-nucleon words.</li>
+<li><strong>They are not crossing numbers at all.</strong> <code>atom_braid_word_3A</code>'s own docstring:
+<em>"this does NOT return a braid word … the returned object lies in <code>H_n(q)</code> and
+is NOT in the image of <code>ρ : B_n → H_n(q)</code> … there is NO SINGLE LINK behind it …
+<strong>so NO TOPOLOGICAL quantity may be read off it — not a volume, not a crossing
+number, not a genus</strong>."</em> <code>n₊, n₋</code> count Hecke <strong>letter types</strong> by their <code>d</code>
+coefficient; <code>tr_M</code> there is a weighted sum of <code>2^{2A+1}</code> link invariants (32
+for <code>²H</code>), not one link's.</li>
+</ol>
+<p><strong>What survives.</strong> The general affine result is untouched and stays: <code>b₃ = −(3α + 2β)</code> exactly, <code>b₃ > 0 ⟺ −2α &#x3C; β &#x3C; −³⁄₂α</code>, and the ratio depends only on
+<code>r = β/α</code>. The Lean keeps those and is <strong>instantiated at nothing</strong>. The
+non-vacuity witness <code>(5, −8)</code> is a bare example, not a carrier.</p>
+<p><strong>What does not survive:</strong> <code>−13/9</code>, the <code>r = −0.2</code>, the 8.11× gap, "the first
+carrier in this arc to break the locus", and the whole probe — deleted, not
+re-scoped, because every number in it flowed from the bad identification.</p>
+<p><strong><code>CrossingCountAffine</code> is NOT impugned.</strong> It feeds these counts to the <em>linear</em>
+functional <code>E = n₊q − n₋q⁻¹</code>, which linearity transports legitimately. Reading a
+<em>link crossing number</em> off them is the forbidden step, and that step was mine.
+The counts themselves are sound: <code>n₊ + n₋ = 10A − 2</code> and <code>n₊ − n₋ = 4Z</code> check
+exactly against the docstring's <code>²H</code> figures (23 letters, 11 <code>σ</code>, 7 <code>σ⁻¹</code>, 5
+averaged <code>= 2A + 1</code>).</p>
+<p><strong>The lesson, which is the durable part.</strong> Two objects named <code>n₊</code>/<code>n₋</code>, both with
+a <code>(n₊+n₋)/2</code> "count multiplicity", one a link crossing count and one a Hecke
+letter-type count. Same name, same formula, different object — the arity/identity
+conflation AGENTS.md's <code>da-arity-conflation</code> criterion names. I checked that the
+formula matched and not that the <em>object</em> did.</p>
+<p><strong>Consequence for <code>qou-brng</code>, and it is not small.</strong> The natural move — read
+crossing numbers off the canonical atom word and feed them to the binding channel
+— is <strong>blocked at the source</strong>, not merely wrong-valued. Any derivation of carrier
+crossing numbers must come from an object that <em>has</em> a link behind it. The
+<code>A − 1</code> chain interfaces are the only inter-component structure the construction
+carries, and a chain is what <code>QOU.MassTheory.ChainBondOrderDependence</code> already
+flags as arrangement-dependent.</p>
+
+</section>
+</body>
+</html>

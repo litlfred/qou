@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three Markov-trace assembly chain builders cast a 60-digit mpf to float64 (qou-ejfy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ejfy",
+  "dcterms:title": "The three Markov-trace assembly chain builders cast a 60-digit mpf to float64",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-19T06:00:38Z",
+  "dcterms:modified": "2026-09-26T13:47:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ejfy--the-three-markov-trace-assembly-chain-builders-cas.md"
+  },
+  "dcterms:description": "## Measured on `origin/main` @ `665c91e403` (2026-09-19)\n\n`python3 computations/witness_raw_float64_audit.py` — **REGRESSED 0, NEW 1**.\nThe three fixes merged in PR #7161 all hold 53 commits later. The one NEW:\n\n    1  computations/audits/braid-encoding-audit.witness.json\n\nSeven float fields in that witness; six are integral (`1.0`/`0.0` in\n`word_cd`) and are the 2026-08-24 integral-float reclassification, not a\nprecision finding. The seventh is real:\n\n    /data/tr_M_cross_check/proton/markov_trace_assembly_chain = 0.629328402202922\n\n## The audit only ECHOES it — the defect is two producers upstream\n\n`braid_encoding_audit.py:417` reads `target_value` out of\n`computations/markov-trace-assembly-proton.derivation.json`, which stores it\nas a raw JSON float. That file is written by\n`computations/build_markov_trace_assembly_proton_chain.py`, whose line 82 is\n\n    PROTON_TR_M_Q0 = float(tr_m_nucleon(\"proton\"))\n\n`tr_m_nucleon` returns an **mpf carrying 60 digits**. Measured, all three:\n\n| nucleon | mpf (60 dps) | stored float64 | digits discarded |\n|---|---|---|---|\n| proton   | `0.629328402202921918165345746778485927600219400634359762811677` | `0.629328402202922` | 44 |\n| neutron  | `0.475133517155682212506090232675005799558407634708751231268857` | `0.4751335171556822` | 44 |\n| deuteron | `0.151968339204231607592665697751066141271240964655261151310301` | `0.1519683392042316` | 44 |\n\n**All three sibling builders carry the identical cast** —\n`build_markov_trace_assembly_{proton,neutron,deuteron}_chain.py` at lines\n82 / 51 / 66 respectively, each feeding `target_value=` and the leaf step's\n`output_value=`. One defect class, three files.\n\n## This is a REGRESSION of a drain that had already landed\n\nBean `qou-btqh` (completed, merged PR #6569, 2026-09-04) drained exactly this\nfield, 6 -> 0, and removed the baseline entry — stricter than 0. The three\nbuilders were then **written fresh on 2026-09-13** under bean `qou-nhkv` (the\nproton derivation was an orphan whose only builder was deprecated), and they\nreintroduced the cast. Because `qou-btqh` had removed the baseline row, the\nreappearance registers as **NEW**, not REGRESSED — worth knowing when reading\nthe ratchet: a drained-then-regressed file does not announce itself as a\nregression.\n\n`braid_encoding_audit.py:591-595` still carries `qou-btqh`'s comment saying\n\"Upstream tr_M values now arrive as full-precision STRINGS (the producers were\ndrained to carry mpmath.mpf end to end)\". For the proton assembly chain that\nsentence is now false.\n\n## The three consumers are all string-safe, and two GAIN precision\n\n- `applied_uniqueness_mass_table.py:241` — `mp.mpf(str(d.get(\"target_value\")))`.\n  Gains 44 digits.\n- `markov/assembly_chain_11_letter_recompute_probe.py:121` — `str(...)`, and its\n  tolerance is **derived from the stored precision** (`_sig` digits -> `1e-(sig-1)`).\n  Its own comment at line 173 complains that the chain \"stores `target_value` as\n  a 16-significant-digit float\". Full precision tightens that check from ~1e-15\n  to ~1e-59.\n- `audits/braid_encoding_audit.py:417` — passes through `_to_mpf(str(x))`.\n\n`derivation_chain.py:756` types `target_value: Any` and serializes it verbatim,\nso a string needs no schema change.\n\n## Independent corroboration that the mpf is the right value\n\n`build_markov_trace_assembly_proton_chain.py:240` records that\n`assembly_chain_11_letter_recompute_probe` independently obtains\n`0.62932840220292191817` on the same canonical element by a route sharing no\ncode path. That matches the mpf digit for digit and does **not** match the\nstored float, which stops at `...402202922`.\n\n## Authorisation\n\nRemoving a `float()` from a compute path is exemption (1) — increases precision —\nunder the 2026-09-07 ASK-THE-OWNER directive. No baseline is touched.\n\n\n## FIXED — three producers, two lines each, no baseline touched\n\n`build_markov_trace_assembly_{proton,neutron,deuteron}_chain.py`: drop the\n`float()`, keep the mpf for arithmetic, serialize once with `_precision.fmt`\ninto a `*_TR_M_Q0_STR`, and use that for `target_value=` / `output_value=`.\n`float()` survives only inside f-strings, which is display. `structural_check`\nnever reads either field numerically (`derivation_chain.py:756` types\n`target_value: Any`), and nothing outside these three modules imports the\nconstants, so the blast radius is the three derivation JSONs.\n\nDiff is **exactly two lines per derivation file**, both float -> full-precision\nstring. Nothing else moved.\n\n## The three consumers, measured before and after\n\n### 1. `markov/assembly_chain_11_letter_recompute_probe.py`\n\nSide by side, same command, only the derivations differing:\n\n| check | on `main` | with the fix |\n|---|---|---|\n| `p_matches_live_producer_at_proton` | PASS, rel **1.30035e-16**, tol 1e-14 (15 digits stored) | PASS, rel **0**, tol **1e-59** (60 digits stored) |\n| `n_matches_live_producer_at_proton` | PASS, rel **2.63212e-17**, tol 1e-15 (16 digits stored) | PASS, rel **0**, tol **1e-59** |\n| `p_matches_live_producer_at_muon2022` | FAIL, rel 0.450733 | FAIL, rel 0.450733 — identical |\n| `n_matches_live_producer_at_muon2022` | FAIL, rel 0.518971 | FAIL, rel 0.518971 — identical |\n\nExit 1 both before and after; the two muon failures are pre-existing and\nuntouched (those `LIVE` entries are hardcoded pre-ruling copies — no\nmuon-pinned assembly witness exists to read, as the probe's own comment says).\n\n**The residual WAS the cast.** 1.3e-16 and 2.6e-17 are the binary64 floor, not\na disagreement: with the mpf carried through, the recompute and the stored value\nagree to every digit the probe evaluates and `rel` is identically 0. The bar it\nclears tightened by ~44 orders at the same time.\n\n**I expected this to break and it did not — record why.** The probe derives its\ntolerance from the STORED precision alone (`_sig` digits -> `1e-(sig-1)`), which\nassumes the recompute always carries more. It evaluates at `sp.N(..., 30)`, so a\n60-digit stored value sets a 1e-59 bar the 30-digit recompute could not clear on\na nonzero residual. It passes only because the residual is *exactly* zero — both\nsides round to the same 30 digits. So the tolerance rule has a latent hole (it\nshould cap at `min(stored, recompute)`), and this change did not expose it.\nLeft alone deliberately: touching it would be a tolerance edit, which is not a\nprecision fix and not corpus-derived.\n\n### 2. `applied_uniqueness_mass_table.py` — exit 0, 3 assertions all passed\n\nTwo findings in its witness diff, both of them the point:\n\n- `rel_vs_reference` for all three nucleons goes `1.300e-16 / 2.632e-17 /\n  4.996e-17` -> **`\"0.0\"`**. The corpus was recording a fabricated disagreement\n  between the assembly chain and the canonical reference that was purely the\n  cast.\n- `\"tr_M_q0\": \"0.629328402202922000000000000000000000000000000000000000000000\"`\n  — a 16-digit float padded to 60 with **44 fabricated zeros**. This is the\n  float64-padding defect named in the AGENTS.md TRAP list (\"false precision,\n  reached from the other direction\"), and it is now a real 60-digit value.\n\n### 3. `audits/braid_encoding_audit.py` — exit 0\n\n`markov_trace_assembly_chain` now carries 60 digits. Assertion (2) still FAILS\nby design (bean `qou-soj6`, the ~0.666 two-route tr_M gap); its `computed` moves\nonly in the 17th digit (`...94810326` -> `...94853755`), i.e. the gap is\nunchanged and is now computed at full precision on both sides. Its six remaining\nfloat64 fields are the integral `word_cd` `1.0`/`0.0` entries, which the\nratchet reclassifies as integral-valued, not a precision finding.\n\n## Ratchet\n\n`witness_raw_float64_audit.py --strict`: **NEW 0, REGRESSED 0, exit 0** (was\nNEW 1 on `main`). Drained files 34 -> 35. No baseline entry added, widened or\nrebaselined.\n\n## Environment note — the numbers are NOT environment-sensitive\n\nThe first run recorded a weaker provenance block than the committed witness\n(`clarabel` dropped; mpmath 1.4.1 -> 1.3.0, because installing `sympy` pins\n`mpmath<1.4` and silently downgraded it). Rather than commit the weaker record\nI installed `clarabel==0.11.1`, forced `mpmath==1.4.1`, and re-ran all four\nproducers: **all three target values are byte-identical under mpmath 1.3.0 and\n1.4.1**. So this is one case where the environment hazard was checked and found\nnot to apply.\n\n\n## precision-gates.sh --changed: RED on ten gates, NONE of them mine\n\n`scripts/precision-gates.sh --changed` exits 1 with\n\n    RED: q0-anchor flip, q0-anchor refill ratchet, import-time dps ratchet,\n         never-raises-dps ratchet, float64-padding ratchet, module-const\n         precision, reference-literal ratchet, witness-value copy ratchet,\n         q0-value drift ratchet, mixed mpf/f64 -> serializer\n\n**Attributed file-by-file rather than assumed.** Each gate re-run on its own\nand its output grepped for the eight files this change touches\n(`markov-trace-assembly*`, `applied-uniqueness*`, `braid-encoding*`,\n`build_markov_trace_assembly*`):\n\n| gate | exit | cites my files |\n|---|---|---|\n| q0-anchor flip | 1 | **0** |\n| q0-anchor refill ratchet | 1 | **0** |\n| import-time dps ratchet | 1 | **0** |\n| never-raises-dps ratchet | 1 | **0** |\n| module-const precision | 1 | **0** |\n| float64-padding ratchet | 1 | **0** |\n| reference-literal ratchet | 1 | **0** |\n| witness-value copy ratchet | 1 | **0** |\n| q0-value drift ratchet | 1 | **0** |\n| mixed mpf/f64 -> serializer | 1 | **0** |\n\nConsistent with PR #7435's independent reading, \"precision-gates red on main\nalone\".\n\n### The gate-trade (`qou-3jwy`) was checked, not assumed\n\nA float64 drain can push the float64-**padding** ratchet up. Measured both ways\nby restoring `origin/main`'s version of the five data files and re-running:\n\n    with the fix   : baseline 13, NEW 63\n    on main        : baseline 13, NEW 63\n\nIdentical, and neither run cites any file I touched. **No gate-trade.**\n\nTwo things fall out of that measurement worth recording:\n\n- The padded `\"tr_M_q0\": \"0.6293284022029220000...0\"` on main — 16 real digits\n  and 44 zeros — is **not** detected by the padding audit. I removed it anyway\n  (it is now a real 60-digit value), but the detector has a blind spot at that\n  shape. Not chased here.\n- I expected `witness_value_copy` to be the risk, since `target_value` now\n  equals the canonical reference string exactly, which is what a value-copy\n  detector looks for. It does not fire on any of these. Recorded because the\n  guess was reasonable and wrong.\n\n### Tree hygiene\n\nEvery gate run rewrites tree-measuring audit witnesses. `precision-gates.sh`\nnames them and says DO NOT COMMIT (bean `qou-v0t8`); all reverted, tree clean\nat 0 dirty before each commit.\n\n\n## The other two sites of `float(<canonical mpf accessor>)` — adjudicated, so nobody \"fixes\" them twice\n\nGrep for the defect class (`float(tr_m_nucleon(...))` and friends) across\n`computations/` returns four sites beyond the three fixed here. Two are\nadjudicated below; recorded because both look like the same defect and only one\nis.\n\n### `audits/derivation_convention_frame_audit.py:156-158` — NOT a defect, leave it\n\n    return {\"p\": float(tr_m_nucleon(\"proton\")), ...}\n\n`canon` is consumed only by `_findings`, which scans **text** for numeric\nliterals, parses each with `float(raw)`, and flags those disagreeing by more\nthan `REL_TOL`. Both sides are floats by construction — the object under test\n*is* a source/doc literal, which is ≤17 digits anyway — and the comparison is a\nloose relative-tolerance check. The floats never reach a witness: there is no\n`add_data`/`add_assertion` carrying them, and the file has no baseline row.\nCarrying mpf would change nothing. Under the 2026-09-07 ASK-THE-OWNER directive\nthis is \"tidying an inconsistency\", which is explicitly **not** exempt.\n\n### `probe_bring_residue_resolvent.py:85` — a REAL one, and invisible to every witness detector\n\n    vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]\n    distinct_count = len(set(round(v, 20) for v in vals))\n\nThe stored field is an `int`, so no float enters the witness and the ratchet,\nthe padding audit and the `.assertions[].computed` sweep are all structurally\nblind to it. `round(v, 20)` on a binary64 is a no-op past ~17 digits, so the\ncode implies a 1e-20 distinctness bar it cannot certify.\n\n**Impact measured: none.** Minimum pairwise separation of the four values is\n**0.0645**, fourteen orders above the binary64 floor, so `distinct_count` is 4\neither way. A false precision claim, not a wrong number.\n\nRecorded on bean `qou-p77d` (in-progress, already holds this file's drain\nledger) via `--body-append`; its status was NOT touched. Not fixed here: the\nre-run would commit a weaker provenance block (`python 3.13.12 -> 3.11.15`,\nnumpy and scipy likewise — the Python version is not installable away), and it\nis a different domain from this PR.\n\n\n## A sibling claimed these 60 digits are ~16 real digits. Measured: they are ~50.\n\nPR #7440 (`qou-oiz3`) commented on #7438 that this chain's upstream returns an\nmpf that is **float64-VALUED**, so *\"the 60-digit `mpf` carried ~16 real digits\nto begin with\"*. That is a claim about **this PR's numbers**, so it was verified\nrather than accepted or dismissed.\n\n### What holds\n\n`qou_substrate.constants.q_int` **is** binary64 — read at the primary source,\n`constants.py:189-191`: `Q_INV = 1.0/Q`, `HA = Q - Q_INV`,\n`q_int(n) = (Q**n - Q_INV**n)/HA`, with `Q` a Python float.\n\nAnd the names are in the cone. Transitive import closure of\n`atomic_tr_m_mpfr_50dps.py` is **51 in-repo modules**, `qou_substrate` reached,\ncontaining `q_int` in 8, `wedderburn_weight` in 2, `q_factorial` in 1,\n`q_hook_product` in 2.\n\n### What is refuted\n\n`tr_m_nucleon` is a witness READ — `canonical_trm_reference:164` returns\n`abs(mp.mpf(rows[atom][\"tr_M_at_q0_50dps\"]))` — so the question is the accuracy\nof the recorded string. `markov_weights_symbolic.tr_M_canonical` builds the\ncanonical 11-letter element symbolically over ℚ(q) and evaluates only at an\nexact-rational substitution, so `q_int` (which closes over a float module\nconstant) is not on that path however many cone modules mention it:\n\n                eval@30 dps   eval@60 dps   eval@90 dps\n    proton  rel =     0       1.4249977e-50  1.4249977e-50\n    neutron rel =     0       5.7903247e-50  5.7903247e-50\n\n**Stable from 60 to 90 dps**, so it is not arithmetic noise — it is where the\nproducer stopped. The field is named `tr_M_at_q0_50dps` and delivers exactly\nthat: **~50 accurate digits, digits ~51-60 serialization padding.**\n\nSecond, independent discriminator: `mpf(float(v)) != v` for all three nucleons\n(7.60e-17 / 3.77e-17 / 2.69e-17), so the value is not a promoted double either.\n\n### The reusable lesson, and it is the corpus's own, inverted\n\n**A text match in a cone module is not proof the value flowed through it.**\n13 of 51 modules carry those names; the path that computes this quantity is\nsymbolic and reaches none of them. The detector-blindness taxonomy has ~46 rows\nof a detector MISSING a real instance; this is the same failure running the\nother way — cone membership read as a data-flow fact, over-selecting.\n\nConsequence for #7440, raised there: its 673-witness figure is derived from the\nimport cone and needs re-deriving by data flow. At least these three are not in\nit. The cheap per-witness discriminators are the two above.\n\n### Effect on this PR: none, except that its claims are stronger\n\nThe fix preserves ~50 accurate digits rather than ~16 — so \"discarded 44\ndigits\" understates nothing and overstates nothing. `rel_vs_reference -> 0.0`\nremains a statement about two recordings of the same ~50-digit quantity.\n\n\n## Re-verified 2026-09-26, one week and 106 main commits later — still green\n\nPR #7438 has been open and unmerged since 2026-09-19 (head `9068b3aa5f`,\nuntouched). `main` moved `665c91e403` -> `bd0c2cb7ed`, **106 commits / 51 files**.\nBecause the ratchet is a WHOLE-TREE audit, its result depends on the base, so the\nPR body's `NEW 0 / REGRESSED 0` was scoped to a base that is now stale. Re-measured\nrather than assumed.\n\nMethod: built the TRUE merge tree in a throwaway worktree (`git worktree add\n--detach` at `origin/main`, then `git merge 9068b3aa5f`) so the branch itself was\nnever churned and no merge commit was pushed. Merge applied cleanly — 10 files,\n467/49, the PR's exact diff.\n\n| check, on the merged tree vs current `main` | result |\n|---|---|\n| `git merge-tree --write-tree origin/main HEAD` | exit 0 — **no conflict** (GitHub reported `mergeable_state: unknown` twice; this is the local answer) |\n| `witness_raw_float64_audit.py --strict` | **NEW 0, REGRESSED 0, exit 0**; drained 35, baseline 1003/30,985 — unchanged from 2026-09-19 |\n| the three builders re-run | all three `target_value` **byte-identical** |\n| `git status --porcelain` after those runs | **empty** — re-running the producers against current main regenerates exactly the committed files |\n\nThat last row is the strongest of the four: none of main's 106 commits moved these\nnumbers through the import cone, which is the drift class that usually bites\n(`qou-e9pp`).\n\nMain touched **none** of the 8 files, **none** of the 4 upstream deps\n(`canonical_trm_reference.py`, `atomic_tr_m_mpfr_50dps.py`,\n`markov_weights_symbolic.py`, `raw-float64-baseline.json`), and **neither bean**\nthis branch writes to — so the documented `.beans/` append-collision surface\n(`qou-p77d`) did not fire either.\n\n### The flagged sibling hazard did not materialise\n\nI warned #7443 (`qou-oiz3`) that an edit **above line 164** of\n`computations/substrate/q_parameter.py` would make these three producers raise\n`FileNotFoundError` from `canonical_trm_reference._rows_for_pin()` (pin mismatch\nat `1e-40`), while its actual target — the `q_int` redefinition at 169-175 — is\nindependent. Measured: `q_parameter.py` and `qou_substrate/constants.py` are\n**untouched on main**, and neither #7440 nor #7443 appears among the eight\nmost-recently-updated PRs (oldest in that window is 2026-09-19T15:36), so that\narc has not landed. The hazard is still latent, not resolved.\n\nEnvironment survived the week intact: mpmath 1.4.1, clarabel 0.11.1, the\n10-name ephemeral carve-out importable — so no provenance downgrade risk on a\nre-run.\n\n**Nothing is owed on this PR.** No conflict, no CI (Actions are\n`workflow_dispatch`-only), no open review threads. It is waiting on merge\npermission only.\n\n\n### 🛑 CORRECTION, same session: the drift is 38 commits, NOT 106\n\nThe block immediately above says \"106 main commits\" twice, and the commit that\ncarried it (`f2df85bd1c`) says so in its subject. **Both are wrong. Measured:\n`git rev-list --count 665c91e403..origin/main` = 38.** The companion figure\n**51 files is correct** and is unchanged.\n\n**Where 106 came from, because the mechanism is the reusable part.** It is the\nsession-start hook's line, read at 09:53 and quoted instead of measured. At that\nmoment the clone was still shallow from an earlier `--depth=80` fetch and\n`665c91e403` was **not a resolved ancestor** of `origin/main`, so the range\n`base..main` could not be computed and the count fell back to something much\nlarger. After `git fetch --depth=200` the ancestry resolves\n(`git merge-base --is-ancestor 665c91e403 origin/main` -> yes) and the range\nanswers 38.\n\nNote the direction is counter-intuitive and that is why it slipped through: a\n*shallower* history normally makes `rev-list` count *fewer* commits, so a\ntoo-large number does not read as a truncation artifact. It reads as a real\nnumber.\n\n**The verification conclusion is untouched, and the distinction matters.** Every\ncheck above ran against the actual `origin/main` **tree** at `bd0c2cb7ed` — the\nmerge-tree, the `--strict` ratchet, the three byte-identical producer runs, the\nempty `git status`. A tree is the same tree however many commits are counted\ninto it. What was wrong is the *size of the gap I described*, not *what I\nverified against*.\n\n**This repo's own rule, applied to me:** AGENTS.md says importer counts and\nsimilar figures are \"measured, not maintained\" and that a hand-kept number\ndecays. I quoted a hook's number into a bean body and a commit subject without\nrunning the one-line check. The commit message is left as-is rather than\nforce-pushed — the count there is wrong and this note is the correction of\nrecord.\n\n\n## Cross-check: an in-progress bean carried an instruction that would have corrupted this result\n\nLooking for the next item, `qou-840k` (in-progress, \"EXCISE FLOAT64: 222\nfloat()-casts…\") turned out to contain a claim in direct conflict with the\nmeasurement above. It says `wedderburn_jones_markov.y_lambda_at` truncates the\nMarkov weights to 30 digits, that this \"is the binding precision constraint on\nevery tr_M in the framework\", and that **\"corpus claims of '~1e-50 agreement' …\nshould be … corrected\"** to ~1e-30.\n\nUnder a live cap, the 1.4e-50 / 5.8e-50 agreement measured here between the\nstored witness and an independent exact symbolic recompute would be impossible —\ntwo independent routes cannot agree past a truncation both are subject to. So\none of the two had to be wrong.\n\n**Measured: the cap is dead code.** It sits at line 314 inside\n`_y_lambda_at_convention_C_HISTORICAL()` (lines 214-339, AST-resolved), whose\nname occurs at exactly two lines in the file — its own `def` and a docstring\nmention — i.e. **zero call sites**. Executed, `y_lambda_at(3, q0)` returns\n**60 significant digits**, and the Markov normalisation `Σ y_λ f^λ = 1` closes\nat **1.06911e-50** against the 7.7e-31 that bean records.\n\nThe bean was dated 2026-08-08 and the convention-D cascade that killed those\nfast paths landed 2026-08-09 — correct when taken, superseded the next day.\n\nTwo things worth keeping from this:\n\n- **It corroborates this PR from the opposite direction.** The tr_M chain being\n  50-digit clean is now established by an exact symbolic recompute *and* by the\n  weights it is built from carrying 60 digits from an uncapped path.\n- **A stale bean can be worse than a wrong number.** This one does not merely\n  record a superseded figure; it carries an *instruction to edit the corpus*\n  that, followed today, would replace correct 1e-50 statements with wrong 1e-30\n  ones. Recorded on `qou-840k` itself with the evidence; its status was not\n  touched and its main subject (the 222 casts) is unaffected.\n\n## MERGED 2026-09-26 — PR #7438, merge sha `34983a57e0`\n\nOwner gave explicit merge permission; `/prepare-merge-auto` run in full.\n\nRebased onto `origin/main` @ `bb6db24f6b` — **48 commits** on from the base the\nPR was verified against — and **re-verified there rather than carrying the old\nnumbers over**. On the rebased head `b2114eff31`:\n\n  - `witness_raw_float64_audit.py --strict` -> NEW 0, REGRESSED 0, exit 0\n  - `applied_uniqueness_mass_table.py` -> exit 0, witness BYTE-IDENTICAL\n  - `audits/braid_encoding_audit.py` -> exit 0, re-run diff PROVENANCE-ONLY\n    (computedAt / commitSha / scriptCommitSha / pyhecke_native_build); no numeric\n    field moved. Reverted, not committed (`qou-v0t8`).\n  - `assembly_chain_11_letter_recompute_probe.py` -> exit 1, 5/7, identical:\n    both proton checks rel **0** at tol 1e-59; both muon failures reproduce to\n    the digit (0.450733 / 0.518971), confirming they are the pre-existing\n    hardcoded-LIVE-entry failures and not anything this PR or the rebase caused.\n  - working tree clean after all four.\n\n`scripts/verify-merge-replay.py`: **16 branch commits, 16 replayed, 0 MISSING**.\nPatch-id comparison, not `git diff` (which after a rebase-merge compares a commit\nto itself and can never fail — `qou-vtau`).\n\nGates, stated rather than assumed: no CI run exists or can (Actions\n`workflow_dispatch`-only), `get_reviews` empty at merge time and Copilot not\nre-requested because review is rationed (`qou-gwe9`), Gemini sunset, no `.lean`\nand no `content/` block in the 13 files so neither the Lean sweep nor\n`run-validate` applies. The agent's own verification was the whole gate.\n\nBranch NOT deleted (rule 9).\n\n### One finding from the verification, deliberately not acted on\n\n`braid_encoding_audit.py` prints a raw-float64 warning the ratchet does not\ncount: 6 fields at `.data.braid_inventory.electron.word_cd[0..2][0..1]`. They\nARE floats in the committed witness — and they are `1.0` and `0.0`: exactly\nrepresentable, integral-valued, structural braid-word data rather than measured\nquantities. The producer's pre-write guard warns on any float; the ratchet counts\nonly non-integral ones, so `NEW 0` and the warning are both correct and not in\ntension. Pre-existing, outside this PR's files, unchanged by the diff, loses no\nprecision — neither ASK-THE-OWNER exemption covers it, so it stays. Recorded so\nthe next reader does not mistake it for a regression."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ejfy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The three Markov-trace assembly chain builders cast a 60-digit mpf to float64</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ejfy--the-three-markov-trace-assembly-chain-builders-cas.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ejfy--the-three-markov-trace-assembly-chain-builders-cas.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ejfy</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-19T06:00:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T13:47:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured on <code>origin/main</code> @ <code>665c91e403</code> (2026-09-19)</h2>
+<p><code>python3 computations/witness_raw_float64_audit.py</code> — <strong>REGRESSED 0, NEW 1</strong>.
+The three fixes merged in PR #7161 all hold 53 commits later. The one NEW:</p>
+<pre><code>1  computations/audits/braid-encoding-audit.witness.json
+</code></pre>
+<p>Seven float fields in that witness; six are integral (<code>1.0</code>/<code>0.0</code> in
+<code>word_cd</code>) and are the 2026-08-24 integral-float reclassification, not a
+precision finding. The seventh is real:</p>
+<pre><code>/data/tr_M_cross_check/proton/markov_trace_assembly_chain = 0.629328402202922
+</code></pre>
+<h2>The audit only ECHOES it — the defect is two producers upstream</h2>
+<p><code>braid_encoding_audit.py:417</code> reads <code>target_value</code> out of
+<code>computations/markov-trace-assembly-proton.derivation.json</code>, which stores it
+as a raw JSON float. That file is written by
+<code>computations/build_markov_trace_assembly_proton_chain.py</code>, whose line 82 is</p>
+<pre><code>PROTON_TR_M_Q0 = float(tr_m_nucleon("proton"))
+</code></pre>
+<p><code>tr_m_nucleon</code> returns an <strong>mpf carrying 60 digits</strong>. Measured, all three:</p>
+<table>
+<thead>
+<tr>
+<th>nucleon</th>
+<th>mpf (60 dps)</th>
+<th>stored float64</th>
+<th>digits discarded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td><code>0.629328402202921918165345746778485927600219400634359762811677</code></td>
+<td><code>0.629328402202922</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td><code>0.475133517155682212506090232675005799558407634708751231268857</code></td>
+<td><code>0.4751335171556822</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td><code>0.151968339204231607592665697751066141271240964655261151310301</code></td>
+<td><code>0.1519683392042316</code></td>
+<td>44</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All three sibling builders carry the identical cast</strong> —
+<code>build_markov_trace_assembly_{proton,neutron,deuteron}_chain.py</code> at lines
+82 / 51 / 66 respectively, each feeding <code>target_value=</code> and the leaf step's
+<code>output_value=</code>. One defect class, three files.</p>
+<h2>This is a REGRESSION of a drain that had already landed</h2>
+<p>Bean <code>qou-btqh</code> (completed, merged PR #6569, 2026-09-04) drained exactly this
+field, 6 -> 0, and removed the baseline entry — stricter than 0. The three
+builders were then <strong>written fresh on 2026-09-13</strong> under bean <code>qou-nhkv</code> (the
+proton derivation was an orphan whose only builder was deprecated), and they
+reintroduced the cast. Because <code>qou-btqh</code> had removed the baseline row, the
+reappearance registers as <strong>NEW</strong>, not REGRESSED — worth knowing when reading
+the ratchet: a drained-then-regressed file does not announce itself as a
+regression.</p>
+<p><code>braid_encoding_audit.py:591-595</code> still carries <code>qou-btqh</code>'s comment saying
+"Upstream tr_M values now arrive as full-precision STRINGS (the producers were
+drained to carry mpmath.mpf end to end)". For the proton assembly chain that
+sentence is now false.</p>
+<h2>The three consumers are all string-safe, and two GAIN precision</h2>
+<ul>
+<li><code>applied_uniqueness_mass_table.py:241</code> — <code>mp.mpf(str(d.get("target_value")))</code>.
+Gains 44 digits.</li>
+<li><code>markov/assembly_chain_11_letter_recompute_probe.py:121</code> — <code>str(...)</code>, and its
+tolerance is <strong>derived from the stored precision</strong> (<code>_sig</code> digits -> <code>1e-(sig-1)</code>).
+Its own comment at line 173 complains that the chain "stores <code>target_value</code> as
+a 16-significant-digit float". Full precision tightens that check from ~1e-15
+to ~1e-59.</li>
+<li><code>audits/braid_encoding_audit.py:417</code> — passes through <code>_to_mpf(str(x))</code>.</li>
+</ul>
+<p><code>derivation_chain.py:756</code> types <code>target_value: Any</code> and serializes it verbatim,
+so a string needs no schema change.</p>
+<h2>Independent corroboration that the mpf is the right value</h2>
+<p><code>build_markov_trace_assembly_proton_chain.py:240</code> records that
+<code>assembly_chain_11_letter_recompute_probe</code> independently obtains
+<code>0.62932840220292191817</code> on the same canonical element by a route sharing no
+code path. That matches the mpf digit for digit and does <strong>not</strong> match the
+stored float, which stops at <code>...402202922</code>.</p>
+<h2>Authorisation</h2>
+<p>Removing a <code>float()</code> from a compute path is exemption (1) — increases precision —
+under the 2026-09-07 ASK-THE-OWNER directive. No baseline is touched.</p>
+<h2>FIXED — three producers, two lines each, no baseline touched</h2>
+<p><code>build_markov_trace_assembly_{proton,neutron,deuteron}_chain.py</code>: drop the
+<code>float()</code>, keep the mpf for arithmetic, serialize once with <code>_precision.fmt</code>
+into a <code>*_TR_M_Q0_STR</code>, and use that for <code>target_value=</code> / <code>output_value=</code>.
+<code>float()</code> survives only inside f-strings, which is display. <code>structural_check</code>
+never reads either field numerically (<code>derivation_chain.py:756</code> types
+<code>target_value: Any</code>), and nothing outside these three modules imports the
+constants, so the blast radius is the three derivation JSONs.</p>
+<p>Diff is <strong>exactly two lines per derivation file</strong>, both float -> full-precision
+string. Nothing else moved.</p>
+<h2>The three consumers, measured before and after</h2>
+<h3>1. <code>markov/assembly_chain_11_letter_recompute_probe.py</code></h3>
+<p>Side by side, same command, only the derivations differing:</p>
+<table>
+<thead>
+<tr>
+<th>check</th>
+<th>on <code>main</code></th>
+<th>with the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p_matches_live_producer_at_proton</code></td>
+<td>PASS, rel <strong>1.30035e-16</strong>, tol 1e-14 (15 digits stored)</td>
+<td>PASS, rel <strong>0</strong>, tol <strong>1e-59</strong> (60 digits stored)</td>
+</tr>
+<tr>
+<td><code>n_matches_live_producer_at_proton</code></td>
+<td>PASS, rel <strong>2.63212e-17</strong>, tol 1e-15 (16 digits stored)</td>
+<td>PASS, rel <strong>0</strong>, tol <strong>1e-59</strong></td>
+</tr>
+<tr>
+<td><code>p_matches_live_producer_at_muon2022</code></td>
+<td>FAIL, rel 0.450733</td>
+<td>FAIL, rel 0.450733 — identical</td>
+</tr>
+<tr>
+<td><code>n_matches_live_producer_at_muon2022</code></td>
+<td>FAIL, rel 0.518971</td>
+<td>FAIL, rel 0.518971 — identical</td>
+</tr>
+</tbody>
+</table>
+<p>Exit 1 both before and after; the two muon failures are pre-existing and
+untouched (those <code>LIVE</code> entries are hardcoded pre-ruling copies — no
+muon-pinned assembly witness exists to read, as the probe's own comment says).</p>
+<p><strong>The residual WAS the cast.</strong> 1.3e-16 and 2.6e-17 are the binary64 floor, not
+a disagreement: with the mpf carried through, the recompute and the stored value
+agree to every digit the probe evaluates and <code>rel</code> is identically 0. The bar it
+clears tightened by ~44 orders at the same time.</p>
+<p><strong>I expected this to break and it did not — record why.</strong> The probe derives its
+tolerance from the STORED precision alone (<code>_sig</code> digits -> <code>1e-(sig-1)</code>), which
+assumes the recompute always carries more. It evaluates at <code>sp.N(..., 30)</code>, so a
+60-digit stored value sets a 1e-59 bar the 30-digit recompute could not clear on
+a nonzero residual. It passes only because the residual is <em>exactly</em> zero — both
+sides round to the same 30 digits. So the tolerance rule has a latent hole (it
+should cap at <code>min(stored, recompute)</code>), and this change did not expose it.
+Left alone deliberately: touching it would be a tolerance edit, which is not a
+precision fix and not corpus-derived.</p>
+<h3>2. <code>applied_uniqueness_mass_table.py</code> — exit 0, 3 assertions all passed</h3>
+<p>Two findings in its witness diff, both of them the point:</p>
+<ul>
+<li><code>rel_vs_reference</code> for all three nucleons goes <code>1.300e-16 / 2.632e-17 / 4.996e-17</code> -> <strong><code>"0.0"</code></strong>. The corpus was recording a fabricated disagreement
+between the assembly chain and the canonical reference that was purely the
+cast.</li>
+<li><code>"tr_M_q0": "0.629328402202922000000000000000000000000000000000000000000000"</code>
+— a 16-digit float padded to 60 with <strong>44 fabricated zeros</strong>. This is the
+float64-padding defect named in the AGENTS.md TRAP list ("false precision,
+reached from the other direction"), and it is now a real 60-digit value.</li>
+</ul>
+<h3>3. <code>audits/braid_encoding_audit.py</code> — exit 0</h3>
+<p><code>markov_trace_assembly_chain</code> now carries 60 digits. Assertion (2) still FAILS
+by design (bean <code>qou-soj6</code>, the ~0.666 two-route tr_M gap); its <code>computed</code> moves
+only in the 17th digit (<code>...94810326</code> -> <code>...94853755</code>), i.e. the gap is
+unchanged and is now computed at full precision on both sides. Its six remaining
+float64 fields are the integral <code>word_cd</code> <code>1.0</code>/<code>0.0</code> entries, which the
+ratchet reclassifies as integral-valued, not a precision finding.</p>
+<h2>Ratchet</h2>
+<p><code>witness_raw_float64_audit.py --strict</code>: <strong>NEW 0, REGRESSED 0, exit 0</strong> (was
+NEW 1 on <code>main</code>). Drained files 34 -> 35. No baseline entry added, widened or
+rebaselined.</p>
+<h2>Environment note — the numbers are NOT environment-sensitive</h2>
+<p>The first run recorded a weaker provenance block than the committed witness
+(<code>clarabel</code> dropped; mpmath 1.4.1 -> 1.3.0, because installing <code>sympy</code> pins
+<code>mpmath&#x3C;1.4</code> and silently downgraded it). Rather than commit the weaker record
+I installed <code>clarabel==0.11.1</code>, forced <code>mpmath==1.4.1</code>, and re-ran all four
+producers: <strong>all three target values are byte-identical under mpmath 1.3.0 and
+1.4.1</strong>. So this is one case where the environment hazard was checked and found
+not to apply.</p>
+<h2>precision-gates.sh --changed: RED on ten gates, NONE of them mine</h2>
+<p><code>scripts/precision-gates.sh --changed</code> exits 1 with</p>
+<pre><code>RED: q0-anchor flip, q0-anchor refill ratchet, import-time dps ratchet,
+     never-raises-dps ratchet, float64-padding ratchet, module-const
+     precision, reference-literal ratchet, witness-value copy ratchet,
+     q0-value drift ratchet, mixed mpf/f64 -> serializer
+</code></pre>
+<p><strong>Attributed file-by-file rather than assumed.</strong> Each gate re-run on its own
+and its output grepped for the eight files this change touches
+(<code>markov-trace-assembly*</code>, <code>applied-uniqueness*</code>, <code>braid-encoding*</code>,
+<code>build_markov_trace_assembly*</code>):</p>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>exit</th>
+<th>cites my files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>q0-anchor flip</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>q0-anchor refill ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>import-time dps ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>never-raises-dps ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>module-const precision</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>float64-padding ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>reference-literal ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>witness-value copy ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>q0-value drift ratchet</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>mixed mpf/f64 -> serializer</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Consistent with PR #7435's independent reading, "precision-gates red on main
+alone".</p>
+<h3>The gate-trade (<code>qou-3jwy</code>) was checked, not assumed</h3>
+<p>A float64 drain can push the float64-<strong>padding</strong> ratchet up. Measured both ways
+by restoring <code>origin/main</code>'s version of the five data files and re-running:</p>
+<pre><code>with the fix   : baseline 13, NEW 63
+on main        : baseline 13, NEW 63
+</code></pre>
+<p>Identical, and neither run cites any file I touched. <strong>No gate-trade.</strong></p>
+<p>Two things fall out of that measurement worth recording:</p>
+<ul>
+<li>The padded <code>"tr_M_q0": "0.6293284022029220000...0"</code> on main — 16 real digits
+and 44 zeros — is <strong>not</strong> detected by the padding audit. I removed it anyway
+(it is now a real 60-digit value), but the detector has a blind spot at that
+shape. Not chased here.</li>
+<li>I expected <code>witness_value_copy</code> to be the risk, since <code>target_value</code> now
+equals the canonical reference string exactly, which is what a value-copy
+detector looks for. It does not fire on any of these. Recorded because the
+guess was reasonable and wrong.</li>
+</ul>
+<h3>Tree hygiene</h3>
+<p>Every gate run rewrites tree-measuring audit witnesses. <code>precision-gates.sh</code>
+names them and says DO NOT COMMIT (bean <code>qou-v0t8</code>); all reverted, tree clean
+at 0 dirty before each commit.</p>
+<h2>The other two sites of <code>float(&#x3C;canonical mpf accessor>)</code> — adjudicated, so nobody "fixes" them twice</h2>
+<p>Grep for the defect class (<code>float(tr_m_nucleon(...))</code> and friends) across
+<code>computations/</code> returns four sites beyond the three fixed here. Two are
+adjudicated below; recorded because both look like the same defect and only one
+is.</p>
+<h3><code>audits/derivation_convention_frame_audit.py:156-158</code> — NOT a defect, leave it</h3>
+<pre><code>return {"p": float(tr_m_nucleon("proton")), ...}
+</code></pre>
+<p><code>canon</code> is consumed only by <code>_findings</code>, which scans <strong>text</strong> for numeric
+literals, parses each with <code>float(raw)</code>, and flags those disagreeing by more
+than <code>REL_TOL</code>. Both sides are floats by construction — the object under test
+<em>is</em> a source/doc literal, which is ≤17 digits anyway — and the comparison is a
+loose relative-tolerance check. The floats never reach a witness: there is no
+<code>add_data</code>/<code>add_assertion</code> carrying them, and the file has no baseline row.
+Carrying mpf would change nothing. Under the 2026-09-07 ASK-THE-OWNER directive
+this is "tidying an inconsistency", which is explicitly <strong>not</strong> exempt.</p>
+<h3><code>probe_bring_residue_resolvent.py:85</code> — a REAL one, and invisible to every witness detector</h3>
+<pre><code>vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]
+distinct_count = len(set(round(v, 20) for v in vals))
+</code></pre>
+<p>The stored field is an <code>int</code>, so no float enters the witness and the ratchet,
+the padding audit and the <code>.assertions[].computed</code> sweep are all structurally
+blind to it. <code>round(v, 20)</code> on a binary64 is a no-op past ~17 digits, so the
+code implies a 1e-20 distinctness bar it cannot certify.</p>
+<p><strong>Impact measured: none.</strong> Minimum pairwise separation of the four values is
+<strong>0.0645</strong>, fourteen orders above the binary64 floor, so <code>distinct_count</code> is 4
+either way. A false precision claim, not a wrong number.</p>
+<p>Recorded on bean <code>qou-p77d</code> (in-progress, already holds this file's drain
+ledger) via <code>--body-append</code>; its status was NOT touched. Not fixed here: the
+re-run would commit a weaker provenance block (<code>python 3.13.12 -> 3.11.15</code>,
+numpy and scipy likewise — the Python version is not installable away), and it
+is a different domain from this PR.</p>
+<h2>A sibling claimed these 60 digits are ~16 real digits. Measured: they are ~50.</h2>
+<p>PR #7440 (<code>qou-oiz3</code>) commented on #7438 that this chain's upstream returns an
+mpf that is <strong>float64-VALUED</strong>, so <em>"the 60-digit <code>mpf</code> carried ~16 real digits
+to begin with"</em>. That is a claim about <strong>this PR's numbers</strong>, so it was verified
+rather than accepted or dismissed.</p>
+<h3>What holds</h3>
+<p><code>qou_substrate.constants.q_int</code> <strong>is</strong> binary64 — read at the primary source,
+<code>constants.py:189-191</code>: <code>Q_INV = 1.0/Q</code>, <code>HA = Q - Q_INV</code>,
+<code>q_int(n) = (Q**n - Q_INV**n)/HA</code>, with <code>Q</code> a Python float.</p>
+<p>And the names are in the cone. Transitive import closure of
+<code>atomic_tr_m_mpfr_50dps.py</code> is <strong>51 in-repo modules</strong>, <code>qou_substrate</code> reached,
+containing <code>q_int</code> in 8, <code>wedderburn_weight</code> in 2, <code>q_factorial</code> in 1,
+<code>q_hook_product</code> in 2.</p>
+<h3>What is refuted</h3>
+<p><code>tr_m_nucleon</code> is a witness READ — <code>canonical_trm_reference:164</code> returns
+<code>abs(mp.mpf(rows[atom]["tr_M_at_q0_50dps"]))</code> — so the question is the accuracy
+of the recorded string. <code>markov_weights_symbolic.tr_M_canonical</code> builds the
+canonical 11-letter element symbolically over ℚ(q) and evaluates only at an
+exact-rational substitution, so <code>q_int</code> (which closes over a float module
+constant) is not on that path however many cone modules mention it:</p>
+<pre><code>            eval@30 dps   eval@60 dps   eval@90 dps
+proton  rel =     0       1.4249977e-50  1.4249977e-50
+neutron rel =     0       5.7903247e-50  5.7903247e-50
+</code></pre>
+<p><strong>Stable from 60 to 90 dps</strong>, so it is not arithmetic noise — it is where the
+producer stopped. The field is named <code>tr_M_at_q0_50dps</code> and delivers exactly
+that: <strong>~50 accurate digits, digits ~51-60 serialization padding.</strong></p>
+<p>Second, independent discriminator: <code>mpf(float(v)) != v</code> for all three nucleons
+(7.60e-17 / 3.77e-17 / 2.69e-17), so the value is not a promoted double either.</p>
+<h3>The reusable lesson, and it is the corpus's own, inverted</h3>
+<p><strong>A text match in a cone module is not proof the value flowed through it.</strong>
+13 of 51 modules carry those names; the path that computes this quantity is
+symbolic and reaches none of them. The detector-blindness taxonomy has ~46 rows
+of a detector MISSING a real instance; this is the same failure running the
+other way — cone membership read as a data-flow fact, over-selecting.</p>
+<p>Consequence for #7440, raised there: its 673-witness figure is derived from the
+import cone and needs re-deriving by data flow. At least these three are not in
+it. The cheap per-witness discriminators are the two above.</p>
+<h3>Effect on this PR: none, except that its claims are stronger</h3>
+<p>The fix preserves ~50 accurate digits rather than ~16 — so "discarded 44
+digits" understates nothing and overstates nothing. <code>rel_vs_reference -> 0.0</code>
+remains a statement about two recordings of the same ~50-digit quantity.</p>
+<h2>Re-verified 2026-09-26, one week and 106 main commits later — still green</h2>
+<p>PR #7438 has been open and unmerged since 2026-09-19 (head <code>9068b3aa5f</code>,
+untouched). <code>main</code> moved <code>665c91e403</code> -> <code>bd0c2cb7ed</code>, <strong>106 commits / 51 files</strong>.
+Because the ratchet is a WHOLE-TREE audit, its result depends on the base, so the
+PR body's <code>NEW 0 / REGRESSED 0</code> was scoped to a base that is now stale. Re-measured
+rather than assumed.</p>
+<p>Method: built the TRUE merge tree in a throwaway worktree (<code>git worktree add --detach</code> at <code>origin/main</code>, then <code>git merge 9068b3aa5f</code>) so the branch itself was
+never churned and no merge commit was pushed. Merge applied cleanly — 10 files,
+467/49, the PR's exact diff.</p>
+<table>
+<thead>
+<tr>
+<th>check, on the merged tree vs current <code>main</code></th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git merge-tree --write-tree origin/main HEAD</code></td>
+<td>exit 0 — <strong>no conflict</strong> (GitHub reported <code>mergeable_state: unknown</code> twice; this is the local answer)</td>
+</tr>
+<tr>
+<td><code>witness_raw_float64_audit.py --strict</code></td>
+<td><strong>NEW 0, REGRESSED 0, exit 0</strong>; drained 35, baseline 1003/30,985 — unchanged from 2026-09-19</td>
+</tr>
+<tr>
+<td>the three builders re-run</td>
+<td>all three <code>target_value</code> <strong>byte-identical</strong></td>
+</tr>
+<tr>
+<td><code>git status --porcelain</code> after those runs</td>
+<td><strong>empty</strong> — re-running the producers against current main regenerates exactly the committed files</td>
+</tr>
+</tbody>
+</table>
+<p>That last row is the strongest of the four: none of main's 106 commits moved these
+numbers through the import cone, which is the drift class that usually bites
+(<code>qou-e9pp</code>).</p>
+<p>Main touched <strong>none</strong> of the 8 files, <strong>none</strong> of the 4 upstream deps
+(<code>canonical_trm_reference.py</code>, <code>atomic_tr_m_mpfr_50dps.py</code>,
+<code>markov_weights_symbolic.py</code>, <code>raw-float64-baseline.json</code>), and <strong>neither bean</strong>
+this branch writes to — so the documented <code>.beans/</code> append-collision surface
+(<code>qou-p77d</code>) did not fire either.</p>
+<h3>The flagged sibling hazard did not materialise</h3>
+<p>I warned #7443 (<code>qou-oiz3</code>) that an edit <strong>above line 164</strong> of
+<code>computations/substrate/q_parameter.py</code> would make these three producers raise
+<code>FileNotFoundError</code> from <code>canonical_trm_reference._rows_for_pin()</code> (pin mismatch
+at <code>1e-40</code>), while its actual target — the <code>q_int</code> redefinition at 169-175 — is
+independent. Measured: <code>q_parameter.py</code> and <code>qou_substrate/constants.py</code> are
+<strong>untouched on main</strong>, and neither #7440 nor #7443 appears among the eight
+most-recently-updated PRs (oldest in that window is 2026-09-19T15:36), so that
+arc has not landed. The hazard is still latent, not resolved.</p>
+<p>Environment survived the week intact: mpmath 1.4.1, clarabel 0.11.1, the
+10-name ephemeral carve-out importable — so no provenance downgrade risk on a
+re-run.</p>
+<p><strong>Nothing is owed on this PR.</strong> No conflict, no CI (Actions are
+<code>workflow_dispatch</code>-only), no open review threads. It is waiting on merge
+permission only.</p>
+<h3>🛑 CORRECTION, same session: the drift is 38 commits, NOT 106</h3>
+<p>The block immediately above says "106 main commits" twice, and the commit that
+carried it (<code>f2df85bd1c</code>) says so in its subject. <strong>Both are wrong. Measured:
+<code>git rev-list --count 665c91e403..origin/main</code> = 38.</strong> The companion figure
+<strong>51 files is correct</strong> and is unchanged.</p>
+<p><strong>Where 106 came from, because the mechanism is the reusable part.</strong> It is the
+session-start hook's line, read at 09:53 and quoted instead of measured. At that
+moment the clone was still shallow from an earlier <code>--depth=80</code> fetch and
+<code>665c91e403</code> was <strong>not a resolved ancestor</strong> of <code>origin/main</code>, so the range
+<code>base..main</code> could not be computed and the count fell back to something much
+larger. After <code>git fetch --depth=200</code> the ancestry resolves
+(<code>git merge-base --is-ancestor 665c91e403 origin/main</code> -> yes) and the range
+answers 38.</p>
+<p>Note the direction is counter-intuitive and that is why it slipped through: a
+<em>shallower</em> history normally makes <code>rev-list</code> count <em>fewer</em> commits, so a
+too-large number does not read as a truncation artifact. It reads as a real
+number.</p>
+<p><strong>The verification conclusion is untouched, and the distinction matters.</strong> Every
+check above ran against the actual <code>origin/main</code> <strong>tree</strong> at <code>bd0c2cb7ed</code> — the
+merge-tree, the <code>--strict</code> ratchet, the three byte-identical producer runs, the
+empty <code>git status</code>. A tree is the same tree however many commits are counted
+into it. What was wrong is the <em>size of the gap I described</em>, not <em>what I
+verified against</em>.</p>
+<p><strong>This repo's own rule, applied to me:</strong> AGENTS.md says importer counts and
+similar figures are "measured, not maintained" and that a hand-kept number
+decays. I quoted a hook's number into a bean body and a commit subject without
+running the one-line check. The commit message is left as-is rather than
+force-pushed — the count there is wrong and this note is the correction of
+record.</p>
+<h2>Cross-check: an in-progress bean carried an instruction that would have corrupted this result</h2>
+<p>Looking for the next item, <code>qou-840k</code> (in-progress, "EXCISE FLOAT64: 222
+float()-casts…") turned out to contain a claim in direct conflict with the
+measurement above. It says <code>wedderburn_jones_markov.y_lambda_at</code> truncates the
+Markov weights to 30 digits, that this "is the binding precision constraint on
+every tr_M in the framework", and that <strong>"corpus claims of '~1e-50 agreement' …
+should be … corrected"</strong> to ~1e-30.</p>
+<p>Under a live cap, the 1.4e-50 / 5.8e-50 agreement measured here between the
+stored witness and an independent exact symbolic recompute would be impossible —
+two independent routes cannot agree past a truncation both are subject to. So
+one of the two had to be wrong.</p>
+<p><strong>Measured: the cap is dead code.</strong> It sits at line 314 inside
+<code>_y_lambda_at_convention_C_HISTORICAL()</code> (lines 214-339, AST-resolved), whose
+name occurs at exactly two lines in the file — its own <code>def</code> and a docstring
+mention — i.e. <strong>zero call sites</strong>. Executed, <code>y_lambda_at(3, q0)</code> returns
+<strong>60 significant digits</strong>, and the Markov normalisation <code>Σ y_λ f^λ = 1</code> closes
+at <strong>1.06911e-50</strong> against the 7.7e-31 that bean records.</p>
+<p>The bean was dated 2026-08-08 and the convention-D cascade that killed those
+fast paths landed 2026-08-09 — correct when taken, superseded the next day.</p>
+<p>Two things worth keeping from this:</p>
+<ul>
+<li><strong>It corroborates this PR from the opposite direction.</strong> The tr_M chain being
+50-digit clean is now established by an exact symbolic recompute <em>and</em> by the
+weights it is built from carrying 60 digits from an uncapped path.</li>
+<li><strong>A stale bean can be worse than a wrong number.</strong> This one does not merely
+record a superseded figure; it carries an <em>instruction to edit the corpus</em>
+that, followed today, would replace correct 1e-50 statements with wrong 1e-30
+ones. Recorded on <code>qou-840k</code> itself with the evidence; its status was not
+touched and its main subject (the 222 casts) is unaffected.</li>
+</ul>
+<h2>MERGED 2026-09-26 — PR #7438, merge sha <code>34983a57e0</code></h2>
+<p>Owner gave explicit merge permission; <code>/prepare-merge-auto</code> run in full.</p>
+<p>Rebased onto <code>origin/main</code> @ <code>bb6db24f6b</code> — <strong>48 commits</strong> on from the base the
+PR was verified against — and <strong>re-verified there rather than carrying the old
+numbers over</strong>. On the rebased head <code>b2114eff31</code>:</p>
+<ul>
+<li><code>witness_raw_float64_audit.py --strict</code> -> NEW 0, REGRESSED 0, exit 0</li>
+<li><code>applied_uniqueness_mass_table.py</code> -> exit 0, witness BYTE-IDENTICAL</li>
+<li><code>audits/braid_encoding_audit.py</code> -> exit 0, re-run diff PROVENANCE-ONLY
+(computedAt / commitSha / scriptCommitSha / pyhecke_native_build); no numeric
+field moved. Reverted, not committed (<code>qou-v0t8</code>).</li>
+<li><code>assembly_chain_11_letter_recompute_probe.py</code> -> exit 1, 5/7, identical:
+both proton checks rel <strong>0</strong> at tol 1e-59; both muon failures reproduce to
+the digit (0.450733 / 0.518971), confirming they are the pre-existing
+hardcoded-LIVE-entry failures and not anything this PR or the rebase caused.</li>
+<li>working tree clean after all four.</li>
+</ul>
+<p><code>scripts/verify-merge-replay.py</code>: <strong>16 branch commits, 16 replayed, 0 MISSING</strong>.
+Patch-id comparison, not <code>git diff</code> (which after a rebase-merge compares a commit
+to itself and can never fail — <code>qou-vtau</code>).</p>
+<p>Gates, stated rather than assumed: no CI run exists or can (Actions
+<code>workflow_dispatch</code>-only), <code>get_reviews</code> empty at merge time and Copilot not
+re-requested because review is rationed (<code>qou-gwe9</code>), Gemini sunset, no <code>.lean</code>
+and no <code>content/</code> block in the 13 files so neither the Lean sweep nor
+<code>run-validate</code> applies. The agent's own verification was the whole gate.</p>
+<p>Branch NOT deleted (rule 9).</p>
+<h3>One finding from the verification, deliberately not acted on</h3>
+<p><code>braid_encoding_audit.py</code> prints a raw-float64 warning the ratchet does not
+count: 6 fields at <code>.data.braid_inventory.electron.word_cd[0..2][0..1]</code>. They
+ARE floats in the committed witness — and they are <code>1.0</code> and <code>0.0</code>: exactly
+representable, integral-valued, structural braid-word data rather than measured
+quantities. The producer's pre-write guard warns on any float; the ratchet counts
+only non-integral ones, so <code>NEW 0</code> and the warning are both correct and not in
+tension. Pre-existing, outside this PR's files, unchanged by the diff, loses no
+precision — neither ASK-THE-OWNER exemption covers it, so it stays. Recorded so
+the next reader does not mistake it for a regression.</p>
+
+</section>
+</body>
+</html>

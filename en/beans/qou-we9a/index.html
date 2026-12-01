@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: pivotal transport identity qDimObj(Xᘁ) = leftQDim X — rtqd's last residual (qou-we9a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-we9a",
+  "dcterms:title": "GAP: pivotal transport identity qDimObj(Xᘁ) = leftQDim X — rtqd's last residual",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T17:01:29Z",
+  "dcterms:modified": "2026-08-26T17:29:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-we9a--gap-pivotal-transport-identity-qdimobjx%E1%98%81-leftqdi.md"
+  },
+  "dcterms:description": "## Status 2026-08-26: the GOAL is closed, this identity is NOT\n\nI opened this to prove the pivotal transport identity qDimObj (Xdual) = leftQDim X, as\nrtqd's last residual. That is NOT what happened, and the distinction matters.\n\nrtqd's actual goal -- qDimObj (Xdual) = qDimObj X -- is now proved outright by a route\nthat does not pass through transport at all (see rtqd, and\nQOU/MathlibExt/BraidedQuantumDimension.lean). So this bean is no longer BLOCKING anything.\n\nThe transport identity itself remains unproved. It stays a hypothesis of\nqDim_conj_of_pivotalTransport and friends, which remain valid conditional theorems. Worth\nhaving on its own account -- it relates the two traces, which the unconditional route says\nnothing about -- but it is no longer on anyone's critical path.\n\nLeft OPEN rather than scrapped: it is a real statement, still unproved, and the file that\ncarries it still carries it as a hypothesis.\n\n\n\n## RESOLVED 2026-08-26 -- characterised, not proved, and that IS the answer\n\nThe transport identity qDimObj (Xdual) = leftQDim X is NOT unconditionally provable, and\nthis bean now says exactly why rather than leaving it open indefinitely. Three theorems,\nall sorry-free, in KeystonePivotalSpherical.lean:\n\n1. transport_iff_spherical -- TRANSPORT AND SPHERICALITY ARE EQUIVALENT, unconditionally,\n   modulo the conjugation symmetry that closed rtqd. KeystonePivotalSpherical presents\n   them as two independent classical inputs. They are not independent: each follows from\n   the other in one rewrite. The residual was never two conditions of which one might\n   fall -- it is ONE condition wearing two names.\n\n   Consequence: transport cannot be proved unconditionally, because sphericality cannot.\n   The left and right traces genuinely differ in a general braided rigid category; a\n   category where they agree is what \"spherical\" NAMES.\n\n2. pivotalTransport_of_symmetric -- transport holds outright in any SYMMETRIC right-rigid\n   category, from the corpus's own leftQDim_eq_qDimObj_of_symmetric. The first\n   unconditional case.\n\n3. qDim_twist_eq_leftQDim -- THE EXACT OBSTRUCTION. Inserting the twist factor\n   theta_{Xdual} tensor theta_X into the right trace produces the left trace on the nose.\n   Proof: the Joyal-Street balancing axiom turns the double braiding into\n   theta_{Xdual tensor X} dressed by the component twists, then naturality of theta\n   against eta >> beta-inverse absorbs the whole theta_{Xdual tensor X} since theta_unit\n   is the identity.\n\n   This kills the obvious next move. Now that a ribbon structure exists one wants the\n   classical `ribbon => spherical`. IT DOES NOT APPLY. That theorem is about the TWISTED\n   trace, in which theta is already inserted; qDimObj and leftQDim are the TWISTLESS\n   traces, and between those the twist is not a normalisation but the ENTIRE difference. A\n   ribbon structure gives theta_{Xdual} = (theta_X)dual, relating the factor's two halves\n   -- it does not make the factor vanish.\n\nScope (a) on point 3: a statement about THESE two definitions, not a claim that no twisted\nformulation closes.\n\nNON-VACUITY: a mutant with the twist factor deleted from the statement fails to compile, so\nthe factor is load-bearing rather than decorative."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-we9a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: pivotal transport identity qDimObj(Xᘁ) = leftQDim X — rtqd's last residual</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-we9a--gap-pivotal-transport-identity-qdimobjx%E1%98%81-leftqdi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-we9a--gap-pivotal-transport-identity-qdimobjx%E1%98%81-leftqdi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-we9a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T17:01:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T17:29:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Status 2026-08-26: the GOAL is closed, this identity is NOT</h2>
+<p>I opened this to prove the pivotal transport identity qDimObj (Xdual) = leftQDim X, as
+rtqd's last residual. That is NOT what happened, and the distinction matters.</p>
+<p>rtqd's actual goal -- qDimObj (Xdual) = qDimObj X -- is now proved outright by a route
+that does not pass through transport at all (see rtqd, and
+QOU/MathlibExt/BraidedQuantumDimension.lean). So this bean is no longer BLOCKING anything.</p>
+<p>The transport identity itself remains unproved. It stays a hypothesis of
+qDim_conj_of_pivotalTransport and friends, which remain valid conditional theorems. Worth
+having on its own account -- it relates the two traces, which the unconditional route says
+nothing about -- but it is no longer on anyone's critical path.</p>
+<p>Left OPEN rather than scrapped: it is a real statement, still unproved, and the file that
+carries it still carries it as a hypothesis.</p>
+<h2>RESOLVED 2026-08-26 -- characterised, not proved, and that IS the answer</h2>
+<p>The transport identity qDimObj (Xdual) = leftQDim X is NOT unconditionally provable, and
+this bean now says exactly why rather than leaving it open indefinitely. Three theorems,
+all sorry-free, in KeystonePivotalSpherical.lean:</p>
+<ol>
+<li>
+<p>transport_iff_spherical -- TRANSPORT AND SPHERICALITY ARE EQUIVALENT, unconditionally,
+modulo the conjugation symmetry that closed rtqd. KeystonePivotalSpherical presents
+them as two independent classical inputs. They are not independent: each follows from
+the other in one rewrite. The residual was never two conditions of which one might
+fall -- it is ONE condition wearing two names.</p>
+<p>Consequence: transport cannot be proved unconditionally, because sphericality cannot.
+The left and right traces genuinely differ in a general braided rigid category; a
+category where they agree is what "spherical" NAMES.</p>
+</li>
+<li>
+<p>pivotalTransport_of_symmetric -- transport holds outright in any SYMMETRIC right-rigid
+category, from the corpus's own leftQDim_eq_qDimObj_of_symmetric. The first
+unconditional case.</p>
+</li>
+<li>
+<p>qDim_twist_eq_leftQDim -- THE EXACT OBSTRUCTION. Inserting the twist factor
+theta_{Xdual} tensor theta_X into the right trace produces the left trace on the nose.
+Proof: the Joyal-Street balancing axiom turns the double braiding into
+theta_{Xdual tensor X} dressed by the component twists, then naturality of theta
+against eta >> beta-inverse absorbs the whole theta_{Xdual tensor X} since theta_unit
+is the identity.</p>
+<p>This kills the obvious next move. Now that a ribbon structure exists one wants the
+classical <code>ribbon => spherical</code>. IT DOES NOT APPLY. That theorem is about the TWISTED
+trace, in which theta is already inserted; qDimObj and leftQDim are the TWISTLESS
+traces, and between those the twist is not a normalisation but the ENTIRE difference. A
+ribbon structure gives theta_{Xdual} = (theta_X)dual, relating the factor's two halves
+-- it does not make the factor vanish.</p>
+</li>
+</ol>
+<p>Scope (a) on point 3: a statement about THESE two definitions, not a claim that no twisted
+formulation closes.</p>
+<p>NON-VACUITY: a mutant with the twist factor deleted from the statement fails to compile, so
+the factor is load-bearing rather than decorative.</p>
+
+</section>
+</body>
+</html>

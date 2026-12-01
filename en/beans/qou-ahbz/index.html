@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226% (qou-ahbz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ahbz",
+  "dcterms:title": "DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226%",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:34:31Z",
+  "dcterms:modified": "2026-11-29T10:08:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ahbz--defect-mba-step09b-cites-a-producer-less-witness-w.md"
+  },
+  "dcterms:description": "## Verified 2026-08-25 (PR #5765)\n\n`folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts`\ndeclares:\n\n    computation: { script: \"qou-mass/src/qou_mass/api.py\",\n                   witness: \"computations/canonical-mass-table-242ppb.witness.json\",\n                   status: \"experimental\" }\n\nThree separate problems, in increasing order of severity.\n\n### 1. The script<->witness link is fictional\n`grep -rln \"canonical-mass-table-242ppb\" --include=*.py computations/ tools/` returns\n**zero producers**. The named script (`qou_mass/api.py`) is the external-researcher\nfacade and does not emit this witness. The witness says so itself:\n\n> \"Hand-authored summary witness: no producer script was run to generate this file,\n> so it carries none of the standard provenance fields (scriptFile, scriptHash,\n> scriptCommitSha, computedAt). The per-isotope B(K) values are carried from a\n> prior-session mass-table sweep and have NOT been regenerated in this environment.\"\n\nThe AGENTS.md STRICT rule for this appendix requires `computation.script` and\n`computation.witness` to stay in sync with the actual compute. They are not.\n\n### 2. The numbers contradict the live canonical pipeline, in the opposite SIGN\nFresh `mass_binding_dashboard.py --group low` this container vs the witness:\n\n| iso | witness B_pred | witness err | live B_sym | live err (B_AME/B_sym) |\n|---|--:|--:|--:|--:|\n| D   |  2.735 |  +23.0% over |  2.83 | 0.79 (over) |\n| T   |  8.992 |   +6.0% over |  6.14 | 1.38 (**under 38%**) |\n| 3He |  8.739 |  +13.2% over |  5.37 | 1.44 (**under 44%**) |\n| 4He | 29.317 |   +3.6% over |  8.68 | 3.26 (**under 226%**) |\n| 6Li | 33.526 |   +4.8% over | 14.53 | 2.20 |\n| 7Li | 40.776 |   +3.9% over | 17.84 | 2.20 |\n\nThe witness claims per-isotope binding good to +3-6% for A>=3 and OVER-binding\nthroughout; the live canonical compute UNDER-binds by 38-226% for the same nuclei.\nCaveat, stated so this is not over-read: `B_pred` may be a different *form* than\n`B_sym` (the witness's `nucleon_source` is \"substrate identity + Path C (242 ppb)\"),\nso this is not necessarily the same quantity mis-computed. It is still the case\nthat the paper's per-isotope binding block presents accuracy figures that nothing\nin the tree reproduces.\n\n### 3. Prior triage under-scoped it\n`docs/audits/2026-08-19-tier-e-orphan-triage.md:284` lists it as an orphan and calls\nit \"honestly labelled\" on the strength of `status: \"experimental\"`. That label is\nfair and is NOT the defect. The defect the triage did not record is that the\nnumbers are now demonstrably inconsistent with the live pipeline and that the\n`script` field names a file that cannot produce the witness.\n\n### Disposition (not yet decided - for the work plan)\nEither regenerate from a real producer at the canonical convention-D / proton pin,\nor retire the witness and have the block cite the live dashboard forms. Do NOT\nhand-edit the numbers.\n\nIn-progress in Round 99 PR litlfred/qou#8444.\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): mba-step09b-per-isotope-binding no longer exists. It was consolidated into mass-theory/delta-lambda-value-vs-magnitude.ts:35 under qou-mba8, citing computations/delta-lambda-witness.json. No folio/ block cites canonical-mass-table-242ppb any more (grep).\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ahbz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226%</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ahbz--defect-mba-step09b-cites-a-producer-less-witness-w.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ahbz--defect-mba-step09b-cites-a-producer-less-witness-w.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ahbz</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T16:34:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:08:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Verified 2026-08-25 (PR #5765)</h2>
+<p><code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts</code>
+declares:</p>
+<pre><code>computation: { script: "qou-mass/src/qou_mass/api.py",
+               witness: "computations/canonical-mass-table-242ppb.witness.json",
+               status: "experimental" }
+</code></pre>
+<p>Three separate problems, in increasing order of severity.</p>
+<h3>1. The script&#x3C;->witness link is fictional</h3>
+<p><code>grep -rln "canonical-mass-table-242ppb" --include=*.py computations/ tools/</code> returns
+<strong>zero producers</strong>. The named script (<code>qou_mass/api.py</code>) is the external-researcher
+facade and does not emit this witness. The witness says so itself:</p>
+<blockquote>
+<p>"Hand-authored summary witness: no producer script was run to generate this file,
+so it carries none of the standard provenance fields (scriptFile, scriptHash,
+scriptCommitSha, computedAt). The per-isotope B(K) values are carried from a
+prior-session mass-table sweep and have NOT been regenerated in this environment."</p>
+</blockquote>
+<p>The AGENTS.md STRICT rule for this appendix requires <code>computation.script</code> and
+<code>computation.witness</code> to stay in sync with the actual compute. They are not.</p>
+<h3>2. The numbers contradict the live canonical pipeline, in the opposite SIGN</h3>
+<p>Fresh <code>mass_binding_dashboard.py --group low</code> this container vs the witness:</p>
+<table>
+<thead>
+<tr>
+<th>iso</th>
+<th align="right">witness B_pred</th>
+<th align="right">witness err</th>
+<th align="right">live B_sym</th>
+<th align="right">live err (B_AME/B_sym)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td align="right">2.735</td>
+<td align="right">+23.0% over</td>
+<td align="right">2.83</td>
+<td align="right">0.79 (over)</td>
+</tr>
+<tr>
+<td>T</td>
+<td align="right">8.992</td>
+<td align="right">+6.0% over</td>
+<td align="right">6.14</td>
+<td align="right">1.38 (<strong>under 38%</strong>)</td>
+</tr>
+<tr>
+<td>3He</td>
+<td align="right">8.739</td>
+<td align="right">+13.2% over</td>
+<td align="right">5.37</td>
+<td align="right">1.44 (<strong>under 44%</strong>)</td>
+</tr>
+<tr>
+<td>4He</td>
+<td align="right">29.317</td>
+<td align="right">+3.6% over</td>
+<td align="right">8.68</td>
+<td align="right">3.26 (<strong>under 226%</strong>)</td>
+</tr>
+<tr>
+<td>6Li</td>
+<td align="right">33.526</td>
+<td align="right">+4.8% over</td>
+<td align="right">14.53</td>
+<td align="right">2.20</td>
+</tr>
+<tr>
+<td>7Li</td>
+<td align="right">40.776</td>
+<td align="right">+3.9% over</td>
+<td align="right">17.84</td>
+<td align="right">2.20</td>
+</tr>
+</tbody>
+</table>
+<p>The witness claims per-isotope binding good to +3-6% for A>=3 and OVER-binding
+throughout; the live canonical compute UNDER-binds by 38-226% for the same nuclei.
+Caveat, stated so this is not over-read: <code>B_pred</code> may be a different <em>form</em> than
+<code>B_sym</code> (the witness's <code>nucleon_source</code> is "substrate identity + Path C (242 ppb)"),
+so this is not necessarily the same quantity mis-computed. It is still the case
+that the paper's per-isotope binding block presents accuracy figures that nothing
+in the tree reproduces.</p>
+<h3>3. Prior triage under-scoped it</h3>
+<p><code>docs/audits/2026-08-19-tier-e-orphan-triage.md:284</code> lists it as an orphan and calls
+it "honestly labelled" on the strength of <code>status: "experimental"</code>. That label is
+fair and is NOT the defect. The defect the triage did not record is that the
+numbers are now demonstrably inconsistent with the live pipeline and that the
+<code>script</code> field names a file that cannot produce the witness.</p>
+<h3>Disposition (not yet decided - for the work plan)</h3>
+<p>Either regenerate from a real producer at the canonical convention-D / proton pin,
+or retire the witness and have the block cite the live dashboard forms. Do NOT
+hand-edit the numbers.</p>
+<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
+<p>Evidence (checked on main 84c93f9fc): mba-step09b-per-isotope-binding no longer exists. It was consolidated into mass-theory/delta-lambda-value-vs-magnitude.ts:35 under qou-mba8, citing computations/delta-lambda-witness.json. No folio/ block cites canonical-mass-table-242ppb any more (grep).
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

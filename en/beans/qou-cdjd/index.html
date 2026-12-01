@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so (qou-cdjd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cdjd",
+  "dcterms:title": "Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:14:20Z",
+  "dcterms:modified": "2026-11-29T10:14:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdjd--sweep-verdicts-depend-on-an-unrecorded-environment.md"
+  },
+  "dcterms:description": "## What happened\n\nThis container came up without `mpmath`. Every one of the 55 producers dies on\nits import line, so the sweep measured nothing — and reported 23 of 23 as\n`UNCHANGED/ASSERT-FAIL` in 54 seconds, including `alpha_5_lp_dual_crystal`,\nwhich needs more than 420s to run. The tell was the runtime, not the verdict.\n\nTwo distinct defects, only one of which is now fixed:\n\n1. **FIXED (`eec749e9be`)** — `CRASH` was unreachable. `produced` was\n   `bool(moved) or canon(wp) is not None`, and `canon(wp)` reads the *committed*\n   witness, present on disk regardless of what the run did. So a producer that\n   wrote nothing fell through to `UNCHANGED`: \"reproduces its committed\n   artifact; the anchor move is the ONLY thing that will change it\". `produced`\n   is now an mtime delta.\n\n2. **OPEN (this bean)** — the verdict file records nothing about the\n   environment that produced it. A `--out` from a container missing `mpmath`,\n   or missing `pyhecke_native`, is indistinguishable from one where every\n   producer ran. Verdicts are only comparable across containers if the file\n   says what it ran against.\n\n## Proposed fix\n\nStamp the `--out` file with an environment block — Python version and the\nresolved versions of `mpmath`, `sympy`, `numpy`, `pyhecke_native` — and refuse\nto start when a module every producer imports is missing, rather than\nattributing the resulting silence to the corpus. `witness.py` already records\n`environment` per witness; the sweep should record it once per run.\n\n## Evidence this is not hypothetical\n\nThe four verdicts re-measured after installing `mpmath` agree 4/4 with the\nreclaimed container's independent run (`SUBSTANTIVE/ASSERT-FAIL`, `TIMEOUT`,\n`UNCHANGED +1 sibling`, `SUBSTANTIVE`). The uniform `UNCHANGED` was entirely an\nartifact of the environment, and nothing in the output said so.\n\nThe failure mode is asymmetric: a corpus-wide \"nothing is pre-existing stale\"\nis precisely the conclusion PR #5519 exists to establish, so this bug fails\ntowards the answer that gets believed.\n\nIn-progress in Round 102 PR litlfred/qou#8453.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): computations/audits/q0_muon_witness_staleness_triage.py:233-241 refuses to start when mpmath/sympy/numpy missing and :293 stamps an 'environment' block (python + mpmath/sympy/numpy/scipy/pyhecke_native versions) into --out; sibling q0_old_muon_b_witness_triage.py:339-347,382 does the same. Both proposed fixes are on main.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cdjd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdjd--sweep-verdicts-depend-on-an-unrecorded-environment.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cdjd--sweep-verdicts-depend-on-an-unrecorded-environment.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cdjd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T13:14:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:14:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What happened</h2>
+<p>This container came up without <code>mpmath</code>. Every one of the 55 producers dies on
+its import line, so the sweep measured nothing — and reported 23 of 23 as
+<code>UNCHANGED/ASSERT-FAIL</code> in 54 seconds, including <code>alpha_5_lp_dual_crystal</code>,
+which needs more than 420s to run. The tell was the runtime, not the verdict.</p>
+<p>Two distinct defects, only one of which is now fixed:</p>
+<ol>
+<li>
+<p><strong>FIXED (<code>eec749e9be</code>)</strong> — <code>CRASH</code> was unreachable. <code>produced</code> was
+<code>bool(moved) or canon(wp) is not None</code>, and <code>canon(wp)</code> reads the <em>committed</em>
+witness, present on disk regardless of what the run did. So a producer that
+wrote nothing fell through to <code>UNCHANGED</code>: "reproduces its committed
+artifact; the anchor move is the ONLY thing that will change it". <code>produced</code>
+is now an mtime delta.</p>
+</li>
+<li>
+<p><strong>OPEN (this bean)</strong> — the verdict file records nothing about the
+environment that produced it. A <code>--out</code> from a container missing <code>mpmath</code>,
+or missing <code>pyhecke_native</code>, is indistinguishable from one where every
+producer ran. Verdicts are only comparable across containers if the file
+says what it ran against.</p>
+</li>
+</ol>
+<h2>Proposed fix</h2>
+<p>Stamp the <code>--out</code> file with an environment block — Python version and the
+resolved versions of <code>mpmath</code>, <code>sympy</code>, <code>numpy</code>, <code>pyhecke_native</code> — and refuse
+to start when a module every producer imports is missing, rather than
+attributing the resulting silence to the corpus. <code>witness.py</code> already records
+<code>environment</code> per witness; the sweep should record it once per run.</p>
+<h2>Evidence this is not hypothetical</h2>
+<p>The four verdicts re-measured after installing <code>mpmath</code> agree 4/4 with the
+reclaimed container's independent run (<code>SUBSTANTIVE/ASSERT-FAIL</code>, <code>TIMEOUT</code>,
+<code>UNCHANGED +1 sibling</code>, <code>SUBSTANTIVE</code>). The uniform <code>UNCHANGED</code> was entirely an
+artifact of the environment, and nothing in the output said so.</p>
+<p>The failure mode is asymmetric: a corpus-wide "nothing is pre-existing stale"
+is precisely the conclusion PR #5519 exists to establish, so this bug fails
+towards the answer that gets believed.</p>
+<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): computations/audits/q0_muon_witness_staleness_triage.py:233-241 refuses to start when mpmath/sympy/numpy missing and :293 stamps an 'environment' block (python + mpmath/sympy/numpy/scipy/pyhecke_native versions) into --out; sibling q0_old_muon_b_witness_triage.py:339-347,382 does the same. Both proposed fixes are on main.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

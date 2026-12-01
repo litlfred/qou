@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: wlambda probe records qplancherel_sum_dq2_eq_qfact=False and has reported allPassed=true over it since 2026-07-02 (qou-zmw4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zmw4",
+  "dcterms:title": "GAP: wlambda probe records qplancherel_sum_dq2_eq_qfact=False and has reported allPassed=true over it since 2026-07-02",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:34:13Z",
+  "dcterms:modified": "2026-10-11T07:45:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zmw4--gap-wlambda-probe-records-qplancherel-sum-dq2-eq-q.md"
+  },
+  "dcterms:description": "Surfaced while draining `qou-srvu` slice E (subdirectory witnesses).\n\n## The measurement\n\n`computations/substrate/wlambda-identity-i-structure-probe.witness.json` on\n`main`, computed **2026-07-02**, carries in its own `results`:\n\n    qplancherel_sum_dq2_eq_qfact: false\n    allPassed: true\n    assertions: []\n\nA recorded FAILED identity check, inside a witness reporting green, for two\nmonths. Nothing noticed because `all([]) is True` and no consumer reads the\nflag. Draining the witness (PR branch `claude/srvu-drain-e-2026-08-30`) made it\nvisible: the probe now emits 5 assertions, 4 pass, this one fails, and\n`allPassed` is honestly `false`.\n\nThe check is `sum_lambda d_q(lambda)^2 = [n]_q!` — the identity that makes\n`sum_lambda W_lambda = 1`, i.e. that `W_lambda` is a probability measure at\nall. The probe is `auditOnly: docs/coordination/s5-so3-keystone.md`.\n\n## What is MEASURED, and what is NOT\n\n**Measured.** The flag is false; it has been false on `main` since 2026-07-02;\nand from the witness's OWN recorded `W_lambda` at n = 3, exact sympy gives\n\n    sum_lambda W_lambda = q(q^4 + 4q^2 + 1)/((q^2+1)(q^2-q+1)(q^2+q+1))\n\nwhich is exactly **1 at q = 1** but **22/35 at q = 2** — not identically 1.\n\n**NOT established.** Whether this refutes the q-Plancherel identity, or whether\nthis probe's `dim_q`/`qfact` normalisation is off by a power of `q`. The second\nis a common slip and is *consistent with* the value being exactly 1 at q = 1,\nbut it is **not confirmed**. This is a scope-(a) observation about ONE probe,\nnot a claim about the mathematics, and it is deliberately not written into any\ndurable verdict.\n\n## The actionable pointer (corpus-grep path 6)\n\nBean `z3a2` records that on 2026-06-28 this probe was migrated to take\n`qint`/`qfact`/`dim_q` from the shared `young_qdim` module, keeping the\nclassical SYT/hook combinatorics local, and states the witness came out\n**BYTE-IDENTICAL**. This witness's `computedAt` is 2026-07-02, i.e. AFTER that\nmigration — so the false flag is **not** a regression introduced by it; it\npredates and survives it.\n\nSo the first place to look is `young_qdim.dim_q`'s normalisation convention\nagainst the `[n]_q!` that `qfact` returns, and against the classical `f_lambda`\nthis probe kept local. The n = 3 arithmetic above is a two-line reproduction.\n\n## Next honest step\n\nDecide which of the two it is, then either fix the normalisation (and the flag\ngoes true) or record a scoped negative naming the invariant that fails. Do NOT\nclose it by deleting the check.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nA probe recording `qplancherel_sum_dq2_eq_qfact=False` while reporting\n`allPassed=true`. A probe that passes while its own field records a failure is\na reporting defect independent of convention. Live.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-10-11: the (a)/(b) fork is SETTLED — the corpus PROVES the check is false\n\nThis bean's \"next honest step\" is *\"decide which of the two it is\"* — (a) the\nidentity genuinely fails, or (b) this probe's `dim_q`/`qfact` normalisation is\noff by a power of `q`. **It is (a), and it is proved in Lean, not merely\nmeasured.**\n\n[`QOU/MathlibExt/MolienFakeDegree.lean`](../../folio/quantum-observable-universe/lean/QOU/MathlibExt/MolienFakeDegree.lean)\ncarries **`sum_qDim_sq_ne_qFactorial_n3_at_two`** — sorry-free (the only\n`sorry` in the file is the word inside a docstring) — stating exactly\n`Σ_λ qDim q λ² ≠ qFactorial q n`, **at `n = 3`, `q = 2`**: the very datapoint\nthis bean recorded. Its module docstring names the contrast deliberately:\n*\"The contrast is proved too … which is the whole of the `Z(n)` defect\nmeasured.\"*\n\n**So the flag is CORRECT and must stay**, exactly as this bean says (*\"Do NOT\nclose it by deleting the check\"*). The probe is reporting a proved\nnon-identity. What was wrong was only the *reporting* — `all([]) is True` — and\nthat is already fixed: the witness was regenerated **2026-09-05** and now\ncarries 5 assertions, 4 passing, `qplancherel_sum_dq2_eq_qfact` failing, and\n`allPassed: false` honestly.\n\n**Option (b) is excluded**, and not by argument: a normalisation slip in *this\nprobe* cannot make a Lean theorem about `qDim` false.\n\n### Reproduced, with the harness calibrated against this bean's own number\n\nUsing `computations/substrate/young_qdim.py` (whose `qint` is the **symmetric**\n`(q^k − q^-k)/(q − 1/q)`, which is the convention that matters here):\n\n    sum_lambda dq^2 / [3]_q!  at q=2  =  22/35      <- exactly this bean's recorded value\n\nMy first attempt used the **classical** `[m]_q = 1+q+…+q^{m-1}` and got `11/21`,\nwhich matches nothing here. Switching to the corpus module reproduced `22/35`\nand only then was anything trusted.\n\n### 🛑 And it turned up TWO errors in AGENTS.md §7aa, both now fixed\n\n§7aa pointed at *\"the Molien `f^λ dim_q(λ)`, which sums to `[n]_q!` exactly\n(Lean, sorry-free, all `n`, all `q>1`)\"* — the sentence it uses to justify\nsending **cross-atom consumers** to `d_q²/D²`. Measured against the Lean:\n\n1. **It omits a per-partition `q^{−κ_λ}` factor.** The theorem is\n   `Σ_λ f^λ · q^{−κ_λ} · dim_q(λ) = [n]_q!`, and at `n=3` it writes the weights\n   out as `q^{-3}, 1, q^{3}` on `[3], [2,1], [1³]`. Verified symbolically:\n   **with** the factor `LHS − RHS` simplifies to **0**; **without** it — as\n   §7aa stated — the ratio is **8/15 at `q = 2`**. So the identity as written\n   in AGENTS.md was simply false, which is why my own first check of it failed.\n2. **It is not proved for all `n`.** The file has three separate explicit\n   theorems `molien_qanalogue_n2` / `_n3` / `_n4`, each a written-out finite sum\n   rather than a `Finset.sum`. The general-`n` case is **open** and the file\n   says what is missing — *\"the graded decomposition of the coinvariant algebra\n   (Chevalley/Steinberg) plus an induction over `Finset`-many partitions\"* —\n   tracked as bean `qou-3quc`, *\"rather than faked with a `sorry`\"*.\n\nBoth corrected in AGENTS.md §7aa in the same commit. `qou-oots`'s open question\n(is `dim_q²` the right numerator?) is **unaffected** — if anything it is now\nbetter posed, since its comparator is a three-`n` result with a `q^{−κ}` weight\nrather than an all-`n` identity.\n\n**Status: `todo` → `completed`.** The fork is settled, the flag is correct and\nstaying, and the reporting defect was fixed a month ago. Nothing here is an\nopen conjecture: `qou-oots` and `qou-3quc` own what remains open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zmw4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: wlambda probe records qplancherel_sum_dq2_eq_qfact=False and has reported allPassed=true over it since 2026-07-02</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zmw4--gap-wlambda-probe-records-qplancherel-sum-dq2-eq-q.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zmw4--gap-wlambda-probe-records-qplancherel-sum-dq2-eq-q.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zmw4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:34:13Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-11T07:45:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced while draining <code>qou-srvu</code> slice E (subdirectory witnesses).</p>
+<h2>The measurement</h2>
+<p><code>computations/substrate/wlambda-identity-i-structure-probe.witness.json</code> on
+<code>main</code>, computed <strong>2026-07-02</strong>, carries in its own <code>results</code>:</p>
+<pre><code>qplancherel_sum_dq2_eq_qfact: false
+allPassed: true
+assertions: []
+</code></pre>
+<p>A recorded FAILED identity check, inside a witness reporting green, for two
+months. Nothing noticed because <code>all([]) is True</code> and no consumer reads the
+flag. Draining the witness (PR branch <code>claude/srvu-drain-e-2026-08-30</code>) made it
+visible: the probe now emits 5 assertions, 4 pass, this one fails, and
+<code>allPassed</code> is honestly <code>false</code>.</p>
+<p>The check is <code>sum_lambda d_q(lambda)^2 = [n]_q!</code> — the identity that makes
+<code>sum_lambda W_lambda = 1</code>, i.e. that <code>W_lambda</code> is a probability measure at
+all. The probe is <code>auditOnly: docs/coordination/s5-so3-keystone.md</code>.</p>
+<h2>What is MEASURED, and what is NOT</h2>
+<p><strong>Measured.</strong> The flag is false; it has been false on <code>main</code> since 2026-07-02;
+and from the witness's OWN recorded <code>W_lambda</code> at n = 3, exact sympy gives</p>
+<pre><code>sum_lambda W_lambda = q(q^4 + 4q^2 + 1)/((q^2+1)(q^2-q+1)(q^2+q+1))
+</code></pre>
+<p>which is exactly <strong>1 at q = 1</strong> but <strong>22/35 at q = 2</strong> — not identically 1.</p>
+<p><strong>NOT established.</strong> Whether this refutes the q-Plancherel identity, or whether
+this probe's <code>dim_q</code>/<code>qfact</code> normalisation is off by a power of <code>q</code>. The second
+is a common slip and is <em>consistent with</em> the value being exactly 1 at q = 1,
+but it is <strong>not confirmed</strong>. This is a scope-(a) observation about ONE probe,
+not a claim about the mathematics, and it is deliberately not written into any
+durable verdict.</p>
+<h2>The actionable pointer (corpus-grep path 6)</h2>
+<p>Bean <code>z3a2</code> records that on 2026-06-28 this probe was migrated to take
+<code>qint</code>/<code>qfact</code>/<code>dim_q</code> from the shared <code>young_qdim</code> module, keeping the
+classical SYT/hook combinatorics local, and states the witness came out
+<strong>BYTE-IDENTICAL</strong>. This witness's <code>computedAt</code> is 2026-07-02, i.e. AFTER that
+migration — so the false flag is <strong>not</strong> a regression introduced by it; it
+predates and survives it.</p>
+<p>So the first place to look is <code>young_qdim.dim_q</code>'s normalisation convention
+against the <code>[n]_q!</code> that <code>qfact</code> returns, and against the classical <code>f_lambda</code>
+this probe kept local. The n = 3 arithmetic above is a two-line reproduction.</p>
+<h2>Next honest step</h2>
+<p>Decide which of the two it is, then either fix the normalisation (and the flag
+goes true) or record a scoped negative naming the invariant that fails. Do NOT
+close it by deleting the check.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>A probe recording <code>qplancherel_sum_dq2_eq_qfact=False</code> while reporting
+<code>allPassed=true</code>. A probe that passes while its own field records a failure is
+a reporting defect independent of convention. Live.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-10-11: the (a)/(b) fork is SETTLED — the corpus PROVES the check is false</h2>
+<p>This bean's "next honest step" is <em>"decide which of the two it is"</em> — (a) the
+identity genuinely fails, or (b) this probe's <code>dim_q</code>/<code>qfact</code> normalisation is
+off by a power of <code>q</code>. <strong>It is (a), and it is proved in Lean, not merely
+measured.</strong></p>
+<p><a href="../../folio/quantum-observable-universe/lean/QOU/MathlibExt/MolienFakeDegree.lean"><code>QOU/MathlibExt/MolienFakeDegree.lean</code></a>
+carries <strong><code>sum_qDim_sq_ne_qFactorial_n3_at_two</code></strong> — sorry-free (the only
+<code>sorry</code> in the file is the word inside a docstring) — stating exactly
+<code>Σ_λ qDim q λ² ≠ qFactorial q n</code>, <strong>at <code>n = 3</code>, <code>q = 2</code></strong>: the very datapoint
+this bean recorded. Its module docstring names the contrast deliberately:
+<em>"The contrast is proved too … which is the whole of the <code>Z(n)</code> defect
+measured."</em></p>
+<p><strong>So the flag is CORRECT and must stay</strong>, exactly as this bean says (<em>"Do NOT
+close it by deleting the check"</em>). The probe is reporting a proved
+non-identity. What was wrong was only the <em>reporting</em> — <code>all([]) is True</code> — and
+that is already fixed: the witness was regenerated <strong>2026-09-05</strong> and now
+carries 5 assertions, 4 passing, <code>qplancherel_sum_dq2_eq_qfact</code> failing, and
+<code>allPassed: false</code> honestly.</p>
+<p><strong>Option (b) is excluded</strong>, and not by argument: a normalisation slip in <em>this
+probe</em> cannot make a Lean theorem about <code>qDim</code> false.</p>
+<h3>Reproduced, with the harness calibrated against this bean's own number</h3>
+<p>Using <code>computations/substrate/young_qdim.py</code> (whose <code>qint</code> is the <strong>symmetric</strong>
+<code>(q^k − q^-k)/(q − 1/q)</code>, which is the convention that matters here):</p>
+<pre><code>sum_lambda dq^2 / [3]_q!  at q=2  =  22/35      &#x3C;- exactly this bean's recorded value
+</code></pre>
+<p>My first attempt used the <strong>classical</strong> <code>[m]_q = 1+q+…+q^{m-1}</code> and got <code>11/21</code>,
+which matches nothing here. Switching to the corpus module reproduced <code>22/35</code>
+and only then was anything trusted.</p>
+<h3>🛑 And it turned up TWO errors in AGENTS.md §7aa, both now fixed</h3>
+<p>§7aa pointed at <em>"the Molien <code>f^λ dim_q(λ)</code>, which sums to <code>[n]_q!</code> exactly
+(Lean, sorry-free, all <code>n</code>, all <code>q>1</code>)"</em> — the sentence it uses to justify
+sending <strong>cross-atom consumers</strong> to <code>d_q²/D²</code>. Measured against the Lean:</p>
+<ol>
+<li><strong>It omits a per-partition <code>q^{−κ_λ}</code> factor.</strong> The theorem is
+<code>Σ_λ f^λ · q^{−κ_λ} · dim_q(λ) = [n]_q!</code>, and at <code>n=3</code> it writes the weights
+out as <code>q^{-3}, 1, q^{3}</code> on <code>[3], [2,1], [1³]</code>. Verified symbolically:
+<strong>with</strong> the factor <code>LHS − RHS</code> simplifies to <strong>0</strong>; <strong>without</strong> it — as
+§7aa stated — the ratio is <strong>8/15 at <code>q = 2</code></strong>. So the identity as written
+in AGENTS.md was simply false, which is why my own first check of it failed.</li>
+<li><strong>It is not proved for all <code>n</code>.</strong> The file has three separate explicit
+theorems <code>molien_qanalogue_n2</code> / <code>_n3</code> / <code>_n4</code>, each a written-out finite sum
+rather than a <code>Finset.sum</code>. The general-<code>n</code> case is <strong>open</strong> and the file
+says what is missing — <em>"the graded decomposition of the coinvariant algebra
+(Chevalley/Steinberg) plus an induction over <code>Finset</code>-many partitions"</em> —
+tracked as bean <code>qou-3quc</code>, <em>"rather than faked with a <code>sorry</code>"</em>.</li>
+</ol>
+<p>Both corrected in AGENTS.md §7aa in the same commit. <code>qou-oots</code>'s open question
+(is <code>dim_q²</code> the right numerator?) is <strong>unaffected</strong> — if anything it is now
+better posed, since its comparator is a three-<code>n</code> result with a <code>q^{−κ}</code> weight
+rather than an all-<code>n</code> identity.</p>
+<p><strong>Status: <code>todo</code> → <code>completed</code>.</strong> The fork is settled, the flag is correct and
+staying, and the reporting defect was fixed a month ago. Nothing here is an
+open conjecture: <code>qou-oots</code> and <code>qou-3quc</code> own what remains open.</p>
+
+</section>
+</body>
+</html>

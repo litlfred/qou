@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 orphan QA sidecars: one block missing its .ts, four with no block at all (qou-efzm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-efzm",
+  "dcterms:title": "5 orphan QA sidecars: one block missing its .ts, four with no block at all",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T17:51:01Z",
+  "dcterms:modified": "2026-08-30T02:37:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-efzm--5-orphan-qa-sidecars-one-block-missing-its-ts-four.md"
+  },
+  "dcterms:description": "Exposed by the 236-block pin-bump sweep on PR #5561 (they were its only two\n`qa-sweep` failures). **Pre-existing; neither is caused by the pin bump.**\n\n## 1. A block with no manifest\n\n    content/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling\n      .md        present\n      .qa.json   present\n      .ts        MISSING\n\n`qa-sweep` exits 2 with `root not found` — a block is identified by its `.ts`,\nso this one cannot be swept, and its sidecar can never be refreshed. The error\nis a path check that runs before any checker logic, so it fails identically at\nthe old pin (inferred from the error's nature, not tested — verifying would have\nmeant moving the platform clone mid-sweep).\n\nEither the `.ts` was deleted and the `.md`/`.qa.json` left behind, or it was\nnever written. Someone who knows the block should decide which.\n\n## 2. Four sidecars with no block at all\n\nNeither `.ts` nor `.md` exists for:\n\n    bach2013-double-slit/section-title-audit.qa.json\n    fred2005-formal-groups/section-title-audit.qa.json\n    unital-groebner-bases/section-title-audit.qa.json\n    visualizer/section-title-audit.qa.json\n\nSame stem in four different papers, which suggests a tool once wrote a\n`section-title-audit` sidecar per paper and the producing block was later removed\n(or never was a block).\n\n## Why it matters, mildly\n\nThese are invisible to every staleness measure that starts from a block and looks\nfor its sidecar — the 3616-sidecar / 376-stale / 51-really-stale figures on\n`qou-zjfs` all count *from* the sidecar side and so include the 4 orphans in the\ndenominator. Small, but it means \"N sidecars\" is not \"N blocks\".\n\nNot urgent. The fix is a decision (restore the `.ts` vs delete the leftovers),\nnot a sweep.\n\n## Resolved 2026-08-24 — and item 2 was misdiagnosed\n\n### Item 1 — fixed on `main`, not by me\n\n`content/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.ts`\nnow exists. Someone wrote the manifest rather than deleting the leftovers,\nwhich was the right call — the `.md` was live content.\n\n### Item 2 — NOT orphans. They were never blocks.\n\nThis bean guessed: *\"a tool once wrote a `section-title-audit` sidecar per\npaper and the producing block was later removed (or never was a block).\"* The\nfile shape settles it, and the guess was wrong in the way that matters.\n\nA block sidecar opens `{\"$schema\": \"block-qa/v1\", \"label\": …, \"kind\": …,\n\"paths\": …}`. These open:\n\n```json\n{ \"criterion\": \"voice-section-title-coherence\", \"paper\": \"visualizer\",\n  \"chapters\": { \"overview\": { \"manifest_hash\": …, \"machine\": { … } } } }\n```\n\nKeyed by **paper and chapter**, with no `$schema` and no block anywhere in the\nshape. And they are **live**: the producer is\n`folio-assistant/content/pipeline/qa-section-title-audit.ts`, with entries in\n`qa-criteria-registry.ts` and the `local/one-voice-audit` skill behind it.\n\nSo the remedy the error message advises — *\"delete the sidecar (git history\nkeeps it)\"* — would have destroyed live audit state that the tool rewrites on\nits next run. Had I executed this bean as written, that is what I would have\ndone.\n\n### What was actually fixed\n\n`folio-assistant@8835ee6`: `no-orphan-sidecar` now discriminates on the block\nsidecar's own `$schema` (`isBlockSidecar`), so a paper-level artefact sharing\nthe `.qa.json` extension is not read as an orphaned block.\n\nUnparseable returns **true** on purpose — a corrupt sidecar should be\nreported, and treating unreadable as \"not a block's\" would let a real orphan\nhide behind a truncated write.\n\nThree tests; two fail against the unfixed checker, verified by stashing the fix\nrather than assumed. The third pins the failure direction of the helper.\n\n### Why these escaped notice\n\nThe check is **non-recursive** and these live at the paper root, not in a\nchapter dir — so they were never flagged, only counted. That is luck rather\nthan design, and it is why the bean's \"invisible to block-first measures but\npresent in sidecar-first denominators\" framing was right about the *symptom*\nwhile wrong about the *cause*.\n\n## Corrected + partly closed 2026-08-29\n\n**This bean named the wrong block.** `mass-theory/q-clt-jsj-mass-scaling` **gained its `.ts`** in\n`6d4bb17ccc` (\"restore two manifests the bulk import dropped\") — fixed by a sibling. The surviving\n`.md`-without-`.ts` case is `lean/AUDIT-REPORT`, which I dismissed at the time as a stray\nnon-block path; it is the same orphan class.\n\nRemaining: 4 × `*/section-title-audit` (neither sibling) + `lean/AUDIT-REPORT`. See [docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md](docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md) §4.\n\n\n## Resolved 2026-08-30 — 4 deleted, 1 deliberately kept\n\nOwner instruction: delete the orphan sidecars. Done for **4 of 5**; the fifth is not an\norphan and deleting it would have destroyed data.\n\n**Deleted (4)** — `*/section-title-audit.qa.json` in `bach2013-double-slit`,\n`fred2005-formal-groups`, `unital-groebner-bases`, `visualizer`. Neither a `.ts` nor an\n`.md` sibling, and **0 criteria each** — empty files with no block behind them.\n\n**KEPT: `quantum-observable-universe/lean/AUDIT-REPORT.qa.json`.** It is not in the same\nclass. It has an `.md` sibling (a Lean formalization audit report), and it carries **10\ncriteria, every one an agent/human verdict**, including a substantive\n`trap-superlative` **fail** with cited evidence. Deleting it destroys 10 adjudications\nthat only an agent can produce and that the sidecar system exists to preserve.\n\nIts actual defect is narrower than 'orphan': a `.md` with no `.ts` manifest, so\n`qa-sweep` reports `root not found` for it. Two honest dispositions, neither taken here:\ngive it a `.ts`, or accept that a working audit document under `lean/` is not a content\nblock and should not have acquired a sidecar. Owner call."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-efzm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>5 orphan QA sidecars: one block missing its .ts, four with no block at all</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-efzm--5-orphan-qa-sidecars-one-block-missing-its-ts-four.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-efzm--5-orphan-qa-sidecars-one-block-missing-its-ts-four.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-efzm</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T17:51:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T02:37:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Exposed by the 236-block pin-bump sweep on PR #5561 (they were its only two
+<code>qa-sweep</code> failures). <strong>Pre-existing; neither is caused by the pin bump.</strong></p>
+<h2>1. A block with no manifest</h2>
+<pre><code>content/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling
+  .md        present
+  .qa.json   present
+  .ts        MISSING
+</code></pre>
+<p><code>qa-sweep</code> exits 2 with <code>root not found</code> — a block is identified by its <code>.ts</code>,
+so this one cannot be swept, and its sidecar can never be refreshed. The error
+is a path check that runs before any checker logic, so it fails identically at
+the old pin (inferred from the error's nature, not tested — verifying would have
+meant moving the platform clone mid-sweep).</p>
+<p>Either the <code>.ts</code> was deleted and the <code>.md</code>/<code>.qa.json</code> left behind, or it was
+never written. Someone who knows the block should decide which.</p>
+<h2>2. Four sidecars with no block at all</h2>
+<p>Neither <code>.ts</code> nor <code>.md</code> exists for:</p>
+<pre><code>bach2013-double-slit/section-title-audit.qa.json
+fred2005-formal-groups/section-title-audit.qa.json
+unital-groebner-bases/section-title-audit.qa.json
+visualizer/section-title-audit.qa.json
+</code></pre>
+<p>Same stem in four different papers, which suggests a tool once wrote a
+<code>section-title-audit</code> sidecar per paper and the producing block was later removed
+(or never was a block).</p>
+<h2>Why it matters, mildly</h2>
+<p>These are invisible to every staleness measure that starts from a block and looks
+for its sidecar — the 3616-sidecar / 376-stale / 51-really-stale figures on
+<code>qou-zjfs</code> all count <em>from</em> the sidecar side and so include the 4 orphans in the
+denominator. Small, but it means "N sidecars" is not "N blocks".</p>
+<p>Not urgent. The fix is a decision (restore the <code>.ts</code> vs delete the leftovers),
+not a sweep.</p>
+<h2>Resolved 2026-08-24 — and item 2 was misdiagnosed</h2>
+<h3>Item 1 — fixed on <code>main</code>, not by me</h3>
+<p><code>content/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.ts</code>
+now exists. Someone wrote the manifest rather than deleting the leftovers,
+which was the right call — the <code>.md</code> was live content.</p>
+<h3>Item 2 — NOT orphans. They were never blocks.</h3>
+<p>This bean guessed: <em>"a tool once wrote a <code>section-title-audit</code> sidecar per
+paper and the producing block was later removed (or never was a block)."</em> The
+file shape settles it, and the guess was wrong in the way that matters.</p>
+<p>A block sidecar opens <code>{"$schema": "block-qa/v1", "label": …, "kind": …, "paths": …}</code>. These open:</p>
+<pre><code class="language-json">{ "criterion": "voice-section-title-coherence", "paper": "visualizer",
+  "chapters": { "overview": { "manifest_hash": …, "machine": { … } } } }
+</code></pre>
+<p>Keyed by <strong>paper and chapter</strong>, with no <code>$schema</code> and no block anywhere in the
+shape. And they are <strong>live</strong>: the producer is
+<code>folio-assistant/content/pipeline/qa-section-title-audit.ts</code>, with entries in
+<code>qa-criteria-registry.ts</code> and the <code>local/one-voice-audit</code> skill behind it.</p>
+<p>So the remedy the error message advises — <em>"delete the sidecar (git history
+keeps it)"</em> — would have destroyed live audit state that the tool rewrites on
+its next run. Had I executed this bean as written, that is what I would have
+done.</p>
+<h3>What was actually fixed</h3>
+<p><code>folio-assistant@8835ee6</code>: <code>no-orphan-sidecar</code> now discriminates on the block
+sidecar's own <code>$schema</code> (<code>isBlockSidecar</code>), so a paper-level artefact sharing
+the <code>.qa.json</code> extension is not read as an orphaned block.</p>
+<p>Unparseable returns <strong>true</strong> on purpose — a corrupt sidecar should be
+reported, and treating unreadable as "not a block's" would let a real orphan
+hide behind a truncated write.</p>
+<p>Three tests; two fail against the unfixed checker, verified by stashing the fix
+rather than assumed. The third pins the failure direction of the helper.</p>
+<h3>Why these escaped notice</h3>
+<p>The check is <strong>non-recursive</strong> and these live at the paper root, not in a
+chapter dir — so they were never flagged, only counted. That is luck rather
+than design, and it is why the bean's "invisible to block-first measures but
+present in sidecar-first denominators" framing was right about the <em>symptom</em>
+while wrong about the <em>cause</em>.</p>
+<h2>Corrected + partly closed 2026-08-29</h2>
+<p><strong>This bean named the wrong block.</strong> <code>mass-theory/q-clt-jsj-mass-scaling</code> <strong>gained its <code>.ts</code></strong> in
+<code>6d4bb17ccc</code> ("restore two manifests the bulk import dropped") — fixed by a sibling. The surviving
+<code>.md</code>-without-<code>.ts</code> case is <code>lean/AUDIT-REPORT</code>, which I dismissed at the time as a stray
+non-block path; it is the same orphan class.</p>
+<p>Remaining: 4 × <code>*/section-title-audit</code> (neither sibling) + <code>lean/AUDIT-REPORT</code>. See <a href="docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md">docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md</a> §4.</p>
+<h2>Resolved 2026-08-30 — 4 deleted, 1 deliberately kept</h2>
+<p>Owner instruction: delete the orphan sidecars. Done for <strong>4 of 5</strong>; the fifth is not an
+orphan and deleting it would have destroyed data.</p>
+<p><strong>Deleted (4)</strong> — <code>*/section-title-audit.qa.json</code> in <code>bach2013-double-slit</code>,
+<code>fred2005-formal-groups</code>, <code>unital-groebner-bases</code>, <code>visualizer</code>. Neither a <code>.ts</code> nor an
+<code>.md</code> sibling, and <strong>0 criteria each</strong> — empty files with no block behind them.</p>
+<p><strong>KEPT: <code>quantum-observable-universe/lean/AUDIT-REPORT.qa.json</code>.</strong> It is not in the same
+class. It has an <code>.md</code> sibling (a Lean formalization audit report), and it carries <strong>10
+criteria, every one an agent/human verdict</strong>, including a substantive
+<code>trap-superlative</code> <strong>fail</strong> with cited evidence. Deleting it destroys 10 adjudications
+that only an agent can produce and that the sidecar system exists to preserve.</p>
+<p>Its actual defect is narrower than 'orphan': a <code>.md</code> with no <code>.ts</code> manifest, so
+<code>qa-sweep</code> reports <code>root not found</code> for it. Two honest dispositions, neither taken here:
+give it a <code>.ts</code>, or accept that a working audit document under <code>lean/</code> is not a content
+block and should not have acquired a sidecar. Owner call.</p>
+
+</section>
+</body>
+</html>

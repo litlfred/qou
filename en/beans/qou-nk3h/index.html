@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>term4 Frobenius co-Casimir reads a witness that has NEVER existed — two producers silently fall back to a constant (qou-nk3h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nk3h",
+  "dcterms:title": "term4 Frobenius co-Casimir reads a witness that has NEVER existed — two producers silently fall back to a constant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T16:53:01Z",
+  "dcterms:modified": "2026-08-26T17:16:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk3h--term4-frobenius-co-casimir-reads-a-witness-that-ha.md"
+  },
+  "dcterms:description": "Found 2026-08-26 while answering \"are the low-isotope dashboard's witnesses\nupdated?\". Not the question that was asked, and worse than the answer.\n\n## The finding\n\n`computations/probe-term4-conventions.witness.json` **has never existed in this\nrepository**, and **no producer in the tree writes it.**\n\n    git log --oneline --diff-filter=AD --all -- '*probe-term4-conventions*'\n    (empty)\n\nTwo producers read it, with an identical loader that swallows the failure twice:\n\n    computations/unified_low_isotope_predictor.py:88   _load_sigma_3A\n    computations/mass_formula_6term.py:73             _load_sigma_3A_table\n\n        if not path.exists():\n            return {}\n        try:\n            ...\n        except Exception:\n            return {}\n\nNo warning on either path. A third file, `rho_k_h3a_co_casimir.py:4`, cites the\nsame witness in a source comment as its data source.\n\n## What it costs\n\nIn `unified_low_isotope_predictor`, `term4_frobenius` is documented as\n*\"m_e · Σ_{λ⊢3A} 1/dim_q(λ), per prop:frobenius-codim-universal\"* with\n*\"Coverage: witness covers A ∈ {1..7} exactly\"*. With the table empty it takes\nits `A >= 8` fallback for **every** isotope, so T4 is the constant\n`m_e · 2.05 = 1.0475 MeV` from D to 16O. That is visible in the producer's own\noutput and nobody had looked:\n\n    sym   A        T1        T4        T5    T6       k>=3   Δshell\n    D     2    3.1857    1.0475    0.0000  0.00 -261785.13   0.0435\n    T     3    2.1264    1.0475    8.7501  0.00 -340659.01   0.0435\n    3He   3    2.5104    1.0475    8.2429  0.00      0.0000  0.0435\n    4He   4    0.0000    1.0475   22.5467  0.00      0.0000  0.0435\n\nThe docstring describes an algebraic per-3A trace; the code returns a literal.\n\n## Fixed here (the guard), NOT fixed here (the table)\n\nBoth loaders now warn on stderr and name this bean; `unified_low_isotope_\npredictor` also records `_SIGMA_3A_UNAVAILABLE`, and its `term4_frobenius`\nfallback comment says plainly that it is taken for every A. The docstrings that\nclaimed coverage are corrected.\n\n**The table is deliberately not reconstructed.** `Σ_{λ⊢3A} 1/dim_q(λ)` is\ncomputable — but there are **ten LIVE `dim_q` implementations** under\n`computations/` with differing signatures (`phase5/phase5_n8_dim_q_table.py`,\n`delta_lambda_empirical_tabulation.dim_q_at_q0`, `term7_chi5_basis.dim_q`,\n`chirality_avg_content_atomic.dim_q`, four under `deltalambda/`, ...), so\nbuilding it is a **choice among conventions**, not a computation. Picking one\nsilently is the same failure as the one being fixed. Whoever takes this should\nname the implementation and say why.\n\n**Correction to my own first pass, recorded because it is the same error class:**\nI initially reported that every `dim_q` was deprecated and concluded the\nmachinery was gone. That came from reading `head -8` of a grep whose output\nhappened to sort `_deprecated/` first. Ten live ones exist. Truncated view,\nconfident conclusion — check the whole listing.\n\n## Also fixed in the same commit (small, same file)\n\n- `import numpy as np` with **zero** `np.` uses, and the witness declaring\n  `engine=\"python+numpy\"`. Removed the import; engine is now `python+mpmath`.\n- `term4_frobenius` returned a Python float literal `2.05`; now `mp.mpf(\"2.05\")`.\n  This is the NO-FLOAT64 discipline at the one site the fix touched — it does\n  **not** address the producer's other 70 raw-float64 payload fields, which are\n  `qou-syit`.\n\n## Not in scope\n\nWhether `B_pred_MeV = -261780` for deuterium means anything. It does not, but\nthat is the producer's physics, and the k>=3 tail rather than term 4.\n\n\n## RESOLVED 2026-08-26 — the table is built, and the convention was measured not chosen\n\n`computations/probe_term4_conventions.py` now produces\n`probe-term4-conventions.witness.json`, and both consumers read it. T4 in\n`unified_low_isotope_predictor` varies with A again — 1.6363 / 1.2999 / 1.1507\n/ 1.0670 / 1.0526 MeV at A = 2,3,4,6,7 — instead of the flat 1.0475.\n\n### The convention decision I said needed the owner: it did not\n\nI wrote in the guard commit that reconstructing the table was \"a choice among\nconventions, not a computation\". That was the right caution and the wrong\nconclusion. Measured, two axes are genuinely free and both move the answer:\n\n| axis | option A | option B | Σ at A=7 |\n|---|---|---|---|\n| q-integer | balanced `(q^h−q^-h)/(q−q^-1)` | unbalanced `(q^h−1)/(q−1)` | **2.0599** vs 2.0337 |\n| row cap | all λ ⊢ 3A | ≤ 6 rows | **2.0599** vs 1.0299 |\n\nThe row cap is a factor of 2, because capping removes the column partition\n`(1^{3A})`, which contributes exactly 1.\n\nThree facts already in the corpus pin both axes, so nothing was selected here.\nEach is a passing assertion in the witness:\n\n1. **The consumer's own docstring.** It quotes *\"at A=7 the actual value is\n   2.060, at A=6 it is 2.088\"*. Balanced/uncapped gives **2.0599** and\n   **2.0881**. Unbalanced gives 2.0337/2.0506; the 6-row cap gives\n   1.0299/1.0440. Neither of the other three combinations produces the quoted\n   pair.\n2. **The legacy constant.** `FROB_N3 = m_e·(2 + 1/[2]_q)` with balanced\n   `[2]_q = q + q⁻¹` is `2.4972905456049155559958…`, and the table's `n=3`\n   entry is `2.4972905456049155559958…` — every digit computed, an independent\n   corpus object landing on the A = 1 case.\n3. **The extreme blocks.** `dim_q((n)) = dim_q((1ⁿ)) = 1` (a single row's hooks\n   are exactly n, n−1, …, 1, so the hook product *is* `[n]_q!` — convention\n   free), so Σ → 2 from above. That is the behaviour the fallback constant 2.05\n   was estimating, and A = 8 measures 2.0419, still decreasing.\n\nThe lesson generalises: *\"this needs a convention decision\"* was itself a\nmeasurable claim, and measuring it collapsed the option space to one. Do the\nmeasurement before escalating.\n\n### The table\n\n    A   n=3A    #λ    Σ 1/dim_q at q₀\n    1      3     3    2.497290545604915556\n    2      6    11    3.202134001221746245\n    3      9    30    2.543883846981462374\n    4     12    77    2.251934048039022824\n    5     15   176    2.137440963561643627\n    6     18   385    2.088090699685484443\n    7     21   792    2.059888298036941438\n    8     24  1575    2.041868785885538295\n\nParameter-free: a finite combinatorial sum at the substrate q₀ (proton pin), no\nexperimental input. mpmath at 60 dps, serialised as 50-digit strings.\n\n### Two precision defects fixed on the way in\n\n- **`mass_formula_6term` parsed the table with `float(val)`.** Harmless while\n  the table was absent; a real 50-digit → float64 truncation the moment it\n  exists. Both loaders now go through `_mpf_from_witness_value`, which parses a\n  string and **refuses a JSON number** rather than wrapping the loss in an mpf\n  — `mp.mpf(str(<float>))` is the laundering pattern the precision gates flag,\n  and writing it would have been the easy wrong fix.\n- **My own assertion bounds were float literals.** The raw-float64 ratchet\n  caught 12 fields (`expected`/`tolerance`) on the first run of the new\n  producer. Carried as `mp.mpf` instead.\n\nDisplay-only `float()` casts were added at five f-string sites across the two\nconsumers, which now receive mpf where they used to receive float. Arithmetic\nstays mpf; AGENTS.md permits the cast inside an f-string.\n\n### Verification\n\nBoth consumers exit 0 with the table wired and no warning.\n`scripts/precision-gates.sh --changed`: **all blocking gates green, exit 0**,\nbefore and after.\n\n### Explicitly NOT claimed\n\n**This does not make the predictor's physics right.** `B_pred(D)` is still\n−261780 MeV — the k≥3 tail, not term 4. And ⁶Li now lands at **+0.00 %**\n(31.9946 vs 31.9940 AME), which is **not** a result: in a predictor that misses\ndeuterium by 10⁷ %, one isotope landing on target is noise finding a target, and\nits T1 is 0.0000 there. Do not quote it. The predictor's stale witness\n(`qou-syit`) is now *more* stale, and still cannot be refreshed until its 70\nraw-float64 payload fields are fixed at the producer."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-nk3h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>term4 Frobenius co-Casimir reads a witness that has NEVER existed — two producers silently fall back to a constant</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk3h--term4-frobenius-co-casimir-reads-a-witness-that-ha.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nk3h--term4-frobenius-co-casimir-reads-a-witness-that-ha.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nk3h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T16:53:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T17:16:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-26 while answering "are the low-isotope dashboard's witnesses
+updated?". Not the question that was asked, and worse than the answer.</p>
+<h2>The finding</h2>
+<p><code>computations/probe-term4-conventions.witness.json</code> <strong>has never existed in this
+repository</strong>, and <strong>no producer in the tree writes it.</strong></p>
+<pre><code>git log --oneline --diff-filter=AD --all -- '*probe-term4-conventions*'
+(empty)
+</code></pre>
+<p>Two producers read it, with an identical loader that swallows the failure twice:</p>
+<pre><code>computations/unified_low_isotope_predictor.py:88   _load_sigma_3A
+computations/mass_formula_6term.py:73             _load_sigma_3A_table
+
+    if not path.exists():
+        return {}
+    try:
+        ...
+    except Exception:
+        return {}
+</code></pre>
+<p>No warning on either path. A third file, <code>rho_k_h3a_co_casimir.py:4</code>, cites the
+same witness in a source comment as its data source.</p>
+<h2>What it costs</h2>
+<p>In <code>unified_low_isotope_predictor</code>, <code>term4_frobenius</code> is documented as
+<em>"m_e · Σ_{λ⊢3A} 1/dim_q(λ), per prop:frobenius-codim-universal"</em> with
+<em>"Coverage: witness covers A ∈ {1..7} exactly"</em>. With the table empty it takes
+its <code>A >= 8</code> fallback for <strong>every</strong> isotope, so T4 is the constant
+<code>m_e · 2.05 = 1.0475 MeV</code> from D to 16O. That is visible in the producer's own
+output and nobody had looked:</p>
+<pre><code>sym   A        T1        T4        T5    T6       k>=3   Δshell
+D     2    3.1857    1.0475    0.0000  0.00 -261785.13   0.0435
+T     3    2.1264    1.0475    8.7501  0.00 -340659.01   0.0435
+3He   3    2.5104    1.0475    8.2429  0.00      0.0000  0.0435
+4He   4    0.0000    1.0475   22.5467  0.00      0.0000  0.0435
+</code></pre>
+<p>The docstring describes an algebraic per-3A trace; the code returns a literal.</p>
+<h2>Fixed here (the guard), NOT fixed here (the table)</h2>
+<p>Both loaders now warn on stderr and name this bean; <code>unified_low_isotope_ predictor</code> also records <code>_SIGMA_3A_UNAVAILABLE</code>, and its <code>term4_frobenius</code>
+fallback comment says plainly that it is taken for every A. The docstrings that
+claimed coverage are corrected.</p>
+<p><strong>The table is deliberately not reconstructed.</strong> <code>Σ_{λ⊢3A} 1/dim_q(λ)</code> is
+computable — but there are <strong>ten LIVE <code>dim_q</code> implementations</strong> under
+<code>computations/</code> with differing signatures (<code>phase5/phase5_n8_dim_q_table.py</code>,
+<code>delta_lambda_empirical_tabulation.dim_q_at_q0</code>, <code>term7_chi5_basis.dim_q</code>,
+<code>chirality_avg_content_atomic.dim_q</code>, four under <code>deltalambda/</code>, ...), so
+building it is a <strong>choice among conventions</strong>, not a computation. Picking one
+silently is the same failure as the one being fixed. Whoever takes this should
+name the implementation and say why.</p>
+<p><strong>Correction to my own first pass, recorded because it is the same error class:</strong>
+I initially reported that every <code>dim_q</code> was deprecated and concluded the
+machinery was gone. That came from reading <code>head -8</code> of a grep whose output
+happened to sort <code>_deprecated/</code> first. Ten live ones exist. Truncated view,
+confident conclusion — check the whole listing.</p>
+<h2>Also fixed in the same commit (small, same file)</h2>
+<ul>
+<li><code>import numpy as np</code> with <strong>zero</strong> <code>np.</code> uses, and the witness declaring
+<code>engine="python+numpy"</code>. Removed the import; engine is now <code>python+mpmath</code>.</li>
+<li><code>term4_frobenius</code> returned a Python float literal <code>2.05</code>; now <code>mp.mpf("2.05")</code>.
+This is the NO-FLOAT64 discipline at the one site the fix touched — it does
+<strong>not</strong> address the producer's other 70 raw-float64 payload fields, which are
+<code>qou-syit</code>.</li>
+</ul>
+<h2>Not in scope</h2>
+<p>Whether <code>B_pred_MeV = -261780</code> for deuterium means anything. It does not, but
+that is the producer's physics, and the k>=3 tail rather than term 4.</p>
+<h2>RESOLVED 2026-08-26 — the table is built, and the convention was measured not chosen</h2>
+<p><code>computations/probe_term4_conventions.py</code> now produces
+<code>probe-term4-conventions.witness.json</code>, and both consumers read it. T4 in
+<code>unified_low_isotope_predictor</code> varies with A again — 1.6363 / 1.2999 / 1.1507
+/ 1.0670 / 1.0526 MeV at A = 2,3,4,6,7 — instead of the flat 1.0475.</p>
+<h3>The convention decision I said needed the owner: it did not</h3>
+<p>I wrote in the guard commit that reconstructing the table was "a choice among
+conventions, not a computation". That was the right caution and the wrong
+conclusion. Measured, two axes are genuinely free and both move the answer:</p>
+<table>
+<thead>
+<tr>
+<th>axis</th>
+<th>option A</th>
+<th>option B</th>
+<th>Σ at A=7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>q-integer</td>
+<td>balanced <code>(q^h−q^-h)/(q−q^-1)</code></td>
+<td>unbalanced <code>(q^h−1)/(q−1)</code></td>
+<td><strong>2.0599</strong> vs 2.0337</td>
+</tr>
+<tr>
+<td>row cap</td>
+<td>all λ ⊢ 3A</td>
+<td>≤ 6 rows</td>
+<td><strong>2.0599</strong> vs 1.0299</td>
+</tr>
+</tbody>
+</table>
+<p>The row cap is a factor of 2, because capping removes the column partition
+<code>(1^{3A})</code>, which contributes exactly 1.</p>
+<p>Three facts already in the corpus pin both axes, so nothing was selected here.
+Each is a passing assertion in the witness:</p>
+<ol>
+<li><strong>The consumer's own docstring.</strong> It quotes <em>"at A=7 the actual value is
+2.060, at A=6 it is 2.088"</em>. Balanced/uncapped gives <strong>2.0599</strong> and
+<strong>2.0881</strong>. Unbalanced gives 2.0337/2.0506; the 6-row cap gives
+1.0299/1.0440. Neither of the other three combinations produces the quoted
+pair.</li>
+<li><strong>The legacy constant.</strong> <code>FROB_N3 = m_e·(2 + 1/[2]_q)</code> with balanced
+<code>[2]_q = q + q⁻¹</code> is <code>2.4972905456049155559958…</code>, and the table's <code>n=3</code>
+entry is <code>2.4972905456049155559958…</code> — every digit computed, an independent
+corpus object landing on the A = 1 case.</li>
+<li><strong>The extreme blocks.</strong> <code>dim_q((n)) = dim_q((1ⁿ)) = 1</code> (a single row's hooks
+are exactly n, n−1, …, 1, so the hook product <em>is</em> <code>[n]_q!</code> — convention
+free), so Σ → 2 from above. That is the behaviour the fallback constant 2.05
+was estimating, and A = 8 measures 2.0419, still decreasing.</li>
+</ol>
+<p>The lesson generalises: <em>"this needs a convention decision"</em> was itself a
+measurable claim, and measuring it collapsed the option space to one. Do the
+measurement before escalating.</p>
+<h3>The table</h3>
+<pre><code>A   n=3A    #λ    Σ 1/dim_q at q₀
+1      3     3    2.497290545604915556
+2      6    11    3.202134001221746245
+3      9    30    2.543883846981462374
+4     12    77    2.251934048039022824
+5     15   176    2.137440963561643627
+6     18   385    2.088090699685484443
+7     21   792    2.059888298036941438
+8     24  1575    2.041868785885538295
+</code></pre>
+<p>Parameter-free: a finite combinatorial sum at the substrate q₀ (proton pin), no
+experimental input. mpmath at 60 dps, serialised as 50-digit strings.</p>
+<h3>Two precision defects fixed on the way in</h3>
+<ul>
+<li><strong><code>mass_formula_6term</code> parsed the table with <code>float(val)</code>.</strong> Harmless while
+the table was absent; a real 50-digit → float64 truncation the moment it
+exists. Both loaders now go through <code>_mpf_from_witness_value</code>, which parses a
+string and <strong>refuses a JSON number</strong> rather than wrapping the loss in an mpf
+— <code>mp.mpf(str(&#x3C;float>))</code> is the laundering pattern the precision gates flag,
+and writing it would have been the easy wrong fix.</li>
+<li><strong>My own assertion bounds were float literals.</strong> The raw-float64 ratchet
+caught 12 fields (<code>expected</code>/<code>tolerance</code>) on the first run of the new
+producer. Carried as <code>mp.mpf</code> instead.</li>
+</ul>
+<p>Display-only <code>float()</code> casts were added at five f-string sites across the two
+consumers, which now receive mpf where they used to receive float. Arithmetic
+stays mpf; AGENTS.md permits the cast inside an f-string.</p>
+<h3>Verification</h3>
+<p>Both consumers exit 0 with the table wired and no warning.
+<code>scripts/precision-gates.sh --changed</code>: <strong>all blocking gates green, exit 0</strong>,
+before and after.</p>
+<h3>Explicitly NOT claimed</h3>
+<p><strong>This does not make the predictor's physics right.</strong> <code>B_pred(D)</code> is still
+−261780 MeV — the k≥3 tail, not term 4. And ⁶Li now lands at <strong>+0.00 %</strong>
+(31.9946 vs 31.9940 AME), which is <strong>not</strong> a result: in a predictor that misses
+deuterium by 10⁷ %, one isotope landing on target is noise finding a target, and
+its T1 is 0.0000 there. Do not quote it. The predictor's stale witness
+(<code>qou-syit</code>) is now <em>more</em> stale, and still cannot be refreshed until its 70
+raw-float64 payload fields are fixed at the producer.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6th truncated-muon q0: clarabel_certify.rs:149 q_str=1.10998 feeds Stern-Brocot rationalisation (BLOCKED: no gfortran here) (qou-hihk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hihk",
+  "dcterms:title": "6th truncated-muon q0: clarabel_certify.rs:149 q_str=1.10998 feeds Stern-Brocot rationalisation (BLOCKED: no gfortran here)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T21:19:18Z",
+  "dcterms:modified": "2026-08-21T21:27:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hihk--6th-truncated-muon-q0-clarabel-certifyrs149-q-str1.md"
+  },
+  "dcterms:description": "FOUND 2026-08-19 during the PR #5344 rebase, by grepping the truncated\nspelling across ALL bins rather than the five the gram::Q_0 scope note named.\n\nSITE. tools/hecke-engine/src/bin/clarabel_certify.rs:149\n\n    let q_str = \"1.10998\";\n    let q_max = 10_000_u64;\n    let report = tighten_solution(&solver.solution, 3, q_str, q_max);\n\nThis is a SIXTH truncated-muon anchor, missed by both the qou-8q0u round-1\naudit (which grepped only the full-precision spelling) and the corrected\ngram::Q_0 scope note (which enumerated five bins). 1277 ppb off the proton\nanchor.\n\nWHY IT IS NOT FIXED IN #5344. The site takes a STRING, not an f64, because it\nfeeds a Stern-Brocot rationalisation of the SDP dual (q_max = 10_000). So the\nreplacement is not gram::Q_0 but the 50-dps decimal string\ncolor_weight::convergence::Q0_50DPS\n= \"1.1099785827513808075916690956107688798744991218736\".\n\nThat substitution is NOT safe to make blind: Stern-Brocot returns the best\nrational approximation under a denominator cap, so changing the input digits\nchanges WHICH rational the dual is tightened to, and hence the certificate.\nThe gram::Q_0 scope note requires each site have \"its output re-verified\nrather than a blind substitution\", and here that re-verification cannot be\nrun in this sandbox:\n\n    cargo build --bin clarabel-certify --features clarabel-sdp\n      -> netlib-src v0.8.0 build fails: \"No CMAKE_Fortran_COMPILER could be\n         found\"; gfortran and f77 are both absent (make + cmake are present).\n\nSo the binary can be neither built nor run here, before or after. Changing it\nwould be exactly the blind substitution the discipline forbids.\n\nTO CLOSE. On a host with gfortran: capture the certificate output before, swap\nq_str to Q0_50DPS, capture after, and report which rationals moved and whether\nany PSD block''s min_diag or max_denom_bits changed. If the tightened rationals\nare unchanged at q_max = 10_000, say so -- that is the useful result either way.\n\nALSO NOTE. v9.rs:802 and v9.rs:888 already carry \"WAS the 5-significant-digit\nliteral 1.10998\" comments, i.e. a sibling fixed those two independently. The\ntruncated spelling has now bitten three separate audits; grep BOTH spellings.\n\n\nFIXED 2026-08-21, and the blocker was liftable after all.\n\nBLOCKER LIFTED: gfortran was simply installable (apt-get install -y gfortran ->\nGNU Fortran 13.3.0). The bean recorded 'cannot be run in this sandbox' because\nnetlib-src failed for want of a Fortran compiler; I had not tried installing one.\nWith it, clarabel-certify builds under --features clarabel-sdp and runs.\n\nFIX: clarabel_certify.rs:149 q_str '1.10998' -> the canonical 50-dps proton pin\n'1.1099785827513808075916690956107688798744991218736'.\n\nOUTPUT RE-VERIFIED as the gram::Q_0 scope note requires -- not a blind\nsubstitution. Built and ran the certificate before and after:\n\n    THE OUTPUT IS BYTE-IDENTICAL.\n\nThat is the useful result this bean asked for either way. Why: the Stern-Brocot\nrationalisation runs at q_max = 10000 and the one tightened block is d=2 with\nmax_denom_bits=1 -- a rational of denominator ~2. A 1277 ppb shift in q does not\nmove it. alpha* = 1.0000000000, Sturm-chain PSD verified, aggregate unchanged.\n\nSCOPE: this says the certificate is insensitive to the anchor error AT THIS\nq_max WITH THESE BLOCKS. It does not say the literal did not matter -- it was\nwrong, and is now right. A larger q_max or different blocks could differ."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hihk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>6th truncated-muon q0: clarabel_certify.rs:149 q_str=1.10998 feeds Stern-Brocot rationalisation (BLOCKED: no gfortran here)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hihk--6th-truncated-muon-q0-clarabel-certifyrs149-q-str1.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hihk--6th-truncated-muon-q0-clarabel-certifyrs149-q-str1.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hihk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T21:19:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T21:27:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>FOUND 2026-08-19 during the PR #5344 rebase, by grepping the truncated
+spelling across ALL bins rather than the five the gram::Q_0 scope note named.</p>
+<p>SITE. tools/hecke-engine/src/bin/clarabel_certify.rs:149</p>
+<pre><code>let q_str = "1.10998";
+let q_max = 10_000_u64;
+let report = tighten_solution(&#x26;solver.solution, 3, q_str, q_max);
+</code></pre>
+<p>This is a SIXTH truncated-muon anchor, missed by both the qou-8q0u round-1
+audit (which grepped only the full-precision spelling) and the corrected
+gram::Q_0 scope note (which enumerated five bins). 1277 ppb off the proton
+anchor.</p>
+<p>WHY IT IS NOT FIXED IN #5344. The site takes a STRING, not an f64, because it
+feeds a Stern-Brocot rationalisation of the SDP dual (q_max = 10_000). So the
+replacement is not gram::Q_0 but the 50-dps decimal string
+color_weight::convergence::Q0_50DPS
+= "1.1099785827513808075916690956107688798744991218736".</p>
+<p>That substitution is NOT safe to make blind: Stern-Brocot returns the best
+rational approximation under a denominator cap, so changing the input digits
+changes WHICH rational the dual is tightened to, and hence the certificate.
+The gram::Q_0 scope note requires each site have "its output re-verified
+rather than a blind substitution", and here that re-verification cannot be
+run in this sandbox:</p>
+<pre><code>cargo build --bin clarabel-certify --features clarabel-sdp
+  -> netlib-src v0.8.0 build fails: "No CMAKE_Fortran_COMPILER could be
+     found"; gfortran and f77 are both absent (make + cmake are present).
+</code></pre>
+<p>So the binary can be neither built nor run here, before or after. Changing it
+would be exactly the blind substitution the discipline forbids.</p>
+<p>TO CLOSE. On a host with gfortran: capture the certificate output before, swap
+q_str to Q0_50DPS, capture after, and report which rationals moved and whether
+any PSD block''s min_diag or max_denom_bits changed. If the tightened rationals
+are unchanged at q_max = 10_000, say so -- that is the useful result either way.</p>
+<p>ALSO NOTE. v9.rs:802 and v9.rs:888 already carry "WAS the 5-significant-digit
+literal 1.10998" comments, i.e. a sibling fixed those two independently. The
+truncated spelling has now bitten three separate audits; grep BOTH spellings.</p>
+<p>FIXED 2026-08-21, and the blocker was liftable after all.</p>
+<p>BLOCKER LIFTED: gfortran was simply installable (apt-get install -y gfortran ->
+GNU Fortran 13.3.0). The bean recorded 'cannot be run in this sandbox' because
+netlib-src failed for want of a Fortran compiler; I had not tried installing one.
+With it, clarabel-certify builds under --features clarabel-sdp and runs.</p>
+<p>FIX: clarabel_certify.rs:149 q_str '1.10998' -> the canonical 50-dps proton pin
+'1.1099785827513808075916690956107688798744991218736'.</p>
+<p>OUTPUT RE-VERIFIED as the gram::Q_0 scope note requires -- not a blind
+substitution. Built and ran the certificate before and after:</p>
+<pre><code>THE OUTPUT IS BYTE-IDENTICAL.
+</code></pre>
+<p>That is the useful result this bean asked for either way. Why: the Stern-Brocot
+rationalisation runs at q_max = 10000 and the one tightened block is d=2 with
+max_denom_bits=1 -- a rational of denominator ~2. A 1277 ppb shift in q does not
+move it. alpha* = 1.0000000000, Sturm-chain PSD verified, aggregate unchanged.</p>
+<p>SCOPE: this says the certificate is insensitive to the anchor error AT THIS
+q_max WITH THESE BLOCKS. It does not say the literal did not matter -- it was
+wrong, and is now right. A larger q_max or different blocks could differ.</p>
+
+</section>
+</body>
+</html>

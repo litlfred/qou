@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-alha",
+  "dcterms:title": "Tier A Compute 2: Add Two-Term Borromean V^3 & e_(2,1) Helpers to derived_masses.py, canonical_mass.py, level1-qvalues.py, and free-neutron-decay.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T21:22:35Z",
+  "dcterms:modified": "2026-11-18T21:43:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-alha--tier-a-compute-2-add-two-term-borromean-v3-e-21-he.md"
+  },
+  "dcterms:description": "Implement Tier A non-breaking compute updates from Section 6.2.3, 6.2.4, and 6.2.7 of `docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md`:\n1. `computations/derived_masses.py`:\n   - Add `e_0_scale_hierarchy_matter_mev(q=None)`, `borromean_v3_e21_strong_qcd_diff_mev(q=None, scale='E0_full')`, `borromean_v3_connected_qed_proton_mev(q=None, k_weighted=False)`, `borromean_v3_connected_qed_diff_mev(q=None, weighting='plain')`, and `q_beta_kashiwara_n2_two_term_mev(q=None, weighting='plain')`.\n   - Include in `derivation_summary()` under `two_term_borromean_diagnostics` and export in `__all__`.\n2. `computations/canonical_mass.py`:\n   - Add `proton_qed_self_energy_borromean_mev(k_weighted=False)`, `np_qed_splitting_borromean_conn_mev(weighting='plain')`, and `neutron_mass_two_term_mev(weighting='plain')` with 50-dps fallback.\n3. `computations/level1-qvalues.py` & `computations/free-neutron-decay.py`:\n   - Add additive diagnostic sub-blocks `borromean_v3_two_term_diagnostics` and `two_term_borromean_qed_dressing` to their witness generators and re-verify.\n\n\n\n## Completion Record (2026-11-18)\n- Added 5 two-term Borromean V^3 & e_(2,1) helpers to `computations/derived_masses.py` and 3 accessors to `computations/canonical_mass.py`.\n- Added additive diagnostic blocks to `computations/level1-qvalues.py` (`level1-qvalues.witness.json`) and `computations/free-neutron-decay.py` (`free-neutron-decay.witness.json`).\n- Adversarially audited (`qou-xib5`, `lane-7b4f`): PASS (`0` regressions, 100% formula fidelity at 100 dps)."
+}

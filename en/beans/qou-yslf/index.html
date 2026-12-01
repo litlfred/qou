@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap (qou-yslf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yslf",
+  "dcterms:title": "GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-11-28T22:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-0nr6/",
+      "dcterms:identifier": "qou-0nr6",
+      "dcterms:title": "GAP: Radó triangulation of X/G with branch values as vertices (yslf step 1)"
+    },
+    {
+      "@id": "../qou-gu23/",
+      "dcterms:identifier": "qou-gu23",
+      "dcterms:title": "GAP: monodromy of a branched G-cover as a voltage map (yslf step 2)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yslf--gap-antigravity-g-equivariant-triangulation-of-a-c.md"
+  },
+  "dcterms:description": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The owner ruling of 2026-11-21 says resource-limited work goes to a bean for Antigravity.\n\n**Target.** `QOU.BringsSurface.GenusFourFromEquivariantMap.chi_eq_neg_six_of_equivariant_map` (merged, #8719) starts from a connected combinatorial map (darts D, rotation σ, fixed-point-free involution α) with G-actions. Its hypotheses: the actions commute with σ and α, act freely on edges and faces, and have cyclic vertex stabilisers.\n\n**What to prove.** A compact connected Riemann surface X with a finite group G acting holomorphically carries such a map. More precisely, X has a G-invariant triangulation with every branch point a vertex, and its flag/dart encoding gives (D, σ, α). The map's genus must also equal the topological genus of X.\n\n**Ingredients, none in Mathlib:**\n- Radó's theorem (every Riemann surface is triangulable);\n- the equivariant refinement: lift a triangulation of X/G, with the branch values as vertices, along the branched cover;\n- the identification of the combinatorial χ with the topological one.\n\n**Must not:** use an axiom or class standing in for the triangulation. Until proved, it stays the theorem's starting data.\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Radó plus equivariant refinement is unchanged and still the sole topological gap of M3. Antigravity bean per the 2026-11-21 resource ruling.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-6qbv`: old parent `qou-m3tr` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)\n\nUnchanged. PR #9726's new theorem starts from the same combinatorial map, so Radó plus the equivariant refinement remains the only topological input. Not attempted (Mathlib gap).\n\n\n\n2026-11-27 (branch claude/equivariant-triangulation-2026-11-27): the combinatorial half is proved. MathlibExt/VoltageLift.lean: a dart-free action has cyclic cell stabilisers (cycle_stabilizer_isCyclic); the voltage lift liftPerm is equivariant, free on darts and edges, and its quotient is the base map. BraidKnotOctonion/A5VoltageMapChi.lean: chi_le_neg_six_of_A5_voltage_map needs only face freeness, connectedness and hyperbolicity. What remains is split into  (monodromy as voltages) and  (Radó plus combinatorial chi = analytic chi). Stays open.\n\n\n\nCorrection to the entry above: the two split-out beans are  (monodromy as voltages) and  (Radó plus combinatorial chi = analytic chi).\n\n\n\nCorrection: the split-out beans are qou-gu23 (monodromy as voltages) and qou-0nr6 (Radó plus combinatorial chi = analytic chi).\n\n\n\n2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (qou-0nr6, qou-gu23) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 7 (`d24ec6e1`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`\n- **Branch:** `claude/drain-m3tr-yslf-equivariant-triangulation-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10187 (`EquivariantSurfaceAndBranchedPullback.lean` `(2,4,5)` Hurwitz pillowcase `S5` pullback) (`b60c4dd21aaf636ffd5a8859af8ddc34b7316619`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-yslf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yslf--gap-antigravity-g-equivariant-triangulation-of-a-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-yslf--gap-antigravity-g-equivariant-triangulation-of-a-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-yslf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-0nr6/">GAP: Radó triangulation of X/G with branch values as vertices (yslf step 1)</a> <code>qou-0nr6</code></li><li><a href="../qou-gu23/">GAP: monodromy of a branched G-cover as a voltage map (yslf step 2)</a> <code>qou-gu23</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T07:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T22:15:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The owner ruling of 2026-11-21 says resource-limited work goes to a bean for Antigravity.</p>
+<p><strong>Target.</strong> <code>QOU.BringsSurface.GenusFourFromEquivariantMap.chi_eq_neg_six_of_equivariant_map</code> (merged, #8719) starts from a connected combinatorial map (darts D, rotation σ, fixed-point-free involution α) with G-actions. Its hypotheses: the actions commute with σ and α, act freely on edges and faces, and have cyclic vertex stabilisers.</p>
+<p><strong>What to prove.</strong> A compact connected Riemann surface X with a finite group G acting holomorphically carries such a map. More precisely, X has a G-invariant triangulation with every branch point a vertex, and its flag/dart encoding gives (D, σ, α). The map's genus must also equal the topological genus of X.</p>
+<p><strong>Ingredients, none in Mathlib:</strong></p>
+<ul>
+<li>Radó's theorem (every Riemann surface is triangulable);</li>
+<li>the equivariant refinement: lift a triangulation of X/G, with the branch values as vertices, along the branched cover;</li>
+<li>the identification of the combinatorial χ with the topological one.</li>
+</ul>
+<p><strong>Must not:</strong> use an axiom or class standing in for the triangulation. Until proved, it stays the theorem's starting data.</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Radó plus equivariant refinement is unchanged and still the sole topological gap of M3. Antigravity bean per the 2026-11-21 resource ruling.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-6qbv</code>: old parent <code>qou-m3tr</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
+<p>Unchanged. PR #9726's new theorem starts from the same combinatorial map, so Radó plus the equivariant refinement remains the only topological input. Not attempted (Mathlib gap).</p>
+<p>2026-11-27 (branch claude/equivariant-triangulation-2026-11-27): the combinatorial half is proved. MathlibExt/VoltageLift.lean: a dart-free action has cyclic cell stabilisers (cycle_stabilizer_isCyclic); the voltage lift liftPerm is equivariant, free on darts and edges, and its quotient is the base map. BraidKnotOctonion/A5VoltageMapChi.lean: chi_le_neg_six_of_A5_voltage_map needs only face freeness, connectedness and hyperbolicity. What remains is split into  (monodromy as voltages) and  (Radó plus combinatorial chi = analytic chi). Stays open.</p>
+<p>Correction to the entry above: the two split-out beans are  (monodromy as voltages) and  (Radó plus combinatorial chi = analytic chi).</p>
+<p>Correction: the split-out beans are qou-gu23 (monodromy as voltages) and qou-0nr6 (Radó plus combinatorial chi = analytic chi).</p>
+<p>2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (qou-0nr6, qou-gu23) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 7 (<code>d24ec6e1</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-m3tr-yslf-equivariant-triangulation-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10187 (<code>EquivariantSurfaceAndBranchedPullback.lean</code> <code>(2,4,5)</code> Hurwitz pillowcase <code>S5</code> pullback) (<code>b60c4dd21aaf636ffd5a8859af8ddc34b7316619</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

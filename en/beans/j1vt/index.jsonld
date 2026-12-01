@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "j1vt",
+  "dcterms:title": "Session: Fix QA flags in wigner-su4-from-spin-isospin",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T11:56:52Z",
+  "dcterms:modified": "2026-06-29T11:59:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/j1vt--session-fix-qa-flags-in-wigner-su4-from-spin-isosp.md"
+  },
+  "dcterms:description": ""
+}

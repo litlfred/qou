@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o7hz",
+  "dcterms:title": "Icosahedral volume: {3,5,3} hyperbolic honeycomb as the outward growth, Coxeter Poincare series as the q-generating function",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T18:08:34Z",
+  "dcterms:modified": "2026-11-29T18:08:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o7hz--icosahedral-volume-353-hyperbolic-honeycomb-as-the.md"
+  },
+  "dcterms:description": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 3a (recommended); backups 3b 600-cell in S^3 (2I vertices), 3c Euclidean Mackay shells with explicit gaps. Exact gap data in computations/probes/icosahedral_volume/icosahedral_gaps.py. Owner's speculative reading, kept out of proofs: gap fillers may carry unfound symmetries or host particle interactions. Open: does Bring's surface embed {5,4}-tiled in a compact quotient of {3,5,3}?"
+}

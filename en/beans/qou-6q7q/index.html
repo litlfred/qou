@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran (qou-6q7q)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6q7q",
+  "dcterms:title": "Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:37:53Z",
+  "dcterms:modified": "2026-11-29T10:09:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6q7q--re-measure-3-in-scope-paths-after-rebase-they-move.md"
+  },
+  "dcterms:description": "## The claim that needs qualifying\n\nPR #5519 says its verdicts are measured **on main**. The branch is behind\nmain, so that is true of the tree the sweep ran against, not of main today.\nMeasured rather than assumed: of the **111** in-scope paths (55 producers +\ntheir witnesses), **108 are byte-identical to current `origin/main`** and their\nverdicts transfer unchanged. **3 do not:**\n\n| path | kind | moved on main by |\n|---|---|---|\n| `computations/audits/q0-anchor-consistency-audit.witness.json` | witness | `59b27bfc6d` |\n| `computations/probes/binding_qgaussian_ell1_ceiling_measurement.py` | **producer** | `bc96793e5d` |\n| `computations/probes/flavor_split_alpha_bond_dilog_probe.py` | **producer** | `bc96793e5d` |\n\nThis branch has **zero** commits touching any of the three — all three moved\nunder it.\n\n## Why the two producers matter more than the count suggests\n\n`bc96793e5d` is *\"q0 literals: migrate the 5 unblocked sites\"* — it changes\nwhere those producers read q₀ from. That is exactly the class of change that\ncan move a staleness verdict, so these are not incidental drift: an\n`UNCHANGED` measured against the pre-migration producer says nothing about the\nmigrated one.\n\n## The cheap fix, enabled by the checkpointing\n\nDo **not** rebase mid-sweep — it invalidates the run in flight. After the sweep\ncompletes: rebase, delete just these three producers' entries from\n`docs/audits/2026-08-23-q0-muon-staleness-sweep.json`, and re-run with\n`--resume`. The other 52 are skipped, so re-measurement costs only what those\nproducers cost. Selective re-measurement is free precisely because verdicts are\nnow per-producer records rather than one end-of-run dump.\n\n## Standing hazard\n\nMain moves during a multi-hour sweep. Any verdict file should record the commit\nit was measured at, so this comparison is mechanical next time rather than\nreconstructed by hand. Related to `qou-cdjd` (the run records nothing about\nwhat it ran against — there, the environment; here, the tree).\n\n## Re-measured at main +98 (was +88): still exactly 3, the same 3\n\nTen further commits landed on `main` and the in-scope drift did **not** grow —\nsame three paths, same attribution. So the \"108 of 111 transfer\" figure is not\ndecaying commit-by-commit; the exposure is concentrated in the q0-literal\nmigration (`bc96793e5d`) rather than accumulating from ordinary traffic.\n\nWorth re-running this check at rebase time rather than trusting it then — but\nit means the sweep's currency is holding up better than the raw\ncommits-behind number (98) suggests. Commits-behind is the wrong metric here;\nin-scope-paths-changed is the right one, and it is 3.\n\n\n---\n\n## Re-measured after the rebase — and 2 of the 3 were never in scope\n\nRe-ran this bean's own check against current `origin/main`, post-rebase.\n\n**The two producers this bean singles out are not in the sweep at all.**\n`binding_qgaussian_ell1_ceiling_measurement` and\n`flavor_split_alpha_bond_dilog_probe` do not appear **anywhere** in\n`2026-08-23-q0-muon-staleness-sweep.json` — not in `results`, not in `skipped`,\nwhich holds exactly one unrelated entry. The sweep is `measured: 47, total: 47`.\n\nSo this bean's sharpest argument —\n\n> an UNCHANGED measured against the pre-migration producer says nothing about\n> the migrated one\n\n— **describes a verdict that does not exist.** There is no entry to invalidate\nand nothing to re-measure for either. The prescribed fix (\"delete just these\nthree producers' entries and re-run with `--resume`\") is inapplicable to two of\nthe three for the simple reason that they have no entries.\n\n**The cause is a set conflation.** The \"111 in-scope paths\" set is *producers in\nthe muon population and their witnesses*; the sweep measured a **different,\nsmaller** set of 47. Drift in the first set does not imply a stale verdict in\nthe second, and this bean treated them as the same set.\n\n**Do not read my own re-run count as a comparable number either.** I recovered\n94 paths from the sweep JSON's own keys; the bean counted 111 by a broader\ndefinition. 94 vs 111 is two different denominators, not a shrinking set.\n\n## What actually remains: one producer\n\n| path | status |\n|---|---|\n| `computations/audits/q0-anchor-consistency-audit.witness.json` | **real** — differs from main; its producer *is* in `results`, verdict `SUBSTANTIVE` |\n| `computations/probes/binding_qgaussian_ell1_ceiling_measurement.py` | not in the sweep — no verdict exists |\n| `computations/probes/flavor_split_alpha_bond_dilog_probe.py` | not in the sweep — no verdict exists |\n\nThe rebase also absorbed the two producers' file-level drift (my branch now\ncarries main's versions), so even the tree-level difference this bean opened on\nis gone for them.\n\nOne further path differs from main — `parabolic-cylinder-channel-mixing-probe.witness.json`\n— which is **this branch's own commit** (`qou-ircb`), not drift.\n\nSo the re-measurement scope is **1 producer, not 3**, and it is running via the\n`--resume` path this bean prescribed — which is the part of the plan that does\nwork, and the checkpointing is what makes it cost one producer instead of 47.\n\n\n## The sweep's DENOMINATOR is not stable — 47 → 142 in one day\n\nRe-running with `--resume` to re-measure the one genuinely-drifted producer did\nsomething I did not expect: the record now reads **`measured: 55 / 142`**, not\n`/ 47`. `--resume` is working correctly — it skipped the 46 retained entries —\nbut the **target set itself grew from 47 to 142**.\n\n**Mechanism, read from the harness rather than guessed.** `targets()` scans\n`computations/**/*.witness.json` at *run time* and selects on\n`q0Anchor == \"muon\"` plus the muon value prefix. So the in-scope set is a\nfunction of **how many witnesses currently carry a muon stamp** — not of how\nmuch work exists.\n\n**Attribution, verified on an instance rather than inferred.** One of the\nnewly-in-scope producers is `cross_check_trM_cw_seminormal_leg.py`; its witness\n`cross-check-trM-cw-seminormal.witness.json` was last touched by\n**`4101909790` — *\"q0: label 229 witnesses from their own payload\"***. Main\nlabelled 229 previously-unstamped witnesses; every muon one among them entered\nthis selector.\n\nSo the growth is not drift and not churn: **labelling work on main enlarges this\nsweep's population by construction.** The better main gets at stamping, the more\nthis audit has to measure.\n\n## This is the bean's own standing hazard, with a magnitude\n\nThis bean already says:\n\n> Main moves during a multi-hour sweep. Any verdict file should record the\n> commit it was measured at, so this comparison is mechanical next time rather\n> than reconstructed by hand.\n\nThat is exactly right, and now has a number against it: **the denominator moved\n47 → 142 in a single day.** Two consequences worth stating plainly:\n\n1. **\"47 / 47 measured\" was only ever true relative to one tree.** It is not a\n   completion figure and must not be quoted as one. The same applies to any\n   percentage derived from it.\n2. **A verdict file needs its `tree_commit` beside its counts, not just in the\n   environment block.** The sweep does record `environment.tree_commit` — good —\n   but the *tally* does not carry it, so a reader comparing two tallies has no\n   way to see they were computed over different populations.\n\n## Status\n\nThe re-run is left going: it is checkpointed per producer, so nothing is lost if\nit dies, and the partial record self-describes with `partial: true`. It will hit\nthe four confirmed long producers from `qou-uz7q` and burn a timeout on each;\nthat is expected, not a fault.\n\n\n## RESOLVED — the one real path re-measures `UNCHANGED`\n\n`--resume` re-measured `computations/audits/q0_anchor_consistency_audit.py`:\n**verdict `UNCHANGED`, no `changed_fields`.** The committed witness reproduces\nexactly when the producer is re-run on this tree, so there is no stale verdict\nto correct. Combined with the scope correction above (the other two paths were\nnever in the sweep), **this bean's re-measurement work is done: 1 path, and it\ncame back clean.**\n\n**I expected the opposite and said so.** My stated expectation was that it would\nmove again, since its prior verdict was `SUBSTANTIVE` with `Q0_OK 669 → 695` and\nmain has been landing q0 labelling work all session. It did not. The rebase is\nwhy: it brought main's regenerated copy, so the committed artifact was already\ncurrent for this tree.\n\n## The file still differs from main — and that is NOT staleness\n\n`q0-anchor-consistency-audit.witness.json` differs from `origin/main`:\n\n| count | main | mine | delta |\n|---|---|---|---|\n| `Q0_OK` | 953 | 947 | **−6** |\n| `Q0_ANCHOR_MISSING` | 1645 | 1644 | −1 |\n\n**My first explanation was wrong and is retracted.** I assumed this was my own\n`parabolic_cylinder` stamp change (muon → proton) shifting the counts. That\naccounts for **at most 1**, not 7.\n\nThe actual cause: **this branch is 79 commits behind main**, and main has kept\nlabelling witnesses throughout. `Q0_OK` being *higher* on main is the signature —\nmain has stamped ~6 more since my rebase point. My copy is correct **for my\ntree**; main's is correct for **its** tree; both reproduce where they live, which\nis exactly what `UNCHANGED` reports.\n\n**Second independent illustration of the population point**, from the opposite\ndirection to the 47 → 142 finding: comparing counts across two trees without\nnaming the tree is meaningless, and here it would have produced a false\nstaleness report. That is precisely why `tree_commit` now sits beside the tally\n(`75a0dce00d`).\n\n## Sweep status\n\nLeft at **62 / 142, `partial: true`** — my outer `timeout 900` killed it, not a\nfault. Checkpointed, so `--resume` continues from there. Its `TIMEOUT` count has\nreached **7**, one beyond `qou-uz7q`'s six; per that bean's result a `TIMEOUT`\nverdict is not evidence of a slow producer, so the seventh needs the same\nmeasurement before anyone treats it as one.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Body records that the only real path re-measured UNCHANGED via --resume and the other two were never in the sweep. docs/audits/2026-08-23-q0-muon-staleness-sweep.json present (partial, 62/142). Nothing left in this bean's scope.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6q7q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6q7q--re-measure-3-in-scope-paths-after-rebase-they-move.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6q7q--re-measure-3-in-scope-paths-after-rebase-they-move.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6q7q</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T13:37:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:09:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim that needs qualifying</h2>
+<p>PR #5519 says its verdicts are measured <strong>on main</strong>. The branch is behind
+main, so that is true of the tree the sweep ran against, not of main today.
+Measured rather than assumed: of the <strong>111</strong> in-scope paths (55 producers +
+their witnesses), <strong>108 are byte-identical to current <code>origin/main</code></strong> and their
+verdicts transfer unchanged. <strong>3 do not:</strong></p>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>kind</th>
+<th>moved on main by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></td>
+<td>witness</td>
+<td><code>59b27bfc6d</code></td>
+</tr>
+<tr>
+<td><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></td>
+<td><strong>producer</strong></td>
+<td><code>bc96793e5d</code></td>
+</tr>
+<tr>
+<td><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></td>
+<td><strong>producer</strong></td>
+<td><code>bc96793e5d</code></td>
+</tr>
+</tbody>
+</table>
+<p>This branch has <strong>zero</strong> commits touching any of the three — all three moved
+under it.</p>
+<h2>Why the two producers matter more than the count suggests</h2>
+<p><code>bc96793e5d</code> is <em>"q0 literals: migrate the 5 unblocked sites"</em> — it changes
+where those producers read q₀ from. That is exactly the class of change that
+can move a staleness verdict, so these are not incidental drift: an
+<code>UNCHANGED</code> measured against the pre-migration producer says nothing about the
+migrated one.</p>
+<h2>The cheap fix, enabled by the checkpointing</h2>
+<p>Do <strong>not</strong> rebase mid-sweep — it invalidates the run in flight. After the sweep
+completes: rebase, delete just these three producers' entries from
+<code>docs/audits/2026-08-23-q0-muon-staleness-sweep.json</code>, and re-run with
+<code>--resume</code>. The other 52 are skipped, so re-measurement costs only what those
+producers cost. Selective re-measurement is free precisely because verdicts are
+now per-producer records rather than one end-of-run dump.</p>
+<h2>Standing hazard</h2>
+<p>Main moves during a multi-hour sweep. Any verdict file should record the commit
+it was measured at, so this comparison is mechanical next time rather than
+reconstructed by hand. Related to <code>qou-cdjd</code> (the run records nothing about
+what it ran against — there, the environment; here, the tree).</p>
+<h2>Re-measured at main +98 (was +88): still exactly 3, the same 3</h2>
+<p>Ten further commits landed on <code>main</code> and the in-scope drift did <strong>not</strong> grow —
+same three paths, same attribution. So the "108 of 111 transfer" figure is not
+decaying commit-by-commit; the exposure is concentrated in the q0-literal
+migration (<code>bc96793e5d</code>) rather than accumulating from ordinary traffic.</p>
+<p>Worth re-running this check at rebase time rather than trusting it then — but
+it means the sweep's currency is holding up better than the raw
+commits-behind number (98) suggests. Commits-behind is the wrong metric here;
+in-scope-paths-changed is the right one, and it is 3.</p>
+<hr>
+<h2>Re-measured after the rebase — and 2 of the 3 were never in scope</h2>
+<p>Re-ran this bean's own check against current <code>origin/main</code>, post-rebase.</p>
+<p><strong>The two producers this bean singles out are not in the sweep at all.</strong>
+<code>binding_qgaussian_ell1_ceiling_measurement</code> and
+<code>flavor_split_alpha_bond_dilog_probe</code> do not appear <strong>anywhere</strong> in
+<code>2026-08-23-q0-muon-staleness-sweep.json</code> — not in <code>results</code>, not in <code>skipped</code>,
+which holds exactly one unrelated entry. The sweep is <code>measured: 47, total: 47</code>.</p>
+<p>So this bean's sharpest argument —</p>
+<blockquote>
+<p>an UNCHANGED measured against the pre-migration producer says nothing about
+the migrated one</p>
+</blockquote>
+<p>— <strong>describes a verdict that does not exist.</strong> There is no entry to invalidate
+and nothing to re-measure for either. The prescribed fix ("delete just these
+three producers' entries and re-run with <code>--resume</code>") is inapplicable to two of
+the three for the simple reason that they have no entries.</p>
+<p><strong>The cause is a set conflation.</strong> The "111 in-scope paths" set is <em>producers in
+the muon population and their witnesses</em>; the sweep measured a <strong>different,
+smaller</strong> set of 47. Drift in the first set does not imply a stale verdict in
+the second, and this bean treated them as the same set.</p>
+<p><strong>Do not read my own re-run count as a comparable number either.</strong> I recovered
+94 paths from the sweep JSON's own keys; the bean counted 111 by a broader
+definition. 94 vs 111 is two different denominators, not a shrinking set.</p>
+<h2>What actually remains: one producer</h2>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></td>
+<td><strong>real</strong> — differs from main; its producer <em>is</em> in <code>results</code>, verdict <code>SUBSTANTIVE</code></td>
+</tr>
+<tr>
+<td><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></td>
+<td>not in the sweep — no verdict exists</td>
+</tr>
+<tr>
+<td><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></td>
+<td>not in the sweep — no verdict exists</td>
+</tr>
+</tbody>
+</table>
+<p>The rebase also absorbed the two producers' file-level drift (my branch now
+carries main's versions), so even the tree-level difference this bean opened on
+is gone for them.</p>
+<p>One further path differs from main — <code>parabolic-cylinder-channel-mixing-probe.witness.json</code>
+— which is <strong>this branch's own commit</strong> (<code>qou-ircb</code>), not drift.</p>
+<p>So the re-measurement scope is <strong>1 producer, not 3</strong>, and it is running via the
+<code>--resume</code> path this bean prescribed — which is the part of the plan that does
+work, and the checkpointing is what makes it cost one producer instead of 47.</p>
+<h2>The sweep's DENOMINATOR is not stable — 47 → 142 in one day</h2>
+<p>Re-running with <code>--resume</code> to re-measure the one genuinely-drifted producer did
+something I did not expect: the record now reads <strong><code>measured: 55 / 142</code></strong>, not
+<code>/ 47</code>. <code>--resume</code> is working correctly — it skipped the 46 retained entries —
+but the <strong>target set itself grew from 47 to 142</strong>.</p>
+<p><strong>Mechanism, read from the harness rather than guessed.</strong> <code>targets()</code> scans
+<code>computations/**/*.witness.json</code> at <em>run time</em> and selects on
+<code>q0Anchor == "muon"</code> plus the muon value prefix. So the in-scope set is a
+function of <strong>how many witnesses currently carry a muon stamp</strong> — not of how
+much work exists.</p>
+<p><strong>Attribution, verified on an instance rather than inferred.</strong> One of the
+newly-in-scope producers is <code>cross_check_trM_cw_seminormal_leg.py</code>; its witness
+<code>cross-check-trM-cw-seminormal.witness.json</code> was last touched by
+<strong><code>4101909790</code> — <em>"q0: label 229 witnesses from their own payload"</em></strong>. Main
+labelled 229 previously-unstamped witnesses; every muon one among them entered
+this selector.</p>
+<p>So the growth is not drift and not churn: <strong>labelling work on main enlarges this
+sweep's population by construction.</strong> The better main gets at stamping, the more
+this audit has to measure.</p>
+<h2>This is the bean's own standing hazard, with a magnitude</h2>
+<p>This bean already says:</p>
+<blockquote>
+<p>Main moves during a multi-hour sweep. Any verdict file should record the
+commit it was measured at, so this comparison is mechanical next time rather
+than reconstructed by hand.</p>
+</blockquote>
+<p>That is exactly right, and now has a number against it: <strong>the denominator moved
+47 → 142 in a single day.</strong> Two consequences worth stating plainly:</p>
+<ol>
+<li><strong>"47 / 47 measured" was only ever true relative to one tree.</strong> It is not a
+completion figure and must not be quoted as one. The same applies to any
+percentage derived from it.</li>
+<li><strong>A verdict file needs its <code>tree_commit</code> beside its counts, not just in the
+environment block.</strong> The sweep does record <code>environment.tree_commit</code> — good —
+but the <em>tally</em> does not carry it, so a reader comparing two tallies has no
+way to see they were computed over different populations.</li>
+</ol>
+<h2>Status</h2>
+<p>The re-run is left going: it is checkpointed per producer, so nothing is lost if
+it dies, and the partial record self-describes with <code>partial: true</code>. It will hit
+the four confirmed long producers from <code>qou-uz7q</code> and burn a timeout on each;
+that is expected, not a fault.</p>
+<h2>RESOLVED — the one real path re-measures <code>UNCHANGED</code></h2>
+<p><code>--resume</code> re-measured <code>computations/audits/q0_anchor_consistency_audit.py</code>:
+<strong>verdict <code>UNCHANGED</code>, no <code>changed_fields</code>.</strong> The committed witness reproduces
+exactly when the producer is re-run on this tree, so there is no stale verdict
+to correct. Combined with the scope correction above (the other two paths were
+never in the sweep), <strong>this bean's re-measurement work is done: 1 path, and it
+came back clean.</strong></p>
+<p><strong>I expected the opposite and said so.</strong> My stated expectation was that it would
+move again, since its prior verdict was <code>SUBSTANTIVE</code> with <code>Q0_OK 669 → 695</code> and
+main has been landing q0 labelling work all session. It did not. The rebase is
+why: it brought main's regenerated copy, so the committed artifact was already
+current for this tree.</p>
+<h2>The file still differs from main — and that is NOT staleness</h2>
+<p><code>q0-anchor-consistency-audit.witness.json</code> differs from <code>origin/main</code>:</p>
+<table>
+<thead>
+<tr>
+<th>count</th>
+<th>main</th>
+<th>mine</th>
+<th>delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Q0_OK</code></td>
+<td>953</td>
+<td>947</td>
+<td><strong>−6</strong></td>
+</tr>
+<tr>
+<td><code>Q0_ANCHOR_MISSING</code></td>
+<td>1645</td>
+<td>1644</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>My first explanation was wrong and is retracted.</strong> I assumed this was my own
+<code>parabolic_cylinder</code> stamp change (muon → proton) shifting the counts. That
+accounts for <strong>at most 1</strong>, not 7.</p>
+<p>The actual cause: <strong>this branch is 79 commits behind main</strong>, and main has kept
+labelling witnesses throughout. <code>Q0_OK</code> being <em>higher</em> on main is the signature —
+main has stamped ~6 more since my rebase point. My copy is correct <strong>for my
+tree</strong>; main's is correct for <strong>its</strong> tree; both reproduce where they live, which
+is exactly what <code>UNCHANGED</code> reports.</p>
+<p><strong>Second independent illustration of the population point</strong>, from the opposite
+direction to the 47 → 142 finding: comparing counts across two trees without
+naming the tree is meaningless, and here it would have produced a false
+staleness report. That is precisely why <code>tree_commit</code> now sits beside the tally
+(<code>75a0dce00d</code>).</p>
+<h2>Sweep status</h2>
+<p>Left at <strong>62 / 142, <code>partial: true</code></strong> — my outer <code>timeout 900</code> killed it, not a
+fault. Checkpointed, so <code>--resume</code> continues from there. Its <code>TIMEOUT</code> count has
+reached <strong>7</strong>, one beyond <code>qou-uz7q</code>'s six; per that bean's result a <code>TIMEOUT</code>
+verdict is not evidence of a slow producer, so the seventh needs the same
+measurement before anyone treats it as one.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): Body records that the only real path re-measured UNCHANGED via --resume and the other two were never in the sweep. docs/audits/2026-08-23-q0-muon-staleness-sweep.json present (partial, 62/142). Nothing left in this bean's scope.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

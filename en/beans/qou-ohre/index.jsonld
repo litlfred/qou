@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ohre",
+  "dcterms:title": "Session: surreal enstrophy — build Ω(1−ε) ∈ \\U0001D40D\\U0001D428 from the q-NS spectral tower (close half of B2)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T17:32:38Z",
+  "dcterms:modified": "2026-07-24T20:39:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ohre--session-surreal-enstrophy-build-%CF%891%CE%B5-%F0%9D%90%8D%F0%9D%90%A8-fro.md"
+  },
+  "dcterms:description": ""
+}

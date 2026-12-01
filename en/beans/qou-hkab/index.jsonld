@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hkab",
+  "dcterms:title": "Odd-A near-regular bond graphs at A = 5, 7: test the ±3 staggering prediction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hkab--odd-a-near-regular-bond-graphs-at-a-5-7-test-the.md"
+  },
+  "dcterms:description": "Pre-registered P-C3 (nucleus-3d-probes/PREREG-route-A.md) untested: only even A computed.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nExact traces at A=5,7 and the prediction marked held or failed."
+}

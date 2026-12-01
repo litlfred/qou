@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nmjd",
+  "dcterms:title": "Background sweep: paper prose must not use internal CAL-1/2/3 codes — name the observables (m_e, D_beta, D_pi) instead. 47 .md files outside appendix-standard-model currently match CAL-[123]; the three-calibration-discipline blocks may legitimately define the labels once — needs judgment, not mechanical sed. Owner directive 2026-07-31.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:21:22Z",
+  "dcterms:modified": "2026-11-24T11:10:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nmjd--background-sweep-paper-prose-must-not-use-internal.md"
+  },
+  "dcterms:description": "Closed post-merge: landed on origin/main in PR #9280 (837abe80f23)."
+}

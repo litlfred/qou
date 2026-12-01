@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-vacuity-axiom-audit --diff overwrites the whole-corpus report with the diff scan (qou-c7jp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c7jp",
+  "dcterms:title": "lean-vacuity-axiom-audit --diff overwrites the whole-corpus report with the diff scan",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-15T23:28:36Z",
+  "dcterms:modified": "2026-08-15T23:28:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c7jp--lean-vacuity-axiom-audit-diff-overwrites-the-whole.md"
+  },
+  "dcterms:description": "Found while running every CI gate against branch\n`claude/fivetwo-level7-ladder-numerators` before proposing a merge.\n\n## What happens\n\n`content/pipeline/lean-vacuity-axiom-audit.ts` writes its report to\n`docs/audits/2026-06-17-lean-vacuity-axiom-audit.json` **unconditionally**, including when\ninvoked in diff mode on a handful of files. Running the gate exactly as\n`.github/workflows/lean-content-siblings.yml` does —\n\n```sh\nbun run content/pipeline/lean-vacuity-axiom-audit.ts <changed .lean files> \\\n  --quiet --fail-on proof-no-trivial-type-mismatch,lean-import-after-content\n```\n\n— replaced the committed whole-corpus record\n\n```\nscanned_files 2765,  files_flagged 169,  total_defects 94,  total_exempt 124\ncategories: proof-no-self-assuming-projection 46, proof-no-trivial-true 18,\n            proof-no-provable-axiom 11, proof-no-unused-hypothesis-rfl 14, …\n```\n\nwith the 12-file diff scan\n\n```\nscanned_files 12,  files_flagged 0,  total_defects 0\ncategories: {}\n```\n\n**a 3,736-line deletion.** Reverted here (`git checkout --`), so nothing was committed.\n\n## Why it matters\n\nThe file is the corpus's standing vacuity record and other work reads it. After any\ncontributor runs the diff gate locally and commits with `git add -A` — which is ordinary\npractice and is how it nearly happened here — the record silently reads **\"0 defects\"**\nfor the whole corpus. That is worse than a missing report: it is a passing verdict over\n94 real defects, in exactly the register this audit exists to guard.\n\nCI itself is not the victim (it does not commit the file), so this will only ever be\nintroduced by a human or agent running the gate locally, and will look like an unrelated\ndiff in an unrelated PR.\n\nSame family as the finding already recorded in `qou-agrd`: a check that appears to pass\nwhile protecting nothing. Here the check *works* and damages the record it reads from.\n\n## Fix options\n\n1. **Write only in whole-corpus mode.** Simplest and probably right — a diff scan has no\n   business rewriting a corpus-wide artefact.\n2. **Write diff runs to a separate path** (e.g. `…-diff.json`), leaving the corpus record\n   alone.\n3. **Refuse to shrink**: if the new `scanned_files` is far below the recorded one, error\n   out rather than write. Guards the general case, not just diff mode.\n\n⚠ Also worth checking whether other `--diff`-capable pipeline scripts share the pattern.\n`computations/audits/q0_anchor_consistency_audit.py` likewise rewrote\n`q0-anchor-consistency-audit.witness.json` on a read-only `--strict` run (9 insertions,\n4 deletions — timestamps and counts, not a clobber, but the same write-on-read shape).\n\n---\n**2026-08-15 — FIXED. Option 1 + option 2 together; option 3 not needed.**\n\n`content/pipeline/lean-vacuity-axiom-audit.ts`: the default report path is now reserved\nfor a **corpus-wide** scan. A partial scan (explicit paths, no `--json`) gates exactly as\nbefore and writes nothing; a caller who names an output with `--json` may write whatever\nthey scanned.\n\n### The file already carried a scar from the same defect\n\nAbove `writeFileSync` there was already a guard, added after\n\n> a stray `--help` replaced a 1961-file / 44-defect / 105-flagged-file audit with all zeros\n\n— and its comment says plainly *\"a run that scanned NOTHING must not overwrite a real\naudit\"*. **The fix was scoped to `files.length === 0`.** A twelve-file scan is not zero, so\nthe documented CI invocation walked straight past a guard written for precisely this\nfailure. The new guard is the same sentence one step further out: a run that scanned\n*less than the corpus* must not overwrite a corpus record either.\n\n### Also fixed: the summary line lied\n\nIt printed the report path unconditionally —\n\n```\ndocs/audits/2026-06-17-lean-vacuity-axiom-audit.json — scanned 12 .lean, 0 defect …\n```\n\n— naming a file it had not written, which is the same confusion in the output that the\nwrite guard prevents on disk. Now prints `(partial scan — no report written)`.\n\n### Verified, all three paths\n\n| invocation | gates | writes |\n|---|---|---|\n| CI diff (explicit paths, no `--json`) | exit 0 | **nothing** — record untouched |\n| partial + `--json /tmp/…` | exit 0 | the named path, 12 files |\n| corpus-wide (no args) | exit 0 | the default record, **2906 files** |\n\nThe third is the regression that mattered — a guard that also disabled the real scan would\nhave been worse than the bug.\n\n### ⚠ The corpus record moved, and none of it is this branch's\n\nRefreshing it took `2765 → 2906` scanned, `169 → 170` flagged, `94 → 99` defects. The +5\nare two newly flagged files, **both arriving from `main`** —\n`QOU/BraidsKnots/nsi_q_deformed_kernel.lean` and `QOU/Machinery/H4Cyclicity.lean`\n(`proof-docstring-sorry-mismatch` 1→3, `proof-no-trivial-true` 18→21). **Zero of this\narc's eleven modules is flagged.** Stated here because committing the refresh alongside\nthe fix would otherwise make the PR look like it introduced five defects.\n\n### Still open, deliberately\n\n`computations/audits/q0_anchor_consistency_audit.py` rewrites its witness on a read-only\n`--strict` run. Not a clobber (counts and timestamps, not a truncation) but the same\nwrite-on-read shape, and it was **not** touched here — a separate script, a separate\ndecision about whether a `--strict` check should be side-effecting at all."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c7jp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-vacuity-axiom-audit --diff overwrites the whole-corpus report with the diff scan</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c7jp--lean-vacuity-axiom-audit-diff-overwrites-the-whole.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c7jp--lean-vacuity-axiom-audit-diff-overwrites-the-whole.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-c7jp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T23:28:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:28:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while running every CI gate against branch
+<code>claude/fivetwo-level7-ladder-numerators</code> before proposing a merge.</p>
+<h2>What happens</h2>
+<p><code>content/pipeline/lean-vacuity-axiom-audit.ts</code> writes its report to
+<code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> <strong>unconditionally</strong>, including when
+invoked in diff mode on a handful of files. Running the gate exactly as
+<code>.github/workflows/lean-content-siblings.yml</code> does —</p>
+<pre><code class="language-sh">bun run content/pipeline/lean-vacuity-axiom-audit.ts &#x3C;changed .lean files> \
+  --quiet --fail-on proof-no-trivial-type-mismatch,lean-import-after-content
+</code></pre>
+<p>— replaced the committed whole-corpus record</p>
+<pre><code>scanned_files 2765,  files_flagged 169,  total_defects 94,  total_exempt 124
+categories: proof-no-self-assuming-projection 46, proof-no-trivial-true 18,
+            proof-no-provable-axiom 11, proof-no-unused-hypothesis-rfl 14, …
+</code></pre>
+<p>with the 12-file diff scan</p>
+<pre><code>scanned_files 12,  files_flagged 0,  total_defects 0
+categories: {}
+</code></pre>
+<p><strong>a 3,736-line deletion.</strong> Reverted here (<code>git checkout --</code>), so nothing was committed.</p>
+<h2>Why it matters</h2>
+<p>The file is the corpus's standing vacuity record and other work reads it. After any
+contributor runs the diff gate locally and commits with <code>git add -A</code> — which is ordinary
+practice and is how it nearly happened here — the record silently reads <strong>"0 defects"</strong>
+for the whole corpus. That is worse than a missing report: it is a passing verdict over
+94 real defects, in exactly the register this audit exists to guard.</p>
+<p>CI itself is not the victim (it does not commit the file), so this will only ever be
+introduced by a human or agent running the gate locally, and will look like an unrelated
+diff in an unrelated PR.</p>
+<p>Same family as the finding already recorded in <code>qou-agrd</code>: a check that appears to pass
+while protecting nothing. Here the check <em>works</em> and damages the record it reads from.</p>
+<h2>Fix options</h2>
+<ol>
+<li><strong>Write only in whole-corpus mode.</strong> Simplest and probably right — a diff scan has no
+business rewriting a corpus-wide artefact.</li>
+<li><strong>Write diff runs to a separate path</strong> (e.g. <code>…-diff.json</code>), leaving the corpus record
+alone.</li>
+<li><strong>Refuse to shrink</strong>: if the new <code>scanned_files</code> is far below the recorded one, error
+out rather than write. Guards the general case, not just diff mode.</li>
+</ol>
+<p>⚠ Also worth checking whether other <code>--diff</code>-capable pipeline scripts share the pattern.
+<code>computations/audits/q0_anchor_consistency_audit.py</code> likewise rewrote
+<code>q0-anchor-consistency-audit.witness.json</code> on a read-only <code>--strict</code> run (9 insertions,
+4 deletions — timestamps and counts, not a clobber, but the same write-on-read shape).</p>
+<hr>
+<p><strong>2026-08-15 — FIXED. Option 1 + option 2 together; option 3 not needed.</strong></p>
+<p><code>content/pipeline/lean-vacuity-axiom-audit.ts</code>: the default report path is now reserved
+for a <strong>corpus-wide</strong> scan. A partial scan (explicit paths, no <code>--json</code>) gates exactly as
+before and writes nothing; a caller who names an output with <code>--json</code> may write whatever
+they scanned.</p>
+<h3>The file already carried a scar from the same defect</h3>
+<p>Above <code>writeFileSync</code> there was already a guard, added after</p>
+<blockquote>
+<p>a stray <code>--help</code> replaced a 1961-file / 44-defect / 105-flagged-file audit with all zeros</p>
+</blockquote>
+<p>— and its comment says plainly <em>"a run that scanned NOTHING must not overwrite a real
+audit"</em>. <strong>The fix was scoped to <code>files.length === 0</code>.</strong> A twelve-file scan is not zero, so
+the documented CI invocation walked straight past a guard written for precisely this
+failure. The new guard is the same sentence one step further out: a run that scanned
+<em>less than the corpus</em> must not overwrite a corpus record either.</p>
+<h3>Also fixed: the summary line lied</h3>
+<p>It printed the report path unconditionally —</p>
+<pre><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json — scanned 12 .lean, 0 defect …
+</code></pre>
+<p>— naming a file it had not written, which is the same confusion in the output that the
+write guard prevents on disk. Now prints <code>(partial scan — no report written)</code>.</p>
+<h3>Verified, all three paths</h3>
+<table>
+<thead>
+<tr>
+<th>invocation</th>
+<th>gates</th>
+<th>writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI diff (explicit paths, no <code>--json</code>)</td>
+<td>exit 0</td>
+<td><strong>nothing</strong> — record untouched</td>
+</tr>
+<tr>
+<td>partial + <code>--json /tmp/…</code></td>
+<td>exit 0</td>
+<td>the named path, 12 files</td>
+</tr>
+<tr>
+<td>corpus-wide (no args)</td>
+<td>exit 0</td>
+<td>the default record, <strong>2906 files</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The third is the regression that mattered — a guard that also disabled the real scan would
+have been worse than the bug.</p>
+<h3>⚠ The corpus record moved, and none of it is this branch's</h3>
+<p>Refreshing it took <code>2765 → 2906</code> scanned, <code>169 → 170</code> flagged, <code>94 → 99</code> defects. The +5
+are two newly flagged files, <strong>both arriving from <code>main</code></strong> —
+<code>QOU/BraidsKnots/nsi_q_deformed_kernel.lean</code> and <code>QOU/Machinery/H4Cyclicity.lean</code>
+(<code>proof-docstring-sorry-mismatch</code> 1→3, <code>proof-no-trivial-true</code> 18→21). <strong>Zero of this
+arc's eleven modules is flagged.</strong> Stated here because committing the refresh alongside
+the fix would otherwise make the PR look like it introduced five defects.</p>
+<h3>Still open, deliberately</h3>
+<p><code>computations/audits/q0_anchor_consistency_audit.py</code> rewrites its witness on a read-only
+<code>--strict</code> run. Not a clobber (counts and timestamps, not a truncation) but the same
+write-on-read shape, and it was <strong>not</strong> touched here — a separate script, a separate
+decision about whether a <code>--strict</code> check should be side-effecting at all.</p>
+
+</section>
+</body>
+</html>

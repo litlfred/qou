@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-confinement-nf-forcing FAILS verify_dual_present: 6 records where active_set is empty but y_star has tight constraints (qou-ff4b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ff4b",
+  "dcterms:title": "lp-confinement-nf-forcing FAILS verify_dual_present: 6 records where active_set is empty but y_star has tight constraints",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T04:46:25Z",
+  "dcterms:modified": "2026-11-24T11:20:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ff4b--lp-confinement-nf-forcing-fails-verify-dual-presen.md"
+  },
+  "dcterms:description": "Found 2026-09-08 while reading bean `qou-aze5` for the `qou-bstl` drain. Not a\nnew guard and not a proposal — the guard is already on `main` and this witness\nalready fails it.\n\n## The failure, from the guard itself\n\n```\n$ PYTHONPATH=tools/pyhecke/python python3 -c \"…verify_dual_present(…)\"\nlp-confinement-nf-forcing.witness.json\n   ok: False | missing: []\n   inconsistent: 6\n     <root>.data.lp_dual_summary[0]: active_set is empty but y_star has 2\n       nonzero entries at [1, 2] — the active set is by definition\n       {i : y_star[i] > 0}\n     …[1]: … nonzero at [1, 2]\n     …[2]: … nonzero at [0, 2]\n```\n\nSix of the records under `data.lp_dual_summary[]`. `missing` is **empty** — this\nis not a hollow dual. Every field is populated; the populated values contradict\neach other. Sample `y_star` from record 0:\n`[1.0602564630944876e-105, 1.1160262270833812, 0.420398699801…]` — entries of\norder 1, so constraints 1 and 2 are genuinely tight, and `active_set` should be\n`[1, 2]` rather than `[]`.\n\n## Why it is worth its own bean\n\nThree neighbouring beans touch this witness and **none of them covers this**:\n`qou-ftuv` (raw float64 in LP-dual witnesses), `qou-lpio` (nine witnesses\ncarrying LP-dual field *names* with null values), `qou-augu` (thirteen\nLP/SDP witnesses reporting a zero net). This is the opposite shape from\n`qou-lpio`: nothing is null, the numbers disagree.\n\n## What it contradicts, and this is the part to read\n\nThe guard was repaired under `qou-aze5` (`57db289fdff`), and the new test\n`test_empty_active_set_with_zero_y_star_passes` carries this in its docstring:\n\n> *\"This is the case the corpus actually contains. Of 3096 witnesses, 14 carry\n> an empty active set and ALL 14 pair it with an absent or all-zero `y_star`.\"*\n\n**That was true when written and is not true now.** Re-measured 2026-09-08 over\n**3702** tracked `computations/**/*.witness.json`, classifying every empty\n`active_set` / `active_constraints` / `active_channels` by `max|y_star|`\nagainst a 1e-9 tolerance:\n\n| class | count | meaning |\n|---|---|---|\n| **A** `y_star` present, `max|y*| < 1e-9` | **10** | genuine interior optimum — the carve-out is real (1.08e-46 … 6.70e-14, in `r5-full-canonical-knot-solver` and `e-0-lp-dual-h3`) |\n| **B** `y_star` present, `max|y*| ≥ 1e-9` | **6** | **inconsistent — this bean**; all six in `lp-confinement-nf-forcing`, `max|y*| = 1.1160` |\n| **C** no `y_star` at all | **36** | hollow; caught by the separate `y_star` hollowness check, verified `ok: True` is NOT returned for these by accident |\n| | 248 | non-empty active sets (the ordinary case) |\n\nSo the corpus went from 14 empty sets, all benign, to **52, of which 6 are live\nviolations of the repaired guard**. The docstring figure is stale rather than\nwrong-at-the-time, and it is the kind of stale that reads as an all-clear.\n\n## What is NOT established\n\n- **Which side is wrong** — whether `active_set` was computed with a threshold\n  that excluded everything, or never populated while `y_star` was. That needs\n  the producer (`lp_confinement_nf_forcing`), not the witness.\n- **Whether it was ever right.** This clone is shallow, so a pickaxe search on\n  the witness's history cannot distinguish \"regressed\" from \"always was\".\n- **Whether re-running fixes it.** Not attempted here — the producer's cost is\n  unmeasured and re-running is a change, not a measurement.\n\n## Next honest step\n\nRead `lp_confinement_nf_forcing`'s dual-emission path and decide whether the\nactive set is thresholded or unpopulated; fix at the producer and regenerate.\nDo **not** widen the guard's tolerance to make this pass — the guard is correct\nhere and is the only thing that caught it.\n\n\n## Round 48 Execution Update (2026-11-16, PR #8161)\n\n- **PR:** https://github.com/litlfred/qou/pull/8161 (`38bc15fe7214bb6951d6acb18fa8c8d7d32d5225`)\n- **Action taken:**\n  - Confirmed root cause: `computations/lp-confinement-nf-forcing.witness.json` (diagonal `G`) was generated under the pre-2026-08-24 primal-slack rule in `_rescale_mpfr_result` (`|(Gx)_i| / sum_j |G_ij x_j| == 1` on diagonal `G`, returning `active_set = []` for all 6 rows despite `y_star` entries up to `1.2589`).\n  - Updated `_finish` in `tools/pyhecke/python/pyhecke/lp_dual_solver.py` and `computations/lp_confinement_nf_forcing.py` to always derive `active_set` from `y_star` / `y0_star`, and updated all 6 records in `computations/lp-confinement-nf-forcing.witness.json` from their committed 167-bit `lp_y_star_str` / `lp_y0_star_str` (`active_set` `[1, 2]`, `[1, 2]`, `[0, 2]`, `[1, 2, 3, 4]`, `[1, 2, 3, 4]`, `[1, 2, 3, 4]`; `maximizer_in_active_set: true` on 6/6 compounds).\n  - Added `--self-test` / `--selftest` to `computations/lp_confinement_nf_forcing.py` and regression test `test_lp_confinement_nf_forcing_witness_passes_verify_dual_present` in `tools/pyhecke/tests/test_lp_dual_null_hardening.py` (`9 passed`).\n- **Status:** Kept `in-progress` pending PR #8161 merge and owner review.\n\nVerified on origin/main (8ec51e68547): lp_confinement_nf_forcing.py and lp-confinement-nf-forcing.witness.json (allPassed: true) fixed + --self-test passing verify_dual_present (b9416b82d03, exit 0)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ff4b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lp-confinement-nf-forcing FAILS verify_dual_present: 6 records where active_set is empty but y_star has tight constraints</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ff4b--lp-confinement-nf-forcing-fails-verify-dual-presen.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ff4b--lp-confinement-nf-forcing-fails-verify-dual-presen.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ff4b</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-08T04:46:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-09-08 while reading bean <code>qou-aze5</code> for the <code>qou-bstl</code> drain. Not a
+new guard and not a proposal — the guard is already on <code>main</code> and this witness
+already fails it.</p>
+<h2>The failure, from the guard itself</h2>
+<pre><code>$ PYTHONPATH=tools/pyhecke/python python3 -c "…verify_dual_present(…)"
+lp-confinement-nf-forcing.witness.json
+   ok: False | missing: []
+   inconsistent: 6
+     &#x3C;root>.data.lp_dual_summary[0]: active_set is empty but y_star has 2
+       nonzero entries at [1, 2] — the active set is by definition
+       {i : y_star[i] > 0}
+     …[1]: … nonzero at [1, 2]
+     …[2]: … nonzero at [0, 2]
+</code></pre>
+<p>Six of the records under <code>data.lp_dual_summary[]</code>. <code>missing</code> is <strong>empty</strong> — this
+is not a hollow dual. Every field is populated; the populated values contradict
+each other. Sample <code>y_star</code> from record 0:
+<code>[1.0602564630944876e-105, 1.1160262270833812, 0.420398699801…]</code> — entries of
+order 1, so constraints 1 and 2 are genuinely tight, and <code>active_set</code> should be
+<code>[1, 2]</code> rather than <code>[]</code>.</p>
+<h2>Why it is worth its own bean</h2>
+<p>Three neighbouring beans touch this witness and <strong>none of them covers this</strong>:
+<code>qou-ftuv</code> (raw float64 in LP-dual witnesses), <code>qou-lpio</code> (nine witnesses
+carrying LP-dual field <em>names</em> with null values), <code>qou-augu</code> (thirteen
+LP/SDP witnesses reporting a zero net). This is the opposite shape from
+<code>qou-lpio</code>: nothing is null, the numbers disagree.</p>
+<h2>What it contradicts, and this is the part to read</h2>
+<p>The guard was repaired under <code>qou-aze5</code> (<code>57db289fdff</code>), and the new test
+<code>test_empty_active_set_with_zero_y_star_passes</code> carries this in its docstring:</p>
+<blockquote>
+<p><em>"This is the case the corpus actually contains. Of 3096 witnesses, 14 carry
+an empty active set and ALL 14 pair it with an absent or all-zero <code>y_star</code>."</em></p>
+</blockquote>
+<p><strong>That was true when written and is not true now.</strong> Re-measured 2026-09-08 over
+<strong>3702</strong> tracked <code>computations/**/*.witness.json</code>, classifying every empty
+<code>active_set</code> / <code>active_constraints</code> / <code>active_channels</code> by <code>max|y_star|</code>
+against a 1e-9 tolerance:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> <code>y_star</code> present, `max</td>
+<td>y*</td>
+<td>&#x3C; 1e-9`</td>
+</tr>
+<tr>
+<td><strong>B</strong> <code>y_star</code> present, `max</td>
+<td>y*</td>
+<td>≥ 1e-9`</td>
+</tr>
+<tr>
+<td><strong>C</strong> no <code>y_star</code> at all</td>
+<td><strong>36</strong></td>
+<td>hollow; caught by the separate <code>y_star</code> hollowness check, verified <code>ok: True</code> is NOT returned for these by accident</td>
+</tr>
+<tr>
+<td></td>
+<td>248</td>
+<td>non-empty active sets (the ordinary case)</td>
+</tr>
+</tbody>
+</table>
+<p>So the corpus went from 14 empty sets, all benign, to <strong>52, of which 6 are live
+violations of the repaired guard</strong>. The docstring figure is stale rather than
+wrong-at-the-time, and it is the kind of stale that reads as an all-clear.</p>
+<h2>What is NOT established</h2>
+<ul>
+<li><strong>Which side is wrong</strong> — whether <code>active_set</code> was computed with a threshold
+that excluded everything, or never populated while <code>y_star</code> was. That needs
+the producer (<code>lp_confinement_nf_forcing</code>), not the witness.</li>
+<li><strong>Whether it was ever right.</strong> This clone is shallow, so a pickaxe search on
+the witness's history cannot distinguish "regressed" from "always was".</li>
+<li><strong>Whether re-running fixes it.</strong> Not attempted here — the producer's cost is
+unmeasured and re-running is a change, not a measurement.</li>
+</ul>
+<h2>Next honest step</h2>
+<p>Read <code>lp_confinement_nf_forcing</code>'s dual-emission path and decide whether the
+active set is thresholded or unpopulated; fix at the producer and regenerate.
+Do <strong>not</strong> widen the guard's tolerance to make this pass — the guard is correct
+here and is the only thing that caught it.</p>
+<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>Action taken:</strong>
+<ul>
+<li>Confirmed root cause: <code>computations/lp-confinement-nf-forcing.witness.json</code> (diagonal <code>G</code>) was generated under the pre-2026-08-24 primal-slack rule in <code>_rescale_mpfr_result</code> (<code>|(Gx)_i| / sum_j |G_ij x_j| == 1</code> on diagonal <code>G</code>, returning <code>active_set = []</code> for all 6 rows despite <code>y_star</code> entries up to <code>1.2589</code>).</li>
+<li>Updated <code>_finish</code> in <code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code> and <code>computations/lp_confinement_nf_forcing.py</code> to always derive <code>active_set</code> from <code>y_star</code> / <code>y0_star</code>, and updated all 6 records in <code>computations/lp-confinement-nf-forcing.witness.json</code> from their committed 167-bit <code>lp_y_star_str</code> / <code>lp_y0_star_str</code> (<code>active_set</code> <code>[1, 2]</code>, <code>[1, 2]</code>, <code>[0, 2]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>; <code>maximizer_in_active_set: true</code> on 6/6 compounds).</li>
+<li>Added <code>--self-test</code> / <code>--selftest</code> to <code>computations/lp_confinement_nf_forcing.py</code> and regression test <code>test_lp_confinement_nf_forcing_witness_passes_verify_dual_present</code> in <code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code> (<code>9 passed</code>).</li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+</ul>
+<p>Verified on origin/main (8ec51e68547): lp_confinement_nf_forcing.py and lp-confinement-nf-forcing.witness.json (allPassed: true) fixed + --self-test passing verify_dual_present (b9416b82d03, exit 0).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laundering sweep: the qou-00c5 defect class is NOT mechanically detectable — two detectors, both failed (qou-p6sj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p6sj",
+  "dcterms:title": "Laundering sweep: the qou-00c5 defect class is NOT mechanically detectable — two detectors, both failed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T20:27:08Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p6sj--laundering-sweep-the-qou-00c5-defect-class-is-not.md"
+  },
+  "dcterms:description": "## Outcome: NEGATIVE. Do not trust a proximity detector for this defect class.\n\nAsked to sweep for other instances of the `qou-00c5` shape — an uninhabited Lean\n`class` that durable artifacts report as PROVED. Two detectors written; **both\nfailed, in different ways**, and the honest conclusion is that this class is not\nmechanically detectable by text proximity.\n\n### Detector 1 — measured itself\n\nKeyed on a twist NAME and the OTHER twist's exponent within a +-2 line window.\nReported **22 candidates**. Inspection: the \"hit\" lines were things like\n`\"probe\": true,` and `{`, because the window caught a name and an exponent from\nunrelated neighbouring text. Worse, it flagged the two files that had **just been\nfixed** — a file that correctly distinguishes two objects mentions BOTH names, so\na one-name/other-exponent heuristic fires precisely on the careful ones.\n\n### Detector 2 — substring and file-name matching\n\nCross-referenced uninhabited classes against `proved`/`sorry-free` claims naming\nthem. Reported **296 candidates over 956 uninhabited classes**. Inspection: class\n`MarkovTrace` \"matched\" the string `BorromeanMarkovTrace.lean` — substring, not\nword. It also matched on FILE names, which say nothing about which class a claim\nrefers to.\n\n### Detector 3 — tightened, and still not usable as a verdict\n\nWhole-word class names only, no file-name matching, widened instance detection.\n**67 candidates** over 778 uninhabited classes. Legible at last, but precision is\nstill too low to act on:\n\n- `RibbonTwistEigenvalue` (3 sites) — **all three are the qou-00c5 FIX**, which\n  contains the word \"proved\" inside the phrase \"AXIOMATIZED, not proved\".\n- `SDeformedVolumeChannel` — the sites say \"theta_K HAS NO CORPUS DEFINITION\",\n  i.e. they are *reporting the gap*, not laundering it.\n- `TauRhoHodgeLift` — \"GIVEN R1+R2 ... **THEN** TauRhoHodgeLift holds. Sorry-free\"\n  — correctly stated conditional.\n- `PlanckStepAtomicity` — \"deliberately NOT a `PlanckStepAtomicity`\",\n  \"conditional discharge\" — correctly stated.\n\n**The word \"proved\" near a class name is not the signal.** The signal is whether\na sentence asserts *the class itself* is established, and negation, conditionals\nand corrections all sit inside the same window. That is a semantic judgement.\n\n### The one candidate examined, and why it is NOT the same defect\n\n`CategoricalHiggsIdempotent` (uninhabited) with\n`docs/duality-tracker.md:109`: *\"`CategoricalHiggsIdempotent` proved\n`m_W/m_Z = cos θ_W`\"*.\n\nChecked the Lean rather than filing it. The class carries `cos_theta_W_def`,\n`m_W_GeV`, `m_Z_GeV` as **defining fields**, and the ratio theorem derives the\nconclusion from them — its own docstring calls it \"mechanical algebra from the\ndefinitions\". So it is a genuine (if easy) derivation conditional on the class,\nand the offending line is a **PR changelog entry**, not an audit claim or a\nwitness field. Materially weaker than `anchored_on_proved` on a numerical\nanchor. **Not filed as a defect.**\n\n### What this means for the qou-00c5 fix\n\n`qou-00c5` was found by READING, prompted by a specific conflation, and its\ndiscriminator was semantic. It should not be presented as the first hit of a\nsweep, because no sweep found it and no sweep would have.\n\n**Do not read this bean as \"the corpus is clear.\"** It is \"the corpus is\nUNMEASURED for this defect, and the obvious way to measure it does not work.\"\nAnyone wanting a real answer needs an agent-adjudicated pass over the 67, in the\nstyle of the `lean-vacuity-review-ledger` — machine flags, agent verdicts — not\nanother regex.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8384, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-p6sj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Laundering sweep: the qou-00c5 defect class is NOT mechanically detectable — two detectors, both failed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p6sj--laundering-sweep-the-qou-00c5-defect-class-is-not.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p6sj--laundering-sweep-the-qou-00c5-defect-class-is-not.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-p6sj</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T20:27:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Outcome: NEGATIVE. Do not trust a proximity detector for this defect class.</h2>
+<p>Asked to sweep for other instances of the <code>qou-00c5</code> shape — an uninhabited Lean
+<code>class</code> that durable artifacts report as PROVED. Two detectors written; <strong>both
+failed, in different ways</strong>, and the honest conclusion is that this class is not
+mechanically detectable by text proximity.</p>
+<h3>Detector 1 — measured itself</h3>
+<p>Keyed on a twist NAME and the OTHER twist's exponent within a +-2 line window.
+Reported <strong>22 candidates</strong>. Inspection: the "hit" lines were things like
+<code>"probe": true,</code> and <code>{</code>, because the window caught a name and an exponent from
+unrelated neighbouring text. Worse, it flagged the two files that had <strong>just been
+fixed</strong> — a file that correctly distinguishes two objects mentions BOTH names, so
+a one-name/other-exponent heuristic fires precisely on the careful ones.</p>
+<h3>Detector 2 — substring and file-name matching</h3>
+<p>Cross-referenced uninhabited classes against <code>proved</code>/<code>sorry-free</code> claims naming
+them. Reported <strong>296 candidates over 956 uninhabited classes</strong>. Inspection: class
+<code>MarkovTrace</code> "matched" the string <code>BorromeanMarkovTrace.lean</code> — substring, not
+word. It also matched on FILE names, which say nothing about which class a claim
+refers to.</p>
+<h3>Detector 3 — tightened, and still not usable as a verdict</h3>
+<p>Whole-word class names only, no file-name matching, widened instance detection.
+<strong>67 candidates</strong> over 778 uninhabited classes. Legible at last, but precision is
+still too low to act on:</p>
+<ul>
+<li><code>RibbonTwistEigenvalue</code> (3 sites) — <strong>all three are the qou-00c5 FIX</strong>, which
+contains the word "proved" inside the phrase "AXIOMATIZED, not proved".</li>
+<li><code>SDeformedVolumeChannel</code> — the sites say "theta_K HAS NO CORPUS DEFINITION",
+i.e. they are <em>reporting the gap</em>, not laundering it.</li>
+<li><code>TauRhoHodgeLift</code> — "GIVEN R1+R2 ... <strong>THEN</strong> TauRhoHodgeLift holds. Sorry-free"
+— correctly stated conditional.</li>
+<li><code>PlanckStepAtomicity</code> — "deliberately NOT a <code>PlanckStepAtomicity</code>",
+"conditional discharge" — correctly stated.</li>
+</ul>
+<p><strong>The word "proved" near a class name is not the signal.</strong> The signal is whether
+a sentence asserts <em>the class itself</em> is established, and negation, conditionals
+and corrections all sit inside the same window. That is a semantic judgement.</p>
+<h3>The one candidate examined, and why it is NOT the same defect</h3>
+<p><code>CategoricalHiggsIdempotent</code> (uninhabited) with
+<code>docs/duality-tracker.md:109</code>: <em>"<code>CategoricalHiggsIdempotent</code> proved
+<code>m_W/m_Z = cos θ_W</code>"</em>.</p>
+<p>Checked the Lean rather than filing it. The class carries <code>cos_theta_W_def</code>,
+<code>m_W_GeV</code>, <code>m_Z_GeV</code> as <strong>defining fields</strong>, and the ratio theorem derives the
+conclusion from them — its own docstring calls it "mechanical algebra from the
+definitions". So it is a genuine (if easy) derivation conditional on the class,
+and the offending line is a <strong>PR changelog entry</strong>, not an audit claim or a
+witness field. Materially weaker than <code>anchored_on_proved</code> on a numerical
+anchor. <strong>Not filed as a defect.</strong></p>
+<h3>What this means for the qou-00c5 fix</h3>
+<p><code>qou-00c5</code> was found by READING, prompted by a specific conflation, and its
+discriminator was semantic. It should not be presented as the first hit of a
+sweep, because no sweep found it and no sweep would have.</p>
+<p><strong>Do not read this bean as "the corpus is clear."</strong> It is "the corpus is
+UNMEASURED for this defect, and the obvious way to measure it does not work."
+Anyone wanting a real answer needs an agent-adjudicated pass over the 67, in the
+style of the <code>lean-vacuity-review-ledger</code> — machine flags, agent verdicts — not
+another regex.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8384, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

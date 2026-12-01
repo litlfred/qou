@@ -1,0 +1,46 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pvu4",
+  "dcterms:title": "GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:15:07Z",
+  "dcterms:modified": "2026-11-27T14:18:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../08a2/",
+      "dcterms:identifier": "08a2",
+      "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+    },
+    {
+      "@id": "../qou-htk4/",
+      "dcterms:identifier": "qou-htk4",
+      "dcterms:title": "GAP: lepton generation mass dependence via the T(2,n)-4_1 coupling. The multiplicative net(T(2,n)) bridge is EXCLUDED (docs/audits/2026-08-07-lepton-net-to-mass-bridge-exclusion.md, Lean morganVoyceBK_binet + mass_ratio_rigidity): net is log-linear in the winding, the observed tower is log-concave. Torus knots have Vol=0, and the corpus muon mass already comes from Vol(4_1) (the hyperbolic Higgs knot), so generation dependence should be sought in a linking/satellite quantity coupling T(2,n) to 4_1 -- something NOT multiplicative in a normal-form amplitude. Successor to qou-lsp9."
+    },
+    {
+      "@id": "../qou-lsp9/",
+      "dcterms:identifier": "qou-lsp9",
+      "dcterms:title": "GAP: wire the net(T(2,n)) -> lepton mass map. Corpus assigns T(2,n) to generations but the Morgan-Voyce net is a normal-form coefficient, NOT a mass: net ratios 1.2455 and 1.2408 vs observed 206.8 and 16.8. Until wired, the ladder has no predictive content at n=9 to test against the LEP no-4th-lepton bound. Prerequisite to any numerical falsification."
+    },
+    {
+      "@id": "../qou-se9w/",
+      "dcterms:identifier": "qou-se9w",
+      "dcterms:title": "m_tau structural route: tau mass through the muon-anchored Hecke-energy chain (canonical_mass facade shape, F-factor dressing) instead of raw volume — the guardrail-preferred form for absolute masses"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pvu4--gap-m-tau-no-knot-identification-need-hyperbolic-c.md"
+  },
+  "dcterms:description": "## 🔥 Roast (2026-09-03, qou-bsu0)\n\n(i) Needs a carrier and a mass map that is NOT an H₂(q)-linear readout.\n(ii) Excluded: every positive linear functional of H₂(q), canonical tr_M included (scope-b, `lepton_continuant_binet.lean` `markovReadout_pos`); positive two-mode additive sums — log-convex against the log-concave observed bend 12.295 (scope-b, `lepton_tower_log_convexity.lean`); direct Vol(K)/ℏ_q^k over 25 census knots at 1 % (scope-a, `rem:m-tau-knot-prediction`), sharpened by 14.5 bits of census entropy (#4591). Koide is a CAL-4 fit (`k9td`).\n(iii) Trap: a census knot near Vol ≈ 34.137 (k=2), or a node placed just under the electron winding — both land 3477.23 by selection.\n(iv) Next: test whether the electron can sit at a genuine zero of a T(2,n)→4₁ coupling (`qou-htk4`); Path A ξ_ℓ·Vol_q^tower is underdetermined (`mtxi`), gated on epic `08a2`. Not near-term.\n(v) Forecast: no number this year; a proved node-exclusion is the likelier product.\nTower status [reading: qou-ggdk]: MIXED — the exclusions are exact in q but confined to H₂(q); the census search is the order-zero volume term; the only tower-level formulation is the partition-indexed ℓ-branching e→(3,1,1), μ→(3,2), τ = ℓ=3 (`S5SO3FiberAction.lean`; scaffold, no instance).\n\n## Round 66 Update (PR #8239)\n- Formalized in `WeakIsospinGradingColourFibreRoutesLightQuarkExtractionTauLogConvexityAndPmnsCarrier.lean` and verified via 80-dps `mpmath` witness in PR #8239.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8239, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

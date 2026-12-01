@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 8 self-assuming projections — 'theorem (h : P) : P := h' asserts nothing (qou-q407)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q407",
+  "dcterms:title": "GAP: 8 self-assuming projections — 'theorem (h : P) : P := h' asserts nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T18:24:34Z",
+  "dcterms:modified": "2026-08-30T11:30:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q407--gap-8-self-assuming-projections-theorem-h-p-p-h-as.md"
+  },
+  "dcterms:description": "Eight provable declarations have the shape 'theorem name ... (h : P) : P := h' — hypothesis identical to conclusion, proof term the identity. They assert nothing about the objects named, and stay true if every definition is swapped.\n\nFound via the folio-assistant triviality probe (6/40 closed; 2 genuine, 4 legit decide/simp), then swept statically by scripts/lean-self-assuming-audit.py (2590 files, 4.5 s). Full analysis + quoted bodies: docs/audits/2026-08-07-self-assuming-projection-sweep.md\n\nFindings (lines on main @ b48ce882fa):\n1. defect_legendrian_knot — brings-surface/defect-legendrian-knot.lean:47\n2. topological_charge_quantization — brings-surface/topological-charge-quantization.lean:43\n3. fomin_identity — lean/QOU/Archimedean/BranchingConvergence.lean:138\n4. fomin_identity_n3 — lean/QOU/Archimedean/BranchingConvergence.lean:152\n5. length_bound_necessary — lean/QOU/BraidKnot/PSDFeasibilityProxy.lean:94\n6. universal_ilp_selects_minimum — nuclear-interactions/universal-ilp-algorithm.lean:43\n7. variational_transport — quantum-observable-universes/categorical-action.lean:109\n8. ordering_extends — unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean:213\n\nWhy no existing gate caught them: no sorry, no axiom, no True conclusion, type-checks clean. AGENTS.md 3b-cond item 5 names the pattern; there was no detector.\n\nNOT fixed in the detector PR — rewriting a theorem statement changes what the corpus claims. Per 1a the honest dispositions are prove / state-with-sorry+Ref / demote-to-conjecture, chosen per declaration. fomin_identity needs real SYT definitions rather than its uninterpreted dim_fn/mult_fn parameters.\n\nScope-(a): the Lean carries no content. NOT a claim the underlying math is wrong — Fomin's identity is a true theorem of the literature.\n\nFollow-ups: wire as a proof-self-assuming criterion in content/pipeline/lean-vacuity-axiom-audit.ts; run the triviality probe corpus-wide to reach the ':= by exact h' variants the static pass cannot see.\n\n\n\n## Re-verified 2026-08-19 (current main @ 5b158ef0)\nRe-ran scripts/lean-self-assuming-audit.py: **all 8 still live** — none fixed in the 5-week gap. Same 8 decls, same lines (defect_legendrian_knot, topological_charge_quantization, fomin_identity, fomin_identity_n3, length_bound_necessary, universal_ilp_selects_minimum, variational_transport, ordering_extends). Ready to work; still the most concrete item in the vacuity arc.\n\n\n\n## DONE 2026-08-21 — all 8 self-assuming projections eliminated\nVacuity audit over all 8 files → 0 defects; static lean-self-assuming-audit.py → 0 of the 8 remain.\n- Library cluster (fomin_identity ×2 → def:Prop; length_bound_necessary → def withinLengthBound; ordering_extends → embedding-explicit derived theorem). lean-direct exit 0.\n- Content-block cluster (defect_legendrian_knot, topological_charge_quantization, variational_transport, universal_ilp_selects_minimum → def:Prop; universal_ilp gains a real optimality predicate). lean-direct exit 0.\nFollow-up: demote the 2 provable-kind blocks (proposition/theorem) to conjecture — filed. PR #5356.\n---\n\n## 2026-08-21 — the count was wrong, and one is now proved\n\n### The detector under-reported by a third: 12, not 8\n\n`scripts/lean-self-assuming-audit.py` parsed explicit binders with a regex\nwhose type alternation admitted only **one** level of parentheses. Any\nhypothesis nesting two deep was unparseable, so the binder was dropped and the\ndeclaration could never be reported — **silently**: a declaration it could not\nparse and one it parsed and found clean produced identical output. The bias ran\nagainst exactly the elaborate statements most likely to hide a tautology.\n\nFixed with balanced-delimiter scanning (`parse_binders`, no depth limit, also\nreads `{..}` / `⦃..⦄` / `[..]`). Corrected sweep over 3008 files (the original\nsaw 2590) finds **five more**:\n\n- `structurallyValidBinding_necessary` — `QOU/BraidKnot/PSDFeasibilityProxy.lean:103`\n- `jet_preserves_channel_separation` — `QOU/ChannelSeparation.lean:162`\n- `adjoint_has_no_degree_zero` — `QOU/GradedFrobeniusHopf.lean:116`\n- `plancherel_total_bound` — `mass-theory/plancherel-term-7-formulation.lean:61`\n- `plancherel_sum_eq_one` — `mass-theory/plancherel-term-7-formulation.lean:71`\n\n`structurallyValidBinding_necessary` sits **nine lines below**\n`length_bound_necessary`, which the original sweep *did* report. It differs\nonly by having a more complicated hypothesis.\n\n### `universal_ilp_selects_minimum` — proved (§1a \"prove it\")\n\nThe docstring already named a genuine claim: \"The LP selects the\nminimum-crossing feasible knot operator.\" That is an **attainment** statement,\nand `crossing_number : ℕ` makes it provable by well-ordering. Restated and\nproved sorry-free; the file compiles clean.\n\n```lean\ntheorem universal_ilp_selects_minimum (q : ℝ) (state : Fin 6 → ℝ)\n    (K₀ : KnotOperator q) (hK₀ : universal_ilp q state K₀) :\n    ∃ K, universal_ilp q state K ∧\n      ∀ K', universal_ilp q state K' → K.crossing_number ≤ K'.crossing_number\n```\n\nThe pattern generalises: **read the docstring first.** Where the prose names a\nreal claim, the disposition is usually \"prove it\" and the statement to prove is\nalready written down in English.\n\n### Dispositions for the remaining 11 — analysis, not yet applied\n\nGrouped by what the honest disposition turns on. Several need an owner ruling\nbecause rewriting a statement changes what the corpus claims.\n\n**(A) No definitions exist to state the claim — needs `sorry`+Ref or demotion.**\n`defect_legendrian_knot`, `topological_charge_quantization`,\n`variational_transport`, `jet_preserves_channel_separation`,\n`adjoint_has_no_degree_zero`. All quantify over an *arbitrary* category with\nuninterpreted morphisms. In `defect_legendrian_knot`, `zero : A ⟶ A` is a free\nvariable merely *named* \"zero\" — not the zero morphism. Nothing about contact\nforms, Reeb residues or Legendrian knots is expressible until the substrate\nstructures exist. Note `PSDFeasibilityProxy.lean` already uses `axiom` + `Ref`\nfor exactly this situation, so the file-local idiom is established.\n\n**(B) True by definition — the \"theorem\" records a convention.**\n`length_bound_necessary`, `structurallyValidBinding_necessary`. The docstring\nof the first concedes it: \"Any candidate violating this bound is excluded from\nthe search **by hypothesis**.\" These are not results; naming the enumerator's\nsearch space as a `def` and stating necessity against *that* would at least\nmake them about something, but adding a definition solely to dignify a\ntautology may be worse than deleting. **Owner call.**\n\n**(C) Honest in prose, vacuous in Lean.**\n`plancherel_total_bound`, `plancherel_sum_eq_one`. Docstrings already say\n\"a parametric restatement, not a proof\". Lower stakes, but a `**Theorem**`\ndocstring over `theorem X (h : P) : P := h` is what §3b-cond item 5 forbids\nregardless of what the prose concedes.\n\n**(D) Needs real combinatorics.** `fomin_identity`, `fomin_identity_n3`.\nAs the original audit says: `dim_fn` / `mult_fn` are uninterpreted parameters.\nGenuine proof needs real SYT definitions; `sorry`+Ref is the honest interim.\n\n**(E) Vacuous by choice of representation.** `ordering_extends`. Its docstring\nclaims \"the substantive content is that the embedding is order-preserving\" —\nbut **there is no embedding**: the module models monomials as bare `List ℕ` at\nevery level, and `degLexNat` never mentions an alphabet bound. Nothing can be\nproved because nothing is being mapped. A substantive statement *is* available\nin this representation — a fully-descended word is deg-lex below a fully\ntransient one of the same length, which is what would justify processing\ndescended parts first — but that is a different theorem from the one claimed.\n**Owner call.**\n\n### Adjacent, out of scope, worth separate beans\n\n- `phi_k_finite` (`plancherel-term-7-formulation.lean:78`):\n  `∃ x : ℝ, phi_k k blocks = x := ⟨phi_k k blocks, rfl⟩`. Vacuous — every term\n  equals itself; \"well-defined\" is not a theorem in a total type theory. A\n  *different* vacuity shape the detector cannot see, since the proof is not a\n  bare identifier. Matches the original audit's own follow-up about\n  `:= by exact h` variants.\n- `KnotOperator.is_knot : Prop` is an opaque `Prop` field — the §3b-cond\n  \"projected opaque Prop\" pattern, in the same file as the ILP fix.\n- `gram_matrix _q = 0` in `universal-ilp-algorithm.lean` makes\n  `frobenius_positive` vacuously true. Disclosed in its docstring, so not\n  hidden, but it means the newly proved attainment theorem ranges over a\n  feasible set whose Frobenius constraint constrains nothing.\n\n## Next\n\n- [x] Fix the detector's binder parsing; re-sweep corpus-wide\n- [x] `universal_ilp_selects_minimum` — proved\n- [ ] Owner ruling on groups (B) and (E), where the honest fix changes what the\n      corpus claims\n- [ ] Apply (A), (C), (D) dispositions once (B)/(E) are settled, so the whole\n      set lands as one reviewable change\n- [x] Extend the detector to the `:= by exact h` and `⟨x, rfl⟩` shapes —\n      done; `by exact h`/`by assumption` found **nothing** new (measured\n      negative), `⟨e, rfl⟩` found **15**, and a second silent parser bug\n      (conclusion taken at the last top-level `:`, wrong for every\n      `∃ x : T,` conclusion) was fixed in passing. Corpus total: **27**.\n- [ ] Disposition the 15 `trivial-existential` findings. Two are not merely\n      vacuous but mis-titled: `wenzl_annihilator` carries three literature\n      Refs for `∃ x : R, x = 0` with its `firstCol ≥ 4` hypothesis unused,\n      and `nuclear_knot_classification` proves the `.borromean` constructor\n      exists with `Z`, `N`, `hA` unused. **Owner call** — same class of\n      decision as groups (B)/(E).\n- [ ] Consider an unused-binder heuristic: every one of the 27 has hypotheses\n      that never appear in the conclusion. Not sufficient on its own, but a\n      cheap corpus-wide pre-filter for the shapes no regex will catch.\n\n---\n\n## 2026-08-21, dispositions applied — 27 → 22, all compile-verified\n\n**Group (E) did not need a ruling.** The corpus had already answered it:\n`QOU.AlgebraicSubstrate.AtomicityJetIndependence` records that \"the block's\n`axiom ordering_extends` is tautological there\" and recovers the genuine\nextension leg as `ltAt_extends`, derived from `level_mono`. I mirrored that\naccepted precedent in `JetOrder.lean`'s own vocabulary — `degLexAt n` for the\nlevel-restricted order, and `ordering_extends : m ≤ n → degLexAt m a b →\ndegLexAt n a b`. The levels are alphabet bounds; the docstring's \"embedding\"\nnever existed. Proved.\n\n**Group (B) taken as B1 (delete).** Both were conventions of\n`binding-k-enumerator` written as results, neither had any caller, and both\nconventions are now recorded as prose in the file. B2 was rejected on the\ngrounds given in the brief: a definition existing only to be echoed is the\nsame defect one level up.\n\n**`nuclear_knot_classification` could not be deleted** — it is the `lean.ref`\ntarget of `prop:nuclear-knot-classification`. Its classification table existed\nonly in constructor comments; transcribed to `nuclearKnotType` and proved, so\n`hA` now does work. Added `bindingScale_of_borromean`, which is the\nproposition's own title and was not previously derivable.\n\n**`wenzl_annihilator` weakened to what the file supports**: `∃ j ≤ firstCol,\nqInt ζ j = 0`, proved from its own `qInt_four_eq_zero`. The character\nstatement stays open and is now documented as open rather than implied proved.\n\nVerification: every touched file compiles clean under `lean_leanpath`. Two\ncontainer-cache gaps had to be cleared first (19 stale UGB oleans; four missing\n`QOU.Mass.*` / `QOU.MathlibExt.*` oleans) — neither was a corpus defect.\n\n### Remaining: 22 (9 self-assuming, 13 trivial-existential)\n\nGroups (A), (C) and (D) are untouched and unchanged in character. Of the 13\ntrivial-existentials, **three are `lean.ref` targets and must be restated\nrather than deleted** (`knot_factor_spectral_form`, `habiro_integral`,\n`spectral_decomposition_qvalue`); the other ten have no reference beyond their\nown definition site. That check is done, so the next pass is mechanical.\n\n### The unused-binder heuristic: implemented, measured, rejected as a gate\n\n854 hits corpus-wide; 447 requiring a relation-bearing binder — ~15% of\nprovable declarations. Ordinary theorems about global constants mention\nglobals, not binders. Shipped behind `--heuristic`, off by default, as a triage\naid only. Recorded rather than dropped because the negative is the useful part.\n\n## Next\n\n- [ ] Groups (A)/(C)/(D) — mechanical now that ref-targeting is known\n- [ ] Restate the three ref-bound trivial-existentials\n- [ ] Consider wiring the detector into `lean-vacuity-axiom-audit.ts` as a\n      `proof-self-assuming` criterion (the original audit's follow-up)\n\n## 2026-08-21 — groups (A)/(C)/(D) applied: self-assuming reaches 0\n\nCorpus sweep now reports **0 self-assuming**, 13 trivial-existential. All twelve\nof the original defect are discharged.\n\n- **Ref-bound (2)** — `defect_legendrian_knot`, `topological_charge_quantization`.\n  Converted from vacuous theorems to **`def`s naming the condition**, blocks\n  moved to `validation: \"stub\"`. Deletion was unavailable (they are `lean.ref`\n  targets); `def` targets are established practice\n  (`QOU.Braiding.r_matrix_braiding_structure`), so the refs still resolve.\n- **Deleted (7)** — `variational_transport`, `jet_preserves_channel_separation`,\n  `adjoint_has_no_degree_zero`, `plancherel_total_bound`,\n  `plancherel_sum_eq_one`, `fomin_identity`, `fomin_identity_n3`. No references\n  beyond their own definition sites.\n\n**Two were already diagnosed in place** — `jet_preserves_channel_separation`\nand `adjoint_has_no_degree_zero` carried inline `⚠` comments naming the `P → P`\nshape and citing bean `qou-fav8`. The diagnosis was correct and had been sitting\nthere; both still type-checked clean, so every gate still read them as proved.\nA comment is not a disposition.\n\n**Near-miss:** two distinct declarations are named `variational_transport`\n(`categorical-action.lean` and `GaugeTheory.lean`); only the first is vacuous.\nA name-based edit would have hit the wrong one.\n\nAll seven touched files compile clean.\n\n## Next\n\n- [ ] The 13 trivial-existentials. Ref-targeting is already checked: three must\n      be restated (`knot_factor_spectral_form`, `habiro_integral`,\n      `spectral_decomposition_qvalue`), ten can be deleted.\n- [ ] Wire the detector into `lean-vacuity-axiom-audit.ts` as a\n      `proof-self-assuming` criterion — the original audit's own follow-up, and\n      the thing that stops this recurring.\n\n## 2026-08-21 — trivial-existentials: 13 found, 16 real, 0 actionable left\n\n### The detector was under-reporting again, by the same *kind* of gap\n\n`trivial_existential_witness` required the witness to be **spelled out**:\n`⟨e, rfl⟩` matched, `⟨_, rfl⟩` did not. But `⟨_, rfl⟩` is the same defect and a\n*stronger* tell — the author did not even name the value, the elaborator\nrecovered it by unifying `rfl`. Three more findings, and the one that matters:\n\n- `knot_factor_amphicheiral` — **`lean.ref` target** of\n  `cor:knot-factor-amphicheiral`, two substantive-looking hypotheses, both\n  unused. Its sibling thirteen lines below, `knot_factor_amphicheiral_value`, is\n  the identical shape with the witness written out and **was** reported. The\n  scan was blind to exactly the more consequential of the two.\n- `magic_crossing_Q_value`, `compound_beta_y_target_extraction` —\n  `compound-beta-shell-calibration.lean`.\n\nThird time this bean has found the detector short of its own hardest cases\n(binder depth → conclusion colon → unnamed witness). All three were *silent*:\nunparsed and clean produced identical output.\n\n### `vacuous-by-design`: an opt-out that does not hide\n\n`qou_standardPart_image_exists` (`AppendixSurreals/Conjectures.lean`) is a\ntrivial existential **on purpose** — it records that a conjunct of the original\n`VacuumEpsilon` conjecture was provable for every `SQ`, so the surviving\nconjecture asserts only what is irreducibly open, and it is *used* by\n`VacuumEpsilon'.exists_epsilon_vacuum_with_st_image` to rebuild the wider form.\nDeleting it destroys a narrowing audit.\n\nMarked `-- vacuous-by-design: <reason>` above the declaration. The finding is\n**still reported**, in its own `trivial-existential-by-design` section — a check\nthat silently excuses cases is indistinguishable from one that never ran, which\nis the whole defect class here. The marker must carry a reason; a bare mute is\nrejected.\n\n### Dispositions — 7 deleted, 6 restated, 2 demoted to `def`, 1 acknowledged\n\n**Restated (6)** — each now uses hypotheses that were inert:\n\n- `knot_factor_spectral_form` → the unfolding equation the block actually\n  claims, plus `knotFactor_self` (the \"sum of positive squares\" the `.ts`\n  title names).\n- `knot_factor_amphicheiral` → derives the pairing from `Amphicheiral` and the\n  normalisation. **See the content finding below.**\n- `archimedean_eval_well_defined` → *uniqueness*: any ring hom `ℝ[q] → ℝ`\n  fixing constants with `X ↦ q₀` **is** `evalAtQZero`. Existence was never the\n  question; `evalAtQZero` is existence.\n- `habiro_integral` → integrality in the **ambient ring**. `HabiroCoeff` is\n  `Polynomial ℤ`, so `∃ z : ℤ, (h.coeffs m).eval u₀ = z` restated a *typing*\n  fact. What can fail is about `HabiroExpansion.eval`, which goes through\n  `Int.castRingHom R`; over `ℚ[u]` coefficients the statement is false, which\n  is the distinction the md draws.\n- `spectral_decomposition_qvalue` → the expanded `log`-form, so `hq`, `hp`,\n  `hd` all do work; plus `bareQValue_nonneg` for `hme`.\n- `q_0_well_defined` → *independence of the identification chosen*, which is\n  what \"well-defined\" means. The old form was provable with\n  `identification_witness` deleted from the class.\n\n**Deleted (7)** — no reference beyond their own definition site, and no genuine\nstatement available: `knot_factor_amphicheiral_value`,\n`n{6,7,8}_dimq_at_well_defined`, `regime_switched_binding_defined`,\n`phi_k_finite`, `plancherel_term_7_finite`. Each leaves a `/-! -/` note saying\nwhat stood there and why it said nothing. Precedent: the same file that holds\n`knot_factor_borromean` already carries such a note for\n`knot_factor_borromean_value`.\n\n**Demoted to `def` (2)** — `magicCrossingQ`, `compoundBetaYTarget`. `Float`\nadmits no useful reasoning (no `ring`, no associativity), so a theorem about\nthem cannot say more than the `def` does. Promoting them properly needs the\nquantities to be `ℝ`-valued first — a larger change than this pass.\n\n### Content finding: the amphicheiral corollary does not give `a = 1 - h²`\n\nProving it from the stated hypotheses yields\n\n> `a_K(β, β*) = 1 - w_alt · (1 + h²)`\n\nnot the displayed `1 - h²`. The alternating block contributes `-w_alt h²` via\nthe mirror sign flip; the rest contribute `1 - w_alt` **by `off_block_norm` as\nwritten**. Recovering `1 - h²` needs the non-alternating blocks to sum to `1`.\nThe two agree only at `w_alt = 0`, where the corollary says nothing about `h`.\n\nWhich normalisation the chapter intends is an **authoring decision**, recorded\nas a `caveat` authorNote on `cor:knot-factor-amphicheiral` rather than\nreconciled here. The block is `not_checked`, so nothing over-claims meanwhile.\nThis was invisible while the theorem was `⟨_, rfl⟩`.\n\n### Incidental: a `def` whose body was `sorry`, under a `lean.ref`\n\n`predicted-spectra/spectral-decomposition-qvalue.lean` did **not compile** on\nthis branch: `Real.log` was an unknown constant (only `Mathlib.Data.Real.Basic`\nwas imported), so `bareQValue`'s body elaborated to `sorry` and every statement\nabout it was a statement about `sorry`. The trivial-existential proof never\nforced the definition open, which is how it survived. Fixed by importing\n`Mathlib.Analysis.SpecialFunctions.Log.Basic`.\n\n### Pre-existing breakage found, NOT fixed here (out of scope)\n\nTwo downstream files fail to compile on `main`, both from the 2026-08-09\n`HeckeExpansion` genericisation dropping `Mathlib.Data.Real.Basic` from the\ntransitive import set. Same 12 errors before and after this change:\n\n- `mass-theory/knot-factor-borromean-composite.lean` — `HPow ℝ ℕ` /\n  `HSub ℕ ℝ` unsynthesizable; one missing import.\n- `mass-theory/knot-factor-shell-closed.lean` — still writes\n  `HeckeExpansion n`, which now passes `n : ℕ` as the base ring. Needs an\n  authoring decision on which `R`.\n\n## 2026-08-21 — wired into the pipeline, and the two detectors audited each other\n\nThe bean's original follow-up is done, and doing it produced the fourth and\nfifth silent gaps. Cross-checking two independent implementations is what found\nboth; neither found its own.\n\n### What the pipeline could not see\n\n`content/pipeline/lean-vacuity-axiom-audit.ts` already had\n`proof-no-unused-hypothesis-rfl`, which matches `⟨…, rfl⟩` bodies. But it fires\nonly when an **explicit Prop-shaped binder is unused** — a property of the\ndecoration, not of the claim. A statement that binds nothing and concludes a\ntautology has no unused binder to notice. Measured over the six pre-fix files\nholding eleven trivial existentials: **0 hits**.\n\nAdded `trivial-existential` (under `proof-no-trivial-true`) and `binder-echo`\n(under `proof-no-self-assuming-projection`). Deliberately **no new criterion\nids** — both shapes are instances of criteria that already exist, already\n`critical`, already ledger-wired. Same six files after: 10 hits.\n\n### The pipeline carried the identical binder-depth bug (gap 4)\n\nIts binder regex admitted one level of parentheses — the same defect fixed in\nthe Python sweep earlier in this bean, reached independently in two codebases.\n`knot_factor_amphicheiral`'s `_off_block_norm` nests two deep, so the binder\nwas dropped and `proof-no-unused-hypothesis-rfl` reported nothing on the one\ndeclaration it was designed for. Balanced scanning alone recovers it: 0 → 1.\n\n### The Python sweep was losing declarations to a missing keyword (gap 5)\n\n`DECL_TERMINATORS` omitted `axiom`. A theorem followed by one swallowed it:\n`y_base_case_singleton` yielded a 361-char \"proof\" reading `hbase axiom\nplancherel_completeness_axiom {R : Type u} …`, which the 200-char guard\nrejected — silently. Two textbook findings were invisible for that reason\nalone, both surfaced by the TS scanner, which splits declarations differently.\n\n`/--` and `--` were dead alternatives in that terminator list: the regex runs\nover comment-stripped source, so no comment marker can ever match. Every real\nterminator has to be a keyword, which is why one missing keyword was enough.\n\nThe length guard now **counts** its rejections (`--diagnostics` lists them),\nsince a mis-split looks exactly like a long proof. Current: 1528 skipped, of\nwhich **0** contain a top-level terminator keyword — no residual mis-splits.\n\n### The two new findings\n\n- `y_base_case_singleton` — `(hbase : y ⟨[1]⟩ = 1) : y ⟨[1]⟩ = 1 := hbase`.\n  Restated as the anchoring the docstring already claimed: on any edge out of\n  `(1)` the recursion leaves the bare Bratteli factor. §7c `CommRing` →\n  `Field`; the old form divided by nothing because it did nothing.\n- `unified_mass_finite` — deleted, same shape as `phi_k_finite`.\n\n### Agreement\n\nBoth detectors now report the same corpus: **0 actionable, 1\n`vacuous-by-design`** (visible, in its own section). The pipeline's totals are\nback to the 96 / 122-exempt baseline, so the wiring lands without turning the\ngate red — which is only true because the dispositions went first.\n\n### Noted, not acted on: the diff-scoped ledger gate\n\n`--check-ledger` (`.github/workflows/lean-content-siblings.yml`) fails locally\non this branch: 9 candidates in touched files lack a fresh agent verdict. **4\nof the 9 predate today** (`branching_convergence`, `adjoint_vanishing_propagation`,\n`kahler_differentials_no_sym_component`, `degree_zero_dim_one`); the other 5\nwere pulled into the diff-scope by touching `Conjectures.lean` and\n`UpstreamSubstrateBridge.lean`. **None comes from the two new patterns.**\n\nThe five are `∃ Y : SomeClass, True` \"discharge\" theorems — a *different*\ndefect, and arguably a real claim badly stated: `∃ Y : C, True` is `Nonempty C`,\nwhich is genuine content when `C` might be uninhabited. Restating them as\n`Nonempty C` would both say what is meant and stop the detector firing. Not\ndone here: it is a separate class with its own adjudication story, and the\naggregates (`upstream_discharge_complete`, `extended_upstream_discharge`,\n`complete_upstream_discharge`) carry the same conjuncts.\n\nGitHub reports **no check runs at all** on PR #5371 and denies combined-status\nto this integration (403), so I cannot confirm what CI actually does with this.\n\n## Next\n\n- [ ] Owner: the `1 - h²` vs `1 - w_alt(1 + h²)` normalisation on\n      `cor:knot-factor-amphicheiral`.\n- [ ] `∃ C, True` → `Nonempty C` across the `_discharged` family, and ledger\n      verdicts for the 4 pre-existing candidates. Own bean.\n- [ ] `qou/29pv` — the two pre-existing broken knot-factor files.\n\n\n\n## Status flipped 2026-08-30 (was left at in-progress)\n\nRe-verified: none of the original 8 appears in a fresh\n`scripts/lean-self-assuming-audit.py` run. The body's DONE note was accurate;\nonly the status field lagged.\n\nThe detector now reports **14** candidates, but these are NOT a regression of\nthe 8 — they are its **Rule 2** (\"the proof projects a class field whose\nDECLARED TYPE is the conclusion\"), a different shape from the `(h : P) : P := h`\nidentity rule those 8 carried. All 14 already hold ledger verdicts (5 genuine /\n9 legit). Rule 2's precision is measured in `qou-qf8t`: 36 % against an 85 %\nbase rate — below baseline."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q407/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: 8 self-assuming projections — 'theorem (h : P) : P := h' asserts nothing</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q407--gap-8-self-assuming-projections-theorem-h-p-p-h-as.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q407--gap-8-self-assuming-projections-theorem-h-p-p-h-as.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q407</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T18:24:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T11:30:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Eight provable declarations have the shape 'theorem name ... (h : P) : P := h' — hypothesis identical to conclusion, proof term the identity. They assert nothing about the objects named, and stay true if every definition is swapped.</p>
+<p>Found via the folio-assistant triviality probe (6/40 closed; 2 genuine, 4 legit decide/simp), then swept statically by scripts/lean-self-assuming-audit.py (2590 files, 4.5 s). Full analysis + quoted bodies: docs/audits/2026-08-07-self-assuming-projection-sweep.md</p>
+<p>Findings (lines on main @ b48ce882fa):</p>
+<ol>
+<li>defect_legendrian_knot — brings-surface/defect-legendrian-knot.lean:47</li>
+<li>topological_charge_quantization — brings-surface/topological-charge-quantization.lean:43</li>
+<li>fomin_identity — lean/QOU/Archimedean/BranchingConvergence.lean:138</li>
+<li>fomin_identity_n3 — lean/QOU/Archimedean/BranchingConvergence.lean:152</li>
+<li>length_bound_necessary — lean/QOU/BraidKnot/PSDFeasibilityProxy.lean:94</li>
+<li>universal_ilp_selects_minimum — nuclear-interactions/universal-ilp-algorithm.lean:43</li>
+<li>variational_transport — quantum-observable-universes/categorical-action.lean:109</li>
+<li>ordering_extends — unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean:213</li>
+</ol>
+<p>Why no existing gate caught them: no sorry, no axiom, no True conclusion, type-checks clean. AGENTS.md 3b-cond item 5 names the pattern; there was no detector.</p>
+<p>NOT fixed in the detector PR — rewriting a theorem statement changes what the corpus claims. Per 1a the honest dispositions are prove / state-with-sorry+Ref / demote-to-conjecture, chosen per declaration. fomin_identity needs real SYT definitions rather than its uninterpreted dim_fn/mult_fn parameters.</p>
+<p>Scope-(a): the Lean carries no content. NOT a claim the underlying math is wrong — Fomin's identity is a true theorem of the literature.</p>
+<p>Follow-ups: wire as a proof-self-assuming criterion in content/pipeline/lean-vacuity-axiom-audit.ts; run the triviality probe corpus-wide to reach the ':= by exact h' variants the static pass cannot see.</p>
+<h2>Re-verified 2026-08-19 (current main @ 5b158ef0)</h2>
+<p>Re-ran scripts/lean-self-assuming-audit.py: <strong>all 8 still live</strong> — none fixed in the 5-week gap. Same 8 decls, same lines (defect_legendrian_knot, topological_charge_quantization, fomin_identity, fomin_identity_n3, length_bound_necessary, universal_ilp_selects_minimum, variational_transport, ordering_extends). Ready to work; still the most concrete item in the vacuity arc.</p>
+<h2>DONE 2026-08-21 — all 8 self-assuming projections eliminated</h2>
+<p>Vacuity audit over all 8 files → 0 defects; static lean-self-assuming-audit.py → 0 of the 8 remain.</p>
+<ul>
+<li>Library cluster (fomin_identity ×2 → def:Prop; length_bound_necessary → def withinLengthBound; ordering_extends → embedding-explicit derived theorem). lean-direct exit 0.</li>
+<li>Content-block cluster (defect_legendrian_knot, topological_charge_quantization, variational_transport, universal_ilp_selects_minimum → def:Prop; universal_ilp gains a real optimality predicate). lean-direct exit 0.
+Follow-up: demote the 2 provable-kind blocks (proposition/theorem) to conjecture — filed. PR #5356.</li>
+</ul>
+<hr>
+<h2>2026-08-21 — the count was wrong, and one is now proved</h2>
+<h3>The detector under-reported by a third: 12, not 8</h3>
+<p><code>scripts/lean-self-assuming-audit.py</code> parsed explicit binders with a regex
+whose type alternation admitted only <strong>one</strong> level of parentheses. Any
+hypothesis nesting two deep was unparseable, so the binder was dropped and the
+declaration could never be reported — <strong>silently</strong>: a declaration it could not
+parse and one it parsed and found clean produced identical output. The bias ran
+against exactly the elaborate statements most likely to hide a tautology.</p>
+<p>Fixed with balanced-delimiter scanning (<code>parse_binders</code>, no depth limit, also
+reads <code>{..}</code> / <code>⦃..⦄</code> / <code>[..]</code>). Corrected sweep over 3008 files (the original
+saw 2590) finds <strong>five more</strong>:</p>
+<ul>
+<li><code>structurallyValidBinding_necessary</code> — <code>QOU/BraidKnot/PSDFeasibilityProxy.lean:103</code></li>
+<li><code>jet_preserves_channel_separation</code> — <code>QOU/ChannelSeparation.lean:162</code></li>
+<li><code>adjoint_has_no_degree_zero</code> — <code>QOU/GradedFrobeniusHopf.lean:116</code></li>
+<li><code>plancherel_total_bound</code> — <code>mass-theory/plancherel-term-7-formulation.lean:61</code></li>
+<li><code>plancherel_sum_eq_one</code> — <code>mass-theory/plancherel-term-7-formulation.lean:71</code></li>
+</ul>
+<p><code>structurallyValidBinding_necessary</code> sits <strong>nine lines below</strong>
+<code>length_bound_necessary</code>, which the original sweep <em>did</em> report. It differs
+only by having a more complicated hypothesis.</p>
+<h3><code>universal_ilp_selects_minimum</code> — proved (§1a "prove it")</h3>
+<p>The docstring already named a genuine claim: "The LP selects the
+minimum-crossing feasible knot operator." That is an <strong>attainment</strong> statement,
+and <code>crossing_number : ℕ</code> makes it provable by well-ordering. Restated and
+proved sorry-free; the file compiles clean.</p>
+<pre><code class="language-lean">theorem universal_ilp_selects_minimum (q : ℝ) (state : Fin 6 → ℝ)
+    (K₀ : KnotOperator q) (hK₀ : universal_ilp q state K₀) :
+    ∃ K, universal_ilp q state K ∧
+      ∀ K', universal_ilp q state K' → K.crossing_number ≤ K'.crossing_number
+</code></pre>
+<p>The pattern generalises: <strong>read the docstring first.</strong> Where the prose names a
+real claim, the disposition is usually "prove it" and the statement to prove is
+already written down in English.</p>
+<h3>Dispositions for the remaining 11 — analysis, not yet applied</h3>
+<p>Grouped by what the honest disposition turns on. Several need an owner ruling
+because rewriting a statement changes what the corpus claims.</p>
+<p><strong>(A) No definitions exist to state the claim — needs <code>sorry</code>+Ref or demotion.</strong>
+<code>defect_legendrian_knot</code>, <code>topological_charge_quantization</code>,
+<code>variational_transport</code>, <code>jet_preserves_channel_separation</code>,
+<code>adjoint_has_no_degree_zero</code>. All quantify over an <em>arbitrary</em> category with
+uninterpreted morphisms. In <code>defect_legendrian_knot</code>, <code>zero : A ⟶ A</code> is a free
+variable merely <em>named</em> "zero" — not the zero morphism. Nothing about contact
+forms, Reeb residues or Legendrian knots is expressible until the substrate
+structures exist. Note <code>PSDFeasibilityProxy.lean</code> already uses <code>axiom</code> + <code>Ref</code>
+for exactly this situation, so the file-local idiom is established.</p>
+<p><strong>(B) True by definition — the "theorem" records a convention.</strong>
+<code>length_bound_necessary</code>, <code>structurallyValidBinding_necessary</code>. The docstring
+of the first concedes it: "Any candidate violating this bound is excluded from
+the search <strong>by hypothesis</strong>." These are not results; naming the enumerator's
+search space as a <code>def</code> and stating necessity against <em>that</em> would at least
+make them about something, but adding a definition solely to dignify a
+tautology may be worse than deleting. <strong>Owner call.</strong></p>
+<p><strong>(C) Honest in prose, vacuous in Lean.</strong>
+<code>plancherel_total_bound</code>, <code>plancherel_sum_eq_one</code>. Docstrings already say
+"a parametric restatement, not a proof". Lower stakes, but a <code>**Theorem**</code>
+docstring over <code>theorem X (h : P) : P := h</code> is what §3b-cond item 5 forbids
+regardless of what the prose concedes.</p>
+<p><strong>(D) Needs real combinatorics.</strong> <code>fomin_identity</code>, <code>fomin_identity_n3</code>.
+As the original audit says: <code>dim_fn</code> / <code>mult_fn</code> are uninterpreted parameters.
+Genuine proof needs real SYT definitions; <code>sorry</code>+Ref is the honest interim.</p>
+<p><strong>(E) Vacuous by choice of representation.</strong> <code>ordering_extends</code>. Its docstring
+claims "the substantive content is that the embedding is order-preserving" —
+but <strong>there is no embedding</strong>: the module models monomials as bare <code>List ℕ</code> at
+every level, and <code>degLexNat</code> never mentions an alphabet bound. Nothing can be
+proved because nothing is being mapped. A substantive statement <em>is</em> available
+in this representation — a fully-descended word is deg-lex below a fully
+transient one of the same length, which is what would justify processing
+descended parts first — but that is a different theorem from the one claimed.
+<strong>Owner call.</strong></p>
+<h3>Adjacent, out of scope, worth separate beans</h3>
+<ul>
+<li><code>phi_k_finite</code> (<code>plancherel-term-7-formulation.lean:78</code>):
+<code>∃ x : ℝ, phi_k k blocks = x := ⟨phi_k k blocks, rfl⟩</code>. Vacuous — every term
+equals itself; "well-defined" is not a theorem in a total type theory. A
+<em>different</em> vacuity shape the detector cannot see, since the proof is not a
+bare identifier. Matches the original audit's own follow-up about
+<code>:= by exact h</code> variants.</li>
+<li><code>KnotOperator.is_knot : Prop</code> is an opaque <code>Prop</code> field — the §3b-cond
+"projected opaque Prop" pattern, in the same file as the ILP fix.</li>
+<li><code>gram_matrix _q = 0</code> in <code>universal-ilp-algorithm.lean</code> makes
+<code>frobenius_positive</code> vacuously true. Disclosed in its docstring, so not
+hidden, but it means the newly proved attainment theorem ranges over a
+feasible set whose Frobenius constraint constrains nothing.</li>
+</ul>
+<h2>Next</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Fix the detector's binder parsing; re-sweep corpus-wide</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>universal_ilp_selects_minimum</code> — proved</li>
+<li class="task-list-item"><input type="checkbox" disabled> Owner ruling on groups (B) and (E), where the honest fix changes what the
+corpus claims</li>
+<li class="task-list-item"><input type="checkbox" disabled> Apply (A), (C), (D) dispositions once (B)/(E) are settled, so the whole
+set lands as one reviewable change</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Extend the detector to the <code>:= by exact h</code> and <code>⟨x, rfl⟩</code> shapes —
+done; <code>by exact h</code>/<code>by assumption</code> found <strong>nothing</strong> new (measured
+negative), <code>⟨e, rfl⟩</code> found <strong>15</strong>, and a second silent parser bug
+(conclusion taken at the last top-level <code>:</code>, wrong for every
+<code>∃ x : T,</code> conclusion) was fixed in passing. Corpus total: <strong>27</strong>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Disposition the 15 <code>trivial-existential</code> findings. Two are not merely
+vacuous but mis-titled: <code>wenzl_annihilator</code> carries three literature
+Refs for <code>∃ x : R, x = 0</code> with its <code>firstCol ≥ 4</code> hypothesis unused,
+and <code>nuclear_knot_classification</code> proves the <code>.borromean</code> constructor
+exists with <code>Z</code>, <code>N</code>, <code>hA</code> unused. <strong>Owner call</strong> — same class of
+decision as groups (B)/(E).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Consider an unused-binder heuristic: every one of the 27 has hypotheses
+that never appear in the conclusion. Not sufficient on its own, but a
+cheap corpus-wide pre-filter for the shapes no regex will catch.</li>
+</ul>
+<hr>
+<h2>2026-08-21, dispositions applied — 27 → 22, all compile-verified</h2>
+<p><strong>Group (E) did not need a ruling.</strong> The corpus had already answered it:
+<code>QOU.AlgebraicSubstrate.AtomicityJetIndependence</code> records that "the block's
+<code>axiom ordering_extends</code> is tautological there" and recovers the genuine
+extension leg as <code>ltAt_extends</code>, derived from <code>level_mono</code>. I mirrored that
+accepted precedent in <code>JetOrder.lean</code>'s own vocabulary — <code>degLexAt n</code> for the
+level-restricted order, and <code>ordering_extends : m ≤ n → degLexAt m a b → degLexAt n a b</code>. The levels are alphabet bounds; the docstring's "embedding"
+never existed. Proved.</p>
+<p><strong>Group (B) taken as B1 (delete).</strong> Both were conventions of
+<code>binding-k-enumerator</code> written as results, neither had any caller, and both
+conventions are now recorded as prose in the file. B2 was rejected on the
+grounds given in the brief: a definition existing only to be echoed is the
+same defect one level up.</p>
+<p><strong><code>nuclear_knot_classification</code> could not be deleted</strong> — it is the <code>lean.ref</code>
+target of <code>prop:nuclear-knot-classification</code>. Its classification table existed
+only in constructor comments; transcribed to <code>nuclearKnotType</code> and proved, so
+<code>hA</code> now does work. Added <code>bindingScale_of_borromean</code>, which is the
+proposition's own title and was not previously derivable.</p>
+<p><strong><code>wenzl_annihilator</code> weakened to what the file supports</strong>: <code>∃ j ≤ firstCol, qInt ζ j = 0</code>, proved from its own <code>qInt_four_eq_zero</code>. The character
+statement stays open and is now documented as open rather than implied proved.</p>
+<p>Verification: every touched file compiles clean under <code>lean_leanpath</code>. Two
+container-cache gaps had to be cleared first (19 stale UGB oleans; four missing
+<code>QOU.Mass.*</code> / <code>QOU.MathlibExt.*</code> oleans) — neither was a corpus defect.</p>
+<h3>Remaining: 22 (9 self-assuming, 13 trivial-existential)</h3>
+<p>Groups (A), (C) and (D) are untouched and unchanged in character. Of the 13
+trivial-existentials, <strong>three are <code>lean.ref</code> targets and must be restated
+rather than deleted</strong> (<code>knot_factor_spectral_form</code>, <code>habiro_integral</code>,
+<code>spectral_decomposition_qvalue</code>); the other ten have no reference beyond their
+own definition site. That check is done, so the next pass is mechanical.</p>
+<h3>The unused-binder heuristic: implemented, measured, rejected as a gate</h3>
+<p>854 hits corpus-wide; 447 requiring a relation-bearing binder — ~15% of
+provable declarations. Ordinary theorems about global constants mention
+globals, not binders. Shipped behind <code>--heuristic</code>, off by default, as a triage
+aid only. Recorded rather than dropped because the negative is the useful part.</p>
+<h2>Next</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Groups (A)/(C)/(D) — mechanical now that ref-targeting is known</li>
+<li class="task-list-item"><input type="checkbox" disabled> Restate the three ref-bound trivial-existentials</li>
+<li class="task-list-item"><input type="checkbox" disabled> Consider wiring the detector into <code>lean-vacuity-axiom-audit.ts</code> as a
+<code>proof-self-assuming</code> criterion (the original audit's follow-up)</li>
+</ul>
+<h2>2026-08-21 — groups (A)/(C)/(D) applied: self-assuming reaches 0</h2>
+<p>Corpus sweep now reports <strong>0 self-assuming</strong>, 13 trivial-existential. All twelve
+of the original defect are discharged.</p>
+<ul>
+<li><strong>Ref-bound (2)</strong> — <code>defect_legendrian_knot</code>, <code>topological_charge_quantization</code>.
+Converted from vacuous theorems to <strong><code>def</code>s naming the condition</strong>, blocks
+moved to <code>validation: "stub"</code>. Deletion was unavailable (they are <code>lean.ref</code>
+targets); <code>def</code> targets are established practice
+(<code>QOU.Braiding.r_matrix_braiding_structure</code>), so the refs still resolve.</li>
+<li><strong>Deleted (7)</strong> — <code>variational_transport</code>, <code>jet_preserves_channel_separation</code>,
+<code>adjoint_has_no_degree_zero</code>, <code>plancherel_total_bound</code>,
+<code>plancherel_sum_eq_one</code>, <code>fomin_identity</code>, <code>fomin_identity_n3</code>. No references
+beyond their own definition sites.</li>
+</ul>
+<p><strong>Two were already diagnosed in place</strong> — <code>jet_preserves_channel_separation</code>
+and <code>adjoint_has_no_degree_zero</code> carried inline <code>⚠</code> comments naming the <code>P → P</code>
+shape and citing bean <code>qou-fav8</code>. The diagnosis was correct and had been sitting
+there; both still type-checked clean, so every gate still read them as proved.
+A comment is not a disposition.</p>
+<p><strong>Near-miss:</strong> two distinct declarations are named <code>variational_transport</code>
+(<code>categorical-action.lean</code> and <code>GaugeTheory.lean</code>); only the first is vacuous.
+A name-based edit would have hit the wrong one.</p>
+<p>All seven touched files compile clean.</p>
+<h2>Next</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> The 13 trivial-existentials. Ref-targeting is already checked: three must
+be restated (<code>knot_factor_spectral_form</code>, <code>habiro_integral</code>,
+<code>spectral_decomposition_qvalue</code>), ten can be deleted.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Wire the detector into <code>lean-vacuity-axiom-audit.ts</code> as a
+<code>proof-self-assuming</code> criterion — the original audit's own follow-up, and
+the thing that stops this recurring.</li>
+</ul>
+<h2>2026-08-21 — trivial-existentials: 13 found, 16 real, 0 actionable left</h2>
+<h3>The detector was under-reporting again, by the same <em>kind</em> of gap</h3>
+<p><code>trivial_existential_witness</code> required the witness to be <strong>spelled out</strong>:
+<code>⟨e, rfl⟩</code> matched, <code>⟨_, rfl⟩</code> did not. But <code>⟨_, rfl⟩</code> is the same defect and a
+<em>stronger</em> tell — the author did not even name the value, the elaborator
+recovered it by unifying <code>rfl</code>. Three more findings, and the one that matters:</p>
+<ul>
+<li><code>knot_factor_amphicheiral</code> — <strong><code>lean.ref</code> target</strong> of
+<code>cor:knot-factor-amphicheiral</code>, two substantive-looking hypotheses, both
+unused. Its sibling thirteen lines below, <code>knot_factor_amphicheiral_value</code>, is
+the identical shape with the witness written out and <strong>was</strong> reported. The
+scan was blind to exactly the more consequential of the two.</li>
+<li><code>magic_crossing_Q_value</code>, <code>compound_beta_y_target_extraction</code> —
+<code>compound-beta-shell-calibration.lean</code>.</li>
+</ul>
+<p>Third time this bean has found the detector short of its own hardest cases
+(binder depth → conclusion colon → unnamed witness). All three were <em>silent</em>:
+unparsed and clean produced identical output.</p>
+<h3><code>vacuous-by-design</code>: an opt-out that does not hide</h3>
+<p><code>qou_standardPart_image_exists</code> (<code>AppendixSurreals/Conjectures.lean</code>) is a
+trivial existential <strong>on purpose</strong> — it records that a conjunct of the original
+<code>VacuumEpsilon</code> conjecture was provable for every <code>SQ</code>, so the surviving
+conjecture asserts only what is irreducibly open, and it is <em>used</em> by
+<code>VacuumEpsilon'.exists_epsilon_vacuum_with_st_image</code> to rebuild the wider form.
+Deleting it destroys a narrowing audit.</p>
+<p>Marked <code>-- vacuous-by-design: &#x3C;reason></code> above the declaration. The finding is
+<strong>still reported</strong>, in its own <code>trivial-existential-by-design</code> section — a check
+that silently excuses cases is indistinguishable from one that never ran, which
+is the whole defect class here. The marker must carry a reason; a bare mute is
+rejected.</p>
+<h3>Dispositions — 7 deleted, 6 restated, 2 demoted to <code>def</code>, 1 acknowledged</h3>
+<p><strong>Restated (6)</strong> — each now uses hypotheses that were inert:</p>
+<ul>
+<li><code>knot_factor_spectral_form</code> → the unfolding equation the block actually
+claims, plus <code>knotFactor_self</code> (the "sum of positive squares" the <code>.ts</code>
+title names).</li>
+<li><code>knot_factor_amphicheiral</code> → derives the pairing from <code>Amphicheiral</code> and the
+normalisation. <strong>See the content finding below.</strong></li>
+<li><code>archimedean_eval_well_defined</code> → <em>uniqueness</em>: any ring hom <code>ℝ[q] → ℝ</code>
+fixing constants with <code>X ↦ q₀</code> <strong>is</strong> <code>evalAtQZero</code>. Existence was never the
+question; <code>evalAtQZero</code> is existence.</li>
+<li><code>habiro_integral</code> → integrality in the <strong>ambient ring</strong>. <code>HabiroCoeff</code> is
+<code>Polynomial ℤ</code>, so <code>∃ z : ℤ, (h.coeffs m).eval u₀ = z</code> restated a <em>typing</em>
+fact. What can fail is about <code>HabiroExpansion.eval</code>, which goes through
+<code>Int.castRingHom R</code>; over <code>ℚ[u]</code> coefficients the statement is false, which
+is the distinction the md draws.</li>
+<li><code>spectral_decomposition_qvalue</code> → the expanded <code>log</code>-form, so <code>hq</code>, <code>hp</code>,
+<code>hd</code> all do work; plus <code>bareQValue_nonneg</code> for <code>hme</code>.</li>
+<li><code>q_0_well_defined</code> → <em>independence of the identification chosen</em>, which is
+what "well-defined" means. The old form was provable with
+<code>identification_witness</code> deleted from the class.</li>
+</ul>
+<p><strong>Deleted (7)</strong> — no reference beyond their own definition site, and no genuine
+statement available: <code>knot_factor_amphicheiral_value</code>,
+<code>n{6,7,8}_dimq_at_well_defined</code>, <code>regime_switched_binding_defined</code>,
+<code>phi_k_finite</code>, <code>plancherel_term_7_finite</code>. Each leaves a <code>/-! -/</code> note saying
+what stood there and why it said nothing. Precedent: the same file that holds
+<code>knot_factor_borromean</code> already carries such a note for
+<code>knot_factor_borromean_value</code>.</p>
+<p><strong>Demoted to <code>def</code> (2)</strong> — <code>magicCrossingQ</code>, <code>compoundBetaYTarget</code>. <code>Float</code>
+admits no useful reasoning (no <code>ring</code>, no associativity), so a theorem about
+them cannot say more than the <code>def</code> does. Promoting them properly needs the
+quantities to be <code>ℝ</code>-valued first — a larger change than this pass.</p>
+<h3>Content finding: the amphicheiral corollary does not give <code>a = 1 - h²</code></h3>
+<p>Proving it from the stated hypotheses yields</p>
+<blockquote>
+<p><code>a_K(β, β*) = 1 - w_alt · (1 + h²)</code></p>
+</blockquote>
+<p>not the displayed <code>1 - h²</code>. The alternating block contributes <code>-w_alt h²</code> via
+the mirror sign flip; the rest contribute <code>1 - w_alt</code> <strong>by <code>off_block_norm</code> as
+written</strong>. Recovering <code>1 - h²</code> needs the non-alternating blocks to sum to <code>1</code>.
+The two agree only at <code>w_alt = 0</code>, where the corollary says nothing about <code>h</code>.</p>
+<p>Which normalisation the chapter intends is an <strong>authoring decision</strong>, recorded
+as a <code>caveat</code> authorNote on <code>cor:knot-factor-amphicheiral</code> rather than
+reconciled here. The block is <code>not_checked</code>, so nothing over-claims meanwhile.
+This was invisible while the theorem was <code>⟨_, rfl⟩</code>.</p>
+<h3>Incidental: a <code>def</code> whose body was <code>sorry</code>, under a <code>lean.ref</code></h3>
+<p><code>predicted-spectra/spectral-decomposition-qvalue.lean</code> did <strong>not compile</strong> on
+this branch: <code>Real.log</code> was an unknown constant (only <code>Mathlib.Data.Real.Basic</code>
+was imported), so <code>bareQValue</code>'s body elaborated to <code>sorry</code> and every statement
+about it was a statement about <code>sorry</code>. The trivial-existential proof never
+forced the definition open, which is how it survived. Fixed by importing
+<code>Mathlib.Analysis.SpecialFunctions.Log.Basic</code>.</p>
+<h3>Pre-existing breakage found, NOT fixed here (out of scope)</h3>
+<p>Two downstream files fail to compile on <code>main</code>, both from the 2026-08-09
+<code>HeckeExpansion</code> genericisation dropping <code>Mathlib.Data.Real.Basic</code> from the
+transitive import set. Same 12 errors before and after this change:</p>
+<ul>
+<li><code>mass-theory/knot-factor-borromean-composite.lean</code> — <code>HPow ℝ ℕ</code> /
+<code>HSub ℕ ℝ</code> unsynthesizable; one missing import.</li>
+<li><code>mass-theory/knot-factor-shell-closed.lean</code> — still writes
+<code>HeckeExpansion n</code>, which now passes <code>n : ℕ</code> as the base ring. Needs an
+authoring decision on which <code>R</code>.</li>
+</ul>
+<h2>2026-08-21 — wired into the pipeline, and the two detectors audited each other</h2>
+<p>The bean's original follow-up is done, and doing it produced the fourth and
+fifth silent gaps. Cross-checking two independent implementations is what found
+both; neither found its own.</p>
+<h3>What the pipeline could not see</h3>
+<p><code>content/pipeline/lean-vacuity-axiom-audit.ts</code> already had
+<code>proof-no-unused-hypothesis-rfl</code>, which matches <code>⟨…, rfl⟩</code> bodies. But it fires
+only when an <strong>explicit Prop-shaped binder is unused</strong> — a property of the
+decoration, not of the claim. A statement that binds nothing and concludes a
+tautology has no unused binder to notice. Measured over the six pre-fix files
+holding eleven trivial existentials: <strong>0 hits</strong>.</p>
+<p>Added <code>trivial-existential</code> (under <code>proof-no-trivial-true</code>) and <code>binder-echo</code>
+(under <code>proof-no-self-assuming-projection</code>). Deliberately <strong>no new criterion
+ids</strong> — both shapes are instances of criteria that already exist, already
+<code>critical</code>, already ledger-wired. Same six files after: 10 hits.</p>
+<h3>The pipeline carried the identical binder-depth bug (gap 4)</h3>
+<p>Its binder regex admitted one level of parentheses — the same defect fixed in
+the Python sweep earlier in this bean, reached independently in two codebases.
+<code>knot_factor_amphicheiral</code>'s <code>_off_block_norm</code> nests two deep, so the binder
+was dropped and <code>proof-no-unused-hypothesis-rfl</code> reported nothing on the one
+declaration it was designed for. Balanced scanning alone recovers it: 0 → 1.</p>
+<h3>The Python sweep was losing declarations to a missing keyword (gap 5)</h3>
+<p><code>DECL_TERMINATORS</code> omitted <code>axiom</code>. A theorem followed by one swallowed it:
+<code>y_base_case_singleton</code> yielded a 361-char "proof" reading <code>hbase axiom plancherel_completeness_axiom {R : Type u} …</code>, which the 200-char guard
+rejected — silently. Two textbook findings were invisible for that reason
+alone, both surfaced by the TS scanner, which splits declarations differently.</p>
+<p><code>/--</code> and <code>--</code> were dead alternatives in that terminator list: the regex runs
+over comment-stripped source, so no comment marker can ever match. Every real
+terminator has to be a keyword, which is why one missing keyword was enough.</p>
+<p>The length guard now <strong>counts</strong> its rejections (<code>--diagnostics</code> lists them),
+since a mis-split looks exactly like a long proof. Current: 1528 skipped, of
+which <strong>0</strong> contain a top-level terminator keyword — no residual mis-splits.</p>
+<h3>The two new findings</h3>
+<ul>
+<li><code>y_base_case_singleton</code> — <code>(hbase : y ⟨[1]⟩ = 1) : y ⟨[1]⟩ = 1 := hbase</code>.
+Restated as the anchoring the docstring already claimed: on any edge out of
+<code>(1)</code> the recursion leaves the bare Bratteli factor. §7c <code>CommRing</code> →
+<code>Field</code>; the old form divided by nothing because it did nothing.</li>
+<li><code>unified_mass_finite</code> — deleted, same shape as <code>phi_k_finite</code>.</li>
+</ul>
+<h3>Agreement</h3>
+<p>Both detectors now report the same corpus: <strong>0 actionable, 1
+<code>vacuous-by-design</code></strong> (visible, in its own section). The pipeline's totals are
+back to the 96 / 122-exempt baseline, so the wiring lands without turning the
+gate red — which is only true because the dispositions went first.</p>
+<h3>Noted, not acted on: the diff-scoped ledger gate</h3>
+<p><code>--check-ledger</code> (<code>.github/workflows/lean-content-siblings.yml</code>) fails locally
+on this branch: 9 candidates in touched files lack a fresh agent verdict. <strong>4
+of the 9 predate today</strong> (<code>branching_convergence</code>, <code>adjoint_vanishing_propagation</code>,
+<code>kahler_differentials_no_sym_component</code>, <code>degree_zero_dim_one</code>); the other 5
+were pulled into the diff-scope by touching <code>Conjectures.lean</code> and
+<code>UpstreamSubstrateBridge.lean</code>. <strong>None comes from the two new patterns.</strong></p>
+<p>The five are <code>∃ Y : SomeClass, True</code> "discharge" theorems — a <em>different</em>
+defect, and arguably a real claim badly stated: <code>∃ Y : C, True</code> is <code>Nonempty C</code>,
+which is genuine content when <code>C</code> might be uninhabited. Restating them as
+<code>Nonempty C</code> would both say what is meant and stop the detector firing. Not
+done here: it is a separate class with its own adjudication story, and the
+aggregates (<code>upstream_discharge_complete</code>, <code>extended_upstream_discharge</code>,
+<code>complete_upstream_discharge</code>) carry the same conjuncts.</p>
+<p>GitHub reports <strong>no check runs at all</strong> on PR #5371 and denies combined-status
+to this integration (403), so I cannot confirm what CI actually does with this.</p>
+<h2>Next</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Owner: the <code>1 - h²</code> vs <code>1 - w_alt(1 + h²)</code> normalisation on
+<code>cor:knot-factor-amphicheiral</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>∃ C, True</code> → <code>Nonempty C</code> across the <code>_discharged</code> family, and ledger
+verdicts for the 4 pre-existing candidates. Own bean.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>qou/29pv</code> — the two pre-existing broken knot-factor files.</li>
+</ul>
+<h2>Status flipped 2026-08-30 (was left at in-progress)</h2>
+<p>Re-verified: none of the original 8 appears in a fresh
+<code>scripts/lean-self-assuming-audit.py</code> run. The body's DONE note was accurate;
+only the status field lagged.</p>
+<p>The detector now reports <strong>14</strong> candidates, but these are NOT a regression of
+the 8 — they are its <strong>Rule 2</strong> ("the proof projects a class field whose
+DECLARED TYPE is the conclusion"), a different shape from the <code>(h : P) : P := h</code>
+identity rule those 8 carried. All 14 already hold ledger verdicts (5 genuine /
+9 legit). Rule 2's precision is measured in <code>qou-qf8t</code>: 36 % against an 85 %
+base rate — below baseline.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64 authored blocks cannot enter the KG — 63 have no label, 1 is in a nested subdir (qou-1inh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1inh",
+  "dcterms:title": "64 authored blocks cannot enter the KG — 63 have no label, 1 is in a nested subdir",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-27T05:11:12Z",
+  "dcterms:modified": "2026-11-21T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1inh--64-authored-blocks-cannot-enter-the-kg-63-have-no.md"
+  },
+  "dcterms:description": "## Measured, both causes identified rather than guessed\n\nAfter a full `gen-block-jsonld` run wrote **3613** siblings, the corpus holds\n**3677** blocks (a `.ts` with a same-named `.md`). So **64 blocks have no\n`.jsonld` even after regeneration**, and they split cleanly:\n\n| cause | count |\n|---|---|\n| no `label:` field at all | **63** |\n| in a nested chapter subdirectory | **1** |\n\n### The 63 — no label, so no `@id`, so not a graph node\n\nThey are `prose({ title: … })` and nothing else:\n\n```ts\nimport { prose } from \"../../schema/builders\";\nexport default prose({\n  title: \"Chapter close — Braids and Knots\",\n});\n```\n\n`blockToJsonLd` mints the node identity with `mintNodeId(loaded.label, paper)`.\nA block with no label has no identity, so it **cannot** be a node — this is a\ndesign consequence, not a generator bug.\n\nThey are mostly `outro-*` / `intro-*` connective material, by directory:\n`mass-theory/` 16, `predicted-spectra/` 7, `knots-particles-confinement/` 4,\n`quantum-observable-universes/` 4, `mass-endomorphism/` 3,\n`nuclear-interactions/` 3, `stochastic-mechanics/` 3, `brings-surface/` 2, tail.\n\n**My first hypothesis was wrong and is recorded so nobody repeats it.** I guessed\nthese were *orphans* — authored pairs no chapter manifest references. Measured:\n`outro-braids-and-knots` **IS** referenced in\n`braids-and-knots/braids-and-knots.ts`. They are in the rendered paper and absent\nfrom the graph.\n\n### The 1 — nested subdirectory\n\n`folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe`\nhas a `label:` and still gets no sibling. Confirmed cause: **0** of the 3613\n`.jsonld` live at `content/<paper>/<chapter>/<subdir>/<block>` depth and all 3613\nlive at `content/<paper>/<chapter>/<block>`, so the generator does not walk\nnested chapter subdirectories.\n\n## Why this is filed and not fixed\n\nAdding `label:` to 63 blocks **changes the corpus**: a label is a citable\nidentity, it becomes a `\\hyperref` target, and it enters the `uses[]` namespace\nwhere a collision is a validation error. Which 63 labels, and whether a chapter\nclose should be citable at all, is an authoring decision. AGENTS.md's\nASK-THE-OWNER rule puts exactly this outside an agent's remit — it is neither a\nprecision fix nor corpus-derived.\n\nThe nested-subdir one is smaller but is a **platform** fix (the generator's walk),\nnot a qou fix.\n\n## Consequence to be aware of\n\nThe `kg-vocabulary-gate` workflow added alongside this deliberately does **not**\nreport these 64 as drift — a gate that did would fail on every PR forever. So\ntheir absence from the KG is silent, which is the reason this bean exists rather\nthan a comment in the workflow.\n\nUnder the KG-as-authority ruling these 64 are blocks a reader sees in the paper\nand a graph consumer cannot find at all.\n\n## Owner ruling & PR (2026-11-15, `Q-N4R9-1 = 2`)\n\n- **Owner ruling (`Q-N4R9-1 = 2`, 2026-11-15):** Mint deterministic `prose:<stem>` labels for the unlabeled `prose(...)` blocks and generate their `.jsonld` companions alongside the nested `nuclear-interactions/audit/wigner-su4-alpha-cluster-probe` block.\n- **Measured on `origin/main` (`05005d77682`) and implemented in `litlfred/qou#7999` (`7f54f30e7e9f44d6b242c3421ddba5ee7a464904`):**\n  - Added deterministic collision-free `label: \"prose:<stem>\"` to all **67** unlabeled `prose(...)` `.ts` manifests under `folio/quantum-observable-universe/` (using `label: \"prose:stochastic-mechanics-outro-braids-and-knots\"` on `stochastic-mechanics/outro-braids-and-knots.ts` to disambiguate from `braids-and-knots/outro-braids-and-knots.ts`).\n  - Generated `.jsonld` companions for all 67 newly-labeled `prose` blocks plus `folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld` (`rem:wigner-su4-alpha-cluster-probe`) at the pinned platform (`82b389982a73701b77f723d34d42c77acf41b5b4`).\n  - Verified zero `.md` or `.lean` changes and unchanged `scripts/run-validate.ts` baseline (14 issues, 0 new issues).\n  - Kept `status: in-progress` pending merge of `litlfred/qou#7999`.\n\n\n## 2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`.\n\n- PR #7999 is merged. On main, 88 `.ts` manifests under `folio/quantum-observable-universe/` carry `label: \"prose:…\"` (67 were added by #7999; the rest were labelled since), and `nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld` exists. Both causes in the title are fixed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1inh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>64 authored blocks cannot enter the KG — 63 have no label, 1 is in a nested subdir</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1inh--64-authored-blocks-cannot-enter-the-kg-63-have-no.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1inh--64-authored-blocks-cannot-enter-the-kg-63-have-no.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1inh</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-27T05:11:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured, both causes identified rather than guessed</h2>
+<p>After a full <code>gen-block-jsonld</code> run wrote <strong>3613</strong> siblings, the corpus holds
+<strong>3677</strong> blocks (a <code>.ts</code> with a same-named <code>.md</code>). So <strong>64 blocks have no
+<code>.jsonld</code> even after regeneration</strong>, and they split cleanly:</p>
+<table>
+<thead>
+<tr>
+<th>cause</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no <code>label:</code> field at all</td>
+<td><strong>63</strong></td>
+</tr>
+<tr>
+<td>in a nested chapter subdirectory</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>The 63 — no label, so no <code>@id</code>, so not a graph node</h3>
+<p>They are <code>prose({ title: … })</code> and nothing else:</p>
+<pre><code class="language-ts">import { prose } from "../../schema/builders";
+export default prose({
+  title: "Chapter close — Braids and Knots",
+});
+</code></pre>
+<p><code>blockToJsonLd</code> mints the node identity with <code>mintNodeId(loaded.label, paper)</code>.
+A block with no label has no identity, so it <strong>cannot</strong> be a node — this is a
+design consequence, not a generator bug.</p>
+<p>They are mostly <code>outro-*</code> / <code>intro-*</code> connective material, by directory:
+<code>mass-theory/</code> 16, <code>predicted-spectra/</code> 7, <code>knots-particles-confinement/</code> 4,
+<code>quantum-observable-universes/</code> 4, <code>mass-endomorphism/</code> 3,
+<code>nuclear-interactions/</code> 3, <code>stochastic-mechanics/</code> 3, <code>brings-surface/</code> 2, tail.</p>
+<p><strong>My first hypothesis was wrong and is recorded so nobody repeats it.</strong> I guessed
+these were <em>orphans</em> — authored pairs no chapter manifest references. Measured:
+<code>outro-braids-and-knots</code> <strong>IS</strong> referenced in
+<code>braids-and-knots/braids-and-knots.ts</code>. They are in the rendered paper and absent
+from the graph.</p>
+<h3>The 1 — nested subdirectory</h3>
+<p><code>folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe</code>
+has a <code>label:</code> and still gets no sibling. Confirmed cause: <strong>0</strong> of the 3613
+<code>.jsonld</code> live at <code>content/&#x3C;paper>/&#x3C;chapter>/&#x3C;subdir>/&#x3C;block></code> depth and all 3613
+live at <code>content/&#x3C;paper>/&#x3C;chapter>/&#x3C;block></code>, so the generator does not walk
+nested chapter subdirectories.</p>
+<h2>Why this is filed and not fixed</h2>
+<p>Adding <code>label:</code> to 63 blocks <strong>changes the corpus</strong>: a label is a citable
+identity, it becomes a <code>\hyperref</code> target, and it enters the <code>uses[]</code> namespace
+where a collision is a validation error. Which 63 labels, and whether a chapter
+close should be citable at all, is an authoring decision. AGENTS.md's
+ASK-THE-OWNER rule puts exactly this outside an agent's remit — it is neither a
+precision fix nor corpus-derived.</p>
+<p>The nested-subdir one is smaller but is a <strong>platform</strong> fix (the generator's walk),
+not a qou fix.</p>
+<h2>Consequence to be aware of</h2>
+<p>The <code>kg-vocabulary-gate</code> workflow added alongside this deliberately does <strong>not</strong>
+report these 64 as drift — a gate that did would fail on every PR forever. So
+their absence from the KG is silent, which is the reason this bean exists rather
+than a comment in the workflow.</p>
+<p>Under the KG-as-authority ruling these 64 are blocks a reader sees in the paper
+and a graph consumer cannot find at all.</p>
+<h2>Owner ruling &#x26; PR (2026-11-15, <code>Q-N4R9-1 = 2</code>)</h2>
+<ul>
+<li><strong>Owner ruling (<code>Q-N4R9-1 = 2</code>, 2026-11-15):</strong> Mint deterministic <code>prose:&#x3C;stem></code> labels for the unlabeled <code>prose(...)</code> blocks and generate their <code>.jsonld</code> companions alongside the nested <code>nuclear-interactions/audit/wigner-su4-alpha-cluster-probe</code> block.</li>
+<li><strong>Measured on <code>origin/main</code> (<code>05005d77682</code>) and implemented in <code>litlfred/qou#7999</code> (<code>7f54f30e7e9f44d6b242c3421ddba5ee7a464904</code>):</strong>
+<ul>
+<li>Added deterministic collision-free <code>label: "prose:&#x3C;stem>"</code> to all <strong>67</strong> unlabeled <code>prose(...)</code> <code>.ts</code> manifests under <code>folio/quantum-observable-universe/</code> (using <code>label: "prose:stochastic-mechanics-outro-braids-and-knots"</code> on <code>stochastic-mechanics/outro-braids-and-knots.ts</code> to disambiguate from <code>braids-and-knots/outro-braids-and-knots.ts</code>).</li>
+<li>Generated <code>.jsonld</code> companions for all 67 newly-labeled <code>prose</code> blocks plus <code>folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld</code> (<code>rem:wigner-su4-alpha-cluster-probe</code>) at the pinned platform (<code>82b389982a73701b77f723d34d42c77acf41b5b4</code>).</li>
+<li>Verified zero <code>.md</code> or <code>.lean</code> changes and unchanged <code>scripts/run-validate.ts</code> baseline (14 issues, 0 new issues).</li>
+<li>Kept <code>status: in-progress</code> pending merge of <code>litlfred/qou#7999</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<ul>
+<li>PR #7999 is merged. On main, 88 <code>.ts</code> manifests under <code>folio/quantum-observable-universe/</code> carry <code>label: "prose:…"</code> (67 were added by #7999; the rest were labelled since), and <code>nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld</code> exists. Both causes in the title are fixed.</li>
+</ul>
+
+</section>
+</body>
+</html>

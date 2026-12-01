@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iwqd",
+  "dcterms:title": "R3: reframe yekutieli_obstruction_level + yekutieli_levi_unification docstrings to 'in a QOU'",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:01:33Z",
+  "dcterms:modified": "2026-07-24T16:10:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vn3a/",
+    "dcterms:identifier": "qou-vn3a",
+    "dcterms:title": "Session: q-NS in-QOU conditional reframing + gap-closing"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iwqd--r3-reframe-yekutieli-obstruction-level-yekutieli-l.md"
+  },
+  "dcterms:description": ""
+}

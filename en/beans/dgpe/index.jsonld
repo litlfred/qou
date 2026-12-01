@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "dgpe",
+  "dcterms:title": "Tier E: orphan witnesses — producer missing from disk",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-18T21:00:00Z",
+  "dcterms:modified": "2026-10-04T15:25:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dgpe--tier-e-orphan-provenance-triage.md"
+  },
+  "dcterms:description": "Parent dgap. 186 witnesses whose producer script is not on disk (scriptFile names a file that\ndoes not exist, or the name-guess convention finds nothing). A derivation chain CANNOT be\nhonestly authored against a producer that no longer exists — the script: note would cite a\npath the validator resolves to nothing, and the provenance claim would be empty.\n\nPer witness, exactly one of:\n  (a) recover the producer (renamed / moved / lives outside computations/) and fix scriptFile;\n  (b) retire the witness to _deprecated/ with a note saying why provenance was lost;\n  (c) regenerate from a current producer if the quantity is still wanted.\n\nAt least 3 already self-report the loss: scriptFile reads\n\"(legacy — no matching producer found; provenance pending manual triage)\".\nList them: python3 computations/audits/derivation_gap_categorize.py --tier E-orphan\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-cdvx` (work-plan reorganisation 2026-10-04). Evidence: [B] Tier E orphan witnesses = producerless population triaged in cdvx\nContent is untouched; only this work item is closed."
+}

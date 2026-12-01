@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W1/W2 infra: ramified shift-operator calculus — derivative-like q-prolongations of shift 1 or 2 cannot produce a residue (qou-4g01)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4g01",
+  "dcterms:title": "W1/W2 infra: ramified shift-operator calculus — derivative-like q-prolongations of shift 1 or 2 cannot produce a residue",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T05:06:17Z",
+  "dcterms:modified": "2026-09-03T05:18:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4g01--w1w2-infra-ramified-shift-operator-calculus-deriva.md"
+  },
+  "dcterms:description": "RESOLVED 2026-09-03, branch claude/ramified-shift-calculus-2026-09-03.\n\nBUILT: QOU.Mathlib.RamifiedShiftCalculus -- the q-D-module symbol calculus at\na simple ramification point on the coefficient model f : Z -> R that\nRamificationParityMonodromy already uses. A shift operator\nshiftOp k c f = fun e => c e * f (e+k); (k, c) IS the symbol; symbols compose\n(shifts add, multipliers multiply along the shift); iterate formula;\nresidue-slot formula; annihilatesConstants c(-k) = 0 characterised as killing\nthe constant term. Generic CommRing. Existing modules covered the Jackson\noperator in z (QDiffProlongationBaseOperator) and the classical ddz in t\n(RamificationParityMonodromy) but not the calculus; nothing rebuilt.\n\nTHE W1 PRUNE, exact: every derivative-like operator -- classical d/dz,\nq-deformed d/dz in EITHER q-integer convention, Jackson in the local\ncoordinate -- annihilates constants ([0]_q = 0), and for shift 2 (any seed) or\nshift 1 (power-series seed) that kills the t^-2 residue slot at every jet\nlevel. So no derivative-like prolongation of shift 1 or 2 can produce the\nbinding period; a residue needs a zeroth-order component with c(-k) != 0.\nPARITY: even shifts commute with t -> -t, odd shifts anti-commute and alternate\nthe monodromy eigenvalue as (-1)^n -- the Door-v residual. Together: any\nsingle-shift D_q needs an ODD shift and a NON-DERIVATIVE component. No C1\ncoefficient enters (W3 anti-fit respected).\n\nNON-VACUOUS: the prune needs sorry without its hypothesis (checked); a\nnon-annihilating shift-1 operator yields residue f(0), and the probe's\nc(-1) = lambda example yields a nonzero multiple of lambda.\n\nHONEST SCOPE: D_q NOT constructed -- W1 remains a wall, narrowed. Single-shift\nonly; sums of shifts and shift >= 3 not claimed. Keystone untouched.\n\nVERIFIED: lean-direct exit 0 vs real import cone, standard axioms; probe exit\n0 (26 exact checks); sidecar swept with hashes matching; render-QA clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4g01/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W1/W2 infra: ramified shift-operator calculus — derivative-like q-prolongations of shift 1 or 2 cannot produce a residue</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4g01--w1w2-infra-ramified-shift-operator-calculus-deriva.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4g01--w1w2-infra-ramified-shift-operator-calculus-deriva.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4g01</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T05:06:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T05:18:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED 2026-09-03, branch claude/ramified-shift-calculus-2026-09-03.</p>
+<p>BUILT: QOU.Mathlib.RamifiedShiftCalculus -- the q-D-module symbol calculus at
+a simple ramification point on the coefficient model f : Z -> R that
+RamificationParityMonodromy already uses. A shift operator
+shiftOp k c f = fun e => c e * f (e+k); (k, c) IS the symbol; symbols compose
+(shifts add, multipliers multiply along the shift); iterate formula;
+residue-slot formula; annihilatesConstants c(-k) = 0 characterised as killing
+the constant term. Generic CommRing. Existing modules covered the Jackson
+operator in z (QDiffProlongationBaseOperator) and the classical ddz in t
+(RamificationParityMonodromy) but not the calculus; nothing rebuilt.</p>
+<p>THE W1 PRUNE, exact: every derivative-like operator -- classical d/dz,
+q-deformed d/dz in EITHER q-integer convention, Jackson in the local
+coordinate -- annihilates constants ([0]_q = 0), and for shift 2 (any seed) or
+shift 1 (power-series seed) that kills the t^-2 residue slot at every jet
+level. So no derivative-like prolongation of shift 1 or 2 can produce the
+binding period; a residue needs a zeroth-order component with c(-k) != 0.
+PARITY: even shifts commute with t -> -t, odd shifts anti-commute and alternate
+the monodromy eigenvalue as (-1)^n -- the Door-v residual. Together: any
+single-shift D_q needs an ODD shift and a NON-DERIVATIVE component. No C1
+coefficient enters (W3 anti-fit respected).</p>
+<p>NON-VACUOUS: the prune needs sorry without its hypothesis (checked); a
+non-annihilating shift-1 operator yields residue f(0), and the probe's
+c(-1) = lambda example yields a nonzero multiple of lambda.</p>
+<p>HONEST SCOPE: D_q NOT constructed -- W1 remains a wall, narrowed. Single-shift
+only; sums of shifts and shift >= 3 not claimed. Keystone untouched.</p>
+<p>VERIFIED: lean-direct exit 0 vs real import cone, standard axioms; probe exit
+0 (26 exact checks); sidecar swept with hashes matching; render-QA clean.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ph2a",
+  "dcterms:title": "L2 Subgoal-1 attack: does operator-valued branching / Delta_lambda predict or close the mu-p tension (m_mu +210 ppb, 9.5sigma)? Option E A=4 interface operator; formalize-first (invariant before wide fit).",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T11:30:59Z",
+  "dcterms:modified": "2026-08-01T18:07:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ph2a--l2-subgoal-1-attack-does-operator-valued-branching.md"
+  },
+  "dcterms:description": ""
+}

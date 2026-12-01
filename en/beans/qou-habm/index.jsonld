@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-habm",
+  "dcterms:title": "eps-uniformity attack: reduction theorem — uniform low-block enstrophy iff tail-enstrophy tightness above a fixed band (split bound proved; tail = the named hypothesis); plus nu_q -> 0 structural observation (in-QOU classical limit is a vanishing-viscosity limit) [epic qou-a3n3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T19:59:32Z",
+  "dcterms:modified": "2026-08-14T20:03:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-habm--eps-uniformity-attack-reduction-theorem-uniform-lo.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: qbeta_ck_qholonomic_recurrence_test is BROKEN on main — TypeError: cannot create mpf from None at :359 (qou-xyk3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xyk3",
+  "dcterms:title": "GAP: qbeta_ck_qholonomic_recurrence_test is BROKEN on main — TypeError: cannot create mpf from None at :359",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T21:29:14Z",
+  "dcterms:modified": "2026-10-10T10:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xyk3--gap-qbeta-ck-qholonomic-recurrence-test-is-broken.md"
+  },
+  "dcterms:description": "Parent: qou-x5mi. Found while trying to declare `q0Anchor: comparison` on it.\nIndependent of the environment hazard that bean records — this one fails in ANY\nenvironment and is a defect on main.\n\n## The failure\n\n    python3 computations/probes/qbeta_ck_qholonomic_recurrence_test.py\n    -> TypeError: cannot create mpf from None\n\n    File \".../qbeta_ck_qholonomic_recurrence_test.py\", line 358, in main\n        worst_ext = max(\n    File \"...\", line 359, in <genexpr>\n        abs(anchors[\"muon\"][\"c_emp\"][k] - mp.mpf(ext[f\"c_{k}\"]))\n\n`ext[f\"c_{k}\"]` is `None` for at least one k.\n\n## It is NOT my change\n\nVerified by stashing my patch and running main's version verbatim: identical\ntraceback, identical exit 1. My edit was in the witness-write block at ~:580,\nwhich the traceback never reaches.\n\n## Consequences\n\n* the producer CANNOT be re-run, so its witness cannot be refreshed by anyone;\n* the q0Anchor declaration it needs (`comparison` — it reads both pins\n  deliberately, `extract_empirical_ladder(Q0_MUON)` at :328 alongside the\n  proton leg) cannot be landed, because a producer-side declaration only\n  reaches the witness through a re-run;\n* whatever is currently in\n  `computations/probes/qbeta-ck-qholonomic-recurrence-test.witness.json` is the\n  last output of a version that ran, and nothing on main reproduces it.\n\n## Not diagnosed\n\nI did not chase WHY `ext[\"c_k\"]` is None — whether an upstream extraction\nreturns None for a rung that is genuinely unavailable (in which case the\nconsumer needs a guard) or whether something that used to populate it has\nchanged. That is the first question for whoever picks this up. Note the\nc_k ladder is convention-C-frame and cds1-gated (AGENTS.md), so \"just make it\nnot-None\" may be the wrong fix; the honest answer might be that the rung has no\nvalue under the current state and the producer should say so.\n\n---\n\nFIXED 2026-09-05 (session fervent-noether). The crash is resolved: `mp.mpf(None)`\nat the extended-ck cross-check now guarded. When\n`qbeta-decay-sdp-extended-ck.witness.json` carries null `c_k_extracted_50dps`\n(float64-drained per qou-p77d / df84635376, and the ladder is convention-C /\ncds1-gated so it must NOT be repopulated), the gate is recorded as **skipped**\n(a new `skip()` helper; `allPassed` excludes skips) rather than crashing. Probe\nnow runs to completion (exit 0).\n\nRoot cause confirmed as filed: the extended-ck witness `c_2..c_10` are all\n`None`. Fix is guard-the-gate, per the bean's own caveat — not repopulate.\n\nREVEALED, NOT CAUSED (out of scope): the committed witness was stale-GREEN\n(`allPassed:true`, 2026-07-11) because the probe has crashed ever since, freezing\na pre-breakage snapshot. Regenerating it honestly flips `allPassed` to false and\nsurfaces THREE pre-existing failures — `muon_c3_matches_N3_witness` computes\nc_3 ≈ **-974** vs expected -2.02, plus the two downstream c3 gates. That is the\ncds1 convention-gate / **qou-v6wz** c3 breakage, NOT caused by this crash-fix and\nNOT laundered here. The probe now honestly reports it instead of hiding it behind\na crash + a stale-green witness.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The crash fix landed (3277607d39) and the probe runs. Its \"NEGATIVE (scope-(a))\" verdict is not supported on main: the empirical ladder it tests is the broken C-frame ladder (c_3 ≈ −974, qou-v6wz), and the verdict text is a hardcoded string that disagrees with the numbers printed above it.\n\nEvidence: `3277607d39` is on main. `qbeta_ck_qholonomic_recurrence_test.py:337` guards the null `c_k` with `skip()`. Re-ran: exit 0, 0.3 s, witness numerics identical (only metadata changed). Residual defects found (see Cross-cluster): the probe exits 0 while `allPassed false` (3 failing: `muon_c3_matches_N3_witness` computed −974.07 vs −2.02, `c3_cross_anchor_swing_near_2p4pct`, `caveat_residuals_below_AME_extraction_noise_floor`). Its printed VERDICT prose is hardcoded (lines 471–475: \"100-280%\", \"c_4 prediction +7.4 to +7.5\") and contradicts its own computed output (c_4 prediction 1507.4, empirical c_k+2 = −114130).\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## 2026-10-10 — follow-up review (re-check of the `qou-avtq` sweep flags)\n\n**Cause R1 — a convention-D input read with convention-C formulas.** `computations/q-beta-operator-valued-N3.witness.json` (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. `qbeta_decay_sdp_full_ck.py`, `qbeta_decay_sdp_extended_ck.py` and `probes/qbeta_ck_qholonomic_recurrence_test.py` extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per `qou-8ofm`/`qou-frch`, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.\n\n**Consequence here.** The probe's input ladder is the R1 artifact, so its \"NEGATIVE (scope-(a))\" kill is **inconclusive**, not a negative. Re-run reproduces 3 FAILs, `main()` returns 0 unconditionally (`:627`), and the verdict paragraph is hardcoded (`:466-480`, says \"+7.4\" where the probe prints 1507.4).\n\n**Open code step (needs owner OK):** exit non-zero when `allPassed` is false and compute the verdict text.\n\nChecked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xyk3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: qbeta_ck_qholonomic_recurrence_test is BROKEN on main — TypeError: cannot create mpf from None at :359</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xyk3--gap-qbeta-ck-qholonomic-recurrence-test-is-broken.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xyk3--gap-qbeta-ck-qholonomic-recurrence-test-is-broken.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xyk3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T21:29:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T10:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: qou-x5mi. Found while trying to declare <code>q0Anchor: comparison</code> on it.
+Independent of the environment hazard that bean records — this one fails in ANY
+environment and is a defect on main.</p>
+<h2>The failure</h2>
+<pre><code>python3 computations/probes/qbeta_ck_qholonomic_recurrence_test.py
+-> TypeError: cannot create mpf from None
+
+File ".../qbeta_ck_qholonomic_recurrence_test.py", line 358, in main
+    worst_ext = max(
+File "...", line 359, in &#x3C;genexpr>
+    abs(anchors["muon"]["c_emp"][k] - mp.mpf(ext[f"c_{k}"]))
+</code></pre>
+<p><code>ext[f"c_{k}"]</code> is <code>None</code> for at least one k.</p>
+<h2>It is NOT my change</h2>
+<p>Verified by stashing my patch and running main's version verbatim: identical
+traceback, identical exit 1. My edit was in the witness-write block at ~:580,
+which the traceback never reaches.</p>
+<h2>Consequences</h2>
+<ul>
+<li>the producer CANNOT be re-run, so its witness cannot be refreshed by anyone;</li>
+<li>the q0Anchor declaration it needs (<code>comparison</code> — it reads both pins
+deliberately, <code>extract_empirical_ladder(Q0_MUON)</code> at :328 alongside the
+proton leg) cannot be landed, because a producer-side declaration only
+reaches the witness through a re-run;</li>
+<li>whatever is currently in
+<code>computations/probes/qbeta-ck-qholonomic-recurrence-test.witness.json</code> is the
+last output of a version that ran, and nothing on main reproduces it.</li>
+</ul>
+<h2>Not diagnosed</h2>
+<p>I did not chase WHY <code>ext["c_k"]</code> is None — whether an upstream extraction
+returns None for a rung that is genuinely unavailable (in which case the
+consumer needs a guard) or whether something that used to populate it has
+changed. That is the first question for whoever picks this up. Note the
+c_k ladder is convention-C-frame and cds1-gated (AGENTS.md), so "just make it
+not-None" may be the wrong fix; the honest answer might be that the rung has no
+value under the current state and the producer should say so.</p>
+<hr>
+<p>FIXED 2026-09-05 (session fervent-noether). The crash is resolved: <code>mp.mpf(None)</code>
+at the extended-ck cross-check now guarded. When
+<code>qbeta-decay-sdp-extended-ck.witness.json</code> carries null <code>c_k_extracted_50dps</code>
+(float64-drained per qou-p77d / df84635376, and the ladder is convention-C /
+cds1-gated so it must NOT be repopulated), the gate is recorded as <strong>skipped</strong>
+(a new <code>skip()</code> helper; <code>allPassed</code> excludes skips) rather than crashing. Probe
+now runs to completion (exit 0).</p>
+<p>Root cause confirmed as filed: the extended-ck witness <code>c_2..c_10</code> are all
+<code>None</code>. Fix is guard-the-gate, per the bean's own caveat — not repopulate.</p>
+<p>REVEALED, NOT CAUSED (out of scope): the committed witness was stale-GREEN
+(<code>allPassed:true</code>, 2026-07-11) because the probe has crashed ever since, freezing
+a pre-breakage snapshot. Regenerating it honestly flips <code>allPassed</code> to false and
+surfaces THREE pre-existing failures — <code>muon_c3_matches_N3_witness</code> computes
+c_3 ≈ <strong>-974</strong> vs expected -2.02, plus the two downstream c3 gates. That is the
+cds1 convention-gate / <strong>qou-v6wz</strong> c3 breakage, NOT caused by this crash-fix and
+NOT laundered here. The probe now honestly reports it instead of hiding it behind
+a crash + a stale-green witness.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DONE.</strong> The crash fix landed (3277607d39) and the probe runs. Its "NEGATIVE (scope-(a))" verdict is not supported on main: the empirical ladder it tests is the broken C-frame ladder (c_3 ≈ −974, qou-v6wz), and the verdict text is a hardcoded string that disagrees with the numbers printed above it.</p>
+<p>Evidence: <code>3277607d39</code> is on main. <code>qbeta_ck_qholonomic_recurrence_test.py:337</code> guards the null <code>c_k</code> with <code>skip()</code>. Re-ran: exit 0, 0.3 s, witness numerics identical (only metadata changed). Residual defects found (see Cross-cluster): the probe exits 0 while <code>allPassed false</code> (3 failing: <code>muon_c3_matches_N3_witness</code> computed −974.07 vs −2.02, <code>c3_cross_anchor_swing_near_2p4pct</code>, <code>caveat_residuals_below_AME_extraction_noise_floor</code>). Its printed VERDICT prose is hardcoded (lines 471–475: "100-280%", "c_4 prediction +7.4 to +7.5") and contradicts its own computed output (c_4 prediction 1507.4, empirical c_k+2 = −114130).</p>
+<p>Status: <code>todo</code> → <code>completed</code>.
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+<p><strong>Cause R1 — a convention-D input read with convention-C formulas.</strong> <code>computations/q-beta-operator-valued-N3.witness.json</code> (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. <code>qbeta_decay_sdp_full_ck.py</code>, <code>qbeta_decay_sdp_extended_ck.py</code> and <code>probes/qbeta_ck_qholonomic_recurrence_test.py</code> extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per <code>qou-8ofm</code>/<code>qou-frch</code>, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.</p>
+<p><strong>Consequence here.</strong> The probe's input ladder is the R1 artifact, so its "NEGATIVE (scope-(a))" kill is <strong>inconclusive</strong>, not a negative. Re-run reproduces 3 FAILs, <code>main()</code> returns 0 unconditionally (<code>:627</code>), and the verdict paragraph is hardcoded (<code>:466-480</code>, says "+7.4" where the probe prints 1507.4).</p>
+<p><strong>Open code step (needs owner OK):</strong> exit non-zero when <code>allPassed</code> is false and compute the verdict text.</p>
+<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+
+</section>
+</body>
+</html>

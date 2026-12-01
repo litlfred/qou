@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction. (htw2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "htw2",
+  "dcterms:title": "GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T00:00:00Z",
+  "dcterms:modified": "2026-10-04T15:20:17Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-kebu/",
+      "dcterms:identifier": "qou-kebu",
+      "dcterms:title": "T2b: derive per-strand twist multisets from framed braid words"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md"
+  },
+  "dcterms:description": "Child of `qou-q377` (hypercharge Y second invariant). PR #4561 /\n`claude/hypercharge-twist-derivation-2026-08-02`.\n\n## What was closed (derived, Lean sorry-free)\n\nThe candidate `Y = 2(totalTwist/3 − I₃)` is a function of the **total\ntwist alone**, not the multiset (`TwistDatum.Ycand_factors_totalTwist`);\nand reproducing a prescribed `Y` against `I₃` is **equivalent** to\n`totalTwist = 3(I₃ + Y/2) = 3Q` (`TwistDatum.totalTwist_pinned_of_Ycand`).\nSo the SM first-generation spectrum **uniquely pins** each fermion's\ntotal twist: `(u,d,ν,e) = (2,−1,0,−3) = 3Q`. The enumeration battery's\n\"4 of 10 000 survivors\" is `1·2·2·1` — the count of size-3 `{−1,0,1}`\nmultisets realising each pinned total; the residual is `Y`-invisible\nstrand-refinement at fixed total, NOT hypercharge non-uniqueness.\n\n## The precise residual (still open)\n\n1. **Per-chiral-fermion framed braid words are missing.** The corpus\n   carries no braid word `β_f` (with framing) for `u_L, d_L, ν_L, e_L,\n   u_R, …`. Without them, `totalTwist(f)` cannot be *computed* from the\n   framework — it is currently *pinned by the SM target* (an inversion,\n   i.e. an anchor, not a derivation).\n2. **`totalTwist = 3Q` is a consistency requirement, not a derivation.**\n   It is `Q_twist = Q` (the falsifiable clause of\n   `conj:sm-hypercharge-invariant`). Deriving the individual-fermion\n   electric charge `Q(f)` — equivalently the framed braid word — from the\n   framework is the actual open object. Note the framework's derived\n   `Q = w/2` (Coulomb) is a *hadron-level* result; it does not assign a\n   writhe/charge to an individual chiral fermion.\n3. **The `1/3` normalisation is the helon (Bilson-Thompson) precedent,\n   NOT derived.** `Q_twist = totalTwist/3` is assumed; a framework\n   derivation of the colour-tube charge quantum is a sub-gap.\n\n## Why the `1·2·2·1` residual can't be narrowed by hypercharge\n\nThe two `d`-survivors `{−1,−1,1}`, `{−1,0,0}` (total −1) and the two\n`ν`-survivors `{−1,0,1}`, `{0,0,0}` (total 0) are provably\nindistinguishable by `Y` (`TwistDatum.Ycand_factors_totalTwist`; concrete\nwitness in the same file). The `ℤ₆` condition and bar-negation are also\ntotal-only, so none of them separate the multisets. A separating\nconstraint must see the **per-strand** assignment — i.e. the braid word\n/ colour structure of item 1. That is the whole gap.\n\n## Next honest step\n\nAssign a *framework* framed braid word to each first-generation chiral\nfermion (candidate home: the abelian-H, t=0 crossed-module datum +\nlevel-k string extension recorded in the 2026-08-01 uploads-round-2\naudit), then COMPUTE its total twist and check `= 3Q` — rather than\ninverting the SM spectrum. Until then Y stays enumerated, not derived,\nand `conj:sm-hypercharge-invariant` stays open.\n\n## A separating constraint exists, and it is shape-sensitive (2026-08-17)\n\nThis bean asks for exactly one thing:\n\n  > \"A separating constraint must see the PER-STRAND assignment -- i.e. the\n  >  braid word / colour structure of item 1. That is the whole gap.\"\n\nComponent-constancy (bean qou-kebu,\n`QOU/StandardModel/ComponentFraming.lean`) is such a constraint. It is\nsensitive to the multiset's SHAPE, where Y, the Z6 condition and bar-negation\nare all total-only -- so it can see what they provably cannot. Tested against\nthis bean's own 1.2.2.1 residual, it separates one ambiguous pair and is blind\nto the other. Both halves recorded; the negative matters as much as the\npositive.\n\n    fermion  total  survivors                 shape(s)          separated?\n    u         2     {0,1,1}                   (2,1)             n/a (unique)\n    d        -1     {-1,-1,1} / {-1,0,0}      (2,1) / (2,1)     NO  -- blind\n    nu        0     {-1,0,1} / {0,0,0}        (1,1,1) / (3)     YES\n    e        -3     {-1,-1,-1}                (3)               n/a (unique)\n\n### nu IS separated\n\n`nu_residual_separated_at_swap`: at pi = swap 0 1 the constant framing {0,0,0}\nis component-compatible, while NO component framing of that pi is injective. So\n{-1,0,1} requires pi = 1 (totally split), and:\n\n    if nu's closure is not totally split, nu = {0,0,0} is FORCED\n\nThat is a falsifiable narrowing of the residual this bean calls unnarrowable by\nhypercharge -- and it is unnarrowable by hypercharge, correctly; it just is not\nunnarrowable in general.\n\n### d is NOT separated -- honest negative\n\n`d_residual_not_separated_at_swap`: both d-survivors have shape (2,1), so at a\npi with orbits {0,1} and {2} BOTH are realisable -- {-1,-1,1} with the doubled\nvalue on the 2-orbit, {-1,0,0} with 0 there. Separating d needs which VALUE sits\non which orbit, which the framing condition alone does not supply. So this\nconstraint halves the residual (2.2 -> 2.1), it does not close it.\n\n### What this does and does not change\n\nDoes NOT change: the totals are still PINNED BY THE SM TARGET, not computed\n(item 1 stands). Y stays enumerated, not derived, and\nconj:sm-hypercharge-invariant stays open. This adds no braid word.\n\nDoes change: the residual is no longer a free choice among enumerated survivors.\nHalf of it is now a PREDICTION about the braid -- \"nu's closure is totally split\niff nu = {-1,0,1}\" -- testable the moment the framed braid words of item 1\nexist. The next honest step in this bean is unchanged, but its payoff is larger:\nthose words now decide a recorded question rather than merely being checked\nagainst 3Q.\n\nlean-direct exit 0; #print axioms clean on all eight decls (const_ is\n[Quot.sound] only); no sorry / axiom / native_decide.\n\n## ν RESOLVED: the framed braid word, and {-1,0,1} refuted (2026-08-17)\n\nThe missing input was in the corpus. `knot-particle-dictionary.md:4`:\n\n  > \"Fermions (n odd) are KNOTS (1 component, half-integer spin) ... Quarks are\n  >  Borromean-linked unknots in the exceptional divisor.\"\n\nLeptons close to ONE component; quarks sit in the THREE-component Borromean\nbraid. Verified on the words themselves (permutation of the braid word):\n\n    sigma1 sigma2          3-cycle    1 component   the unknot\n    (sigma1 sigma2)^2      3-cycle    1 component   the trefoil\n    (sigma1 sigma2^-1)^3   identity   3 components  Borromean\n\n### The framed braid word for nu\n\n    beta_nu = sigma1 sigma2  in B_3,  framing t = (0,0,0)\n\nIts closure is the unknot -- one component, transitive permutation -- so\ncomponent-constancy forces a CONSTANT framing, and the pinned total 3Q(nu) = 0\nfixes the common value to 0.\n\n### Lean (all sorry-free, lean-direct exit 0)\n\n    lepton_framing_determined     transitive pi + total 3Q  =>  t == Q\n    nu_framing_is_zero            Q = 0  =>  nu = {0,0,0}\n    nu_distinct_multiset_excluded a knot closure cannot have an injective\n                                  framing  =>  {-1,0,1} is REFUTED\n    e_framing_is_neg_one          Q = -1  =>  e = {-1,-1,-1}, derived not enumerated\n    u_multiset_available_at_identity  Borromean identity-pi keeps {0,1,1} available\n\nSo the residual is 1.2.2.1 -> 1.2.1.1: nu's ambiguity is CLOSED, d's remains\n(both d-survivors share shape (2,1); see d_residual_not_separated_at_swap).\n\n### What is now derived vs still anchored -- do not overstate\n\nDERIVED: given the total, the lepton multiset is FORCED, not selected. e's\nunique survivor and nu's {0,0,0} both follow from \"leptons are knots\" plus\ncomponent-constancy. The exclusion of {-1,0,1} needs no total at all -- a knot\nclosure simply cannot carry an injective framing.\n\nSTILL ANCHORED: the TOTAL twist is pinned by the SM target (3Q), exactly as htw2\nitem 1 says. This does not derive Q(f), and conj:sm-hypercharge-invariant stays\nopen. What changed is that the strand-refinement residual -- the part htw2 shows\nhypercharge provably cannot reach -- is now decided for the leptons by framework\nstructure rather than left to enumeration.\n\nThe u/quark side is CONSISTENT rather than derived: identity-pi leaves {0,1,1}\navailable, and a transitive pi would have KILLED it. That the corpus assigns\nquarks to the 3-component Borromean braid is what makes the battery's u-answer\nsurvivable at all -- a nontrivial cross-check that passes.\n\n## d closed -- CONDITIONALLY, and the condition is named (2026-08-17)\n\n`QOU/StandardModel/SignCoherentTwist.lean` -- lean-direct exit 0, no sorry /\naxiom / native_decide, #print axioms standard-Mathlib only.\n\nComponent-constancy is PROVABLY blind to d (both survivors have shape (2,1)),\nso separating d needs a constraint on which VALUE sits where. Exactly one\nuniform rule does it:\n\n    SignCoherent t  :=  no strand pair carries twists of opposite sign\n\nApplied to the pinned totals it collapses the residual completely:\n\n    u   2   {0,1,1}                 coherent          1\n    d  -1   {-1,-1,1} / {-1,0,0}    NO  / yes         2 -> 1\n    nu  0   {-1,0,1}  / {0,0,0}     NO  / yes         2 -> 1\n    e  -3   {-1,-1,-1}              coherent          1\n\n    1.2.2.1  ->  1.1.1.1\n\n  no_positive_of_negative_total  coherence + negative total => no positive strand\n                                 (this is the whole mechanism: {-1,-1,1} dies\n                                 because it carries +1 while its total is -1)\n  d_multiset_forced              range + total -1 + coherence => {-1,0,0}\n  d_mixed_sign_not_coherent      the excluded survivor, named\n  {d,u,e,nu}_survivor_coherent   the rule destroys NOTHING else -- uniformity\n\n### Status: ASSUMPTION, not derivation -- do not launder this\n\nSignCoherent is the HELON-MODEL structure (Bilson-Thompson, already cited in the\ncorpus for the 1/3 normalisation): a fermion's helons carry twists of a single\nsign. A corpus grep finds NO framework statement of it. Its physical reading --\nthat a state carrying +1 and -1 on different strands contains an internal\nbar-conjugate pair, since bar negates the twist -- is suggestive, not a proof.\n\nSo d = {-1,0,0} is CONDITIONAL on adopting sign-coherence. Under the anti-fit\ndiscipline that import must be named, and it is, in the file's own docstring and\nhere. It is not wired to anything.\n\n### The corroboration, and why it is only that\n\nSign-coherence independently forces nu = {0,0,0} -- the SAME answer\nComponentFraming.nu_framing_is_zero DERIVES from \"leptons are knots\". The two\nroutes are epistemically different (derived vs imported) and agree where they\noverlap. That is evidence the convention is the right one; it is NOT a\nderivation of it. d is where only the assumed route reaches, which is precisely\nwhy d stays labelled conditional while nu does not.\n\n### What would upgrade it\n\nDeriving sign-coherence from the framework -- most plausibly from the bar\ninvolution (bar negates the twist, so a mixed-sign state is bar-composite) plus\nwhatever forbids a fundamental fermion from carrying an internal conjugate pair.\nThat is a real, well-posed target and it is NOT done here.\n\n## UPGRADE: sign-coherence is a NORMAL FORM, not an import (2026-08-17)\n\nThe section above labelled sign-coherence a Bilson-Thompson convention and said\nthe well-posed upgrade was deriving it. A sibling branch\n(claude/agent-discussions-queue-gibk4e, bean qou-pkf3, commit 97d45b51ca) landed\nthe missing half hours later:\n\n  > \"On the defining representation the twist axiom forces theta_V = q^{1/2} . id_V\"\n  > \"Without a twist a braid closure is only a FRAMED link\"\n\nBecause theta_V is a SCALAR multiple of the identity, opposite framings on two\nstrands cancel EXACTLY, as morphisms:\n\n    theta_V (x) theta_V^{-1} = q^{1/2} . q^{-1/2} . id = id\n\nSo a (+1,-1) strand pair is RIBBON-INVISIBLE. Cancelling it rewrites the same\nstate; it is not a different physical choice. And cancellation preserves the\ntotal (cancel_preserves_total), hence preserves Q_twist = T/3, Y, and the Z6\nlayer -- so reduction is invisible to every constraint the battery imposes.\n\nReducing until no such pair remains lands in a sign-coherent framing, and for\nentries in {-1,0,1} the reduced form is UNIQUE per total (verified over all 27\nassignments; reduction preserves the total in every case):\n\n    total  -3         -2        -1       0       1       2       3\n    form   {-1,-1,-1} {-1,-1,0} {-1,0,0} {0,0,0} {0,0,1} {0,1,1} {1,1,1}\n\nThe two survivors sign-coherence excluded are exactly the UN-REDUCED SPELLINGS\nof the two it keeps:\n\n    d  {-1,-1,1} -> {-1,0,0}\n    nu {-1,0,1}  -> {0,0,0}\n\n### Lean\n\n  coherent_iff_all_same_sign  coherent <-> all non-negative or all non-positive\n  d_forms_same_weight         the excluded and kept d forms carry the SAME\n                              ribbon weight theta^total -- the choice between\n                              them is a choice of representative\n  nu_forms_same_weight        same for nu\n  cancel_preserves_total      the reduction step leaves the total fixed\n\nlean-direct exit 0; #print axioms [propext] / [propext, Quot.sound]; no sorry /\naxiom / native_decide.\n\n### Status change, precisely\n\nWAS: d = {-1,0,0} conditional on an imported helon convention.\nNOW: d = {-1,0,0} follows from theta_V being scalar -- categorical structure of\nthe corpus -- plus the interpretive step that the physical state is the\nribbon-equivalence class rather than a chosen spelling.\n\nThe remaining caveat is that second step, and it is stated rather than buried.\nIt is much weaker than the original import: it is a statement about what counts\nas the same state, not a borrowed rule about helon signs.\n\nCross-check unchanged and now better motivated: sign-coherence forces\nnu = {0,0,0}, the same answer ComponentFraming.nu_framing_is_zero DERIVES from\n\"leptons are knots\". Two routes, agreeing.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-kebu` (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/htw2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>htw2</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-kebu/">T2b: derive per-strand twist multisets from framed braid words</a> <code>qou-kebu</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:20:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Child of <code>qou-q377</code> (hypercharge Y second invariant). PR #4561 /
+<code>claude/hypercharge-twist-derivation-2026-08-02</code>.</p>
+<h2>What was closed (derived, Lean sorry-free)</h2>
+<p>The candidate <code>Y = 2(totalTwist/3 − I₃)</code> is a function of the <strong>total
+twist alone</strong>, not the multiset (<code>TwistDatum.Ycand_factors_totalTwist</code>);
+and reproducing a prescribed <code>Y</code> against <code>I₃</code> is <strong>equivalent</strong> to
+<code>totalTwist = 3(I₃ + Y/2) = 3Q</code> (<code>TwistDatum.totalTwist_pinned_of_Ycand</code>).
+So the SM first-generation spectrum <strong>uniquely pins</strong> each fermion's
+total twist: <code>(u,d,ν,e) = (2,−1,0,−3) = 3Q</code>. The enumeration battery's
+"4 of 10 000 survivors" is <code>1·2·2·1</code> — the count of size-3 <code>{−1,0,1}</code>
+multisets realising each pinned total; the residual is <code>Y</code>-invisible
+strand-refinement at fixed total, NOT hypercharge non-uniqueness.</p>
+<h2>The precise residual (still open)</h2>
+<ol>
+<li><strong>Per-chiral-fermion framed braid words are missing.</strong> The corpus
+carries no braid word <code>β_f</code> (with framing) for <code>u_L, d_L, ν_L, e_L, u_R, …</code>. Without them, <code>totalTwist(f)</code> cannot be <em>computed</em> from the
+framework — it is currently <em>pinned by the SM target</em> (an inversion,
+i.e. an anchor, not a derivation).</li>
+<li><strong><code>totalTwist = 3Q</code> is a consistency requirement, not a derivation.</strong>
+It is <code>Q_twist = Q</code> (the falsifiable clause of
+<code>conj:sm-hypercharge-invariant</code>). Deriving the individual-fermion
+electric charge <code>Q(f)</code> — equivalently the framed braid word — from the
+framework is the actual open object. Note the framework's derived
+<code>Q = w/2</code> (Coulomb) is a <em>hadron-level</em> result; it does not assign a
+writhe/charge to an individual chiral fermion.</li>
+<li><strong>The <code>1/3</code> normalisation is the helon (Bilson-Thompson) precedent,
+NOT derived.</strong> <code>Q_twist = totalTwist/3</code> is assumed; a framework
+derivation of the colour-tube charge quantum is a sub-gap.</li>
+</ol>
+<h2>Why the <code>1·2·2·1</code> residual can't be narrowed by hypercharge</h2>
+<p>The two <code>d</code>-survivors <code>{−1,−1,1}</code>, <code>{−1,0,0}</code> (total −1) and the two
+<code>ν</code>-survivors <code>{−1,0,1}</code>, <code>{0,0,0}</code> (total 0) are provably
+indistinguishable by <code>Y</code> (<code>TwistDatum.Ycand_factors_totalTwist</code>; concrete
+witness in the same file). The <code>ℤ₆</code> condition and bar-negation are also
+total-only, so none of them separate the multisets. A separating
+constraint must see the <strong>per-strand</strong> assignment — i.e. the braid word
+/ colour structure of item 1. That is the whole gap.</p>
+<h2>Next honest step</h2>
+<p>Assign a <em>framework</em> framed braid word to each first-generation chiral
+fermion (candidate home: the abelian-H, t=0 crossed-module datum +
+level-k string extension recorded in the 2026-08-01 uploads-round-2
+audit), then COMPUTE its total twist and check <code>= 3Q</code> — rather than
+inverting the SM spectrum. Until then Y stays enumerated, not derived,
+and <code>conj:sm-hypercharge-invariant</code> stays open.</p>
+<h2>A separating constraint exists, and it is shape-sensitive (2026-08-17)</h2>
+<p>This bean asks for exactly one thing:</p>
+<blockquote>
+<p>"A separating constraint must see the PER-STRAND assignment -- i.e. the
+braid word / colour structure of item 1. That is the whole gap."</p>
+</blockquote>
+<p>Component-constancy (bean qou-kebu,
+<code>QOU/StandardModel/ComponentFraming.lean</code>) is such a constraint. It is
+sensitive to the multiset's SHAPE, where Y, the Z6 condition and bar-negation
+are all total-only -- so it can see what they provably cannot. Tested against
+this bean's own 1.2.2.1 residual, it separates one ambiguous pair and is blind
+to the other. Both halves recorded; the negative matters as much as the
+positive.</p>
+<pre><code>fermion  total  survivors                 shape(s)          separated?
+u         2     {0,1,1}                   (2,1)             n/a (unique)
+d        -1     {-1,-1,1} / {-1,0,0}      (2,1) / (2,1)     NO  -- blind
+nu        0     {-1,0,1} / {0,0,0}        (1,1,1) / (3)     YES
+e        -3     {-1,-1,-1}                (3)               n/a (unique)
+</code></pre>
+<h3>nu IS separated</h3>
+<p><code>nu_residual_separated_at_swap</code>: at pi = swap 0 1 the constant framing {0,0,0}
+is component-compatible, while NO component framing of that pi is injective. So
+{-1,0,1} requires pi = 1 (totally split), and:</p>
+<pre><code>if nu's closure is not totally split, nu = {0,0,0} is FORCED
+</code></pre>
+<p>That is a falsifiable narrowing of the residual this bean calls unnarrowable by
+hypercharge -- and it is unnarrowable by hypercharge, correctly; it just is not
+unnarrowable in general.</p>
+<h3>d is NOT separated -- honest negative</h3>
+<p><code>d_residual_not_separated_at_swap</code>: both d-survivors have shape (2,1), so at a
+pi with orbits {0,1} and {2} BOTH are realisable -- {-1,-1,1} with the doubled
+value on the 2-orbit, {-1,0,0} with 0 there. Separating d needs which VALUE sits
+on which orbit, which the framing condition alone does not supply. So this
+constraint halves the residual (2.2 -> 2.1), it does not close it.</p>
+<h3>What this does and does not change</h3>
+<p>Does NOT change: the totals are still PINNED BY THE SM TARGET, not computed
+(item 1 stands). Y stays enumerated, not derived, and
+conj:sm-hypercharge-invariant stays open. This adds no braid word.</p>
+<p>Does change: the residual is no longer a free choice among enumerated survivors.
+Half of it is now a PREDICTION about the braid -- "nu's closure is totally split
+iff nu = {-1,0,1}" -- testable the moment the framed braid words of item 1
+exist. The next honest step in this bean is unchanged, but its payoff is larger:
+those words now decide a recorded question rather than merely being checked
+against 3Q.</p>
+<p>lean-direct exit 0; #print axioms clean on all eight decls (const_ is
+[Quot.sound] only); no sorry / axiom / native_decide.</p>
+<h2>ν RESOLVED: the framed braid word, and {-1,0,1} refuted (2026-08-17)</h2>
+<p>The missing input was in the corpus. <code>knot-particle-dictionary.md:4</code>:</p>
+<blockquote>
+<p>"Fermions (n odd) are KNOTS (1 component, half-integer spin) ... Quarks are
+Borromean-linked unknots in the exceptional divisor."</p>
+</blockquote>
+<p>Leptons close to ONE component; quarks sit in the THREE-component Borromean
+braid. Verified on the words themselves (permutation of the braid word):</p>
+<pre><code>sigma1 sigma2          3-cycle    1 component   the unknot
+(sigma1 sigma2)^2      3-cycle    1 component   the trefoil
+(sigma1 sigma2^-1)^3   identity   3 components  Borromean
+</code></pre>
+<h3>The framed braid word for nu</h3>
+<pre><code>beta_nu = sigma1 sigma2  in B_3,  framing t = (0,0,0)
+</code></pre>
+<p>Its closure is the unknot -- one component, transitive permutation -- so
+component-constancy forces a CONSTANT framing, and the pinned total 3Q(nu) = 0
+fixes the common value to 0.</p>
+<h3>Lean (all sorry-free, lean-direct exit 0)</h3>
+<pre><code>lepton_framing_determined     transitive pi + total 3Q  =>  t == Q
+nu_framing_is_zero            Q = 0  =>  nu = {0,0,0}
+nu_distinct_multiset_excluded a knot closure cannot have an injective
+                              framing  =>  {-1,0,1} is REFUTED
+e_framing_is_neg_one          Q = -1  =>  e = {-1,-1,-1}, derived not enumerated
+u_multiset_available_at_identity  Borromean identity-pi keeps {0,1,1} available
+</code></pre>
+<p>So the residual is 1.2.2.1 -> 1.2.1.1: nu's ambiguity is CLOSED, d's remains
+(both d-survivors share shape (2,1); see d_residual_not_separated_at_swap).</p>
+<h3>What is now derived vs still anchored -- do not overstate</h3>
+<p>DERIVED: given the total, the lepton multiset is FORCED, not selected. e's
+unique survivor and nu's {0,0,0} both follow from "leptons are knots" plus
+component-constancy. The exclusion of {-1,0,1} needs no total at all -- a knot
+closure simply cannot carry an injective framing.</p>
+<p>STILL ANCHORED: the TOTAL twist is pinned by the SM target (3Q), exactly as htw2
+item 1 says. This does not derive Q(f), and conj:sm-hypercharge-invariant stays
+open. What changed is that the strand-refinement residual -- the part htw2 shows
+hypercharge provably cannot reach -- is now decided for the leptons by framework
+structure rather than left to enumeration.</p>
+<p>The u/quark side is CONSISTENT rather than derived: identity-pi leaves {0,1,1}
+available, and a transitive pi would have KILLED it. That the corpus assigns
+quarks to the 3-component Borromean braid is what makes the battery's u-answer
+survivable at all -- a nontrivial cross-check that passes.</p>
+<h2>d closed -- CONDITIONALLY, and the condition is named (2026-08-17)</h2>
+<p><code>QOU/StandardModel/SignCoherentTwist.lean</code> -- lean-direct exit 0, no sorry /
+axiom / native_decide, #print axioms standard-Mathlib only.</p>
+<p>Component-constancy is PROVABLY blind to d (both survivors have shape (2,1)),
+so separating d needs a constraint on which VALUE sits where. Exactly one
+uniform rule does it:</p>
+<pre><code>SignCoherent t  :=  no strand pair carries twists of opposite sign
+</code></pre>
+<p>Applied to the pinned totals it collapses the residual completely:</p>
+<pre><code>u   2   {0,1,1}                 coherent          1
+d  -1   {-1,-1,1} / {-1,0,0}    NO  / yes         2 -> 1
+nu  0   {-1,0,1}  / {0,0,0}     NO  / yes         2 -> 1
+e  -3   {-1,-1,-1}              coherent          1
+
+1.2.2.1  ->  1.1.1.1
+</code></pre>
+<p>no_positive_of_negative_total  coherence + negative total => no positive strand
+(this is the whole mechanism: {-1,-1,1} dies
+because it carries +1 while its total is -1)
+d_multiset_forced              range + total -1 + coherence => {-1,0,0}
+d_mixed_sign_not_coherent      the excluded survivor, named
+{d,u,e,nu}_survivor_coherent   the rule destroys NOTHING else -- uniformity</p>
+<h3>Status: ASSUMPTION, not derivation -- do not launder this</h3>
+<p>SignCoherent is the HELON-MODEL structure (Bilson-Thompson, already cited in the
+corpus for the 1/3 normalisation): a fermion's helons carry twists of a single
+sign. A corpus grep finds NO framework statement of it. Its physical reading --
+that a state carrying +1 and -1 on different strands contains an internal
+bar-conjugate pair, since bar negates the twist -- is suggestive, not a proof.</p>
+<p>So d = {-1,0,0} is CONDITIONAL on adopting sign-coherence. Under the anti-fit
+discipline that import must be named, and it is, in the file's own docstring and
+here. It is not wired to anything.</p>
+<h3>The corroboration, and why it is only that</h3>
+<p>Sign-coherence independently forces nu = {0,0,0} -- the SAME answer
+ComponentFraming.nu_framing_is_zero DERIVES from "leptons are knots". The two
+routes are epistemically different (derived vs imported) and agree where they
+overlap. That is evidence the convention is the right one; it is NOT a
+derivation of it. d is where only the assumed route reaches, which is precisely
+why d stays labelled conditional while nu does not.</p>
+<h3>What would upgrade it</h3>
+<p>Deriving sign-coherence from the framework -- most plausibly from the bar
+involution (bar negates the twist, so a mixed-sign state is bar-composite) plus
+whatever forbids a fundamental fermion from carrying an internal conjugate pair.
+That is a real, well-posed target and it is NOT done here.</p>
+<h2>UPGRADE: sign-coherence is a NORMAL FORM, not an import (2026-08-17)</h2>
+<p>The section above labelled sign-coherence a Bilson-Thompson convention and said
+the well-posed upgrade was deriving it. A sibling branch
+(claude/agent-discussions-queue-gibk4e, bean qou-pkf3, commit 97d45b51ca) landed
+the missing half hours later:</p>
+<blockquote>
+<p>"On the defining representation the twist axiom forces theta_V = q^{1/2} . id_V"
+"Without a twist a braid closure is only a FRAMED link"</p>
+</blockquote>
+<p>Because theta_V is a SCALAR multiple of the identity, opposite framings on two
+strands cancel EXACTLY, as morphisms:</p>
+<pre><code>theta_V (x) theta_V^{-1} = q^{1/2} . q^{-1/2} . id = id
+</code></pre>
+<p>So a (+1,-1) strand pair is RIBBON-INVISIBLE. Cancelling it rewrites the same
+state; it is not a different physical choice. And cancellation preserves the
+total (cancel_preserves_total), hence preserves Q_twist = T/3, Y, and the Z6
+layer -- so reduction is invisible to every constraint the battery imposes.</p>
+<p>Reducing until no such pair remains lands in a sign-coherent framing, and for
+entries in {-1,0,1} the reduced form is UNIQUE per total (verified over all 27
+assignments; reduction preserves the total in every case):</p>
+<pre><code>total  -3         -2        -1       0       1       2       3
+form   {-1,-1,-1} {-1,-1,0} {-1,0,0} {0,0,0} {0,0,1} {0,1,1} {1,1,1}
+</code></pre>
+<p>The two survivors sign-coherence excluded are exactly the UN-REDUCED SPELLINGS
+of the two it keeps:</p>
+<pre><code>d  {-1,-1,1} -> {-1,0,0}
+nu {-1,0,1}  -> {0,0,0}
+</code></pre>
+<h3>Lean</h3>
+<p>coherent_iff_all_same_sign  coherent &#x3C;-> all non-negative or all non-positive
+d_forms_same_weight         the excluded and kept d forms carry the SAME
+ribbon weight theta^total -- the choice between
+them is a choice of representative
+nu_forms_same_weight        same for nu
+cancel_preserves_total      the reduction step leaves the total fixed</p>
+<p>lean-direct exit 0; #print axioms [propext] / [propext, Quot.sound]; no sorry /
+axiom / native_decide.</p>
+<h3>Status change, precisely</h3>
+<p>WAS: d = {-1,0,0} conditional on an imported helon convention.
+NOW: d = {-1,0,0} follows from theta_V being scalar -- categorical structure of
+the corpus -- plus the interpretive step that the physical state is the
+ribbon-equivalence class rather than a chosen spelling.</p>
+<p>The remaining caveat is that second step, and it is stated rather than buried.
+It is much weaker than the original import: it is a statement about what counts
+as the same state, not a borrowed rule about helon signs.</p>
+<p>Cross-check unchanged and now better motivated: sign-coherence forces
+nu = {0,0,0}, the same answer ComponentFraming.nu_framing_is_zero DERIVES from
+"leptons are knots". Two routes, agreeing.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-kebu</code> (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§7c: two files mix generic + archimedean — surfaced (not caused) by the qou-qint migration (qou-q7cm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q7cm",
+  "dcterms:title": "§7c: two files mix generic + archimedean — surfaced (not caused) by the qou-qint migration",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T17:55:00Z",
+  "dcterms:modified": "2026-08-16T02:09:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q7cm--section-7c-mixing-surfaced-by-the-qint-migration.md"
+  },
+  "dcterms:description": "scripts/check-sidecars.sh flags two files with\n  \"§7c MIXED generic + archimedean -> split into two files per §7c\"\n\n  content/quantum-observable-universe/lean/QOU/GaugeFieldFluidDynamics.lean\n      theorem qInteger_zero (q : R)          [R = the reals]\n      theorem pow_gt_inv_pow (q : R) (hq : q > 1)   -- ordering => archimedean\n  content/quantum-observable-universe/lean/QOU/MassComputationChainRoadmap.lean\n      class MRatioInversionMonotone (M_ratio_codata : R)\n      def wedderburnStep (H_A : R) ...\n\n## PRE-EXISTING, verified -- NOT introduced by the migration\n\nAll flagged lines are present in origin/main. Checked with\n`git show origin/main:<file> | grep -F \"<line>\"` -- all four PRE-EXISTING.\n\nThe qou-qint migration's diff on these files is ONLY:\n  + import QOU.MathlibExt.QIntegerCanonical\n  - noncomputable def <local> ... := (q^n - q-inv^n)/(q - q-inv)\n  + noncomputable abbrev <local> ... := QOU.QInteger.qIntBal q n\n  - unfold <local>\n  + simp only [<local>, QOU.Mass.QHookDimensionBalanced.qIntBal]\n\nNo archimedean content added. What happened is that check-sidecars only\nevaluates CHANGED files, so these two had never been evaluated before; touching\nthem brought a pre-existing condition into scope for the first time.\n\nThis is worth noting as a general property of the preflight: it is a\nCHANGED-FILE checker, so its clean runs are not evidence that untouched files\ncomply. Same structural blind spot as the orphan-module class (qou-orph): with\nCI auto-triggers off, an untouched file is checked by nothing.\n\n## The actual work\n\nSplit each file per §7c: generic content over `{R : Type*} [Field R]` in one\nfile, the archimedean specialisation (ordering, `q > 1`, CODATA reals) in a\nsibling that imports it. Deliberately NOT done inside the qint migration --\nthat would have turned a mechanical consolidation into a two-file\nrestructure of someone else's module.\n\nCheck first whether either file is already covered by a sibling PR; the\nwall-side §7c sweeps (qou-3bcc, med65) have been working this exact axis.\n\n\n## Independently confirmed by the canonical checker (2026-08-15)\n\nRan folio-assistant's `wall-side-correct` (content-based) over both files named here — **both return `fail`** (MIXED: generic-R + archimedean markers in one file), corroborating this bean's `check-sidecars.sh` finding with the authoritative checker rather than the changed-file preflight:\n\n| file | codeℝ | generic | wall-side | regimes |\n|---|---|---|---|---|\n| `GaugeFieldFluidDynamics` | 55 | Y | **fail** | generic-R, real-gt-1, real-positive, root-of-unity |\n| `MassComputationChainRoadmap` | 22 | n | **fail** | fixed-q0, real-gt-1, real-positive, symbolic |\n\nThis also answers the bean's \"check first whether either file is already covered by a sibling PR\": a PR search returned none, and both are still MIXED on main.\n\nAlso surfaced a **third** MIXED file this bean does not name: `QOU/BraidKnot/DepthStratifiedFrobeniusReciprocity.lean` (codeℝ=5, generic=Y, banner=Y, wall=**fail**) — recorded in `qou-oc4v`'s triage table.\n\nThe split work described above stands. Note the bean's own general point is reinforced: `check-sidecars.sh` is a CHANGED-FILE checker, so a clean run is not evidence untouched files comply — the whole-tree content checkers are what close that blind spot.\n\n\n\n## Claimed 2026-08-15 — branch `claude/mtcx-7c-verify-close-2026-08-15` (session `qou-xz6t`)\n\nTaking the two MIXED splits named above (`GaugeFieldFluidDynamics` 55 code-ℝ, `MassComputationChainRoadmap` 22), per owner directive. The bean's own note that this is \"a two-file restructure of someone else's module\" stands — it is being done deliberately now, not folded into an unrelated change.\n\n\n## DONE 2026-08-15 — both MIXED files split, each at its own natural seam\n\nNeither split needed a \"two-file restructure of someone else's module\": in both cases the file already contained a boundary, and the fix was to cut along it.\n\n### 1. `QOU/GaugeFieldFluidDynamics.lean` (836 lines, 50 code-ℝ)\n\nSplit at the author's **own section banners**: `§1 Core algebraic tools: q-integers` is generic; `§2 Brane fluid data` begins the archimedean development.\n\n- **new** `QOU/GaugeFieldFluidDynamics/QArithmetic.lean` — 27 declarations (`qInteger`, `qFactorial`, `qBinomial`, `qHookProduct`, worked shapes), all over `{R : Type*} [Field R]`.\n- **kept** in the parent — the 6 archimedean q-facts that were interleaved in §1 (`pow_gt_inv_pow`, `qInteger_pos`, `qInteger_sq_pos`, `qInteger_ne_zero`, `markovParameter`, `markovParameter_pos`) under a new `§1b` banner, plus the whole fluid-dynamics development. 836 → ~640 lines.\n\nSame namespace, so every call site is unchanged. `wall-side`: **FAIL → PASS** on both halves. Compile: `QArithmetic ok=1`, parent `ok=1/18`.\n\n### 2. `QOU/MassComputationChainRoadmap.lean` (546 lines, 22 code-ℝ)\n\nThis one was **not** a mixed file in the usual sense. It is an archimedean roadmap — ten \"Gap N\" §3b-cond axiomatisations stated over the reals — and it carried **exactly one** generic-ring declaration, `typed_crossings_encoding_unique` (`{A : Type*} [Field A]`, proved by `ring`/`field_simp`). That single theorem was the entire reason `wall-side-correct` reported MIXED.\n\n- **new** `QOU/TypedCrossingsEncoding.lean` — that theorem, self-contained, parent namespace preserved.\n- **kept** — the roadmap, with its Gap 3 narrative pointing at the new module. 546 → 530 lines.\n\nPlaced at `QOU/TypedCrossingsEncoding.lean`, deliberately **not** under a `QOU/MassComputationChainRoadmap/` directory: a module sharing its name with a sibling directory becomes an import-only aggregator for `lean.ref` resolution — the trap recorded in `qou-cu0a`.\n\n`wall-side`: **FAIL → PASS** on both halves. Compile: new module `ok=1`, roadmap `ok=1/5`.\n\n### Umbrella + gates\n\n`QOU.MassComputationChainRoadmap` turned out to be a **pre-existing orphan** — never registered in `QOU.lean`, so nothing built it. Registered it, which also pulls in `TypedCrossingsEncoding` transitively, **shrinking** the `qou-kljb` orphan set rather than growing it. (`GaugeFieldFluidDynamics` was already registered, which is why the first split passed the gate unchanged.)\n\nGates: orphan `exit=0`, vacuity `exit=0`.\n\n### One process note\n\nThe roadmap extraction was botched on the first attempt — my boundary search walked past the start, producing an empty slice and a header-only module while the theorem stayed put. Caught by checking the file rather than trusting the script's own \"moved N lines\" report, which printed a **negative** count. Reverted and redone against explicitly verified line numbers."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q7cm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>§7c: two files mix generic + archimedean — surfaced (not caused) by the qou-qint migration</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q7cm--section-7c-mixing-surfaced-by-the-qint-migration.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q7cm--section-7c-mixing-surfaced-by-the-qint-migration.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q7cm</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T17:55:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T02:09:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>scripts/check-sidecars.sh flags two files with
+"§7c MIXED generic + archimedean -> split into two files per §7c"</p>
+<p>content/quantum-observable-universe/lean/QOU/GaugeFieldFluidDynamics.lean
+theorem qInteger_zero (q : R)          [R = the reals]
+theorem pow_gt_inv_pow (q : R) (hq : q > 1)   -- ordering => archimedean
+content/quantum-observable-universe/lean/QOU/MassComputationChainRoadmap.lean
+class MRatioInversionMonotone (M_ratio_codata : R)
+def wedderburnStep (H_A : R) ...</p>
+<h2>PRE-EXISTING, verified -- NOT introduced by the migration</h2>
+<p>All flagged lines are present in origin/main. Checked with
+<code>git show origin/main:&#x3C;file> | grep -F "&#x3C;line>"</code> -- all four PRE-EXISTING.</p>
+<p>The qou-qint migration's diff on these files is ONLY:</p>
+<ul>
+<li>import QOU.MathlibExt.QIntegerCanonical</li>
+</ul>
+<ul>
+<li>noncomputable def  ... := (q^n - q-inv^n)/(q - q-inv)</li>
+</ul>
+<ul>
+<li>noncomputable abbrev  ... := QOU.QInteger.qIntBal q n</li>
+</ul>
+<ul>
+<li>unfold </li>
+</ul>
+<ul>
+<li>simp only [, QOU.Mass.QHookDimensionBalanced.qIntBal]</li>
+</ul>
+<p>No archimedean content added. What happened is that check-sidecars only
+evaluates CHANGED files, so these two had never been evaluated before; touching
+them brought a pre-existing condition into scope for the first time.</p>
+<p>This is worth noting as a general property of the preflight: it is a
+CHANGED-FILE checker, so its clean runs are not evidence that untouched files
+comply. Same structural blind spot as the orphan-module class (qou-orph): with
+CI auto-triggers off, an untouched file is checked by nothing.</p>
+<h2>The actual work</h2>
+<p>Split each file per §7c: generic content over <code>{R : Type*} [Field R]</code> in one
+file, the archimedean specialisation (ordering, <code>q > 1</code>, CODATA reals) in a
+sibling that imports it. Deliberately NOT done inside the qint migration --
+that would have turned a mechanical consolidation into a two-file
+restructure of someone else's module.</p>
+<p>Check first whether either file is already covered by a sibling PR; the
+wall-side §7c sweeps (qou-3bcc, med65) have been working this exact axis.</p>
+<h2>Independently confirmed by the canonical checker (2026-08-15)</h2>
+<p>Ran folio-assistant's <code>wall-side-correct</code> (content-based) over both files named here — <strong>both return <code>fail</code></strong> (MIXED: generic-R + archimedean markers in one file), corroborating this bean's <code>check-sidecars.sh</code> finding with the authoritative checker rather than the changed-file preflight:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>codeℝ</th>
+<th>generic</th>
+<th>wall-side</th>
+<th>regimes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GaugeFieldFluidDynamics</code></td>
+<td>55</td>
+<td>Y</td>
+<td><strong>fail</strong></td>
+<td>generic-R, real-gt-1, real-positive, root-of-unity</td>
+</tr>
+<tr>
+<td><code>MassComputationChainRoadmap</code></td>
+<td>22</td>
+<td>n</td>
+<td><strong>fail</strong></td>
+<td>fixed-q0, real-gt-1, real-positive, symbolic</td>
+</tr>
+</tbody>
+</table>
+<p>This also answers the bean's "check first whether either file is already covered by a sibling PR": a PR search returned none, and both are still MIXED on main.</p>
+<p>Also surfaced a <strong>third</strong> MIXED file this bean does not name: <code>QOU/BraidKnot/DepthStratifiedFrobeniusReciprocity.lean</code> (codeℝ=5, generic=Y, banner=Y, wall=<strong>fail</strong>) — recorded in <code>qou-oc4v</code>'s triage table.</p>
+<p>The split work described above stands. Note the bean's own general point is reinforced: <code>check-sidecars.sh</code> is a CHANGED-FILE checker, so a clean run is not evidence untouched files comply — the whole-tree content checkers are what close that blind spot.</p>
+<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session <code>qou-xz6t</code>)</h2>
+<p>Taking the two MIXED splits named above (<code>GaugeFieldFluidDynamics</code> 55 code-ℝ, <code>MassComputationChainRoadmap</code> 22), per owner directive. The bean's own note that this is "a two-file restructure of someone else's module" stands — it is being done deliberately now, not folded into an unrelated change.</p>
+<h2>DONE 2026-08-15 — both MIXED files split, each at its own natural seam</h2>
+<p>Neither split needed a "two-file restructure of someone else's module": in both cases the file already contained a boundary, and the fix was to cut along it.</p>
+<h3>1. <code>QOU/GaugeFieldFluidDynamics.lean</code> (836 lines, 50 code-ℝ)</h3>
+<p>Split at the author's <strong>own section banners</strong>: <code>§1 Core algebraic tools: q-integers</code> is generic; <code>§2 Brane fluid data</code> begins the archimedean development.</p>
+<ul>
+<li><strong>new</strong> <code>QOU/GaugeFieldFluidDynamics/QArithmetic.lean</code> — 27 declarations (<code>qInteger</code>, <code>qFactorial</code>, <code>qBinomial</code>, <code>qHookProduct</code>, worked shapes), all over <code>{R : Type*} [Field R]</code>.</li>
+<li><strong>kept</strong> in the parent — the 6 archimedean q-facts that were interleaved in §1 (<code>pow_gt_inv_pow</code>, <code>qInteger_pos</code>, <code>qInteger_sq_pos</code>, <code>qInteger_ne_zero</code>, <code>markovParameter</code>, <code>markovParameter_pos</code>) under a new <code>§1b</code> banner, plus the whole fluid-dynamics development. 836 → ~640 lines.</li>
+</ul>
+<p>Same namespace, so every call site is unchanged. <code>wall-side</code>: <strong>FAIL → PASS</strong> on both halves. Compile: <code>QArithmetic ok=1</code>, parent <code>ok=1/18</code>.</p>
+<h3>2. <code>QOU/MassComputationChainRoadmap.lean</code> (546 lines, 22 code-ℝ)</h3>
+<p>This one was <strong>not</strong> a mixed file in the usual sense. It is an archimedean roadmap — ten "Gap N" §3b-cond axiomatisations stated over the reals — and it carried <strong>exactly one</strong> generic-ring declaration, <code>typed_crossings_encoding_unique</code> (<code>{A : Type*} [Field A]</code>, proved by <code>ring</code>/<code>field_simp</code>). That single theorem was the entire reason <code>wall-side-correct</code> reported MIXED.</p>
+<ul>
+<li><strong>new</strong> <code>QOU/TypedCrossingsEncoding.lean</code> — that theorem, self-contained, parent namespace preserved.</li>
+<li><strong>kept</strong> — the roadmap, with its Gap 3 narrative pointing at the new module. 546 → 530 lines.</li>
+</ul>
+<p>Placed at <code>QOU/TypedCrossingsEncoding.lean</code>, deliberately <strong>not</strong> under a <code>QOU/MassComputationChainRoadmap/</code> directory: a module sharing its name with a sibling directory becomes an import-only aggregator for <code>lean.ref</code> resolution — the trap recorded in <code>qou-cu0a</code>.</p>
+<p><code>wall-side</code>: <strong>FAIL → PASS</strong> on both halves. Compile: new module <code>ok=1</code>, roadmap <code>ok=1/5</code>.</p>
+<h3>Umbrella + gates</h3>
+<p><code>QOU.MassComputationChainRoadmap</code> turned out to be a <strong>pre-existing orphan</strong> — never registered in <code>QOU.lean</code>, so nothing built it. Registered it, which also pulls in <code>TypedCrossingsEncoding</code> transitively, <strong>shrinking</strong> the <code>qou-kljb</code> orphan set rather than growing it. (<code>GaugeFieldFluidDynamics</code> was already registered, which is why the first split passed the gate unchanged.)</p>
+<p>Gates: orphan <code>exit=0</code>, vacuity <code>exit=0</code>.</p>
+<h3>One process note</h3>
+<p>The roadmap extraction was botched on the first attempt — my boundary search walked past the start, producing an empty slice and a header-only module while the theorem stayed put. Caught by checking the file rather than trusting the script's own "moved N lines" report, which printed a <strong>negative</strong> count. Reverted and redone against explicitly verified line numbers.</p>
+
+</section>
+</body>
+</html>

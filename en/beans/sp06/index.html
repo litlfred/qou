@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C: specht_exhausts_irreducibles (SpechtClassification.lean:436) — completeness of S^mu (sp06)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp06",
+  "dcterms:title": "C: specht_exhausts_irreducibles (SpechtClassification.lean:436) — completeness of S^mu",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:30:00Z",
+  "dcterms:modified": "2026-07-05T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp06--c-specht-exhausts-irreducibles-spechtclassificatio.md"
+  },
+  "dcterms:description": "Every irreducible S_n-rep is some S^mu (char 0). Needs isSimple + counting (Sum dim^2 = n!).\n\nParent: sp00.\n\n<!-- recovered 2026-08-23: this record lived in a SECOND file claiming id `sp06`\n     (`...spechtclassification.md`, empty `title:`). Bean `qou-xqno` described the\n     pair as \"same bean re-slugged; one file is stale\" and advised deleting one --\n     which would have destroyed the route record below, including the CLOSED\n     verdict. Verified before merging: SpechtClassification.lean has 0 code-level\n     `sorry` (its 13 grep hits are all the word inside docstrings), and the three\n     claimed MathlibExt modules all exist. Status corrected todo -> completed. -->\n\n## Assessment 2026-08-08 — NOT closed, and here is exactly why\n\nAttempted after closing `spechtIso_imp_dom_both` (qou-6gwx). The cross-shape\nmachinery does **not** reach this, and I want the reason on record so the next\nsession does not re-derive the dead end.\n\n### What was delivered instead\n\n`SpechtClassification.dom_of_nonzero_hom` — Sagan Thm 2.4.4 in its general\n**hom** form, sorry-free and axiom-clean:\n\n    Hom_{k[S_n]}(S^μ, M^ν) ∋ θ ≠ 0  ⟹  μ ⊵ ν\n\nThe previously proved `dom_of_intertwiner` (iso form) is now a corollary: it is\nthe case `θ = (S^ν ↪ M^ν) ∘ e`. Extracting a surviving polytabloid from `θ ≠ 0`\nis a span-induction over `SpechtSubmodule = span (range polytabloid)`.\n\nThis is the strongest form of the dominance bound and is what any route to\nexhaustion will consume. It is not, by itself, enough.\n\n### The dead end, precisely\n\n`W` simple ⇒ a quotient of the regular module ⇒ (Maschke, char 0) a submodule\nof it ⇒ `W ↪ M^{(1ⁿ)}`. Pick `ν` extremal in dominance with `W ↪ M^ν` and apply\n`specht_submodule_dichotomy`:\n\n* `S^ν ≤ W` ⇒ `W = S^ν` by simplicity. **Done.**\n* `W ≤ (S^ν)ᗮ` ⇒ stuck.\n\nExcluding the second branch needs to know **where the composition factors of\n`(S^ν)ᗮ` live** — Young's rule. `dom_of_nonzero_hom` bounds such a factor by\ndominance but does not assert one exists, so extremality has nothing to\ncontradict. Adding a hypothesis to dodge this is assuming the theorem.\n\n### The two honest routes\n\n**(a) Counting** — recommended. `#simples = dim_k Z(k[S_n]) = #conj classes =\n#partitions`, then pigeonhole against the `#partitions` pairwise\nnon-isomorphic Specht modules (`specht_pairwise_noniso`, proved). Three Mathlib\ngaps, all checked absent at the pinned revision:\n\n1. `dim_k Z(k[G]) = #conj classes` — class sums are a basis of the centre. No\n   centre-of-group-algebra API in Mathlib. ~150–250 lines.\n2. `ConjClasses (Perm (Fin n)) ≃ Nat.Partition n` — Mathlib has\n   `Equiv.Perm.partition` and `partition_eq_of_isConj`, but not the induced\n   bijection, and not surjectivity of `partition`. The cheapest of the three.\n3. `#{iso-classes of simple modules} = #Wedderburn blocks ≤ dim_k Z(A)` for\n   semisimple `A`. `WedderburnSn.sn_wedderburnArtin` gives the decomposition\n   with an **abstract** block count `N`; identifying `N` is the gap. Mathlib's\n   `RingTheory/SimpleModule/Isotypic.lean` is the nearest API.\n\n**(b) Young's rule / Specht filtration** of `M^ν`. Larger, and subsumes far\nmore than is needed.\n\n### Sizing\n\nRoute (a) is 2–3 focused sessions and produces three reusable Mathlib-gap\nmodules. It is not a \"finish the file\" task. The docstring at the `sorry` site\nnow carries this analysis so it is not mistaken for a small remaining step.\n\n### Do not\n\n- Do not weaken the statement (e.g. by assuming `W` embeds in some `M^ν` with a\n  dominance hypothesis) — that assumes the conclusion.\n- Do not try to route it through `dom_of_nonzero_hom` alone; the branch above is\n  where it fails.\n\n## Progress 2026-08-08 (cont) — route (a), two of three bounds proved\n\n`QOU/MathlibExt/GroupAlgebraCenter.lean`, sorry-free and axiom-clean:\n\n    card_conjClasses_perm_fin_le        #conj classes of Sn ≤ #partitions of n\n    finrank_center_le_card_conjClasses  dim_k Z(k[G]) ≤ #conj classes of G\n\n### What made these cheap: state them as inequalities\n\nThe plan above asked for `#conj classes = #partitions` and\n`dim Z = #conj classes`. The count only ever uses `≤`, and each equality's\n*hard* half is the one the bound does not need:\n\n- `≤ #partitions` needs only that `Equiv.Perm.partition` **separates** classes\n  (`partition_eq_of_isConj`, in Mathlib). Surjectivity — every partition is a\n  cycle type — is true, is **not** in Mathlib, and is not needed.\n- `dim Z ≤ #conj classes` needs only that class sums **span** the centre. Their\n  linear independence — that they are a basis — is not needed.\n\nThat is most of why this landed in one pass rather than the estimated two\nsessions. Estimate the *bound*, not the theorem it comes from.\n\n## The third bound: a materially better route than the one planned above\n\nThe plan called for `#{iso-classes of simples} ≤ dim_k Z(A)` via Wedderburn,\nidentifying `WedderburnSn`'s abstract block count. **Do not do that.** There is a\ncharacter route that skips the centre entirely:\n\n    #{pairwise non-isomorphic simple k[G]-modules}\n      ≤ dim_k {class functions on G}\n      = #conj classes\n\nbecause the characters of pairwise non-isomorphic simples are **linearly\nindependent**, and every character is a class function (`FDRep.char_conj`).\n\n### The discovery that makes it work\n\n`FDRep.char_orthonormal` carries `[IsAlgClosed k]`, which looks fatal for a\ngeneral characteristic-zero `k` (ℚ is not algebraically closed, and over it the\nendomorphism division rings need not be `k`). But the lemma it is built from,\n\n    FDRep.scalar_product_char_eq_finrank_equivariant :\n      ⅟(card G) • ∑ g, W.character g * V.character g⁻¹ = finrank k (V ⟶ W)\n\ncarries **no `IsAlgClosed`** — only `[Fintype G] [Invertible (card G : k)]`,\nwhich char 0 supplies. That is enough:\n\n- off-diagonal: `V ≇ W` simple ⇒ `finrank (V ⟶ W) = 0`\n  (`finrank_hom_simple_simple_eq_zero_of_not_iso`, also no `IsAlgClosed`);\n- diagonal: `finrank (V ⟶ V) ≥ 1` since `id ≠ 0`.\n\nSo the Gram matrix of the characters is diagonal with nonzero (char-0) entries,\nhence they are linearly independent. Algebraic closure is only ever needed to\npin the diagonal entries to `1`, which the bound does not care about.\n\n### Consequence for this bean\n\n`finrank_center_le_card_conjClasses` is **off the critical path** under the\ncharacter route — it bounds `dim Z`, which the character route never mentions.\nIt remains a legitimate standalone Mathlib gap-fill and is proved; just do not\nbuild the Wedderburn block-count identification on top of it.\n\n### What is actually left\n\nThe bridge from this repo's `Representation`/`IsSimpleModule` formulation to the\ncategorical `FDRep`/`Simple` one that Mathlib's character API is stated in:\n\n1. `IsSimpleModule (MonoidAlgebra k G) ρ.asModule` ↔ `CategoryTheory.Simple` of\n   the corresponding `FDRep k G` object. **No such bridge in Mathlib** — checked.\n2. `(V ⟶ W)` in `FDRep k G` ↔ `Hom_{k[G]}(V, W)`; `Representation.invariantsEquivFDRepHom`\n   is the nearest hook.\n3. `IsRepIso` (this repo's hand-rolled intertwiner predicate) ↔ `V ≅ W` in `FDRep`.\n4. Linear independence from a diagonal Gram matrix; class functions inject into\n   `ConjClasses G → k`; assemble against `specht_pairwise_noniso`.\n\nAlternatively redevelop 1–3 at the `Representation` level using\n`Representation.averageMap` / `isProj_averageMap` / `invariantsEquivRepHom`,\nwhich exist. That avoids the category plumbing but re-proves the scalar-product\nformula, whose risky step is `trace (linHom ρV ρW) g = χ_V(g⁻¹) · χ_W(g)`.\n\nEither way ~300–500 lines. The mathematics is settled; what remains is a\nformulation bridge.\n\n## Progress 2026-08-08 (cont 2) — the character API, on `Representation`\n\n`QOU/MathlibExt/RepresentationCharacter.lean`, sorry-free and axiom-clean. The\ncharacter route of the previous section, redeveloped off the category layer:\n\n    charOf                      χ_ρ(g) = tr (ρ g)\n    charOf_conj                 characters are class functions\n    linHom_comp                 dualTensorHom intertwines dual ρV ⊗ ρW with linHom\n    charOf_linHom               χ_{Hom(V,W)}(g) = χ_V(g⁻¹) · χ_W(g)\n    average_charOf              ⅟|G| • Σ_g χ_ρ(g) = dim_k ρ^G\n    homG / mem_homG_iff         Hom_G(V,W) as invariants (linHom ρV ρW)\n    charPairing_eq_finrank_homG ⅟|G| • Σ_g χ_V(g⁻¹)·χ_W(g) = dim_k Hom_G(V,W)\n\n**No `IsAlgClosed`** anywhere, and no `FDRep`/`Rep` object. That removes the\nbridge listed as the blocker in the previous section: the Specht cluster carries\nbare `Representation`s and can now use the pairing directly.\n\n### Friction worth recording — all instance-level, none mathematical\n\nEvery proof is Mathlib's `FDRep` proof with the category layer stripped, but the\nplumbing fought back for a dozen compiles:\n\n- `LinearMap.trace_conj'` sends `isDefEq` into `dualTensorHomEquiv`'s definition\n  trying to unify `Module.End k (V* ⊗ W)` with `(V* ⊗ W) →ₗ[k] (V* ⊗ W)`. It does\n  not terminate in a **million** heartbeats (78 s of `exact`). Replaced by\n  `trace_comp_comm'` on composites, which keeps everything at the `→ₗ` level.\n- `trace_comp_comm'` then leaves `M`, `N` as metavariables and the elaborator\n  gets stuck on `Module.Finite k ?m`. Passing `(R := k) (M := …) (N := …)`\n  explicitly is what finally lands it. This was the single blocking step.\n- Type-ascribing `Module.Dual k V ⊗[k] W →ₗ[k] X` in a `set` picks\n  `TensorProduct.addCommMonoid`, which will not `rw`-unify against\n  `AddCommGroup.toAddCommMonoid` in Mathlib's `CommRing`-based trace section.\n  Use `(…).toLinearMap` and let the instances be inferred.\n- Stating the file over `[Field k]` vs `[CommRing k]` matters: `Field` gives the\n  `Field → Semifield → DivisionSemiring → Semiring` path, the trace lemmas carry\n  `CommRing → CommSemiring → Semiring`, and `rw` cannot bridge them. `Field`\n  wins overall because `Module.Free`/`Module.Finite` on submodules\n  (`invariants`, `ker averageMap`) are then automatic; over `CommRing` they must\n  be carried as hypotheses.\n\n### What is left\n\n1. **Schur, at this level.** Non-isomorphic simple `k[G]`-modules have\n   `homG ρV ρW = ⊥`, hence `finrank = 0`, hence the pairing vanishes. Needs the\n   bridge `homG ↔ Hom_{k[G]}(asModule, asModule)` — `mem_homG_iff` is one half —\n   plus `LinearMap.bijective_or_eq_zero`.\n2. **Diagonal nonzero.** `id ∈ homG ρV ρV` and `ρV ≠ 0`, so `finrank ≥ 1`, and\n   `(finrank : k) ≠ 0` in char 0.\n3. **Independence ⇒ count.** A diagonal Gram matrix with nonzero entries gives\n   linear independence of the `χ_i` inside class functions; class functions inject\n   into `ConjClasses G → k`, so `#simples ≤ #conj classes`. Then chain with\n   `GroupAlgebraCenter.card_conjClasses_perm_fin_le` and\n   `specht_pairwise_noniso`.\n\nSteps 1–2 are short. Step 3 is the assembly. The mathematics is finished; what\nremains is bookkeeping of the same kind as above.\n\n## Progress 2026-08-08 (cont 3) — every ingredient of the count is now proved\n\nAdded, all sorry-free and axiom-clean:\n\n    GramNondegenerate.linearIndependent_of_gram_diagonal\n    GroupAlgebraCenter.classFunctions / finrank_classFunctions_le\n    RepresentationCharacter.homG_eq_bot              (Schur)\n    RepresentationCharacter.one_le_finrank_homG_self (nonzero diagonal)\n    RepresentationCharacter.stable_eq_bot_or_top     (IsSimpleModule bridge)\n\n### The chain, with every link proved\n\n| Link | Lemma |\n|---|---|\n| non-isomorphic simples ⇒ `Hom_G = ⊥` | `homG_eq_bot` |\n| ⇒ off-diagonal character pairing `= 0` | `charPairing_eq_finrank_homG` |\n| `Hom_G(V,V) ≠ 0`, so diagonal `≠ 0` in char 0 | `one_le_finrank_homG_self` |\n| diagonal Gram ⇒ characters independent | `linearIndependent_of_gram_diagonal` |\n| characters are class functions | `charOf_conj` |\n| `dim {class functions} ≤ #conj classes` | `finrank_classFunctions_le` |\n| `#conj classes ≤ #partitions` | `card_conjClasses_perm_fin_le` |\n| Specht modules pairwise non-isomorphic | `specht_pairwise_noniso` |\n\n### Two design notes worth keeping\n\n**Schur is stated in stable-subspace form**, not as `IsSimpleModule … asModule`.\nThat is the form `SpechtIrreducible.specht_isSimple` proves, and it keeps the\nproof free of `asModule` transport — kernel and range of an equivariant map are\nvisibly stable, and simplicity is applied to them directly.\n`stable_eq_bot_or_top` converts the module form for callers that have that one;\nit goes through Mathlib's `Representation.mapSubmodule`, an *order isomorphism*\nbetween invariant `k`-submodules and `k[G]`-submodules, so simplicity transports\nby `OrderIso.map_bot` / `map_top`. Mathlib has no `OrderIso.isSimpleOrder`, so\nthe transport is done concretely rather than abstractly.\n\n**Everything is a bound.** No equality in the chain, and no `IsAlgClosed`\nanywhere. That is what kept the whole route cheap.\n\n### What is left: the assembly only\n\nInstantiate the count at `ι := PartitionIndex n ⊕ Unit` — the Specht modules\nplus the hypothetical extra simple `W` — and derive `#partitions + 1 ≤\n#partitions`. Concretely:\n\n- [x] a character family on `ι`, from `spechtRep μ` and `ρ`;\n- [x] pairwise non-isomorphism across the sum: `specht_pairwise_noniso` on the\n      left block, the `specht_exhausts_irreducibles` hypothesis (`W` not\n      isomorphic to any `S^μ` — this is the `by_contra`) on the cross terms;\n- [x] `Fintype.card (PartitionIndex n) = Fintype.card (Nat.Partition n)` via the\n      repo's `partitionEquivYoungIndex`;\n- [x] `Module.Finite k (SpechtSubmodule μ)` and `Nontrivial` for each block;\n- [x] chain the inequalities and close.\n\nNo new mathematics and no new Mathlib gaps — bookkeeping against the table\nabove. Estimate: one focused session.\n\n## CLOSED 2026-08-08 — `specht_exhausts_irreducibles` is proved\n\n`#print axioms` reports `[propext, Classical.choice, Quot.sound]`.\n`SpechtClassification.lean` is now sorry-free, and with it the whole Specht\ncluster.\n\n## Summary of Changes\n\nThe completeness half is a **count**, every step of it a bound:\n\n    #{pairwise non-isomorphic simples}\n      ≤ dim_k {class functions on Sₙ}\n      ≤ #conj classes of Sₙ\n      ≤ #partitions of n\n\nAssuming an extra simple `W` isomorphic to no `S^μ` produces `#partitions + 1`\npairwise non-isomorphic simples, contradicting the chain.\n\nNew this session, all sorry-free:\n\n| Module | Contents |\n|---|---|\n| `MathlibExt.RepresentationCharacter` | `charOf`, `charOf_conj`, `charOf_linHom`, `average_charOf`, `homG`, `charPairing_eq_finrank_homG`, `homG_eq_bot` (Schur), `one_le_finrank_homG_self`, `stable_eq_bot_or_top`, `charForm`, `card_le_card_conjClasses_of_orthogonal` |\n| `MathlibExt.GroupAlgebraCenter` | `card_conjClasses_perm_fin_le`, `classSum`, `center_le_span_classSum`, `finrank_center_le_card_conjClasses`, `classFunctions`, `finrank_classFunctions_le` |\n| `MathlibExt.GramNondegenerate` | `linearIndependent_of_gram_diagonal` |\n| `SpechtClassification` | `spechtSubmodule_finite/_nontrivial`, `spechtRep_stable_eq_bot_or_top`, `transportPermHom_surjective`, `spechtRepAt`, `spechtRepAt_stable`, `spechtRepAt_noniso` |\n\n## What made this tractable, against the earlier estimate of 2–3 sessions\n\n**Estimate the bound, not the theorem it comes from.** Every step above is `≤`,\nand in each case the expensive half of the corresponding equality is the half\nthe bound does not need:\n\n- `#conj classes ≤ #partitions` needs `Equiv.Perm.partition` to *separate*\n  classes, not to be surjective (surjectivity is true, is not in Mathlib, and\n  would have been the bulk of the work).\n- `dim Z ≤ #conj classes` needs class sums to *span*, not to be a basis.\n- Character independence needs the Gram matrix *diagonal with nonzero diagonal*,\n  not orthonormal. This is the one that mattered most:\n  `FDRep.char_orthonormal` carries `[IsAlgClosed k]` purely to normalise the\n  diagonal to `1`. Its parent\n  `scalar_product_char_eq_finrank_equivariant` carries no such hypothesis. So\n  the whole argument runs over an arbitrary characteristic-zero field.\n\n**Two dead ends worth not repeating.** The Wedderburn route\n(`#simples ≤ dim Z(A)` via identifying `WedderburnSn`'s abstract block count)\nwas planned and is unnecessary — `finrank_center_le_card_conjClasses` is proved\nbut off the critical path. And the `FDRep`/`Rep ≌ ModuleCat` bridge was\nidentified as the blocker; redeveloping the character theory directly on\n`Representation` was cheaper, because every ingredient\n(`dualTensorHom_comm`, `isProj_averageMap`, the `trace_*` lemmas) is already at\nthat level.\n\n## Follow-ups\n\nNon-urgent, worth beans if anyone wants them:\n\n- `Equiv.Perm.partition` is surjective ⇒ upgrade `card_conjClasses_perm_fin_le`\n  to an equality; then `#irreducibles = #partitions` becomes unconditional\n  rather than resting on `card_partitionIndex`.\n- The class sums are a *basis* of the centre ⇒ upgrade\n  `finrank_center_le_card_conjClasses` to an equality.\n- `RepresentationCharacter` is a plausible Mathlib PR: character theory stated\n  for `Representation` rather than `FDRep`, with no `IsAlgClosed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/sp06/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>C: specht_exhausts_irreducibles (SpechtClassification.lean:436) — completeness of S^mu</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp06--c-specht-exhausts-irreducibles-spechtclassificatio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/sp06--c-specht-exhausts-irreducibles-spechtclassificatio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>sp06</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../sp00/">EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)</a> <code>sp00</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-05T16:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-07-05T16:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Every irreducible S_n-rep is some S^mu (char 0). Needs isSimple + counting (Sum dim^2 = n!).</p>
+<p>Parent: sp00.</p>
+<h2>Assessment 2026-08-08 — NOT closed, and here is exactly why</h2>
+<p>Attempted after closing <code>spechtIso_imp_dom_both</code> (qou-6gwx). The cross-shape
+machinery does <strong>not</strong> reach this, and I want the reason on record so the next
+session does not re-derive the dead end.</p>
+<h3>What was delivered instead</h3>
+<p><code>SpechtClassification.dom_of_nonzero_hom</code> — Sagan Thm 2.4.4 in its general
+<strong>hom</strong> form, sorry-free and axiom-clean:</p>
+<pre><code>Hom_{k[S_n]}(S^μ, M^ν) ∋ θ ≠ 0  ⟹  μ ⊵ ν
+</code></pre>
+<p>The previously proved <code>dom_of_intertwiner</code> (iso form) is now a corollary: it is
+the case <code>θ = (S^ν ↪ M^ν) ∘ e</code>. Extracting a surviving polytabloid from <code>θ ≠ 0</code>
+is a span-induction over <code>SpechtSubmodule = span (range polytabloid)</code>.</p>
+<p>This is the strongest form of the dominance bound and is what any route to
+exhaustion will consume. It is not, by itself, enough.</p>
+<h3>The dead end, precisely</h3>
+<p><code>W</code> simple ⇒ a quotient of the regular module ⇒ (Maschke, char 0) a submodule
+of it ⇒ <code>W ↪ M^{(1ⁿ)}</code>. Pick <code>ν</code> extremal in dominance with <code>W ↪ M^ν</code> and apply
+<code>specht_submodule_dichotomy</code>:</p>
+<ul>
+<li><code>S^ν ≤ W</code> ⇒ <code>W = S^ν</code> by simplicity. <strong>Done.</strong></li>
+<li><code>W ≤ (S^ν)ᗮ</code> ⇒ stuck.</li>
+</ul>
+<p>Excluding the second branch needs to know <strong>where the composition factors of
+<code>(S^ν)ᗮ</code> live</strong> — Young's rule. <code>dom_of_nonzero_hom</code> bounds such a factor by
+dominance but does not assert one exists, so extremality has nothing to
+contradict. Adding a hypothesis to dodge this is assuming the theorem.</p>
+<h3>The two honest routes</h3>
+<p><strong>(a) Counting</strong> — recommended. <code>#simples = dim_k Z(k[S_n]) = #conj classes = #partitions</code>, then pigeonhole against the <code>#partitions</code> pairwise
+non-isomorphic Specht modules (<code>specht_pairwise_noniso</code>, proved). Three Mathlib
+gaps, all checked absent at the pinned revision:</p>
+<ol>
+<li><code>dim_k Z(k[G]) = #conj classes</code> — class sums are a basis of the centre. No
+centre-of-group-algebra API in Mathlib. ~150–250 lines.</li>
+<li><code>ConjClasses (Perm (Fin n)) ≃ Nat.Partition n</code> — Mathlib has
+<code>Equiv.Perm.partition</code> and <code>partition_eq_of_isConj</code>, but not the induced
+bijection, and not surjectivity of <code>partition</code>. The cheapest of the three.</li>
+<li><code>#{iso-classes of simple modules} = #Wedderburn blocks ≤ dim_k Z(A)</code> for
+semisimple <code>A</code>. <code>WedderburnSn.sn_wedderburnArtin</code> gives the decomposition
+with an <strong>abstract</strong> block count <code>N</code>; identifying <code>N</code> is the gap. Mathlib's
+<code>RingTheory/SimpleModule/Isotypic.lean</code> is the nearest API.</li>
+</ol>
+<p><strong>(b) Young's rule / Specht filtration</strong> of <code>M^ν</code>. Larger, and subsumes far
+more than is needed.</p>
+<h3>Sizing</h3>
+<p>Route (a) is 2–3 focused sessions and produces three reusable Mathlib-gap
+modules. It is not a "finish the file" task. The docstring at the <code>sorry</code> site
+now carries this analysis so it is not mistaken for a small remaining step.</p>
+<h3>Do not</h3>
+<ul>
+<li>Do not weaken the statement (e.g. by assuming <code>W</code> embeds in some <code>M^ν</code> with a
+dominance hypothesis) — that assumes the conclusion.</li>
+<li>Do not try to route it through <code>dom_of_nonzero_hom</code> alone; the branch above is
+where it fails.</li>
+</ul>
+<h2>Progress 2026-08-08 (cont) — route (a), two of three bounds proved</h2>
+<p><code>QOU/MathlibExt/GroupAlgebraCenter.lean</code>, sorry-free and axiom-clean:</p>
+<pre><code>card_conjClasses_perm_fin_le        #conj classes of Sn ≤ #partitions of n
+finrank_center_le_card_conjClasses  dim_k Z(k[G]) ≤ #conj classes of G
+</code></pre>
+<h3>What made these cheap: state them as inequalities</h3>
+<p>The plan above asked for <code>#conj classes = #partitions</code> and
+<code>dim Z = #conj classes</code>. The count only ever uses <code>≤</code>, and each equality's
+<em>hard</em> half is the one the bound does not need:</p>
+<ul>
+<li><code>≤ #partitions</code> needs only that <code>Equiv.Perm.partition</code> <strong>separates</strong> classes
+(<code>partition_eq_of_isConj</code>, in Mathlib). Surjectivity — every partition is a
+cycle type — is true, is <strong>not</strong> in Mathlib, and is not needed.</li>
+<li><code>dim Z ≤ #conj classes</code> needs only that class sums <strong>span</strong> the centre. Their
+linear independence — that they are a basis — is not needed.</li>
+</ul>
+<p>That is most of why this landed in one pass rather than the estimated two
+sessions. Estimate the <em>bound</em>, not the theorem it comes from.</p>
+<h2>The third bound: a materially better route than the one planned above</h2>
+<p>The plan called for <code>#{iso-classes of simples} ≤ dim_k Z(A)</code> via Wedderburn,
+identifying <code>WedderburnSn</code>'s abstract block count. <strong>Do not do that.</strong> There is a
+character route that skips the centre entirely:</p>
+<pre><code>#{pairwise non-isomorphic simple k[G]-modules}
+  ≤ dim_k {class functions on G}
+  = #conj classes
+</code></pre>
+<p>because the characters of pairwise non-isomorphic simples are <strong>linearly
+independent</strong>, and every character is a class function (<code>FDRep.char_conj</code>).</p>
+<h3>The discovery that makes it work</h3>
+<p><code>FDRep.char_orthonormal</code> carries <code>[IsAlgClosed k]</code>, which looks fatal for a
+general characteristic-zero <code>k</code> (ℚ is not algebraically closed, and over it the
+endomorphism division rings need not be <code>k</code>). But the lemma it is built from,</p>
+<pre><code>FDRep.scalar_product_char_eq_finrank_equivariant :
+  ⅟(card G) • ∑ g, W.character g * V.character g⁻¹ = finrank k (V ⟶ W)
+</code></pre>
+<p>carries <strong>no <code>IsAlgClosed</code></strong> — only <code>[Fintype G] [Invertible (card G : k)]</code>,
+which char 0 supplies. That is enough:</p>
+<ul>
+<li>off-diagonal: <code>V ≇ W</code> simple ⇒ <code>finrank (V ⟶ W) = 0</code>
+(<code>finrank_hom_simple_simple_eq_zero_of_not_iso</code>, also no <code>IsAlgClosed</code>);</li>
+<li>diagonal: <code>finrank (V ⟶ V) ≥ 1</code> since <code>id ≠ 0</code>.</li>
+</ul>
+<p>So the Gram matrix of the characters is diagonal with nonzero (char-0) entries,
+hence they are linearly independent. Algebraic closure is only ever needed to
+pin the diagonal entries to <code>1</code>, which the bound does not care about.</p>
+<h3>Consequence for this bean</h3>
+<p><code>finrank_center_le_card_conjClasses</code> is <strong>off the critical path</strong> under the
+character route — it bounds <code>dim Z</code>, which the character route never mentions.
+It remains a legitimate standalone Mathlib gap-fill and is proved; just do not
+build the Wedderburn block-count identification on top of it.</p>
+<h3>What is actually left</h3>
+<p>The bridge from this repo's <code>Representation</code>/<code>IsSimpleModule</code> formulation to the
+categorical <code>FDRep</code>/<code>Simple</code> one that Mathlib's character API is stated in:</p>
+<ol>
+<li><code>IsSimpleModule (MonoidAlgebra k G) ρ.asModule</code> ↔ <code>CategoryTheory.Simple</code> of
+the corresponding <code>FDRep k G</code> object. <strong>No such bridge in Mathlib</strong> — checked.</li>
+<li><code>(V ⟶ W)</code> in <code>FDRep k G</code> ↔ <code>Hom_{k[G]}(V, W)</code>; <code>Representation.invariantsEquivFDRepHom</code>
+is the nearest hook.</li>
+<li><code>IsRepIso</code> (this repo's hand-rolled intertwiner predicate) ↔ <code>V ≅ W</code> in <code>FDRep</code>.</li>
+<li>Linear independence from a diagonal Gram matrix; class functions inject into
+<code>ConjClasses G → k</code>; assemble against <code>specht_pairwise_noniso</code>.</li>
+</ol>
+<p>Alternatively redevelop 1–3 at the <code>Representation</code> level using
+<code>Representation.averageMap</code> / <code>isProj_averageMap</code> / <code>invariantsEquivRepHom</code>,
+which exist. That avoids the category plumbing but re-proves the scalar-product
+formula, whose risky step is <code>trace (linHom ρV ρW) g = χ_V(g⁻¹) · χ_W(g)</code>.</p>
+<p>Either way ~300–500 lines. The mathematics is settled; what remains is a
+formulation bridge.</p>
+<h2>Progress 2026-08-08 (cont 2) — the character API, on <code>Representation</code></h2>
+<p><code>QOU/MathlibExt/RepresentationCharacter.lean</code>, sorry-free and axiom-clean. The
+character route of the previous section, redeveloped off the category layer:</p>
+<pre><code>charOf                      χ_ρ(g) = tr (ρ g)
+charOf_conj                 characters are class functions
+linHom_comp                 dualTensorHom intertwines dual ρV ⊗ ρW with linHom
+charOf_linHom               χ_{Hom(V,W)}(g) = χ_V(g⁻¹) · χ_W(g)
+average_charOf              ⅟|G| • Σ_g χ_ρ(g) = dim_k ρ^G
+homG / mem_homG_iff         Hom_G(V,W) as invariants (linHom ρV ρW)
+charPairing_eq_finrank_homG ⅟|G| • Σ_g χ_V(g⁻¹)·χ_W(g) = dim_k Hom_G(V,W)
+</code></pre>
+<p><strong>No <code>IsAlgClosed</code></strong> anywhere, and no <code>FDRep</code>/<code>Rep</code> object. That removes the
+bridge listed as the blocker in the previous section: the Specht cluster carries
+bare <code>Representation</code>s and can now use the pairing directly.</p>
+<h3>Friction worth recording — all instance-level, none mathematical</h3>
+<p>Every proof is Mathlib's <code>FDRep</code> proof with the category layer stripped, but the
+plumbing fought back for a dozen compiles:</p>
+<ul>
+<li><code>LinearMap.trace_conj'</code> sends <code>isDefEq</code> into <code>dualTensorHomEquiv</code>'s definition
+trying to unify <code>Module.End k (V* ⊗ W)</code> with <code>(V* ⊗ W) →ₗ[k] (V* ⊗ W)</code>. It does
+not terminate in a <strong>million</strong> heartbeats (78 s of <code>exact</code>). Replaced by
+<code>trace_comp_comm'</code> on composites, which keeps everything at the <code>→ₗ</code> level.</li>
+<li><code>trace_comp_comm'</code> then leaves <code>M</code>, <code>N</code> as metavariables and the elaborator
+gets stuck on <code>Module.Finite k ?m</code>. Passing <code>(R := k) (M := …) (N := …)</code>
+explicitly is what finally lands it. This was the single blocking step.</li>
+<li>Type-ascribing <code>Module.Dual k V ⊗[k] W →ₗ[k] X</code> in a <code>set</code> picks
+<code>TensorProduct.addCommMonoid</code>, which will not <code>rw</code>-unify against
+<code>AddCommGroup.toAddCommMonoid</code> in Mathlib's <code>CommRing</code>-based trace section.
+Use <code>(…).toLinearMap</code> and let the instances be inferred.</li>
+<li>Stating the file over <code>[Field k]</code> vs <code>[CommRing k]</code> matters: <code>Field</code> gives the
+<code>Field → Semifield → DivisionSemiring → Semiring</code> path, the trace lemmas carry
+<code>CommRing → CommSemiring → Semiring</code>, and <code>rw</code> cannot bridge them. <code>Field</code>
+wins overall because <code>Module.Free</code>/<code>Module.Finite</code> on submodules
+(<code>invariants</code>, <code>ker averageMap</code>) are then automatic; over <code>CommRing</code> they must
+be carried as hypotheses.</li>
+</ul>
+<h3>What is left</h3>
+<ol>
+<li><strong>Schur, at this level.</strong> Non-isomorphic simple <code>k[G]</code>-modules have
+<code>homG ρV ρW = ⊥</code>, hence <code>finrank = 0</code>, hence the pairing vanishes. Needs the
+bridge <code>homG ↔ Hom_{k[G]}(asModule, asModule)</code> — <code>mem_homG_iff</code> is one half —
+plus <code>LinearMap.bijective_or_eq_zero</code>.</li>
+<li><strong>Diagonal nonzero.</strong> <code>id ∈ homG ρV ρV</code> and <code>ρV ≠ 0</code>, so <code>finrank ≥ 1</code>, and
+<code>(finrank : k) ≠ 0</code> in char 0.</li>
+<li><strong>Independence ⇒ count.</strong> A diagonal Gram matrix with nonzero entries gives
+linear independence of the <code>χ_i</code> inside class functions; class functions inject
+into <code>ConjClasses G → k</code>, so <code>#simples ≤ #conj classes</code>. Then chain with
+<code>GroupAlgebraCenter.card_conjClasses_perm_fin_le</code> and
+<code>specht_pairwise_noniso</code>.</li>
+</ol>
+<p>Steps 1–2 are short. Step 3 is the assembly. The mathematics is finished; what
+remains is bookkeeping of the same kind as above.</p>
+<h2>Progress 2026-08-08 (cont 3) — every ingredient of the count is now proved</h2>
+<p>Added, all sorry-free and axiom-clean:</p>
+<pre><code>GramNondegenerate.linearIndependent_of_gram_diagonal
+GroupAlgebraCenter.classFunctions / finrank_classFunctions_le
+RepresentationCharacter.homG_eq_bot              (Schur)
+RepresentationCharacter.one_le_finrank_homG_self (nonzero diagonal)
+RepresentationCharacter.stable_eq_bot_or_top     (IsSimpleModule bridge)
+</code></pre>
+<h3>The chain, with every link proved</h3>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Lemma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>non-isomorphic simples ⇒ <code>Hom_G = ⊥</code></td>
+<td><code>homG_eq_bot</code></td>
+</tr>
+<tr>
+<td>⇒ off-diagonal character pairing <code>= 0</code></td>
+<td><code>charPairing_eq_finrank_homG</code></td>
+</tr>
+<tr>
+<td><code>Hom_G(V,V) ≠ 0</code>, so diagonal <code>≠ 0</code> in char 0</td>
+<td><code>one_le_finrank_homG_self</code></td>
+</tr>
+<tr>
+<td>diagonal Gram ⇒ characters independent</td>
+<td><code>linearIndependent_of_gram_diagonal</code></td>
+</tr>
+<tr>
+<td>characters are class functions</td>
+<td><code>charOf_conj</code></td>
+</tr>
+<tr>
+<td><code>dim {class functions} ≤ #conj classes</code></td>
+<td><code>finrank_classFunctions_le</code></td>
+</tr>
+<tr>
+<td><code>#conj classes ≤ #partitions</code></td>
+<td><code>card_conjClasses_perm_fin_le</code></td>
+</tr>
+<tr>
+<td>Specht modules pairwise non-isomorphic</td>
+<td><code>specht_pairwise_noniso</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Two design notes worth keeping</h3>
+<p><strong>Schur is stated in stable-subspace form</strong>, not as <code>IsSimpleModule … asModule</code>.
+That is the form <code>SpechtIrreducible.specht_isSimple</code> proves, and it keeps the
+proof free of <code>asModule</code> transport — kernel and range of an equivariant map are
+visibly stable, and simplicity is applied to them directly.
+<code>stable_eq_bot_or_top</code> converts the module form for callers that have that one;
+it goes through Mathlib's <code>Representation.mapSubmodule</code>, an <em>order isomorphism</em>
+between invariant <code>k</code>-submodules and <code>k[G]</code>-submodules, so simplicity transports
+by <code>OrderIso.map_bot</code> / <code>map_top</code>. Mathlib has no <code>OrderIso.isSimpleOrder</code>, so
+the transport is done concretely rather than abstractly.</p>
+<p><strong>Everything is a bound.</strong> No equality in the chain, and no <code>IsAlgClosed</code>
+anywhere. That is what kept the whole route cheap.</p>
+<h3>What is left: the assembly only</h3>
+<p>Instantiate the count at <code>ι := PartitionIndex n ⊕ Unit</code> — the Specht modules
+plus the hypothetical extra simple <code>W</code> — and derive <code>#partitions + 1 ≤ #partitions</code>. Concretely:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> a character family on <code>ι</code>, from <code>spechtRep μ</code> and <code>ρ</code>;</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> pairwise non-isomorphism across the sum: <code>specht_pairwise_noniso</code> on the
+left block, the <code>specht_exhausts_irreducibles</code> hypothesis (<code>W</code> not
+isomorphic to any <code>S^μ</code> — this is the <code>by_contra</code>) on the cross terms;</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>Fintype.card (PartitionIndex n) = Fintype.card (Nat.Partition n)</code> via the
+repo's <code>partitionEquivYoungIndex</code>;</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>Module.Finite k (SpechtSubmodule μ)</code> and <code>Nontrivial</code> for each block;</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> chain the inequalities and close.</li>
+</ul>
+<p>No new mathematics and no new Mathlib gaps — bookkeeping against the table
+above. Estimate: one focused session.</p>
+<h2>CLOSED 2026-08-08 — <code>specht_exhausts_irreducibles</code> is proved</h2>
+<p><code>#print axioms</code> reports <code>[propext, Classical.choice, Quot.sound]</code>.
+<code>SpechtClassification.lean</code> is now sorry-free, and with it the whole Specht
+cluster.</p>
+<h2>Summary of Changes</h2>
+<p>The completeness half is a <strong>count</strong>, every step of it a bound:</p>
+<pre><code>#{pairwise non-isomorphic simples}
+  ≤ dim_k {class functions on Sₙ}
+  ≤ #conj classes of Sₙ
+  ≤ #partitions of n
+</code></pre>
+<p>Assuming an extra simple <code>W</code> isomorphic to no <code>S^μ</code> produces <code>#partitions + 1</code>
+pairwise non-isomorphic simples, contradicting the chain.</p>
+<p>New this session, all sorry-free:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MathlibExt.RepresentationCharacter</code></td>
+<td><code>charOf</code>, <code>charOf_conj</code>, <code>charOf_linHom</code>, <code>average_charOf</code>, <code>homG</code>, <code>charPairing_eq_finrank_homG</code>, <code>homG_eq_bot</code> (Schur), <code>one_le_finrank_homG_self</code>, <code>stable_eq_bot_or_top</code>, <code>charForm</code>, <code>card_le_card_conjClasses_of_orthogonal</code></td>
+</tr>
+<tr>
+<td><code>MathlibExt.GroupAlgebraCenter</code></td>
+<td><code>card_conjClasses_perm_fin_le</code>, <code>classSum</code>, <code>center_le_span_classSum</code>, <code>finrank_center_le_card_conjClasses</code>, <code>classFunctions</code>, <code>finrank_classFunctions_le</code></td>
+</tr>
+<tr>
+<td><code>MathlibExt.GramNondegenerate</code></td>
+<td><code>linearIndependent_of_gram_diagonal</code></td>
+</tr>
+<tr>
+<td><code>SpechtClassification</code></td>
+<td><code>spechtSubmodule_finite/_nontrivial</code>, <code>spechtRep_stable_eq_bot_or_top</code>, <code>transportPermHom_surjective</code>, <code>spechtRepAt</code>, <code>spechtRepAt_stable</code>, <code>spechtRepAt_noniso</code></td>
+</tr>
+</tbody>
+</table>
+<h2>What made this tractable, against the earlier estimate of 2–3 sessions</h2>
+<p><strong>Estimate the bound, not the theorem it comes from.</strong> Every step above is <code>≤</code>,
+and in each case the expensive half of the corresponding equality is the half
+the bound does not need:</p>
+<ul>
+<li><code>#conj classes ≤ #partitions</code> needs <code>Equiv.Perm.partition</code> to <em>separate</em>
+classes, not to be surjective (surjectivity is true, is not in Mathlib, and
+would have been the bulk of the work).</li>
+<li><code>dim Z ≤ #conj classes</code> needs class sums to <em>span</em>, not to be a basis.</li>
+<li>Character independence needs the Gram matrix <em>diagonal with nonzero diagonal</em>,
+not orthonormal. This is the one that mattered most:
+<code>FDRep.char_orthonormal</code> carries <code>[IsAlgClosed k]</code> purely to normalise the
+diagonal to <code>1</code>. Its parent
+<code>scalar_product_char_eq_finrank_equivariant</code> carries no such hypothesis. So
+the whole argument runs over an arbitrary characteristic-zero field.</li>
+</ul>
+<p><strong>Two dead ends worth not repeating.</strong> The Wedderburn route
+(<code>#simples ≤ dim Z(A)</code> via identifying <code>WedderburnSn</code>'s abstract block count)
+was planned and is unnecessary — <code>finrank_center_le_card_conjClasses</code> is proved
+but off the critical path. And the <code>FDRep</code>/<code>Rep ≌ ModuleCat</code> bridge was
+identified as the blocker; redeveloping the character theory directly on
+<code>Representation</code> was cheaper, because every ingredient
+(<code>dualTensorHom_comm</code>, <code>isProj_averageMap</code>, the <code>trace_*</code> lemmas) is already at
+that level.</p>
+<h2>Follow-ups</h2>
+<p>Non-urgent, worth beans if anyone wants them:</p>
+<ul>
+<li><code>Equiv.Perm.partition</code> is surjective ⇒ upgrade <code>card_conjClasses_perm_fin_le</code>
+to an equality; then <code>#irreducibles = #partitions</code> becomes unconditional
+rather than resting on <code>card_partitionIndex</code>.</li>
+<li>The class sums are a <em>basis</em> of the centre ⇒ upgrade
+<code>finrank_center_le_card_conjClasses</code> to an equality.</li>
+<li><code>RepresentationCharacter</code> is a plausible Mathlib PR: character theory stated
+for <code>Representation</code> rather than <code>FDRep</code>, with no <code>IsAlgClosed</code>.</li>
+</ul>
+
+</section>
+</body>
+</html>

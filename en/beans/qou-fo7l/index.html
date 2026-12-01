@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-library-sweep's UNVERIFIED verdict is non-deterministic: it names a different present-on-disk package each run (qou-fo7l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fo7l",
+  "dcterms:title": "lean-library-sweep's UNVERIFIED verdict is non-deterministic: it names a different present-on-disk package each run",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T13:04:28Z",
+  "dcterms:modified": "2026-11-22T21:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3e6w/",
+    "dcterms:identifier": "qou-3e6w",
+    "dcterms:title": "EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fo7l--lean-library-sweeps-unverified-verdict-is-non-dete.md"
+  },
+  "dcterms:description": "Found 2026-10-10 while verifying `QOU/BraidKnot/PenaltyFamilyCeiling.lean` (bean\n`qou-as81`, PR #7579).\n\n## The finding\n\n`scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling\n--jobs 2` returns a **different verdict on repeated runs with no source change**,\nand when it reports `UNVERIFIED` it names a **different package each time** —\nevery one of which is present on disk in both olean trees:\n\n| run | verdict | named package |\n|---|---|---|\n| 1 | UNVERIFIED | `Batteries.Data.Array.Merge` (genuinely absent from the paper tree) |\n| 2 (after `scripts/lean-sync-olean-trees.sh`) | **1 ok, 0 RED** | — |\n| 3 | UNVERIFIED | `Qq` |\n| 4 | UNVERIFIED | `LeanSearchClient` |\n| 5 | UNVERIFIED | `LeanSearchClient` |\n\nRun 1 was a real gap and the sync fixed it: the paper mathlib tree went\n**2713 → 3486** oleans and `Batteries/Data/Array/Merge.olean` arrived. Run 2 is\nthe clean result. Runs 3-5 are **not** the same class — measured directly,\n`Qq.olean` and `LeanSearchClient.olean` are present with a top-level olean in\n**both** `.lake/packages/<pkg>/.lake/build/lib/lean/` and\n`folio/quantum-observable-universe/lean/.lake/packages/<pkg>/.lake/build/lib/lean/`\n(1 each, both trees, for `LeanSearchClient`, `Qq`, `aesop`, `plausible`). Two\nfurther `lean-sync-olean-trees.sh` runs linked `plausible` (10 files) and then\nnothing, so the trees are stable while the verdict is not.\n\nIndependent evidence the file is fine: `lean -DautoImplicit=false -s 65536` on it\nexits **0** against the root olean tree, with `#print axioms` clean on all 12\ndeclarations.\n\n## Why it matters\n\nThe sweep is the gate AGENTS.md tells agents to prefer over bare `lean`-direct on\nany branch touching `.lean`, on the grounds that lean-direct's green is a claim\nabout a snapshot. A gate whose verdict flips between runs cannot discharge that —\nand the failure direction is the benign-looking one: `UNVERIFIED` is labelled\n\"NOT failing\", so it reads as a shrug rather than as a gate that did not run.\nAn agent who happens to get run 2 reports a clean sweep; one who gets run 4\nreports nothing was verified; neither is wrong about what it saw.\n\nNote the sweep's own message says `(build order)`, i.e. it is reporting its\nshadow's construction rather than the corpus — so it is almost certainly a\nshadow-linking or `LEAN_PATH`-ordering effect inside the sweep, not a missing\nolean. `scripts/lean-sync-olean-trees.sh`'s own header documents that both\norderings (PAPER-first and ROOT-first) have been measured to fail in opposite\ndirections (beans `qou-4h26`, `qou-tpdg`), which is the neighbourhood.\n\n## Not done, deliberately\n\nNot investigated or fixed here — under §🟥 ASK THE OWNER this is neither a\nprecision fix nor corpus-derived, and chasing sweep plumbing was not the task.\nRecorded so the next agent who gets an `UNVERIFIED` on a file that lean-direct\npasses knows it is a measured flake and not their file.\n\n## What would settle it\n\nRun the sweep ≥ 5 times on an unchanged file and log, per run, the shadow path,\nthe constructed `LEAN_PATH`, and whether the named olean exists under each root.\nIf the named package is present on disk every time, the bug is in the shadow\nlink or the path order, and the fix is in `lean-shadow-verify.sh` /\n`lean-library-sweep.py`, not in the olean trees.\n\n## 2026-11-15 — PR opened (`Q-3E6W-1 = 1`)\n\n- PR: https://github.com/litlfred/qou/pull/8000 (`claude/qou-fo7l-zx9y-2026-11-15`, head `59133917a93a808efb21853b8dfef6b8cd35880e`)\n- Fixed `find_oleans()` to pick by largest non-empty `.olean` count, deterministically sorted `siblings` and `pkg_roots` (ordering `PKG` and `ROOT` package roots ahead of other `folio/*` roots and filtering out incomplete package roots), sorted `missing` diagnostics by module name before reporting `UNVERIFIED`, and classified Mathlib dependency packages (`Qq`, `Batteries`, `LeanSearchClient`, `Aesop`, `Plausible`, `ImportGraph`, `ProofWidgets`) as `mathlib dep cache`.\n- Verified with 5 consecutive runs of `python3 scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling --jobs 2` -> 5/5 `1 ok, 0 RED, 0 UNVERIFIED`.\n\n## 2026-11-22: completed (wave-2 covariance-kernel-revn, session_01Qmmkt8qREoAzcE1YKVx5nz)\nEvidence: PR #8000 merged; commit 59133917a9 on main (\"deterministic olean roots and Ghat_bot frame assembly\") changes scripts/lean-library-sweep.py find_oleans() (line 135 on main 3c4c98fcc) to choose by non-empty .olean count with sorted roots and sorted missing-module reporting. The bean's own 2026-11-15 entry records 5/5 identical runs after the fix. Not re-run here (no Lean cache restored in this session).\n\n## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)\nVerdict: ALREADY-DONE (completed earlier today with evidence). Tooling bean; no math premise."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fo7l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-library-sweep's UNVERIFIED verdict is non-deterministic: it names a different present-on-disk package each run</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fo7l--lean-library-sweeps-unverified-verdict-is-non-dete.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fo7l--lean-library-sweeps-unverified-verdict-is-non-dete.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fo7l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T13:04:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-10-10 while verifying <code>QOU/BraidKnot/PenaltyFamilyCeiling.lean</code> (bean
+<code>qou-as81</code>, PR #7579).</p>
+<h2>The finding</h2>
+<p><code>scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling --jobs 2</code> returns a <strong>different verdict on repeated runs with no source change</strong>,
+and when it reports <code>UNVERIFIED</code> it names a <strong>different package each time</strong> —
+every one of which is present on disk in both olean trees:</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>verdict</th>
+<th>named package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>UNVERIFIED</td>
+<td><code>Batteries.Data.Array.Merge</code> (genuinely absent from the paper tree)</td>
+</tr>
+<tr>
+<td>2 (after <code>scripts/lean-sync-olean-trees.sh</code>)</td>
+<td><strong>1 ok, 0 RED</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>UNVERIFIED</td>
+<td><code>Qq</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>UNVERIFIED</td>
+<td><code>LeanSearchClient</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>UNVERIFIED</td>
+<td><code>LeanSearchClient</code></td>
+</tr>
+</tbody>
+</table>
+<p>Run 1 was a real gap and the sync fixed it: the paper mathlib tree went
+<strong>2713 → 3486</strong> oleans and <code>Batteries/Data/Array/Merge.olean</code> arrived. Run 2 is
+the clean result. Runs 3-5 are <strong>not</strong> the same class — measured directly,
+<code>Qq.olean</code> and <code>LeanSearchClient.olean</code> are present with a top-level olean in
+<strong>both</strong> <code>.lake/packages/&#x3C;pkg>/.lake/build/lib/lean/</code> and
+<code>folio/quantum-observable-universe/lean/.lake/packages/&#x3C;pkg>/.lake/build/lib/lean/</code>
+(1 each, both trees, for <code>LeanSearchClient</code>, <code>Qq</code>, <code>aesop</code>, <code>plausible</code>). Two
+further <code>lean-sync-olean-trees.sh</code> runs linked <code>plausible</code> (10 files) and then
+nothing, so the trees are stable while the verdict is not.</p>
+<p>Independent evidence the file is fine: <code>lean -DautoImplicit=false -s 65536</code> on it
+exits <strong>0</strong> against the root olean tree, with <code>#print axioms</code> clean on all 12
+declarations.</p>
+<h2>Why it matters</h2>
+<p>The sweep is the gate AGENTS.md tells agents to prefer over bare <code>lean</code>-direct on
+any branch touching <code>.lean</code>, on the grounds that lean-direct's green is a claim
+about a snapshot. A gate whose verdict flips between runs cannot discharge that —
+and the failure direction is the benign-looking one: <code>UNVERIFIED</code> is labelled
+"NOT failing", so it reads as a shrug rather than as a gate that did not run.
+An agent who happens to get run 2 reports a clean sweep; one who gets run 4
+reports nothing was verified; neither is wrong about what it saw.</p>
+<p>Note the sweep's own message says <code>(build order)</code>, i.e. it is reporting its
+shadow's construction rather than the corpus — so it is almost certainly a
+shadow-linking or <code>LEAN_PATH</code>-ordering effect inside the sweep, not a missing
+olean. <code>scripts/lean-sync-olean-trees.sh</code>'s own header documents that both
+orderings (PAPER-first and ROOT-first) have been measured to fail in opposite
+directions (beans <code>qou-4h26</code>, <code>qou-tpdg</code>), which is the neighbourhood.</p>
+<h2>Not done, deliberately</h2>
+<p>Not investigated or fixed here — under §🟥 ASK THE OWNER this is neither a
+precision fix nor corpus-derived, and chasing sweep plumbing was not the task.
+Recorded so the next agent who gets an <code>UNVERIFIED</code> on a file that lean-direct
+passes knows it is a measured flake and not their file.</p>
+<h2>What would settle it</h2>
+<p>Run the sweep ≥ 5 times on an unchanged file and log, per run, the shadow path,
+the constructed <code>LEAN_PATH</code>, and whether the named olean exists under each root.
+If the named package is present on disk every time, the bug is in the shadow
+link or the path order, and the fix is in <code>lean-shadow-verify.sh</code> /
+<code>lean-library-sweep.py</code>, not in the olean trees.</p>
+<h2>2026-11-15 — PR opened (<code>Q-3E6W-1 = 1</code>)</h2>
+<ul>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8000">https://github.com/litlfred/qou/pull/8000</a> (<code>claude/qou-fo7l-zx9y-2026-11-15</code>, head <code>59133917a93a808efb21853b8dfef6b8cd35880e</code>)</li>
+<li>Fixed <code>find_oleans()</code> to pick by largest non-empty <code>.olean</code> count, deterministically sorted <code>siblings</code> and <code>pkg_roots</code> (ordering <code>PKG</code> and <code>ROOT</code> package roots ahead of other <code>folio/*</code> roots and filtering out incomplete package roots), sorted <code>missing</code> diagnostics by module name before reporting <code>UNVERIFIED</code>, and classified Mathlib dependency packages (<code>Qq</code>, <code>Batteries</code>, <code>LeanSearchClient</code>, <code>Aesop</code>, <code>Plausible</code>, <code>ImportGraph</code>, <code>ProofWidgets</code>) as <code>mathlib dep cache</code>.</li>
+<li>Verified with 5 consecutive runs of <code>python3 scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling --jobs 2</code> -> 5/5 <code>1 ok, 0 RED, 0 UNVERIFIED</code>.</li>
+</ul>
+<h2>2026-11-22: completed (wave-2 covariance-kernel-revn, session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
+<p>Evidence: PR #8000 merged; commit 59133917a9 on main ("deterministic olean roots and Ghat_bot frame assembly") changes scripts/lean-library-sweep.py find_oleans() (line 135 on main 3c4c98fcc) to choose by non-empty .olean count with sorted roots and sorted missing-module reporting. The bean's own 2026-11-15 entry records 5/5 identical runs after the fix. Not re-run here (no Lean cache restored in this session).</p>
+<h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
+<p>Verdict: ALREADY-DONE (completed earlier today with evidence). Tooling bean; no math premise.</p>
+
+</section>
+</body>
+</html>

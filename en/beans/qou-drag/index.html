@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The value-fingerprint audit swept only the ordering axis; the colour ruling of 2026-08-15 was invisible to it (qou-drag)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-drag",
+  "dcterms:title": "The value-fingerprint audit swept only the ordering axis; the colour ruling of 2026-08-15 was invisible to it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T20:16:14Z",
+  "dcterms:modified": "2026-11-24T11:20:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-drag--the-value-fingerprint-audit-swept-only-the-orderin.md"
+  },
+  "dcterms:description": "## The gap\n\n`intra_ordering_value_fingerprint_audit` matches committed numbers against\nfingerprints **computed live** — which is the right design, and why a re-pin\nmoves them rather than silently invalidating the scan. But `fingerprints()`\nswept `PINS x ATOMS x (grouped, borromean)` and always took `pn_convention`'s\ndefault, so it could see the 2026-09-05 ordering ruling and **not** the\n2026-08-15 colour ruling.\n\nFound while tracing the ⁴He pin under `qou-uujo`, which turned up a lineage of\nat least five states where the audit covered two.\n\n## What was added, and what it is NOT\n\n`pn_convention=\"strict_averaged\"` is a live flag on `atom_braid_word_3A`, so\nthe colour axis costs no transcription: 20 fingerprints -> **32**\n(5 atoms x 2 pins x 2 orderings x 2 conventions, with a lone nucleon's two\nconventions coinciding and folding to one entry, since it has no p-n\ninterface). Bucketing now treats a value as superseded on **either** axis —\nbefore, a value in the canonical ordering but the colour-BLIND convention read\nas clean — and every hit is labelled `grouped` / `colour-blind` / both.\n\n**Convention C is deliberately out of scope and cannot be added here.** It is a\nproperty of the TRACE, not the word: `Z_MARKOV` is a module constant at\n`mass_at_3A_proper:121` with no flag, so no live fingerprint exists for it.\nCovering it would mean transcribing literals, which is the one thing this\naudit's design forbids. A convention-C detector needs a different mechanism and\nmust not be bolted on here — noted so the next person does not try.\n\n## Measured, before and after\n\n    fingerprints   20  ->  32\n    witness files  29  ->  33\n    candidates     28  ->  30\n    ACTIONABLE     11  ->  11      <- unchanged\n    reflections    15  ->  17\n    deliberate      1  ->   3\n\n## The result is a NEGATIVE one, and it is worth having\n\nThe colour axis found exactly **two** carriers of colour-blind values:\n`colour-weighting-trace-magnitude` and `colour-weighting-across-mixed-nuclei`\n— the two probes whose SUBJECT is the colour comparison, holding both frames\nside by side because the gap is the measurement. The second is explicitly the\nsibling of the first (`qou-fv0s`), extending it from the deuteron to T / 3He /\n4He \"because the linear coefficient `tr(A B)` is word-specific and does not\ntransfer\". Both are now registered in `DELIBERATE` with that reason.\n\nSo: **no producer that owns its value carries a stray colour-blind trace.**\nACTIONABLE is unchanged at 11. The corpus is clean on this axis, which was not\nknowable before — the detector could not have told a clean corpus from an\nunwatched one.\n\nThe +4 files and +2 reflections are real detections the previous version could\nnot make; they are simply all accounted for.\n\nVerified on origin/main (8ec51e68547): colour-ruling axis (20 -> 32 live fingerprints) wired into computations/audits/intra_ordering_value_fingerprint_audit.py + .witness.json (allPassed: true, 62290293290)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-drag/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The value-fingerprint audit swept only the ordering axis; the colour ruling of 2026-08-15 was invisible to it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-drag--the-value-fingerprint-audit-swept-only-the-orderin.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-drag--the-value-fingerprint-audit-swept-only-the-orderin.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-drag</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T20:16:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap</h2>
+<p><code>intra_ordering_value_fingerprint_audit</code> matches committed numbers against
+fingerprints <strong>computed live</strong> — which is the right design, and why a re-pin
+moves them rather than silently invalidating the scan. But <code>fingerprints()</code>
+swept <code>PINS x ATOMS x (grouped, borromean)</code> and always took <code>pn_convention</code>'s
+default, so it could see the 2026-09-05 ordering ruling and <strong>not</strong> the
+2026-08-15 colour ruling.</p>
+<p>Found while tracing the ⁴He pin under <code>qou-uujo</code>, which turned up a lineage of
+at least five states where the audit covered two.</p>
+<h2>What was added, and what it is NOT</h2>
+<p><code>pn_convention="strict_averaged"</code> is a live flag on <code>atom_braid_word_3A</code>, so
+the colour axis costs no transcription: 20 fingerprints -> <strong>32</strong>
+(5 atoms x 2 pins x 2 orderings x 2 conventions, with a lone nucleon's two
+conventions coinciding and folding to one entry, since it has no p-n
+interface). Bucketing now treats a value as superseded on <strong>either</strong> axis —
+before, a value in the canonical ordering but the colour-BLIND convention read
+as clean — and every hit is labelled <code>grouped</code> / <code>colour-blind</code> / both.</p>
+<p><strong>Convention C is deliberately out of scope and cannot be added here.</strong> It is a
+property of the TRACE, not the word: <code>Z_MARKOV</code> is a module constant at
+<code>mass_at_3A_proper:121</code> with no flag, so no live fingerprint exists for it.
+Covering it would mean transcribing literals, which is the one thing this
+audit's design forbids. A convention-C detector needs a different mechanism and
+must not be bolted on here — noted so the next person does not try.</p>
+<h2>Measured, before and after</h2>
+<pre><code>fingerprints   20  ->  32
+witness files  29  ->  33
+candidates     28  ->  30
+ACTIONABLE     11  ->  11      &#x3C;- unchanged
+reflections    15  ->  17
+deliberate      1  ->   3
+</code></pre>
+<h2>The result is a NEGATIVE one, and it is worth having</h2>
+<p>The colour axis found exactly <strong>two</strong> carriers of colour-blind values:
+<code>colour-weighting-trace-magnitude</code> and <code>colour-weighting-across-mixed-nuclei</code>
+— the two probes whose SUBJECT is the colour comparison, holding both frames
+side by side because the gap is the measurement. The second is explicitly the
+sibling of the first (<code>qou-fv0s</code>), extending it from the deuteron to T / 3He /
+4He "because the linear coefficient <code>tr(A B)</code> is word-specific and does not
+transfer". Both are now registered in <code>DELIBERATE</code> with that reason.</p>
+<p>So: <strong>no producer that owns its value carries a stray colour-blind trace.</strong>
+ACTIONABLE is unchanged at 11. The corpus is clean on this axis, which was not
+knowable before — the detector could not have told a clean corpus from an
+unwatched one.</p>
+<p>The +4 files and +2 reflections are real detections the previous version could
+not make; they are simply all accounted for.</p>
+<p>Verified on origin/main (8ec51e68547): colour-ruling axis (20 -> 32 live fingerprints) wired into computations/audits/intra_ordering_value_fingerprint_audit.py + .witness.json (allPassed: true, 62290293290).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The chi-cache regeneration covered 8 of 20 caches — every bar-image (at-qinv) and every free cache is still on the superseded grouped word (qou-8jfh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8jfh",
+  "dcterms:title": "The chi-cache regeneration covered 8 of 20 caches — every bar-image (at-qinv) and every free cache is still on the superseded grouped word",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T06:02:19Z",
+  "dcterms:modified": "2026-11-29T10:26:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8jfh--the-chi-cache-regeneration-covered-8-of-20-caches.md"
+  },
+  "dcterms:description": "## The claim\n\nThe 2026-09-06 chi-cache regeneration (owner ruling \"regen\", bean `qou-92u9`,\nfollowing the intra-ordering ruling `qou-hu1f`) covered **8 of the 20** chi\ncaches on disk. The other **12 are still on the superseded GROUPED word**, and\nthey are not a random 12 — they are *every* bar-image cache and *every* free\ncache:\n\n| group | count | state |\n|---|---|---|\n| at-q0 **atom**, `chi_at_q0_via_hoefsmit_mpfr.py` | **8** | regenerated 2026-09-06 ✓ |\n| at-qinv **atom** (bar image), `chi_at_q_inv_via_native_mpfr.py` | **4** | 2026-08-26 ✗ |\n| **free** at-q0, `bar_pairing_binding_observable.py` | **2** | 2026-07-19 ✗ |\n| **free**, unstamped — no `computedAt`, no `producer` | **6** | date unknown ✗ |\n\nMethod: every `computations/chi-*-at-q*-50dps.witness.json`, split on\n`computedAt`. Reproduce with the inventory in this bean's commit.\n\n## Why it matters — a braid-word straddle, not just staleness\n\n`bar_pairing_binding_observable.compute_atom` builds `B_arch + B_bar` from the\n**free/atom pair at q₀ and q₀⁻¹**. Three of those four inputs are now on the\ngrouped word and one on the borromean word. That is a straddle of exactly the\nshape AGENTS.md forbids for the muon/proton layers — *\"Never straddle the two\nlayers inside one quantity\"* — one axis over: two braid-word conventions inside\none computed number.\n\n## It also re-reads two of the seven post-regeneration \"regressions\"\n\nDating all 24 currently-failing witnesses against `3cc4b2aab1~1` gives **7\ngenuine regressions and 17 pre-existing**. At least two of the seven are\nprobably **artifacts of this straddle rather than results**, and should not be\nread as findings until the 12 are regenerated:\n\n- `probe_d_delta_lambda_terms` — `bar_conjugate_law_broken_by_colour_weighting`\n  compares `χ^λ(β_D, q⁻¹)` against `(−1)^L χ^{λ'}(β_D, q)`. Its recorded residual\n  is `≈2.6e-4`, a real colour-weighting asymmetry. With at-q0 regenerated and\n  at-qinv not, that comparison is now **cross-convention**, so the assertion\n  flipping says nothing about the bar-conjugate law.\n- `li6_h18_amplification_discriminator` — `lr_free_path_validated_at_4He`\n  computes `4.845843445340255525…` against a `1e-5` tolerance. This is the one\n  that exposed the gap: `chi_free_lr(2,2)` composes the **regenerated** nucleon\n  caches through Littlewood–Richardson coefficients, and compares the result\n  against a **2026-07-19** free cache. Two routes, two words.\n\nThe LR route is worth keeping in view: it is a genuinely independent structural\ncheck on the free caches (the free word is a disjoint product over nucleon\nstrand blocks, so its character decomposes by LR), and once the free caches are\nregenerated it becomes a real cross-validation rather than a straddle detector.\n\n## Why the guard did not catch it, and why it now can be fixed\n\n`_load_or_compute_chi`'s cache key is **`q` and `dps`**. Neither moved, so every\ncache reads valid and the producer returns it without recomputing. **A braid-word\nchange is invisible to the cache key by construction.** That is the root cause,\nand it is separate from the field-name defect fixed in `qou-w8rv`.\n\nTwo consequences worth stating plainly:\n\n1. **Regenerating the 12 requires deleting them** (or adding the word to the\n   cache key). Re-running the producer alone is a no-op — verified: the\n   `qou-w8rv` probe measures 16/16 cache hits with zero recomputes.\n2. **The `qou-w8rv` fix is what makes that safe.** Before it, running\n   `bar_pairing_binding_observable.py` silently recomputed and overwrote the\n   four canonical at-q0 atom caches with a different schema. Deleting the free\n   caches and re-running would have destroyed the regenerated atom caches in the\n   same pass. It no longer does.\n\n## What is NOT established\n\n- Whether the **at-qinv** caches *should* move. The bar image is `χ(β, q₀⁻¹)`\n  for the same braid word, so if the word changed they must — but\n  `chi_at_q_inv_via_native_mpfr.py` was not read, and whether it derives its\n  word from `atom_braid_word_3A` or carries its own is unchecked.\n- The **6 unstamped** caches' provenance. They carry neither `computedAt` nor\n  `producer`, so \"not regenerated\" is inferred from their absence from the\n  2026-09-06 run, not read off the file.\n- The **cost** of regenerating. ⁴He is `n = 12`, 77 partitions; the at-q0 run\n  took ~9 minutes for eight caches, but the free/qinv producers are different\n  code and were not timed.\n\n## Disposition\n\nCompleting the regeneration looks in scope for the standing \"regen\" ruling —\nthese are chi caches the sweep missed, not a new decision. But it moves numbers\nin the bar-pairing observable, so it is recorded here rather than done\nunilaterally in the same turn it was found.\n\n\n## 🛑 CORRECTION to my own denominator — it is 59 caches, not 20\n\nThe \"8 of 20\" above counted only what the glob\n`chi-*-at-q*-50dps.witness.json` matches. The family is **59**\n`computations/chi-*.witness.json`, and it excludes the `-colour-weighted`\nvariants, the `-matrix-m` variants and several others. Measured across all 59:\n\n| | count |\n|---|---|\n| on the borromean word (`computedAt` ≥ 2026-09-06) | **21** |\n| dated pre-ruling | **18** |\n| **unstamped** — no `computedAt` at all | **20** |\n\nThe 18 dated-stale span **13 producers**, not two. **Do not read all 38 as\nstale-and-wrong**: several are audits, benchmarks or probes on other objects\n(`chi_convention_audit`, `chi_numpy_dtype_fix_benchmark`,\n`chi_witness_completeness_audit`), and whether each is word-dependent is\n**unmeasured**. The finding that stands is the specific one: the *bar-image*\nand *free* caches for the four bound atoms were not regenerated.\n\n## DONE 2026-09-07 — the bar-image half is regenerated\n\n`chi_at_q_inv_via_native_mpfr.py`, all four atoms, **exit 0**, ~7 minutes\n(deuteron/tritium/³He at 06:05, ⁴He at 06:12). **8 of 8** atom bar-image\ncaches — the four plain and the four `-colour-weighted` — now carry\n`computedAt 2026-09-07`.\n\n**Safety invariant verified, not assumed.** All 12 at-q0 caches are\n**byte-identical** to a pre-run snapshot (`cmp`), so this producer touched\nexactly the eight files it owns. That is the property `qou-w8rv` was fixed to\nguarantee, checked rather than trusted.\n\n**How far they moved**, per-partition character, old against new:\n\n| cache | partitions | max \\|rel move\\| | moved |\n|---|---|---|---|\n| deuteron h6 | 11 | 3.0500038 | 10/11 |\n| ³He h9 | 30 | 2.9793666 | 28/30 |\n| tritium h9 | 30 | 4.4092553 | 28/30 |\n| ⁴He h12 | 77 | 5.5656440 | 75/77 |\n\nSo the bar-image caches were substantially stale, and the straddle in\n`bar_pairing_binding_observable.compute_atom` was real.\n\n## 🛑 But the move is NOT attributable to the intra-ordering alone\n\n⁴He behaves exactly as the structure predicts: the two partitions that did\n**not** move are the trivial `(12)` and the sign `(1¹²)`, whose characters are\nproducts of per-letter scalars and therefore order-invariant.\n\n**The deuteron's trivial rep `(6)` DID move**, and pure reordering cannot do\nthat. Verified directly: for all four atoms the borromean and grouped words are\nthe **same multiset** (`Counter` equality, lengths 23 / 35 / 35 / 47), so a\nreordering leaves any product-of-scalars character fixed.\n\nTwo candidate explanations, neither established here:\n\n1. **`_classify_word` is position-dependent.** The at-qinv producer derives its\n   signed word through `_classify_word` / `_avg_shifts_at` — names that suggest\n   a positional shift — so a reordering could change the *classification* and\n   hence the trivial character legitimately.\n2. **The caches were 12 days stale, not 1.** They dated to 2026-08-26 and the\n   window contains other changes to the corpus.\n\n**Consequence: do not quote the 3.05–5.57 figures as \"the effect of the\nintra-ordering ruling\".** They are the effect of *twelve days of drift, of\nwhich the ruling is one component*. Separating them needs a run of the old\nproducer against the new word, which I did not do.\n\n## Still outstanding\n\nThe **free** caches (`chi-*-free-*`, 8 files, 2026-07-19 or unstamped). Their\nproducer is `bar_pairing_binding_observable.py`, whose cache key is `q` and\n`dps` — so re-running is a **no-op** and they must be deleted first. That is now\nsafe (the `qou-w8rv` ownership refusal protects the at-q0 atom caches), but it\nwas not attempted in this pass.\n\n\n\n## Q3 RESOLVED 2026-09-07 — provenance investigated, then re-pinned\n\nOwner disposition: investigate provenance first, then re-derive and re-pin.\n**The investigation inverted the framing for two of the three**, which is\nexactly what it was for.\n\n### What the three anchors actually are\n\nI had called all three \"stale pinned anchors\". Reading\n`carrier_saturation_mechanism_probe.py` and\n[`2026-08-26-carrier-saturation-five-failures-diagnosis.md`](docs/audits/2026-08-26-carrier-saturation-five-failures-diagnosis.md):\n\n| assertion | what it is |\n|---|---|\n| `li6_amplification_reproduced` | **DERIVED INDEPENDENTLY** — \"PROMOTED from a regression pin\"; ⁶Li free χ via `chi_free_via_frobenius`, the power-sum / Murnaghan–Nakayama route, which **forms no Littlewood–Richardson coefficient** and so does not go through the probe's own LR path. The two agree to **1.3e-67 on all 385 ⁶Li blocks**. |\n| `anchor_kappa5Li_reproduced` | **DERIVED INDEPENDENTLY**, same second route, agreeing to **1.5e-69 on all 176 ⁵Li blocks**. |\n| `carrier_band_ratio_pinned` | an admitted **REGRESSION PIN** on max/min of `m_e·S` over A=2..6, with no derivation behind it. |\n\nSo two of the three were **not** stale constants — they were live two-route\ncross-validations, and blind re-pinning would have destroyed the check while\nleaving the assertion green.\n\n### The decisive test, and it came out clean\n\n`carrier_table_convention_d_rederivation.py` — the independent MN route — had\nlast run **2026-08-26**, before the regeneration, while the\n`chi-free-via-frobenius` witness it consumes was re-run 2026-09-06. Re-running\nit:\n\n| atom | LR route (the probe) | MN route (independent) |\n|---|---|---|\n| ⁵Li | 64.1028242404330184753… | **64.102824** |\n| ⁶Li | 82.8548137338655139679… | **82.854814** |\n\n**Both routes moved together and still agree.** That makes these *re-derived\nvalues*, not constants bent to match a computation — the distinction the\nprovenance check existed to draw. `W = Σp = 1.0` to **1.81114e-71** across all\nsix atoms, so the normalisation identity is intact.\n\n### Re-pinned\n\n    anchor_kappa5Li_reproduced    102.51379 -> 64.10282\n    li6_amplification_reproduced  107.88563 -> 82.85481\n    carrier_band_ratio_pinned        1.8375 -> 1.50250\n\nEach `source` string now records the superseded value, the ruling that moved\nit, and — for the two derived ones — that both routes moved together. The\nregression pin's note says explicitly that it, unlike the other two, has **no\nderivation behind it**.\n\n**Probe: 10 assertions, all passed.**\n\n### An observation I cannot explain and am not claiming to\n\n`anchor_kappaD_reproduced` (6.4161462) and `anchor_kappa4He_reproduced`\n(73.5943) are **unchanged** and pass, while ⁵Li and ⁶Li moved by ~30 %. The D\nand ⁴He caches were regenerated, so their inputs did move. Why 𝒜 is stable for\nA ≤ 4 and not for A ≥ 5 is **unmeasured**.\n\n- **Round 97 (`litlfred/qou#8432`)**: Advanced in `feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1` (Commit 1 `e883e42fdde30a6d22e385b72041c6f52899312f`, Commit 2 `56d66b28962228fdc58ad152218bdd3754f7c059`, probe sha256 `e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8jfh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The chi-cache regeneration covered 8 of 20 caches — every bar-image (at-qinv) and every free cache is still on the superseded grouped word</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8jfh--the-chi-cache-regeneration-covered-8-of-20-caches.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8jfh--the-chi-cache-regeneration-covered-8-of-20-caches.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8jfh</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T06:02:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The claim</h2>
+<p>The 2026-09-06 chi-cache regeneration (owner ruling "regen", bean <code>qou-92u9</code>,
+following the intra-ordering ruling <code>qou-hu1f</code>) covered <strong>8 of the 20</strong> chi
+caches on disk. The other <strong>12 are still on the superseded GROUPED word</strong>, and
+they are not a random 12 — they are <em>every</em> bar-image cache and <em>every</em> free
+cache:</p>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>count</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>at-q0 <strong>atom</strong>, <code>chi_at_q0_via_hoefsmit_mpfr.py</code></td>
+<td><strong>8</strong></td>
+<td>regenerated 2026-09-06 ✓</td>
+</tr>
+<tr>
+<td>at-qinv <strong>atom</strong> (bar image), <code>chi_at_q_inv_via_native_mpfr.py</code></td>
+<td><strong>4</strong></td>
+<td>2026-08-26 ✗</td>
+</tr>
+<tr>
+<td><strong>free</strong> at-q0, <code>bar_pairing_binding_observable.py</code></td>
+<td><strong>2</strong></td>
+<td>2026-07-19 ✗</td>
+</tr>
+<tr>
+<td><strong>free</strong>, unstamped — no <code>computedAt</code>, no <code>producer</code></td>
+<td><strong>6</strong></td>
+<td>date unknown ✗</td>
+</tr>
+</tbody>
+</table>
+<p>Method: every <code>computations/chi-*-at-q*-50dps.witness.json</code>, split on
+<code>computedAt</code>. Reproduce with the inventory in this bean's commit.</p>
+<h2>Why it matters — a braid-word straddle, not just staleness</h2>
+<p><code>bar_pairing_binding_observable.compute_atom</code> builds <code>B_arch + B_bar</code> from the
+<strong>free/atom pair at q₀ and q₀⁻¹</strong>. Three of those four inputs are now on the
+grouped word and one on the borromean word. That is a straddle of exactly the
+shape AGENTS.md forbids for the muon/proton layers — <em>"Never straddle the two
+layers inside one quantity"</em> — one axis over: two braid-word conventions inside
+one computed number.</p>
+<h2>It also re-reads two of the seven post-regeneration "regressions"</h2>
+<p>Dating all 24 currently-failing witnesses against <code>3cc4b2aab1~1</code> gives <strong>7
+genuine regressions and 17 pre-existing</strong>. At least two of the seven are
+probably <strong>artifacts of this straddle rather than results</strong>, and should not be
+read as findings until the 12 are regenerated:</p>
+<ul>
+<li><code>probe_d_delta_lambda_terms</code> — <code>bar_conjugate_law_broken_by_colour_weighting</code>
+compares <code>χ^λ(β_D, q⁻¹)</code> against <code>(−1)^L χ^{λ'}(β_D, q)</code>. Its recorded residual
+is <code>≈2.6e-4</code>, a real colour-weighting asymmetry. With at-q0 regenerated and
+at-qinv not, that comparison is now <strong>cross-convention</strong>, so the assertion
+flipping says nothing about the bar-conjugate law.</li>
+<li><code>li6_h18_amplification_discriminator</code> — <code>lr_free_path_validated_at_4He</code>
+computes <code>4.845843445340255525…</code> against a <code>1e-5</code> tolerance. This is the one
+that exposed the gap: <code>chi_free_lr(2,2)</code> composes the <strong>regenerated</strong> nucleon
+caches through Littlewood–Richardson coefficients, and compares the result
+against a <strong>2026-07-19</strong> free cache. Two routes, two words.</li>
+</ul>
+<p>The LR route is worth keeping in view: it is a genuinely independent structural
+check on the free caches (the free word is a disjoint product over nucleon
+strand blocks, so its character decomposes by LR), and once the free caches are
+regenerated it becomes a real cross-validation rather than a straddle detector.</p>
+<h2>Why the guard did not catch it, and why it now can be fixed</h2>
+<p><code>_load_or_compute_chi</code>'s cache key is <strong><code>q</code> and <code>dps</code></strong>. Neither moved, so every
+cache reads valid and the producer returns it without recomputing. <strong>A braid-word
+change is invisible to the cache key by construction.</strong> That is the root cause,
+and it is separate from the field-name defect fixed in <code>qou-w8rv</code>.</p>
+<p>Two consequences worth stating plainly:</p>
+<ol>
+<li><strong>Regenerating the 12 requires deleting them</strong> (or adding the word to the
+cache key). Re-running the producer alone is a no-op — verified: the
+<code>qou-w8rv</code> probe measures 16/16 cache hits with zero recomputes.</li>
+<li><strong>The <code>qou-w8rv</code> fix is what makes that safe.</strong> Before it, running
+<code>bar_pairing_binding_observable.py</code> silently recomputed and overwrote the
+four canonical at-q0 atom caches with a different schema. Deleting the free
+caches and re-running would have destroyed the regenerated atom caches in the
+same pass. It no longer does.</li>
+</ol>
+<h2>What is NOT established</h2>
+<ul>
+<li>Whether the <strong>at-qinv</strong> caches <em>should</em> move. The bar image is <code>χ(β, q₀⁻¹)</code>
+for the same braid word, so if the word changed they must — but
+<code>chi_at_q_inv_via_native_mpfr.py</code> was not read, and whether it derives its
+word from <code>atom_braid_word_3A</code> or carries its own is unchecked.</li>
+<li>The <strong>6 unstamped</strong> caches' provenance. They carry neither <code>computedAt</code> nor
+<code>producer</code>, so "not regenerated" is inferred from their absence from the
+2026-09-06 run, not read off the file.</li>
+<li>The <strong>cost</strong> of regenerating. ⁴He is <code>n = 12</code>, 77 partitions; the at-q0 run
+took ~9 minutes for eight caches, but the free/qinv producers are different
+code and were not timed.</li>
+</ul>
+<h2>Disposition</h2>
+<p>Completing the regeneration looks in scope for the standing "regen" ruling —
+these are chi caches the sweep missed, not a new decision. But it moves numbers
+in the bar-pairing observable, so it is recorded here rather than done
+unilaterally in the same turn it was found.</p>
+<h2>🛑 CORRECTION to my own denominator — it is 59 caches, not 20</h2>
+<p>The "8 of 20" above counted only what the glob
+<code>chi-*-at-q*-50dps.witness.json</code> matches. The family is <strong>59</strong>
+<code>computations/chi-*.witness.json</code>, and it excludes the <code>-colour-weighted</code>
+variants, the <code>-matrix-m</code> variants and several others. Measured across all 59:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>on the borromean word (<code>computedAt</code> ≥ 2026-09-06)</td>
+<td><strong>21</strong></td>
+</tr>
+<tr>
+<td>dated pre-ruling</td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td><strong>unstamped</strong> — no <code>computedAt</code> at all</td>
+<td><strong>20</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The 18 dated-stale span <strong>13 producers</strong>, not two. <strong>Do not read all 38 as
+stale-and-wrong</strong>: several are audits, benchmarks or probes on other objects
+(<code>chi_convention_audit</code>, <code>chi_numpy_dtype_fix_benchmark</code>,
+<code>chi_witness_completeness_audit</code>), and whether each is word-dependent is
+<strong>unmeasured</strong>. The finding that stands is the specific one: the <em>bar-image</em>
+and <em>free</em> caches for the four bound atoms were not regenerated.</p>
+<h2>DONE 2026-09-07 — the bar-image half is regenerated</h2>
+<p><code>chi_at_q_inv_via_native_mpfr.py</code>, all four atoms, <strong>exit 0</strong>, ~7 minutes
+(deuteron/tritium/³He at 06:05, ⁴He at 06:12). <strong>8 of 8</strong> atom bar-image
+caches — the four plain and the four <code>-colour-weighted</code> — now carry
+<code>computedAt 2026-09-07</code>.</p>
+<p><strong>Safety invariant verified, not assumed.</strong> All 12 at-q0 caches are
+<strong>byte-identical</strong> to a pre-run snapshot (<code>cmp</code>), so this producer touched
+exactly the eight files it owns. That is the property <code>qou-w8rv</code> was fixed to
+guarantee, checked rather than trusted.</p>
+<p><strong>How far they moved</strong>, per-partition character, old against new:</p>
+<table>
+<thead>
+<tr>
+<th>cache</th>
+<th>partitions</th>
+<th>max |rel move|</th>
+<th>moved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deuteron h6</td>
+<td>11</td>
+<td>3.0500038</td>
+<td>10/11</td>
+</tr>
+<tr>
+<td>³He h9</td>
+<td>30</td>
+<td>2.9793666</td>
+<td>28/30</td>
+</tr>
+<tr>
+<td>tritium h9</td>
+<td>30</td>
+<td>4.4092553</td>
+<td>28/30</td>
+</tr>
+<tr>
+<td>⁴He h12</td>
+<td>77</td>
+<td>5.5656440</td>
+<td>75/77</td>
+</tr>
+</tbody>
+</table>
+<p>So the bar-image caches were substantially stale, and the straddle in
+<code>bar_pairing_binding_observable.compute_atom</code> was real.</p>
+<h2>🛑 But the move is NOT attributable to the intra-ordering alone</h2>
+<p>⁴He behaves exactly as the structure predicts: the two partitions that did
+<strong>not</strong> move are the trivial <code>(12)</code> and the sign <code>(1¹²)</code>, whose characters are
+products of per-letter scalars and therefore order-invariant.</p>
+<p><strong>The deuteron's trivial rep <code>(6)</code> DID move</strong>, and pure reordering cannot do
+that. Verified directly: for all four atoms the borromean and grouped words are
+the <strong>same multiset</strong> (<code>Counter</code> equality, lengths 23 / 35 / 35 / 47), so a
+reordering leaves any product-of-scalars character fixed.</p>
+<p>Two candidate explanations, neither established here:</p>
+<ol>
+<li><strong><code>_classify_word</code> is position-dependent.</strong> The at-qinv producer derives its
+signed word through <code>_classify_word</code> / <code>_avg_shifts_at</code> — names that suggest
+a positional shift — so a reordering could change the <em>classification</em> and
+hence the trivial character legitimately.</li>
+<li><strong>The caches were 12 days stale, not 1.</strong> They dated to 2026-08-26 and the
+window contains other changes to the corpus.</li>
+</ol>
+<p><strong>Consequence: do not quote the 3.05–5.57 figures as "the effect of the
+intra-ordering ruling".</strong> They are the effect of <em>twelve days of drift, of
+which the ruling is one component</em>. Separating them needs a run of the old
+producer against the new word, which I did not do.</p>
+<h2>Still outstanding</h2>
+<p>The <strong>free</strong> caches (<code>chi-*-free-*</code>, 8 files, 2026-07-19 or unstamped). Their
+producer is <code>bar_pairing_binding_observable.py</code>, whose cache key is <code>q</code> and
+<code>dps</code> — so re-running is a <strong>no-op</strong> and they must be deleted first. That is now
+safe (the <code>qou-w8rv</code> ownership refusal protects the at-q0 atom caches), but it
+was not attempted in this pass.</p>
+<h2>Q3 RESOLVED 2026-09-07 — provenance investigated, then re-pinned</h2>
+<p>Owner disposition: investigate provenance first, then re-derive and re-pin.
+<strong>The investigation inverted the framing for two of the three</strong>, which is
+exactly what it was for.</p>
+<h3>What the three anchors actually are</h3>
+<p>I had called all three "stale pinned anchors". Reading
+<code>carrier_saturation_mechanism_probe.py</code> and
+<a href="docs/audits/2026-08-26-carrier-saturation-five-failures-diagnosis.md"><code>2026-08-26-carrier-saturation-five-failures-diagnosis.md</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>assertion</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>li6_amplification_reproduced</code></td>
+<td><strong>DERIVED INDEPENDENTLY</strong> — "PROMOTED from a regression pin"; ⁶Li free χ via <code>chi_free_via_frobenius</code>, the power-sum / Murnaghan–Nakayama route, which <strong>forms no Littlewood–Richardson coefficient</strong> and so does not go through the probe's own LR path. The two agree to <strong>1.3e-67 on all 385 ⁶Li blocks</strong>.</td>
+</tr>
+<tr>
+<td><code>anchor_kappa5Li_reproduced</code></td>
+<td><strong>DERIVED INDEPENDENTLY</strong>, same second route, agreeing to <strong>1.5e-69 on all 176 ⁵Li blocks</strong>.</td>
+</tr>
+<tr>
+<td><code>carrier_band_ratio_pinned</code></td>
+<td>an admitted <strong>REGRESSION PIN</strong> on max/min of <code>m_e·S</code> over A=2..6, with no derivation behind it.</td>
+</tr>
+</tbody>
+</table>
+<p>So two of the three were <strong>not</strong> stale constants — they were live two-route
+cross-validations, and blind re-pinning would have destroyed the check while
+leaving the assertion green.</p>
+<h3>The decisive test, and it came out clean</h3>
+<p><code>carrier_table_convention_d_rederivation.py</code> — the independent MN route — had
+last run <strong>2026-08-26</strong>, before the regeneration, while the
+<code>chi-free-via-frobenius</code> witness it consumes was re-run 2026-09-06. Re-running
+it:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>LR route (the probe)</th>
+<th>MN route (independent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⁵Li</td>
+<td>64.1028242404330184753…</td>
+<td><strong>64.102824</strong></td>
+</tr>
+<tr>
+<td>⁶Li</td>
+<td>82.8548137338655139679…</td>
+<td><strong>82.854814</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Both routes moved together and still agree.</strong> That makes these <em>re-derived
+values</em>, not constants bent to match a computation — the distinction the
+provenance check existed to draw. <code>W = Σp = 1.0</code> to <strong>1.81114e-71</strong> across all
+six atoms, so the normalisation identity is intact.</p>
+<h3>Re-pinned</h3>
+<pre><code>anchor_kappa5Li_reproduced    102.51379 -> 64.10282
+li6_amplification_reproduced  107.88563 -> 82.85481
+carrier_band_ratio_pinned        1.8375 -> 1.50250
+</code></pre>
+<p>Each <code>source</code> string now records the superseded value, the ruling that moved
+it, and — for the two derived ones — that both routes moved together. The
+regression pin's note says explicitly that it, unlike the other two, has <strong>no
+derivation behind it</strong>.</p>
+<p><strong>Probe: 10 assertions, all passed.</strong></p>
+<h3>An observation I cannot explain and am not claiming to</h3>
+<p><code>anchor_kappaD_reproduced</code> (6.4161462) and <code>anchor_kappa4He_reproduced</code>
+(73.5943) are <strong>unchanged</strong> and pass, while ⁵Li and ⁶Li moved by ~30 %. The D
+and ⁴He caches were regenerated, so their inputs did move. Why 𝒜 is stable for
+A ≤ 4 and not for A ≥ 5 is <strong>unmeasured</strong>.</p>
+<ul>
+<li><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

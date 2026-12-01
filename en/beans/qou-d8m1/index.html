@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tie ArchimedeanSubstrateField to SubstrateParameter — here eval is constructible, unlike qou-mt7r (qou-d8m1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d8m1",
+  "dcterms:title": "Tie ArchimedeanSubstrateField to SubstrateParameter — here eval is constructible, unlike qou-mt7r",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T06:57:02Z",
+  "dcterms:modified": "2026-08-24T08:50:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8m1--tie-archimedeansubstratefield-to-substrateparamete.md"
+  },
+  "dcterms:description": "Follow-up left by `qou-6ome` and `qou-mt7r`.\n\n## The gap\n\nThe §7c split (`qou-6ome`) gave the library two layers:\n\n| layer | field |\n|---|---|\n| `SubstrateParameter M` | `field : M → QOU.GroundRing.R_q` (categorical) |\n| `ArchimedeanSubstrateField M` | `field : M → ℝ` (order axioms) |\n\nNothing relates them. Same defect `qou-mt7r` just closed for the\n`MarkovTraceContext` family: the archimedean layer's values are free of the\ncategorical layer's, so `field_ge_one` and `not_root_of_unity` constrain a real\nfunction unconnected to this universe's substrate parameter.\n\n## Why this half is EASIER than qou-mt7r, and the reason matters\n\nIn `qou-mt7r` the coefficient ring `R` is an opaque `CommRing`, so\n`eval : R →+* ℝ` had to be **assumed** — see\n`QOU/Shared/ArchimedeanEval.lean`, which says so and machine-checks how little\nan instance costs (`ofRingHom`).\n\nHere `R_q = LaurentPolynomial ℤ`. Evaluation at a nonzero real is an **ordinary\nconstructible ring hom**, not a hypothesis. So this side can carry a real\n`ι : R_q →+* ℝ, q ↦ q₀` and derive `ArchimedeanSubstrateField.field := ι ∘ sp.field`\nrather than positing coherence.\n\nThat makes it a genuinely stronger fix than the one `qou-mt7r` could manage,\nand it is the reason not to copy that file wholesale.\n\n## Do not build a second mechanism\n\nBoth sides want the same thing and it is not a new abstraction: it is\n`RingHom _ ℝ`, already in Mathlib. Reuse it; do not invent a parallel notion.\n\n## Still not the τ-functor\n\nConstructibility of `ι` does not touch the archimedean τ-functor wall\n(`QOU/Archimedean/TauFunctorTargetSpec.lean`). `ι` is an evaluation of the\nground ring; τ is a functor from the braided category. Do not let the first\nbeing available read as progress on the second.\n\n## Blast radius, not yet measured\n\n20 library modules carry `ArchimedeanSubstrateField`. Whether the tie belongs on\nthat structure or on a mixin (as `qou-mt7r` chose, to spare 12 pre-archimedean\ndescendants) needs the same parent-first check before costing it.\n\n## Summary of Changes — 2026-08-24\n\n`QOU/Archimedean/GroundRingEval.lean` (commit `32e0d2f12a6`). The prediction in\nthis bean held: ι is **constructible** here, so nothing is assumed.\n\n| declaration | what it gives |\n|---|---|\n| `evalAt (q0 : ℝˣ) : R_q →+* ℝ` | the specialisation, built from `AddMonoidAlgebra.lift ∘ zpowersHom` |\n| `evalAt_T` | `T n ↦ q0 ^ n` — it really is substitution, not merely *some* ring hom |\n| `evalAt_q_param`, `evalAt_q_inv_param` | the two named generators pinned |\n| `evalAt_q_param_mul_inv` | the constructed hom respects `GroundRingCore`'s relation |\n| `ArchimedeanRealisation` | categorical `sp` + `q0` + the order axioms *about the realised values* |\n| `toArchimedeanSubstrateField` | the archimedean layer **produced**, not posited |\n| `realised_one` | `sp.field p = 1 → realised = 1`, for every `q0` |\n\n`evalAt_T` is the load-bearing one. Without it the definition would be\nuntethered in exactly the way this bean is about — a ring hom with no reason to\nbe called `q ↦ q₀`.\n\n### The docstring that started it\n\n`ArchimedeanSubstrateField` already *said* it was \"obtained by specialising the\ncategorical field through `ι : R_q → ℝ, q ↦ q₀`\". That was prose asserting a\ntie the type did not carry. Corrected in place: the bare structure is now\ndocumented as independent by construction, and points at\n`ArchimedeanRealisation` for the specialisation the prose meant. A stale \"all\nfour fields are unchanged\" went with it — `field_pos` became a theorem under\n`qou-6ome`, so there are three.\n\n### `q0 : ℝˣ`, not a real with a side condition\n\nThe indeterminate is invertible in `ℤ[q, q⁻¹]`, so any evaluation must send it\nto a unit. Taking `ℝˣ` is not a convenience: a plain real with `q0 ≠ 0` would\nneed the inverse rebuilt at every use, and over a general codomain nonzero\nwould not even suffice. Same distinction `CategoricalQExtDeriv` hit under\n`qou-u87j`.\n\n### Residue — what is still assumed, and correctly\n\n- **The order axioms.** `1 ≤ q0^n` and \"not a root of unity\" are archimedean\n  facts about the chosen `q0`, not consequences of the categorical layer. They\n  stay hypotheses; what stopped being a hypothesis is the *field*.\n- **Nothing forces existing call sites through the tie.** The bare\n  `ArchimedeanSubstrateField` is still constructible directly, and the 20\n  modules carrying it were left alone. Migrating them is separate work and\n  wants its own measurement — this bean was about making the tie *available*\n  and honest, not about sweeping the corpus onto it.\n- **Not the τ-functor.** ι evaluates the ground ring; τ is a functor from the\n  braided category (`TauFunctorTargetSpec`, still open). ι turning out to be\n  constructible says nothing about τ and must not be cited as progress on it.\n\n### Verification\n\n```\nlean-direct-cone     exit 0 — GroundRingEval, SubstrateParameter, QuantumObservableUniverse\n#print axioms        propext / Classical.choice / Quot.sound only — no sorry, no custom axiom\nrun-validate         30 issues, unchanged\nmirror drift  @35    exit 0\nduplicate decls @57  exit 0\n```\n\nOne process note worth keeping: the first gate run in this container reported a\nplausible-looking failure that was actually `exit 2`, module-not-found — the\nfolio-assistant checkout predated the #132 merge and `>/dev/null 2>&1` hid the\nreason. Third time this shape has bitten in this arc: a tool that returns a\nstatus without examining anything is indistinguishable from one that did."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-d8m1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Tie ArchimedeanSubstrateField to SubstrateParameter — here eval is constructible, unlike qou-mt7r</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8m1--tie-archimedeansubstratefield-to-substrateparamete.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-d8m1--tie-archimedeansubstratefield-to-substrateparamete.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-d8m1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T06:57:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T08:50:37Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-up left by <code>qou-6ome</code> and <code>qou-mt7r</code>.</p>
+<h2>The gap</h2>
+<p>The §7c split (<code>qou-6ome</code>) gave the library two layers:</p>
+<table>
+<thead>
+<tr>
+<th>layer</th>
+<th>field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SubstrateParameter M</code></td>
+<td><code>field : M → QOU.GroundRing.R_q</code> (categorical)</td>
+</tr>
+<tr>
+<td><code>ArchimedeanSubstrateField M</code></td>
+<td><code>field : M → ℝ</code> (order axioms)</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing relates them. Same defect <code>qou-mt7r</code> just closed for the
+<code>MarkovTraceContext</code> family: the archimedean layer's values are free of the
+categorical layer's, so <code>field_ge_one</code> and <code>not_root_of_unity</code> constrain a real
+function unconnected to this universe's substrate parameter.</p>
+<h2>Why this half is EASIER than qou-mt7r, and the reason matters</h2>
+<p>In <code>qou-mt7r</code> the coefficient ring <code>R</code> is an opaque <code>CommRing</code>, so
+<code>eval : R →+* ℝ</code> had to be <strong>assumed</strong> — see
+<code>QOU/Shared/ArchimedeanEval.lean</code>, which says so and machine-checks how little
+an instance costs (<code>ofRingHom</code>).</p>
+<p>Here <code>R_q = LaurentPolynomial ℤ</code>. Evaluation at a nonzero real is an <strong>ordinary
+constructible ring hom</strong>, not a hypothesis. So this side can carry a real
+<code>ι : R_q →+* ℝ, q ↦ q₀</code> and derive <code>ArchimedeanSubstrateField.field := ι ∘ sp.field</code>
+rather than positing coherence.</p>
+<p>That makes it a genuinely stronger fix than the one <code>qou-mt7r</code> could manage,
+and it is the reason not to copy that file wholesale.</p>
+<h2>Do not build a second mechanism</h2>
+<p>Both sides want the same thing and it is not a new abstraction: it is
+<code>RingHom _ ℝ</code>, already in Mathlib. Reuse it; do not invent a parallel notion.</p>
+<h2>Still not the τ-functor</h2>
+<p>Constructibility of <code>ι</code> does not touch the archimedean τ-functor wall
+(<code>QOU/Archimedean/TauFunctorTargetSpec.lean</code>). <code>ι</code> is an evaluation of the
+ground ring; τ is a functor from the braided category. Do not let the first
+being available read as progress on the second.</p>
+<h2>Blast radius, not yet measured</h2>
+<p>20 library modules carry <code>ArchimedeanSubstrateField</code>. Whether the tie belongs on
+that structure or on a mixin (as <code>qou-mt7r</code> chose, to spare 12 pre-archimedean
+descendants) needs the same parent-first check before costing it.</p>
+<h2>Summary of Changes — 2026-08-24</h2>
+<p><code>QOU/Archimedean/GroundRingEval.lean</code> (commit <code>32e0d2f12a6</code>). The prediction in
+this bean held: ι is <strong>constructible</strong> here, so nothing is assumed.</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>what it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evalAt (q0 : ℝˣ) : R_q →+* ℝ</code></td>
+<td>the specialisation, built from <code>AddMonoidAlgebra.lift ∘ zpowersHom</code></td>
+</tr>
+<tr>
+<td><code>evalAt_T</code></td>
+<td><code>T n ↦ q0 ^ n</code> — it really is substitution, not merely <em>some</em> ring hom</td>
+</tr>
+<tr>
+<td><code>evalAt_q_param</code>, <code>evalAt_q_inv_param</code></td>
+<td>the two named generators pinned</td>
+</tr>
+<tr>
+<td><code>evalAt_q_param_mul_inv</code></td>
+<td>the constructed hom respects <code>GroundRingCore</code>'s relation</td>
+</tr>
+<tr>
+<td><code>ArchimedeanRealisation</code></td>
+<td>categorical <code>sp</code> + <code>q0</code> + the order axioms <em>about the realised values</em></td>
+</tr>
+<tr>
+<td><code>toArchimedeanSubstrateField</code></td>
+<td>the archimedean layer <strong>produced</strong>, not posited</td>
+</tr>
+<tr>
+<td><code>realised_one</code></td>
+<td><code>sp.field p = 1 → realised = 1</code>, for every <code>q0</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>evalAt_T</code> is the load-bearing one. Without it the definition would be
+untethered in exactly the way this bean is about — a ring hom with no reason to
+be called <code>q ↦ q₀</code>.</p>
+<h3>The docstring that started it</h3>
+<p><code>ArchimedeanSubstrateField</code> already <em>said</em> it was "obtained by specialising the
+categorical field through <code>ι : R_q → ℝ, q ↦ q₀</code>". That was prose asserting a
+tie the type did not carry. Corrected in place: the bare structure is now
+documented as independent by construction, and points at
+<code>ArchimedeanRealisation</code> for the specialisation the prose meant. A stale "all
+four fields are unchanged" went with it — <code>field_pos</code> became a theorem under
+<code>qou-6ome</code>, so there are three.</p>
+<h3><code>q0 : ℝˣ</code>, not a real with a side condition</h3>
+<p>The indeterminate is invertible in <code>ℤ[q, q⁻¹]</code>, so any evaluation must send it
+to a unit. Taking <code>ℝˣ</code> is not a convenience: a plain real with <code>q0 ≠ 0</code> would
+need the inverse rebuilt at every use, and over a general codomain nonzero
+would not even suffice. Same distinction <code>CategoricalQExtDeriv</code> hit under
+<code>qou-u87j</code>.</p>
+<h3>Residue — what is still assumed, and correctly</h3>
+<ul>
+<li><strong>The order axioms.</strong> <code>1 ≤ q0^n</code> and "not a root of unity" are archimedean
+facts about the chosen <code>q0</code>, not consequences of the categorical layer. They
+stay hypotheses; what stopped being a hypothesis is the <em>field</em>.</li>
+<li><strong>Nothing forces existing call sites through the tie.</strong> The bare
+<code>ArchimedeanSubstrateField</code> is still constructible directly, and the 20
+modules carrying it were left alone. Migrating them is separate work and
+wants its own measurement — this bean was about making the tie <em>available</em>
+and honest, not about sweeping the corpus onto it.</li>
+<li><strong>Not the τ-functor.</strong> ι evaluates the ground ring; τ is a functor from the
+braided category (<code>TauFunctorTargetSpec</code>, still open). ι turning out to be
+constructible says nothing about τ and must not be cited as progress on it.</li>
+</ul>
+<h3>Verification</h3>
+<pre><code>lean-direct-cone     exit 0 — GroundRingEval, SubstrateParameter, QuantumObservableUniverse
+#print axioms        propext / Classical.choice / Quot.sound only — no sorry, no custom axiom
+run-validate         30 issues, unchanged
+mirror drift  @35    exit 0
+duplicate decls @57  exit 0
+</code></pre>
+<p>One process note worth keeping: the first gate run in this container reported a
+plausible-looking failure that was actually <code>exit 2</code>, module-not-found — the
+folio-assistant checkout predated the #132 merge and <code>>/dev/null 2>&#x26;1</code> hid the
+reason. Third time this shape has bitten in this arc: a tool that returns a
+status without examining anything is indistinguishable from one that did.</p>
+
+</section>
+</body>
+</html>

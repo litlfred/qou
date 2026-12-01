@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-no3a",
+  "dcterms:title": "GAP: q0-dependent witnesses falsely stamped q0Anchor:independent (audit-escape); a3-magnitude fixed, toffoli suspect",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T23:01:42Z",
+  "dcterms:modified": "2026-09-05T23:02:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-no3a--gap-q0-dependent-witnesses-falsely-stamped-q0ancho.md"
+  },
+  "dcterms:description": "SCRAPPED: duplicate of the live in-progress beans qou-324i (false 'independent' disposition tests override-sensitivity not q0-independence) and qou-zk51 (q0 gates blind to anchor-consumers). Corpus-grep found them after creation. a3-magnitude fix recorded under qou-324i instead."
+}

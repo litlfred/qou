@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe-&gt;I3. Closes the electroweak-mixing leg of the convergence. (qou-fbrp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fbrp",
+  "dcterms:title": "Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe->I3. Closes the electroweak-mixing leg of the convergence.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:10:32Z",
+  "dcterms:modified": "2026-11-24T09:20:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-20sx/",
+    "dcterms:identifier": "qou-20sx",
+    "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-h72x/",
+      "dcterms:identifier": "qou-h72x",
+      "dcterms:title": "GAP: sin²θ_W — 64 % vs 0.127 % (inconclusive); the U(1)_Y normalisation inherits open Y and N=3"
+    },
+    {
+      "@id": "../qou-xo43/",
+      "dcterms:identifier": "qou-xo43",
+      "dcterms:title": "W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 & Z-Removal"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fbrp--wire-weak-isospin-t3-into-hypercharge-y2q-i3-and-t.md"
+  },
+  "dcterms:description": "## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Progress Note (2026-11-16)\n- Formalized weak-isospin `T_3` into hypercharge `Y = 2(Q - I_3)` across all 7 chiral SM multiplets `(u_L, d_L, u_R, d_R, nu_L, e_L, e_R)` and unrenormalized electroweak mixing ratio `Tr(I_3^2)/(Tr(I_3^2) + Tr((Y/2)^2)) = 2/(2 + 10/3) = 3/8` in `QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean` (`weak_isospin_hypercharge_and_weinberg_3_8_certificate`) + 50-dps probe `atomicity_sp2_electroweak_and_partition_unification_probe.py` (PR `litlfred/qou#8172`, head `89a2a31a65a0d7dbf47567c813f9c48b755fae24`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## Session Intent (2026-11-23)\nClaimed by `claude/w2-h7-h8-hypercharge-zremoval-20261123` (W2: H7/H8 two-row Wedderburn pair identities, coideal Killing-norm hypercharge slope 1/2, and Z-channel Yukawa removal).\n\n\nClaimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)\n\n\n\n## Session Results (2026-11-23 — PR litlfred/qou#9216, Issue #9215)\n- **Branch:** `claude/w2-h7-h8-hypercharge-zremoval-20261123` (`b4948fad7d2` pre-registration -> `a9bdf696a8d` Lean + probe -> `e857686ddb1` witness).\n- **Lean (`QOU/QBeta/CrossNucleonPairWedderburnZRemoval.lean`):** 35 theorems, `0 sorry`, `0` custom axioms (`[propext, Classical.choice, Quot.sound]` only, `§7c` generic, zero empirical constants in `.lean`). Proves Convention-D two-row Wedderburn collapse on `H_7(q)` (`C_7 = 429`, corank `4,611`) and `H_8(q)` (`C_8 = 1,430`, corank `38,890`), quantum Schur–Weyl character decompositions, right-spectator `z_D`/`z_D_bar` factorization (`L7e`, `L8e`), inductive left-spectator weight-counting operator `L_{m+1}(q)` with `L_2(q) = (q^2+1) L_1(q) - q^2 I_2` (`L8s` vs `L7s`), all-`q` pinned pair identity `alpha_6(q) + beta_6(q) = 1` excluding pure Coulomb on Hecke insertions, split-bundle `F = V_2 (+) W_3^*` Killing norms (`Tr_F((2 T_3)^2) = 2`, `Tr_F((Y/2)^2) = 5/6`, `Tr_G(T_3^2) = 2`, `Tr_G((Y/2)^2) = 10/3`, `sin^2 theta_W^0 = 3/8`) fixing GMN slope `1/2` (`(q_u, q_d) = (2/3, -1/3)`, chiral anomaly cancellation), and separated-hadron `Z`-channel Yukawa suppression `< 10^-280` for `x >= 653`.\n- **80-dps Probe & Witness (`computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json`):** `19/19` assertions passed (`< 10^-78` agreement on `H_7(q_0)` and `H_8(q_0)` Hoefsmit character traces across `pp`, `pn`, `nn` dressings; `x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 < 10^-280`).\n- **Status:** Kept `in-progress` per Rule 13a / reviewer-separated closure discipline.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9216 (a9cd4483fe5)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fbrp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe-&gt;I3. Closes the electroweak-mixing leg of the convergence.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fbrp--wire-weak-isospin-t3-into-hypercharge-y2q-i3-and-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fbrp--wire-weak-isospin-t3-into-hypercharge-y2q-i3-and-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fbrp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-h72x/">GAP: sin²θ_W — 64 % vs 0.127 % (inconclusive); the U(1)_Y normalisation inherits open Y and N=3</a> <code>qou-h72x</code></li><li><a href="../qou-xo43/">W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 &amp; Z-Removal</a> <code>qou-xo43</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T19:10:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-10-10 — reparented under qou-20sx</h2>
+<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <code>qou-20sx</code>, the electroweak front's node, instead of directly under the epic <code>qou-8lxd</code>. Only the parent changed. Status, scope and body are untouched.</p>
+<h2>Progress Note (2026-11-16)</h2>
+<ul>
+<li>Formalized weak-isospin <code>T_3</code> into hypercharge <code>Y = 2(Q - I_3)</code> across all 7 chiral SM multiplets <code>(u_L, d_L, u_R, d_R, nu_L, e_L, e_R)</code> and unrenormalized electroweak mixing ratio <code>Tr(I_3^2)/(Tr(I_3^2) + Tr((Y/2)^2)) = 2/(2 + 10/3) = 3/8</code> in <code>QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean</code> (<code>weak_isospin_hypercharge_and_weinberg_3_8_certificate</code>) + 50-dps probe <code>atomicity_sp2_electroweak_and_partition_unification_probe.py</code> (PR <code>litlfred/qou#8172</code>, head <code>89a2a31a65a0d7dbf47567c813f9c48b755fae24</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Session Intent (2026-11-23)</h2>
+<p>Claimed by <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (W2: H7/H8 two-row Wedderburn pair identities, coideal Killing-norm hypercharge slope 1/2, and Z-channel Yukawa removal).</p>
+<p>Claimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)</p>
+<h2>Session Results (2026-11-23 — PR litlfred/qou#9216, Issue #9215)</h2>
+<ul>
+<li><strong>Branch:</strong> <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (<code>b4948fad7d2</code> pre-registration -> <code>a9bdf696a8d</code> Lean + probe -> <code>e857686ddb1</code> witness).</li>
+<li><strong>Lean (<code>QOU/QBeta/CrossNucleonPairWedderburnZRemoval.lean</code>):</strong> 35 theorems, <code>0 sorry</code>, <code>0</code> custom axioms (<code>[propext, Classical.choice, Quot.sound]</code> only, <code>§7c</code> generic, zero empirical constants in <code>.lean</code>). Proves Convention-D two-row Wedderburn collapse on <code>H_7(q)</code> (<code>C_7 = 429</code>, corank <code>4,611</code>) and <code>H_8(q)</code> (<code>C_8 = 1,430</code>, corank <code>38,890</code>), quantum Schur–Weyl character decompositions, right-spectator <code>z_D</code>/<code>z_D_bar</code> factorization (<code>L7e</code>, <code>L8e</code>), inductive left-spectator weight-counting operator <code>L_{m+1}(q)</code> with <code>L_2(q) = (q^2+1) L_1(q) - q^2 I_2</code> (<code>L8s</code> vs <code>L7s</code>), all-<code>q</code> pinned pair identity <code>alpha_6(q) + beta_6(q) = 1</code> excluding pure Coulomb on Hecke insertions, split-bundle <code>F = V_2 (+) W_3^*</code> Killing norms (<code>Tr_F((2 T_3)^2) = 2</code>, <code>Tr_F((Y/2)^2) = 5/6</code>, <code>Tr_G(T_3^2) = 2</code>, <code>Tr_G((Y/2)^2) = 10/3</code>, <code>sin^2 theta_W^0 = 3/8</code>) fixing GMN slope <code>1/2</code> (<code>(q_u, q_d) = (2/3, -1/3)</code>, chiral anomaly cancellation), and separated-hadron <code>Z</code>-channel Yukawa suppression <code>&#x3C; 10^-280</code> for <code>x >= 653</code>.</li>
+<li><strong>80-dps Probe &#x26; Witness (<code>computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json</code>):</strong> <code>19/19</code> assertions passed (<code>&#x3C; 10^-78</code> agreement on <code>H_7(q_0)</code> and <code>H_8(q_0)</code> Hoefsmit character traces across <code>pp</code>, <code>pn</code>, <code>nn</code> dressings; <code>x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 &#x3C; 10^-280</code>).</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> per Rule 13a / reviewer-separated closure discipline.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9216 (a9cd4483fe5).</p>
+
+</section>
+</body>
+</html>

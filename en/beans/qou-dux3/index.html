@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHW route: the Mobius-invariant exponent is the unique endpoint of the BFHW admissible window (qou-dux3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dux3",
+  "dcterms:title": "FHW route: the Mobius-invariant exponent is the unique endpoint of the BFHW admissible window",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T15:19:31Z",
+  "dcterms:modified": "2026-09-13T17:19:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dux3--fhw-route-the-mobius-invariant-exponent-is-the-uni.md"
+  },
+  "dcterms:description": "## RESULT: two independent criteria pin the exponent, and mine is the stronger\n\nQOU/FHWExponentWindow.lean, 7 declarations, all [propext, Classical.choice,\nQuot.sound], 0 sorryAx, lean -DautoImplicit=false -s 65536 exit 0.\n\nTHE SETUP. Bryson-Freedman-He-Wang (Bull. AMS 28 (1993) 99-103, now held at\nlibrary/arxiv-math-9301212v1/) treat the exponent -2 as A CHOICE AMONG\nCANDIDATES, verbatim:\n\n  \"there are competing candidates for the exponent = -2 ... the Newtonian\n   potential in R^3 has exponent = -1. When the exponent is strictly larger\n   than -3, finite values are obtained for smooth simple loops. Exponents\n   smaller or equal to -2 yield energies which blow up as a simple loop begins\n   to acquire a double point, thus creating an infinite energy barrier to a\n   change of topology.\"\n\nSo their two requirements bracket it: finiteness needs e > -3, the topological\nbarrier needs e <= -2. Window (-3, -2]. A CONTINUUM -- it excludes Newtonian\n-1 but admits -2.5 (bfhwWindow_not_singleton proves the window is not a point;\nneg_one_not_mem_bfhwWindow checks the encoding against their own remark).\n\nMobiusMutualChannel section 7 pins it to exactly -2.\nmobiusInvariant_rpow_exponent_eq_neg_two specialises section 7 to power laws\nand solves: d^e Mobius-invariant against arclength ==> e = -2.\n\n## 🛑 THE SHARPEST FORM IS NOT \"THEY INTERSECT\"\n\nbfhw_window_mobius_unique carries the window hypothesis and DOES NOT USE IT --\nLean flags `_hw` unused, correctly. Mobius invariance alone pins the exponent.\nSo the relation is not a joint derivation of a shared point: the conformal\ncriterion is STRICTLY STRONGER, and BFHW's window is an independent CHECK on\nit that it passes, landing on the endpoint.\n\nThat distinction is the whole epistemic value. A joint derivation would be two\nassumptions doing one job. What this is instead: one criterion determines the\nanswer, and a second, unrelated one (finiteness + an energy barrier to changing\nknot type, from the literature, not from this corpus) is consistent with it.\n\n## WHAT IS CITED AND NOT PROVED\n\nBFHWWindow is a PREDICATE ENCODING BFHW's two claims. This file does not prove\nthat e > -3 gives finiteness or that e <= -2 gives the barrier -- those are\nanalytic results of [bryson-freedman-he-wang1993]. The corpus holds the paper,\nnot a proof. Do not cite this file as establishing them.\n\n## WHAT DOES NOT TRANSFER\n\nBFHW's Theorem D, 2*pi*c([gamma]) + 4 <= E(gamma), is about the SELF energy of\na SINGLE CLOSED CURVE. qou-o6ml route 2 owns the PAIRWISE term. I checked the\npaper for a link/multi-component version: there is none -- the only hit for\n\"link|component|disjoint\" across its sections is an unrelated use of\n\"disjointness\" in a normal-fibre argument. So the crossing bound does NOT bound\nthe mutual channel, and this file does not pretend otherwise. What transfers is\nthe EXPONENT question, which is about the kernel and is shared by both channels.\n\nBEAN STAYS OPEN: the crossing bound's own route to a mutual-channel\ndiscriminator needs a link version, which the corpus does not hold.\n\n\n## 🛑 I OVER-CLAIMED WHAT BFHW SUPPLY — caught before merge, corrected in the file\n\nMy first draft said the window facts \"are analytic results of\n[bryson-freedman-he-wang1993]\". Wrong on BOTH halves, found by reading the page\naround the quote instead of the quote:\n\n1. NOT A THEOREM OF THEIRS. The passage is an UNNUMBERED REMARK sitting between\n   the statement of Theorem E and the proof of Theorem A. No proof in that\n   document.\n2. NOT THEIRS TO PROVE. It defers, verbatim: \"We refer to [O1-O3] for detailed\n   discussions.\" Those are O'Hara -- [O1] Energy of a knot (Topology 30 1991,\n   HELD), [O2] Family of energy functionals of knots (Topology Appl.), [O3]\n   Energy functionals of knots (World Scientific). [O2] and [O3] are where the\n   exponent range actually lives and the corpus holds NEITHER -- checked by\n   title across every library/*/structure.json.\n\nSo BFHWWindow encodes a claim whose proof is in no held document. That is now\nsaid in the file.\n\n## 🛑 AND THE RESULT IS NOT NEWS TO THEM\n\nThe same remark closes: \"Similarity and Mobius invariance are, OF COURSE,\nspecial to the exponent -2.\"\n\nI missed that sentence on the first read and it changes the standing of the\nresult. The statement mobiusInvariant_rpow_exponent_eq_neg_two establishes was\nregarded as evident in 1993. This file does NOT discover it.\n\nWHAT SURVIVES, and it is narrower but real:\n  - it PROVES what they assert without proof, sorry-free, from the invariance\n    hypothesis alone;\n  - it proves UNIQUENESS. BFHW say invariance is \"special to\" -2, i.e. that -2\n    HAS the property. The theorem here is that -2 is the ONLY exponent that\n    does. That direction is not in their sentence.\n\nDO NOT describe this work as showing the exponent was open, or as settling\nsomething BFHW left open. They left the MODELLING choice open among candidate\nknot energies while treating the Mobius characterisation as obvious. Different\nthings.\n\n## Provenance of the catch\n\nA sibling agent landed 8f6f0a8af8 (\"I over-claimed 'the FHW bound is now held'\n-- reading the PROOF sharpens it three ways\") correcting their own reading of\nthe same paper. Their point 3 confirms my Lean is untouched. Re-reading the\ndocument on the strength of that is what surfaced my own over-claim, which they\ncould not have caught -- #7317 did not exist when they wrote.\n\n\n## THE LINK VERSION EXISTS. I DERIVED IT, AND IT IS EMPTY ON A BRUNNIAN PAIR\n\nThe paragraph above says \"BEAN STAYS OPEN: the crossing bound's own route to a\nmutual-channel discriminator needs a link version, which the corpus does not\nhold.\" The premise is right and the conclusion drawn from it was too weak: a\nlink version does not have to be HELD, it can be DERIVED, and this one costs a\ndeterminant estimate.\n\nMobiusMutualChannel.lean section 9, 17 declarations, all [propext,\nClassical.choice, Quot.sound], 0 sorryAx; whole file 43/43,\nlean -DautoImplicit=false -s 65536 exit 0, zero warnings.\n\nTHE DERIVATION, in one line. Gauss's linking integral has |gamma_1 - gamma_2|^3\nin the denominator; |det(a,b,c)| <= |a||b||c| spends one power of that on the\nnumerator's |c|; what is left is EXACTLY the Mobius mutual integrand. Hence\n\n    4*pi*|lk(gamma_1, gamma_2)|  <=  E_mutual(gamma_1, gamma_2).\n\n  det3_sq_le / abs_det3_le           Cauchy-Schwarz against a x b, then\n                                     Lagrange's identity to drop the <a,b>^2.\n                                     Both `ring` facts; nothing imported.\n  gaussIntegrand_le_mutualIntegrand  the pointwise domination, PROVED.\n  four_pi_abs_lk_le_energy           the bound, by monotonicity of the integral.\n\nA CONSISTENCY CHECK ON SECTION 7, not a new assumption: the inverse square is\nnot put in, it FALLS OUT of that cancellation. So the kernel sections 7-8 force\nby Mobius invariance is the same kernel for which a topological lower bound\nexists.\n\n## AND IT DOES NOT REACH THE CHANNEL THE FRAMEWORK NEEDS\n\nqou-o6ml's gate for route 2 is a mutual channel NONZERO on a pairwise-unlinked\npair. Every pairwise lk of the Borromean link is 0\n(mirror_split_s3_em_functional_probe.py A3). Against that gate the bound is\nempty, and lk_bound_iff_nonneg_of_lk_zero proves the emptiness rather than\nasserting it: at lk = 0 its conclusion is EQUIVALENT to 0 <= E_mutual, which\nsection 3's innerPairEnergy_nonneg already gives with no hypotheses at all.\n\nThe failure is not specific to this bound. no_positive_uniform_mutual_lower_bound:\nNO positive constant lower-bounds the mutual pair energy, because the\nseparatedLink family realises every small positive value via section 3's own\ninnerPairEnergy_le. Scope (b) in the AGENTS.md sense, invariant cited; it\nexcludes TOPOLOGICAL lower bounds only.\n\nCONSEQUENCE FOR ROUTE 2, and this is the reusable part: the Mobius mutual\nchannel is a GEOMETRIC quantity. Any magnitude it supplies must come from a\nDERIVED CONFIGURATION, never from the pair's link type. An agent hoping the\nknot-energy literature would hand route 2 a parameter-free number off the\ntopology should stop -- the first-order bound is the one that exists, and it\nvanishes exactly where the Borromean configuration sits.\n\n## WHAT IS ASSUMED, AND THE NEGATIVE I AM CAREFUL ABOUT\n\nASSUMED: Gauss's integral formula for the linking number, carried as the\nexplicit hypothesis hgauss rather than as a class field. Monotonicity and\noddness of the integral are the other two. The pointwise domination is NOT\nassumed -- section 9b proves it.\n\nNOT CLAIMED: that this is new. I DID NOT FIND the bound in the held literature\n-- searched content/, computations/, docs/, .beans/ and library/*/sections/ +\nlibrary/*/ocr/ for \"gauss linking\", \"cross energy\", \"4 pi lk\", and a linking-\nnumber-versus-energy comparison; zero hits. That is a statement about THE\nSURFACE I SEARCHED, not about the mathematics: the argument is two classical\ninequalities and the result is very likely standard in the Mobius-energy\nliterature (the sharp non-split bound of Agol-Marques-Neves would be the place\nto look, and the corpus does not hold it). Cite this file for the DERIVATION,\nnever for priority.\n\nNOT CLAIMED: that inf E_mutual = 0 over an ISOTOPY CLASS. LinkEmbedding carries\nno isotopy data, so section 9d quantifies over the separatedLink family, not\nover configurations reachable from a fixed link. The classical fact that a\npairwise-unlinked pair is isotopic to a split link would upgrade it; it is not\nformalised here.\n\n## STATUS OF THIS BEAN\n\nBoth halves of the FHW route are now answered. The exponent question: settled,\n-2 uniquely, sections 7-8 + FHWExponentWindow.lean. The crossing-bound\nquestion: settled with a NEGATIVE, section 9. The positive target -- a derived\ngeometry for the mutual channel -- is qou-o6ml's, not this bean's. Staying\nin-progress only until the PR lands.\n\n\n\n## LANDED 2026-09-13 — PR #7317 merged as ea1220654e\n\nMerge-commit route (four merge commits on the branch; qou-md01 measures that\nrebase-merge 500s deterministically on such a branch).\n\nBoth halves of the FHW route are answered and this bean's own question is\nclosed:\n\n  the exponent question   settled, -2 uniquely, sections 7-8 of\n                          MobiusMutualChannel.lean + FHWExponentWindow.lean.\n  the crossing bound      settled with a NEGATIVE, section 9: the link version\n                          of Theorem D is derivable, and is EMPTY on a\n                          Brunnian pair.\n\nFinal verification at the merged head: MobiusMutualChannel.lean 52/52 and\nFHWExponentWindow.lean 7/7, all [propext, Classical.choice, Quot.sound], 0\nsorryAx, lean -DautoImplicit=false -s 65536 exit 0, zero warnings, against a\nshadow with all 41 cone modules rebuilt from source.\n\nWHAT IS NOT CLOSED BY THIS, and it is not this bean's: the POSITIVE target --\na derived geometry for the mutual channel. That is qou-o6ml (constraints 3 and\n3b) and, for the configuration itself, qou-ales. Completing this bean records\nthat the FHW ROUTE is worked out; it does not record that route 2 has a\nmagnitude."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-dux3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>FHW route: the Mobius-invariant exponent is the unique endpoint of the BFHW admissible window</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dux3--fhw-route-the-mobius-invariant-exponent-is-the-uni.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dux3--fhw-route-the-mobius-invariant-exponent-is-the-uni.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dux3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T15:19:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T17:19:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESULT: two independent criteria pin the exponent, and mine is the stronger</h2>
+<p>QOU/FHWExponentWindow.lean, 7 declarations, all [propext, Classical.choice,
+Quot.sound], 0 sorryAx, lean -DautoImplicit=false -s 65536 exit 0.</p>
+<p>THE SETUP. Bryson-Freedman-He-Wang (Bull. AMS 28 (1993) 99-103, now held at
+library/arxiv-math-9301212v1/) treat the exponent -2 as A CHOICE AMONG
+CANDIDATES, verbatim:</p>
+<p>"there are competing candidates for the exponent = -2 ... the Newtonian
+potential in R^3 has exponent = -1. When the exponent is strictly larger
+than -3, finite values are obtained for smooth simple loops. Exponents
+smaller or equal to -2 yield energies which blow up as a simple loop begins
+to acquire a double point, thus creating an infinite energy barrier to a
+change of topology."</p>
+<p>So their two requirements bracket it: finiteness needs e > -3, the topological
+barrier needs e &#x3C;= -2. Window (-3, -2]. A CONTINUUM -- it excludes Newtonian
+-1 but admits -2.5 (bfhwWindow_not_singleton proves the window is not a point;
+neg_one_not_mem_bfhwWindow checks the encoding against their own remark).</p>
+<p>MobiusMutualChannel section 7 pins it to exactly -2.
+mobiusInvariant_rpow_exponent_eq_neg_two specialises section 7 to power laws
+and solves: d^e Mobius-invariant against arclength ==> e = -2.</p>
+<h2>🛑 THE SHARPEST FORM IS NOT "THEY INTERSECT"</h2>
+<p>bfhw_window_mobius_unique carries the window hypothesis and DOES NOT USE IT --
+Lean flags <code>_hw</code> unused, correctly. Mobius invariance alone pins the exponent.
+So the relation is not a joint derivation of a shared point: the conformal
+criterion is STRICTLY STRONGER, and BFHW's window is an independent CHECK on
+it that it passes, landing on the endpoint.</p>
+<p>That distinction is the whole epistemic value. A joint derivation would be two
+assumptions doing one job. What this is instead: one criterion determines the
+answer, and a second, unrelated one (finiteness + an energy barrier to changing
+knot type, from the literature, not from this corpus) is consistent with it.</p>
+<h2>WHAT IS CITED AND NOT PROVED</h2>
+<p>BFHWWindow is a PREDICATE ENCODING BFHW's two claims. This file does not prove
+that e > -3 gives finiteness or that e &#x3C;= -2 gives the barrier -- those are
+analytic results of [bryson-freedman-he-wang1993]. The corpus holds the paper,
+not a proof. Do not cite this file as establishing them.</p>
+<h2>WHAT DOES NOT TRANSFER</h2>
+<p>BFHW's Theorem D, 2<em>pi</em>c([gamma]) + 4 &#x3C;= E(gamma), is about the SELF energy of
+a SINGLE CLOSED CURVE. qou-o6ml route 2 owns the PAIRWISE term. I checked the
+paper for a link/multi-component version: there is none -- the only hit for
+"link|component|disjoint" across its sections is an unrelated use of
+"disjointness" in a normal-fibre argument. So the crossing bound does NOT bound
+the mutual channel, and this file does not pretend otherwise. What transfers is
+the EXPONENT question, which is about the kernel and is shared by both channels.</p>
+<p>BEAN STAYS OPEN: the crossing bound's own route to a mutual-channel
+discriminator needs a link version, which the corpus does not hold.</p>
+<h2>🛑 I OVER-CLAIMED WHAT BFHW SUPPLY — caught before merge, corrected in the file</h2>
+<p>My first draft said the window facts "are analytic results of
+[bryson-freedman-he-wang1993]". Wrong on BOTH halves, found by reading the page
+around the quote instead of the quote:</p>
+<ol>
+<li>NOT A THEOREM OF THEIRS. The passage is an UNNUMBERED REMARK sitting between
+the statement of Theorem E and the proof of Theorem A. No proof in that
+document.</li>
+<li>NOT THEIRS TO PROVE. It defers, verbatim: "We refer to [O1-O3] for detailed
+discussions." Those are O'Hara -- [O1] Energy of a knot (Topology 30 1991,
+HELD), [O2] Family of energy functionals of knots (Topology Appl.), [O3]
+Energy functionals of knots (World Scientific). [O2] and [O3] are where the
+exponent range actually lives and the corpus holds NEITHER -- checked by
+title across every library/*/structure.json.</li>
+</ol>
+<p>So BFHWWindow encodes a claim whose proof is in no held document. That is now
+said in the file.</p>
+<h2>🛑 AND THE RESULT IS NOT NEWS TO THEM</h2>
+<p>The same remark closes: "Similarity and Mobius invariance are, OF COURSE,
+special to the exponent -2."</p>
+<p>I missed that sentence on the first read and it changes the standing of the
+result. The statement mobiusInvariant_rpow_exponent_eq_neg_two establishes was
+regarded as evident in 1993. This file does NOT discover it.</p>
+<p>WHAT SURVIVES, and it is narrower but real:</p>
+<ul>
+<li>it PROVES what they assert without proof, sorry-free, from the invariance
+hypothesis alone;</li>
+<li>it proves UNIQUENESS. BFHW say invariance is "special to" -2, i.e. that -2
+HAS the property. The theorem here is that -2 is the ONLY exponent that
+does. That direction is not in their sentence.</li>
+</ul>
+<p>DO NOT describe this work as showing the exponent was open, or as settling
+something BFHW left open. They left the MODELLING choice open among candidate
+knot energies while treating the Mobius characterisation as obvious. Different
+things.</p>
+<h2>Provenance of the catch</h2>
+<p>A sibling agent landed 8f6f0a8af8 ("I over-claimed 'the FHW bound is now held'
+-- reading the PROOF sharpens it three ways") correcting their own reading of
+the same paper. Their point 3 confirms my Lean is untouched. Re-reading the
+document on the strength of that is what surfaced my own over-claim, which they
+could not have caught -- #7317 did not exist when they wrote.</p>
+<h2>THE LINK VERSION EXISTS. I DERIVED IT, AND IT IS EMPTY ON A BRUNNIAN PAIR</h2>
+<p>The paragraph above says "BEAN STAYS OPEN: the crossing bound's own route to a
+mutual-channel discriminator needs a link version, which the corpus does not
+hold." The premise is right and the conclusion drawn from it was too weak: a
+link version does not have to be HELD, it can be DERIVED, and this one costs a
+determinant estimate.</p>
+<p>MobiusMutualChannel.lean section 9, 17 declarations, all [propext,
+Classical.choice, Quot.sound], 0 sorryAx; whole file 43/43,
+lean -DautoImplicit=false -s 65536 exit 0, zero warnings.</p>
+<p>THE DERIVATION, in one line. Gauss's linking integral has |gamma_1 - gamma_2|^3
+in the denominator; |det(a,b,c)| &#x3C;= |a||b||c| spends one power of that on the
+numerator's |c|; what is left is EXACTLY the Mobius mutual integrand. Hence</p>
+<pre><code>4*pi*|lk(gamma_1, gamma_2)|  &#x3C;=  E_mutual(gamma_1, gamma_2).
+</code></pre>
+<p>det3_sq_le / abs_det3_le           Cauchy-Schwarz against a x b, then
+Lagrange's identity to drop the &#x3C;a,b>^2.
+Both <code>ring</code> facts; nothing imported.
+gaussIntegrand_le_mutualIntegrand  the pointwise domination, PROVED.
+four_pi_abs_lk_le_energy           the bound, by monotonicity of the integral.</p>
+<p>A CONSISTENCY CHECK ON SECTION 7, not a new assumption: the inverse square is
+not put in, it FALLS OUT of that cancellation. So the kernel sections 7-8 force
+by Mobius invariance is the same kernel for which a topological lower bound
+exists.</p>
+<h2>AND IT DOES NOT REACH THE CHANNEL THE FRAMEWORK NEEDS</h2>
+<p>qou-o6ml's gate for route 2 is a mutual channel NONZERO on a pairwise-unlinked
+pair. Every pairwise lk of the Borromean link is 0
+(mirror_split_s3_em_functional_probe.py A3). Against that gate the bound is
+empty, and lk_bound_iff_nonneg_of_lk_zero proves the emptiness rather than
+asserting it: at lk = 0 its conclusion is EQUIVALENT to 0 &#x3C;= E_mutual, which
+section 3's innerPairEnergy_nonneg already gives with no hypotheses at all.</p>
+<p>The failure is not specific to this bound. no_positive_uniform_mutual_lower_bound:
+NO positive constant lower-bounds the mutual pair energy, because the
+separatedLink family realises every small positive value via section 3's own
+innerPairEnergy_le. Scope (b) in the AGENTS.md sense, invariant cited; it
+excludes TOPOLOGICAL lower bounds only.</p>
+<p>CONSEQUENCE FOR ROUTE 2, and this is the reusable part: the Mobius mutual
+channel is a GEOMETRIC quantity. Any magnitude it supplies must come from a
+DERIVED CONFIGURATION, never from the pair's link type. An agent hoping the
+knot-energy literature would hand route 2 a parameter-free number off the
+topology should stop -- the first-order bound is the one that exists, and it
+vanishes exactly where the Borromean configuration sits.</p>
+<h2>WHAT IS ASSUMED, AND THE NEGATIVE I AM CAREFUL ABOUT</h2>
+<p>ASSUMED: Gauss's integral formula for the linking number, carried as the
+explicit hypothesis hgauss rather than as a class field. Monotonicity and
+oddness of the integral are the other two. The pointwise domination is NOT
+assumed -- section 9b proves it.</p>
+<p>NOT CLAIMED: that this is new. I DID NOT FIND the bound in the held literature
+-- searched content/, computations/, docs/, .beans/ and library/<em>/sections/ +
+library/</em>/ocr/ for "gauss linking", "cross energy", "4 pi lk", and a linking-
+number-versus-energy comparison; zero hits. That is a statement about THE
+SURFACE I SEARCHED, not about the mathematics: the argument is two classical
+inequalities and the result is very likely standard in the Mobius-energy
+literature (the sharp non-split bound of Agol-Marques-Neves would be the place
+to look, and the corpus does not hold it). Cite this file for the DERIVATION,
+never for priority.</p>
+<p>NOT CLAIMED: that inf E_mutual = 0 over an ISOTOPY CLASS. LinkEmbedding carries
+no isotopy data, so section 9d quantifies over the separatedLink family, not
+over configurations reachable from a fixed link. The classical fact that a
+pairwise-unlinked pair is isotopic to a split link would upgrade it; it is not
+formalised here.</p>
+<h2>STATUS OF THIS BEAN</h2>
+<p>Both halves of the FHW route are now answered. The exponent question: settled,
+-2 uniquely, sections 7-8 + FHWExponentWindow.lean. The crossing-bound
+question: settled with a NEGATIVE, section 9. The positive target -- a derived
+geometry for the mutual channel -- is qou-o6ml's, not this bean's. Staying
+in-progress only until the PR lands.</p>
+<h2>LANDED 2026-09-13 — PR #7317 merged as ea1220654e</h2>
+<p>Merge-commit route (four merge commits on the branch; qou-md01 measures that
+rebase-merge 500s deterministically on such a branch).</p>
+<p>Both halves of the FHW route are answered and this bean's own question is
+closed:</p>
+<p>the exponent question   settled, -2 uniquely, sections 7-8 of
+MobiusMutualChannel.lean + FHWExponentWindow.lean.
+the crossing bound      settled with a NEGATIVE, section 9: the link version
+of Theorem D is derivable, and is EMPTY on a
+Brunnian pair.</p>
+<p>Final verification at the merged head: MobiusMutualChannel.lean 52/52 and
+FHWExponentWindow.lean 7/7, all [propext, Classical.choice, Quot.sound], 0
+sorryAx, lean -DautoImplicit=false -s 65536 exit 0, zero warnings, against a
+shadow with all 41 cone modules rebuilt from source.</p>
+<p>WHAT IS NOT CLOSED BY THIS, and it is not this bean's: the POSITIVE target --
+a derived geometry for the mutual channel. That is qou-o6ml (constraints 3 and
+3b) and, for the configuration itself, qou-ales. Completing this bean records
+that the FHW ROUTE is worked out; it does not record that route 2 has a
+magnitude.</p>
+
+</section>
+</body>
+</html>

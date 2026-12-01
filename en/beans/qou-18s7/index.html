@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the six S-polynomial computations against the concrete q-Serre rules: discharge or refute qSerre_is_gs_basis (qou-18s7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-18s7",
+  "dcterms:title": "Run the six S-polynomial computations against the concrete q-Serre rules: discharge or refute qSerre_is_gs_basis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T11:58:04Z",
+  "dcterms:modified": "2026-08-10T12:09:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-18s7--run-the-six-s-polynomial-computations-against-the.md"
+  },
+  "dcterms:description": "---\n\n## 2026-08-10 — done: the five-rule system is NOT a GS basis\n\n`qSerre_is_gs_basis` was false of the five explicit rules. Producer:\n[`computations/qserre_gs_basis_check.py`](../computations/qserre_gs_basis_check.py)\n→ `qserre-gs-basis-check.witness.json`. Exact arithmetic over `ℚ(q)`.\n\n### The docstring's overlap list was wrong\n\nIt named six \"S-polynomial computations\". Three of them — `(1,3)`, `(1,4)`,\n`(3,4)` — are **not ambiguities at all**: those pairs share a *first* letter,\nand an overlap needs a proper **suffix** of one leading word to equal a proper\n**prefix** of the other. It also recorded `(2,3)` as \"no overlap\", and `(2,3)`\nis one of the two that **fail**.\n\n### What the check actually finds\n\n**Five-rule system: 5 ambiguities, 2 unresolved** — both decisive, each pair of\nreducts genuinely irreducible (so this is non-confluence, not a strategy\nartifact):\n\n| ambiguity | word | one way | the other |\n|---|---|---|---|\n| R2/R3 | `K⁻¹ K E_+` | `E_+` | `q²·K⁻¹ E_+ K` |\n| R2/R4 | `K⁻¹ K E_-` | `E_-` | `q⁻²·K⁻¹ E_- K` |\n\nSame gap twice: nothing rewrites `K⁻¹` past `E_±`, so `K⁻¹ E_± K` is stuck.\nBoth are true identities in `U_q(sl₂)` (`E_+ = q²K⁻¹E_+K` follows from\n`KE_+ = q²E_+K`), so the algebra is fine — the *presentation* was incomplete.\n\n**Seven-rule system** (adding `K⁻¹E_+ → q⁻²E_+K⁻¹`, `K⁻¹E_- → q²E_-K⁻¹`):\n**8 ambiguities, all resolve.**\n\n### Landed\n\n* the two missing rules, with `qSerre_lm_6/7` and monicity proved;\n* `SU2Gen.rank` corrected **again** — the new rules impose\n  `rank K_inv > rank E_+` and `rank K_inv > rank E_-`, which the qou-ix9e\n  ranking violated. Now `E_- < E_+ < K_inv < K`, satisfying all five\n  orientation constraints, each checked by a `qSerre_lm_*` theorem;\n* the axiom's overlap analysis replaced with the computed one, and the axiom\n  restated of the seven-rule system.\n\n### Status of `qSerre_is_gs_basis` now\n\nStill an axiom, but its content changed: it is now a claim about the\n**completed** system, and the critical-pair check **passes**. That is\nverified-but-not-formalised — better than the unverified state qou-ix9e left it\nin, worse than a theorem. Formalising the eight resolutions removes it.\n\n### Tally\n\nFour claims in this file examined by making them checkable; **three were false**\n(`normal_form_exists`, `pbw_monomials_are_normal_forms`, `qSerre_is_gs_basis`),\nplus two ranking errors. The pattern is consistent: every one of them was\nprotected by opacity, and failed as soon as something could check it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-18s7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Run the six S-polynomial computations against the concrete q-Serre rules: discharge or refute qSerre_is_gs_basis</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-18s7--run-the-six-s-polynomial-computations-against-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-18s7--run-the-six-s-polynomial-computations-against-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-18s7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T11:58:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T12:09:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<hr>
+<h2>2026-08-10 — done: the five-rule system is NOT a GS basis</h2>
+<p><code>qSerre_is_gs_basis</code> was false of the five explicit rules. Producer:
+<a href="../computations/qserre_gs_basis_check.py"><code>computations/qserre_gs_basis_check.py</code></a>
+→ <code>qserre-gs-basis-check.witness.json</code>. Exact arithmetic over <code>ℚ(q)</code>.</p>
+<h3>The docstring's overlap list was wrong</h3>
+<p>It named six "S-polynomial computations". Three of them — <code>(1,3)</code>, <code>(1,4)</code>,
+<code>(3,4)</code> — are <strong>not ambiguities at all</strong>: those pairs share a <em>first</em> letter,
+and an overlap needs a proper <strong>suffix</strong> of one leading word to equal a proper
+<strong>prefix</strong> of the other. It also recorded <code>(2,3)</code> as "no overlap", and <code>(2,3)</code>
+is one of the two that <strong>fail</strong>.</p>
+<h3>What the check actually finds</h3>
+<p><strong>Five-rule system: 5 ambiguities, 2 unresolved</strong> — both decisive, each pair of
+reducts genuinely irreducible (so this is non-confluence, not a strategy
+artifact):</p>
+<table>
+<thead>
+<tr>
+<th>ambiguity</th>
+<th>word</th>
+<th>one way</th>
+<th>the other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2/R3</td>
+<td><code>K⁻¹ K E_+</code></td>
+<td><code>E_+</code></td>
+<td><code>q²·K⁻¹ E_+ K</code></td>
+</tr>
+<tr>
+<td>R2/R4</td>
+<td><code>K⁻¹ K E_-</code></td>
+<td><code>E_-</code></td>
+<td><code>q⁻²·K⁻¹ E_- K</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same gap twice: nothing rewrites <code>K⁻¹</code> past <code>E_±</code>, so <code>K⁻¹ E_± K</code> is stuck.
+Both are true identities in <code>U_q(sl₂)</code> (<code>E_+ = q²K⁻¹E_+K</code> follows from
+<code>KE_+ = q²E_+K</code>), so the algebra is fine — the <em>presentation</em> was incomplete.</p>
+<p><strong>Seven-rule system</strong> (adding <code>K⁻¹E_+ → q⁻²E_+K⁻¹</code>, <code>K⁻¹E_- → q²E_-K⁻¹</code>):
+<strong>8 ambiguities, all resolve.</strong></p>
+<h3>Landed</h3>
+<ul>
+<li>the two missing rules, with <code>qSerre_lm_6/7</code> and monicity proved;</li>
+<li><code>SU2Gen.rank</code> corrected <strong>again</strong> — the new rules impose
+<code>rank K_inv > rank E_+</code> and <code>rank K_inv > rank E_-</code>, which the qou-ix9e
+ranking violated. Now <code>E_- &#x3C; E_+ &#x3C; K_inv &#x3C; K</code>, satisfying all five
+orientation constraints, each checked by a <code>qSerre_lm_*</code> theorem;</li>
+<li>the axiom's overlap analysis replaced with the computed one, and the axiom
+restated of the seven-rule system.</li>
+</ul>
+<h3>Status of <code>qSerre_is_gs_basis</code> now</h3>
+<p>Still an axiom, but its content changed: it is now a claim about the
+<strong>completed</strong> system, and the critical-pair check <strong>passes</strong>. That is
+verified-but-not-formalised — better than the unverified state qou-ix9e left it
+in, worse than a theorem. Formalising the eight resolutions removes it.</p>
+<h3>Tally</h3>
+<p>Four claims in this file examined by making them checkable; <strong>three were false</strong>
+(<code>normal_form_exists</code>, <code>pbw_monomials_are_normal_forms</code>, <code>qSerre_is_gs_basis</code>),
+plus two ranking errors. The pattern is consistent: every one of them was
+protected by opacity, and failed as soon as something could check it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the muon anchor-defining witness is 0.85 ppb stale — CODATA-2018 value baked in; blocks the C-&gt;D witness migrations (qou-58sa)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-58sa",
+  "dcterms:title": "GAP: the muon anchor-defining witness is 0.85 ppb stale — CODATA-2018 value baked in; blocks the C->D witness migrations",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T17:20:31Z",
+  "dcterms:modified": "2026-10-04T15:20:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-58sa--gap-the-muon-anchor-defining-witness-is-085-ppb-st.md"
+  },
+  "dcterms:description": "Found while starting the B4 half of the convention-C excision (`qou-cds1`,\nPR #5565), which needs producers re-run and their witnesses diffed. The first\nre-run did not reproduce its committed witness, and the cause is not the\nconvention and not my container.\n\n## The measurement\n\n`qbeta_h_frame_rungs_probe.py`, source UNMODIFIED, re-run on current main:\n4 mathematical fields move, all of them the **muon** anchor row (the proton row\nis stable):\n\n    anchors[muon].q   committed 1.10997859555418057528159407960950937799328...\n                      fresh     1.10997859564273904668179512938000175270006...\n\nRuled out, by testing rather than assuming:\n  * sympy version — the drift is identical under 1.12 and 1.14.0\n  * mpmath / clarabel — installed 1.4.1 + 0.11.1 to match the witness's own\n    `environment` block exactly; drift unchanged\n  * my container generally — the proton anchor reproduces byte-identically\n\n## The cause\n\n`q_muon_at()` does not read a pin. It COMPUTES\n\n    q = 1 / (1 - sqrt(Vol(4_1) / (m_mu/m_e)))\n\n`Vol(4_1)` is fine (`vol_4_1_at(50)` equals `2*Cl_2(pi/3)` exactly). The moved\ninput is the mass ratio, changed by main's `98acdf5024` (2026-08-19),\n\"fix(codata): read the two substrate mass ratios from the table, not literals\".\nThat commit's own diff says it:\n\n    MASS_RATIO_MU_E  206.7682830  ->  206.7682827\n\ni.e. a hand-typed **CODATA-2018** literal was sitting under a \"CODATA 2022\"\ncomment, 1.451 ppb off, and was corrected. **The fix is right.**\n\n## The consequence, which the fix did not carry through\n\nInverting the closed form at the anchor witness's own recorded q gives the ratio\nit was built from:\n\n    m_mu/m_e implied by q-pinning-50-digit.witness.json = 206.76828298931504382\n    m_mu/m_e in constants now                           = 206.7682827\n\nSo `computations/q-pinning-50-digit.witness.json` — the ANCHOR-DEFINING file,\nwhose 50-digit string is quoted verbatim in AGENTS.md as the canonical muon pin\n— still encodes the CODATA-2018-derived value. It disagrees with the closed form\nthat defines it by **~0.85 ppb**.\n\nThe commit note \"Nothing physical moved\" is right about the constant and wrong\nabout the corpus: every muon-anchored derived quantity moved with it, including\nthe anchor's own self-consistency.\n\n## Why this is NOT mine to fix\n\nAGENTS.md rule 1: `q-pinning-50-digit.witness.json` is anchor-DEFINING. Re-pinning\nit redefines what \"muon\" means corpus-wide — the failure mode that produced 262\n`Q0_FLIP`s and hard-failed every `ideal_muon` producer. `q0_repin_sweep.py`\nexcludes it by name and that exclusion must stay. This needs the owner, or the\nbranch that owns the CODATA arc (`qou-7ot6`), not a drive-by re-pin.\n\n## Why it BLOCKS the excision\n\nThe B4/B4t class of `qou-cds1` is 19 sites, each requiring: migrate C->D, re-run\nthe producer, diff the witness, justify the value change. With the muon anchor\n0.85 ppb off its own definition, every muon-anchored producer moves for TWO\nreasons at once and the diff cannot attribute them. That is the straddle\nAGENTS.md forbids inside a single quantity, one level up.\n\nSequencing: settle this, then do the B4 migrations. Proton-anchored producers in\nthe B4 set are unaffected and could go first if the anchor fix is slow.\n\n## Also worth checking (not done here)\n\nThe q0-anchor consistency audit's `check_reference_integrity` guard keys on\n`_EXPECTED_PREFIX = {\"muon\": \"1.109978595557\", ...}`. The live `q_muon_at()` is\n`1.109978595642...`, which does NOT carry that prefix. Whether the audit\ncurrently flags this, or only checks the witness against itself, was not\nverified.\n\n\n---\n\n## Follow-on 2026-08-23: the blocker is WIDER than the muon anchor\n\nTried to proceed on the PROTON-anchored B4 sites, which qou-58sa does not\naffect. They are blocked too, for a different reason.\n\nBaseline check (does the producer reproduce its committed witness BEFORE any\nedit?) on the four proton-anchored candidates:\n\n  alpha_blend_tower.py            exit 0, 17 witness fields move\n  alpha_high_precision.py         exit 1 — \"no sign change in bracket\",\n                                  ALREADY BROKEN on main, before any edit\n  convergence_safe_vhat_tower.py  exit 0, 1 field moves at the ~40th digit\n  substrate/hecke_core_symbolic.py  library, no witness of its own\n\nThe 17 fields are last-digit float repr differences and the witness names the\ncause itself: `engineVersion: mpmath 1.3.0`. The container had 1.4.1 — which I\nhad installed deliberately, because `qbeta-h-frame-rungs.witness.json` records\n`mpmath: 1.4.1` in ITS environment block and would not reproduce under 1.3.0.\n\n**Matching one witness's environment un-matches another's.** Measured across all\n2726 committed witnesses (`computations/audits/witness_environment_split_audit.py`):\n\n    mpmath 1.3.0        1159\n    mpmath 1.4.1         818\n    (none recorded)      738\n    + 5 junk values (0.0.0, \"mpmath\", \"numpy\", 3.3.2, \"mpmath50dps/f64-chi\")\n\n**No single container reproduces the corpus.** Any workflow that re-runs a\nproducer and diffs against the committed witness — witness-staleness triage, the\nq0 re-pin sweep, this convention migration, the scriptHash drain — mixes a real\nchange with a version artifact, at the same magnitude as a genuine last-digit\nmove.\n\nEnvironment restored to as-found (sympy 1.14.0, mpmath 1.3.0) so this container\nmatches the majority class rather than my ad-hoc choice.\n\n**Consequence for the excision.** The B4/B4t class (19 of the 46 sites) is\nblocked on TWO independent infrastructure facts, neither of which is the\nconvention:\n  1. the muon anchor is 0.85 ppb off its own definition (this bean), and\n  2. the corpus has no single reproducible environment (above).\nPlus at least one candidate producer is simply red on main.\n\nNot a reason to stop excising C — a reason to sequence it behind these. The B3\nclass (23 sites) must be left alone regardless, and B2 needs the ladder\nre-derivation, so with B4 blocked the *entire* 46-site surface is currently\ngated on something other than the convention decision.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-tekx` (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 2 main commits\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-58sa/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the muon anchor-defining witness is 0.85 ppb stale — CODATA-2018 value baked in; blocks the C-&gt;D witness migrations</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-58sa--gap-the-muon-anchor-defining-witness-is-085-ppb-st.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-58sa--gap-the-muon-anchor-defining-witness-is-085-ppb-st.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-58sa</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T17:20:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:20:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while starting the B4 half of the convention-C excision (<code>qou-cds1</code>,
+PR #5565), which needs producers re-run and their witnesses diffed. The first
+re-run did not reproduce its committed witness, and the cause is not the
+convention and not my container.</p>
+<h2>The measurement</h2>
+<p><code>qbeta_h_frame_rungs_probe.py</code>, source UNMODIFIED, re-run on current main:
+4 mathematical fields move, all of them the <strong>muon</strong> anchor row (the proton row
+is stable):</p>
+<pre><code>anchors[muon].q   committed 1.10997859555418057528159407960950937799328...
+                  fresh     1.10997859564273904668179512938000175270006...
+</code></pre>
+<p>Ruled out, by testing rather than assuming:</p>
+<ul>
+<li>sympy version — the drift is identical under 1.12 and 1.14.0</li>
+<li>mpmath / clarabel — installed 1.4.1 + 0.11.1 to match the witness's own
+<code>environment</code> block exactly; drift unchanged</li>
+<li>my container generally — the proton anchor reproduces byte-identically</li>
+</ul>
+<h2>The cause</h2>
+<p><code>q_muon_at()</code> does not read a pin. It COMPUTES</p>
+<pre><code>q = 1 / (1 - sqrt(Vol(4_1) / (m_mu/m_e)))
+</code></pre>
+<p><code>Vol(4_1)</code> is fine (<code>vol_4_1_at(50)</code> equals <code>2*Cl_2(pi/3)</code> exactly). The moved
+input is the mass ratio, changed by main's <code>98acdf5024</code> (2026-08-19),
+"fix(codata): read the two substrate mass ratios from the table, not literals".
+That commit's own diff says it:</p>
+<pre><code>MASS_RATIO_MU_E  206.7682830  ->  206.7682827
+</code></pre>
+<p>i.e. a hand-typed <strong>CODATA-2018</strong> literal was sitting under a "CODATA 2022"
+comment, 1.451 ppb off, and was corrected. <strong>The fix is right.</strong></p>
+<h2>The consequence, which the fix did not carry through</h2>
+<p>Inverting the closed form at the anchor witness's own recorded q gives the ratio
+it was built from:</p>
+<pre><code>m_mu/m_e implied by q-pinning-50-digit.witness.json = 206.76828298931504382
+m_mu/m_e in constants now                           = 206.7682827
+</code></pre>
+<p>So <code>computations/q-pinning-50-digit.witness.json</code> — the ANCHOR-DEFINING file,
+whose 50-digit string is quoted verbatim in AGENTS.md as the canonical muon pin
+— still encodes the CODATA-2018-derived value. It disagrees with the closed form
+that defines it by <strong>~0.85 ppb</strong>.</p>
+<p>The commit note "Nothing physical moved" is right about the constant and wrong
+about the corpus: every muon-anchored derived quantity moved with it, including
+the anchor's own self-consistency.</p>
+<h2>Why this is NOT mine to fix</h2>
+<p>AGENTS.md rule 1: <code>q-pinning-50-digit.witness.json</code> is anchor-DEFINING. Re-pinning
+it redefines what "muon" means corpus-wide — the failure mode that produced 262
+<code>Q0_FLIP</code>s and hard-failed every <code>ideal_muon</code> producer. <code>q0_repin_sweep.py</code>
+excludes it by name and that exclusion must stay. This needs the owner, or the
+branch that owns the CODATA arc (<code>qou-7ot6</code>), not a drive-by re-pin.</p>
+<h2>Why it BLOCKS the excision</h2>
+<p>The B4/B4t class of <code>qou-cds1</code> is 19 sites, each requiring: migrate C->D, re-run
+the producer, diff the witness, justify the value change. With the muon anchor
+0.85 ppb off its own definition, every muon-anchored producer moves for TWO
+reasons at once and the diff cannot attribute them. That is the straddle
+AGENTS.md forbids inside a single quantity, one level up.</p>
+<p>Sequencing: settle this, then do the B4 migrations. Proton-anchored producers in
+the B4 set are unaffected and could go first if the anchor fix is slow.</p>
+<h2>Also worth checking (not done here)</h2>
+<p>The q0-anchor consistency audit's <code>check_reference_integrity</code> guard keys on
+<code>_EXPECTED_PREFIX = {"muon": "1.109978595557", ...}</code>. The live <code>q_muon_at()</code> is
+<code>1.109978595642...</code>, which does NOT carry that prefix. Whether the audit
+currently flags this, or only checks the witness against itself, was not
+verified.</p>
+<hr>
+<h2>Follow-on 2026-08-23: the blocker is WIDER than the muon anchor</h2>
+<p>Tried to proceed on the PROTON-anchored B4 sites, which qou-58sa does not
+affect. They are blocked too, for a different reason.</p>
+<p>Baseline check (does the producer reproduce its committed witness BEFORE any
+edit?) on the four proton-anchored candidates:</p>
+<p>alpha_blend_tower.py            exit 0, 17 witness fields move
+alpha_high_precision.py         exit 1 — "no sign change in bracket",
+ALREADY BROKEN on main, before any edit
+convergence_safe_vhat_tower.py  exit 0, 1 field moves at the ~40th digit
+substrate/hecke_core_symbolic.py  library, no witness of its own</p>
+<p>The 17 fields are last-digit float repr differences and the witness names the
+cause itself: <code>engineVersion: mpmath 1.3.0</code>. The container had 1.4.1 — which I
+had installed deliberately, because <code>qbeta-h-frame-rungs.witness.json</code> records
+<code>mpmath: 1.4.1</code> in ITS environment block and would not reproduce under 1.3.0.</p>
+<p><strong>Matching one witness's environment un-matches another's.</strong> Measured across all
+2726 committed witnesses (<code>computations/audits/witness_environment_split_audit.py</code>):</p>
+<pre><code>mpmath 1.3.0        1159
+mpmath 1.4.1         818
+(none recorded)      738
++ 5 junk values (0.0.0, "mpmath", "numpy", 3.3.2, "mpmath50dps/f64-chi")
+</code></pre>
+<p><strong>No single container reproduces the corpus.</strong> Any workflow that re-runs a
+producer and diffs against the committed witness — witness-staleness triage, the
+q0 re-pin sweep, this convention migration, the scriptHash drain — mixes a real
+change with a version artifact, at the same magnitude as a genuine last-digit
+move.</p>
+<p>Environment restored to as-found (sympy 1.14.0, mpmath 1.3.0) so this container
+matches the majority class rather than my ad-hoc choice.</p>
+<p><strong>Consequence for the excision.</strong> The B4/B4t class (19 of the 46 sites) is
+blocked on TWO independent infrastructure facts, neither of which is the
+convention:</p>
+<ol>
+<li>the muon anchor is 0.85 ppb off its own definition (this bean), and</li>
+<li>the corpus has no single reproducible environment (above).
+Plus at least one candidate producer is simply red on main.</li>
+</ol>
+<p>Not a reason to stop excising C — a reason to sequence it behind these. The B3
+class (23 sites) must be left alone regardless, and B2 needs the ladder
+re-derivation, so with B4 blocked the <em>entire</em> 46-site surface is currently
+gated on something other than the convention decision.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-tekx</code> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 2 main commits
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

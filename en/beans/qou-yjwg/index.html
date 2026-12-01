@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front 2: Route A via non-symmetric reconstruction — what is the Lentner-Mombelli Hopf algebra of a QOU (qou-yjwg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yjwg",
+  "dcterms:title": "Front 2: Route A via non-symmetric reconstruction — what is the Lentner-Mombelli Hopf algebra of a QOU",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:37:53Z",
+  "dcterms:modified": "2026-09-03T16:15:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-icj2/",
+    "dcterms:identifier": "qou-icj2",
+    "dcterms:title": "Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yjwg--front-2-route-a-via-non-symmetric-reconstruction-w.md"
+  },
+  "dcterms:description": "## RESULT 2026-09-03 (PR #6458) — the T3g question is answered YES, and it is the wrong question\n\nAudit: docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md\nLean:  QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean (12 decls, sorry-free)\nProbe: computations/probes/fibre_functor_dimension_not_categorical_probe.py (exact)\n\n- The 2026-08-25 re-posing (\"what is the Lentner-Mombelli Hopf algebra in C?\")\n  applied the reconstruction for a braided TARGET. QOU's tau lands in R-Mod\n  (symmetric), so the classical braided-SOURCE reconstruction applies, and the\n  corpus already ran it: ex:tannaka-krein-su2 gives H = O_q(SU(2)).\n- Fibre functors on Rep(SL_q(2)) are CLASSIFIED (Bichon 2003, B(E) for\n  tr(E^-1 E^t) = -q - 1/q; Etingof-Ostrik 2004). They exist at every n >= 2 and\n  are real at q0 (n = 3: b = -2.6308 or -0.3801, exact roots in the probe).\n- They change dim tau'(V) and NOTHING else: V^{x3} = 21 + 3 + 3 at n = 3, never\n  10 + 8 + 8 + 1. The singlet is absent from V^{x3} by Clebsch-Gordan parity\n  (Lean: zero_not_mem_cgSpins_three, no_one_dimensional_summand_of_cube).\n- Scope-(b) exclusion of the fibre-functor route; invariant = CG parity. NOT an\n  exclusion of the eightfold way: the missing object is in the CATEGORY\n  (Lambda^3 W != 0), which axiom 5 forbids for the fundamental.\n- Bib: bichon2003, etingof-ostrik2004 added UNVERIFIED (egress blocked).\nStatus: this bean's question is closed; the honest successor is an owner-level\nquestion about axiom 5 / a second fundamental, not a fibre-functor search.\n\nCompleted 2026-09-03: PR #6458 rebase-merged to main at bf97976176."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-yjwg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Front 2: Route A via non-symmetric reconstruction — what is the Lentner-Mombelli Hopf algebra of a QOU</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yjwg--front-2-route-a-via-non-symmetric-reconstruction-w.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-yjwg--front-2-route-a-via-non-symmetric-reconstruction-w.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-yjwg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-icj2/">Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)</a> <code>qou-icj2</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:37:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T16:15:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESULT 2026-09-03 (PR #6458) — the T3g question is answered YES, and it is the wrong question</h2>
+<p>Audit: docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md
+Lean:  QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean (12 decls, sorry-free)
+Probe: computations/probes/fibre_functor_dimension_not_categorical_probe.py (exact)</p>
+<ul>
+<li>The 2026-08-25 re-posing ("what is the Lentner-Mombelli Hopf algebra in C?")
+applied the reconstruction for a braided TARGET. QOU's tau lands in R-Mod
+(symmetric), so the classical braided-SOURCE reconstruction applies, and the
+corpus already ran it: ex:tannaka-krein-su2 gives H = O_q(SU(2)).</li>
+<li>Fibre functors on Rep(SL_q(2)) are CLASSIFIED (Bichon 2003, B(E) for
+tr(E^-1 E^t) = -q - 1/q; Etingof-Ostrik 2004). They exist at every n >= 2 and
+are real at q0 (n = 3: b = -2.6308 or -0.3801, exact roots in the probe).</li>
+<li>They change dim tau'(V) and NOTHING else: V^{x3} = 21 + 3 + 3 at n = 3, never
+10 + 8 + 8 + 1. The singlet is absent from V^{x3} by Clebsch-Gordan parity
+(Lean: zero_not_mem_cgSpins_three, no_one_dimensional_summand_of_cube).</li>
+<li>Scope-(b) exclusion of the fibre-functor route; invariant = CG parity. NOT an
+exclusion of the eightfold way: the missing object is in the CATEGORY
+(Lambda^3 W != 0), which axiom 5 forbids for the fundamental.</li>
+<li>Bib: bichon2003, etingof-ostrik2004 added UNVERIFIED (egress blocked).
+Status: this bean's question is closed; the honest successor is an owner-level
+question about axiom 5 / a second fundamental, not a fibre-functor search.</li>
+</ul>
+<p>Completed 2026-09-03: PR #6458 rebase-merged to main at bf97976176.</p>
+
+</section>
+</body>
+</html>

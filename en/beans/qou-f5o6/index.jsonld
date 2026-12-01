@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f5o6",
+  "dcterms:title": "Close the basin hypothesis: quadratic_basin_invariant (GP4's mechanism, layer-agnostic) + composed eventual_regularity_quadratic — the named hypothesis of eventually_in_basin discharged by proof [epic qou-a3n3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:17:11Z",
+  "dcterms:modified": "2026-08-15T00:18:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f5o6--close-the-basin-hypothesis-quadratic-basin-invaria.md"
+  },
+  "dcterms:description": ""
+}

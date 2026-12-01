@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n975",
+  "dcterms:title": "DEFECT: three arities for the obstruction specializations (RH/NS/BSD=3, +P-NP=4, millennium table=6) in adjacent blocks",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:03:38Z",
+  "dcterms:modified": "2026-08-15T15:23:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n975--defect-three-arities-for-the-obstruction-specializ.md"
+  },
+  "dcterms:description": ""
+}

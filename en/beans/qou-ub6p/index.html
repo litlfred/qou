@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W2 part 3: re-extract φ_odd with engine 3-loop transseries (c₁..c₃ from qbeta-g3-5two-deformed-loops witness) — replaces the flawed c1_printed input (qou-ub6p)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ub6p",
+  "dcterms:title": "W2 part 3: re-extract φ_odd with engine 3-loop transseries (c₁..c₃ from qbeta-g3-5two-deformed-loops witness) — replaces the flawed c1_printed input",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T20:44:55Z",
+  "dcterms:modified": "2026-09-08T04:15:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-yaz3/",
+    "dcterms:identifier": "qou-yaz3",
+    "dcterms:title": "Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ub6p--w2-part-3-re-extract-%CF%86-odd-with-engine-3-loop-tra.md"
+  },
+  "dcterms:description": "---\n\n## CLOSED 2026-09-08 — the re-extraction RAN, a month after this bean was queued, and it returned a decisive structural negative\n\nThis bean asked for one thing: *\"re-extract φ_odd with engine 3-loop transseries\n(c₁..c₃ from `qbeta-g3-5two-deformed-loops` witness) — replaces the flawed\n`c1_printed` input\"*. That is done.\n\n**The artifact:** `computations/probes/qbeta_g3_5two_phiodd_engine_reextraction.py`\n→ `qbeta-g3-5two-phiodd-engine-reextraction.witness.json`, computed\n**2026-08-30**. Its docstring names this bean's task verbatim — *\"W2 part 3: the\nφ_odd re-extraction with the ENGINE 3-loop transseries (replacing the superseded\n`c1_printed` transcription per the #4161 finding)\"* — and delivers all three\nupgrades the design called for: U1 exact 3-loop per-saddle models (truncation\nO(ħ²) → O(ħ⁴)), U2 sector-constancy sweep as sheet-certification *and* error bar,\nU3 rank-3 solve closing the σ₁ leak.\n\n### The outcome is a NEGATIVE, and it is the useful kind\n\nThe probe's own framing was *\"EITHER outcome is decisive\"*. It got the second\none, and located the cause rather than merely reporting a failure:\n\n    gates: held_out False | conjugation False | constancy False\n    conjugation_dev 5027.75 | arg spread q/bar 4.14 / 5.47\n    phi_odd = -1.507 with sweep_spread 7.60   ← i.e. no value at all\n\n**Verdict, quoted:** *\"THE SUBSTRATE IS A TRANSSERIES-RESONANT POINT AND\nFINITE-RANK EXTRACTION IS STRUCTURALLY INADEQUATE THERE.\"* On the imaginary-τ ray\n`|x̃| = 1` identically (`Re(u/τ) = 0`), so the GGM (13)-(14) ℓ-tower is\nnon-decaying; **at the substrate point `x̃ = e^{−4πi} = 1` EXACTLY**, so the whole\nℓ-tower degenerates onto the bare saddle exponents — the same coincidence lattice\nas the 2c-2 0/0 node and the W1 pole-family swap. The drifting pseudo-amplitudes\nare the tower aliasing into finite rank. Tilting the ray (θ = 0.1..0.35) suppresses\nthe tower but explodes the magnitude hierarchy (|a₂| ~ 1e20). All recorded.\n\n**Its most consequential output is retroactive:** the #3987 preliminary\n`φ_odd = −0.004145` was extracted **at** the resonance with a 2-term model *and*\nthe superseded (238) transcription, so it *\"cannot be a derived σ-pair amplitude\nphase\"*. That is precisely what this bean suspected of the `c1_printed` input,\nconfirmed from a direction the bean did not anticipate.\n\n**No φ_odd value is claimed. No fit; no c_k wired.** Scope-(a), method-level.\n\n### The open question is NOT closed by this — where it went\n\nClosing this bean closes the *task*, not the physics. The verdict names the two\nlive routes and neither is here: (2) a derived on-ray σ-pair φ_odd needs the\ndegenerate ℓ-tower **resummed** (the deformed M-dictionary lateral machinery), not\nbetter finite-rank numerics; (3) the near-term derived-grade route to the 5₂\nbar-odd datum is the **Masbaum cyclotomic face** (the exact Laurent-polynomial\n`C_(5₂,n)` has landed) rather than state-integral amplitudes at the resonant point.\n\n### Why the tracker matched the wrong commit\n\n`bean-completion-candidates.py` flagged this on `1c4d35d2db7`, *\"chore(beans): W2\ncomplete (qou-3ndf, landed #4149+#4161); queue W2 part 3 — φ_odd re-extraction\"*.\nThat is cause 2 in the tool's own taxonomy — the verb \"complete\" governs\n**qou-3ndf**, and the clause naming *this* bean is the one that CREATED it. The\nmatch was a false positive; the bean turned out closeable anyway, on evidence\nfrom a month later that the matcher never saw. Worth recording: a cause-2 flag\nis a reason to distrust the match, not a reason to skip the read."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ub6p/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W2 part 3: re-extract φ_odd with engine 3-loop transseries (c₁..c₃ from qbeta-g3-5two-deformed-loops witness) — replaces the flawed c1_printed input</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ub6p--w2-part-3-re-extract-%CF%86-odd-with-engine-3-loop-tra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ub6p--w2-part-3-re-extract-%CF%86-odd-with-engine-3-loop-tra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ub6p</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-yaz3/">Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue</a> <code>qou-yaz3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T20:44:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T04:15:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<hr>
+<h2>CLOSED 2026-09-08 — the re-extraction RAN, a month after this bean was queued, and it returned a decisive structural negative</h2>
+<p>This bean asked for one thing: <em>"re-extract φ_odd with engine 3-loop transseries
+(c₁..c₃ from <code>qbeta-g3-5two-deformed-loops</code> witness) — replaces the flawed
+<code>c1_printed</code> input"</em>. That is done.</p>
+<p><strong>The artifact:</strong> <code>computations/probes/qbeta_g3_5two_phiodd_engine_reextraction.py</code>
+→ <code>qbeta-g3-5two-phiodd-engine-reextraction.witness.json</code>, computed
+<strong>2026-08-30</strong>. Its docstring names this bean's task verbatim — <em>"W2 part 3: the
+φ_odd re-extraction with the ENGINE 3-loop transseries (replacing the superseded
+<code>c1_printed</code> transcription per the #4161 finding)"</em> — and delivers all three
+upgrades the design called for: U1 exact 3-loop per-saddle models (truncation
+O(ħ²) → O(ħ⁴)), U2 sector-constancy sweep as sheet-certification <em>and</em> error bar,
+U3 rank-3 solve closing the σ₁ leak.</p>
+<h3>The outcome is a NEGATIVE, and it is the useful kind</h3>
+<p>The probe's own framing was <em>"EITHER outcome is decisive"</em>. It got the second
+one, and located the cause rather than merely reporting a failure:</p>
+<pre><code>gates: held_out False | conjugation False | constancy False
+conjugation_dev 5027.75 | arg spread q/bar 4.14 / 5.47
+phi_odd = -1.507 with sweep_spread 7.60   ← i.e. no value at all
+</code></pre>
+<p><strong>Verdict, quoted:</strong> <em>"THE SUBSTRATE IS A TRANSSERIES-RESONANT POINT AND
+FINITE-RANK EXTRACTION IS STRUCTURALLY INADEQUATE THERE."</em> On the imaginary-τ ray
+<code>|x̃| = 1</code> identically (<code>Re(u/τ) = 0</code>), so the GGM (13)-(14) ℓ-tower is
+non-decaying; <strong>at the substrate point <code>x̃ = e^{−4πi} = 1</code> EXACTLY</strong>, so the whole
+ℓ-tower degenerates onto the bare saddle exponents — the same coincidence lattice
+as the 2c-2 0/0 node and the W1 pole-family swap. The drifting pseudo-amplitudes
+are the tower aliasing into finite rank. Tilting the ray (θ = 0.1..0.35) suppresses
+the tower but explodes the magnitude hierarchy (|a₂| ~ 1e20). All recorded.</p>
+<p><strong>Its most consequential output is retroactive:</strong> the #3987 preliminary
+<code>φ_odd = −0.004145</code> was extracted <strong>at</strong> the resonance with a 2-term model <em>and</em>
+the superseded (238) transcription, so it <em>"cannot be a derived σ-pair amplitude
+phase"</em>. That is precisely what this bean suspected of the <code>c1_printed</code> input,
+confirmed from a direction the bean did not anticipate.</p>
+<p><strong>No φ_odd value is claimed. No fit; no c_k wired.</strong> Scope-(a), method-level.</p>
+<h3>The open question is NOT closed by this — where it went</h3>
+<p>Closing this bean closes the <em>task</em>, not the physics. The verdict names the two
+live routes and neither is here: (2) a derived on-ray σ-pair φ_odd needs the
+degenerate ℓ-tower <strong>resummed</strong> (the deformed M-dictionary lateral machinery), not
+better finite-rank numerics; (3) the near-term derived-grade route to the 5₂
+bar-odd datum is the <strong>Masbaum cyclotomic face</strong> (the exact Laurent-polynomial
+<code>C_(5₂,n)</code> has landed) rather than state-integral amplitudes at the resonant point.</p>
+<h3>Why the tracker matched the wrong commit</h3>
+<p><code>bean-completion-candidates.py</code> flagged this on <code>1c4d35d2db7</code>, <em>"chore(beans): W2
+complete (qou-3ndf, landed #4149+#4161); queue W2 part 3 — φ_odd re-extraction"</em>.
+That is cause 2 in the tool's own taxonomy — the verb "complete" governs
+<strong>qou-3ndf</strong>, and the clause naming <em>this</em> bean is the one that CREATED it. The
+match was a false positive; the bean turned out closeable anyway, on evidence
+from a month later that the matcher never saw. Worth recording: a cause-2 flag
+is a reason to distrust the match, not a reason to skip the read.</p>
+
+</section>
+</body>
+</html>

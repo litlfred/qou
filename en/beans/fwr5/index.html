@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uses[] completeness gaps turned up by the forward-ref review (fwr5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr5",
+  "dcterms:title": "uses[] completeness gaps turned up by the forward-ref review",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T21:35:00Z",
+  "dcterms:modified": "2026-08-09T23:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr1/",
+    "dcterms:identifier": "fwr1",
+    "dcterms:title": "adjudicate the 274 surviving same-chapter forward uses[] edges"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr5--uses-completeness-gaps-found-during-forward-ref-review.md"
+  },
+  "dcterms:description": "The `fwr1` reviewers were scoped to *removing* edges and could not add any.\nReading 274 blocks turned up the opposite defect repeatedly — this is the\n`uses-editorial-completeness` axis, not `detangler`, so it needs its own pass.\n\n**The systemic observation.** Ten of the 32 deletions leave the block with\n`uses: []`, and in most of those the block has genuine undeclared prerequisites\nthat the deleted forward entry was never covering. The starkest:\n`def:q-navier-stokes` links **eight** prior blocks inline and declared none of\nthem — its only `uses[]` entry was the one forward reference, which was\nspurious. That pattern suggests these single-entry lists are import artefacts\nrather than authored editorial judgements, which supports the deletions but\nmeans the completeness question for those blocks has never actually been asked.\n\n**Specific missing edges named by reviewers** (each needs confirming before\nadding — these are reader reports, not verdicts):\n\n- `prop:mass-formula-regime-switching` consumes the chirality factor in its\n  \"BW+χ\" regime without listing `prop:chirality-from-frobenius-self-pairing`\n- `prop:weak-symmetric-normalization` names `conj:weak-spectral-completeness` in\n  its `authorNotes` with no `uses[]` edge\n- `prop:rho-k-graded-expansion` carries no `uses[]` at all while citing\n  `prop:atomic-mass-gb-nf` inline (the correct reverse edge)\n- `def:isotope-knot` needs `def:atom-knot`\n- `def:antineutrino-knot` needs `def:crossing-energy`\n- `prop:joint-galois-braid-figure-8-verified` needs `conj:joint-galois-braid-action`\n  and `def:hq-bi-filtration`\n- `rem:breit-wheeler-observation` likely needs `def:crossing-energy` — the block\n  names \"crossing energy\" as a quantity; the edge that was removed pointed at\n  `prop:crossing-energy-decomposition`, a different thing\n\n**One content bug, not a graph bug:** `rem:em-coupling-projection-discussion`\nsays \"See `prop:em-coupling-bring-zero-mode` for the repair routes\"; the repair\nroutes are in `rem:alpha-em-derivation-open-problems`. The pointer is mis-aimed.\n\nAdding an edge is a stronger claim than removing one — it asserts a reader must\ngo read that block first. Use the `uses-editorial-review` workflow (read the\n`.md` cold, list what the narrative leans on, then compare) rather than\nback-filling from these notes.\n\n---\n\n**Outcome: 6 of 8 candidates confirmed and added, 2 rejected.**\n\nRejected for the reason the skill gives: relatedness is not dependency.\n`def:antineutrino-knot` → `def:crossing-energy` rests on one qualitative clause\nabout the *electron*, and the sibling `def:neutrino-knot` makes the same passing\nreference without declaring it. `rem:breit-wheeler-observation` →\n`def:crossing-energy` is mis-aimed and redundant: the quantity named is one unit\nof Reeb charge ħ_q ≈ 1.25 MeV, and the block already declares (and `interprets`)\na remark that introduces crossing energy inline.\n\nOne confirmed edge **creates a declared forward reference** —\n`prop:rho-k-graded-expansion` → `prop:atomic-mass-gb-nf`, 55 → 58 — and was\nadded deliberately. The source's boxed display is the target's identity\nmultiplied through by m_e·|tr_M(B_K)|, ρ_K is defined nowhere else, and the\nblock previously declared nothing at all. A declared ordering defect is honest;\nan undeclared dependency is invisible. It also lifted a veto: this block had been\npinned against reordering precisely *because* the dependency was prose-only and\nthe metric could not see it.\n\n**The pointer bug is confirmed and traced.** `em-coupling-projection-discussion.md:57`\nsays \"See `prop:em-coupling-bring-zero-mode` for the repair routes\"; that\ndiscussion exists only in the target's `.ts` `authorNotes`, and the `AuthorNote`\ncontract in the platform schema is \"Default render behavior: SKIP\" — so the\npointer sends a reader to something they cannot see. The routes are in\n`rem:alpha-em-derivation-open-problems`, which the same block already cites\ntwice. Left unfixed here: it is a prose edit, not a graph edit."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/fwr5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>uses[] completeness gaps turned up by the forward-ref review</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr5--uses-completeness-gaps-found-during-forward-ref-review.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr5--uses-completeness-gaps-found-during-forward-ref-review.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr1/">adjudicate the 274 surviving same-chapter forward uses[] edges</a> <code>fwr1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../fwr9/">two completeness findings that survived fwr7</a> <code>fwr9</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T21:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T23:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The <code>fwr1</code> reviewers were scoped to <em>removing</em> edges and could not add any.
+Reading 274 blocks turned up the opposite defect repeatedly — this is the
+<code>uses-editorial-completeness</code> axis, not <code>detangler</code>, so it needs its own pass.</p>
+<p><strong>The systemic observation.</strong> Ten of the 32 deletions leave the block with
+<code>uses: []</code>, and in most of those the block has genuine undeclared prerequisites
+that the deleted forward entry was never covering. The starkest:
+<code>def:q-navier-stokes</code> links <strong>eight</strong> prior blocks inline and declared none of
+them — its only <code>uses[]</code> entry was the one forward reference, which was
+spurious. That pattern suggests these single-entry lists are import artefacts
+rather than authored editorial judgements, which supports the deletions but
+means the completeness question for those blocks has never actually been asked.</p>
+<p><strong>Specific missing edges named by reviewers</strong> (each needs confirming before
+adding — these are reader reports, not verdicts):</p>
+<ul>
+<li><code>prop:mass-formula-regime-switching</code> consumes the chirality factor in its
+"BW+χ" regime without listing <code>prop:chirality-from-frobenius-self-pairing</code></li>
+<li><code>prop:weak-symmetric-normalization</code> names <code>conj:weak-spectral-completeness</code> in
+its <code>authorNotes</code> with no <code>uses[]</code> edge</li>
+<li><code>prop:rho-k-graded-expansion</code> carries no <code>uses[]</code> at all while citing
+<code>prop:atomic-mass-gb-nf</code> inline (the correct reverse edge)</li>
+<li><code>def:isotope-knot</code> needs <code>def:atom-knot</code></li>
+<li><code>def:antineutrino-knot</code> needs <code>def:crossing-energy</code></li>
+<li><code>prop:joint-galois-braid-figure-8-verified</code> needs <code>conj:joint-galois-braid-action</code>
+and <code>def:hq-bi-filtration</code></li>
+<li><code>rem:breit-wheeler-observation</code> likely needs <code>def:crossing-energy</code> — the block
+names "crossing energy" as a quantity; the edge that was removed pointed at
+<code>prop:crossing-energy-decomposition</code>, a different thing</li>
+</ul>
+<p><strong>One content bug, not a graph bug:</strong> <code>rem:em-coupling-projection-discussion</code>
+says "See <code>prop:em-coupling-bring-zero-mode</code> for the repair routes"; the repair
+routes are in <code>rem:alpha-em-derivation-open-problems</code>. The pointer is mis-aimed.</p>
+<p>Adding an edge is a stronger claim than removing one — it asserts a reader must
+go read that block first. Use the <code>uses-editorial-review</code> workflow (read the
+<code>.md</code> cold, list what the narrative leans on, then compare) rather than
+back-filling from these notes.</p>
+<hr>
+<p><strong>Outcome: 6 of 8 candidates confirmed and added, 2 rejected.</strong></p>
+<p>Rejected for the reason the skill gives: relatedness is not dependency.
+<code>def:antineutrino-knot</code> → <code>def:crossing-energy</code> rests on one qualitative clause
+about the <em>electron</em>, and the sibling <code>def:neutrino-knot</code> makes the same passing
+reference without declaring it. <code>rem:breit-wheeler-observation</code> →
+<code>def:crossing-energy</code> is mis-aimed and redundant: the quantity named is one unit
+of Reeb charge ħ_q ≈ 1.25 MeV, and the block already declares (and <code>interprets</code>)
+a remark that introduces crossing energy inline.</p>
+<p>One confirmed edge <strong>creates a declared forward reference</strong> —
+<code>prop:rho-k-graded-expansion</code> → <code>prop:atomic-mass-gb-nf</code>, 55 → 58 — and was
+added deliberately. The source's boxed display is the target's identity
+multiplied through by m_e·|tr_M(B_K)|, ρ_K is defined nowhere else, and the
+block previously declared nothing at all. A declared ordering defect is honest;
+an undeclared dependency is invisible. It also lifted a veto: this block had been
+pinned against reordering precisely <em>because</em> the dependency was prose-only and
+the metric could not see it.</p>
+<p><strong>The pointer bug is confirmed and traced.</strong> <code>em-coupling-projection-discussion.md:57</code>
+says "See <code>prop:em-coupling-bring-zero-mode</code> for the repair routes"; that
+discussion exists only in the target's <code>.ts</code> <code>authorNotes</code>, and the <code>AuthorNote</code>
+contract in the platform schema is "Default render behavior: SKIP" — so the
+pointer sends a reader to something they cannot see. The routes are in
+<code>rem:alpha-em-derivation-open-problems</code>, which the same block already cites
+twice. Left unfixed here: it is a prose edit, not a graph edit.</p>
+
+</section>
+</body>
+</html>

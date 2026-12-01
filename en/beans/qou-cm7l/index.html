@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard (qou-cm7l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cm7l",
+  "dcterms:title": "Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T09:37:58Z",
+  "dcterms:modified": "2026-11-29T10:14:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cm7l--vacuous-pass-assertions-8-producers-compare-two-ze.md"
+  },
+  "dcterms:description": "## The shape\n\n    n_pass  = 0            # zero-initialised\n    n_total = 0\n    for target in targets:\n        if <target unavailable>:\n            continue       # skips WITHOUT incrementing n_total\n        n_total += 1\n        ...\n        if ok: n_pass += 1\n\n    w.add_assertion(\"...\", computed=n_pass, expected=n_total)\n\n`n_pass == n_total` is **trivially true when both are 0**, and both are 0\nwhenever every target is skipped — typically because an upstream cache is\nmissing. The producer then emits `allPassed: true` having verified nothing.\n\nThis is the compute-side analogue of `theorem X : True := trivial`, which\nAGENTS.md bans outright in Lean (*\"tautological conclusions are banned … any\nproposition that is provable without using any hypothesis\"*). There is no\nequivalent rule, and no checker, for the Python side.\n\n## Measured, 2026-08-26\n\nDetector: AST over the 3226 tracked `computations/**/*.py` (normalised through\n`_source_normalise.code_only`, so a docstring cannot match). Flags\n`add_assertion(computed=X, expected=Y)` where **both** X and Y are names that\nare assigned literal `0` somewhere and are the target of a `+=` somewhere —\ni.e. both are counters that start at zero.\n\n    3226   producers scanned\n       9   assertions comparing two zero-initialised counters\n       1   already fixed (sublemma_2_1_h12_he4_phase25, commit 60386f4e4)\n    ----\n       8   remaining, and ALL EIGHT are unguarded\n\n| producer | line | computed / expected |\n|---|---|---|\n| `all_nuclides_wedderburn_spectral_v2.py` | 525 | `n_parity_ok` / `n_total` |\n| `delta_lambda_v_hat_z_transfer_phase5d_4.py` | 186 | `flavor_rule_passes` / `flavor_rule_total` |\n| `probes/A_operator_per_interface_probe.py` | 252 | `n_linearity_ok` / `n_linearity_total` |\n| `qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py` | 227 | `n_match` / `n_total` |\n| `sublemma_2_1_A_operator_extract_h9.py` | 539 | `n_consistent` / `n_overdet` |\n| `sublemma_2_1_h12_he4_branching.py` | 235 | `n_pass` / `n_total` |\n| `sublemma_2_1_h9_tritium_verify.py` | 453 | `n_overdet_pass` / `n_overdet` |\n| `v_hat_to_delta_lambda_bridge.py` | 350 | `one_dim_matches` / `one_dim_total` |\n\n## The near-miss that is worth more than the list\n\n`v_hat_to_delta_lambda_bridge.py` **looks** guarded — grep finds\n`elif one_dim_total == 0:` at line 434. It is not a guard. It sits in the\nstdout CONCLUSION block and prints *\"no 1-dim channels in scope\"*, while the\nassertion at line 350 still evaluates `0 == 0` and the witness still records\n`allPassed`. The author noticed the zero case, handled it **in prose**, and\nleft the machine-readable claim vacuously green.\n\nThat is arguably worse than not noticing, because it defeats exactly the check\na reviewer would run. Do not accept a `== 0` grep hit as evidence of a guard —\nconfirm it dominates the assertion.\n\n## Status of each: CANDIDATE, not defect\n\nOnly **one** of the nine has been *observed* passing vacuously\n(`sublemma_2_1_h12_he4_phase25`, where `load_f1_cache()` returned 0 entries on\nthis container so all 8 targets were skipped). For the other eight the shape is\npresent and unguarded, but whether the zero case is reachable depends on which\nupstream each needs. **Do not report eight defects.** Report eight unguarded\ncandidates and one confirmed.\n\n`sublemma_2_1_h12_he4_branching.py` is the most likely of the eight to be live:\nit is the direct sibling of the confirmed one, shares the `n_pass`/`n_total`\nnaming, has three `continue` statements that skip targets, and additionally\n`return 0 if n_pass == n_total else 1` — so a fully-skipped run exits **0** too.\n\n## Suggested fix\n\nThe same guard used in `60386f4e4`: refuse before writing when the count is\nzero, naming the count, the cause and the remedy. One `raise SystemExit` each.\nIt follows the repo's own idiom for a guard that must not be silently\nsatisfiable (cf. `low_isotope_mass_table` refusing below its target precision).\n\n**A residual the guard does not cover:** a PARTIAL upstream (3 of 8 targets)\nstill reports \"Verified 3/3\" while 8 were targeted. Tightening that changes\nbehaviour beyond the bug and should be decided per producer.\n\n## Found by\n\n`qou-poi1` — chasing the raw-float64 ratchet's blind spot. The float64 was the\nlesser defect; this was underneath it.\n\n\n## 2026-08-26 — the 8 do NOT take a uniform fix. Do not sweep them.\n\nI recommended \"guard the 8 with the same one-line refusal\". That is wrong for at\nleast one of them, and possibly more, because **zero can be a legitimate\noutcome rather than a missing upstream**.\n\n`v_hat_to_delta_lambda_bridge` is the clear case. Its zero branch prints\n\n    CONCLUSION: no 1-dim channels in scope.\n\nThat reads as a valid scientific result for a filtered run, not an error. A\n`raise SystemExit` there would refuse a legitimate outcome. The defect is\nnarrower than \"no guard\": the producer states the empty case correctly in prose\nwhile its **machine-readable** claim (`computed=0, expected=0, allPassed`)\nasserts a verification that did not happen.\n\nSo the fix space has (at least) two shapes:\n\n* **Refuse** — when zero means an upstream is missing and the run is\n  meaningless. `sublemma_2_1_h12_he4_phase25` (fixed) is this: the F1 cache was\n  absent and it had nothing to verify.\n* **Do not assert** — when zero is a legitimate scope outcome. Omit the\n  assertion, or record it as not-applicable, so the witness stops claiming a\n  passed verification over an empty set. Refusing would be wrong here.\n\nDeciding which applies needs reading each producer's zero case. That is 8\njudgement calls, not a sed.\n\n### Reachability is still unmeasured for all 8\n\n`sublemma_2_1_h12_he4_branching` was the one I expected to be live, being the\ndirect sibling of the confirmed case. It is **not settled**: it produces no\noutput within 100 s (setup work before its first print) and timed out at 120 s\nin the earlier sweep, which is *weak evidence it does process targets* — a\nfully-skipped run should be fast, as the phase25 sibling's 0.8 s was. A\nlong-budget run is in flight; until it reports, do not claim either way.\n\n**Consequence for whoever picks this up:** the bean's list is a list of\nunguarded shapes. It is not a list of eight bugs, and it is not a batch.\n\n\n## 2026-08-26 — all 8 classified from the source. The discriminator is WHERE\n## THE INCREMENT SITS relative to the skip.\n\nThe question is not \"is there a guard\" but **what does zero mean here**, and\nthat is answered by reading three lines around the `+= 1`:\n\n| where `n_total += 1` sits | zero means | fix |\n|---|---|---|\n| **after** a `continue` that skips unavailable targets | the upstream is missing; the run verified nothing | **REFUSE** |\n| **after** a `continue` that filters *scope* | nothing was in scope — a legitimate result | **DO NOT ASSERT** |\n| inside a branch of a status split (`if underdet / else`) | every case is in the other state — legitimate | **DO NOT ASSERT** |\n| **first statement in the loop**, no `continue` before it | only reachable if the input list is empty | **low risk** |\n\n### The 8\n\n**REFUSE — zero implies a missing upstream**\n\n* `all_nuclides_wedderburn_spectral_v2:525` — `n_total` counts entries with\n  `A >= 1`; zero only if the nuclide table failed to load.\n* `qbeta_hoefsmit_stage_b_per_block_ck_probe:227` — `n_total` counts\n  `fnd[side][\"nf_terms\"]`; zero means the upstream witness carried no terms.\n\n**DO NOT ASSERT — zero is a legitimate outcome, refusing would be wrong**\n\n* `v_hat_to_delta_lambda_bridge:350` — two `continue`s filter channels; zero =\n  \"no 1-dim channels in scope\", which the producer already prints as a\n  CONCLUSION.\n* `sublemma_2_1_A_operator_extract_h9:539` — `n_overdet` increments only in the\n  `elif consistent` branch of an `if underdet` split; zero = every λ is\n  underdetermined, a real Phase-2 state.\n* `sublemma_2_1_h9_tritium_verify:453` — same shape (`n_overdet` in the `else`\n  of `if underdet`).\n\n**LOW RISK — the increment is unconditional**\n\n* `sublemma_2_1_h12_he4_branching:235` — `n_total += 1` is the **first**\n  statement in `for lam, d in targets:`, with no `continue` before it. It\n  therefore counts every target and **cannot** silently skip while reporting\n  zero. Reachable only if `targets` itself is empty, i.e. via an explicit\n  `--max-dim` that filters everything out — user error, not a silent upstream\n  failure.\n\n  **This corrects my own prediction.** I called it \"the most likely of the eight\n  to be live\", on the strength of it being the confirmed case's direct sibling\n  with identical `n_pass`/`n_total` naming. The naming is identical and the\n  structure is not: `phase25` has `if lam not in chi_a: continue` **before** its\n  increment, which is the entire defect. Sibling-by-name is not sibling-by-shape.\n\n**STILL AMBIGUOUS — need a further read**\n\n* `delta_lambda_v_hat_z_transfer_phase5d_4:186` — `flavor_rule_total` counts\n  rows where `r[\"is_interface\"]`. Zero could be \"`per_atom` empty\" (refuse) or\n  \"no row is an interface\" (do not assert). Distinguishing needs the upstream's\n  contract.\n* `probes/A_operator_per_interface_probe:252` — same question for interfaces.\n\n### Method note\n\nThis classification cost four greps and no compute. I had queued a long-budget\nproducer run to settle whether `sublemma_2_1_h12_he4_branching` was live; the\nsource answered it, and better — a run can only show what happens with *this*\ncontainer's upstreams, whereas the increment's position settles it for all\ninputs.\n\n\n## 2026-08-26 — the last two resolved. Full classification of all 8.\n\n**`probes/A_operator_per_interface_probe:252` — REFUSE (mixed).** Its lambda\nloop carries TWO skips before the increment:\n\n    for lam in parts_sum:\n        support = [... for (mu, nu, lam_), c in lr_table.items() if lam_ == lam]\n        if not support:\n            continue                      # <- upstream: empty lr_table skips EVERY lambda\n        ...\n        if n_eq < n_unknowns:\n            results[...] = {\"status\": \"panel_too_small\", ...}\n            continue                      # <- legitimate per-lambda outcome, and RECORDED\n        ...\n        n_linearity_total += 1\n\nSo zero has two causes with different meanings. An empty `lr_table` skips every\nlambda and is an upstream failure — that is the refuse case. Every lambda being\n`panel_too_small` is legitimate, and note the producer already records each one\nin `results` with that status, so the information is not lost. The clean fix is\ntherefore two-part: refuse on an empty `lr_table`, and do not assert when\n`n_linearity_total == 0` for the benign reason.\n\n**`delta_lambda_v_hat_z_transfer_phase5d_4:186` — DO NOT ASSERT / low risk.**\n`per_atom` is built INTERNALLY, `for name, Z, N in ATOMS:`, from a module\nconstant — it is not read from an upstream witness, and the producer emits it\n(`builder.add_data(\"per_atom\", per_atom)`) rather than consuming it. So an empty\n`per_atom` would require an empty `ATOMS` constant. Zero therefore means \"no row\nis an interface\", a property of the computation, not a missing input.\n\n### Final classification — all 8\n\n| producer | verdict | why |\n|---|---|---|\n| `all_nuclides_wedderburn_spectral_v2:525` | REFUSE | zero only if the nuclide table failed to load |\n| `qbeta_hoefsmit_stage_b_per_block_ck_probe:227` | REFUSE | zero means the upstream witness carried no `nf_terms` |\n| `probes/A_operator_per_interface_probe:252` | REFUSE (mixed) | empty `lr_table` skips every lambda; `panel_too_small` is benign and recorded |\n| `v_hat_to_delta_lambda_bridge:350` | DO NOT ASSERT | zero = \"no 1-dim channels in scope\", already printed as a conclusion |\n| `sublemma_2_1_A_operator_extract_h9:539` | DO NOT ASSERT | zero = every lambda underdetermined, a real Phase-2 state |\n| `sublemma_2_1_h9_tritium_verify:453` | DO NOT ASSERT | same `if underdet / else` split |\n| `delta_lambda_v_hat_z_transfer_phase5d_4:186` | DO NOT ASSERT | `per_atom` built internally from a constant |\n| `sublemma_2_1_h12_he4_branching:235` | LOW RISK | increment is unconditional, first statement in the loop |\n\n**3 REFUSE, 4 DO NOT ASSERT, 1 LOW RISK.** None of them is the sweep I first\nproposed, and the split is close to even — which is the point.\n\n### What is now known vs still unknown\n\n**Known, from the source, for all inputs:** which of the two fixes each producer\nneeds, and that one of the eight is not really at risk.\n\n**Still unknown:** whether any of the seven at-risk cases is *currently* firing\non this container's data. That needs a run each. It does not change which fix\napplies — the fix follows from what zero MEANS, not from whether zero happens\ntoday.\n\nIn-progress in Round 102 PR litlfred/qou#8453.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): All 7 at-risk producers have 0==0 guards on main. REFUSE: all_nuclides_wedderburn_spectral_v2.py:606, qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py:223, probes/A_operator_per_interface_probe.py:96. No assertion at zero: v_hat_to_delta_lambda_bridge.py:356, sublemma_2_1_A_operator_extract_h9.py:580, sublemma_2_1_h9_tritium_verify.py:505, delta_lambda_v_hat_z_transfer_phase5d_4.py:192.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cm7l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cm7l--vacuous-pass-assertions-8-producers-compare-two-ze.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cm7l--vacuous-pass-assertions-8-producers-compare-two-ze.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cm7l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T09:37:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:14:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The shape</h2>
+<pre><code>n_pass  = 0            # zero-initialised
+n_total = 0
+for target in targets:
+    if &#x3C;target unavailable>:
+        continue       # skips WITHOUT incrementing n_total
+    n_total += 1
+    ...
+    if ok: n_pass += 1
+
+w.add_assertion("...", computed=n_pass, expected=n_total)
+</code></pre>
+<p><code>n_pass == n_total</code> is <strong>trivially true when both are 0</strong>, and both are 0
+whenever every target is skipped — typically because an upstream cache is
+missing. The producer then emits <code>allPassed: true</code> having verified nothing.</p>
+<p>This is the compute-side analogue of <code>theorem X : True := trivial</code>, which
+AGENTS.md bans outright in Lean (<em>"tautological conclusions are banned … any
+proposition that is provable without using any hypothesis"</em>). There is no
+equivalent rule, and no checker, for the Python side.</p>
+<h2>Measured, 2026-08-26</h2>
+<p>Detector: AST over the 3226 tracked <code>computations/**/*.py</code> (normalised through
+<code>_source_normalise.code_only</code>, so a docstring cannot match). Flags
+<code>add_assertion(computed=X, expected=Y)</code> where <strong>both</strong> X and Y are names that
+are assigned literal <code>0</code> somewhere and are the target of a <code>+=</code> somewhere —
+i.e. both are counters that start at zero.</p>
+<pre><code>3226   producers scanned
+   9   assertions comparing two zero-initialised counters
+   1   already fixed (sublemma_2_1_h12_he4_phase25, commit 60386f4e4)
+----
+   8   remaining, and ALL EIGHT are unguarded
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>line</th>
+<th>computed / expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all_nuclides_wedderburn_spectral_v2.py</code></td>
+<td>525</td>
+<td><code>n_parity_ok</code> / <code>n_total</code></td>
+</tr>
+<tr>
+<td><code>delta_lambda_v_hat_z_transfer_phase5d_4.py</code></td>
+<td>186</td>
+<td><code>flavor_rule_passes</code> / <code>flavor_rule_total</code></td>
+</tr>
+<tr>
+<td><code>probes/A_operator_per_interface_probe.py</code></td>
+<td>252</td>
+<td><code>n_linearity_ok</code> / <code>n_linearity_total</code></td>
+</tr>
+<tr>
+<td><code>qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py</code></td>
+<td>227</td>
+<td><code>n_match</code> / <code>n_total</code></td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_A_operator_extract_h9.py</code></td>
+<td>539</td>
+<td><code>n_consistent</code> / <code>n_overdet</code></td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_h12_he4_branching.py</code></td>
+<td>235</td>
+<td><code>n_pass</code> / <code>n_total</code></td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_h9_tritium_verify.py</code></td>
+<td>453</td>
+<td><code>n_overdet_pass</code> / <code>n_overdet</code></td>
+</tr>
+<tr>
+<td><code>v_hat_to_delta_lambda_bridge.py</code></td>
+<td>350</td>
+<td><code>one_dim_matches</code> / <code>one_dim_total</code></td>
+</tr>
+</tbody>
+</table>
+<h2>The near-miss that is worth more than the list</h2>
+<p><code>v_hat_to_delta_lambda_bridge.py</code> <strong>looks</strong> guarded — grep finds
+<code>elif one_dim_total == 0:</code> at line 434. It is not a guard. It sits in the
+stdout CONCLUSION block and prints <em>"no 1-dim channels in scope"</em>, while the
+assertion at line 350 still evaluates <code>0 == 0</code> and the witness still records
+<code>allPassed</code>. The author noticed the zero case, handled it <strong>in prose</strong>, and
+left the machine-readable claim vacuously green.</p>
+<p>That is arguably worse than not noticing, because it defeats exactly the check
+a reviewer would run. Do not accept a <code>== 0</code> grep hit as evidence of a guard —
+confirm it dominates the assertion.</p>
+<h2>Status of each: CANDIDATE, not defect</h2>
+<p>Only <strong>one</strong> of the nine has been <em>observed</em> passing vacuously
+(<code>sublemma_2_1_h12_he4_phase25</code>, where <code>load_f1_cache()</code> returned 0 entries on
+this container so all 8 targets were skipped). For the other eight the shape is
+present and unguarded, but whether the zero case is reachable depends on which
+upstream each needs. <strong>Do not report eight defects.</strong> Report eight unguarded
+candidates and one confirmed.</p>
+<p><code>sublemma_2_1_h12_he4_branching.py</code> is the most likely of the eight to be live:
+it is the direct sibling of the confirmed one, shares the <code>n_pass</code>/<code>n_total</code>
+naming, has three <code>continue</code> statements that skip targets, and additionally
+<code>return 0 if n_pass == n_total else 1</code> — so a fully-skipped run exits <strong>0</strong> too.</p>
+<h2>Suggested fix</h2>
+<p>The same guard used in <code>60386f4e4</code>: refuse before writing when the count is
+zero, naming the count, the cause and the remedy. One <code>raise SystemExit</code> each.
+It follows the repo's own idiom for a guard that must not be silently
+satisfiable (cf. <code>low_isotope_mass_table</code> refusing below its target precision).</p>
+<p><strong>A residual the guard does not cover:</strong> a PARTIAL upstream (3 of 8 targets)
+still reports "Verified 3/3" while 8 were targeted. Tightening that changes
+behaviour beyond the bug and should be decided per producer.</p>
+<h2>Found by</h2>
+<p><code>qou-poi1</code> — chasing the raw-float64 ratchet's blind spot. The float64 was the
+lesser defect; this was underneath it.</p>
+<h2>2026-08-26 — the 8 do NOT take a uniform fix. Do not sweep them.</h2>
+<p>I recommended "guard the 8 with the same one-line refusal". That is wrong for at
+least one of them, and possibly more, because <strong>zero can be a legitimate
+outcome rather than a missing upstream</strong>.</p>
+<p><code>v_hat_to_delta_lambda_bridge</code> is the clear case. Its zero branch prints</p>
+<pre><code>CONCLUSION: no 1-dim channels in scope.
+</code></pre>
+<p>That reads as a valid scientific result for a filtered run, not an error. A
+<code>raise SystemExit</code> there would refuse a legitimate outcome. The defect is
+narrower than "no guard": the producer states the empty case correctly in prose
+while its <strong>machine-readable</strong> claim (<code>computed=0, expected=0, allPassed</code>)
+asserts a verification that did not happen.</p>
+<p>So the fix space has (at least) two shapes:</p>
+<ul>
+<li><strong>Refuse</strong> — when zero means an upstream is missing and the run is
+meaningless. <code>sublemma_2_1_h12_he4_phase25</code> (fixed) is this: the F1 cache was
+absent and it had nothing to verify.</li>
+<li><strong>Do not assert</strong> — when zero is a legitimate scope outcome. Omit the
+assertion, or record it as not-applicable, so the witness stops claiming a
+passed verification over an empty set. Refusing would be wrong here.</li>
+</ul>
+<p>Deciding which applies needs reading each producer's zero case. That is 8
+judgement calls, not a sed.</p>
+<h3>Reachability is still unmeasured for all 8</h3>
+<p><code>sublemma_2_1_h12_he4_branching</code> was the one I expected to be live, being the
+direct sibling of the confirmed case. It is <strong>not settled</strong>: it produces no
+output within 100 s (setup work before its first print) and timed out at 120 s
+in the earlier sweep, which is <em>weak evidence it does process targets</em> — a
+fully-skipped run should be fast, as the phase25 sibling's 0.8 s was. A
+long-budget run is in flight; until it reports, do not claim either way.</p>
+<p><strong>Consequence for whoever picks this up:</strong> the bean's list is a list of
+unguarded shapes. It is not a list of eight bugs, and it is not a batch.</p>
+<h2>2026-08-26 — all 8 classified from the source. The discriminator is WHERE</h2>
+<h2>THE INCREMENT SITS relative to the skip.</h2>
+<p>The question is not "is there a guard" but <strong>what does zero mean here</strong>, and
+that is answered by reading three lines around the <code>+= 1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>where <code>n_total += 1</code> sits</th>
+<th>zero means</th>
+<th>fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>after</strong> a <code>continue</code> that skips unavailable targets</td>
+<td>the upstream is missing; the run verified nothing</td>
+<td><strong>REFUSE</strong></td>
+</tr>
+<tr>
+<td><strong>after</strong> a <code>continue</code> that filters <em>scope</em></td>
+<td>nothing was in scope — a legitimate result</td>
+<td><strong>DO NOT ASSERT</strong></td>
+</tr>
+<tr>
+<td>inside a branch of a status split (<code>if underdet / else</code>)</td>
+<td>every case is in the other state — legitimate</td>
+<td><strong>DO NOT ASSERT</strong></td>
+</tr>
+<tr>
+<td><strong>first statement in the loop</strong>, no <code>continue</code> before it</td>
+<td>only reachable if the input list is empty</td>
+<td><strong>low risk</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>The 8</h3>
+<p><strong>REFUSE — zero implies a missing upstream</strong></p>
+<ul>
+<li><code>all_nuclides_wedderburn_spectral_v2:525</code> — <code>n_total</code> counts entries with
+<code>A >= 1</code>; zero only if the nuclide table failed to load.</li>
+<li><code>qbeta_hoefsmit_stage_b_per_block_ck_probe:227</code> — <code>n_total</code> counts
+<code>fnd[side]["nf_terms"]</code>; zero means the upstream witness carried no terms.</li>
+</ul>
+<p><strong>DO NOT ASSERT — zero is a legitimate outcome, refusing would be wrong</strong></p>
+<ul>
+<li><code>v_hat_to_delta_lambda_bridge:350</code> — two <code>continue</code>s filter channels; zero =
+"no 1-dim channels in scope", which the producer already prints as a
+CONCLUSION.</li>
+<li><code>sublemma_2_1_A_operator_extract_h9:539</code> — <code>n_overdet</code> increments only in the
+<code>elif consistent</code> branch of an <code>if underdet</code> split; zero = every λ is
+underdetermined, a real Phase-2 state.</li>
+<li><code>sublemma_2_1_h9_tritium_verify:453</code> — same shape (<code>n_overdet</code> in the <code>else</code>
+of <code>if underdet</code>).</li>
+</ul>
+<p><strong>LOW RISK — the increment is unconditional</strong></p>
+<ul>
+<li>
+<p><code>sublemma_2_1_h12_he4_branching:235</code> — <code>n_total += 1</code> is the <strong>first</strong>
+statement in <code>for lam, d in targets:</code>, with no <code>continue</code> before it. It
+therefore counts every target and <strong>cannot</strong> silently skip while reporting
+zero. Reachable only if <code>targets</code> itself is empty, i.e. via an explicit
+<code>--max-dim</code> that filters everything out — user error, not a silent upstream
+failure.</p>
+<p><strong>This corrects my own prediction.</strong> I called it "the most likely of the eight
+to be live", on the strength of it being the confirmed case's direct sibling
+with identical <code>n_pass</code>/<code>n_total</code> naming. The naming is identical and the
+structure is not: <code>phase25</code> has <code>if lam not in chi_a: continue</code> <strong>before</strong> its
+increment, which is the entire defect. Sibling-by-name is not sibling-by-shape.</p>
+</li>
+</ul>
+<p><strong>STILL AMBIGUOUS — need a further read</strong></p>
+<ul>
+<li><code>delta_lambda_v_hat_z_transfer_phase5d_4:186</code> — <code>flavor_rule_total</code> counts
+rows where <code>r["is_interface"]</code>. Zero could be "<code>per_atom</code> empty" (refuse) or
+"no row is an interface" (do not assert). Distinguishing needs the upstream's
+contract.</li>
+<li><code>probes/A_operator_per_interface_probe:252</code> — same question for interfaces.</li>
+</ul>
+<h3>Method note</h3>
+<p>This classification cost four greps and no compute. I had queued a long-budget
+producer run to settle whether <code>sublemma_2_1_h12_he4_branching</code> was live; the
+source answered it, and better — a run can only show what happens with <em>this</em>
+container's upstreams, whereas the increment's position settles it for all
+inputs.</p>
+<h2>2026-08-26 — the last two resolved. Full classification of all 8.</h2>
+<p><strong><code>probes/A_operator_per_interface_probe:252</code> — REFUSE (mixed).</strong> Its lambda
+loop carries TWO skips before the increment:</p>
+<pre><code>for lam in parts_sum:
+    support = [... for (mu, nu, lam_), c in lr_table.items() if lam_ == lam]
+    if not support:
+        continue                      # &#x3C;- upstream: empty lr_table skips EVERY lambda
+    ...
+    if n_eq &#x3C; n_unknowns:
+        results[...] = {"status": "panel_too_small", ...}
+        continue                      # &#x3C;- legitimate per-lambda outcome, and RECORDED
+    ...
+    n_linearity_total += 1
+</code></pre>
+<p>So zero has two causes with different meanings. An empty <code>lr_table</code> skips every
+lambda and is an upstream failure — that is the refuse case. Every lambda being
+<code>panel_too_small</code> is legitimate, and note the producer already records each one
+in <code>results</code> with that status, so the information is not lost. The clean fix is
+therefore two-part: refuse on an empty <code>lr_table</code>, and do not assert when
+<code>n_linearity_total == 0</code> for the benign reason.</p>
+<p><strong><code>delta_lambda_v_hat_z_transfer_phase5d_4:186</code> — DO NOT ASSERT / low risk.</strong>
+<code>per_atom</code> is built INTERNALLY, <code>for name, Z, N in ATOMS:</code>, from a module
+constant — it is not read from an upstream witness, and the producer emits it
+(<code>builder.add_data("per_atom", per_atom)</code>) rather than consuming it. So an empty
+<code>per_atom</code> would require an empty <code>ATOMS</code> constant. Zero therefore means "no row
+is an interface", a property of the computation, not a missing input.</p>
+<h3>Final classification — all 8</h3>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>verdict</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all_nuclides_wedderburn_spectral_v2:525</code></td>
+<td>REFUSE</td>
+<td>zero only if the nuclide table failed to load</td>
+</tr>
+<tr>
+<td><code>qbeta_hoefsmit_stage_b_per_block_ck_probe:227</code></td>
+<td>REFUSE</td>
+<td>zero means the upstream witness carried no <code>nf_terms</code></td>
+</tr>
+<tr>
+<td><code>probes/A_operator_per_interface_probe:252</code></td>
+<td>REFUSE (mixed)</td>
+<td>empty <code>lr_table</code> skips every lambda; <code>panel_too_small</code> is benign and recorded</td>
+</tr>
+<tr>
+<td><code>v_hat_to_delta_lambda_bridge:350</code></td>
+<td>DO NOT ASSERT</td>
+<td>zero = "no 1-dim channels in scope", already printed as a conclusion</td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_A_operator_extract_h9:539</code></td>
+<td>DO NOT ASSERT</td>
+<td>zero = every lambda underdetermined, a real Phase-2 state</td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_h9_tritium_verify:453</code></td>
+<td>DO NOT ASSERT</td>
+<td>same <code>if underdet / else</code> split</td>
+</tr>
+<tr>
+<td><code>delta_lambda_v_hat_z_transfer_phase5d_4:186</code></td>
+<td>DO NOT ASSERT</td>
+<td><code>per_atom</code> built internally from a constant</td>
+</tr>
+<tr>
+<td><code>sublemma_2_1_h12_he4_branching:235</code></td>
+<td>LOW RISK</td>
+<td>increment is unconditional, first statement in the loop</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3 REFUSE, 4 DO NOT ASSERT, 1 LOW RISK.</strong> None of them is the sweep I first
+proposed, and the split is close to even — which is the point.</p>
+<h3>What is now known vs still unknown</h3>
+<p><strong>Known, from the source, for all inputs:</strong> which of the two fixes each producer
+needs, and that one of the eight is not really at risk.</p>
+<p><strong>Still unknown:</strong> whether any of the seven at-risk cases is <em>currently</em> firing
+on this container's data. That needs a run each. It does not change which fix
+applies — the fix follows from what zero MEANS, not from whether zero happens
+today.</p>
+<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): All 7 at-risk producers have 0==0 guards on main. REFUSE: all_nuclides_wedderburn_spectral_v2.py:606, qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py:223, probes/A_operator_per_interface_probe.py:96. No assertion at zero: v_hat_to_delta_lambda_bridge.py:356, sublemma_2_1_A_operator_extract_h9.py:580, sublemma_2_1_h9_tritium_verify.py:505, delta_lambda_v_hat_z_transfer_phase5d_4.py:192.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

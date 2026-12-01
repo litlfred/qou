@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP WALL-3 lower bound: dH(z-axis) ≥ |log(b/a)| (FTC lower bound) (qou-i0sr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i0sr",
+  "dcterms:title": "GAP WALL-3 lower bound: dH(z-axis) ≥ |log(b/a)| (FTC lower bound)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:02:37Z",
+  "dcterms:modified": "2026-11-20T08:27:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i0sr--gap-wall-3-lower-bound-dhz-axis-logba-ftc-lower-bo.md"
+  },
+  "dcterms:description": "T2 geodesic-uniqueness, WALL-3 LOWER bound. UPPER bound + existence LANDED\n(PR #5236, HyperbolicGeodesicZAxis.lean: dH (0,0,a) (0,0,b) ≤ ofReal|log(b/a)|,\nvia the constant-speed vertical segment vseg, sorry-free).\n\nOPEN: dH (zpt a) (zpt b) ≥ ofReal|log b − log a|, i.e. every admissible γ from\n(0,0,a) to (0,0,b) has pathLenH γ ≥ ofReal|log(b/a)|. Combined with the upper\nbound this yields the exact z-axis distance AND that vseg is an IsHypMinimizer\n(its `minimal` field).\n\nDerivation (standard, the crux):\n  pathLenH γ = ∫⁻_{Icc 0 1} ofReal(‖γ'‖/z)      [z(t) := (γ t) 2]\n    ≥ ∫⁻_{Icc 0 1} ofReal(|z'|/z)                [coord bound |(γ' t) 2| ≤ ‖γ' t‖]\n    = ∫⁻_{Icc 0 1} ofReal(|(log∘z)'|)            [(log∘z)' = z'/z, z>0]\n    ≥ ofReal|∫_0^1 (log∘z)'|                      [|∫|≤∫||  +  ofReal↔lintegral bridge]\n    = ofReal|log z(1) − log z(0)| = ofReal|log b − log a|   [FTC]\n\nLean friction points (why it stalls, each a real Mathlib-API chunk):\n 1. coord bound |(v) 2| ≤ ‖v‖ on EuclideanSpace — via abs_inner_le_norm with\n    single 2 1 (EuclideanSpace.inner_single_right), or EuclideanSpace.norm_eq +\n    Finset.single_le_sum. (SMALL, reusable.)\n 2. z'(t) = (γ' t) 2 : z = EuclideanSpace.proj 2 ∘ γ, proj 2 is a CLM. (SMALL.)\n 3. (log∘z)' = z'/z : (Real.hasDerivAt_log (z t ≠ 0)).comp. (SMALL.)\n 4. ∞-length case split: if pathLenH γ = ∞ the bound is trivial; else finite\n    lintegral of ‖γ'‖/z ⇒ |(log∘z)'| = |z'|/z has finite lintegral ⇒ integrable.\n 5. FTC ∫_0^1 (log∘z)' = log b − log a : intervalIntegral.integral_eq_sub_of_\n    hasDerivAt needs log∘z continuous on [0,1] (z continuous & >0) + interval-\n    integrability of the derivative. Measurability of deriv γ on [0,1] needed.\n 6. |∫_0^1 h| ≤ ∫_0^1 |h| (intervalIntegral.abs_integral_le_integral_abs) then\n    ofReal(∫_0^1 |h|) = ∫⁻_{Ioc/Icc} ofReal|h| bridge\n    (ofReal_integral_eq_lintegral_ofReal / MeasureTheory.integral for nonneg).\n\nPoints 4–6 are the substantial part (measurability of deriv, integrability from\nfinite lintegral, FTC hypotheses, Bochner↔lintegral bridge). Est. multi-hundred\nlines. This is the \"Mathlib has no hyperbolic geometry\" reason.\n\nFile: folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicGeodesicZAxis.lean\n\n\n\n---\nUPDATE 2026-08-16 (PR #5253, branch claude/t2-wall-close-2026-08-16): LANDED sorry-free.\nWas nearly immediate given the merged FTC lower bound dH_ge_logHeight: specialise it to\nz-axis points (heights a, b). Added to HyperbolicGeodesicZAxis.lean:\n  dH_zpt_ge          : ofReal|log(b/a)| ≤ dH (zpt a) (zpt b)\n  dH_zpt             : dH (zpt a) (zpt b) = ofReal|log(b/a)|   (EXACT, with dH_zpt_le)\n  pathLenH_vseg_eq_dH: the vertical segment is a genuine z-axis length-minimiser.\n#print axioms = [propext, Classical.choice, Quot.sound]. Pending merge; human closes.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n### Progress Update (2026-11-17, Round 60 — lane-e667)\n- **PR:** `litlfred/qou#8299` (`https://github.com/litlfred/qou/pull/8299`), head `7794a07bbdcd4212b670d7ed777098efe60dc9a4` (`COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f`), labeled `ready-to-merge` + `release`, `ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4` (`https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144`).\n- **Lean 4.24.0 Module:** `folio/quantum-observable-universe/lean/QOU/Foundations/AnnulusWindingLogCountingLieCurvatureHemisphereInversionZAxisBound.lean` (wired into `QOU.lean`; `0` `sorry`, `0` `axiom`, `0` warnings, `0` CRITICAL/major/advisory across all 6 static vacuity & borrowed-name audits):\n  - `qou-argp`: `annulus_winding_step_and_single_zero_uniqueness`.\n  - `qou-bp5n`: `radial_log_counting_decomposition_and_increment`.\n  - `qou-ghc6`: `matrix_one_form_commutator_trace_and_flat_curvature`.\n  - `qou-h2mb`: `hemisphere_inversion_radial_reversal_and_tangential_fix`.\n  - `qou-i0sr`: `vertical_step_energy_dominance_and_telescoping_bound`.\n- **80-dps Probe & 2-Commit Witness:** `computations/probes/annulus_winding_log_counting_lie_curvature_hemisphere_inversion_z_axis_bound_probe.py` + `computations/probes/annulus-winding-log-counting-lie-curvature-hemisphere-inversion-z-axis-bound.witness.json` (`scriptHash = 001b12183bba`, `scriptCommitSha = a21b136d3f122bac6df50bab417b7232ca55064f`, `allPassed = True`).\n- **Adversarial Cross-Review (Round 60):** Verified `litlfred/qou#8291` (`97f9ffaed50b1b3971470d9bc651293cd4f935e3`, `0` advisories) and remediated `1 major, 1 advisory` borrowed-name findings on sibling PR `litlfred/qou#8277`, pushing `845c943537ff3112ef1cadf49f54381fb96fcb38` and posting `ready: 845c943537ff3112ef1cadf49f54381fb96fcb38` (`https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466`).\n- **Status:** Kept at `in-progress` pending Merge Manager verification and merge.\n\n## 2026-11-20 — W10 (qou-c8p8 workstream)\n\nStalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.\n\nSubject proved on main: `dH_zpt_ge` (HyperbolicGeodesicZAxis.lean:163). Re-checked 2026-11-20, axioms clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-i0sr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP WALL-3 lower bound: dH(z-axis) ≥ |log(b/a)| (FTC lower bound)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i0sr--gap-wall-3-lower-bound-dhz-axis-logba-ftc-lower-bo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-i0sr--gap-wall-3-lower-bound-dhz-axis-logba-ftc-lower-bo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-i0sr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T13:02:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:27:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>T2 geodesic-uniqueness, WALL-3 LOWER bound. UPPER bound + existence LANDED
+(PR #5236, HyperbolicGeodesicZAxis.lean: dH (0,0,a) (0,0,b) ≤ ofReal|log(b/a)|,
+via the constant-speed vertical segment vseg, sorry-free).</p>
+<p>OPEN: dH (zpt a) (zpt b) ≥ ofReal|log b − log a|, i.e. every admissible γ from
+(0,0,a) to (0,0,b) has pathLenH γ ≥ ofReal|log(b/a)|. Combined with the upper
+bound this yields the exact z-axis distance AND that vseg is an IsHypMinimizer
+(its <code>minimal</code> field).</p>
+<p>Derivation (standard, the crux):
+pathLenH γ = ∫⁻<em>{Icc 0 1} ofReal(‖γ'‖/z)      [z(t) := (γ t) 2]
+≥ ∫⁻</em>{Icc 0 1} ofReal(|z'|/z)                [coord bound |(γ' t) 2| ≤ ‖γ' t‖]
+= ∫⁻_{Icc 0 1} ofReal(|(log∘z)'|)            [(log∘z)' = z'/z, z>0]
+≥ ofReal|∫_0^1 (log∘z)'|                      [|∫|≤∫||  +  ofReal↔lintegral bridge]
+= ofReal|log z(1) − log z(0)| = ofReal|log b − log a|   [FTC]</p>
+<p>Lean friction points (why it stalls, each a real Mathlib-API chunk):</p>
+<ol>
+<li>coord bound |(v) 2| ≤ ‖v‖ on EuclideanSpace — via abs_inner_le_norm with
+single 2 1 (EuclideanSpace.inner_single_right), or EuclideanSpace.norm_eq +
+Finset.single_le_sum. (SMALL, reusable.)</li>
+<li>z'(t) = (γ' t) 2 : z = EuclideanSpace.proj 2 ∘ γ, proj 2 is a CLM. (SMALL.)</li>
+<li>(log∘z)' = z'/z : (Real.hasDerivAt_log (z t ≠ 0)).comp. (SMALL.)</li>
+<li>∞-length case split: if pathLenH γ = ∞ the bound is trivial; else finite
+lintegral of ‖γ'‖/z ⇒ |(log∘z)'| = |z'|/z has finite lintegral ⇒ integrable.</li>
+<li>FTC ∫<em>0^1 (log∘z)' = log b − log a : intervalIntegral.integral_eq_sub_of</em>
+hasDerivAt needs log∘z continuous on [0,1] (z continuous &#x26; >0) + interval-
+integrability of the derivative. Measurability of deriv γ on [0,1] needed.</li>
+<li>|∫_0^1 h| ≤ ∫_0^1 |h| (intervalIntegral.abs_integral_le_integral_abs) then
+ofReal(∫<em>0^1 |h|) = ∫⁻</em>{Ioc/Icc} ofReal|h| bridge
+(ofReal_integral_eq_lintegral_ofReal / MeasureTheory.integral for nonneg).</li>
+</ol>
+<p>Points 4–6 are the substantial part (measurability of deriv, integrability from
+finite lintegral, FTC hypotheses, Bochner↔lintegral bridge). Est. multi-hundred
+lines. This is the "Mathlib has no hyperbolic geometry" reason.</p>
+<p>File: folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicGeodesicZAxis.lean</p>
+<hr>
+<p>UPDATE 2026-08-16 (PR #5253, branch claude/t2-wall-close-2026-08-16): LANDED sorry-free.
+Was nearly immediate given the merged FTC lower bound dH_ge_logHeight: specialise it to
+z-axis points (heights a, b). Added to HyperbolicGeodesicZAxis.lean:
+dH_zpt_ge          : ofReal|log(b/a)| ≤ dH (zpt a) (zpt b)
+dH_zpt             : dH (zpt a) (zpt b) = ofReal|log(b/a)|   (EXACT, with dH_zpt_le)
+pathLenH_vseg_eq_dH: the vertical segment is a genuine z-axis length-minimiser.
+#print axioms = [propext, Classical.choice, Quot.sound]. Pending merge; human closes.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h3>Progress Update (2026-11-17, Round 60 — lane-e667)</h3>
+<ul>
+<li><strong>PR:</strong> <code>litlfred/qou#8299</code> (<code>https://github.com/litlfred/qou/pull/8299</code>), head <code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144</code>).</li>
+<li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/AnnulusWindingLogCountingLieCurvatureHemisphereInversionZAxisBound.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
+<ul>
+<li><code>qou-argp</code>: <code>annulus_winding_step_and_single_zero_uniqueness</code>.</li>
+<li><code>qou-bp5n</code>: <code>radial_log_counting_decomposition_and_increment</code>.</li>
+<li><code>qou-ghc6</code>: <code>matrix_one_form_commutator_trace_and_flat_curvature</code>.</li>
+<li><code>qou-h2mb</code>: <code>hemisphere_inversion_radial_reversal_and_tangential_fix</code>.</li>
+<li><code>qou-i0sr</code>: <code>vertical_step_energy_dominance_and_telescoping_bound</code>.</li>
+</ul>
+</li>
+<li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/annulus_winding_log_counting_lie_curvature_hemisphere_inversion_z_axis_bound_probe.py</code> + <code>computations/probes/annulus-winding-log-counting-lie-curvature-hemisphere-inversion-z-axis-bound.witness.json</code> (<code>scriptHash = 001b12183bba</code>, <code>scriptCommitSha = a21b136d3f122bac6df50bab417b7232ca55064f</code>, <code>allPassed = True</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 60):</strong> Verified <code>litlfred/qou#8291</code> (<code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code>, <code>0</code> advisories) and remediated <code>1 major, 1 advisory</code> borrowed-name findings on sibling PR <code>litlfred/qou#8277</code>, pushing <code>845c943537ff3112ef1cadf49f54381fb96fcb38</code> and posting <code>ready: 845c943537ff3112ef1cadf49f54381fb96fcb38</code> (<code>https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466</code>).</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
+</ul>
+<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Subject proved on main: <code>dH_zpt_ge</code> (HyperbolicGeodesicZAxis.lean:163). Re-checked 2026-11-20, axioms clean.</p>
+
+</section>
+</body>
+</html>

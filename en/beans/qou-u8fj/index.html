@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week-in-review 2026-07-24 + workplan refresh (492 commits) (qou-u8fj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u8fj",
+  "dcterms:title": "Week-in-review 2026-07-24 + workplan refresh (492 commits)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:55:00Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8fj--week-in-review-2026-07-24-workplan-refresh-492-com.md"
+  },
+  "dcterms:description": "Review of ~492 commits / ~6 days on `main` + 40 open sibling PRs, with a refreshed\nprioritized frontier. Read-first map so the next agent does not re-derive landed work.\n\n## Landed since 2026-07-18 (theme → ~commits)\n\n- **qbeta-g3 / c_k-odd (5₂)** ~90 — Masbaum cyclotomic coeffs authoritative; φ_σ1 to order 24;\n  Borel–Laplace resummation; N=3/4/5/6 categorical q*-tests CERTIFIED (Rust TL-cable engine);\n  analytic M-dictionary parts 1–2c.\n- **Hecke / Wenzl / OV / τ-machinery** ~70 — H2/H3/H4 Wedderburn, seminormal Gram, Markov\n  cyclicity (Ocneanu step), c_λ character column, SYT/HLF Mathlib foundation.\n- **witness / infra / beans / cmiy / merges** ~65 — q0Anchor backfill (573 witnesses) +\n  flip-detector CI; cmiy provenance stamping; ~15 PR merges.\n- **qlift / NT-strong-AJ / quantum-torus** ~50 — gauge gap C1 vs GGM (5 routes, all (a)/(b)\n  refuted); NT quantum-torus B1/B2/B3 skew-division.\n- **dilog-archimedean** ~35 — Clausen Cl₂ sorry-free; Li₂ reflection/duplication/special values\n  sorry-free + wired; only Part-A Riemann-sum brick (#4106) WIP.\n- **deltalambda closure (qou-x631)** ~30 — sign = jet-order valuation (derived); single-trace\n  magnitude = dim(λ); cumulant→MeV = cluster expansion.\n- **α_EM per-loop / B2 lift** ~28 — see verdict below.\n- **q-D-module (QDM) + argument-principle** ~25 — QDM-1/2 symbol calc sorry-free;\n  `residue_logDeriv_eq_order` fully sorry-free.\n- **keystone / Bring / Epstein** ~22 — C1↔binding normalization proved; genus-4 Epstein det′Δ;\n  Γ₀(5) hauptmodul gate; polarization → 8.226.\n- **octonion-SU3 / p-vs-np** ~17; **mass/binding dashboards** ~13.\n\n## α_EM B2 lift — VERDICT: ADVANCED-BUT-OPEN (not closed; discipline intact)\n\nThe prior-session frontier (`τ(rho)=Hodge conjugation`) moved from \"construct τ + prove ρ→Hodge\"\nto a **single named identification**. Evidence (do NOT record as closed):\n- `TauRhoHodgeLiftInterface.lean`: \"**No instance is declared** — the conjecture is OPEN … `1/(8π)` stays phase-4.\"\n- `HodgeGramLift.lean:73` has an `instance`-shaped term but it is **deliberately NON-CLOSING**\n  (`W=Wbar=complexify M`, tautological); `LoopWeightIsHodgeGram` left as a named OPEN `Prop`.\n- `LiftFromReality.lean`: reduces the whole wall to ONE premise — *the α_EM loop weight operator\n  on H¹(Bring) is real self-adjoint, H^{1,0}-block = τ-image of the canonical Markov channel weight.*\n- `TauFunctorReduction.lean` (qou-gym0): REDUCTION SCAFFOLD, \"τ is NOT constructed\"; threads\n  `[MarkovTrace]` + `[TauRhoHodgeLift]`, 3 honestly-open F-law sorries.\n- Owner ruling (alpha-em.md tail): **R2 is NOT lean/derived-proved.**\n\n**The single open item:** prove \"categorical α_EM loop weight = Hodge Gram Bᵀ·B\" (= the\nLiftFromReality reality-realization premise). Discharging it legitimately instantiates\n`TauRhoHodgeLift` and lands `1/(8π)`. DO NOT fabricate an instance.\n\n## Refreshed prioritized frontier (owner = active sibling/epic where noted)\n\nOpen-research (highest leverage):\n1. **α_EM B2 single identification** \"loop weight = Hodge Gram\" — the τ-identification of the\n   categorical Markov weight with a Laplacian-derived weight. (owner: B2 sibling cluster;\n   PRs #4086 ρ-naturality, #4080 R2-core, #4064 polarization.)\n2. **deltalambda ≥4-body per-pair bond magnitude scalar** (qou-x631) — the whole Δ_λ wall reduced\n   to this ONE value; locality/sign/ceiling derived, value is the gate. Hand-off: consume #3802\n   LP-dual per-block weights + #3875 bar-parity symmetrization → build `w_triple` vs {6.44,7.84,2.26}.\n   Needs Clarabel + Hecke wheel (not a sandbox job).\n3. **argument_principle / entire_zero_count** — `residue_logDeriv_eq_order` sorry-free; remaining\n   theorem needs a residue-sum engine (scope Mathlib `Complex` residue infra vs new brick). (#4140.)\n4. **qbeta φ_odd sharpening** — 2c-2 wall-crossing OBSTRUCTED at the substrate bar-pair\n   (cond 4.9e17); target = fibre-level bar-odd Habiro resummation class (Im(q) fibre banner).\n\nMechanical (tractable, mostly owned):\n5. **dilog Part-A brick 3 (#4106)** — last Riemann-sum convergence brick; closes\n   conj:dilogarithm-archimedean-limit.\n6. **Ocneanu cyclicity bricks (#4126 / #4110)** — general-n MarkovTrace instance gap that\n   TauFunctorReduction threads as hypothesis; unblocks F3.\n7. **Open-PR triage (#4026 started)** — ~40 open PRs; several sorry-free merge-ready (#4086, #4079,\n   #4049, #3852). Rebase-merge the ready ones; ~12 stale `claude/alpha-em-perloop-*-2026-07-18`\n   probe branches (mostly no PR) are historical — do NOT delete (owner directive), just ignore.\n8. **Env-verify backlog** — several Lean files hand-audited only (sandbox cache 403). Seed\n   `lake-cache/qou-*` oleans / use CI to machine-verify before treating as green.\n9. **[lower] keystone genus-4 q-holomorphic determinant (#4064)** — polarization got 8.226; the\n   q-holomorphic determinant is the flagged next step.\n\n## Honesty flags (STRICT)\n- B2 lift is **advanced-but-open**, never \"closed\" — the only new `instance` (HodgeGramLift:73) is a\n  labeled NON-CLOSING reduction.\n- R2 is NOT lean-proved (owner ruling).\n- Do not spawn beans that duplicate active-sibling epics (deltalambda qou-x631, qbeta-g3, dilog,\n  B2 cluster) — coordinate, don't compete.\n\nScrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u8fj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Week-in-review 2026-07-24 + workplan refresh (492 commits)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8fj--week-in-review-2026-07-24-workplan-refresh-492-com.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u8fj--week-in-review-2026-07-24-workplan-refresh-492-com.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-u8fj</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T15:55:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T17:23:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Review of ~492 commits / ~6 days on <code>main</code> + 40 open sibling PRs, with a refreshed
+prioritized frontier. Read-first map so the next agent does not re-derive landed work.</p>
+<h2>Landed since 2026-07-18 (theme → ~commits)</h2>
+<ul>
+<li><strong>qbeta-g3 / c_k-odd (5₂)</strong> ~90 — Masbaum cyclotomic coeffs authoritative; φ_σ1 to order 24;
+Borel–Laplace resummation; N=3/4/5/6 categorical q*-tests CERTIFIED (Rust TL-cable engine);
+analytic M-dictionary parts 1–2c.</li>
+<li><strong>Hecke / Wenzl / OV / τ-machinery</strong> ~70 — H2/H3/H4 Wedderburn, seminormal Gram, Markov
+cyclicity (Ocneanu step), c_λ character column, SYT/HLF Mathlib foundation.</li>
+<li><strong>witness / infra / beans / cmiy / merges</strong> ~65 — q0Anchor backfill (573 witnesses) +
+flip-detector CI; cmiy provenance stamping; ~15 PR merges.</li>
+<li><strong>qlift / NT-strong-AJ / quantum-torus</strong> ~50 — gauge gap C1 vs GGM (5 routes, all (a)/(b)
+refuted); NT quantum-torus B1/B2/B3 skew-division.</li>
+<li><strong>dilog-archimedean</strong> ~35 — Clausen Cl₂ sorry-free; Li₂ reflection/duplication/special values
+sorry-free + wired; only Part-A Riemann-sum brick (#4106) WIP.</li>
+<li><strong>deltalambda closure (qou-x631)</strong> ~30 — sign = jet-order valuation (derived); single-trace
+magnitude = dim(λ); cumulant→MeV = cluster expansion.</li>
+<li><strong>α_EM per-loop / B2 lift</strong> ~28 — see verdict below.</li>
+<li><strong>q-D-module (QDM) + argument-principle</strong> ~25 — QDM-1/2 symbol calc sorry-free;
+<code>residue_logDeriv_eq_order</code> fully sorry-free.</li>
+<li><strong>keystone / Bring / Epstein</strong> ~22 — C1↔binding normalization proved; genus-4 Epstein det′Δ;
+Γ₀(5) hauptmodul gate; polarization → 8.226.</li>
+<li><strong>octonion-SU3 / p-vs-np</strong> ~17; <strong>mass/binding dashboards</strong> ~13.</li>
+</ul>
+<h2>α_EM B2 lift — VERDICT: ADVANCED-BUT-OPEN (not closed; discipline intact)</h2>
+<p>The prior-session frontier (<code>τ(rho)=Hodge conjugation</code>) moved from "construct τ + prove ρ→Hodge"
+to a <strong>single named identification</strong>. Evidence (do NOT record as closed):</p>
+<ul>
+<li><code>TauRhoHodgeLiftInterface.lean</code>: "<strong>No instance is declared</strong> — the conjecture is OPEN … <code>1/(8π)</code> stays phase-4."</li>
+<li><code>HodgeGramLift.lean:73</code> has an <code>instance</code>-shaped term but it is <strong>deliberately NON-CLOSING</strong>
+(<code>W=Wbar=complexify M</code>, tautological); <code>LoopWeightIsHodgeGram</code> left as a named OPEN <code>Prop</code>.</li>
+<li><code>LiftFromReality.lean</code>: reduces the whole wall to ONE premise — <em>the α_EM loop weight operator
+on H¹(Bring) is real self-adjoint, H^{1,0}-block = τ-image of the canonical Markov channel weight.</em></li>
+<li><code>TauFunctorReduction.lean</code> (qou-gym0): REDUCTION SCAFFOLD, "τ is NOT constructed"; threads
+<code>[MarkovTrace]</code> + <code>[TauRhoHodgeLift]</code>, 3 honestly-open F-law sorries.</li>
+<li>Owner ruling (alpha-em.md tail): <strong>R2 is NOT lean/derived-proved.</strong></li>
+</ul>
+<p><strong>The single open item:</strong> prove "categorical α_EM loop weight = Hodge Gram Bᵀ·B" (= the
+LiftFromReality reality-realization premise). Discharging it legitimately instantiates
+<code>TauRhoHodgeLift</code> and lands <code>1/(8π)</code>. DO NOT fabricate an instance.</p>
+<h2>Refreshed prioritized frontier (owner = active sibling/epic where noted)</h2>
+<p>Open-research (highest leverage):</p>
+<ol>
+<li><strong>α_EM B2 single identification</strong> "loop weight = Hodge Gram" — the τ-identification of the
+categorical Markov weight with a Laplacian-derived weight. (owner: B2 sibling cluster;
+PRs #4086 ρ-naturality, #4080 R2-core, #4064 polarization.)</li>
+<li><strong>deltalambda ≥4-body per-pair bond magnitude scalar</strong> (qou-x631) — the whole Δ_λ wall reduced
+to this ONE value; locality/sign/ceiling derived, value is the gate. Hand-off: consume #3802
+LP-dual per-block weights + #3875 bar-parity symmetrization → build <code>w_triple</code> vs {6.44,7.84,2.26}.
+Needs Clarabel + Hecke wheel (not a sandbox job).</li>
+<li><strong>argument_principle / entire_zero_count</strong> — <code>residue_logDeriv_eq_order</code> sorry-free; remaining
+theorem needs a residue-sum engine (scope Mathlib <code>Complex</code> residue infra vs new brick). (#4140.)</li>
+<li><strong>qbeta φ_odd sharpening</strong> — 2c-2 wall-crossing OBSTRUCTED at the substrate bar-pair
+(cond 4.9e17); target = fibre-level bar-odd Habiro resummation class (Im(q) fibre banner).</li>
+</ol>
+<p>Mechanical (tractable, mostly owned):
+5. <strong>dilog Part-A brick 3 (#4106)</strong> — last Riemann-sum convergence brick; closes
+conj:dilogarithm-archimedean-limit.
+6. <strong>Ocneanu cyclicity bricks (#4126 / #4110)</strong> — general-n MarkovTrace instance gap that
+TauFunctorReduction threads as hypothesis; unblocks F3.
+7. <strong>Open-PR triage (#4026 started)</strong> — ~40 open PRs; several sorry-free merge-ready (#4086, #4079,
+#4049, #3852). Rebase-merge the ready ones; ~12 stale <code>claude/alpha-em-perloop-*-2026-07-18</code>
+probe branches (mostly no PR) are historical — do NOT delete (owner directive), just ignore.
+8. <strong>Env-verify backlog</strong> — several Lean files hand-audited only (sandbox cache 403). Seed
+<code>lake-cache/qou-*</code> oleans / use CI to machine-verify before treating as green.
+9. <strong>[lower] keystone genus-4 q-holomorphic determinant (#4064)</strong> — polarization got 8.226; the
+q-holomorphic determinant is the flagged next step.</p>
+<h2>Honesty flags (STRICT)</h2>
+<ul>
+<li>B2 lift is <strong>advanced-but-open</strong>, never "closed" — the only new <code>instance</code> (HodgeGramLift:73) is a
+labeled NON-CLOSING reduction.</li>
+<li>R2 is NOT lean-proved (owner ruling).</li>
+<li>Do not spawn beans that duplicate active-sibling epics (deltalambda qou-x631, qbeta-g3, dilog,
+B2 cluster) — coordinate, don't compete.</li>
+</ul>
+<p>Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§3b-cond rule 4 is violated by 19 blocks — and obeying it collides with the detangler (cnd4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cnd4",
+  "dcterms:title": "§3b-cond rule 4 is violated by 19 blocks — and obeying it collides with the detangler",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T13:20:00Z",
+  "dcterms:modified": "2026-11-29T10:26:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5p7n/",
+    "dcterms:identifier": "qou-5p7n",
+    "dcterms:title": "EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cnd4--3b-cond-rule-4-violated-by-19-blocks-and-it-collides-with-the-detangler.md"
+  },
+  "dcterms:description": "Found while working `fwr11` (PR #4921). An adversarial reader flagged one\ninstance on `prop:transfer-matrix-level-independence`; the corpus scan says it\nis a class of **19 blocks / 31 undeclared edges**.\n\n## The rule\n\nAGENTS.md §3b-cond, the conditional-class exception, rule 4 (STRICT):\n\n> **`uses[]` includes the conjecture explicitly.** The conditional dependency is\n> auditable from the manifest.\n\nA block may keep a provable kind (`theorem`/`proposition`/…) while sitting\ndownstream of a conjecture *only if* all five conditions hold, and rule 4 is one\nof them. A conditional banner in the `.md` is **part of the theorem statement**\n(§4d keeps it in prose deliberately, unlike author-tracking notes), so the block\nitself asserts the dependency in the strongest available form.\n\n## The measurement\n\nBlocks whose `.md` opens `**Kind (conditional on [conj:…])**`:\n\n| | blocks |\n|---|---|\n| declare the conjecture in `uses[]` (compliant) | 14 |\n| **do not** (rule-4 violation) | **19** |\n\n31 conjecture edges are asserted in prose and absent from the manifest. Note the\nbanner is often multi-line and names **several** conjectures — `core-levi-form`\nnames four — so a single-conjecture regex undercounts this by roughly half.\n\n## The collision\n\nSplitting the 31 by reading order:\n\n| | edges |\n|---|---|\n| backward — free to declare | **11** |\n| forward — declaring adds a forward reference | **19** |\n| target unpositioned (`conj:s5-so3-fiber-action`) | 1 |\n\nSo for 19 edges, **§3b-cond rule 4 and the `detangler-no-forward-ref` axis pull\nin opposite directions.** Obeying the rule costs forward references the whole\n`fwr1`–`fwr9` arc existed to remove.\n\nThe distances are not marginal:\n\n| source | conjecture | forward by |\n|---|---|---|\n| `prop:magic-A-binding-formula` | `conj:magic-numbers-bring` | **1008** |\n| `prop:hecke-1d-irrep-closed-form-character` | `conj:borromean-quark` | 846 |\n| `prop:hoefsmit-V21-cos-symmetrization` | `conj:borromean-quark` | 844 |\n| `conj:hoefsmit-scattering-pipeline` | `conj:hyperbolic-volume-transcendence` | 657 |\n| `prop:wigner-coefficient-derivation` | `conj:q-integer-mass-formula` | 202 |\n| `prop:shell-structure-eigenvalues` | `conj:borromean-quark` | 127 |\n| the three `fluid-dynamics` blocks | four NS conjectures | 7–32 each |\n\n## Reading: the edges are right, the ordering is wrong\n\nA proposition conditional on a conjecture should come **after** it — a reader\ncannot evaluate \"this holds if X\" without having met X. So a 1008-position\nforward reference is not an argument against declaring the edge; it is evidence\nthat `conj:magic-numbers-bring` sits ~1000 blocks later than the results\ndepending on it. That is the `fwr` arc's own category: *the ordering is wrong,\nnot the edge*.\n\nThe three `fluid-dynamics` blocks are the mild case (7–32 forward) and look like\na local ordering slip. `conj:borromean-quark` and `conj:q-integer-mass-formula`\nare the systemic ones: each is the declared hypothesis of several results\nscattered hundreds of positions ahead of it.\n\n## Disposition\n\n- **The 11 backward edges: declare them.** Rule-mandated, zero ordering cost.\n  Landed on PR #4921.\n- **The 19 forward edges: not landed.** Declaring them satisfies one STRICT rule\n  by violating another axis, and choosing between two of the author's rules is\n  not an agent's call. The honest options:\n  1. Declare anyway — rule 4 is STRICT and correctness beats tidiness; accept 19\n     new forward references and record why.\n  2. Move the conjectures earlier — fixes both, and is what the reading above\n     actually implies. Largest mover is `conj:magic-numbers-bring`.\n  3. Re-scope the banners — if a block is *not* genuinely conditional, the\n     banner is the defect and should go.\n- **`conj:s5-so3-fiber-action` is unpositioned** — not in any chapter manifest,\n  so it is invisible to the detangler either way. That is the `fwr8` parser\n  class, and a separate defect.\n\n## The same collision, from the other direction (added 2026-08-10)\n\n`prn1` tranche 1 hit this independently. Of 21 pruned edges restored after\nadversarial review, **5 point forward** and turned three blocks red on\n`detangler-no-forward-ref`:\n\n| source | target | forward by |\n|---|---|---|\n| `prf:phi-q-categorical-truncation` | `prop:unified-curvature-rank-mass-formula` | +248 |\n| `rem:hecke-charge-mass-duality` | `def:vertex-operator` | +244 |\n| `prf:quantum-dilogarithm-stratified` | `prop:curvature-rank-gb-stratification` | +222 |\n| `prf:phi-q-categorical-truncation` | `prop:spectral-sequence-collapse` | +221 |\n| `prf:phi-q-categorical-truncation` | `prop:curvature-rank-gb-stratification` | +216 |\n\nHeld for the same reason as the 19 above, and the reading is the same: an\nadversarial reader confirmed each of these as load-bearing, so *the edge is\nright and the ordering is wrong.* Two proofs cannot legitimately depend on a\nproposition stated ~220 blocks after them.\n\nThat makes **24 edges across two independent defects** blocked on one decision:\nwhether a correct dependency may be declared when declaring it costs a forward\nreference. `prop:curvature-rank-gb-stratification` alone is depended on by two\nproofs that precede it — see also `msc1` §2, which finds that those same proofs\nattribute to it a claim it does not contain. Its position and its content are\nboth in question.\n\n## Not to be confused with\n\nThis is **not** the `prn1` prune damage. These edges were never pruned — the\nscan compares each block's own conditional banner against its manifest. Two\nindependent defects on the same field.\n\n## Round 88 Formalization (`litlfred/qou#8471`)\n- Formalized in `QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit` (`folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`e47fb91c9186e83c35ba5f8afe823fc02682f7fa` -> `eb5a105f27408ec654ee82cac266aca18e9361f3`, `scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6`).\n- PR: https://github.com/litlfred/qou/pull/8471\n\n## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)\n- Measured: PR #8471 / #8474 / #8481 (2026-11-18, `QOU/Foundations/*` new files) do **not** resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as `Int` fields, with a `canonical…` def filling in the counts and theorems such as `x*x = 0 ↔ x = 0`. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.\n- Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/cnd4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>§3b-cond rule 4 is violated by 19 blocks — and obeying it collides with the detangler</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cnd4--3b-cond-rule-4-violated-by-19-blocks-and-it-collides-with-the-detangler.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/cnd4--3b-cond-rule-4-violated-by-19-blocks-and-it-collides-with-the-detangler.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>cnd4</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T13:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while working <code>fwr11</code> (PR #4921). An adversarial reader flagged one
+instance on <code>prop:transfer-matrix-level-independence</code>; the corpus scan says it
+is a class of <strong>19 blocks / 31 undeclared edges</strong>.</p>
+<h2>The rule</h2>
+<p>AGENTS.md §3b-cond, the conditional-class exception, rule 4 (STRICT):</p>
+<blockquote>
+<p><strong><code>uses[]</code> includes the conjecture explicitly.</strong> The conditional dependency is
+auditable from the manifest.</p>
+</blockquote>
+<p>A block may keep a provable kind (<code>theorem</code>/<code>proposition</code>/…) while sitting
+downstream of a conjecture <em>only if</em> all five conditions hold, and rule 4 is one
+of them. A conditional banner in the <code>.md</code> is <strong>part of the theorem statement</strong>
+(§4d keeps it in prose deliberately, unlike author-tracking notes), so the block
+itself asserts the dependency in the strongest available form.</p>
+<h2>The measurement</h2>
+<p>Blocks whose <code>.md</code> opens <code>**Kind (conditional on [conj:…])**</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declare the conjecture in <code>uses[]</code> (compliant)</td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>do not</strong> (rule-4 violation)</td>
+<td><strong>19</strong></td>
+</tr>
+</tbody>
+</table>
+<p>31 conjecture edges are asserted in prose and absent from the manifest. Note the
+banner is often multi-line and names <strong>several</strong> conjectures — <code>core-levi-form</code>
+names four — so a single-conjecture regex undercounts this by roughly half.</p>
+<h2>The collision</h2>
+<p>Splitting the 31 by reading order:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backward — free to declare</td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td>forward — declaring adds a forward reference</td>
+<td><strong>19</strong></td>
+</tr>
+<tr>
+<td>target unpositioned (<code>conj:s5-so3-fiber-action</code>)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>So for 19 edges, <strong>§3b-cond rule 4 and the <code>detangler-no-forward-ref</code> axis pull
+in opposite directions.</strong> Obeying the rule costs forward references the whole
+<code>fwr1</code>–<code>fwr9</code> arc existed to remove.</p>
+<p>The distances are not marginal:</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>conjecture</th>
+<th>forward by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prop:magic-A-binding-formula</code></td>
+<td><code>conj:magic-numbers-bring</code></td>
+<td><strong>1008</strong></td>
+</tr>
+<tr>
+<td><code>prop:hecke-1d-irrep-closed-form-character</code></td>
+<td><code>conj:borromean-quark</code></td>
+<td>846</td>
+</tr>
+<tr>
+<td><code>prop:hoefsmit-V21-cos-symmetrization</code></td>
+<td><code>conj:borromean-quark</code></td>
+<td>844</td>
+</tr>
+<tr>
+<td><code>conj:hoefsmit-scattering-pipeline</code></td>
+<td><code>conj:hyperbolic-volume-transcendence</code></td>
+<td>657</td>
+</tr>
+<tr>
+<td><code>prop:wigner-coefficient-derivation</code></td>
+<td><code>conj:q-integer-mass-formula</code></td>
+<td>202</td>
+</tr>
+<tr>
+<td><code>prop:shell-structure-eigenvalues</code></td>
+<td><code>conj:borromean-quark</code></td>
+<td>127</td>
+</tr>
+<tr>
+<td>the three <code>fluid-dynamics</code> blocks</td>
+<td>four NS conjectures</td>
+<td>7–32 each</td>
+</tr>
+</tbody>
+</table>
+<h2>Reading: the edges are right, the ordering is wrong</h2>
+<p>A proposition conditional on a conjecture should come <strong>after</strong> it — a reader
+cannot evaluate "this holds if X" without having met X. So a 1008-position
+forward reference is not an argument against declaring the edge; it is evidence
+that <code>conj:magic-numbers-bring</code> sits ~1000 blocks later than the results
+depending on it. That is the <code>fwr</code> arc's own category: <em>the ordering is wrong,
+not the edge</em>.</p>
+<p>The three <code>fluid-dynamics</code> blocks are the mild case (7–32 forward) and look like
+a local ordering slip. <code>conj:borromean-quark</code> and <code>conj:q-integer-mass-formula</code>
+are the systemic ones: each is the declared hypothesis of several results
+scattered hundreds of positions ahead of it.</p>
+<h2>Disposition</h2>
+<ul>
+<li><strong>The 11 backward edges: declare them.</strong> Rule-mandated, zero ordering cost.
+Landed on PR #4921.</li>
+<li><strong>The 19 forward edges: not landed.</strong> Declaring them satisfies one STRICT rule
+by violating another axis, and choosing between two of the author's rules is
+not an agent's call. The honest options:
+<ol>
+<li>Declare anyway — rule 4 is STRICT and correctness beats tidiness; accept 19
+new forward references and record why.</li>
+<li>Move the conjectures earlier — fixes both, and is what the reading above
+actually implies. Largest mover is <code>conj:magic-numbers-bring</code>.</li>
+<li>Re-scope the banners — if a block is <em>not</em> genuinely conditional, the
+banner is the defect and should go.</li>
+</ol>
+</li>
+<li><strong><code>conj:s5-so3-fiber-action</code> is unpositioned</strong> — not in any chapter manifest,
+so it is invisible to the detangler either way. That is the <code>fwr8</code> parser
+class, and a separate defect.</li>
+</ul>
+<h2>The same collision, from the other direction (added 2026-08-10)</h2>
+<p><code>prn1</code> tranche 1 hit this independently. Of 21 pruned edges restored after
+adversarial review, <strong>5 point forward</strong> and turned three blocks red on
+<code>detangler-no-forward-ref</code>:</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>target</th>
+<th>forward by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prf:phi-q-categorical-truncation</code></td>
+<td><code>prop:unified-curvature-rank-mass-formula</code></td>
+<td>+248</td>
+</tr>
+<tr>
+<td><code>rem:hecke-charge-mass-duality</code></td>
+<td><code>def:vertex-operator</code></td>
+<td>+244</td>
+</tr>
+<tr>
+<td><code>prf:quantum-dilogarithm-stratified</code></td>
+<td><code>prop:curvature-rank-gb-stratification</code></td>
+<td>+222</td>
+</tr>
+<tr>
+<td><code>prf:phi-q-categorical-truncation</code></td>
+<td><code>prop:spectral-sequence-collapse</code></td>
+<td>+221</td>
+</tr>
+<tr>
+<td><code>prf:phi-q-categorical-truncation</code></td>
+<td><code>prop:curvature-rank-gb-stratification</code></td>
+<td>+216</td>
+</tr>
+</tbody>
+</table>
+<p>Held for the same reason as the 19 above, and the reading is the same: an
+adversarial reader confirmed each of these as load-bearing, so <em>the edge is
+right and the ordering is wrong.</em> Two proofs cannot legitimately depend on a
+proposition stated ~220 blocks after them.</p>
+<p>That makes <strong>24 edges across two independent defects</strong> blocked on one decision:
+whether a correct dependency may be declared when declaring it costs a forward
+reference. <code>prop:curvature-rank-gb-stratification</code> alone is depended on by two
+proofs that precede it — see also <code>msc1</code> §2, which finds that those same proofs
+attribute to it a claim it does not contain. Its position and its content are
+both in question.</p>
+<h2>Not to be confused with</h2>
+<p>This is <strong>not</strong> the <code>prn1</code> prune damage. These edges were never pruned — the
+scan compares each block's own conditional banner against its manifest. Two
+independent defects on the same field.</p>
+<h2>Round 88 Formalization (<code>litlfred/qou#8471</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code> -> <code>eb5a105f27408ec654ee82cac266aca18e9361f3</code>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8471">https://github.com/litlfred/qou/pull/8471</a></li>
+</ul>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<ul>
+<li>Measured: PR #8471 / #8474 / #8481 (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
+<li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

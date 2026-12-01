@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fnj1",
+  "dcterms:title": "OPTION: Option E Delta_lambda via PROBE 2 (A=4 interface operator) — the open frontier; PROBE 4 (Kashiwara crystal) stays PRUNED (Lean-proved KL-positivity, scope-(b))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:24:55Z",
+  "dcterms:modified": "2026-08-01T20:25:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fnj1--option-option-e-delta-lambda-via-probe-2-a4-interf.md"
+  },
+  "dcterms:description": ""
+}

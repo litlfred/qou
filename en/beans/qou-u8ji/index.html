@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b_pred's agreement with the measured mirror slope exists ONLY in the grouped ordering: canonical moves the plateau 1.42 -&gt; 2.69 and flips the sign of kappa_AME (qou-u8ji)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u8ji",
+  "dcterms:title": "b_pred's agreement with the measured mirror slope exists ONLY in the grouped ordering: canonical moves the plateau 1.42 -> 2.69 and flips the sign of kappa_AME",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T06:47:34Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8ji--b-preds-agreement-with-the-measured-mirror-slope-e.md"
+  },
+  "dcterms:description": "## OWNER CALL. Do not resolve this mechanically.\n\n`probes/b_pred_mirror_slope_closed_form.py` is one of the 18 sites in\n`qou-t29k` that assemble the grouped intra-nucleon word by construction. I went\nto switch it to `nucleon_word_letters` as a mechanical drain and stopped,\nbecause the switch does not preserve the result — it destroys it.\n\n## Measured, both orderings, same entry point (Wenzl bridge, H_3, 50 dps)\n\n| ordering | tau_p | tau_n | plateau `log_q0(tau_p/tau_n)` | `kappa_FW = -plateau/4` |\n|---|---|---|---|---|\n| grouped (**as committed**) | 1.14575969246 | 0.987743688116 | **1.4223** | **-0.3556** |\n| borromean (**canonical**) | 0.629328402203 | 0.475133517156 | **2.6936** | **-0.6734** |\n\nBoth legs land exactly on known canonical constants (the grouped p/n pins and\nthe borromean p/n pins), so neither is a mis-run.\n\nMeasured mirror slope, from the IMME triplet/quartet witnesses:\n1.326 (A=6) rising to 1.372 (A=12). The probe's claim is that the plateau plus\nthe vanishing epsilon correction reproduces those to <= 1e-3.\n\n- **Grouped**: plateau 1.4223, epsilon correction brings finite-A down onto the\n  measured curve. The claim holds.\n- **Canonical**: plateau 2.6936 — **96 % above** the measured 1.372. The\n  epsilon term is geometrically vanishing and cannot absorb that.\n\n## Why this is not a tolerance question\n\nThe probe's stated consequence is that the framework half of the writhe\ncoefficient is DERIVED: `kappa = kappa_FW + kappa_AME` with observable\n`kappa ~ -0.437`, leaving `kappa_AME ~ -0.094` as genuinely experimental\n(Coulomb isovector). Under the canonical ordering `kappa_FW = -0.6734`, so\n\n    kappa_AME = -0.437 - (-0.6734) = **+0.236**\n\n— not a shifted residual but a **sign flip**, and 2.5x the magnitude. The\nquantity attributed to experiment changes character entirely.\n\n## Why I did not pick the ordering that works\n\nBecause that is the failure AGENTS.md names as \"Selection against the target\",\nand it sits directly against the standing owner directive of no fitting outside\nCAL-1/2/3. The ordering was ruled on 2026-09-05 (`qou-hu1f`) on structural\ngrounds — sigma_0 and sigma_1 are adjacent and do not commute, and the\nconfinement core is `(sigma_0 sigma_1^-1)^3` — with no reference to this\nobservable. Re-opening that ruling *because* the legacy frame matches a\nmeasured slope would be choosing the frame from the answer.\n\nNote also that this ratio is **not** in the invariant class.\n`nucleon_word_letters` documents that log-ratios are ordering-invariant, but\nthat covers `tr_M(W_atom)/tr_M(W_free)` — the same nucleus over its own free\nword. `tau_p/tau_n` is a ratio between two *different* nucleons and moves\nfreely: 1.1600 grouped against 1.3245 canonical.\n\n## The three ways out, none of which I should choose\n\n1. **The probe is a legacy-frame result.** Scope it explicitly — call\n   `nucleon_word_letters(..., intra_order=\"grouped\")`, say in the docstring\n   that its agreement is frame-conditional, and stop presenting `kappa_FW` as\n   derived in the canonical frame.\n2. **The canonical result is right and the agreement was coincidence.** Switch\n   it, record that `kappa_FW` overshoots by 96 %, and treat the 1.37 match as\n   an artifact of the superseded ordering.\n3. **Something upstream is wrong** — e.g. `tau_p/tau_n` is the wrong framework\n   object for this slope, and the near-match under grouped was pointing at a\n   different identity. This is the only branch that would rescue a derivation.\n\n## Status\n\nLeft **as committed** (grouped), unswitched, and excluded from the qou-t29k\ndrain until this is decided. The probe is marked \"Not wired\" in its own\ndocstring, so nothing in production consumes it — this is a claim problem, not\na pipeline problem.\n\nParent: `16ax` (derive b_pred A->inf closed form). Mechanism: `qou-t29k`.\n\n\n## Progress 2026-11-17 (lane-e925)\n\nFormalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean`, `CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean`, `SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean`) and verified at 50 dps in `computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py` (`computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json`, `allPassed = true`). Opened PR #8321 (`ready: cde173d67efbd687c4f51cce6847a870b6c300f4`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u8ji/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>b_pred's agreement with the measured mirror slope exists ONLY in the grouped ordering: canonical moves the plateau 1.42 -&gt; 2.69 and flips the sign of kappa_AME</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8ji--b-preds-agreement-with-the-measured-mirror-slope-e.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u8ji--b-preds-agreement-with-the-measured-mirror-slope-e.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-u8ji</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T06:47:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>OWNER CALL. Do not resolve this mechanically.</h2>
+<p><code>probes/b_pred_mirror_slope_closed_form.py</code> is one of the 18 sites in
+<code>qou-t29k</code> that assemble the grouped intra-nucleon word by construction. I went
+to switch it to <code>nucleon_word_letters</code> as a mechanical drain and stopped,
+because the switch does not preserve the result — it destroys it.</p>
+<h2>Measured, both orderings, same entry point (Wenzl bridge, H_3, 50 dps)</h2>
+<table>
+<thead>
+<tr>
+<th>ordering</th>
+<th>tau_p</th>
+<th>tau_n</th>
+<th>plateau <code>log_q0(tau_p/tau_n)</code></th>
+<th><code>kappa_FW = -plateau/4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grouped (<strong>as committed</strong>)</td>
+<td>1.14575969246</td>
+<td>0.987743688116</td>
+<td><strong>1.4223</strong></td>
+<td><strong>-0.3556</strong></td>
+</tr>
+<tr>
+<td>borromean (<strong>canonical</strong>)</td>
+<td>0.629328402203</td>
+<td>0.475133517156</td>
+<td><strong>2.6936</strong></td>
+<td><strong>-0.6734</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both legs land exactly on known canonical constants (the grouped p/n pins and
+the borromean p/n pins), so neither is a mis-run.</p>
+<p>Measured mirror slope, from the IMME triplet/quartet witnesses:
+1.326 (A=6) rising to 1.372 (A=12). The probe's claim is that the plateau plus
+the vanishing epsilon correction reproduces those to &#x3C;= 1e-3.</p>
+<ul>
+<li><strong>Grouped</strong>: plateau 1.4223, epsilon correction brings finite-A down onto the
+measured curve. The claim holds.</li>
+<li><strong>Canonical</strong>: plateau 2.6936 — <strong>96 % above</strong> the measured 1.372. The
+epsilon term is geometrically vanishing and cannot absorb that.</li>
+</ul>
+<h2>Why this is not a tolerance question</h2>
+<p>The probe's stated consequence is that the framework half of the writhe
+coefficient is DERIVED: <code>kappa = kappa_FW + kappa_AME</code> with observable
+<code>kappa ~ -0.437</code>, leaving <code>kappa_AME ~ -0.094</code> as genuinely experimental
+(Coulomb isovector). Under the canonical ordering <code>kappa_FW = -0.6734</code>, so</p>
+<pre><code>kappa_AME = -0.437 - (-0.6734) = **+0.236**
+</code></pre>
+<p>— not a shifted residual but a <strong>sign flip</strong>, and 2.5x the magnitude. The
+quantity attributed to experiment changes character entirely.</p>
+<h2>Why I did not pick the ordering that works</h2>
+<p>Because that is the failure AGENTS.md names as "Selection against the target",
+and it sits directly against the standing owner directive of no fitting outside
+CAL-1/2/3. The ordering was ruled on 2026-09-05 (<code>qou-hu1f</code>) on structural
+grounds — sigma_0 and sigma_1 are adjacent and do not commute, and the
+confinement core is <code>(sigma_0 sigma_1^-1)^3</code> — with no reference to this
+observable. Re-opening that ruling <em>because</em> the legacy frame matches a
+measured slope would be choosing the frame from the answer.</p>
+<p>Note also that this ratio is <strong>not</strong> in the invariant class.
+<code>nucleon_word_letters</code> documents that log-ratios are ordering-invariant, but
+that covers <code>tr_M(W_atom)/tr_M(W_free)</code> — the same nucleus over its own free
+word. <code>tau_p/tau_n</code> is a ratio between two <em>different</em> nucleons and moves
+freely: 1.1600 grouped against 1.3245 canonical.</p>
+<h2>The three ways out, none of which I should choose</h2>
+<ol>
+<li><strong>The probe is a legacy-frame result.</strong> Scope it explicitly — call
+<code>nucleon_word_letters(..., intra_order="grouped")</code>, say in the docstring
+that its agreement is frame-conditional, and stop presenting <code>kappa_FW</code> as
+derived in the canonical frame.</li>
+<li><strong>The canonical result is right and the agreement was coincidence.</strong> Switch
+it, record that <code>kappa_FW</code> overshoots by 96 %, and treat the 1.37 match as
+an artifact of the superseded ordering.</li>
+<li><strong>Something upstream is wrong</strong> — e.g. <code>tau_p/tau_n</code> is the wrong framework
+object for this slope, and the near-match under grouped was pointing at a
+different identity. This is the only branch that would rescue a derivation.</li>
+</ol>
+<h2>Status</h2>
+<p>Left <strong>as committed</strong> (grouped), unswitched, and excluded from the qou-t29k
+drain until this is decided. The probe is marked "Not wired" in its own
+docstring, so nothing in production consumes it — this is a claim problem, not
+a pipeline problem.</p>
+<p>Parent: <code>16ax</code> (derive b_pred A->inf closed form). Mechanism: <code>qou-t29k</code>.</p>
+<h2>Progress 2026-11-17 (lane-e925)</h2>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8321 (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

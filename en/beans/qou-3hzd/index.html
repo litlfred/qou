@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assess the ~383 witnesses with allPassed:true and zero assertions (NOT the wrap_legacy bug) (qou-3hzd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3hzd",
+  "dcterms:title": "Assess the ~383 witnesses with allPassed:true and zero assertions (NOT the wrap_legacy bug)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T20:03:32Z",
+  "dcterms:modified": "2026-08-15T00:19:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3hzd--assess-the-383-witnesses-with-allpassedtrue-and-ze.md"
+  },
+  "dcterms:description": "## Assessment 2026-08-15 — the population is benign; ONE real defect\n\nAnswered. The 389 is **not** a defect count, confirming the correction already\nmade under `qou-l5zi`. Classified all 389 by whether the producer intends to\nassert anything:\n\n| class | count | reading |\n|---|---|---|\n| no check machinery at all (data-only witnesses) | **212** | benign — nothing to assert |\n| check-like language, no `add_assertion` | **175** | mostly incidental wording |\n| has `add_assertion`, none fired | **2** | benign |\n\nOf the 175, **66** carry pass/fail or verdict data *outside* the `assertions`\narray. That sounds alarming and mostly is not: a probe whose finding is\n\"EXCLUDED\" or \"NEGATIVE\" can legitimately record that as a **passed** check —\na negative *verdict* is not a failed *check*. Confusing the two is how the 389\ngot over-claimed in the first place.\n\nSo the discriminator applied was narrower: does the witness contain an explicit\n**failing** check in its own body while claiming `allPassed: true`?\n\n**3 of 389.** And two of those are content rather than defects:\n\n* `awzero-asymptotics` — `A5_failure_map.transitions[*].holds = False`. It is a\n  *failure map*; recording False is its purpose.\n* `lever1-binding-habiro-single-element-test` — `survives_heldout = False`. A\n  held-out test whose finding is that candidates do not survive.\n\n### The one real defect: `canonical-derivation-pipeline-compliance`\n\nA **compliance dashboard** — the one place where a false green actually costs\nsomething. It joins six upstream audits into seven contracts, and carried\n`allPassed: true` with **zero assertions** while `data.contracts` recorded\nfailures. It also exited 0 unconditionally, so a caller could not distinguish a\ncompliant pipeline from a failing one without parsing the witness — the same\nsilent-success shape as `qou-9d6h`.\n\nFixed: one assertion per contract, so `allPassed` reports what the dashboard\nfound, and a non-zero exit when any contract fails. Current run:\n\n```\nallPassed: False   (7 assertions, 2 failing)\n  ✗ WitnessBuilder usage (P30)        142 of 730 files bypass WitnessBuilder\n  ✗ Witness reproducibility (P32)\n  ⚠ CODATA registry (P31) · ⚠ provenance completeness (I14) · 4 pass\n```\n\n`warn` counts as passed — it is a threshold the dashboard deliberately scores at\n0.5, and collapsing it into `fail` would swap one wrong verdict for another.\n`missing` fails, since an unverifiable contract is not a satisfied one.\n\n**A latent bug came with it.** `_summarize_repro` now serialises `pass_ratio` as\na string (draining 3 raw-float64 fields from the baseline — ratios of counts,\nsame class as `collision_fraction`), and `_contract_witness_reproducibility`\nreads that same summary. Its `pass_ratio == 1.0` test would have silently\ncompared `\"1.000000\"` to `1.0` and always been False — masked by the\n`or pass_n > 0` fallback beside it, which is exactly how such an accident\nsurvives review. Coerced explicitly.\n\n### Verdict on the class\n\n`allPassed: true` with zero assertions is **weak, not wrong**, for the 386. It\nasserts nothing and should probably be `null`, but changing the schema across\n2086 witnesses is a much larger and lower-value change than it first appears —\nand this audit found no evidence the field is misleading anyone in those cases.\n\n**Where it does matter is where the witness is a gate.** That is the rule worth\ncarrying forward: a witness that scores, aggregates or gates must register its\nfindings as assertions. One such witness existed; it is fixed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3hzd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Assess the ~383 witnesses with allPassed:true and zero assertions (NOT the wrap_legacy bug)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3hzd--assess-the-383-witnesses-with-allpassedtrue-and-ze.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3hzd--assess-the-383-witnesses-with-allpassedtrue-and-ze.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3hzd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-14T20:03:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T00:19:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Assessment 2026-08-15 — the population is benign; ONE real defect</h2>
+<p>Answered. The 389 is <strong>not</strong> a defect count, confirming the correction already
+made under <code>qou-l5zi</code>. Classified all 389 by whether the producer intends to
+assert anything:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+<th>reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no check machinery at all (data-only witnesses)</td>
+<td><strong>212</strong></td>
+<td>benign — nothing to assert</td>
+</tr>
+<tr>
+<td>check-like language, no <code>add_assertion</code></td>
+<td><strong>175</strong></td>
+<td>mostly incidental wording</td>
+</tr>
+<tr>
+<td>has <code>add_assertion</code>, none fired</td>
+<td><strong>2</strong></td>
+<td>benign</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 175, <strong>66</strong> carry pass/fail or verdict data <em>outside</em> the <code>assertions</code>
+array. That sounds alarming and mostly is not: a probe whose finding is
+"EXCLUDED" or "NEGATIVE" can legitimately record that as a <strong>passed</strong> check —
+a negative <em>verdict</em> is not a failed <em>check</em>. Confusing the two is how the 389
+got over-claimed in the first place.</p>
+<p>So the discriminator applied was narrower: does the witness contain an explicit
+<strong>failing</strong> check in its own body while claiming <code>allPassed: true</code>?</p>
+<p><strong>3 of 389.</strong> And two of those are content rather than defects:</p>
+<ul>
+<li><code>awzero-asymptotics</code> — <code>A5_failure_map.transitions[*].holds = False</code>. It is a
+<em>failure map</em>; recording False is its purpose.</li>
+<li><code>lever1-binding-habiro-single-element-test</code> — <code>survives_heldout = False</code>. A
+held-out test whose finding is that candidates do not survive.</li>
+</ul>
+<h3>The one real defect: <code>canonical-derivation-pipeline-compliance</code></h3>
+<p>A <strong>compliance dashboard</strong> — the one place where a false green actually costs
+something. It joins six upstream audits into seven contracts, and carried
+<code>allPassed: true</code> with <strong>zero assertions</strong> while <code>data.contracts</code> recorded
+failures. It also exited 0 unconditionally, so a caller could not distinguish a
+compliant pipeline from a failing one without parsing the witness — the same
+silent-success shape as <code>qou-9d6h</code>.</p>
+<p>Fixed: one assertion per contract, so <code>allPassed</code> reports what the dashboard
+found, and a non-zero exit when any contract fails. Current run:</p>
+<pre><code>allPassed: False   (7 assertions, 2 failing)
+  ✗ WitnessBuilder usage (P30)        142 of 730 files bypass WitnessBuilder
+  ✗ Witness reproducibility (P32)
+  ⚠ CODATA registry (P31) · ⚠ provenance completeness (I14) · 4 pass
+</code></pre>
+<p><code>warn</code> counts as passed — it is a threshold the dashboard deliberately scores at
+0.5, and collapsing it into <code>fail</code> would swap one wrong verdict for another.
+<code>missing</code> fails, since an unverifiable contract is not a satisfied one.</p>
+<p><strong>A latent bug came with it.</strong> <code>_summarize_repro</code> now serialises <code>pass_ratio</code> as
+a string (draining 3 raw-float64 fields from the baseline — ratios of counts,
+same class as <code>collision_fraction</code>), and <code>_contract_witness_reproducibility</code>
+reads that same summary. Its <code>pass_ratio == 1.0</code> test would have silently
+compared <code>"1.000000"</code> to <code>1.0</code> and always been False — masked by the
+<code>or pass_n > 0</code> fallback beside it, which is exactly how such an accident
+survives review. Coerced explicitly.</p>
+<h3>Verdict on the class</h3>
+<p><code>allPassed: true</code> with zero assertions is <strong>weak, not wrong</strong>, for the 386. It
+asserts nothing and should probably be <code>null</code>, but changing the schema across
+2086 witnesses is a much larger and lower-value change than it first appears —
+and this audit found no evidence the field is misleading anyone in those cases.</p>
+<p><strong>Where it does matter is where the witness is a gate.</strong> That is the rule worth
+carrying forward: a witness that scores, aggregates or gates must register its
+findings as assertions. One such witness existed; it is fixed.</p>
+
+</section>
+</body>
+</html>

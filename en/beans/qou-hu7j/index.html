@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:q-plancherel-asymptotic-skeleton clause 2 asserts feray2010 'holds' but that theorem has TWO hypotheses the corpus does not meet: measure is M_{n,q} not dim_q^2/[n]_q!, and 'Suppose q &lt; 1' while substrate q0 = 1.11 &gt; 1 (qou-hu7j)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hu7j",
+  "dcterms:title": "prop:q-plancherel-asymptotic-skeleton clause 2 asserts feray2010 'holds' but that theorem has TWO hypotheses the corpus does not meet: measure is M_{n,q} not dim_q^2/[n]_q!, and 'Suppose q < 1' while substrate q0 = 1.11 > 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T05:57:12Z",
+  "dcterms:modified": "2026-09-05T06:05:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hu7j--propq-plancherel-asymptotic-skeleton-clause-2-asse.md"
+  },
+  "dcterms:description": "DONE 2026-09-05. Clause 2 re-scoped in the .md from 'holds' to 'holds for\nM_{n,q}; transfer to w_lambda^(n)(q) unestablished', with the measurement.\n\nVERIFIED MYSELF (50 dps, substrate q0), not taken from the survey:\n  sum_lambda M_{n,q} = 1.0 EXACTLY at n = 3,4,5,6,9,12\n  sum_lambda w_lambda = 0.9874/0.9822/0.9822/0.9911/1.1109/1.5171\n  per-partition max rel difference = 0.158/0.320/0.575/0.951/3.53/12.6\nSo they are not one normalization apart -- at n=12 they differ by >10x on\nsome lambda. They coincide only at q=1, which is why clause 1 (q=1,\nvershik-kerov) is untouched and clause 2 ('at generic q') is not.\n\nCORRECTED MY OWN FRAMING: I initially flagged the paper's 'Suppose q < 1'\nas a second hypothesis failure against the substrate q0 = 1.11 > 1. It is\nNOT a blocker -- sec-002-12-results.md:47 records 'in the case q > 1, our\nresult gives the asymptotic behavior of the columns', so q>1 costs an\norientation (rows <-> columns), not the theorem. The measure mismatch is\nthe real defect and is the only one asserted.\n\nThe Lean sibling was already honest (the bound is a class-field input\nunder the 3b-cond conditional pattern, cited as external); only the .md\nasserted it flatly. Not changed.\n\nNOT closed by this: whether Feray-Meliot Thm 1.1's hypothesis class is\nbroad enough to cover w_lambda^(n) anyway. That is the one check that\nwould restore 'holds' and it is named in the block."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hu7j/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>prop:q-plancherel-asymptotic-skeleton clause 2 asserts feray2010 'holds' but that theorem has TWO hypotheses the corpus does not meet: measure is M_{n,q} not dim_q^2/[n]_q!, and 'Suppose q &lt; 1' while substrate q0 = 1.11 &gt; 1</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hu7j--propq-plancherel-asymptotic-skeleton-clause-2-asse.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hu7j--propq-plancherel-asymptotic-skeleton-clause-2-asse.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hu7j</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T05:57:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T06:05:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>DONE 2026-09-05. Clause 2 re-scoped in the .md from 'holds' to 'holds for
+M_{n,q}; transfer to w_lambda^(n)(q) unestablished', with the measurement.</p>
+<p>VERIFIED MYSELF (50 dps, substrate q0), not taken from the survey:
+sum_lambda M_{n,q} = 1.0 EXACTLY at n = 3,4,5,6,9,12
+sum_lambda w_lambda = 0.9874/0.9822/0.9822/0.9911/1.1109/1.5171
+per-partition max rel difference = 0.158/0.320/0.575/0.951/3.53/12.6
+So they are not one normalization apart -- at n=12 they differ by >10x on
+some lambda. They coincide only at q=1, which is why clause 1 (q=1,
+vershik-kerov) is untouched and clause 2 ('at generic q') is not.</p>
+<p>CORRECTED MY OWN FRAMING: I initially flagged the paper's 'Suppose q &#x3C; 1'
+as a second hypothesis failure against the substrate q0 = 1.11 > 1. It is
+NOT a blocker -- sec-002-12-results.md:47 records 'in the case q > 1, our
+result gives the asymptotic behavior of the columns', so q>1 costs an
+orientation (rows &#x3C;-> columns), not the theorem. The measure mismatch is
+the real defect and is the only one asserted.</p>
+<p>The Lean sibling was already honest (the bound is a class-field input
+under the 3b-cond conditional pattern, cited as external); only the .md
+asserted it flatly. Not changed.</p>
+<p>NOT closed by this: whether Feray-Meliot Thm 1.1's hypothesis class is
+broad enough to cover w_lambda^(n) anyway. That is the one check that
+would restore 'holds' and it is named in the block.</p>
+
+</section>
+</body>
+</html>

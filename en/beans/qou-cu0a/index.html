@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously (qou-cu0a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cu0a",
+  "dcterms:title": "65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T20:32:39Z",
+  "dcterms:modified": "2026-08-21T17:00:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md"
+  },
+  "dcterms:description": "Found while adjudicating `def:yekutieli-triple` (session `qou-xz6t`, branch `claude/mtcx-7c-verify-close-2026-08-15`).\n\n## The failure mode — silent, not loud\n\nA `lean.ref` naming a declaration that does not exist does **not** resolve to nothing. `parseLeanRef` splits at the last dot, so `qou:QOU.YekutieliTripleMapping` has module `QOU` — and the resolver's final *safe fallback* returns the direct module-path file, `lean/QOU.lean`. That is the **954-line root import aggregator**: a file of `import` lines that declares nothing.\n\nEvery checker consuming such a block's `.lean` therefore audits a bare import list — and **passes**. `wall-side-correct` sees no archimedean markers: pass. `q-usage-*` sees no `q`: pass/na. `proof-no-bare-sorries` sees no `sorry`: pass. The block looks formalised and green while nothing of the kind was checked.\n\nThis is worse than an unresolved ref, which at least yields an honest `n/a`.\n\n## Measured across the corpus (2026-08-15)\n\nScanned every `.ts` block under `content/quantum-observable-universe/` carrying a `qou:` ref, resolving through the canonical `qa-utils.resolveCanonicalLean` with a shared Lake-tree cache:\n\n| | count |\n|---|---|\n| blocks with a `qou:` lean.ref | 1220 |\n| **resolve to `QOU.lean` (aggregator)** | **65** |\n| unresolved (no file at all) | 319 |\n\nExamples: `braids-and-knots/so3-generators.ts` (`qou:QOU.So3Generators`), `brings-surface/hyperelliptic-quintic.ts` (`qou:QOU.HyperellipticQuintic`), `fluid-dynamics/observable-mtc.ts` (`qou:QOU.ObservableMTC`), `information-theory/q-heat-kernel-peter-weyl.ts` (`qou:QOU.qHeatKernelPeterWeyl`).\n\nThe common shape is a **single-segment decl name** (`QOU.Foo`): module `QOU` → `QOU.lean`.\n\n## This is a deliberate trade-off, not an implementation bug\n\n`resolveCanonicalLean` already *has* aggregator rejection — candidate (a) is gated on `fileDeclaresName`, and candidates (b)/(c) try basename and fully-qualified-decl lookups. But the function ends with:\n\n```\n// (safe fallback) preserve legacy behaviour: a ref that resolved to the\n//   direct module-path before the (a)-gate still resolves to it, so no\n//   previously-resolving ref regresses to `undefined`.\nif (directExists) return direct;\n```\n\nSo the gate fires and the fallback hands the aggregator back anyway. That choice was made to avoid regressing refs to `undefined`; the cost, now measured, is 65 vacuous passes. **The question this bean poses is whether an honest `n/a` beats a false green** — I did not change the resolver, since that is a folio-assistant-side policy call with corpus-wide blast radius.\n\n## Options\n\n1. **Per-block (safe, incremental).** Repoint each of the 65 at a real module, as done for `yekutieli-triple.ts` in this branch. Note the module segment must be the **file**, not the Lean namespace — see that block's comment for the trap.\n2. **Resolver-side (one change, corpus-wide).** Drop or narrow the safe fallback so an aggregator-only match returns `undefined`. Turns 65 false greens into honest `n/a`s; needs a folio-assistant PR + a re-sweep, since cached sidecar verdicts would flip.\n3. **Checker-side.** Have the QA layer treat \"resolved file declares nothing / is import-only\" as `n/a` regardless of how resolution got there.\n\n## Relation to existing beans\n\nDistinct from `qou-qe41` (29 sibling stubs with no candidate-2 resolution) and `qou-ref10` (ten refs with no formalisation): both are about refs that **fail** to resolve. This bean is about refs that **succeed** into the wrong file and therefore never surface. The 319-unresolved figure above suggests those two beans undercount their own class as well.\n\n\n## SCALE CORRECTION + FIX LANDED (2026-08-15)\n\n**The 65 figure in the title undercounts by ~5×.** It counted only refs resolving to the *root* `QOU.lean`. Refs also fell back to **other** import-only aggregators — e.g. `QOU/BraidKnot.lean`, whose entire non-`import` content is a module-index docstring and which declares **nothing** — and those were invisible to my original scan because they are neither \"the root aggregator\" nor \"unresolved\".\n\nMeasured on the same 1220 blocks, before → after the resolver fix:\n\n| | before | after |\n|---|---|---|\n| resolve to the `QOU.lean` root aggregator | 65 | **0** |\n| unresolved (honest `n/a`) | 319 | **558** |\n\nThe `+239` are the non-root aggregator cases. So **~304 of 1220 blocks — a quarter of the corpus — were being audited against a list of `import` lines and passing.**\n\n### Fix (option 2 of the three recorded above), landed upstream\n\n`folio-assistant` commit `ef80839`, branch `claude/gracious-dijkstra-0ijp2l`: `resolveCanonicalLean`'s safe fallback is **narrowed, not removed** — it still returns the direct module-path file, unless that file declares nothing at all. New helper `fileDeclaresAnything()` gates it.\n\nVerified: five spot-checked decl-bearing refs still resolve (`TauQuantumIntegerForm`, `QChebyshevFunction`, `CosimplicialCrossedGroupoid.YekutieliTriple`, `QJucysMurphy`, `Torsion.YekutieliTriple`); an aggregator ref now returns `undefined`. Regression test added; folio-assistant suite **643 pass / 0 fail**.\n\n### What qou must do before adopting\n\nThis **flips ~304 cached sidecar verdicts from `pass` to `n/a`**. That is the intended correction — those passes were never real — but it is not a silent upgrade:\n\n1. Re-sweep after picking up the folio-assistant change, so sidecars reflect `n/a` rather than stale greens.\n2. Expect QA coverage numbers to *drop*. That drop is the removal of false coverage, not a regression.\n3. The 63 blocks whose refs name declarations existing **nowhere** (per the triage above) are now honestly `n/a`. They remain genuinely unformalised — repointing them is not possible; they need formalisation or removal of the `lean.ref`.\n\n\n## Dispositioned (2026-08-15) — 65 → 6 fixed, 2 ambiguous, 57 backlog\n\nEvery `qou:QOU.<Name>` ref that fails to resolve (i.e. the set that used to land on the root aggregator) is now triaged. Matching was normalised (case/underscore-insensitive) against a decl index built from the whole Lean tree, and **every proposed fix was verified through the canonical resolver before being written** — an earlier naive pass produced false positives by matching generic last segments like `.exists`, and was discarded.\n\n### FIXED — 6 refs were casing/style mismatches, not missing formalisation\n\nEach named a real declaration under a different spelling. The corrected ref uses the **file** as the module segment and the **exact** decl name as the last segment; all six verified to resolve to the intended file:\n\n| block | was | now | resolves to |\n|---|---|---|---|\n| `braids-and-knots/so3-generators.ts` | `QOU.So3Generators` | `QOU.PathIntegrals.SO3Generators` | `QOU/PathIntegrals.lean` |\n| `braids-and-knots/su2-basis.ts` | `QOU.Su2Basis` | `QOU.PathIntegrals.SU2Basis` | `QOU/PathIntegrals.lean` |\n| `glossary/glossary-observed-value.ts` | `QOU.ObservedValue` | `QOU.BringsSurface.observedValue` | `QOU/BringsSurface.lean` |\n| `lifting-and-descent/qu-to-qou.ts` | `QOU.QuToQou` | `QOU.Torsion.YekutieliTriple.qu_to_qou` | `QOU/Torsion/YekutieliTriple.lean` |\n| `lifting-and-descent/yekutieli-lifting.ts` | `QOU.YekutieliLifting` | `QOU.BringsSurface.yekutieli_lifting` | `QOU/BringsSurface.lean` |\n| `lifting-and-descent/brane-boundary.ts` | `QOU.braneBoundary` | `QOU.Torsion.Descent.BraneBoundary` | `QOU/Torsion/Descent.lean` |\n\n### AMBIGUOUS — 2, deliberately NOT auto-fixed\n\n- `brings-surface/hyperelliptic-quintic.ts` → `qou:QOU.HyperellipticQuintic` names a **directory** (`QOU/HyperellipticQuintic/` holds `minimal_z5_classification`, `zeta5_residue_monodromy`, `ScratchZeta5`, `CheckAbs`); no single decl is obviously the target. Needs an author's call.\n- `mass-endomorphism/mass-identity.ts` → `qou:QOU.categoricalMass` matches **two distinct declarations**: `QOU/PhotonThreading.lean:81` (generic `{M : Type*} (sp : SubstrateParameter M)`) and `QOU/BraidKnot/MassFormulaCategorical.lean:71` (`(rho) (m_e : ℝ) (T_w) : ℝ`). **That collision is itself a finding** — two `categoricalMass` decls on opposite sides of the §7c wall.\n\n### BACKLOG — 57 name a declaration that exists nowhere\n\nThese are genuinely **unformalised**, not mis-referenced: no decl matches even under normalised matching. Examples: `QOU.QuantumFlatness`, `QOU.ReebGaugeGroup`, `QOU.DescentData`, `QOU.S3Group`, `QOU.ObservableMTC`, `QOU.qHeatKernelPeterWeyl`, `QOU.ColorSectorCoords`, `QOU.LocalizedHadron`.\n\n**Deliberately left in place.** After the upstream resolver fix they report an honest `n/a` rather than a false green, and the ref still records the *intended* formalisation target, which is useful to whoever writes it. Removing 57 refs would delete that intent and is a content-owner decision, not a tooling one — and §7c discipline is explicit that this class of sweep is not a mass-fix. Note that omitting `lean:` entirely is well-precedented (2345 of 3567 blocks carry no `lean:` field), so removal is available if the owner prefers it.\n\n\n### `QOU.categoricalMass` — adjudicated, and it is NOT a name clash\n\nBoth declarations are real, and they are **different formulas in different namespaces**, so Lean sees no conflict (fully-qualified names differ):\n\n| decl | formula | valued in |\n|---|---|---|\n| `QOU.PhotonThreading.categoricalMass` | `m_H = (q−1)²·E_H` via photon-threading crossing energy | `ℝ` |\n| `QOU.BraidKnot.MassFormulaCategorical.categoricalMass` | `M(T_w) = ρ·m_e·|tr_M(T_w)|` (cat units) | `ℝ` |\n\nSo there is nothing to de-duplicate. The only defect is that the *ref* `qou:QOU.categoricalMass` is under-qualified and matches both by short name.\n\n**Still not auto-fixing, and the reason is substantive rather than caution.** The block `def:mass-identity` (\"Mass (categorical trace)\") defines mass through the **Frobenius–Hopf categorical trace** in a rigid monoidal category — `tr : End_C(A) → R`, with inertial mass `m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ …)‖`, valued in the **ground ring `R`**. Both Lean candidates are **`ℝ`-valued** and neither is that construction:\n\n- `PhotonThreading` is a crossing-energy formula, not a categorical trace at all — a poor match.\n- `MassFormulaCategorical` is the nearer of the two (it *is* \"mass = scalar × |trace|\"), but its trace is the **Markov trace of a Hecke element**, not the categorical trace of a Frobenius–Hopf object, and it lands on `ℝ` where the block's definition is over `R`.\n\nSo the honest reading is that this block's stated construction is **not formalised yet**, and `MassFormulaCategorical` is at best an archimedean realisation of a downstream special case. Repointing the ref at it would assert an equivalence the corpus does not currently prove — the §7c/`R`-vs-`ℝ` gap is exactly the kind of thing this session found being papered over elsewhere.\n\n**Recommended disposition (author's call):** treat as backlog alongside the other 57 — i.e. leave the ref honest-`n/a` — unless the author intends `def:mass-identity` to be the categorical-trace statement that `MassFormulaCategorical` specialises, in which case the right fix is a new Lean declaration stating it over `R`, with the Hecke formula derived from it.\n\n\n## ⚠ CORRECTION 2026-08-16 — I over-stated the blast radius by ~75×\n\nEverything above that quotes \"65 blocks resolve to the aggregator\", \"~304 of 1220 — a quarter of the corpus\", or \"319 → 558 unresolved\" is **measured wrong**. The real numbers are far smaller.\n\n**The error.** My scans called `qa-utils.resolveCanonicalLean(ref)` directly. That function resolves **candidates 2 and 3 only** — the library-tree module path and the basename/decl fallbacks. It does **not** look for a co-located sibling `<block>.lean`. But the QA pipeline does not call it directly: `walkBlocks` checks the **sibling first** (candidate 1, AGENTS.md §0a) and only calls the resolver when there is no sibling. So every block that owns a sibling `.lean` was counted as \"unresolved / aggregator\" by my scan while the pipeline was happily auditing its sibling all along.\n\n**Measured correctly** (sibling check first, then the resolver — i.e. what `walkBlocks` actually does):\n\n| | count |\n|---|---|\n| blocks carrying a `qou:` ref | 1220 |\n| resolved by **sibling** (candidate 1) | **880** — never touched by the resolver change |\n| resolved via the library tree (candidates 2/3) | 336 |\n| **truly unresolved after the fix** | **4** |\n| sidecar verdicts that would flip `pass` → `n/a` | **12** |\n\nThe four:\n\n- `braids-and-knots/figure-eight-reeb-theta-value.ts` → `qou:QOU.BraidsAndKnots.figure_eight_classical_reeb`\n- `observations/crossing-energy-pair-cancellation.ts` → `qou:QOU.Braiding.pair_cancellation`\n- `mass-endomorphism/channel-rotation-askey-lit.ts` → `qou:QOU.MassEndomorphism.rotation_step`\n- `mass-endomorphism/complex-volume-character-variety-path.ts` → `qou:QOU.MassEndomorphism.AWDeformationPath`\n\n**What stands, and what does not.**\n\n- *Stands:* the defect is real. A ref naming a nonexistent decl did fall back to an import-only aggregator, and those blocks did pass vacuously. The fix is right and the regression test is right.\n- *Does not stand:* the scale. It is **4 blocks and 12 verdicts**, not 304 blocks. QA coverage will move by a rounding error, not visibly. The \"expect coverage to drop / this needs a corpus re-sweep before adoption\" warning was written against the wrong number and is **withdrawn** — a normal sweep suffices.\n- *Also does not stand:* \"63 blocks name declarations that exist nowhere\" as a statement about *vacuous passing*. Those 57–63 refs are still genuinely unformalised (`qou-2u26` is unaffected — it is about refs naming absent declarations, which is true regardless of how they resolved), but most of them have sibling `.lean` files, so they were being audited against a real file, not an import list.\n\n**Lesson worth keeping:** when measuring a pipeline's behaviour, drive the pipeline's own entry point (`walkBlocks`), not the helper it happens to call. Calling the helper in isolation silently dropped candidate 1 and inflated every number by the 880 blocks that own a sibling.\n\n## Summary of Changes — closed 2026-08-21 (owner instruction)\n\nClosed on explicit owner instruction; AGENTS.md §4a reserves closure for a human\nand this records that it was one.\n\n**The cause is fixed upstream.** folio-assistant PR **#121** (merged 2026-08-16)\nnarrowed `resolveCanonicalLean`'s final fallback so it no longer returns an\nimport-only aggregator. A ref naming a declaration that exists nowhere now\nresolves to `undefined` — an honest `n/a` — instead of to the 954-line `QOU.lean`\nroot, where every checker audited a list of `import` lines and **passed\nvacuously**. A false green is indistinguishable from a real one; `undefined` is\nnot.\n\n**The measured impact, corrected.** An earlier revision of this bean and of\n#121 claimed ~304 affected blocks. **That was my own error and is retracted.**\nThose scans called `resolveCanonicalLean` directly, which checks candidates 2–3\nand never looks for a co-located sibling `.lean`; the pipeline resolves siblings\n*first*, so 880 sibling-owning blocks were miscounted as affected.\n\nMeasured the way `walkBlocks` actually resolves:\n\n| | count |\n|---|---:|\n| blocks carrying a `qou:` ref | 1220 |\n| resolved by sibling (candidate 1) — untouched | 880 |\n| resolved via library tree (candidates 2/3) | 336 |\n| **truly unresolved after the fix** | **4** |\n| sidecar verdicts flipping `pass` → `n/a` | **12** |\n\nThe four: `figure-eight-reeb-theta-value`, `crossing-energy-pair-cancellation`,\n`channel-rotation-askey-lit`, `complex-volume-character-variety-path`.\n\n**What this bean surfaced that outlived it.** Because the fallback is gone,\ndangling refs are now *visible*. `thm:su2-emergence` was one — it named\n`qou:QOU.RankOneGaugeData`, which exists nowhere, and had been passing vacuously\nfor exactly this reason. Repointed in PR #5222. The rest of that population is\n`qou-2u26`'s 57-block backlog, which is where the remaining work lives."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cu0a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cu0a</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T20:32:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T17:00:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while adjudicating <code>def:yekutieli-triple</code> (session <code>qou-xz6t</code>, branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>).</p>
+<h2>The failure mode — silent, not loud</h2>
+<p>A <code>lean.ref</code> naming a declaration that does not exist does <strong>not</strong> resolve to nothing. <code>parseLeanRef</code> splits at the last dot, so <code>qou:QOU.YekutieliTripleMapping</code> has module <code>QOU</code> — and the resolver's final <em>safe fallback</em> returns the direct module-path file, <code>lean/QOU.lean</code>. That is the <strong>954-line root import aggregator</strong>: a file of <code>import</code> lines that declares nothing.</p>
+<p>Every checker consuming such a block's <code>.lean</code> therefore audits a bare import list — and <strong>passes</strong>. <code>wall-side-correct</code> sees no archimedean markers: pass. <code>q-usage-*</code> sees no <code>q</code>: pass/na. <code>proof-no-bare-sorries</code> sees no <code>sorry</code>: pass. The block looks formalised and green while nothing of the kind was checked.</p>
+<p>This is worse than an unresolved ref, which at least yields an honest <code>n/a</code>.</p>
+<h2>Measured across the corpus (2026-08-15)</h2>
+<p>Scanned every <code>.ts</code> block under <code>content/quantum-observable-universe/</code> carrying a <code>qou:</code> ref, resolving through the canonical <code>qa-utils.resolveCanonicalLean</code> with a shared Lake-tree cache:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks with a <code>qou:</code> lean.ref</td>
+<td>1220</td>
+</tr>
+<tr>
+<td><strong>resolve to <code>QOU.lean</code> (aggregator)</strong></td>
+<td><strong>65</strong></td>
+</tr>
+<tr>
+<td>unresolved (no file at all)</td>
+<td>319</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <code>braids-and-knots/so3-generators.ts</code> (<code>qou:QOU.So3Generators</code>), <code>brings-surface/hyperelliptic-quintic.ts</code> (<code>qou:QOU.HyperellipticQuintic</code>), <code>fluid-dynamics/observable-mtc.ts</code> (<code>qou:QOU.ObservableMTC</code>), <code>information-theory/q-heat-kernel-peter-weyl.ts</code> (<code>qou:QOU.qHeatKernelPeterWeyl</code>).</p>
+<p>The common shape is a <strong>single-segment decl name</strong> (<code>QOU.Foo</code>): module <code>QOU</code> → <code>QOU.lean</code>.</p>
+<h2>This is a deliberate trade-off, not an implementation bug</h2>
+<p><code>resolveCanonicalLean</code> already <em>has</em> aggregator rejection — candidate (a) is gated on <code>fileDeclaresName</code>, and candidates (b)/(c) try basename and fully-qualified-decl lookups. But the function ends with:</p>
+<pre><code>// (safe fallback) preserve legacy behaviour: a ref that resolved to the
+//   direct module-path before the (a)-gate still resolves to it, so no
+//   previously-resolving ref regresses to `undefined`.
+if (directExists) return direct;
+</code></pre>
+<p>So the gate fires and the fallback hands the aggregator back anyway. That choice was made to avoid regressing refs to <code>undefined</code>; the cost, now measured, is 65 vacuous passes. <strong>The question this bean poses is whether an honest <code>n/a</code> beats a false green</strong> — I did not change the resolver, since that is a folio-assistant-side policy call with corpus-wide blast radius.</p>
+<h2>Options</h2>
+<ol>
+<li><strong>Per-block (safe, incremental).</strong> Repoint each of the 65 at a real module, as done for <code>yekutieli-triple.ts</code> in this branch. Note the module segment must be the <strong>file</strong>, not the Lean namespace — see that block's comment for the trap.</li>
+<li><strong>Resolver-side (one change, corpus-wide).</strong> Drop or narrow the safe fallback so an aggregator-only match returns <code>undefined</code>. Turns 65 false greens into honest <code>n/a</code>s; needs a folio-assistant PR + a re-sweep, since cached sidecar verdicts would flip.</li>
+<li><strong>Checker-side.</strong> Have the QA layer treat "resolved file declares nothing / is import-only" as <code>n/a</code> regardless of how resolution got there.</li>
+</ol>
+<h2>Relation to existing beans</h2>
+<p>Distinct from <code>qou-qe41</code> (29 sibling stubs with no candidate-2 resolution) and <code>qou-ref10</code> (ten refs with no formalisation): both are about refs that <strong>fail</strong> to resolve. This bean is about refs that <strong>succeed</strong> into the wrong file and therefore never surface. The 319-unresolved figure above suggests those two beans undercount their own class as well.</p>
+<h2>SCALE CORRECTION + FIX LANDED (2026-08-15)</h2>
+<p><strong>The 65 figure in the title undercounts by ~5×.</strong> It counted only refs resolving to the <em>root</em> <code>QOU.lean</code>. Refs also fell back to <strong>other</strong> import-only aggregators — e.g. <code>QOU/BraidKnot.lean</code>, whose entire non-<code>import</code> content is a module-index docstring and which declares <strong>nothing</strong> — and those were invisible to my original scan because they are neither "the root aggregator" nor "unresolved".</p>
+<p>Measured on the same 1220 blocks, before → after the resolver fix:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolve to the <code>QOU.lean</code> root aggregator</td>
+<td>65</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>unresolved (honest <code>n/a</code>)</td>
+<td>319</td>
+<td><strong>558</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>+239</code> are the non-root aggregator cases. So <strong>~304 of 1220 blocks — a quarter of the corpus — were being audited against a list of <code>import</code> lines and passing.</strong></p>
+<h3>Fix (option 2 of the three recorded above), landed upstream</h3>
+<p><code>folio-assistant</code> commit <code>ef80839</code>, branch <code>claude/gracious-dijkstra-0ijp2l</code>: <code>resolveCanonicalLean</code>'s safe fallback is <strong>narrowed, not removed</strong> — it still returns the direct module-path file, unless that file declares nothing at all. New helper <code>fileDeclaresAnything()</code> gates it.</p>
+<p>Verified: five spot-checked decl-bearing refs still resolve (<code>TauQuantumIntegerForm</code>, <code>QChebyshevFunction</code>, <code>CosimplicialCrossedGroupoid.YekutieliTriple</code>, <code>QJucysMurphy</code>, <code>Torsion.YekutieliTriple</code>); an aggregator ref now returns <code>undefined</code>. Regression test added; folio-assistant suite <strong>643 pass / 0 fail</strong>.</p>
+<h3>What qou must do before adopting</h3>
+<p>This <strong>flips ~304 cached sidecar verdicts from <code>pass</code> to <code>n/a</code></strong>. That is the intended correction — those passes were never real — but it is not a silent upgrade:</p>
+<ol>
+<li>Re-sweep after picking up the folio-assistant change, so sidecars reflect <code>n/a</code> rather than stale greens.</li>
+<li>Expect QA coverage numbers to <em>drop</em>. That drop is the removal of false coverage, not a regression.</li>
+<li>The 63 blocks whose refs name declarations existing <strong>nowhere</strong> (per the triage above) are now honestly <code>n/a</code>. They remain genuinely unformalised — repointing them is not possible; they need formalisation or removal of the <code>lean.ref</code>.</li>
+</ol>
+<h2>Dispositioned (2026-08-15) — 65 → 6 fixed, 2 ambiguous, 57 backlog</h2>
+<p>Every <code>qou:QOU.&#x3C;Name></code> ref that fails to resolve (i.e. the set that used to land on the root aggregator) is now triaged. Matching was normalised (case/underscore-insensitive) against a decl index built from the whole Lean tree, and <strong>every proposed fix was verified through the canonical resolver before being written</strong> — an earlier naive pass produced false positives by matching generic last segments like <code>.exists</code>, and was discarded.</p>
+<h3>FIXED — 6 refs were casing/style mismatches, not missing formalisation</h3>
+<p>Each named a real declaration under a different spelling. The corrected ref uses the <strong>file</strong> as the module segment and the <strong>exact</strong> decl name as the last segment; all six verified to resolve to the intended file:</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>was</th>
+<th>now</th>
+<th>resolves to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>braids-and-knots/so3-generators.ts</code></td>
+<td><code>QOU.So3Generators</code></td>
+<td><code>QOU.PathIntegrals.SO3Generators</code></td>
+<td><code>QOU/PathIntegrals.lean</code></td>
+</tr>
+<tr>
+<td><code>braids-and-knots/su2-basis.ts</code></td>
+<td><code>QOU.Su2Basis</code></td>
+<td><code>QOU.PathIntegrals.SU2Basis</code></td>
+<td><code>QOU/PathIntegrals.lean</code></td>
+</tr>
+<tr>
+<td><code>glossary/glossary-observed-value.ts</code></td>
+<td><code>QOU.ObservedValue</code></td>
+<td><code>QOU.BringsSurface.observedValue</code></td>
+<td><code>QOU/BringsSurface.lean</code></td>
+</tr>
+<tr>
+<td><code>lifting-and-descent/qu-to-qou.ts</code></td>
+<td><code>QOU.QuToQou</code></td>
+<td><code>QOU.Torsion.YekutieliTriple.qu_to_qou</code></td>
+<td><code>QOU/Torsion/YekutieliTriple.lean</code></td>
+</tr>
+<tr>
+<td><code>lifting-and-descent/yekutieli-lifting.ts</code></td>
+<td><code>QOU.YekutieliLifting</code></td>
+<td><code>QOU.BringsSurface.yekutieli_lifting</code></td>
+<td><code>QOU/BringsSurface.lean</code></td>
+</tr>
+<tr>
+<td><code>lifting-and-descent/brane-boundary.ts</code></td>
+<td><code>QOU.braneBoundary</code></td>
+<td><code>QOU.Torsion.Descent.BraneBoundary</code></td>
+<td><code>QOU/Torsion/Descent.lean</code></td>
+</tr>
+</tbody>
+</table>
+<h3>AMBIGUOUS — 2, deliberately NOT auto-fixed</h3>
+<ul>
+<li><code>brings-surface/hyperelliptic-quintic.ts</code> → <code>qou:QOU.HyperellipticQuintic</code> names a <strong>directory</strong> (<code>QOU/HyperellipticQuintic/</code> holds <code>minimal_z5_classification</code>, <code>zeta5_residue_monodromy</code>, <code>ScratchZeta5</code>, <code>CheckAbs</code>); no single decl is obviously the target. Needs an author's call.</li>
+<li><code>mass-endomorphism/mass-identity.ts</code> → <code>qou:QOU.categoricalMass</code> matches <strong>two distinct declarations</strong>: <code>QOU/PhotonThreading.lean:81</code> (generic <code>{M : Type*} (sp : SubstrateParameter M)</code>) and <code>QOU/BraidKnot/MassFormulaCategorical.lean:71</code> (<code>(rho) (m_e : ℝ) (T_w) : ℝ</code>). <strong>That collision is itself a finding</strong> — two <code>categoricalMass</code> decls on opposite sides of the §7c wall.</li>
+</ul>
+<h3>BACKLOG — 57 name a declaration that exists nowhere</h3>
+<p>These are genuinely <strong>unformalised</strong>, not mis-referenced: no decl matches even under normalised matching. Examples: <code>QOU.QuantumFlatness</code>, <code>QOU.ReebGaugeGroup</code>, <code>QOU.DescentData</code>, <code>QOU.S3Group</code>, <code>QOU.ObservableMTC</code>, <code>QOU.qHeatKernelPeterWeyl</code>, <code>QOU.ColorSectorCoords</code>, <code>QOU.LocalizedHadron</code>.</p>
+<p><strong>Deliberately left in place.</strong> After the upstream resolver fix they report an honest <code>n/a</code> rather than a false green, and the ref still records the <em>intended</em> formalisation target, which is useful to whoever writes it. Removing 57 refs would delete that intent and is a content-owner decision, not a tooling one — and §7c discipline is explicit that this class of sweep is not a mass-fix. Note that omitting <code>lean:</code> entirely is well-precedented (2345 of 3567 blocks carry no <code>lean:</code> field), so removal is available if the owner prefers it.</p>
+<h3><code>QOU.categoricalMass</code> — adjudicated, and it is NOT a name clash</h3>
+<p>Both declarations are real, and they are <strong>different formulas in different namespaces</strong>, so Lean sees no conflict (fully-qualified names differ):</p>
+<table>
+<thead>
+<tr>
+<th>decl</th>
+<th>formula</th>
+<th>valued in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.PhotonThreading.categoricalMass</code></td>
+<td><code>m_H = (q−1)²·E_H</code> via photon-threading crossing energy</td>
+<td><code>ℝ</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.MassFormulaCategorical.categoricalMass</code></td>
+<td>`M(T_w) = ρ·m_e·</td>
+<td>tr_M(T_w)</td>
+</tr>
+</tbody>
+</table>
+<p>So there is nothing to de-duplicate. The only defect is that the <em>ref</em> <code>qou:QOU.categoricalMass</code> is under-qualified and matches both by short name.</p>
+<p><strong>Still not auto-fixing, and the reason is substantive rather than caution.</strong> The block <code>def:mass-identity</code> ("Mass (categorical trace)") defines mass through the <strong>Frobenius–Hopf categorical trace</strong> in a rigid monoidal category — <code>tr : End_C(A) → R</code>, with inertial mass <code>m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ …)‖</code>, valued in the <strong>ground ring <code>R</code></strong>. Both Lean candidates are <strong><code>ℝ</code>-valued</strong> and neither is that construction:</p>
+<ul>
+<li><code>PhotonThreading</code> is a crossing-energy formula, not a categorical trace at all — a poor match.</li>
+<li><code>MassFormulaCategorical</code> is the nearer of the two (it <em>is</em> "mass = scalar × |trace|"), but its trace is the <strong>Markov trace of a Hecke element</strong>, not the categorical trace of a Frobenius–Hopf object, and it lands on <code>ℝ</code> where the block's definition is over <code>R</code>.</li>
+</ul>
+<p>So the honest reading is that this block's stated construction is <strong>not formalised yet</strong>, and <code>MassFormulaCategorical</code> is at best an archimedean realisation of a downstream special case. Repointing the ref at it would assert an equivalence the corpus does not currently prove — the §7c/<code>R</code>-vs-<code>ℝ</code> gap is exactly the kind of thing this session found being papered over elsewhere.</p>
+<p><strong>Recommended disposition (author's call):</strong> treat as backlog alongside the other 57 — i.e. leave the ref honest-<code>n/a</code> — unless the author intends <code>def:mass-identity</code> to be the categorical-trace statement that <code>MassFormulaCategorical</code> specialises, in which case the right fix is a new Lean declaration stating it over <code>R</code>, with the Hecke formula derived from it.</p>
+<h2>⚠ CORRECTION 2026-08-16 — I over-stated the blast radius by ~75×</h2>
+<p>Everything above that quotes "65 blocks resolve to the aggregator", "~304 of 1220 — a quarter of the corpus", or "319 → 558 unresolved" is <strong>measured wrong</strong>. The real numbers are far smaller.</p>
+<p><strong>The error.</strong> My scans called <code>qa-utils.resolveCanonicalLean(ref)</code> directly. That function resolves <strong>candidates 2 and 3 only</strong> — the library-tree module path and the basename/decl fallbacks. It does <strong>not</strong> look for a co-located sibling <code>&#x3C;block>.lean</code>. But the QA pipeline does not call it directly: <code>walkBlocks</code> checks the <strong>sibling first</strong> (candidate 1, AGENTS.md §0a) and only calls the resolver when there is no sibling. So every block that owns a sibling <code>.lean</code> was counted as "unresolved / aggregator" by my scan while the pipeline was happily auditing its sibling all along.</p>
+<p><strong>Measured correctly</strong> (sibling check first, then the resolver — i.e. what <code>walkBlocks</code> actually does):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks carrying a <code>qou:</code> ref</td>
+<td>1220</td>
+</tr>
+<tr>
+<td>resolved by <strong>sibling</strong> (candidate 1)</td>
+<td><strong>880</strong> — never touched by the resolver change</td>
+</tr>
+<tr>
+<td>resolved via the library tree (candidates 2/3)</td>
+<td>336</td>
+</tr>
+<tr>
+<td><strong>truly unresolved after the fix</strong></td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>sidecar verdicts that would flip <code>pass</code> → <code>n/a</code></td>
+<td><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The four:</p>
+<ul>
+<li><code>braids-and-knots/figure-eight-reeb-theta-value.ts</code> → <code>qou:QOU.BraidsAndKnots.figure_eight_classical_reeb</code></li>
+<li><code>observations/crossing-energy-pair-cancellation.ts</code> → <code>qou:QOU.Braiding.pair_cancellation</code></li>
+<li><code>mass-endomorphism/channel-rotation-askey-lit.ts</code> → <code>qou:QOU.MassEndomorphism.rotation_step</code></li>
+<li><code>mass-endomorphism/complex-volume-character-variety-path.ts</code> → <code>qou:QOU.MassEndomorphism.AWDeformationPath</code></li>
+</ul>
+<p><strong>What stands, and what does not.</strong></p>
+<ul>
+<li><em>Stands:</em> the defect is real. A ref naming a nonexistent decl did fall back to an import-only aggregator, and those blocks did pass vacuously. The fix is right and the regression test is right.</li>
+<li><em>Does not stand:</em> the scale. It is <strong>4 blocks and 12 verdicts</strong>, not 304 blocks. QA coverage will move by a rounding error, not visibly. The "expect coverage to drop / this needs a corpus re-sweep before adoption" warning was written against the wrong number and is <strong>withdrawn</strong> — a normal sweep suffices.</li>
+<li><em>Also does not stand:</em> "63 blocks name declarations that exist nowhere" as a statement about <em>vacuous passing</em>. Those 57–63 refs are still genuinely unformalised (<code>qou-2u26</code> is unaffected — it is about refs naming absent declarations, which is true regardless of how they resolved), but most of them have sibling <code>.lean</code> files, so they were being audited against a real file, not an import list.</li>
+</ul>
+<p><strong>Lesson worth keeping:</strong> when measuring a pipeline's behaviour, drive the pipeline's own entry point (<code>walkBlocks</code>), not the helper it happens to call. Calling the helper in isolation silently dropped candidate 1 and inflated every number by the 880 blocks that own a sibling.</p>
+<h2>Summary of Changes — closed 2026-08-21 (owner instruction)</h2>
+<p>Closed on explicit owner instruction; AGENTS.md §4a reserves closure for a human
+and this records that it was one.</p>
+<p><strong>The cause is fixed upstream.</strong> folio-assistant PR <strong>#121</strong> (merged 2026-08-16)
+narrowed <code>resolveCanonicalLean</code>'s final fallback so it no longer returns an
+import-only aggregator. A ref naming a declaration that exists nowhere now
+resolves to <code>undefined</code> — an honest <code>n/a</code> — instead of to the 954-line <code>QOU.lean</code>
+root, where every checker audited a list of <code>import</code> lines and <strong>passed
+vacuously</strong>. A false green is indistinguishable from a real one; <code>undefined</code> is
+not.</p>
+<p><strong>The measured impact, corrected.</strong> An earlier revision of this bean and of
+#121 claimed ~304 affected blocks. <strong>That was my own error and is retracted.</strong>
+Those scans called <code>resolveCanonicalLean</code> directly, which checks candidates 2–3
+and never looks for a co-located sibling <code>.lean</code>; the pipeline resolves siblings
+<em>first</em>, so 880 sibling-owning blocks were miscounted as affected.</p>
+<p>Measured the way <code>walkBlocks</code> actually resolves:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks carrying a <code>qou:</code> ref</td>
+<td align="right">1220</td>
+</tr>
+<tr>
+<td>resolved by sibling (candidate 1) — untouched</td>
+<td align="right">880</td>
+</tr>
+<tr>
+<td>resolved via library tree (candidates 2/3)</td>
+<td align="right">336</td>
+</tr>
+<tr>
+<td><strong>truly unresolved after the fix</strong></td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td>sidecar verdicts flipping <code>pass</code> → <code>n/a</code></td>
+<td align="right"><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The four: <code>figure-eight-reeb-theta-value</code>, <code>crossing-energy-pair-cancellation</code>,
+<code>channel-rotation-askey-lit</code>, <code>complex-volume-character-variety-path</code>.</p>
+<p><strong>What this bean surfaced that outlived it.</strong> Because the fallback is gone,
+dangling refs are now <em>visible</em>. <code>thm:su2-emergence</code> was one — it named
+<code>qou:QOU.RankOneGaugeData</code>, which exists nowhere, and had been passing vacuously
+for exactly this reason. Repointed in PR #5222. The rest of that population is
+<code>qou-2u26</code>'s 57-block backlog, which is where the remaining work lives.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two axioms in hasse-weil-bound.lean prove False — the qou-rhax defect class, one file over (qou-hwax)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hwax",
+  "dcterms:title": "Two axioms in hasse-weil-bound.lean prove False — the qou-rhax defect class, one file over",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T16:40:00Z",
+  "dcterms:modified": "2026-08-29T16:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hwax--two-axioms-in-hasse-weil-boundlean-prove-false.md"
+  },
+  "dcterms:description": "Found while reviewing the whole q-Riemann-hypothesis arc for open gaps.\n`content/quantum-observable-universe/q-geometric-langlands/hasse-weil-bound.lean`\ncarried two global axioms, each universally quantified over an arbitrary\n`LocalQZetaFunction`, and **each proves `False`**.\n\n## The derivations\n\n```lean\naxiom castelnuovo_severi_bound_axiom :\n    ∀ (Z : LocalQZetaFunction) (i : Fin 8), ‖Z.eigenvalues i‖ ^ 2 ≤ Z.q\n\naxiom eigenvalue_functional_equation_axiom :\n    ∀ (Z : LocalQZetaFunction) (i : Fin 8),\n      ∃ (j : Fin 8), Z.eigenvalues j = ↑Z.q / Z.eigenvalues i\n```\n\n`LocalQZetaFunction` records the **shape** of a zeta function — a real field\nsize `q` with `0 < q`, eight nonvanishing complex `eigenvalues`, and a degree-8\n`charPoly` equal to `∏ (X - C αᵢ)`. Nothing in it says the data come from a\ncurve. So:\n\n1. **Castelnuovo–Severi.** Take `q := 1`, `eigenvalues := fun _ => 2`. Every\n   field is satisfied — `∏ (X - C 2)` over `Fin 8` is monic of degree 8 — and\n   the axiom reads `‖(2:ℂ)‖² ≤ 1`, i.e. `4 ≤ 1`. `False`.\n2. **Functional equation.** Take `q := 4`, all eigenvalues `1`. The axiom\n   demands some `αⱼ = 4/1 = 4`, but every `αⱼ` is `1`. `False`.\n\nMachine-checked by `lean`-direct (exit 0, 3.9 s). `#print axioms` on each\n`False` derivation reports exactly its own axiom plus\n`propext`/`Classical.choice`/`Quot.sound` — the same clean signature as the\n`qou-rhax` precedent.\n\n## Why it matters beyond the file\n\n`thm:hasse-weil-bound` is the load-bearing local input of the whole q-RH arc.\n`stochastic-mechanics/classical-riemann-hypothesis.md` reads: *\"The Hasse–Weil\nbound guarantees `Re(ρ) = 1/2` for each local geometry individually. The Riemann\nhypothesis asserts that this alignment survives the adelic assembly.\"* The local\nhalf was resting on an inconsistent pair.\n\n**Blast radius contained**, and for the same reason as `qou-rhax`: content-block\n`.lean` siblings sit outside the package globs, so no module imports this one.\n`grep -rn` over `content/` and `docs/` finds one further mention, a row in\n`docs/audits/2026-05-17-derivable-axioms-audit.md`. Unlike `qou-rhax`, however,\nthis file **does** compile — `lean`-direct exit 0 before the fix — so the\ndeclarations were real, not merely unelaborated.\n\n## The general shape, stated once\n\n`qou-rhax` was `∀ a b, P a ↔ Q b` with `P` not constant in `a`. This one is the\nsibling: **an external theorem asserted for every inhabitant of a structure that\ndoes not carry the theorem's hypotheses.** The Weil results hold for the zeta\nfunction of a smooth projective geometrically irreducible curve over `𝔽_q`;\n`LocalQZetaFunction` never says its inhabitant is one. Worth scanning for\nelsewhere: any `axiom : ∀ (S : SomeStructure), <classical theorem about S>`\nwhere `SomeStructure` is a shape record.\n\nThe structure's own history is independent evidence. `eigenvalues_ne_zero` was\nadded on 2026-08-28 (bean `qou-lsib`) with the docstring *\"Without it\n`eigenvalue_norm_sq_axiom` … is not merely unproved but FALSE: the all-zeros\ndatum satisfies every other field.\"* That is this exact analysis, applied to a\nthird axiom in the same file, one day earlier — and it was closed by adding the\none missing field rather than by asking whether the two remaining axioms had the\nsame defect. They did.\n\n---\n\n## RESOLVED 2026-08-29 — this branch\n\nFixed by the §3b-cond conditional-class pattern (the `qou-rhax` option-2 route):\n\n- The two Weil inputs become fields of `class IsWeilZeta (Z : LocalQZetaFunction) : Prop`,\n  carried as an explicit `[IsWeilZeta Z]` binder.\n- `eigenvalue_functional_equation`, `castelnuovo_severi_bound`,\n  `eigenvalue_norm_sq` and `hasse_weil_bound` take that binder.\n  `eigenvalue_norm_sq` — the step that turns `≤` into `=`, and the one piece of\n  the argument the corpus proves itself — is unchanged.\n- **Non-vacuity witnessed.** `weilZetaExample` (`q = 4`, all `αᵢ = 2`, the\n  supersingular shape) carries an `IsWeilZeta` instance, so the class is\n  *inhabited* and its fields are jointly consistent — which is exactly what the\n  axioms were not. This also clears `proof-no-empty-prop-carrier`.\n\n**Verification** (`lean`-direct, `LEAN_PATH` over the restored\n`lake-cache/qou-v4-24-0` oleans):\n\n- `hasse-weil-bound.lean` exit 0, silent.\n- `#print axioms` on `hasse_weil_bound`, `eigenvalue_norm_sq` and the instance:\n  `[propext, Classical.choice, Quot.sound]` on all three — no `sorryAx`, no\n  corpus axiom.\n- The conditional theorem **fires**: `example : ‖weilZetaExample.eigenvalues 0‖ = 2`\n  proved through `hasse_weil_bound`, so it is not vacuously conditional.\n- `spectral-half-line.lean` and `explicit-formula.lean` still exit 0.\n\nThe `.md` now states the theorem conditionally and says why the hypotheses are\nhypotheses; the `.ts` carries the caveat as an `authorNote`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hwax/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two axioms in hasse-weil-bound.lean prove False — the qou-rhax defect class, one file over</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hwax--two-axioms-in-hasse-weil-boundlean-prove-false.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hwax--two-axioms-in-hasse-weil-boundlean-prove-false.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hwax</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T16:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T16:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while reviewing the whole q-Riemann-hypothesis arc for open gaps.
+<code>content/quantum-observable-universe/q-geometric-langlands/hasse-weil-bound.lean</code>
+carried two global axioms, each universally quantified over an arbitrary
+<code>LocalQZetaFunction</code>, and <strong>each proves <code>False</code></strong>.</p>
+<h2>The derivations</h2>
+<pre><code class="language-lean">axiom castelnuovo_severi_bound_axiom :
+    ∀ (Z : LocalQZetaFunction) (i : Fin 8), ‖Z.eigenvalues i‖ ^ 2 ≤ Z.q
+
+axiom eigenvalue_functional_equation_axiom :
+    ∀ (Z : LocalQZetaFunction) (i : Fin 8),
+      ∃ (j : Fin 8), Z.eigenvalues j = ↑Z.q / Z.eigenvalues i
+</code></pre>
+<p><code>LocalQZetaFunction</code> records the <strong>shape</strong> of a zeta function — a real field
+size <code>q</code> with <code>0 &#x3C; q</code>, eight nonvanishing complex <code>eigenvalues</code>, and a degree-8
+<code>charPoly</code> equal to <code>∏ (X - C αᵢ)</code>. Nothing in it says the data come from a
+curve. So:</p>
+<ol>
+<li><strong>Castelnuovo–Severi.</strong> Take <code>q := 1</code>, <code>eigenvalues := fun _ => 2</code>. Every
+field is satisfied — <code>∏ (X - C 2)</code> over <code>Fin 8</code> is monic of degree 8 — and
+the axiom reads <code>‖(2:ℂ)‖² ≤ 1</code>, i.e. <code>4 ≤ 1</code>. <code>False</code>.</li>
+<li><strong>Functional equation.</strong> Take <code>q := 4</code>, all eigenvalues <code>1</code>. The axiom
+demands some <code>αⱼ = 4/1 = 4</code>, but every <code>αⱼ</code> is <code>1</code>. <code>False</code>.</li>
+</ol>
+<p>Machine-checked by <code>lean</code>-direct (exit 0, 3.9 s). <code>#print axioms</code> on each
+<code>False</code> derivation reports exactly its own axiom plus
+<code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code> — the same clean signature as the
+<code>qou-rhax</code> precedent.</p>
+<h2>Why it matters beyond the file</h2>
+<p><code>thm:hasse-weil-bound</code> is the load-bearing local input of the whole q-RH arc.
+<code>stochastic-mechanics/classical-riemann-hypothesis.md</code> reads: <em>"The Hasse–Weil
+bound guarantees <code>Re(ρ) = 1/2</code> for each local geometry individually. The Riemann
+hypothesis asserts that this alignment survives the adelic assembly."</em> The local
+half was resting on an inconsistent pair.</p>
+<p><strong>Blast radius contained</strong>, and for the same reason as <code>qou-rhax</code>: content-block
+<code>.lean</code> siblings sit outside the package globs, so no module imports this one.
+<code>grep -rn</code> over <code>content/</code> and <code>docs/</code> finds one further mention, a row in
+<code>docs/audits/2026-05-17-derivable-axioms-audit.md</code>. Unlike <code>qou-rhax</code>, however,
+this file <strong>does</strong> compile — <code>lean</code>-direct exit 0 before the fix — so the
+declarations were real, not merely unelaborated.</p>
+<h2>The general shape, stated once</h2>
+<p><code>qou-rhax</code> was <code>∀ a b, P a ↔ Q b</code> with <code>P</code> not constant in <code>a</code>. This one is the
+sibling: <strong>an external theorem asserted for every inhabitant of a structure that
+does not carry the theorem's hypotheses.</strong> The Weil results hold for the zeta
+function of a smooth projective geometrically irreducible curve over <code>𝔽_q</code>;
+<code>LocalQZetaFunction</code> never says its inhabitant is one. Worth scanning for
+elsewhere: any <code>axiom : ∀ (S : SomeStructure), &#x3C;classical theorem about S></code>
+where <code>SomeStructure</code> is a shape record.</p>
+<p>The structure's own history is independent evidence. <code>eigenvalues_ne_zero</code> was
+added on 2026-08-28 (bean <code>qou-lsib</code>) with the docstring <em>"Without it
+<code>eigenvalue_norm_sq_axiom</code> … is not merely unproved but FALSE: the all-zeros
+datum satisfies every other field."</em> That is this exact analysis, applied to a
+third axiom in the same file, one day earlier — and it was closed by adding the
+one missing field rather than by asking whether the two remaining axioms had the
+same defect. They did.</p>
+<hr>
+<h2>RESOLVED 2026-08-29 — this branch</h2>
+<p>Fixed by the §3b-cond conditional-class pattern (the <code>qou-rhax</code> option-2 route):</p>
+<ul>
+<li>The two Weil inputs become fields of <code>class IsWeilZeta (Z : LocalQZetaFunction) : Prop</code>,
+carried as an explicit <code>[IsWeilZeta Z]</code> binder.</li>
+<li><code>eigenvalue_functional_equation</code>, <code>castelnuovo_severi_bound</code>,
+<code>eigenvalue_norm_sq</code> and <code>hasse_weil_bound</code> take that binder.
+<code>eigenvalue_norm_sq</code> — the step that turns <code>≤</code> into <code>=</code>, and the one piece of
+the argument the corpus proves itself — is unchanged.</li>
+<li><strong>Non-vacuity witnessed.</strong> <code>weilZetaExample</code> (<code>q = 4</code>, all <code>αᵢ = 2</code>, the
+supersingular shape) carries an <code>IsWeilZeta</code> instance, so the class is
+<em>inhabited</em> and its fields are jointly consistent — which is exactly what the
+axioms were not. This also clears <code>proof-no-empty-prop-carrier</code>.</li>
+</ul>
+<p><strong>Verification</strong> (<code>lean</code>-direct, <code>LEAN_PATH</code> over the restored
+<code>lake-cache/qou-v4-24-0</code> oleans):</p>
+<ul>
+<li><code>hasse-weil-bound.lean</code> exit 0, silent.</li>
+<li><code>#print axioms</code> on <code>hasse_weil_bound</code>, <code>eigenvalue_norm_sq</code> and the instance:
+<code>[propext, Classical.choice, Quot.sound]</code> on all three — no <code>sorryAx</code>, no
+corpus axiom.</li>
+<li>The conditional theorem <strong>fires</strong>: <code>example : ‖weilZetaExample.eigenvalues 0‖ = 2</code>
+proved through <code>hasse_weil_bound</code>, so it is not vacuously conditional.</li>
+<li><code>spectral-half-line.lean</code> and <code>explicit-formula.lean</code> still exit 0.</li>
+</ul>
+<p>The <code>.md</code> now states the theorem conditionally and says why the hypotheses are
+hypotheses; the <code>.ts</code> carries the caveat as an <code>authorNote</code>.</p>
+
+</section>
+</body>
+</html>

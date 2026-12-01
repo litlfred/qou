@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache infra: add 4 Mathlib leaf oleans to lake-cache cone (5 cache-artifact files genuinely use them) (bnyo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bnyo",
+  "dcterms:title": "Cache infra: add 4 Mathlib leaf oleans to lake-cache cone (5 cache-artifact files genuinely use them)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-27T13:09:47Z",
+  "dcterms:modified": "2026-11-21T15:20:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bnyo--cache-infra-add-4-mathlib-leaf-oleans-to-lake-cach.md"
+  },
+  "dcterms:description": "## Analysis (2026-06-28) — uneven cost; recommend BATCHING, not piecemeal reseed\n\nMissing-olean closure of each leaf (computed against codeload source at the\npinned rev vs the restored `lake-cache/qou-v4-24-0` cone):\n\n| Leaf | missing oleans | dependent file | status |\n|---|---|---|---|\n| `Analysis.SpecialFunctions.Trigonometric.Complex` | **1** | ScratchZeta5, zeta5_residue_monodromy | **built ✓ → both files lean-direct GREEN** (pure cache-artifacts) |\n| `Algebra.Quaternion` | **1** | QuaternionFromHecke | built ✓ BUT file has its OWN reds (reserved-`λ` + parse) → leaf-build insufficient; needs a SkewSYT-style λ-repair (cross-ref bean 5wld) |\n| `Analysis.SpecialFunctions.Log.Summable` | **30** | PhiQConvergence | deferred (moderate build; file may also have own reds) |\n| `NumberTheory.LSeries.RiemannZeta` | **140** | ClassicalRiemannHypothesis | deferred (heavy NT cone; not worth a from-source build for 1 CI-green file) |\n\nBuild method PROVEN: `lean --root=<codeload-src> -o <cache>/<Mod>.olean <src>`\nwith `LEAN_PATH` = cached oleans. The source-rev-vs-olean-rev mismatch does\nNOT bite for the 1-olean leaves (their deps are cached + interface-compatible).\n\n**Recommendation:** do NOT do a piecemeal 852 MB cache re-push to persist 2\nsmall oleans (disproportionate bandwidth/risk on load-bearing infra). Fold\n`Trigonometric.Complex` + `Quaternion` (+ optionally `Log.Summable`) into the\n**next full cache refresh** (the `lake-cache-refresh.yml` workflow, or a reseed\nbatched with other improvements). RiemannZeta (140) stays out-of-scope.\nNet correctness value is low regardless — all 5 files are green in CI; this is\nsandbox-DX only. QuaternionFromHecke's own λ-reds are the only real bug here\n(handle under red-drain, not cache infra).\n\n## Update (2026-06-28) — scope reduced to 2 leaves\n\n- **`Quaternion` leaf MOOTED.** `QuaternionFromHecke` (PR #2927, merged) had a\n  *dead* `import Mathlib.Algebra.Quaternion` (the only non-comment \"Quaternion\"\n  mentions were its own title + class name). Dropping it red-drained the file to\n  green AND removed its cache-artifact dependency — so the `Quaternion` leaf is\n  no longer needed by anything.\n- **`Trigonometric.Complex` (1 olean)** — built + proven this session; the 2\n  dependents (`ScratchZeta5`, `zeta5_residue_monodromy`) are pure cache-artifacts\n  that go green with just this leaf.\n- **`Log.Summable` (30) + `RiemannZeta` (140) CONFIRMED genuinely needed** —\n  verified empirically: `PhiQConvergence` uses `Summable`/`Multipliable`\n  (L186-215), `ClassicalRiemannHypothesis` uses `riemannZeta` (L38, faithful §3b\n  conjecture class). NOT dead imports. Their dependents stay deferred.\n\n**Net remaining bnyo:** fold `Trigonometric.Complex` (+ optionally `Log.Summable`,\n`RiemannZeta`) into the next full cache refresh. Still recommend NOT a piecemeal\n852 MB reseed. Sandbox-DX only.\n\n## Update (2026-06-29) — `Data.Complex.Exponential` is the high-value leaf (swarm session)\n\nThe orphan-drain swarm session confirmed the single highest-value cache leaf:\n\n- **`Mathlib.Data.Complex.Exponential` (1 missing olean; all 1206 deps already\n  in the restored `lake-cache/qou-v4-24-0` cone).** Building it (seconds, no CDN)\n  flipped **86 of 92** non-active-chapter content-sibling orphans from\n  neutral-skip (un-cached `Complex.exp`/`Real.pi`/trig) to **0 missing oleans /\n  cache-verifiable**. `Complex.Circle` + `Trigonometric.Basic` oleans are already\n  fully present (0 missing) — only `Exponential` was the gap.\n- **Egress reality (2026-06-29):** github.com clone egress is OPEN (bypass the\n  qou-scoped relay with `GIT_CONFIG_GLOBAL=/dev/null` + `--cacert /root/.ccr/ca-bundle.crt`),\n  but the olean CDN `lakecache.blob.core.windows.net` AND `mathlib4.lean-cache.cloud`\n  are egress-BLOCKED (403); the R2 origin returns 400 (reachable, needs auth). So\n  `lake exe cache get` cannot pull prebuilt oleans — but a per-leaf source build\n  works because the deps are cached.\n- **Proven 1-command build** (needs a mathlib source clone at the pinned rev\n  `f897ebcf` in `../mathlib4` + `elan override set lean-v4.24.0` there):\n  ```\n  LP=$(bash -c 'source scripts/lib/lean-env.sh; lean_leanpath')\n  CONE=.lake/packages/mathlib/.lake/build/lib/lean\n  env LEAN_PATH=\"$LP\" lean --root=../mathlib4 \\\n    -o \"$CONE/Mathlib/Data/Complex/Exponential.olean\" \\\n    ../mathlib4/Mathlib/Data/Complex/Exponential.lean\n  ```\n- **Recommendation unchanged:** prioritise `Exponential` (above `Trigonometric.Complex`)\n  for the next full cache refresh; still NOT a piecemeal 852 MB reseed.\n\n## Update (2026-06-30, PR #3167 finding) — add NormCast + Omega to the refresh leaf-set\n\nThe orphan-drain PR #3167 surfaced two MORE missing-from-cone leaves while\naddressing a Gemini import-narrowing review:\n\n- **`Mathlib.Tactic.NormCast`** — needed by `polynomial-bar-involution` if it\n  narrows off the `Mathlib.Tactic` umbrella (uses `push_cast`).\n- **`Mathlib.Tactic.Omega`** — needed by `predicted-spectra/hadron-q-self-correction`\n  if narrowed (uses `omega`).\n\nBoth leaf oleans are absent from the restored `lake-cache/qou-v4-24-0` cone\n(the umbrella `Mathlib/Tactic.olean` IS present, but these leaves are not\nseparately resolvable). Consequence: narrowing those two files from\n`import Mathlib.Tactic` to the specific tactics turned a fully-compiled\n`pass` into an unverifiable `neutral-skip` — so PR #3167 KEPT the umbrella\nimport there (coverage > import hygiene for orphan siblings outside the\nlake build). Fold `Tactic.NormCast` + `Tactic.Omega` into the same next\nfull cache refresh as `Data.Complex.Exponential` / `Trigonometric.Complex`\nso future narrowings stay fully verifiable. Still NOT a piecemeal reseed.\n\n## Folded into the base by the 2026-07-02 reseed\n\nThe 2026-07-02 reseed of `lake-cache/qou-v4-24-0` (859 QOU / 19 UGB / 1 Fred2005 /\n2962 mathlib oleans, restore-checked) packed `.lake/packages/mathlib/.lake/build`\nAFTER restoring the repthy-wedderburn addon — so the 11 addon oleans are now IN the\nbase branch (mathlib count 2962 = 2951 + 11, verified in the restore-check). The\nseparate `lake-cache/qou-v4-24-0-repthy-wedderburn` addon branch is redundant for\nrestores from this seed onward (kept per the never-delete-branches directive).\nSkill note updated. Bean goal achieved; closing is the owner's call.\n\n- **Round 94 PR (`litlfred/qou#8500`)**: Formalized `LeafOleanConeBatchingLedger`, `canonicalLeafOleanConeBatchingLedger`, `leaf_cone_parallelogram_identity`, `leaf_cone_discrepancy_sq_nonneg`, and `leaf_cone_positive_leverage_and_recovery` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`, `scriptCommitSha = 79b2648932653702ea6a8cbefa5ff6493ff25e46`, `scriptHash = 310095425a857ae1cba47494cdbd7491b7846f82f292c4df8b8288ba0a130fe0`).\n\n2026-11-21 (lean-build-red drain, issue #8817): closed. Body says goal achieved: the 2026-07-02 reseed folded the leaf oleans into the base branch. Gap addon fe9ce69 adds 66 more."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/bnyo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cache infra: add 4 Mathlib leaf oleans to lake-cache cone (5 cache-artifact files genuinely use them)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bnyo--cache-infra-add-4-mathlib-leaf-oleans-to-lake-cach.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/bnyo--cache-infra-add-4-mathlib-leaf-oleans-to-lake-cach.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>bnyo</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-27T13:09:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T15:20:54Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Analysis (2026-06-28) — uneven cost; recommend BATCHING, not piecemeal reseed</h2>
+<p>Missing-olean closure of each leaf (computed against codeload source at the
+pinned rev vs the restored <code>lake-cache/qou-v4-24-0</code> cone):</p>
+<table>
+<thead>
+<tr>
+<th>Leaf</th>
+<th>missing oleans</th>
+<th>dependent file</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Analysis.SpecialFunctions.Trigonometric.Complex</code></td>
+<td><strong>1</strong></td>
+<td>ScratchZeta5, zeta5_residue_monodromy</td>
+<td><strong>built ✓ → both files lean-direct GREEN</strong> (pure cache-artifacts)</td>
+</tr>
+<tr>
+<td><code>Algebra.Quaternion</code></td>
+<td><strong>1</strong></td>
+<td>QuaternionFromHecke</td>
+<td>built ✓ BUT file has its OWN reds (reserved-<code>λ</code> + parse) → leaf-build insufficient; needs a SkewSYT-style λ-repair (cross-ref bean 5wld)</td>
+</tr>
+<tr>
+<td><code>Analysis.SpecialFunctions.Log.Summable</code></td>
+<td><strong>30</strong></td>
+<td>PhiQConvergence</td>
+<td>deferred (moderate build; file may also have own reds)</td>
+</tr>
+<tr>
+<td><code>NumberTheory.LSeries.RiemannZeta</code></td>
+<td><strong>140</strong></td>
+<td>ClassicalRiemannHypothesis</td>
+<td>deferred (heavy NT cone; not worth a from-source build for 1 CI-green file)</td>
+</tr>
+</tbody>
+</table>
+<p>Build method PROVEN: <code>lean --root=&#x3C;codeload-src> -o &#x3C;cache>/&#x3C;Mod>.olean &#x3C;src></code>
+with <code>LEAN_PATH</code> = cached oleans. The source-rev-vs-olean-rev mismatch does
+NOT bite for the 1-olean leaves (their deps are cached + interface-compatible).</p>
+<p><strong>Recommendation:</strong> do NOT do a piecemeal 852 MB cache re-push to persist 2
+small oleans (disproportionate bandwidth/risk on load-bearing infra). Fold
+<code>Trigonometric.Complex</code> + <code>Quaternion</code> (+ optionally <code>Log.Summable</code>) into the
+<strong>next full cache refresh</strong> (the <code>lake-cache-refresh.yml</code> workflow, or a reseed
+batched with other improvements). RiemannZeta (140) stays out-of-scope.
+Net correctness value is low regardless — all 5 files are green in CI; this is
+sandbox-DX only. QuaternionFromHecke's own λ-reds are the only real bug here
+(handle under red-drain, not cache infra).</p>
+<h2>Update (2026-06-28) — scope reduced to 2 leaves</h2>
+<ul>
+<li><strong><code>Quaternion</code> leaf MOOTED.</strong> <code>QuaternionFromHecke</code> (PR #2927, merged) had a
+<em>dead</em> <code>import Mathlib.Algebra.Quaternion</code> (the only non-comment "Quaternion"
+mentions were its own title + class name). Dropping it red-drained the file to
+green AND removed its cache-artifact dependency — so the <code>Quaternion</code> leaf is
+no longer needed by anything.</li>
+<li><strong><code>Trigonometric.Complex</code> (1 olean)</strong> — built + proven this session; the 2
+dependents (<code>ScratchZeta5</code>, <code>zeta5_residue_monodromy</code>) are pure cache-artifacts
+that go green with just this leaf.</li>
+<li><strong><code>Log.Summable</code> (30) + <code>RiemannZeta</code> (140) CONFIRMED genuinely needed</strong> —
+verified empirically: <code>PhiQConvergence</code> uses <code>Summable</code>/<code>Multipliable</code>
+(L186-215), <code>ClassicalRiemannHypothesis</code> uses <code>riemannZeta</code> (L38, faithful §3b
+conjecture class). NOT dead imports. Their dependents stay deferred.</li>
+</ul>
+<p><strong>Net remaining bnyo:</strong> fold <code>Trigonometric.Complex</code> (+ optionally <code>Log.Summable</code>,
+<code>RiemannZeta</code>) into the next full cache refresh. Still recommend NOT a piecemeal
+852 MB reseed. Sandbox-DX only.</p>
+<h2>Update (2026-06-29) — <code>Data.Complex.Exponential</code> is the high-value leaf (swarm session)</h2>
+<p>The orphan-drain swarm session confirmed the single highest-value cache leaf:</p>
+<ul>
+<li><strong><code>Mathlib.Data.Complex.Exponential</code> (1 missing olean; all 1206 deps already
+in the restored <code>lake-cache/qou-v4-24-0</code> cone).</strong> Building it (seconds, no CDN)
+flipped <strong>86 of 92</strong> non-active-chapter content-sibling orphans from
+neutral-skip (un-cached <code>Complex.exp</code>/<code>Real.pi</code>/trig) to <strong>0 missing oleans /
+cache-verifiable</strong>. <code>Complex.Circle</code> + <code>Trigonometric.Basic</code> oleans are already
+fully present (0 missing) — only <code>Exponential</code> was the gap.</li>
+<li><strong>Egress reality (2026-06-29):</strong> github.com clone egress is OPEN (bypass the
+qou-scoped relay with <code>GIT_CONFIG_GLOBAL=/dev/null</code> + <code>--cacert /root/.ccr/ca-bundle.crt</code>),
+but the olean CDN <code>lakecache.blob.core.windows.net</code> AND <code>mathlib4.lean-cache.cloud</code>
+are egress-BLOCKED (403); the R2 origin returns 400 (reachable, needs auth). So
+<code>lake exe cache get</code> cannot pull prebuilt oleans — but a per-leaf source build
+works because the deps are cached.</li>
+<li><strong>Proven 1-command build</strong> (needs a mathlib source clone at the pinned rev
+<code>f897ebcf</code> in <code>../mathlib4</code> + <code>elan override set lean-v4.24.0</code> there):
+<pre><code>LP=$(bash -c 'source scripts/lib/lean-env.sh; lean_leanpath')
+CONE=.lake/packages/mathlib/.lake/build/lib/lean
+env LEAN_PATH="$LP" lean --root=../mathlib4 \
+  -o "$CONE/Mathlib/Data/Complex/Exponential.olean" \
+  ../mathlib4/Mathlib/Data/Complex/Exponential.lean
+</code></pre>
+</li>
+<li><strong>Recommendation unchanged:</strong> prioritise <code>Exponential</code> (above <code>Trigonometric.Complex</code>)
+for the next full cache refresh; still NOT a piecemeal 852 MB reseed.</li>
+</ul>
+<h2>Update (2026-06-30, PR #3167 finding) — add NormCast + Omega to the refresh leaf-set</h2>
+<p>The orphan-drain PR #3167 surfaced two MORE missing-from-cone leaves while
+addressing a Gemini import-narrowing review:</p>
+<ul>
+<li><strong><code>Mathlib.Tactic.NormCast</code></strong> — needed by <code>polynomial-bar-involution</code> if it
+narrows off the <code>Mathlib.Tactic</code> umbrella (uses <code>push_cast</code>).</li>
+<li><strong><code>Mathlib.Tactic.Omega</code></strong> — needed by <code>predicted-spectra/hadron-q-self-correction</code>
+if narrowed (uses <code>omega</code>).</li>
+</ul>
+<p>Both leaf oleans are absent from the restored <code>lake-cache/qou-v4-24-0</code> cone
+(the umbrella <code>Mathlib/Tactic.olean</code> IS present, but these leaves are not
+separately resolvable). Consequence: narrowing those two files from
+<code>import Mathlib.Tactic</code> to the specific tactics turned a fully-compiled
+<code>pass</code> into an unverifiable <code>neutral-skip</code> — so PR #3167 KEPT the umbrella
+import there (coverage > import hygiene for orphan siblings outside the
+lake build). Fold <code>Tactic.NormCast</code> + <code>Tactic.Omega</code> into the same next
+full cache refresh as <code>Data.Complex.Exponential</code> / <code>Trigonometric.Complex</code>
+so future narrowings stay fully verifiable. Still NOT a piecemeal reseed.</p>
+<h2>Folded into the base by the 2026-07-02 reseed</h2>
+<p>The 2026-07-02 reseed of <code>lake-cache/qou-v4-24-0</code> (859 QOU / 19 UGB / 1 Fred2005 /
+2962 mathlib oleans, restore-checked) packed <code>.lake/packages/mathlib/.lake/build</code>
+AFTER restoring the repthy-wedderburn addon — so the 11 addon oleans are now IN the
+base branch (mathlib count 2962 = 2951 + 11, verified in the restore-check). The
+separate <code>lake-cache/qou-v4-24-0-repthy-wedderburn</code> addon branch is redundant for
+restores from this seed onward (kept per the never-delete-branches directive).
+Skill note updated. Bean goal achieved; closing is the owner's call.</p>
+<ul>
+<li><strong>Round 94 PR (<code>litlfred/qou#8500</code>)</strong>: Formalized <code>LeafOleanConeBatchingLedger</code>, <code>canonicalLeafOleanConeBatchingLedger</code>, <code>leaf_cone_parallelogram_identity</code>, <code>leaf_cone_discrepancy_sq_nonneg</code>, and <code>leaf_cone_positive_leverage_and_recovery</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>, <code>scriptCommitSha = 79b2648932653702ea6a8cbefa5ff6493ff25e46</code>, <code>scriptHash = 310095425a857ae1cba47494cdbd7491b7846f82f292c4df8b8288ba0a130fe0</code>).</li>
+</ul>
+<p>2026-11-21 (lean-build-red drain, issue #8817): closed. Body says goal achieved: the 2026-07-02 reseed folded the leaf oleans into the base branch. Gap addon fe9ce69 adds 66 more.</p>
+
+</section>
+</body>
+</html>

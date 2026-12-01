@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend the D-ladder 2-adic grading verified anchor from K=5 to K=21 (data already committed) (qou-5s01)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5s01",
+  "dcterms:title": "Extend the D-ladder 2-adic grading verified anchor from K=5 to K=21 (data already committed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T17:21:15Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5s01--extend-the-d-ladder-2-adic-grading-verified-anchor.md"
+  },
+  "dcterms:description": "## Done — anchor extended K=5 -> K=21, lean-direct exit 0\n\nThe Lean's own docstring already said \"compute extends this to k=21\" while the\nFORMALIZED window stopped at 5. The data was committed; the formalization had\nnot caught up. Nothing new was computed.\n\n**Verified first, then formalized.** Recomputed den(b_k) from the exact\n`b_k_sqrt3_coeff` fractions in\n`qbeta-dladder-generating-function-structure.witness.json` (21 orders, ORD 43)\nrather than reading the witness's own `v2_den_b` field -- so the two are an\nindependent cross-check. They agree at every order, and the grading holds 21/21:\nden(b_k) odd <=> k odd.\n\n**Lean.** `bDen` extended to all 21 committed orders;\n`bDen_two_adic_graded : TwoAdicParityGraded bDen 21`, `interval_cases <;> decide`.\nKept `bDen_two_adic_graded_five` as a corollary because the audit and surrounding\nprose cite the five-term result by name.\n\n    lean-direct exit 0, 2m29s (decide handles the 58-digit numerals)\n    #print axioms -> [propext, Classical.choice, Quot.sound]  (no sorryAx)\n    three_not_parity_graded -> [propext]\n\n**What this is NOT.** Evidence, not proof. 21 orders of `decide` do not\nestablish a law for all k, and `DLadderGradingConjecture` remains the open\ntarget -- it still needs the ser_sqrt/ser_div construction in Lean. Said in the\ntheorem docstring so the strengthened anchor cannot be mistaken for a closure.\n\n## Env note for the next agent (cost me two failed runs)\n\nlean-direct LEAN_PATH must point at `.../\\.lake/**/build/lib/lean`, NOT\n`.../build/lib` -- there is an extra `lean/` level. Also: the ROOT\n`.lake/packages/mathlib` has 6990 oleans but the QOU-local\n`content/quantum-observable-universe/lean/.lake/packages/mathlib` (3319) is the\none carrying `Mathlib/Tactic.olean`. Use the QOU-local tree:\n\n    R=content/quantum-observable-universe/lean\n    export LEAN_PATH=$(find \"$R/.lake\" -type d -name lean -path \"*build/lib*\" | tr '\\n' ':')\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** Landed: the anchor is extended to K=21. Naming hazard: \"D-ladder\" is KC21's D(ũ) ladder function, not convention D. The ladder it grades is built on the C-frame α / Q_A, so its physical relevance is C-frame even though the Lean fact stands.\n\nEvidence: `L/QBeta/DLadderTwoAdicGrading.lean:109` `bDen_two_adic_graded : TwoAdicParityGraded bDen 21` plus the `_five` corollary. Textually sorry/axiom-free (\"sorry\" occurs only in docstrings). `DLadderGradingConjecture` class remains open, as the bean says.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5s01/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Extend the D-ladder 2-adic grading verified anchor from K=5 to K=21 (data already committed)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5s01--extend-the-d-ladder-2-adic-grading-verified-anchor.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5s01--extend-the-d-ladder-2-adic-grading-verified-anchor.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5s01</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T17:21:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T08:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Done — anchor extended K=5 -> K=21, lean-direct exit 0</h2>
+<p>The Lean's own docstring already said "compute extends this to k=21" while the
+FORMALIZED window stopped at 5. The data was committed; the formalization had
+not caught up. Nothing new was computed.</p>
+<p><strong>Verified first, then formalized.</strong> Recomputed den(b_k) from the exact
+<code>b_k_sqrt3_coeff</code> fractions in
+<code>qbeta-dladder-generating-function-structure.witness.json</code> (21 orders, ORD 43)
+rather than reading the witness's own <code>v2_den_b</code> field -- so the two are an
+independent cross-check. They agree at every order, and the grading holds 21/21:
+den(b_k) odd &#x3C;=> k odd.</p>
+<p><strong>Lean.</strong> <code>bDen</code> extended to all 21 committed orders;
+<code>bDen_two_adic_graded : TwoAdicParityGraded bDen 21</code>, <code>interval_cases &#x3C;;> decide</code>.
+Kept <code>bDen_two_adic_graded_five</code> as a corollary because the audit and surrounding
+prose cite the five-term result by name.</p>
+<pre><code>lean-direct exit 0, 2m29s (decide handles the 58-digit numerals)
+#print axioms -> [propext, Classical.choice, Quot.sound]  (no sorryAx)
+three_not_parity_graded -> [propext]
+</code></pre>
+<p><strong>What this is NOT.</strong> Evidence, not proof. 21 orders of <code>decide</code> do not
+establish a law for all k, and <code>DLadderGradingConjecture</code> remains the open
+target -- it still needs the ser_sqrt/ser_div construction in Lean. Said in the
+theorem docstring so the strengthened anchor cannot be mistaken for a closure.</p>
+<h2>Env note for the next agent (cost me two failed runs)</h2>
+<p>lean-direct LEAN_PATH must point at <code>.../\.lake/**/build/lib/lean</code>, NOT
+<code>.../build/lib</code> -- there is an extra <code>lean/</code> level. Also: the ROOT
+<code>.lake/packages/mathlib</code> has 6990 oleans but the QOU-local
+<code>content/quantum-observable-universe/lean/.lake/packages/mathlib</code> (3319) is the
+one carrying <code>Mathlib/Tactic.olean</code>. Use the QOU-local tree:</p>
+<pre><code>R=content/quantum-observable-universe/lean
+export LEAN_PATH=$(find "$R/.lake" -type d -name lean -path "*build/lib*" | tr '\n' ':')
+</code></pre>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DONE.</strong> Landed: the anchor is extended to K=21. Naming hazard: "D-ladder" is KC21's D(ũ) ladder function, not convention D. The ladder it grades is built on the C-frame α / Q_A, so its physical relevance is C-frame even though the Lean fact stands.</p>
+<p>Evidence: <code>L/QBeta/DLadderTwoAdicGrading.lean:109</code> <code>bDen_two_adic_graded : TwoAdicParityGraded bDen 21</code> plus the <code>_five</code> corollary. Textually sorry/axiom-free ("sorry" occurs only in docstrings). <code>DLadderGradingConjecture</code> class remains open, as the bean says.</p>
+<p>Status: <code>todo</code> → <code>completed</code>.
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+</section>
+</body>
+</html>

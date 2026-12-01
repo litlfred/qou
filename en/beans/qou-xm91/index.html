@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2453 witnesses (78%) carry no q0Anchor/q0Value provenance pair (qou-xm91)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xm91",
+  "dcterms:title": "2453 witnesses (78%) carry no q0Anchor/q0Value provenance pair",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T10:35:54Z",
+  "dcterms:modified": "2026-10-04T15:16:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xm91--2453-witnesses-78-carry-no-q0anchorq0value-provena.md"
+  },
+  "dcterms:description": "## Measured (PR #5082, `computations/q0_provenance_audit.py`)\n\n**Do not quote a count from this bean.** Run it:\n\n    python3 computations/q0_provenance_audit.py --json\n\nThe one number this bean is *about* — witnesses carrying NEITHER `q0Anchor`\nnor `q0Value` — has been stable at **2453** across every revision of the\naudit, because the canonical-pair test is an exact field-name check and has\nnot changed. Everything else moved repeatedly and the frozen table is deleted\nrather than refreshed; refreshing would mint another generation.\n\n## READ THIS BEFORE QUOTING EARLIER NUMBERS\n\nEvery count in this arc moved at least twice, and **never because the corpus\nchanged** — always because the audit was measuring the wrong thing. Three\nseparate instrument bugs, in order:\n\n1. **Key names.** `stamp_staleness_metadata` writes **camelCase**\n   `q0Anchor`/`q0Value`; the audit's key set held only snake_case, so matching\n   on `k.lower()` never hit the canonical fields at all. Then a second pass\n   missed `q_0_50dps`, `q0_proton`, `q_0_numeric` and ~16 more. Fixed by\n   replacing the list with a pattern — and then the pattern over-matched\n   `*_at_q0` keys (`tr_M_at_q0`, `jones_at_q0`), which name the *other*\n   quantity, sweeping in ~90 non-anchors.\n2. **False-precision by string prefix.** Flagged every ordinary 17-digit f64\n   rendering, and could not clear them because an 18-character string cannot\n   match a 20-character prefix. 79 files carrying the canonical value were\n   reported \"origin UNKNOWN\".\n3. **Round-vs-truncate.** The fix for (2) compared full overlaps, which a\n   serializer that rounds its last digit (`...0878015` -> `...087802`) fails\n   by construction. 145 files on the known stale constant moved INTO\n   \"unknown\" — the bucket went *up*, which is how it was caught.\n\nNow compared numerically in `Decimal`, at a tolerance set by the less precise\noperand, with a regression test pinning all three failure modes to the real\ncorpus strings.\n\nLessons worth keeping: the audit was matching the field names I *expected*\nproducers to use, not the ones the writer actually emits — read the writer.\nAnd a bucket moving in the *wrong direction* after a fix is the cheapest\nsignal available that the fix was wrong; watch for it.\n\n## Why the gap exists, and why it is NOT simply \"old files\"\n\n`WitnessBuilder.build()` DOES auto-stamp `q0Anchor` when absent\n(witness.py ~L1150), and `stamp_staleness_metadata` resolves it from the\nmanifest + env. So the mechanism works — the 2453 are witnesses that either\npredate it or are written by a path that bypasses the builder. Which of those,\nper file, is unmeasured and is the first thing to establish.\n\n## Why it matters more than the muon/proton split\n\nThe `qou-1c4y` migration is scoped as \"move the ~840 muon witnesses\". But for\n78% of the corpus the anchor is not recorded at all, so \"is this muon?\" cannot\nbe answered from the file — only from its producer. A sweep scoped to the\nlabelled ones leaves the large majority in an unknown state, and the unknown\nfiles are exactly the ones a later reader would most want the label on.\n\n## Suggested approach — producer-side, not a witness rewrite\n\n1. Split the 2453 by cause: predates the auto-stamp vs bypasses the builder.\n   Only the second class is a live defect; the first heals on the next run.\n2. For the bypass class, route those producers through the builder (or\n   `stamp_staleness_metadata`) so the label is emitted going forward.\n3. Do NOT bulk-write `q0Anchor` into existing witnesses. Stamping a file with\n   an anchor nobody verified it used is manufacturing provenance — the same\n   error as rewriting the 51 certificates, and the reason those were left\n   alone. The label must come from a run.\n\n## Related\n\n* PR #5082 — the audit, and the derived-label fix that stopped a live\n  flip-flop (the muon label was read from a stale witness whose producer now\n  computes the PROTON value).\n* `qou-1c4y` — the migration this re-scopes.\n* AGENTS.md §\"Migration posture\" cited bean `tnjb` for that migration; `tnjb`\n  is a completed dashboard bean. Corrected in #5082.\n\n## CORRECTION — my framing above was wrong on the central point\n\nA dispatched agent measured the split. The headline finding contradicts this\nbean's premise, so read the correction before acting on anything above.\n\n### The auto-stamp is NOT unconditional. The 78% is mostly BY DESIGN.\n\n`build()` stamps `q0Anchor` only when the producer stem is declared in\n`computations/q0_anchor_manifest.json` (or `QOU_Q0_ANCHOR` is set). The code\nsays so deliberately:\n\n> *\"Undeclared producers are still left unstamped: Q0_ANCHOR_MISSING is a\n> tolerated state, and defaulting one in would assert a pin nobody\n> established.\"*\n\nThat is the same principle I applied elsewhere in this arc (don't manufacture\nprovenance) — implemented, and I called it a gap. **It is a\nmanifest-coverage gap plus a deliberately-tolerated state, not a defect.**\n\n### Measured split (2458 lacking q0Anchor)\n\n    1467  (e) uses WitnessBuilder but producer NOT in the manifest  <- the engine\n     674  (b) producer bypasses WitnessBuilder (hand-rolled json.dump)\n     148  (d) orphan — no surviving producer\n     120  (d) stale VENDORED copies under qou-mass/src/qou_mass/data/\n      39  unknown (reverse-index matched >1 producer, disagreeing)\n      10  (a) predates the stamp AND declared — heals on re-run\n       0  (c) declared + builder + still missing\n\nVerified by execution, not inference:\n\n    canonical_isotope_witness    declared=True  -> q0Anchor=proton\n    probe_inter_knot_decoupling  declared=False -> q0Anchor=None\n\nCross-tab: declared+builder 80.9% stamped; undeclared+builder **6.6%**.\nManifest membership, not builder usage, is the predictor.\n\n### My \"fix a producer, fix its witnesses\" premise is FALSE\n\n674 class-(b) witnesses come from **643 distinct producers** — 98% emit\nexactly one witness. There is no leverage; this is a one-shot-probe corpus,\nnot a family bug. A per-producer sweep is ~643 edits for ~674 files.\n\n### Other corrections\n\n* **Cause (a) is 10 files, not the bulk.** The auto-stamp and the manifest\n  landed in the SAME commit `a4d9906659` on **2026-08-10 — five days ago**.\n  Nearly everything predates it, but predating alone does not heal: only a\n  declared producer gets stamped on re-run.\n* **120 files are stale vendored package data** under\n  `qou-mass/src/qou_mass/data/`. Re-running the producer NEVER fixes them —\n  it writes to `computations/`. Verified: one is frozen at 2026-05-19 while\n  its `computations/` twin was regenerated 2026-07-11 and carries the anchor.\n* **My count does not reproduce.** Agent measures 3142 tracked / 2458 missing\n  (2476 under a strict-pair definition); I reported 3138 / 2453. ~5 files,\n  no conclusion changes, but the exact definition needs pinning before either\n  number is quoted as a baseline.\n\n### Revised actionable item\n\nThe real work is **manifest coverage**: 1897 producers with witnesses use\nWitnessBuilder, only **391 (21%)** are declared. Closing that is a data-file\nchange, far cheaper than 643 producer rewrites — BUT each entry requires\nestablishing that producer's actual pin, which is a judgement call per\nproducer, not a sweep. That is the honest shape of this task, and it is\nbigger than \"add a field\".\n\nFull per-file classification and producer lists are in the agent's scratchpad\noutput (`classB_producers.txt`, `classE_producers.txt`,\n`q0anchor_missing_classified.json`).\n\n\n---\n\n## 2026-09-08 — NOT closeable (the revised item is a large open task). Both headline numbers re-measured with their definitions PINNED, as this bean asks.\n\nRead for the `qou-bstl` queue. The tool flagged this on\n`b57252a4bd3`, *\"fix(qou-xm91): the false-precision check was comparing strings,\nnot numbers\"* — a commit about a **different** defect in the same area, so the\nflag is cause 2/3 and says nothing about this bean's subject. What follows is the\nmeasurement it explicitly asks for: *\"the exact definition needs pinning before\neither number is quoted as a baseline.\"*\n\n### Witness side — real progress, ~18 points\n\nMeasured two ways on `main` `a61496dbc82`, and they agree:\n\n| method | tracked | carry BOTH `q0Anchor` + `q0Value` | missing the pair |\n|---|---|---|---|\n| `git ls-tree -r origin/main` | 3702 | 1483 | **2219 (59.9 %)** |\n| filesystem glob (working tree) | 3702 | 1484 | 2218 (59.9 %) |\n\nThe ±1 is explained rather than noise: it is\n`computations/qbeta/qbeta-chain-closed-form.witness.json`, which is **0 bytes on\n`main`** and restored in this same PR.\n\n**Against this bean's 2453 of 3138 (78.2 %)**: the corpus grew by 564 witnesses\nand the missing count *fell* by 234, so the rate improved from **78.2 % → 59.9 %**.\nBoth the rate and the absolute count moved the right way.\n\nThe strict-pair definition splits further, which the old figure could not show:\n\n    BOTH fields                    1484   40.1 %\n    anchor present, value missing    239\n    value present, anchor missing      5\n    NEITHER field                   1974   53.3 %\n\nSo the bulk is **neither field**, not a half-populated pair — which matters for\nthe fix, because those files were never stamped at all rather than stamped badly.\n(The 239 anchor-without-value are further split in `qou-ns02`: most are\n`independent` / `comparison` / `ambiguous`, which correctly carry no single\nvalue; **18** declare a single named pin and omit the value.)\n\n### Manifest coverage — also improved, and my first count was wrong\n\nThis bean's revised actionable item: *\"1897 producers with witnesses use\n`WitnessBuilder`, only **391 (21 %)** are declared.\"*\n\n| definition | count |\n|---|---|\n| files **mentioning** `WitnessBuilder` anywhere | 3207 |\n| files that **import it and call `WitnessBuilder(`** | **2029** |\n| of those, declared in `q0_anchor_manifest.json` | **688 (33.9 %)** |\n| undeclared | 1341 |\n\n**I first reported 3207 / 29.2 % and that is wrong** — it counted every `.py`\ncontaining the string, including audits, probes and files that merely name it in\na comment. Same mention-vs-use error as the `sorry` counting corrected on\n`qou-w0zn` today, fifth instance of the class this session. The defensible line\nis import-plus-call: **2029**, against this bean's 1897 three weeks ago, and\ncoverage **21 % → 33.9 %**.\n\nOne thing the old framing does not capture: **253 declared stems are not\nWitnessBuilder producers under this definition.** Either they are producers\nemitting provenance another way, or they are stale manifest entries. Not\nadjudicated here; whoever works the coverage item should classify them first,\nbecause they inflate the numerator.\n\n### Verdict\n\nStays `todo`. The bean's own scoping is right and unchanged: *\"each entry\nrequires establishing that producer's actual pin, which is a judgement call per\nproducer, not a sweep.\"* At 1341 undeclared that is a large piece of work, and\nunder the 2026-09-07 ask-first override it needs owner sign-off before anyone\nstarts. What has changed is only that the baseline is now current and its\ndefinitions are stated.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-6irj` (work-plan reorganisation 2026-10-04). Evidence: [B] same defect class: witnesses carry no q0Anchor (2453/78% vs 1924/55%); 6irj names the cause (wrap_legacy never stamps)\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-xm91/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>2453 witnesses (78%) carry no q0Anchor/q0Value provenance pair</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xm91--2453-witnesses-78-carry-no-q0anchorq0value-provena.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xm91--2453-witnesses-78-carry-no-q0anchorq0value-provena.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xm91</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T10:35:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:16:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured (PR #5082, <code>computations/q0_provenance_audit.py</code>)</h2>
+<p><strong>Do not quote a count from this bean.</strong> Run it:</p>
+<pre><code>python3 computations/q0_provenance_audit.py --json
+</code></pre>
+<p>The one number this bean is <em>about</em> — witnesses carrying NEITHER <code>q0Anchor</code>
+nor <code>q0Value</code> — has been stable at <strong>2453</strong> across every revision of the
+audit, because the canonical-pair test is an exact field-name check and has
+not changed. Everything else moved repeatedly and the frozen table is deleted
+rather than refreshed; refreshing would mint another generation.</p>
+<h2>READ THIS BEFORE QUOTING EARLIER NUMBERS</h2>
+<p>Every count in this arc moved at least twice, and <strong>never because the corpus
+changed</strong> — always because the audit was measuring the wrong thing. Three
+separate instrument bugs, in order:</p>
+<ol>
+<li><strong>Key names.</strong> <code>stamp_staleness_metadata</code> writes <strong>camelCase</strong>
+<code>q0Anchor</code>/<code>q0Value</code>; the audit's key set held only snake_case, so matching
+on <code>k.lower()</code> never hit the canonical fields at all. Then a second pass
+missed <code>q_0_50dps</code>, <code>q0_proton</code>, <code>q_0_numeric</code> and ~16 more. Fixed by
+replacing the list with a pattern — and then the pattern over-matched
+<code>*_at_q0</code> keys (<code>tr_M_at_q0</code>, <code>jones_at_q0</code>), which name the <em>other</em>
+quantity, sweeping in ~90 non-anchors.</li>
+<li><strong>False-precision by string prefix.</strong> Flagged every ordinary 17-digit f64
+rendering, and could not clear them because an 18-character string cannot
+match a 20-character prefix. 79 files carrying the canonical value were
+reported "origin UNKNOWN".</li>
+<li><strong>Round-vs-truncate.</strong> The fix for (2) compared full overlaps, which a
+serializer that rounds its last digit (<code>...0878015</code> -> <code>...087802</code>) fails
+by construction. 145 files on the known stale constant moved INTO
+"unknown" — the bucket went <em>up</em>, which is how it was caught.</li>
+</ol>
+<p>Now compared numerically in <code>Decimal</code>, at a tolerance set by the less precise
+operand, with a regression test pinning all three failure modes to the real
+corpus strings.</p>
+<p>Lessons worth keeping: the audit was matching the field names I <em>expected</em>
+producers to use, not the ones the writer actually emits — read the writer.
+And a bucket moving in the <em>wrong direction</em> after a fix is the cheapest
+signal available that the fix was wrong; watch for it.</p>
+<h2>Why the gap exists, and why it is NOT simply "old files"</h2>
+<p><code>WitnessBuilder.build()</code> DOES auto-stamp <code>q0Anchor</code> when absent
+(witness.py ~L1150), and <code>stamp_staleness_metadata</code> resolves it from the
+manifest + env. So the mechanism works — the 2453 are witnesses that either
+predate it or are written by a path that bypasses the builder. Which of those,
+per file, is unmeasured and is the first thing to establish.</p>
+<h2>Why it matters more than the muon/proton split</h2>
+<p>The <code>qou-1c4y</code> migration is scoped as "move the ~840 muon witnesses". But for
+78% of the corpus the anchor is not recorded at all, so "is this muon?" cannot
+be answered from the file — only from its producer. A sweep scoped to the
+labelled ones leaves the large majority in an unknown state, and the unknown
+files are exactly the ones a later reader would most want the label on.</p>
+<h2>Suggested approach — producer-side, not a witness rewrite</h2>
+<ol>
+<li>Split the 2453 by cause: predates the auto-stamp vs bypasses the builder.
+Only the second class is a live defect; the first heals on the next run.</li>
+<li>For the bypass class, route those producers through the builder (or
+<code>stamp_staleness_metadata</code>) so the label is emitted going forward.</li>
+<li>Do NOT bulk-write <code>q0Anchor</code> into existing witnesses. Stamping a file with
+an anchor nobody verified it used is manufacturing provenance — the same
+error as rewriting the 51 certificates, and the reason those were left
+alone. The label must come from a run.</li>
+</ol>
+<h2>Related</h2>
+<ul>
+<li>PR #5082 — the audit, and the derived-label fix that stopped a live
+flip-flop (the muon label was read from a stale witness whose producer now
+computes the PROTON value).</li>
+<li><code>qou-1c4y</code> — the migration this re-scopes.</li>
+<li>AGENTS.md §"Migration posture" cited bean <code>tnjb</code> for that migration; <code>tnjb</code>
+is a completed dashboard bean. Corrected in #5082.</li>
+</ul>
+<h2>CORRECTION — my framing above was wrong on the central point</h2>
+<p>A dispatched agent measured the split. The headline finding contradicts this
+bean's premise, so read the correction before acting on anything above.</p>
+<h3>The auto-stamp is NOT unconditional. The 78% is mostly BY DESIGN.</h3>
+<p><code>build()</code> stamps <code>q0Anchor</code> only when the producer stem is declared in
+<code>computations/q0_anchor_manifest.json</code> (or <code>QOU_Q0_ANCHOR</code> is set). The code
+says so deliberately:</p>
+<blockquote>
+<p><em>"Undeclared producers are still left unstamped: Q0_ANCHOR_MISSING is a
+tolerated state, and defaulting one in would assert a pin nobody
+established."</em></p>
+</blockquote>
+<p>That is the same principle I applied elsewhere in this arc (don't manufacture
+provenance) — implemented, and I called it a gap. <strong>It is a
+manifest-coverage gap plus a deliberately-tolerated state, not a defect.</strong></p>
+<h3>Measured split (2458 lacking q0Anchor)</h3>
+<pre><code>1467  (e) uses WitnessBuilder but producer NOT in the manifest  &#x3C;- the engine
+ 674  (b) producer bypasses WitnessBuilder (hand-rolled json.dump)
+ 148  (d) orphan — no surviving producer
+ 120  (d) stale VENDORED copies under qou-mass/src/qou_mass/data/
+  39  unknown (reverse-index matched >1 producer, disagreeing)
+  10  (a) predates the stamp AND declared — heals on re-run
+   0  (c) declared + builder + still missing
+</code></pre>
+<p>Verified by execution, not inference:</p>
+<pre><code>canonical_isotope_witness    declared=True  -> q0Anchor=proton
+probe_inter_knot_decoupling  declared=False -> q0Anchor=None
+</code></pre>
+<p>Cross-tab: declared+builder 80.9% stamped; undeclared+builder <strong>6.6%</strong>.
+Manifest membership, not builder usage, is the predictor.</p>
+<h3>My "fix a producer, fix its witnesses" premise is FALSE</h3>
+<p>674 class-(b) witnesses come from <strong>643 distinct producers</strong> — 98% emit
+exactly one witness. There is no leverage; this is a one-shot-probe corpus,
+not a family bug. A per-producer sweep is ~643 edits for ~674 files.</p>
+<h3>Other corrections</h3>
+<ul>
+<li><strong>Cause (a) is 10 files, not the bulk.</strong> The auto-stamp and the manifest
+landed in the SAME commit <code>a4d9906659</code> on <strong>2026-08-10 — five days ago</strong>.
+Nearly everything predates it, but predating alone does not heal: only a
+declared producer gets stamped on re-run.</li>
+<li><strong>120 files are stale vendored package data</strong> under
+<code>qou-mass/src/qou_mass/data/</code>. Re-running the producer NEVER fixes them —
+it writes to <code>computations/</code>. Verified: one is frozen at 2026-05-19 while
+its <code>computations/</code> twin was regenerated 2026-07-11 and carries the anchor.</li>
+<li><strong>My count does not reproduce.</strong> Agent measures 3142 tracked / 2458 missing
+(2476 under a strict-pair definition); I reported 3138 / 2453. ~5 files,
+no conclusion changes, but the exact definition needs pinning before either
+number is quoted as a baseline.</li>
+</ul>
+<h3>Revised actionable item</h3>
+<p>The real work is <strong>manifest coverage</strong>: 1897 producers with witnesses use
+WitnessBuilder, only <strong>391 (21%)</strong> are declared. Closing that is a data-file
+change, far cheaper than 643 producer rewrites — BUT each entry requires
+establishing that producer's actual pin, which is a judgement call per
+producer, not a sweep. That is the honest shape of this task, and it is
+bigger than "add a field".</p>
+<p>Full per-file classification and producer lists are in the agent's scratchpad
+output (<code>classB_producers.txt</code>, <code>classE_producers.txt</code>,
+<code>q0anchor_missing_classified.json</code>).</p>
+<hr>
+<h2>2026-09-08 — NOT closeable (the revised item is a large open task). Both headline numbers re-measured with their definitions PINNED, as this bean asks.</h2>
+<p>Read for the <code>qou-bstl</code> queue. The tool flagged this on
+<code>b57252a4bd3</code>, <em>"fix(qou-xm91): the false-precision check was comparing strings,
+not numbers"</em> — a commit about a <strong>different</strong> defect in the same area, so the
+flag is cause 2/3 and says nothing about this bean's subject. What follows is the
+measurement it explicitly asks for: <em>"the exact definition needs pinning before
+either number is quoted as a baseline."</em></p>
+<h3>Witness side — real progress, ~18 points</h3>
+<p>Measured two ways on <code>main</code> <code>a61496dbc82</code>, and they agree:</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>tracked</th>
+<th>carry BOTH <code>q0Anchor</code> + <code>q0Value</code></th>
+<th>missing the pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git ls-tree -r origin/main</code></td>
+<td>3702</td>
+<td>1483</td>
+<td><strong>2219 (59.9 %)</strong></td>
+</tr>
+<tr>
+<td>filesystem glob (working tree)</td>
+<td>3702</td>
+<td>1484</td>
+<td>2218 (59.9 %)</td>
+</tr>
+</tbody>
+</table>
+<p>The ±1 is explained rather than noise: it is
+<code>computations/qbeta/qbeta-chain-closed-form.witness.json</code>, which is <strong>0 bytes on
+<code>main</code></strong> and restored in this same PR.</p>
+<p><strong>Against this bean's 2453 of 3138 (78.2 %)</strong>: the corpus grew by 564 witnesses
+and the missing count <em>fell</em> by 234, so the rate improved from <strong>78.2 % → 59.9 %</strong>.
+Both the rate and the absolute count moved the right way.</p>
+<p>The strict-pair definition splits further, which the old figure could not show:</p>
+<pre><code>BOTH fields                    1484   40.1 %
+anchor present, value missing    239
+value present, anchor missing      5
+NEITHER field                   1974   53.3 %
+</code></pre>
+<p>So the bulk is <strong>neither field</strong>, not a half-populated pair — which matters for
+the fix, because those files were never stamped at all rather than stamped badly.
+(The 239 anchor-without-value are further split in <code>qou-ns02</code>: most are
+<code>independent</code> / <code>comparison</code> / <code>ambiguous</code>, which correctly carry no single
+value; <strong>18</strong> declare a single named pin and omit the value.)</p>
+<h3>Manifest coverage — also improved, and my first count was wrong</h3>
+<p>This bean's revised actionable item: <em>"1897 producers with witnesses use
+<code>WitnessBuilder</code>, only <strong>391 (21 %)</strong> are declared."</em></p>
+<table>
+<thead>
+<tr>
+<th>definition</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files <strong>mentioning</strong> <code>WitnessBuilder</code> anywhere</td>
+<td>3207</td>
+</tr>
+<tr>
+<td>files that <strong>import it and call <code>WitnessBuilder(</code></strong></td>
+<td><strong>2029</strong></td>
+</tr>
+<tr>
+<td>of those, declared in <code>q0_anchor_manifest.json</code></td>
+<td><strong>688 (33.9 %)</strong></td>
+</tr>
+<tr>
+<td>undeclared</td>
+<td>1341</td>
+</tr>
+</tbody>
+</table>
+<p><strong>I first reported 3207 / 29.2 % and that is wrong</strong> — it counted every <code>.py</code>
+containing the string, including audits, probes and files that merely name it in
+a comment. Same mention-vs-use error as the <code>sorry</code> counting corrected on
+<code>qou-w0zn</code> today, fifth instance of the class this session. The defensible line
+is import-plus-call: <strong>2029</strong>, against this bean's 1897 three weeks ago, and
+coverage <strong>21 % → 33.9 %</strong>.</p>
+<p>One thing the old framing does not capture: <strong>253 declared stems are not
+WitnessBuilder producers under this definition.</strong> Either they are producers
+emitting provenance another way, or they are stale manifest entries. Not
+adjudicated here; whoever works the coverage item should classify them first,
+because they inflate the numerator.</p>
+<h3>Verdict</h3>
+<p>Stays <code>todo</code>. The bean's own scoping is right and unchanged: <em>"each entry
+requires establishing that producer's actual pin, which is a judgement call per
+producer, not a sweep."</em> At 1341 undeclared that is a large piece of work, and
+under the 2026-09-07 ask-first override it needs owner sign-off before anyone
+starts. What has changed is only that the baseline is now current and its
+definitions are stated.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-6irj</code> (work-plan reorganisation 2026-10-04). Evidence: [B] same defect class: witnesses carry no q0Anchor (2453/78% vs 1924/55%); 6irj names the cause (wrap_legacy never stamps)
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-polynomial reduction needs R to have no quasi-zeros (Lei-Pawlowski); check the QOU assumption is stated and used (qou-k6ks)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k6ks",
+  "dcterms:title": "S-polynomial reduction needs R to have no quasi-zeros (Lei-Pawlowski); check the QOU assumption is stated and used",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T16:22:40Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-q4oa/",
+    "dcterms:identifier": "qou-q4oa",
+    "dcterms:title": "Statement-correctness reports (owner-gated content changes)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k6ks--s-polynomial-reduction-needs-r-to-have-no-quasi-ze.md"
+  },
+  "dcterms:description": "The folio's own chapter states the hypothesis, in\n`content/unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.md`:\n\n> Throughout, $R$ is a commutative ring with unity and $A$ is an $R$-algebra\n> **without quasi-zeros** (i.e. elements $a \\in A$ such that $bac = 0$ for all\n> $b, c \\in A$ not both $1$).\n\nand it is carried through every statement of the main theorem —\n`ugb-main-theorem-statement.md`, `main-theorem.md`, `groebner-basis.md`,\n`division-algorithm.md`, `remainder-module.md`, `remainder-modules.md`,\n`unital-groebner-basis.md`. Source: Pawloski–Leitner, *Unital Gröbner Bases over\nArbitrary Commutative Ground Rings*, arXiv:math/0409565v2 (reference key\n`leitner-pawlowski` in `content/schema/references.ts`).\n\n## The gap\n\nIn Lean it appears **only in docstrings** — `UGB/UnitalGroebner/unital_groebner_decomposition.lean:23`\nand `UGB/Introduction/main_theorem_statement.lean:24` — and never as a hypothesis\non any declaration. Worse, the framework that actually does the S-polynomial work,\n`UGB/GrobnerShirshov/*`, does not mention it at all: `RewritingSystem`,\n`OverlapComposition`, `InclusionComposition` and `IsGrobnerShirshovBasis` are\nstated over a bare `[Ring k]` with no condition on the algebra.\n\nThat matters exactly where the user flagged it: the composition/S-polynomial\nargument. A quasi-zero `a` satisfies `b·a·c = 0` for all `b, c` not both `1`, so\nit is annihilated by every non-trivial context. Any argument that concludes \"the\nS-polynomial reduces to zero, therefore the corresponding overlap is resolved\"\nsilently assumes no such element can make a reduction vacuous.\n\n## Check, then fix\n\n1. **Check**: enumerate every UGB declaration whose informal statement needs the\n   hypothesis and whose Lean statement omits it. Start with the main-theorem\n   chain (`unital_groebner_decomposition`, `main_theorem_statement`,\n   `buchberger_theorem`, `ugb_pbw_corollary`, `s_poly_decomposition`) and the\n   whole `GrobnerShirshov` framework.\n2. **State it**: a `NoQuasiZeros` predicate —\n   `∀ a : A, (∀ b c : A, ¬(b = 1 ∧ c = 1) → b * a * c = 0) → a = 0` — as a class\n   or an explicit hypothesis, matching the chapter's wording exactly.\n3. **Thread it** through the S-polynomial results that need it, rather than\n   adding it everywhere.\n4. **Discharge it** where the ground ring is concrete: over a field, and for the\n   free associative algebra the GS framework works in.\n\n## Interaction with qou-auq3\n\nqou-auq3 is the repair of `leadingMonomial` / `SingleStepReduction` /\n`OverlapComposition.spoly` needed before `hecke_is_gs_basis` can have a\nnon-vacuous proof. This hypothesis belongs in the *same* repair: a corrected\nS-polynomial condition that is not degenerate is precisely where \"no quasi-zeros\"\nstarts doing work. Do not land the two separately — the corrected definitions\nshould carry the hypothesis from the start.\n\n---\n\n## 2026-08-09 — stated, threaded, discharged; and where it genuinely bites\n\nLanded together with the qou-auq3 repair, as this bean asked. The corrected\nS-polynomial definitions carry the hypothesis from the start.\n\n### 1. Check — what omitted it\n\nThe audit confirms the bean: before this change **no** UGB declaration carried\nthe hypothesis; it appeared only in two docstrings\n(`UnitalGroebner/unital_groebner_decomposition.lean:23`,\n`Introduction/main_theorem_statement.lean:24`). The declarations whose\ninformal statement needs it are exactly those that route through the\nS-polynomial half of the composition lemma:\n\n| declaration | file | needs it? |\n|---|---|---|\n| `local_confluence` | `GrobnerShirshov/CompositionLemma.lean` | **yes** — this is the S-polynomial step itself |\n| `confluence` | same | yes, via local confluence |\n| `normal_form_unique` | same | yes, via confluence |\n| `composition_lemma`, `retraction_property` | same | yes, via `normal_form_unique` |\n| `buchberger` | `UnitalGroebner/buchberger.lean` | yes, via `confluence` |\n| `pbw_corollary`, `main_theorem_statement` | `UnitalGroebner/`, `Introduction/` | yes, via `normal_form_unique` |\n| `ugb_pbw_corollary` | `BuchbergerPBW/` | yes — discharged in place |\n| `heckeCost_well_defined`, `threading_cost_unique` | `GrobnerShirshov/HeckeGS.lean` | yes — discharged in place for the second |\n| `normal_form_exists`, `reduction_well_founded` | `Basic.lean`, `CompositionLemma.lean` | **no** — termination only, no composition reasoning |\n| `unital_groebner_decomposition` | `UnitalGroebner/` | **no** — uses existence + `gs_implies_flat`, never uniqueness (its docstring mentions quasi-zeros; the Lean statement does not need it) |\n| `buchberger_theorem` | `BuchbergerPBW/` | **no** — it is the definitional unfolding of `IsGrobnerShirshovBasis`, proved by `⟨hgs.overlap_resolves, hgs.inclusion_resolves⟩` |\n| `descended_gs_inherited`, `jet_stratified_gs_criterion` | `GrobnerShirshov/JetOrder.lean` | **no** (judgement call) — they assemble the GS predicate out of resolution conditions rather than invoking confluence |\n\n### 2. State — `Basic.lean` §7\n\nTwo forms, because `AlgElement G k` carries no `Ring` instance (there is no\ngeneral multiplication on it, only multiplication by monomials — see\n`Elem.lean`), so the chapter's wording cannot be applied to the algebra the\nframework actually works in without an instantiation:\n\n```lean\ndef NoQuasiZeros (A : Type*) [Ring A] : Prop :=\n  ∀ a : A, (∀ b c : A, ¬(b = 1 ∧ c = 1) → b * a * c = 0) → a = 0\n\ndef NoQuasiZerosFree (G : Type u) (k : Type v) [Ring k] [DecidableEq G] : Prop :=\n  ∀ f : AlgElement G k,\n    (∀ a b : Monomial G, ¬(a = [] ∧ b = []) →\n      (AlgElement.contextMul a f b).isZero) → f.isZero\n```\n\nThe first is the chapter's wording verbatim. The second is its instantiation\nat the free algebra, with the contexts `b, c` taken to be monomials (which\nspan, so nothing is lost) and \"not both `1`\" reading as \"not both the empty\nword\".\n\n### 3. Thread — the results that need it\n\n`local_confluence`, `confluence` and `normal_form_unique` (all three still\naxioms) now take `(hnqz : NoQuasiZerosFree G k)` after `hgs`, and it is passed\nthrough `composition_lemma`, `retraction_property`, `buchberger`,\n`pbw_corollary`, `main_theorem_statement` and `heckeCost_well_defined`. It was\n*not* added anywhere else — see the table above.\n\n### 4. Discharge\n\n* `noQuasiZeros_of_neg_one_ne_one : (-1 : A) ≠ 1 → NoQuasiZeros A` — take the\n  context `(1, -1)`.\n* `noQuasiZerosFree_of_generator (g : G) : NoQuasiZerosFree G k` — left\n  multiplication by a single generator is injective, which is all the\n  condition asks.\n* Used at `ugb_pbw_corollary` (free algebra on `SU2Gen`, witness `SU2Gen.K`)\n  and `threading_cost_unique` (`HeckeGen (n+1)`, witness `⟨0⟩`).\n\nAll `#print axioms`-clean (`[propext, Classical.choice, Quot.sound]`).\n\n### 5. Honest limitation — where it would really bite, and why it cannot yet\n\n`NoQuasiZerosFree` is **automatic for the free algebra as soon as there is one\ngenerator**. It is not vacuous — it fails for `G` empty, where `k⟨G⟩ = k` has\nno non-trivial context at all (and e.g. `NoQuasiZeros (ZMod 2)` is genuinely\nfalse: every pair `(b,c) ≠ (1,1)` there has `b·c = 0`, so `1` is a quasi-zero)\n— but in the setting the Lean framework models, the hypothesis records the\nmanuscript's standing assumption rather than constraining anything.\n\nThe reason is structural, and worth stating plainly: **Leitner–Pawloski's `A`\nis the quotient algebra `R⟨X⟩/I`, and this development has no quotient at\nall.** `UGB.GrobnerShirshov` works entirely in the free algebra — there is no\n`AlgElement`-level ideal, no quotient type, and no statement that normal-form\nmonomials are an `R`-basis *of the quotient*. That is where a quasi-zero can\nappear (the free algebra over a domain never has one) and where the hypothesis\ndoes real work. Threading it through the free-algebra statements is correct\nand is what the bean asked for; making it load-bearing requires the quotient,\nwhich is a separate and much larger piece of work — the same missing piece\nthat keeps the \"monomial basis of `A`\" half of the main theorem informal.\n\n### 6. Interaction with qou-auq3\n\nLanded together, as required. Note the outcome there: with the repaired\ndefinitions the Hecke system is **not** a GS basis (`hecke_not_gs_basis_four`),\nso `heckeCost_well_defined`'s new `hgs` hypothesis is currently unsatisfiable\nat `n = 4` — the \"no quasi-zeros\" hypothesis is not what is blocking the Hecke\nroute; the missing Bokut–Shiao completion is.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8467, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — paper-structure drain (https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh)\n\nVerified on main 2026-11-21: NoQuasiZeros/NoQuasiZerosFree in UGB/GrobnerShirshov/Basic.lean, threaded through local_confluence/buchberger/pbw_corollary/main_theorem_statement, discharged by noQuasiZerosFree_of_generator. Closing.\n\nReport: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.\n\nRuling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-k6ks/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>S-polynomial reduction needs R to have no quasi-zeros (Lei-Pawlowski); check the QOU assumption is stated and used</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k6ks--s-polynomial-reduction-needs-r-to-have-no-quasi-ze.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k6ks--s-polynomial-reduction-needs-r-to-have-no-quasi-ze.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-k6ks</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T16:22:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The folio's own chapter states the hypothesis, in
+<code>content/unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.md</code>:</p>
+<blockquote>
+<p>Throughout, $R$ is a commutative ring with unity and $A$ is an $R$-algebra
+<strong>without quasi-zeros</strong> (i.e. elements $a \in A$ such that $bac = 0$ for all
+$b, c \in A$ not both $1$).</p>
+</blockquote>
+<p>and it is carried through every statement of the main theorem —
+<code>ugb-main-theorem-statement.md</code>, <code>main-theorem.md</code>, <code>groebner-basis.md</code>,
+<code>division-algorithm.md</code>, <code>remainder-module.md</code>, <code>remainder-modules.md</code>,
+<code>unital-groebner-basis.md</code>. Source: Pawloski–Leitner, <em>Unital Gröbner Bases over
+Arbitrary Commutative Ground Rings</em>, arXiv:math/0409565v2 (reference key
+<code>leitner-pawlowski</code> in <code>content/schema/references.ts</code>).</p>
+<h2>The gap</h2>
+<p>In Lean it appears <strong>only in docstrings</strong> — <code>UGB/UnitalGroebner/unital_groebner_decomposition.lean:23</code>
+and <code>UGB/Introduction/main_theorem_statement.lean:24</code> — and never as a hypothesis
+on any declaration. Worse, the framework that actually does the S-polynomial work,
+<code>UGB/GrobnerShirshov/*</code>, does not mention it at all: <code>RewritingSystem</code>,
+<code>OverlapComposition</code>, <code>InclusionComposition</code> and <code>IsGrobnerShirshovBasis</code> are
+stated over a bare <code>[Ring k]</code> with no condition on the algebra.</p>
+<p>That matters exactly where the user flagged it: the composition/S-polynomial
+argument. A quasi-zero <code>a</code> satisfies <code>b·a·c = 0</code> for all <code>b, c</code> not both <code>1</code>, so
+it is annihilated by every non-trivial context. Any argument that concludes "the
+S-polynomial reduces to zero, therefore the corresponding overlap is resolved"
+silently assumes no such element can make a reduction vacuous.</p>
+<h2>Check, then fix</h2>
+<ol>
+<li><strong>Check</strong>: enumerate every UGB declaration whose informal statement needs the
+hypothesis and whose Lean statement omits it. Start with the main-theorem
+chain (<code>unital_groebner_decomposition</code>, <code>main_theorem_statement</code>,
+<code>buchberger_theorem</code>, <code>ugb_pbw_corollary</code>, <code>s_poly_decomposition</code>) and the
+whole <code>GrobnerShirshov</code> framework.</li>
+<li><strong>State it</strong>: a <code>NoQuasiZeros</code> predicate —
+<code>∀ a : A, (∀ b c : A, ¬(b = 1 ∧ c = 1) → b * a * c = 0) → a = 0</code> — as a class
+or an explicit hypothesis, matching the chapter's wording exactly.</li>
+<li><strong>Thread it</strong> through the S-polynomial results that need it, rather than
+adding it everywhere.</li>
+<li><strong>Discharge it</strong> where the ground ring is concrete: over a field, and for the
+free associative algebra the GS framework works in.</li>
+</ol>
+<h2>Interaction with qou-auq3</h2>
+<p>qou-auq3 is the repair of <code>leadingMonomial</code> / <code>SingleStepReduction</code> /
+<code>OverlapComposition.spoly</code> needed before <code>hecke_is_gs_basis</code> can have a
+non-vacuous proof. This hypothesis belongs in the <em>same</em> repair: a corrected
+S-polynomial condition that is not degenerate is precisely where "no quasi-zeros"
+starts doing work. Do not land the two separately — the corrected definitions
+should carry the hypothesis from the start.</p>
+<hr>
+<h2>2026-08-09 — stated, threaded, discharged; and where it genuinely bites</h2>
+<p>Landed together with the qou-auq3 repair, as this bean asked. The corrected
+S-polynomial definitions carry the hypothesis from the start.</p>
+<h3>1. Check — what omitted it</h3>
+<p>The audit confirms the bean: before this change <strong>no</strong> UGB declaration carried
+the hypothesis; it appeared only in two docstrings
+(<code>UnitalGroebner/unital_groebner_decomposition.lean:23</code>,
+<code>Introduction/main_theorem_statement.lean:24</code>). The declarations whose
+informal statement needs it are exactly those that route through the
+S-polynomial half of the composition lemma:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+<th>needs it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_confluence</code></td>
+<td><code>GrobnerShirshov/CompositionLemma.lean</code></td>
+<td><strong>yes</strong> — this is the S-polynomial step itself</td>
+</tr>
+<tr>
+<td><code>confluence</code></td>
+<td>same</td>
+<td>yes, via local confluence</td>
+</tr>
+<tr>
+<td><code>normal_form_unique</code></td>
+<td>same</td>
+<td>yes, via confluence</td>
+</tr>
+<tr>
+<td><code>composition_lemma</code>, <code>retraction_property</code></td>
+<td>same</td>
+<td>yes, via <code>normal_form_unique</code></td>
+</tr>
+<tr>
+<td><code>buchberger</code></td>
+<td><code>UnitalGroebner/buchberger.lean</code></td>
+<td>yes, via <code>confluence</code></td>
+</tr>
+<tr>
+<td><code>pbw_corollary</code>, <code>main_theorem_statement</code></td>
+<td><code>UnitalGroebner/</code>, <code>Introduction/</code></td>
+<td>yes, via <code>normal_form_unique</code></td>
+</tr>
+<tr>
+<td><code>ugb_pbw_corollary</code></td>
+<td><code>BuchbergerPBW/</code></td>
+<td>yes — discharged in place</td>
+</tr>
+<tr>
+<td><code>heckeCost_well_defined</code>, <code>threading_cost_unique</code></td>
+<td><code>GrobnerShirshov/HeckeGS.lean</code></td>
+<td>yes — discharged in place for the second</td>
+</tr>
+<tr>
+<td><code>normal_form_exists</code>, <code>reduction_well_founded</code></td>
+<td><code>Basic.lean</code>, <code>CompositionLemma.lean</code></td>
+<td><strong>no</strong> — termination only, no composition reasoning</td>
+</tr>
+<tr>
+<td><code>unital_groebner_decomposition</code></td>
+<td><code>UnitalGroebner/</code></td>
+<td><strong>no</strong> — uses existence + <code>gs_implies_flat</code>, never uniqueness (its docstring mentions quasi-zeros; the Lean statement does not need it)</td>
+</tr>
+<tr>
+<td><code>buchberger_theorem</code></td>
+<td><code>BuchbergerPBW/</code></td>
+<td><strong>no</strong> — it is the definitional unfolding of <code>IsGrobnerShirshovBasis</code>, proved by <code>⟨hgs.overlap_resolves, hgs.inclusion_resolves⟩</code></td>
+</tr>
+<tr>
+<td><code>descended_gs_inherited</code>, <code>jet_stratified_gs_criterion</code></td>
+<td><code>GrobnerShirshov/JetOrder.lean</code></td>
+<td><strong>no</strong> (judgement call) — they assemble the GS predicate out of resolution conditions rather than invoking confluence</td>
+</tr>
+</tbody>
+</table>
+<h3>2. State — <code>Basic.lean</code> §7</h3>
+<p>Two forms, because <code>AlgElement G k</code> carries no <code>Ring</code> instance (there is no
+general multiplication on it, only multiplication by monomials — see
+<code>Elem.lean</code>), so the chapter's wording cannot be applied to the algebra the
+framework actually works in without an instantiation:</p>
+<pre><code class="language-lean">def NoQuasiZeros (A : Type*) [Ring A] : Prop :=
+  ∀ a : A, (∀ b c : A, ¬(b = 1 ∧ c = 1) → b * a * c = 0) → a = 0
+
+def NoQuasiZerosFree (G : Type u) (k : Type v) [Ring k] [DecidableEq G] : Prop :=
+  ∀ f : AlgElement G k,
+    (∀ a b : Monomial G, ¬(a = [] ∧ b = []) →
+      (AlgElement.contextMul a f b).isZero) → f.isZero
+</code></pre>
+<p>The first is the chapter's wording verbatim. The second is its instantiation
+at the free algebra, with the contexts <code>b, c</code> taken to be monomials (which
+span, so nothing is lost) and "not both <code>1</code>" reading as "not both the empty
+word".</p>
+<h3>3. Thread — the results that need it</h3>
+<p><code>local_confluence</code>, <code>confluence</code> and <code>normal_form_unique</code> (all three still
+axioms) now take <code>(hnqz : NoQuasiZerosFree G k)</code> after <code>hgs</code>, and it is passed
+through <code>composition_lemma</code>, <code>retraction_property</code>, <code>buchberger</code>,
+<code>pbw_corollary</code>, <code>main_theorem_statement</code> and <code>heckeCost_well_defined</code>. It was
+<em>not</em> added anywhere else — see the table above.</p>
+<h3>4. Discharge</h3>
+<ul>
+<li><code>noQuasiZeros_of_neg_one_ne_one : (-1 : A) ≠ 1 → NoQuasiZeros A</code> — take the
+context <code>(1, -1)</code>.</li>
+<li><code>noQuasiZerosFree_of_generator (g : G) : NoQuasiZerosFree G k</code> — left
+multiplication by a single generator is injective, which is all the
+condition asks.</li>
+<li>Used at <code>ugb_pbw_corollary</code> (free algebra on <code>SU2Gen</code>, witness <code>SU2Gen.K</code>)
+and <code>threading_cost_unique</code> (<code>HeckeGen (n+1)</code>, witness <code>⟨0⟩</code>).</li>
+</ul>
+<p>All <code>#print axioms</code>-clean (<code>[propext, Classical.choice, Quot.sound]</code>).</p>
+<h3>5. Honest limitation — where it would really bite, and why it cannot yet</h3>
+<p><code>NoQuasiZerosFree</code> is <strong>automatic for the free algebra as soon as there is one
+generator</strong>. It is not vacuous — it fails for <code>G</code> empty, where <code>k⟨G⟩ = k</code> has
+no non-trivial context at all (and e.g. <code>NoQuasiZeros (ZMod 2)</code> is genuinely
+false: every pair <code>(b,c) ≠ (1,1)</code> there has <code>b·c = 0</code>, so <code>1</code> is a quasi-zero)
+— but in the setting the Lean framework models, the hypothesis records the
+manuscript's standing assumption rather than constraining anything.</p>
+<p>The reason is structural, and worth stating plainly: <strong>Leitner–Pawloski's <code>A</code>
+is the quotient algebra <code>R⟨X⟩/I</code>, and this development has no quotient at
+all.</strong> <code>UGB.GrobnerShirshov</code> works entirely in the free algebra — there is no
+<code>AlgElement</code>-level ideal, no quotient type, and no statement that normal-form
+monomials are an <code>R</code>-basis <em>of the quotient</em>. That is where a quasi-zero can
+appear (the free algebra over a domain never has one) and where the hypothesis
+does real work. Threading it through the free-algebra statements is correct
+and is what the bean asked for; making it load-bearing requires the quotient,
+which is a separate and much larger piece of work — the same missing piece
+that keeps the "monomial basis of <code>A</code>" half of the main theorem informal.</p>
+<h3>6. Interaction with qou-auq3</h3>
+<p>Landed together, as required. Note the outcome there: with the repaired
+definitions the Hecke system is <strong>not</strong> a GS basis (<code>hecke_not_gs_basis_four</code>),
+so <code>heckeCost_well_defined</code>'s new <code>hgs</code> hypothesis is currently unsatisfiable
+at <code>n = 4</code> — the "no quasi-zeros" hypothesis is not what is blocking the Hecke
+route; the missing Bokut–Shiao completion is.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8467, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
+<p>Verified on main 2026-11-21: NoQuasiZeros/NoQuasiZerosFree in UGB/GrobnerShirshov/Basic.lean, threaded through local_confluence/buchberger/pbw_corollary/main_theorem_statement, discharged by noQuasiZerosFree_of_generator. Closing.</p>
+<p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>
+<p>Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.</p>
+
+</section>
+</body>
+</html>

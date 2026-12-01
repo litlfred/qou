@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nc74",
+  "dcterms:title": "Lean-prove fusion-process assertions: strand/charge/baryon conservation (decide) + LR support containment (decide or certified), sorry-free target",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T06:42:14Z",
+  "dcterms:modified": "2026-08-30T06:52:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nc74--lean-prove-fusion-process-assertions-strandchargeb.md"
+  },
+  "dcterms:description": ""
+}

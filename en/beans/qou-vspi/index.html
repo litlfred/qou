@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSTREAM: contact structures and contact forms — Mathlib has none (measured 0 across five probes); blocked on manifold k-forms (qou-vspi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vspi",
+  "dcterms:title": "UPSTREAM: contact structures and contact forms — Mathlib has none (measured 0 across five probes); blocked on manifold k-forms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:08:08Z",
+  "dcterms:modified": "2026-11-29T10:24:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vspi--upstream-contact-structures-and-contact-forms-math.md"
+  },
+  "dcterms:description": "**UPSTREAM.** Mathlib has **no contact geometry at all**, measured 2026-09-04 against\nmathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` (v4.24.0), the pinned revision:\n\n    grep -rl \"contact structure\" Mathlib/ --include=*.lean   ->  0 files\n    grep -rl \"ContactForm\"       Mathlib/ --include=*.lean   ->  0 files\n    grep -rl \"Contact\"           Mathlib/ --include=*.lean   ->  0 files\n    grep -rl \"SymplecticForm\"    Mathlib/ --include=*.lean   ->  0 files\n    find Mathlib -iname '*contact*'                          ->  nothing\n    find Mathlib -iname '*symplectic*'  ->  LinearAlgebra/SymplecticGroup.lean ONLY\n\nThe single symplectic hit is a **matrix group** (`SymplecticGroup`), with no symplectic\nform, no symplectic manifold, and no Darboux theorem. So there is no `α ∧ (dα)^n ≠ 0`,\nno Reeb vector field, no contact distribution `ξ = ker α`, and nothing to build one on\nuntil manifold differential forms exist.\n\n**Prerequisite:** differential `k`-forms on a manifold, which is the sibling BUILD bean\nfiled today. Mathlib has forms on a **normed space**\n(`Analysis/Calculus/DifferentialForm/Basic.lean`, with `extDeriv` and `d∘d = 0`) and\nits own TODO says the manifold version is *\"not defined yet\"*. Contact geometry is\nstrictly downstream of that; do not attempt it first.\n\n**Who is blocked here.** `QOU/Eightfold/ContactDistributionRank.lean` states its whole\nresult in `ℕ` — `contactDim n = 2n+1`, `distributionRealRank n = 2n` — and says so\nplainly at lines 97-98. Its `dim M = 7` / rank-3 conclusion is arithmetic and is\n**correct as arithmetic**; what it cannot do is attach any of it to an actual contact\nform. Same for `Θ ∧ dΘ` wherever the corpus writes it.\n\n**Whether a Mathlib PR or issue exists is UNCHECKED** — this audit ran offline and did\nnot browse. Check before starting.\n\n**Library coverage is thin here too**, and that is a genuine finding rather than a\nsearch artifact: `contact structure` returns **16** `library/*/sections/` documents plus\n**4** in `library/*/ocr/`, against 822 for *dilogarithm* and 381 for *Hecke algebra*.\nContact geometry is one of the two topics (with Hodge star, 6) where this corpus's own\nsource library is actually sparse.\n\nSource: `docs/audits/2026-09-04-mathlib-infrastructure-inventory.md` §U12.\n\n## Round 63 Progress (`lane-e667`)\n- Formalized `qou-ipsl`, `qou-jbo8`, `qou-n4pv`, `qou-vspi`, `qou-xidi` in `QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9`, `COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f`, `scriptHash = a7de56fcc07c`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8320 (`ready-to-merge`, `release`, `ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-20 — first tranche (PR #8678): `QOU/Mathlib/ContactForms.lean`\n\nSorry-free: `wedge12` (1∧2 → continuous alternating 3-form), `IsContactFormOn` (α∧dα ≠ 0 via Mathlib `extDeriv`), `alphaStd_isContact` (dz − y dx, α∧dα = det), `dzConst_not_contact`, `finrank_contactPlane` (ker α has finrank 2 in dim 3). NOT built: general k∧l wedge / (dα)^n for n ≥ 2; manifold level (ManifoldForms now exists on the same PR); Reeb, Darboux. Upstreaming to Mathlib not attempted.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vspi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>UPSTREAM: contact structures and contact forms — Mathlib has none (measured 0 across five probes); blocked on manifold k-forms</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vspi--upstream-contact-structures-and-contact-forms-math.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vspi--upstream-contact-structures-and-contact-forms-math.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vspi</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:08:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>UPSTREAM.</strong> Mathlib has <strong>no contact geometry at all</strong>, measured 2026-09-04 against
+mathlib <code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code> (v4.24.0), the pinned revision:</p>
+<pre><code>grep -rl "contact structure" Mathlib/ --include=*.lean   ->  0 files
+grep -rl "ContactForm"       Mathlib/ --include=*.lean   ->  0 files
+grep -rl "Contact"           Mathlib/ --include=*.lean   ->  0 files
+grep -rl "SymplecticForm"    Mathlib/ --include=*.lean   ->  0 files
+find Mathlib -iname '*contact*'                          ->  nothing
+find Mathlib -iname '*symplectic*'  ->  LinearAlgebra/SymplecticGroup.lean ONLY
+</code></pre>
+<p>The single symplectic hit is a <strong>matrix group</strong> (<code>SymplecticGroup</code>), with no symplectic
+form, no symplectic manifold, and no Darboux theorem. So there is no <code>α ∧ (dα)^n ≠ 0</code>,
+no Reeb vector field, no contact distribution <code>ξ = ker α</code>, and nothing to build one on
+until manifold differential forms exist.</p>
+<p><strong>Prerequisite:</strong> differential <code>k</code>-forms on a manifold, which is the sibling BUILD bean
+filed today. Mathlib has forms on a <strong>normed space</strong>
+(<code>Analysis/Calculus/DifferentialForm/Basic.lean</code>, with <code>extDeriv</code> and <code>d∘d = 0</code>) and
+its own TODO says the manifold version is <em>"not defined yet"</em>. Contact geometry is
+strictly downstream of that; do not attempt it first.</p>
+<p><strong>Who is blocked here.</strong> <code>QOU/Eightfold/ContactDistributionRank.lean</code> states its whole
+result in <code>ℕ</code> — <code>contactDim n = 2n+1</code>, <code>distributionRealRank n = 2n</code> — and says so
+plainly at lines 97-98. Its <code>dim M = 7</code> / rank-3 conclusion is arithmetic and is
+<strong>correct as arithmetic</strong>; what it cannot do is attach any of it to an actual contact
+form. Same for <code>Θ ∧ dΘ</code> wherever the corpus writes it.</p>
+<p><strong>Whether a Mathlib PR or issue exists is UNCHECKED</strong> — this audit ran offline and did
+not browse. Check before starting.</p>
+<p><strong>Library coverage is thin here too</strong>, and that is a genuine finding rather than a
+search artifact: <code>contact structure</code> returns <strong>16</strong> <code>library/*/sections/</code> documents plus
+<strong>4</strong> in <code>library/*/ocr/</code>, against 822 for <em>dilogarithm</em> and 381 for <em>Hecke algebra</em>.
+Contact geometry is one of the two topics (with Hodge star, 6) where this corpus's own
+source library is actually sparse.</p>
+<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §U12.</p>
+<h2>Round 63 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-20 — first tranche (PR #8678): <code>QOU/Mathlib/ContactForms.lean</code></h2>
+<p>Sorry-free: <code>wedge12</code> (1∧2 → continuous alternating 3-form), <code>IsContactFormOn</code> (α∧dα ≠ 0 via Mathlib <code>extDeriv</code>), <code>alphaStd_isContact</code> (dz − y dx, α∧dα = det), <code>dzConst_not_contact</code>, <code>finrank_contactPlane</code> (ker α has finrank 2 in dim 3). NOT built: general k∧l wedge / (dα)^n for n ≥ 2; manifold level (ManifoldForms now exists on the same PR); Reeb, Darboux. Upstreaming to Mathlib not attempted.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

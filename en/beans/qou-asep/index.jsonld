@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-asep",
+  "dcterms:title": "EPIC: ASEP reading of the corpus Hecke algebra (exclusion process, hop ratio q^2)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-30T13:20:00Z",
+  "dcterms:modified": "2026-12-01T00:25:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asep--epic-asep-reading-of-the-corpus-hecke-algebra.md"
+  },
+  "dcterms:description": "Owner, 2026-11-30, verbatim: \"epxlore the ASEP too\". Research child session_01EucfRqDJ54PGNzSPcZY6uU (coordinator session_01EucfRmMzrEARLFNgZfhwsQ). Draft PR https://github.com/litlfred/qou/pull/10498. Audit docs/audits/2026-11-30-asep-hecke-exploration.md. Probe computations/asep_hecke_probe.py (A1-A10 PASS). Lean QOU/BraidsAndKnots/HeckeASEP.lean (9 theorems, sorry-free).\n\nOrigin: nu_q child probe C8 (PR #10495): the corpus Hecke relation is two-site ASEP with p/r = q^2, sigma/q the unique stochastic normalisation.\n\nHeadline results:\n- R1 (Lean). Sufficiency was already in the corpus (TensorMarkovModel.trace_markov, qou-ssz6); the converse and the stochastic gauge are new. Markov property on the exclusion space forces site fugacity t = q^2 and z = z_D. R1b: m local states force z_m = q^m/[m]_q (sl_m point); D is m = 2.\n- R2: tr_D = Bernoulli(rho_D) average of return amplitudes, rho_D = z_D/q.\n- R3: -Li2^q(-x) = h ln Xi, with Xi the grand partition function of the reflecting-ASEP blocking measure, sites at half-integers (identity exact; reading conjecture).\n- R4: gap N-independent; infinite-volume gap = hbar_q^2 (Lean).\n- R5: self-duality; k=1 = Gaertner microscopic Cole-Hopf.\n- R6: XXZ Delta = [2]_q/2 (already in the corpus: TLIsXXZChain.lean).\n- R7: type-B boundary relation iff s0 ~ B - alpha.\n\nChildren: qou-asp1..qou-asp8.\n\n2026-12-01T00:20Z: PR #10498 merged (owner). qou-asp1 is completed; qou-asp2..asp8 stay open as follow-ups."
+}

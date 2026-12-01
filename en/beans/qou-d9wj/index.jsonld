@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d9wj",
+  "dcterms:title": "T1: Lean Weyl-invariance of the q-deformation (A_2 root datum q-independent)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-03T23:27:16Z",
+  "dcterms:modified": "2026-08-04T09:51:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d9wj--t1-lean-weyl-invariance-of-the-q-deformation-a-2-r.md"
+  },
+  "dcterms:description": "Prove qSerreCoeff = Gaussian binomial (NOT the Cartan entry), and that Cartan matrix/root lattice/Weyl group of U_q are independent of q. Scope-(b) exclusion pruning the 'q curves the flavour lattice' re-pitch class. See docs/audits/2026-08-03-eightfold-way-a2-q-deformation-dialog-assessment.md T1."
+}

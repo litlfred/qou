@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kvvu",
+  "dcterms:title": "qou-1gkf brick 2: catalanG = clausen(π/2) bridge — tsum reindex of Cl_2(π/2)=Σsin((k+1)π/2)/(k+1)² (odd terms vanish, k=2m → (-1)^m/(2m+1)²=Catalan). Bounded. Connects the conditional-VC constant to the value identity.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T08:47:49Z",
+  "dcterms:modified": "2026-08-02T18:14:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kvvu--qou-1gkf-brick-2-catalang-clausen%CF%802-bridge-tsum-r.md"
+  },
+  "dcterms:description": ""
+}

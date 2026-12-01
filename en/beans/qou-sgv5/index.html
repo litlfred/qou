@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chi-matrix-m family does not distinguish proton from neutron: tr_M identical, so Delta(n-p)=0 (qou-sgv5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sgv5",
+  "dcterms:title": "chi-matrix-m family does not distinguish proton from neutron: tr_M identical, so Delta(n-p)=0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T14:18:01Z",
+  "dcterms:modified": "2026-11-23T20:54:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgv5--chi-matrix-m-family-does-not-distinguish-proton-fr.md"
+  },
+  "dcterms:description": "## The observation\n\nIn the `chi-*-at-q0-50dps-matrix-m` family, proton and neutron carry the\n**identical** `tr_M(q₀)`, to every stored digit. Same for tritium and\nhelium-3:\n\n    OLD (convention C, as committed)      NEW (convention D, regenerated)\n      proton  : 1.6331535900562524882…     proton  : 1.8843194672549750250…\n      neutron : 1.6331535900562524882…     neutron : 1.8843194672549750250…\n      tritium : 1.0860240058218428921…     tritium : 2.5115533409057651119…\n      helium-3: 1.0860240058218428921…     helium-3: 2.5115533409057651119…\n\n**Not a regression from the convention-D migration** — the old committed\nvalues were equal too. It is a pre-existing property of this path, surfaced\nby regenerating it (`qou-lt8x`).\n\n## Why it matters\n\n`Δ = tr_M(n) − tr_M(p)` is not incidental. It is the quantity the\noperator-valued split uses to set the energy scale — cf.\n`probes/homflypt_operator_valued_probe`, which computes\n\n    E₀ = Q_β / |Δtr_M|\n\nand whose whole premise is that the averaged crossings **break** the\namphicheirality that makes the pure-braid HOMFLYPT give P(p) = P(n). In this\nfamily that break does not happen: Δ = 0 exactly, so any consumer reading\nthese witnesses for a p–n asymmetry gets nothing, and an E₀ derived from them\nwould divide by zero.\n\n## CONFIRMED (2026-08-15): the sign is read from a field that is always +1\n\nMeasured, closing steps 1 and 2 below. `_word_for_braid_word_3a(1,0)` and\n`(0,1)` return **byte-identical** words, so the degeneracy is in the word\nbuilder — not the engine, not the sign marshalling.\n\nThe reason is one line\n([`derived_chi_catalogue_matrix_m.py:655`](../computations/derived_chi_catalogue_matrix_m.py)):\n\n    word = [(1 if c >= 0 else -1, gen_0based + 1) for (c, _d, gen_0based) in triples]\n\n`atom_braid_word_3A` returns `(c, d, gen_idx)` triples, and **`c` is not the\ncrossing sign.** Measured across the whole range, `c ≡ +1` for every crossing\nof every nucleus:\n\n    proton    n= 11  c-values={1: 11}   distinct-d=3\n    neutron   n= 11  c-values={1: 11}   distinct-d=3\n    deuteron  n= 23  c-values={1: 23}   distinct-d=4\n    He-4      n= 47  c-values={1: 47}   distinct-d=5\n    Li-6      n= 71  c-values={1: 71}   distinct-d=5\n\nThe σ / σ⁻¹ / averaged distinction lives entirely in **`d`**, as that\nfunction's own docstring says — *\"every crossing is a template\n{0, −h, −h/2, −h(½−δ/4)}\"*. Decoding `d` back reproduces exactly the counts\nthis bean recorded from the other word source, so the two agree and the\nearlier \"either the word source is species-independent or the distinction is\nlost further down\" was a false dichotomy — it is the *translation* between\nthem:\n\n    proton   σ:6  σ⁻¹:3  averaged:2      (d = 0, −h, −h/2)\n    neutron  σ:5  σ⁻¹:4  averaged:2\n\nSo `_word_for_braid_word_3a` reads the sign off the constant field and\ndiscards the field that carries it. Every word collapses to an all-positive\nbraid whose only remaining content is the generator-index pattern — which is\na function of A alone. Hence p ≡ n and tritium ≡ ³He *identically, by\nconstruction*, at every q and in both conventions. That is why the old\ncommitted C-era values were equal too.\n\nThis is **not** the documented `sign_for_ctype` lossiness (σ→+1, σ⁻¹→−1,\naveraged→0, magnitude unrepresentable). It is worse: a genuine sign-only\nencoding would still separate p from n by their σ⁻¹ counts, 3 vs 4. This one\nmaps everything to +1, so it is sign-*free*, while the witness `convention`\nfield advertises `\"sign-only-crossings\"`.\n\n### Why the obvious fix does not work\n\nDeriving the sign from `d` via the canonical vocabulary\n(`classify_crossing` → `sign_for_ctype`) would restore σ vs σ⁻¹ — but\n`sign_for_ctype` sends *averaged* to `0`, and `0` is not a braid generator.\nThe `(sign, gen)` wire format has nowhere to put an averaged crossing. That\nis precisely the open representation question in `qou-gdtb`: a\n`(gen_idx, ctype)` pair cannot express an operator-valued interface.\n\nSo the answer to step 3 is: **this family cannot carry the p–n split**, and\nshould say so rather than let a reader take Δ = 0 for physics. Recorded in\nthe producer's witness description rather than left to inference.\n\n## The original hypothesis, superseded by the measurement above\n\nThe `matrix-m` route goes through the Rust engine, whose wire format carries\na **sign** per crossing. `canonical_braid_crossings.sign_for_ctype` maps\nBOTH averaged interfaces — colour-blind `averaged` and colour-weighted\n`averaged_weighted` — to `0`, because a sign cannot carry a magnitude. That\nprojection is documented (`qou-gdtb`, `qou-8zjd`) and is exactly where the\np–n colour weighting `-h(1/2 - δ/4)` is unrepresentable.\n\nBut that alone does not explain it: the proton and neutron braid words differ\nin their σ / σ⁻¹ counts (measured: p `{σ:6, avg:2, σ⁻¹:3}`, n `{σ:5, avg:2,\nσ⁻¹:4}`), so even a sign-only encoding should distinguish them. Either this\nproducer's word source (`_word_for_braid_word_3a`) is species-independent for\nA = 1, or the distinction is lost further down. **Confirm before acting** —\nthis is a hypothesis, not a finding.\n\n## To close\n\n1. Print `_word_for_braid_word_3a(Z, N)` for (1,0) vs (0,1) and diff them.\n   If identical, the degeneracy is in the word builder, not the engine.\n2. If the words differ, trace where equality is introduced — the sign\n   marshalling is the first suspect.\n3. Decide whether this family is *supposed* to carry the p–n split. If the\n   sign wire format genuinely cannot, say so in the witness description\n   rather than letting a reader infer that Δ = 0 is physics.\n4. Cross-check against a path that does carry it (the bridge / exact-triple\n   route, which matches markov_peel to 3.6e-51 per `qou-gdtb`).\n\nRelated: `qou-gdtb` (representation decision still open — a `(gen_idx, ctype)`\npair cannot express an operator-valued interface), `qou-pb4c` (downstream\nsweep of this family).\n\n## 2026-11-16 — All 4 diagnostic steps executed, verified at 50 dps, and stamped on all 11 matrix-m witnesses (PR #8145)\n\nProbe [`computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py`](../computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py) (`computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json`, 7/7 assertions passed, PR #8145 at `ed78b60a0ffe233f132df45a37bb1456ec237832`):\n\n1. **Step 1 (Word diff):** `_word_for_braid_word_3a(1, 0) == _word_for_braid_word_3a(0, 1)` (`n=3`, 11 crossings, `diff_count == 0`) and `_word_for_braid_word_3a(1, 2) == _word_for_braid_word_3a(2, 1)` (`n=9`, 35 crossings, `diff_count == 0`).\n2. **Step 2 (Root cause in `(c, d, gen) -> (sign, gen)`):** `atom_braid_word_3A(Z, N)` returns `(c, d, gen_0based)` triples with `c == +1.0` across all crossings of all nuclei, while the crossing type (`sigma`: `d=0`, `sigma_inv`: `d=-h`, `averaged`: `d=-h/2`, `averaged_weighted`: `d=-h*(1/2 - delta/4)`) is carried in `d` (proton vs neutron differ at 2 crossing indices `[6, 8]`; tritium vs helium-3 differ at 4 indices `[11, 18, 20, 23]`). Because `_word_for_braid_word_3a` reads `1 if c >= 0 else -1` off the constant `c == +1` field and discards `d`, every word collapses to an all-positive braid word whose generator sequence depends on `A = Z + N` alone.\n3. **Step 3 (50-dps verification & witness stamping):** Verified `tr_M_sign(p) == tr_M_sign(n) == 1.54087323577941695436552...` and `tr_M_sign(T) == tr_M_sign(3He) == 1.37334463951319234744119...` (borromean) / `2.51155334090576511198573...` (grouped) to all 50 digits (`Delta == 0` identically). Stamped `ISOSPIN_DEGENERACY_NOTE` (`isospinDegeneracyNote`), `pn_split_carried: false`, and `pn_split_note` across `derived_chi_catalogue_matrix_m.py`, `chi_at_q0_via_matrix_m_mpfr.py`, `chi_via_rust_lossless.py`, `chi_4he_via_rust_lossless.py`, and all 11 `chi*matrix-m*.witness.json` files.\n4. **Step 4 (Exact-triple cross-check):** Verified against the exact-triple Hoefsmit (`chi-{atom}-h{n}-at-q0-50dps.witness.json`) and closed-form Wenzl bridge (`closed_form_tau_M.py`) routes where `Delta tr_M(n - p) = -0.1541948850472397056592555...` and `Delta tr_M(3He - T) = +0.0294522112934643148617025...`, matching `closed_form_tau_M` to `< 3e-51`.\n\nStatus kept `in-progress` pending owner review / merge of PR #8145.\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via commit `c902ae566f6` (port #8145): All 4 `chi-matrix-m` isospin-degeneracy diagnostic steps verified at 50 dps (`7/7` assertions) and `isospinDegeneracyNote` stamped across all 11 `matrix-m` witnesses."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-sgv5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chi-matrix-m family does not distinguish proton from neutron: tr_M identical, so Delta(n-p)=0</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgv5--chi-matrix-m-family-does-not-distinguish-proton-fr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sgv5--chi-matrix-m-family-does-not-distinguish-proton-fr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sgv5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-04T14:18:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-23T20:54:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The observation</h2>
+<p>In the <code>chi-*-at-q0-50dps-matrix-m</code> family, proton and neutron carry the
+<strong>identical</strong> <code>tr_M(q₀)</code>, to every stored digit. Same for tritium and
+helium-3:</p>
+<pre><code>OLD (convention C, as committed)      NEW (convention D, regenerated)
+  proton  : 1.6331535900562524882…     proton  : 1.8843194672549750250…
+  neutron : 1.6331535900562524882…     neutron : 1.8843194672549750250…
+  tritium : 1.0860240058218428921…     tritium : 2.5115533409057651119…
+  helium-3: 1.0860240058218428921…     helium-3: 2.5115533409057651119…
+</code></pre>
+<p><strong>Not a regression from the convention-D migration</strong> — the old committed
+values were equal too. It is a pre-existing property of this path, surfaced
+by regenerating it (<code>qou-lt8x</code>).</p>
+<h2>Why it matters</h2>
+<p><code>Δ = tr_M(n) − tr_M(p)</code> is not incidental. It is the quantity the
+operator-valued split uses to set the energy scale — cf.
+<code>probes/homflypt_operator_valued_probe</code>, which computes</p>
+<pre><code>E₀ = Q_β / |Δtr_M|
+</code></pre>
+<p>and whose whole premise is that the averaged crossings <strong>break</strong> the
+amphicheirality that makes the pure-braid HOMFLYPT give P(p) = P(n). In this
+family that break does not happen: Δ = 0 exactly, so any consumer reading
+these witnesses for a p–n asymmetry gets nothing, and an E₀ derived from them
+would divide by zero.</p>
+<h2>CONFIRMED (2026-08-15): the sign is read from a field that is always +1</h2>
+<p>Measured, closing steps 1 and 2 below. <code>_word_for_braid_word_3a(1,0)</code> and
+<code>(0,1)</code> return <strong>byte-identical</strong> words, so the degeneracy is in the word
+builder — not the engine, not the sign marshalling.</p>
+<p>The reason is one line
+(<a href="../computations/derived_chi_catalogue_matrix_m.py"><code>derived_chi_catalogue_matrix_m.py:655</code></a>):</p>
+<pre><code>word = [(1 if c >= 0 else -1, gen_0based + 1) for (c, _d, gen_0based) in triples]
+</code></pre>
+<p><code>atom_braid_word_3A</code> returns <code>(c, d, gen_idx)</code> triples, and <strong><code>c</code> is not the
+crossing sign.</strong> Measured across the whole range, <code>c ≡ +1</code> for every crossing
+of every nucleus:</p>
+<pre><code>proton    n= 11  c-values={1: 11}   distinct-d=3
+neutron   n= 11  c-values={1: 11}   distinct-d=3
+deuteron  n= 23  c-values={1: 23}   distinct-d=4
+He-4      n= 47  c-values={1: 47}   distinct-d=5
+Li-6      n= 71  c-values={1: 71}   distinct-d=5
+</code></pre>
+<p>The σ / σ⁻¹ / averaged distinction lives entirely in <strong><code>d</code></strong>, as that
+function's own docstring says — <em>"every crossing is a template
+{0, −h, −h/2, −h(½−δ/4)}"</em>. Decoding <code>d</code> back reproduces exactly the counts
+this bean recorded from the other word source, so the two agree and the
+earlier "either the word source is species-independent or the distinction is
+lost further down" was a false dichotomy — it is the <em>translation</em> between
+them:</p>
+<pre><code>proton   σ:6  σ⁻¹:3  averaged:2      (d = 0, −h, −h/2)
+neutron  σ:5  σ⁻¹:4  averaged:2
+</code></pre>
+<p>So <code>_word_for_braid_word_3a</code> reads the sign off the constant field and
+discards the field that carries it. Every word collapses to an all-positive
+braid whose only remaining content is the generator-index pattern — which is
+a function of A alone. Hence p ≡ n and tritium ≡ ³He <em>identically, by
+construction</em>, at every q and in both conventions. That is why the old
+committed C-era values were equal too.</p>
+<p>This is <strong>not</strong> the documented <code>sign_for_ctype</code> lossiness (σ→+1, σ⁻¹→−1,
+averaged→0, magnitude unrepresentable). It is worse: a genuine sign-only
+encoding would still separate p from n by their σ⁻¹ counts, 3 vs 4. This one
+maps everything to +1, so it is sign-<em>free</em>, while the witness <code>convention</code>
+field advertises <code>"sign-only-crossings"</code>.</p>
+<h3>Why the obvious fix does not work</h3>
+<p>Deriving the sign from <code>d</code> via the canonical vocabulary
+(<code>classify_crossing</code> → <code>sign_for_ctype</code>) would restore σ vs σ⁻¹ — but
+<code>sign_for_ctype</code> sends <em>averaged</em> to <code>0</code>, and <code>0</code> is not a braid generator.
+The <code>(sign, gen)</code> wire format has nowhere to put an averaged crossing. That
+is precisely the open representation question in <code>qou-gdtb</code>: a
+<code>(gen_idx, ctype)</code> pair cannot express an operator-valued interface.</p>
+<p>So the answer to step 3 is: <strong>this family cannot carry the p–n split</strong>, and
+should say so rather than let a reader take Δ = 0 for physics. Recorded in
+the producer's witness description rather than left to inference.</p>
+<h2>The original hypothesis, superseded by the measurement above</h2>
+<p>The <code>matrix-m</code> route goes through the Rust engine, whose wire format carries
+a <strong>sign</strong> per crossing. <code>canonical_braid_crossings.sign_for_ctype</code> maps
+BOTH averaged interfaces — colour-blind <code>averaged</code> and colour-weighted
+<code>averaged_weighted</code> — to <code>0</code>, because a sign cannot carry a magnitude. That
+projection is documented (<code>qou-gdtb</code>, <code>qou-8zjd</code>) and is exactly where the
+p–n colour weighting <code>-h(1/2 - δ/4)</code> is unrepresentable.</p>
+<p>But that alone does not explain it: the proton and neutron braid words differ
+in their σ / σ⁻¹ counts (measured: p <code>{σ:6, avg:2, σ⁻¹:3}</code>, n <code>{σ:5, avg:2, σ⁻¹:4}</code>), so even a sign-only encoding should distinguish them. Either this
+producer's word source (<code>_word_for_braid_word_3a</code>) is species-independent for
+A = 1, or the distinction is lost further down. <strong>Confirm before acting</strong> —
+this is a hypothesis, not a finding.</p>
+<h2>To close</h2>
+<ol>
+<li>Print <code>_word_for_braid_word_3a(Z, N)</code> for (1,0) vs (0,1) and diff them.
+If identical, the degeneracy is in the word builder, not the engine.</li>
+<li>If the words differ, trace where equality is introduced — the sign
+marshalling is the first suspect.</li>
+<li>Decide whether this family is <em>supposed</em> to carry the p–n split. If the
+sign wire format genuinely cannot, say so in the witness description
+rather than letting a reader infer that Δ = 0 is physics.</li>
+<li>Cross-check against a path that does carry it (the bridge / exact-triple
+route, which matches markov_peel to 3.6e-51 per <code>qou-gdtb</code>).</li>
+</ol>
+<p>Related: <code>qou-gdtb</code> (representation decision still open — a <code>(gen_idx, ctype)</code>
+pair cannot express an operator-valued interface), <code>qou-pb4c</code> (downstream
+sweep of this family).</p>
+<h2>2026-11-16 — All 4 diagnostic steps executed, verified at 50 dps, and stamped on all 11 matrix-m witnesses (PR #8145)</h2>
+<p>Probe <a href="../computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py"><code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code></a> (<code>computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json</code>, 7/7 assertions passed, PR #8145 at <code>ed78b60a0ffe233f132df45a37bb1456ec237832</code>):</p>
+<ol>
+<li><strong>Step 1 (Word diff):</strong> <code>_word_for_braid_word_3a(1, 0) == _word_for_braid_word_3a(0, 1)</code> (<code>n=3</code>, 11 crossings, <code>diff_count == 0</code>) and <code>_word_for_braid_word_3a(1, 2) == _word_for_braid_word_3a(2, 1)</code> (<code>n=9</code>, 35 crossings, <code>diff_count == 0</code>).</li>
+<li><strong>Step 2 (Root cause in <code>(c, d, gen) -> (sign, gen)</code>):</strong> <code>atom_braid_word_3A(Z, N)</code> returns <code>(c, d, gen_0based)</code> triples with <code>c == +1.0</code> across all crossings of all nuclei, while the crossing type (<code>sigma</code>: <code>d=0</code>, <code>sigma_inv</code>: <code>d=-h</code>, <code>averaged</code>: <code>d=-h/2</code>, <code>averaged_weighted</code>: <code>d=-h*(1/2 - delta/4)</code>) is carried in <code>d</code> (proton vs neutron differ at 2 crossing indices <code>[6, 8]</code>; tritium vs helium-3 differ at 4 indices <code>[11, 18, 20, 23]</code>). Because <code>_word_for_braid_word_3a</code> reads <code>1 if c >= 0 else -1</code> off the constant <code>c == +1</code> field and discards <code>d</code>, every word collapses to an all-positive braid word whose generator sequence depends on <code>A = Z + N</code> alone.</li>
+<li><strong>Step 3 (50-dps verification &#x26; witness stamping):</strong> Verified <code>tr_M_sign(p) == tr_M_sign(n) == 1.54087323577941695436552...</code> and <code>tr_M_sign(T) == tr_M_sign(3He) == 1.37334463951319234744119...</code> (borromean) / <code>2.51155334090576511198573...</code> (grouped) to all 50 digits (<code>Delta == 0</code> identically). Stamped <code>ISOSPIN_DEGENERACY_NOTE</code> (<code>isospinDegeneracyNote</code>), <code>pn_split_carried: false</code>, and <code>pn_split_note</code> across <code>derived_chi_catalogue_matrix_m.py</code>, <code>chi_at_q0_via_matrix_m_mpfr.py</code>, <code>chi_via_rust_lossless.py</code>, <code>chi_4he_via_rust_lossless.py</code>, and all 11 <code>chi*matrix-m*.witness.json</code> files.</li>
+<li><strong>Step 4 (Exact-triple cross-check):</strong> Verified against the exact-triple Hoefsmit (<code>chi-{atom}-h{n}-at-q0-50dps.witness.json</code>) and closed-form Wenzl bridge (<code>closed_form_tau_M.py</code>) routes where <code>Delta tr_M(n - p) = -0.1541948850472397056592555...</code> and <code>Delta tr_M(3He - T) = +0.0294522112934643148617025...</code>, matching <code>closed_form_tau_M</code> to <code>&#x3C; 3e-51</code>.</li>
+</ol>
+<p>Status kept <code>in-progress</code> pending owner review / merge of PR #8145.</p>
+<h2>Resolution Verified on origin/main (2026-11-23)</h2>
+<p>Verified resolved on <code>origin/main</code> via commit <code>c902ae566f6</code> (port #8145): All 4 <code>chi-matrix-m</code> isospin-degeneracy diagnostic steps verified at 50 dps (<code>7/7</code> assertions) and <code>isospinDegeneracyNote</code> stamped across all 11 <code>matrix-m</code> witnesses.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The (2,1) shape objection is a theorem under linearity: trace-factoring functionals at one partition are 1-dimensional (qou-v7ms)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v7ms",
+  "dcterms:title": "The (2,1) shape objection is a theorem under linearity: trace-factoring functionals at one partition are 1-dimensional",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T18:25:55Z",
+  "dcterms:modified": "2026-09-26T11:03:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v7ms--the-21-shape-objection-is-a-theorem-under-linearit.md"
+  },
+  "dcterms:description": "Follows `qou-kp2z`, which retired the `opaque wedderburnEmbed` and found that of\n`qou-qb7p`'s three reasons the `(2,1)` clause could not be discharged, two were\nretired by construction and the **shape** objection survived: the embedding\nassembles blocks into one matrix, while the clause needs one block's scalar\n`C_{(2,1)}` split into three coefficients (volume, surface, Coulomb).\n\n## Why this was prose and not a theorem\n\n`qbeta_wedderburn_bridge_probe.py` said so explicitly, under a heading reading\n\"WHY NO LEAN THEOREM ACCOMPANIES THIS\": the tempting statement — *three\nindependent coefficients cannot come from one scalar* — is **false as stated**,\nbecause a single real encodes three set-theoretically. Rescuing it needs a\nhypothesis, and the probe's own judgement was that manufacturing one would be\nthe same overreach it exists to document. That judgement was right.\n\n## The hypothesis did not have to be manufactured\n\n**Linearity.** This corpus already commits to it for the Markov trace —\n`markovTrace_add`, `markovTrace_smul`, `markovTrace_linear` in `Common.lean`.\nUnder it the statement is true, and `QOU/HeckeAlgebra/WedderburnTrace.lean` now\nproves it:\n\n| declaration | content |\n|---|---|\n| `traceFunctional` | a functional of the form `Σ_λ c_λ · trace (x λ)` |\n| `traceFunctional_injective` | distinct coefficient families give distinct functionals |\n| `traceFunctional_supported_apply` | one supported at a single `λ` **is** `c_λ · trace (x λ)` — one coefficient against one number |\n| `three_supported_traceFunctionals_dependent` | any three such are linearly dependent, **explicit witness**, not an existence argument |\n| `markovTraceOnWedderburn_eq_traceFunctional` | the Markov trace is one of these, with `c = y_·(q₀)` — so the no-go bites the actual object, not an abstract family |\n\nAll five: `[propext, Classical.choice, Quot.sound]`.\n\n## What it settles, and what it deliberately does not\n\nIt does **not** show the `(2,1)` clause is false. The claim may well be true.\nIt rules out **one route** — the route the clause itself names — whenever that\nroute is linear, factors through the Markov trace, and is localised at `(2,1)`.\nThree independent coefficients need more than one dimension; the trace supplies\none.\n\n**Where the room is, which is the more useful half.** `f^{(2,1)} = 2`, so the\nblock is `M₂(ℝ)` — **four** real dimensions, of which the trace reads one. The\ninformation the clause wants is present in the block and destroyed by taking its\ntrace. A derivation that reads the block rather than its trace is not blocked by\nanything here, and that is the direction a future attempt should take.\n\nThis is recorded as a constraint on the shape of a derivation, never as a\ncriterion to search on.\n\n## Surfaces updated\n\nThe reader-facing block `unified-iterative-correction-proof.md` (it must not read\nas the clause being refuted), and the probe — whose \"no Lean theorem\" section is\nreplaced by the theorem, with two new assertions pinning both the no-go and the\nstatement of where the room is. Probe 11/11.\n\n## Follow-up landed in the same arc: the room is a theorem too\n\nThe first pass asserted that the wanted information \"is present in the block and\ndestroyed by taking its trace\". That was prose. It is now proved:\n\n- `blockAt` — the decomposition carrying one matrix on block `lam`, zero elsewhere.\n- `trace_does_not_separate` — whenever `2 ≤ f^λ` there are **distinct**\n  decompositions with *every* block trace equal. Witness: an off-diagonal matrix\n  unit, which is traceless.\n- `exists_indistinguishable_by_every_traceFunctional` — hence every\n  trace-factoring functional, `markovTraceOnWedderburn` included, takes the same\n  value on both.\n\nSo the trace is not merely one-dimensional per partition; it is genuinely lossy,\nand the lost directions are exactly where a block-reading derivation would live.\nAll three: `[propext, Classical.choice, Quot.sound]`.\n\n**Gap flagged, not papered over.** Instantiating this at `λ = (2,1) ⊢ 3` needs\n`2 ≤ f^{(2,1)}`. That value is 2 by the hook length formula, but **no\ndeclaration in this corpus computes `seminormalDim` at a named partition** — a\ngrep returns nothing. The theorem therefore carries the bound as a hypothesis,\nand the `(2,1)` reading is conditional on a classical fact this corpus has not\nwritten down. Small and self-contained; deliberately not attempted here rather\nthan assumed.\n\n## Gap closed 2026-09-05: `seminormalDim` at named partitions\n\nThe two sections above both flagged the same hole — the `(2,1)` reading of their\ntheorems rested on `f^{(2,1)} = 2`, classical but **not** a fact this corpus had\nin Lean. `QOU/HeckeAlgebra/SeminormalDimSmall.lean` closes it.\n\n**Why it needed a route, not a `decide`.** `seminormalDim` unfolds to\n`numStandardYoungTableaux (partitionShape ·)` — a `Nat.card` over a structure of\ntableaux; nothing reduces. The computable route is the Frame–Robinson–Thrall\nhook-length formula: `QOU.Mathlib.dimSYT_eq_dimHLF` proves **pointwise** that\n`dimSYT p = dimHLF (p.parts.sort (· ≥ ·))`, and `dimHLF l = (sz l)! / prodHooks l`\nis ordinary arithmetic on a list. Measured before relying on it:\n`dimSYT_eq_dimHLF` is `[propext, Classical.choice, Quot.sound]`.\n\n**One obstacle after that.** `Multiset.sort` is a `Quot.liftOn`, so `decide` gets\nstuck on `p.parts.sort (· ≥ ·)` even for a literal partition. `sort_eq_list`\nroutes around it: a sorted list is determined by its multiset, so the sort is\npinned by uniqueness of sorted permutations rather than by evaluation. That lemma\nis `[propext, Quot.sound]` — it does not even need `Classical.choice`.\n\n| λ | `f^λ` | why |\n|---|---|---|\n| `(2,1) ⊢ 3` | 2 | the clause's partition |\n| `(2,2) ⊢ 4` | 2 | the Wigner shape — the `n = 4` isospin menu singleton |\n| `(1,1) ⊢ 2` | 1 | the charge shape |\n\n`trace_does_not_separate_p21` and `indistinguishable_p21` now hold\n**unconditionally**. All eight declarations: `[propext, Classical.choice,\nQuot.sound]`.\n\n**The boundary is recorded as a theorem, not left implicit.**\n`not_two_le_seminormalDim_p11` proves `¬ (2 ≤ f^{(1,1)})`. At the charge shape the\nblock is `M₁(ℝ)`, the trace loses nothing, and every result in this bean says\n**nothing** there. That limit is easy to forget once the `(2,1)` instances read\nunconditionally, so it is stated rather than assumed.\n\nThe general theorems keep the bound as a hypothesis, which is the right shape —\nthey are about any block of dimension ≥ 2, and `(2,1)` is one instance.\n\nSurfaces updated: the `WedderburnTrace.lean` docstring and the reader-facing\nblock, both of which said the value was not formalised; and the probe, with two\nnew assertions pinning the dimension fact and the boundary case. Probe 14/14.\n\n## The constructive complement (2026-09-06)\n\n`three_supported_traceFunctionals_dependent` says any three **trace-factoring**\nfunctionals at one partition are dependent. `three_blockEntry_independent_p21` is\nthe other half: read the block instead of its trace and three independent\nfunctionals exist at `(2,1)`, exhibited explicitly and witnessed by matrix units.\n\nTogether the pair is sharp rather than merely discouraging — it says precisely\nwhere a derivation of the `(2,1)` clause has to live: **not** in the Markov trace,\nwhich is one-dimensional there, but in the `f^{(2,1)} = 2`-dimensional block, of\nwhich the trace reads one dimension.\n\n**What it does not say, and this is the whole point.** It does *not* identify\nthose three functionals with volume, surface and Coulomb. It is an existence\nstatement about linear algebra. Three independent functionals existing is a\n**necessary** condition for such a match, not evidence of one — and the count\nagreeing with the count of SEMF terms is a target to check a future derivation\nagainst, never a criterion to search on. That sentence is in the module, the\nblock and the probe, because it is exactly the inference this result invites and\nshould not support.\n\nBoth new declarations: `[propext, Classical.choice, Quot.sound]`. Probe 15/15."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-v7ms/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The (2,1) shape objection is a theorem under linearity: trace-factoring functionals at one partition are 1-dimensional</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v7ms--the-21-shape-objection-is-a-theorem-under-linearit.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v7ms--the-21-shape-objection-is-a-theorem-under-linearit.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v7ms</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T18:25:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follows <code>qou-kp2z</code>, which retired the <code>opaque wedderburnEmbed</code> and found that of
+<code>qou-qb7p</code>'s three reasons the <code>(2,1)</code> clause could not be discharged, two were
+retired by construction and the <strong>shape</strong> objection survived: the embedding
+assembles blocks into one matrix, while the clause needs one block's scalar
+<code>C_{(2,1)}</code> split into three coefficients (volume, surface, Coulomb).</p>
+<h2>Why this was prose and not a theorem</h2>
+<p><code>qbeta_wedderburn_bridge_probe.py</code> said so explicitly, under a heading reading
+"WHY NO LEAN THEOREM ACCOMPANIES THIS": the tempting statement — <em>three
+independent coefficients cannot come from one scalar</em> — is <strong>false as stated</strong>,
+because a single real encodes three set-theoretically. Rescuing it needs a
+hypothesis, and the probe's own judgement was that manufacturing one would be
+the same overreach it exists to document. That judgement was right.</p>
+<h2>The hypothesis did not have to be manufactured</h2>
+<p><strong>Linearity.</strong> This corpus already commits to it for the Markov trace —
+<code>markovTrace_add</code>, <code>markovTrace_smul</code>, <code>markovTrace_linear</code> in <code>Common.lean</code>.
+Under it the statement is true, and <code>QOU/HeckeAlgebra/WedderburnTrace.lean</code> now
+proves it:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>traceFunctional</code></td>
+<td>a functional of the form <code>Σ_λ c_λ · trace (x λ)</code></td>
+</tr>
+<tr>
+<td><code>traceFunctional_injective</code></td>
+<td>distinct coefficient families give distinct functionals</td>
+</tr>
+<tr>
+<td><code>traceFunctional_supported_apply</code></td>
+<td>one supported at a single <code>λ</code> <strong>is</strong> <code>c_λ · trace (x λ)</code> — one coefficient against one number</td>
+</tr>
+<tr>
+<td><code>three_supported_traceFunctionals_dependent</code></td>
+<td>any three such are linearly dependent, <strong>explicit witness</strong>, not an existence argument</td>
+</tr>
+<tr>
+<td><code>markovTraceOnWedderburn_eq_traceFunctional</code></td>
+<td>the Markov trace is one of these, with <code>c = y_·(q₀)</code> — so the no-go bites the actual object, not an abstract family</td>
+</tr>
+</tbody>
+</table>
+<p>All five: <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<h2>What it settles, and what it deliberately does not</h2>
+<p>It does <strong>not</strong> show the <code>(2,1)</code> clause is false. The claim may well be true.
+It rules out <strong>one route</strong> — the route the clause itself names — whenever that
+route is linear, factors through the Markov trace, and is localised at <code>(2,1)</code>.
+Three independent coefficients need more than one dimension; the trace supplies
+one.</p>
+<p><strong>Where the room is, which is the more useful half.</strong> <code>f^{(2,1)} = 2</code>, so the
+block is <code>M₂(ℝ)</code> — <strong>four</strong> real dimensions, of which the trace reads one. The
+information the clause wants is present in the block and destroyed by taking its
+trace. A derivation that reads the block rather than its trace is not blocked by
+anything here, and that is the direction a future attempt should take.</p>
+<p>This is recorded as a constraint on the shape of a derivation, never as a
+criterion to search on.</p>
+<h2>Surfaces updated</h2>
+<p>The reader-facing block <code>unified-iterative-correction-proof.md</code> (it must not read
+as the clause being refuted), and the probe — whose "no Lean theorem" section is
+replaced by the theorem, with two new assertions pinning both the no-go and the
+statement of where the room is. Probe 11/11.</p>
+<h2>Follow-up landed in the same arc: the room is a theorem too</h2>
+<p>The first pass asserted that the wanted information "is present in the block and
+destroyed by taking its trace". That was prose. It is now proved:</p>
+<ul>
+<li><code>blockAt</code> — the decomposition carrying one matrix on block <code>lam</code>, zero elsewhere.</li>
+<li><code>trace_does_not_separate</code> — whenever <code>2 ≤ f^λ</code> there are <strong>distinct</strong>
+decompositions with <em>every</em> block trace equal. Witness: an off-diagonal matrix
+unit, which is traceless.</li>
+<li><code>exists_indistinguishable_by_every_traceFunctional</code> — hence every
+trace-factoring functional, <code>markovTraceOnWedderburn</code> included, takes the same
+value on both.</li>
+</ul>
+<p>So the trace is not merely one-dimensional per partition; it is genuinely lossy,
+and the lost directions are exactly where a block-reading derivation would live.
+All three: <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>Gap flagged, not papered over.</strong> Instantiating this at <code>λ = (2,1) ⊢ 3</code> needs
+<code>2 ≤ f^{(2,1)}</code>. That value is 2 by the hook length formula, but <strong>no
+declaration in this corpus computes <code>seminormalDim</code> at a named partition</strong> — a
+grep returns nothing. The theorem therefore carries the bound as a hypothesis,
+and the <code>(2,1)</code> reading is conditional on a classical fact this corpus has not
+written down. Small and self-contained; deliberately not attempted here rather
+than assumed.</p>
+<h2>Gap closed 2026-09-05: <code>seminormalDim</code> at named partitions</h2>
+<p>The two sections above both flagged the same hole — the <code>(2,1)</code> reading of their
+theorems rested on <code>f^{(2,1)} = 2</code>, classical but <strong>not</strong> a fact this corpus had
+in Lean. <code>QOU/HeckeAlgebra/SeminormalDimSmall.lean</code> closes it.</p>
+<p><strong>Why it needed a route, not a <code>decide</code>.</strong> <code>seminormalDim</code> unfolds to
+<code>numStandardYoungTableaux (partitionShape ·)</code> — a <code>Nat.card</code> over a structure of
+tableaux; nothing reduces. The computable route is the Frame–Robinson–Thrall
+hook-length formula: <code>QOU.Mathlib.dimSYT_eq_dimHLF</code> proves <strong>pointwise</strong> that
+<code>dimSYT p = dimHLF (p.parts.sort (· ≥ ·))</code>, and <code>dimHLF l = (sz l)! / prodHooks l</code>
+is ordinary arithmetic on a list. Measured before relying on it:
+<code>dimSYT_eq_dimHLF</code> is <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>One obstacle after that.</strong> <code>Multiset.sort</code> is a <code>Quot.liftOn</code>, so <code>decide</code> gets
+stuck on <code>p.parts.sort (· ≥ ·)</code> even for a literal partition. <code>sort_eq_list</code>
+routes around it: a sorted list is determined by its multiset, so the sort is
+pinned by uniqueness of sorted permutations rather than by evaluation. That lemma
+is <code>[propext, Quot.sound]</code> — it does not even need <code>Classical.choice</code>.</p>
+<table>
+<thead>
+<tr>
+<th>λ</th>
+<th><code>f^λ</code></th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(2,1) ⊢ 3</code></td>
+<td>2</td>
+<td>the clause's partition</td>
+</tr>
+<tr>
+<td><code>(2,2) ⊢ 4</code></td>
+<td>2</td>
+<td>the Wigner shape — the <code>n = 4</code> isospin menu singleton</td>
+</tr>
+<tr>
+<td><code>(1,1) ⊢ 2</code></td>
+<td>1</td>
+<td>the charge shape</td>
+</tr>
+</tbody>
+</table>
+<p><code>trace_does_not_separate_p21</code> and <code>indistinguishable_p21</code> now hold
+<strong>unconditionally</strong>. All eight declarations: <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>The boundary is recorded as a theorem, not left implicit.</strong>
+<code>not_two_le_seminormalDim_p11</code> proves <code>¬ (2 ≤ f^{(1,1)})</code>. At the charge shape the
+block is <code>M₁(ℝ)</code>, the trace loses nothing, and every result in this bean says
+<strong>nothing</strong> there. That limit is easy to forget once the <code>(2,1)</code> instances read
+unconditionally, so it is stated rather than assumed.</p>
+<p>The general theorems keep the bound as a hypothesis, which is the right shape —
+they are about any block of dimension ≥ 2, and <code>(2,1)</code> is one instance.</p>
+<p>Surfaces updated: the <code>WedderburnTrace.lean</code> docstring and the reader-facing
+block, both of which said the value was not formalised; and the probe, with two
+new assertions pinning the dimension fact and the boundary case. Probe 14/14.</p>
+<h2>The constructive complement (2026-09-06)</h2>
+<p><code>three_supported_traceFunctionals_dependent</code> says any three <strong>trace-factoring</strong>
+functionals at one partition are dependent. <code>three_blockEntry_independent_p21</code> is
+the other half: read the block instead of its trace and three independent
+functionals exist at <code>(2,1)</code>, exhibited explicitly and witnessed by matrix units.</p>
+<p>Together the pair is sharp rather than merely discouraging — it says precisely
+where a derivation of the <code>(2,1)</code> clause has to live: <strong>not</strong> in the Markov trace,
+which is one-dimensional there, but in the <code>f^{(2,1)} = 2</code>-dimensional block, of
+which the trace reads one dimension.</p>
+<p><strong>What it does not say, and this is the whole point.</strong> It does <em>not</em> identify
+those three functionals with volume, surface and Coulomb. It is an existence
+statement about linear algebra. Three independent functionals existing is a
+<strong>necessary</strong> condition for such a match, not evidence of one — and the count
+agreeing with the count of SEMF terms is a target to check a future derivation
+against, never a criterion to search on. That sentence is in the module, the
+block and the probe, because it is exactly the inference this result invites and
+should not support.</p>
+<p>Both new declarations: <code>[propext, Classical.choice, Quot.sound]</code>. Probe 15/15.</p>
+
+</section>
+</body>
+</html>

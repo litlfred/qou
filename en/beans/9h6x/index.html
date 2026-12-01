@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseed lake-cache/qou-v4-24-0: archive truncated (6 uniform 94MB parts, gzip EOF — parts beyond part05 missing); restore yields partial oleans (1649/~2919 mathlib, no ProofWidgets/Plausible pkgs) (9h6x)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9h6x",
+  "dcterms:title": "Reseed lake-cache/qou-v4-24-0: archive truncated (6 uniform 94MB parts, gzip EOF — parts beyond part05 missing); restore yields partial oleans (1649/~2919 mathlib, no ProofWidgets/Plausible pkgs)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T17:35:24Z",
+  "dcterms:modified": "2026-10-04T15:13:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9h6x--reseed-lake-cacheqou-v4-24-0-archive-truncated-6-u.md"
+  },
+  "dcterms:description": "## Verification 2026-08-07 — premise no longer holds; recommend closure\n\nThe truncation reported here was fixed by a reseed on **2026-08-07 00:11 UTC**\n(`lake-cache/qou-v4-24-0` @ `3068be7b`, *\"seed lean cache @ v4-24-0:\nlake-oleans.tgz.part17 (fresh f897ebc, incl ZetaValues cone)\"*). Re-checked\nevery claim in the title:\n\n| Claim in title | Status now | Evidence |\n|---|---|---|\n| \"6 uniform 94MB parts\" | **false** — 18 parts | `part00`–`part17` |\n| \"parts beyond part05 missing\" | **false** | 17 × 94371840 B + a 42552933 B tail = 1646874213 B (1.53 GB); a short final part is the normal `split` signature, not truncation |\n| \"gzip EOF\" | **false** | streamed all 18 parts through `gzip -t` → **exit 0** (no bytes written to disk) |\n| \"no ProofWidgets/Plausible pkgs\" | **false** | `.lake/packages/` carries `proofwidgets` and `plausible` |\n| \"1649/~2919 mathlib oleans\" | **false** | restore in this container yields **6990** mathlib oleans |\n\nReproduce the integrity check cheaply (streams from git, no 1.5 GB on disk):\n\n```sh\ngit fetch --depth=1 origin lake-cache/qou-v4-24-0\nfor i in $(seq -w 0 17); do git show \"FETCH_HEAD:lake-oleans.tgz.part$i\"; done | gzip -t\n```\n\nStatus left `in-progress` for the author to close (agents do not close others'\nitems). **Not fixed by this reseed:** the archive carries **0 `.trace` files**\nagainst 6990 oleans — measured in this container — so `lake` still treats every\nrestored olean as stale and evicts it on build. That is bean `02kc`, which\nremains the live defect; this bean's truncation premise is resolved.\n\n## Root cause of the trace deficit (`02kc`) — TWO independent blockers\n\nTraced to code on 2026-08-07. Neither blocker alone explains it; both must be\nfixed, and fixing only one changes nothing observable.\n\n**Blocker 1 — the artifacts never exist.** `.trace` files are a *lake*\nbookkeeping artifact; only `lake build` writes them. The live branch was\nhand-seeded from a **lean-direct** (`lean -o`) build, which never produces\nthem — so there was nothing to seed. `.github/workflows/lake-cache-refresh.yml`\n:114 states this outright: *\"the live branches were seeded by hand instead\"*\n(the workflow path itself does run `lake build` at :94–97, so it would have\nthem). Measured here: `find .lake -name '*.trace'` → **0**, against 6990 oleans.\n\n**Blocker 2 — the seeder drops them anyway.** `scripts/lean-olean-cache-seed.sh`\nenumerates artifacts by extension and `trace` is absent from all three sites:\n\n| Line | Code | Missing |\n|---|---|---|\n| :38 | `for ext in olean ilean; do` | `trace` |\n| :57 | `find \"$d\" -name '*.olean' -o -name '*.ilean'` | `-o -name '*.trace'` |\n| :61 | same, under `SEED_PAPER=1` | same |\n\nSo even seeding from a real `lake build`, traces would be filtered out.\n\n### Measured artifact set (2026-08-07) — it is bigger than `.trace`\n\nResolved empirically with two throwaway `lake init` projects at the pinned\n`v4.24.0`, using **olean mtime** as the oracle (the `✔`-line heuristic is\nunreliable). A **library-only** package is the right model — mathlib and QOU\nare libraries, and an exe-coupled package behaves differently (there,\ndeleting traces was still a no-op, which is how a first pass mis-concluded\nthat traces do not matter):\n\n| restored content (lib-only) | `lake build` |\n|---|---|\n| `lib` + `ir`, everything | **no-op** |\n| `lib` + `ir`, `.trace` deleted | REBUILT ← `.trace` **required** |\n| `lib` + `ir`, `.hash` deleted | no-op — `.hash` not needed |\n| `lib` + `ir/*.setup.json`, no `ir/*.c` | REBUILT ← `ir/*.c` **required** |\n| `lib` only, no `ir/` | REBUILT |\n| `lib` only, olean+ilean (the old seeder) | REBUILT |\n\nMinimal honoured set: **`.olean`, `.ilean`, `.trace`, `ir/*.c`,\n`ir/*.setup.json`.** The `.trace` framing in `02kc` is correct but incomplete —\neach module job records three outputs (`o`, `i`, **`c`**), so dropping the `ir/`\nC output invalidates the module just as dropping the trace does.\n\n### Where the fix went\n\n**Not** folio-assistant. `folio-assistant/scripts/lake-cache.sh` (`:520`) seeds\nwith `tar czf - -C \"$root\" .lake` — the **whole** `.lake` tree — so it cannot\nmiss an artifact class, and it already refuses to seed below 90% trace\ncoverage. It is correct as written, and it is what\n`lake-cache-refresh.yml`:120–124 actually invokes.\n\nThe defect was the qou-local legacy seeder `scripts/lean-olean-cache-seed.sh`,\nwhich hand-picks by extension. Fixed in this branch: `trace` added to the\nmathlib ext loop, `ir/{*.c,*.setup.json}` collected, package/paper `find`\nexpressions widened (and their `-o` alternatives parenthesised — unparenthesised,\n`-type f` bound to the last `-name` only), plus a trace-coverage guard mirroring\nthe service script's. Verified: `bash -n` clean; the guard refuses this\ncontainer's 0%-trace tree; and the new set restores to a **no-op** end-to-end\nwhile the old set rebuilds.\n\n**Still open:** the live branch itself is unchanged. Reseeding it needs a real\n`lake build` of mathlib at the pinned rev (30–60 min) — the guard now makes a\nbad reseed fail loudly instead of publishing silently-useless oleans, but it\ndoes not fix the already-published branch.\n\n**Not a gap — corrected.** An earlier revision of this note called the restored\ntree's lack of sources (0 `.lean` outside `build/`, no `.git`, every package)\na second defect. It is not: `folio-assistant/scripts/lake-cache.sh`'s header\nstates the cache restores *prebuilt `.lake/` artifacts* only, and lake fetches\npackage sources itself from the manifest. A restore is meant to overlay a tree\nwhere that fetch has already happened. Retracted so the next reader does not\nchase it.\n\n## Trap: `lake build QOU` PRUNES `lake-manifest.json` — do not commit it\n\nObserved 2026-08-07 while running the reseed build. `lake build QOU` resolves\nonly the `QOU` target's dependency cone, then **rewrites**\n`content/quantum-observable-universe/lean/lake-manifest.json` with the\nunvisited packages removed — here `doc-gen4`, `Cli`, `UnicodeBasic`,\n`BibtexQuery`, `MD4Lean` (11 insertions, **51 deletions** of pinned revisions).\n\nCommitting that would drop the pins the blueprint / doc-gen4 workflows build\nfrom. It shows up as an innocuous single-file `M` in `git status` after any\ntargeted build, so the stop-hook \"commit your changes\" prompt points the wrong\nway here. **Revert it** (`git checkout -- <path>`), do not commit, and re-check\nafter a build finishes — lake may rewrite it again on completion.\n\nBuild a superset target (or plain `lake build`) if the manifest must stay\nintact.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [B] \"premise no longer holds; recommend closure\" (reseed 3068be7b 2026-08-07) | previously stalled; last update 2026-08-07"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/9h6x/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Reseed lake-cache/qou-v4-24-0: archive truncated (6 uniform 94MB parts, gzip EOF — parts beyond part05 missing); restore yields partial oleans (1649/~2919 mathlib, no ProofWidgets/Plausible pkgs)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9h6x--reseed-lake-cacheqou-v4-24-0-archive-truncated-6-u.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/9h6x--reseed-lake-cacheqou-v4-24-0-archive-truncated-6-u.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>9h6x</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-02T17:35:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:13:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Verification 2026-08-07 — premise no longer holds; recommend closure</h2>
+<p>The truncation reported here was fixed by a reseed on <strong>2026-08-07 00:11 UTC</strong>
+(<code>lake-cache/qou-v4-24-0</code> @ <code>3068be7b</code>, <em>"seed lean cache @ v4-24-0:
+lake-oleans.tgz.part17 (fresh f897ebc, incl ZetaValues cone)"</em>). Re-checked
+every claim in the title:</p>
+<table>
+<thead>
+<tr>
+<th>Claim in title</th>
+<th>Status now</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"6 uniform 94MB parts"</td>
+<td><strong>false</strong> — 18 parts</td>
+<td><code>part00</code>–<code>part17</code></td>
+</tr>
+<tr>
+<td>"parts beyond part05 missing"</td>
+<td><strong>false</strong></td>
+<td>17 × 94371840 B + a 42552933 B tail = 1646874213 B (1.53 GB); a short final part is the normal <code>split</code> signature, not truncation</td>
+</tr>
+<tr>
+<td>"gzip EOF"</td>
+<td><strong>false</strong></td>
+<td>streamed all 18 parts through <code>gzip -t</code> → <strong>exit 0</strong> (no bytes written to disk)</td>
+</tr>
+<tr>
+<td>"no ProofWidgets/Plausible pkgs"</td>
+<td><strong>false</strong></td>
+<td><code>.lake/packages/</code> carries <code>proofwidgets</code> and <code>plausible</code></td>
+</tr>
+<tr>
+<td>"1649/~2919 mathlib oleans"</td>
+<td><strong>false</strong></td>
+<td>restore in this container yields <strong>6990</strong> mathlib oleans</td>
+</tr>
+</tbody>
+</table>
+<p>Reproduce the integrity check cheaply (streams from git, no 1.5 GB on disk):</p>
+<pre><code class="language-sh">git fetch --depth=1 origin lake-cache/qou-v4-24-0
+for i in $(seq -w 0 17); do git show "FETCH_HEAD:lake-oleans.tgz.part$i"; done | gzip -t
+</code></pre>
+<p>Status left <code>in-progress</code> for the author to close (agents do not close others'
+items). <strong>Not fixed by this reseed:</strong> the archive carries <strong>0 <code>.trace</code> files</strong>
+against 6990 oleans — measured in this container — so <code>lake</code> still treats every
+restored olean as stale and evicts it on build. That is bean <code>02kc</code>, which
+remains the live defect; this bean's truncation premise is resolved.</p>
+<h2>Root cause of the trace deficit (<code>02kc</code>) — TWO independent blockers</h2>
+<p>Traced to code on 2026-08-07. Neither blocker alone explains it; both must be
+fixed, and fixing only one changes nothing observable.</p>
+<p><strong>Blocker 1 — the artifacts never exist.</strong> <code>.trace</code> files are a <em>lake</em>
+bookkeeping artifact; only <code>lake build</code> writes them. The live branch was
+hand-seeded from a <strong>lean-direct</strong> (<code>lean -o</code>) build, which never produces
+them — so there was nothing to seed. <code>.github/workflows/lake-cache-refresh.yml</code>
+:114 states this outright: <em>"the live branches were seeded by hand instead"</em>
+(the workflow path itself does run <code>lake build</code> at :94–97, so it would have
+them). Measured here: <code>find .lake -name '*.trace'</code> → <strong>0</strong>, against 6990 oleans.</p>
+<p><strong>Blocker 2 — the seeder drops them anyway.</strong> <code>scripts/lean-olean-cache-seed.sh</code>
+enumerates artifacts by extension and <code>trace</code> is absent from all three sites:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Code</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>:38</td>
+<td><code>for ext in olean ilean; do</code></td>
+<td><code>trace</code></td>
+</tr>
+<tr>
+<td>:57</td>
+<td><code>find "$d" -name '*.olean' -o -name '*.ilean'</code></td>
+<td><code>-o -name '*.trace'</code></td>
+</tr>
+<tr>
+<td>:61</td>
+<td>same, under <code>SEED_PAPER=1</code></td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>So even seeding from a real <code>lake build</code>, traces would be filtered out.</p>
+<h3>Measured artifact set (2026-08-07) — it is bigger than <code>.trace</code></h3>
+<p>Resolved empirically with two throwaway <code>lake init</code> projects at the pinned
+<code>v4.24.0</code>, using <strong>olean mtime</strong> as the oracle (the <code>✔</code>-line heuristic is
+unreliable). A <strong>library-only</strong> package is the right model — mathlib and QOU
+are libraries, and an exe-coupled package behaves differently (there,
+deleting traces was still a no-op, which is how a first pass mis-concluded
+that traces do not matter):</p>
+<table>
+<thead>
+<tr>
+<th>restored content (lib-only)</th>
+<th><code>lake build</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib</code> + <code>ir</code>, everything</td>
+<td><strong>no-op</strong></td>
+</tr>
+<tr>
+<td><code>lib</code> + <code>ir</code>, <code>.trace</code> deleted</td>
+<td>REBUILT ← <code>.trace</code> <strong>required</strong></td>
+</tr>
+<tr>
+<td><code>lib</code> + <code>ir</code>, <code>.hash</code> deleted</td>
+<td>no-op — <code>.hash</code> not needed</td>
+</tr>
+<tr>
+<td><code>lib</code> + <code>ir/*.setup.json</code>, no <code>ir/*.c</code></td>
+<td>REBUILT ← <code>ir/*.c</code> <strong>required</strong></td>
+</tr>
+<tr>
+<td><code>lib</code> only, no <code>ir/</code></td>
+<td>REBUILT</td>
+</tr>
+<tr>
+<td><code>lib</code> only, olean+ilean (the old seeder)</td>
+<td>REBUILT</td>
+</tr>
+</tbody>
+</table>
+<p>Minimal honoured set: <strong><code>.olean</code>, <code>.ilean</code>, <code>.trace</code>, <code>ir/*.c</code>,
+<code>ir/*.setup.json</code>.</strong> The <code>.trace</code> framing in <code>02kc</code> is correct but incomplete —
+each module job records three outputs (<code>o</code>, <code>i</code>, <strong><code>c</code></strong>), so dropping the <code>ir/</code>
+C output invalidates the module just as dropping the trace does.</p>
+<h3>Where the fix went</h3>
+<p><strong>Not</strong> folio-assistant. <code>folio-assistant/scripts/lake-cache.sh</code> (<code>:520</code>) seeds
+with <code>tar czf - -C "$root" .lake</code> — the <strong>whole</strong> <code>.lake</code> tree — so it cannot
+miss an artifact class, and it already refuses to seed below 90% trace
+coverage. It is correct as written, and it is what
+<code>lake-cache-refresh.yml</code>:120–124 actually invokes.</p>
+<p>The defect was the qou-local legacy seeder <code>scripts/lean-olean-cache-seed.sh</code>,
+which hand-picks by extension. Fixed in this branch: <code>trace</code> added to the
+mathlib ext loop, <code>ir/{*.c,*.setup.json}</code> collected, package/paper <code>find</code>
+expressions widened (and their <code>-o</code> alternatives parenthesised — unparenthesised,
+<code>-type f</code> bound to the last <code>-name</code> only), plus a trace-coverage guard mirroring
+the service script's. Verified: <code>bash -n</code> clean; the guard refuses this
+container's 0%-trace tree; and the new set restores to a <strong>no-op</strong> end-to-end
+while the old set rebuilds.</p>
+<p><strong>Still open:</strong> the live branch itself is unchanged. Reseeding it needs a real
+<code>lake build</code> of mathlib at the pinned rev (30–60 min) — the guard now makes a
+bad reseed fail loudly instead of publishing silently-useless oleans, but it
+does not fix the already-published branch.</p>
+<p><strong>Not a gap — corrected.</strong> An earlier revision of this note called the restored
+tree's lack of sources (0 <code>.lean</code> outside <code>build/</code>, no <code>.git</code>, every package)
+a second defect. It is not: <code>folio-assistant/scripts/lake-cache.sh</code>'s header
+states the cache restores <em>prebuilt <code>.lake/</code> artifacts</em> only, and lake fetches
+package sources itself from the manifest. A restore is meant to overlay a tree
+where that fetch has already happened. Retracted so the next reader does not
+chase it.</p>
+<h2>Trap: <code>lake build QOU</code> PRUNES <code>lake-manifest.json</code> — do not commit it</h2>
+<p>Observed 2026-08-07 while running the reseed build. <code>lake build QOU</code> resolves
+only the <code>QOU</code> target's dependency cone, then <strong>rewrites</strong>
+<code>content/quantum-observable-universe/lean/lake-manifest.json</code> with the
+unvisited packages removed — here <code>doc-gen4</code>, <code>Cli</code>, <code>UnicodeBasic</code>,
+<code>BibtexQuery</code>, <code>MD4Lean</code> (11 insertions, <strong>51 deletions</strong> of pinned revisions).</p>
+<p>Committing that would drop the pins the blueprint / doc-gen4 workflows build
+from. It shows up as an innocuous single-file <code>M</code> in <code>git status</code> after any
+targeted build, so the stop-hook "commit your changes" prompt points the wrong
+way here. <strong>Revert it</strong> (<code>git checkout -- &#x3C;path></code>), do not commit, and re-check
+after a build finishes — lake may rewrite it again on completion.</p>
+<p>Build a superset target (or plain <code>lake build</code>) if the manifest must stay
+intact.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [B] "premise no longer holds; recommend closure" (reseed 3068be7b 2026-08-07) | previously stalled; last update 2026-08-07</p>
+
+</section>
+</body>
+</html>

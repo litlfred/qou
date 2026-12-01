@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s8gi",
+  "dcterms:title": "Takata A-polynomial for twist knots (0401068v1): A-poly from Masbaum recurrences — bridge to geometric rho_inf face",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T22:17:25Z",
+  "dcterms:modified": "2026-11-29T10:23:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../c7vs/",
+    "dcterms:identifier": "c7vs",
+    "dcterms:title": "EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s8gi--takata-a-polynomial-for-twist-knots-0401068v1-a-po.md"
+  },
+  "dcterms:description": "## Fresh-look gap-feed (2026-07-19, see qou-do3a)\nTakata gives the EXPLICIT twist-knot recursion → A-polynomial (5₂ order-3, 6₁ order-4) via qMultisum on Masbaum's summand. Template for deriving the binding kernel R(q,x) depth (qou-6poy) and the q_0←A-polynomial Subgoal-2 geometric route. The 2→3 order jump = the bar-odd (chiral) locus.\n\n## Round 72 Progress (`litlfred/qou#8252`)\n- **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/FigureEightAPolyPeriodAndTakataHolonomicBrick.lean` (`takata_twist_knot_recurrence_order_jump_and_chiral_defect`)\n- **Summary**: Proved Takata twist-knot recurrence order jump `r(1) = 2 -> r(2) = 3`, unit step `r(p + 1) - r(p) = 1`, and cubic chiral reciprocity defect factorization `(c2 - c1) * L * (L - 1) != 0`.\n- **80-dps Probe & Witness**: `computations/probes/figure_eight_a_poly_period_and_takata_holonomic_brick_probe.py` -> `computations/probes/figure-eight-a-poly-period-and-takata-holonomic-brick.witness.json` (`scriptCommitSha: 5c4e30462ed53f77f251c4ddf47409b4459308ef`, PR head `f6277d470f462db4f8fd3f013f12ae4b9781d94b`)\n- **PR**: https://github.com/litlfred/qou/pull/8252 (`status: in-progress` pending merge)\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change. The latest note above points at batch PR #8252, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: RESCOPE.** RESCOPE. Drop the \"q₀ ← A-polynomial Subgoal-2 geometric route\" half (forever-gated 2026-08-02). The twist-knot recurrence orders (Takata: 5₂ order 3, 6₁ order 4) are formal mathematics and APPLY. The \"binding kernel R(q,x)\" consumer (qou-6poy) should be re-checked against Ruling A before any binding claim is drawn from it.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

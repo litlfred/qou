@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity (mlnr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "mlnr",
+  "dcterms:title": "Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-06T11:10:00Z",
+  "dcterms:modified": "2026-10-04T15:46:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mlnr--epic-milnor-exposition-drain-whole-paper.md"
+  },
+  "dcterms:description": "Owner directive: \"do all chapters\" — bring every narrative `.md` block up to\nthe Milnor exposition standard (`expo-milnor-clarity`, hallmarks H1–H8) across\nthe whole quantum-observable-universe paper, then keep going to completion.\n\n## Mechanism\n- Per-chapter (≤22-block batches) `Workflow` audit→resolve swarm; script\n  `scratchpad/milnor-drain.js` (persisted). ONE workflow live at a time; NO\n  branch switch while a drain workflow runs (branch-contamination rule).\n- POSTURE = MERGE-AS-YOU-GO: run → HARD guard-check (revert any .md >200-line\n  delta OR .ts edit OR diagram/eqn deletion OR out-of-scope path) → commit →\n  validate → PR → Gemini+Copilot review → VERIFY-then-fix each review comment\n  (reviewers have misread table row-counts; decline+reply when wrong) → rebase\n  → merge (rebase). Batches ≤22 for session-usage-limit resilience.\n- Guards in the resolve prompt: NO-DELETE-MATH-CONTENT, NO-NEW-CLAIMS,\n  cross-block-consistency.\n\n## Sub-deliverables (done)\n- milnor-brevity QA param (companion to clarity): folio-assistant #46\n  (registry EXPO domain) + qou #3387 (§5B spec) — MERGED. Audit-only in the\n  autonomous drain; deletion pass is human-reviewed.\n- Excised appendix-atomic-mass-calculations (redundant to the recursive\n  knot-particle atlas): #3393 MERGED.\n\n## Progress (chapters MERGED, 10)\nmeasurement-observation #3334 · quantum-universes #3342 · organic-chemistry\n#3356 · small-group-A [introduction+gravity-spacetime+appendix-qvalues+\nappendix-nf-witnesses+appendix-knot-operations-archimedean] #3360 ·\nappendix-knot-operations #3373 · appendix-surreals-archimedean #3382 ·\nappendix-knot-periodic-table #3406 · appendix-transfer-matrices #3416+#3421 ·\n**q-geometric-langlands (50/50)** — landed 2026-07-06.\n\n## In progress\n*(none — see the correction below)*\n\n**CORRECTION 2026-08-07.** This bean said q-geometric-langlands was\n\"committed to `claude/milnor-drain-q-geometric-langlands`, awaiting PR and\nmerge\", and that stale line was being read as a gate on main. **It is not.\nThe work is already in main.** Verified by containment, not by inference:\n\n    git merge-base --is-ancestor <c> origin/main   →  IN MAIN\n\nfor all three of `2f102939ae` (witness regen), `a7b0178079` (the \"drained\n50/50\" bean mark) and `d2d8cd18a5` (the drain itself). The merge-base of\n`origin/main` and the branch **is the branch tip**, i.e. the branch is an\nancestor of main. It landed 2026-07-06 — a month before this correction —\nso no PR is needed and none should be opened.\n\nCaution for whoever measures this next: this repo is checked out **shallow**\n(`git rev-parse --is-shallow-repository` → true, 8 grafts). Before deepening,\n`git rev-list --count origin/main..<branch>` reported **17721 commits ahead /\n119 behind** and `git merge-base` returned empty — pure graft artifacts. Had\nthat been believed, the conclusion would have been a catastrophically\ndivergent branch rather than an already-merged one. Deepen first\n(`git fetch --deepen=3000 origin main <branch>`), then measure.\n\nNote also that the branch carries three commits **outside** the drain scope\n(Demazure/Wenzl Option-C evaluator, qou-mass Composite 4 + Toroidal Harmonic\nscaffolding). They are in main too; flagged only so the drain's scope is not\nmisread from the branch contents.\n\n## Remaining queue (≤22-block batches) — next up: climax-volume-mass\nclimax-volume-mass(62/3)\n· molecular-construction(73/4) · stochastic-mechanics(74/4) ·\nappendix-surreals(92/5) · fluid-dynamics(94/5) · braids-and-knots(103/5) ·\nlifting-and-descent(116/6) · mass-endomorphism(116/6) · brings-surface(161/8)\n· information-theory(165/8) · observations(249/12) · particle-interactions\n(268/13, yield borromean-quark) · predicted-spectra(279/13) ·\nquantum-observable-universes(309/15) · mass-theory(699/32, highest\noverreach-risk — tiny batches, careful review).\n\nSKIP: glossary / notation / index-of-definitions / amc (excised).\n\n## Ledger\nscratchpad/milnor-campaign.md (fuller state); this bean is the durable\ntop-level tracker.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/mlnr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mlnr--epic-milnor-exposition-drain-whole-paper.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/mlnr--epic-milnor-exposition-drain-whole-paper.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>mlnr</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-06T11:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:46:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner directive: "do all chapters" — bring every narrative <code>.md</code> block up to
+the Milnor exposition standard (<code>expo-milnor-clarity</code>, hallmarks H1–H8) across
+the whole quantum-observable-universe paper, then keep going to completion.</p>
+<h2>Mechanism</h2>
+<ul>
+<li>Per-chapter (≤22-block batches) <code>Workflow</code> audit→resolve swarm; script
+<code>scratchpad/milnor-drain.js</code> (persisted). ONE workflow live at a time; NO
+branch switch while a drain workflow runs (branch-contamination rule).</li>
+<li>POSTURE = MERGE-AS-YOU-GO: run → HARD guard-check (revert any .md >200-line
+delta OR .ts edit OR diagram/eqn deletion OR out-of-scope path) → commit →
+validate → PR → Gemini+Copilot review → VERIFY-then-fix each review comment
+(reviewers have misread table row-counts; decline+reply when wrong) → rebase
+→ merge (rebase). Batches ≤22 for session-usage-limit resilience.</li>
+<li>Guards in the resolve prompt: NO-DELETE-MATH-CONTENT, NO-NEW-CLAIMS,
+cross-block-consistency.</li>
+</ul>
+<h2>Sub-deliverables (done)</h2>
+<ul>
+<li>milnor-brevity QA param (companion to clarity): folio-assistant #46
+(registry EXPO domain) + qou #3387 (§5B spec) — MERGED. Audit-only in the
+autonomous drain; deletion pass is human-reviewed.</li>
+<li>Excised appendix-atomic-mass-calculations (redundant to the recursive
+knot-particle atlas): #3393 MERGED.</li>
+</ul>
+<h2>Progress (chapters MERGED, 10)</h2>
+<p>measurement-observation #3334 · quantum-universes #3342 · organic-chemistry
+#3356 · small-group-A [introduction+gravity-spacetime+appendix-qvalues+
+appendix-nf-witnesses+appendix-knot-operations-archimedean] #3360 ·
+appendix-knot-operations #3373 · appendix-surreals-archimedean #3382 ·
+appendix-knot-periodic-table #3406 · appendix-transfer-matrices #3416+#3421 ·
+<strong>q-geometric-langlands (50/50)</strong> — landed 2026-07-06.</p>
+<h2>In progress</h2>
+<p><em>(none — see the correction below)</em></p>
+<p><strong>CORRECTION 2026-08-07.</strong> This bean said q-geometric-langlands was
+"committed to <code>claude/milnor-drain-q-geometric-langlands</code>, awaiting PR and
+merge", and that stale line was being read as a gate on main. <strong>It is not.
+The work is already in main.</strong> Verified by containment, not by inference:</p>
+<pre><code>git merge-base --is-ancestor &#x3C;c> origin/main   →  IN MAIN
+</code></pre>
+<p>for all three of <code>2f102939ae</code> (witness regen), <code>a7b0178079</code> (the "drained
+50/50" bean mark) and <code>d2d8cd18a5</code> (the drain itself). The merge-base of
+<code>origin/main</code> and the branch <strong>is the branch tip</strong>, i.e. the branch is an
+ancestor of main. It landed 2026-07-06 — a month before this correction —
+so no PR is needed and none should be opened.</p>
+<p>Caution for whoever measures this next: this repo is checked out <strong>shallow</strong>
+(<code>git rev-parse --is-shallow-repository</code> → true, 8 grafts). Before deepening,
+<code>git rev-list --count origin/main..&#x3C;branch></code> reported <strong>17721 commits ahead /
+119 behind</strong> and <code>git merge-base</code> returned empty — pure graft artifacts. Had
+that been believed, the conclusion would have been a catastrophically
+divergent branch rather than an already-merged one. Deepen first
+(<code>git fetch --deepen=3000 origin main &#x3C;branch></code>), then measure.</p>
+<p>Note also that the branch carries three commits <strong>outside</strong> the drain scope
+(Demazure/Wenzl Option-C evaluator, qou-mass Composite 4 + Toroidal Harmonic
+scaffolding). They are in main too; flagged only so the drain's scope is not
+misread from the branch contents.</p>
+<h2>Remaining queue (≤22-block batches) — next up: climax-volume-mass</h2>
+<p>climax-volume-mass(62/3)
+· molecular-construction(73/4) · stochastic-mechanics(74/4) ·
+appendix-surreals(92/5) · fluid-dynamics(94/5) · braids-and-knots(103/5) ·
+lifting-and-descent(116/6) · mass-endomorphism(116/6) · brings-surface(161/8)
+· information-theory(165/8) · observations(249/12) · particle-interactions
+(268/13, yield borromean-quark) · predicted-spectra(279/13) ·
+quantum-observable-universes(309/15) · mass-theory(699/32, highest
+overreach-risk — tiny batches, careful review).</p>
+<p>SKIP: glossary / notation / index-of-definitions / amc (excised).</p>
+<h2>Ledger</h2>
+<p>scratchpad/milnor-campaign.md (fuller state); this bean is the durable
+top-level tracker.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-07-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity</p>
+
+</section>
+</body>
+</html>

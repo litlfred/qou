@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q0_FLIP 262 was ONE corrupted reference file, not a drainable tranche — restored + guarded (qou-qflp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qflp",
+  "dcterms:title": "Q0_FLIP 262 was ONE corrupted reference file, not a drainable tranche — restored + guarded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-19T17:50:00Z",
+  "dcterms:modified": "2026-10-04T15:11:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qflp--q0-flip-262-was-one-corrupted-reference-not-a-tranche.md"
+  },
+  "dcterms:description": "## What was asked vs what was there\n\nAsked to work the Q0_FLIP tranche, drain it, and spin up a medium swarm.\nTHE TRANCHE DOES NOT EXIST. Q0_FLIP 262 -> 0 by restoring one file.\n\n## Root cause\n\nThe muon pin is NOT a constant in the audit -- it is READ from\ncomputations/q-pinning-50-digit.witness.json via\nqou_substrate.witness._q0_value_for_anchor(\"muon\"). Commit 9a9c6b31c\n(\"sweep(tnjb): first 25 witnesses regenerated at the proton pin\") swept that\nreference along with 24 ordinary computation witnesses, replacing the muon\n50-digit constants with proton ones and flipping its q0Anchor muon -> proton.\nSo the muon lookup returned the PROTON value and every muon-tagged witness in\nthe corpus read as a flip.\n\nCATEGORY ERROR, not a migration step. Migrating a COMPUTATION witness\nmuon -> proton is legitimate under qou-1c4y (in-progress). Migrating the datum\nthat DEFINES what \"muon\" means deletes the vocabulary the q0Anchor field is\nwritten in. This file must keep the muon pin no matter how far the proton\nmigration proceeds.\n\n## Measured\n\n  reference as on main (proton) : Q0_FLIP 262, Q0_OK 392\n  reference restored (muon)     : Q0_FLIP   0, Q0_OK 654\n\nThe 262 move WHOLESALE into Q0_OK (654-392=262) -- not a mixed bag with real\ndefects hiding inside. Every one a false positive.\n\n## Why it mattered more than an ordinary false positive\n\nEvery sampled flagged witness DECLARES muon AND CARRIES the muon value:\ninternally consistent, correct as written. Draining them to green the gate\nwould have rewritten 262 CORRECT witnesses to the wrong q0 -- the exact corpus\ncorruption the gate exists to prevent, performed in the gate's name. Concrete\ncase behind AGENTS.md's \"never make a red run green ... fix at the producer\".\n\n## Done\n\n1. Restored the reference to its pre-sweep muon state.\n2. GUARD in computations/audits/q0_anchor_consistency_audit.py:\n   reference_integrity() runs BEFORE classification, reports one loud line\n   instead of hundreds of derived rows, and --strict exits 1 on a corrupt\n   reference even when Q0_FLIP would be 0. The message says explicitly: do NOT\n   drain the flips.\n3. Probe computations/probes/q0_anchor_flip_false_positive_probe.py, 5/5 --\n   measures the audit under BOTH states of the reference rather than asserting.\n4. Audit doc docs/audits/2026-08-19-q0-anchor-flip-262-false-positives.md.\n\n## NEXT STEP\n\n1. TELL qou-1c4y TO EXCLUDE THE REFERENCE. The migration is in-progress and will\n   re-sweep this file otherwise. The guard now catches it, but an exclusion is\n   the real fix. Coordinate with whoever owns that sweep.\n2. THE REAL DRAINABLE TRANCHE, if one is wanted, is Q0_ANCHOR_MISSING = 1905 --\n   witnesses with no anchor declared at all. That IS large and swarm-shaped, but\n   it is NOT mechanical: each needs its producer inspected to learn which pin it\n   actually used, and AGENTS.md rule 4 says the muon->proton mass migration\n   needs scoped sign-off before it runs. Do not start it unprompted.\n3. Do NOT re-open the 262. They are correct as written.\n\n## Classification arm (2026-08-19, after \"why did you not swarm?\")\n\nSwarm spun: 13 read-only agents over the 889 file-locally-clean producers\n(10 shards) + 2 adversarial spot-checks + 1 residue triage. Running.\n\nMechanical cross-check, run in parallel, is done and is the stronger result:\n\n1. **The answer is dominated by the infra exclusion list.** Same 889\n   producers, \"reaches no q₀\" went **173 → 562 → 722** as two artifacts were\n   removed: `qou_substrate/witness.py` (knows both pins because it *stamps*\n   the field; every producer imports it — 400 spurious straddles) and\n   **docstring** matches (`_precision.py` has no q₀ at all, its docstring\n   mentions `wedderburn_jones_markov` — 195 of 198 muon reaches).\n2. **245 of the 1905 already carry their pin in payload** under ad-hoc keys\n   (`q0`, `q_0_50dps`, `q_proton`, …). Labelling them is transcription — no\n   producer analysis, no re-run, no numerical change. Plus **25** carrying\n   BOTH prefixes: deliberate cross-anchor comparisons, EXCLUDE per the\n   2026-08-08 owner ruling in `qou-pin2`.\n3. New read-only audit `computations/audits/q0_anchor_payload_recovery.py`,\n   population matched byte-identically to the consistency audit (1905 exactly).\n\n**Corrected my own figures once**: first reported 305 of 330, which mixed two\npopulations (the scan walked `_deprecated` + `AUDIT_SUFFIXES`, the label came\nfrom the audit that skips both). 245 / 25 / 1635 are the figures.\n\n**I duplicated existing infra before grepping for it.** `q0_producer_pin_classifier.py`\n(AST-based, `if __name__` exclusion, BOTH detection) already existed and is\nbetter than the regex I wrote. Its *population* is disjoint from mine — it\ncompares code against a **recorded** pin, so it cannot speak about the 1905 —\nbut I should have found it first and reused `classify()` from the start, which\nis what the corpus-grep checklist is for.\n\n## 2026-08-23 — superseded on main; the swarm overturned my method\n\n**#5324's fix is redundant.** `main` landed the restore (`2e4745448`), the\ndiagnosis + guard (`7ddaeab36`, bean `qou-cezp`), and a `comparison` anchor\n(`31d1bdf6e`) while this branch was open. Branch rebuilt on main carrying only\nadditive work; the duplicate commits are dropped, not defended.\n\n**The swarm measured my mechanical classifier at 37 % FALSE-`independent`** —\n130 of 352, in the dangerous direction. 443 of 889 adjudicated (8 of 13 agents\nhit a weekly limit; it has since reset, 446 remain). Dominant blind routes:\na literal in the producer's own file (72) and **reading a q₀-bearing witness\nJSON by path (49)** — the second is structural: an import graph cannot see it,\nat any depth. **Do not quote the 722.** ~55 % independent ⇒ ~490 of 889, and\nthat is an extrapolation from a sample.\n\n**Real defect found and fixed:** `q0_producer_pin_classifier.classify()` tested\nonly the muon literal — no proton branch existed. 137 producers carry a live\nproton literal; 53 classified `none`, which its docstring calls \"purely\nsymbolic\". Fix moves proton 37→42, none 25→20, muon disagreements 7→5.\n\n**Two corrections to my own payload scan**, opposite directions: population\nmismatch (over-count, mixed `_deprecated`/`AUDIT_SUFFIXES` into a count labelled\nwith the audit's population) and a 12-digit muon prefix (under-count — the\ncorpus has two muon values agreeing to 11 digits; recoverable muon read 93 when\nit is 179). Final: 326 recoverable / 40 `comparison` / 1558 open, of 1924.\n\n## 2026-08-23 (evening) — swarm complete: 887/889, and each fix is quantified\n\n| method | proposes independent | false | rate |\n|---|---|---|---|\n| A import-cone as first reported | 720 | 285 | **39.6 %** |\n| B + proton-literal + artifact-resolution | 588 | 159 | 27.0 % |\n| C + witness-read data-flow detector | 495 | **82** | **16.6 %** |\n\nGround truth 460 independent / 420 dependent / 7 undetermined. **71 % of the\nfalse `independent` calls removed.** The 37 % I extrapolated from 443 held\n(true 39.6 %) — but it could have been wrong, and finishing was the only way\nto know. **The 722 is retired; do not quote it.**\n\nThree defects fixed, all measured:\n1. `classify()` had **no proton branch** — 137 producers carry a live proton\n   literal, 53 read as `none` (\"purely symbolic\"). Route d: 136 → 41.\n2. `MUON_ARTIFACTS` **asserted a pin that changed underneath it** —\n   `y-lambda-at-q0` went proton in the convention-D cascade; 57 producers name\n   it, 37 verdicts change, incl. `wedderburn_jones_markov` itself. Mirror of\n   (1) and worse: asserts a wrong pin rather than missing one.\n3. New **data-flow detector** for the filesystem route: 542 direct + 239 via an\n   imported module. Route b: 97 → 26.\n\nPlus `Q0_AMBIGUOUS_NO_REASON` (17 of 18 lack a reason; the 1 that has one is\nmislabelled by it) and the straddle split (53 → 29 protected + 24 actionable).\n\n**The recurring lesson, four times over:** every headline number in this arc was\nan artifact first — 400 (`witness.py` stamps the field), 195 (`_precision.py`\ndocstring), 1117 (`q_parameter` IS the accessor), 53 (deliberate comparisons).\nA shared module's q₀ knowledge is infrastructure for its importers, not\nevidence about them. And the fix for one artifact CAUSED the route-b blind spot:\ndiscounting string constants as prose also discounted a filename.\n\n**Open:** 82 known-false in C (d=41, b=26, f=9); the 326 transcribable\nwitnesses (mutation, needs sign-off); the AGENTS.md `y_lambda_at` \"muon-built\ncache\" description vs the proton file on disk.\n\n## 2026-08-23 (late) — \"do all\": the remaining items, done\n\n**Verified first**: main's `q-pinning-50-digit.witness.json` holds **muon**\n(so main's own retraction `2b370512b` is consistent with this work), and\n`y-lambda-at-q0.witness.json` still carries proton — the `MUON_ARTIFACTS` fix\nstands. Both branches rebased onto main (+213) and re-verified: `lean`-direct\nexit 0 sorry-free, probe 29/29, all blocking precision gates green.\n\n**Fixed the 7 off-pin fallbacks.** Each carried `Q0 = 1.1099780333553254` in an\n`except` handler — 506 ppb from muon, 495 from proton, ~44× the μ–p tension —\nsubstituted silently on any import hiccup. Now raise. Verified both ways: scan\nreports 0, and the live accessor returns `1.1099785827513808`, so the removed\nfallback differed from the real value by 495 ppb.\n`hbond_categorical_action.py` had commented its literal \"documented substrate\nq₀ (proton-anchor pin)\" — false by 495 ppb.\n\n**Extended `q0_hardcoded_pin_audit` with OFF_PIN.** Its population was a grep of\nthe two pin literals, so a file carrying only an off-pin value was never in\nscope — **the third audit with that blind spot**. 18 files found (excluding\n`computations/audits/`, since a detector necessarily contains what it hunts).\n\n**Fixed a guard that could never succeed, over a typo'd pin.**\n`phase1c_proton_h3_symbolic_decomposition.py:219`, three defects in one line:\n`dir()` returns LOCALS and the line is inside `main()`; `Q_50_DIGIT_STR` is\nimported *after* `main()`, so the guard was **always False** and the fallback\n**always** taken; and that fallback is a **digit-transposed** muon pin\n(`1.10977…` for `1.10997…`), 0.018 % off ≈ **15,600× the μ–p tension**. Scoped\nhonestly — it sits under `if diff != 0`, so it is a rarely-executed path.\n\n**Left as a reported class (not swept):** 17 remaining off-pin literals, mostly\nlegacy (`1.1097090249` ×4, `1.10970000000` ×3, `1.10997861` ×2). Each needs a\njudgement on whether it is a deliberate legacy comparison.\n\n**Still owner-gated:** the AGENTS.md `y_lambda_at` \"muon-built cache\" text vs\nthe proton file on disk; the 326 transcribable witnesses (a mutation).\n\n## 2026-08-23 (night) — four directed tasks\n\n**1. The 17 off-pin literals, adjudicated.** 3 leave (documented `STALE_Q0`;\na `is_f64_padded=True` test fixture; a bisection bracket). 7 archival, now\nannotated — the `option_e_v5..v9` family IS the v1..v9 record\n`docs/coordination/option-e.md` tracks, and `option_e_probe1` exists to show\nthe published 0.11 % was obtained at that stale q₀; re-pinning would delete its\nsubject. 7 migrated, the sharpest being `Q_PROTON = \"1.10997861\"` commented\n\"proton-pinned spot value\" but **+24.5 ppb** off — two probes reported the μ–p\ngap as **+13.0 ppb** when it is **−11.5 ppb**, wrong in sign and magnitude, in\nprobes whose subject is that tension.\n\n**2. AGENTS.md `y_lambda_at`: evidence assembled, decision left open.** All\nthree claims false — the accessor's live body reads no file (cache path is\n`_..._CONVENTION_C_HISTORICAL`, \"DEAD\"), the cache is **proton** not muon-built,\nand it holds convention **D** not C (which also makes\n`wedderburn_jones_markov`'s own docstring stale). Two producers load it\ndirectly and get D-at-proton, correct. Doc:\n`docs/audits/2026-08-23-y-lambda-cache-agents-md-staleness.md`, three costed\noptions, recommendation = rewrite as a closed case.\n\n**3. The 326 → 229 labelled.** `Q0_ANCHOR_MISSING` 1880 → 1651, `Q0_FLIP` 0,\n`--strict` exit 0.\n\n> **I GOT THIS WRONG FIRST.** Applied 307, grepped `Q0_` with `head -12`, and\n> `Q0_FLIP` is the **13th line** — I truncated my own verification and reported\n> \"zero flips\" over **76 real ones**. The gate caught it. Causes: 74 carry the\n> **superseded** muon value (the 11-digit detection prefix matches both muon\n> values by design; the audit's 14-digit one does not, and `muon` NAMES the\n> current value), and 4 grabbed **prose** containing a prefix. Both guards are\n> now in the script with the measurement, and the report counts what an applier\n> will ACCEPT (78 fewer) rather than what merely carries a pin.\n\n**4. `float(q_at())` excised in all five.** `q_at()` already returns `mpf` at\n50 dps, so the cast was a pure downgrade buying nothing — four of the five use\nno `math`/`numpy` at all. `hbond_vdw_sdp` split two ways: `eigvalsh` → `mp.eigsy`\n(its PSD test compares to `-1e-9`, at the float64 noise floor), scipy LP kept\nand documented. Raw float64 in that witness **36 → 16**.\n\n**NEW CLASS, needs an owner read:** the **74 superseded-muon witnesses** —\ncomputed at a value that is neither canonical pin.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: b89969ad1d swarm complete 887/889 + 4d82572eb5; body flags 74 superseded-muon witnesses as NEW class (re-file under 1c4y); previously stalled (last activity 2026-08-24); 3 main commits"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qflp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Q0_FLIP 262 was ONE corrupted reference file, not a drainable tranche — restored + guarded</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qflp--q0-flip-262-was-one-corrupted-reference-not-a-tranche.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qflp--q0-flip-262-was-one-corrupted-reference-not-a-tranche.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qflp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T17:50:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:11:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was asked vs what was there</h2>
+<p>Asked to work the Q0_FLIP tranche, drain it, and spin up a medium swarm.
+THE TRANCHE DOES NOT EXIST. Q0_FLIP 262 -> 0 by restoring one file.</p>
+<h2>Root cause</h2>
+<p>The muon pin is NOT a constant in the audit -- it is READ from
+computations/q-pinning-50-digit.witness.json via
+qou_substrate.witness._q0_value_for_anchor("muon"). Commit 9a9c6b31c
+("sweep(tnjb): first 25 witnesses regenerated at the proton pin") swept that
+reference along with 24 ordinary computation witnesses, replacing the muon
+50-digit constants with proton ones and flipping its q0Anchor muon -> proton.
+So the muon lookup returned the PROTON value and every muon-tagged witness in
+the corpus read as a flip.</p>
+<p>CATEGORY ERROR, not a migration step. Migrating a COMPUTATION witness
+muon -> proton is legitimate under qou-1c4y (in-progress). Migrating the datum
+that DEFINES what "muon" means deletes the vocabulary the q0Anchor field is
+written in. This file must keep the muon pin no matter how far the proton
+migration proceeds.</p>
+<h2>Measured</h2>
+<p>reference as on main (proton) : Q0_FLIP 262, Q0_OK 392
+reference restored (muon)     : Q0_FLIP   0, Q0_OK 654</p>
+<p>The 262 move WHOLESALE into Q0_OK (654-392=262) -- not a mixed bag with real
+defects hiding inside. Every one a false positive.</p>
+<h2>Why it mattered more than an ordinary false positive</h2>
+<p>Every sampled flagged witness DECLARES muon AND CARRIES the muon value:
+internally consistent, correct as written. Draining them to green the gate
+would have rewritten 262 CORRECT witnesses to the wrong q0 -- the exact corpus
+corruption the gate exists to prevent, performed in the gate's name. Concrete
+case behind AGENTS.md's "never make a red run green ... fix at the producer".</p>
+<h2>Done</h2>
+<ol>
+<li>Restored the reference to its pre-sweep muon state.</li>
+<li>GUARD in computations/audits/q0_anchor_consistency_audit.py:
+reference_integrity() runs BEFORE classification, reports one loud line
+instead of hundreds of derived rows, and --strict exits 1 on a corrupt
+reference even when Q0_FLIP would be 0. The message says explicitly: do NOT
+drain the flips.</li>
+<li>Probe computations/probes/q0_anchor_flip_false_positive_probe.py, 5/5 --
+measures the audit under BOTH states of the reference rather than asserting.</li>
+<li>Audit doc docs/audits/2026-08-19-q0-anchor-flip-262-false-positives.md.</li>
+</ol>
+<h2>NEXT STEP</h2>
+<ol>
+<li>TELL qou-1c4y TO EXCLUDE THE REFERENCE. The migration is in-progress and will
+re-sweep this file otherwise. The guard now catches it, but an exclusion is
+the real fix. Coordinate with whoever owns that sweep.</li>
+<li>THE REAL DRAINABLE TRANCHE, if one is wanted, is Q0_ANCHOR_MISSING = 1905 --
+witnesses with no anchor declared at all. That IS large and swarm-shaped, but
+it is NOT mechanical: each needs its producer inspected to learn which pin it
+actually used, and AGENTS.md rule 4 says the muon->proton mass migration
+needs scoped sign-off before it runs. Do not start it unprompted.</li>
+<li>Do NOT re-open the 262. They are correct as written.</li>
+</ol>
+<h2>Classification arm (2026-08-19, after "why did you not swarm?")</h2>
+<p>Swarm spun: 13 read-only agents over the 889 file-locally-clean producers
+(10 shards) + 2 adversarial spot-checks + 1 residue triage. Running.</p>
+<p>Mechanical cross-check, run in parallel, is done and is the stronger result:</p>
+<ol>
+<li><strong>The answer is dominated by the infra exclusion list.</strong> Same 889
+producers, "reaches no q₀" went <strong>173 → 562 → 722</strong> as two artifacts were
+removed: <code>qou_substrate/witness.py</code> (knows both pins because it <em>stamps</em>
+the field; every producer imports it — 400 spurious straddles) and
+<strong>docstring</strong> matches (<code>_precision.py</code> has no q₀ at all, its docstring
+mentions <code>wedderburn_jones_markov</code> — 195 of 198 muon reaches).</li>
+<li><strong>245 of the 1905 already carry their pin in payload</strong> under ad-hoc keys
+(<code>q0</code>, <code>q_0_50dps</code>, <code>q_proton</code>, …). Labelling them is transcription — no
+producer analysis, no re-run, no numerical change. Plus <strong>25</strong> carrying
+BOTH prefixes: deliberate cross-anchor comparisons, EXCLUDE per the
+2026-08-08 owner ruling in <code>qou-pin2</code>.</li>
+<li>New read-only audit <code>computations/audits/q0_anchor_payload_recovery.py</code>,
+population matched byte-identically to the consistency audit (1905 exactly).</li>
+</ol>
+<p><strong>Corrected my own figures once</strong>: first reported 305 of 330, which mixed two
+populations (the scan walked <code>_deprecated</code> + <code>AUDIT_SUFFIXES</code>, the label came
+from the audit that skips both). 245 / 25 / 1635 are the figures.</p>
+<p><strong>I duplicated existing infra before grepping for it.</strong> <code>q0_producer_pin_classifier.py</code>
+(AST-based, <code>if __name__</code> exclusion, BOTH detection) already existed and is
+better than the regex I wrote. Its <em>population</em> is disjoint from mine — it
+compares code against a <strong>recorded</strong> pin, so it cannot speak about the 1905 —
+but I should have found it first and reused <code>classify()</code> from the start, which
+is what the corpus-grep checklist is for.</p>
+<h2>2026-08-23 — superseded on main; the swarm overturned my method</h2>
+<p><strong>#5324's fix is redundant.</strong> <code>main</code> landed the restore (<code>2e4745448</code>), the
+diagnosis + guard (<code>7ddaeab36</code>, bean <code>qou-cezp</code>), and a <code>comparison</code> anchor
+(<code>31d1bdf6e</code>) while this branch was open. Branch rebuilt on main carrying only
+additive work; the duplicate commits are dropped, not defended.</p>
+<p><strong>The swarm measured my mechanical classifier at 37 % FALSE-<code>independent</code></strong> —
+130 of 352, in the dangerous direction. 443 of 889 adjudicated (8 of 13 agents
+hit a weekly limit; it has since reset, 446 remain). Dominant blind routes:
+a literal in the producer's own file (72) and <strong>reading a q₀-bearing witness
+JSON by path (49)</strong> — the second is structural: an import graph cannot see it,
+at any depth. <strong>Do not quote the 722.</strong> ~55 % independent ⇒ ~490 of 889, and
+that is an extrapolation from a sample.</p>
+<p><strong>Real defect found and fixed:</strong> <code>q0_producer_pin_classifier.classify()</code> tested
+only the muon literal — no proton branch existed. 137 producers carry a live
+proton literal; 53 classified <code>none</code>, which its docstring calls "purely
+symbolic". Fix moves proton 37→42, none 25→20, muon disagreements 7→5.</p>
+<p><strong>Two corrections to my own payload scan</strong>, opposite directions: population
+mismatch (over-count, mixed <code>_deprecated</code>/<code>AUDIT_SUFFIXES</code> into a count labelled
+with the audit's population) and a 12-digit muon prefix (under-count — the
+corpus has two muon values agreeing to 11 digits; recoverable muon read 93 when
+it is 179). Final: 326 recoverable / 40 <code>comparison</code> / 1558 open, of 1924.</p>
+<h2>2026-08-23 (evening) — swarm complete: 887/889, and each fix is quantified</h2>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>proposes independent</th>
+<th>false</th>
+<th>rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A import-cone as first reported</td>
+<td>720</td>
+<td>285</td>
+<td><strong>39.6 %</strong></td>
+</tr>
+<tr>
+<td>B + proton-literal + artifact-resolution</td>
+<td>588</td>
+<td>159</td>
+<td>27.0 %</td>
+</tr>
+<tr>
+<td>C + witness-read data-flow detector</td>
+<td>495</td>
+<td><strong>82</strong></td>
+<td><strong>16.6 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ground truth 460 independent / 420 dependent / 7 undetermined. <strong>71 % of the
+false <code>independent</code> calls removed.</strong> The 37 % I extrapolated from 443 held
+(true 39.6 %) — but it could have been wrong, and finishing was the only way
+to know. <strong>The 722 is retired; do not quote it.</strong></p>
+<p>Three defects fixed, all measured:</p>
+<ol>
+<li><code>classify()</code> had <strong>no proton branch</strong> — 137 producers carry a live proton
+literal, 53 read as <code>none</code> ("purely symbolic"). Route d: 136 → 41.</li>
+<li><code>MUON_ARTIFACTS</code> <strong>asserted a pin that changed underneath it</strong> —
+<code>y-lambda-at-q0</code> went proton in the convention-D cascade; 57 producers name
+it, 37 verdicts change, incl. <code>wedderburn_jones_markov</code> itself. Mirror of
+(1) and worse: asserts a wrong pin rather than missing one.</li>
+<li>New <strong>data-flow detector</strong> for the filesystem route: 542 direct + 239 via an
+imported module. Route b: 97 → 26.</li>
+</ol>
+<p>Plus <code>Q0_AMBIGUOUS_NO_REASON</code> (17 of 18 lack a reason; the 1 that has one is
+mislabelled by it) and the straddle split (53 → 29 protected + 24 actionable).</p>
+<p><strong>The recurring lesson, four times over:</strong> every headline number in this arc was
+an artifact first — 400 (<code>witness.py</code> stamps the field), 195 (<code>_precision.py</code>
+docstring), 1117 (<code>q_parameter</code> IS the accessor), 53 (deliberate comparisons).
+A shared module's q₀ knowledge is infrastructure for its importers, not
+evidence about them. And the fix for one artifact CAUSED the route-b blind spot:
+discounting string constants as prose also discounted a filename.</p>
+<p><strong>Open:</strong> 82 known-false in C (d=41, b=26, f=9); the 326 transcribable
+witnesses (mutation, needs sign-off); the AGENTS.md <code>y_lambda_at</code> "muon-built
+cache" description vs the proton file on disk.</p>
+<h2>2026-08-23 (late) — "do all": the remaining items, done</h2>
+<p><strong>Verified first</strong>: main's <code>q-pinning-50-digit.witness.json</code> holds <strong>muon</strong>
+(so main's own retraction <code>2b370512b</code> is consistent with this work), and
+<code>y-lambda-at-q0.witness.json</code> still carries proton — the <code>MUON_ARTIFACTS</code> fix
+stands. Both branches rebased onto main (+213) and re-verified: <code>lean</code>-direct
+exit 0 sorry-free, probe 29/29, all blocking precision gates green.</p>
+<p><strong>Fixed the 7 off-pin fallbacks.</strong> Each carried <code>Q0 = 1.1099780333553254</code> in an
+<code>except</code> handler — 506 ppb from muon, 495 from proton, ~44× the μ–p tension —
+substituted silently on any import hiccup. Now raise. Verified both ways: scan
+reports 0, and the live accessor returns <code>1.1099785827513808</code>, so the removed
+fallback differed from the real value by 495 ppb.
+<code>hbond_categorical_action.py</code> had commented its literal "documented substrate
+q₀ (proton-anchor pin)" — false by 495 ppb.</p>
+<p><strong>Extended <code>q0_hardcoded_pin_audit</code> with OFF_PIN.</strong> Its population was a grep of
+the two pin literals, so a file carrying only an off-pin value was never in
+scope — <strong>the third audit with that blind spot</strong>. 18 files found (excluding
+<code>computations/audits/</code>, since a detector necessarily contains what it hunts).</p>
+<p><strong>Fixed a guard that could never succeed, over a typo'd pin.</strong>
+<code>phase1c_proton_h3_symbolic_decomposition.py:219</code>, three defects in one line:
+<code>dir()</code> returns LOCALS and the line is inside <code>main()</code>; <code>Q_50_DIGIT_STR</code> is
+imported <em>after</em> <code>main()</code>, so the guard was <strong>always False</strong> and the fallback
+<strong>always</strong> taken; and that fallback is a <strong>digit-transposed</strong> muon pin
+(<code>1.10977…</code> for <code>1.10997…</code>), 0.018 % off ≈ <strong>15,600× the μ–p tension</strong>. Scoped
+honestly — it sits under <code>if diff != 0</code>, so it is a rarely-executed path.</p>
+<p><strong>Left as a reported class (not swept):</strong> 17 remaining off-pin literals, mostly
+legacy (<code>1.1097090249</code> ×4, <code>1.10970000000</code> ×3, <code>1.10997861</code> ×2). Each needs a
+judgement on whether it is a deliberate legacy comparison.</p>
+<p><strong>Still owner-gated:</strong> the AGENTS.md <code>y_lambda_at</code> "muon-built cache" text vs
+the proton file on disk; the 326 transcribable witnesses (a mutation).</p>
+<h2>2026-08-23 (night) — four directed tasks</h2>
+<p><strong>1. The 17 off-pin literals, adjudicated.</strong> 3 leave (documented <code>STALE_Q0</code>;
+a <code>is_f64_padded=True</code> test fixture; a bisection bracket). 7 archival, now
+annotated — the <code>option_e_v5..v9</code> family IS the v1..v9 record
+<code>docs/coordination/option-e.md</code> tracks, and <code>option_e_probe1</code> exists to show
+the published 0.11 % was obtained at that stale q₀; re-pinning would delete its
+subject. 7 migrated, the sharpest being <code>Q_PROTON = "1.10997861"</code> commented
+"proton-pinned spot value" but <strong>+24.5 ppb</strong> off — two probes reported the μ–p
+gap as <strong>+13.0 ppb</strong> when it is <strong>−11.5 ppb</strong>, wrong in sign and magnitude, in
+probes whose subject is that tension.</p>
+<p><strong>2. AGENTS.md <code>y_lambda_at</code>: evidence assembled, decision left open.</strong> All
+three claims false — the accessor's live body reads no file (cache path is
+<code>_..._CONVENTION_C_HISTORICAL</code>, "DEAD"), the cache is <strong>proton</strong> not muon-built,
+and it holds convention <strong>D</strong> not C (which also makes
+<code>wedderburn_jones_markov</code>'s own docstring stale). Two producers load it
+directly and get D-at-proton, correct. Doc:
+<code>docs/audits/2026-08-23-y-lambda-cache-agents-md-staleness.md</code>, three costed
+options, recommendation = rewrite as a closed case.</p>
+<p><strong>3. The 326 → 229 labelled.</strong> <code>Q0_ANCHOR_MISSING</code> 1880 → 1651, <code>Q0_FLIP</code> 0,
+<code>--strict</code> exit 0.</p>
+<blockquote>
+<p><strong>I GOT THIS WRONG FIRST.</strong> Applied 307, grepped <code>Q0_</code> with <code>head -12</code>, and
+<code>Q0_FLIP</code> is the <strong>13th line</strong> — I truncated my own verification and reported
+"zero flips" over <strong>76 real ones</strong>. The gate caught it. Causes: 74 carry the
+<strong>superseded</strong> muon value (the 11-digit detection prefix matches both muon
+values by design; the audit's 14-digit one does not, and <code>muon</code> NAMES the
+current value), and 4 grabbed <strong>prose</strong> containing a prefix. Both guards are
+now in the script with the measurement, and the report counts what an applier
+will ACCEPT (78 fewer) rather than what merely carries a pin.</p>
+</blockquote>
+<p><strong>4. <code>float(q_at())</code> excised in all five.</strong> <code>q_at()</code> already returns <code>mpf</code> at
+50 dps, so the cast was a pure downgrade buying nothing — four of the five use
+no <code>math</code>/<code>numpy</code> at all. <code>hbond_vdw_sdp</code> split two ways: <code>eigvalsh</code> → <code>mp.eigsy</code>
+(its PSD test compares to <code>-1e-9</code>, at the float64 noise floor), scipy LP kept
+and documented. Raw float64 in that witness <strong>36 → 16</strong>.</p>
+<p><strong>NEW CLASS, needs an owner read:</strong> the <strong>74 superseded-muon witnesses</strong> —
+computed at a value that is neither canonical pin.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: b89969ad1d swarm complete 887/889 + 4d82572eb5; body flags 74 superseded-muon witnesses as NEW class (re-file under 1c4y); previously stalled (last activity 2026-08-24); 3 main commits</p>
+
+</section>
+</body>
+</html>

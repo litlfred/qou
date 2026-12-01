@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume (qou-b84o)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b84o",
+  "dcterms:title": "GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T04:01:44Z",
+  "dcterms:modified": "2026-11-29T10:25:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b84o--gap-d-vol5-2-is-blocked-on-a-missing-definition-of.md"
+  },
+  "dcterms:description": "## The gap is a DEFINITION, not a proof\n\n`QOU/Archimedean/BlochWignerLobachevsky.FiveTwoTriangulation` is the last\nnon-analytic input to `FiveTwoOhtsukiBridge.volume_conjecture_five_two_cLiTwoExt`.\nIts three fields are:\n\n    shape_im_pos    : 0 < shape.im\n    shape_root      : fiveTwoSaddleCubic shape = 0\n    vol_eq_three_D  : vol = 3 * BlochWigner_lob shape\n\nThe first two are **already theorems** (`conj_inv_is_five_two_shape`), and as of\n2026-08-31 the shape they need is proved to exist (`exists_isOhtsukiShape`). The\nthird *defines* `vol`. So the class is **satisfiable at a derived `vol`** — the\nprobe typechecks (recorded on the class docstring and in bean `qou-6x46`), and it\nis deliberately not committed as an instance.\n\n**That is the whole point.** There is no proposition left to prove here. What is\nmissing is a formal object for `vol` to *be*: \"the hyperbolic volume of the `5₂`\nknot complement\". Until such an object exists, `vol` is a free real parameter and\nthe class only says how the corpus chooses to pin it.\n\n## What that object would require, measured against Mathlib at rev `f897ebcf`\n\nChecked 2026-08-31. Mathlib has **none** of:\n\n* hyperbolic 3-space. `Mathlib/Analysis/Complex/UpperHalfPlane/` is the\n  **2-dimensional** hyperbolic plane, built for modular forms — `Metric.lean`\n  gives it the hyperbolic metric, and nothing extends to `ℍ³`;\n* ideal tetrahedra, ideal triangulations, or their volume;\n* a Riemannian volume form. `Mathlib/Geometry/Manifold/Riemannian/` has `Basic`\n  and `PathELength` — metrics and path length — and no volume;\n* knots as embedded circles, knot complements, or any 3-manifold theory;\n* Mostow rigidity or anything of Thurston's (zero grep hits corpus-wide in\n  Mathlib for `Mostow`, `Thurston`, `hyperbolic volume`, `ideal tetrahedron`).\n\nSo this is not \"a hard theorem nobody has formalized\". It is **an entire absent\nsubject area**, and the chain from `Riemannian metric` to `Vol(S³∖5₂)` is a\nmulti-year Mathlib project, not a QOU bean.\n\n## What the corpus DOES have, so the bean is not overstated\n\nThe combinatorial/analytic half is substantially built, and none of it is\nblocked by the above:\n\n* `QOU/Knot/FlatTetrahedra.lean` — `SatisfiesEdgeEquations`, shape parameters\n  `(z, 1/(1−z), 1 − 1/z)`;\n* `QOU/Knot/GeneratedGluing.lean` + `GluingBridge.lean` (bean `qou-glhi`) — 312\n  edge identities in cleared form, bridged to the product form;\n* `QOU/Knot/AngleStructureUniqueness.lean` — Rivin Thm 1.4 uniqueness via strict\n  concavity, over `QOU/Archimedean/IdealTetrahedronVolumeConcave.tetVol_strictConcaveOn`;\n* `QOU/Knot/RivinConcavitySimplex.lean` — concavity for a whole triangulation\n  (`strictConcaveOn_totalVol`), landed this session;\n* `QOU/Knot/FigureEightVolume*.lean`, `BorromeanVolume.lean`,\n  `FiveTwoVolumeConstant.lean` — the Λ-sum volumes as **defined** quantities.\n\nAll of that reasons about `BlochWigner_lob` and `tetVol` **as definitions**. It\ncan prove they are concave, that the critical point is unique, that the gluing\nequations hold at the shape — everything except that the number so defined is a\nRiemannian volume, because there is no Riemannian volume to compare it to.\n\n## Consequence for how the residue should be described\n\nDo **not** say \"(A) and (D) are the two remaining axioms\" as if symmetric:\n\n* **(A) `OhtsukiAsymptotic`** — a genuine unproved *theorem* (Ohtsuki 2016,\n  published). No instance is constructible. Decomposable; see bean `qou-vlow`.\n* **(D) `FiveTwoTriangulation`** — no unproved proposition at all. An instance\n  *is* constructible; what is missing is a *referent* for `vol`. Not\n  decomposable, and not worth attacking from inside this corpus.\n\n**Recommendation: park (D) permanently** and stop counting it as work. The honest\nstatement of the corpus's `5₂` result is: *conditional on Ohtsuki's Theorem 1.1,\nthe growth rate of the Kashaev invariant converges to `3·D(y₊)`* — with\n`3·D(y₊) = Vol(5₂)` a numerical identification (50 dps, residual `4.9e-50`) that\nLean cannot state.\n\n## 2026-11-17 — `5₂` Ideal Triangulation Cross-Ratio & Shape Cubic Algebra (`litlfred/qou#8237`)\n- Formalized `ideal_tet_cross_ratio_product_cleared`, `five_two_symmetric_triangulation_vol_eq_three_D`, and `five_two_shape_cubic_reduction` over generic `CommRingOps R` in `folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `62b14488de4f16d02964a9976964f16ed12bcdcd`, PR [https://github.com/litlfred/qou/pull/8237](https://github.com/litlfred/qou/pull/8237)).\n- Kept `status: in-progress` per no-unilateral-closure policy.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b84o/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b84o--gap-d-vol5-2-is-blocked-on-a-missing-definition-of.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b84o--gap-d-vol5-2-is-blocked-on-a-missing-definition-of.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b84o</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T04:01:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap is a DEFINITION, not a proof</h2>
+<p><code>QOU/Archimedean/BlochWignerLobachevsky.FiveTwoTriangulation</code> is the last
+non-analytic input to <code>FiveTwoOhtsukiBridge.volume_conjecture_five_two_cLiTwoExt</code>.
+Its three fields are:</p>
+<pre><code>shape_im_pos    : 0 &#x3C; shape.im
+shape_root      : fiveTwoSaddleCubic shape = 0
+vol_eq_three_D  : vol = 3 * BlochWigner_lob shape
+</code></pre>
+<p>The first two are <strong>already theorems</strong> (<code>conj_inv_is_five_two_shape</code>), and as of
+2026-08-31 the shape they need is proved to exist (<code>exists_isOhtsukiShape</code>). The
+third <em>defines</em> <code>vol</code>. So the class is <strong>satisfiable at a derived <code>vol</code></strong> — the
+probe typechecks (recorded on the class docstring and in bean <code>qou-6x46</code>), and it
+is deliberately not committed as an instance.</p>
+<p><strong>That is the whole point.</strong> There is no proposition left to prove here. What is
+missing is a formal object for <code>vol</code> to <em>be</em>: "the hyperbolic volume of the <code>5₂</code>
+knot complement". Until such an object exists, <code>vol</code> is a free real parameter and
+the class only says how the corpus chooses to pin it.</p>
+<h2>What that object would require, measured against Mathlib at rev <code>f897ebcf</code></h2>
+<p>Checked 2026-08-31. Mathlib has <strong>none</strong> of:</p>
+<ul>
+<li>hyperbolic 3-space. <code>Mathlib/Analysis/Complex/UpperHalfPlane/</code> is the
+<strong>2-dimensional</strong> hyperbolic plane, built for modular forms — <code>Metric.lean</code>
+gives it the hyperbolic metric, and nothing extends to <code>ℍ³</code>;</li>
+<li>ideal tetrahedra, ideal triangulations, or their volume;</li>
+<li>a Riemannian volume form. <code>Mathlib/Geometry/Manifold/Riemannian/</code> has <code>Basic</code>
+and <code>PathELength</code> — metrics and path length — and no volume;</li>
+<li>knots as embedded circles, knot complements, or any 3-manifold theory;</li>
+<li>Mostow rigidity or anything of Thurston's (zero grep hits corpus-wide in
+Mathlib for <code>Mostow</code>, <code>Thurston</code>, <code>hyperbolic volume</code>, <code>ideal tetrahedron</code>).</li>
+</ul>
+<p>So this is not "a hard theorem nobody has formalized". It is <strong>an entire absent
+subject area</strong>, and the chain from <code>Riemannian metric</code> to <code>Vol(S³∖5₂)</code> is a
+multi-year Mathlib project, not a QOU bean.</p>
+<h2>What the corpus DOES have, so the bean is not overstated</h2>
+<p>The combinatorial/analytic half is substantially built, and none of it is
+blocked by the above:</p>
+<ul>
+<li><code>QOU/Knot/FlatTetrahedra.lean</code> — <code>SatisfiesEdgeEquations</code>, shape parameters
+<code>(z, 1/(1−z), 1 − 1/z)</code>;</li>
+<li><code>QOU/Knot/GeneratedGluing.lean</code> + <code>GluingBridge.lean</code> (bean <code>qou-glhi</code>) — 312
+edge identities in cleared form, bridged to the product form;</li>
+<li><code>QOU/Knot/AngleStructureUniqueness.lean</code> — Rivin Thm 1.4 uniqueness via strict
+concavity, over <code>QOU/Archimedean/IdealTetrahedronVolumeConcave.tetVol_strictConcaveOn</code>;</li>
+<li><code>QOU/Knot/RivinConcavitySimplex.lean</code> — concavity for a whole triangulation
+(<code>strictConcaveOn_totalVol</code>), landed this session;</li>
+<li><code>QOU/Knot/FigureEightVolume*.lean</code>, <code>BorromeanVolume.lean</code>,
+<code>FiveTwoVolumeConstant.lean</code> — the Λ-sum volumes as <strong>defined</strong> quantities.</li>
+</ul>
+<p>All of that reasons about <code>BlochWigner_lob</code> and <code>tetVol</code> <strong>as definitions</strong>. It
+can prove they are concave, that the critical point is unique, that the gluing
+equations hold at the shape — everything except that the number so defined is a
+Riemannian volume, because there is no Riemannian volume to compare it to.</p>
+<h2>Consequence for how the residue should be described</h2>
+<p>Do <strong>not</strong> say "(A) and (D) are the two remaining axioms" as if symmetric:</p>
+<ul>
+<li><strong>(A) <code>OhtsukiAsymptotic</code></strong> — a genuine unproved <em>theorem</em> (Ohtsuki 2016,
+published). No instance is constructible. Decomposable; see bean <code>qou-vlow</code>.</li>
+<li><strong>(D) <code>FiveTwoTriangulation</code></strong> — no unproved proposition at all. An instance
+<em>is</em> constructible; what is missing is a <em>referent</em> for <code>vol</code>. Not
+decomposable, and not worth attacking from inside this corpus.</li>
+</ul>
+<p><strong>Recommendation: park (D) permanently</strong> and stop counting it as work. The honest
+statement of the corpus's <code>5₂</code> result is: <em>conditional on Ohtsuki's Theorem 1.1,
+the growth rate of the Kashaev invariant converges to <code>3·D(y₊)</code></em> — with
+<code>3·D(y₊) = Vol(5₂)</code> a numerical identification (50 dps, residual <code>4.9e-50</code>) that
+Lean cannot state.</p>
+<h2>2026-11-17 — <code>5₂</code> Ideal Triangulation Cross-Ratio &#x26; Shape Cubic Algebra (<code>litlfred/qou#8237</code>)</h2>
+<ul>
+<li>Formalized <code>ideal_tet_cross_ratio_product_cleared</code>, <code>five_two_symmetric_triangulation_vol_eq_three_D</code>, and <code>five_two_shape_cubic_reduction</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>62b14488de4f16d02964a9976964f16ed12bcdcd</code>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
+<li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

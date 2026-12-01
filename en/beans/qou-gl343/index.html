@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules (qou-gl343)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gl343",
+  "dcterms:title": "G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T10:20:00Z",
+  "dcterms:modified": "2026-11-29T10:25:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gl343--uq-gld-hw-specht.md"
+  },
+  "dcterms:description": "Character route (coordinator suggestion): weight multiplicities in V^{⊗n} against Kostka numbers, the G2 trace identity Tr(K|λ-block) = s_λ(1,q²,…) and linear independence of Schur polynomials.\n\nOwner ruling via coordinator 2026-11-15: \"work G3.4, dispatch siblings\". Direct highest-weight route (session 7a).\n\n## Progress 2026-11-15\n- Done (PR stacked on #7870): `finrank_hwSpace_le_numSYT` — for dominant μ, dim HW_μ ≤ #SYT(rowDiagram μ).\n  Route: branching bound (peel the last site; first nonzero slice is HW of weight μ − e_x) +\n  dominance + SYT branching rule. This is the inequality (★) needed by stream 14's double-centraliser\n  argument (#7864). Sorry-free, standard axioms.\n- Open: the bridge `rowDiagram μ = partitionShape λ` (sorted nonzero parts), so the bound reads\n  with the `Fintype.card (StandardYoungTableau (partitionShape λ))` used in `finrank_range_jimbo`.\n- Open (the \"=\" and HW_λ ≅ S_λ halves): follow from G3.4 itself once the sandwich closes.\n\n## 2026-11-15: the \"=\" half proved (merged #7933)\n\n`QuantumGLHWDim.lean`, sorry-free, standard axioms only:\n\n- `sum_sq_finrank_hwSpace_eq`: Σ_μ (dim HW_μ)² = Σ_{λ ⊢ m+1, ℓ(λ) ≤ d} (f^λ)².\n- `finrank_hwSpace_eq_numSYT`: dim HW_μ = f^μ for every dominant μ of total weight m+1.\n\nBoth hold over a linearly ordered field at q not a root of unity. The proof squeezes G3.4 (`range_jimbo_eq_commutant`), `finrank_range_jimbo` and `hstar_occWeights` together.\n\nStill open: HW_λ ≅ S_λ as H-modules, and the any-field case (#7874).\n\n## 2026-11-22 — identification at the level of characters (branch claude/gl343-hw-specht-identification-2026-11-22, 017b3df6fa6)\n\n`QOU.SchurWeyl.QuantumGL.hwCharStatement_all` (QuantumGLHWSpechtId.lean): for every dominant μ with Σμ = m+1 and every z ∈ H_{m+1}(q), tr(z | HW_μ) = tr(ρ_{rowDiagram μ}(z)) (seminormal rep). Ordered field, q not a root of unity. Sorry-free; axioms propext, Classical.choice, Quot.sound; lean-direct -DautoImplicit=false exit 0. Proof: induction on m via corner restriction + density injectivity; base m=1 separates row/column by the σ₀ eigenvalue (q vs −q⁻¹, using q² ≠ −1).\nStill open: module isomorphism HW_μ ≅ S_λ as H-modules (follows from characters + semisimplicity; not yet written). Bean stays open.\n\n## 2026-11-22 — module isomorphism proved (PR #9026)\n\n`exists_hwSpace_equiv_specht`: HW_μ ≅ S_{λ(μ)} as H_{m+1}(q)-modules, via generic `exists_linearEquiv_of_trace_eq` (surjective reps + equal traces + equal dim ⇒ iso). Sorry-free, standard axioms. G3.4c identification is complete over an ordered field; remaining open: any-field case (#7874).\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-qs0e`: old parent `qou-gl34` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-gl343/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gl343--uq-gld-hw-specht.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gl343--uq-gld-hw-specht.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gl343</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T10:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Character route (coordinator suggestion): weight multiplicities in V^{⊗n} against Kostka numbers, the G2 trace identity Tr(K|λ-block) = s_λ(1,q²,…) and linear independence of Schur polynomials.</p>
+<p>Owner ruling via coordinator 2026-11-15: "work G3.4, dispatch siblings". Direct highest-weight route (session 7a).</p>
+<h2>Progress 2026-11-15</h2>
+<ul>
+<li>Done (PR stacked on #7870): <code>finrank_hwSpace_le_numSYT</code> — for dominant μ, dim HW_μ ≤ #SYT(rowDiagram μ).
+Route: branching bound (peel the last site; first nonzero slice is HW of weight μ − e_x) +
+dominance + SYT branching rule. This is the inequality (★) needed by stream 14's double-centraliser
+argument (#7864). Sorry-free, standard axioms.</li>
+<li>Open: the bridge <code>rowDiagram μ = partitionShape λ</code> (sorted nonzero parts), so the bound reads
+with the <code>Fintype.card (StandardYoungTableau (partitionShape λ))</code> used in <code>finrank_range_jimbo</code>.</li>
+<li>Open (the "=" and HW_λ ≅ S_λ halves): follow from G3.4 itself once the sandwich closes.</li>
+</ul>
+<h2>2026-11-15: the "=" half proved (merged #7933)</h2>
+<p><code>QuantumGLHWDim.lean</code>, sorry-free, standard axioms only:</p>
+<ul>
+<li><code>sum_sq_finrank_hwSpace_eq</code>: Σ_μ (dim HW_μ)² = Σ_{λ ⊢ m+1, ℓ(λ) ≤ d} (f^λ)².</li>
+<li><code>finrank_hwSpace_eq_numSYT</code>: dim HW_μ = f^μ for every dominant μ of total weight m+1.</li>
+</ul>
+<p>Both hold over a linearly ordered field at q not a root of unity. The proof squeezes G3.4 (<code>range_jimbo_eq_commutant</code>), <code>finrank_range_jimbo</code> and <code>hstar_occWeights</code> together.</p>
+<p>Still open: HW_λ ≅ S_λ as H-modules, and the any-field case (#7874).</p>
+<h2>2026-11-22 — identification at the level of characters (branch claude/gl343-hw-specht-identification-2026-11-22, 017b3df6fa6)</h2>
+<p><code>QOU.SchurWeyl.QuantumGL.hwCharStatement_all</code> (QuantumGLHWSpechtId.lean): for every dominant μ with Σμ = m+1 and every z ∈ H_{m+1}(q), tr(z | HW_μ) = tr(ρ_{rowDiagram μ}(z)) (seminormal rep). Ordered field, q not a root of unity. Sorry-free; axioms propext, Classical.choice, Quot.sound; lean-direct -DautoImplicit=false exit 0. Proof: induction on m via corner restriction + density injectivity; base m=1 separates row/column by the σ₀ eigenvalue (q vs −q⁻¹, using q² ≠ −1).
+Still open: module isomorphism HW_μ ≅ S_λ as H-modules (follows from characters + semisimplicity; not yet written). Bean stays open.</p>
+<h2>2026-11-22 — module isomorphism proved (PR #9026)</h2>
+<p><code>exists_hwSpace_equiv_specht</code>: HW_μ ≅ S_{λ(μ)} as H_{m+1}(q)-modules, via generic <code>exists_linearEquiv_of_trace_eq</code> (surjective reps + equal traces + equal dim ⇒ iso). Sorry-free, standard axioms. G3.4c identification is complete over an ordered field; remaining open: any-field case (#7874).</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-qs0e</code>: old parent <code>qou-gl34</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cited-but-not-held sources: 411 keys, and the ledger is wrong in both directions (qou-an21)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-an21",
+  "dcterms:title": "Cited-but-not-held sources: 411 keys, and the ledger is wrong in both directions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:16:26Z",
+  "dcterms:modified": "2026-09-03T04:41:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-an21--cited-but-not-held-sources-411-keys-and-the-ledger.md"
+  },
+  "dcterms:description": "Measured and partly repaired on `claude/rag-document-ingestion-options-orasrw`\n(qou f7e948d825). Detector: `scripts/cited-source-availability-audit.py`.\n\n**Started from \"is Wenzl/Jones ingested?\" and the answer was a whole join\nnobody had computed.** 464 bibliography keys are cited across the corpus (346\nvia block `cites[]`, 303 via Lean `-- Ref:`, union 464). Before this change\n**54** of them had a source file on disk.\n\n**The ledger was wrong in BOTH directions.**\n\n*Recorded absent, actually held — 30 keys, now re-pointed (`reachable` 54 ->\n84).* This is the class that costs a session: corpus-grep path 5 asks \"do we\nhold this\", gets no, and the agent re-derives instead of citing.\n`thurston1978` 105 citations (`library/thurston`); `jones1985` 87 — and it is\none of the 25 OCR-tier docs the documented `sections/` grep cannot see, i.e.\nAGENTS.md's own fourth-tier warning biting on the exact source in question;\n`codata2022` 25 — the constants table every empirical comparison here is made\nagainst, recorded as a vanished `uploads/*.txt` while\n`library/revmodphys97025002pdf` holds the paper; `milnor1982` 37.\n\n*Held and triaged but UNCITABLE — 212 entries with `id: null`*, of which\n**51 are relevance `core`** and 91 `supporting`. In the repo, read, judged, and\nno block can cite them, so the corpus cannot tell them from a source we lack.\nInvisible until now because every reader keyed the ledger on `e[\"id\"]` and\ncollapsed all 212 onto one key. **Not fixed** — each needs a `references.ts`\nentry, which is authoring, not bookkeeping.\n\n*15 duplicate bib ids*, where an id-keyed lookup keeps one row and drops the\nrest. **Not fixed.**\n\n**The original question, answered:** `jones1987` (390 citations),\n`wenzl1988` (213) and `hoefsmit1974` (83) are genuinely not held. Nor is\n`wenzl1987`/`wenzl1990`/`kazhdanwenzl1993` — those three are not in the ledger\nat all, never triaged. \"Not held\" is about this repo, not about the literature;\nthe fix is to obtain them or mark them external deliberately.\n\n**Prior art, not a discovery.** 28 of the 44 upload-with-missing-file rows\nalready carried an earlier agent's diagnosis that the PDF \"only ever existed on\nthe machine that ran that pass\". I confirmed all 44 were never committed\n(`git log --all` empty for each) and found 16 undiagnosed; I did not find the\nclass. Related bean `qou-f4el` proposed the discriminated `source` union this\nmeasures against.\n\n**Instrument note.** My first Lean-citation count was **0 of 6221** because\n`grep -- '-- Ref:' content --include=*.lean` makes `--include` a PATH, not a\nflag. Reporting that 0 as \"Lean cites nothing\" would have been a false negative\nabout the larger half of the citation surface. The option order is now written\ninto the script with the reason.\n\n\n---\n\n## 🛑 CORRECTION (same session, commit 4ec7496669) — the \"212 held but uncitable\" figure above is WRONG\n\n**It is 1, not 212, and none of the 51 `core` work-list exists.** Read the\nparagraph above headed *\"Held and triaged but UNCITABLE\"* as retracted.\n\n**Why it was wrong.** The bib↔library join has TWO sides. The ledger carries a\nbib id per row; `references.ts` entries carry a `library` block naming the\ndocument they are held as — and AGENTS.md makes that side authoritative for\nbibliographic metadata. My detector read the ledger's `id` field only. 183 of\nthe 195 `id: null` rows were keyed perfectly well in `references.ts`, and 11\nmore are duplicate COPIES whose `duplicate_of` front-matter names a keyed\nprimary. `id: null` meant the LEDGER was behind, not that the source was\nunreachable from the text.\n\n**The one real case is correctly uncitable.** `ant-v14-n7-s` is a mis-upload a\nprior agent had already diagnosed: an entire 330-page journal issue of ten\nunrelated articles, so \"which work is this\" is not well posed and there is\nnothing to cite.\n\n**This is the same failure class as the two generator defects in `qou-uhzk`\nand as the whole detector-blindness taxonomy: a checker that sees one spelling\nof the thing it is checking.** Third instance this session, and the one I\nreported most confidently.\n\n**What actually changed.** All 194 ids backfilled, each row recording whether\nthe key came from the `library` block or from its primary copy. The audit now\nreads both sides, which recovered 3 further cited keys as held — notably\n`mathas1999` (26 citations, `library/hecke-alg`), the Iwahori-Hecke / Schur\nalgebra text this corpus leans on, which the ledger had as external.\n`reachable` 84 -> 87 keys.\n\n**Duplicate-id count corrected in the same direction.** Raw count went 15 -> 29\nafter the backfill because a work held in several copies now legitimately\nshares one key; reporting that as a defect would repeat the mistake one level\ndown. Benign when the rows are `duplicate_of`-linked, the same document, or\nname no document (external / vanished upload). Genuine collisions — two\ndifferent held works claiming one id — measure **0**.\n\n**Unmoved:** `jones1987` (390 citations), `wenzl1988` (213), `hoefsmit1974`\n(83) are still not held. That was the original question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-an21/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cited-but-not-held sources: 411 keys, and the ledger is wrong in both directions</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-an21--cited-but-not-held-sources-411-keys-and-the-ledger.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-an21--cited-but-not-held-sources-411-keys-and-the-ledger.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-an21</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:16:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T04:41:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured and partly repaired on <code>claude/rag-document-ingestion-options-orasrw</code>
+(qou f7e948d825). Detector: <code>scripts/cited-source-availability-audit.py</code>.</p>
+<p><strong>Started from "is Wenzl/Jones ingested?" and the answer was a whole join
+nobody had computed.</strong> 464 bibliography keys are cited across the corpus (346
+via block <code>cites[]</code>, 303 via Lean <code>-- Ref:</code>, union 464). Before this change
+<strong>54</strong> of them had a source file on disk.</p>
+<p><strong>The ledger was wrong in BOTH directions.</strong></p>
+<p><em>Recorded absent, actually held — 30 keys, now re-pointed (<code>reachable</code> 54 ->
+84).</em> This is the class that costs a session: corpus-grep path 5 asks "do we
+hold this", gets no, and the agent re-derives instead of citing.
+<code>thurston1978</code> 105 citations (<code>library/thurston</code>); <code>jones1985</code> 87 — and it is
+one of the 25 OCR-tier docs the documented <code>sections/</code> grep cannot see, i.e.
+AGENTS.md's own fourth-tier warning biting on the exact source in question;
+<code>codata2022</code> 25 — the constants table every empirical comparison here is made
+against, recorded as a vanished <code>uploads/*.txt</code> while
+<code>library/revmodphys97025002pdf</code> holds the paper; <code>milnor1982</code> 37.</p>
+<p><em>Held and triaged but UNCITABLE — 212 entries with <code>id: null</code></em>, of which
+<strong>51 are relevance <code>core</code></strong> and 91 <code>supporting</code>. In the repo, read, judged, and
+no block can cite them, so the corpus cannot tell them from a source we lack.
+Invisible until now because every reader keyed the ledger on <code>e["id"]</code> and
+collapsed all 212 onto one key. <strong>Not fixed</strong> — each needs a <code>references.ts</code>
+entry, which is authoring, not bookkeeping.</p>
+<p><em>15 duplicate bib ids</em>, where an id-keyed lookup keeps one row and drops the
+rest. <strong>Not fixed.</strong></p>
+<p><strong>The original question, answered:</strong> <code>jones1987</code> (390 citations),
+<code>wenzl1988</code> (213) and <code>hoefsmit1974</code> (83) are genuinely not held. Nor is
+<code>wenzl1987</code>/<code>wenzl1990</code>/<code>kazhdanwenzl1993</code> — those three are not in the ledger
+at all, never triaged. "Not held" is about this repo, not about the literature;
+the fix is to obtain them or mark them external deliberately.</p>
+<p><strong>Prior art, not a discovery.</strong> 28 of the 44 upload-with-missing-file rows
+already carried an earlier agent's diagnosis that the PDF "only ever existed on
+the machine that ran that pass". I confirmed all 44 were never committed
+(<code>git log --all</code> empty for each) and found 16 undiagnosed; I did not find the
+class. Related bean <code>qou-f4el</code> proposed the discriminated <code>source</code> union this
+measures against.</p>
+<p><strong>Instrument note.</strong> My first Lean-citation count was <strong>0 of 6221</strong> because
+<code>grep -- '-- Ref:' content --include=*.lean</code> makes <code>--include</code> a PATH, not a
+flag. Reporting that 0 as "Lean cites nothing" would have been a false negative
+about the larger half of the citation surface. The option order is now written
+into the script with the reason.</p>
+<hr>
+<h2>🛑 CORRECTION (same session, commit 4ec7496669) — the "212 held but uncitable" figure above is WRONG</h2>
+<p><strong>It is 1, not 212, and none of the 51 <code>core</code> work-list exists.</strong> Read the
+paragraph above headed <em>"Held and triaged but UNCITABLE"</em> as retracted.</p>
+<p><strong>Why it was wrong.</strong> The bib↔library join has TWO sides. The ledger carries a
+bib id per row; <code>references.ts</code> entries carry a <code>library</code> block naming the
+document they are held as — and AGENTS.md makes that side authoritative for
+bibliographic metadata. My detector read the ledger's <code>id</code> field only. 183 of
+the 195 <code>id: null</code> rows were keyed perfectly well in <code>references.ts</code>, and 11
+more are duplicate COPIES whose <code>duplicate_of</code> front-matter names a keyed
+primary. <code>id: null</code> meant the LEDGER was behind, not that the source was
+unreachable from the text.</p>
+<p><strong>The one real case is correctly uncitable.</strong> <code>ant-v14-n7-s</code> is a mis-upload a
+prior agent had already diagnosed: an entire 330-page journal issue of ten
+unrelated articles, so "which work is this" is not well posed and there is
+nothing to cite.</p>
+<p><strong>This is the same failure class as the two generator defects in <code>qou-uhzk</code>
+and as the whole detector-blindness taxonomy: a checker that sees one spelling
+of the thing it is checking.</strong> Third instance this session, and the one I
+reported most confidently.</p>
+<p><strong>What actually changed.</strong> All 194 ids backfilled, each row recording whether
+the key came from the <code>library</code> block or from its primary copy. The audit now
+reads both sides, which recovered 3 further cited keys as held — notably
+<code>mathas1999</code> (26 citations, <code>library/hecke-alg</code>), the Iwahori-Hecke / Schur
+algebra text this corpus leans on, which the ledger had as external.
+<code>reachable</code> 84 -> 87 keys.</p>
+<p><strong>Duplicate-id count corrected in the same direction.</strong> Raw count went 15 -> 29
+after the backfill because a work held in several copies now legitimately
+shares one key; reporting that as a defect would repeat the mistake one level
+down. Benign when the rows are <code>duplicate_of</code>-linked, the same document, or
+name no document (external / vanished upload). Genuine collisions — two
+different held works claiming one id — measure <strong>0</strong>.</p>
+<p><strong>Unmoved:</strong> <code>jones1987</code> (390 citations), <code>wenzl1988</code> (213), <code>hoefsmit1974</code>
+(83) are still not held. That was the original question.</p>
+
+</section>
+</body>
+</html>

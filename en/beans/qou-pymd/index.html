@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst) (qou-pymd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pymd",
+  "dcterms:title": "SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T18:45:50Z",
+  "dcterms:modified": "2026-08-10T19:44:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-0h5k/",
+      "dcterms:identifier": "qou-0h5k",
+      "dcterms:title": "SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pymd--sw-7-4x4-close-the-diagonal-44-cccc0-finishes-dim.md"
+  },
+  "dcterms:description": "The ONLY remaining step for dim H_3(q)=6 and the SW-7 Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (= R2-inst at n=3). WIP HeckeDim3Indep.lean already proves the reductions sorry-free (hqi, hK, hD, hC, h45:c₄=c₅, h36:c₃=c₆-c₄(q-q⁻¹)); the tail is one sorry. TASK: from the 2 seminormal DIAGONAL entries m00 (coeff c00=-1/(q³+q)) and m11 (coeff c11=q³/(q²+1)) + et (triv) + es (sign), after substituting c₅=c₄ and c₃=c₆-c₄(q-q⁻¹), close c₁=c₂=c₄=c₆=0. Clear denominators ×(q³+q),×(q²+1) to a polynomial identity in q; finish with explicit linear_combination coefficients (or nlinarith/field_simp). Only the coefficients remain. Ref: [kassel1995] Ch. XII (dim H_n(q)=n!).\n\n## FULL derivation solved on paper (2026-08-10) — Lean plumbing is all that remains\n\nThe 4×4 closure is mathematically DONE; only the `linear_combination` coefficient\ntuning remains. Robust Lean recipe (AVOID `field_simp` — it reshapes the hyps;\ninstead multiply by the nonzero denominator and factor the OTHER nonzero factor):\n\nGiven (verified, sorry-free in the file): h45 (c₄=c₅), h36 (c₃=c₆-c₄(q-q⁻¹)),\nhqi (q·q⁻¹=1), and the raw equations et, es, m00, m01, m10, m11.\n\n1. **hP: c₃ + q(c₄+c₅) + q²c₆ = 0.**  `et - m00` cancels c₁,c₂ (both have c₁+c₂q).\n   Identity: (q³+q)·(et_lhs - m00_lhs) = (q⁴+q²+1)·(c₃+q(c₄+c₅)+q²c₆)  [polynomial,\n   the 1/(q³+q) in m00 cancels]. So:\n   `have h1 : (q^4+q^2+1)*(c₃+q*(c₄+c₅)+q^2*c₆) = 0 := by linear_combination (q^3+q)*et - (q^3+q)*m00`\n   then `(mul_eq_zero.mp h1).resolve_left (by positivity)`.\n2. **hQ: c₃q² - q(c₄+c₅) + c₆ = 0.**  `es - m11` cancels c₁,c₂ (both c₁-c₂q⁻¹).\n   es has q⁻¹..q⁻³, m11 has q⁻¹ and 1/(q²+1); multiply by q³(q²+1) and use hqi:\n   identity q³(q²+1)(es_lhs-m11_lhs) = (q⁴+q²+1)·(c₃q²-q(c₄+c₅)+c₆) modulo q·q⁻¹=1.\n   `linear_combination q^3*(q^2+1)*es - q^3*(q^2+1)*m11 + <c-terms>*hqi` (tune the hqi\n   coefficient to kill residual q·q⁻¹ factors), then factor (q⁴+q²+1)≠0.\n3. **hS: c₃+c₆=0.**  hP+hQ = (1+q²)(c₃+c₆); factor (1+q²)≠0.\n4. **hc6: c₆=0.**  hT: c₄(q-q⁻¹)=2c₆ (`linear_combination hS - h36`); hU: 2qc₄=c₆(1-q²)\n   (`linear_combination hP - hS - q*h45`).  Eliminate c₄: 2q·hT vs (q-q⁻¹)·hU with\n   q·(q-q⁻¹)=q²-1 (hqi) gives c₆·(q²+1)²=0  [4q²+(q²-1)²=(q²+1)²]; factor ≠0.\n   (The hV linear_combination needs its hqi coefficient tuned — this was the failing line.)\n5. **Cascade:** hc3 (hS-hc6), hc4 (hU: 2qc₄=0, q≠0), hc5 (h45), then hc2 from\n   et-es (c₂(q+q⁻¹)=0, needs hqi for the q⁻¹² terms), hc1 from et.\n\nEverything except the exact hqi-correction coefficients in steps 2,4,5 is settled.\nAn agent should extract each hyp's post-simp form with a `have DIAG:True:=by exact e`\nprobe (as done here) and tune. Est: ~1 focused session. Result: dim H_3(q)=6 ⇒\nSW-7 iso H_3(q)≅ℝ×ℝ×M₂ = R2-inst at n=3.\n\n## ✅ CLOSED (2026-08-10) — sixWords_indep now sorry-free\n\nThe 4×4 closure compiled. Robust recipe that worked: `subst c₅` (=c₄); derive\nhPz/hQz by multiply-by-denominator with `linear_combination (norm := (field_simp; ring))`\n(ring alone can't cancel (q³+q)·(1/(q³+q)) — field_simp uses the ≠0 hyps); then the\nq⁻¹-free cascade hS→hU,hT→ c₆(q²+1)²=0 ⇒ c₆=0, c₄=0, c₃=0, then c₂(q+q⁻¹)=0⇒c₂=0, c₁=0.\nAxiom-clean [propext, Classical.choice, Quot.sound]; lean-direct exit 0; 0 sorries.\ndim H_3(q) ≥ 6 proven; with span_sixWords_eq_top (dim ≤ 6) ⇒ dim H_3(q) = 6."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pymd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pymd--sw-7-4x4-close-the-diagonal-44-cccc0-finishes-dim.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pymd--sw-7-4x4-close-the-diagonal-44-cccc0-finishes-dim.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pymd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <code>qou-0h5k</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T18:45:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T19:44:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The ONLY remaining step for dim H_3(q)=6 and the SW-7 Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (= R2-inst at n=3). WIP HeckeDim3Indep.lean already proves the reductions sorry-free (hqi, hK, hD, hC, h45:c₄=c₅, h36:c₃=c₆-c₄(q-q⁻¹)); the tail is one sorry. TASK: from the 2 seminormal DIAGONAL entries m00 (coeff c00=-1/(q³+q)) and m11 (coeff c11=q³/(q²+1)) + et (triv) + es (sign), after substituting c₅=c₄ and c₃=c₆-c₄(q-q⁻¹), close c₁=c₂=c₄=c₆=0. Clear denominators ×(q³+q),×(q²+1) to a polynomial identity in q; finish with explicit linear_combination coefficients (or nlinarith/field_simp). Only the coefficients remain. Ref: [kassel1995] Ch. XII (dim H_n(q)=n!).</p>
+<h2>FULL derivation solved on paper (2026-08-10) — Lean plumbing is all that remains</h2>
+<p>The 4×4 closure is mathematically DONE; only the <code>linear_combination</code> coefficient
+tuning remains. Robust Lean recipe (AVOID <code>field_simp</code> — it reshapes the hyps;
+instead multiply by the nonzero denominator and factor the OTHER nonzero factor):</p>
+<p>Given (verified, sorry-free in the file): h45 (c₄=c₅), h36 (c₃=c₆-c₄(q-q⁻¹)),
+hqi (q·q⁻¹=1), and the raw equations et, es, m00, m01, m10, m11.</p>
+<ol>
+<li><strong>hP: c₃ + q(c₄+c₅) + q²c₆ = 0.</strong>  <code>et - m00</code> cancels c₁,c₂ (both have c₁+c₂q).
+Identity: (q³+q)·(et_lhs - m00_lhs) = (q⁴+q²+1)·(c₃+q(c₄+c₅)+q²c₆)  [polynomial,
+the 1/(q³+q) in m00 cancels]. So:
+<code>have h1 : (q^4+q^2+1)*(c₃+q*(c₄+c₅)+q^2*c₆) = 0 := by linear_combination (q^3+q)*et - (q^3+q)*m00</code>
+then <code>(mul_eq_zero.mp h1).resolve_left (by positivity)</code>.</li>
+<li><strong>hQ: c₃q² - q(c₄+c₅) + c₆ = 0.</strong>  <code>es - m11</code> cancels c₁,c₂ (both c₁-c₂q⁻¹).
+es has q⁻¹..q⁻³, m11 has q⁻¹ and 1/(q²+1); multiply by q³(q²+1) and use hqi:
+identity q³(q²+1)(es_lhs-m11_lhs) = (q⁴+q²+1)·(c₃q²-q(c₄+c₅)+c₆) modulo q·q⁻¹=1.
+<code>linear_combination q^3*(q^2+1)*es - q^3*(q^2+1)*m11 + &#x3C;c-terms>*hqi</code> (tune the hqi
+coefficient to kill residual q·q⁻¹ factors), then factor (q⁴+q²+1)≠0.</li>
+<li><strong>hS: c₃+c₆=0.</strong>  hP+hQ = (1+q²)(c₃+c₆); factor (1+q²)≠0.</li>
+<li><strong>hc6: c₆=0.</strong>  hT: c₄(q-q⁻¹)=2c₆ (<code>linear_combination hS - h36</code>); hU: 2qc₄=c₆(1-q²)
+(<code>linear_combination hP - hS - q*h45</code>).  Eliminate c₄: 2q·hT vs (q-q⁻¹)·hU with
+q·(q-q⁻¹)=q²-1 (hqi) gives c₆·(q²+1)²=0  [4q²+(q²-1)²=(q²+1)²]; factor ≠0.
+(The hV linear_combination needs its hqi coefficient tuned — this was the failing line.)</li>
+<li><strong>Cascade:</strong> hc3 (hS-hc6), hc4 (hU: 2qc₄=0, q≠0), hc5 (h45), then hc2 from
+et-es (c₂(q+q⁻¹)=0, needs hqi for the q⁻¹² terms), hc1 from et.</li>
+</ol>
+<p>Everything except the exact hqi-correction coefficients in steps 2,4,5 is settled.
+An agent should extract each hyp's post-simp form with a <code>have DIAG:True:=by exact e</code>
+probe (as done here) and tune. Est: ~1 focused session. Result: dim H_3(q)=6 ⇒
+SW-7 iso H_3(q)≅ℝ×ℝ×M₂ = R2-inst at n=3.</p>
+<h2>✅ CLOSED (2026-08-10) — sixWords_indep now sorry-free</h2>
+<p>The 4×4 closure compiled. Robust recipe that worked: <code>subst c₅</code> (=c₄); derive
+hPz/hQz by multiply-by-denominator with <code>linear_combination (norm := (field_simp; ring))</code>
+(ring alone can't cancel (q³+q)·(1/(q³+q)) — field_simp uses the ≠0 hyps); then the
+q⁻¹-free cascade hS→hU,hT→ c₆(q²+1)²=0 ⇒ c₆=0, c₄=0, c₃=0, then c₂(q+q⁻¹)=0⇒c₂=0, c₁=0.
+Axiom-clean [propext, Classical.choice, Quot.sound]; lean-direct exit 0; 0 sorries.
+dim H_3(q) ≥ 6 proven; with span_sixWords_eq_top (dim ≤ 6) ⇒ dim H_3(q) = 6.</p>
+
+</section>
+</body>
+</html>

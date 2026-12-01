@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure (qou-sm8w)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sm8w",
+  "dcterms:title": "EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-23T20:06:00Z",
+  "dcterms:modified": "2026-11-27T14:25:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sm8w--epic-post-landing-standard-model-26-param-and-eigh.md"
+  },
+  "dcterms:description": "## Overview\n\nUmbrella epic coordinating worker-ready Lean 4 + 80-dps derivation packages for every remaining structural block in `appendix-standard-model` (26 SM parameters + Lagrangian terms) and `eightfold-way` after the Nov-23 Frobenius / L2 / 5-Layer `ConfinementLayer` PR wave lands.\n\n## Child Worker Packages (Queued as `Q-Gap-1..2` + `Q-Gap-7..11`)\n\n1. **`qou-gen3` (`Q-Gap-7`, aggregates `qou-x4qm`, `qou-xtcl`, `qou-htk4`, `qou-y0mq`):** Three-generation replication (`N_gen = 3` Riemann-Roch / Prym zero-mode count on Bring `Z_3 x Z_5` curve, excluding `T(2,9)`), `S_3 subset S_5` overlap CKM/PMNS Yukawa texture generator, and satellite `T(2,n)-4_1` tau mass carrier (`18/26` SM params).\n2. **`qou-8fw2` (`Q-Gap-8`, aggregates `qou-20sx`, `qou-3oi0`, `qou-wyy9`, `qou-yw3v`, `qou-ywsk`, `qou-c9uj`):** Eightfold Way `W_3^*`-decorated HOMFLY-PT (`a = q^3`) framed hypercharge `Y`, ordered content-to-braid map (`bar{D}^0 != K^0`), diquark Casimir `Lambda-Sigma^0` 77 MeV split, 2nd-order GMO 6% deviation, `eta-eta'` Witten-Veneziano `U(1)_A` susceptibility, full `N=3` `dim Sym^3 = 10` decuplet, and `eightfold-open-problems.md` sync with `F = V_2 oplus W_3^*`.\n3. **`qou-ewsb` (`Q-Gap-9`, aggregates `qou-ukqh`, `qou-z3x8`, `qou-zd6l`, `qou-5iaz`, `qou-0whz`):** Categorical Higgs / EWSB mechanism (`CategoricalHiggsMechanism`), `v_EW` & `m_H` (`lambda_H`) combining `#9204` Sweedler `(q_0^2-1)^8` scaling with toroidal `T(2,4), T(2,6), T(2,8)` Schur/Habiro invariants, and UV-to-`M_Z`/`Lambda_QCD` RG threshold matching for `sin^2 theta_W(M_Z)` and `alpha_s(M_Z)`.\n4. **`Q-Gap-1` & `Q-Gap-2` + `qou-37y0` (`qou-15sj`, `qou-91w7`, `qou-37y0`):** Archimedean 2-loop `Delta_2` & `[10]_q` for `alpha_EM`, joint Hopf+`4_1` `mu-p` anchor closure, and intra-nucleon Borromean Jackson `q^{-2}` EM self-energy for scheme-comparable `m_d - m_u`.\n5. **`qou-nu01` (`Q-Gap-10`):** Non-zero neutrino mass lift above `Vol(0_1) = 0` (higher-order Sweedler/Taft `(q_0^2-1)^{12..16}` / Reidemeister torsion through `T(3,5)` weak loop) and topological Dirac vs. Majorana framing test (`0nu2beta`).\n6. **`qou-tcpx` (`Q-Gap-11`, aggregates `tqcp`, `qou-1jqd`):** Strong-CP `theta_QCD = 0` via `3x3` `SU(3)_c`-singlet bar-involution writhe cancellation (`ColorSectorCPEven` + `det W_3 ~= 1`) and multiscale `ConfinementLayer` (`qou-5lct`) Wilson-loop / 4D Yang-Mills freeze-out bridge.\n\n\n\n---\n\n# Post-Landing Structural Gap Audit: Standard Model (`26` Parameters & Lagrangian) + Eightfold Way\n\n> [!IMPORTANT]\n> **Baseline Assumed Landed:** `origin/main` through `#9198` (`10` PRs merged today) **plus** all queued Ready PRs (`#9180`, `#9189..#9192`, `#9200..#9207`), Active Set 1 PRs (`#9194, #9178, #9176, #9174, #8734, #8692, #8735`), and Active Workers `9–12` (including `qou-5lct`: 5-Layer `ConfinementLayerTower.lean` + Chemical Toric/Diophantine Gröbner Stoichiometry).\n> **Tracking Epic & Worker Queue:** **`qou-sm8w`** (`b5249be`+ on `origin/cat/cat-harness/beans`), queued as **`Q-Gap-6` – `Q-Gap-11`** in `l2_1ppq_derivation_gap_queue.md`.\n\n---\n\n## 1. Executive Summary: What Just Advanced vs. What Remains Open\n\n### Newly Closed / Advanced in `#9180`–`#9207` & Workers `9–12`\n1. **Pure-Algebra $\\mathfrak{su}(3)_c$ 3-Gluon Vertex & Slavnov–Taylor Ward Identity (`#9190`):** `QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean` proves the 8 Gell-Mann matrices, Fierz completeness, Jacobi, $S_3$-symmetric 3-boundary ribbon-pant Bern–Kosower vertex, and off-shell Ward identity (`0` fits).\n2. **Bundle-Level Split SM Algebra & 5-Anomaly Cancellation (`app:standard-model`):** On $F = V_2 \\oplus W_3^*$ over Bring's degree-$3$ cyclic Kummer $\\mathbb{Z}_3$-cover ($W_3 = \\pi_*\\mathcal{L}$, $z_3 = q^3/[3]_q$), $\\mathfrak{su}(3)_c \\oplus \\mathfrak{su}(2)_L \\oplus \\mathfrak{u}(1)_Y$, $(\\mathrm{SU}(3)_c\\times\\mathrm{SU}(2)_L\\times\\mathrm{U}(1)_Y)/\\mathbb{Z}_6$, traceless hypercharge $y_3 = -\\frac{2}{3}y_2$, all 5 chiral anomaly cancellations on $\\Lambda^1 F \\oplus \\Lambda^2(F^*)$, $\\sin^2\\theta_W^{\\mathrm{UV}} = 3/8$, and 1-loop $(b_3, b_2, b_1) = (7, \\frac{19}{6}, -\\frac{41}{10})$ are proved.\n3. **Chiral Weak 1-Jet & Weak Fermi Scale (`#9203`, `#9204`):** `SweedlerChargedCurrentBridge.lean` (`#9203`) embeds Sweedler's 1-jet $R[\\mathbb{Z}/2] \\ltimes \\Omega^1_u \\hookrightarrow M_4(R)$ with chiral left-projection $(1 - G_{\\mathrm{left}})X_+ = 0$ and lifts the 9-strand GS $Q_\\beta$ ceiling $R(1): 3/4 \\to 7/8$; `SweedlerWeakDegreeCount.lean` (`#9204`) proves 4-hop weak scaling $(q_0^2 - 1)^8 = 8.4079\\times 10^{-6}$ vs $G_F m_p^2 = 1.0268\\times 10^{-5}$ (`-18.12%`, zero fit).\n4. **6-Strand Gell-Mann–Nishijima & Borromean Skew-Howe (`#9203`, `#9205`):** `SixStrandClusterChargeGellMannNishijima.lean` proves $Q = I_3 + Y/2$ across $u,d,s$ and all 27 $qqq$ states *given* cluster labels; `BorromeanFlavourPivotalUnification.lean` proves $\\mathrm{RT} = -\\varepsilon_{\\mathrm{flav}}(V^3)$.\n5. **Leibniz Relational Space, 3-Layer Scales & Finite $TL_3(q_0)$ Rieffel Metric (`#9207`):** Proves $q_0^{-1}/\\hbar_{q_0} = c_{q_0} = t_P(q_0) - 1 = 9.092679\\dots$ and exact Kantorovich–Rubinstein duality on 5D $TL_3(q_0)$.\n\n### Scoreboard Across the 26 Standard Model Parameters (`sm-params-intro.md`)\n- **`1` Input (`CAL-1`):** $m_e$.\n- **`1` Calibration Proxy (`CAL-2`):** $m_\\mu$ (`+211.206 ppb` $\\mu\\text{–}p$ tension under proton pin; `Q-Gap-2`).\n- **`1` Partial:** $\\alpha_{\\mathrm{EM}}$ (`0.313 ppb` / `0.24σ` Form B at proton pin; gated on 3 Lean classes + 2-loop $\\Delta_2$; `Q-Gap-1`).\n- **`2` Conjectural:** $\\sin^2\\theta_W(M_Z)$ (Worker 10 + `Q-Gap-9`) and $m_H$ (`-0.67%` conditional in `HiggsCategoricalMassFormula.lean`; `Q-Gap-9`).\n- **`21` Open:** All `6` $m_q$ (`m_d - m_u` operational in `Q-Gap-6`; $m_s, m_c$ in `Q-Gap-8`), all `4` CKM (`Q-Gap-7`), $\\alpha_s(M_Z)$ (`Q-Gap-9`), unconditional $v_{\\mathrm{EW}}$ (`-29.37 ppb` 4-choice conditional vs `-18.12%` Sweedler `#9204`; `Q-Gap-9`), $\\theta_{\\mathrm{QCD}}$ (`Q-Gap-11`), all `3` $m_{\\nu_i}$ (`Q-Gap-10`), and all `4` PMNS + Majorana phases (`Q-Gap-7`, `Q-Gap-10`).\n\n---\n\n## 2. Standard Model Lagrangian & Structural Blocks Ledger\n\n| Structural Block | Post-Landing Tier | Key Backing Files & Lean Modules | Exact Surviving Gap & Queued Worker Package |\n|---|---|---|---|\n| **1. Gauge Action Groupoid & Selection Rules** | **Proved** (algebra); **Open** (freeze-out & 2-group) | `folio/quantum-observable-universe/appendix-standard-model/gauge-action-groupoid.md`, `folio/quantum-observable-universe/appendix-standard-model/sm-lagrangian-selection-rules.md` | High-action morphism suppression (\"freeze-out\", `qou-db6w`) & 2-group crossed-module lift (`Q-Gap-11` / `qou-tcpx`). |\n| **2. Faithful Hecke Realization** ($\\mathrm{End}_{\\mathbf{G}}(X) \\hookrightarrow H_n(q)$) | **Open (`class GaugeHeckeRealization`)** | `folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-realization.md` | Specializing Lawrence–Krammer faithfulness at real $q_0$ (`Q-Gap-11`). |\n| **3. Lorentz/Poincaré Kinetic, Dirac $\\mathcal{D}_\\nabla$ & CPT** | **Partial (`#9180, #9190, #9205, #9207` Landed)** | `DeBroglieBoostedReebPhase.lean` (`#9205`), `FiniteRieffelQuantumMetric.lean` (`#9207`), `p-from-braid-mirror.lean` (`#9190`) | Continuum 4D $\\mathrm{Spin}(1,3)$ Weyl spinor bundle $S_+\\oplus S_-$ & separate $u_L$ vs $u_R$ braid words (`ChiralFermionBraidWords.lean`). |\n| **4. Yang–Mills $-\\frac{1}{4}F^2$, 3-Gluon Vertex & Mass Gap** | **Partial (3-Gluon `#9190` Landed)** | `RibbonPantBernKosowerGluonVertex.lean` (`#9190`), `QOU/Torsion/MassGap.lean` (`HasYangMillsMassGap`) | 4-gluon contact vertex, discrete Wilson-loop string tension (`qou-1jqd`), and 4D OS continuum limit (`Q-Gap-11` / `qou-tcpx`). |\n| **5. Split SM Gauge Group & $\\mathbb{Z}_6$ Kernel** | **Proved on $F = V_2 \\oplus W_3^*$; Open on Bare Single Fibre** | `folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md`, `ColourBridge.lean` (`ColourBridge.q_eq_one_of_e01_mem`) | Lifting $W_3^*$ action to generic-$q$ single-fibre Hecke braids without hitting the `e01 -> q=1` obstruction (`Q-Gap-8` / `qou-8fw2`). |\n| **6. Per-Braid Hypercharge $Y$ & Anomaly Gate** | **Proved on $F$; Open on Bare Braids** | `folio/quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md`, `TwistBatteryVacuity.lean`, `SixStrandClusterChargeGellMannNishijima.lean` (`#9205`) | Linear twist battery proved vacuous (`T = 3Q`); lift bare quark braids to $(V_2, W_3^*)$-framed braids + apply cubic $\\mathrm{Tr}(Y^3)=0$ gate (`Q-Gap-8` / `qou-8fw2`). |\n| **7. Categorical Higgs Mechanism & EWSB** | **Open (`CategoricalHiggsMechanism` Uninstantiated)** | `folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs.md`, `ElectroweakBringSchwingerBridge.lean`, `ElectroweakVevGaps.lean`, `SweedlerWeakDegreeCount.lean` (`#9204`) | Reconcile `#9204` $(q_0^2-1)^8$ weak norm with `ElectroweakVevGaps` (`su2_coupling_not_selfConsistent`) & longitudinal $W_L/Z_L$ Goldstone eating (`Q-Gap-9` / `qou-ewsb`). |\n| **8. Three-Generation Cutoff ($N_{\\mathrm{gen}} = 3$)** | **Open (`{3,5,7,9}` vs `S_5` `{3,5}`)** | `folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md#L22`, `ChiralFermionBraidWords.lean` | Derive $N_{\\mathrm{gen}} = g - 1 = 3$ zero-mode count on Bring's $g=4$ curve & construct $S_3 \\subset S_5$ CKM/PMNS overlap matrix (`Q-Gap-7` / `qou-gen3`). |\n\n---\n\n## 3. Chapter 10 (`chap:eightfold-way`) Gap & Null-Result Ledger\n\n1. **Unwired Lean Treasure (`qou-8fl1` — Immediate High-Yield Win in `Q-Gap-8`):**\n   - `lean/QOU/Eightfold/*.lean` already contains **51 sorry-free Lean modules** (`GellMannOkuboIdentity`, `DecupletEqualSpacing`, `ColemanGlashowIdentity`, `OctetWeightDegeneracy`, `NonetMixingUnconstrained`, `FlavourColourDiscriminator`, `Sym2GateMultiplicity`, `FibreFunctorDimensionNotCategorical`), whereas `eightfold-way/*.ts` currently wires only **1** `.lean` block (`meson-octet-decomposition.lean`) and still has 3 `TODO` entries in `folio/quantum-observable-universe/eightfold-way/eightfold-way.ts` plus stale $V_2 \\oplus V_3$ wording in `folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md#L21`.\n2. **Proved Scope-(b) Null/Exclusion Walls (So Workers Never Re-Try Dead Routes):**\n   - **First-order GMO, Decuplet $\\Omega^-$ Equal Spacing & Coleman–Glashow U-Spin:** All three linear identities hold identically for *any* first-order octet breaking — **only their 2nd-order deviations** (`~6%` meson GMO / $\\eta\\text{–}\\eta'$ $\\mathrm{U}(1)_A$ anomaly, `13.6 MeV` decuplet spread, `-0.064 MeV` Coleman–Glashow residual) and **vector vs. pseudoscalar nonet mixing** ($\\phi \\approx 99.5\\%\\,s\\bar{s}$ vs $\\eta' \\approx 50.3\\%\\,s\\bar{s}$, `NonetMixingUnconstrained.lean`) carry testable content!\n   - **Baryon Octet Weight-Map Exclusion (`OctetWeightDegeneracy.lean`):** $\\Lambda(1115.7)$ and $\\Sigma^0(1192.6)$ share $(2I_3, Y) = (0,0)$, excluding all weight-only mass formulas at `77 MeV` (`7%`) and requiring $I=0$ vs $I=1$ diquark sub-projector splitting inside $S^{(2,1)}$ (`qou-pwz4` in `Q-Gap-8`).\n   - **Ordered Content-to-Braid Map (`qou-3ttt`, `qou-qpj9` in `Q-Gap-8`):** Threading quark generation windings $(n_1, n_2) \\in \\{3,5,7\\}^2$ through a 3rd gluon clasp $\\sigma_0\\sigma_1^{-1}$ in $B_3$ turns $\\mathrm{Vol}=0$ 2-strand torus knots into $\\mathrm{Vol}>0$ hyperbolic 3-strand meson links while injectively separating $K^0=(+3,-5)$ from $\\bar{D}^0=(-5,+3)$ *without* fitting!\n\n---\n\n## 4. Queued Worker Execution Packages (`Epic qou-sm8w` $\\to$ `Q-Gap-6`..`Q-Gap-11`)\n\n| Queue ID | Bean ID | Linked Legacy Beans | Core Lean + 80-dps Deliverables |\n|---|---|---|---|\n| **`Q-Gap-6`** | `qou-pzsi` + `qou-37y0` | `qou-17mq`, `qou-zp6a`, `qou-ha6c` | Continuum $E_{\\mathrm{cat}}$ subdivision + intra-nucleon $\\Delta E_{\\mathrm{EM}}(p-n)$ via even $\\bar\\mu_{123}^2 = 1$ & neutralized $H^3$ Green's function $\\implies m_d - m_u$. |\n| **`Q-Gap-7`** | **`qou-gen3`** | `qou-x4qm`, `qou-xtcl`, `qou-htk4`, `qou-y0mq` | $N_{\\mathrm{gen}} = g - 1 = 3$ Bring zero-mode count (`T(2,9)` exclusion), $S_3 \\subset S_5$ CKM/PMNS overlap textures, & satellite $T(2,7)\\text{–}4_1$ carrier for $m_\\tau$. |\n| **`Q-Gap-8`** | **`qou-8fw2`** | `qou-8fl1`, `qou-3ttt`, `qou-pwz4`, `qou-20sx`, `qou-3oi0`, `qou-c9uj` | Wire all 51 `QOU/Eightfold/*.lean` modules, sync `eightfold-open-problems.md` with $F = V_2\\oplus W_3^*$, build 3-strand hyperbolic meson clasp (`K, D, \\phi, \\eta'`), & resolve $\\Lambda\\text{–}\\Sigma^0$ `77 MeV` $S^{(2,1)}$ diquark split + 2nd-order GMO. |\n| **`Q-Gap-9`** | **`qou-ewsb`** | `qou-ukqh`, `qou-z3x8`, `qou-zd6l`, `qou-5iaz`, `qou-0whz` | Bridge `#9204`'s $(q_0^2-1)^8$ Sweedler weak norm to `ElectroweakVevGaps` (`v_EW` `-29.37 ppb` & $m_H, m_Z/m_W$), instantiate `CategoricalHiggsMechanism`, & test $(q_0^2-1)^{-4}$ RG threshold for $\\sin^2\\theta_W(M_Z)$ and $\\alpha_s(M_Z)$. |\n| **`Q-Gap-10`** | **`qou-nu01`** | `qou-qydm` | 2-loop weak $T(3,5)$ Sweedler radical mass lift on $\\mathrm{Vol}(0_1)=0$ unknot ($m_\\nu \\sim (q_0^2-1)^{12} m_e \\approx 0.024\\;\\mathrm{eV}$) & Dirac vs. Majorana framing parity ($0\\nu\\beta\\beta$). |\n| **`Q-Gap-11`** | **`qou-tcpx`** | `tqcp`, `qou-1jqd`, `qou-db6w` | Discharge `ColorSectorCPEven` via $3\\times 3$ bar-paired $T(2,9)\\oplus\\overline{T(2,9)}$ writhe cancellation ($\\theta_{\\mathrm{QCD}} = 0$) & prove discrete Wilson area-law string tension from `ConfinementLayerTower.lean`. |\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Re-parented from qou-hksc (a session, typed milestone against AGENTS.md's epic rule) to milestone qou-0uga (SM / eightfold way), beside its sibling epic qou-8lxd."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-sm8w/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sm8w--epic-post-landing-standard-model-26-param-and-eigh.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sm8w--epic-post-landing-standard-model-26-param-and-eigh.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sm8w</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>critical</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-0uga/">Physics scope (SM / eightfold way)</a> <code>qou-0uga</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-8fw2/">SM/Eightfold Worker Pkg 2 (Q-Gap-8): W_3*-Framed Hypercharge Y, Ordered Content-to-Braid Map, Lambda-Sigma Split &amp; 2nd-Order GMO</a> <code>qou-8fw2</code></li><li><a href="../qou-ewsb/">SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW &amp; m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s)</a> <code>qou-ewsb</code></li><li><a href="../qou-gen3/">SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, &amp; Satellite Tau Carrier</a> <code>qou-gen3</code></li><li><a href="../qou-nu01/">SM/Eightfold Worker Pkg 4 (Q-Gap-10): Non-Zero Neutrino Mass Lift Above Unknot Vol(0_1)=0 &amp; Dirac vs. Majorana Framing Test</a> <code>qou-nu01</code></li><li><a href="../qou-tcpx/">SM/Eightfold Worker Pkg 5 (Q-Gap-11): Strong-CP theta_QCD=0 via 3x3 Singlet Writhe Cancellation &amp; Multiscale Yang-Mills Freeze-Out</a> <code>qou-tcpx</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T20:06:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:25:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Overview</h2>
+<p>Umbrella epic coordinating worker-ready Lean 4 + 80-dps derivation packages for every remaining structural block in <code>appendix-standard-model</code> (26 SM parameters + Lagrangian terms) and <code>eightfold-way</code> after the Nov-23 Frobenius / L2 / 5-Layer <code>ConfinementLayer</code> PR wave lands.</p>
+<h2>Child Worker Packages (Queued as <code>Q-Gap-1..2</code> + <code>Q-Gap-7..11</code>)</h2>
+<ol>
+<li><strong><code>qou-gen3</code> (<code>Q-Gap-7</code>, aggregates <code>qou-x4qm</code>, <code>qou-xtcl</code>, <code>qou-htk4</code>, <code>qou-y0mq</code>):</strong> Three-generation replication (<code>N_gen = 3</code> Riemann-Roch / Prym zero-mode count on Bring <code>Z_3 x Z_5</code> curve, excluding <code>T(2,9)</code>), <code>S_3 subset S_5</code> overlap CKM/PMNS Yukawa texture generator, and satellite <code>T(2,n)-4_1</code> tau mass carrier (<code>18/26</code> SM params).</li>
+<li><strong><code>qou-8fw2</code> (<code>Q-Gap-8</code>, aggregates <code>qou-20sx</code>, <code>qou-3oi0</code>, <code>qou-wyy9</code>, <code>qou-yw3v</code>, <code>qou-ywsk</code>, <code>qou-c9uj</code>):</strong> Eightfold Way <code>W_3^*</code>-decorated HOMFLY-PT (<code>a = q^3</code>) framed hypercharge <code>Y</code>, ordered content-to-braid map (<code>bar{D}^0 != K^0</code>), diquark Casimir <code>Lambda-Sigma^0</code> 77 MeV split, 2nd-order GMO 6% deviation, <code>eta-eta'</code> Witten-Veneziano <code>U(1)_A</code> susceptibility, full <code>N=3</code> <code>dim Sym^3 = 10</code> decuplet, and <code>eightfold-open-problems.md</code> sync with <code>F = V_2 oplus W_3^*</code>.</li>
+<li><strong><code>qou-ewsb</code> (<code>Q-Gap-9</code>, aggregates <code>qou-ukqh</code>, <code>qou-z3x8</code>, <code>qou-zd6l</code>, <code>qou-5iaz</code>, <code>qou-0whz</code>):</strong> Categorical Higgs / EWSB mechanism (<code>CategoricalHiggsMechanism</code>), <code>v_EW</code> &#x26; <code>m_H</code> (<code>lambda_H</code>) combining <code>#9204</code> Sweedler <code>(q_0^2-1)^8</code> scaling with toroidal <code>T(2,4), T(2,6), T(2,8)</code> Schur/Habiro invariants, and UV-to-<code>M_Z</code>/<code>Lambda_QCD</code> RG threshold matching for <code>sin^2 theta_W(M_Z)</code> and <code>alpha_s(M_Z)</code>.</li>
+<li><strong><code>Q-Gap-1</code> &#x26; <code>Q-Gap-2</code> + <code>qou-37y0</code> (<code>qou-15sj</code>, <code>qou-91w7</code>, <code>qou-37y0</code>):</strong> Archimedean 2-loop <code>Delta_2</code> &#x26; <code>[10]_q</code> for <code>alpha_EM</code>, joint Hopf+<code>4_1</code> <code>mu-p</code> anchor closure, and intra-nucleon Borromean Jackson <code>q^{-2}</code> EM self-energy for scheme-comparable <code>m_d - m_u</code>.</li>
+<li><strong><code>qou-nu01</code> (<code>Q-Gap-10</code>):</strong> Non-zero neutrino mass lift above <code>Vol(0_1) = 0</code> (higher-order Sweedler/Taft <code>(q_0^2-1)^{12..16}</code> / Reidemeister torsion through <code>T(3,5)</code> weak loop) and topological Dirac vs. Majorana framing test (<code>0nu2beta</code>).</li>
+<li><strong><code>qou-tcpx</code> (<code>Q-Gap-11</code>, aggregates <code>tqcp</code>, <code>qou-1jqd</code>):</strong> Strong-CP <code>theta_QCD = 0</code> via <code>3x3</code> <code>SU(3)_c</code>-singlet bar-involution writhe cancellation (<code>ColorSectorCPEven</code> + <code>det W_3 ~= 1</code>) and multiscale <code>ConfinementLayer</code> (<code>qou-5lct</code>) Wilson-loop / 4D Yang-Mills freeze-out bridge.</li>
+</ol>
+<hr>
+<h1>Post-Landing Structural Gap Audit: Standard Model (<code>26</code> Parameters &#x26; Lagrangian) + Eightfold Way</h1>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Baseline Assumed Landed:</strong> <code>origin/main</code> through <code>#9198</code> (<code>10</code> PRs merged today) <strong>plus</strong> all queued Ready PRs (<code>#9180</code>, <code>#9189..#9192</code>, <code>#9200..#9207</code>), Active Set 1 PRs (<code>#9194, #9178, #9176, #9174, #8734, #8692, #8735</code>), and Active Workers <code>9–12</code> (including <code>qou-5lct</code>: 5-Layer <code>ConfinementLayerTower.lean</code> + Chemical Toric/Diophantine Gröbner Stoichiometry).
+<strong>Tracking Epic &#x26; Worker Queue:</strong> <strong><code>qou-sm8w</code></strong> (<code>b5249be</code>+ on <code>origin/cat/cat-harness/beans</code>), queued as <strong><code>Q-Gap-6</code> – <code>Q-Gap-11</code></strong> in <code>l2_1ppq_derivation_gap_queue.md</code>.</p>
+</blockquote>
+<hr>
+<h2>1. Executive Summary: What Just Advanced vs. What Remains Open</h2>
+<h3>Newly Closed / Advanced in <code>#9180</code>–<code>#9207</code> &#x26; Workers <code>9–12</code></h3>
+<ol>
+<li><strong>Pure-Algebra $\mathfrak{su}(3)_c$ 3-Gluon Vertex &#x26; Slavnov–Taylor Ward Identity (<code>#9190</code>):</strong> <code>QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean</code> proves the 8 Gell-Mann matrices, Fierz completeness, Jacobi, $S_3$-symmetric 3-boundary ribbon-pant Bern–Kosower vertex, and off-shell Ward identity (<code>0</code> fits).</li>
+<li><strong>Bundle-Level Split SM Algebra &#x26; 5-Anomaly Cancellation (<code>app:standard-model</code>):</strong> On $F = V_2 \oplus W_3^<em>$ over Bring's degree-$3$ cyclic Kummer $\mathbb{Z}<em>3$-cover ($W_3 = \pi</em></em>\mathcal{L}$, $z_3 = q^3/[3]_q$), $\mathfrak{su}(3)_c \oplus \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$, $(\mathrm{SU}(3)_c\times\mathrm{SU}(2)_L\times\mathrm{U}(1)_Y)/\mathbb{Z}_6$, traceless hypercharge $y_3 = -\frac{2}{3}y_2$, all 5 chiral anomaly cancellations on $\Lambda^1 F \oplus \Lambda^2(F^*)$, $\sin^2\theta_W^{\mathrm{UV}} = 3/8$, and 1-loop $(b_3, b_2, b_1) = (7, \frac{19}{6}, -\frac{41}{10})$ are proved.</li>
+<li><strong>Chiral Weak 1-Jet &#x26; Weak Fermi Scale (<code>#9203</code>, <code>#9204</code>):</strong> <code>SweedlerChargedCurrentBridge.lean</code> (<code>#9203</code>) embeds Sweedler's 1-jet $R[\mathbb{Z}/2] \ltimes \Omega^1_u \hookrightarrow M_4(R)$ with chiral left-projection $(1 - G_{\mathrm{left}})X_+ = 0$ and lifts the 9-strand GS $Q_\beta$ ceiling $R(1): 3/4 \to 7/8$; <code>SweedlerWeakDegreeCount.lean</code> (<code>#9204</code>) proves 4-hop weak scaling $(q_0^2 - 1)^8 = 8.4079\times 10^{-6}$ vs $G_F m_p^2 = 1.0268\times 10^{-5}$ (<code>-18.12%</code>, zero fit).</li>
+<li><strong>6-Strand Gell-Mann–Nishijima &#x26; Borromean Skew-Howe (<code>#9203</code>, <code>#9205</code>):</strong> <code>SixStrandClusterChargeGellMannNishijima.lean</code> proves $Q = I_3 + Y/2$ across $u,d,s$ and all 27 $qqq$ states <em>given</em> cluster labels; <code>BorromeanFlavourPivotalUnification.lean</code> proves $\mathrm{RT} = -\varepsilon_{\mathrm{flav}}(V^3)$.</li>
+<li><strong>Leibniz Relational Space, 3-Layer Scales &#x26; Finite $TL_3(q_0)$ Rieffel Metric (<code>#9207</code>):</strong> Proves $q_0^{-1}/\hbar_{q_0} = c_{q_0} = t_P(q_0) - 1 = 9.092679\dots$ and exact Kantorovich–Rubinstein duality on 5D $TL_3(q_0)$.</li>
+</ol>
+<h3>Scoreboard Across the 26 Standard Model Parameters (<code>sm-params-intro.md</code>)</h3>
+<ul>
+<li><strong><code>1</code> Input (<code>CAL-1</code>):</strong> $m_e$.</li>
+<li><strong><code>1</code> Calibration Proxy (<code>CAL-2</code>):</strong> $m_\mu$ (<code>+211.206 ppb</code> $\mu\text{–}p$ tension under proton pin; <code>Q-Gap-2</code>).</li>
+<li><strong><code>1</code> Partial:</strong> $\alpha_{\mathrm{EM}}$ (<code>0.313 ppb</code> / <code>0.24σ</code> Form B at proton pin; gated on 3 Lean classes + 2-loop $\Delta_2$; <code>Q-Gap-1</code>).</li>
+<li><strong><code>2</code> Conjectural:</strong> $\sin^2\theta_W(M_Z)$ (Worker 10 + <code>Q-Gap-9</code>) and $m_H$ (<code>-0.67%</code> conditional in <code>HiggsCategoricalMassFormula.lean</code>; <code>Q-Gap-9</code>).</li>
+<li><strong><code>21</code> Open:</strong> All <code>6</code> $m_q$ (<code>m_d - m_u</code> operational in <code>Q-Gap-6</code>; $m_s, m_c$ in <code>Q-Gap-8</code>), all <code>4</code> CKM (<code>Q-Gap-7</code>), $\alpha_s(M_Z)$ (<code>Q-Gap-9</code>), unconditional $v_{\mathrm{EW}}$ (<code>-29.37 ppb</code> 4-choice conditional vs <code>-18.12%</code> Sweedler <code>#9204</code>; <code>Q-Gap-9</code>), $\theta_{\mathrm{QCD}}$ (<code>Q-Gap-11</code>), all <code>3</code> $m_{\nu_i}$ (<code>Q-Gap-10</code>), and all <code>4</code> PMNS + Majorana phases (<code>Q-Gap-7</code>, <code>Q-Gap-10</code>).</li>
+</ul>
+<hr>
+<h2>2. Standard Model Lagrangian &#x26; Structural Blocks Ledger</h2>
+<table>
+<thead>
+<tr>
+<th>Structural Block</th>
+<th>Post-Landing Tier</th>
+<th>Key Backing Files &#x26; Lean Modules</th>
+<th>Exact Surviving Gap &#x26; Queued Worker Package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Gauge Action Groupoid &#x26; Selection Rules</strong></td>
+<td><strong>Proved</strong> (algebra); <strong>Open</strong> (freeze-out &#x26; 2-group)</td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/gauge-action-groupoid.md</code>, <code>folio/quantum-observable-universe/appendix-standard-model/sm-lagrangian-selection-rules.md</code></td>
+<td>High-action morphism suppression ("freeze-out", <code>qou-db6w</code>) &#x26; 2-group crossed-module lift (<code>Q-Gap-11</code> / <code>qou-tcpx</code>).</td>
+</tr>
+<tr>
+<td><strong>2. Faithful Hecke Realization</strong> ($\mathrm{End}_{\mathbf{G}}(X) \hookrightarrow H_n(q)$)</td>
+<td><strong>Open (<code>class GaugeHeckeRealization</code>)</strong></td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-realization.md</code></td>
+<td>Specializing Lawrence–Krammer faithfulness at real $q_0$ (<code>Q-Gap-11</code>).</td>
+</tr>
+<tr>
+<td><strong>3. Lorentz/Poincaré Kinetic, Dirac $\mathcal{D}_\nabla$ &#x26; CPT</strong></td>
+<td><strong>Partial (<code>#9180, #9190, #9205, #9207</code> Landed)</strong></td>
+<td><code>DeBroglieBoostedReebPhase.lean</code> (<code>#9205</code>), <code>FiniteRieffelQuantumMetric.lean</code> (<code>#9207</code>), <code>p-from-braid-mirror.lean</code> (<code>#9190</code>)</td>
+<td>Continuum 4D $\mathrm{Spin}(1,3)$ Weyl spinor bundle $S_+\oplus S_-$ &#x26; separate $u_L$ vs $u_R$ braid words (<code>ChiralFermionBraidWords.lean</code>).</td>
+</tr>
+<tr>
+<td><strong>4. Yang–Mills $-\frac{1}{4}F^2$, 3-Gluon Vertex &#x26; Mass Gap</strong></td>
+<td><strong>Partial (3-Gluon <code>#9190</code> Landed)</strong></td>
+<td><code>RibbonPantBernKosowerGluonVertex.lean</code> (<code>#9190</code>), <code>QOU/Torsion/MassGap.lean</code> (<code>HasYangMillsMassGap</code>)</td>
+<td>4-gluon contact vertex, discrete Wilson-loop string tension (<code>qou-1jqd</code>), and 4D OS continuum limit (<code>Q-Gap-11</code> / <code>qou-tcpx</code>).</td>
+</tr>
+<tr>
+<td><strong>5. Split SM Gauge Group &#x26; $\mathbb{Z}_6$ Kernel</strong></td>
+<td><strong>Proved on $F = V_2 \oplus W_3^*$; Open on Bare Single Fibre</strong></td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md</code>, <code>ColourBridge.lean</code> (<code>ColourBridge.q_eq_one_of_e01_mem</code>)</td>
+<td>Lifting $W_3^*$ action to generic-$q$ single-fibre Hecke braids without hitting the <code>e01 -> q=1</code> obstruction (<code>Q-Gap-8</code> / <code>qou-8fw2</code>).</td>
+</tr>
+<tr>
+<td><strong>6. Per-Braid Hypercharge $Y$ &#x26; Anomaly Gate</strong></td>
+<td><strong>Proved on $F$; Open on Bare Braids</strong></td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md</code>, <code>TwistBatteryVacuity.lean</code>, <code>SixStrandClusterChargeGellMannNishijima.lean</code> (<code>#9205</code>)</td>
+<td>Linear twist battery proved vacuous (<code>T = 3Q</code>); lift bare quark braids to $(V_2, W_3^*)$-framed braids + apply cubic $\mathrm{Tr}(Y^3)=0$ gate (<code>Q-Gap-8</code> / <code>qou-8fw2</code>).</td>
+</tr>
+<tr>
+<td><strong>7. Categorical Higgs Mechanism &#x26; EWSB</strong></td>
+<td><strong>Open (<code>CategoricalHiggsMechanism</code> Uninstantiated)</strong></td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs.md</code>, <code>ElectroweakBringSchwingerBridge.lean</code>, <code>ElectroweakVevGaps.lean</code>, <code>SweedlerWeakDegreeCount.lean</code> (<code>#9204</code>)</td>
+<td>Reconcile <code>#9204</code> $(q_0^2-1)^8$ weak norm with <code>ElectroweakVevGaps</code> (<code>su2_coupling_not_selfConsistent</code>) &#x26; longitudinal $W_L/Z_L$ Goldstone eating (<code>Q-Gap-9</code> / <code>qou-ewsb</code>).</td>
+</tr>
+<tr>
+<td><strong>8. Three-Generation Cutoff ($N_{\mathrm{gen}} = 3$)</strong></td>
+<td><strong>Open (<code>{3,5,7,9}</code> vs <code>S_5</code> <code>{3,5}</code>)</strong></td>
+<td><code>folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md#L22</code>, <code>ChiralFermionBraidWords.lean</code></td>
+<td>Derive $N_{\mathrm{gen}} = g - 1 = 3$ zero-mode count on Bring's $g=4$ curve &#x26; construct $S_3 \subset S_5$ CKM/PMNS overlap matrix (<code>Q-Gap-7</code> / <code>qou-gen3</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Chapter 10 (<code>chap:eightfold-way</code>) Gap &#x26; Null-Result Ledger</h2>
+<ol>
+<li><strong>Unwired Lean Treasure (<code>qou-8fl1</code> — Immediate High-Yield Win in <code>Q-Gap-8</code>):</strong>
+<ul>
+<li><code>lean/QOU/Eightfold/*.lean</code> already contains <strong>51 sorry-free Lean modules</strong> (<code>GellMannOkuboIdentity</code>, <code>DecupletEqualSpacing</code>, <code>ColemanGlashowIdentity</code>, <code>OctetWeightDegeneracy</code>, <code>NonetMixingUnconstrained</code>, <code>FlavourColourDiscriminator</code>, <code>Sym2GateMultiplicity</code>, <code>FibreFunctorDimensionNotCategorical</code>), whereas <code>eightfold-way/*.ts</code> currently wires only <strong>1</strong> <code>.lean</code> block (<code>meson-octet-decomposition.lean</code>) and still has 3 <code>TODO</code> entries in <code>folio/quantum-observable-universe/eightfold-way/eightfold-way.ts</code> plus stale $V_2 \oplus V_3$ wording in <code>folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md#L21</code>.</li>
+</ul>
+</li>
+<li><strong>Proved Scope-(b) Null/Exclusion Walls (So Workers Never Re-Try Dead Routes):</strong>
+<ul>
+<li><strong>First-order GMO, Decuplet $\Omega^-$ Equal Spacing &#x26; Coleman–Glashow U-Spin:</strong> All three linear identities hold identically for <em>any</em> first-order octet breaking — <strong>only their 2nd-order deviations</strong> (<code>~6%</code> meson GMO / $\eta\text{–}\eta'$ $\mathrm{U}(1)_A$ anomaly, <code>13.6 MeV</code> decuplet spread, <code>-0.064 MeV</code> Coleman–Glashow residual) and <strong>vector vs. pseudoscalar nonet mixing</strong> ($\phi \approx 99.5%,s\bar{s}$ vs $\eta' \approx 50.3%,s\bar{s}$, <code>NonetMixingUnconstrained.lean</code>) carry testable content!</li>
+<li><strong>Baryon Octet Weight-Map Exclusion (<code>OctetWeightDegeneracy.lean</code>):</strong> $\Lambda(1115.7)$ and $\Sigma^0(1192.6)$ share $(2I_3, Y) = (0,0)$, excluding all weight-only mass formulas at <code>77 MeV</code> (<code>7%</code>) and requiring $I=0$ vs $I=1$ diquark sub-projector splitting inside $S^{(2,1)}$ (<code>qou-pwz4</code> in <code>Q-Gap-8</code>).</li>
+<li><strong>Ordered Content-to-Braid Map (<code>qou-3ttt</code>, <code>qou-qpj9</code> in <code>Q-Gap-8</code>):</strong> Threading quark generation windings $(n_1, n_2) \in {3,5,7}^2$ through a 3rd gluon clasp $\sigma_0\sigma_1^{-1}$ in $B_3$ turns $\mathrm{Vol}=0$ 2-strand torus knots into $\mathrm{Vol}>0$ hyperbolic 3-strand meson links while injectively separating $K^0=(+3,-5)$ from $\bar{D}^0=(-5,+3)$ <em>without</em> fitting!</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>4. Queued Worker Execution Packages (<code>Epic qou-sm8w</code> $\to$ <code>Q-Gap-6</code>..<code>Q-Gap-11</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Queue ID</th>
+<th>Bean ID</th>
+<th>Linked Legacy Beans</th>
+<th>Core Lean + 80-dps Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Q-Gap-6</code></strong></td>
+<td><code>qou-pzsi</code> + <code>qou-37y0</code></td>
+<td><code>qou-17mq</code>, <code>qou-zp6a</code>, <code>qou-ha6c</code></td>
+<td>Continuum $E_{\mathrm{cat}}$ subdivision + intra-nucleon $\Delta E_{\mathrm{EM}}(p-n)$ via even $\bar\mu_{123}^2 = 1$ &#x26; neutralized $H^3$ Green's function $\implies m_d - m_u$.</td>
+</tr>
+<tr>
+<td><strong><code>Q-Gap-7</code></strong></td>
+<td><strong><code>qou-gen3</code></strong></td>
+<td><code>qou-x4qm</code>, <code>qou-xtcl</code>, <code>qou-htk4</code>, <code>qou-y0mq</code></td>
+<td>$N_{\mathrm{gen}} = g - 1 = 3$ Bring zero-mode count (<code>T(2,9)</code> exclusion), $S_3 \subset S_5$ CKM/PMNS overlap textures, &#x26; satellite $T(2,7)\text{–}4_1$ carrier for $m_\tau$.</td>
+</tr>
+<tr>
+<td><strong><code>Q-Gap-8</code></strong></td>
+<td><strong><code>qou-8fw2</code></strong></td>
+<td><code>qou-8fl1</code>, <code>qou-3ttt</code>, <code>qou-pwz4</code>, <code>qou-20sx</code>, <code>qou-3oi0</code>, <code>qou-c9uj</code></td>
+<td>Wire all 51 <code>QOU/Eightfold/*.lean</code> modules, sync <code>eightfold-open-problems.md</code> with $F = V_2\oplus W_3^*$, build 3-strand hyperbolic meson clasp (<code>K, D, \phi, \eta'</code>), &#x26; resolve $\Lambda\text{–}\Sigma^0$ <code>77 MeV</code> $S^{(2,1)}$ diquark split + 2nd-order GMO.</td>
+</tr>
+<tr>
+<td><strong><code>Q-Gap-9</code></strong></td>
+<td><strong><code>qou-ewsb</code></strong></td>
+<td><code>qou-ukqh</code>, <code>qou-z3x8</code>, <code>qou-zd6l</code>, <code>qou-5iaz</code>, <code>qou-0whz</code></td>
+<td>Bridge <code>#9204</code>'s $(q_0^2-1)^8$ Sweedler weak norm to <code>ElectroweakVevGaps</code> (<code>v_EW</code> <code>-29.37 ppb</code> &#x26; $m_H, m_Z/m_W$), instantiate <code>CategoricalHiggsMechanism</code>, &#x26; test $(q_0^2-1)^{-4}$ RG threshold for $\sin^2\theta_W(M_Z)$ and $\alpha_s(M_Z)$.</td>
+</tr>
+<tr>
+<td><strong><code>Q-Gap-10</code></strong></td>
+<td><strong><code>qou-nu01</code></strong></td>
+<td><code>qou-qydm</code></td>
+<td>2-loop weak $T(3,5)$ Sweedler radical mass lift on $\mathrm{Vol}(0_1)=0$ unknot ($m_\nu \sim (q_0^2-1)^{12} m_e \approx 0.024;\mathrm{eV}$) &#x26; Dirac vs. Majorana framing parity ($0\nu\beta\beta$).</td>
+</tr>
+<tr>
+<td><strong><code>Q-Gap-11</code></strong></td>
+<td><strong><code>qou-tcpx</code></strong></td>
+<td><code>tqcp</code>, <code>qou-1jqd</code>, <code>qou-db6w</code></td>
+<td>Discharge <code>ColorSectorCPEven</code> via $3\times 3$ bar-paired $T(2,9)\oplus\overline{T(2,9)}$ writhe cancellation ($\theta_{\mathrm{QCD}} = 0$) &#x26; prove discrete Wilson area-law string tension from <code>ConfinementLayerTower.lean</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Re-parented from qou-hksc (a session, typed milestone against AGENTS.md's epic rule) to milestone qou-0uga (SM / eightfold way), beside its sibling epic qou-8lxd.</p>
+
+</section>
+</body>
+</html>

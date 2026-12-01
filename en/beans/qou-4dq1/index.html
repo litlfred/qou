@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolve the 6 conflicting open PRs and land them (qou-4dq1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4dq1",
+  "dcterms:title": "Resolve the 6 conflicting open PRs and land them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T10:08:52Z",
+  "dcterms:modified": "2026-08-29T16:28:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dq1--resolve-the-6-conflicting-open-prs-and-land-them.md"
+  },
+  "dcterms:description": "## Map (measured 2026-08-25 by git merge-tree against origin/main)\n\n| PR | conflicts | shape | state |\n|---|---|---|---|\n| #4673 | (was) 0, but rebase-red | convention C→D shift, see below | **MERGED** |\n| #4766 | 1 | docs/coordination/trace-convention-registry.json | resolved, verifying |\n| #4619 | 1 | .beans/qou-3q7t bean, append-only | trivial |\n| #5249 | 2 | rho_k_h3a_refinement.py + its witness | producer re-run needed |\n| #4868 | 2 | delta_lambda_k_star_variance_phase5d_5b.py + witness | producer re-run needed |\n| #4718 | 4 | 2 lepton producers + 2 witnesses | producer re-run needed |\n| #4925 | 8 | 4 add/add content blocks + references.ts + mass-theory.ts | main has later edited copies |\n| #5500 | 2 | SKIP — its own body says \"DO NOT MERGE YET, knowingly red\" |\n| #5352, #5402 | — | SKIP — author said do not merge |\n\n## The finding that came out of #4673\n\nRebasing moved two probes' numbers 22 % / 26 % and turned the convention audit's\nown gate red. Attributed by running the UNMODIFIED producer in a worktree at the\npre-rebase merge-base: it reproduces the old numbers there and the new ones on\nmain. Not a regression — `_wenzl_constants` moved C -> D, and under D the Wenzl\nlevel collapses to r = 2, so y_lambda = 0 exactly for every partition with three\nor more rows (25 of 30 at n = 9). Already Lean-proved on main\n(`wenzlLevel_conventionD`, `schurPrincipal_eq_zero_iff`) and measured by\n`two_row_support_recount.py`; nothing re-derived.\n\nTwo consequences that were live in #4673 and are now fixed there:\n\n1. Its headline \"7.7 % undeclared systematic from the |chi|-vs-signed choice\" was\n   ALL of the measured spread and is a convention-C artifact — the ten negative-\n   weight partitions under C all have ell >= 3, so under D |chi| is a no-op.\n   Measured under D: 0.0146 %, all of it the p-n crossing.\n2. `mu3_door_budget_probe` printed \"the negative blocks supply ~1/7.6e39 of what\n   the door needs\". There are no negative blocks; sum|y_neg| = 1.04e-42 is\n   round-off at 40 dps. Round-off reported as a measurement.\n\nGENERALISATION NOT YET SWEPT: 32 producers import `y_lambda_at_q0_mpmath`, and\nseveral reason explicitly about three-row or negative-weight structure\n(`threerow_sign_crossing_decomp`, `threerow_sign_crossing_probe`,\n`threerow_4he_completion_probe`, `threerow_qcross_trend_probe`,\n`ylambda_sign_content_threshold_probe`, `mirror_split_milnor_one_third_probe`).\nAny of them written pre-2026-08-09 may be measuring an object D sets to zero, or\ndividing by round-off. Not swept here — separate bean when someone picks it up.\n\n\n## Progress 2026-08-25\n\nMERGED: #4673, #4766, #4619, #5249, #4868, #4718. Remaining: #4925 (8 conflicts).\nSKIPPED, deliberately: #5500 (its own body says DO NOT MERGE, knowingly red),\n#5352 and #5402 (author said do not merge).\n\nAll six used a merge-of-main rather than a rebase, because the resolution has to\nlive in a commit and GitHub then refuses `rebase`. Merge method `merge`, never\nsquash. Each merge commit records which side each hunk went to and why.\n\nResolutions worth remembering, because three of them went AGAINST the branch:\n\n* #4868, both hunks -> MAIN. The branch's `K_atom_chis.get(..., mp.mpf(0))`\n  raised TypeError on the first atom (the witnesses store chi_lambda as\n  strings), and its `M_E_MEV = 0.51099895` was a hand-typed truncated m_e whose\n  binary64 expansion was being serialized as 50 digits.\n* #5249 -> BRANCH, but only for the named constant; main had already converged\n  on the fix independently. What the branch still contributes is the root-cause\n  record and the retraction of bean qou-8x1l.\n* #4718 -> BRANCH on both, but carrying main's precision fix INTO the branch's\n  shared module rather than dropping it. See below.\n\n## Two defects found by re-running, both fixed at the producer\n\n1. `wlambda_covariance_epic_A3_transfer_bound_extension` (#4868) emitted three\n   raw float64 fields into a witness the branch ADDS — so not in the baseline,\n   so a genuine NEW dirty witness. `mp.nstr`, baseline untouched.\n2. `lepton_tower_core` (#4718) binds M_E / M_MU / M_TAU as module-scope\n   `mpf(\"...\")` while its docstring says precision is the caller's business.\n   True of the functions, false of the constants: they bind at IMPORT time at\n   mpmath's default dps 15. Measured, `mpf(\"0.51099895000\")` ->\n   `0.5109989499999999518209393`. I expected this to be a non-issue on the\n   grounds that an 11-digit literal fits in binary64, and that was wrong --\n   measure, do not reason about it.\n\n## Two findings handed on rather than fixed\n\n* `qbeta-habiro-integrality-kill-test.witness.json`: recomputing it gives\n  `4.703e-4` against a committed `-8.657e-52`. Forty-eight orders of magnitude,\n  in a producer whose name is a kill test. Found incidentally, because #4718\n  makes 59 previously-uncollected test files collectible and one of them runs\n  that producer at IMPORT time -- so `pytest --collect-only` now writes a\n  witness. Both halves want an owner: the staleness, and the side-effecting\n  import.\n* #4925 is the last conflicted PR and the only hard one. Its four content\n  blocks landed on main separately (commit a1fcca562d) and main has since\n  edited both -- the \\operatorname drain and the nq_01 trap-drain -- so the\n  add/add conflicts must resolve toward main. Its `references.ts` predates\n  main's `LibraryRef` interface, so a naive resolution DELETES that interface\n  and re-breaks 712 TS2353 errors. It still carries four genuinely new blocks\n  (birthday-axioms-underdetermine, ideal-tetrahedron-law-of-sines,\n  ideal-tetrahedron-volume-well-defined, kummer-identity-radial-reduction) plus\n  a new probe, so it is worth landing rather than closing.\n\n\n## Closed out 2026-08-25\n\nSEVEN merged: #4673, #4766, #4619, #5249, #4868, #4718, #4925. Zero conflicting\nPRs remain that are mine to touch.\n\nTwo left alone, both deliberately:\n\n* **#5500** — its own body says \"DO NOT MERGE YET, knowingly red\" (Q0_FLIP 53).\n* **#5746** — conflicts, but ALL 15 of its non-bean files are byte-identical to\n  main; only the bean differs, and main's version is the LATER one (closed the\n  item, opened qou-t1kv). Merging would revert a bean. Its last commit is ~2 h\n  old, inside the 3 h stall window, so not a takeover target. Commented on the\n  PR with the measurement and two dispositions rather than pushing to it.\n\n## #4925 — the resolution worth remembering\n\nTwo of its four new content blocks were DUPLICATES of blocks main already\ncarries under different labels, and the Lean is what proved it rather than my\nreading of the prose: `kummer-identity-radial-reduction` and\n`ideal-tetrahedron-volume-well-defined` point at `QOU.Knot.KummerRadial.kummer`\nand `QOU.MathlibExt.IdealTetrahedron.volume_rotate` — the exact declarations\nmain's `kummer-bloch-wigner-identity` and `ideal-tetrahedron-relabelling-\ninvariance` already point at. Registering both would have put two content blocks\non one Lean decl. Dropped the two, retargeted\n`birthday-axioms-underdetermine`'s dangling `uses[]` edge, run-validate exit 0.\n\n**When two blocks might be duplicates, compare their `lean.ref`, not their\nprose.** Prose comparison said \"these look like the same theorem\"; the shared\ndeclaration said so without judgement.\n\nIts `references.ts` looked like it added 13 references. It did not — all 13 were\npresent at the merge-base, so main DELETED them. Resolving toward main gives an\nid set byte-identical to main's. A stale branch's apparent additions can be\nsomeone else's deletions.\n\n\n## CORRECTION 2026-08-25 — six reached main, not seven\n\nThe close-out above says SEVEN merged. **Six reached `main`. #4925 did not**, and the\nreason is my error: I merged it without checking its base. Its base is\n`claude/fivetwo-level7-ladder-numerators`, not `main` — the PR body says so in its\nsecond line.\n\nConsequences:\n\n* Its content landed on the **stacking branch**, not on `main`.\n* I resolved its conflicts against `origin/main`, which were **not** that PR's\n  actual conflicts. The resolution is sound as a main-targeted one — which is why\n  it was salvageable — but it was not the resolution the PR needed.\n* I pushed two commits (`353847c13e`, `0e2eddcfec`) onto a branch whose last commit\n  was **2 h old**, i.e. live. Nothing force-pushed, nothing lost, but not mine to\n  add to — and an hour earlier I had declined to touch #5746 on exactly that\n  ground. The rule I applied to a sibling I failed to apply to a base.\n\nRemedy: **PR #5761**, from #4925's head retargeted at `main`. Zero conflicts against\ncurrent main, 11 files, run-validate exit 0. Draft; not merged.\n\n**The check that was missing, for next time: read the PR's `base.ref` before\nresolving anything.** `merge-tree origin/main <head>` answers a question about main;\nif the base is not main, it is answering the wrong question, and it will do so\nsilently and produce a plausible-looking resolution.\n\n\n## Closed out 2026-08-25T18:52Z — the seventh landed, and the red it exposed is fixed\n\nThe correction above says six of seven reached `main`. That is now resolved: **#4925's\ncontent reached `main` via the retarget PR #5761**, merged as `41389ea6bf`. All seven\nare on `main`; only the route differed.\n\nTwo things came out of the merge that were not visible when the correction was written.\n\n**#5761's own \"run-validate exit 0\" had gone stale, and re-verifying it found `main`\nbroken.** Against the moved `main` the merged tree gave 36 issues / 9 errors — but\npristine `origin/main` gave *the identical* 36 and 9, so none of it was the branch's.\nAll nine were one cascade: `lean.validation: \"lean_direct_exit_0\"` is not a member of\n`LeanValidation`, so `gauge-coupling-uniqueness` was rejected on import,\n`cor:gauge-coupling-uniqueness` never registered as a label, and eight consumers failed\nto resolve. Landed via #5745; only occurrence in a chapter of 68. Fixed to `leanok` in\n#5761. Confirmed on a pristine worktree at the merged tip: **`✓ Valid — 24 issue(s)`,\n0 errors.** Recorded on `qou-mln9`, whose own diagnosis item 2 is this exact class.\n\n**A Phase-0 collision that a file-level check found and a prose-level one would not.**\n`qbeta_route76_ptolemy_singular_probe.py` was in both #5761 and the live sibling #5772,\nand both independently corrected the *same* G6 claim to the *same* conclusion. Stood\ndown in #5772's favour — it keeps the original claim text under a\n`[HEADLINE SUPERSEDED]` marker rather than overwriting it, names the error class\n(scope-(a)-stated-as-(b)), retains `beats_route_75_reach` for consumer compatibility\nwith explicit scope keys, and separates 11a1 (still walled) from 10_100 (rescued).\n#5761 still lands its independent evidence for the same correction: gate G7c's probe\nand witness, neither of which was on `main`.\n\n**Method note worth keeping, alongside the `base.ref` one above.** Rebase was\n*infeasible* on #5761's branch and the failure was loud but misleading: `git rebase\norigin/main` reported 3423 conflicted files on commit **1 of 22928**, while the\nmerge-base was only five hours old and the net diff was 13 files. The branch had been\nbuilt by repeated merge-of-main, and a linear replay flattens every merged-in commit.\nThe number to trust is `git diff --name-only origin/main...HEAD`, not the rebase's\ncommit count. Merged with `merge_method: \"merge\"` on that measured ground; #5762 and\n#5760 rebased normally.\n\n\nCLOSED 2026-08-29. All six merged (#4673, #4766, #4619, #5249, #4868, #4718), plus\n#5761 which retargeted the seventh (#4925) after I merged it into its stacking base\nby not reading base.ref. #5760 and #5762 also merged. The bean sat in-progress for\nfour days after its work landed -- my own stale bookkeeping, and the exact omission\nthe end-of-turn bean report exists to catch."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4dq1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Resolve the 6 conflicting open PRs and land them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dq1--resolve-the-6-conflicting-open-prs-and-land-them.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4dq1--resolve-the-6-conflicting-open-prs-and-land-them.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4dq1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T10:08:52Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T16:28:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Map (measured 2026-08-25 by git merge-tree against origin/main)</h2>
+<table>
+<thead>
+<tr>
+<th>PR</th>
+<th>conflicts</th>
+<th>shape</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#4673</td>
+<td>(was) 0, but rebase-red</td>
+<td>convention C→D shift, see below</td>
+<td><strong>MERGED</strong></td>
+</tr>
+<tr>
+<td>#4766</td>
+<td>1</td>
+<td>docs/coordination/trace-convention-registry.json</td>
+<td>resolved, verifying</td>
+</tr>
+<tr>
+<td>#4619</td>
+<td>1</td>
+<td>.beans/qou-3q7t bean, append-only</td>
+<td>trivial</td>
+</tr>
+<tr>
+<td>#5249</td>
+<td>2</td>
+<td>rho_k_h3a_refinement.py + its witness</td>
+<td>producer re-run needed</td>
+</tr>
+<tr>
+<td>#4868</td>
+<td>2</td>
+<td>delta_lambda_k_star_variance_phase5d_5b.py + witness</td>
+<td>producer re-run needed</td>
+</tr>
+<tr>
+<td>#4718</td>
+<td>4</td>
+<td>2 lepton producers + 2 witnesses</td>
+<td>producer re-run needed</td>
+</tr>
+<tr>
+<td>#4925</td>
+<td>8</td>
+<td>4 add/add content blocks + references.ts + mass-theory.ts</td>
+<td>main has later edited copies</td>
+</tr>
+<tr>
+<td>#5500</td>
+<td>2</td>
+<td>SKIP — its own body says "DO NOT MERGE YET, knowingly red"</td>
+<td></td>
+</tr>
+<tr>
+<td>#5352, #5402</td>
+<td>—</td>
+<td>SKIP — author said do not merge</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>The finding that came out of #4673</h2>
+<p>Rebasing moved two probes' numbers 22 % / 26 % and turned the convention audit's
+own gate red. Attributed by running the UNMODIFIED producer in a worktree at the
+pre-rebase merge-base: it reproduces the old numbers there and the new ones on
+main. Not a regression — <code>_wenzl_constants</code> moved C -> D, and under D the Wenzl
+level collapses to r = 2, so y_lambda = 0 exactly for every partition with three
+or more rows (25 of 30 at n = 9). Already Lean-proved on main
+(<code>wenzlLevel_conventionD</code>, <code>schurPrincipal_eq_zero_iff</code>) and measured by
+<code>two_row_support_recount.py</code>; nothing re-derived.</p>
+<p>Two consequences that were live in #4673 and are now fixed there:</p>
+<ol>
+<li>Its headline "7.7 % undeclared systematic from the |chi|-vs-signed choice" was
+ALL of the measured spread and is a convention-C artifact — the ten negative-
+weight partitions under C all have ell >= 3, so under D |chi| is a no-op.
+Measured under D: 0.0146 %, all of it the p-n crossing.</li>
+<li><code>mu3_door_budget_probe</code> printed "the negative blocks supply ~1/7.6e39 of what
+the door needs". There are no negative blocks; sum|y_neg| = 1.04e-42 is
+round-off at 40 dps. Round-off reported as a measurement.</li>
+</ol>
+<p>GENERALISATION NOT YET SWEPT: 32 producers import <code>y_lambda_at_q0_mpmath</code>, and
+several reason explicitly about three-row or negative-weight structure
+(<code>threerow_sign_crossing_decomp</code>, <code>threerow_sign_crossing_probe</code>,
+<code>threerow_4he_completion_probe</code>, <code>threerow_qcross_trend_probe</code>,
+<code>ylambda_sign_content_threshold_probe</code>, <code>mirror_split_milnor_one_third_probe</code>).
+Any of them written pre-2026-08-09 may be measuring an object D sets to zero, or
+dividing by round-off. Not swept here — separate bean when someone picks it up.</p>
+<h2>Progress 2026-08-25</h2>
+<p>MERGED: #4673, #4766, #4619, #5249, #4868, #4718. Remaining: #4925 (8 conflicts).
+SKIPPED, deliberately: #5500 (its own body says DO NOT MERGE, knowingly red),
+#5352 and #5402 (author said do not merge).</p>
+<p>All six used a merge-of-main rather than a rebase, because the resolution has to
+live in a commit and GitHub then refuses <code>rebase</code>. Merge method <code>merge</code>, never
+squash. Each merge commit records which side each hunk went to and why.</p>
+<p>Resolutions worth remembering, because three of them went AGAINST the branch:</p>
+<ul>
+<li>#4868, both hunks -> MAIN. The branch's <code>K_atom_chis.get(..., mp.mpf(0))</code>
+raised TypeError on the first atom (the witnesses store chi_lambda as
+strings), and its <code>M_E_MEV = 0.51099895</code> was a hand-typed truncated m_e whose
+binary64 expansion was being serialized as 50 digits.</li>
+<li>#5249 -> BRANCH, but only for the named constant; main had already converged
+on the fix independently. What the branch still contributes is the root-cause
+record and the retraction of bean qou-8x1l.</li>
+<li>#4718 -> BRANCH on both, but carrying main's precision fix INTO the branch's
+shared module rather than dropping it. See below.</li>
+</ul>
+<h2>Two defects found by re-running, both fixed at the producer</h2>
+<ol>
+<li><code>wlambda_covariance_epic_A3_transfer_bound_extension</code> (#4868) emitted three
+raw float64 fields into a witness the branch ADDS — so not in the baseline,
+so a genuine NEW dirty witness. <code>mp.nstr</code>, baseline untouched.</li>
+<li><code>lepton_tower_core</code> (#4718) binds M_E / M_MU / M_TAU as module-scope
+<code>mpf("...")</code> while its docstring says precision is the caller's business.
+True of the functions, false of the constants: they bind at IMPORT time at
+mpmath's default dps 15. Measured, <code>mpf("0.51099895000")</code> ->
+<code>0.5109989499999999518209393</code>. I expected this to be a non-issue on the
+grounds that an 11-digit literal fits in binary64, and that was wrong --
+measure, do not reason about it.</li>
+</ol>
+<h2>Two findings handed on rather than fixed</h2>
+<ul>
+<li><code>qbeta-habiro-integrality-kill-test.witness.json</code>: recomputing it gives
+<code>4.703e-4</code> against a committed <code>-8.657e-52</code>. Forty-eight orders of magnitude,
+in a producer whose name is a kill test. Found incidentally, because #4718
+makes 59 previously-uncollected test files collectible and one of them runs
+that producer at IMPORT time -- so <code>pytest --collect-only</code> now writes a
+witness. Both halves want an owner: the staleness, and the side-effecting
+import.</li>
+<li>#4925 is the last conflicted PR and the only hard one. Its four content
+blocks landed on main separately (commit a1fcca562d) and main has since
+edited both -- the \operatorname drain and the nq_01 trap-drain -- so the
+add/add conflicts must resolve toward main. Its <code>references.ts</code> predates
+main's <code>LibraryRef</code> interface, so a naive resolution DELETES that interface
+and re-breaks 712 TS2353 errors. It still carries four genuinely new blocks
+(birthday-axioms-underdetermine, ideal-tetrahedron-law-of-sines,
+ideal-tetrahedron-volume-well-defined, kummer-identity-radial-reduction) plus
+a new probe, so it is worth landing rather than closing.</li>
+</ul>
+<h2>Closed out 2026-08-25</h2>
+<p>SEVEN merged: #4673, #4766, #4619, #5249, #4868, #4718, #4925. Zero conflicting
+PRs remain that are mine to touch.</p>
+<p>Two left alone, both deliberately:</p>
+<ul>
+<li><strong>#5500</strong> — its own body says "DO NOT MERGE YET, knowingly red" (Q0_FLIP 53).</li>
+<li><strong>#5746</strong> — conflicts, but ALL 15 of its non-bean files are byte-identical to
+main; only the bean differs, and main's version is the LATER one (closed the
+item, opened qou-t1kv). Merging would revert a bean. Its last commit is ~2 h
+old, inside the 3 h stall window, so not a takeover target. Commented on the
+PR with the measurement and two dispositions rather than pushing to it.</li>
+</ul>
+<h2>#4925 — the resolution worth remembering</h2>
+<p>Two of its four new content blocks were DUPLICATES of blocks main already
+carries under different labels, and the Lean is what proved it rather than my
+reading of the prose: <code>kummer-identity-radial-reduction</code> and
+<code>ideal-tetrahedron-volume-well-defined</code> point at <code>QOU.Knot.KummerRadial.kummer</code>
+and <code>QOU.MathlibExt.IdealTetrahedron.volume_rotate</code> — the exact declarations
+main's <code>kummer-bloch-wigner-identity</code> and <code>ideal-tetrahedron-relabelling- invariance</code> already point at. Registering both would have put two content blocks
+on one Lean decl. Dropped the two, retargeted
+<code>birthday-axioms-underdetermine</code>'s dangling <code>uses[]</code> edge, run-validate exit 0.</p>
+<p><strong>When two blocks might be duplicates, compare their <code>lean.ref</code>, not their
+prose.</strong> Prose comparison said "these look like the same theorem"; the shared
+declaration said so without judgement.</p>
+<p>Its <code>references.ts</code> looked like it added 13 references. It did not — all 13 were
+present at the merge-base, so main DELETED them. Resolving toward main gives an
+id set byte-identical to main's. A stale branch's apparent additions can be
+someone else's deletions.</p>
+<h2>CORRECTION 2026-08-25 — six reached main, not seven</h2>
+<p>The close-out above says SEVEN merged. <strong>Six reached <code>main</code>. #4925 did not</strong>, and the
+reason is my error: I merged it without checking its base. Its base is
+<code>claude/fivetwo-level7-ladder-numerators</code>, not <code>main</code> — the PR body says so in its
+second line.</p>
+<p>Consequences:</p>
+<ul>
+<li>Its content landed on the <strong>stacking branch</strong>, not on <code>main</code>.</li>
+<li>I resolved its conflicts against <code>origin/main</code>, which were <strong>not</strong> that PR's
+actual conflicts. The resolution is sound as a main-targeted one — which is why
+it was salvageable — but it was not the resolution the PR needed.</li>
+<li>I pushed two commits (<code>353847c13e</code>, <code>0e2eddcfec</code>) onto a branch whose last commit
+was <strong>2 h old</strong>, i.e. live. Nothing force-pushed, nothing lost, but not mine to
+add to — and an hour earlier I had declined to touch #5746 on exactly that
+ground. The rule I applied to a sibling I failed to apply to a base.</li>
+</ul>
+<p>Remedy: <strong>PR #5761</strong>, from #4925's head retargeted at <code>main</code>. Zero conflicts against
+current main, 11 files, run-validate exit 0. Draft; not merged.</p>
+<p><strong>The check that was missing, for next time: read the PR's <code>base.ref</code> before
+resolving anything.</strong> <code>merge-tree origin/main &#x3C;head></code> answers a question about main;
+if the base is not main, it is answering the wrong question, and it will do so
+silently and produce a plausible-looking resolution.</p>
+<h2>Closed out 2026-08-25T18:52Z — the seventh landed, and the red it exposed is fixed</h2>
+<p>The correction above says six of seven reached <code>main</code>. That is now resolved: <strong>#4925's
+content reached <code>main</code> via the retarget PR #5761</strong>, merged as <code>41389ea6bf</code>. All seven
+are on <code>main</code>; only the route differed.</p>
+<p>Two things came out of the merge that were not visible when the correction was written.</p>
+<p><strong>#5761's own "run-validate exit 0" had gone stale, and re-verifying it found <code>main</code>
+broken.</strong> Against the moved <code>main</code> the merged tree gave 36 issues / 9 errors — but
+pristine <code>origin/main</code> gave <em>the identical</em> 36 and 9, so none of it was the branch's.
+All nine were one cascade: <code>lean.validation: "lean_direct_exit_0"</code> is not a member of
+<code>LeanValidation</code>, so <code>gauge-coupling-uniqueness</code> was rejected on import,
+<code>cor:gauge-coupling-uniqueness</code> never registered as a label, and eight consumers failed
+to resolve. Landed via #5745; only occurrence in a chapter of 68. Fixed to <code>leanok</code> in
+#5761. Confirmed on a pristine worktree at the merged tip: <strong><code>✓ Valid — 24 issue(s)</code>,
+0 errors.</strong> Recorded on <code>qou-mln9</code>, whose own diagnosis item 2 is this exact class.</p>
+<p><strong>A Phase-0 collision that a file-level check found and a prose-level one would not.</strong>
+<code>qbeta_route76_ptolemy_singular_probe.py</code> was in both #5761 and the live sibling #5772,
+and both independently corrected the <em>same</em> G6 claim to the <em>same</em> conclusion. Stood
+down in #5772's favour — it keeps the original claim text under a
+<code>[HEADLINE SUPERSEDED]</code> marker rather than overwriting it, names the error class
+(scope-(a)-stated-as-(b)), retains <code>beats_route_75_reach</code> for consumer compatibility
+with explicit scope keys, and separates 11a1 (still walled) from 10_100 (rescued).
+#5761 still lands its independent evidence for the same correction: gate G7c's probe
+and witness, neither of which was on <code>main</code>.</p>
+<p><strong>Method note worth keeping, alongside the <code>base.ref</code> one above.</strong> Rebase was
+<em>infeasible</em> on #5761's branch and the failure was loud but misleading: <code>git rebase origin/main</code> reported 3423 conflicted files on commit <strong>1 of 22928</strong>, while the
+merge-base was only five hours old and the net diff was 13 files. The branch had been
+built by repeated merge-of-main, and a linear replay flattens every merged-in commit.
+The number to trust is <code>git diff --name-only origin/main...HEAD</code>, not the rebase's
+commit count. Merged with <code>merge_method: "merge"</code> on that measured ground; #5762 and
+#5760 rebased normally.</p>
+<p>CLOSED 2026-08-29. All six merged (#4673, #4766, #4619, #5249, #4868, #4718), plus
+#5761 which retargeted the seventh (#4925) after I merged it into its stacking base
+by not reading base.ref. #5760 and #5762 also merged. The bean sat in-progress for
+four days after its work landed -- my own stale bookkeeping, and the exact omission
+the end-of-turn bean report exists to catch.</p>
+
+</section>
+</body>
+</html>

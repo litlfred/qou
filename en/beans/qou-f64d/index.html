@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>main is RED on audits-tree raw-float64 — two coverage percentages serialized as float (qou-f64d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f64d",
+  "dcterms:title": "main is RED on audits-tree raw-float64 — two coverage percentages serialized as float",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T00:00:00Z",
+  "dcterms:modified": "2026-08-28T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f64d--main-is-red-on-audits-tree-raw-float64-two-cover.md"
+  },
+  "dcterms:description": "`scripts/precision-gates.sh` exits **1** on `main` today. One blocking gate is\nred and it is not any branch's doing.\n\n## Measured\n\n    ▸ audits-tree raw-float64   (computations/witness_raw_float64_audit.py)\n        scan root          : docs/audits\n        NEW dirty witnesses: 1\n        REGRESSED          : 0\n           2  docs/audits/2026-08-26-kernel-defeq-sample.witness.json\n\nThe two fields, read out of **`origin/main`'s own copy** (not a working tree):\n\n    /coverage/coverage_of_tree_pct            = 2.3\n    /coverage/coverage_of_olean_reachable_pct = 2.5\n\nBoth are non-integral `float`, so they are raw float64 in a committed witness —\nthe class the ratchet exists to keep at zero.\n\n## Provenance — established, not assumed\n\nThe gate's own output says *\"check whether the movement is yours or main's\nbefore claiming it (git log the newly-listed entries).\"* Done:\n\n- added by `cdbdc84af1` (2026-08-27), part of the `qou-0avp` olean-coverage work;\n- present on `origin/main`;\n- the branch that found it (`claude/bk-crossing-coordination-woiqj3`, the `1j39`\n  + `qou-stlw` commits) touches **zero** `docs/` files — its whole diff is under\n  `computations/` and `.beans/`.\n\nSo this is main's, and it was red before the branch and stays red after it.\n\n## Not fixed here, deliberately\n\nThe fix is the one the gate names: carry the percentage as `mpmath.mpf` in the\nproducer and serialize with `_precision.fmt`, then re-run — **not** a baseline\nentry, which the gate explicitly forbids (\"Do NOT add the file to the baseline\nto silence this\").\n\nIt is left alone because the producer is a **sibling's live area**: `qou-0avp`\ncommits landed on 2026-08-27 and the audit doc is theirs. Editing another\nagent's in-flight producer to clear a gate on my unrelated PR is how two agents\ncollide, and it happened once already today (`qou-1brv`, where a sibling landed\nthe same fix in parallel). Whoever owns `qou-0avp` should take it; it is a\ntwo-line change at the producer.\n\n## Why it matters beyond the number\n\nA percentage is exactly the field where float64 looks harmless — `2.3` is not a\nprecision-critical quantity, and that is the argument for leaving it. But the\nratchet's value is that it stays at **zero**: once one \"obviously harmless\"\nfloat is allowed through, the next reader has to adjudicate rather than read a\ncount. AGENTS.md is explicit that baselines drain and never grow, and the same\nlogic makes a permanently-red blocking gate corrosive — see `qou-p8lx`, which\nrecords two *other* blocking staleness gates that policy says cannot be drained.\nThis one is different from those: it is cheaply fixable at the producer.\n\n---\n\n## FIXED 2026-08-28 — and there was no producer to fix\n\nThe gate says \"fix AT THE PRODUCER\". Checked first: the witness names its\nproducer as `scripts/lean/BorrowedNameKernel.lean via scripts/lean/audit-driver.sh`,\nand **neither emits either field** (greped `scripts/`, 0 hits). The `coverage`\nblock is hand-authored, so the file *is* the source.\n\nBoth values are **exactly derivable from integers already in the same block**:\n\n    modules_scanned         53\n    qou_modules_total     2257   ->  53/2257*100 = 2.3482498892\n    qou_modules_with_olean 2155  ->  53/2155*100 = 2.4593967517\n\nThey were stored as `2.3` and `2.5` — lossy float64 roundings of ratios the\nintegers beside them already determine, and the file's only float64.\n\nRe-expressed as exact decimal strings at 10 places, with a `_derived_note`\nrecording why. **No measurement changed**: `modules_scanned`,\n`qou_modules_total` and `qou_modules_with_olean` are untouched, and the prose\nnote's \"2.3 %\" / \"2.5 %\" remain the correct rounded readings. This is not the\nforbidden \"hand-edit a number to make this green\" — that prohibition protects\n*measured* values; these are presentations of a ratio, and the measurements they\nderive from are exactly what was left alone.\n\nVerified: `witness_raw_float64_audit.py --scan-root docs/audits --strict` →\n**NEW dirty witnesses 0, REGRESSED 0, exit 0** (was 1 NEW, exit 1). Total raw\nfloat64 fields 1180 → 1178; dirty witnesses 33 → 32, back to baseline.\n\n### Unrelated discrepancy noticed, NOT fixed\n\nThe prose note says *\"The kernel pass has seen 51 of 2257 QOU modules\"* while the\nblock records `modules_scanned: 53`. Both round to 2.3 %, so the percentage\ncannot disambiguate them. Left alone rather than guessed at — that is\n`qou-0avp`'s number to confirm.\n\n---\n\n## Duplicate note 2026-08-28 — a sibling filed this first, and I did not check\n\n**`qou-6gdb`** records the same finding (*\"raw-float64 in\ndocs/audits/2026-08-26-kernel-defeq-sample.witness.json (2 coverage pcts) —\ntakes the audits-tree ratchet red\"*), filed **15:50**, before this bean at\n~18:00. So this one is the duplicate, not theirs.\n\nIt cost nothing here — theirs is now `scrapped` with *\"Nothing to merge. The\ngate is green on main via their fix\"*, so they saw the fix land and stood down,\nand no work was done twice. But the duplicate exists because I filed without\nrunning **corpus-grep path 6** (`grep -rl <topic> .beans/`), which AGENTS.md\nadded on 2026-08-26 for exactly this: a prior agent's conclusion sitting in a\nbean and nowhere else.\n\nKeeping both rather than scrapping this one: it carries the fix's measurements\n(`53/2257`, `53/2155`, the strict before/after) and the \"there is no producer\"\nfinding, which theirs does not. The redundancy is in the filing, not the content."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-f64d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>main is RED on audits-tree raw-float64 — two coverage percentages serialized as float</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f64d--main-is-red-on-audits-tree-raw-float64-two-cover.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f64d--main-is-red-on-audits-tree-raw-float64-two-cover.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f64d</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-28T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>scripts/precision-gates.sh</code> exits <strong>1</strong> on <code>main</code> today. One blocking gate is
+red and it is not any branch's doing.</p>
+<h2>Measured</h2>
+<pre><code>▸ audits-tree raw-float64   (computations/witness_raw_float64_audit.py)
+    scan root          : docs/audits
+    NEW dirty witnesses: 1
+    REGRESSED          : 0
+       2  docs/audits/2026-08-26-kernel-defeq-sample.witness.json
+</code></pre>
+<p>The two fields, read out of <strong><code>origin/main</code>'s own copy</strong> (not a working tree):</p>
+<pre><code>/coverage/coverage_of_tree_pct            = 2.3
+/coverage/coverage_of_olean_reachable_pct = 2.5
+</code></pre>
+<p>Both are non-integral <code>float</code>, so they are raw float64 in a committed witness —
+the class the ratchet exists to keep at zero.</p>
+<h2>Provenance — established, not assumed</h2>
+<p>The gate's own output says <em>"check whether the movement is yours or main's
+before claiming it (git log the newly-listed entries)."</em> Done:</p>
+<ul>
+<li>added by <code>cdbdc84af1</code> (2026-08-27), part of the <code>qou-0avp</code> olean-coverage work;</li>
+<li>present on <code>origin/main</code>;</li>
+<li>the branch that found it (<code>claude/bk-crossing-coordination-woiqj3</code>, the <code>1j39</code>
+<ul>
+<li><code>qou-stlw</code> commits) touches <strong>zero</strong> <code>docs/</code> files — its whole diff is under
+<code>computations/</code> and <code>.beans/</code>.</li>
+</ul>
+</li>
+</ul>
+<p>So this is main's, and it was red before the branch and stays red after it.</p>
+<h2>Not fixed here, deliberately</h2>
+<p>The fix is the one the gate names: carry the percentage as <code>mpmath.mpf</code> in the
+producer and serialize with <code>_precision.fmt</code>, then re-run — <strong>not</strong> a baseline
+entry, which the gate explicitly forbids ("Do NOT add the file to the baseline
+to silence this").</p>
+<p>It is left alone because the producer is a <strong>sibling's live area</strong>: <code>qou-0avp</code>
+commits landed on 2026-08-27 and the audit doc is theirs. Editing another
+agent's in-flight producer to clear a gate on my unrelated PR is how two agents
+collide, and it happened once already today (<code>qou-1brv</code>, where a sibling landed
+the same fix in parallel). Whoever owns <code>qou-0avp</code> should take it; it is a
+two-line change at the producer.</p>
+<h2>Why it matters beyond the number</h2>
+<p>A percentage is exactly the field where float64 looks harmless — <code>2.3</code> is not a
+precision-critical quantity, and that is the argument for leaving it. But the
+ratchet's value is that it stays at <strong>zero</strong>: once one "obviously harmless"
+float is allowed through, the next reader has to adjudicate rather than read a
+count. AGENTS.md is explicit that baselines drain and never grow, and the same
+logic makes a permanently-red blocking gate corrosive — see <code>qou-p8lx</code>, which
+records two <em>other</em> blocking staleness gates that policy says cannot be drained.
+This one is different from those: it is cheaply fixable at the producer.</p>
+<hr>
+<h2>FIXED 2026-08-28 — and there was no producer to fix</h2>
+<p>The gate says "fix AT THE PRODUCER". Checked first: the witness names its
+producer as <code>scripts/lean/BorrowedNameKernel.lean via scripts/lean/audit-driver.sh</code>,
+and <strong>neither emits either field</strong> (greped <code>scripts/</code>, 0 hits). The <code>coverage</code>
+block is hand-authored, so the file <em>is</em> the source.</p>
+<p>Both values are <strong>exactly derivable from integers already in the same block</strong>:</p>
+<pre><code>modules_scanned         53
+qou_modules_total     2257   ->  53/2257*100 = 2.3482498892
+qou_modules_with_olean 2155  ->  53/2155*100 = 2.4593967517
+</code></pre>
+<p>They were stored as <code>2.3</code> and <code>2.5</code> — lossy float64 roundings of ratios the
+integers beside them already determine, and the file's only float64.</p>
+<p>Re-expressed as exact decimal strings at 10 places, with a <code>_derived_note</code>
+recording why. <strong>No measurement changed</strong>: <code>modules_scanned</code>,
+<code>qou_modules_total</code> and <code>qou_modules_with_olean</code> are untouched, and the prose
+note's "2.3 %" / "2.5 %" remain the correct rounded readings. This is not the
+forbidden "hand-edit a number to make this green" — that prohibition protects
+<em>measured</em> values; these are presentations of a ratio, and the measurements they
+derive from are exactly what was left alone.</p>
+<p>Verified: <code>witness_raw_float64_audit.py --scan-root docs/audits --strict</code> →
+<strong>NEW dirty witnesses 0, REGRESSED 0, exit 0</strong> (was 1 NEW, exit 1). Total raw
+float64 fields 1180 → 1178; dirty witnesses 33 → 32, back to baseline.</p>
+<h3>Unrelated discrepancy noticed, NOT fixed</h3>
+<p>The prose note says <em>"The kernel pass has seen 51 of 2257 QOU modules"</em> while the
+block records <code>modules_scanned: 53</code>. Both round to 2.3 %, so the percentage
+cannot disambiguate them. Left alone rather than guessed at — that is
+<code>qou-0avp</code>'s number to confirm.</p>
+<hr>
+<h2>Duplicate note 2026-08-28 — a sibling filed this first, and I did not check</h2>
+<p><strong><code>qou-6gdb</code></strong> records the same finding (<em>"raw-float64 in
+docs/audits/2026-08-26-kernel-defeq-sample.witness.json (2 coverage pcts) —
+takes the audits-tree ratchet red"</em>), filed <strong>15:50</strong>, before this bean at
+~18:00. So this one is the duplicate, not theirs.</p>
+<p>It cost nothing here — theirs is now <code>scrapped</code> with <em>"Nothing to merge. The
+gate is green on main via their fix"</em>, so they saw the fix land and stood down,
+and no work was done twice. But the duplicate exists because I filed without
+running <strong>corpus-grep path 6</strong> (<code>grep -rl &#x3C;topic> .beans/</code>), which AGENTS.md
+added on 2026-08-26 for exactly this: a prior agent's conclusion sitting in a
+bean and nowhere else.</p>
+<p>Keeping both rather than scrapping this one: it carries the fix's measurements
+(<code>53/2257</code>, <code>53/2155</code>, the strict before/after) and the "there is no producer"
+finding, which theirs does not. The redundancy is in the filing, not the content.</p>
+
+</section>
+</body>
+</html>

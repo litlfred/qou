@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyze: Elliott SU(3) shell↔collective equivalence vs QOU Schur-Weyl shell picture (1ict)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "1ict",
+  "dcterms:title": "Analyze: Elliott SU(3) shell↔collective equivalence vs QOU Schur-Weyl shell picture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:46:38Z",
+  "dcterms:modified": "2026-07-11T19:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../4lss/",
+    "dcterms:identifier": "4lss",
+    "dcterms:title": "Session: Elliott SU(3) + q-deformed nuclear/atomic screening — incorporation analysis"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/1ict--analyze-elliott-su3-shellcollective-equivalence-vs.md"
+  },
+  "dcterms:description": "## Resolution (2026-07-11)\n\nCorpus-grep first (per the anti-guessing/corpus-grep discipline): the Elliott\nliterature anchor **already existed** in `observations/q-deformed-nuclear-models-comparison.md`\n§\"Elliott SU(3)\" — it cites Elliott 1958 via `\\cite{elliott1958}` (the correct\nCSL ref, DOI 10.1098/rspa.1958.0072, already in `references.ts`) and gives the\nanswer to the \"q->1 shadow?\" question: **NO** — Elliott is the undeformed (q=1)\norganizing symmetry; the magic-number signal of `prop:magic-numbers-from-q` is a\ngenuinely q!=1 coherence effect that vanishes at q=1, so Elliott is complementary,\nnot the classical limit of the mechanism. So the \"remark/prose block + cite\" part\nof the deliverable was already done; NOT re-created (would duplicate).\n\nThe one genuinely-new categorical finding — the bean's core \"does our\nSchur-Weyl/Wedderburn shell decomposition already encode this equivalence?\"\nquestion — landed as an enhancement to that section: Elliott's SU(3) and the\nmany-body Hecke trace are the **two mutual centralizers of quantum Schur-Weyl\nduality** on (C^3)^{⊗n}, i.e. the U_q(gl_3) factor (Elliott, at q=1) and the\nH_n(q)/partition factor (our Hecke trace), degenerating to GL(3)×S_n at q=1 —\nwhich is exactly `prop:shell-schur-weyl-self-duality`. The duality is an algebraic\nidentity at every q, so it coexists with (does not contradict) the magic signal\nbeing q!=1. Cross-ref added to `uses[]`.\n\n**Answer:** yes — the Wedderburn shell decomposition already encodes the\nElliott equivalence categorically, via `prop:shell-schur-weyl-self-duality`, with\nElliott sitting at the q=1 corner of that same duality.\n\nLanded: content(elliott) commit on branch `claude/elliott-su3-schur-weyl-anchor-2026-07-11`.\n\n\nElliott (1958): HO magic-number boundaries map to SU(3) irreps; single-particle shell model = collective rotation, mathematically equivalent. QOU angle: does our Schur-Weyl/Wedderburn shell decomposition (observations/magic-numbers-from-q.md, particle-interactions/shell-schur-weyl-self-duality, wigner-su4-from-spin-isospin) already encode this equivalence categorically? Test whether Elliott SU(3) is the q->1 classical shadow of the H_k(q) Hoefsmit route. Deliverable: remark/prose block siting Elliott as literature anchor + cite arXiv 9605013. §7c: keep generic ring where algebraic.\n\nCORRECTION 2026-07-06 (Copilot review): do NOT cite arXiv 9605013 as the Elliott SU(3) anchor — 9605013 is the SU_q(2) q-ROTOR paper (Minkov-Bonatsos, bean alyr), NOT Elliott. The Elliott anchor is Elliott 1958, Proc. R. Soc. Lond. A 245, 128 (add its own CSL ref id elliott1958); no uploaded PDF for it in this batch. Supersedes the '+ cite arXiv 9605013' in the original body above."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/1ict/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Analyze: Elliott SU(3) shell↔collective equivalence vs QOU Schur-Weyl shell picture</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/1ict--analyze-elliott-su3-shellcollective-equivalence-vs.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/1ict--analyze-elliott-su3-shellcollective-equivalence-vs.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>1ict</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../4lss/">Session: Elliott SU(3) + q-deformed nuclear/atomic screening — incorporation analysis</a> <code>4lss</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-06T04:46:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-07-11T19:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Resolution (2026-07-11)</h2>
+<p>Corpus-grep first (per the anti-guessing/corpus-grep discipline): the Elliott
+literature anchor <strong>already existed</strong> in <code>observations/q-deformed-nuclear-models-comparison.md</code>
+§"Elliott SU(3)" — it cites Elliott 1958 via <code>\cite{elliott1958}</code> (the correct
+CSL ref, DOI 10.1098/rspa.1958.0072, already in <code>references.ts</code>) and gives the
+answer to the "q->1 shadow?" question: <strong>NO</strong> — Elliott is the undeformed (q=1)
+organizing symmetry; the magic-number signal of <code>prop:magic-numbers-from-q</code> is a
+genuinely q!=1 coherence effect that vanishes at q=1, so Elliott is complementary,
+not the classical limit of the mechanism. So the "remark/prose block + cite" part
+of the deliverable was already done; NOT re-created (would duplicate).</p>
+<p>The one genuinely-new categorical finding — the bean's core "does our
+Schur-Weyl/Wedderburn shell decomposition already encode this equivalence?"
+question — landed as an enhancement to that section: Elliott's SU(3) and the
+many-body Hecke trace are the <strong>two mutual centralizers of quantum Schur-Weyl
+duality</strong> on (C^3)^{⊗n}, i.e. the U_q(gl_3) factor (Elliott, at q=1) and the
+H_n(q)/partition factor (our Hecke trace), degenerating to GL(3)×S_n at q=1 —
+which is exactly <code>prop:shell-schur-weyl-self-duality</code>. The duality is an algebraic
+identity at every q, so it coexists with (does not contradict) the magic signal
+being q!=1. Cross-ref added to <code>uses[]</code>.</p>
+<p><strong>Answer:</strong> yes — the Wedderburn shell decomposition already encodes the
+Elliott equivalence categorically, via <code>prop:shell-schur-weyl-self-duality</code>, with
+Elliott sitting at the q=1 corner of that same duality.</p>
+<p>Landed: content(elliott) commit on branch <code>claude/elliott-su3-schur-weyl-anchor-2026-07-11</code>.</p>
+<p>Elliott (1958): HO magic-number boundaries map to SU(3) irreps; single-particle shell model = collective rotation, mathematically equivalent. QOU angle: does our Schur-Weyl/Wedderburn shell decomposition (observations/magic-numbers-from-q.md, particle-interactions/shell-schur-weyl-self-duality, wigner-su4-from-spin-isospin) already encode this equivalence categorically? Test whether Elliott SU(3) is the q->1 classical shadow of the H_k(q) Hoefsmit route. Deliverable: remark/prose block siting Elliott as literature anchor + cite arXiv 9605013. §7c: keep generic ring where algebraic.</p>
+<p>CORRECTION 2026-07-06 (Copilot review): do NOT cite arXiv 9605013 as the Elliott SU(3) anchor — 9605013 is the SU_q(2) q-ROTOR paper (Minkov-Bonatsos, bean alyr), NOT Elliott. The Elliott anchor is Elliott 1958, Proc. R. Soc. Lond. A 245, 128 (add its own CSL ref id elliott1958); no uploaded PDF for it in this batch. Supersedes the '+ cite arXiv 9605013' in the original body above.</p>
+
+</section>
+</body>
+</html>

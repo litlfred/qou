@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A=3 mirror splitting is Coulomb: the chirality 10-24x range was that leaking in (qou-9v7t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9v7t",
+  "dcterms:title": "A=3 mirror splitting is Coulomb: the chirality 10-24x range was that leaking in",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T09:03:12Z",
+  "dcterms:modified": "2026-08-29T09:03:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9v7t--a3-mirror-splitting-is-coulomb-the-chirality-10-24.md"
+  },
+  "dcterms:description": "## PR #5990, branch `claude/b3-cross-isotope-tracking-2026-08-29`\n\n### The finding\n\nThe 2026-06-23 audit records the chirality-weighted trace as the sign carrier for\nthe 3-body force, magnitude **\"10-24x\" short**. That is a RANGE because it was\nmeasured per atom: ~24x at 3H, ~8.7x at 3He.\n\n**It is not candidate spread.** 3H and 3He are MIRROR nuclei, so\n`b3(3H) - b3(3He) = B(3H) - B(3He) = 0.763755 MeV` **exactly** (the pair-additive\n`3*B(2H)` cancels), and that is the **Coulomb displacement energy**, up to the\nNolen-Schiffer residual. The range was Coulomb splitting leaking into a\nstrong-channel comparison.\n\nSplit into charge-symmetric / charge-antisymmetric:\n- `b3_sym  = 1.4262225 MeV` — the strong channel's obligation\n- `b3_asym = 0.3818775 MeV` — the EM channel's\n\n### Four results\n\n1. **The gap is ONE number per variant**: 2-bond chiral **14.5x**, triangle-closed\n   **8.4x**, with long-range 1-3 bond **6.1x** — all on `b3_sym`.\n2. **Every** chiral variant has a **wrong-signed** antisymmetric part, including\n   triangle-closed and long-range. So the inversion is **not** the 2-adjacent-bond\n   truncation artifact the audit flags, and closing the triangle does not fix it.\n3. **9 of 10** candidates get the mirror asymmetry backwards. Only the product\n   3-bond term is right-signed, at **21.8%** of the displacement. The wrong-signed\n   ones reach up to 65% magnitude — worse, not better.\n4. **Mechanism**: two competing NON-EM sources. `tau_p/tau_n = 1.1600` favours 3He;\n   the bond product ratio `0.6494` favours 3H. The 1-bond term is dominated by the\n   first, the 3-bond term by the second. **The sign of the mirror splitting is an\n   accident of which term dominates, not a prediction.**\n\n### Consequence\n\nA cross-atom ordering test over the mirror pair **cannot discriminate 3-body\ncandidates** — it grades them on a channel none of them has. Candidates belong on\n`b3_sym`; the splitting is a separate **EM-channel** obligation.\n\nDirectly relevant to the arc's three-channel framing: **the A=3 mirror pair is\nwhere the EM channel shows up in binding, and the framework has no EM term in any\nper-bond factor** (`f_pp = z`, `f_nn = z - h`, `f_pn = z - h(1/2 - delta/4)`).\n\n### Withdrawn\n\nI first ran this as a candidate *ordering* ranking, concluding the chirality route\nanti-correlates with b3. The facts are right and are kept; the framing was wrong\nand is withdrawn in the docstring — ordering over a mirror pair is a Coulomb test.\n\n### Scope\n\nScope-limited **(a)**: n=2 atoms, a decomposition not a closure. Exploratory, no\nproduction wiring, no fit. Pure mpmath algebra over three committed proton-pinned\nwitnesses sharing E0; no layer straddle.\n\n### Verification\n\n`precision-gates.sh --changed`: NEW-dirty counts **0**. Was `Q0_ANCHOR_MISSING` on\nfirst run — **fixed at the producer** (stamped `q0Anchor`/`q0Value`), now `Q0_OK`.\nThe five remaining REDs are **pre-existing on main**, measured by stashing and\nrunning the gate on a clean tree. No baseline widened.\n\n### Live successor\n\nWhat supplies `b3_sym` (6-14x still missing) is one question; what supplies the\n**EM channel** at A=3 is a second, and nothing in the corpus currently addresses it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-9v7t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A=3 mirror splitting is Coulomb: the chirality 10-24x range was that leaking in</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9v7t--a3-mirror-splitting-is-coulomb-the-chirality-10-24.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9v7t--a3-mirror-splitting-is-coulomb-the-chirality-10-24.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9v7t</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T09:03:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T09:03:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>PR #5990, branch <code>claude/b3-cross-isotope-tracking-2026-08-29</code></h2>
+<h3>The finding</h3>
+<p>The 2026-06-23 audit records the chirality-weighted trace as the sign carrier for
+the 3-body force, magnitude <strong>"10-24x" short</strong>. That is a RANGE because it was
+measured per atom: ~24x at 3H, ~8.7x at 3He.</p>
+<p><strong>It is not candidate spread.</strong> 3H and 3He are MIRROR nuclei, so
+<code>b3(3H) - b3(3He) = B(3H) - B(3He) = 0.763755 MeV</code> <strong>exactly</strong> (the pair-additive
+<code>3*B(2H)</code> cancels), and that is the <strong>Coulomb displacement energy</strong>, up to the
+Nolen-Schiffer residual. The range was Coulomb splitting leaking into a
+strong-channel comparison.</p>
+<p>Split into charge-symmetric / charge-antisymmetric:</p>
+<ul>
+<li><code>b3_sym  = 1.4262225 MeV</code> — the strong channel's obligation</li>
+<li><code>b3_asym = 0.3818775 MeV</code> — the EM channel's</li>
+</ul>
+<h3>Four results</h3>
+<ol>
+<li><strong>The gap is ONE number per variant</strong>: 2-bond chiral <strong>14.5x</strong>, triangle-closed
+<strong>8.4x</strong>, with long-range 1-3 bond <strong>6.1x</strong> — all on <code>b3_sym</code>.</li>
+<li><strong>Every</strong> chiral variant has a <strong>wrong-signed</strong> antisymmetric part, including
+triangle-closed and long-range. So the inversion is <strong>not</strong> the 2-adjacent-bond
+truncation artifact the audit flags, and closing the triangle does not fix it.</li>
+<li><strong>9 of 10</strong> candidates get the mirror asymmetry backwards. Only the product
+3-bond term is right-signed, at <strong>21.8%</strong> of the displacement. The wrong-signed
+ones reach up to 65% magnitude — worse, not better.</li>
+<li><strong>Mechanism</strong>: two competing NON-EM sources. <code>tau_p/tau_n = 1.1600</code> favours 3He;
+the bond product ratio <code>0.6494</code> favours 3H. The 1-bond term is dominated by the
+first, the 3-bond term by the second. <strong>The sign of the mirror splitting is an
+accident of which term dominates, not a prediction.</strong></li>
+</ol>
+<h3>Consequence</h3>
+<p>A cross-atom ordering test over the mirror pair <strong>cannot discriminate 3-body
+candidates</strong> — it grades them on a channel none of them has. Candidates belong on
+<code>b3_sym</code>; the splitting is a separate <strong>EM-channel</strong> obligation.</p>
+<p>Directly relevant to the arc's three-channel framing: <strong>the A=3 mirror pair is
+where the EM channel shows up in binding, and the framework has no EM term in any
+per-bond factor</strong> (<code>f_pp = z</code>, <code>f_nn = z - h</code>, <code>f_pn = z - h(1/2 - delta/4)</code>).</p>
+<h3>Withdrawn</h3>
+<p>I first ran this as a candidate <em>ordering</em> ranking, concluding the chirality route
+anti-correlates with b3. The facts are right and are kept; the framing was wrong
+and is withdrawn in the docstring — ordering over a mirror pair is a Coulomb test.</p>
+<h3>Scope</h3>
+<p>Scope-limited <strong>(a)</strong>: n=2 atoms, a decomposition not a closure. Exploratory, no
+production wiring, no fit. Pure mpmath algebra over three committed proton-pinned
+witnesses sharing E0; no layer straddle.</p>
+<h3>Verification</h3>
+<p><code>precision-gates.sh --changed</code>: NEW-dirty counts <strong>0</strong>. Was <code>Q0_ANCHOR_MISSING</code> on
+first run — <strong>fixed at the producer</strong> (stamped <code>q0Anchor</code>/<code>q0Value</code>), now <code>Q0_OK</code>.
+The five remaining REDs are <strong>pre-existing on main</strong>, measured by stashing and
+running the gate on a clean tree. No baseline widened.</p>
+<h3>Live successor</h3>
+<p>What supplies <code>b3_sym</code> (6-14x still missing) is one question; what supplies the
+<strong>EM channel</strong> at A=3 is a second, and nothing in the corpus currently addresses it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QOU library rebuild from source: surface every stale-cache red at once (qou-n9j7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n9j7",
+  "dcterms:title": "QOU library rebuild from source: surface every stale-cache red at once",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T12:25:52Z",
+  "dcterms:modified": "2026-09-05T00:53:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n9j7--qou-library-rebuild-from-source-surface-every-stal.md"
+  },
+  "dcterms:description": "Motivation (measured 2026-09-03/04, PRs #6526/#6579): lean-direct on one file certifies against on-disk oleans; the restored cache is a snapshot, so main carried 10 red modules (retype + mem_addCell victims) for days, and this session also reported one FALSE red from stale dependency oleans. Nothing rebuilds the library (CI dispatch-only). Plan: topologically order every QOU module (library + content-block siblings), rebuild all from current main with lean -o in that order, log per-module status, classify reds (mechanical port vs real), fix the mechanical ones on this branch, record the rest as beans. Branch claude/qou-library-rebuild-2026-09-04.\n\n\n\n## 2026-09-04 13:1xZ — library pass DONE: 157/158 green\nDirty closure (source newer than olean ∪ missing olean ∪ importer of dirty) = 158 of 2,597 (63/52/43), rebuilt in 842 s after a 100-module full-order first pass (0 fail). ONE red, real: ParticleInteractions/silver_ratio_beta_decay_null (own bean). The ten reds this week's PRs ported are confirmed gone. Siblings (907) next.\n\n\n\n## 2026-09-04 14:0xZ — sibling pass DONE: 866/907 green, 41 red\n4 fixed mechanically (green), 2 partial (parse+import fixed, deeper real errors remain), 1 harness (UGB path), hyperelliptic-z5: not fixed: tactic '' unmapped, 2 unverifiable here (import Mathlib root), rest REAL → umbrella bean . Library: 157/158 (qou-4a7a).\n\n\n\nCORRECTION 14:1xZ: the umbrella bean is qou-isps (the ID was blank above); hyperelliptic-z5-classification's unknown tactic is interval_cases — Mathlib.Tactic.IntervalCases import added, errors now 0 (the previous commit c3e6d303b7 claimed this import and did not carry it).\n\n\n\n## FINAL 2026-09-04 14:5xZ\nLibrary: 157/158 (qou-4a7a). Siblings: my 5 mechanical fixes were superseded by qou-e7xv's landed sweep (taken main's versions on rebase). Re-verified all 41 original reds on current main: 32 green, 4 harness, 5 real (qou-isps: 4 outside e7xv's list + qou-0xrn). Lesson recorded as a lean-verifier TRAP: grep .beans before beaning a red list.\n\n\n\n## LANDED — merged as 4f2a0f864193 (PR #6674, reopened from #6649 for the GraphQL draft-toggle quota). Successor tranche: the four untracked sibling reds (new bean, this branch).\n\n\n\n## CORRECTION 21:0xZ — the '157/158 green' library claim was measured under an UNSOUND criterion\nThe per-module mtime dirty closure misses oleans whose mtime is the tarball extraction time but whose content is older than the source (measured: QOU.KnotTheory). So 157/158 is a lower bound on staleness, not a verification. The seed-commit closure (1,494 modules, Pauli witnesses last) is re-running; results will be recorded here and on the memory.\n\n\n\n## FINAL (sound criterion) 2026-09-05 00:5xZ — library on main 60d79979ed: 1,495/1,497 green in the seed closure; ONE real red\nSeed-commit closure (source changed since cache seed 19e299946a, or olean missing, or importer of such): 1,497 modules, 13,940 s. Reds: silver_ratio_beta_decay_null (REAL, qou-4a7a, confirmed with its cone rebuilt) and PhotonThreading (HARNESS — missing UGB path in the library script; green with it; script fixed). So the earlier '157/158' was a lower bound and the honest figure is: every module the cache could not vouch for is green except one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-n9j7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QOU library rebuild from source: surface every stale-cache red at once</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n9j7--qou-library-rebuild-from-source-surface-every-stal.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n9j7--qou-library-rebuild-from-source-surface-every-stal.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n9j7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T12:25:52Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T00:53:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Motivation (measured 2026-09-03/04, PRs #6526/#6579): lean-direct on one file certifies against on-disk oleans; the restored cache is a snapshot, so main carried 10 red modules (retype + mem_addCell victims) for days, and this session also reported one FALSE red from stale dependency oleans. Nothing rebuilds the library (CI dispatch-only). Plan: topologically order every QOU module (library + content-block siblings), rebuild all from current main with lean -o in that order, log per-module status, classify reds (mechanical port vs real), fix the mechanical ones on this branch, record the rest as beans. Branch claude/qou-library-rebuild-2026-09-04.</p>
+<h2>2026-09-04 13:1xZ — library pass DONE: 157/158 green</h2>
+<p>Dirty closure (source newer than olean ∪ missing olean ∪ importer of dirty) = 158 of 2,597 (63/52/43), rebuilt in 842 s after a 100-module full-order first pass (0 fail). ONE red, real: ParticleInteractions/silver_ratio_beta_decay_null (own bean). The ten reds this week's PRs ported are confirmed gone. Siblings (907) next.</p>
+<h2>2026-09-04 14:0xZ — sibling pass DONE: 866/907 green, 41 red</h2>
+<p>4 fixed mechanically (green), 2 partial (parse+import fixed, deeper real errors remain), 1 harness (UGB path), hyperelliptic-z5: not fixed: tactic '' unmapped, 2 unverifiable here (import Mathlib root), rest REAL → umbrella bean . Library: 157/158 (qou-4a7a).</p>
+<p>CORRECTION 14:1xZ: the umbrella bean is qou-isps (the ID was blank above); hyperelliptic-z5-classification's unknown tactic is interval_cases — Mathlib.Tactic.IntervalCases import added, errors now 0 (the previous commit c3e6d303b7 claimed this import and did not carry it).</p>
+<h2>FINAL 2026-09-04 14:5xZ</h2>
+<p>Library: 157/158 (qou-4a7a). Siblings: my 5 mechanical fixes were superseded by qou-e7xv's landed sweep (taken main's versions on rebase). Re-verified all 41 original reds on current main: 32 green, 4 harness, 5 real (qou-isps: 4 outside e7xv's list + qou-0xrn). Lesson recorded as a lean-verifier TRAP: grep .beans before beaning a red list.</p>
+<h2>LANDED — merged as 4f2a0f864193 (PR #6674, reopened from #6649 for the GraphQL draft-toggle quota). Successor tranche: the four untracked sibling reds (new bean, this branch).</h2>
+<h2>CORRECTION 21:0xZ — the '157/158 green' library claim was measured under an UNSOUND criterion</h2>
+<p>The per-module mtime dirty closure misses oleans whose mtime is the tarball extraction time but whose content is older than the source (measured: QOU.KnotTheory). So 157/158 is a lower bound on staleness, not a verification. The seed-commit closure (1,494 modules, Pauli witnesses last) is re-running; results will be recorded here and on the memory.</p>
+<h2>FINAL (sound criterion) 2026-09-05 00:5xZ — library on main 60d79979ed: 1,495/1,497 green in the seed closure; ONE real red</h2>
+<p>Seed-commit closure (source changed since cache seed 19e299946a, or olean missing, or importer of such): 1,497 modules, 13,940 s. Reds: silver_ratio_beta_decay_null (REAL, qou-4a7a, confirmed with its cone rebuilt) and PhotonThreading (HARNESS — missing UGB path in the library script; green with it; script fixed). So the earlier '157/158' was a lower bound and the honest figure is: every module the cache could not vouch for is green except one.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-build-bg.sh calls two functions that do not exist, so the local-mathlib redirect never runs (qou-n6u5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n6u5",
+  "dcterms:title": "lean-build-bg.sh calls two functions that do not exist, so the local-mathlib redirect never runs",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T15:25:05Z",
+  "dcterms:modified": "2026-08-23T17:10:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n6u5--lean-build-bgsh-calls-two-functions-that-do-not-ex.md"
+  },
+  "dcterms:description": "**Not a new sighting.** Bean `qou-aemy` already recorded the symptom as an\naside: *\"That hook also errors on main: `lean-build-bg.sh: line 177:\nmathlib_local_available: command not found`.\"* It was never given its own bean\nand is still live. What is added here is the root cause and the measured cost.\n\n## Root cause\n\n`scripts/lean-build-bg.sh` lines 176-179:\n\n    # ── Step 0: local mathlib redirect (if configured) ──────────\n    if mathlib_local_available; then\n        mathlib_enable_local_redirect\n    fi\n\n**Neither function is defined anywhere in the repository.**\n`scripts/lib/lean-env.sh`, which the script sources at line 33, defines exactly\nfour: `has`, `lean_toolchain_slug`, `lean_leanpath`, `lean_mathlib_url_fix`.\nA repo-wide grep for either definition returns nothing.\n\nSo the guard errors, the `if` takes the false branch, and Step 0 is dead code.\nThe local-mathlib redirect that `lean-mcp.config.json` advertises\n(`lean.local_mathlib_path`, default `../mathlib4`) is **never applied by this\nhook** — the one place it would matter most, since the hook runs unattended at\nevery session start.\n\n## Measured cost, this session\n\nWith no redirect, `lake build` fetches and compiles **Mathlib from source**.\nObserved 2 h 26 m after session start, still in Mathlib:\n\n    /tmp/lean-v4.24.0/bin/lean .../mathlib/Mathlib/FieldTheory/PurelyInseparable/Basic.lean\n    /tmp/lean-v4.24.0/bin/lean .../mathlib/Mathlib/CategoryTheory/Adjunction/Comma.lean\n\nFour concurrent `lean` workers at 60-99 % CPU, 1.4-2.3 GB RSS each — **~7 GB\nand effectively the whole 4-core box**, with `status.json` still reading\n`\"Build attempt 1...\"` from 13:26.\n\nThat is also the missing term in this session's OOM. A concurrent H12 producer\nwas killed at 9.86 GB anon-rss under the session cgroup; ~7 GB of unattended\nMathlib rebuild alongside it is what put the cgroup over, and it destroyed a\n46-minute measurement. AGENTS.md already warns that a stray `lake build`\nrebuilds Mathlib from source and evicts a restored olean tree; this hook does\nexactly that on every session, silently.\n\n## Fix\n\nEither define the two functions in `scripts/lib/lean-env.sh` (the redirect\nlogic AGENTS.md describes: `git config url.\"file://<local>\".insteadOf\nhttps://github.com/leanprover-community/mathlib4`), or delete the dead Step 0\nand stop advertising a redirect the hook does not perform. The second is\nhonest and one commit; the first is what the config promises.\n\nWhichever is chosen, the guard should fail loudly rather than fall through —\n`command not found` on a sourced helper is a wiring bug, not a capability\nprobe, and treating it as \"feature unavailable\" is what hid this.\n\n## Scope note\n\nDeliberately NOT folded into PR #5545 (the #5517 follow-through). That is a\ncompute-precision PR touching no Lean; this is Lean build infrastructure. The\nbuild was stopped locally in that session to unblock a measurement, which is a\nprocess action and changes no committed state.\n\n\n## Fixed — the functions now exist\n\nChose \"define them\" over \"delete Step 0\": the config advertises the redirect and\nit is the thing that prevents the from-source Mathlib storm, so deleting it\nwould have made the tree honest and left the cost in place.\n\nAdded to `scripts/lib/lean-env.sh`: `mathlib_local_path`,\n`mathlib_upstream_url`, `mathlib_local_available`,\n`mathlib_enable_local_redirect`. The path and URL come from\n`lean-mcp.config.json` (`lean.local_mathlib_path`, `lean.mathlib_git_url`) with\nthe documented defaults, so the config field finally does something.\n\nVerified both branches:\n\n    no clone present   available -> false, enable -> rc=0 no-op,\n                       0 global insteadOf entries written\n    fake clone present available -> true,\n                       url.file:///tmp/fake-mathlib4.insteadof\n                         -> https://github.com/leanprover-community/mathlib4\n                       re-run leaves 1 entry (idempotent)\n\nAnd the hook's Step 0, run exactly as `lean-build-bg.sh` runs it:\n\n    before (main):  bash: mathlib_local_available: command not found\n    after:          Step 0: no local clone -> skipped cleanly\n\n**Not verified, and worth saying:** that the redirect actually shortens a build.\nThis container has no `../mathlib4` and cloning Mathlib to prove it is not worth\nthe disk. What is verified is that the guard no longer errors, that the redirect\nis written correctly when a clone exists, and that it writes nothing when one\ndoes not."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-n6u5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-build-bg.sh calls two functions that do not exist, so the local-mathlib redirect never runs</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n6u5--lean-build-bgsh-calls-two-functions-that-do-not-ex.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n6u5--lean-build-bgsh-calls-two-functions-that-do-not-ex.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n6u5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T15:25:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T17:10:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Not a new sighting.</strong> Bean <code>qou-aemy</code> already recorded the symptom as an
+aside: <em>"That hook also errors on main: <code>lean-build-bg.sh: line 177: mathlib_local_available: command not found</code>."</em> It was never given its own bean
+and is still live. What is added here is the root cause and the measured cost.</p>
+<h2>Root cause</h2>
+<p><code>scripts/lean-build-bg.sh</code> lines 176-179:</p>
+<pre><code># ── Step 0: local mathlib redirect (if configured) ──────────
+if mathlib_local_available; then
+    mathlib_enable_local_redirect
+fi
+</code></pre>
+<p><strong>Neither function is defined anywhere in the repository.</strong>
+<code>scripts/lib/lean-env.sh</code>, which the script sources at line 33, defines exactly
+four: <code>has</code>, <code>lean_toolchain_slug</code>, <code>lean_leanpath</code>, <code>lean_mathlib_url_fix</code>.
+A repo-wide grep for either definition returns nothing.</p>
+<p>So the guard errors, the <code>if</code> takes the false branch, and Step 0 is dead code.
+The local-mathlib redirect that <code>lean-mcp.config.json</code> advertises
+(<code>lean.local_mathlib_path</code>, default <code>../mathlib4</code>) is <strong>never applied by this
+hook</strong> — the one place it would matter most, since the hook runs unattended at
+every session start.</p>
+<h2>Measured cost, this session</h2>
+<p>With no redirect, <code>lake build</code> fetches and compiles <strong>Mathlib from source</strong>.
+Observed 2 h 26 m after session start, still in Mathlib:</p>
+<pre><code>/tmp/lean-v4.24.0/bin/lean .../mathlib/Mathlib/FieldTheory/PurelyInseparable/Basic.lean
+/tmp/lean-v4.24.0/bin/lean .../mathlib/Mathlib/CategoryTheory/Adjunction/Comma.lean
+</code></pre>
+<p>Four concurrent <code>lean</code> workers at 60-99 % CPU, 1.4-2.3 GB RSS each — <strong>~7 GB
+and effectively the whole 4-core box</strong>, with <code>status.json</code> still reading
+<code>"Build attempt 1..."</code> from 13:26.</p>
+<p>That is also the missing term in this session's OOM. A concurrent H12 producer
+was killed at 9.86 GB anon-rss under the session cgroup; ~7 GB of unattended
+Mathlib rebuild alongside it is what put the cgroup over, and it destroyed a
+46-minute measurement. AGENTS.md already warns that a stray <code>lake build</code>
+rebuilds Mathlib from source and evicts a restored olean tree; this hook does
+exactly that on every session, silently.</p>
+<h2>Fix</h2>
+<p>Either define the two functions in <code>scripts/lib/lean-env.sh</code> (the redirect
+logic AGENTS.md describes: <code>git config url."file://&#x3C;local>".insteadOf https://github.com/leanprover-community/mathlib4</code>), or delete the dead Step 0
+and stop advertising a redirect the hook does not perform. The second is
+honest and one commit; the first is what the config promises.</p>
+<p>Whichever is chosen, the guard should fail loudly rather than fall through —
+<code>command not found</code> on a sourced helper is a wiring bug, not a capability
+probe, and treating it as "feature unavailable" is what hid this.</p>
+<h2>Scope note</h2>
+<p>Deliberately NOT folded into PR #5545 (the #5517 follow-through). That is a
+compute-precision PR touching no Lean; this is Lean build infrastructure. The
+build was stopped locally in that session to unblock a measurement, which is a
+process action and changes no committed state.</p>
+<h2>Fixed — the functions now exist</h2>
+<p>Chose "define them" over "delete Step 0": the config advertises the redirect and
+it is the thing that prevents the from-source Mathlib storm, so deleting it
+would have made the tree honest and left the cost in place.</p>
+<p>Added to <code>scripts/lib/lean-env.sh</code>: <code>mathlib_local_path</code>,
+<code>mathlib_upstream_url</code>, <code>mathlib_local_available</code>,
+<code>mathlib_enable_local_redirect</code>. The path and URL come from
+<code>lean-mcp.config.json</code> (<code>lean.local_mathlib_path</code>, <code>lean.mathlib_git_url</code>) with
+the documented defaults, so the config field finally does something.</p>
+<p>Verified both branches:</p>
+<pre><code>no clone present   available -> false, enable -> rc=0 no-op,
+                   0 global insteadOf entries written
+fake clone present available -> true,
+                   url.file:///tmp/fake-mathlib4.insteadof
+                     -> https://github.com/leanprover-community/mathlib4
+                   re-run leaves 1 entry (idempotent)
+</code></pre>
+<p>And the hook's Step 0, run exactly as <code>lean-build-bg.sh</code> runs it:</p>
+<pre><code>before (main):  bash: mathlib_local_available: command not found
+after:          Step 0: no local clone -> skipped cleanly
+</code></pre>
+<p><strong>Not verified, and worth saying:</strong> that the redirect actually shortens a build.
+This container has no <code>../mathlib4</code> and cloning Mathlib to prove it is not worth
+the disk. What is verified is that the guard no longer errors, that the redirect
+is written correctly when a clone exists, and that it writes nothing when one
+does not.</p>
+
+</section>
+</body>
+</html>

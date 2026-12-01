@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content-block Lean siblings: 34 unverified as of 2026-08-28, and nothing in CI builds them (qou-lsib)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lsib",
+  "dcterms:title": "Content-block Lean siblings: 34 unverified as of 2026-08-28, and nothing in CI builds them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-22T20:45:00Z",
+  "dcterms:modified": "2026-11-21T15:20:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lsib--69-content-block-lean-siblings-do-not-compile-no.md"
+  },
+  "dcterms:description": "Measured while fixing `qou-rhax`, which was one instance of this population.\nAudit: [`docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md`](../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md) §4.\nPer-file data: [`docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv`](../docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv).\n\n## The population\n\nContent-block `.lean` siblings live at\n`content/<paper>/<chapter>/<block>.lean` — **outside**\n`content/<paper>/lean/`, so outside the `qou` package's\n`globs = [\"QOU\", \"QOU.+\"]`. `lake build QOU` never touches them, and\n`lean-content-siblings.yml` does not gate them either.\n\n**CORRECTED 2026-08-28 — right conclusion, wrong reason.** That workflow's\n`content-sibling-compile` job **does** cover content-block siblings; it runs\n`lean`-direct on the `.lean` files a PR changes. Two separate things stop it\nreaching this population: it is **`workflow_dispatch:` only** (auto-triggers\ndisabled repo-wide, 2026-06-30, Actions billing), so it never fires; and it is\n**diff-scoped by design**, so even when dispatched it gates new drift and never\nthe pre-existing backlog. The second is why remedy 2 below must *widen* the\ngate rather than merely re-enable it.\n\n`lean`-direct across all **958**, with all three paper build dirs plus\n`.lake/packages/*` on `LEAN_PATH`:\n\n| | count | share |\n|---|---:|---:|\n| exit 0 | 885 | 92.4 % |\n| fail | 73 | 7.6 % |\n| — of which environment artifacts (missing dependency olean) | 4 | |\n| **confirmed file defects** | **69** | **7.2 %** |\n\n## Why it matters\n\n**66 of the 73 back a block that declares a `lean:` ref** — 25\npropositions, 21 definitions, 5 lemmas, 5 corollaries, 4 theorems, 4\nconjectures, 7 remarks. Sibling resolution takes precedence over the\nlibrary path (§0a), so for those blocks the paper's claimed formalisation\n*is* the file that does not compile. The 21 definitions are the sharpest\ncase: a `definition` block requires a Lean sibling at type level.\n\nThis is the population that let `macroscopic-stability-equivalence.lean`\nsit in the tree with 22 errors **and an axiom proving `False`**.\n\n## Triage — most of it is cheap\n\n| first-error class | files |\n|---|---:|\n| `RESOLVE` — unknown identifier/constant | 30 |\n| `INSTANCE` — failed to synthesize / bad binder | 13 |\n| `PARSE` — unexpected token, unterminated comment | 9 |\n| `PROOF` — unsolved goals, unknown tactic, no goals | 6 |\n| `TYPE` — function expected, mismatch, not a field | 5 |\n| `ENV` — not a defect | 4 |\n| `DUPLICATE` — name already declared | 3 |\n| `NONCOMPUTABLE` | 2 |\n| `OTHER` | 1 |\n\n**339 errors across 73 files, median 2 per file, 30 files with exactly\none error.** One file dominates (`frobenius-codim-universal.lean`, 101).\nThe shape says accumulated drift in unchecked files — renamed Mathlib\nlemmas at 41 %, a missing instance argument, a stray token — not 73\nunfinished formalisations.\n\nBy chapter: `mass-theory` 27, `predicted-spectra` 10,\n`quantum-observable-universes` 8, then ≤ 3 each.\n\n## What would close this\n\nTwo halves, and the second is what stops it recurring:\n\n1. **Repair the 69.** Start with the 30 one-error files and the 21\n   definition-backed ones; adjudicate the 4 `ENV` cases in a container\n   with the full QOU olean set built.\n2. **Bring the population under a gate.** Either widen the package globs\n   to reach `content/<paper>/<chapter>/*.lean`, or extend\n   `lean-content-siblings.yml` to `lean`-direct every sibling. Without\n   this, the count regrows. Precedent: bean `qou-rc7b` widened\n   `QOU.lean`-root → `QOU`/`QOU.+` and recovered 785 unbuilt modules\n   *inside* `lean/`; these 958 are the population that widening did not\n   reach.\n\n## Method note\n\nThe first pass of this measurement reported **297 / 31 %**. That was wrong:\n`LEAN_PATH` held only `.lake/packages/*`, so every file importing `QOU.*`\nfailed on an unresolvable module. Adding the three paper build dirs moved\n224 of the 297 to exit 0. Anyone re-running this must include\n`content/*/lean/.lake/build/lib/lean` or they will overstate by ~4x.\n\n\n## Update 2026-08-28 — 73 → 34, and the gate half is still open\n\nRe-swept all 944 siblings on `main` @ `cdbdc84af1` + the 2026-08-28 tranche:\n**907 pass / 34 fail / 3 neutral-skip**. Per-file TSV:\n`docs/audits/2026-08-28-unbuilt-lean-siblings-resweep.tsv`. Audit §5.\n\nAll four named residuals are closed. Three here; `frobenius-codim-universal` by\na **sibling agent** on `main` (`d16f2b6273`), not by this bean.\n\nThree findings beyond the count:\n\n- **A third axiom proving `False`** — `eigenvalue_norm_sq_axiom` in\n  `hasse-weil-bound.lean`, missing `αᵢ ≠ 0`. Machine-checked artifact at\n  `docs/audits/artifacts/2026-08-28-eigenvalue-norm-sq-axiom-refutation.lean`.\n  Discharged with a real proof, not deleted. The class from `qou-rhax` is not\n  closed, and a file that cannot compile is where these survive.\n- **`LocalQZetaFunction.q` was formal where it had to be real**, which made both\n  its consumers *unstatable* rather than unproved. Its `q_pos` had been\n  commented out as \"not meaningful over R_q\" — a prior author at the same wall.\n- **The structural fix wired nothing into the build.** Both modules #5505 added\n  were `qou-orph` orphans until 2026-08-28.\n\n**Remaining work — the half that stops it regrowing.** Remedy 2 is untouched:\nwiden the gate. `lean-content-siblings.yml` already compiles content siblings,\nbut diff-scoped and `workflow_dispatch:`-only, so it reaches neither the 34 nor\nanything on a push. Widening it — not re-enabling it — is what closes this.\n\n---\n\n## Note from `qou-eddc` / `qou-ox7y` (2026-09-07): \"nothing builds them\" ≠ \"they do not build\"\n\nNot a resolution — a correction to the premise, from a session that was\n**blocked by the stronger reading of this bean** and should not have been.\n\n`qbeta-per-block-chi-closed-forms.lean` is one of this population. It compiles\nat **0 errors** in this container, before and after a definition swap, with\n`lean` invoked directly:\n\n```sh\ncd folio/quantum-observable-universe/lean\nexport PATH=\"$HOME/.elan/bin:$PATH\"\nLP=$(find \"$PWD/.lake\" -type d -path \"*/build/lib/lean\" | tr '\\n' ':')\nexport LEAN_PATH=\"${LP}${PWD}/.lake/build/lib/lean\"\nlean -D autoImplicit=false --root=\"$PWD\" ../mass-endomorphism/<block>.lean\n```\n\nThe bean's own measurement is right and unchanged: these files are outside the\npackage globs, so `lake build QOU` never touches them and nothing in CI does\neither. What does not follow — and what a reader takes away — is that they are\nbroken. At least one is not.\n\nThis mattered concretely. `qou-eddc` recorded itself as blocked on Lean, citing\nthis bean, and left a definition unmigrated across three attempts. Both halves\nof that were wrong: `lake` was on disk the whole time at `~/.elan/bin`, and the\nsibling built.\n\n**Worth measuring before triaging:** run the invocation above across all 69 and\nsplit the population into *green but unwired* and *actually broken*. If most are\ngreen, this is a CI-wiring task, not a repair backlog, and the 66 declared\n`lean:` refs it backs are in better shape than the bean currently implies. I\nhave not run that sweep — one file is one file.\n\n---\n\n## 2026-09-07 — the gate half, and a re-measure of the 34\n\n### Correcting my own note above\n\nThe note I appended earlier today recommended running a whole-tree sweep. That\nwas redundant — the 2026-08-28 update on this bean had already run it (944\nswept, 907/34/3), and even records the `LEAN_PATH` gotcha I rediscovered. What\nmisled me is that this bean's **title** still says 69, and a reader takes the\ntitle, not the fourth section. Retitling is the cheap half of the fix.\n\n### Remedy 2 (widen the gate) — done, and it was worse than recorded\n\nThe bean had it as \"diff-scoped ... so it reaches neither the 34 nor anything\non a push\". Measured rather than reasoned, it was a **green no-op**. Both jobs\ncomputed\n\n    base=\"origin/${{ github.base_ref }}\"\n    files=$(git diff --name-only --diff-filter=d \"$base\"...HEAD -- '*.lean' | tr '\\n' ' ')\n\nand `github.base_ref` is **empty for `workflow_dispatch`**, the workflow's only\ntrigger. `base` became the literal `origin/`, git answered `fatal: bad revision\n'origin/...HEAD'`, and `files` came back empty. `set -e` did not fire, because\nthe assignment's status is the pipeline's and the pipeline ends in `tr`. Every\ndownstream step was `if: files != ''`. **Both jobs skipped everything and\nreported green, on every run they were ever capable of.**\n\nFixed by a `scope` input (all | changed, default all) resolved through a new\n`scripts/lib/ci-lean-scope.sh`. Against this checkout the old idiom yields 0\nfiles; the new one yields 938 siblings. Auto-triggers stay off — this widens\nwhat a dispatch covers, it re-enables nothing.\n\nThe shared function is not there for DRY. It is there because an *unresolvable*\nscope and a *genuinely empty* scope produced the same output and the caller\ncould not tell them apart. Now a scope that cannot be computed fails, an\nunresolvable base fails, and a whole-tree scope that comes back empty fails —\nthe tree is never empty. `--self-test` has 11 cases; case 1 reproduces the\noriginal defect against the old idiom, so the fix is measured against the bug.\n\n`--fail-on` stays scope=changed only. Whole-tree is report-only: ~40\npre-existing import-order defects exist tree-wide, so a whole-tree `--fail-on`\nwould be red for unrelated reasons. It prints them; it does not pretend to gate.\n\n### The same green-no-op one layer down\n\n`scripts/lean-verify-siblings.sh` `exit 0`'d when the olean cache could not be\nrestored, printing only a `::warning`. Caught live: re-running the 34 through it\ntoday, `lean-cache-restore.sh` died (`tar: Unexpected EOF in archive`) and the\nscript **reported success over 32 files it never opened**, in a run whose whole\npurpose was to re-check them.\n\nThe neutral-skip is right — a cold runner must not false-block a PR — but\nconflated with 0 it means a permanently broken cache makes the gate permanently\ngreen and useless, silently. Now **exit 3 = VERIFIED NOTHING**, for both the\nno-cache path and the every-file-neutral-skipped path. CI maps 3 to a warning,\nso blocking behaviour is unchanged; an agent running it locally now sees that\nnothing was verified.\n\n### Re-measuring the 34\n\nDirect `lean` sweep against the paper's own olean tree (the invocation that\nworks in this container), then the script's own stale-import disambiguation\nagainst `scripts/data/mathlib-modules.txt` — whose rev matches the manifest\npin, so the check is valid. Per-file:\n`docs/audits/2026-09-07-known-failing-siblings-recheck.tsv`.\n\n| 2026-08-28 | 2026-09-07 |\n|---|---|\n| 34 FAIL | **2 deleted** from the tree |\n| | **12 now compile clean** |\n| | **20 unverifiable here** — imports outside this container's olean cone |\n| | **0 confirmed still failing** |\n\n**20 unverified is not 20 fixed**, and I am not claiming the residual is zero.\nWhat the stale-import check does establish is that none of the 20 is hiding a\nreal defect behind a skip: every missing module genuinely exists at the pinned\nMathlib rev or in the QOU source tree, so all 20 are true cache-cone misses.\nConfirming them needs the wider cone, which this container does not have.\n\n### What is left\n\n- **Retitle this bean.** \"69 ... do not compile\" is wrong by its own\n  2026-08-28 measurement and is what sent me down a redundant path.\n- **Verify the 20** under a full olean cone.\n- **Nothing dispatches the widened workflow.** With Actions billing off, the\n  practical enforcement is an agent running `scripts/lean-content-sweep.sh`\n  (source-based, stronger than the cache-based CI check) — `/prepare-merge`\n  already names it at step 375. That is the honest state: the gate is now\n  correct *when run*, and what runs it is discipline, not CI.\n\n### The 20 resolved — residual is ZERO\n\nThe 20 that were unverifiable an hour earlier all **PASS**:\n\n    lean-verify-siblings: pass=20 neutral-skip=0 fail=0\n\nThey were neutral-skipped because I ran them against the *paper's* olean tree\n(`folio/quantum-observable-universe/lean/.lake`), whose cone does not cover\ntheir imports. `scripts/lean-verify-siblings.sh` uses the **root** `.lake`, and\nthe root cache is in fact fine here: 3480 mathlib oleans, above the ~2900\n\"complete\" mark. Re-running `lean-cache-restore.sh` now prints *\"3480 mathlib\noleans already present — skipping\"* and exits 0.\n\nSo the \"corrupt tarball\" was never the blocker I called it. The earlier\n`tar: Unexpected EOF` came from a *later* payload in the same restore; mathlib\nhad already extracted completely, and the run that reported it had simply not\ngot that far when I read the log. **The tar failure is real but it is not on\nthe path that matters** — which is exactly the kind of thing the new exit-3\nsignal is for: the script said VERIFIED NOTHING, and the right response was to\nfind out why, not to assume the worst.\n\n**Final tally on the 34 recorded FAIL at 2026-08-28:**\n\n| | |\n|---|---|\n| deleted from the tree | 2 |\n| compile clean | **32** |\n| still failing | **0** |\n\nPer-file: `docs/audits/2026-09-07-known-failing-siblings-recheck.tsv`.\n\nThe repair backlog this bean opened with is empty. What remains is entirely the\nwiring half: nothing in CI builds these, and with Actions billing off the\nenforcement is an agent running `scripts/lean-content-sweep.sh` (source-based,\nstronger than the cache check) — which `/prepare-merge` already names.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n2026-11-21 (lean-build-red drain, issue #8817): closed. The repair backlog was already empty (32 clean, 2 deleted). Enforcement is lean-content-sweep.sh under /prepare-merge, because CI is dispatch-only by owner directive. Today's full QOU sweep agrees."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-lsib/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Content-block Lean siblings: 34 unverified as of 2026-08-28, and nothing in CI builds them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lsib--69-content-block-lean-siblings-do-not-compile-no.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lsib--69-content-block-lean-siblings-do-not-compile-no.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lsib</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T20:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T15:20:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured while fixing <code>qou-rhax</code>, which was one instance of this population.
+Audit: <a href="../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md"><code>docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md</code></a> §4.
+Per-file data: <a href="../docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv"><code>docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv</code></a>.</p>
+<h2>The population</h2>
+<p>Content-block <code>.lean</code> siblings live at
+<code>content/&#x3C;paper>/&#x3C;chapter>/&#x3C;block>.lean</code> — <strong>outside</strong>
+<code>content/&#x3C;paper>/lean/</code>, so outside the <code>qou</code> package's
+<code>globs = ["QOU", "QOU.+"]</code>. <code>lake build QOU</code> never touches them, and
+<code>lean-content-siblings.yml</code> does not gate them either.</p>
+<p><strong>CORRECTED 2026-08-28 — right conclusion, wrong reason.</strong> That workflow's
+<code>content-sibling-compile</code> job <strong>does</strong> cover content-block siblings; it runs
+<code>lean</code>-direct on the <code>.lean</code> files a PR changes. Two separate things stop it
+reaching this population: it is <strong><code>workflow_dispatch:</code> only</strong> (auto-triggers
+disabled repo-wide, 2026-06-30, Actions billing), so it never fires; and it is
+<strong>diff-scoped by design</strong>, so even when dispatched it gates new drift and never
+the pre-existing backlog. The second is why remedy 2 below must <em>widen</em> the
+gate rather than merely re-enable it.</p>
+<p><code>lean</code>-direct across all <strong>958</strong>, with all three paper build dirs plus
+<code>.lake/packages/*</code> on <code>LEAN_PATH</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">count</th>
+<th align="right">share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exit 0</td>
+<td align="right">885</td>
+<td align="right">92.4 %</td>
+</tr>
+<tr>
+<td>fail</td>
+<td align="right">73</td>
+<td align="right">7.6 %</td>
+</tr>
+<tr>
+<td>— of which environment artifacts (missing dependency olean)</td>
+<td align="right">4</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td><strong>confirmed file defects</strong></td>
+<td align="right"><strong>69</strong></td>
+<td align="right"><strong>7.2 %</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Why it matters</h2>
+<p><strong>66 of the 73 back a block that declares a <code>lean:</code> ref</strong> — 25
+propositions, 21 definitions, 5 lemmas, 5 corollaries, 4 theorems, 4
+conjectures, 7 remarks. Sibling resolution takes precedence over the
+library path (§0a), so for those blocks the paper's claimed formalisation
+<em>is</em> the file that does not compile. The 21 definitions are the sharpest
+case: a <code>definition</code> block requires a Lean sibling at type level.</p>
+<p>This is the population that let <code>macroscopic-stability-equivalence.lean</code>
+sit in the tree with 22 errors <strong>and an axiom proving <code>False</code></strong>.</p>
+<h2>Triage — most of it is cheap</h2>
+<table>
+<thead>
+<tr>
+<th>first-error class</th>
+<th align="right">files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RESOLVE</code> — unknown identifier/constant</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td><code>INSTANCE</code> — failed to synthesize / bad binder</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td><code>PARSE</code> — unexpected token, unterminated comment</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td><code>PROOF</code> — unsolved goals, unknown tactic, no goals</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><code>TYPE</code> — function expected, mismatch, not a field</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><code>ENV</code> — not a defect</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>DUPLICATE</code> — name already declared</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>NONCOMPUTABLE</code></td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td><code>OTHER</code></td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>339 errors across 73 files, median 2 per file, 30 files with exactly
+one error.</strong> One file dominates (<code>frobenius-codim-universal.lean</code>, 101).
+The shape says accumulated drift in unchecked files — renamed Mathlib
+lemmas at 41 %, a missing instance argument, a stray token — not 73
+unfinished formalisations.</p>
+<p>By chapter: <code>mass-theory</code> 27, <code>predicted-spectra</code> 10,
+<code>quantum-observable-universes</code> 8, then ≤ 3 each.</p>
+<h2>What would close this</h2>
+<p>Two halves, and the second is what stops it recurring:</p>
+<ol>
+<li><strong>Repair the 69.</strong> Start with the 30 one-error files and the 21
+definition-backed ones; adjudicate the 4 <code>ENV</code> cases in a container
+with the full QOU olean set built.</li>
+<li><strong>Bring the population under a gate.</strong> Either widen the package globs
+to reach <code>content/&#x3C;paper>/&#x3C;chapter>/*.lean</code>, or extend
+<code>lean-content-siblings.yml</code> to <code>lean</code>-direct every sibling. Without
+this, the count regrows. Precedent: bean <code>qou-rc7b</code> widened
+<code>QOU.lean</code>-root → <code>QOU</code>/<code>QOU.+</code> and recovered 785 unbuilt modules
+<em>inside</em> <code>lean/</code>; these 958 are the population that widening did not
+reach.</li>
+</ol>
+<h2>Method note</h2>
+<p>The first pass of this measurement reported <strong>297 / 31 %</strong>. That was wrong:
+<code>LEAN_PATH</code> held only <code>.lake/packages/*</code>, so every file importing <code>QOU.*</code>
+failed on an unresolvable module. Adding the three paper build dirs moved
+224 of the 297 to exit 0. Anyone re-running this must include
+<code>content/*/lean/.lake/build/lib/lean</code> or they will overstate by ~4x.</p>
+<h2>Update 2026-08-28 — 73 → 34, and the gate half is still open</h2>
+<p>Re-swept all 944 siblings on <code>main</code> @ <code>cdbdc84af1</code> + the 2026-08-28 tranche:
+<strong>907 pass / 34 fail / 3 neutral-skip</strong>. Per-file TSV:
+<code>docs/audits/2026-08-28-unbuilt-lean-siblings-resweep.tsv</code>. Audit §5.</p>
+<p>All four named residuals are closed. Three here; <code>frobenius-codim-universal</code> by
+a <strong>sibling agent</strong> on <code>main</code> (<code>d16f2b6273</code>), not by this bean.</p>
+<p>Three findings beyond the count:</p>
+<ul>
+<li><strong>A third axiom proving <code>False</code></strong> — <code>eigenvalue_norm_sq_axiom</code> in
+<code>hasse-weil-bound.lean</code>, missing <code>αᵢ ≠ 0</code>. Machine-checked artifact at
+<code>docs/audits/artifacts/2026-08-28-eigenvalue-norm-sq-axiom-refutation.lean</code>.
+Discharged with a real proof, not deleted. The class from <code>qou-rhax</code> is not
+closed, and a file that cannot compile is where these survive.</li>
+<li><strong><code>LocalQZetaFunction.q</code> was formal where it had to be real</strong>, which made both
+its consumers <em>unstatable</em> rather than unproved. Its <code>q_pos</code> had been
+commented out as "not meaningful over R_q" — a prior author at the same wall.</li>
+<li><strong>The structural fix wired nothing into the build.</strong> Both modules #5505 added
+were <code>qou-orph</code> orphans until 2026-08-28.</li>
+</ul>
+<p><strong>Remaining work — the half that stops it regrowing.</strong> Remedy 2 is untouched:
+widen the gate. <code>lean-content-siblings.yml</code> already compiles content siblings,
+but diff-scoped and <code>workflow_dispatch:</code>-only, so it reaches neither the 34 nor
+anything on a push. Widening it — not re-enabling it — is what closes this.</p>
+<hr>
+<h2>Note from <code>qou-eddc</code> / <code>qou-ox7y</code> (2026-09-07): "nothing builds them" ≠ "they do not build"</h2>
+<p>Not a resolution — a correction to the premise, from a session that was
+<strong>blocked by the stronger reading of this bean</strong> and should not have been.</p>
+<p><code>qbeta-per-block-chi-closed-forms.lean</code> is one of this population. It compiles
+at <strong>0 errors</strong> in this container, before and after a definition swap, with
+<code>lean</code> invoked directly:</p>
+<pre><code class="language-sh">cd folio/quantum-observable-universe/lean
+export PATH="$HOME/.elan/bin:$PATH"
+LP=$(find "$PWD/.lake" -type d -path "*/build/lib/lean" | tr '\n' ':')
+export LEAN_PATH="${LP}${PWD}/.lake/build/lib/lean"
+lean -D autoImplicit=false --root="$PWD" ../mass-endomorphism/&#x3C;block>.lean
+</code></pre>
+<p>The bean's own measurement is right and unchanged: these files are outside the
+package globs, so <code>lake build QOU</code> never touches them and nothing in CI does
+either. What does not follow — and what a reader takes away — is that they are
+broken. At least one is not.</p>
+<p>This mattered concretely. <code>qou-eddc</code> recorded itself as blocked on Lean, citing
+this bean, and left a definition unmigrated across three attempts. Both halves
+of that were wrong: <code>lake</code> was on disk the whole time at <code>~/.elan/bin</code>, and the
+sibling built.</p>
+<p><strong>Worth measuring before triaging:</strong> run the invocation above across all 69 and
+split the population into <em>green but unwired</em> and <em>actually broken</em>. If most are
+green, this is a CI-wiring task, not a repair backlog, and the 66 declared
+<code>lean:</code> refs it backs are in better shape than the bean currently implies. I
+have not run that sweep — one file is one file.</p>
+<hr>
+<h2>2026-09-07 — the gate half, and a re-measure of the 34</h2>
+<h3>Correcting my own note above</h3>
+<p>The note I appended earlier today recommended running a whole-tree sweep. That
+was redundant — the 2026-08-28 update on this bean had already run it (944
+swept, 907/34/3), and even records the <code>LEAN_PATH</code> gotcha I rediscovered. What
+misled me is that this bean's <strong>title</strong> still says 69, and a reader takes the
+title, not the fourth section. Retitling is the cheap half of the fix.</p>
+<h3>Remedy 2 (widen the gate) — done, and it was worse than recorded</h3>
+<p>The bean had it as "diff-scoped ... so it reaches neither the 34 nor anything
+on a push". Measured rather than reasoned, it was a <strong>green no-op</strong>. Both jobs
+computed</p>
+<pre><code>base="origin/${{ github.base_ref }}"
+files=$(git diff --name-only --diff-filter=d "$base"...HEAD -- '*.lean' | tr '\n' ' ')
+</code></pre>
+<p>and <code>github.base_ref</code> is <strong>empty for <code>workflow_dispatch</code></strong>, the workflow's only
+trigger. <code>base</code> became the literal <code>origin/</code>, git answered <code>fatal: bad revision 'origin/...HEAD'</code>, and <code>files</code> came back empty. <code>set -e</code> did not fire, because
+the assignment's status is the pipeline's and the pipeline ends in <code>tr</code>. Every
+downstream step was <code>if: files != ''</code>. <strong>Both jobs skipped everything and
+reported green, on every run they were ever capable of.</strong></p>
+<p>Fixed by a <code>scope</code> input (all | changed, default all) resolved through a new
+<code>scripts/lib/ci-lean-scope.sh</code>. Against this checkout the old idiom yields 0
+files; the new one yields 938 siblings. Auto-triggers stay off — this widens
+what a dispatch covers, it re-enables nothing.</p>
+<p>The shared function is not there for DRY. It is there because an <em>unresolvable</em>
+scope and a <em>genuinely empty</em> scope produced the same output and the caller
+could not tell them apart. Now a scope that cannot be computed fails, an
+unresolvable base fails, and a whole-tree scope that comes back empty fails —
+the tree is never empty. <code>--self-test</code> has 11 cases; case 1 reproduces the
+original defect against the old idiom, so the fix is measured against the bug.</p>
+<p><code>--fail-on</code> stays scope=changed only. Whole-tree is report-only: ~40
+pre-existing import-order defects exist tree-wide, so a whole-tree <code>--fail-on</code>
+would be red for unrelated reasons. It prints them; it does not pretend to gate.</p>
+<h3>The same green-no-op one layer down</h3>
+<p><code>scripts/lean-verify-siblings.sh</code> <code>exit 0</code>'d when the olean cache could not be
+restored, printing only a <code>::warning</code>. Caught live: re-running the 34 through it
+today, <code>lean-cache-restore.sh</code> died (<code>tar: Unexpected EOF in archive</code>) and the
+script <strong>reported success over 32 files it never opened</strong>, in a run whose whole
+purpose was to re-check them.</p>
+<p>The neutral-skip is right — a cold runner must not false-block a PR — but
+conflated with 0 it means a permanently broken cache makes the gate permanently
+green and useless, silently. Now <strong>exit 3 = VERIFIED NOTHING</strong>, for both the
+no-cache path and the every-file-neutral-skipped path. CI maps 3 to a warning,
+so blocking behaviour is unchanged; an agent running it locally now sees that
+nothing was verified.</p>
+<h3>Re-measuring the 34</h3>
+<p>Direct <code>lean</code> sweep against the paper's own olean tree (the invocation that
+works in this container), then the script's own stale-import disambiguation
+against <code>scripts/data/mathlib-modules.txt</code> — whose rev matches the manifest
+pin, so the check is valid. Per-file:
+<code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code>.</p>
+<table>
+<thead>
+<tr>
+<th>2026-08-28</th>
+<th>2026-09-07</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34 FAIL</td>
+<td><strong>2 deleted</strong> from the tree</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>12 now compile clean</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>20 unverifiable here</strong> — imports outside this container's olean cone</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>0 confirmed still failing</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>20 unverified is not 20 fixed</strong>, and I am not claiming the residual is zero.
+What the stale-import check does establish is that none of the 20 is hiding a
+real defect behind a skip: every missing module genuinely exists at the pinned
+Mathlib rev or in the QOU source tree, so all 20 are true cache-cone misses.
+Confirming them needs the wider cone, which this container does not have.</p>
+<h3>What is left</h3>
+<ul>
+<li><strong>Retitle this bean.</strong> "69 ... do not compile" is wrong by its own
+2026-08-28 measurement and is what sent me down a redundant path.</li>
+<li><strong>Verify the 20</strong> under a full olean cone.</li>
+<li><strong>Nothing dispatches the widened workflow.</strong> With Actions billing off, the
+practical enforcement is an agent running <code>scripts/lean-content-sweep.sh</code>
+(source-based, stronger than the cache-based CI check) — <code>/prepare-merge</code>
+already names it at step 375. That is the honest state: the gate is now
+correct <em>when run</em>, and what runs it is discipline, not CI.</li>
+</ul>
+<h3>The 20 resolved — residual is ZERO</h3>
+<p>The 20 that were unverifiable an hour earlier all <strong>PASS</strong>:</p>
+<pre><code>lean-verify-siblings: pass=20 neutral-skip=0 fail=0
+</code></pre>
+<p>They were neutral-skipped because I ran them against the <em>paper's</em> olean tree
+(<code>folio/quantum-observable-universe/lean/.lake</code>), whose cone does not cover
+their imports. <code>scripts/lean-verify-siblings.sh</code> uses the <strong>root</strong> <code>.lake</code>, and
+the root cache is in fact fine here: 3480 mathlib oleans, above the ~2900
+"complete" mark. Re-running <code>lean-cache-restore.sh</code> now prints <em>"3480 mathlib
+oleans already present — skipping"</em> and exits 0.</p>
+<p>So the "corrupt tarball" was never the blocker I called it. The earlier
+<code>tar: Unexpected EOF</code> came from a <em>later</em> payload in the same restore; mathlib
+had already extracted completely, and the run that reported it had simply not
+got that far when I read the log. <strong>The tar failure is real but it is not on
+the path that matters</strong> — which is exactly the kind of thing the new exit-3
+signal is for: the script said VERIFIED NOTHING, and the right response was to
+find out why, not to assume the worst.</p>
+<p><strong>Final tally on the 34 recorded FAIL at 2026-08-28:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deleted from the tree</td>
+<td>2</td>
+</tr>
+<tr>
+<td>compile clean</td>
+<td><strong>32</strong></td>
+</tr>
+<tr>
+<td>still failing</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Per-file: <code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code>.</p>
+<p>The repair backlog this bean opened with is empty. What remains is entirely the
+wiring half: nothing in CI builds these, and with Actions billing off the
+enforcement is an agent running <code>scripts/lean-content-sweep.sh</code> (source-based,
+stronger than the cache check) — which <code>/prepare-merge</code> already names.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<p>2026-11-21 (lean-build-red drain, issue #8817): closed. The repair backlog was already empty (32 clean, 2 deleted). Enforcement is lean-content-sweep.sh under /prepare-merge, because CI is dispatch-only by owner directive. Today's full QOU sweep agrees.</p>
+
+</section>
+</body>
+</html>

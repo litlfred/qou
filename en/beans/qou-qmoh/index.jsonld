@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qmoh",
+  "dcterms:title": "Lean-prove NucleonWeightSpaceTwoTerm: Gell-Mann-Nishijima hypercharge intertwiner breaking & two-term QCD+QED trace on (2,1) vs (1,2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T19:52:23Z",
+  "dcterms:modified": "2026-11-18T20:19:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qmoh--lean-prove-nucleonweightspacetwoterm-gell-mann-nis.md"
+  },
+  "dcterms:description": "In `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean` (importing `QOU.BraidsAndKnots.NucleonWeightSpaceTraces` and `QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder` over generic `[Field R]`):\n1. Define the 3×3 restriction matrices on `(2,1)` (proton `uud`) and `(1,2)` (neutron `udd`) of:\n   - Cartan quantum-trace weight `Kp q = q • 1`, `Kn q = q⁻¹ • 1`,\n   - Diagonal self-energy charge-squared sum `QSelfP = 1`, `QSelfN = (2/3) • 1`,\n   - Total pairwise Coulomb-Compton operator `QPairP = 0`, `QPairN = (-1/3) • 1`,\n   - Local crossing-coupled two-photon operators `Q12p, Q23p` and `Q12n, Q23n`.\n2. Prove over `[Field R]` (`0 sorry`, `0 axiom`, verified via `scripts/lean-verify.sh`):\n   - `P(q)` does NOT intertwine `Q12p` and `Q12n` (`P q * Q12p ≠ Q12n * P q`),\n   - Exact decomposition of `Q12, Q23` into an ω-swapped part (intertwined by `P q`) and a hypercharge-asymmetric defect,\n   - Exact two-term quantum-trace difference `tr(O_n * word B1 B2 w) - tr(O_p * word A1 A2 w)` for every braid word `w : List Bool` and specifically on the Borromean nucleon `V³ = (σ₁σ₂⁻¹)³`.\n3. Link claim-level citations (`library/<doc-id>/blocks/<block-id>`) for `borsanyi-et-al-2015`, `gasser-leutwyler-rusetsky-2020-epjc`, `walker-loud-carlson-miller-2012`, and `can-qcdsf-2025`.\n\n\n\n## Completion & Adversarial Verification Record (2026-11-18)\n- **Lean Module:** `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean`\n- **Verification:**\n  - `bash scripts/lean-verify.sh folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean`: `✓ exit 0 — checks` (`0` sorries, `0` warnings)\n  - `python3 scripts/lean-borrowed-name-audit.py --strict`: `0 CRITICAL, 0 major, 0 advisory`\n  - `python3 scripts/lean-definition-collapsed-audit.py --strict`: `0 CRITICAL, 0 advisory`\n  - Adversarial review (`qou-gt6w`, `lane-7b4f`): **PASS** (`#print axioms`: strictly `[propext, Classical.choice, Quot.sound]`)."
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUG: main is RED on validate — alg:delta-lambda-closure cites only a remark (qou-7ylg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7ylg",
+  "dcterms:title": "BUG: main is RED on validate — alg:delta-lambda-closure cites only a remark",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T10:49:35Z",
+  "dcterms:modified": "2026-11-24T09:21:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ylg--bug-main-is-red-on-validate-algdelta-lambda-closur.md"
+  },
+  "dcterms:description": "Reproduced on origin/main (not a branch artifact): 12 issues, 2 of them ERRORS.\n\n    bun run scripts/run-validate.ts folio/quantum-observable-universe\n    -> ✗ Invalid — 12 issue(s)\n\n## The two errors\n\n    ✗ [mba-sidecar-delta-lambda-closure] Import error: algorithm block\n      \"alg:delta-lambda-closure\" must cite at least one provable\n      (def:/prop:/thm:/lem:/cor:/conj:) in uses[] — algorithms are\n      downstream of math.\n    ✗ [mba-sidecar-mirror-cancellation] Unresolved uses: alg:delta-lambda-closure\n\nThe second is a pure cascade of the first: the closure block fails to import,\nso anything using it has an unresolved ref.\n\n## Cause — one line\n\nfolio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-delta-lambda-closure.ts:6\n\n    uses: [\n      \"rem:term6-binding-density\",     <-- a REMARK, not a provable\n    ],\n\nThe builder rule (folio-assistant/schemas/builders.ts:162,\nschemas/constraints.ts:601) requires an algorithm block to cite at least one\nprovable kind. A remark is not one, by design — remarks make no logical claims,\nso an algorithm resting only on a remark has no math under it.\n\n## Why it is live now\n\nThe rule is NOT new — it dates to folio-assistant 81329ba (2026-06-15), and the\noffending block was last touched 2026-08-02 (a43bc9ed35, \"wire(Δ_λ): emit\nproved value witness + honest consumer + appendix sync\", bean qou-l39s). So\nthis has been failing since at least that commit and was not caught, which fits\nthe known CI billing flakiness (AGENTS.md §CI billing failures) — validate has\nnot been reliably gating.\n\n## The fix is small and the right citation exists\n\nΔ_λ's per-partition VALUE is PROVED sorry-free as of 2026-08-02:\nΔ_λ = (-1)^{n(λ)}·dim V_λ, the signed Springer dimension\n(QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional, PR #4580), and it is\nexactly what this algorithm block computes. So the honest repair is to add the\nprovable that the closure actually rests on to uses[], keeping the remark.\n\nDo NOT satisfy the checker by citing an arbitrary nearby provable — the point\nof the rule is that the cited provable is the math the algorithm implements.\nCandidate to check first: prop:toroidal-harmonics-delta-lambda\n(folio/quantum-observable-universe/mass-theory/toroidal-harmonics-delta-lambda.ts),\nbut verify it is the right upstream before wiring; the Δ_λ value theorem's own\ncontent block is the better target if one exists.\n\n## Scope at the time of filing\n\nNot fixed in the branch that found it. Found while rebasing claude/c1-theta-canonical-solutions\n(qbeta/Stokes domain) onto main; the mass-binding appendix is a different\ndomain, so per AGENTS.md this does not ride that PR. Needs its own small PR.\nMy branch introduces ZERO validation regressions — same 12 issues on main and\non the branch, and my diff touches no .ts/.md content blocks at all.\n\n## FIXED 2026-08-07 — validate is green again\n\n`uses[]` on `alg:delta-lambda-closure` now also cites\n**`prop:wedderburn-trace-identity`**. Both errors clear (the second was a pure\ncascade), and the paper goes from `✗ Invalid — 12` to `✓ Valid — 10`; the\nremaining 10 are pre-existing warnings, not errors.\n\n**Why that citation and not another.** `Δ_λ = (−1)^{n(λ)}·dim V_λ`. The\nmagnitude leg `dim V_λ` is the Wedderburn block dimension `d_λ = f^λ`, and\n`prop:wedderburn-trace-identity` is what establishes those blocks\n(`Σ_λ d_λ·y_λ(q) = 1` partitions the Markov weight among them). So the\nalgorithm genuinely is downstream of it — which is what the rule is for.\n\n**Rejected candidate, recorded so nobody re-tries it.**\n`prop:toroidal-harmonics-delta-lambda` matches on name and is in\n`mass-theory/`, so it is the obvious thing to grab. It is **wrong**: it states\na toroidal-harmonic change of variables for the `z`-recursion\n(`QOU.QBeta.toroidal_ode_to_markov_w`), which has nothing to do with the\nper-partition value. Citing it would have satisfied the checker while making\nthe manifest assert something false — exactly the failure the rule exists to\nprevent.\n\n## Follow-up left open — the proved theorem has no content block\n\nThe theorem the algorithm actually implements is\n`Δ_λ = (−1)^{n(λ)}·dim V_λ`, sorry-free and general-`n`:\n`QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional` in\n`lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean` (PR #4580).\n\n**It has no `.ts`/`.md` face.** Corpus-wide it is referenced from exactly two\nplaces, both algorithm `.md` prose:\n`mba-sidecar-delta-lambda-closure.md` and `mba-step09b-per-isotope-binding.md`.\n\nSo a sorry-free general-`n` result is carrying weight in the mass-binding chain\nwhile being invisible to the manifest graph — nothing `uses[]` it, no\ndependency edge reaches it. Giving it a `proposition` block (with\n`lean.ref: \"qou:QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional\"`) is\nthe proper fix, and then this algorithm should cite *that* instead. Not done\nhere: authoring the statement belongs with whoever owns the Δ_λ derivation, and\ngetting its scope subtly wrong would be worse than the citation above.\n\n## 2026-11-15 — Owner Ruling `Q-9NNZ-1 = 1` Executed (`litlfred/qou#8048`)\n\n- **Owner Ruling (`Q-9NNZ-1 = 1`):** Proceed with both remaining open items under `qou-9nnz` (`qou-7ylg` and `qou-j540`).\n- **Implementation (`litlfred/qou#8048`, commit `7cc1ea945da3aafb646f31234adc81d8872b2519`):**\n  1. Added sibling Lean file `folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.lean` importing `QOU.BraidsAndKnots.DeltaLambdaGeneralNUnconditional` and re-exporting `QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional` (`0` `sorry`).\n  2. Retired the stale `NOTE:` comment in `folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-delta-lambda-closure.ts` (`alg:delta-lambda-closure`) and linked `[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)` in `mba-sidecar-delta-lambda-closure.md`.\n  3. Added `\"prop:delta-lambda-dt-index-unification\"` to `uses[]` on `folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts` (`alg:per-isotope-binding`) and its `.jsonld` companion, and linked `[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)` in `mba-step09b-per-isotope-binding.md`.\n- **Status:** Kept `in-progress` pending merge of `litlfred/qou#8048` and owner sign-off.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8048 (47627a8a27b)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7ylg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>BUG: main is RED on validate — alg:delta-lambda-closure cites only a remark</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ylg--bug-main-is-red-on-validate-algdelta-lambda-closur.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7ylg--bug-main-is-red-on-validate-algdelta-lambda-closur.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7ylg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T10:49:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Reproduced on origin/main (not a branch artifact): 12 issues, 2 of them ERRORS.</p>
+<pre><code>bun run scripts/run-validate.ts folio/quantum-observable-universe
+-> ✗ Invalid — 12 issue(s)
+</code></pre>
+<h2>The two errors</h2>
+<pre><code>✗ [mba-sidecar-delta-lambda-closure] Import error: algorithm block
+  "alg:delta-lambda-closure" must cite at least one provable
+  (def:/prop:/thm:/lem:/cor:/conj:) in uses[] — algorithms are
+  downstream of math.
+✗ [mba-sidecar-mirror-cancellation] Unresolved uses: alg:delta-lambda-closure
+</code></pre>
+<p>The second is a pure cascade of the first: the closure block fails to import,
+so anything using it has an unresolved ref.</p>
+<h2>Cause — one line</h2>
+<p>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-delta-lambda-closure.ts:6</p>
+<pre><code>uses: [
+  "rem:term6-binding-density",     &#x3C;-- a REMARK, not a provable
+],
+</code></pre>
+<p>The builder rule (folio-assistant/schemas/builders.ts:162,
+schemas/constraints.ts:601) requires an algorithm block to cite at least one
+provable kind. A remark is not one, by design — remarks make no logical claims,
+so an algorithm resting only on a remark has no math under it.</p>
+<h2>Why it is live now</h2>
+<p>The rule is NOT new — it dates to folio-assistant 81329ba (2026-06-15), and the
+offending block was last touched 2026-08-02 (a43bc9ed35, "wire(Δ_λ): emit
+proved value witness + honest consumer + appendix sync", bean qou-l39s). So
+this has been failing since at least that commit and was not caught, which fits
+the known CI billing flakiness (AGENTS.md §CI billing failures) — validate has
+not been reliably gating.</p>
+<h2>The fix is small and the right citation exists</h2>
+<p>Δ_λ's per-partition VALUE is PROVED sorry-free as of 2026-08-02:
+Δ_λ = (-1)^{n(λ)}·dim V_λ, the signed Springer dimension
+(QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional, PR #4580), and it is
+exactly what this algorithm block computes. So the honest repair is to add the
+provable that the closure actually rests on to uses[], keeping the remark.</p>
+<p>Do NOT satisfy the checker by citing an arbitrary nearby provable — the point
+of the rule is that the cited provable is the math the algorithm implements.
+Candidate to check first: prop:toroidal-harmonics-delta-lambda
+(folio/quantum-observable-universe/mass-theory/toroidal-harmonics-delta-lambda.ts),
+but verify it is the right upstream before wiring; the Δ_λ value theorem's own
+content block is the better target if one exists.</p>
+<h2>Scope at the time of filing</h2>
+<p>Not fixed in the branch that found it. Found while rebasing claude/c1-theta-canonical-solutions
+(qbeta/Stokes domain) onto main; the mass-binding appendix is a different
+domain, so per AGENTS.md this does not ride that PR. Needs its own small PR.
+My branch introduces ZERO validation regressions — same 12 issues on main and
+on the branch, and my diff touches no .ts/.md content blocks at all.</p>
+<h2>FIXED 2026-08-07 — validate is green again</h2>
+<p><code>uses[]</code> on <code>alg:delta-lambda-closure</code> now also cites
+<strong><code>prop:wedderburn-trace-identity</code></strong>. Both errors clear (the second was a pure
+cascade), and the paper goes from <code>✗ Invalid — 12</code> to <code>✓ Valid — 10</code>; the
+remaining 10 are pre-existing warnings, not errors.</p>
+<p><strong>Why that citation and not another.</strong> <code>Δ_λ = (−1)^{n(λ)}·dim V_λ</code>. The
+magnitude leg <code>dim V_λ</code> is the Wedderburn block dimension <code>d_λ = f^λ</code>, and
+<code>prop:wedderburn-trace-identity</code> is what establishes those blocks
+(<code>Σ_λ d_λ·y_λ(q) = 1</code> partitions the Markov weight among them). So the
+algorithm genuinely is downstream of it — which is what the rule is for.</p>
+<p><strong>Rejected candidate, recorded so nobody re-tries it.</strong>
+<code>prop:toroidal-harmonics-delta-lambda</code> matches on name and is in
+<code>mass-theory/</code>, so it is the obvious thing to grab. It is <strong>wrong</strong>: it states
+a toroidal-harmonic change of variables for the <code>z</code>-recursion
+(<code>QOU.QBeta.toroidal_ode_to_markov_w</code>), which has nothing to do with the
+per-partition value. Citing it would have satisfied the checker while making
+the manifest assert something false — exactly the failure the rule exists to
+prevent.</p>
+<h2>Follow-up left open — the proved theorem has no content block</h2>
+<p>The theorem the algorithm actually implements is
+<code>Δ_λ = (−1)^{n(λ)}·dim V_λ</code>, sorry-free and general-<code>n</code>:
+<code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code> in
+<code>lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean</code> (PR #4580).</p>
+<p><strong>It has no <code>.ts</code>/<code>.md</code> face.</strong> Corpus-wide it is referenced from exactly two
+places, both algorithm <code>.md</code> prose:
+<code>mba-sidecar-delta-lambda-closure.md</code> and <code>mba-step09b-per-isotope-binding.md</code>.</p>
+<p>So a sorry-free general-<code>n</code> result is carrying weight in the mass-binding chain
+while being invisible to the manifest graph — nothing <code>uses[]</code> it, no
+dependency edge reaches it. Giving it a <code>proposition</code> block (with
+<code>lean.ref: "qou:QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional"</code>) is
+the proper fix, and then this algorithm should cite <em>that</em> instead. Not done
+here: authoring the statement belongs with whoever owns the Δ_λ derivation, and
+getting its scope subtly wrong would be worse than the citation above.</p>
+<h2>2026-11-15 — Owner Ruling <code>Q-9NNZ-1 = 1</code> Executed (<code>litlfred/qou#8048</code>)</h2>
+<ul>
+<li><strong>Owner Ruling (<code>Q-9NNZ-1 = 1</code>):</strong> Proceed with both remaining open items under <code>qou-9nnz</code> (<code>qou-7ylg</code> and <code>qou-j540</code>).</li>
+<li><strong>Implementation (<code>litlfred/qou#8048</code>, commit <code>7cc1ea945da3aafb646f31234adc81d8872b2519</code>):</strong>
+<ol>
+<li>Added sibling Lean file <code>folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.lean</code> importing <code>QOU.BraidsAndKnots.DeltaLambdaGeneralNUnconditional</code> and re-exporting <code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code> (<code>0</code> <code>sorry</code>).</li>
+<li>Retired the stale <code>NOTE:</code> comment in <code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-delta-lambda-closure.ts</code> (<code>alg:delta-lambda-closure</code>) and linked <code>[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)</code> in <code>mba-sidecar-delta-lambda-closure.md</code>.</li>
+<li>Added <code>"prop:delta-lambda-dt-index-unification"</code> to <code>uses[]</code> on <code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts</code> (<code>alg:per-isotope-binding</code>) and its <code>.jsonld</code> companion, and linked <code>[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)</code> in <code>mba-step09b-per-isotope-binding.md</code>.</li>
+</ol>
+</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending merge of <code>litlfred/qou#8048</code> and owner sign-off.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8048 (47627a8a27b).</p>
+
+</section>
+</body>
+</html>

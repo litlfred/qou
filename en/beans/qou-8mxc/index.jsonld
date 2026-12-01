@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8mxc",
+  "dcterms:title": "Add GPMT 3-Row Cumulant Sign-Window & A=3 Mirror Split Diagnostics to threerow_extensive_cumulant_forward_probe.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-18T21:57:14Z",
+  "dcterms:modified": "2026-11-18T22:06:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8mxc--add-gpmt-3-row-cumulant-sign-window-a3-mirror-spli.md"
+  },
+  "dcterms:description": "Extend computations/deltalambda/threerow_extensive_cumulant_forward_probe.py (and its witness json) with an additive non-breaking gpmt_renormalized_three_row_diagnostics section mirroring QOU.MassTheory.GPMTThreeRowCumulantBridge (dMod111(q0) = -1/([2]_q[3]_q) < 0, mu2_GPMT=0, mu3_GPMT > 0, mu4_GPMT < 0, BextGPMT(2,3,4), and A=3 two-term mirror charge split pairChargeA3)."
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: barodd HS matrix-resolvent probe — scope-(a) refutation was derived from the buggy TR_M[5]; bar-parity argument needs redoing (qou-dbau)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dbau",
+  "dcterms:title": "GAP: barodd HS matrix-resolvent probe — scope-(a) refutation was derived from the buggy TR_M[5]; bar-parity argument needs redoing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T12:46:31Z",
+  "dcterms:modified": "2026-11-15T17:33:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dbau--gap-barodd-hs-matrix-resolvent-probe-scope-a-refut.md"
+  },
+  "dcterms:description": "## What was found\n\n`qbeta_c3_barodd_hs_matrix_resolvent_probe.py` carried the **2026-05-19 TR_M[5]\nMarkov bug** — the third instance found, after `pyhecke/gram.py` (fixed\n2026-05-19) and `compound_shift_nf` (fixed on #6058, `qou-looi`).\n\n    NF_BASIS = [(), (0,), (1,), (0,1), (1,0), (0,1,0)]     # identical to gram.py\n    TR_M[5] was  z**3        <- wrong\n    TR_M[5] is   h*z**2 + z  <- Markov recursion, any z\n\nVerified before fixing: the basis is character-identical to `gram.py`'s, and the\npre-fix re-run reproduced the committed witness with **zero computed fields\nmoved** (the only two differences were `scriptCommitSha` and\n`environment/pyhecke_native_build`, both provenance — the first is the field\nAGENTS.md says is stale-on-arrival after rebase-merge and must never be read as\nstaleness).\n\n## Why it matters here specifically\n\nCorrecting the weight moves **18 computed fields** and fails two of three\nassertions:\n\n| | before | after |\n|---|---|---|\n| `HS(mu=0, proton)` | 5.5635149 | 12.619583 (**×2.27**) |\n| `pairing_is_bar_even` | True | **FALSE** |\n| `gram_eigenvalues_do_not_cross` | True | **FALSE** |\n\nThe probe's recorded RESULT — *\"real matrix Gram-resolvent route CLOSED by\nbar-parity (scope-a)\"* — rests on `pairing_is_bar_even`, which is one of the two\nthat now fail. **A scope-(a) refutation in the corpus was derived from a Gram\nmatrix built on a wrong Markov weight.**\n\n## Scope of the claim (read before citing this)\n\nThis does **NOT** establish that the matrix Gram-resolvent route is open. That\nwould be the mirror over-claim the AGENTS.md refutation-scoping rule forbids,\nand nothing here has re-derived anything. It establishes exactly one thing: the\nprobe's own evidence no longer supports its own conclusion.\n\nWhether bar-parity still closes the route under the correct weight is **open**\nand needs the bar-parity argument redone, not just a re-run.\n\n## State left in the tree\n\nThe fix is committed and the assertions are left **failing**, deliberately.\nThey fail truthfully; retuning them to pass would encode the bug in the\nexpectations — the \"never make a red run green by widening a baseline\" defect.\nThe file carries a header saying so, pointing here.\n\n## Also noted, not fixed — and the ratchet does NOT see it\n\nThe probe emits **6 raw float64 fields** into its witness. Verified on the\ncommitted file rather than inferred from the runtime warning — all six are\nPython `float`:\n\n    assertions[0].computed 1.0  expected 1.0\n    assertions[1].computed 0.0  expected 1.0\n    assertions[2].computed 0.0  expected 1.0\n\n**The raw-float64 ratchet does not flag any of them**, and the witness is not in\n`raw-float64-baseline.json` either. The only thing that reports it is the\nprobe's own runtime warning, which is a *pre-write* message about what the code\npasses — so a reader who trusts the ratchet alone would conclude this witness is\nclean, and it is not.\n\nWhy the ratchet misses it is **undetermined** and should not be guessed: these\nare exactly-representable values (1.0 / 0.0), which may be scoped out\ndeliberately, or may be a blind spot for float-typed booleans. Establishing\nwhich needs a read of the ratchet's own predicate — worth doing, because if it\nis a blind spot then every assertion-shaped `passed`-as-float in the corpus is\ninvisible to it.\n\nThe fix at this producer is unchanged: carry `mpmath.mpf` from source and\nserialize with `_precision.fmt`.\n\n## Next step\n\nRedo the bar-parity argument on the corrected Gram matrix and determine whether\nthe scope-(a) closure survives. Then either restore the conclusion with correct\nevidence, or re-scope it.\n\n## RE-ANALYSIS 2026-08-30 — the negative survives, the stated mechanism does not\n\nMeasured on the corrected weight. All three legs of the recorded verdict:\n\n| leg | status | evidence |\n|---|---|---|\n| **[1] sign flip** | **SURVIVES** | no flip at any geometric μ; HS ratio at μ=0 is `1.0000001` against target `S(p)/S(m) = -3.93692` |\n| **[2] bar-parity** | **REFUTED** | μ=0: `18.38` vs `6.856` → **BAR-ODD**; μ=1: `13.45` vs `33.53` → BAR-EVEN |\n| **[3] no eigen-crossing** | **REFUTED** | corrected Gram has an eigenvalue at **2.717e-71** — singular to working precision — against a between-anchor shift of `6.043e-8` |\n\n### The answer to this bean's question\n\n**The scope-(a) negative holds. The mechanism named in the RESULT line does not.**\n\nThe closure argument was *\"HS is bar-even, S is bar-odd, so a real bar-even\nresolvent cannot carry it\"*. It required bar-even at **every** geometric μ. Under\nthe corrected weight the parity is **μ-dependent**, and at μ=0 the resolvent has\nthe **same** parity as S — so the obstruction is simply absent there.\n\nWhat still closes the route is finding 1: it does not produce the flip. That is a\nreal negative and is untouched by the weight correction.\n\n### Scope — read before citing\n\n- This does **not** open the route. Finding 1 stands.\n- This does **not** show the route works.\n- It shows **two of the three legs** the verdict was built on do not survive, and\n  that the surviving leg is not the one the RESULT line cites.\n\n### Left undone deliberately\n\nRe-scoping the RESULT string and the witness verdict to cite finding 1 rather\nthan bar-parity is a change to a **recorded conclusion**. That belongs to the\nowner or a dedicated pass, not to an inline edit in a drain PR — so the probe\nheader now carries the full re-analysis and says what the next agent should\nchange.\n\n### Worth relating to another open item\n\nThe near-singular Gram eigenvalue (**2.717e-71**) may be the same phenomenon as\nthe convention-D Gram singularity tracked in `qou-cds2`. Not asserted — the\nframes differ and I have not checked whether the mechanism is shared. Flagged\nbecause two independent near-singular Gram reports in the same corpus should not\nsit unconnected.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: EVIDENCE-UNRELIABLE.** mu\n\nEvidence: `computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py`: the TR_M[5] fix is in, and the witness has `allPassed: False`. The probe's own text is now self-contradictory. The header (dbau re-analysis) says \"the scope-(a) negative SURVIVES\" on leg 1. The later docstring (lines ~110–122) and the `RESULT` print path say \"THE SCOPE-(a) NEGATIVE IS WITHDRAWN\". It adds that z is still convention C (`sub = substrate_ladder_quantities(q, convention=\"C\")`, z = 1/(√q+1/√q)) and that the resolvent is \"inverted in float64 near a now-SINGULAR Gram, so the large-\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-dbau/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: barodd HS matrix-resolvent probe — scope-(a) refutation was derived from the buggy TR_M[5]; bar-parity argument needs redoing</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dbau--gap-barodd-hs-matrix-resolvent-probe-scope-a-refut.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dbau--gap-barodd-hs-matrix-resolvent-probe-scope-a-refut.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dbau</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T12:46:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T17:33:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was found</h2>
+<p><code>qbeta_c3_barodd_hs_matrix_resolvent_probe.py</code> carried the <strong>2026-05-19 TR_M[5]
+Markov bug</strong> — the third instance found, after <code>pyhecke/gram.py</code> (fixed
+2026-05-19) and <code>compound_shift_nf</code> (fixed on #6058, <code>qou-looi</code>).</p>
+<pre><code>NF_BASIS = [(), (0,), (1,), (0,1), (1,0), (0,1,0)]     # identical to gram.py
+TR_M[5] was  z**3        &#x3C;- wrong
+TR_M[5] is   h*z**2 + z  &#x3C;- Markov recursion, any z
+</code></pre>
+<p>Verified before fixing: the basis is character-identical to <code>gram.py</code>'s, and the
+pre-fix re-run reproduced the committed witness with <strong>zero computed fields
+moved</strong> (the only two differences were <code>scriptCommitSha</code> and
+<code>environment/pyhecke_native_build</code>, both provenance — the first is the field
+AGENTS.md says is stale-on-arrival after rebase-merge and must never be read as
+staleness).</p>
+<h2>Why it matters here specifically</h2>
+<p>Correcting the weight moves <strong>18 computed fields</strong> and fails two of three
+assertions:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HS(mu=0, proton)</code></td>
+<td>5.5635149</td>
+<td>12.619583 (<strong>×2.27</strong>)</td>
+</tr>
+<tr>
+<td><code>pairing_is_bar_even</code></td>
+<td>True</td>
+<td><strong>FALSE</strong></td>
+</tr>
+<tr>
+<td><code>gram_eigenvalues_do_not_cross</code></td>
+<td>True</td>
+<td><strong>FALSE</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The probe's recorded RESULT — <em>"real matrix Gram-resolvent route CLOSED by
+bar-parity (scope-a)"</em> — rests on <code>pairing_is_bar_even</code>, which is one of the two
+that now fail. <strong>A scope-(a) refutation in the corpus was derived from a Gram
+matrix built on a wrong Markov weight.</strong></p>
+<h2>Scope of the claim (read before citing this)</h2>
+<p>This does <strong>NOT</strong> establish that the matrix Gram-resolvent route is open. That
+would be the mirror over-claim the AGENTS.md refutation-scoping rule forbids,
+and nothing here has re-derived anything. It establishes exactly one thing: the
+probe's own evidence no longer supports its own conclusion.</p>
+<p>Whether bar-parity still closes the route under the correct weight is <strong>open</strong>
+and needs the bar-parity argument redone, not just a re-run.</p>
+<h2>State left in the tree</h2>
+<p>The fix is committed and the assertions are left <strong>failing</strong>, deliberately.
+They fail truthfully; retuning them to pass would encode the bug in the
+expectations — the "never make a red run green by widening a baseline" defect.
+The file carries a header saying so, pointing here.</p>
+<h2>Also noted, not fixed — and the ratchet does NOT see it</h2>
+<p>The probe emits <strong>6 raw float64 fields</strong> into its witness. Verified on the
+committed file rather than inferred from the runtime warning — all six are
+Python <code>float</code>:</p>
+<pre><code>assertions[0].computed 1.0  expected 1.0
+assertions[1].computed 0.0  expected 1.0
+assertions[2].computed 0.0  expected 1.0
+</code></pre>
+<p><strong>The raw-float64 ratchet does not flag any of them</strong>, and the witness is not in
+<code>raw-float64-baseline.json</code> either. The only thing that reports it is the
+probe's own runtime warning, which is a <em>pre-write</em> message about what the code
+passes — so a reader who trusts the ratchet alone would conclude this witness is
+clean, and it is not.</p>
+<p>Why the ratchet misses it is <strong>undetermined</strong> and should not be guessed: these
+are exactly-representable values (1.0 / 0.0), which may be scoped out
+deliberately, or may be a blind spot for float-typed booleans. Establishing
+which needs a read of the ratchet's own predicate — worth doing, because if it
+is a blind spot then every assertion-shaped <code>passed</code>-as-float in the corpus is
+invisible to it.</p>
+<p>The fix at this producer is unchanged: carry <code>mpmath.mpf</code> from source and
+serialize with <code>_precision.fmt</code>.</p>
+<h2>Next step</h2>
+<p>Redo the bar-parity argument on the corrected Gram matrix and determine whether
+the scope-(a) closure survives. Then either restore the conclusion with correct
+evidence, or re-scope it.</p>
+<h2>RE-ANALYSIS 2026-08-30 — the negative survives, the stated mechanism does not</h2>
+<p>Measured on the corrected weight. All three legs of the recorded verdict:</p>
+<table>
+<thead>
+<tr>
+<th>leg</th>
+<th>status</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[1] sign flip</strong></td>
+<td><strong>SURVIVES</strong></td>
+<td>no flip at any geometric μ; HS ratio at μ=0 is <code>1.0000001</code> against target <code>S(p)/S(m) = -3.93692</code></td>
+</tr>
+<tr>
+<td><strong>[2] bar-parity</strong></td>
+<td><strong>REFUTED</strong></td>
+<td>μ=0: <code>18.38</code> vs <code>6.856</code> → <strong>BAR-ODD</strong>; μ=1: <code>13.45</code> vs <code>33.53</code> → BAR-EVEN</td>
+</tr>
+<tr>
+<td><strong>[3] no eigen-crossing</strong></td>
+<td><strong>REFUTED</strong></td>
+<td>corrected Gram has an eigenvalue at <strong>2.717e-71</strong> — singular to working precision — against a between-anchor shift of <code>6.043e-8</code></td>
+</tr>
+</tbody>
+</table>
+<h3>The answer to this bean's question</h3>
+<p><strong>The scope-(a) negative holds. The mechanism named in the RESULT line does not.</strong></p>
+<p>The closure argument was <em>"HS is bar-even, S is bar-odd, so a real bar-even
+resolvent cannot carry it"</em>. It required bar-even at <strong>every</strong> geometric μ. Under
+the corrected weight the parity is <strong>μ-dependent</strong>, and at μ=0 the resolvent has
+the <strong>same</strong> parity as S — so the obstruction is simply absent there.</p>
+<p>What still closes the route is finding 1: it does not produce the flip. That is a
+real negative and is untouched by the weight correction.</p>
+<h3>Scope — read before citing</h3>
+<ul>
+<li>This does <strong>not</strong> open the route. Finding 1 stands.</li>
+<li>This does <strong>not</strong> show the route works.</li>
+<li>It shows <strong>two of the three legs</strong> the verdict was built on do not survive, and
+that the surviving leg is not the one the RESULT line cites.</li>
+</ul>
+<h3>Left undone deliberately</h3>
+<p>Re-scoping the RESULT string and the witness verdict to cite finding 1 rather
+than bar-parity is a change to a <strong>recorded conclusion</strong>. That belongs to the
+owner or a dedicated pass, not to an inline edit in a drain PR — so the probe
+header now carries the full re-analysis and says what the next agent should
+change.</p>
+<h3>Worth relating to another open item</h3>
+<p>The near-singular Gram eigenvalue (<strong>2.717e-71</strong>) may be the same phenomenon as
+the convention-D Gram singularity tracked in <code>qou-cds2</code>. Not asserted — the
+frames differ and I have not checked whether the mechanism is shared. Flagged
+because two independent near-singular Gram reports in the same corpus should not
+sit unconnected.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> mu</p>
+<p>Evidence: <code>computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py</code>: the TR_M[5] fix is in, and the witness has <code>allPassed: False</code>. The probe's own text is now self-contradictory. The header (dbau re-analysis) says "the scope-(a) negative SURVIVES" on leg 1. The later docstring (lines ~110–122) and the <code>RESULT</code> print path say "THE SCOPE-(a) NEGATIVE IS WITHDRAWN". It adds that z is still convention C (<code>sub = substrate_ladder_quantities(q, convention="C")</code>, z = 1/(√q+1/√q)) and that the resolvent is "inverted in float64 near a now-SINGULAR Gram, so the large-</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+</section>
+</body>
+</html>

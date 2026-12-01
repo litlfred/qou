@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wd07",
+  "dcterms:title": "GAP: eightfold still has no baryon-octet decomposition block (3x3x3 = 10+8+8+1, p/n/Sigma/Lambda/Xi weight table)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T01:42:53Z",
+  "dcterms:modified": "2026-08-15T03:34:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wd07--gap-eightfold-still-has-no-baryon-octet-decomposit.md"
+  },
+  "dcterms:description": ""
+}

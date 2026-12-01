@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two blocks map q to temperature in OPPOSITE directions, and nothing adjudicates them (qou-re90)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-re90",
+  "dcterms:title": "Two blocks map q to temperature in OPPOSITE directions, and nothing adjudicates them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T16:51:46Z",
+  "dcterms:modified": "2026-08-30T18:15:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-re90--two-blocks-map-q-to-temperature-in-opposite-direct.md"
+  },
+  "dcterms:description": "Found 2026-08-30 while answering an owner question about `qou-vvv4` (the\nspectrahedral-melt block). It is NOT that block's question — it is older and\nwider — so it is beaned separately rather than settled inside a prose fix.\n\n## The two maps\n\n**(A) `content/quantum-observable-universe/information-theory/quantum-temperature.md`**\n\n    t_P(q) = q/(q-1) = 1/hbar_q ,   T_q(U) = hbar_q = (q-1)/q ,   beta_q = 1/T_q = t_P(q)\n\n`T_q` is **strictly increasing in q** (d/dq[1 - 1/q] = 1/q^2 > 0), and is\n**negative for q < 1**. So under (A), \"hotter\" means \"larger q\".\n\n**(B) `content/quantum-observable-universe/observations/deconfinement-golden-threshold.md`**\n\n    k_B T_c ~ (1/2)(q + 1/q) * n_link\n    \"Temperature changes the effective crossing energy ... The effective q at\n     which the chiral structure of the fiber is thermally disrupted is q_gold\"\n    q_gold = 1/phi^2 ~ 0.382       (BELOW the substrate q_0 = 1.10998)\n\nDeconfinement is reached by driving the **effective q DOWN** to 0.382. So\nunder (B), \"hotter\" means \"smaller effective q\".\n\n## The numbers, measured at 30 dps\n\n| | q | T_q = (q-1)/q under (A) |\n|---|---|---|\n| substrate q_0 | 1.1099786 | +0.0991 |\n| aeon boundary | 1.0 | 0 |\n| deconfinement q_gold = 1/phi^2 | 0.3819660 | **-1.6180** |\n| melt threshold 1/psi^2 (convention C) | 0.4655712 | **-1.1479** |\n\nSo (B)'s deconfinement point sits where (A) reports a **negative** temperature,\nand (A)'s \"hotter\" direction is the one (B) calls colder.\n\n## Why this is not obviously just two different objects\n\nIt may well be: a categorical/geometric `T_q` and a physical `T` need not agree,\nand that would be a fine resolution. But it is **not written down anywhere**,\nand two things make the \"they're different\" reading non-automatic:\n\n1. (B) itself computes a `k_B T_c` from `q` and calls the result the QGP\n   transition temperature, i.e. it is claiming a physical temperature FROM the\n   substrate parameter — the same job (A) does.\n2. (A) carries a `> **Superseded.**` banner, but it is scoped to the **`rho_q =\n   1/hbar_q^2` ansatz**, NOT to the `T_q = hbar_q` definition. So the\n   definition is live as far as the block says.\n\n## What would settle it\n\nCheapest discriminating question: does anything CONSUME `T_q` numerically, and\ndoes any consumer sit at `q < 1`? If every consumer is at `q > q_0` the two maps\nnever meet and \"different objects\" is safe to write down. If a consumer crosses\n`q = 1`, (A) hands it a sign change and that is a defect.\n\nNot measured yet. Grep `T_q`, `quantum-temperature`, `beta_q` across `content/`,\n`computations/` and the `.lean` tree.\n\n## Why it matters beyond bookkeeping\n\nEvery low-q threshold in the corpus (`q_gold = 0.382`, the convention-C melt at\n`1/psi^2 = 0.4656`) is on the far side of the aeon boundary `q = 1`, where (A)\ngives negative temperature and `t_P` changes sign. Whether those thresholds are\n\"the universe heated up\" or \"the universe cooled past its own Planck boundary\"\nis decided entirely by which of (A)/(B) is the physical map — and the two blocks\nthat name those thresholds are currently written in opposite languages.\n\n## Scope\n\nScope-(a): this records a disagreement between two blocks and does not claim\neither is wrong. Nothing here is wired, no value is proposed, and no `c_k` is\ninvolved. NOT blocking `qou-vvv4` — the melt-block correction is defensible\nwithout resolving this, because it only has to agree with its own parent\ntheorem, which makes no temperature claim at all.\n\n\n## RESOLVED 2026-08-30 — the two maps have DISJOINT DOMAINS, and my framing above was misleading\n\nPR #6299. Resolved by compiling the thing rather than reading it.\n\n**The answer.** `T_q = hbar_q = (q-1)/q` is defined only over\n`ArchimedeanSubstrateField`, which carries the classicality bound as a\nSTRUCTURE FIELD:\n\n    field_ge_one : forall (p : M), 1 <= field p\n\nwith the docstring \"q(p) = 1 is the classical limit (hbar_q = 0); q(p) > 1 is\nthe quantum regime, where the physical substrate sits\". Its range is `[0,1)`,\nproved by `quantumPlanckConstant_nonneg` + `quantumPlanckConstant_lt_one`.\n\nSo below the aeon boundary `T_q` is **not negative — it is UNCONSTRUCTIBLE.**\nYou cannot build the structure at `q < 1`. Map (B)'s effective-q regime\n(descending to `q_gold = 0.382`) lies wholly outside map (A)'s domain, so the\ntwo never compete. \"They are different objects\" is correct, and the corpus\ncarries the reason in a docstring; it was simply never written where the\ntemperature question is asked.\n\n**CORRECTION of my own table above.** I wrote that deconfinement \"sits where\n(A) reports a negative temperature\" and tabulated `T_q = -1.618` at `q_gold`\nand `-1.148` at `1/psi^2`. Those numbers are arithmetically right and\nepistemically wrong: they are the formula evaluated OUTSIDE ITS TYPE. The\nframework assigns no temperature there at all. Do not quote that table as\nevidence of a sign problem.\n\n**What the discriminating test actually found.** The test I proposed was\n\"does any numerical consumer of T_q sit at q < 1\". Measured: there are **ZERO**\nnumerical consumers — every `computations/` hit is `_deprecated/` or an\nunrelated `net_q` / softmax `temperature`. Five content blocks `uses` it\n(quantum-pressure, boltzmann-constant, molecular-hbond-phase-transition,\nquantum-temperature-interpretation, and boltzmann-constant-proof) and none\nevaluates below 1. So the question was answerable from the type alone.\n\n**Found en route, and it is the bigger finding:** six content-block Lean\nsiblings under `information-theory/` DID NOT COMPILE, left behind by the\n`SubstrateParameter` -> `ArchimedeanSubstrateField` split. 31 theorems\nrecovered, all axiom-clean. Two further files fail for other causes\n(`substrate-parameter-exists` on a missing dep, `quantum-planck-constant` on\nsomething else) and are NOT this class — unclaimed, worth their own bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-re90/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two blocks map q to temperature in OPPOSITE directions, and nothing adjudicates them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-re90--two-blocks-map-q-to-temperature-in-opposite-direct.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-re90--two-blocks-map-q-to-temperature-in-opposite-direct.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-re90</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T16:51:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T18:15:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-30 while answering an owner question about <code>qou-vvv4</code> (the
+spectrahedral-melt block). It is NOT that block's question — it is older and
+wider — so it is beaned separately rather than settled inside a prose fix.</p>
+<h2>The two maps</h2>
+<p><strong>(A) <code>content/quantum-observable-universe/information-theory/quantum-temperature.md</code></strong></p>
+<pre><code>t_P(q) = q/(q-1) = 1/hbar_q ,   T_q(U) = hbar_q = (q-1)/q ,   beta_q = 1/T_q = t_P(q)
+</code></pre>
+<p><code>T_q</code> is <strong>strictly increasing in q</strong> (d/dq[1 - 1/q] = 1/q^2 > 0), and is
+<strong>negative for q &#x3C; 1</strong>. So under (A), "hotter" means "larger q".</p>
+<p><strong>(B) <code>content/quantum-observable-universe/observations/deconfinement-golden-threshold.md</code></strong></p>
+<pre><code>k_B T_c ~ (1/2)(q + 1/q) * n_link
+"Temperature changes the effective crossing energy ... The effective q at
+ which the chiral structure of the fiber is thermally disrupted is q_gold"
+q_gold = 1/phi^2 ~ 0.382       (BELOW the substrate q_0 = 1.10998)
+</code></pre>
+<p>Deconfinement is reached by driving the <strong>effective q DOWN</strong> to 0.382. So
+under (B), "hotter" means "smaller effective q".</p>
+<h2>The numbers, measured at 30 dps</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>q</th>
+<th>T_q = (q-1)/q under (A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>substrate q_0</td>
+<td>1.1099786</td>
+<td>+0.0991</td>
+</tr>
+<tr>
+<td>aeon boundary</td>
+<td>1.0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>deconfinement q_gold = 1/phi^2</td>
+<td>0.3819660</td>
+<td><strong>-1.6180</strong></td>
+</tr>
+<tr>
+<td>melt threshold 1/psi^2 (convention C)</td>
+<td>0.4655712</td>
+<td><strong>-1.1479</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So (B)'s deconfinement point sits where (A) reports a <strong>negative</strong> temperature,
+and (A)'s "hotter" direction is the one (B) calls colder.</p>
+<h2>Why this is not obviously just two different objects</h2>
+<p>It may well be: a categorical/geometric <code>T_q</code> and a physical <code>T</code> need not agree,
+and that would be a fine resolution. But it is <strong>not written down anywhere</strong>,
+and two things make the "they're different" reading non-automatic:</p>
+<ol>
+<li>(B) itself computes a <code>k_B T_c</code> from <code>q</code> and calls the result the QGP
+transition temperature, i.e. it is claiming a physical temperature FROM the
+substrate parameter — the same job (A) does.</li>
+<li>(A) carries a <code>> **Superseded.**</code> banner, but it is scoped to the <strong><code>rho_q = 1/hbar_q^2</code> ansatz</strong>, NOT to the <code>T_q = hbar_q</code> definition. So the
+definition is live as far as the block says.</li>
+</ol>
+<h2>What would settle it</h2>
+<p>Cheapest discriminating question: does anything CONSUME <code>T_q</code> numerically, and
+does any consumer sit at <code>q &#x3C; 1</code>? If every consumer is at <code>q > q_0</code> the two maps
+never meet and "different objects" is safe to write down. If a consumer crosses
+<code>q = 1</code>, (A) hands it a sign change and that is a defect.</p>
+<p>Not measured yet. Grep <code>T_q</code>, <code>quantum-temperature</code>, <code>beta_q</code> across <code>content/</code>,
+<code>computations/</code> and the <code>.lean</code> tree.</p>
+<h2>Why it matters beyond bookkeeping</h2>
+<p>Every low-q threshold in the corpus (<code>q_gold = 0.382</code>, the convention-C melt at
+<code>1/psi^2 = 0.4656</code>) is on the far side of the aeon boundary <code>q = 1</code>, where (A)
+gives negative temperature and <code>t_P</code> changes sign. Whether those thresholds are
+"the universe heated up" or "the universe cooled past its own Planck boundary"
+is decided entirely by which of (A)/(B) is the physical map — and the two blocks
+that name those thresholds are currently written in opposite languages.</p>
+<h2>Scope</h2>
+<p>Scope-(a): this records a disagreement between two blocks and does not claim
+either is wrong. Nothing here is wired, no value is proposed, and no <code>c_k</code> is
+involved. NOT blocking <code>qou-vvv4</code> — the melt-block correction is defensible
+without resolving this, because it only has to agree with its own parent
+theorem, which makes no temperature claim at all.</p>
+<h2>RESOLVED 2026-08-30 — the two maps have DISJOINT DOMAINS, and my framing above was misleading</h2>
+<p>PR #6299. Resolved by compiling the thing rather than reading it.</p>
+<p><strong>The answer.</strong> <code>T_q = hbar_q = (q-1)/q</code> is defined only over
+<code>ArchimedeanSubstrateField</code>, which carries the classicality bound as a
+STRUCTURE FIELD:</p>
+<pre><code>field_ge_one : forall (p : M), 1 &#x3C;= field p
+</code></pre>
+<p>with the docstring "q(p) = 1 is the classical limit (hbar_q = 0); q(p) > 1 is
+the quantum regime, where the physical substrate sits". Its range is <code>[0,1)</code>,
+proved by <code>quantumPlanckConstant_nonneg</code> + <code>quantumPlanckConstant_lt_one</code>.</p>
+<p>So below the aeon boundary <code>T_q</code> is <strong>not negative — it is UNCONSTRUCTIBLE.</strong>
+You cannot build the structure at <code>q &#x3C; 1</code>. Map (B)'s effective-q regime
+(descending to <code>q_gold = 0.382</code>) lies wholly outside map (A)'s domain, so the
+two never compete. "They are different objects" is correct, and the corpus
+carries the reason in a docstring; it was simply never written where the
+temperature question is asked.</p>
+<p><strong>CORRECTION of my own table above.</strong> I wrote that deconfinement "sits where
+(A) reports a negative temperature" and tabulated <code>T_q = -1.618</code> at <code>q_gold</code>
+and <code>-1.148</code> at <code>1/psi^2</code>. Those numbers are arithmetically right and
+epistemically wrong: they are the formula evaluated OUTSIDE ITS TYPE. The
+framework assigns no temperature there at all. Do not quote that table as
+evidence of a sign problem.</p>
+<p><strong>What the discriminating test actually found.</strong> The test I proposed was
+"does any numerical consumer of T_q sit at q &#x3C; 1". Measured: there are <strong>ZERO</strong>
+numerical consumers — every <code>computations/</code> hit is <code>_deprecated/</code> or an
+unrelated <code>net_q</code> / softmax <code>temperature</code>. Five content blocks <code>uses</code> it
+(quantum-pressure, boltzmann-constant, molecular-hbond-phase-transition,
+quantum-temperature-interpretation, and boltzmann-constant-proof) and none
+evaluates below 1. So the question was answerable from the type alone.</p>
+<p><strong>Found en route, and it is the bigger finding:</strong> six content-block Lean
+siblings under <code>information-theory/</code> DID NOT COMPILE, left behind by the
+<code>SubstrateParameter</code> -> <code>ArchimedeanSubstrateField</code> split. 31 theorems
+recovered, all axiom-clean. Two further files fail for other causes
+(<code>substrate-parameter-exists</code> on a missing dep, <code>quantum-planck-constant</code> on
+something else) and are NOT this class — unclaimed, worth their own bean.</p>
+
+</section>
+</body>
+</html>

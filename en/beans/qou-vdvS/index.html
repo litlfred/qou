@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge step 1: compute the constant in van der Veen Lemma 3 for the maximal term S~_N (qou-vdvS)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vdvS",
+  "dcterms:title": "Bridge step 1: compute the constant in van der Veen Lemma 3 for the maximal term S~_N",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T14:07:16Z",
+  "dcterms:modified": "2026-08-08T18:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vdvS--compute-van-der-veen-lemma-3-s-tilde-n-constant.md"
+  },
+  "dcterms:description": "## The ask\n\nVan der Veen (arXiv:math/0611181, AGT 8 (2008) 603-624; local\n`library/arxiv-math-0611181v2/0611181v2.pdf`) writes the colored-Jones asymptotic of a Whitehead\nchain as\n\n    J_N(W) ~ exp{ (1/2pi)[ (Vol + iCS) N + D log N + E ] }\n\nand reduces `E` to `Q_inf`, a quantity his Lemma 4 expresses through the\nmaximal term `S~_N` of the dominating sum:\n\n    J_{N,a,1,c,d} ~ C N^{(c+d+3)/2} S~_N^{c+d} e^{iCS/2pi}       (Lemma 4)\n    S~_N ~ ...                                                    (Lemma 3)\n\n**`Q_inf` is now in closed form** for both links this corpus uses — see\n`qou-vdvE` and `computations/probes/one_loop_vdv_constant_closed_form_probe.py`.\nWhat is NOT known here is the constant part of `S~_N`, which is the other half\nof the bridge to `c_sigma`.\n\nCompute it. Lemma 3 states the asymptotic of `S~_N` in terms of the Lobachevsky\nfunction; the `exp(Vol N/2pi)` piece is what supplies the volume, and the\nSUBLEADING constant is what this bean wants. The text extraction of Lemma 3 in\n`/tmp/.../scratchpad/vdv.txt` is mangled around the formula — re-extract or read\nthe PDF page directly rather than trusting it.\n\n## Why it is worth doing\n\nIt is bounded work inside one published proof, not research. With it plus the\nJ-vs-J' normalisation, `c_sigma` for the Whitehead link stops being CALIBRATED\nand becomes DERIVED on the Jones side — independently of the torsion story, and\nindependently of DGLZ's convention mess.\n\n## The trap, stated in advance\n\nDo NOT fit the bridge on the Whitehead link alone. Measured,\n\n    |Q_inf| / c_sigma  =  0.8108743408  at c = 2\n                       =  0.8623779498  at c = 3\n\nso the missing factor is genuinely cusp-dependent — expected, since `S~_N`\nenters raised to the `(c+d)` power. A single-link fit would look clean and be\nwrong at `c = 3`. This arc has already made that class of error twice\n(the retracted `2^{(c-1)/2}` per-cusp factor; the \"DGLZ's /2 IS our k\" claim).\n\n## Definition of done\n\nThe constant part of `S~_N` extracted from Lemma 3, in closed form, with a\nnumerical cross-check against the committed colored-Jones data at BOTH links.\n\nAudit: `docs/audits/2026-08-08-vdv-constant-closed-form-and-the-open-bridge.md`\n\n## Resolution — done, and it went further than the ask\n\nLemma 3 as printed is **correct**: `S~_N ~ exp((4N/pi)Lambda(pi/4) - (1/2)log 2N)`,\ni.e. `S~_N ~ e^{4N Lambda/pi} / sqrt(2N)`.  Verified numerically rather than\ntrusted, because the `s_n` line inside its own proof drops a factor `2pi` — the\ntwo extreme terms of `log S~_N = -2 s_{N/4+N/2} + 2 s_{N/4} + s_{N/2}` cancel\nthat factor, so the lemma survives its own proof's typo.  (The mangled text\nextraction the ask warned about was real; `pypdf` on `library/arxiv-math-0611181v2/0611181v2.pdf`\npage 5 reads it cleanly.)\n\nIts constant `2^{-1/2}` per unit of `c+d` is exactly what cancels the\ncusp-dependence in the N-power and yields `D = 3 pi` independent of `c, d`.\n\n**The bridge is closed, for the whole b=1 family rather than two links.**  With\n`n := c+d` and `m := 4a-c+d`,\n\n    c_sigma(W_{a,1,c,d}) = 2^{1/2-n} (n^2 + m^2)^{-1/4}\n\n**The trap this bean recorded in advance was real, and it was not where it was\nexpected.**  The ask warned that `|Q_inf|/c_sigma` was c-dependent (0.8109 at\nc=2, 0.8624 at c=3) and that fitting on one link would be wrong.  Both true —\nbut the c-dependence was not a missing normalisation.  It was an ERROR in the\ncommitted `|Q_inf|` values, which were themselves wrong.  Van der Veen's\nLemma 2a is stated in the DISTANCES `|n'|, |k'|` where its own Taylor expansion\nis signed, and folding the Step-4 Gaussian onto an orthant is an artifact of\nthat.  With signs restored the ratio is exactly `2^{n/2}`, with no missing\nfactor at all.\n\nThree slips found in the published proof, none affecting his theorem: Lemma 2a's\nabsolute values; the Step-3 coefficient `A` carrying `4a+c-d` where Lemma 1 gives\n`4a-c+d`; and the main theorem's `b >= 2` constant carrying the wrong sign\nagainst its own Lemma 5.\n\nProbe: `computations/probes/one_loop_vdv_constant_closed_form_probe.py` (rewritten;\nits previous closed form is retracted in place).\nAudit: `docs/audits/2026-08-08-vdv-constant-closed-form-and-the-open-bridge.md`.\nLean: `QOU.OneLoopPrefactorInvariance.vdv_c_sigma_iff_tau`.\nFollow-ups: `qou-vdvT` (general peripheral curves), `qou-vdvP` (the phase of E)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vdvS/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bridge step 1: compute the constant in van der Veen Lemma 3 for the maximal term S~_N</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vdvS--compute-van-der-veen-lemma-3-s-tilde-n-constant.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vdvS--compute-van-der-veen-lemma-3-s-tilde-n-constant.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vdvS</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T14:07:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T18:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The ask</h2>
+<p>Van der Veen (arXiv:math/0611181, AGT 8 (2008) 603-624; local
+<code>library/arxiv-math-0611181v2/0611181v2.pdf</code>) writes the colored-Jones asymptotic of a Whitehead
+chain as</p>
+<pre><code>J_N(W) ~ exp{ (1/2pi)[ (Vol + iCS) N + D log N + E ] }
+</code></pre>
+<p>and reduces <code>E</code> to <code>Q_inf</code>, a quantity his Lemma 4 expresses through the
+maximal term <code>S~_N</code> of the dominating sum:</p>
+<pre><code>J_{N,a,1,c,d} ~ C N^{(c+d+3)/2} S~_N^{c+d} e^{iCS/2pi}       (Lemma 4)
+S~_N ~ ...                                                    (Lemma 3)
+</code></pre>
+<p><strong><code>Q_inf</code> is now in closed form</strong> for both links this corpus uses — see
+<code>qou-vdvE</code> and <code>computations/probes/one_loop_vdv_constant_closed_form_probe.py</code>.
+What is NOT known here is the constant part of <code>S~_N</code>, which is the other half
+of the bridge to <code>c_sigma</code>.</p>
+<p>Compute it. Lemma 3 states the asymptotic of <code>S~_N</code> in terms of the Lobachevsky
+function; the <code>exp(Vol N/2pi)</code> piece is what supplies the volume, and the
+SUBLEADING constant is what this bean wants. The text extraction of Lemma 3 in
+<code>/tmp/.../scratchpad/vdv.txt</code> is mangled around the formula — re-extract or read
+the PDF page directly rather than trusting it.</p>
+<h2>Why it is worth doing</h2>
+<p>It is bounded work inside one published proof, not research. With it plus the
+J-vs-J' normalisation, <code>c_sigma</code> for the Whitehead link stops being CALIBRATED
+and becomes DERIVED on the Jones side — independently of the torsion story, and
+independently of DGLZ's convention mess.</p>
+<h2>The trap, stated in advance</h2>
+<p>Do NOT fit the bridge on the Whitehead link alone. Measured,</p>
+<pre><code>|Q_inf| / c_sigma  =  0.8108743408  at c = 2
+                   =  0.8623779498  at c = 3
+</code></pre>
+<p>so the missing factor is genuinely cusp-dependent — expected, since <code>S~_N</code>
+enters raised to the <code>(c+d)</code> power. A single-link fit would look clean and be
+wrong at <code>c = 3</code>. This arc has already made that class of error twice
+(the retracted <code>2^{(c-1)/2}</code> per-cusp factor; the "DGLZ's /2 IS our k" claim).</p>
+<h2>Definition of done</h2>
+<p>The constant part of <code>S~_N</code> extracted from Lemma 3, in closed form, with a
+numerical cross-check against the committed colored-Jones data at BOTH links.</p>
+<p>Audit: <code>docs/audits/2026-08-08-vdv-constant-closed-form-and-the-open-bridge.md</code></p>
+<h2>Resolution — done, and it went further than the ask</h2>
+<p>Lemma 3 as printed is <strong>correct</strong>: <code>S~_N ~ exp((4N/pi)Lambda(pi/4) - (1/2)log 2N)</code>,
+i.e. <code>S~_N ~ e^{4N Lambda/pi} / sqrt(2N)</code>.  Verified numerically rather than
+trusted, because the <code>s_n</code> line inside its own proof drops a factor <code>2pi</code> — the
+two extreme terms of <code>log S~_N = -2 s_{N/4+N/2} + 2 s_{N/4} + s_{N/2}</code> cancel
+that factor, so the lemma survives its own proof's typo.  (The mangled text
+extraction the ask warned about was real; <code>pypdf</code> on <code>library/arxiv-math-0611181v2/0611181v2.pdf</code>
+page 5 reads it cleanly.)</p>
+<p>Its constant <code>2^{-1/2}</code> per unit of <code>c+d</code> is exactly what cancels the
+cusp-dependence in the N-power and yields <code>D = 3 pi</code> independent of <code>c, d</code>.</p>
+<p><strong>The bridge is closed, for the whole b=1 family rather than two links.</strong>  With
+<code>n := c+d</code> and <code>m := 4a-c+d</code>,</p>
+<pre><code>c_sigma(W_{a,1,c,d}) = 2^{1/2-n} (n^2 + m^2)^{-1/4}
+</code></pre>
+<p><strong>The trap this bean recorded in advance was real, and it was not where it was
+expected.</strong>  The ask warned that <code>|Q_inf|/c_sigma</code> was c-dependent (0.8109 at
+c=2, 0.8624 at c=3) and that fitting on one link would be wrong.  Both true —
+but the c-dependence was not a missing normalisation.  It was an ERROR in the
+committed <code>|Q_inf|</code> values, which were themselves wrong.  Van der Veen's
+Lemma 2a is stated in the DISTANCES <code>|n'|, |k'|</code> where its own Taylor expansion
+is signed, and folding the Step-4 Gaussian onto an orthant is an artifact of
+that.  With signs restored the ratio is exactly <code>2^{n/2}</code>, with no missing
+factor at all.</p>
+<p>Three slips found in the published proof, none affecting his theorem: Lemma 2a's
+absolute values; the Step-3 coefficient <code>A</code> carrying <code>4a+c-d</code> where Lemma 1 gives
+<code>4a-c+d</code>; and the main theorem's <code>b >= 2</code> constant carrying the wrong sign
+against its own Lemma 5.</p>
+<p>Probe: <code>computations/probes/one_loop_vdv_constant_closed_form_probe.py</code> (rewritten;
+its previous closed form is retracted in place).
+Audit: <code>docs/audits/2026-08-08-vdv-constant-closed-form-and-the-open-bridge.md</code>.
+Lean: <code>QOU.OneLoopPrefactorInvariance.vdv_c_sigma_iff_tau</code>.
+Follow-ups: <code>qou-vdvT</code> (general peripheral curves), <code>qou-vdvP</code> (the phase of E).</p>
+
+</section>
+</body>
+</html>

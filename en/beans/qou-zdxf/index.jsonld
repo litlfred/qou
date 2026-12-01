@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zdxf",
+  "dcterms:title": "Session: sub-classical closure — [k]_{1−ε} ≤ k termwise kills the tail question on the q<1 side",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T21:08:59Z",
+  "dcterms:modified": "2026-07-24T21:12:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zdxf--session-sub-classical-closure-k-1%CE%B5-k-termwise-kil.md"
+  },
+  "dcterms:description": ""
+}

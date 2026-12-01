@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOTATION: rename the non-Q_beta c_i cluster coefficients to an unused symbol (qou-f7je)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f7je",
+  "dcterms:title": "NOTATION: rename the non-Q_beta c_i cluster coefficients to an unused symbol",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T09:25:15Z",
+  "dcterms:modified": "2026-10-04T15:21:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f7je--notation-rename-the-non-q-beta-c-i-cluster-coeffic.md"
+  },
+  "dcterms:description": "## The problem\n\n`c_k` denotes at least **three distinct objects**, and only one is governed by the\nsymbol registry:\n\n| `c₃` | value | units | in registry §2? |\n|---|---|---|---|\n| Q_β **precision ladder** `Q_β = Q_base·∏(1+c_k u^k)` | ≈ −2 | dimensionless | **YES** (§3) |\n| μ₃ **door / cluster** `c₃ = −E₀·Δ²g` | −1.7688 (T) / −1.4054 (³He) | MeV | **no** |\n| Borromean **H9 magnitude lift** (#4364) | +0.297 | MeV | **no** |\n\nThe registry's §2 disambiguation table exists precisely to stop this — it already lists\nthe cyclotomic `c_k(n)`, the eigenvalue pair `(c_k,d_k)`, and the two distinct `a₁`s.\nIt does **not** list either μ₃-side sense.\n\n**Why it is dangerous, not merely untidy:** the Q_β ladder value (−2) sits within 12 %\nof the μ₃ door value (−1.77). A reader who greps `c₃` and finds \"≈ −2\" in one place and\n\"−1.77\" in another has **no signal** they are unrelated objects. AGENTS.md\n§\"Conditional-proved ≠ premise-established\" item 4 names exactly this failure —\n*\"distinct objects sharing a glyph is a recurring root cause\"* — and cites the a₁\nparity-shadow incident as precedent.\n\n## Owner directive (2026-08-07)\n\nRename the **non-Q_β** `c_i` to an unused symbol. Q_β keeps `c_k` (it is the\nregistry-governed sense with the most downstream wiring and the most history — the\nfour-session wire/un-wire flip-flop, PRs #1452/#1479/#1580).\n\n## Symbol selection — candidates the owner suggested are all TAKEN\n\n- **`f_i`** — `f^λ` is the Frame–Robinson–Thrall dimension (number of SYT), used in\n  *this very context*: `Z = Σ_λ f^λ s_λ` (`schur_principal_mpmath._f_lambda`,\n  `YLambdaNormalizationSign.lean`). Also `f_bond`, the `f`-map, `f(Z,N)`.\n- **`m_i`** — mass, everywhere (`m_e`, `m_p`, `m_π`, `m_μ`).\n- **`p_i`** — `p` is the *brane point* per the notation-collision rules, and `p₁` is the\n  power sum used in the `sign(Z)` proof (#4665).\n\nAlso unavailable: `y_λ` (Jones–Markov), `w_λ` (Plancherel), `u_λ` (LP shadow price) and\n`u` (the Q_β ladder variable `b·ℏ_q²`), `z` (`z_markov`), `b`, `t_i` (LP objective),\n`g` (the block-trace itself), `v_p`/`v_n` (block-multiplicative binding), `d_k` (brane\ntower + homological differential), `κ` (heat coefficient).\n\n**A survey of genuinely-free symbols still needs running** — my first attempt timed out\n(5 min) grepping the corpus. Do it with the indexed search, not `grep -rc`.\n\nSuggested starting candidates (verify unused before adopting): `ϰ_k`, `ξ_k`, `ζ_k`,\n`η_k`, `ϑ_k`. A cluster-expansion coefficient conventionally takes a Greek letter, and\nthese keep it visually distinct from the Latin `c_k` at a glance — which is the whole\npoint.\n\n## Definition of done\n\n1. Survey free symbols with the indexed search; pick one; record it in\n   `notation/notation-register.md` **and** `notation/notation-collisions.md`.\n2. Add **all three** `c_k` senses to `ck-dk-canonical-registry.md` §2 — including the\n   two μ₃-side ones — so the disambiguation table is complete even for the renamed\n   symbol.\n3. Rename across `computations/deltalambda/*`, the μ₃ audit docs, and any Lean\n   docstrings that carry the cluster sense. **Do not touch the Q_β ladder `c_k`.**\n4. Update `docs/audits/2026-08-07-mu3-door-status-consolidated.md`, which currently\n   uses bare `c₃` for the cluster sense throughout.\n\n## Related\n\n- Convention question on the same objects: bean `qou-8jq2` (non-cyclic perblock vs\n  canonical signed trace). These are independent — do not let one block the other.\n\n\n## RESOLVED: the symbol is `cl_k` (owner pick, 2026-08-07)\n\nFull alphabet surveyed. **No single Roman letter is collision-free** — every one is either\nregister-claimed or produces a same-domain case-collision:\n\n| letter | uses | why it fails |\n|---|---|---|\n| `Y` | 4 | `y_λ` Jones–Markov weight — same domain, case-collision |\n| `o`/`O` | 3 / 30 | little-o; confusable with zero |\n| `Z` | 64 | proton number — reserved, and isotopes *are* this domain |\n| `X` | 66 | `X_K` = knot object, `End_𝐂(X_K)`, 14 uses in mass-endomorphism |\n| `j` | 66 | `J_K(q)` Jones polynomial |\n| `U` | 89 | `U_q(𝔰𝔩₂)` |\n| `W` | 90 | `W_λ` geometric weight — used in Δ_λ work |\n| `Q` | 92 | `Q_β` |\n| `r,s,t,u,v,b` | 150–340 | all live inside the cluster domain (damping ratio, Schur, LP objective, ladder `u = b·ℏ_q²`, binding block factors) |\n\nChosen: **`cl_k`** (`\\mathrm{cl}_k`) — roman, self-documenting, zero collision, greppable.\nFollows the repo's own precedent: `\\mathrm{Sk}` (Skein module, moved off `\\mathcal{S}`) and\n`h_\\mathrm{A}` (Hecke amplitude, canonized off bare `H_A`).\n\n## DONE\n\n1. `notation-collisions.md` — new `$c_k$ vs $\\mathrm{cl}_k$` entry with the rationale.\n2. `ck-dk-canonical-registry.md` §2 — `cl_k` row added; the disambiguation table now covers\n   the cluster sense that was missing.\n3. `2026-08-07-mu3-door-status-consolidated.md` — prose renamed to `cl₃` + a notation banner.\n4. Docstrings of `mu3_frechet_perblock_probe.py` / `mu3_abs_choice_robustness_probe.py` state\n   which sense their `c3` variable carries. Both re-run exit 0.\n\n## DEFERRED — and why this is not foot-dragging\n\nCompute-layer **variable names and witness keys still read `c3`**. That is deliberate:\n`c3_MeV` is a **cross-probe data contract**, not a private local.\n\n- `mu4_rhoF_cluster_derivation_probe.py:119-120` reads\n  `JT[\"T\"][\"correlation_c3_MeV\"]` out of *another probe's* committed witness.\n- **15 committed witnesses** carry `c3` / `c3_MeV` keys.\n- Renaming keys without migrating every consumer breaks the reads **silently** — a wrong\n  number, not an exception.\n\nThe reader-facing ambiguity (which was the actual danger: two coefficient families ~12 %\napart sharing a glyph) is now **fully resolved** in the register, the registry, and the prose.\nThe compute rename is hygiene with real breakage risk and no remaining reader benefit.\n\n### Sweep plan for the compute layer\n\n1. Enumerate every producer emitting a `c3*` key and every consumer reading one (start from\n   the 15 witnesses + the `correlation_c3_MeV` cross-read).\n2. Rename producer + consumer **in the same commit**, per producer.\n3. Re-run each producer; diff the witness to confirm only the key changed, not the value.\n4. Batch ≤ 49 files per PR (Gemini review limit).\n\nDo **not** sed the tree.\n\n\n2026-11-15 (owner card): KEEP cl_k. notation-collisions.md already renames the mu3 door and Borromean H9 cluster coefficients to \\mathrm{cl}_k; Q_beta keeps c_k. No content block writes the door c_3. Owner chose \"Keep cl3 (already in place)\" over decorated c_3^door/c_3^Bor. Residual cl3 in computations/ probes (~13) not swept."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-f7je/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NOTATION: rename the non-Q_beta c_i cluster coefficients to an unused symbol</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f7je--notation-rename-the-non-q-beta-c-i-cluster-coeffic.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f7je--notation-rename-the-non-q-beta-c-i-cluster-coeffic.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f7je</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T09:25:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:21:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The problem</h2>
+<p><code>c_k</code> denotes at least <strong>three distinct objects</strong>, and only one is governed by the
+symbol registry:</p>
+<table>
+<thead>
+<tr>
+<th><code>c₃</code></th>
+<th>value</th>
+<th>units</th>
+<th>in registry §2?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q_β <strong>precision ladder</strong> <code>Q_β = Q_base·∏(1+c_k u^k)</code></td>
+<td>≈ −2</td>
+<td>dimensionless</td>
+<td><strong>YES</strong> (§3)</td>
+</tr>
+<tr>
+<td>μ₃ <strong>door / cluster</strong> <code>c₃ = −E₀·Δ²g</code></td>
+<td>−1.7688 (T) / −1.4054 (³He)</td>
+<td>MeV</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Borromean <strong>H9 magnitude lift</strong> (#4364)</td>
+<td>+0.297</td>
+<td>MeV</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The registry's §2 disambiguation table exists precisely to stop this — it already lists
+the cyclotomic <code>c_k(n)</code>, the eigenvalue pair <code>(c_k,d_k)</code>, and the two distinct <code>a₁</code>s.
+It does <strong>not</strong> list either μ₃-side sense.</p>
+<p><strong>Why it is dangerous, not merely untidy:</strong> the Q_β ladder value (−2) sits within 12 %
+of the μ₃ door value (−1.77). A reader who greps <code>c₃</code> and finds "≈ −2" in one place and
+"−1.77" in another has <strong>no signal</strong> they are unrelated objects. AGENTS.md
+§"Conditional-proved ≠ premise-established" item 4 names exactly this failure —
+<em>"distinct objects sharing a glyph is a recurring root cause"</em> — and cites the a₁
+parity-shadow incident as precedent.</p>
+<h2>Owner directive (2026-08-07)</h2>
+<p>Rename the <strong>non-Q_β</strong> <code>c_i</code> to an unused symbol. Q_β keeps <code>c_k</code> (it is the
+registry-governed sense with the most downstream wiring and the most history — the
+four-session wire/un-wire flip-flop, PRs #1452/#1479/#1580).</p>
+<h2>Symbol selection — candidates the owner suggested are all TAKEN</h2>
+<ul>
+<li><strong><code>f_i</code></strong> — <code>f^λ</code> is the Frame–Robinson–Thrall dimension (number of SYT), used in
+<em>this very context</em>: <code>Z = Σ_λ f^λ s_λ</code> (<code>schur_principal_mpmath._f_lambda</code>,
+<code>YLambdaNormalizationSign.lean</code>). Also <code>f_bond</code>, the <code>f</code>-map, <code>f(Z,N)</code>.</li>
+<li><strong><code>m_i</code></strong> — mass, everywhere (<code>m_e</code>, <code>m_p</code>, <code>m_π</code>, <code>m_μ</code>).</li>
+<li><strong><code>p_i</code></strong> — <code>p</code> is the <em>brane point</em> per the notation-collision rules, and <code>p₁</code> is the
+power sum used in the <code>sign(Z)</code> proof (#4665).</li>
+</ul>
+<p>Also unavailable: <code>y_λ</code> (Jones–Markov), <code>w_λ</code> (Plancherel), <code>u_λ</code> (LP shadow price) and
+<code>u</code> (the Q_β ladder variable <code>b·ℏ_q²</code>), <code>z</code> (<code>z_markov</code>), <code>b</code>, <code>t_i</code> (LP objective),
+<code>g</code> (the block-trace itself), <code>v_p</code>/<code>v_n</code> (block-multiplicative binding), <code>d_k</code> (brane
+tower + homological differential), <code>κ</code> (heat coefficient).</p>
+<p><strong>A survey of genuinely-free symbols still needs running</strong> — my first attempt timed out
+(5 min) grepping the corpus. Do it with the indexed search, not <code>grep -rc</code>.</p>
+<p>Suggested starting candidates (verify unused before adopting): <code>ϰ_k</code>, <code>ξ_k</code>, <code>ζ_k</code>,
+<code>η_k</code>, <code>ϑ_k</code>. A cluster-expansion coefficient conventionally takes a Greek letter, and
+these keep it visually distinct from the Latin <code>c_k</code> at a glance — which is the whole
+point.</p>
+<h2>Definition of done</h2>
+<ol>
+<li>Survey free symbols with the indexed search; pick one; record it in
+<code>notation/notation-register.md</code> <strong>and</strong> <code>notation/notation-collisions.md</code>.</li>
+<li>Add <strong>all three</strong> <code>c_k</code> senses to <code>ck-dk-canonical-registry.md</code> §2 — including the
+two μ₃-side ones — so the disambiguation table is complete even for the renamed
+symbol.</li>
+<li>Rename across <code>computations/deltalambda/*</code>, the μ₃ audit docs, and any Lean
+docstrings that carry the cluster sense. <strong>Do not touch the Q_β ladder <code>c_k</code>.</strong></li>
+<li>Update <code>docs/audits/2026-08-07-mu3-door-status-consolidated.md</code>, which currently
+uses bare <code>c₃</code> for the cluster sense throughout.</li>
+</ol>
+<h2>Related</h2>
+<ul>
+<li>Convention question on the same objects: bean <code>qou-8jq2</code> (non-cyclic perblock vs
+canonical signed trace). These are independent — do not let one block the other.</li>
+</ul>
+<h2>RESOLVED: the symbol is <code>cl_k</code> (owner pick, 2026-08-07)</h2>
+<p>Full alphabet surveyed. <strong>No single Roman letter is collision-free</strong> — every one is either
+register-claimed or produces a same-domain case-collision:</p>
+<table>
+<thead>
+<tr>
+<th>letter</th>
+<th>uses</th>
+<th>why it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Y</code></td>
+<td>4</td>
+<td><code>y_λ</code> Jones–Markov weight — same domain, case-collision</td>
+</tr>
+<tr>
+<td><code>o</code>/<code>O</code></td>
+<td>3 / 30</td>
+<td>little-o; confusable with zero</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>64</td>
+<td>proton number — reserved, and isotopes <em>are</em> this domain</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>66</td>
+<td><code>X_K</code> = knot object, <code>End_𝐂(X_K)</code>, 14 uses in mass-endomorphism</td>
+</tr>
+<tr>
+<td><code>j</code></td>
+<td>66</td>
+<td><code>J_K(q)</code> Jones polynomial</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>89</td>
+<td><code>U_q(𝔰𝔩₂)</code></td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>90</td>
+<td><code>W_λ</code> geometric weight — used in Δ_λ work</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td>92</td>
+<td><code>Q_β</code></td>
+</tr>
+<tr>
+<td><code>r,s,t,u,v,b</code></td>
+<td>150–340</td>
+<td>all live inside the cluster domain (damping ratio, Schur, LP objective, ladder <code>u = b·ℏ_q²</code>, binding block factors)</td>
+</tr>
+</tbody>
+</table>
+<p>Chosen: <strong><code>cl_k</code></strong> (<code>\mathrm{cl}_k</code>) — roman, self-documenting, zero collision, greppable.
+Follows the repo's own precedent: <code>\mathrm{Sk}</code> (Skein module, moved off <code>\mathcal{S}</code>) and
+<code>h_\mathrm{A}</code> (Hecke amplitude, canonized off bare <code>H_A</code>).</p>
+<h2>DONE</h2>
+<ol>
+<li><code>notation-collisions.md</code> — new <code>$c_k$ vs $\mathrm{cl}_k$</code> entry with the rationale.</li>
+<li><code>ck-dk-canonical-registry.md</code> §2 — <code>cl_k</code> row added; the disambiguation table now covers
+the cluster sense that was missing.</li>
+<li><code>2026-08-07-mu3-door-status-consolidated.md</code> — prose renamed to <code>cl₃</code> + a notation banner.</li>
+<li>Docstrings of <code>mu3_frechet_perblock_probe.py</code> / <code>mu3_abs_choice_robustness_probe.py</code> state
+which sense their <code>c3</code> variable carries. Both re-run exit 0.</li>
+</ol>
+<h2>DEFERRED — and why this is not foot-dragging</h2>
+<p>Compute-layer <strong>variable names and witness keys still read <code>c3</code></strong>. That is deliberate:
+<code>c3_MeV</code> is a <strong>cross-probe data contract</strong>, not a private local.</p>
+<ul>
+<li><code>mu4_rhoF_cluster_derivation_probe.py:119-120</code> reads
+<code>JT["T"]["correlation_c3_MeV"]</code> out of <em>another probe's</em> committed witness.</li>
+<li><strong>15 committed witnesses</strong> carry <code>c3</code> / <code>c3_MeV</code> keys.</li>
+<li>Renaming keys without migrating every consumer breaks the reads <strong>silently</strong> — a wrong
+number, not an exception.</li>
+</ul>
+<p>The reader-facing ambiguity (which was the actual danger: two coefficient families ~12 %
+apart sharing a glyph) is now <strong>fully resolved</strong> in the register, the registry, and the prose.
+The compute rename is hygiene with real breakage risk and no remaining reader benefit.</p>
+<h3>Sweep plan for the compute layer</h3>
+<ol>
+<li>Enumerate every producer emitting a <code>c3*</code> key and every consumer reading one (start from
+the 15 witnesses + the <code>correlation_c3_MeV</code> cross-read).</li>
+<li>Rename producer + consumer <strong>in the same commit</strong>, per producer.</li>
+<li>Re-run each producer; diff the witness to confirm only the key changed, not the value.</li>
+<li>Batch ≤ 49 files per PR (Gemini review limit).</li>
+</ol>
+<p>Do <strong>not</strong> sed the tree.</p>
+<p>2026-11-15 (owner card): KEEP cl_k. notation-collisions.md already renames the mu3 door and Borromean H9 cluster coefficients to \mathrm{cl}_k; Q_beta keeps c_k. No content block writes the door c_3. Owner chose "Keep cl3 (already in place)" over decorated c_3^door/c_3^Bor. Residual cl3 in computations/ probes (~13) not swept.</p>
+
+</section>
+</body>
+</html>

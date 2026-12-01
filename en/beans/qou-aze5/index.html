@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: test_empty_active_set_fails contradicts verify_dual_present's own documented policy (qou-aze5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aze5",
+  "dcterms:title": "GAP: test_empty_active_set_fails contradicts verify_dual_present's own documented policy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T01:00:10Z",
+  "dcterms:modified": "2026-09-08T04:48:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aze5--gap-test-empty-active-set-fails-contradicts-verify.md"
+  },
+  "dcterms:description": "## State: PRE-EXISTING on main, not introduced by the convention-D work\n\nReproduced in a clean `origin/main` worktree, so this is not fallout from\nPR #5055. Found while draining the pyhecke suite for the C → D migration;\nbeaned rather than folded into that diff because it is unrelated to the\ntrace convention.\n\n    tools/pyhecke/tests/test_lp_dual_null_hardening.py::test_empty_active_set_fails\n    E   assert True is False\n\n## The contradiction\n\n`verify_dual_present` (`tools/pyhecke/python/pyhecke/lp_dual_solver.py`\n~L525) deliberately accepts an empty `active_set`, with a documented\nmathematical rationale:\n\n> An EMPTY active_set is a legitimate dual result — it means no Frobenius\n> constraint is tight (all shadow prices y_star are sub-tolerance, i.e. an\n> interior SDP/LP optimum). Treat any list (incl. []) as present; the\n> hollowness check stays strict for y_star/y0_star/objectives, which a\n> genuinely un-computed dual leaves null/empty.\n\nThe test asserts the opposite — that `active_set: []` is hollow and must\nfail. Both cannot be right.\n\n## Why this needs a judgement call, not a quick fix\n\nThe two readings are both defensible and they trade off against each other:\n\n- **Implementation is right.** An interior optimum genuinely has no tight\n  constraints. Failing it would reject correct witnesses, and the AGENTS.md\n  LP-dual contract does not say the active set must be non-empty.\n- **Test is right.** In practice an empty `active_set` is far more often a\n  solver that never populated it than a true interior optimum — which is\n  exactly the witness-hollowness pattern the null-hardening file exists to\n  catch. Accepting `[]` reopens the hole the file was written to close.\n\nThe distinguishing evidence nobody has gathered: **do any real\n`*.witness.json` in the corpus carry `active_set: []` together with a\nnonzero `y_star`?** If yes, the implementation's interior-optimum case is\nreal and the test is stale. If every empty `active_set` in the corpus sits\nnext to an all-zero or absent `y_star`, the test is right and the\nimplementation's carve-out is laundering hollow duals.\n\n## Next honest step\n\n1. Grep the corpus for witnesses with an empty `active_set` / \n   `active_constraints` / `active_channels`, and cross-tabulate against\n   `y_star` and `duality_gap`.\n2. Decide from that evidence, not from the prose in either file.\n3. Whichever side loses, delete the losing claim rather than weakening\n   both — and record the decision in the file that survives, since the\n   next reader will hit the same contradiction.\n\nDo NOT resolve this by loosening the test's tolerance or by deleting the\ntest: that would drop the hollowness guard without establishing that the\ninterior-optimum case is real.\n\n\n---\n\n## CLOSED 2026-09-08 — the contradiction is fixed on `main`, and an INDEPENDENT run of the measurement this bean asked for reaches the same verdict\n\nThis bean set a clear test for itself:\n\n> *\"The distinguishing evidence nobody has gathered: **do any real\n> `*.witness.json` in the corpus carry `active_set: []` together with a nonzero\n> `y_star`?** If yes, the implementation's interior-optimum case is real and the\n> test is stale.\"*\n\nBoth halves are now settled, and the answer to the literal question is **yes on\none axis and no on another** — the dichotomy as posed had a third case.\n\n### The fix on `main`\n\n`57db289fdff` resolved it exactly as the bean's step 3 asks — the losing claim\ndeleted rather than both weakened. `tools/pyhecke/tests/test_lp_dual_null_hardening.py`:\n\n- `test_empty_active_set_fails` → **renamed** `test_empty_active_set_with_nonzero_y_star_fails`,\n  and its docstring says why: *\"Emptiness alone is not the defect … The two\n  fields contradict each other, because the active set is *defined* as\n  `{i : y_star[i] > 0}`.\"*\n- The failure now reports under **`inconsistent`**, not `missing` — *\"nothing is\n  absent here, the present values disagree\"*, which is the right register.\n- New `test_empty_active_set_with_zero_y_star_passes` covers the interior optimum.\n\nSo: **the implementation was right about emptiness, the test was right about the\ncontradiction, and each governs a different case.** That is the \"each half\nright\" the fixing commit's subject claims, and it is not a fudge.\n\n### I re-ran the measurement rather than taking the fix on trust\n\n3702 tracked `computations/**/*.witness.json`, every empty `active_set` /\n`active_constraints` / `active_channels` classified by `max|y_star|` against a\n1e-9 tolerance:\n\n| class | count | reading |\n|---|---|---|\n| **A** `y_star` present, `max|y*| < 1e-9` | **10** | genuine interior optimum (1.08e-46 … 6.70e-14, in `r5-full-canonical-knot-solver`, `e-0-lp-dual-h3`) |\n| **B** `y_star` present, `max|y*| ≥ 1e-9` | **6** | inconsistent — the contradiction case |\n| **C** no `y_star` at all | **36** | hollow, caught by the separate `y_star` check |\n| | 248 | non-empty (ordinary) |\n\n**Class A settles this bean's question**: real witnesses do carry an empty active\nset beside a computed `y_star`, so failing emptiness outright would have rejected\nthem. The implementation's carve-out is not laundering. And class C does not\nreopen the hole the null-hardening file exists to close, because the `y_star`\nhollowness check catches those independently — verified by running\n`verify_dual_present` rather than reading the prose.\n\n### The measurement also turned up something neither side predicted — filed as `qou-ff4b`\n\n**Class B is live.** All six are in `computations/lp-confinement-nf-forcing.witness.json`,\n`max|y*| = 1.1160`, and `verify_dual_present` returns **`ok: False`** on it today\nwith `missing: []` and six `inconsistent` records. The repaired guard catches a\nreal defect on `main`.\n\nThat matters for a second reason: the new test's own docstring says *\"Of 3096\nwitnesses, 14 carry an empty active set and ALL 14 pair it with an absent or\nall-zero `y_star`\"*. True when written; **the corpus is now 52 empty sets of\nwhich 6 violate it.** Do not read that docstring figure as a current all-clear.\nTracked in `qou-ff4b`, not here — this bean's subject is the test-vs-implementation\ncontradiction, which is resolved."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-aze5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: test_empty_active_set_fails contradicts verify_dual_present's own documented policy</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aze5--gap-test-empty-active-set-fails-contradicts-verify.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aze5--gap-test-empty-active-set-fails-contradicts-verify.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-aze5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T01:00:10Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T04:48:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>State: PRE-EXISTING on main, not introduced by the convention-D work</h2>
+<p>Reproduced in a clean <code>origin/main</code> worktree, so this is not fallout from
+PR #5055. Found while draining the pyhecke suite for the C → D migration;
+beaned rather than folded into that diff because it is unrelated to the
+trace convention.</p>
+<pre><code>tools/pyhecke/tests/test_lp_dual_null_hardening.py::test_empty_active_set_fails
+E   assert True is False
+</code></pre>
+<h2>The contradiction</h2>
+<p><code>verify_dual_present</code> (<code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code>
+~L525) deliberately accepts an empty <code>active_set</code>, with a documented
+mathematical rationale:</p>
+<blockquote>
+<p>An EMPTY active_set is a legitimate dual result — it means no Frobenius
+constraint is tight (all shadow prices y_star are sub-tolerance, i.e. an
+interior SDP/LP optimum). Treat any list (incl. []) as present; the
+hollowness check stays strict for y_star/y0_star/objectives, which a
+genuinely un-computed dual leaves null/empty.</p>
+</blockquote>
+<p>The test asserts the opposite — that <code>active_set: []</code> is hollow and must
+fail. Both cannot be right.</p>
+<h2>Why this needs a judgement call, not a quick fix</h2>
+<p>The two readings are both defensible and they trade off against each other:</p>
+<ul>
+<li><strong>Implementation is right.</strong> An interior optimum genuinely has no tight
+constraints. Failing it would reject correct witnesses, and the AGENTS.md
+LP-dual contract does not say the active set must be non-empty.</li>
+<li><strong>Test is right.</strong> In practice an empty <code>active_set</code> is far more often a
+solver that never populated it than a true interior optimum — which is
+exactly the witness-hollowness pattern the null-hardening file exists to
+catch. Accepting <code>[]</code> reopens the hole the file was written to close.</li>
+</ul>
+<p>The distinguishing evidence nobody has gathered: <strong>do any real
+<code>*.witness.json</code> in the corpus carry <code>active_set: []</code> together with a
+nonzero <code>y_star</code>?</strong> If yes, the implementation's interior-optimum case is
+real and the test is stale. If every empty <code>active_set</code> in the corpus sits
+next to an all-zero or absent <code>y_star</code>, the test is right and the
+implementation's carve-out is laundering hollow duals.</p>
+<h2>Next honest step</h2>
+<ol>
+<li>Grep the corpus for witnesses with an empty <code>active_set</code> /
+<code>active_constraints</code> / <code>active_channels</code>, and cross-tabulate against
+<code>y_star</code> and <code>duality_gap</code>.</li>
+<li>Decide from that evidence, not from the prose in either file.</li>
+<li>Whichever side loses, delete the losing claim rather than weakening
+both — and record the decision in the file that survives, since the
+next reader will hit the same contradiction.</li>
+</ol>
+<p>Do NOT resolve this by loosening the test's tolerance or by deleting the
+test: that would drop the hollowness guard without establishing that the
+interior-optimum case is real.</p>
+<hr>
+<h2>CLOSED 2026-09-08 — the contradiction is fixed on <code>main</code>, and an INDEPENDENT run of the measurement this bean asked for reaches the same verdict</h2>
+<p>This bean set a clear test for itself:</p>
+<blockquote>
+<p><em>"The distinguishing evidence nobody has gathered: <strong>do any real
+<code>*.witness.json</code> in the corpus carry <code>active_set: []</code> together with a nonzero
+<code>y_star</code>?</strong> If yes, the implementation's interior-optimum case is real and the
+test is stale."</em></p>
+</blockquote>
+<p>Both halves are now settled, and the answer to the literal question is <strong>yes on
+one axis and no on another</strong> — the dichotomy as posed had a third case.</p>
+<h3>The fix on <code>main</code></h3>
+<p><code>57db289fdff</code> resolved it exactly as the bean's step 3 asks — the losing claim
+deleted rather than both weakened. <code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code>:</p>
+<ul>
+<li><code>test_empty_active_set_fails</code> → <strong>renamed</strong> <code>test_empty_active_set_with_nonzero_y_star_fails</code>,
+and its docstring says why: <em>"Emptiness alone is not the defect … The two
+fields contradict each other, because the active set is <em>defined</em> as
+<code>{i : y_star[i] > 0}</code>."</em></li>
+<li>The failure now reports under <strong><code>inconsistent</code></strong>, not <code>missing</code> — <em>"nothing is
+absent here, the present values disagree"</em>, which is the right register.</li>
+<li>New <code>test_empty_active_set_with_zero_y_star_passes</code> covers the interior optimum.</li>
+</ul>
+<p>So: <strong>the implementation was right about emptiness, the test was right about the
+contradiction, and each governs a different case.</strong> That is the "each half
+right" the fixing commit's subject claims, and it is not a fudge.</p>
+<h3>I re-ran the measurement rather than taking the fix on trust</h3>
+<p>3702 tracked <code>computations/**/*.witness.json</code>, every empty <code>active_set</code> /
+<code>active_constraints</code> / <code>active_channels</code> classified by <code>max|y_star|</code> against a
+1e-9 tolerance:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+<th>reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> <code>y_star</code> present, `max</td>
+<td>y*</td>
+<td>&#x3C; 1e-9`</td>
+</tr>
+<tr>
+<td><strong>B</strong> <code>y_star</code> present, `max</td>
+<td>y*</td>
+<td>≥ 1e-9`</td>
+</tr>
+<tr>
+<td><strong>C</strong> no <code>y_star</code> at all</td>
+<td><strong>36</strong></td>
+<td>hollow, caught by the separate <code>y_star</code> check</td>
+</tr>
+<tr>
+<td></td>
+<td>248</td>
+<td>non-empty (ordinary)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Class A settles this bean's question</strong>: real witnesses do carry an empty active
+set beside a computed <code>y_star</code>, so failing emptiness outright would have rejected
+them. The implementation's carve-out is not laundering. And class C does not
+reopen the hole the null-hardening file exists to close, because the <code>y_star</code>
+hollowness check catches those independently — verified by running
+<code>verify_dual_present</code> rather than reading the prose.</p>
+<h3>The measurement also turned up something neither side predicted — filed as <code>qou-ff4b</code></h3>
+<p><strong>Class B is live.</strong> All six are in <code>computations/lp-confinement-nf-forcing.witness.json</code>,
+<code>max|y*| = 1.1160</code>, and <code>verify_dual_present</code> returns <strong><code>ok: False</code></strong> on it today
+with <code>missing: []</code> and six <code>inconsistent</code> records. The repaired guard catches a
+real defect on <code>main</code>.</p>
+<p>That matters for a second reason: the new test's own docstring says <em>"Of 3096
+witnesses, 14 carry an empty active set and ALL 14 pair it with an absent or
+all-zero <code>y_star</code>"</em>. True when written; <strong>the corpus is now 52 empty sets of
+which 6 violate it.</strong> Do not read that docstring figure as a current all-clear.
+Tracked in <code>qou-ff4b</code>, not here — this bean's subject is the test-vs-implementation
+contradiction, which is resolved.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-check 2302.08363v2.pdf at computations/probes/fourone_stokes_series_selfcheck.py (qou-07m1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-07m1",
+  "dcterms:title": "Cross-check 2302.08363v2.pdf at computations/probes/fourone_stokes_series_selfcheck.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T00:10:49Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8hur/",
+    "dcterms:identifier": "qou-8hur",
+    "dcterms:title": "Cross-check queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-07m1--cross-check-230208363v2pdf-at-computationsprobesfo.md"
+  },
+  "dcterms:description": "Extend the existing 4_1 Stokes-series self-check with the independently published eq (4.5) coefficients and record the verified relation M_1 = g_0 * 2G_0 through q^4 (and the absence of a comparable form for M_2). Cross-check only; nothing to wire, and the relation is a consistency test between two sources' notations, not a QOU observable.\n\n**From the source**\n- Sec 4, eq (4.5) — M_1(q) = 1 - 8q - 9q^2 + 18q^3 + 46q^4 + O(q^5) and M_2(q) = -9q - 3q^2 + 39q^3 + 69q^4 + O(q^5), the power series in q~ multiplying the two 4_1 instanton towers, stated to be convergent with radius of convergence R = 1 and with exact expressions attributed to its ref [41].\n  Use here: Independent published values for the same 4_1 object that computations/probes/fourone_stokes_series_selfcheck.py already self-checks from the `fantini-wheeler2024` eq (74) blocks g_0(q) = 1 - q - 2q^2 - 2q^3 - 2q^4 + ... and 2G_0(q) = 1 - 7q - 14q^2 - 8q^3 - 2q^4 + ... . Verified during this triage by exact rational power-series arithmetic: M_1 = g_0 * 2G_0 exactly through the printed order q^4 (product coefficients 1, -8, -9, 18, 46 reproduce eq (4.5) term by term). M_2 has no comparable factorisation at this order: M_2/g_0 = -9q - 12q^2 + 9q^3 + 36q^4, M_2/(g_0 * 2G_0) = -9q - 75q^2 - 642q^3 - 5580q^4. This turns the existing single-source self-check into a genuine cross-source consistency test between two independent papers' notations for the 4_1 Stokes data. Scope: 4 non-trivial coefficients matched, which is evidence of the identity, not a proof of it.\n\nSource: `library/arxiv-2302.08363v2/2302.08363v2.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-2302.08363v2/  ->  [arxiv-2302.08363v2]\n  On the structure of trans-series in quantum field theory\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [arxiv-2302.08363v2] as the citation key when you do it.\n\n\n## Round 58 Update (PR #8298)\n- **Status:** `in-progress` (PR `litlfred/qou#8298`, head `92f8a80b907a40e6db76eb1a8a85f081c5960913`, Commit 1 `df446885b17718b4f18e584a2765ba2e802adb68`).\n- **Lean 4.24.0 Modules:** `folio/quantum-observable-universe/lean/QOU/BraidKnot/N5LevelSixRootThresholdAndThreeLinkTriad.lean` and `folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSaddleHessianAndFourOneStokesCrossCheck.lean` (`0` `sorry`, `0` `axiom`, `0` warnings, `0` advisories across all 5 static audits).\n- **80-dps Probe & Witness:** `computations/probes/round58_n5_level_six_ohtsuki_thimble_fourone_stokes_dilog_probe.py` and `computations/probes/round58-n5-level-six-ohtsuki-thimble-fourone-stokes-dilog.witness.json` (`allPassed: true`, `0` raw `float64`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8298, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — expo-cite-xcheck drain\n\nCross-check run (pre-registered, exact): M_1 = g_0·2G_0 through q^4, product (1,-8,-9,18,46) = arXiv:2302.08363 §3. PASS. M_2/g_0 = -9q-12q^2+9q^3+36q^4; M_2/(g_0·2G_0) = -9q-75q^2-642q^3-5580q^4. Source says exact forms 'were conjectured in [ggm1]'. Probe computations/probes/expo_xcheck_exact_identities_probe.py check A. Superseded-premise check against docs/coordination/owner-rulings.md (2026-11-21): none.\n\nEvidence: branch `claude/expo-cite-xcheck-2026-11-21` (issue #8802); findings in docs/audits/2026-11-21-expo-cite-xcheck-findings.md."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-07m1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cross-check 2302.08363v2.pdf at computations/probes/fourone_stokes_series_selfcheck.py</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-07m1--cross-check-230208363v2pdf-at-computationsprobesfo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-07m1--cross-check-230208363v2pdf-at-computationsprobesfo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-07m1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8hur/">Cross-check queue (P5.EXPO)</a> <code>qou-8hur</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T00:10:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Extend the existing 4_1 Stokes-series self-check with the independently published eq (4.5) coefficients and record the verified relation M_1 = g_0 * 2G_0 through q^4 (and the absence of a comparable form for M_2). Cross-check only; nothing to wire, and the relation is a consistency test between two sources' notations, not a QOU observable.</p>
+<p><strong>From the source</strong></p>
+<ul>
+<li>Sec 4, eq (4.5) — M_1(q) = 1 - 8q - 9q^2 + 18q^3 + 46q^4 + O(q^5) and M_2(q) = -9q - 3q^2 + 39q^3 + 69q^4 + O(q^5), the power series in q~ multiplying the two 4_1 instanton towers, stated to be convergent with radius of convergence R = 1 and with exact expressions attributed to its ref [41].
+Use here: Independent published values for the same 4_1 object that computations/probes/fourone_stokes_series_selfcheck.py already self-checks from the <code>fantini-wheeler2024</code> eq (74) blocks g_0(q) = 1 - q - 2q^2 - 2q^3 - 2q^4 + ... and 2G_0(q) = 1 - 7q - 14q^2 - 8q^3 - 2q^4 + ... . Verified during this triage by exact rational power-series arithmetic: M_1 = g_0 * 2G_0 exactly through the printed order q^4 (product coefficients 1, -8, -9, 18, 46 reproduce eq (4.5) term by term). M_2 has no comparable factorisation at this order: M_2/g_0 = -9q - 12q^2 + 9q^3 + 36q^4, M_2/(g_0 * 2G_0) = -9q - 75q^2 - 642q^3 - 5580q^4. This turns the existing single-source self-check into a genuine cross-source consistency test between two independent papers' notations for the 4_1 Stokes data. Scope: 4 non-trivial coefficients matched, which is evidence of the identity, not a proof of it.</li>
+</ul>
+<p>Source: <code>library/arxiv-2302.08363v2/2302.08363v2.pdf</code> — no <code>references.ts</code> entry yet
+Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
+<p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
+<p>STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no <code>references.ts</code> entry yet'. There is one:</p>
+<p>library/arxiv-2302.08363v2/  ->  [arxiv-2302.08363v2]
+On the structure of trans-series in quantum field theory</p>
+<p>The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [arxiv-2302.08363v2] as the citation key when you do it.</p>
+<h2>Round 58 Update (PR #8298)</h2>
+<ul>
+<li><strong>Status:</strong> <code>in-progress</code> (PR <code>litlfred/qou#8298</code>, head <code>92f8a80b907a40e6db76eb1a8a85f081c5960913</code>, Commit 1 <code>df446885b17718b4f18e584a2765ba2e802adb68</code>).</li>
+<li><strong>Lean 4.24.0 Modules:</strong> <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/N5LevelSixRootThresholdAndThreeLinkTriad.lean</code> and <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSaddleHessianAndFourOneStokesCrossCheck.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> advisories across all 5 static audits).</li>
+<li><strong>80-dps Probe &#x26; Witness:</strong> <code>computations/probes/round58_n5_level_six_ohtsuki_thimble_fourone_stokes_dilog_probe.py</code> and <code>computations/probes/round58-n5-level-six-ohtsuki-thimble-fourone-stokes-dilog.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8298, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — expo-cite-xcheck drain</h2>
+<p>Cross-check run (pre-registered, exact): M_1 = g_0·2G_0 through q^4, product (1,-8,-9,18,46) = arXiv:2302.08363 §3. PASS. M_2/g_0 = -9q-12q^2+9q^3+36q^4; M_2/(g_0·2G_0) = -9q-75q^2-642q^3-5580q^4. Source says exact forms 'were conjectured in [ggm1]'. Probe computations/probes/expo_xcheck_exact_identities_probe.py check A. Superseded-premise check against docs/coordination/owner-rulings.md (2026-11-21): none.</p>
+<p>Evidence: branch <code>claude/expo-cite-xcheck-2026-11-21</code> (issue #8802); findings in docs/audits/2026-11-21-expo-cite-xcheck-findings.md.</p>
+
+</section>
+</body>
+</html>

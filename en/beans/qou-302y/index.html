@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V0/alpha: three independent routes converge on the NN interface energy scale alpha being ~2.70x too large (qou-302y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-302y",
+  "dcterms:title": "V0/alpha: three independent routes converge on the NN interface energy scale alpha being ~2.70x too large",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T18:45:57Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-302y--v0alpha-three-independent-routes-converge-on-the-n.md"
+  },
+  "dcterms:description": "NOT YET STARTED — scoping only, opened 2026-08-29 (PR #6059 session).\n\nThree independent routes land on the interface energy scale alpha =\nm_e/(q0(q0-1)) = E_0 = 4.1860 MeV being wrong for the NN interface, by ~2.70x:\n\n1. qou-brg3 (CLOSED 2026-08-16, route 4 \"the last one\"). mu+ + mu- = 1 proved\n   => AM-GM => mu+*mu- <= 1/4 => B(T=1)+B(T=0) >= alpha*log4 = 5.8030 MeV\n   against nature 2.1510 MeV. The FLOOR over-binds 2.70x whatever the projector\n   scalars are; substrate value 7.0377 over-binds 3.27x. Escapes closed both\n   ways: smaller normalisation binds HARDER (needs s >= 1.5469 > 1); more\n   channels worse (alpha*k*log k rises). Framing f cancels identically. Its own\n   closing line: \"the surviving direction is alpha, not the interface ...\n   needs alpha <= 1.5516 MeV against E_0 = 4.1860.\" Lean\n   TwoChannelTotalBindingFloor.lean, 7 decls sorry-free (verified this session).\n2. docs/audits/2026-08-08-...-attack-vectors...md section 10b, independently:\n   \"either the derivation of z is wrong, or alpha = m_e/(q0(q0-1)) — an\n   electron-scale quantity — is not the right scale for the NUCLEON-NUCLEON\n   interface.\" The framework applies one alpha to leptons, nucleon masses and\n   nuclear binding alike; only the first two are calibrated.\n3. docs/audits/2026-08-21-binding-hbarq-rung-forward-test.md: measured two-scale\n   separation ~1/hbar_q^2 — mass multiplier O(1/hbar_q^2), binding multiplier\n   O(1). Lean BindingMassRung.lean sorry-free (mass = order-2 pole, binding\n   regular at q=1). CAUTION: its one candidate MECHANISM (volume-defect) is\n   REFUTED — overpredicts 102-250x.\n\nHAZARD: 2.70 is O(1) and there is no cheap decisive test. Do not chase a\nclosed-form for 2.698 (e = 2.71828 is a numerology trap, explicitly not chased).\nThe honest unit is: is there a DERIVED reason the NN interface carries a scale\nother than E_0 — and does route 3's proved O(hbar_q^2) dichotomy supply it once\nthe refuted volume-defect mechanism is replaced?\n\n\n## CONSTRAINED 2026-08-30 by the b3 threshold result (PR #6059, commit dfcfa9c6)\n\nalpha is an overall energy scale, and b3's SIGN is scale-free, so alpha cannot\nbear on the wrong-signed 3-body cumulant at all. Recorded because the natural\nhope -- \"the scale is 2.70x off, maybe that is also what breaks b3\" -- is now\nexcluded: QOU.MassTheory.MayerThreeBodySign.lt_of_b3_pos shows b3 > 0 requires\nfpn > 2/3 whatever the scale.\n\nSo alpha stays a MAGNITUDE-only question. It cannot fix the sign, and any story\nthat closes the magnitude via alpha must still leave the sign to a change of\nassembly.\n\n\n## FURTHER CONSTRAINED 2026-08-30 — the 2.70x figure is ASSEMBLY-CONDITIONAL\n\nFollowing the trilemma landing (qou-edt7, PR #6088): the strongest evidence that\nalpha is ~2.70x too large is qou-brg3's floor\n\n    B(T=1) + B(T=0) >= alpha*log 4 = 5.8030 MeV   vs nature 2.1510 MeV\n\nand that floor is derived from mu+ + mu- = 1 via AM-GM -- i.e. from the PROJECTOR\nCONVEX DECOMPOSITION, which is an assembly assumption. If the assembly is the\ndefect (which is now machine-checked for both corpus assemblies at the 3-body\nsign), then the floor indicting alpha may be indicting the assembly instead.\n\nSo the three \"independent routes\" are less independent than the bean's own\nscoping claims:\n  - qou-brg3's floor and 08-08 s10b are ONE observation stated twice (already\n    noted in the roast);\n  - and that one observation is conditional on the very assembly now under\n    suspicion.\nThe hbar_q-rung two-scale separation is the only route that does not route\nthrough the assembly, and its one mechanism (volume-defect) is refuted at\n102-250x.\n\nRECOMMENDATION (judgement): keep PARKED. Do not work alpha until the assembly\nquestion (qou-edt7) resolves, because a scale extracted against a wrong assembly\nis a fit against a wrong assembly. Working it now is the most fit-prone move on\nthe board -- an O(1) number, no mechanism, no decisive test, and e = 2.71828 is\n0.7% from E_0/1.5516 = 2.698.\n\n\n## Progress Update (PR #8215)\n- [x] Pure Lean 4 formalization wired into `QOU.lean` (`FreeNucleonPrecisionStraddleDefect.lean`, `TowerPartitionGrowthAndWeightSubstitution.lean`, `InterfaceScaleFloorAndBandDisjointness.lean`, `SWaveAntisymmetryIsospinGrading.lean`; 0 `sorry`, 0 vacuity advisories across all 6 static audits)\n- [x] 50-dps `mpmath` + exact integer-partition DP probe (`computations/probes/free_nucleon_straddle_h3a_band_isospin_probe.py`) and stamped witness (`computations/probes/free-nucleon-straddle-h3a-band-isospin-probe.witness.json`, 0 raw `float64` fields)\n- [ ] Awaiting adversarial review and Merge Manager merge of PR #8215 (`ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-302y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>V0/alpha: three independent routes converge on the NN interface energy scale alpha being ~2.70x too large</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-302y--v0alpha-three-independent-routes-converge-on-the-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-302y--v0alpha-three-independent-routes-converge-on-the-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-302y</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T18:45:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>NOT YET STARTED — scoping only, opened 2026-08-29 (PR #6059 session).</p>
+<p>Three independent routes land on the interface energy scale alpha =
+m_e/(q0(q0-1)) = E_0 = 4.1860 MeV being wrong for the NN interface, by ~2.70x:</p>
+<ol>
+<li>qou-brg3 (CLOSED 2026-08-16, route 4 "the last one"). mu+ + mu- = 1 proved
+=> AM-GM => mu+<em>mu- &#x3C;= 1/4 => B(T=1)+B(T=0) >= alpha</em>log4 = 5.8030 MeV
+against nature 2.1510 MeV. The FLOOR over-binds 2.70x whatever the projector
+scalars are; substrate value 7.0377 over-binds 3.27x. Escapes closed both
+ways: smaller normalisation binds HARDER (needs s >= 1.5469 > 1); more
+channels worse (alpha<em>k</em>log k rises). Framing f cancels identically. Its own
+closing line: "the surviving direction is alpha, not the interface ...
+needs alpha &#x3C;= 1.5516 MeV against E_0 = 4.1860." Lean
+TwoChannelTotalBindingFloor.lean, 7 decls sorry-free (verified this session).</li>
+<li>docs/audits/2026-08-08-...-attack-vectors...md section 10b, independently:
+"either the derivation of z is wrong, or alpha = m_e/(q0(q0-1)) — an
+electron-scale quantity — is not the right scale for the NUCLEON-NUCLEON
+interface." The framework applies one alpha to leptons, nucleon masses and
+nuclear binding alike; only the first two are calibrated.</li>
+<li>docs/audits/2026-08-21-binding-hbarq-rung-forward-test.md: measured two-scale
+separation ~1/hbar_q^2 — mass multiplier O(1/hbar_q^2), binding multiplier
+O(1). Lean BindingMassRung.lean sorry-free (mass = order-2 pole, binding
+regular at q=1). CAUTION: its one candidate MECHANISM (volume-defect) is
+REFUTED — overpredicts 102-250x.</li>
+</ol>
+<p>HAZARD: 2.70 is O(1) and there is no cheap decisive test. Do not chase a
+closed-form for 2.698 (e = 2.71828 is a numerology trap, explicitly not chased).
+The honest unit is: is there a DERIVED reason the NN interface carries a scale
+other than E_0 — and does route 3's proved O(hbar_q^2) dichotomy supply it once
+the refuted volume-defect mechanism is replaced?</p>
+<h2>CONSTRAINED 2026-08-30 by the b3 threshold result (PR #6059, commit dfcfa9c6)</h2>
+<p>alpha is an overall energy scale, and b3's SIGN is scale-free, so alpha cannot
+bear on the wrong-signed 3-body cumulant at all. Recorded because the natural
+hope -- "the scale is 2.70x off, maybe that is also what breaks b3" -- is now
+excluded: QOU.MassTheory.MayerThreeBodySign.lt_of_b3_pos shows b3 > 0 requires
+fpn > 2/3 whatever the scale.</p>
+<p>So alpha stays a MAGNITUDE-only question. It cannot fix the sign, and any story
+that closes the magnitude via alpha must still leave the sign to a change of
+assembly.</p>
+<h2>FURTHER CONSTRAINED 2026-08-30 — the 2.70x figure is ASSEMBLY-CONDITIONAL</h2>
+<p>Following the trilemma landing (qou-edt7, PR #6088): the strongest evidence that
+alpha is ~2.70x too large is qou-brg3's floor</p>
+<pre><code>B(T=1) + B(T=0) >= alpha*log 4 = 5.8030 MeV   vs nature 2.1510 MeV
+</code></pre>
+<p>and that floor is derived from mu+ + mu- = 1 via AM-GM -- i.e. from the PROJECTOR
+CONVEX DECOMPOSITION, which is an assembly assumption. If the assembly is the
+defect (which is now machine-checked for both corpus assemblies at the 3-body
+sign), then the floor indicting alpha may be indicting the assembly instead.</p>
+<p>So the three "independent routes" are less independent than the bean's own
+scoping claims:</p>
+<ul>
+<li>qou-brg3's floor and 08-08 s10b are ONE observation stated twice (already
+noted in the roast);</li>
+<li>and that one observation is conditional on the very assembly now under
+suspicion.
+The hbar_q-rung two-scale separation is the only route that does not route
+through the assembly, and its one mechanism (volume-defect) is refuted at
+102-250x.</li>
+</ul>
+<p>RECOMMENDATION (judgement): keep PARKED. Do not work alpha until the assembly
+question (qou-edt7) resolves, because a scale extracted against a wrong assembly
+is a fit against a wrong assembly. Working it now is the most fit-prone move on
+the board -- an O(1) number, no mechanism, no decisive test, and e = 2.71828 is
+0.7% from E_0/1.5516 = 2.698.</p>
+<h2>Progress Update (PR #8215)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>FreeNucleonPrecisionStraddleDefect.lean</code>, <code>TowerPartitionGrowthAndWeightSubstitution.lean</code>, <code>InterfaceScaleFloorAndBandDisjointness.lean</code>, <code>SWaveAntisymmetryIsospinGrading.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact integer-partition DP probe (<code>computations/probes/free_nucleon_straddle_h3a_band_isospin_probe.py</code>) and stamped witness (<code>computations/probes/free-nucleon-straddle-h3a-band-isospin-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8215 (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ocneanu_weights.py docstring declares convention C while its code runs convention D (qou-pc7l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pc7l",
+  "dcterms:title": "ocneanu_weights.py docstring declares convention C while its code runs convention D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T18:17:07Z",
+  "dcterms:modified": "2026-10-10T07:47:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pc7l--ocneanu-weightspy-docstring-declares-convention-c.md"
+  },
+  "dcterms:description": "## Evidence\n\n`computations/ocneanu_weights.py` module docstring (lines 6-8):\n\n    Symmetric convention:\n        sigma^2 = (q - q^-1) sigma + 1     (eigenvalues  q, -q^-1)\n        z = 1 / (q^{1/2} + q^{-1/2})   (Markov parameter)\n\nIts code (line 70):\n\n    z_num = Q0**3 / (Q0**2 + 1)\n\nAt the live `q0 = 1.1099785827513808` those are **0.49932033418369445** (declared) and\n**0.61268803714646524** (actual) -- a 23 % difference, not a rounding issue. The declared\nform is convention **C**; the code runs convention **D**.\n\nPer the owner ruling of 2026-08-15 (AGENTS.md, \"q0 anchor convention\", R1) **D is\ncanonical**, so the CODE IS RIGHT and the DOCSTRING IS STALE. Do not \"fix\" the code to\nmatch the docstring.\n\n## Why this is worth a bean rather than a one-line edit\n\nThis is the declared-vs-actual convention hazard catalogued in\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, in its most misleading form: a\nreader who trusts the docstring gets a wrong `z` by 23 %, and every convention *detector*\nin the repo keys on how `z` is spelled, so a stale prose declaration beside correct code\nis invisible to all of them.\n\nWorth checking at the same time whether the derivation narrative in that docstring (lines\n25-50, \"DERIVATION (symmetric convention...)\", worked at H_2) is also convention-C and\ntherefore gives C-frame numbers.\n\n## Structural note found while measuring this\n\nConvention D's `z = q^3/(q^2+1)` is not an arbitrary choice: it is exactly the value at\nwhich the per-cell numerator factor of a content-(-2) cell vanishes, so **every partition\nwith three or more rows carries weight zero at convention D**. The family is\n`z = q^{2k+1}/(1 + q^2 + ... + q^{2k})` killing content `-k`; `z = q` (k=1) kills every\n2+-row diagram; convention C's `sqrt(q)/(q+1)` is not a member at any integer content and\ntruncates nothing. Lean-proved sorry-free as\n`QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows` (PR #5575); probe in\n`computations/schurweyl/ocneanu_weight_convention_d_support.py`.\n\n\n## 2026-10-10 re-audit verdict: **CLOSE** (bean `qou-am5t`)\n\nFIXED 2026-10-10. The bean was right and understated it: the docstring label\n(`:8`) said convention C AND so did the runtime banner (`:524`), while `z_num\n= Q0**3/(Q0**2+1)` and `z_sym = q**3/(q**2+1)` were both D. A mislabelled\nruntime banner is worse than a docstring, because it prints alongside the\nnumber it misnames. Both labels corrected to `z = q^3/(q^2+1)`; producer re-\nrun exits 0 and prints `z = q3/(q2+1) = 0.612688`, the canonical D value. No\nbinding changed — the value audit never reported one here.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-pc7l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ocneanu_weights.py docstring declares convention C while its code runs convention D</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pc7l--ocneanu-weightspy-docstring-declares-convention-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pc7l--ocneanu-weightspy-docstring-declares-convention-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pc7l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T18:17:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T07:47:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Evidence</h2>
+<p><code>computations/ocneanu_weights.py</code> module docstring (lines 6-8):</p>
+<pre><code>Symmetric convention:
+    sigma^2 = (q - q^-1) sigma + 1     (eigenvalues  q, -q^-1)
+    z = 1 / (q^{1/2} + q^{-1/2})   (Markov parameter)
+</code></pre>
+<p>Its code (line 70):</p>
+<pre><code>z_num = Q0**3 / (Q0**2 + 1)
+</code></pre>
+<p>At the live <code>q0 = 1.1099785827513808</code> those are <strong>0.49932033418369445</strong> (declared) and
+<strong>0.61268803714646524</strong> (actual) -- a 23 % difference, not a rounding issue. The declared
+form is convention <strong>C</strong>; the code runs convention <strong>D</strong>.</p>
+<p>Per the owner ruling of 2026-08-15 (AGENTS.md, "q0 anchor convention", R1) <strong>D is
+canonical</strong>, so the CODE IS RIGHT and the DOCSTRING IS STALE. Do not "fix" the code to
+match the docstring.</p>
+<h2>Why this is worth a bean rather than a one-line edit</h2>
+<p>This is the declared-vs-actual convention hazard catalogued in
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, in its most misleading form: a
+reader who trusts the docstring gets a wrong <code>z</code> by 23 %, and every convention <em>detector</em>
+in the repo keys on how <code>z</code> is spelled, so a stale prose declaration beside correct code
+is invisible to all of them.</p>
+<p>Worth checking at the same time whether the derivation narrative in that docstring (lines
+25-50, "DERIVATION (symmetric convention...)", worked at H_2) is also convention-C and
+therefore gives C-frame numbers.</p>
+<h2>Structural note found while measuring this</h2>
+<p>Convention D's <code>z = q^3/(q^2+1)</code> is not an arbitrary choice: it is exactly the value at
+which the per-cell numerator factor of a content-(-2) cell vanishes, so <strong>every partition
+with three or more rows carries weight zero at convention D</strong>. The family is
+<code>z = q^{2k+1}/(1 + q^2 + ... + q^{2k})</code> killing content <code>-k</code>; <code>z = q</code> (k=1) kills every
+2+-row diagram; convention C's <code>sqrt(q)/(q+1)</code> is not a member at any integer content and
+truncates nothing. Lean-proved sorry-free as
+<code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (PR #5575); probe in
+<code>computations/schurweyl/ocneanu_weight_convention_d_support.py</code>.</p>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>FIXED 2026-10-10. The bean was right and understated it: the docstring label
+(<code>:8</code>) said convention C AND so did the runtime banner (<code>:524</code>), while <code>z_num = Q0**3/(Q0**2+1)</code> and <code>z_sym = q**3/(q**2+1)</code> were both D. A mislabelled
+runtime banner is worse than a docstring, because it prints alongside the
+number it misnames. Both labels corrected to <code>z = q^3/(q^2+1)</code>; producer re-
+run exits 0 and prints <code>z = q3/(q2+1) = 0.612688</code>, the canonical D value. No
+binding changed — the value audit never reported one here.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+
+</section>
+</body>
+</html>

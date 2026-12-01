@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAN/NARRATIVE DIVERGENCE: q-GoL reversibility assumes involutivity its own proof denies (qou-54tg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-54tg",
+  "dcterms:title": "LEAN/NARRATIVE DIVERGENCE: q-GoL reversibility assumes involutivity its own proof denies",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:24:54Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-54tg--leannarrative-divergence-q-gol-reversibility-assum.md"
+  },
+  "dcterms:description": "**Found 2026-08-29** reviewing what landed on `main`, from the SM arc (PR #5744).\nIn my lane because my arc proved the σ-level fact the two sides disagree about.\n\n**The divergence.** `content/quantum-observable-universe/information-theory/`,\none content object, two contradictory statements:\n\n`q-game-of-life.lean:55-60` — `qGameOfLife_reversible` takes\n`hT : Function.Involutive T`, justified in its docstring as\n\n> *\"Each q-Toffoli gate is its own inverse (an involution in `H₃(q)` under the\n> Markov-trace dagger involution)\"*\n\n`q-game-of-life-proof.md` — the block's **own proof** says the opposite:\n\n> *\"The generators are **not** involutions at generic $q$: $\\sigma_i^{-1} =\n> \\sigma_i$ holds precisely when $q = q^{-1}$, i.e. in the classical limit\n> $q \\to 1$\"*\n\n**Which is right, at the σ level: the .md.** Proved sorry-free on the SM arc,\n`QOU.Eightfold.HeckeBraidingNonSymmetric.double_braiding_eq_one_iff`:\n$\\sigma^2 = 1 \\iff q^2 = 1$, from the Hecke relation alone; and\n`QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric.q_gt_one_double_braiding_ne_one`\nplaces the substrate off that locus. The .md's inverse formula\n$\\sigma^{-1} = \\sigma - (q - q^{-1})$ is likewise\n`QOU.MassTheory.TraceSignFlipRegime.inv_eq_sub`.\n\n**SCOPE — what I have NOT shown, and it matters.** $\\mathrm{Toff}_q$ is a\n**word of three crossings** (the .md: *\"three elementary crossings, taking three\nPlanck steps\"*), not a single generator. A word can square to 1 where its\nletters do not, so **I have not shown $\\mathrm{Toff}_q^2 \\neq 1$** and this is\n**not** a claim that the theorem is false.\n\n**What IS established:**\n\n1. The involutivity hypothesis is **unsupported by the block's own proof**. That\n   proof establishes *unitarity* ($\\mathrm{Toff}_q^\\dagger \\mathrm{Toff}_q =\n   \\mathbb{I}$) and *invertibility* — never $T^2 = \\mathrm{id}$. Unitary is\n   not involutive.\n2. The docstring's **stated reason** for the hypothesis contradicts the proof:\n   it asserts involutivity *in $H_3(q)$*, at generator level, which is exactly\n   what the proof denies at generic $q$.\n3. The sibling theorem `qGameOfLife_unitary`, keyed on\n   `Function.Bijective`, **is** supported — bijectivity is what the prose\n   proves. It is the sound one of the pair.\n\nPer AGENTS.md §\"Conditional-proved ≠ premise-established\": `_reversible` is a\ntrue implication whose premise is unestablished, so it must not be read as\nestablishing that the q-GoL tick is reversible.\n\n**Cheapest honest fixes, for whoever owns the block** (I have not applied any —\nthis is not my content object):\n\n- **(a)** Drop `_reversible` and keep `_unitary`; bijectivity already gives\n  reversibility in the sense the automaton needs (an invertible tick), and it is\n  what the proof supports.\n- **(b)** Keep the theorem, and correct the docstring to say the hypothesis is\n  about the *composite gate*, not about $H_3(q)$ generators — then establish or\n  cite $\\mathrm{Toff}_q^2 = \\mathrm{id}$, which is a real open question.\n- **(c)** If $\\mathrm{Toff}_q^2 = \\mathrm{id}$ turns out **false** at generic\n  $q$, `_reversible` is vacuous at the substrate and (a) is forced.\n\nDeciding between them needs the $\\mathrm{Toff}_q$ word, which the .md does not\npin down explicitly. That is the measurement to make first.\n\n\n\n---\n\n**SETTLED 2026-08-29 — disposition (c): the involutivity hypothesis is\nunsatisfiable by the gate it names.**\n\nThe bean said the measurement to make first was the $\\mathrm{Toff}_q$ word.\n**It turned out not to be needed.** `prop:toffoli-transfer-matrix` supplies two\nproperties that settle it without knowing the word or its row support:\n\n- **unitarity** — $\\mathrm{Toff}_q^\\dagger \\mathrm{Toff}_q = \\mathbb{I}$\n  (`q-game-of-life.md` property 4); entries are real for $q > 0$, so this is\n  orthogonality;\n- **antisymmetry** — $P_{67} = -P_{76}$ (`prop:toffoli-transfer-matrix` item 4).\n\nA real orthogonal involution equals its own transpose. Symmetric **and**\nantisymmetric forces the entry to zero. So $\\mathrm{Toff}_q^2 = \\mathrm{id}$\nrequires $\\Phi(q) = 0$.\n\nLean, sorry-free, axiom-clean:\n`QOU/Information/AntisymmetricInvolutionForcesZero.lean` —\n`involutive_orthogonal_transpose_eq`,\n`entry_eq_zero_of_antisymm_of_involutive_orthogonal`,\n`not_involutive_of_antisymm_entry_ne_zero`. Non-vacuity: the 90° rotation is\northogonal with a **nonzero** antisymmetric entry, and the theorem correctly\nconcludes it is no involution.\n\n**An over-claim of mine, caught by my own probe.** I first wrote that $\\Phi$\nvanishes *\"exactly in the classical limit\"* on the strength of its $(q-1)$\nfactor. **False** — $\\Phi$ also vanishes at $q = u^2 \\approx 0.4656$, $u$ the\nreal root of $u^3 + u - 1$. Both zeros lie **at or below $q = 1$**, and the\nblock's own stability condition is $q > 1$, so the conclusion survives on the\nregime the block declares; the phrasing did not. Corrected before commit.\n\n**Corroboration by an independent route** (`toffoli_involutivity_probe.py`,\nsympy exact throughout, no float64). Assuming row 7 is supported on $\\{6,7\\}$ as\nthe classical Toffoli's is, $M^2 = I$ forces $P_{77}^2 - \\Phi^2 = 1$;\nsubstituting $q = u^2$ gives a degree-16 polynomial with **zero real roots** by\nexact Sturm count. At the substrate $P_{77}^2 - \\Phi^2 = 0.3016$, a shortfall of\n$0.698$ — not marginal. Same verdict, and it needs an assumption the theorem\nabove does not.\n\n**Disposition for the block owner: (a) or (c) from the list above, not (b).**\n`qGameOfLife_reversible`'s hypothesis cannot be discharged for the gate at any\n$q > 1$. `qGameOfLife_unitary`, keyed on `Function.Bijective`, is sound and is\nwhat the block's proof supports.\n\n**Scope, and it matters.** This says the q-Toffoli is not an **involution**. It\ndoes **not** say the q-GoL tick is irreversible — a unitary gate is invertible,\nwhich is the property the automaton actually needs. The defect is that\n`_reversible` asks for the wrong one.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10085 (`d6faed8dd10aab7aecb27b29ba528b460babd08e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-54tg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>LEAN/NARRATIVE DIVERGENCE: q-GoL reversibility assumes involutivity its own proof denies</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-54tg--leannarrative-divergence-q-gol-reversibility-assum.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-54tg--leannarrative-divergence-q-gol-reversibility-assum.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-54tg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T16:24:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Found 2026-08-29</strong> reviewing what landed on <code>main</code>, from the SM arc (PR #5744).
+In my lane because my arc proved the σ-level fact the two sides disagree about.</p>
+<p><strong>The divergence.</strong> <code>content/quantum-observable-universe/information-theory/</code>,
+one content object, two contradictory statements:</p>
+<p><code>q-game-of-life.lean:55-60</code> — <code>qGameOfLife_reversible</code> takes
+<code>hT : Function.Involutive T</code>, justified in its docstring as</p>
+<blockquote>
+<p><em>"Each q-Toffoli gate is its own inverse (an involution in <code>H₃(q)</code> under the
+Markov-trace dagger involution)"</em></p>
+</blockquote>
+<p><code>q-game-of-life-proof.md</code> — the block's <strong>own proof</strong> says the opposite:</p>
+<blockquote>
+<p><em>"The generators are <strong>not</strong> involutions at generic $q$: $\sigma_i^{-1} =
+\sigma_i$ holds precisely when $q = q^{-1}$, i.e. in the classical limit
+$q \to 1$"</em></p>
+</blockquote>
+<p><strong>Which is right, at the σ level: the .md.</strong> Proved sorry-free on the SM arc,
+<code>QOU.Eightfold.HeckeBraidingNonSymmetric.double_braiding_eq_one_iff</code>:
+$\sigma^2 = 1 \iff q^2 = 1$, from the Hecke relation alone; and
+<code>QOU.Archimedean.HeckeBraidingSubstrateNonSymmetric.q_gt_one_double_braiding_ne_one</code>
+places the substrate off that locus. The .md's inverse formula
+$\sigma^{-1} = \sigma - (q - q^{-1})$ is likewise
+<code>QOU.MassTheory.TraceSignFlipRegime.inv_eq_sub</code>.</p>
+<p><strong>SCOPE — what I have NOT shown, and it matters.</strong> $\mathrm{Toff}_q$ is a
+<strong>word of three crossings</strong> (the .md: <em>"three elementary crossings, taking three
+Planck steps"</em>), not a single generator. A word can square to 1 where its
+letters do not, so <strong>I have not shown $\mathrm{Toff}_q^2 \neq 1$</strong> and this is
+<strong>not</strong> a claim that the theorem is false.</p>
+<p><strong>What IS established:</strong></p>
+<ol>
+<li>The involutivity hypothesis is <strong>unsupported by the block's own proof</strong>. That
+proof establishes <em>unitarity</em> ($\mathrm{Toff}_q^\dagger \mathrm{Toff}_q =
+\mathbb{I}$) and <em>invertibility</em> — never $T^2 = \mathrm{id}$. Unitary is
+not involutive.</li>
+<li>The docstring's <strong>stated reason</strong> for the hypothesis contradicts the proof:
+it asserts involutivity <em>in $H_3(q)$</em>, at generator level, which is exactly
+what the proof denies at generic $q$.</li>
+<li>The sibling theorem <code>qGameOfLife_unitary</code>, keyed on
+<code>Function.Bijective</code>, <strong>is</strong> supported — bijectivity is what the prose
+proves. It is the sound one of the pair.</li>
+</ol>
+<p>Per AGENTS.md §"Conditional-proved ≠ premise-established": <code>_reversible</code> is a
+true implication whose premise is unestablished, so it must not be read as
+establishing that the q-GoL tick is reversible.</p>
+<p><strong>Cheapest honest fixes, for whoever owns the block</strong> (I have not applied any —
+this is not my content object):</p>
+<ul>
+<li><strong>(a)</strong> Drop <code>_reversible</code> and keep <code>_unitary</code>; bijectivity already gives
+reversibility in the sense the automaton needs (an invertible tick), and it is
+what the proof supports.</li>
+<li><strong>(b)</strong> Keep the theorem, and correct the docstring to say the hypothesis is
+about the <em>composite gate</em>, not about $H_3(q)$ generators — then establish or
+cite $\mathrm{Toff}_q^2 = \mathrm{id}$, which is a real open question.</li>
+<li><strong>(c)</strong> If $\mathrm{Toff}_q^2 = \mathrm{id}$ turns out <strong>false</strong> at generic
+$q$, <code>_reversible</code> is vacuous at the substrate and (a) is forced.</li>
+</ul>
+<p>Deciding between them needs the $\mathrm{Toff}_q$ word, which the .md does not
+pin down explicitly. That is the measurement to make first.</p>
+<hr>
+<p><strong>SETTLED 2026-08-29 — disposition (c): the involutivity hypothesis is
+unsatisfiable by the gate it names.</strong></p>
+<p>The bean said the measurement to make first was the $\mathrm{Toff}_q$ word.
+<strong>It turned out not to be needed.</strong> <code>prop:toffoli-transfer-matrix</code> supplies two
+properties that settle it without knowing the word or its row support:</p>
+<ul>
+<li><strong>unitarity</strong> — $\mathrm{Toff}_q^\dagger \mathrm{Toff}_q = \mathbb{I}$
+(<code>q-game-of-life.md</code> property 4); entries are real for $q > 0$, so this is
+orthogonality;</li>
+<li><strong>antisymmetry</strong> — $P_{67} = -P_{76}$ (<code>prop:toffoli-transfer-matrix</code> item 4).</li>
+</ul>
+<p>A real orthogonal involution equals its own transpose. Symmetric <strong>and</strong>
+antisymmetric forces the entry to zero. So $\mathrm{Toff}_q^2 = \mathrm{id}$
+requires $\Phi(q) = 0$.</p>
+<p>Lean, sorry-free, axiom-clean:
+<code>QOU/Information/AntisymmetricInvolutionForcesZero.lean</code> —
+<code>involutive_orthogonal_transpose_eq</code>,
+<code>entry_eq_zero_of_antisymm_of_involutive_orthogonal</code>,
+<code>not_involutive_of_antisymm_entry_ne_zero</code>. Non-vacuity: the 90° rotation is
+orthogonal with a <strong>nonzero</strong> antisymmetric entry, and the theorem correctly
+concludes it is no involution.</p>
+<p><strong>An over-claim of mine, caught by my own probe.</strong> I first wrote that $\Phi$
+vanishes <em>"exactly in the classical limit"</em> on the strength of its $(q-1)$
+factor. <strong>False</strong> — $\Phi$ also vanishes at $q = u^2 \approx 0.4656$, $u$ the
+real root of $u^3 + u - 1$. Both zeros lie <strong>at or below $q = 1$</strong>, and the
+block's own stability condition is $q > 1$, so the conclusion survives on the
+regime the block declares; the phrasing did not. Corrected before commit.</p>
+<p><strong>Corroboration by an independent route</strong> (<code>toffoli_involutivity_probe.py</code>,
+sympy exact throughout, no float64). Assuming row 7 is supported on ${6,7}$ as
+the classical Toffoli's is, $M^2 = I$ forces $P_{77}^2 - \Phi^2 = 1$;
+substituting $q = u^2$ gives a degree-16 polynomial with <strong>zero real roots</strong> by
+exact Sturm count. At the substrate $P_{77}^2 - \Phi^2 = 0.3016$, a shortfall of
+$0.698$ — not marginal. Same verdict, and it needs an assumption the theorem
+above does not.</p>
+<p><strong>Disposition for the block owner: (a) or (c) from the list above, not (b).</strong>
+<code>qGameOfLife_reversible</code>'s hypothesis cannot be discharged for the gate at any
+$q > 1$. <code>qGameOfLife_unitary</code>, keyed on <code>Function.Bijective</code>, is sound and is
+what the block's proof supports.</p>
+<p><strong>Scope, and it matters.</strong> This says the q-Toffoli is not an <strong>involution</strong>. It
+does <strong>not</strong> say the q-GoL tick is irreversible — a unitary gate is invertible,
+which is the property the automaton actually needs. The defect is that
+<code>_reversible</code> asks for the wrong one.</p>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10085 (<code>d6faed8dd10aab7aecb27b29ba528b460babd08e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

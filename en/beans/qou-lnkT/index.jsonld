@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lnkT",
+  "dcterms:title": "Doc fix: \"no theorem covers the link case\" describes proof status, not the formula reach — and Pandey-Wong contradicts it as written",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T14:07:51Z",
+  "dcterms:modified": "2026-11-24T13:43:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lnkT--no-theorem-covers-links-is-about-rigour-not-reach.md"
+  },
+  "dcterms:description": "## The defect\n\nTwo audits state flatly that no theorem covers the link case, citing only\nGaroufalidis-Yoon:\n\n  * `docs/audits/2026-08-07-one-loop-multicusp-derivation.md:157`\n  * `docs/audits/2026-08-08-c-sigma-derivation-status.md` (~line 102)\n\nMeanwhile two Borromean probes call the link reading \"theorem-backed\" on\nPandey-Wong (`borromean_jones_1loop_torsion.py:50`,\n`borromean_nz_adjoint_torsion.py:82`). One part of the corpus says a link result\nis theorem-backed while another says no link theorem exists — the\nsibling-file contradiction this arc has now hit four times.\n\n## The reconciliation, which no file states\n\nBoth are right about different statements, and the sentence needs to say which:\n\n  * **tau_DG = adjoint torsion, for links** — Pandey-Wong arXiv:2308.06643\n    (\"Geometry of fundamental shadow link complements and applications to the\n    1-loop conjecture\") verifies the DG 1-loop conjecture for every fundamental\n    shadow link complement, which includes the Borromean rings. THEOREM.\n  * **the asymptotic prefactor c_sigma ~ |tau|^{-1/2}, for links** — no theorem.\n    DGLZ eq (2.3) states the FORM for a general M with a flat G_C bundle,\n    unrestricted by cusp number, but it is a one-loop saddle-point derivation\n    and not a theorem. So the gap is RIGOUR, and it is missing for 4_1 too — it\n    is not link-shaped at all.\n\nRewriting the line as \"no theorem covers the link case\" -> \"the form is not\ntheorem-backed at ANY cusp number; what IS theorem-backed for links is\ntau_DG = adjoint torsion (Pandey-Wong)\" removes the contradiction and stops the\nsentence reading as though links need a new formula when they need a proof of an\nexisting one.\n\n## Also fix while there\n\n`docs/audits/2026-08-07-one-loop-multicusp-derivation.md:157` says \"Nothing in\n`library/` supplies one\" (a multi-cusp reference value). That is now false in a\nspecific way worth correcting: `library/arxiv-math-0611181v2/0611181v2.pdf` (van der Veen) supplies\nthe N-power `D = 3 pi` for both the Whitehead link and the Borromean rings, and\nits Lemma 4 supplies the constant up to a normalisation now computed in\n`computations/probes/one_loop_vdv_constant_closed_form_probe.py`.\n\n## Definition of done\n\nBoth audits carry the distinction inline; the two Borromean probes' claim is\neither confirmed against the Pandey-Wong scope or narrowed; and the\n\"nothing in library/\" line is corrected.\n\nAudit: `docs/audits/2026-08-08-vdv-constant-closed-form-and-the-open-bridge.md`\n\nClosed post-merge: landed on origin/main in PR #9342 (74429fd5f00)."
+}

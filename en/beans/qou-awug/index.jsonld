@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-awug",
+  "dcterms:title": "Session: Φ_b 2-loop b-dictionary at m=q₀ (F1 unowned input)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T10:22:33Z",
+  "dcterms:modified": "2026-07-18T13:38:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-awug--session-%CF%86-b-2-loop-b-dictionary-at-mq-f1-unowned.md"
+  },
+  "dcterms:description": ""
+}

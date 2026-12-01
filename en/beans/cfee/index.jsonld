@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cfee",
+  "dcterms:title": "Session: Borromean AJ stage 1 + trefoil certificate telescope",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-04T00:09:23Z",
+  "dcterms:modified": "2026-07-06T18:19:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cfee--session-borromean-aj-stage-1-trefoil-certificate-t.md"
+  },
+  "dcterms:description": "Completed 2026-07-06 (PR #3434): 6zub (trefoil eval cores -> sorry-free\nStrongAJTrefoil), ds4b (Borromean AJ verified open, audit + refs),\nf0bd (cheat-sheet §4 conditional unification framing), cjo1 (scoped +\ngated behind 8we6, deliberately not run). n920 stays deferred (PDF)."
+}

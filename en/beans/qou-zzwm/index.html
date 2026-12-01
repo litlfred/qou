@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The C-&gt;D excision left published accuracy figures behind — my mass table was the first, not the only (qou-zzwm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zzwm",
+  "dcterms:title": "The C->D excision left published accuracy figures behind — my mass table was the first, not the only",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:06:31Z",
+  "dcterms:modified": "2026-11-28T15:29:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zzwm--the-c-d-excision-left-published-accuracy-figures-b.md"
+  },
+  "dcterms:description": "FOUND while answering the owner's question \"investigate 2.4 accuracy loss --\nsome other related issues?\" after adopting the convention-D mass table (#6043).\nThe answer is YES, and the mass table was the FIRST case, not the only one.\n\n=== WHAT IS ALREADY KNOWN — do not re-report this as a discovery ===\n\ndocs/audits/2026-08-18-mass-binding-accuracy-what-is-closeable.md ALREADY says\nit, twice and explicitly:\n  §3c line 124  \"And the whole ladder is convention-C-frame\"\n  line 132      \"conclusion is C-conditional\"\n  line 183      \"Until it lands, the 164x floor is itself C-conditional\"\nAGENTS.md carries the same ruling (bean qou-cds1: the c_k ladder is C-frame\nthroughout and has NOT been re-derived under D).\n\nSo the C-conditionality of the Q_beta ladder is RECORDED. This bean is not\nabout that.\n\n=== WHAT IS NEW: the label does not propagate to what publishes the numbers ===\n\nVERIFIED BY ME, not carried from the sub-agent that surfaced it:\n\n1. computations/per-observable-100x-status.witness.json — the L2 dashboard,\n   the artifact AGENTS.md tells agents to quote for L2 status — contains ZERO\n   occurrences of \"convention\", \"markov\", \"Markov\", \"Ocneanu\" or \"Wenzl\"\n   (grep -c on each: 0,0,0,0,0). It publishes Q_beta, m_n and Delta_pn with no\n   record of which convention produced them.\n\n2. Its upstream DOES carry the label and the warning.\n   computations/qbeta/qbeta-ck-cache.witness.json:\n       data.markov_convention = 'C'\n       data.markov_convention_note = \"Convention C (z = sqrt(q)/(1+q)),\n         reached only via --historical-convention-C. C was excised by owner\n         ruling (2026-08-09, re-affirmed ...)\"\n       data.Q_beta_tiers.derived.err_ppb_vs_codata = 1278.5825421130362\n   1278.58 ppb is the dashboard's Q_beta headline. The label exists one file\n   upstream and is dropped at publication.\n\n3. The producer REFUSES TO RUN under the canonical convention.\n   computations/qbeta/qbeta_ck_cache.py:112-131\n       if convention == \"D\":\n           print(\" REFUSING TO RUN -- convention D has no derived c_k ladder\")\n           ... \"not a z-swap\" ...\n           raise SystemExit(2)\n   So the L2 Q_beta figure is not merely stale — it is currently UNREPRODUCIBLE\n   under the canonical convention, by the producer's own deliberate guard.\n   (The guard is correct and was added on purpose, bean qou-ckwt. The defect is\n   that the number it refuses to recompute is still published unlabelled.)\n\n4. Two content blocks that quote C-frame accuracy figures mention \"convention\"\n   ZERO times, and were NOT touched by the D-adoption commit 4691a05b8c\n   (which touched 7 files, all mass-table-z1-20*):\n     content/.../observations/feynman-qou-comparison.md\n       \"0.074 % mean, zero fitted parameters\" vs SEMF 0.023 %. That 0.074 % is\n       the SUPERSEDED convention-C mass table — the one this arc just replaced\n       with a 0.1827 % D table. Its Table 2 still carries the pre-adoption\n       per-Z values (He-4 0.167 %, Ca 0.094 %; adopted D gives 0.321 % and\n       0.238 %).\n     content/.../observations/atom-mass-full-hecke.md\n       Jones-Markov weights y_hat ~ (0.42, 0.56, 0.02). Under D the third\n       (alternating) weight is identically ZERO. A published nonzero\n       alternating weight IS a convention-C fingerprint; the block's\n       key-observation 2 (\"the alternating block is suppressed\") describes a\n       channel that under D does not exist.\n   (docs/precision-goals.md does mention convention 7x — it is better off than\n   these two, but it also quotes the 164x/1279 ppb figures.)\n\n=== SCOPE (a), NOT (b) ===\nThis is \"these published figures are C-frame and their consumers do not say\nso\". It is NOT a claim that any of them is wrong as mathematics, and NOT a\nclaim that the D values are known — for Q_beta the D value is not computable\ntoday (item 3). Do not write \"refuted\" anywhere near this.\n\n=== TWO SEPARATE ITEMS I AM NOT FOLDING IN ===\n  a) content/.../observations/mass-formula-validation.md publishes a Z=1-20\n     table with |Delta/M| < 0.04 % at status \"verified\", declaring\n     computations/q_pinning_50_digit.py as its producer — a script that\n     computes q0 and cannot produce a mass table. That is a missing-producer\n     defect, not a convention one. Separate bean.\n  b) canonical-isotope-witness-Z21..Z99 (98 shards) have computedAt\n     2026-08-23T17:15, BEFORE the 2026-08-24 C-excision in the symbolic Hecke\n     core, while Z00-Z20 were regenerated 2026-08-24T14:40 AFTER it. A spot\n     re-run of Z=26,N=19 gave 120.70 MeV against a recorded 55.088 (factor\n     2.19) — which is LARGER than the z-shift alone predicts, so the cause is\n     NOT isolated and must not be reported as convention drift. Separate bean.\n\n=== WHAT I DID NOT DO ===\nNothing here is fixed. This arc's PR (#6043) adopts the D mass table and does\nnot touch any of the above; widening it would have buried a 6-file content\nchange inside a corpus-wide relabelling. Fixing item 4 is cheap (state the\nframe in each block). Item 1-3 is an owner call: either the dashboard records\nthe frame it inherited, or the Q_beta ladder is re-derived under D — and the\nlatter is bean qou-cds1, which is open precisely because it is not a z-swap.\n\nMETHOD NOTE, carried from the survey: a numeric fingerprint scan over 3230\nwitnesses (z_C = 0.4993203 vs z_D = 0.6126880) found 244 convention hits and\nMISSED qbeta-ck-cache.witness.json entirely — because that witness records its\nconvention as a STRING LABEL and never writes z numerically. The single most\nload-bearing C artifact in the repo was invisible to the value-based detector\nand was found by tracing the L2 producer's imports instead. Consistent with\ndocs/audits/2026-08-15-detector-blindness-taxonomy.md: every detector here is\nblind to some spelling. Treat the list above as a LOWER BOUND.\n\n\n\n=== THE LABELLING HALF IS DONE (PR #6156) — the ladder half is NOT, by design ===\n\nOwner asked to work this. Split it deliberately: the LABELLING half is\nmechanical and unowned, the RE-DERIVATION half has a live owner (qou-cds1), and\nAGENTS.md permits research overlap while giving mechanical work ONE owner. So I\ntook the half that neither waits on the ladder nor duplicates anyone.\n\nDONE — three artifacts, ZERO values changed:\n\n1. per_observable_100x_status.py: added _convention_frame_check, the convention\n   sibling of the existing _anchor_layer_check. That function's own docstring\n   already states the principle -- \"This does NOT regenerate the muon witness\n   (a tracked migration). It makes the mismatch loud.\"\n   Before: grep -c on the committed witness = 0 convention / 0 markov / 0\n   Markov. After: 7 / 0 / 2. Verified pure labelling: 9 fields added, 0\n   removed, 1 prose note extended, ZERO numeric fields changed.\n\n   ONE DELIBERATE ASYMMETRY, and it is the part worth reviewing. The anchor\n   check SIZES its error; this one emits induced_error_ppb: null with the\n   reason. There the D-frame counterpart exists and the error is a derivative\n   away; here qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame\n   counterpart exists and any figure would be MANUFACTURED. Naming a number\n   that cannot be computed is the exact failure this check exists to prevent.\n\n2. atom-mass-full-hecke.md: VERIFIED the alternating-weight claim myself rather\n   than carrying the survey's word. y_lambda_at(3, q) at the proton pin returns\n   [0.5054, 0.2473, 0.0] raw = (0.5054, 0.4946, 0.0000) dimension-weighted.\n   y_alt is EXACTLY ZERO under D, not merely small. The block's key observation\n   (\"the alternating block is suppressed\") describes a channel that under D does\n   not contribute at all. Both frames now tabulated.\n\n   Note for anyone re-checking: the survey reported (0.5054, 0.4946, 0.0000) and\n   I first measured [0.5054, 0.2473, 0.0]. Not a discrepancy -- the std block has\n   dimension 2 and 0.2473 x 2 = 0.4946. The block's three values sum to 1, so it\n   uses the dimension-weighted convention. Check which you are reading.\n\n3. feynman-qou-comparison.md: headline \"achieves 0.074 %\" was the SUPERSEDED\n   convention-C table. Corrected to 0.183 % (adopted D), which moves the SEMF\n   comparison from 3.2x to 7.9x worse -- stated plainly. The\n   zero-fitted-parameter claim is UNAFFECTED and now says so explicitly:\n   convention D introduces no parameter.\n\n   Table 2 SCOPED, NOT regenerated. Its QOU column is confirmed the same\n   superseded table (938.910 for H-1 vs the adopted 935.352; the D producer's\n   own shift_from_published_C_MeV reproduces the difference exactly). It\n   declares NO `computation` block and the SEMF column has no derivation in the\n   corpus, so there is nothing to re-run. Inventing a producer to reproduce the\n   published numbers would be manufacturing provenance -- the qou-lvx7 class.\n\nVERIFICATION: both .md render through the folio-assistant pipeline at exit 0\n(machine-validated, not a hand grep); both sidecars refreshed via qa-sweep;\ngates 8 red, all inherited (raw-float64 is newly ARMED, not newly broken -- it\nevaluates only when a witness is touched; this witness carries 0 raw float64\nfields before AND after).\n\nNOT DONE, and not mine to do: re-deriving the ladder under D. Bean qou-cds1,\nlive owner, and the 2026-08-30 bar-weight prune (add3a7304a) established the\nobstruction is the OFFSET, not z -- alpha = (z-1)h/2 mixes bar-weight -4 (z_D)\nwith weight 0 (the constant 1), so it is not a bar-eigenvector and a z-swap is\ninvalid. Until that lands, Q_beta / m_n / Delta_pn stay unreproducible under\ncanon and the dashboard now SAYS SO instead of publishing them bare.\n\nCOORDINATED: posted findings on #6144 (their 95-field C->D movement profile was\nmeasured against the pre-fix TR_M[5] = z^3 -- the h*z^2+z fix landed 14 min\nbefore their last commit and their branch does not carry it; verified directly)\nand on #6058 (their finding 1 landed on main as 064eff1240 / 8a505f2b5a).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nThe C->D excision left PUBLISHED ACCURACY FIGURES behind. Live, and confirmed\nin kind by today's paper scan: 159 convention mentions over 89 files, 136\nexplicitly scoped and 23 residual. Scoped figures are the correct disposition;\nthe live work is the citations that quote them as current.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n## 2026-10-10 — THE LABELLING FIX HAS ITSELF GONE STALE, and the stale label now says something FALSE about three published rows. FIXED.\n\nRe-audit of the C→D migration tracker (session epic `qou-am5t`). The labelling\nhalf landed in PR #6156 and is intact on `main` — `convention_frame_qbeta` is\nthere, `grep -c convention` on the L2 witness is **11** (was 0). What has\nhappened since is the thing this bean is *about*, one level up.\n\n### The defect\n\nOn **2026-09-12** the Q_β / m_n / Δ_pn rows were re-scored onto the base the\nowner ruled on 2026-09-08: `ε` = the Markov trace at `z_D = q³/(q²+1)`.\n`per_observable_100x_status.py` does this at the `Q_pred` assignment —\n`Q_pred = _ruled[\"_pred\"]` whenever the calibration holds, and it holds. So the\npublished value is built **at `z_D`, which is the canonical convention**.\n\nThe convention note was not re-gated. It fires on\n\n```python\nif qbeta_convention.get(\"status\") == \"INHERITED_C\":\n```\n\nand `qbeta_convention` describes **`qbeta-ck-cache.witness.json`**, not the\nvalue the row scores. The committed witness therefore carried both notes\nappended, contradicting each other inside one string:\n\n> \"INHERITS THE Q_beta CONVENTION FRAME: … the Q_beta term **was built in\n> Markov convention C** … **Not reproducible under the canonical convention**\"\n> … \"INHERITS THE RULED Q_beta BASE: … the Q_beta term **is now**\n> `|tr_M(Delta_S)(z_D)|*E0` at `z_D = q^3/(q^2+1)`\"\n\nThe second is current. The first is superseded and **both of its operative\nclauses are false of the published row**: the value was built in D, and it is\nreproducible under D — it is what the producer computes.\n\n### Why it could never have self-cleared\n\nThe function's own docstring promises it would:\n\n> *\"Returns None when neither scope applies, so a future state in which the\n> ladder is re-derived under D on an admissible functional silently drops the\n> note rather than leaving a stale one.\"*\n\nThat promise rests on `status` eventually ceasing to be `INHERITED_C`. It\ncannot. The cache is a convention-C artifact **by construction**, and\n`qbeta_ck_cache.py` raises `SystemExit(2)` under D — by design, bean\n`qou-ckwt` — so nothing will ever rewrite it in D and the status is pinned\nforever. **The auto-drop mechanism was unreachable from the day it was\nwritten.** That is a sharper failure than a stale number: a guard whose\nauthor documented the right intent and keyed it on a condition that cannot\nchange.\n\n### The fix, at all three sites\n\nGate on the **provenance of the scored value**, not on the convention of a\nfile the value may no longer touch — the same condition that already selects\n`Q_pred`:\n\n| site | what it emitted | now |\n|---|---|---|\n| `_inherited_qbeta_scope()` (m_n, Δ_pn rows) | both notes, contradictory | RULED-base note only |\n| the `Q_β` row's `_conv_note` | \"⚠ CONVENTION FRAME: this prediction was built in Markov convention C … UNREPRODUCIBLE under the canonical convention\" | suppressed |\n| the witness-level `w.add_caveat` | the same claim over all three rows | suppressed |\n\nAnd `convention_frame_qbeta` now says, in the block itself, what it is about —\nbecause read bare it still looks like a caveat on the dashboard:\n\n```\ndescribes                        qbeta-ck-cache.witness.json (the c_k ladder cache)\nscored_rows_consume_this_cache   False\nscored_rows_note                 \"…built at z_D = q^3/(q^2+1) -- the canonical\n                                  convention -- … They do NOT consume this C cache,\n                                  so this block records the cache's frame and is\n                                  NOT a caveat on those rows. What IS open is that\n                                  no c_k ladder exists on an admissible base\n                                  (qou-cds1)…\"\n```\n\n**What is NOT weakened.** The genuinely open fact — *no `c_k` ladder exists on\nan admissible base* — is stated in full by the RULED-base note and by\n`qbeta_ruled_base.ladder_on_admissible_base_exists`, and `qou-cds1` is still\ncited from both. Nothing about the openness is dropped; only the false claim\nabout which convention built the number.\n\n### Verification: re-ran the producer, ZERO numeric fields changed\n\n`PYTHONPATH=computations python3 -u computations/per_observable_100x_status.py`\n→ **exit 0**. Headline table byte-identical: **1 / 6 SCOREABLE**, `Q_beta`\n`1.668e+8` ppb / `2.139e+7×`, `m_n` `1.389e+5` / `2.718e+7×`, `Δ_pn`\n`1.009e+8` / `2.327e+7×`, `m_mu` `211.2` / `970.2×`, `m_K/m_pi` `51.48` /\n`0.1952×` ✓. Semantic diff of the witness (volatile keys masked) is **five\nentries and all five are prose**: `caveats[0]` removed, three new\n`convention_frame_qbeta` fields, and the two row notes losing their C half —\nplus one trailing-space change on `rows[2]/source_witness`.\n\n### Observed in passing, NOT mine and NOT committed\n\nThe `precision-gates.sh` preflight dirtied three audit witnesses. Two were\nvolatile-only. The third is a real measurement change and is recorded here\nrather than buried in my commit: **`mpf-mixed-arithmetic-audit` reads\n`candidates 7 → 5`, `files 4 → 3`**, dropping\n`computations/binding_rotation_phase_lead.py` (2 candidates). Someone drained\nthose between that witness's last commit and today's tree. All three were\nrestored with `git checkout --` so this commit stays on its subject; whoever\nowns that audit should re-run it and commit the drain on purpose.\n\nAlso: `qa-sweep` writes `test/attestations/block-qa/` into the working tree.\nRemoved, not committed — the derived QA corpus lives on the cat-harness\n`qa-reports` branch by the owner ruling of 2026-10-04.\n\n### Status\n\nStaying `todo`, and the `needs-owner` tag still applies — the owner call this\nbean names (re-derive the ladder under D, or keep publishing the ruled base\nunladdered) is untouched and is `qou-cds1`. What is closed is the labelling\ndefect, now twice: once in #6156 and once here, after the thing it labels\nmoved underneath it.\n\n**The lesson is this bean's own, applied to itself.** Its METHOD NOTE says\n*\"the single most load-bearing C artifact in the repo was invisible to the\nvalue-based detector\"*. The sequel: **a label is not a fix, it is a second\nartifact that can go stale** — and this one went stale in the direction that\nmakes the corpus look worse than it is, by asserting three published rows are\nunreproducible under the convention they are actually computed in.\n\n## Round 86 Progress (PR #8398)\n- Branch: `feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1`\n- Commit 1 (code + probe): `b5de63778dc1a1dd5f06089955f845fb94bba20f`\n- Commit 2 (witness): `cda43c1b21fb03c917cb1d6c4ebc184aeff1e706` (`scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18`)\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10043` (`claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128` @ `3da1373c284e`) onto `origin/main` at `740a99bd6058f78f9afa99c782c3057755a3d148` (`MISSING: 0`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zzwm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The C-&gt;D excision left published accuracy figures behind — my mass table was the first, not the only</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zzwm--the-c-d-excision-left-published-accuracy-figures-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zzwm--the-c-d-excision-left-published-accuracy-figures-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zzwm</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T08:06:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T15:29:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>FOUND while answering the owner's question "investigate 2.4 accuracy loss --
+some other related issues?" after adopting the convention-D mass table (#6043).
+The answer is YES, and the mass table was the FIRST case, not the only one.</p>
+<p>=== WHAT IS ALREADY KNOWN — do not re-report this as a discovery ===</p>
+<p>docs/audits/2026-08-18-mass-binding-accuracy-what-is-closeable.md ALREADY says
+it, twice and explicitly:
+§3c line 124  "And the whole ladder is convention-C-frame"
+line 132      "conclusion is C-conditional"
+line 183      "Until it lands, the 164x floor is itself C-conditional"
+AGENTS.md carries the same ruling (bean qou-cds1: the c_k ladder is C-frame
+throughout and has NOT been re-derived under D).</p>
+<p>So the C-conditionality of the Q_beta ladder is RECORDED. This bean is not
+about that.</p>
+<p>=== WHAT IS NEW: the label does not propagate to what publishes the numbers ===</p>
+<p>VERIFIED BY ME, not carried from the sub-agent that surfaced it:</p>
+<ol>
+<li>
+<p>computations/per-observable-100x-status.witness.json — the L2 dashboard,
+the artifact AGENTS.md tells agents to quote for L2 status — contains ZERO
+occurrences of "convention", "markov", "Markov", "Ocneanu" or "Wenzl"
+(grep -c on each: 0,0,0,0,0). It publishes Q_beta, m_n and Delta_pn with no
+record of which convention produced them.</p>
+</li>
+<li>
+<p>Its upstream DOES carry the label and the warning.
+computations/qbeta/qbeta-ck-cache.witness.json:
+data.markov_convention = 'C'
+data.markov_convention_note = "Convention C (z = sqrt(q)/(1+q)),
+reached only via --historical-convention-C. C was excised by owner
+ruling (2026-08-09, re-affirmed ...)"
+data.Q_beta_tiers.derived.err_ppb_vs_codata = 1278.5825421130362
+1278.58 ppb is the dashboard's Q_beta headline. The label exists one file
+upstream and is dropped at publication.</p>
+</li>
+<li>
+<p>The producer REFUSES TO RUN under the canonical convention.
+computations/qbeta/qbeta_ck_cache.py:112-131
+if convention == "D":
+print(" REFUSING TO RUN -- convention D has no derived c_k ladder")
+... "not a z-swap" ...
+raise SystemExit(2)
+So the L2 Q_beta figure is not merely stale — it is currently UNREPRODUCIBLE
+under the canonical convention, by the producer's own deliberate guard.
+(The guard is correct and was added on purpose, bean qou-ckwt. The defect is
+that the number it refuses to recompute is still published unlabelled.)</p>
+</li>
+<li>
+<p>Two content blocks that quote C-frame accuracy figures mention "convention"
+ZERO times, and were NOT touched by the D-adoption commit 4691a05b8c
+(which touched 7 files, all mass-table-z1-20*):
+content/.../observations/feynman-qou-comparison.md
+"0.074 % mean, zero fitted parameters" vs SEMF 0.023 %. That 0.074 % is
+the SUPERSEDED convention-C mass table — the one this arc just replaced
+with a 0.1827 % D table. Its Table 2 still carries the pre-adoption
+per-Z values (He-4 0.167 %, Ca 0.094 %; adopted D gives 0.321 % and
+0.238 %).
+content/.../observations/atom-mass-full-hecke.md
+Jones-Markov weights y_hat ~ (0.42, 0.56, 0.02). Under D the third
+(alternating) weight is identically ZERO. A published nonzero
+alternating weight IS a convention-C fingerprint; the block's
+key-observation 2 ("the alternating block is suppressed") describes a
+channel that under D does not exist.
+(docs/precision-goals.md does mention convention 7x — it is better off than
+these two, but it also quotes the 164x/1279 ppb figures.)</p>
+</li>
+</ol>
+<p>=== SCOPE (a), NOT (b) ===
+This is "these published figures are C-frame and their consumers do not say
+so". It is NOT a claim that any of them is wrong as mathematics, and NOT a
+claim that the D values are known — for Q_beta the D value is not computable
+today (item 3). Do not write "refuted" anywhere near this.</p>
+<p>=== TWO SEPARATE ITEMS I AM NOT FOLDING IN ===
+a) content/.../observations/mass-formula-validation.md publishes a Z=1-20
+table with |Delta/M| &#x3C; 0.04 % at status "verified", declaring
+computations/q_pinning_50_digit.py as its producer — a script that
+computes q0 and cannot produce a mass table. That is a missing-producer
+defect, not a convention one. Separate bean.
+b) canonical-isotope-witness-Z21..Z99 (98 shards) have computedAt
+2026-08-23T17:15, BEFORE the 2026-08-24 C-excision in the symbolic Hecke
+core, while Z00-Z20 were regenerated 2026-08-24T14:40 AFTER it. A spot
+re-run of Z=26,N=19 gave 120.70 MeV against a recorded 55.088 (factor
+2.19) — which is LARGER than the z-shift alone predicts, so the cause is
+NOT isolated and must not be reported as convention drift. Separate bean.</p>
+<p>=== WHAT I DID NOT DO ===
+Nothing here is fixed. This arc's PR (#6043) adopts the D mass table and does
+not touch any of the above; widening it would have buried a 6-file content
+change inside a corpus-wide relabelling. Fixing item 4 is cheap (state the
+frame in each block). Item 1-3 is an owner call: either the dashboard records
+the frame it inherited, or the Q_beta ladder is re-derived under D — and the
+latter is bean qou-cds1, which is open precisely because it is not a z-swap.</p>
+<p>METHOD NOTE, carried from the survey: a numeric fingerprint scan over 3230
+witnesses (z_C = 0.4993203 vs z_D = 0.6126880) found 244 convention hits and
+MISSED qbeta-ck-cache.witness.json entirely — because that witness records its
+convention as a STRING LABEL and never writes z numerically. The single most
+load-bearing C artifact in the repo was invisible to the value-based detector
+and was found by tracing the L2 producer's imports instead. Consistent with
+docs/audits/2026-08-15-detector-blindness-taxonomy.md: every detector here is
+blind to some spelling. Treat the list above as a LOWER BOUND.</p>
+<p>=== THE LABELLING HALF IS DONE (PR #6156) — the ladder half is NOT, by design ===</p>
+<p>Owner asked to work this. Split it deliberately: the LABELLING half is
+mechanical and unowned, the RE-DERIVATION half has a live owner (qou-cds1), and
+AGENTS.md permits research overlap while giving mechanical work ONE owner. So I
+took the half that neither waits on the ladder nor duplicates anyone.</p>
+<p>DONE — three artifacts, ZERO values changed:</p>
+<ol>
+<li>
+<p>per_observable_100x_status.py: added _convention_frame_check, the convention
+sibling of the existing _anchor_layer_check. That function's own docstring
+already states the principle -- "This does NOT regenerate the muon witness
+(a tracked migration). It makes the mismatch loud."
+Before: grep -c on the committed witness = 0 convention / 0 markov / 0
+Markov. After: 7 / 0 / 2. Verified pure labelling: 9 fields added, 0
+removed, 1 prose note extended, ZERO numeric fields changed.</p>
+<p>ONE DELIBERATE ASYMMETRY, and it is the part worth reviewing. The anchor
+check SIZES its error; this one emits induced_error_ppb: null with the
+reason. There the D-frame counterpart exists and the error is a derivative
+away; here qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame
+counterpart exists and any figure would be MANUFACTURED. Naming a number
+that cannot be computed is the exact failure this check exists to prevent.</p>
+</li>
+<li>
+<p>atom-mass-full-hecke.md: VERIFIED the alternating-weight claim myself rather
+than carrying the survey's word. y_lambda_at(3, q) at the proton pin returns
+[0.5054, 0.2473, 0.0] raw = (0.5054, 0.4946, 0.0000) dimension-weighted.
+y_alt is EXACTLY ZERO under D, not merely small. The block's key observation
+("the alternating block is suppressed") describes a channel that under D does
+not contribute at all. Both frames now tabulated.</p>
+<p>Note for anyone re-checking: the survey reported (0.5054, 0.4946, 0.0000) and
+I first measured [0.5054, 0.2473, 0.0]. Not a discrepancy -- the std block has
+dimension 2 and 0.2473 x 2 = 0.4946. The block's three values sum to 1, so it
+uses the dimension-weighted convention. Check which you are reading.</p>
+</li>
+<li>
+<p>feynman-qou-comparison.md: headline "achieves 0.074 %" was the SUPERSEDED
+convention-C table. Corrected to 0.183 % (adopted D), which moves the SEMF
+comparison from 3.2x to 7.9x worse -- stated plainly. The
+zero-fitted-parameter claim is UNAFFECTED and now says so explicitly:
+convention D introduces no parameter.</p>
+<p>Table 2 SCOPED, NOT regenerated. Its QOU column is confirmed the same
+superseded table (938.910 for H-1 vs the adopted 935.352; the D producer's
+own shift_from_published_C_MeV reproduces the difference exactly). It
+declares NO <code>computation</code> block and the SEMF column has no derivation in the
+corpus, so there is nothing to re-run. Inventing a producer to reproduce the
+published numbers would be manufacturing provenance -- the qou-lvx7 class.</p>
+</li>
+</ol>
+<p>VERIFICATION: both .md render through the folio-assistant pipeline at exit 0
+(machine-validated, not a hand grep); both sidecars refreshed via qa-sweep;
+gates 8 red, all inherited (raw-float64 is newly ARMED, not newly broken -- it
+evaluates only when a witness is touched; this witness carries 0 raw float64
+fields before AND after).</p>
+<p>NOT DONE, and not mine to do: re-deriving the ladder under D. Bean qou-cds1,
+live owner, and the 2026-08-30 bar-weight prune (add3a7304a) established the
+obstruction is the OFFSET, not z -- alpha = (z-1)h/2 mixes bar-weight -4 (z_D)
+with weight 0 (the constant 1), so it is not a bar-eigenvector and a z-swap is
+invalid. Until that lands, Q_beta / m_n / Delta_pn stay unreproducible under
+canon and the dashboard now SAYS SO instead of publishing them bare.</p>
+<p>COORDINATED: posted findings on #6144 (their 95-field C->D movement profile was
+measured against the pre-fix TR_M[5] = z^3 -- the h*z^2+z fix landed 14 min
+before their last commit and their branch does not carry it; verified directly)
+and on #6058 (their finding 1 landed on main as 064eff1240 / 8a505f2b5a).</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>The C->D excision left PUBLISHED ACCURACY FIGURES behind. Live, and confirmed
+in kind by today's paper scan: 159 convention mentions over 89 files, 136
+explicitly scoped and 23 residual. Scoped figures are the correct disposition;
+the live work is the citations that quote them as current.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-10-10 — THE LABELLING FIX HAS ITSELF GONE STALE, and the stale label now says something FALSE about three published rows. FIXED.</h2>
+<p>Re-audit of the C→D migration tracker (session epic <code>qou-am5t</code>). The labelling
+half landed in PR #6156 and is intact on <code>main</code> — <code>convention_frame_qbeta</code> is
+there, <code>grep -c convention</code> on the L2 witness is <strong>11</strong> (was 0). What has
+happened since is the thing this bean is <em>about</em>, one level up.</p>
+<h3>The defect</h3>
+<p>On <strong>2026-09-12</strong> the Q_β / m_n / Δ_pn rows were re-scored onto the base the
+owner ruled on 2026-09-08: <code>ε</code> = the Markov trace at <code>z_D = q³/(q²+1)</code>.
+<code>per_observable_100x_status.py</code> does this at the <code>Q_pred</code> assignment —
+<code>Q_pred = _ruled["_pred"]</code> whenever the calibration holds, and it holds. So the
+published value is built <strong>at <code>z_D</code>, which is the canonical convention</strong>.</p>
+<p>The convention note was not re-gated. It fires on</p>
+<pre><code class="language-python">if qbeta_convention.get("status") == "INHERITED_C":
+</code></pre>
+<p>and <code>qbeta_convention</code> describes <strong><code>qbeta-ck-cache.witness.json</code></strong>, not the
+value the row scores. The committed witness therefore carried both notes
+appended, contradicting each other inside one string:</p>
+<blockquote>
+<p>"INHERITS THE Q_beta CONVENTION FRAME: … the Q_beta term <strong>was built in
+Markov convention C</strong> … <strong>Not reproducible under the canonical convention</strong>"
+… "INHERITS THE RULED Q_beta BASE: … the Q_beta term <strong>is now</strong>
+<code>|tr_M(Delta_S)(z_D)|*E0</code> at <code>z_D = q^3/(q^2+1)</code>"</p>
+</blockquote>
+<p>The second is current. The first is superseded and <strong>both of its operative
+clauses are false of the published row</strong>: the value was built in D, and it is
+reproducible under D — it is what the producer computes.</p>
+<h3>Why it could never have self-cleared</h3>
+<p>The function's own docstring promises it would:</p>
+<blockquote>
+<p><em>"Returns None when neither scope applies, so a future state in which the
+ladder is re-derived under D on an admissible functional silently drops the
+note rather than leaving a stale one."</em></p>
+</blockquote>
+<p>That promise rests on <code>status</code> eventually ceasing to be <code>INHERITED_C</code>. It
+cannot. The cache is a convention-C artifact <strong>by construction</strong>, and
+<code>qbeta_ck_cache.py</code> raises <code>SystemExit(2)</code> under D — by design, bean
+<code>qou-ckwt</code> — so nothing will ever rewrite it in D and the status is pinned
+forever. <strong>The auto-drop mechanism was unreachable from the day it was
+written.</strong> That is a sharper failure than a stale number: a guard whose
+author documented the right intent and keyed it on a condition that cannot
+change.</p>
+<h3>The fix, at all three sites</h3>
+<p>Gate on the <strong>provenance of the scored value</strong>, not on the convention of a
+file the value may no longer touch — the same condition that already selects
+<code>Q_pred</code>:</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>what it emitted</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_inherited_qbeta_scope()</code> (m_n, Δ_pn rows)</td>
+<td>both notes, contradictory</td>
+<td>RULED-base note only</td>
+</tr>
+<tr>
+<td>the <code>Q_β</code> row's <code>_conv_note</code></td>
+<td>"⚠ CONVENTION FRAME: this prediction was built in Markov convention C … UNREPRODUCIBLE under the canonical convention"</td>
+<td>suppressed</td>
+</tr>
+<tr>
+<td>the witness-level <code>w.add_caveat</code></td>
+<td>the same claim over all three rows</td>
+<td>suppressed</td>
+</tr>
+</tbody>
+</table>
+<p>And <code>convention_frame_qbeta</code> now says, in the block itself, what it is about —
+because read bare it still looks like a caveat on the dashboard:</p>
+<pre><code>describes                        qbeta-ck-cache.witness.json (the c_k ladder cache)
+scored_rows_consume_this_cache   False
+scored_rows_note                 "…built at z_D = q^3/(q^2+1) -- the canonical
+                                  convention -- … They do NOT consume this C cache,
+                                  so this block records the cache's frame and is
+                                  NOT a caveat on those rows. What IS open is that
+                                  no c_k ladder exists on an admissible base
+                                  (qou-cds1)…"
+</code></pre>
+<p><strong>What is NOT weakened.</strong> The genuinely open fact — <em>no <code>c_k</code> ladder exists on
+an admissible base</em> — is stated in full by the RULED-base note and by
+<code>qbeta_ruled_base.ladder_on_admissible_base_exists</code>, and <code>qou-cds1</code> is still
+cited from both. Nothing about the openness is dropped; only the false claim
+about which convention built the number.</p>
+<h3>Verification: re-ran the producer, ZERO numeric fields changed</h3>
+<p><code>PYTHONPATH=computations python3 -u computations/per_observable_100x_status.py</code>
+→ <strong>exit 0</strong>. Headline table byte-identical: <strong>1 / 6 SCOREABLE</strong>, <code>Q_beta</code>
+<code>1.668e+8</code> ppb / <code>2.139e+7×</code>, <code>m_n</code> <code>1.389e+5</code> / <code>2.718e+7×</code>, <code>Δ_pn</code>
+<code>1.009e+8</code> / <code>2.327e+7×</code>, <code>m_mu</code> <code>211.2</code> / <code>970.2×</code>, <code>m_K/m_pi</code> <code>51.48</code> /
+<code>0.1952×</code> ✓. Semantic diff of the witness (volatile keys masked) is <strong>five
+entries and all five are prose</strong>: <code>caveats[0]</code> removed, three new
+<code>convention_frame_qbeta</code> fields, and the two row notes losing their C half —
+plus one trailing-space change on <code>rows[2]/source_witness</code>.</p>
+<h3>Observed in passing, NOT mine and NOT committed</h3>
+<p>The <code>precision-gates.sh</code> preflight dirtied three audit witnesses. Two were
+volatile-only. The third is a real measurement change and is recorded here
+rather than buried in my commit: <strong><code>mpf-mixed-arithmetic-audit</code> reads
+<code>candidates 7 → 5</code>, <code>files 4 → 3</code></strong>, dropping
+<code>computations/binding_rotation_phase_lead.py</code> (2 candidates). Someone drained
+those between that witness's last commit and today's tree. All three were
+restored with <code>git checkout --</code> so this commit stays on its subject; whoever
+owns that audit should re-run it and commit the drain on purpose.</p>
+<p>Also: <code>qa-sweep</code> writes <code>test/attestations/block-qa/</code> into the working tree.
+Removed, not committed — the derived QA corpus lives on the cat-harness
+<code>qa-reports</code> branch by the owner ruling of 2026-10-04.</p>
+<h3>Status</h3>
+<p>Staying <code>todo</code>, and the <code>needs-owner</code> tag still applies — the owner call this
+bean names (re-derive the ladder under D, or keep publishing the ruled base
+unladdered) is untouched and is <code>qou-cds1</code>. What is closed is the labelling
+defect, now twice: once in #6156 and once here, after the thing it labels
+moved underneath it.</p>
+<p><strong>The lesson is this bean's own, applied to itself.</strong> Its METHOD NOTE says
+<em>"the single most load-bearing C artifact in the repo was invisible to the
+value-based detector"</em>. The sequel: <strong>a label is not a fix, it is a second
+artifact that can go stale</strong> — and this one went stale in the direction that
+makes the corpus look worse than it is, by asserting three published rows are
+unreproducible under the convention they are actually computed in.</p>
+<h2>Round 86 Progress (PR #8398)</h2>
+<ul>
+<li>
+<p>Branch: <code>feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1</code></p>
+</li>
+<li>
+<p>Commit 1 (code + probe): <code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></p>
+</li>
+<li>
+<p>Commit 2 (witness): <code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</p>
+</li>
+<li>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10043</code> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <code>3da1373c284e</code>) onto <code>origin/main</code> at <code>740a99bd6058f78f9afa99c782c3057755a3d148</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

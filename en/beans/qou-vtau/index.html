@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The post-merge check `git diff origin/main &lt;merged-head&gt;` is TAUTOLOGICAL — it cannot detect a dropped commit (qou-vtau)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vtau",
+  "dcterms:title": "The post-merge check `git diff origin/main <merged-head>` is TAUTOLOGICAL — it cannot detect a dropped commit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-15T23:30:00Z",
+  "dcterms:modified": "2026-09-04T11:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vtau--post-merge-diff-against-origin-main-is-tautological.md"
+  },
+  "dcterms:description": "## The trap\n\nAfter a **rebase-merge**, your PR's head *becomes* `origin/main`'s tip. So\n\n```bash\ngit diff origin/main <merged-head>      # ← passes trivially\n```\n\ncompares a commit **to itself**. It returns empty whether or not anything was\ndropped. Whenever your PR is the last thing to merge — the normal case for a\npipeline that merges what it just rebased — this check verifies **nothing** while\nlooking like the strongest possible evidence.\n\n## Why this bean exists\n\nThis session (2026-08-15) landed **ten** PRs and instructed every merge agent to\nuse that check as *\"the strongest check — stronger than grepping strings.\"*\nThat instruction was **wrong**, and it was wrong in the direction that matters:\nit replaced a check that works with one that cannot fail.\n\nThe irony is on the record. The **real** dropped commit this session — #5111's\nrebase-merge landing 7 of 8 commits, recovered as #5125 — was caught by\n**grepping `main` for the edited content**. The diff check was then promoted\nover the grep that actually did the work.\n\nCaught by the #5161 merge agent, which ran the tautological check, noticed it\nwas comparing a commit to itself, and substituted a real one rather than\nreporting the free pass.\n\n## What to run instead\n\nTwo checks, neither tautological:\n\n```bash\n# 1. Did the merge replay MY hunks?  Compare the merged commit's own diff\n#    against the diff my branch commit produced pre-merge.\ngit diff <merged-head>^ <merged-head>\n\n# 2. Is the resulting content byte-identical?  Blob hashes on both sides.\ngit rev-parse <merged-head>:<path>  &&  git rev-parse <branch-head>:<path>\n```\n\nFor a multi-commit PR, walk the range (`git log <base>..<merged-head>`) and\nconfirm every commit replayed — a count alone is not enough, since a rebase can\ndrop one and still report success via the API.\n\n**Diffing `main` against your PRE-merge branch head is also misleading** in the\nother direction: it shows every sibling PR that landed between your rebase base\nand your merge as though it were your change. The #5161 agent saw 38 such files\nand correctly traced them to #5118 landing mid-pipeline, rather than reporting a\ndrop.\n\n## Where this needs to land\n\n`.claude/skills/local/prepare-merge-auto.md`'s post-merge step, so the next\npipeline inherits the working check rather than the tautology. Until then, any\nPR body from 2026-08-15 citing *\"`git diff origin/main <head>` empty\"* as\ndrop-verification should be read as **unverified on that point** — though for\nthis session's merges the substantive gates (probe counts, `lean`-direct exit 0,\nbyte-identical witnesses, content greps) were run independently and do stand.\n\n## Generalisable form\n\nA verification that **cannot fail** is not a verification. When a check passes\nfirst time, every time, on every PR, that is evidence about the *check*, not\nabout the code. Ask what result would have failed it — and if the answer is\n\"none reachable from here,\" replace it.\n\n\n## CLOSED 2026-09-04 — and I left it stale for a full session after doing the work\n\nThe fix merged to `main` this morning as `3bd8b7689c3` and `711a163a8c1`;\n`scripts/verify-merge-replay.py` is on `main` now. **The bean stayed `todo`\nanyway**, and it was found not by me remembering but by\n`scripts/bean-completion-candidates.py` -- the audit written in the SAME session,\nlooking for exactly this defect in other people's beans. It flagged mine.\n\nThat is the finding worth keeping. Closing a bean is a separate act from doing\nthe work, it is easy to drop, and an agent that has just spent a session on\nbacklog hygiene will still drop it. Which is the argument for the audit rather\nthan for resolving to be more careful.\n\n### What actually landed\n\nThe gap was that `prepare-merge-auto` Phase 5 prescribed NO post-merge\nverification -- not the tautological `git diff origin/main <merged-head>`, not a\nreal one. So this bean's own title (\"the check is TAUTOLOGICAL\") was itself\nwrong: the check was ABSENT. Recorded in the fix commit rather than quietly\nreworded.\n\n`verify-merge-replay.py` compares PATCH-IDs, which survive a rebase, over the\nmerge range; `--selftest` synthesises a dropped commit and asserts (a) the\npatch-id check reports it and (b) the tautological check does not, so a checker\nthat always says \"0 missing\" cannot pass itself off as working. Retroactive run\nover ~30 merged branches: 0 real drops, and one false positive that was a\nlimitation of the SWEEP's merge-detection heuristic, not of the replay check.\n\n## Follow-up 2026-09-04 — the checker's own first false positive, and the fix\n\nThe checker shipped for this bean reported **2 commits MISSING** on the very\nnext merge it was used on (#6604, `3f62c923a58`). Both had landed, byte-for-byte:\n`detector-precision-measured.md` hashes `03da6cb8b11f8e8f` on branch and main\nalike, and the branch-vs-main diffs differ only in `index` blob shas and\nhunk-header line numbers.\n\n**`git patch-id` hashes CONTEXT lines, not only changed ones.** Siblings\n`a8b6e60348a` (09:02) and `1d059668c13` (09:05) edited\n`.claude/agent-memory/corpus-grepper/MEMORY.md` between the branch point and the\nmerge, so the rebase landed identical hunks against different surrounding text\nand the hash moved.\n\nThis is not an edge case in this repo. `main` moves ~40 commits/hour, so any\nbranch touching a file a sibling also touched will report a false MISSING — i.e.\nmost of them. A checker that cries drop on every merge gets ignored, and then\nmisses the real one. That failure mode is worse than the tautological check this\nbean was opened about, because it *looks* like it is working.\n\n**Fix** (`508bf823f46`): on a patch-id miss, look for the same commit SUBJECT in\nthe merge range and report it as a third class, `context-drift`, carrying an\nexplicit \"VERIFY THE CONTENT of these — a subject match is not a content match.\"\nIt is deliberately weaker evidence than patch-id and is **never** folded into\n`replayed`. Exit codes are now `0` / `1` (real drop) / `2` (drift needing a\ncontent check), so a caller cannot conflate them either.\n\nThe classifier is a pure function so `--selftest` exercises the real code path\nrather than a copy, asserting both directions (subject absent -> missing,\npresent -> drift, neither absorbed into replayed).\n\nRe-measured across all four merges of this session: 5/5, 3/3, 1/1 clean and\n**unreclassified** — the fallback does not manufacture drift where patch-id\nalready matched — and #6604 now reads 5 replayed / 2 drift / **0 missing**.\n\n**What this does NOT change.** The retroactive scan over ~30 merged branches\nfound 0 drops; a drift class can only reclassify reported misses, and there were\nnone, so that negative stands as measured."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vtau/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The post-merge check `git diff origin/main &lt;merged-head&gt;` is TAUTOLOGICAL — it cannot detect a dropped commit</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vtau--post-merge-diff-against-origin-main-is-tautological.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vtau--post-merge-diff-against-origin-main-is-tautological.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vtau</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T23:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T11:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The trap</h2>
+<p>After a <strong>rebase-merge</strong>, your PR's head <em>becomes</em> <code>origin/main</code>'s tip. So</p>
+<pre><code class="language-bash">git diff origin/main &#x3C;merged-head>      # ← passes trivially
+</code></pre>
+<p>compares a commit <strong>to itself</strong>. It returns empty whether or not anything was
+dropped. Whenever your PR is the last thing to merge — the normal case for a
+pipeline that merges what it just rebased — this check verifies <strong>nothing</strong> while
+looking like the strongest possible evidence.</p>
+<h2>Why this bean exists</h2>
+<p>This session (2026-08-15) landed <strong>ten</strong> PRs and instructed every merge agent to
+use that check as <em>"the strongest check — stronger than grepping strings."</em>
+That instruction was <strong>wrong</strong>, and it was wrong in the direction that matters:
+it replaced a check that works with one that cannot fail.</p>
+<p>The irony is on the record. The <strong>real</strong> dropped commit this session — #5111's
+rebase-merge landing 7 of 8 commits, recovered as #5125 — was caught by
+<strong>grepping <code>main</code> for the edited content</strong>. The diff check was then promoted
+over the grep that actually did the work.</p>
+<p>Caught by the #5161 merge agent, which ran the tautological check, noticed it
+was comparing a commit to itself, and substituted a real one rather than
+reporting the free pass.</p>
+<h2>What to run instead</h2>
+<p>Two checks, neither tautological:</p>
+<pre><code class="language-bash"># 1. Did the merge replay MY hunks?  Compare the merged commit's own diff
+#    against the diff my branch commit produced pre-merge.
+git diff &#x3C;merged-head>^ &#x3C;merged-head>
+
+# 2. Is the resulting content byte-identical?  Blob hashes on both sides.
+git rev-parse &#x3C;merged-head>:&#x3C;path>  &#x26;&#x26;  git rev-parse &#x3C;branch-head>:&#x3C;path>
+</code></pre>
+<p>For a multi-commit PR, walk the range (<code>git log &#x3C;base>..&#x3C;merged-head></code>) and
+confirm every commit replayed — a count alone is not enough, since a rebase can
+drop one and still report success via the API.</p>
+<p><strong>Diffing <code>main</code> against your PRE-merge branch head is also misleading</strong> in the
+other direction: it shows every sibling PR that landed between your rebase base
+and your merge as though it were your change. The #5161 agent saw 38 such files
+and correctly traced them to #5118 landing mid-pipeline, rather than reporting a
+drop.</p>
+<h2>Where this needs to land</h2>
+<p><code>.claude/skills/local/prepare-merge-auto.md</code>'s post-merge step, so the next
+pipeline inherits the working check rather than the tautology. Until then, any
+PR body from 2026-08-15 citing <em>"<code>git diff origin/main &#x3C;head></code> empty"</em> as
+drop-verification should be read as <strong>unverified on that point</strong> — though for
+this session's merges the substantive gates (probe counts, <code>lean</code>-direct exit 0,
+byte-identical witnesses, content greps) were run independently and do stand.</p>
+<h2>Generalisable form</h2>
+<p>A verification that <strong>cannot fail</strong> is not a verification. When a check passes
+first time, every time, on every PR, that is evidence about the <em>check</em>, not
+about the code. Ask what result would have failed it — and if the answer is
+"none reachable from here," replace it.</p>
+<h2>CLOSED 2026-09-04 — and I left it stale for a full session after doing the work</h2>
+<p>The fix merged to <code>main</code> this morning as <code>3bd8b7689c3</code> and <code>711a163a8c1</code>;
+<code>scripts/verify-merge-replay.py</code> is on <code>main</code> now. <strong>The bean stayed <code>todo</code>
+anyway</strong>, and it was found not by me remembering but by
+<code>scripts/bean-completion-candidates.py</code> -- the audit written in the SAME session,
+looking for exactly this defect in other people's beans. It flagged mine.</p>
+<p>That is the finding worth keeping. Closing a bean is a separate act from doing
+the work, it is easy to drop, and an agent that has just spent a session on
+backlog hygiene will still drop it. Which is the argument for the audit rather
+than for resolving to be more careful.</p>
+<h3>What actually landed</h3>
+<p>The gap was that <code>prepare-merge-auto</code> Phase 5 prescribed NO post-merge
+verification -- not the tautological <code>git diff origin/main &#x3C;merged-head></code>, not a
+real one. So this bean's own title ("the check is TAUTOLOGICAL") was itself
+wrong: the check was ABSENT. Recorded in the fix commit rather than quietly
+reworded.</p>
+<p><code>verify-merge-replay.py</code> compares PATCH-IDs, which survive a rebase, over the
+merge range; <code>--selftest</code> synthesises a dropped commit and asserts (a) the
+patch-id check reports it and (b) the tautological check does not, so a checker
+that always says "0 missing" cannot pass itself off as working. Retroactive run
+over ~30 merged branches: 0 real drops, and one false positive that was a
+limitation of the SWEEP's merge-detection heuristic, not of the replay check.</p>
+<h2>Follow-up 2026-09-04 — the checker's own first false positive, and the fix</h2>
+<p>The checker shipped for this bean reported <strong>2 commits MISSING</strong> on the very
+next merge it was used on (#6604, <code>3f62c923a58</code>). Both had landed, byte-for-byte:
+<code>detector-precision-measured.md</code> hashes <code>03da6cb8b11f8e8f</code> on branch and main
+alike, and the branch-vs-main diffs differ only in <code>index</code> blob shas and
+hunk-header line numbers.</p>
+<p><strong><code>git patch-id</code> hashes CONTEXT lines, not only changed ones.</strong> Siblings
+<code>a8b6e60348a</code> (09:02) and <code>1d059668c13</code> (09:05) edited
+<code>.claude/agent-memory/corpus-grepper/MEMORY.md</code> between the branch point and the
+merge, so the rebase landed identical hunks against different surrounding text
+and the hash moved.</p>
+<p>This is not an edge case in this repo. <code>main</code> moves ~40 commits/hour, so any
+branch touching a file a sibling also touched will report a false MISSING — i.e.
+most of them. A checker that cries drop on every merge gets ignored, and then
+misses the real one. That failure mode is worse than the tautological check this
+bean was opened about, because it <em>looks</em> like it is working.</p>
+<p><strong>Fix</strong> (<code>508bf823f46</code>): on a patch-id miss, look for the same commit SUBJECT in
+the merge range and report it as a third class, <code>context-drift</code>, carrying an
+explicit "VERIFY THE CONTENT of these — a subject match is not a content match."
+It is deliberately weaker evidence than patch-id and is <strong>never</strong> folded into
+<code>replayed</code>. Exit codes are now <code>0</code> / <code>1</code> (real drop) / <code>2</code> (drift needing a
+content check), so a caller cannot conflate them either.</p>
+<p>The classifier is a pure function so <code>--selftest</code> exercises the real code path
+rather than a copy, asserting both directions (subject absent -> missing,
+present -> drift, neither absorbed into replayed).</p>
+<p>Re-measured across all four merges of this session: 5/5, 3/3, 1/1 clean and
+<strong>unreclassified</strong> — the fallback does not manufacture drift where patch-id
+already matched — and #6604 now reads 5 replayed / 2 drift / <strong>0 missing</strong>.</p>
+<p><strong>What this does NOT change.</strong> The retroactive scan over ~30 merged branches
+found 0 drops; a drift class can only reclassify reported misses, and there were
+none, so that negative stands as measured.</p>
+
+</section>
+</body>
+</html>

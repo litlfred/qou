@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel &amp; Conic SDP Duality (qou-0yxl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0yxl",
+  "dcterms:title": "M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:19:50Z",
+  "dcterms:modified": "2026-12-01T14:59:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dxbw/",
+    "dcterms:identifier": "qou-dxbw",
+    "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0yxl--m7-mathlib4-infra-hochschild-hkr-o-gerbes-non-abel.md"
+  },
+  "dcterms:description": "## Scope & Audit Metrics (`M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP`)\n\n- **Source Witness:** `computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json`\n- **Mathlib4 Target Surface:** Hochschild homology/cohomology HH_* & HKR isomorphism, O^x-gerbe cohomology & spectral sequences, manifold differential k-forms / contact forms & Yekutieli non-abelian Stokes 2-holonomy, Conway surreal / Hahn / hyperreal transfer, q-Gevrey / q-Borel–Laplace / Ramis–Sauloy alien derivations, Carleman–Frechet–Shohat moment determinacy, and conic SDP strong duality under Slater / Goldman–Tucker strict complementarity\n- **Cross-Linked Existing Beans:** `qou-a8rj`, `qou-6ers`, `qou-ghc6`, `qou-jvua`, `qou-vspi`, `qou-pan0`, `qou-7b7v`, `qou-x1rm`, `qou-yc05`, `qou-9h4t`, `hypr`, `qou-c8p8`, `qou-rtxm`\n- **Uninstantiated / Toy Carriers:** **138** (`63` uninstantiated `class`es, `71` uninstantiated `structure`s, `4` `TOY_ONLY_INSTANCE`) across `97` `.lean` files\n- **Total `Prop` Fields:** `271`  |  **Downstream Theorem/Def Consumers:** `328`\n- **Standalone `axiom` / `opaque` Declarations in Cluster:** `3` `axiom`, `32` `opaque`\n\n---\n\n## Concrete Mathlib4 / QOU Build Plan\n\n1. **Hochschild Homology $HH_\\bullet$, Čech/Gerbe Cohomology & Spectral Sequences:** Instantiate `Cover` & `Refines` (`QOU/MathlibExt/CechColimit.lean`, 56 combined consumers), `LES` (`LongExactSequence.lean`, 12 consumers), `SpectralSequencePage`, and $\\mathcal{O}^\\times$-gerbe 2-cocycle classes.\n2. **Manifold Differential $k$-Forms, Contact Structures & Non-Abelian 2-Stokes:** Extend Mathlib's normed-space `DifferentialForm` to smooth manifolds (`qou-jvua`, `qou-ghc6`) to instantiate `ContactForm`, `CoreLeviFormContext`, and Yekutieli multiplicative-integral 2-holonomy.\n3. **Surreal/Hyperreal Transfer, $q$-Borel/Carleman Moment Determinacy & Conic SDP Strong Duality:** Instantiate `SurrealField` (`AppendixSurreals/Basic.lean`, 29 consumers) via Mathlib `Hyperreal` (`hypr`), formalize $q$-Gevrey / Ramis–Sauloy `AlienDerivationSystem` & Stone–Weierstrass compact-support `StieltjesDeterminate`, and build finite-dimensional conic/SDP Slater duality (`HasFiniteLPDuality`, `StrictComplementarityPair`).\n\n---\n\n## Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)\n\n| Status | Kind | Carrier (`class` / `structure`) | Consumers | Prop Flds | Data Flds | Location (`folio/quantum-observable-universe/...`) |\n|---|---|---|---:|---:|---:|---|\n| `UNINST` | `structure` | `QOU.CentralExtension.CechGerbe.Cover` | 45 | 1 | 2 | `lean/QOU/MathlibExt/CechColimit.lean:96` |\n| `UNINST` | `class` | `QOU.AppendixSurreals.SurrealField` | 29 | 8 | 3 | `lean/QOU/AppendixSurreals/Basic.lean:54` |\n| `UNINST` | `class` | `QOU.AppendixSurreals.QCollatz` | 15 | 9 | 5 | `lean/QOU/AppendixSurreals/QCollatz.lean:65` |\n| `UNINST` | `structure` | `QOU.Mathlib.LongExactSequence.LES` | 12 | 2 | 0 | `lean/QOU/Mathlib/LongExactSequence.lean:70` |\n| `UNINST` | `structure` | `QOU.CentralExtension.CechGerbe.Cover.Refines` | 11 | 2 | 1 | `lean/QOU/MathlibExt/CechColimit.lean:106` |\n| `UNINST` | `structure` | `MvPolynomial.SubmultSeminorm` | 10 | 5 | 0 | `lean/QOU/Mathlib/RothAuxiliaryPolynomial.lean:460` |\n| `UNINST` | `structure` | `QOU.Machinery.CoxeterParabolic.MarkedPair` | 8 | 2 | 2 | `lean/QOU/Machinery/HeckeTauAssignmentGroupoidFunctor.lean:128` |\n| `UNINST` | `class` | `QOU.MathlibExt.FrechetShohat.CarlemanDeterminacyStieltjes` | 7 | 1 | 0 | `lean/QOU/MathlibExt/FrechetShohat.lean:232` |\n| `UNINST` | `structure` | `QOU.Archimedean.YekutieliObstructionData` | 6 | 2 | 3 | `lean/QOU/Archimedean/yekutieli_leading_coefficient.lean:90` |\n| `UNINST` | `structure` | `QOU.AlgebraicSubstrate.LeviFormDefect` | 6 | 1 | 2 | `brings-surface/levi-form-defect.lean:94` |\n| `UNINST` | `structure` | `QOU.Mathlib.BarGradedCollapse.BarInvolution` | 6 | 1 | 1 | `lean/QOU/Mathlib/BarGradedCollapse.lean:62` |\n| `UNINST` | `structure` | `QOU.Torsion.IdempotentEndomorphism` | 6 | 1 | 1 | `lifting-and-descent/descent-eigenspaces.lean:26` |\n| `SHIM_UNIN` | `structure` | `QOU.QuToQou` | 5 | 3 | 6 | `lifting-and-descent/qu-to-qou.lean:74` |\n| `UNINST` | `structure` | `QOU.LiftingDescent.BBStratification.SpectralSequence` | 5 | 2 | 1 | `lean/QOU/LiftingDescent/BBStratification.lean:100` |\n| `UNINST` | `structure` | `QOU.Torsion.CosimplicialCrossedGroupoid` | 5 | 2 | 5 | `lean/QOU/Torsion/YekutieliTriple.lean:112` |\n| `UNINST` | `class` | `QOU.AppendixSurreals.VacuumEpsilon'` | 5 | 1 | 0 | `lean/QOU/AppendixSurreals/Conjectures.lean:410` |\n| `UNINST` | `structure` | `QOU.Archimedean.SurrealPrune.SqueezeGrading` | 5 | 1 | 0 | `lean/QOU/Archimedean/SurrealGradingPrune.lean:103` |\n| `UNINST` | `structure` | `QOU.CentralExtension.CechGerbe.TwistedCocycle` | 5 | 1 | 0 | `lean/QOU/MathlibExt/CechGerbe.lean:233` |\n| `UNINST` | `class` | `QOU.ShellCondensation.HomologicalConjecture` | 5 | 1 | 1 | `mass-endomorphism/homological-shell-condensation.lean:59` |\n| `UNINST` | `class` | `QOU.Archimedean.YekutieliStokesNormalisation` | 4 | 2 | 1 | `lean/QOU/Archimedean/yekutieli_leading_coefficient.lean:221` |\n\n---\n\n## Standalone `axiom` / `opaque` Declarations in `M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP` (Sample up to 15)\n\n- `opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.BlochSuslinRegulator` (`lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:64`)\n- `opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.VanDerVeenVolumeConjecture` (`lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:69`)\n- `opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.B1HoldsAt` (`lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:73`)\n- `axiom QOU.AppendixSurreals.B1HyperbolicRowsTheorem.b1_holds_at_row` (`lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:83`)\n- `opaque QOU.AppendixSurreals.QOU_FrobeniusPairing` (`lean/QOU/AppendixSurreals/Conjectures.lean:150`)\n- `opaque QOU.AppendixSurreals.QOU_ObservabilityNorm` (`lean/QOU/AppendixSurreals/Conjectures.lean:155`)\n- `opaque QOU.AppendixSurreals.QOU_VacuumEnergy` (`lean/QOU/AppendixSurreals/Conjectures.lean:161`)\n- `opaque QOU.BraidKnot.StrictlyFeasible` (`lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:92`)\n- `opaque QOU.BraidKnot.ExplicitCentralIdempotent.SYT` (`lean/QOU/BraidKnot/ExplicitCentralIdempotent.lean:42`)\n- `opaque QOU.BraidKnot.ExplicitCentralIdempotent.centralIdempotent` (`lean/QOU/BraidKnot/ExplicitCentralIdempotent.lean:74`)\n- `opaque QOU.BraidKnot.S5bbGeometricIndex.Manifold5` (`lean/QOU/BraidKnot/S5bbGeometricIndex.lean:24`)\n- `opaque QOU.BraidKnot.S5bbGeometricIndex.VectorField` (`lean/QOU/BraidKnot/S5bbGeometricIndex.lean:25`)\n- `opaque QOU.BraidKnot.S5bbGeometricIndex.WenzlWeights` (`lean/QOU/BraidKnot/S5bbGeometricIndex.lean:26`)\n- `opaque QOU.BraidsKnots.AtomicKnot` (`lean/QOU/BraidsKnots/LinearJSJVolume.lean:13`)\n- `opaque QOU.BraidsKnots.Vol` (`lean/QOU/BraidsKnots/LinearJSJVolume.lean:21`)\n\n## Progress Update (2026-11-28)\n- Landed `MathlibExt/MagnusChenAndAssociatorConjugation.lean` (1,399 lines) via PR #10220 (`6e0070874031`) (`6e007087403154ee30d0799178fb530be3d32fca`).\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws8-thetak-gerbes (`8b8d6ac5`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`\n- **Branch:** `claude/drain-0yxl-hochschild-complex-hkr-morita-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n\n\n## 2026-11-29 — Slice 2 merged (#10287)\nHochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).\n\nProgress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance & characteristic-free HKR landed in PR #10257 (f3c37a75eab) alongside Slice 2 (#10287, e5ece650380); remaining M7 items stay open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0yxl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel &amp; Conic SDP Duality</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0yxl--m7-mathlib4-infra-hochschild-hkr-o-gerbes-non-abel.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0yxl--m7-mathlib4-infra-hochschild-hkr-o-gerbes-non-abel.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0yxl</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:19:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-12-01T14:59:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope &#x26; Audit Metrics (<code>M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP</code>)</h2>
+<ul>
+<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Mathlib4 Target Surface:</strong> Hochschild homology/cohomology HH_* &#x26; HKR isomorphism, O^x-gerbe cohomology &#x26; spectral sequences, manifold differential k-forms / contact forms &#x26; Yekutieli non-abelian Stokes 2-holonomy, Conway surreal / Hahn / hyperreal transfer, q-Gevrey / q-Borel–Laplace / Ramis–Sauloy alien derivations, Carleman–Frechet–Shohat moment determinacy, and conic SDP strong duality under Slater / Goldman–Tucker strict complementarity</li>
+<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-a8rj</code>, <code>qou-6ers</code>, <code>qou-ghc6</code>, <code>qou-jvua</code>, <code>qou-vspi</code>, <code>qou-pan0</code>, <code>qou-7b7v</code>, <code>qou-x1rm</code>, <code>qou-yc05</code>, <code>qou-9h4t</code>, <code>hypr</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Uninstantiated / Toy Carriers:</strong> <strong>138</strong> (<code>63</code> uninstantiated <code>class</code>es, <code>71</code> uninstantiated <code>structure</code>s, <code>4</code> <code>TOY_ONLY_INSTANCE</code>) across <code>97</code> <code>.lean</code> files</li>
+<li><strong>Total <code>Prop</code> Fields:</strong> <code>271</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>328</code></li>
+<li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>3</code> <code>axiom</code>, <code>32</code> <code>opaque</code></li>
+</ul>
+<hr>
+<h2>Concrete Mathlib4 / QOU Build Plan</h2>
+<ol>
+<li><strong>Hochschild Homology $HH_\bullet$, Čech/Gerbe Cohomology &#x26; Spectral Sequences:</strong> Instantiate <code>Cover</code> &#x26; <code>Refines</code> (<code>QOU/MathlibExt/CechColimit.lean</code>, 56 combined consumers), <code>LES</code> (<code>LongExactSequence.lean</code>, 12 consumers), <code>SpectralSequencePage</code>, and $\mathcal{O}^\times$-gerbe 2-cocycle classes.</li>
+<li><strong>Manifold Differential $k$-Forms, Contact Structures &#x26; Non-Abelian 2-Stokes:</strong> Extend Mathlib's normed-space <code>DifferentialForm</code> to smooth manifolds (<code>qou-jvua</code>, <code>qou-ghc6</code>) to instantiate <code>ContactForm</code>, <code>CoreLeviFormContext</code>, and Yekutieli multiplicative-integral 2-holonomy.</li>
+<li><strong>Surreal/Hyperreal Transfer, $q$-Borel/Carleman Moment Determinacy &#x26; Conic SDP Strong Duality:</strong> Instantiate <code>SurrealField</code> (<code>AppendixSurreals/Basic.lean</code>, 29 consumers) via Mathlib <code>Hyperreal</code> (<code>hypr</code>), formalize $q$-Gevrey / Ramis–Sauloy <code>AlienDerivationSystem</code> &#x26; Stone–Weierstrass compact-support <code>StieltjesDeterminate</code>, and build finite-dimensional conic/SDP Slater duality (<code>HasFiniteLPDuality</code>, <code>StrictComplementarityPair</code>).</li>
+</ol>
+<hr>
+<h2>Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Kind</th>
+<th>Carrier (<code>class</code> / <code>structure</code>)</th>
+<th align="right">Consumers</th>
+<th align="right">Prop Flds</th>
+<th align="right">Data Flds</th>
+<th>Location (<code>folio/quantum-observable-universe/...</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.CentralExtension.CechGerbe.Cover</code></td>
+<td align="right">45</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td><code>lean/QOU/MathlibExt/CechColimit.lean:96</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.AppendixSurreals.SurrealField</code></td>
+<td align="right">29</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td><code>lean/QOU/AppendixSurreals/Basic.lean:54</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.AppendixSurreals.QCollatz</code></td>
+<td align="right">15</td>
+<td align="right">9</td>
+<td align="right">5</td>
+<td><code>lean/QOU/AppendixSurreals/QCollatz.lean:65</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Mathlib.LongExactSequence.LES</code></td>
+<td align="right">12</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Mathlib/LongExactSequence.lean:70</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.CentralExtension.CechGerbe.Cover.Refines</code></td>
+<td align="right">11</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/MathlibExt/CechColimit.lean:106</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>MvPolynomial.SubmultSeminorm</code></td>
+<td align="right">10</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Mathlib/RothAuxiliaryPolynomial.lean:460</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Machinery.CoxeterParabolic.MarkedPair</code></td>
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>lean/QOU/Machinery/HeckeTauAssignmentGroupoidFunctor.lean:128</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.MathlibExt.FrechetShohat.CarlemanDeterminacyStieltjes</code></td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/MathlibExt/FrechetShohat.lean:232</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.YekutieliObstructionData</code></td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td><code>lean/QOU/Archimedean/yekutieli_leading_coefficient.lean:90</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.AlgebraicSubstrate.LeviFormDefect</code></td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td><code>brings-surface/levi-form-defect.lean:94</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Mathlib.BarGradedCollapse.BarInvolution</code></td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Mathlib/BarGradedCollapse.lean:62</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Torsion.IdempotentEndomorphism</code></td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>lifting-and-descent/descent-eigenspaces.lean:26</code></td>
+</tr>
+<tr>
+<td><code>SHIM_UNIN</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.QuToQou</code></td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td><code>lifting-and-descent/qu-to-qou.lean:74</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.LiftingDescent.BBStratification.SpectralSequence</code></td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/LiftingDescent/BBStratification.lean:100</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Torsion.CosimplicialCrossedGroupoid</code></td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td><code>lean/QOU/Torsion/YekutieliTriple.lean:112</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.AppendixSurreals.VacuumEpsilon'</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/AppendixSurreals/Conjectures.lean:410</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.SurrealPrune.SqueezeGrading</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Archimedean/SurrealGradingPrune.lean:103</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.CentralExtension.CechGerbe.TwistedCocycle</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/MathlibExt/CechGerbe.lean:233</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.ShellCondensation.HomologicalConjecture</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>mass-endomorphism/homological-shell-condensation.lean:59</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Archimedean.YekutieliStokesNormalisation</code></td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Archimedean/yekutieli_leading_coefficient.lean:221</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Standalone <code>axiom</code> / <code>opaque</code> Declarations in <code>M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP</code> (Sample up to 15)</h2>
+<ul>
+<li><code>opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.BlochSuslinRegulator</code> (<code>lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:64</code>)</li>
+<li><code>opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.VanDerVeenVolumeConjecture</code> (<code>lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:69</code>)</li>
+<li><code>opaque QOU.AppendixSurreals.B1HyperbolicRowsTheorem.B1HoldsAt</code> (<code>lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:73</code>)</li>
+<li><code>axiom QOU.AppendixSurreals.B1HyperbolicRowsTheorem.b1_holds_at_row</code> (<code>lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean:83</code>)</li>
+<li><code>opaque QOU.AppendixSurreals.QOU_FrobeniusPairing</code> (<code>lean/QOU/AppendixSurreals/Conjectures.lean:150</code>)</li>
+<li><code>opaque QOU.AppendixSurreals.QOU_ObservabilityNorm</code> (<code>lean/QOU/AppendixSurreals/Conjectures.lean:155</code>)</li>
+<li><code>opaque QOU.AppendixSurreals.QOU_VacuumEnergy</code> (<code>lean/QOU/AppendixSurreals/Conjectures.lean:161</code>)</li>
+<li><code>opaque QOU.BraidKnot.StrictlyFeasible</code> (<code>lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:92</code>)</li>
+<li><code>opaque QOU.BraidKnot.ExplicitCentralIdempotent.SYT</code> (<code>lean/QOU/BraidKnot/ExplicitCentralIdempotent.lean:42</code>)</li>
+<li><code>opaque QOU.BraidKnot.ExplicitCentralIdempotent.centralIdempotent</code> (<code>lean/QOU/BraidKnot/ExplicitCentralIdempotent.lean:74</code>)</li>
+<li><code>opaque QOU.BraidKnot.S5bbGeometricIndex.Manifold5</code> (<code>lean/QOU/BraidKnot/S5bbGeometricIndex.lean:24</code>)</li>
+<li><code>opaque QOU.BraidKnot.S5bbGeometricIndex.VectorField</code> (<code>lean/QOU/BraidKnot/S5bbGeometricIndex.lean:25</code>)</li>
+<li><code>opaque QOU.BraidKnot.S5bbGeometricIndex.WenzlWeights</code> (<code>lean/QOU/BraidKnot/S5bbGeometricIndex.lean:26</code>)</li>
+<li><code>opaque QOU.BraidsKnots.AtomicKnot</code> (<code>lean/QOU/BraidsKnots/LinearJSJVolume.lean:13</code>)</li>
+<li><code>opaque QOU.BraidsKnots.Vol</code> (<code>lean/QOU/BraidsKnots/LinearJSJVolume.lean:21</code>)</li>
+</ul>
+<h2>Progress Update (2026-11-28)</h2>
+<ul>
+<li>Landed <code>MathlibExt/MagnusChenAndAssociatorConjugation.lean</code> (1,399 lines) via PR #10220 (<code>6e0070874031</code>) (<code>6e007087403154ee30d0799178fb530be3d32fca</code>).</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<ul>
+<li><strong>Holder:</strong> ws8-thetak-gerbes (<code>8b8d6ac5</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-0yxl-hochschild-complex-hkr-morita-20261128</code></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-11-29 — Slice 2 merged (#10287)</h2>
+<p>HochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).</p>
+<p>Progress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance &#x26; characteristic-free HKR landed in PR #10257 (f3c37a75eab) alongside Slice 2 (#10287, e5ece650380); remaining M7 items stay open.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge the shared machinery of the two Lean vacuity text-detectors (qou-rfq9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rfq9",
+  "dcterms:title": "Merge the shared machinery of the two Lean vacuity text-detectors",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-27T11:56:04Z",
+  "dcterms:modified": "2026-08-30T10:13:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rfq9--merge-the-shared-machinery-of-the-two-lean-vacuity.md"
+  },
+  "dcterms:description": "Measured 2026-08-27. Two text-level detectors now exist for the same defect\nFAMILY, built ~3 weeks apart, and I did not find the first before writing the\nsecond — a corpus-grep failure on my part (bean qou-0avp; the existing one is\nbean qou-k9yt, still at `todo`).\n\n    scripts/lean-definition-collapsed-audit.py   (2026-08-08, qou-k9yt)\n    scripts/lean-borrowed-name-audit.py          (2026-08-26, qou-0avp)\n\n## They are NOT duplicates — measured, and this is the useful part\n\n    my 19 CRITICAL flagged by the existing tool at any tier :  0 of 19\n    my 115 major flagged by the existing tool at any tier    : 21 of 115  (18%)\n    its 1 CRITICAL flagged by mine at any tier               :  0 of 1\n\nThe discriminating signals are different and find near-disjoint populations:\n\n- definition-collapsed keys on docstring-says-OPEN + proof-is-definitional.\n  Its CRITICAL count is 1 because the corpus was drained of that shape in #4741.\n- borrowed-name keys on a name invoking a MATHEMATICIAN + local-only defs +\n  cheap proof, with OVERCLAIM (docstring OVER-claims) as the mirror signal.\n\n## What IS duplicated, and should be shared\n\nThe generic machinery, written twice:\n  - the COLLAPSED signal (rfl / trivial / short simp-unfold over a same-file def)\n  - the binder-field exclusion (proof discharges via `C.field` / `h.foo` ⇒ a real\n    conditional derivation, skip). Both implementations arrived at this\n    independently and it is the same rule.\n  - docstring extraction above a decl; comment blanking; local-def resolution.\n\nProposal: factor these into one module both import, keeping the two\ndiscriminating signals as separate front-ends. Do NOT merge the front-ends —\ntheir populations barely overlap, and collapsing them would bury one tier's\nsignal in the other's ~1880/~1030 advisory noise.\n\n## The Lean-side sharpening qou-k9yt asked for now EXISTS\n\nThat bean's \"Caveat / future work\" says the advisory tier could only be sharpened\nby \"a Lean-side check (does the statement still hold with the defs made\nopaque?)\". scripts/lean/BorrowedNameKernel.lean does exactly that, via\n`Meta.isDefEq` under `forallTelescopeReducing` — 42 modules / 615 theorems / 102\ncollapses so far (docs/audits/2026-08-26-kernel-defeq-sample.witness.json).\n\nIt INDEPENDENTLY reproduced that tool's single surviving CRITICAL,\n`qInt_eq_canonical` — which on inspection is a false positive for both of us:\nits docstring says \"The two are definitionally the same object, so the\nconsolidation here is this equation — checked, not asserted\", i.e. a\ncompatibility lemma that SHOULD be `rfl`. Good calibration: defeq_collapse is a\ncandidate, never a verdict.\n\nBlocked on nothing. Whoever takes it should also decide whether qou-k9yt's\n`--strict` CRITICAL gate belongs in the (currently dispatch-only) CI.\n\n\n---\n\n## 2026-08-27 — done, and the unification CORRECTED a published count\n\nBranch `claude/lean-vacuity-detector-shared-machinery-2026-08-27`.\nShared module: `scripts/lib/lean_decl_scan.py`. Selftest:\n`scripts/lib/test_lean_decl_scan.py` (12 regression cases, all from bugs\nactually hit). Full measured delta: `scripts/lib/lean_decl_scan_delta.md`.\n\nBoth front-ends kept separate, as this bean proposed — only the substrate is\nshared (comment blanking, decl spans, docstring lookup, binder extraction,\nthe binder-field exclusion).\n\n**The headline is not the deduplication, it is what it exposed.**\n\n    lean-definition-collapsed   1 CRITICAL / 2047 adv  ->  1 CRITICAL / 2100 adv\n    lean-borrowed-name         19 CRITICAL /  115 maj  -> 25 CRITICAL /  145 maj\n\nThe borrowed-name figures 19/115, published in PR #5875 (merged), were\nUNDER-COUNTS from a real bug: a declaration body ran to the next declaration\nhead, so `end Foo` and `omit [...] in` lines were read as part of the proof.\n`:= by decide` became `by decide\\n\\nend Trefoil`, which fails every\n\"proof is short/trivial\" test. 25/145 are the corrected numbers.\n\nEvery adjudication made under the old counts stays valid — each verdict is\nabout a named declaration and none changed. Only the denominator grew. Exactly\none verdict is orphaned (`euler_machinery_misses_dt_count`, `legit`); kept and\nannotated rather than deleted.\n\nThree further defects found by measuring, not by reading:\n\n- `definition-collapsed` never blanked comments, so it scanned declarations\n  QUOTED INSIDE DOCSTRINGS. `blochWignerD_real_pos` does not exist — it is\n  quoted in a module docstring recording its own removal for being a banned\n  tautology. The detector was flagging a theorem from its obituary.\n- The same gap hid real proofs: `b3_nf_wedderburn_uniqueness` carries comments\n  between its name and its statement, so its `:= rfl` was invisible. That one\n  is already adjudicated `genuine` by the other detector — blanking recovers a\n  known true positive this detector structurally could not see.\n- The binder-field exclusion fired on ordinary dot-notation over a VALUE binder\n  (`A.choose` where `A : ℕ`). `assumption_binders` now restricts it to\n  instance brackets, Prop-ish types and the `h`-prefix convention; applying it\n  to borrowed-name moved 8 items advisory -> major.\n\nDeliberately NOT applied, and measured enough to be a real proposal: signal B\nshould read `--` comment blocks, not only `/--` docstrings.\n`b3_nf_wedderburn_uniqueness`'s prose says \"Full proof requires Wedderburn-Artin\nover R_q\" — a textbook OPEN-CLAIM — in `--` comments where signal B cannot see\nit. That would move the `definition-collapsed` CRITICAL count, the one\npublished tier this change leaves untouched, so it deserves its own decision.\n\nStill open from this bean: whether `--strict` belongs in CI. CI is\ndispatch-only here, so it would not fire on push anyway.\n\n\n## Follow-up 1 closed 2026-08-30 (PR #6168) — and its diagnosis was half wrong\n\nThe recorded follow-up said signal B should read `--` comment blocks, naming\n`b3_nf_wedderburn_uniqueness` as the miss. Implemented and measured:\n\n| change | CRITICAL | findings |\n|---|---|---|\n| baseline | 2 | 2255 |\n| comment cone only | **2** | **2255** |\n| cone + vocabulary | 3 | 2255 |\n\n**The comment cone alone is a NO-OP.** Zero findings move, zero severities\nflip, `cone_only` = 0. The second, unnamed defect is `DOC_OPEN`'s vocabulary:\nthe declaration says \"Full proof **requires** Wedderburn-Artin\" and \"The formal\nproof **needs:** Wedderburn\", and the pattern had `needs the` / `unproved` and\nnothing for `requires` (`needs the` does not match `needs:`). Jointly\nnecessary, individually insufficient.\n\nVocabulary stayed narrow on measurement: a bare `needs|requires` net matches 29\nof the 2252 advisory cones and hand-adjudicating all 29 gives **0** proof-\nabsence admissions — all ordinary prose about hypotheses. 29 FP for 0 TP.\n\n**The +1 is corroboration, not new coverage.** That declaration is already in\nthe review ledger under `proof-borrowed-name`, verdict `genuine`, `file_sha`\n`2f1fc03ae00a` still current. Borrowed-name reads the NAME against the proof;\ndefinition-collapsed reads the PROSE against the proof. Two independent signals,\none verdict, one ledger row.\n\nFollow-up 2 (`--strict` in CI) remains moot while CI is `workflow_dispatch`-only.\n\n\n\nMerged 2026-08-30 as `7123c5b47`..`26fd0bf71` (PR #6168, rebase). Post-merge on\nmain: `lean_decl_scan selftest OK (17 regression cases)`,\n`definition-collapsed audit: 3 CRITICAL, 2257 advisory` — CRITICAL is the\npublished tier and is the 2 -> 3 this PR argues for; the advisory denominator\nmoved 2252 -> 2257 from main gaining Lean files, not from this change.\n\nFollow-up 2 (`--strict` in CI) stays open and stays moot while CI is\n`workflow_dispatch`-only (`qou-gwe9`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rfq9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Merge the shared machinery of the two Lean vacuity text-detectors</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rfq9--merge-the-shared-machinery-of-the-two-lean-vacuity.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rfq9--merge-the-shared-machinery-of-the-two-lean-vacuity.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rfq9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-27T11:56:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T10:13:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-27. Two text-level detectors now exist for the same defect
+FAMILY, built ~3 weeks apart, and I did not find the first before writing the
+second — a corpus-grep failure on my part (bean qou-0avp; the existing one is
+bean qou-k9yt, still at <code>todo</code>).</p>
+<pre><code>scripts/lean-definition-collapsed-audit.py   (2026-08-08, qou-k9yt)
+scripts/lean-borrowed-name-audit.py          (2026-08-26, qou-0avp)
+</code></pre>
+<h2>They are NOT duplicates — measured, and this is the useful part</h2>
+<pre><code>my 19 CRITICAL flagged by the existing tool at any tier :  0 of 19
+my 115 major flagged by the existing tool at any tier    : 21 of 115  (18%)
+its 1 CRITICAL flagged by mine at any tier               :  0 of 1
+</code></pre>
+<p>The discriminating signals are different and find near-disjoint populations:</p>
+<ul>
+<li>definition-collapsed keys on docstring-says-OPEN + proof-is-definitional.
+Its CRITICAL count is 1 because the corpus was drained of that shape in #4741.</li>
+<li>borrowed-name keys on a name invoking a MATHEMATICIAN + local-only defs +
+cheap proof, with OVERCLAIM (docstring OVER-claims) as the mirror signal.</li>
+</ul>
+<h2>What IS duplicated, and should be shared</h2>
+<p>The generic machinery, written twice:</p>
+<ul>
+<li>the COLLAPSED signal (rfl / trivial / short simp-unfold over a same-file def)</li>
+<li>the binder-field exclusion (proof discharges via <code>C.field</code> / <code>h.foo</code> ⇒ a real
+conditional derivation, skip). Both implementations arrived at this
+independently and it is the same rule.</li>
+<li>docstring extraction above a decl; comment blanking; local-def resolution.</li>
+</ul>
+<p>Proposal: factor these into one module both import, keeping the two
+discriminating signals as separate front-ends. Do NOT merge the front-ends —
+their populations barely overlap, and collapsing them would bury one tier's
+signal in the other's ~1880/~1030 advisory noise.</p>
+<h2>The Lean-side sharpening qou-k9yt asked for now EXISTS</h2>
+<p>That bean's "Caveat / future work" says the advisory tier could only be sharpened
+by "a Lean-side check (does the statement still hold with the defs made
+opaque?)". scripts/lean/BorrowedNameKernel.lean does exactly that, via
+<code>Meta.isDefEq</code> under <code>forallTelescopeReducing</code> — 42 modules / 615 theorems / 102
+collapses so far (docs/audits/2026-08-26-kernel-defeq-sample.witness.json).</p>
+<p>It INDEPENDENTLY reproduced that tool's single surviving CRITICAL,
+<code>qInt_eq_canonical</code> — which on inspection is a false positive for both of us:
+its docstring says "The two are definitionally the same object, so the
+consolidation here is this equation — checked, not asserted", i.e. a
+compatibility lemma that SHOULD be <code>rfl</code>. Good calibration: defeq_collapse is a
+candidate, never a verdict.</p>
+<p>Blocked on nothing. Whoever takes it should also decide whether qou-k9yt's
+<code>--strict</code> CRITICAL gate belongs in the (currently dispatch-only) CI.</p>
+<hr>
+<h2>2026-08-27 — done, and the unification CORRECTED a published count</h2>
+<p>Branch <code>claude/lean-vacuity-detector-shared-machinery-2026-08-27</code>.
+Shared module: <code>scripts/lib/lean_decl_scan.py</code>. Selftest:
+<code>scripts/lib/test_lean_decl_scan.py</code> (12 regression cases, all from bugs
+actually hit). Full measured delta: <code>scripts/lib/lean_decl_scan_delta.md</code>.</p>
+<p>Both front-ends kept separate, as this bean proposed — only the substrate is
+shared (comment blanking, decl spans, docstring lookup, binder extraction,
+the binder-field exclusion).</p>
+<p><strong>The headline is not the deduplication, it is what it exposed.</strong></p>
+<pre><code>lean-definition-collapsed   1 CRITICAL / 2047 adv  ->  1 CRITICAL / 2100 adv
+lean-borrowed-name         19 CRITICAL /  115 maj  -> 25 CRITICAL /  145 maj
+</code></pre>
+<p>The borrowed-name figures 19/115, published in PR #5875 (merged), were
+UNDER-COUNTS from a real bug: a declaration body ran to the next declaration
+head, so <code>end Foo</code> and <code>omit [...] in</code> lines were read as part of the proof.
+<code>:= by decide</code> became <code>by decide\n\nend Trefoil</code>, which fails every
+"proof is short/trivial" test. 25/145 are the corrected numbers.</p>
+<p>Every adjudication made under the old counts stays valid — each verdict is
+about a named declaration and none changed. Only the denominator grew. Exactly
+one verdict is orphaned (<code>euler_machinery_misses_dt_count</code>, <code>legit</code>); kept and
+annotated rather than deleted.</p>
+<p>Three further defects found by measuring, not by reading:</p>
+<ul>
+<li><code>definition-collapsed</code> never blanked comments, so it scanned declarations
+QUOTED INSIDE DOCSTRINGS. <code>blochWignerD_real_pos</code> does not exist — it is
+quoted in a module docstring recording its own removal for being a banned
+tautology. The detector was flagging a theorem from its obituary.</li>
+<li>The same gap hid real proofs: <code>b3_nf_wedderburn_uniqueness</code> carries comments
+between its name and its statement, so its <code>:= rfl</code> was invisible. That one
+is already adjudicated <code>genuine</code> by the other detector — blanking recovers a
+known true positive this detector structurally could not see.</li>
+<li>The binder-field exclusion fired on ordinary dot-notation over a VALUE binder
+(<code>A.choose</code> where <code>A : ℕ</code>). <code>assumption_binders</code> now restricts it to
+instance brackets, Prop-ish types and the <code>h</code>-prefix convention; applying it
+to borrowed-name moved 8 items advisory -> major.</li>
+</ul>
+<p>Deliberately NOT applied, and measured enough to be a real proposal: signal B
+should read <code>--</code> comment blocks, not only <code>/--</code> docstrings.
+<code>b3_nf_wedderburn_uniqueness</code>'s prose says "Full proof requires Wedderburn-Artin
+over R_q" — a textbook OPEN-CLAIM — in <code>--</code> comments where signal B cannot see
+it. That would move the <code>definition-collapsed</code> CRITICAL count, the one
+published tier this change leaves untouched, so it deserves its own decision.</p>
+<p>Still open from this bean: whether <code>--strict</code> belongs in CI. CI is
+dispatch-only here, so it would not fire on push anyway.</p>
+<h2>Follow-up 1 closed 2026-08-30 (PR #6168) — and its diagnosis was half wrong</h2>
+<p>The recorded follow-up said signal B should read <code>--</code> comment blocks, naming
+<code>b3_nf_wedderburn_uniqueness</code> as the miss. Implemented and measured:</p>
+<table>
+<thead>
+<tr>
+<th>change</th>
+<th>CRITICAL</th>
+<th>findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline</td>
+<td>2</td>
+<td>2255</td>
+</tr>
+<tr>
+<td>comment cone only</td>
+<td><strong>2</strong></td>
+<td><strong>2255</strong></td>
+</tr>
+<tr>
+<td>cone + vocabulary</td>
+<td>3</td>
+<td>2255</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The comment cone alone is a NO-OP.</strong> Zero findings move, zero severities
+flip, <code>cone_only</code> = 0. The second, unnamed defect is <code>DOC_OPEN</code>'s vocabulary:
+the declaration says "Full proof <strong>requires</strong> Wedderburn-Artin" and "The formal
+proof <strong>needs:</strong> Wedderburn", and the pattern had <code>needs the</code> / <code>unproved</code> and
+nothing for <code>requires</code> (<code>needs the</code> does not match <code>needs:</code>). Jointly
+necessary, individually insufficient.</p>
+<p>Vocabulary stayed narrow on measurement: a bare <code>needs|requires</code> net matches 29
+of the 2252 advisory cones and hand-adjudicating all 29 gives <strong>0</strong> proof-
+absence admissions — all ordinary prose about hypotheses. 29 FP for 0 TP.</p>
+<p><strong>The +1 is corroboration, not new coverage.</strong> That declaration is already in
+the review ledger under <code>proof-borrowed-name</code>, verdict <code>genuine</code>, <code>file_sha</code>
+<code>2f1fc03ae00a</code> still current. Borrowed-name reads the NAME against the proof;
+definition-collapsed reads the PROSE against the proof. Two independent signals,
+one verdict, one ledger row.</p>
+<p>Follow-up 2 (<code>--strict</code> in CI) remains moot while CI is <code>workflow_dispatch</code>-only.</p>
+<p>Merged 2026-08-30 as <code>7123c5b47</code>..<code>26fd0bf71</code> (PR #6168, rebase). Post-merge on
+main: <code>lean_decl_scan selftest OK (17 regression cases)</code>,
+<code>definition-collapsed audit: 3 CRITICAL, 2257 advisory</code> — CRITICAL is the
+published tier and is the 2 -> 3 this PR argues for; the advisory denominator
+moved 2252 -> 2257 from main gaining Lean files, not from this change.</p>
+<p>Follow-up 2 (<code>--strict</code> in CI) stays open and stays moot while CI is
+<code>workflow_dispatch</code>-only (<code>qou-gwe9</code>).</p>
+
+</section>
+</body>
+</html>

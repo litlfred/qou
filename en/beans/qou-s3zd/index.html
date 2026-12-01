@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuity gate is RED on main: 4 candidates lack a fresh agent verdict (qou-s3zd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s3zd",
+  "dcterms:title": "Vacuity gate is RED on main: 4 candidates lack a fresh agent verdict",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T10:04:11Z",
+  "dcterms:modified": "2026-08-30T12:44:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3zd--vacuity-gate-is-red-on-main-4-candidates-lack-a-fr.md"
+  },
+  "dcterms:description": "## Measured on main, 2026-08-30\n\n    bun run content/pipeline/lean-vacuity-axiom-audit.ts \\\n      --check-ledger docs/audits/lean-vacuity-review-ledger.json\n    -> EXIT 1\n\n    ✗ agent-inspection gate: 4 candidate(s) lack a fresh agent verdict\n\n| candidate | category | whose |\n|---|---|---|\n| `ConditionalClasses.lean:244` `QOU.AlgebraicSubstrate.BlowupYekutieli` | `proof-carrier-inhabited-by-probe` | **mine** (#6161 staled it) |\n| `root-of-unity-truncation.lean:31` `RootOfUnityTruncationContext` | `proof-dependent-conjecture-not-conditional` | not mine |\n| `magic-A-binding-formula.lean:107` `MagicABindingFormula` | same | not mine |\n| `phi-q-aj-machinery-identification.lean:167` `QuantumAPolynomial` | same | not mine |\n\nThe last three are seeded `needs-agent` by a fresh `--review-ledger` — new\ncandidates from someone else's change, in files this session never touched.\n\n## NOTE THE FLAG TAKES A PATH\n\n`--check-ledger` requires its argument. Run bare, `checkLedger` is `undefined`,\nthe `if (reviewLedger || checkLedger)` block at line 2943 is skipped entirely,\nand the process **exits 0 having never run the gate** — with no gate line in\nthe output at all. That is how `qou-jr5r` (scrapped) came to report a\nnon-existent detector gap. A passing run prints\n`✓ agent-inspection gate: all N candidate(s) carry a fresh agent verdict`;\nif that line is absent, the gate did not run.\n\n## What each needs\n\n- **BlowupYekutieli** — re-adjudication by me. The carrier is unchanged and\n  still vacuous (`∃ r, 0 ≤ r ∧ r ≤ 1 + T`); only the file sha moved, via the\n  `CriticalExponent` de-boxing in #6161. Its stored `agent_note` additionally\n  repeats the *\"its conjecture block does not exist\"* claim that `qou-88nf`\n  corrects — the block is live at `lifting-and-descent/`, labelled `prop:`\n  rather than `conj:` — so the note needs rewriting, not just the sha.\n- **The other three** — an agent has to read each declaration and its `.md` to\n  decide whether the prose really claims a conditionality the signature does\n  not carry. Not doable as a side effect of an unrelated branch.\n\n## Ledger-shrink note for whoever does this\n\nA `--review-ledger` run on the current tree takes the ledger 385 -> 383.\nAll 5 deletions are the legitimate \"declaration is genuinely gone\" case:\n`QAubinLions`, `NSCounterexample` and `RegularityBreakdown` in\n`ConditionalClasses.lean` are no longer vacuous after the `qou-rq9n`\nre-encodings and so are no longer candidates, and two more\n(`q_ns_wellposedness`, `traceInner_nonneg_of_posSemidef`) were fixed by\nsiblings. Verified by diffing the entry SETS, not by the count — per\n`qou-rep6` / PR #6162, say so in the commit message when landing it.\n\n## RESOLVED — all 4 adjudicated, gate green (PR #6177, merged)\n\n    ✓ agent-inspection gate: all 174 candidate(s) carry a fresh agent verdict.\n    EXIT 0\n\nVerified on `main` itself after the merge, not only on the branch.\n\nAll three `proof-dependent-conjecture-not-conditional` hits share one shape —\nthe `.md` banner names an upstream `conj:` and the Lean binds a local context\nclass instead — so the shape separates nothing. What separates them is whether\nthe dependency is auditable ANYWHERE, measured by BFS over every `uses[]` edge\nin `content/`:\n\n| candidate | path to the named `conj:` | verdict |\n|---|---|---|\n| `phi-q-aj` `QuantumAPolynomial` | **direct `uses[]` edge** | legit |\n| `root-of-unity-truncation` `RootOfUnityTruncationContext` | 2 hops via `prop:vorticity-lower-bound` | legit |\n| `magic-A-binding-formula` `MagicABindingFormula` | **unreachable within 4 hops** | **genuine** |\n| `ConditionalClasses` `BlowupYekutieli` | n/a — still vacuous | **genuine** |\n\n**The acquittal worth recording.** `root-of-unity-truncation` may NOT list the\nconjecture directly: `uses[]` carries immediate neighbours only and\n`prune-transitive-deps.ts` enforces it, so adding `conj:q-aubin-lions` beside\n`prop:vorticity-lower-bound` is exactly the transitive redundancy that tool\nstrips. §3b-cond item 4 and the immediate-neighbours rule genuinely conflict\nthere and the graph convention wins. Its Lean is honestly conditional in\nsubstance too: the context class is content-bearing, has no instance, and the\nresult derives the conjunction rather than projecting its own conclusion.\n\n**The true positive.** `magic-A-binding-formula`'s banner claims conditionality\non `conj:magic-numbers-bring`, and the claim exists in one prose sentence and\nnowhere else — the Lean never mentions `MagicNumbersBring` (zero occurrences),\n`uses[]` does not carry it, no path reaches it. Left `genuine` rather than\nfixed: adding the edge or correcting the banner is a content decision, not gate\nmaintenance.\n\n**`BlowupYekutieli`** re-adjudicated `genuine`, note corrected in place. The\ncarrier is unchanged and still vacuous; only the sha moved, via the\n`CriticalExponent` de-boxing in #6161. Its previous note's *\"its conjecture\nblock does not exist\"* is retracted — true of the label, false of the corpus\n(`qou-88nf`).\n\n## Ledger accounting\n\n385 -> 383. All 5 deletions are the sanctioned \"declaration is genuinely gone\"\ncase, verified by diffing entry SETS rather than counts: three are carriers\nre-encoded under `qou-rq9n` (no longer vacuous, so no longer candidates), two\nwere fixed by siblings. `scripts/precommit-ledger-shrink-warn.sh --check` exits\n1 on it as designed; stated in the merge commit per its instruction.\n\n## Follow-ups left open\n\n1. `magic-A-binding-formula` — add the `uses[]` edge or correct the banner.\n   Needs an author's call on which is true.\n2. Teach the criterion to check `uses[]` reachability before flagging a\n   block-level prose claim. On this sweep that turns 3 hits into 1, and the 1\n   is the true positive.\n\n## Follow-up 2026-08-30: three edges landed, and one of my own verdicts was WRONG\n\nAsked to read each of the four banners and land whichever held up. Three did.\nThe fourth was a false positive **produced by my own depth bound**, and the\nverdict I had written against it stated something I had not measured.\n\n### `root-of-unity-truncation` — RETRACTED, was `genuine`, is `legit`\n\nI recorded that `conj:regularity-breakdown` is *\"UNREACHABLE at any depth\"*.\nIt is reachable at depth **6**:\n\n    prop:root-of-unity-truncation -> prop:vorticity-lower-bound\n      -> conj:q-aubin-lions -> conj:ns-counterexample\n      -> prop:universality -> conj:critical-exponent\n      -> conj:regularity-breakdown\n\n`USES_REACH_MAX_DEPTH` was 5. One hop short. I asserted \"at any depth\" from a\nsearch that had looked five deep — the same error class as the `--check-ledger`\nfalse finding earlier the same day (`qou-jr5r`): an absence measured under a\nbound, reported as an absence simpliciter. The block records its dependency\ncorrectly and always did.\n\n### The bound was defended on a premise that is false here\n\nThe argument for bounding was that an unbounded walk over a large graph would\nconnect almost anything to anything. Measured: the `uses[]` graph is **3606\nblocks joined by 4912 edges** — barely more than one edge per block — and the\ntransitive closures of the four blocks in question are **164, 110, 11 and 1**.\nA reading order is not a mesh.\n\nUnbounded is also the correct semantics: the question is \"would a direct edge\nbe redundant?\", and `prune-transitive-deps.ts` strips a redundant edge at ANY\ndepth, so any bound makes the checker disagree with the tool whose rule it\nenforces. Now unbounded; termination is by `seen`, not by a counter. The test\nthat pinned the bound asserted the wrong thing and now asserts the opposite.\n\n### The three that held up — edges added\n\nEach has a `.md` banner naming the conjecture AND a Lean theorem binding the\ncarrier, with the label unreachable in `uses[]` at **any** depth:\n\n| block | edge added | Lean evidence |\n|---|---|---|\n| `hecke-1d-irrep-closed-form-character` | `conj:borromean-quark` | `:305` binds `[inst : BorromeanQuark]` |\n| `wigner-coefficient-derivation` | `conj:q-integer-mass-formula` | `wigner_coefficient_conditional :81` |\n| `shell-structure-eigenvalues` | `conj:borromean-quark` | `shell_eigenvalues_conditional :174` |\n\n### Verification, including the part that matters\n\nThe criterion now reports **0**, which is indistinguishable from a broken\nchecker — so it was fault-injected rather than trusted: removing the\n`shell-structure` edge brings the hit back verbatim, restoring it clears.\n\n- `bun test` 16 pass / 0 fail\n- `run-validate` exit 0 (14 pre-existing issues, none from this change)\n- agent-inspection gate exit 0, `✓ all 171 candidate(s) carry a fresh verdict`\n- ledger 384 -> 380: all four entries removed because none is a candidate any\n  more — three fixed, one never a defect."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-s3zd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Vacuity gate is RED on main: 4 candidates lack a fresh agent verdict</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3zd--vacuity-gate-is-red-on-main-4-candidates-lack-a-fr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s3zd--vacuity-gate-is-red-on-main-4-candidates-lack-a-fr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-s3zd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T10:04:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T12:44:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured on main, 2026-08-30</h2>
+<pre><code>bun run content/pipeline/lean-vacuity-axiom-audit.ts \
+  --check-ledger docs/audits/lean-vacuity-review-ledger.json
+-> EXIT 1
+
+✗ agent-inspection gate: 4 candidate(s) lack a fresh agent verdict
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>category</th>
+<th>whose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ConditionalClasses.lean:244</code> <code>QOU.AlgebraicSubstrate.BlowupYekutieli</code></td>
+<td><code>proof-carrier-inhabited-by-probe</code></td>
+<td><strong>mine</strong> (#6161 staled it)</td>
+</tr>
+<tr>
+<td><code>root-of-unity-truncation.lean:31</code> <code>RootOfUnityTruncationContext</code></td>
+<td><code>proof-dependent-conjecture-not-conditional</code></td>
+<td>not mine</td>
+</tr>
+<tr>
+<td><code>magic-A-binding-formula.lean:107</code> <code>MagicABindingFormula</code></td>
+<td>same</td>
+<td>not mine</td>
+</tr>
+<tr>
+<td><code>phi-q-aj-machinery-identification.lean:167</code> <code>QuantumAPolynomial</code></td>
+<td>same</td>
+<td>not mine</td>
+</tr>
+</tbody>
+</table>
+<p>The last three are seeded <code>needs-agent</code> by a fresh <code>--review-ledger</code> — new
+candidates from someone else's change, in files this session never touched.</p>
+<h2>NOTE THE FLAG TAKES A PATH</h2>
+<p><code>--check-ledger</code> requires its argument. Run bare, <code>checkLedger</code> is <code>undefined</code>,
+the <code>if (reviewLedger || checkLedger)</code> block at line 2943 is skipped entirely,
+and the process <strong>exits 0 having never run the gate</strong> — with no gate line in
+the output at all. That is how <code>qou-jr5r</code> (scrapped) came to report a
+non-existent detector gap. A passing run prints
+<code>✓ agent-inspection gate: all N candidate(s) carry a fresh agent verdict</code>;
+if that line is absent, the gate did not run.</p>
+<h2>What each needs</h2>
+<ul>
+<li><strong>BlowupYekutieli</strong> — re-adjudication by me. The carrier is unchanged and
+still vacuous (<code>∃ r, 0 ≤ r ∧ r ≤ 1 + T</code>); only the file sha moved, via the
+<code>CriticalExponent</code> de-boxing in #6161. Its stored <code>agent_note</code> additionally
+repeats the <em>"its conjecture block does not exist"</em> claim that <code>qou-88nf</code>
+corrects — the block is live at <code>lifting-and-descent/</code>, labelled <code>prop:</code>
+rather than <code>conj:</code> — so the note needs rewriting, not just the sha.</li>
+<li><strong>The other three</strong> — an agent has to read each declaration and its <code>.md</code> to
+decide whether the prose really claims a conditionality the signature does
+not carry. Not doable as a side effect of an unrelated branch.</li>
+</ul>
+<h2>Ledger-shrink note for whoever does this</h2>
+<p>A <code>--review-ledger</code> run on the current tree takes the ledger 385 -> 383.
+All 5 deletions are the legitimate "declaration is genuinely gone" case:
+<code>QAubinLions</code>, <code>NSCounterexample</code> and <code>RegularityBreakdown</code> in
+<code>ConditionalClasses.lean</code> are no longer vacuous after the <code>qou-rq9n</code>
+re-encodings and so are no longer candidates, and two more
+(<code>q_ns_wellposedness</code>, <code>traceInner_nonneg_of_posSemidef</code>) were fixed by
+siblings. Verified by diffing the entry SETS, not by the count — per
+<code>qou-rep6</code> / PR #6162, say so in the commit message when landing it.</p>
+<h2>RESOLVED — all 4 adjudicated, gate green (PR #6177, merged)</h2>
+<pre><code>✓ agent-inspection gate: all 174 candidate(s) carry a fresh agent verdict.
+EXIT 0
+</code></pre>
+<p>Verified on <code>main</code> itself after the merge, not only on the branch.</p>
+<p>All three <code>proof-dependent-conjecture-not-conditional</code> hits share one shape —
+the <code>.md</code> banner names an upstream <code>conj:</code> and the Lean binds a local context
+class instead — so the shape separates nothing. What separates them is whether
+the dependency is auditable ANYWHERE, measured by BFS over every <code>uses[]</code> edge
+in <code>content/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>path to the named <code>conj:</code></th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phi-q-aj</code> <code>QuantumAPolynomial</code></td>
+<td><strong>direct <code>uses[]</code> edge</strong></td>
+<td>legit</td>
+</tr>
+<tr>
+<td><code>root-of-unity-truncation</code> <code>RootOfUnityTruncationContext</code></td>
+<td>2 hops via <code>prop:vorticity-lower-bound</code></td>
+<td>legit</td>
+</tr>
+<tr>
+<td><code>magic-A-binding-formula</code> <code>MagicABindingFormula</code></td>
+<td><strong>unreachable within 4 hops</strong></td>
+<td><strong>genuine</strong></td>
+</tr>
+<tr>
+<td><code>ConditionalClasses</code> <code>BlowupYekutieli</code></td>
+<td>n/a — still vacuous</td>
+<td><strong>genuine</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The acquittal worth recording.</strong> <code>root-of-unity-truncation</code> may NOT list the
+conjecture directly: <code>uses[]</code> carries immediate neighbours only and
+<code>prune-transitive-deps.ts</code> enforces it, so adding <code>conj:q-aubin-lions</code> beside
+<code>prop:vorticity-lower-bound</code> is exactly the transitive redundancy that tool
+strips. §3b-cond item 4 and the immediate-neighbours rule genuinely conflict
+there and the graph convention wins. Its Lean is honestly conditional in
+substance too: the context class is content-bearing, has no instance, and the
+result derives the conjunction rather than projecting its own conclusion.</p>
+<p><strong>The true positive.</strong> <code>magic-A-binding-formula</code>'s banner claims conditionality
+on <code>conj:magic-numbers-bring</code>, and the claim exists in one prose sentence and
+nowhere else — the Lean never mentions <code>MagicNumbersBring</code> (zero occurrences),
+<code>uses[]</code> does not carry it, no path reaches it. Left <code>genuine</code> rather than
+fixed: adding the edge or correcting the banner is a content decision, not gate
+maintenance.</p>
+<p><strong><code>BlowupYekutieli</code></strong> re-adjudicated <code>genuine</code>, note corrected in place. The
+carrier is unchanged and still vacuous; only the sha moved, via the
+<code>CriticalExponent</code> de-boxing in #6161. Its previous note's <em>"its conjecture
+block does not exist"</em> is retracted — true of the label, false of the corpus
+(<code>qou-88nf</code>).</p>
+<h2>Ledger accounting</h2>
+<p>385 -> 383. All 5 deletions are the sanctioned "declaration is genuinely gone"
+case, verified by diffing entry SETS rather than counts: three are carriers
+re-encoded under <code>qou-rq9n</code> (no longer vacuous, so no longer candidates), two
+were fixed by siblings. <code>scripts/precommit-ledger-shrink-warn.sh --check</code> exits
+1 on it as designed; stated in the merge commit per its instruction.</p>
+<h2>Follow-ups left open</h2>
+<ol>
+<li><code>magic-A-binding-formula</code> — add the <code>uses[]</code> edge or correct the banner.
+Needs an author's call on which is true.</li>
+<li>Teach the criterion to check <code>uses[]</code> reachability before flagging a
+block-level prose claim. On this sweep that turns 3 hits into 1, and the 1
+is the true positive.</li>
+</ol>
+<h2>Follow-up 2026-08-30: three edges landed, and one of my own verdicts was WRONG</h2>
+<p>Asked to read each of the four banners and land whichever held up. Three did.
+The fourth was a false positive <strong>produced by my own depth bound</strong>, and the
+verdict I had written against it stated something I had not measured.</p>
+<h3><code>root-of-unity-truncation</code> — RETRACTED, was <code>genuine</code>, is <code>legit</code></h3>
+<p>I recorded that <code>conj:regularity-breakdown</code> is <em>"UNREACHABLE at any depth"</em>.
+It is reachable at depth <strong>6</strong>:</p>
+<pre><code>prop:root-of-unity-truncation -> prop:vorticity-lower-bound
+  -> conj:q-aubin-lions -> conj:ns-counterexample
+  -> prop:universality -> conj:critical-exponent
+  -> conj:regularity-breakdown
+</code></pre>
+<p><code>USES_REACH_MAX_DEPTH</code> was 5. One hop short. I asserted "at any depth" from a
+search that had looked five deep — the same error class as the <code>--check-ledger</code>
+false finding earlier the same day (<code>qou-jr5r</code>): an absence measured under a
+bound, reported as an absence simpliciter. The block records its dependency
+correctly and always did.</p>
+<h3>The bound was defended on a premise that is false here</h3>
+<p>The argument for bounding was that an unbounded walk over a large graph would
+connect almost anything to anything. Measured: the <code>uses[]</code> graph is <strong>3606
+blocks joined by 4912 edges</strong> — barely more than one edge per block — and the
+transitive closures of the four blocks in question are <strong>164, 110, 11 and 1</strong>.
+A reading order is not a mesh.</p>
+<p>Unbounded is also the correct semantics: the question is "would a direct edge
+be redundant?", and <code>prune-transitive-deps.ts</code> strips a redundant edge at ANY
+depth, so any bound makes the checker disagree with the tool whose rule it
+enforces. Now unbounded; termination is by <code>seen</code>, not by a counter. The test
+that pinned the bound asserted the wrong thing and now asserts the opposite.</p>
+<h3>The three that held up — edges added</h3>
+<p>Each has a <code>.md</code> banner naming the conjecture AND a Lean theorem binding the
+carrier, with the label unreachable in <code>uses[]</code> at <strong>any</strong> depth:</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>edge added</th>
+<th>Lean evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hecke-1d-irrep-closed-form-character</code></td>
+<td><code>conj:borromean-quark</code></td>
+<td><code>:305</code> binds <code>[inst : BorromeanQuark]</code></td>
+</tr>
+<tr>
+<td><code>wigner-coefficient-derivation</code></td>
+<td><code>conj:q-integer-mass-formula</code></td>
+<td><code>wigner_coefficient_conditional :81</code></td>
+</tr>
+<tr>
+<td><code>shell-structure-eigenvalues</code></td>
+<td><code>conj:borromean-quark</code></td>
+<td><code>shell_eigenvalues_conditional :174</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Verification, including the part that matters</h3>
+<p>The criterion now reports <strong>0</strong>, which is indistinguishable from a broken
+checker — so it was fault-injected rather than trusted: removing the
+<code>shell-structure</code> edge brings the hit back verbatim, restoring it clears.</p>
+<ul>
+<li><code>bun test</code> 16 pass / 0 fail</li>
+<li><code>run-validate</code> exit 0 (14 pre-existing issues, none from this change)</li>
+<li>agent-inspection gate exit 0, <code>✓ all 171 candidate(s) carry a fresh verdict</code></li>
+<li>ledger 384 -> 380: all four entries removed because none is a candidate any
+more — three fixed, one never a defect.</li>
+</ul>
+
+</section>
+</body>
+</html>

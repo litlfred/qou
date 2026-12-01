@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate (qou-7zob)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7zob",
+  "dcterms:title": "NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T03:11:32Z",
+  "dcterms:modified": "2026-11-22T21:54:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7zob--nn-sector-open-the-ellspace-index-a-flavour-only-i.md"
+  },
+  "dcterms:description": "Branch: claude/anchor-followups-2026-08-08. Opened by owner directive after\nqou-kj4v landed. This is the ONLY remaining lever on the NN sector.\n\n## Why this is forced, not optional\n\nqou-kj4v derived that the two-nucleon interface is selected by the isospin\nlabel T, not by a crossing count, and Lean-proved that under convention D the\nsinglet always binds harder (mu- < mu+ for every q, since\n2z - h = (q^4+1)/(q(q^2+1)) > 0). Sign correct, no fit.\n\nBut it ALSO proved the ceiling. In S-wave, Pauli LOCKS spin to isospin: space\nsymmetric => spin and isospin symmetry opposite, so S=1 <=> T=0 and S=0 <=> T=1.\nA Pauli-consistent interface therefore carries a projector in EACH SU(2), and\n\n    mu(3S1) = mu+^spin * mu-^iso  =  mu-^spin * mu+^iso  =  mu(1S0)\n\nEXACTLY degenerate, because multiplication commutes. So:\n\n  A FLAVOUR-ONLY INTERFACE CANNOT SPLIT 3S1 FROM 1S0 AT ALL, WHATEVER THE\n  FUNCTIONAL. This is not a magnitude problem to be tuned away; it is a\n  degeneracy theorem about the whole class.\n\nIn the Standard Model that splitting is the TENSOR force (3S1-3D1 mixing), a\nspin-SPACE coupling. The Hecke interface has ONE index -- the strand -- and no\nspace index to carry it. That is the gap.\n\n## What exists, and what does not\n\nThe corpus has an ell in exactly two places, NEITHER connected to the interface:\n\n  content/.../knots-particles-confinement/shell-transition-knot.md:20\n      HO levels ell = N, N-2, ... with the j = ell +/- 1/2 split. Shell model\n      IMPORTED as structure, not derived from the trace.\n  content/.../predicted-spectra/skein-coulomb-enhancement.md:41\n      a partial-wave sum over ell inside a scattering amplitude.\n\nMISSING and not cheap: there is NO map from strand position to orbital angular\nmomentum anywhere in the corpus. sigma_i is indexed by strand position; ell is a\nrepresentation label of spatial rotations. Nothing currently connects them.\n\n## Acceptance / falsifier\n\nA candidate space index must, at minimum:\n  1. break the mu(3S1) = mu(1S0) degeneracy above -- state HOW, not that it\n     might;\n  2. do it WITHOUT a fitted parameter (this bean exists because the m_*\n     multiplicity route was refuted for being content-keyed; do not replace one\n     fit with another);\n  3. be derived from the braid/trace structure, not imported from the shell\n     model -- importing HO levels and reading off ell would be assuming the\n     answer, the same error `decuplet_forces_three` makes for N=3;\n  4. leave the qou-kj4v sign result intact (singlet binds harder for every q).\n\nFalsifier for the whole programme: exhibit a two-nucleon observable that\nrequires L and show the Hecke interface provably cannot carry it -- that would\nclose the NN sector as scope-(b) rather than leaving it open.\n\n## Do NOT\n\n- Do not tune m_pp/m_pn/m_nn. Refuted in qou-kj4v: they are content-keyed and\n  the two pn channels share content.\n- Do not reach for N=3 / the eightfold way. Corpus-swept 2026-08-09: no forcing\n  argument exists (RowCapObstruction.lean:66, qou-8pl3:78,\n  pgl3-higher-teichmuller §2a answers the knot-complement route \"NO\" -- rank-1\n  holonomy REINFORCES dim V = 2). NN channels are 2(x)2 = 3+1, entirely at N=2,\n  and do not need it.\n\nFull write-up:\n  docs/audits/2026-08-09-two-nucleon-channels-isospin-not-crossing-count.md\n  (section 4 = the degeneracy theorem; section 6b = the ell addresses)\nLean: QOU/QBeta/InterfaceScalar.lean, sections IsospinOrdering + ChannelSelection.\n\n## Round 54 Progress (PR #8198)\n- [x] Added `additive_separable_interface_degenerate`, `coupled_spin_space_splitting_identity`, and `coupled_spin_space_splitting_of_singlet_zero` to `folio/quantum-observable-universe/lean/QOU/QBeta/InterfaceScalar.lean` (`0 sorry`, `0` vacuity hits).\n- [x] Verified 80-dps separable degeneracy and spin–space tensor coupling splitting in `computations/probes/boxcontent_ward_nv_interface_binding_probe.py` (`computations/probes/boxcontent-ward-nv-interface-binding.witness.json`).\n- [ ] Await CI verification and Merge Manager merge of PR #8198 (`1f80984f96ba3e6334bf43a2df76dd82a90eba3e`).\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7zob/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7zob--nn-sector-open-the-ellspace-index-a-flavour-only-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7zob--nn-sector-open-the-ellspace-index-a-flavour-only-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7zob</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T03:11:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:54:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch: claude/anchor-followups-2026-08-08. Opened by owner directive after
+qou-kj4v landed. This is the ONLY remaining lever on the NN sector.</p>
+<h2>Why this is forced, not optional</h2>
+<p>qou-kj4v derived that the two-nucleon interface is selected by the isospin
+label T, not by a crossing count, and Lean-proved that under convention D the
+singlet always binds harder (mu- &#x3C; mu+ for every q, since
+2z - h = (q^4+1)/(q(q^2+1)) > 0). Sign correct, no fit.</p>
+<p>But it ALSO proved the ceiling. In S-wave, Pauli LOCKS spin to isospin: space
+symmetric => spin and isospin symmetry opposite, so S=1 &#x3C;=> T=0 and S=0 &#x3C;=> T=1.
+A Pauli-consistent interface therefore carries a projector in EACH SU(2), and</p>
+<pre><code>mu(3S1) = mu+^spin * mu-^iso  =  mu-^spin * mu+^iso  =  mu(1S0)
+</code></pre>
+<p>EXACTLY degenerate, because multiplication commutes. So:</p>
+<p>A FLAVOUR-ONLY INTERFACE CANNOT SPLIT 3S1 FROM 1S0 AT ALL, WHATEVER THE
+FUNCTIONAL. This is not a magnitude problem to be tuned away; it is a
+degeneracy theorem about the whole class.</p>
+<p>In the Standard Model that splitting is the TENSOR force (3S1-3D1 mixing), a
+spin-SPACE coupling. The Hecke interface has ONE index -- the strand -- and no
+space index to carry it. That is the gap.</p>
+<h2>What exists, and what does not</h2>
+<p>The corpus has an ell in exactly two places, NEITHER connected to the interface:</p>
+<p>content/.../knots-particles-confinement/shell-transition-knot.md:20
+HO levels ell = N, N-2, ... with the j = ell +/- 1/2 split. Shell model
+IMPORTED as structure, not derived from the trace.
+content/.../predicted-spectra/skein-coulomb-enhancement.md:41
+a partial-wave sum over ell inside a scattering amplitude.</p>
+<p>MISSING and not cheap: there is NO map from strand position to orbital angular
+momentum anywhere in the corpus. sigma_i is indexed by strand position; ell is a
+representation label of spatial rotations. Nothing currently connects them.</p>
+<h2>Acceptance / falsifier</h2>
+<p>A candidate space index must, at minimum:</p>
+<ol>
+<li>break the mu(3S1) = mu(1S0) degeneracy above -- state HOW, not that it
+might;</li>
+<li>do it WITHOUT a fitted parameter (this bean exists because the m_*
+multiplicity route was refuted for being content-keyed; do not replace one
+fit with another);</li>
+<li>be derived from the braid/trace structure, not imported from the shell
+model -- importing HO levels and reading off ell would be assuming the
+answer, the same error <code>decuplet_forces_three</code> makes for N=3;</li>
+<li>leave the qou-kj4v sign result intact (singlet binds harder for every q).</li>
+</ol>
+<p>Falsifier for the whole programme: exhibit a two-nucleon observable that
+requires L and show the Hecke interface provably cannot carry it -- that would
+close the NN sector as scope-(b) rather than leaving it open.</p>
+<h2>Do NOT</h2>
+<ul>
+<li>Do not tune m_pp/m_pn/m_nn. Refuted in qou-kj4v: they are content-keyed and
+the two pn channels share content.</li>
+<li>Do not reach for N=3 / the eightfold way. Corpus-swept 2026-08-09: no forcing
+argument exists (RowCapObstruction.lean:66, qou-8pl3:78,
+pgl3-higher-teichmuller §2a answers the knot-complement route "NO" -- rank-1
+holonomy REINFORCES dim V = 2). NN channels are 2(x)2 = 3+1, entirely at N=2,
+and do not need it.</li>
+</ul>
+<p>Full write-up:
+docs/audits/2026-08-09-two-nucleon-channels-isospin-not-crossing-count.md
+(section 4 = the degeneracy theorem; section 6b = the ell addresses)
+Lean: QOU/QBeta/InterfaceScalar.lean, sections IsospinOrdering + ChannelSelection.</p>
+<h2>Round 54 Progress (PR #8198)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>additive_separable_interface_degenerate</code>, <code>coupled_spin_space_splitting_identity</code>, and <code>coupled_spin_space_splitting_of_singlet_zero</code> to <code>folio/quantum-observable-universe/lean/QOU/QBeta/InterfaceScalar.lean</code> (<code>0 sorry</code>, <code>0</code> vacuity hits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified 80-dps separable degeneracy and spin–space tensor coupling splitting in <code>computations/probes/boxcontent_ward_nv_interface_binding_probe.py</code> (<code>computations/probes/boxcontent-ward-nv-interface-binding.witness.json</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of PR #8198 (<code>1f80984f96ba3e6334bf43a2df76dd82a90eba3e</code>).</li>
+</ul>
+<h2>Claim reset 2026-11-22</h2>
+<p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
+
+</section>
+</body>
+</html>

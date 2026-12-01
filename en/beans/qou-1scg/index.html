@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization &amp; Witness Provenance Hygiene (qou-1scg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1scg",
+  "dcterms:title": "EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:55:45Z",
+  "dcterms:modified": "2026-11-27T14:18:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-xip2/",
+      "dcterms:identifier": "qou-xip2",
+      "dcterms:title": "EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1scg--epic-q-drain-1-precision-gates-float64mpf-serializ.md"
+  },
+  "dcterms:description": "**Theme:** Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene\n**Rationale:** Fixes blocking precision/q0-anchor/provenance ratchets at producer level (>=50-80 dps mpmath, zero float64).\n**Child Beans (13):** `qou-y7ek`, `qou-f64g`, `qou-ke35`, `qou-lz8f`, `qou-qrsp`, `qou-w3dm`, `qou-q0rf`, `qou-sogb`, `qou-j540`, `qou-5c64`, `qou-brkp`, `qou-jdrx`, `qou-w1u2`\n\n### Prioritized Beans in This Batch\n- **`qou-y7ek`** (`high`, `todo`) — PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -> < 1e-80 on m_p/m_e -> q_0, q_2t) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-f64g`** (`high`, `in-progress`) — INFRA (gated + measured): float64 entry points in mpmath probes — 17546 hits, 4 prior beans, no gate until now\n- **`qou-ke35`** (`high`, `todo`) — The mpf migration of the constant modules is HALF DONE, and a consumer that never raises mp.dps now records 15 digits where it used to record 17\n- **`qou-lz8f`** (`high`, `in-progress`) — A producer that cannot serialize an mpf DESTROYS its witness on every run — 38 candidates, and qou-geqa's crash class refills\n- **`qou-qrsp`** (`high`, `in-progress`) — PRODUCER FIX: 37 of 45 measured producers re-pad float64 on re-run (qou-gqt5 follow-up)\n- **`qou-w3dm`** (`high`, `in-progress`) — MAIN-SIDE: ~508 of 2749 witnesses carry a drifted scriptHash (18%)\n- **`qou-q0rf`** (`high`, `todo`) — The q0-anchor refill ratchet is RED on main (NEW 147) — and the arrival rate, not the backlog, is the thing to fix *(Rule 13a: 0-instance classes: `Stripped`)*\n- **`qou-sogb`** (`high`, `todo`) — r5-full-canonical-knot-solver: scriptHash MATCHES and 733 fields move deterministically — the documented ''diff the producer first'' check says safe and is wrong *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-j540`** (`high`, `in-progress`) — prop:demand-stability is marked verified against a float64 witness blind at Z=82 — and its successor is not a drop-in replacement\n- **`qou-5c64`** (`high`, `todo`) — binding-single-pipeline-comparison is 3 months stale and RED when re-run — 2 assertions flip, one column moves 69x, and the float64 drain is blocked behind it *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-brkp`** (`high`, `todo`) — BUG (fixed) + stale witness: a dps remediation broke 2 producers, and its own gate reported them clean\n- **`qou-jdrx`** (`high`, `todo`) — VS-2 (P0 Substrate & Facade): Export 50-dps q_2t Pin, Drain Muon/Proton Pin Straddle, and Excise Float64 Constants in Core Facades\n- **`qou-w1u2`** (`high`, `todo`) — Regenerate Stale Upstream Dashboard Witnesses & Add add_upstream() Provenance\n\n### Worker Protocol\n- Claim individual child beans via `beans update <bean-id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"`.\n- Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).\n- Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.\n\n\n## 2026-11-23 — Worker 31 Q-Drain-1 Audit Completed against origin/main (`e330ab6aa04`)\nAudited all 13 child beans against `origin/main` (`e330ab6aa04`) and `docs/coordination/owner-rulings.md` (strictly enforcing Rule 13a):\n- **Completed (1/13):** `qou-j540` (100% landed via PR `#8048` `47627a8a27b` / `3a4601493f4` in `demand-stability.{ts,md}`).\n- **Narrowed & updated with exact `origin/main` provenance & applicability rescopes (12/13):** `qou-y7ek`, `qou-f64g`, `qou-ke35`, `qou-lz8f`, `qou-qrsp`, `qou-w3dm`, `qou-q0rf`, `qou-sogb`, `qou-5c64`, `qou-brkp`, `qou-jdrx` (rescoped against #8554/#8591/`qou-aemx` rulings), `qou-w1u2` (3/7 `scriptHash` in sync, 4/7 drifted + `add_upstream()` measured)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1scg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization &amp; Witness Provenance Hygiene</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1scg--epic-q-drain-1-precision-gates-float64mpf-serializ.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1scg--epic-q-drain-1-precision-gates-float64mpf-serializ.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1scg</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T20:55:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Theme:</strong> Precision Gates, Float64/mpf Serialization &#x26; Witness Provenance Hygiene
+<strong>Rationale:</strong> Fixes blocking precision/q0-anchor/provenance ratchets at producer level (>=50-80 dps mpmath, zero float64).
+<strong>Child Beans (13):</strong> <code>qou-y7ek</code>, <code>qou-f64g</code>, <code>qou-ke35</code>, <code>qou-lz8f</code>, <code>qou-qrsp</code>, <code>qou-w3dm</code>, <code>qou-q0rf</code>, <code>qou-sogb</code>, <code>qou-j540</code>, <code>qou-5c64</code>, <code>qou-brkp</code>, <code>qou-jdrx</code>, <code>qou-w1u2</code></p>
+<h3>Prioritized Beans in This Batch</h3>
+<ul>
+<li><strong><code>qou-y7ek</code></strong> (<code>high</code>, <code>todo</code>) — PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -> &#x3C; 1e-80 on m_p/m_e -> q_0, q_2t) <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><code>qou-f64g</code></strong> (<code>high</code>, <code>in-progress</code>) — INFRA (gated + measured): float64 entry points in mpmath probes — 17546 hits, 4 prior beans, no gate until now</li>
+<li><strong><code>qou-ke35</code></strong> (<code>high</code>, <code>todo</code>) — The mpf migration of the constant modules is HALF DONE, and a consumer that never raises mp.dps now records 15 digits where it used to record 17</li>
+<li><strong><code>qou-lz8f</code></strong> (<code>high</code>, <code>in-progress</code>) — A producer that cannot serialize an mpf DESTROYS its witness on every run — 38 candidates, and qou-geqa's crash class refills</li>
+<li><strong><code>qou-qrsp</code></strong> (<code>high</code>, <code>in-progress</code>) — PRODUCER FIX: 37 of 45 measured producers re-pad float64 on re-run (qou-gqt5 follow-up)</li>
+<li><strong><code>qou-w3dm</code></strong> (<code>high</code>, <code>in-progress</code>) — MAIN-SIDE: ~508 of 2749 witnesses carry a drifted scriptHash (18%)</li>
+<li><strong><code>qou-q0rf</code></strong> (<code>high</code>, <code>todo</code>) — The q0-anchor refill ratchet is RED on main (NEW 147) — and the arrival rate, not the backlog, is the thing to fix <em>(Rule 13a: 0-instance classes: <code>Stripped</code>)</em></li>
+<li><strong><code>qou-sogb</code></strong> (<code>high</code>, <code>todo</code>) — r5-full-canonical-knot-solver: scriptHash MATCHES and 733 fields move deterministically — the documented ''diff the producer first'' check says safe and is wrong <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><code>qou-j540</code></strong> (<code>high</code>, <code>in-progress</code>) — prop:demand-stability is marked verified against a float64 witness blind at Z=82 — and its successor is not a drop-in replacement</li>
+<li><strong><code>qou-5c64</code></strong> (<code>high</code>, <code>todo</code>) — binding-single-pipeline-comparison is 3 months stale and RED when re-run — 2 assertions flip, one column moves 69x, and the float64 drain is blocked behind it <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><code>qou-brkp</code></strong> (<code>high</code>, <code>todo</code>) — BUG (fixed) + stale witness: a dps remediation broke 2 producers, and its own gate reported them clean</li>
+<li><strong><code>qou-jdrx</code></strong> (<code>high</code>, <code>todo</code>) — VS-2 (P0 Substrate &#x26; Facade): Export 50-dps q_2t Pin, Drain Muon/Proton Pin Straddle, and Excise Float64 Constants in Core Facades</li>
+<li><strong><code>qou-w1u2</code></strong> (<code>high</code>, <code>todo</code>) — Regenerate Stale Upstream Dashboard Witnesses &#x26; Add add_upstream() Provenance</li>
+</ul>
+<h3>Worker Protocol</h3>
+<ul>
+<li>Claim individual child beans via <code>beans update &#x3C;bean-id> --status in-progress --body-append "Claimed by &#x3C;branch> (YYYY-MM-DD)"</code>.</li>
+<li>Never mark a bean <code>completed</code> while an uninstantiated conjecture <code>class</code> or explicit <code>stays open</code> item remains (AGENTS.md Rule 13a).</li>
+<li>Enforce single-thread CPU caps (<code>LEAN_NUM_THREADS=1</code>, <code>nice -n 15</code>), zero float64 (<code>mpmath</code> >= 50-80 dps), and zero fitting.</li>
+</ul>
+<h2>2026-11-23 — Worker 31 Q-Drain-1 Audit Completed against origin/main (<code>e330ab6aa04</code>)</h2>
+<p>Audited all 13 child beans against <code>origin/main</code> (<code>e330ab6aa04</code>) and <code>docs/coordination/owner-rulings.md</code> (strictly enforcing Rule 13a):</p>
+<ul>
+<li><strong>Completed (1/13):</strong> <code>qou-j540</code> (100% landed via PR <code>#8048</code> <code>47627a8a27b</code> / <code>3a4601493f4</code> in <code>demand-stability.{ts,md}</code>).</li>
+<li><strong>Narrowed &#x26; updated with exact <code>origin/main</code> provenance &#x26; applicability rescopes (12/13):</strong> <code>qou-y7ek</code>, <code>qou-f64g</code>, <code>qou-ke35</code>, <code>qou-lz8f</code>, <code>qou-qrsp</code>, <code>qou-w3dm</code>, <code>qou-q0rf</code>, <code>qou-sogb</code>, <code>qou-5c64</code>, <code>qou-brkp</code>, <code>qou-jdrx</code> (rescoped against #8554/#8591/<code>qou-aemx</code> rulings), <code>qou-w1u2</code> (3/7 <code>scriptHash</code> in sync, 4/7 drifted + <code>add_upstream()</code> measured).</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-llew",
+  "dcterms:title": "q_ns_wellposedness: prose denies the self-assuming projection it contains",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:40:02Z",
+  "dcterms:modified": "2026-08-29T17:51:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-llew--q-ns-wellposedness-prose-denies-the-self-assuming.md"
+  },
+  "dcterms:description": "`lean/QOU/FluidDynamics/q_ns_wellposedness.lean` carries a \"Disposition\n(integrity)\" section asserting the self-assuming encoding was removed. Measured\nagainst `main` today, its three claims are all false:\n\n- \"is `sorry`'d\" — the file has **no** `sorry`;\n- \"Nothing in `QNsWellposednessContext` assumes any part of this conclusion\" —\n  the class field `wellposedness_holds` is **verbatim the theorem's conclusion**,\n  and its own docstring says `Missing input: global regularity of the q-NS system`;\n- the proof is `ctx.wellposedness_holds`, a bare projection.\n\nThe defect is already adjudicated — `lean-vacuity-review-ledger.json` records this\ndeclaration under `proof-no-self-assuming-projection`, verdict `genuine`. What is\nnew is that **the file's prose denies it**, and that both tracking beans\n(`qou-t28w`, `qou-7aj0`) describe a `sorry` at line 109 that no longer exists. An\nagent triaging from the beans expects the honest §1 disposition and meets the\n§3b-cond item-5 one.\n\nShallow clone here, so which encoding came first is **not established** and is not\nclaimed.\n\nScope: fix the docstring to describe the file, and re-title/close the two stale\nbeans. Whether to convert the projection back to a cited `sorry` is the author's\ncall — it is a Millennium-adjacent claim either way (`qou-t28w` tier B,\ninfra-blocked).\n\n**RESOLVED same session.** Fixed by de-abstraction rather than by restoring\nthe sorry: the conclusion-typed field `wellposedness_holds` is gone, replaced by\n`existence_uniqueness` + `smooth_of_isSolution` (the genuinely open inputs) and\nthe equations. Properties (ii) and (iii) are now proved from those equations via\nthe new `q_ns_energy_and_decay.lean` Gronwall lemmas. The integrity docstring\nnow describes the file it is in. lean-direct exit 0, no sorryAx, no consumers of\nthe removed field."
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The generated definition index cannot be regenerated in this folio — requirePaper() takes no argument (qou-idxg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-idxg",
+  "dcterms:title": "The generated definition index cannot be regenerated in this folio — requirePaper() takes no argument",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-29T17:45:00Z",
+  "dcterms:modified": "2026-08-29T17:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idxg--definition-index-cannot-be-regenerated-in-a-multi-paper-folio.md"
+  },
+  "dcterms:description": "Hit while demoting `thm:explicit-formula` → `conj:explicit-formula` (owner\ndecision, 2026-08-29). `content/quantum-observable-universe/index-of-definitions/definition-index.md`\nis a **generated** artifact, committed to the repo, produced by the platform\nscript `folio-assistant/content/pipeline/generate-index.ts`. It cannot be run\nhere:\n\n```\n$ bun run folio-assistant/content/pipeline/generate-index.ts content/quantum-observable-universe\nerror: 5 papers found (bach2013-double-slit, fred2005-formal-groups,\nquantum-observable-universe, unital-groebner-bases, visualizer) — name one explicitly.\n```\n\nThe script calls `requirePaper()` at line 25 **with no argument**, and\n`requirePaper(explicit?)` throws whenever the folio has more than one paper. It\nreads no argv and no env var, and there is no wrapper in `scripts/` or any\nworkflow. So the documented path is unreachable in this repo, which has five\npapers, and the positional argument the invocation seems to accept is ignored.\n\n`requirePaper`'s own docstring says it replaced hardcoded\n`\"quantum-observable-universe\"` defaults that *\"silently pointed at a directory\nthat was not there\"*. That fix is right; the caller was simply never updated to\npass the name it now must pass.\n\n## The index is already stale, measured\n\nNot a hypothetical consequence — the drift predates this branch. Comparing live\n`label:` fields in `content/quantum-observable-universe` against the index rows:\n\n```\nlive labels   1278\nindexed       1269\ndangling (indexed, not live)   1     <- introduced by this branch, hand-fixed\nmissing  (live, not indexed)  10     <- 2 from this branch, 8 pre-existing\n```\n\nThe eight that predate this branch:\n\n```\nconj:qou-motivic-galois-instance        prop:atomic-q-reeb-universal-rho\nprop:chi-sym-alt-closed-form            prop:delta-lambda-dt-index-unification\nprop:delta-max-numerical-scale          prop:qbeta-toroidal-harmonics-basis\nthm:birthday-axioms-underdetermine      thm:ideal-tetrahedron-law-of-sines\n```\n\n## What was done here, and why it is not the fix\n\nThe demotion left a dangling `#thm:explicit-formula` anchor, which\n`run-validate` flags (13 → 14 issues). Since that warning was introduced by this\nbranch and the generator cannot run, the single row was **moved by hand** from\nthe Theorems table to the Conjectures table, in the generator's sort position —\nthe edit the generator would have produced. `run-validate` is back to its\npre-existing 13.\n\nThat is a patch on one row, not a fix. **Do not read the index as current**: the\neight missing entries above are still missing, and any future block will keep\nmissing until the generator can run. The repo rule is to regenerate generated\nfiles with the repo's tooling and never by hand, and this is the exception that\nproves it — hand-editing was the lesser evil only because a warning had been\nintroduced and the tooling was unavailable.\n\n## Fix\n\nOne line in the platform repo (`litlfred/folio-assistant`): pass the paper\nthrough, e.g. `requirePaper(Bun.argv[2])` — `requirePaper` already accepts the\n`explicit?` argument and returns it unchanged. Then regenerate here and the ten\nmissing entries land in one commit. Worth adding a `scripts/` wrapper on the qou\nside at the same time, so the invocation is discoverable; the grep that should\nhave found one returned nothing.\n\n---\n\n## CLOSED 2026-08-30 — the generator runs, and the index is regenerated\n\n`folio-assistant#150` merged (`21498cc`), so `generate-index` takes `--paper`\nand no longer throws in a five-paper folio. Run from `main`'s producer:\n\n```\nbun run <fa>/content/pipeline/generate-index.ts --paper quantum-observable-universe\n→ exit 0, \"Index written: 1285 entries\"\n```\n\n**1281 → 1285.** Every changed row was read rather than trusted:\n\n- **+2 definitions** — `def:fusion-process`, `def:interaction-sector-taxonomy`,\n  both landed on `main` recently and never indexed.\n- **+2 propositions** — `prop:brunnian-binding-channel`, and\n  `conj:adelic-critical-line-persistence`, the keystone carrier added in #6039.\n- **1 row moved** — `conj:tannaka-krein-isomorphism` re-sorted after its\n  `thm:` → `conj:` demotion. Not an add; the +4 net is the two defs plus the\n  two props.\n- **2 Lean refs CORRECTED**, which is the part worth noticing:\n  `QOU.Mass.selection_rule_c3_eq_family_a` → `…c3_anchor_derived` and\n  `QOU.Mass.selection_rule_c2_eq_closed_form` → `…c2_prediction_derived`.\n  Those declarations were **renamed on `main`** and the index still pointed at\n  names that no longer exist.\n\nThat last item is what an un-regenerable generated file accumulates, and it is\nthe same defect class Copilot caught in #6039 (a definition-index row pointing\nat a superseded declaration). While the generator was unrunnable, the only\nrepair was hand-editing — which is what #6039 did for the one row it knew\nabout, and which cannot find the rows nobody is looking at.\n\n**Provenance note, deliberate.** #150's own body asked that downstream\nregenerations follow its landing so their provenance points at a producer on\n`main` rather than a local patch. This regeneration was run *after* the merge,\nfrom `main`'s copy, for exactly that reason — an earlier run during\nverification was discarded rather than committed.\n\n**Not closed by this:** the `--paper` flag now works for all nine scripts, but\n`validate-references` still exits non-zero — it gets *past* `requirePaper` and\nfails later on `configureReferenceRegistry` not being configured, an unrelated\ndependency-injection requirement of the downstream repo. Separate problem,\nseparate owner."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-idxg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The generated definition index cannot be regenerated in this folio — requirePaper() takes no argument</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idxg--definition-index-cannot-be-regenerated-in-a-multi-paper-folio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-idxg--definition-index-cannot-be-regenerated-in-a-multi-paper-folio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-idxg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T17:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T17:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Hit while demoting <code>thm:explicit-formula</code> → <code>conj:explicit-formula</code> (owner
+decision, 2026-08-29). <code>content/quantum-observable-universe/index-of-definitions/definition-index.md</code>
+is a <strong>generated</strong> artifact, committed to the repo, produced by the platform
+script <code>folio-assistant/content/pipeline/generate-index.ts</code>. It cannot be run
+here:</p>
+<pre><code>$ bun run folio-assistant/content/pipeline/generate-index.ts content/quantum-observable-universe
+error: 5 papers found (bach2013-double-slit, fred2005-formal-groups,
+quantum-observable-universe, unital-groebner-bases, visualizer) — name one explicitly.
+</code></pre>
+<p>The script calls <code>requirePaper()</code> at line 25 <strong>with no argument</strong>, and
+<code>requirePaper(explicit?)</code> throws whenever the folio has more than one paper. It
+reads no argv and no env var, and there is no wrapper in <code>scripts/</code> or any
+workflow. So the documented path is unreachable in this repo, which has five
+papers, and the positional argument the invocation seems to accept is ignored.</p>
+<p><code>requirePaper</code>'s own docstring says it replaced hardcoded
+<code>"quantum-observable-universe"</code> defaults that <em>"silently pointed at a directory
+that was not there"</em>. That fix is right; the caller was simply never updated to
+pass the name it now must pass.</p>
+<h2>The index is already stale, measured</h2>
+<p>Not a hypothetical consequence — the drift predates this branch. Comparing live
+<code>label:</code> fields in <code>content/quantum-observable-universe</code> against the index rows:</p>
+<pre><code>live labels   1278
+indexed       1269
+dangling (indexed, not live)   1     &#x3C;- introduced by this branch, hand-fixed
+missing  (live, not indexed)  10     &#x3C;- 2 from this branch, 8 pre-existing
+</code></pre>
+<p>The eight that predate this branch:</p>
+<pre><code>conj:qou-motivic-galois-instance        prop:atomic-q-reeb-universal-rho
+prop:chi-sym-alt-closed-form            prop:delta-lambda-dt-index-unification
+prop:delta-max-numerical-scale          prop:qbeta-toroidal-harmonics-basis
+thm:birthday-axioms-underdetermine      thm:ideal-tetrahedron-law-of-sines
+</code></pre>
+<h2>What was done here, and why it is not the fix</h2>
+<p>The demotion left a dangling <code>#thm:explicit-formula</code> anchor, which
+<code>run-validate</code> flags (13 → 14 issues). Since that warning was introduced by this
+branch and the generator cannot run, the single row was <strong>moved by hand</strong> from
+the Theorems table to the Conjectures table, in the generator's sort position —
+the edit the generator would have produced. <code>run-validate</code> is back to its
+pre-existing 13.</p>
+<p>That is a patch on one row, not a fix. <strong>Do not read the index as current</strong>: the
+eight missing entries above are still missing, and any future block will keep
+missing until the generator can run. The repo rule is to regenerate generated
+files with the repo's tooling and never by hand, and this is the exception that
+proves it — hand-editing was the lesser evil only because a warning had been
+introduced and the tooling was unavailable.</p>
+<h2>Fix</h2>
+<p>One line in the platform repo (<code>litlfred/folio-assistant</code>): pass the paper
+through, e.g. <code>requirePaper(Bun.argv[2])</code> — <code>requirePaper</code> already accepts the
+<code>explicit?</code> argument and returns it unchanged. Then regenerate here and the ten
+missing entries land in one commit. Worth adding a <code>scripts/</code> wrapper on the qou
+side at the same time, so the invocation is discoverable; the grep that should
+have found one returned nothing.</p>
+<hr>
+<h2>CLOSED 2026-08-30 — the generator runs, and the index is regenerated</h2>
+<p><code>folio-assistant#150</code> merged (<code>21498cc</code>), so <code>generate-index</code> takes <code>--paper</code>
+and no longer throws in a five-paper folio. Run from <code>main</code>'s producer:</p>
+<pre><code>bun run &#x3C;fa>/content/pipeline/generate-index.ts --paper quantum-observable-universe
+→ exit 0, "Index written: 1285 entries"
+</code></pre>
+<p><strong>1281 → 1285.</strong> Every changed row was read rather than trusted:</p>
+<ul>
+<li><strong>+2 definitions</strong> — <code>def:fusion-process</code>, <code>def:interaction-sector-taxonomy</code>,
+both landed on <code>main</code> recently and never indexed.</li>
+<li><strong>+2 propositions</strong> — <code>prop:brunnian-binding-channel</code>, and
+<code>conj:adelic-critical-line-persistence</code>, the keystone carrier added in #6039.</li>
+<li><strong>1 row moved</strong> — <code>conj:tannaka-krein-isomorphism</code> re-sorted after its
+<code>thm:</code> → <code>conj:</code> demotion. Not an add; the +4 net is the two defs plus the
+two props.</li>
+<li><strong>2 Lean refs CORRECTED</strong>, which is the part worth noticing:
+<code>QOU.Mass.selection_rule_c3_eq_family_a</code> → <code>…c3_anchor_derived</code> and
+<code>QOU.Mass.selection_rule_c2_eq_closed_form</code> → <code>…c2_prediction_derived</code>.
+Those declarations were <strong>renamed on <code>main</code></strong> and the index still pointed at
+names that no longer exist.</li>
+</ul>
+<p>That last item is what an un-regenerable generated file accumulates, and it is
+the same defect class Copilot caught in #6039 (a definition-index row pointing
+at a superseded declaration). While the generator was unrunnable, the only
+repair was hand-editing — which is what #6039 did for the one row it knew
+about, and which cannot find the rows nobody is looking at.</p>
+<p><strong>Provenance note, deliberate.</strong> #150's own body asked that downstream
+regenerations follow its landing so their provenance points at a producer on
+<code>main</code> rather than a local patch. This regeneration was run <em>after</em> the merge,
+from <code>main</code>'s copy, for exactly that reason — an earlier run during
+verification was discarded rather than committed.</p>
+<p><strong>Not closed by this:</strong> the <code>--paper</code> flag now works for all nine scripts, but
+<code>validate-references</code> still exits non-zero — it gets <em>past</em> <code>requirePaper</code> and
+fails later on <code>configureReferenceRegistry</code> not being configured, an unrelated
+dependency-injection requirement of the downstream repo. Separate problem,
+separate owner.</p>
+
+</section>
+</body>
+</html>
