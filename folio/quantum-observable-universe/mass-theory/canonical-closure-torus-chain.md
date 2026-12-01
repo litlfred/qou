@@ -44,11 +44,12 @@ Borromean (Brunnian) picture does not describe this closure.
 $3k+1$ four times, in that order, and the interface to the next block is the
 single generator $3k+2$; resolving and freely reducing gives the table.
 
-*Connected sum.* A closed braid whose word is a product of sub-words on strand
-sets overlapping in exactly one strand is the connected sum of the closures of
-the sub-words along that strand \cite{birman1974}; iterating gives the linear
+*Connected sum.* The blocks of the word act on strand sets overlapping in
+exactly one strand, so by the
+[shared-strand decomposition](#prop:closed-braid-connected-sum) the closure is
+the connected sum of the closures of the blocks; iterating gives the linear
 chain of $T(2, e_i)$. Since $T(2, \pm 1)$ is the unknot and a connected sum
-with the unknot is the identity, each $\sigma_{3k+2}^{\pm 1}$ can be deleted
+with the unknot is the identity (by the same proposition), each $\sigma_{3k+2}^{\pm 1}$ can be deleted
 and the indices closed up: $W'_A$ has the same closure.
 
 *Bridge number.* A closed $n$-braid is an $n$-bridge presentation, so
@@ -56,8 +57,8 @@ $b(L) \le 2A+1$. Each $T(2, a_k)$ with $a_k \ge 3$ odd has bridge number $2$
 and the unknot has $1$; bridge number is at least the sum over components, so
 $b(L) \ge 2A + 1$.
 
-*Curvature.* Milnor \cite{milnor1950}: the infimum of total curvature over an
-isotopy class equals $2\pi$ times the bridge number. (Under Crofton, total
+*Curvature.* By [Milnor's theorem](#prop:milnor-total-curvature-bridge) the
+infimum of total curvature over the isotopy class is $2\pi\, b(L) = 2\pi(2A+1)$. (Under Crofton, total
 curvature is $\pi$ times the average number of critical points of the height
 functions -- the oscillation count, integrated -- which is where the
 serpenoid picture that prompted this result becomes exact.)
@@ -74,7 +75,9 @@ symbolic predictions -- components, knot types, linking, and that $W'_A$ closes
 to the same link (Jones polynomial and per-component Jones) -- for $A \le 4$,
 by symbolic computation; a computational instance at $A \le 6$ is obtained
 via Reidemeister simplification and Vogel's algorithm. The two topological
-facts above and Milnor's theorem are cited, not proved here, and the
+facts above are the
+[shared-strand decomposition](#prop:closed-braid-connected-sum), the curvature
+value is [Milnor's theorem](#prop:milnor-total-curvature-bridge), and the
 identification of the components from their Jones polynomials is
 computational.
 

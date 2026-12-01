@@ -21,6 +21,7 @@ export default proposition({
     "prop:spin-labels",
     "ex:spin-labels-su2",
     "thm:ew-triplet-charge-spin-from-involution",
+    "prop:su2-clebsch-gordan",
   ],
   cites: ["fulton-harris1991"],
   tags: ["spin", "gauge-group", "symmetric-square", "clebsch-gordan"],

@@ -4,7 +4,7 @@ $$
 $$
 so every $\sigma_i$ is a unit and the composite is invertible. The generators are *not* involutions at generic $q$: $\sigma_i^{-1} = \sigma_i$ holds precisely when $q = q^{-1}$, i.e. in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, which is where the $q$-Toffoli reduces to the ordinary Toffoli gate.
 
-Any reversible computation is simulated by Toffoli gates \cite{bennett1973, toffoli1980, fredkin1982}. That Toffoli together with Hadamard is universal for *quantum* computation is the theorem of Shi and of Aharonov \cite{shi2002, aharonov2003}, stated for the standard Toffoli gate; its extension to $\mathrm{Toff}_q$ at $q \neq 1$ is not established here.
+Any reversible computation is simulated by Toffoli gates \cite{bennett1973, toffoli1980, fredkin1982}. That Toffoli together with Hadamard is universal for *quantum* computation is [the theorem of Shi and of Aharonov](#prop:toffoli-hadamard-universality) \cite{shi2002, aharonov2003}, stated for the standard Toffoli gate; its extension to $\mathrm{Toff}_q$ at $q \neq 1$ is not established here.
 
 The bandwidth bound follows by counting. Each $\mathrm{Toff}_q$ in the $3$-strand Hecke algebra requires three elementary crossings, taking three Planck steps. One generation applies one Toffoli gate per neighbour triple. This yields the stated bound.
 

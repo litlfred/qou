@@ -8,6 +8,8 @@ export default proposition({
     "rem:braid-fluid",
     "prop:discrete-vortex-spectrum",
     "prop:closure-unseen-subword",
+    "prop:alexander-theorem",
+    "prop:markov-theorem",
   ],
   cites: ["moffatt-ricca-helicity", "komendarczyk2008", "moffatt1969", "alexander1923", "markov1936", "birman1974"],
   tags: ["helicity", "topological-invariant", "conservation", "fluid-dynamics", "knot"],
