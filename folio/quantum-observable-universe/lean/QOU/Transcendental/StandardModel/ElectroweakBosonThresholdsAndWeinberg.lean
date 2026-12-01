@@ -14,6 +14,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 
 /-!

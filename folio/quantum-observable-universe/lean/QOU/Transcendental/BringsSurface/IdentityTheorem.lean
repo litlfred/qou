@@ -3,7 +3,7 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Topology.Algebra.ConstMulAction
-import QOU.BringsSurface.ChartStep
+import QOU.Transcendental.BringsSurface.ChartStep
 
 /-!
 # `QOU.RiemannSurface.IdentityTheorem` — the identity theorem on a connected Riemann surface
