@@ -1,4 +1,4 @@
-import QOU.BraidsAndKnots.QBetaCategoricalPrecisionLadder
+import QOU.Transcendental.BraidsAndKnots.QBetaCategoricalPrecisionLadderReal
 
 /-!
 # The Markov-parameter convention enters the categorical Q_β ladder ONLY at N=1
