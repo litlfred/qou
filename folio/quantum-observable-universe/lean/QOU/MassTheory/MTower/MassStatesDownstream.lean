@@ -35,8 +35,9 @@ for the rows of `ACCURACY.md`, reusing `SuqStates`; nothing here chooses a state
 * **Colour weights** (`colour_weight_is_qdim_ratio`, `markov_level_independent`,
   `markov_isotypic_level`, `colour_weight_partial_sum`): `w_k = [k+1]/[2]^k = qdim V_k / qdim(V₁)^k`,
   the same value for `P_k ⊗ 1` at every strand level, but `w_k/δ^{2j}` for a copy of `V_k` first
-  realised at level `k + 2j` (so `w_k` is the Markov state at first appearance), and the exact finite
-  partial sum
+  realised at level `k + 2j` (so `w_k` is the Markov state at first appearance); the sum
+  `colour_weight_sum` (`Σ_k w_k = [2]²`, real `q > 1`, via `ColourFidelity.colourWeight_hasSum`), and the
+  exact finite partial sum
   `Σ_{k<N} w_k = δ²(1 − [N+1]/δ^N + [N]/δ^{N+1})`.
 * **Charge** (`braid_character_generators_eq`, `braid_character_eq_writhe`): every homomorphism
   `B₃ → ℤ` is `c · writhe`. The additive charge state is forced up to scale; `Q(p) = 1` fixes it.
@@ -173,6 +174,18 @@ theorem bor_factor_poincare (q : K) (hq : q ≠ 0) :
   rw [h1, h2, h3]
   field_simp
   ring
+
+/-- **Σ w_k = [2]², in the state form.** The colour weights written as the Markov state
+`qdim V_k / qdim(V₁)^k` sum to `[2]²` for real `q > 1`. Wires the corpus proof
+`ColourFidelity.colourWeight_hasSum` through `SuqStates.markovState_eq_qdim`. -/
+theorem colour_weight_sum (q : ℝ) (hq : 1 < q) :
+    HasSum (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) ((q + q⁻¹) ^ 2) := by
+  have e : (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) =
+      QOU.MTower.ColourFidelity.colourWeight q := by
+    funext k
+    exact (QOU.MTower.SuqStates.markovState_eq_qdim q hq k).symm
+  rw [e]
+  exact QOU.MTower.ColourFidelity.colourWeight_hasSum hq
 
 /-- **Proton factor as a state.** `[3]_q!/q³ · τ̄₀(e₊) = 1`, with
 `τ̄₀(e₊) = 1/((1 + q⁻²)(1 + q⁻² + q⁻⁴))` the Frobenius value of the `S₃` symmetriser at `q⁻¹`. -/
