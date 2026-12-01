@@ -4,7 +4,7 @@ title: '(a-0): the slot is the framed one-strand gas'
 status: todo
 type: task
 created_at: 2026-11-30T23:11:02Z
-updated_at: 2026-11-30T23:11:02Z
+updated_at: 2026-12-01T09:30:00Z
 parent: qou-mfx2
 ---
 
@@ -13,3 +13,11 @@ Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where
 2026-12-01: S2 HALF CLOSED. The owner adopted P+ ("Adopt P+ (Recommended)", F12e #10554): exclusion is derived (bosonic product negative past x = q0, Lean bosonic_factor_neg). (a) half: weights and chirality derived (#10558, FramingLevels.lean); remaining open: (a-0), the slot = framed one-strand tower. Orientation is the single chosen item (overall sign of f mod theta).
 
 2026-12-01: retitled (lead). S2 derived from P+ (#10554); weights and chirality derived (#10558, merged). Remaining: (a-0).
+
+2026-12-01 (F12, session_01EucfRqbTahMRmJVKhaFcEe): (a-0) recorded as CHOSEN with exact content, and a route to DERIVED found.
+- F12g (#10582, merged): by Euler, E(x) = Sum_j (x/h)^j / P_(S_j)(q^2), a sum over symmetric j-cables. Each slot level is a ribbon step: K_m = q^-1 theta_(m-1)/theta_m. Premise C: the cable weight is the idempotent normaliser 1/P_(S_j)(q^2), not tau(P_j). The Doob walk is refuted as its source.
+- F12h (#10587, merged): premise C is the Hecke algebra's canonical symmetrising (Frobenius) trace tau_0, i.e. the Markov trace at z = 0. The mass trace is z_D. So the exact content is "slot trace = tau_0 (z = 0), mass trace = z_D".
+- F12i (#10592, draft): the owner-ruled Molien colour weight (qou-oots, 2026-09-05) EQUALS the tau_0 Plancherel measure, for every lambda |- n with n <= 7 (exact). Its one-row mass is 1/P_(S_j)(q^2) = premise C.
+- So (a-0) is DERIVED from the Molien ruling, provided its scope (Phi_k) is extended to the slot. That scope extension is an owner card, sent via the lead.
+- Status stays open until the owner rules on the scope.
+
