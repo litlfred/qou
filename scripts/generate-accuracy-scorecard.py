@@ -573,6 +573,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         unit = f" {o['units']}" if o["units"] and o["units"] != "None" else ""
         if o["is_calibration_pin"]:
             b100 = "Anchor (input)"
+        elif rid and _status(rid) == "Selected":
+            # Owner card 2026-12-01 ("Drop 'Beats 100x' (Rec.)"): a Selected row earns no precision credit.
+            b100 = "Not credited (Selected)"
         elif po_key and po_key in po_by_obs:
             b100 = "Yes (`0.20x`)" if po_by_obs[po_key].get("beats_100x_experimental") is True else "No"
         else:
@@ -1156,12 +1159,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** (`~5.8e12 ppQ`) | {_status('hecke_1d_chain')} (1D Q-CLT proxy) |"
         ),
         (
-            f"| **2. Binding Energy** ($A = 2\\text{{--}}4$ & $A \\ge 2$) | 3D $K_A$ plaquette ($A \\le 4$) & 1D Q-CLT ($A \\ge 2$) | "
-            f"`4` ($K_A$) / `{len(nuclide_records)}` (Q-CLT) | `7.13%` ($K_A$) / `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
-            f"`4.96%` ($K_A$) / `{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `3.65e+13` ($K_4$) to `{_fmt_ppq(_median(all_b_rels))}` | "
+            # Owner card 2026-12-01 ("Drop K_A headline (Rec.)"): the selected K_A cell is not a headline; it stays a
+            # scoped, Selected exhibit in Table 3.2a.
+            f"| **2. Binding Energy** ($A \\ge 2$) | 1D Q-CLT ($A \\ge 2$); the $A \\le 4$ models are in Table 3.2a | "
+            f"`{len(nuclide_records)}` (Q-CLT) | `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
+            f"`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
-            f"**Few-body $K_4$ (selected cell)** (`+1.8%` ${{}}^2\\mathrm{{H}}$, `+3.65%` ${{}}^4\\mathrm{{He}}$); **$A \\ge 5$ underbound `~69%`** | "
-            f"**Not at `1 ppQ`** | {_status('ka_rows')} ($K_A$, $A \\le 4$: grid cell nearest AME, Table 3.2a note); Open saturation ($A \\ge 5$) |"
+            f"**$A \\ge 5$ underbound `~69%`**; $A \\le 4$: see Table 3.2a (the $K_A$ rows there start from a selected cell and are not a headline) | "
+            f"**Not at `1 ppQ`** | {_status('hecke_1d_chain')} (1D Q-CLT proxy); Open saturation ($A \\ge 5$) |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "

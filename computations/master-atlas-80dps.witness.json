@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T16:16:37.192958+00:00",
-  "commitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
+  "computedAt": "2026-12-01T09:48:57.804726+00:00",
+  "commitSha": "e2228c699497f4677e55c78de233fd475b8fa08c",
   "assertions": [
     {
       "name": "proton_pin_roundtrip_80dps",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "master-atlas-80dps",
   "scriptFile": "master_atlas_jacobian_80dps.py",
-  "scriptHash": "433c0d319bd5",
-  "scriptCommitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
+  "scriptHash": "dbc63a5389d8",
+  "scriptCommitSha": "a6524972ad2a02359b902c2a538e277e6abf3c7d",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 80,
@@ -46,14 +46,12 @@
     "truncation_bound": "1e-80"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
