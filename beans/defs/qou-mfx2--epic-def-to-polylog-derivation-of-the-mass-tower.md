@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-11-30T12:45:00Z
-updated_at: 2026-12-01T20:04:20Z
+updated_at: 2026-12-01T20:22:33Z
 parent: qou-mfx1
 ---
 
@@ -41,3 +41,5 @@ Production stays on S until the owner rules on a card.
 - F13 polylog/pexp/formal group: session_01EucfRmtpjjRPsRJyvZqsJR
 
 Progress update (post-merge, 2026-12-01T20:04:20Z): Landed PR #10780 (5f87e0666085, Move RTL.Pairs lemmas from Injective to Diagrams) and PR #10799 (907be05c023b, Register N28 categorical gravity term = Palatini & record two routes to -1/2).
+
+Progress update (post-merge, 2026-12-01T20:22:32Z): Formal polylog/pexp ColourFidelity bridge & MTower outside-boundary reduction (16 -> 1) landed in PR #10810 (51f588bb0b1b).

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-01T16:56:32Z
+updated_at: 2026-12-01T20:22:33Z
 parent: qou-dk7p
 ---
 
@@ -27,3 +27,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Progress update (post-merge): Constructive Algebra Package A landed in PR #10734 (70b948354d4f) — retired Formal.lean heckeFormalGenerator_T_relation axiom + 2 opaques, de-opaquified dimLambda & jonesAt, and inhabited 7 [CommRing R] Hecke/Specht/KL carriers (HeckeCarrierInstancesAndFormalDischarge.lean); remaining epic/feature slices stay open.
 
 Progress update (post-merge): Batch S1 (QDividedPowerFamily lam_pow_mul_qIntBal_eq_qInt + 8 algebraic modules retargeted to [CommRing R], 0 [Field], 0 field_simp, closing qou-6a2z & qou-cpgt) landed in PR #10739 (c613e247981f); remaining §7c slices stay open.
+
+Progress update (post-merge, 2026-12-01T20:22:32Z): HabiroAdicCutAndHahnTransseriesError & Batch S3 [CommRing R] divided-power pentagon / pexp / QCltTouchardRiordanMarkovTower landed in PR #10810 (51f588bb0b1b).
