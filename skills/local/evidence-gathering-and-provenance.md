@@ -33,7 +33,7 @@ Use every bibliographic, preprint, and reference database available to the agent
 | Database / Registry | Primary Use in QOU |
 |---|---|
 | **Crossref / DOI (`doi.org`)** | Authoritative CSL-JSON bibliographic metadata, journal/volume/page verification, exact DOI resolution. |
-| **arXiv** | Mathematics (`math.QA`, `math.GT`, `math.RT`, `math.OA`) and physics (`hep-th`, `nucl-th`, `math-ph`) preprints + LaTeX source bundles. |
+| **arXiv** | Mathematics (`math.QA`, `math.GT`, `math.RT`, `math.OA`) and physics (`hep-th`, `nucl-th`, `math-ph`) preprints + LaTeX source bundles. **In cloud sessions fetch from `export.arxiv.org`** (`/api/query`, `/pdf/<id>`, `/src/<id>`, 3 s apart; owner 2026-11-30), not `arxiv.org`, which is blocked; see [`sandbox-egress.md`](sandbox-egress.md#arxiv-via-exportarxivorg-owner-2026-11-30). For a journal paper on a blocked host, look for its arXiv preprint first. |
 | **INSPIRE-HEP** | High-energy, nuclear, and mathematical-physics citation graphs, PDG cross-links, and exact preprint-to-published joins. |
 | **Semantic Scholar / OpenAlex / Google Scholar** | Forward/backward citation traversal, theorem-statement discovery across adjacent subfields, and interdisciplinary literature search. |
 | **PubMed / PMC** | Biophysics, molecular/chemical spectroscopy, radiobiology, and WHO/clinical reference literature where applicable. |

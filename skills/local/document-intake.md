@@ -122,7 +122,10 @@ when the session network allows the upstream host, use
 PDF in one call, eliminating the OCR-then-extract-then-name dance.
 See [`paper-importer.md §Phase 1`](paper-importer.md#phase-1-acquisition)
 for the per-tool routing table. Sandboxed Claude-Code-on-the-web
-sessions (github-only allowlist) cannot reach those hosts; in
+sessions (github-only allowlist) cannot reach those hosts. **For arXiv
+papers, fetch from `export.arxiv.org`** (owner, 2026-11-30; recipe in
+[`sandbox-egress.md §arXiv via export.arxiv.org`](sandbox-egress.md#arxiv-via-exportarxivorg-owner-2026-11-30)):
+metadata, PDF and LaTeX source all answer there. For other hosts in
 those sessions, queue the fetch onto a normal-network machine
 per [`bib-qa.md §Batch intake pipeline`](bib-qa.md#batch-intake-pipeline).
 

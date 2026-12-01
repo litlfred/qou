@@ -918,7 +918,7 @@ def _phi1_nuclear(Z, N):
     # B(D) = α × V̂_e  where V̂_e is the electron's Wedderburn-weighted
     # traced volume from the trefoil σ₁³.
     # The pn crossing is mediated by the shared electron.
-    # Reference: prop:mass-endomorphism-tower
+    # Reference: conj:mass-endomorphism-tower
     if A == 2:
         # V̂_e = V_std, the convention-D Markov trace (was the w_sym/w_std/w_alt mixture)
         # For trefoil σ₁³ on 2 strands: 3 crossings, all (c=1, d=0) on gen 0.

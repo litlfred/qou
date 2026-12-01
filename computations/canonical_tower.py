@@ -17,7 +17,7 @@ Combines:
   • CANONICAL single-brane Markov trace (markov_trace_canonical.
     tr_M_element) — matches prop:categorical-mass-markov exactly.
   • PROPER Φ_q tower over exceptional divisors per
-    prop:mass-endomorphism-tower — NO H_3 per-generator shortcut.
+    conj:mass-endomorphism-tower — NO H_3 per-generator shortcut.
 
 Per the prop's formula at jet level n:
 
@@ -674,7 +674,7 @@ if __name__ == "__main__":
     ]
     print("=" * 100)
     print("CANONICAL-WITH-PROPER-TOWER: JM-based V̂ + Φ_q tower "
-          "(prop:mass-endomorphism-tower)")
+          "(conj:mass-endomorphism-tower)")
     print(f"q₀ = {Q0}, E_0 calibrated via proton tower (MeV/cat unit)")
     print("V̂_i = Plancherel-averaged JM eigenvalue at position i+1, "
           "weighted by crossing factors")
@@ -711,7 +711,7 @@ if __name__ == "__main__":
             "Canonical-with-proper-tower binding: per-generator V̂_i "
             "computed via Jucys-Murphy eigenvalue Plancherel averages "
             "(no H_3 shortcut), fed into the Φ_q tower formula of "
-            "prop:mass-endomorphism-tower.  Single jet level; "
+            "conj:mass-endomorphism-tower.  Single jet level; "
             "multi-level extension requires Kähler-differential "
             "propagation (open).  pair_mode ∈ {adjacent, full} "
             "toggles the audit-flagged adjacent-only restriction."

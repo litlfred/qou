@@ -20,11 +20,9 @@ cut is located (`coev = 0`) and contains `L`. Uniqueness of limits, the
 comparison lemma and the squeeze follow from `Cut.Located.eq_of_contains` with
 no analytic hypothesis and no axiom.
 
-The axiom enters only where a located cut is asked to *have* a value it was
-not given: `seqCut_located_of_coev` reads locatedness off `[Coev E]` for a cut
-evaluation whose cuts are sequence cuts (e.g. the Cauchy sequences of a
-completion). That is the single point at which this file touches the
-transcendental subgraph's comparison step.
+No theorem here takes `[Coev E]` (owner ruling 2026-11-30, "push coev"):
+`convergesTo_of_located` asks for the locatedness of the one sequence cut in
+question, which an explicit modulus supplies (`convergesTo_of_tendstoEps`).
 
 This replaces the private hypothesis class `SurrealLimitTransfer` as the
 carrier of the three consequence theorems in
@@ -144,7 +142,7 @@ theorem convergesTo_iff_tendstoEps {a : ℕ → K} {L : K} :
     ConvergesTo a L ↔ TendstoEps a L :=
   ⟨tendstoEps_of_convergesTo, convergesTo_of_tendstoEps⟩
 
-/-! ### The one point that uses the axiom -/
+/-! ### Sequence evaluations: locatedness per observable, no axiom -/
 
 /-- A cut evaluation whose cuts are sequence cuts (`E.cut r = seqCut (seq r)`),
 for instance the Cauchy sequences presenting a completion. -/
@@ -157,12 +155,13 @@ def SeqEvaluation.toCutEvaluation {R : Type*} (S : SeqEvaluation R K) :
     CutEvaluation R K :=
   ⟨fun r => seqCut (S.seq r)⟩
 
-/-- **Under `[Coev E]`**, every presented sequence that is known to stay
-between its lower and upper probes at `L` converges to `L`. This is where the
-non-constructive axiom is spent; everything above is axiom-free. -/
-theorem convergesTo_of_coev {R : Type*} (S : SeqEvaluation R K)
-    [Coev S.toCutEvaluation] (r : R) {L : K} (hL : (seqCut (S.seq r)).Contains L) :
+/-- Every presented sequence whose cut is located (for instance from an explicit
+modulus, `convergesTo_of_tendstoEps`) and contains `L` converges to `L`. Replaces the
+former `convergesTo_of_coev`: the locatedness is asked of this one observable, not of
+every observable through `[Coev E]`. -/
+theorem convergesTo_of_located {R : Type*} (S : SeqEvaluation R K) (r : R) {L : K}
+    (hloc : (S.toCutEvaluation.cut r).Located) (hL : (seqCut (S.seq r)).Contains L) :
     ConvergesTo (S.seq r) L :=
-  ⟨Coev.located (E := S.toCutEvaluation) r, hL⟩
+  ⟨hloc, hL⟩
 
 end QOU.Core.CutLimit

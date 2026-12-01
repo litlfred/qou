@@ -31,7 +31,7 @@ del _sys, _Path, _bridge
 #!/usr/bin/env python3
 """
 Empirical probe: does the adjacent-only restriction in
-prop:mass-endomorphism-tower matter?
+conj:mass-endomorphism-tower matter?
 
 The prop's formula
    𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|)
@@ -287,7 +287,7 @@ def binding_probe(Z, N, cross_mode, *, m_pp=None, m_pn=None, m_nn=None,
     if E_0 is None:
         # Calibrate E_0 per (phi_q_variant, cross_mode) so the proton
         # tower reproduces 938.272 MeV — consistent with
-        # prop:mass-endomorphism-tower's proton mass formula.
+        # conj:mass-endomorphism-tower's proton mass formula.
         vols_p = atom_per_generator_volumes(1, 0, include_inter=False)
         _, _, _, m_p_tower = mass_from_tower_probe(
             vols_p, cross_mode=cross_mode, phi_q_variant=phi_q_variant)
@@ -400,7 +400,7 @@ if __name__ == "__main__":
         "auditOnly": "docs/audits/2026-05-02-tier3-final-state.md",
         "computation": "adjacent-vs-full-probe",
         "description": (
-            "Empirical probe of prop:mass-endomorphism-tower. "
+            "Empirical probe of conj:mass-endomorphism-tower. "
             "Compares (cross_mode, phi_q_variant) combinations: "
             "cross_mode ∈ {adjacent, full} and phi_q_variant ∈ "
             "{raw, series, noresonance, resonance_sum}.  The "

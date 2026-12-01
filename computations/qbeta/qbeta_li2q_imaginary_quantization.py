@@ -103,7 +103,7 @@ def main() -> int:
         "∓i/2). Builds on PR #1657's li_2_q_continued; no duplication, no "
         "fit, no MeV claim."
     )
-    builder.set_content_block("prop:mass-endomorphism-tower")
+    builder.set_content_block("conj:mass-endomorphism-tower")
 
     q = Q_MP
     qi = 1 / q

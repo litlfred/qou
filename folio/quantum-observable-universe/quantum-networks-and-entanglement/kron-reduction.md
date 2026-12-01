@@ -5,7 +5,7 @@ Let $c$ be a connected network on $V$ ([the definition](#def:electrical-network)
 $$
 \Delta_S\, g = (\Delta h_g)\big|_S \qquad (g \colon S \to K).
 $$
-When $S = V \setminus \{u\}$ it is the Schur complement of the Laplacian $L$ at the pivot $L_{uu}$, and by transitivity (item 4) the reduction onto any $S$ is reached by eliminating one vertex at a time.
+In matrix form, with $U = V \setminus S$, the Laplacian matrix of $c_S$ is the Schur complement $L_{SS} - L_{SU}\,L_{UU}^{-1}\,L_{US}$ of the Laplacian matrix $L$ of $c$; the identity holds with any left inverse of the block $L_{UU}$ in place of $L_{UU}^{-1}$.
 3. *Resistance is kept.* The network $c_S$ is connected and has the same effective resistance as $c$: $R_{c_S}(a,b) = R_c(a,b)$ for $a, b \in S$. Reduction only adds conductance: $c_S(a,b) \ge c(a,b)$.
 4. *Transitivity.* Reducing onto $S$ and then onto $S' \subseteq S$ gives the same network as reducing onto $S'$ directly.
 5. *Star–mesh.* Eliminating one vertex $u$ with $d_u = \sum_{y \ne u} c(u,y) > 0$ gives

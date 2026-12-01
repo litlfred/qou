@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "balazs-bowen2018",
+  "library": {
+    "docId": "arxiv-1606.00639v2",
+    "dir": "library/arxiv-1606.00639v2",
+    "pdf": "library/arxiv-1606.00639v2/arxiv-1606.00639v2.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 18,
+    "arxiv": "1606.00639v2"
+  },
+  "type": "article-journal",
+  "title": "Product blocking measures and a particle system proof of the Jacobi triple product",
+  "author": [
+    {
+      "family": "Balázs",
+      "given": "Márton"
+    },
+    {
+      "family": "Bowen",
+      "given": "Ross"
+    }
+  ],
+  "container-title": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+  "volume": "54",
+  "issue": "1",
+  "page": "514-528",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1214/16-AIHP813",
+  "URL": "https://arxiv.org/abs/1606.00639",
+  "note": "arXiv:1606.00639v2; journal ref and DOI from arXiv. Not in the M_tower bibliography (new; section G, blocking measures). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1606.00639v2.pdf); PDF stays in qou-private."
+}

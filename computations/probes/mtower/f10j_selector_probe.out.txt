@@ -1,0 +1,32 @@
+== channel probabilities p_S (iterated q-Clebsch-Gordan; Sum = 1) ==
+  2H (pn): S=0/2: 0.083742  S=2/2: 0.127251  S=4/2: 0.190698  S=6/2: 0.598308   (all > 0: True)
+  3H (pnn): S=1/2: 0.0214456  S=3/2: 0.256116  S=5/2: 0.220195  S=7/2: 0.231191  S=9/2: 0.271052   (all > 0: True)
+  3He (ppn): S=1/2: 0.0287141  S=3/2: 0.249412  S=5/2: 0.230326  S=7/2: 0.23942  S=9/2: 0.252128   (all > 0: True)
+  4He (ppnn): S=0/2: 0.0162515  S=2/2: 0.0761771  S=4/2: 0.16029  S=6/2: 0.274358  S=8/2: 0.205032  S=10/2: 0.161149  S=12/2: 0.106742   (all > 0: True)
+
+== (i) variational selector: argmax p / argmin p (chart-independent; min/max is the orientation choice) ==
+  argmin: 2H: S=0/2 p=0.083742  3H: S=1/2 p=0.0214456  3He: S=1/2 p=0.0287141  4He: S=0/2 p=0.0162515
+    3H/2H: h ln Z chart 1.54928   g(1/p) chart 2.14466   AME 3.8128
+    3He/2H: h ln Z chart 1.43159   g(1/p) chart 1.85999   AME 3.4695
+    4He/2H: h ln Z chart 1.66111   g(1/p) chart 2.43542   AME 12.72
+  argmax: 2H: S=6/2 p=0.598308  3H: S=9/2 p=0.271052  3He: S=9/2 p=0.252128  4He: S=6/2 p=0.274358
+    3H/2H: h ln Z chart 2.54151   g(1/p) chart 3.32127   AME 3.8128
+    3He/2H: h ln Z chart 2.68242   g(1/p) chart 3.58777   AME 3.4695
+    4He/2H: h ln Z chart 2.51791   g(1/p) chart 3.27759   AME 12.72
+
+== (ii) word content: signed weights of each nucleon on [3] (spin 3/2) and [2,1] (spin 1/2) ==
+  p: a = 0.69871854  b = -0.069390143  a + b = tau_3 = 0.6293284   fraction on [2,1] = -0.11026062
+  n: a = 0.56711753  b = -0.091984013  a + b = tau_3 = 0.47513352   fraction on [2,1] = -0.19359614
+  G: a = 0.50540423  b = 0.49315794  a + b = tau_3 = 0.99856216   fraction on [2,1] = 0.49386804
+  p and n have b < 0: signed weights, not probabilities. A content-based selector is ill-posed for
+  the nucleon words (refuted-(a)); it is well defined only for the gamma-gamma word G (b > 0).
+
+== (iii) Markov-forced projections ==
+  E onto H_3 (x) H_3 fixes x (x) y; tau(x (x) y) - tau(x) tau(y) = -4.53e-72
+  tower expectation E_(n-1)(x (x) y) = x (x) E(y): acts on one factor; the cross term is identically zero
+  (Markov factorisation, F2 Lean): zero binding for every Markov-forced projection (refuted-(b)).
+
+== verdicts ==
+  (i) derived up to min/max; ratios above vs AME: report as computed (no MeV needed for the verdict).
+  (ii) refuted-(a): signed weights for p, n.
+  (iii) refuted-(b): no cross term from any Markov-forced projection.

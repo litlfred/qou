@@ -2,6 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:intro-particles-as-knots",
+  title: "State space and knots",
   cites: [
     "helmholtz1858",
     "thomson1867vortexatoms",

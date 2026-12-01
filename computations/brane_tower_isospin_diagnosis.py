@@ -118,7 +118,7 @@ reconciliation paths:
 
 Recommendation: paths (A) and (C) are most concrete.  (A) requires
 auditing the canonical (c, d) tables; (C) requires re-reading
-`prop:mass-endomorphism-tower` and its proof.
+`conj:mass-endomorphism-tower` and its proof.
 
 This script just documents the diagnosis.  It does NOT propose a fix;
 fixing requires a derivation-level change to T2/T3 that is beyond

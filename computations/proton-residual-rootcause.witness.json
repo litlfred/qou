@@ -55,7 +55,7 @@
     "reproduce": "python3 -u computations/proton_residual_rootcause.py"
   },
   "description": "Phase 1 diagnostic on the proton 544k ppb defect (target 1 ppb).  Computes m_p via the mass-endomorphism-tower formula using four independent Phi_q implementations: legacy-product f64, legacy-product MPFR50, Euler-series MPFR50, and per-block aggregate.  Reports pairwise diffs + Branch-A truncation depth to localise the defect in (1) f64 mantissa, (2) product-vs-series truncation bias, (3) per-block aliasing, or (4) upstream V_hat / formula structure.  See docs/audits/2026-05-09-mass-table-1ppb-audit.md for the audit.",
-  "contentBlock": "prop:mass-endomorphism-tower",
+  "contentBlock": "conj:mass-endomorphism-tower",
   "parameters": {
     "q_0": 1.1099785827513808,
     "z_markov": 0.6126880371464652,

@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:descended-level-zero",
+export default conjecture({
+  label: "conj:descended-level-zero",
   title:
     "Descended mass contribution lives at level 0 only",
   tags: [
@@ -16,6 +16,7 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; the lead applied option 1 of the F9 card (demote conj:descended-level-zero, audit its users one level down). Was conj:descended-level-zero. CONJECTURE: no proof exists. The Lean ref names the claim as a Prop and does not prove it (bean qou-lo1t), and there is no narrative proof. It rests on conj:mass-endomorphism-tower and on prf:topological-mass, the proof of conj:topological-mass." },
     {
       kind: "note",
       date: "2026-08-23",
@@ -37,6 +38,6 @@ export default proposition({
         "visibly open instead of discharging it by assumption.",
     },
   ],
-  uses: ["prf:topological-mass", "prop:mass-endomorphism-tower", "thm:markov-trace-factorization"],
+  uses: ["prf:topological-mass", "conj:mass-endomorphism-tower", "thm:markov-trace-factorization"],
   cites: ["leitner2026"],
 });
