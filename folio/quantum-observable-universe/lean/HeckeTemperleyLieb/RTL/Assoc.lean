@@ -100,6 +100,51 @@ theorem partner_invol (w : List Bool) (hb : balanced w = true) {p : ℕ} (hp : p
   · rw [partner_snd w he, partner_fst w he]
     exact ⟨rfl, by omega, by omega⟩
 
+/-! ### L1b: non-crossing -/
+
+/-- Stack discipline: arcs produced by `pairsGo` never cross, given a strictly decreasing stack of
+earlier positions. -/
+theorem noncross_go : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), st.Pairwise (· > ·) →
+    (∀ s ∈ st, s < i) → ∀ e ∈ pairsGo w i st [], ∀ e' ∈ pairsGo w i st [],
+      ¬(e.1 < e'.1 ∧ e'.1 < e.2 ∧ e.2 < e'.2)
+  | [], _, _, _, _ => by simp [pairsGo]
+  | true :: w, i, st, hs, hlt => by
+      simp only [pairsGo]
+      refine noncross_go w (i + 1) (i :: st) ?_ ?_
+      · exact List.Pairwise.cons (fun a ha => hlt a ha) hs
+      · intro a ha; rcases List.mem_cons.mp ha with h | h
+        · omega
+        · have := hlt a h; omega
+  | false :: w, i, [], _, _ => by
+      simp only [pairsGo]
+      exact noncross_go w (i + 1) [] (by simp) (by simp)
+  | false :: w, i, s :: st, hs, hlt => by
+      simp only [pairsGo]
+      rw [acc_split]
+      have hs' := (List.pairwise_cons.mp hs)
+      have ih := noncross_go w (i + 1) st hs'.2 (fun a ha => by
+        have := hlt a (List.mem_cons_of_mem _ ha); omega)
+      have hsi : s < i := hlt s (by simp)
+      intro e he e' he'
+      rcases List.mem_append.mp he with he | he <;> rcases List.mem_append.mp he' with he' | he'
+      · exact ih e he e' he'
+      · -- e old, e' = (s, i): e.2 > i, so e.2 < e'.2 = i is impossible
+        simp at he'; subst he'
+        have := (pos_inv w (i + 1) st e he).1
+        omega
+      · -- e = (s, i), e' old: s < e'.1 < i forces e'.1 ∈ st, below s
+        simp at he; subst he
+        rintro ⟨h1, h2, h3⟩
+        rcases (pos_inv w (i + 1) st e' he').2.2 with h | h
+        · have := hs'.1 _ h; omega
+        · omega
+      · simp at he he'; subst he; subst he'; omega
+
+/-- L1b: the arcs of any word are non-crossing. -/
+theorem noncross (w : List Bool) {e e' : ℕ × ℕ} (he : e ∈ pairs w) (he' : e' ∈ pairs w) :
+    ¬(e.1 < e'.1 ∧ e'.1 < e.2 ∧ e.2 < e'.2) :=
+  noncross_go w 0 [] (by simp) (by simp) e he e' he'
+
 end Assoc
 
 end RTL
