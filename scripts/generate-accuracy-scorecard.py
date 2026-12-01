@@ -595,7 +595,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`; narrowed to `UntwistedYukawaProjectorBridge`, which reduces to one premise, that the generation weight is tracial on all open-strand operators: `OpenStrandTraceUniqueness.tracial_weight_balance`) and on the muon-ratio relation "
             f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`. `R2a` is scored over the measured-$m_\\mu$ resolvent `R1` by the "
             f"owner's proton-default directive (a row that evaluates an observable pins $q_0$ on the proton and predicts $m_\\mu$; "
             f"`docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`); `R1` shows the same Koide residual "
@@ -605,8 +605,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); **calibration cross-check**, fails $\\times 2.404$ ($Q_\\beta$ is the numerical proxy of the second calibration, the neutron $\\beta$-decay width, owner ruling 2026-06-26; that calibration's modulus is pinned here by $m_p/m_e$, so reproducing $Q_\\beta$ from $q_0$ is a cross-check, not an independent prediction); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ ($Q_\\beta$ is the numerical proxy of the second calibration, the neutron $\\beta$-decay width, owner ruling 2026-06-26; that calibration's modulus is pinned here by $m_p/m_e$, so reproducing $Q_\\beta$ from $q_0$ is a cross-check, not an independent prediction); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -895,7 +895,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`)"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ (owner ruling 2026-06-26)"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
@@ -1255,7 +1255,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1/\\hat R_k(W)) - f(1)\\bigr) \\le 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
             f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
             f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
-            f"The unit is a calibration choice (owner 2026-11-30); the same $B$ in two unscored alternative units: {cf_alt_tex}. "
+            f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value (owner 2026-11-30; declared a measured anchor under option B′, 2026-12-01), so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
             f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
             f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
             f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, scored until 2026-12-01) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "

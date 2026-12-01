@@ -75,3 +75,53 @@ The π⁺-only arms bracket the measurement only because G1 fails. Picking one w
 
 Not done: Lean formalisation of the four closed forms. They are one-line identities in H₂: σ² = 1 + hσ and
 (σ − h/2)² = 1 + h²/4.
+
+---
+
+## 6. Addendum (same day): formalise-first, and a correction to §3's sign claim
+
+Under the owner rule of 2026-12-01 (*"formalize first.... only reduce fittings from here on out.. do not add"*,
+owner-rulings #10604), the three "cards" of §5 were checked against the existing definitions before anything was proposed.
+
+**6.1 Correction: the sign rests on an added rule.** `def:typed-crossing-operator` is stated for the three quark strands of
+the Borromean baryon in B₃, typed by **flavour** (u–u, d–d, mixed). It says nothing about antiquarks or about B₂. Rule R2 of
+the pre-registration (an antiquark carries the opposite orientation) comes from the motivation block and from the production
+reduction (`quark-antiquark-production-reduction.md`: "the mirror operator L₋ creates an antiquark", "the quark type is
+determined by the crossing orientation"). It is textually supported, but **no definition states it**. The two readings give
+opposite signs:
+
+| reading | π⁺ word | π⁰ (mean of uū, dd̄) | r = 1 − m²(π⁰)/m²(π±) | r / r_exp |
+|---|---|---|---:|---:|
+| orientation (R2, as pre-registered) | σ² (C-avg with σ⁻²: 1 + h²/2) | mixed² = 1 + h²/4 | **+0.0106929** | +0.165 |
+| literal flavour (def as written, antiquark ignored) | ud̄ mixed: (σ − h/2)² = 1 + h²/4 | ½(σ² + σ⁻²) = 1 + h²/2 | **−0.0108085** | −0.167 |
+
+So "right sign" in §3 holds **only under R2**. The magnitude (about 1/6 of the measured split) is the same in both readings;
+the sign is set by the antiquark rule. R2 is reported here as a choice, not adopted.
+
+**6.2 C-average: forced, given two stated properties.** Lean `QOU/EightfoldWay/PionTypedCrossingReduction.lean`:
+- closed forms of tr π⁺, tr π⁻, tr π⁰;
+- `zD_inv`: z_D(q⁻¹) = z_D(q) − h, hence `tr_piMinus_eq_bar_piPlus`: on these words, mirror (C) acts on the trace as the bar
+  involution;
+- `tr_piPlus_sub_piMinus`: the G1 gap (q² − 1)(q⁴ + 1)/(q²(q² + 1));
+- `reynolds_unique`: any linear reduction that is C-blind and leaves C-symmetric inputs unchanged is the C-average.
+
+The C-average is therefore not a free choice *once those two properties are required*. Requiring them (masses C-symmetric;
+a reduction that doesn't alter an already C-symmetric mass) is the premise, and it is reported as such.
+
+**6.3 Strange type: already defined, and it decides nothing.** The knot–particle dictionary (Table 4,
+`knot-particle-dictionary-table4-data.md`) already assigns s ↦ σ⁻¹ (negative orientation, as d; T(2,5) mirror); so does the
+strangelet block. So no new choice is needed. With it, under R2, K⁺ = us̄ is the **same word** as π⁺, and K⁰ = ds̄ is the same
+word as π⁰. Consequences:
+- the typed crossing cannot distinguish K from π (ratio 1, consistent with the proved q = 1 collapse
+  `clasp_reading_pion_eq_kaon`), so it gives nothing for m_K/m_π;
+- it predicts r_K = 1 − m²(K⁰)/m²(K±) = +0.0107 (K± heavier), while the measured value is **−0.0160** (K⁰ heavier):
+  **wrong sign for kaons**. In the literal-flavour reading s is outside {u, d}, so it is undefined.
+
+The construction therefore gives the same isospin-type sign to π and K, and the data has opposite signs (EM-dominated for π,
+quark-mass-dominated for K). That is a falsification of "typed crossing alone" as the source of either split.
+
+**6.4 Photon–meson vertex: not derivable from existing definitions.** The production reduction builds mesons from γγ but
+defines no mass functional with a photon insertion on a charged word. Any vertex would be a new choice. Reported; not proposed.
+
+**Net under the rule:** nothing here can be adopted. The derivable facts are now in Lean (6.2). The two open premises (R2,
+and C-symmetry of the mass functional) are reported as choices for the owner. m_K/m_π stays **Selected**.
