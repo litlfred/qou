@@ -1,13 +1,13 @@
 ---
 # qou-5ufw
 title: 'Constructive 1: Goal #1 MI-integral without continuous KZ (discrete or formal h-adic associator)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-01T16:59:33Z
 parent: qou-dk7p
 ---
 
@@ -15,3 +15,5 @@ Doc item 1. Options 1.1 discrete ordered-product definition; 1.2 formal KZ over 
 
 ## Progress Update (2026-11-28)
 - Landed `MathlibExt/MagnusChenAndAssociatorConjugation.lean` (1,399 lines) via PR #10220 (`6e007087403154ee30d0799178fb530be3d32fca`).
+
+Closed post-merge: landed on origin/main in PR #10742 (ab2c2ce13b27).

@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-01T16:56:32Z
+updated_at: 2026-12-01T16:59:33Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -64,3 +64,5 @@ Transcendental-boundary items surfaced today (stay outside R): Faddeev's noncomp
 - Coev push (#10525 @ 469a376ec, 5 modules + 20 dependants green): Cut.WithinResolution.abs_sub_le, convergesTo_of_located, braidObservable_withinResolution_of_located, braidObservable_unique_of_located, braidObservable_abs_sub_le, ewNvProton_cut_certified (conjunct 3 now finite-resolution). No theorem takes [Coev E]; Coev remains only as the hook for named exact-identity conjectures.
 
 Progress update (post-merge, 2026-12-01): Strangler baseline cut in half from 303 -> 282 (#10725) -> 258 (#10735) -> 235 (#10736) -> 211 (#10738) -> 186 (#10740) -> 175 (#10739, c613e247981f) -> 150 (#10741, 3dfa11f37745; new 77 -> 75, gone 0).
+
+Progress update (post-merge, 2026-12-01): PR #10742 (ab2c2ce13b27) closed qou-5ufw (3,544-line [CommRing k] / TruncQ N Sl2HeckeAndMassTrace.lean, 0 [Coev], + ChenMultiplicativeIntegralBridge split shrinking baseline 150 -> 149).
