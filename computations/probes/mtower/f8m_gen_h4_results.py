@@ -139,3 +139,28 @@ if __name__ == "__main__" and sys.argv[1] == "lefteigen":
     L = ml_left(i, Y4)
     for k in range(24):
         print(f"  · linear_combination ({lean(coeff(L[k], q * Y4[k]))}) * hqi")
+
+
+if __name__ == "__main__" and sys.argv[1] == "x3l4":
+    # field version: h = q - q^{-1}; write q^{-1} as qi, emitted as q⁻¹
+    X3 = [0] * 24
+    for k, e in {0: 1, 1: q, 2: q, 4: q ** 2, 6: q ** 2, 9: q ** 3}.items():
+        X3[k] = e
+    L4 = [2, 1, 0, 0, 1, 2]
+    v = X3
+    vs = [v]
+    for i in L4:
+        v = [sp.expand(x) for x in ms(i, v)]
+        vs.append(v)
+
+    def le(e):
+        s = sp.sstr(sp.expand(e)).replace("**", " ^ ").replace("qi", "q⁻¹")
+        return s
+    for n in range(1, 7):
+        ents = ", ".join(le(x) for x in vs[n])
+        print(f"/-- `X₃` after {n} letters of `L₄`. -/\nnoncomputable def V{n} : Fin 24 → K := ![{ents}]\n")
+    prev = "X3 q"
+    for n, i in enumerate(L4, start=1):
+        print(f"theorem step{n} : ms (hh q) {i} ({prev}) = V{n} q := by")
+        print(f"  funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V{n - 1 if n > 1 else 0}, V{n}, hh] <;> ring\n".replace("V0, ", ""))
+        prev = f"V{n} q"
