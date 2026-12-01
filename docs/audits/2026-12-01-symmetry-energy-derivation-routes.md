@@ -1,5 +1,7 @@
 # Symmetry energy: what the two derivation routes give (no fitted constant)
 
+> **Recorded negative (owner, 2026-12-01: "Record negative"):** the symmetry energy is **not derivable in the adopted M(W)**. The scored β line keeps the ruled full twist, flagged "ruled, not derived". An authorNote on `prop:beta-stability` says so. Open fronts: the whole-nucleus state (option 1) and functionals beyond M(W) (option 3, scoped below).
+
 Owner, 2026-12-01 (#10765): *"Keep + flag (Rec.)"*, then *"need derivation"*. Lead task: derive the symmetry energy with no fitted constant through two routes:
 - Route 1: the block multiplicity −2T²/N of qou-o8lo, entering M(W) = Σ_k τ(P_k)[f(x_k) − f(1)];
 - Route 2: non-γγ words (qou-qve5).
