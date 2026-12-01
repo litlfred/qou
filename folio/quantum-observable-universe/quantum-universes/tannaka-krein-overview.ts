@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:quantum-universe",
   label: "rem:tannaka-krein-overview",
-  cites: ["deligne1990", "tannaka1939", "woronowicz1988"],
+  cites: ["deligne1990", "tannaka1939", "ulbrich1990", "woronowicz1988"],
   title: "Tannaka--Krein duality: what the fibre functor gives us",
-  uses: ["def:quantum-universe"],
+  uses: ["def:quantum-universe", "prop:transcription-naturality-tannakian-comparison"],
   tags: ["tannaka-krein", "reconstruction"],
 });

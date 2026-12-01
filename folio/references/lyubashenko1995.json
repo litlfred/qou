@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lyubashenko1995",
+  "type": "article-journal",
+  "title": "Modular transformations for tensor categories",
+  "author": [
+    {
+      "family": "Lyubashenko",
+      "given": "Volodymyr"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "98",
+  "issue": "3",
+  "page": "279-327",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1016/0022-4049(94)00045-K"
+}
