@@ -46,3 +46,20 @@ Reported per coupler; "matches" iff the order is identical.
 H3 (isospin mirror). Do ³H and ³He differ in t_1, c_1, wr? Reported with the differences.
 
 No fitting, no choice of measure by result: every measure above is reported for every word.
+
+## Amendment 1 (2026-12-01, during the run; before H1/H2/H3 were computed)
+
+Seen before this amendment: the k = 1 rows for pp, pn, nn (all couplers) and for ³H with T1, T2, chain and
+complete; the run then stopped on a spherogram error, a signature of a split diagram. No rank statistic was computed.
+
+1. Brunnian couplers (lead, 2026-12-01): use F9's Lean-checked cabled couplers from PR #10576 (F9c,
+   `f9c_brunnian_probe.py`, `cable()` of each cable word):
+   - A = 3: B3-Bor, the cabled (X₀X₁⁻¹)³;
+   - A = 4: B4-Com = [[A₀,A₁],A₂] and B4-sub = the Borromean on cables 0–2.
+   - B3-Com = [A₀,A₁] is the same braid element as B3-Bor (F9c check), reported as a row but not counted twice.
+   - Pairs have no Brunnian coupler.
+   - The F2c bond V(3j−1)³ is kept as an extra coupler, "f2c-bond", because it differs from the F9c couplers.
+2. Equal braid elements are counted once in H1. For pairs, T1 = Δ²₆Δ₃⁻²Δ₃⁻² equals R33² as an element; the k = 1 values
+   coincide, as seen. The first-listed coupler is kept: T1 before T2, B3-Bor before B3-Com. Rows are still printed.
+3. Signature of a split braid closure is computed additively over its split components (runs of connected
+   generators).
