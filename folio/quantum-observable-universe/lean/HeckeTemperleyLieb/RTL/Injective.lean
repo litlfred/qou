@@ -6,7 +6,7 @@ Owner (2026-12-01): *"prove R-TL as a theorem"*. Front coordinated by F20; diagr
 (`HeckeTemperleyLieb.RTL.Triangular`). Pre-registration:
 `computations/probes/mtower/f16u_tl_alln_glue_preregistration.md`.
 
-**Main theorems `RTL.rho_linearIndependent` (functions of (x, y)) and `RTL.Inj.rho_linearIndependent` (matrices).** For every n and every q ≠ 0 in any field 𝕜, the
+**Main theorem `RTL.rho_linearIndependent`** (functions of (x, y)); `RTL.Inj.rho_linearIndependent` is its matrix-form corollary. For every n and every q ≠ 0 in any field 𝕜, the
 matrices `rho q d`, with d ranging over `TLDiagram n n`, are linearly independent. No genericity, and
 no basis/dimension citation (TL_n is the diagram algebra).
 
@@ -594,31 +594,27 @@ theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
         have : ((∑ c ∈ caps d, c.2 : ℕ) : ℤ) < (∑ c ∈ caps d', c.2 : ℕ) := by exact_mod_cast h1
         linarith
 
-/-- **R-TL injectivity (all n).** The matrices ρ(d), d over the TL_n diagrams, are linearly
-independent over 𝕜 for every q ≠ 0. -/
-theorem rho_linearIndependent (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
+end Rho
+
+end Inj
+
+/-- **R-TL injectivity (all n).** The functions xy ↦ ρ(d)(xy.1, xy.2), d over the TL_n diagrams,
+are linearly independent over 𝕜 for every q ≠ 0 (any field; no genericity). The one proof. -/
+theorem rho_linearIndependent {𝕜 : Type*} [Field 𝕜] (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
+    LinearIndependent 𝕜 (fun d : TLDiagram n n =>
+      fun xy : (Fin n → Fin 2) × (Fin n → Fin 2) => rho q d xy.1 xy.2) :=
+  Inj.linearIndependent_of_triangular' _ (fun d => (Inj.xP d, Inj.yP d)) Inj.key
+    (fun d => Inj.rho_diag q hq d) (fun d d' h => Inj.rho_tri q hq d d' h)
+
+/-- Matrix form (the name merged in #10768), a corollary of `RTL.rho_linearIndependent`. -/
+theorem Inj.rho_linearIndependent {𝕜 : Type*} [Field 𝕜] (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
     LinearIndependent 𝕜 (fun d : TLDiagram n n => rho q d) := by
-  have hu : LinearIndependent 𝕜 (fun (d : TLDiagram n n) (p : (Fin n → Fin 2) × (Fin n → Fin 2)) =>
-      rho q d p.1 p.2) :=
-    linearIndependent_of_triangular' _ (fun d => (xP d, yP d)) key
-      (fun d => rho_diag q hq d) (fun d d' h => rho_tri q hq d d' h)
+  have hu := RTL.rho_linearIndependent q hq n
   rw [Fintype.linearIndependent_iff] at hu ⊢
   intro g hg
   apply hu g
   funext p
   have := congrFun (congrFun hg p.1) p.2
   simpa [Finset.sum_apply, Matrix.sum_apply] using this
-
-end Rho
-
-end Inj
-
-/-- **R-TL injectivity (all n)**, in the form requested by F20: the functions
-xy ↦ ρ(d)(xy.1, xy.2), d over the TL_n diagrams, are linearly independent for every q ≠ 0. -/
-theorem rho_linearIndependent {𝕜 : Type*} [Field 𝕜] (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
-    LinearIndependent 𝕜 (fun d : TLDiagram n n =>
-      fun xy : (Fin n → Fin 2) × (Fin n → Fin 2) => rho q d xy.1 xy.2) :=
-  Inj.linearIndependent_of_triangular' _ (fun d => (Inj.xP d, Inj.yP d)) Inj.key
-    (fun d => Inj.rho_diag q hq d) (fun d d' h => Inj.rho_tri q hq d d' h)
 
 end RTL
