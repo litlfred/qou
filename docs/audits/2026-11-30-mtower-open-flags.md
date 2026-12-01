@@ -6,7 +6,7 @@ Source list: `docs/audits/2026-11-30-mtower-open-questions.md` (Q1–Q13) plus t
 | flag | acknowledged in (block, PR) | bean |
 |---|---|---|
 | colour-level combination not forced (w_k a named choice; F12c #10539) | def:mass-tower-colour-fidelity item 3 (#10538) | qou-2y6k (new) |
-| vacuum form open (F vs S/D; F10i #10532) | def:mass-tower-colour-fidelity item 4 (#10538) | qou-wfiy (new) |
+| vacuum form: D chosen (owner), vacuum 0 forced by piece-locality; F and S are backups | def:mass-tower-colour-fidelity item 4 | qou-wfiy (closed by ruling) |
 | MeV scale chosen (Q_β(n), CAL-2; E₀, m_e unscored) | def:mass-tower-colour-fidelity open list (#10538) | qou-6tos (new) |
 | slot-functional choices: (a) levels = one-strand framings, (S2) exclusion / fugacity sign (#10543) | rem:mtower-derivation-gap item 1; conj:mtower-verma-origin note (#10541) | qou-uptl (new) |
 | orientation (v), particle/hole | rem:mtower-derivation-gap item 2 (main) | qou-uptl (may coincide with S2) |
@@ -21,3 +21,22 @@ Source list: `docs/audits/2026-11-30-mtower-open-questions.md` (Q1–Q13) plus t
 | braid-closure geometry (#10531, F7) | not swept by F9: no flag found in the list for it; F7 owns the block | — |
 
 Beans pushed to `origin/cat/cat-harness/beans` (5c320bdbf, 53b35691c), all children of epic qou-mfx2.
+
+## Backups (unchosen alternatives)
+
+Owner, verbatim (2026-11-30): *"Keep alternatives as backups in flagged in audit"*. Each alternative below was not chosen. It is kept here, with its ruling and the reason, so that it can be revived if a later derivation favours it.
+
+| area | backup | ruling / status | why not chosen |
+|---|---|---|---|
+| vacuum form | **F**, unsubtracted Σ_k w_k f(x_k) | owner card "D = −S, masses ≥ 0 (Recommended)" | violates piece-locality: M_F(unknot) = [2]² f(1) ≠ 0 (Lean `vacuum_forced_zero`, F10k #10550) |
+| vacuum form | **S** = Σ_k w_k (f(x_k) − f(1)) | same card | satisfies piece-locality, but every mass is ≤ 0. Positivity (chosen, not derived) selects D = −S. Switching flips every binding (F10i #10532) |
+| binding unit | **E₀** = 4.2275 MeV, tower-summed | owner rulings 2026-11-30 (#10528): unit Q_β(n), CAL-2 | posited, not derived; shown as an unscored alternative in the provisional row |
+| binding unit | **m_e** (CAL-1) | same | a calibration with no derivation for this role; shown unscored |
+| fidelity chart | **dagger σ† = σ⁻¹** (a unitary dagger) | owner on F10l: "Keep, flag presentation-dependent (Recommended)" | not an involution at real q > 1: a linear map with σ† = σ⁻¹ forces h = 0 (Lean `unitary_dagger_obstruction`, #10551); it exists only at \|q\| = 1 with bar on scalars |
+| fidelity chart | **minimal-strand presentations** | same | the braid index is not computable in general, and it is undefined for Hecke words (#10551) |
+| fidelity chart | **conjugation averaging** | same | pending front F10m; not yet tested |
+| level reading | **w_k-normalised** combination (one level per path) | F10k #10550 | violates per-level additivity (A1), which is owner-ruled |
+| level reading | **top-block only** | F10k #10550 | violates per-level additivity (A1) |
+| slot statistic | **bosonic** −h Σ ln(1 − xK) = Li₂^q(x) = −f(−x) | owner "Merge as is" on the gap-1 card (#10543) | not forced either way: it meets every derived constraint (bar-invariant coefficients, levels, log, h). Exclusion is the chosen statistic (bean qou-uptl) |
+
+The fidelity alternatives of #10551 are marked as backups here, and the chart in use is the presentation-dependent R̂ (def:mass-tower-colour-fidelity).
