@@ -43,7 +43,7 @@ noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 noncomputable def markovZ' (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- Quantum-integer differential `h = q − q⁻¹`. -/
-noncomputable def heckeH' (q : ℝ) : ℝ := q - q⁻¹
+noncomputable def heckeH' (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
 
 /-- Single-wrap eigenphase `α = (z − 1) h / 2`. -/
 noncomputable def alpha (q : ℝ) : ℝ := (markovZ' q - 1) * heckeH' q / 2

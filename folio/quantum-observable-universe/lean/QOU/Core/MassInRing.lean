@@ -50,8 +50,7 @@ namespace QOU.Core.MassInRing
 variable {F : Type*} [Field F]
 
 /-- `h = q − q⁻¹`. -/
-def hQ (q : F) : F := q - q⁻¹
-
+def hQ (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
 /-- `ℏ_q = 1 − q⁻¹`. -/
 def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd q⁻¹
 

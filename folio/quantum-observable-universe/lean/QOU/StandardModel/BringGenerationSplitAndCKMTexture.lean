@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic
 import BraidKnotOctonion.S5CharactersOnBringDeformations
 import QCalculus.QIntegerAlexanderTorus
+import QOU.Core.QStep
 
 set_option autoImplicit false
 
@@ -528,7 +529,7 @@ theorem tbmUnitary_orthogonal_and_weights {F : Type*} [Field F]
   · simp [tbmUnitary]
 
 /-- Hecke skein defect $h = q - q^{-1}$ and symmetric quantum integer $[3]_q = q^2 + 1 + q^{-2}$. -/
-def heckeDefect {F : Type*} [Field F] (q : F) : F := q - q⁻¹
+def heckeDefect {F : Type*} [Field F] (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
 def qTwoSym {F : Type*} [Field F] (q : F) : F := q + q⁻¹
 def qThreeSym {F : Type*} [Field F] (q : F) : F := q ^ 2 + 1 + (q ^ 2)⁻¹
 

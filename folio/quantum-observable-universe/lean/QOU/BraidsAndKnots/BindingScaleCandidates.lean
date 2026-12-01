@@ -99,8 +99,7 @@ def quantumTwo (q : R) : R := q + q⁻¹
 def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h = q − q⁻¹`. -/
-def heckeH (q : R) : R := q - q⁻¹
-
+def heckeH (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
 /-- p–p interface factor `b_pp = z_D` (a positive crossing is one Markov reduction). -/
 def fPP (q : R) : R := markovZ q
 

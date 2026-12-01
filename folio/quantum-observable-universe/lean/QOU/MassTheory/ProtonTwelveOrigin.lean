@@ -53,8 +53,7 @@ namespace QOU.MassTheory.ProtonTwelveOrigin
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : K) : K := q - q⁻¹
-
+def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- `ℏ_q = 1 − q⁻¹`. -/
 def hbarQ (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 /-- The Lean-proved Borromean Markov trace, convention D

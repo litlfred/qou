@@ -619,8 +619,7 @@ Companion content blocks:
     integration -/
 
 /-- The Hecke crossing scale `h_q = q - q⁻¹`. -/
-def h_q_substrate {K : Type*} [Field K] (q : K) : K := q - q⁻¹
-
+def h_q_substrate {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The doublet quantum integer `[2]_q = q + q⁻¹`. -/
 def bracket_2_q {K : Type*} [Field K] (q : K) : K := q + q⁻¹
 
