@@ -13,7 +13,7 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | $\beta^-$ decays of nuclei, exothermic | $1009$ of $1009$ | $1009$ of $1009$ | median $93\%$ in $Q$ | :refterm[unclassified]{#estimate-status-unclassified} | $5$ :refterm[within 3σ]{#estimate-status-within-3-sigma}, $1004$ :refterm[discrepant]{#estimate-status-discrepant} |
 | Deuteron binding (MeV) | $2.265$ | $2.225$ | $+1.8\%$ | :refterm[selected]{#estimate-status-selected} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Deuteron binding, ruled trace pipeline (MeV) | $0.00636$ | $2.22457$ | $-99.7\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
-| Deuteron binding, derived colour-fidelity tower, provisional (MeV) | $-0.1259$ | $2.2246$ | $-105.7\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
+| Deuteron binding, derived colour-fidelity tower, provisional (MeV) | $0.1259$ | $2.2246$ | $-94.3\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Helium-4 binding (MeV) | $29.33$ | $28.30$ | $+3.7\%$ | :refterm[selected]{#estimate-status-selected} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Iron-56 binding (MeV) | $135.1$ | $492.3$ | $-72.6\%$ | :refterm[unclassified]{#estimate-status-unclassified} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Binding, all $2542$ nuclides with $A \ge 2$ | chain proxy | AME2020 | median $69\%$ low | :refterm[unclassified]{#estimate-status-unclassified} | $2542$ :refterm[discrepant]{#estimate-status-discrepant} |

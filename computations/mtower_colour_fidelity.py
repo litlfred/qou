@@ -5,18 +5,20 @@ production and shown in the accuracy tables; "keep researcing even though adopte
 Nothing is fitted: every number below is computed from the ruled words at the proton pin q_0.
 
 Formula (provisional):
-    M_D(W)    = Sum_{k>=1} tau(P_k) (f(1) - f(1/R^_k(W))),   tau(P_k) = [k+1]/[2]^k   (D = -S: vacuum 0, M_D >= 0),
+    M_S(W)    = Sum_{k>=1} tau(P_k) (f(1/R^_k(W)) - f(1)),   tau(P_k) = [k+1]/[2]^k   (S: vacuum 0, M_S <= 0),
     f(x)      = h Sum_{m>=0} ln(1 + x q^-(2m+1))  (= -Li_2^q(-x)),   h = q - 1/q,
     R^_k(W)   = [k+1]^n J_k(W^dag W) / J_k(W)^2  (coloured trace in the normalised Markov state; F10h),
-    vacuum form D = -S (owner card 2026-11-30, "D = -S, masses >= 0"; positivity is a CHOSEN principle),
+    vacuum form S (owner ruling 2026-12-01, consistent with the adopted stretch principle; supersedes D of 2026-11-30;
+    D = -S and the unsubtracted F are kept as flagged, unscored backups),
     B         = M(free) - M(bound) = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]   (piece-local; F10h/F11b),
 with the gamma-gamma bond V(s)^3, the production nucleon order and the cells P (typed p/n nucleon words) and G
 (bare V^3 nucleon, p = n), as in computations/probes/mtower/f11b_derived_form_probe.py.
 
-Truncation. 1/R^_k <= 1 (Cauchy-Schwarz) and f is increasing, so 0 <= f(1) - f(1/R^_k) <= f(1); the tail beyond K
+Truncation. 1/R^_k <= 1 (Cauchy-Schwarz) and f is increasing, so -f(1) <= f(1/R^_k) - f(1) <= 0; the tail beyond K
 is at most f(1) Sum_{k>K} tau(P_k) <= f(1) T(K), T(K) := ((q^2+1)/(q^2-1)) q^2 rho^(K+1), rho = q^2/(q^2+1)
-(Lean: QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534, F8: error <= f(1) T(K) for the subtracted form). Each M_D
-is under-estimated by at most f(1) T(K), so each bond term is off by at most f(1) T(K), and B by at most (A-1) f(1) T(K).
+(Lean: QOU/MassTheory/MTower/ColourTailBound.lean, PR #10534, F8: error <= f(1) T(K) for the subtracted form). Each M_S
+is off by at most f(1) T(K) (all neglected terms have one sign), so each bond term is off by at most f(1) T(K), and B by
+at most (A-1) f(1) T(K).
 
 Coloured traces: computations/mtower_fusion_engine.py (fusion-basis q-6j engine, arb balls), cross-checked here
 against the F6b engine at k = 1, 2, 3 on every piece.
@@ -165,7 +167,7 @@ def main() -> int:
             radmax = max(radmax, ra, rb)
             r = br(k + 1) ** n * b / a ** 2
             rs.append(r)
-            tot += tau[k] * (f1 - f(1 / r))
+            tot += tau[k] * (f(1 / r) - f1)
             mk.append(tot)
         R[nm], M[nm] = rs, mk
         print(f"  {nm:>7} (n={n}): M_K = {fmt(mk[-1], 20)}   R^_K = {fmt(rs[-1], 10)}   [{time.time() - t0:.0f}s]",
@@ -201,16 +203,16 @@ def main() -> int:
                 row[f"B_MeV_{u}"] = fmt(b * val)
                 row[f"err_MeV_{u}"] = fmt(err * val)
                 row[f"rel_dev_vs_AME_{u}"] = fmt((b * val - ame) / ame, 12)
-            # Unscored backups (owner 2026-11-30, "Keep alternatives as backups in flagged in audit"): the
-            # unsubtracted F = Sum tau f and S = Sum tau (f - f(1)) = -M_D. The f(1) terms cancel in B, so
-            # B_F = B_S = -B_D exactly; their truncation bounds are T(K) (F, f <= 1) and f(1) T(K) (S).
+            # Unscored backups (owner 2026-11-30, "Keep alternatives as backups in flagged in audit"): D = -S
+            # (vacuum 0, masses >= 0; scored 2026-11-30, superseded 2026-12-01) and the unsubtracted F = Sum tau f.
+            # The f(1) terms cancel in B, so B_F = B_S = -B_D exactly; truncation bounds f(1) T(K) (D) and T(K) (F).
             row["backup_vacuum_forms"] = {
-                "F_unsubtracted": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
+                "D_ge_0": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
+                           "tail_error_bound_dimensionless": fmt(err), "role": "unscored backup"},
+                "F_unsubtracted": {"B_dimensionless": fmt(b), "B_MeV_Q_beta(n)": fmt(b * qbeta),
                                    "tail_error_bound_dimensionless": fmt((A - 1) * T_lean),
-                                   "role": "unscored backup"},
-                "S_le_0": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
-                           "tail_error_bound_dimensionless": fmt(err), "role": "unscored backup"}}
-            row["scored_vacuum_form"] = "D = -S (vacuum 0, masses >= 0)"
+                                   "role": "unscored backup"}}
+            row["scored_vacuum_form"] = "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
             rows.append(row)
     ratios = {}
     for cell in cs:
@@ -230,8 +232,8 @@ def main() -> int:
     wb = (WitnessBuilder("mtower-colour-fidelity", engine="mpmath+python-flint-arb")
           .set_audit_only("docs/audits/2026-11-30-mtower-colour-fidelity-production.md")
           .set_description(
-              "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_D(W) = Sum_k tau(P_k) (f(1) - "
-              "f(1/R^_k)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), D = -S (vacuum 0); B = M(free) - M(bound) over the "
+              "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - "
+              "f(1)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
               "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). "
               "No fitting.")
           .add_parameter("K", K)
@@ -252,8 +254,8 @@ def main() -> int:
           })
           .add_data("pieces", {nm: {"n": X.strands(X.shift(w)[0]),
                                     "M_K": fmt(M[nm][-1]),
-                                    "backup_M_F_K": fmt(f1 * mp.fsum(tau[1:]) - M[nm][-1]),
-                                    "backup_M_S_K": fmt(-M[nm][-1]),
+                                    "backup_M_F_K": fmt(f1 * mp.fsum(tau[1:]) + M[nm][-1]),
+                                    "backup_M_D_K": fmt(-M[nm][-1]),
                                     "M_by_K": [fmt(v, 20) for v in M[nm]],
                                     "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
           .add_data("rows", rows)
@@ -272,9 +274,15 @@ def main() -> int:
               "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
                                "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
                                "the universal stabilisation factor c(+-) of F10l does not apply.",
-              "vacuum": "D = -S: M_D = Sum_k tau(P_k)(f(1) - f(1/R^_k)), vacuum 0, masses >= 0 (owner card "
-                        "2026-11-30, 'D = -S, masses >= 0 (Recommended)'; supersedes the unsubtracted F). Positivity "
-                        "of masses is a CHOSEN principle, not derived. B = Sum M_D(pieces) - M_D(bound) = -B_F."})
+              "vacuum": "S scored: M_S = Sum_k tau(P_k)(f(1/R^_k) - f(1)) <= 0, vacuum 0 (owner ruling 2026-12-01, "
+                        "consistent with the adopted stretch principle: binding grows with excess resistance; "
+                        "supersedes D = -S of 2026-11-30). D and the unsubtracted F are flagged, unscored backups. "
+                        "B_S = B_F = -B_D.",
+              "relaxable_assumptions": "Every ruled-but-underived principle used here (the stretch principle, the "
+                                       "vacuum form, the tau(P_k) measure, the normalised Markov state, the bond "
+                                       "premise P, the MeV unit) is a relaxable assumption, not a derived result.",
+              "no_go": "Under cluster decomposition (B a sum of per-bond terms), no choice of sign or unit reaches "
+                       "4He at 28.3 MeV together with 2H (proved, PR #10573)."})
           .add_data("fixed_presentations", {
               nm: {"strands": X.strands(X.shift(w)[0]),
                    "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],

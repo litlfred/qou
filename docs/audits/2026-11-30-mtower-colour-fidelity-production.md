@@ -4,12 +4,12 @@ Owner, 2026-11-30 (~22:45Z, relayed by the M_tower lead): the derived mass tower
 
 ## Formula
 
-- M(W) = Σ_{k≥1} τ(P_k) (f(1) − f(1/R̂_k(W))) ≥ 0, with τ(P_k) = [k+1]/[2]^k. This is the form D = −S: the vacuum is 0 (owner card 2026-11-30, "D = −S, masses ≥ 0 (Recommended)"). Positivity of masses is a **chosen** principle. Since the f(1) terms cancel, B_D = −B_F against the earlier unsubtracted F.
+- M(W) = Σ_{k≥1} τ(P_k) (f(1/R̂_k(W)) − f(1)) ≤ 0, with τ(P_k) = [k+1]/[2]^k. This is the form S, with vacuum 0. The owner ruled it the scored form on 2026-12-01, consistent with the adopted stretch principle (binding grows with excess resistance). It supersedes D = −S (masses ≥ 0), which was scored from 2026-11-30. The f(1) terms cancel, so B_S = B_F = −B_D.
 - f(x) = h Σ_{m≥0} ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x).
 - R̂_k(W) = [k+1]ⁿ J_k(W†W)/J_k(W)², the coloured trace in the normalised Markov state (F10h).
 - B = M(free) − M(bound) = Σ_{i≥2}[M(Y_i) − M(bond.Y_i)]. The bound pieces use the γγ bond V(s)³, cells P (typed p/n words) and G (bare V³ nucleon, p = n).
 
-**Backups.** The owner, 2026-11-30: *"Keep alternatives as backups in flagged in audit"*. The witness keeps the unsubtracted form F = Σ τ(P_k) f(1/R̂_k) and S = −D (≤ 0) as flagged, **unscored** backups (`rows[].backup_vacuum_forms`, `pieces.*.backup_M_*`). The f(1) terms cancel in B, so B_F = B_S = −B_D. The units E₀ (tower, posited) and m_e are kept the same way; Q_β(n) is the scored unit.
+**Backups.** The owner, 2026-11-30: *"Keep alternatives as backups in flagged in audit"*. The witness keeps D = −S (≥ 0) and the unsubtracted form F = Σ τ(P_k) f(1/R̂_k) as flagged, **unscored** backups (`rows[].backup_vacuum_forms`, `pieces.*.backup_M_*`). The f(1) terms cancel in B, so B_S = B_F = −B_D. The units E₀ (tower, posited) and m_e are kept the same way; Q_β(n) is the scored unit.
 
 ## Truncation and error bar
 
@@ -36,4 +36,4 @@ Cell P is likewise a sum of per-flavour bond terms. This is the obstruction prov
 
 ## Status
 
-Conditional on the bond premise P and on the provisional measure and vacuum choices (τ(P_k) weights, the D form with chosen positivity, the normalised Markov state). R̂_k is presentation-dependent, not a braid-class invariant: it is not conjugation-invariant at real q (F10l). The fixed words are recorded in the witness, and no stabilisation move occurs in them.
+Conditional on the bond premise P and on the provisional measure and vacuum choices (τ(P_k) weights, the S form, the normalised Markov state). Every ruled-but-underived principle used (stretch, vacuum form, measure, Markov state, bond premise, unit) is a relaxable assumption. Proved no-go (#10573): under cluster decomposition, no sign or unit reaches ⁴He at 28.3 MeV together with ²H. R̂_k is presentation-dependent, not a braid-class invariant: it is not conjugation-invariant at real q (F10l). The fixed words are recorded in the witness, and no stabilisation move occurs in them.
