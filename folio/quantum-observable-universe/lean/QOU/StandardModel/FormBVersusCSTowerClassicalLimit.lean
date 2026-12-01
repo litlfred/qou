@@ -4,6 +4,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import Mathlib.Topology.Order.IntermediateValue
+import QOU.Core.QStep
 
 /-!
 # Form B and the Chern–Simons tower part at the classical point `q = 1`
@@ -73,8 +74,7 @@ def zeroMode : ℝ := 2 / (3 * Real.pi)
 def formBH (q : ℝ) : ℝ := (q + q⁻¹) / (8 * Real.pi)
 
 /-- The Hecke structure constant `h(q) = q − q⁻¹`. -/
-def hecke (q : ℝ) : ℝ := q - q⁻¹
-
+def hecke (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
 /-- Form B as a relation between the tree value `T`, the Schwinger coefficient
     `c`, the deformation parameter `q` and the coupling `α`.  Form A is `c = 0`. -/
 def IsFormB (T c q α : ℝ) : Prop :=

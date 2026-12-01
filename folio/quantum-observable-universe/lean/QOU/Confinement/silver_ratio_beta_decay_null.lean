@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.QStep
 
 /-!
 # QOU.ParticleInteractions.SilverRatioBetaDecayNull
@@ -206,8 +207,7 @@ theorem crossing_energy_one_not_on_unit_circle (q : ℝ) (hq : 0 < q)
 /-! ### The substrate deformation parameter and the large-$q$ limit -/
 
 /-- $\hbar_q = 1 - q^{-1}$, the quantity the mass formula divides by (`qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- The mass formula's volume term $\mathrm{Vol}/\hbar_q^2$. -/
 noncomputable def volTerm (V q : ℝ) : ℝ := V / (hbarQ q) ^ 2
 
