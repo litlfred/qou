@@ -17,7 +17,7 @@ Every structure, state and particle word in the paper falls into one of three cl
 | Colour slot | the symmetrising trace $\tau_0$, equal to the Molien colour measure | forced, given positivity of the slot product | [assumed principles](#rem:mtower-assumed-principles), item 11 |
 | Koide balance of the lepton masses | the untwisted trace on open strands | named choice | [Koide conjecture](#conj:koide-fibre-generation-weight) |
 | Electroweak scale | one trace on the tensor product, at a chosen scale | named choice | [accuracy dashboard](#prose:accuracy-dashboard) |
-| Muon mass | none: the volume of $4_1$ is a limit of coloured invariants, not a state at real $q$ | open | [accuracy dashboard](#prose:accuracy-dashboard) |
+| Muon-to-electron ratio through $\mathrm{Vol}(4_1)$ | none: the volume of $4_1$ is a limit of coloured invariants, not a state at real $q$ | open | [accuracy dashboard](#prose:accuracy-dashboard) |
 
 **Particle words.** Each named particle word, with its selection status (proved selection, formal proof pending, or named choice), is listed in [the two-photon hadron table](#tbl:intro-gg-hadron-highlights).
 

@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "Spin labels and the fundamental object",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
+    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-spin-labels"

@@ -12,17 +12,22 @@ import { chapter, section } from "../../schema/builders";
  *   0.0  Overview and key results — what the paper is, its key results with
  *                                   their status, and how the introduction
  *                                   is arranged.
- *   0.1  Philosophical Ramblings  — the observations and the motivation
+ *   0.1  Classification           — structures, states and particle words,
+ *                                   each forced, a named choice, or open
+ *                                   (owner #10666, Phase 1).
+ *   0.2  Named choices            — the single register of named choices
+ *                                   (owner card 2026-12-01, "Add register").
+ *   0.3  Philosophical Ramblings  — the observations and the motivation
  *                                   (Einstein, Heisenberg, Wigner, Leibniz,
  *                                   Noether) for the axiomatic definitions
  *                                   and the choice of mathematical tools;
  *                                   the whole former Overview opening (owner
  *                                   card 2026-12-01, "All in ramblings").
- *   0.2  Physics                  — the aether parameter, state space and
+ *   0.4  Physics                  — the aether parameter, state space and
  *                                   knots, from structure to numbers,
  *                                   mathematics and measurement.
- *   0.3  Mathematics              — why not the real numbers.
- *   0.4  Chapter overview         — chapter-by-chapter walkthrough.
+ *   0.5  Mathematics              — why not the real numbers.
+ *   0.6  Chapter overview         — chapter-by-chapter walkthrough.
  * The former subsection titles are now the titles of their blocks.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
@@ -36,6 +41,22 @@ export default chapter({
       label: "sec:introduction-overview-key-results",
       blocks: [
         "intro-overview-key-results",
+      ],
+    }),
+    section({
+      // Owner, 2026-12-01 (#10666): "Phased reframe (Rec.)", Phase 1; outline card
+      // "Approve, (c) = pointer (Rec.)"; register card "Add register (Rec.)".
+      title: "Classification",
+      label: "sec:introduction-classification",
+      blocks: [
+        "intro-classification",
+      ],
+    }),
+    section({
+      title: "Named choices",
+      label: "sec:introduction-named-choices",
+      blocks: [
+        "intro-named-choices",
       ],
     }),
     section({
