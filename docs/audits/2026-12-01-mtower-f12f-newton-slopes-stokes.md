@@ -14,7 +14,7 @@ Files (all in `computations/probes/mtower/`):
   words, k = 1..100, at q = 2 (P = 10⁹+7) and q = 3 (P = 998244353).
 - `f12f_guess.py`: minimal-recursion guesser (exact GF(P) linear algebra, nullity 1, ≥ 10
   held-out colours) and Newton-polygon reader.
-- `f12f_stokes_slopes_probe.py`: the checks below. `f12f_ladder_fuchsian.lean`: lean-direct
+- `f12f_stokes_slopes_probe.py` (+ `.out.txt`): 10/12 PASS; the 2 FAIL rows are the pre-registered H7 OPEN outcome (no recursion within 100 colours, q = 2 and q = 3). `f12f_ladder_fuchsian.lean`: lean-direct
   exit 0, axioms `propext`, `Classical.choice`, `Quot.sound` only, no sorry.
 
 Conventions: z = q^k, shift σ: z ↦ qz. A recursion Σ a_j(z) y_{k+j} = 0 has Newton polygon at
