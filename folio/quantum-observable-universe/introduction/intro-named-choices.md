@@ -1,4 +1,4 @@
-Each named choice below, numbered N1 to N29, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **29** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each named choice below, numbered N1 to N28, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **28** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -42,7 +42,7 @@ Each named choice below, numbered N1 to N29, is adopted rather than derived. Its
 
 27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
 
-29. **N29**: the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)).
+28. **N28**: the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)).
 
 **Cited premises.** These are published results used as inputs, not choices.
 

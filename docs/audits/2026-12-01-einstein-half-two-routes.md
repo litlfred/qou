@@ -14,9 +14,9 @@ R_∫ − ½ tr(R_∫) id_A = T_q. Two routes to its coefficient −½ are on re
 | ε–ε contraction: Σ ε_{abcd}ε^{fbmn}R^{cd}_{mn} = 2δ^f_a Scal − 4 Ric^f_a | proved (Lean) | `QOU/Gravity/PalatiniTraceReversal.lean`, #10767; `prop:palatini-trace-reversal` item 1 |
 | frame variation of ¼ε e∧e∧R = −Σ h^a_f(Ric^f_a − ½δ^f_a Scal) vol | proved (Lean) | `QOU/Gravity/PalatiniFrameVariation.lean`, #10792; item 2 |
 | gravity term taken to be the Palatini four-form | named choice N27 | `sec:introduction-named-choices` |
-| the categorical gravity term tr(q·R_∫) is that four-form (rank-4 frame with ε; tr_A R_∫ read as Scal; q as normalisation) | named choice N29 | result `computations/probes/gravity/palatini_vs_categorical_result.md`, #10782 |
+| the categorical gravity term tr(q·R_∫) is that four-form (rank-4 frame with ε; tr_A R_∫ read as Scal; q as normalisation) | named choice N28 | result `computations/probes/gravity/palatini_vs_categorical_result.md`, #10782 |
 
-So given N27 and N29, the left-hand side of the equation is the frame variation of the gravity term,
+So given N27 and N28, the left-hand side of the equation is the frame variation of the gravity term,
 with coefficient −½. The source T_q is not yet defined as a variation (§2), so the equation itself
 remains a hypothesis. Note also that `prop:variational-equations` varies ∫_A, while the Palatini route
 varies the frame.
