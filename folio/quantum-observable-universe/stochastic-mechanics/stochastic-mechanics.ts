@@ -52,6 +52,8 @@ export default chapter({
         "c5-involution-leibniz-decomposition-comparison",
         "c5-involution-leibniz-decomposition-interpretation",
         "braid-group-n-strand-table3-data",
+        "tl-bratteli-walk",
+        "tl-bratteli-walk-proof",
       ],
     }),
     section({

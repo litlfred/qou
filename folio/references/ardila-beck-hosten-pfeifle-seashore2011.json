@@ -1,0 +1,49 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ardila-beck-hosten-pfeifle-seashore2011",
+  "library": {
+    "docId": "arxiv-0809.5123v1",
+    "dir": "library/arxiv-0809.5123v1",
+    "pdf": "library/arxiv-0809.5123v1/arxiv-0809.5123v1.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 11,
+    "arxiv": "0809.5123v1"
+  },
+  "type": "article-journal",
+  "title": "Root polytopes and growth series of root lattices",
+  "author": [
+    {
+      "family": "Ardila",
+      "given": "Federico"
+    },
+    {
+      "family": "Beck",
+      "given": "Matthias"
+    },
+    {
+      "family": "Hoşten",
+      "given": "Serkan"
+    },
+    {
+      "family": "Pfeifle",
+      "given": "Julian"
+    },
+    {
+      "family": "Seashore",
+      "given": "Kim"
+    }
+  ],
+  "container-title": "SIAM Journal on Discrete Mathematics",
+  "volume": "25",
+  "page": "360-378",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0809.5123",
+  "note": "arXiv:0809.5123v1; journal ref from arXiv. Not in the M_tower bibliography (new; section F: growth series of A_n = FCC for n = 3). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0809.5123v1.pdf); PDF stays in qou-private."
+}

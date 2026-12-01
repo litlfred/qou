@@ -130,6 +130,7 @@ export default chapter({
             "braid-closure-physical-reading",
             "substrate-massive-regime",
             "tl-is-the-xxz-chain",
+            "exclusion-forces-convention-d",
             "chi-sym-alt-closed-form",
           ],
         }),
@@ -220,6 +221,17 @@ export default chapter({
       ],
     }),
 
+    // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
+    section({
+      title: "Closed braids in the solid torus",
+      label: "sec:closed-braid-geometry",
+      blocks: [
+        "braid-closure-geometry",
+        "braid-closure-geometry-proof",
+        "braid-closure-sim",
+      ],
+    }),
+
     section({
       title: "Universal enveloping algebras and quantum groups",
       label: "sec:enveloping-algebras",
@@ -239,6 +251,8 @@ export default chapter({
         "r-matrix-braiding",
         "divided-power-and-q-exponential-tangent-dictionary",
         "colour-tower-ladder",
+        "colour-ladder-massive-kenyon-chain",
+        "colour-ladder-massive-kenyon-chain-proof",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],
