@@ -33,3 +33,21 @@ guesser that fails a control voids the nucleon result.
 
 Nothing is fitted: the guesser solves an exact linear system, and acceptance is by held-out rows and a second
 prime. No physical comparison is made in this front.
+
+## Amendment 1 (09:55Z, before computing): the slope question via q-degrees
+
+Status at the time of writing (q = 2): no recursion of order ≤ 8 for p, n (K = 210) or for any of a–f (K = 247).
+At ~k⁴ per colour, K ≈ 1000 is out of reach. The slope question is therefore also attacked through the q-degree.
+
+- Theorem cited, not proved here: Garoufalidis, "The degree of a q-holonomic sequence is a quadratic
+  quasi-polynomial" (Electron. J. Combin. 18(2), 2011). For any q-holonomic J_k, δ_max(k) and δ_min(k)
+  (the max and min q-degree of the Laurent polynomial J_k) are quadratic quasi-polynomials for k ≫ 0, and
+  their leading coefficients are slopes of the Newton polygon of every recursion.
+- Computation: the exact coefficients of J_k(q) mod P₂ = 998244353 (an NTT prime) by a length-N inverse DFT
+  of the values at q = g·ω^j (N a power of 2 above the span, g generic). The true exponents are recovered
+  from the ratio of the transforms at g and 2g.
+- Readout: δ_max and δ_min for k = 1..K₂, for a–f, p, n and the controls. The quadratic quasi-polynomial
+  (period 1 or 2) is IDENTIFIED from early k and VERIFIED on all later k; this is exact, not a fit. Its
+  map to the recursion slopes is calibrated on the controls first (trefoil {6, 0}, Hopf {4, 0}).
+- Verdict "second slope c ≠ 0 shown" only if a nonzero quadratic coefficient is verified exactly on held-out
+  k AND the calibration on the controls agrees.
