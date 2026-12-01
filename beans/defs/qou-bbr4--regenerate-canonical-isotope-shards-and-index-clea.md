@@ -1,6 +1,6 @@
 ---
 # qou-bbr4
-title: Regenerate canonical-isotope shards and index cleanly after Coulomb shape factor (#9699)
+title: 'Regenerate canonical-isotope shards and index cleanly after Coulomb shape factor (#9699)'
 status: completed
 type: task
 created_at: 2026-11-27T21:20:51Z

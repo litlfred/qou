@@ -1,6 +1,6 @@
 ---
 # qou-qstp
-title: Step conventions Delta+/Delta-/Delta2/h: variance rule, categorical Legendre, ambient aether (U1-U3 thread)
+title: 'Step conventions Delta+/Delta-/Delta2/h: variance rule, categorical Legendre, ambient aether (U1-U3 thread)'
 status: todo
 type: task
 created_at: 2026-11-30T19:15:00Z

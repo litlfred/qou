@@ -1,6 +1,6 @@
 ---
 # qou-sbpl
-title: Sub-Planck bilateral tower: Doob walk, Martin boundary, gravity notes (from owner paste)
+title: 'Sub-Planck bilateral tower: Doob walk, Martin boundary, gravity notes (from owner paste)'
 status: todo
 type: task
 created_at: 2026-11-30T21:58:00Z

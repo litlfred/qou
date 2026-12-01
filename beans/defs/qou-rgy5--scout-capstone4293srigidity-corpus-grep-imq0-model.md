@@ -1,6 +1,6 @@
 ---
 # qou-rgy5
-title: Scout capstone/#4293/SRigidity + corpus-grep Im(q0) models
+title: 'Scout capstone/#4293/SRigidity + corpus-grep Im(q0) models'
 status: completed
 type: task
 priority: normal

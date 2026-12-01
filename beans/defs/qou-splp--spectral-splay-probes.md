@@ -1,6 +1,6 @@
 ---
 # qou-splp
-title: Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)
+title: 'Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)'
 status: todo
 type: task
 created_at: 2026-11-30T19:15:00Z

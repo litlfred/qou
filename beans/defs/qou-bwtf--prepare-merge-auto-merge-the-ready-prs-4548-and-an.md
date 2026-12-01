@@ -1,6 +1,6 @@
 ---
 # qou-bwtf
-title: prepare-merge-auto + merge the ready PRs (#4548 and any other ready)
+title: 'prepare-merge-auto + merge the ready PRs (#4548 and any other ready)'
 status: completed
 type: task
 priority: normal

@@ -1,6 +1,6 @@
 ---
 # qou-cpgt
-title: Lean countermodel gate: reject formulas whose denominators leave QouUniversalInput R (char-p points)
+title: 'Lean countermodel gate: reject formulas whose denominators leave QouUniversalInput R (char-p points)'
 status: todo
 type: task
 created_at: 2026-11-30T19:15:00Z

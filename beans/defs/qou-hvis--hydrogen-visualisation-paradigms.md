@@ -1,6 +1,6 @@
 ---
 # qou-hvis
-title: Simulator backlog: QOU hydrogen (1H) visualisation paradigms (bean only)
+title: 'Simulator backlog: QOU hydrogen (1H) visualisation paradigms (bean only)'
 status: todo
 type: task
 created_at: 2026-11-30T19:15:00Z
