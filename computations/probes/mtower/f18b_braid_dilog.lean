@@ -12,6 +12,7 @@ So, with the diagonal fixed at q, the braid relation and the Hecke relation impo
 on the order-1 dilog coefficient: h = q − q⁻¹ (or h = 0).
 -/
 import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
@@ -50,21 +51,23 @@ theorem S_eq_quasiR (q h s t : R) (hs : s * s = q) (hst : s * t = 1) :
     S q h = s • (P * qHH s t * oneEF h) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S, P, qHH, oneEF, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal] <;>
+    simp [S, P, qHH, oneEF, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal_apply, Matrix.vecMul, dotProduct] <;>
     first
-    | ring
+    | ring1
     | linear_combination hs
     | linear_combination (-1 : R) * hs
     | linear_combination hst
     | linear_combination h * hst
+    | linear_combination (-1 : R) * hst
+    | linear_combination (-h) * hst
 
 theorem S_hecke (q h : R) (hq : h * q = q ^ 2 - 1) :
     S q h * S q h = h • S q h + 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;>
+    simp [S, Matrix.mul_apply, Fin.sum_univ_four] <;>
     first
-    | ring
+    | ring1
     | linear_combination hq
     | linear_combination (-1 : R) * hq
 
@@ -80,13 +83,39 @@ def S12 (q h : R) : Matrix (Fin 8) (Fin 8) R := fun i j =>
 def S23 (q h : R) : Matrix (Fin 8) (Fin 8) R := fun i j =>
   if b0 i = b0 j then S q h (pair (b1 i) (b2 i)) (pair (b1 j) (b2 j)) else 0
 
+theorem S12_eq (q h : R) : S12 q h =
+    !![q, 0, 0, 0, 0, 0, 0, 0;
+       0, q, 0, 0, 0, 0, 0, 0;
+       0, 0, 0, 0, 1, 0, 0, 0;
+       0, 0, 0, 0, 0, 1, 0, 0;
+       0, 0, 1, 0, h, 0, 0, 0;
+       0, 0, 0, 1, 0, h, 0, 0;
+       0, 0, 0, 0, 0, 0, q, 0;
+       0, 0, 0, 0, 0, 0, 0, q] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem S23_eq (q h : R) : S23 q h =
+    !![q, 0, 0, 0, 0, 0, 0, 0;
+       0, 0, 1, 0, 0, 0, 0, 0;
+       0, 1, h, 0, 0, 0, 0, 0;
+       0, 0, 0, q, 0, 0, 0, 0;
+       0, 0, 0, 0, q, 0, 0, 0;
+       0, 0, 0, 0, 0, 0, 1, 0;
+       0, 0, 0, 0, 0, 1, h, 0;
+       0, 0, 0, 0, 0, 0, 0, q] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
+set_option maxHeartbeats 4000000 in
 theorem braid_rel (q h : R) (hq : h * q = q ^ 2 - 1) :
     S12 q h * S23 q h * S12 q h = S23 q h * S12 q h * S23 q h := by
+  rw [S12_eq, S23_eq]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S12, S23, S, b0, b1, b2, pair, Matrix.mul_apply, Fin.sum_univ_eight] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_eight] <;>
     first
-    | ring
+    | ring1
     | linear_combination h * hq
     | linear_combination (-h) * hq
 
