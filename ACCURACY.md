@@ -316,8 +316,8 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/u1-hypercharge-assignment.witness.json`](computations/u1-hypercharge-assignment.witness.json) | `a2b8923c9cc0` | `allPassed: true` | §2, §3.3a |
 | [`computations/charge-coulomb-tn3he-derived.witness.json`](computations/charge-coulomb-tn3he-derived.witness.json) | `37b4cc873f59` | `allPassed: true` | §2, §3.3a |
 | [`computations/mirror-nuclei-coulomb-systematics.witness.json`](computations/mirror-nuclei-coulomb-systematics.witness.json) | `b65c675e1c9a` | `allPassed: true` | §2, §3.3a |
-| [`computations/beta-decay-from-q.witness.json`](computations/beta-decay-from-q.witness.json) | `4a7c38a8f780` | Audit witness (`verified`) | §2, §3.4a, §5.1 |
-| [`computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`](computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json) | `7b152b846217` | `allPassed: true` | §2, §3.5a–b |
+| [`computations/beta-decay-from-q.witness.json`](computations/beta-decay-from-q.witness.json) | `ef3831a0add5` | Audit witness (`verified`) | §2, §3.4a, §5.1 |
+| [`computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`](computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json) | `481b4b13b78a` | `allPassed: true` | §2, §3.5a–b |
 | [`computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json`](computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json) | `21d99eb9cffd` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2 cross-check) |
-| [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `908185ab7e2a` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
+| [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `47e8ff849802` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `29fa7e8ed650` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a (row labels) |
