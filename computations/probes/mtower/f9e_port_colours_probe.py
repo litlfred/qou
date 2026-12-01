@@ -82,9 +82,12 @@ def couplers(nm):
 
 
 def ports(nm, cp, k):
-    s = NUCS[nm]
+    return ports_w(NUCS[nm], couplers(nm)[cp], k)
+
+
+def ports_w(s, fw, k):
+    """Port R^_(i,k) for nucleon species string s and a pure fat coupler word fw."""
     A = len(s)
-    fw = couplers(nm)[cp]
     T1 = [BE.block_traces(NUC[Y], k, H) for Y in s]
     T2 = [BE.block_traces(list(reversed(NUC[Y])) + NUC[Y], k, H) for Y in s]
     chans = sorted(T1[0])
@@ -123,11 +126,13 @@ def perm(fw, A):
 
 
 def ports_cyclic(nm, cp, k):
+    return ports_cyclic_w(NUCS[nm], CYC[cp](len(NUCS[nm])), k)
+
+
+def ports_cyclic_w(s, fw, k):
     """W = (x)_j W_j . C, C non-pure: slot i's port sees Z_i = W_i W_pi(i) ... W_pi^-1(i) (derived: a in slot i sits
     after C at position i, between W_pi^-1(i) and the closure back to W_i); colours are constant on the cycles of pi."""
-    s = NUCS[nm]
     A = len(s)
-    fw = CYC[cp](A)
     pi = perm(fw, A)
     cycles, seen = [], set()
     for p0 in range(A):
