@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-backend",
+  "node": "Task_LpDual",
+  "title": "Confirm CI solves at 50 dps, not float64",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 0.8,
+  "output_sha256": "b3130e1e1c700b4ec8273de4b31eabb196dac3cfece491352730876f16a4d798",
+  "output_head": "backend='clarabel-mpfr' precision_bits=167\nprimal_obj=1.4889e-45",
+  "counts": {
+    "pass": 1
+  }
+}
