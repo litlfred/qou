@@ -10,7 +10,7 @@ tags:
     - hecke-algebra
     - representation-theory
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-29T10:26:42Z
+updated_at: 2026-12-01T14:59:47Z
 parent: qou-dxbw
 ---
 
@@ -107,3 +107,5 @@ already had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7)
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Progress update (post-merge): General-n, general-d Ocneanu-Turaev Markov trace tower over CommRing landed in PR #10252 (c2f722fef89); remaining M4 Plancherel-CLT & uninstantiated carriers stay open.

@@ -1,7 +1,7 @@
 ---
 # qou-gz37
 title: 'Third knot found in-corpus: GZ rank grading is NOT s(x) (guard), a source erratum adjudicated, and W_0 as S_3 partition blocks'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - literature
     - reorg-2026-10-04
 created_at: 2026-08-19T12:10:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-01T14:59:45Z
 parent: b9cj
 ---
 
@@ -281,3 +281,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8301, closed o
 ## 2026-11-27 — third-knot blocks now exist and are certified (qou-x3iv Part 18)
 
 The (-2,3,7) pretzel's six holomorphic blocks are derived in closed form from the 1-dim level-2 state integral and certified against the triangulation 3D index at every flux m in -2..2 (to q^7 via GZ's printed total index and the 1-dim series), with e = meridian as pinned in PR #9739. Rank 6 = 2 unit + 2x2 doubled families, matching GZ's 1+4+1. The H_Ad polynomial test still needs the integer Stokes matrix, which now needs only the four region matrices M_R(x;q). See PR #9778 and audit docs/audits/2026-11-27-pretzel-level2-blocks-from-index.md.
+
+Closed post-merge: landed on origin/main in PR #10288 (2cf9834341c).

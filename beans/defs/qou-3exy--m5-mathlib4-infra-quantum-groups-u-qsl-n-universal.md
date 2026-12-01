@@ -10,7 +10,7 @@ tags:
     - quantum-groups
     - modular-categories
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-29T10:25:32Z
+updated_at: 2026-12-01T14:59:38Z
 parent: qou-dxbw
 ---
 
@@ -78,3 +78,5 @@ parent: qou-dxbw
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Progress update (post-merge): Framed tangle category, spin-1/2 RT functor & Kauffman invariants over CommRing landed in PR #10262 (5a623d623fd, closing leaf beans rttg & rtep); remaining M5 carriers stay open.

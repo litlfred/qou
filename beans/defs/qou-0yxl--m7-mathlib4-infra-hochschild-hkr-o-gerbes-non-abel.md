@@ -10,7 +10,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-29T10:35:26Z
+updated_at: 2026-12-01T14:59:47Z
 parent: qou-dxbw
 ---
 
@@ -95,3 +95,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 — Slice 2 merged (#10287)
 HochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).
+
+Progress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance & characteristic-free HKR landed in PR #10257 (f3c37a75eab) alongside Slice 2 (#10287, e5ece650380); remaining M7 items stay open.

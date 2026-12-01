@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-01T14:59:48Z
 parent: qou-10v9
 ---
 
@@ -65,3 +65,5 @@ On six strands, V-words of length ≤ 6 (V_i = σ_iσ_{i+1}⁻¹, i=0..3): 5460 
 ## 2026-11-27 — route C step 2: H₆→H₃ residue (litlfred/qou#9556)
 
 For the 58 six-strand survivors, χ_μ(E_{6→m}(W)) ≥ 0 at every level m=3..6 at q₀, but every survivor has some level character changing sign on (1,2) (first root q ≈ 1.372). The H₃ residue is the V³ core up to scalars 1 + O(h²): V₀³ exact, V₂³ = V₃³ residue, disjoint products factor as c(q)·V₀³ with c(q₀)=0.99856; V₁³ not proportional but within 0.6 %. So the six-strand level supplies no order-2 factor; the Q_β magnitude gap (F ≈ 2.4 on V³) stays open. Scope (a). Audit: docs/audits/2026-11-27-cds1-six-strand-h3-residue.md.
+
+Progress update (post-merge): Pre-registered H12->H6->H3 gamma-gamma two-nucleon tower vertex & CommRing Lean proof landed in PR #10272 (afe65749ec8); u/d quark-parity & beta-scale items remain open.

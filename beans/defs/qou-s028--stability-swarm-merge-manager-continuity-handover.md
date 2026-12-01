@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-29T02:26:00Z
+updated_at: 2026-12-01T14:59:49Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,43 +48,23 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-11-29T02:26:00Z` — Quota Reset Resumption @ `origin/main` `8dcfbb845023cda7571f34ac6cec0436d57e7e89`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T14:59:49Z` — Dec 01 Swarm Revival @ `origin/main` `131f41e9a46454cc55e322d93b7aa96d3f4a2733`)
 
-### §A. Continuity & Mainline QA State (`166` Cumulative Merges Including `#10209`, `#10236`, `#10240`)
-- **`origin/main` Tip:** `8dcfbb845023cda7571f34ac6cec0436d57e7e89` (landed `PR #10236` `a48bb1df83d` **closing `qou-uabo`, `qou-ik5e`, `qou-jy04`**, `PR #10209` `f88014b755e` repointing 518 stale `lean.ref`s + `.jsonld` block sync, `PR #10240` `551a39955da` `folio-assistant-core` `8700348`, and `cat-harness` / `cat-harness-tools` repins `0d08dac1eba` + `8dcfbb84502`, on top of `#138–#162` `755b6242ee5e`).
-- **Mainline Health on `8dcfbb845023`:** `0` real `sorry` across `5,480+` `.lean` files, `856` `library/` documents (`INDEX.md` byte-exact), `check-citation-keys.py --strict = 0`, `lean-callout-check = 0`, `internal-ref-check = 0`, `link-defined-terms = 6/138`, `generate-accuracy-scorecard = PASS (0 SELF-stale)`, `gen-block-jsonld --check = PASS`.
-- **Disk & Fetch Guard:** ALWAYS use single-refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER `--delete-branch`.
+### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
+- **`origin/main` Tip:** `131f41e9a46454cc55e322d93b7aa96d3f4a2733` (all Nov 28–29 swarm PRs `#10247..#10293` merged; 13 newly closed leaf/epic beans `qou-960k, qou-mgq3, qou-ig2d, qou-m1nz, rtep, rttg, qou-4wl1, qou-bvxd, qou-wgnx, qou-pwz4, qou-rgj8, qou-gz37, qou-jwl8` (+ 5 multi-slice progress updates on `qou-ct0m, qou-ltwg, qou-3exy, qou-0yxl, qou-4f8t`) + 8 previously closed `qou-nvqa, qou-c1ln, qou-c1wr, qou-xsmr, qou-kdh5, qou-t3nx, qou-f3mc, qou-533l` reconciled on `origin/cat/cat-harness/beans`).
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `303` baseline entries (`377 -> 303` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
-- **0 queued Ready PRs** (all 15 open non-fenced PRs `#10144..#10244` verified `draft=True` external threads with `0` `ready:` / `ready-to-merge` markers) — standing ready to run sequential reconciliation + verification + `MISSING: 0` replay-checked merge as restarted child siblings (`ws1..ws18`) submit Ready PRs.
+- **0 queued Coordinator-authorized PRs** — `merge-runner` reset cleanly to `origin/main` (`131f41e9a464`), primed for the 13 revived Dec 01 writers under fast pre-merge gates (`bun run cat merge:guard <pr>` + `gen-block-jsonld.sh --check` + `negative-voice-audience-audit.ts --fail-on-warn`), `rebase` default (`merge` when branch carries `main` merges per `owner-rulings.md:315`), post-merge replay (`MISSING: 0`) + QA + bean closure.
 
-### §C. Restarted Swarm Worktree & Sibling Lease Roster (`/Users/litlfred/space_cats/qou-wt/*`)
-- **Coordinator Lane:**
-  - `main-base`: Coordinator (`92bff8c9`) on **`qou-nvqa`** (`claude/qa-negative-voice-audience-audit-20261128` @ `8dcfbb845023`).
-- **Merge Steward Lane:**
-  - `merge-runner`: Merge Steward (`c6fa3383`) detached at `8dcfbb845023`.
-- **Restarted Child Sibling Lanes (`ws1`..`ws18`):**
-  1. `ws1-precision`: `487a37fa` on **`[high] qou-6f4w`** (`claude/drain-6f4w-p1-provable-carriers-toy-discharge-20261128`).
-  2. `ws2-bridge-hecke` (`PROTECTED:.lake-donor`): `b9bebe13` on **`[high] qou-m1nz`** (`claude/drain-m1nz-figure-eight-rotated-3d-index-pin-20261128`).
-  3. `ws3-l2-physics`: `d24ec6e1` on **`[high] qou-ct0m`** (`claude/drain-ct0m-hurwitz-84-triangle-groups-20261128`).
-  4. `ws4-mathlib-infra` (`PROTECTED:.lake-donor`): standby `.lake` donor.
-  5. `ws5-nov19-rebase`: `96be6f9a` on **`[high] qou-ig2d`** (`claude/drain-ig2d-defer-wedderburn-semisimple-block-data-20261128`).
-  6. `ws6-exposition-pdf`: `c2e3c1fb` restarted post-`#10235` (`qou-xjfp` landed).
-  7. `ws7-braid-readout` (`PROTECTED:.lake-donor`): `e98f8bcc` on **`[high] qou-frso + qou-mgq3`** (`claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128`).
-  8. `ws8-thetak-gerbes`: `8b8d6ac5` on **`[high] qou-0yxl` M7 Slice 1** (`claude/drain-0yxl-hochschild-complex-hkr-morita-20261128`).
-  9. `ws12-pr9180`: `a508bf94` restarted post-`#10236` (`qou-uabo/ik5e/jy04` landed).
-  10. `ws15-p3-p5-p6` (`PROTECTED:.lake-donor`): `62596b78` on **`qou-rttg + qou-rtep + qou-3exy`** (`claude/drain-rttg-framed-tangle-ribbon-functor-20261128`).
-  11. `ws16-stalled-prs`: `292fbece` on **`[high] qou-ltwg` General-`n` Ocneanu Markov Trace** (`claude/drain-ltwg-general-n-ocneanu-markov-trace-20261128`).
-  12. `ws17-oa-exp-tangent`: `5dae88fc` on **`qou-960k`** (`claude/drain-960k-quantum-teichmuller-higher-rank-gluing-20261128`).
-  13. `ws18-postmerge-qa`: `S03` (`aff53963`, moved from `main-base`) @ `8dcfbb845023`.
+### §C. Active Coordinator & Merge Steward Lanes
+- **Coordinator:** `92bff8c9-777d-4518-a380-8dd5bf5cc0f3` (`92bff8c9-777d-458a-a380-8dd5bf5cc0f3`).
+- **Merge Steward:** `c6fa3383-522d-4518-b24a-87b874869190` in `/Users/litlfred/space_cats/qou-wt/merge-runner` @ `131f41e9a464`.
 
-### §D. External Sibling Drafts & Owner-Fenced PRs (STRICT HANDS-OFF)
-- **External sibling drafts (do not touch unless Coordinator authorizes `ready: <40-hex-sha>`):** `#10057, #10058, #10059, #10061, #10107, #10110, #10112, #10115, #10117, #10120, #10129, #10137, #10141, #10142` (plus new external drafts `#10144, #10153, #10156, #10157, #10161, #10162, #10163, #10183, #10207, #10213, #10238, #10239, #10241, #10243, #10244`).
+### §D. External Cloud & Owner-Fenced PRs (STRICT HANDS-OFF)
+- **External cloud `M_tower` Draft/Ready PRs (strictly HANDS-OFF unless Coordinator sends `ready: <40-char-sha>`):** `#10664, #10703, #10704, #10705, #10706, #10707, #10708, #10709`.
 - **Owner-fenced historical PRs (never auto-merge or close):** `#9400, #9383, #9217, #9176, #8735, #8734, #8692, #8154, #8150, #10010`.
-
-### §E. Bidirectional Re-Entry & 2026-11-28 Owner Rulings
-1. Run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha 8dcfbb845023` first on wake/takeover.
-2. Enforce `2026-11-28` owner rulings on every merge: **proton pin ONLY** (`physical_proton`; reject any new `"q0Anchor": "muon"` / `"q0_anchor": "muon"` witnesses), **`aether` terminology**, **`MEQOU` title**, `lean-callout-check.py --check` (`0`), `internal-ref-check.py --check` (`0`), `link-defined-terms.py --count <= 138` (currently `6`), and `verify-merge-replay.py` (`MISSING: 0`).
 <!-- END_LIVE_RELAY_SNAPSHOT -->
 
 ## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)

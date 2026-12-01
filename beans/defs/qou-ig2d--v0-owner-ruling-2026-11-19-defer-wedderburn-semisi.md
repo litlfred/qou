@@ -1,7 +1,7 @@
 ---
 # qou-ig2d
 title: 'V0 [Owner Ruling 2026-11-19]: Defer Wedderburn Semisimplicity Past QOU to Ch 5 (SemisimpleBlockData) & Move def:frobenius-hopf-substrate to Ch 1'
-status: todo
+status: completed
 type: feature
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - quantum-universe-axioms
     - part-1-foundations
 created_at: 2026-11-19T08:46:33Z
-updated_at: 2026-11-29T10:25:31Z
+updated_at: 2026-12-01T14:59:37Z
 parent: qou-d4kh
 ---
 
@@ -65,3 +65,5 @@ When V0 lands, keep a single glyph for the register symbol `dim_q = tr(id)` (no 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Closed post-merge: landed on origin/main in PR #10253 (9c7d7206ec4).

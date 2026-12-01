@@ -1,13 +1,13 @@
 ---
 # qou-wgnx
 title: 'GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:45:09Z
-updated_at: 2026-11-29T10:24:52Z
+updated_at: 2026-12-01T14:59:43Z
 parent: qou-frzo
 ---
 
@@ -1274,3 +1274,5 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Closed post-merge: landed on origin/main in PR #10280 (c504badc538).

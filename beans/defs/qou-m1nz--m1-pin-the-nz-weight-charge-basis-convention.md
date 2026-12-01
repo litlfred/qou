@@ -1,7 +1,7 @@
 ---
 # qou-m1nz
 title: Route C M1 BLOCKER — pin the Neumann-Zagier weight / charge-basis convention so the certified 3d-index reproduces the GGM eq-(61) Stokes tower
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-11T10:30:00Z
-updated_at: 2026-11-29T10:23:56Z
+updated_at: 2026-12-01T14:59:38Z
 parent: b9cj
 ---
 
@@ -64,3 +64,5 @@ The earlier "substrate-point agreement vs coefficient disagreement" tension is p
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Closed post-merge: landed on origin/main in PR #10256 (239b0e711a0).

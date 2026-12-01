@@ -1,13 +1,13 @@
 ---
 # rttg
 title: 'RT-2: framed-tangle category + Reshetikhin-Turaev ribbon functor'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-11-29T10:26:20Z
+updated_at: 2026-12-01T14:59:40Z
 parent: qou-o9ge
 ---
 
@@ -83,3 +83,5 @@ The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Closed post-merge: landed on origin/main in PR #10262 (5a623d623fd).

@@ -1,11 +1,11 @@
 ---
 # qou-bvxd
 title: 'T3/D1: instantiate T2b on continuous-function sheaves + Čech first Chern class infrastructure'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-10-12T20:38:54Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-01T14:59:42Z
 parent: qou-533l
 ---
 
@@ -75,3 +75,5 @@ Still open: Ȟ²(X; C(-,ℤ)) ≅ H²(X; ℤ); FiberBundle comparison; c₁ = e 
 
 ## Progress Update (2026-11-28)
 - Landed Items 4(a)-4(c) (`CechH2ColimitAndBundleClassification.lean` + `CechChernGoodCoverLift.lean`) via PR #10195; Item 4(d) remains open (`f622886f8915f2f16a6303a280d77c56b0bc3a8e`).
+
+Closed post-merge: landed on origin/main in PR #10279 (6dceffdb5f2).

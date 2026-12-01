@@ -1,11 +1,11 @@
 ---
 # qou-rgj8
 title: 'EPIC: Close Eightfold Way & Standard Model Formalization Gaps (U-Spin/Coleman-Glashow/Lambda-Sigma0, H4 GPMT Cumulants, SYT sRow3 Derivation, Octonion SU(3) 1+3 Split)'
-status: todo
+status: completed
 type: epic
 priority: critical
 created_at: 2026-11-18T22:15:26Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-01T14:59:44Z
 parent: qou-0uga
 ---
 
@@ -32,3 +32,5 @@ Where we are (main 46c74c318):
 - Canonical chain: steps 3 axioms removed (proved false); step 2 Bridge A is circular (hL assumes the conclusion), HeckeMonodromy has only a toy instance, colour cubic needs Bridge A restated; step 5 T_β needs a TwistedPSDTrace instance; step 6 /q³ asserted, k = 2 not found, muon carrier asserted, 𝔈 → MeV open; a false axiom proton_mass_from_substrate_axiom sits in knots-particles-confinement/categorical-proton.lean (outside the build).
 Ranked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carrier (qou-91w7, qou-6gf9); (3) proton normaliser; (4) two-term trace from the Lagrangian (c_em); (5) Hecke positivity/unification and axiom deletion.
 Applicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner.
+
+Closed post-merge: landed on origin/main in PR #10281 (e013507a94f).

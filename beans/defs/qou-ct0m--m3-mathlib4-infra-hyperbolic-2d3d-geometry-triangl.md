@@ -10,7 +10,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-29T10:25:10Z
+updated_at: 2026-12-01T14:59:46Z
 parent: qou-dxbw
 ---
 
@@ -73,3 +73,5 @@ parent: qou-dxbw
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Progress update (post-merge): Hurwitz 84(g-1) bound, Von Dyck triangle groups & g=4 Bring 120 optimality slice landed in PR #10247 (22d5bbba7ac); remaining M3 hyperbolic/Mostow/Ohtsuki carriers stay open.
