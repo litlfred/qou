@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-01T17:34:00Z
+updated_at: 2026-12-01T17:40:50Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -70,3 +70,5 @@ Progress update (post-merge, 2026-12-01): PR #10742 (ab2c2ce13b27) closed qou-5u
 Progress update (post-merge, 2026-12-01): Batch W2c landed in PR #10743 (78887122bafe), shrinking transcendental-boundary baseline by -25 from 149 -> 124 (including ArchimedeanTraceBridge.lean; new 75, gone 0).
 
 Progress update (post-merge, 2026-12-01): Batch W3b landed in PR #10746 (28b5327d8635), completing 100% of QOU/BraidsAndKnots/ (26 -> 0) and shrinking transcendental-boundary baseline from 124 -> 100 (plus -2 NEW 75 -> 73, outside boundary: 173, gone 0).
+
+Progress update (post-merge, 2026-12-01): Batch W3e landed in PR #10747 (1f7da74faec9), sweeping QOU/MassTheory/ (10->0), QCalculus/PhiB* (8->0), and BraidKnotOctonion/ (5->0), shrinking baseline 100 -> 77 (outside boundary: 150, new 73, gone 0) and cutting community_to_qou cut_edges 14 -> 7.

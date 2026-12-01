@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T17:34:00Z
+updated_at: 2026-12-01T17:40:49Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,11 +48,11 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T17:34:00Z` — Dec 01 Swarm Revival @ `origin/main` `28b5327d863501eca686df65e1f178a0c23a6fdb`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T17:40:49Z` — Dec 01 Swarm Revival @ `origin/main` `1f7da74faec9688c452ea5810b88e0ceaeee2021`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `28b5327d863501eca686df65e1f178a0c23a6fdb` (landed `#10725..#10745` + `#10746` `28b5327d8635` Batch W3b completing `QOU/BraidsAndKnots/` `26->0`, baseline `303->100`, `new 77->73`)
-- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `100` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **`origin/main` Tip:** `1f7da74faec9688c452ea5810b88e0ceaeee2021` (landed `#10725..#10746` `303->100` + `#10747` `1f7da74faec9` Batch W3e sweeping `MassTheory`/`PhiB*` `100->77`, `cut_edges: 14->7`)
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `77` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100 -> 77` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
