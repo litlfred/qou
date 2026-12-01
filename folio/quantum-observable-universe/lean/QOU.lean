@@ -76,9 +76,9 @@ import MathlibExt.QuadraticIrrationalBadlyApproximable
 import QOU.Core.MarkovTrace
 import HeckeTemperleyLieb.HeckeToTemperleyLieb
 import HeckeTemperleyLieb.TraceRadicalNondegenerate
-import MathlibExt.LocalCocycleTransport
-import MathlibExt.LocalCocycleGenerated
-import MathlibExt.PathLebesgue
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
+import QOU.Transcendental.MathlibExt.PathLebesgue
 import HeckeTemperleyLieb.TemperleyLiebSpanning
 import HeckeTemperleyLieb.TemperleyLiebWedderburn
 import HeckeTemperleyLieb.TemperleyLiebNormalForm
@@ -118,8 +118,8 @@ import QOU.Transcendental.QCalculus.ComplexRogersDilog
 -- Scalar implicit function theorem, and two one-variable transport lemmas
 -- (a constant pinned off a single point; an integer branch index pinned by a
 -- window). All Mathlib gaps; all sorry-free.
-import MathlibExt.ImplicitScalar
-import MathlibExt.ConstantOffOnePoint
+import QOU.Transcendental.MathlibExt.ImplicitScalar
+import QOU.Transcendental.MathlibExt.ConstantOffOnePoint
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
 import QOU.Transcendental.MassTheory.BlochGroupComplex
@@ -163,7 +163,7 @@ import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 -- lattice-basis determinant lemmas, and the proof that the per-cusp factor
 -- 2^{(c-1)/2} cancels identically.  Sorry-free, so wired here for CI.
 import QOU.StandardModel.OneLoopEdgeLattice
-import MathlibExt.OneLoopPrefactorInvariance
+import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
 -- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
@@ -187,7 +187,7 @@ import QCalculus.FaddeevSolutionSet
 -- The hratio "reduction" is circular: given double periodicity, "ratio entire"
 -- and "ratio constant" are the same statement. So qou-cons is not a sub-problem
 -- of uniqueUpToScalar — it IS uniqueUpToScalar. Sorry-free.
-import MathlibExt.RigidityReductionScope
+import QOU.Transcendental.MathlibExt.RigidityReductionScope
 -- Per Copilot review: `QOU.MathlibExt.SDPRankEquality` is kept
 -- OUT of the top-level umbrella while it still has `sorry`
 -- placeholders (rank-nullity Mathlib API + Goldman-Tucker
@@ -231,7 +231,7 @@ import HeckeTemperleyLieb.QGaussianBinomialPascal
 import QCalculus.GaussBinomSymm
 import MathlibExt.SymmetricGroupPoincare
 import CompactQuantumMetrics.DerivationRankNullity
-import MathlibExt.Dolbeault
+import QOU.Transcendental.MathlibExt.Dolbeault
 import BraidKnotOctonion.OctonionDerivations
 import QOU.Core.OctonionDerivationsBound
 import QOU.Core.OctonionDerivationsUpperBound
@@ -638,7 +638,6 @@ import QOU.Core.NSymSlotDerivation
 import QOU.Core.NSymTraceAlgebra
 import QOU.Core.QAnalysis
 import QOU.Core.QBetaEnergyDictionary
-import QOU.Core.QExpEntire
 import QOU.Core.QIntegralTransforms
 import HeckeTemperleyLieb.QSchurWeyl
 import HeckeTemperleyLieb.BurnsideSpan
@@ -786,7 +785,7 @@ import QOU.Confinement.ChannelSeparation
 import QOU.MassTheory.Archimedean
 import QOU.Transcendental.MathlibExt.DilogReflection
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
-import MathlibExt.IdealTetrahedronConcavity
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
@@ -895,7 +894,6 @@ import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.Core.MathConstants
 import QOU.StandardModel.PhotonThreading
 import QOU.InformationTheory.QBirchSwinnertonDyer
-import QOU.InformationTheory.QCollatz
 import QOU.InformationTheory.QGeometricLanglands
 -- The four §3b conjecture-class carriers for the `conj:q-gl-*` blocks.
 -- They sat outside the import graph, so `lake build` never compiled them:
@@ -924,7 +922,7 @@ import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Transcendental.QCltNonCommutative
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
-import MathlibExt.RootsOfUnityProduct
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 import MathlibExt.GaussianWindowSum
 import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.Nuclear.UnitaryLineNoEnergy
@@ -1088,7 +1086,7 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly
-import MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 import QOU.Transcendental.Nuclear.FiveTwoFlattenedPentagon
 import QOU.Nuclear.FiveTwoOhtsukiCriticalPoint
@@ -1383,7 +1381,6 @@ import QOU.Observations.RydbergContentLadder
 import QOU.Observations.ShellClosureNfTermCount
 
 import QOU.Core.ShellTransitionKnot
-import QOU.Core.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import QOU.Core.WeakSpectralCompleteness
@@ -1391,7 +1388,7 @@ import QOU.Core.MagicNumbersBring
 import QOU.Core.QuantumLanglandsDual
 
 -- q-Gevrey / Newton-polygon Mathlib infra (epic qou-7b7v, brick MI-1).
-import MathlibExt.QGevreyOrder
+import QOU.Transcendental.MathlibExt.QGevreyOrder
 -- Elliptic divisor-degree scaffold (epic qou-lbth / bean qou-toqt, brick PI-2):
 -- Liouville's third theorem (Σ ord = 0) stated open; f'/f-periodicity + divisor-
 -- lattice-periodicity bricks proved sorry-free.
@@ -1404,7 +1401,7 @@ import QOU.Transcendental.MathlibExt.HadamardFactorization
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
-import MathlibExt.C1GevreyLinearCoeff
+import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth
 import QOU.Transcendental.QCalculus.HadamardQuotient
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus
@@ -1826,9 +1823,8 @@ import HeckeTemperleyLieb.KazhdanLusztigBasis
 import MathlibExt.ConcentratedColumnCollapse
 import BraidKnotOctonion.StandardYoungCountInstance
 import MathlibExt.LieValuedForms
-import MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldForms
 import MathlibExt.ContactForms
-import CompactQuantumMetrics.SDPStrongDuality
 
 -- The p-n interface bar structure, in three files.  `ClosedFormInterfaceFactors`
 -- carries the convention-D factors f_pp = z, f_nn = z - h, f_pn and their q-bar
@@ -2135,7 +2131,6 @@ import QOU.StandardModel.SixStrandClusterChargeGellMannNishijima
 import QOU.Nuclear.BorromeanFlavourPivotalUnification
 import QOU.Nuclear.ThomaeJacksonCoulombAndAlphaTunneling
 import QOU.Transcendental.Nuclear.ThomaeJacksonCoulombAndAlphaTunnelingReal
-import QOU.Observations.DeBroglieBoostedReebPhase
 import QOU.Nuclear.ChargedCurrentChiralitySelection
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
 import QOU.StandardModel.BringPrymRiemannRochGenerations
@@ -2501,3 +2496,71 @@ import QOU.Transcendental.Nuclear.MeromorphicSameOrder
 import QOU.Transcendental.Nuclear.N1FactorUniqueness
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb
 import QOU.Transcendental.Nuclear.TwoChannelTotalBindingFloor
+import QOU.Core.UniversalRMatrixPentagonBridge
+import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
+import QOU.Observations.QCltTouchardRiordanMarkovTower
+import QOU.MassTheory.MTower.ChebyshevStates
+import QOU.MassTheory.MTower.ColourFidelity
+import QOU.MassTheory.MTower.ContactSpectralFunctional
+import QOU.MassTheory.MTower.LogDetSubmodular
+import QOU.MassTheory.MTower.FaceTerms
+import QOU.MassTheory.MTower.FramingLevels
+import QOU.MassTheory.MTower.HalfRatioState
+import QOU.MassTheory.MTower.SlotOrigin
+import QOU.MassTheory.MTower.SplayDefect
+import QOU.MassTheory.MTower.SuqHaar
+import QOU.MassTheory.MTower.SuqStatesUpstream
+import QOU.MassTheory.MTower.SymmetricRunTail
+import QOU.Transcendental.Core.QExpEntire
+import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
+import QOU.Transcendental.QCalculus.QuantumDilogarithmReal
+import QOU.Transcendental.QCalculus.TowerUrsellConnectedReal
+import QOU.Transcendental.QCalculus.MTowerPrefactorReal
+import QOU.Transcendental.QCalculus.QDilogCoeffHasSumReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
+import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
+import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
+import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
+import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
+import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
+import QOU.Transcendental.MassTheory.MTower.SlotOriginReal
+import QOU.Transcendental.MassTheory.MTower.SplayDefectReal
+import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
+import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
+import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal
+import QOU.Transcendental.MassTheory.MTower.KenyonChainKronReal
+import QOU.Transcendental.MassTheory.MTower.MassiveKenyonChainReal
+import QOU.Transcendental.MassTheory.MTower.TriangularStripReal
+import QOU.Transcendental.BraidKnotOctonion.GenusFourFromGermStabilisersReal
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
+import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
+import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
+import QOU.Transcendental.MathlibExt.PeriodicDenseReal
+import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.Core.KnotFactorFrobeniusPairing
+import QOU.Transcendental.CompactQuantumMetrics.SDPStrongDuality
+import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
+import QOU.Core.ProtonMassEMSignBlock
+import QOU.Core.QAnalysisUniquenessCounterexamples
+import QOU.Core.observation_energy
+import QOU.Observations.h2_lp_dual_binding
+import QOU.Transcendental.CompactQuantumMetrics.AlgebraicGnsEmbeddingReal
+import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
+import QOU.Transcendental.Core.observation_energyReal
+import QOU.Transcendental.InformationTheory.ComputationalHorizonReal
+import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
+import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
+import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
+import QOU.Transcendental.Observations.ConjecturesReal
+import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
+import QOU.Transcendental.Observations.DiophantineBirthdayReal
+import QOU.Transcendental.Observations.EnergyScaleMap
+import QOU.Transcendental.Observations.QVolumeCarrier
+import QOU.Transcendental.Observations.collatz_three_forms
+import QOU.Transcendental.Observations.collatz_three_forms_bridge
+import QOU.Transcendental.Observations.h2_lp_dual_bindingReal

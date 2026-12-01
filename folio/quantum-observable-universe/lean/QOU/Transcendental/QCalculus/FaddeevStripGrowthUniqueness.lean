@@ -1,6 +1,6 @@
 import QOU.Transcendental.QCalculus.FaddeevUniquenessBoundedCapstone
 import QOU.Transcendental.QCalculus.PhiBProd
-import MathlibExt.MeromorphicPuncturedBounded
+import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 
 /-!
 # Strip-growth ⇒ proportionality: the G5 assembly

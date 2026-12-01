@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.BlochWignerMathlibFiller
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 import QOU.MassTheory.ThreeSubstantiveMathlibFillers

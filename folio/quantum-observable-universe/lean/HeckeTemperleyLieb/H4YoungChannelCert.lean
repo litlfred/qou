@@ -19,6 +19,7 @@ with `h = q - q⁻¹`. Generated matrices are sympy output, checked here entry b
 -/
 import MathlibExt.H4VertexEnergy
 import MathlibExt.BBorWeightTrace
+import MathlibExt.QStep
 
 namespace QOU.QBeta.H4YoungChannelCert
 
@@ -87,7 +88,7 @@ variable (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq4 : q ^ 4 + 1 ≠ 0)
   (h4 : q ^ 4 - 1 ≠ 0) (h8 : q ^ 8 - 1 ≠ 0) (h12 : q ^ 12 - 1 ≠ 0)
 
 /-- `h = q - q⁻¹`. -/
-abbrev hh : R := q - q⁻¹
+abbrev hh : R := QOU.Core.QStep.stepTwo q q⁻¹
 
 include hq in
 theorem D_eq : s1 q (hh q) * s2 q (hh q) * s3 q (hh q) = Dm q := by

@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.HeckeH4Model
+import QOU.Core.QStep
 
 /-!
 # `P₃ ⊗ 1 = P₄ + Q₄`: the two GT paths through `(3)` in `H₄`
@@ -35,7 +36,7 @@ open QOU.Machinery.H4
 variable {K : Type*} [Field K] (q : K)
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hh : K := q - q⁻¹
+noncomputable def hh : K := QOU.Core.QStep.stepTwo q q⁻¹
 
 def N3 : K := (1 + q ^ 2) * (1 + q ^ 2 + q ^ 4)
 def N4 : K := (1 + q ^ 2) * (1 + q ^ 2 + q ^ 4) * (1 + q ^ 2 + q ^ 4 + q ^ 6)

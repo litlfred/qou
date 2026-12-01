@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
-import MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
 import QCalculus.ComplexDilogarithmBoundary
 
 /-!

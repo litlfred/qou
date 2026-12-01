@@ -1,36 +1,54 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 
 /-!
-# M_tower front F3c — splay defect of the colour-tower mass (bean qou-splp item (A))
+# M_tower front F3c — splay defect of the colour-tower mass (`[CommRing R]` / `[Field K]`)
 
-Probe-side Lean for `computations/probes/mtower/f3c_splay_probe.py` (epic `qou-mfx2`).
+Algebraic core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SplayDefect.lean`
+(bean `qou-splp` item (A), epic `qou-mfx2`).
 
-Setting: `f = h · ln ∘ E` with `E > 0` (F13: `f = −Li₂^q(−·) = h ln E`, `E(x) = ∏(1 + x q^{−(2m+1)})`),
-slot arguments `x = 1/R̂` that multiply over connected-sum pieces.
+For any multiplicative-to-additive homomorphism `L : G → R` (`L (a * b) = L a + L b`)
+into `[CommRing R]`:
+* `map_extensive`: `h * L (a * b) = h * L a + h * L b`.
+* `f_extensive_coord_gen`: if `E u = x` then `h * L (E u) = h * L x`.
+* `splay_defect_mul`: `h * L (E (a * b)) - h * L (E a) - h * L (E b) = h * (L (E (a * b)) - L (E a * E b))`.
+* `splay_defect_div` (`[CommGroupWithZero G]`): when `L (x / y) = L x - L y`,
+  `h * L (E (a * b)) - h * L (E a) - h * L (E b) = h * L (E (a * b) / (E a * E b))`.
 
-* `log_extensive`: `h ln(a b) = h ln a + h ln b` — the plain-log form is additive over pieces.
-* `f_extensive_coord`: if `E u = x` then `f u = h ln x` — `u = E⁻¹(x)` is the extensive coordinate.
-* `splay_defect`: `f(a b) − f a − f b = h ln(E(a b)/(E a · E b))` — the splay defect is the
-  connected (second Ursell) part of `ln E` under multiplicative composition.
-
+The `Real.log` instantiation lives in `QOU/Transcendental/MassTheory/MTower/SplayDefectReal.lean`.
 No `sorry`, no axiom.
 -/
 
+set_option autoImplicit false
+
 namespace QOU.MTowerF3c
 
-theorem log_extensive (h a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    h * Real.log (a * b) = h * Real.log a + h * Real.log b := by
-  rw [Real.log_mul ha.ne' hb.ne']; ring
+theorem map_extensive {G R : Type*} [Mul G] [CommRing R]
+    (L : G → R) {a b : G} (hL : L (a * b) = L a + L b) (h : R) :
+    h * L (a * b) = h * L a + h * L b := by
+  rw [hL]
+  ring
 
-theorem f_extensive_coord (E : ℝ → ℝ) (h u x : ℝ) (hu : E u = x) :
-    h * Real.log (E u) = h * Real.log x := by
+theorem f_extensive_coord_gen {α β R : Type*} [CommRing R]
+    (L : β → R) (E : α → β) (h : R) (u : α) (x : β) (hu : E u = x) :
+    h * L (E u) = h * L x := by
   rw [hu]
 
-theorem splay_defect (E : ℝ → ℝ) (hE : ∀ t, 0 < E t) (h a b : ℝ) :
-    h * Real.log (E (a * b)) - h * Real.log (E a) - h * Real.log (E b)
-      = h * Real.log (E (a * b) / (E a * E b)) := by
-  rw [Real.log_div (hE _).ne' (mul_pos (hE a) (hE b)).ne', Real.log_mul (hE a).ne' (hE b).ne']
+theorem splay_defect_mul {G R : Type*} [Mul G] [CommRing R]
+    (L : G → R) (E : G → G) (h : R) (a b : G)
+    (hL : L (E a * E b) = L (E a) + L (E b)) :
+    h * L (E (a * b)) - h * L (E a) - h * L (E b) =
+      h * (L (E (a * b)) - L (E a * E b)) := by
+  rw [hL]
+  ring
+
+theorem splay_defect_div {K R : Type*} [DivisionCommMonoid K] [CommRing R]
+    (L : K → R) (E : K → K) (h : R) (a b : K)
+    (hL_mul : L (E a * E b) = L (E a) + L (E b))
+    (hL_div : L (E (a * b) / (E a * E b)) = L (E (a * b)) - L (E a * E b)) :
+    h * L (E (a * b)) - h * L (E a) - h * L (E b) =
+      h * L (E (a * b) / (E a * E b)) := by
+  rw [hL_div, hL_mul]
   ring
 
 end QOU.MTowerF3c

@@ -1,6 +1,6 @@
 import QOU.Transcendental.QCalculus.CyclicDilogPentagon
 import MathlibExt.PeriodLatticeBasis
-import MathlibExt.DoublyPeriodicLiouville
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 
 /-!
 # Faddeev–Volkov rigidity reduces to holomorphicity of the ratio (FaddeevPhi-specific)

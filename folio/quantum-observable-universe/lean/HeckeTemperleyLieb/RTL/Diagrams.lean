@@ -33,6 +33,7 @@ import Mathlib.Combinatorics.Enumerative.DyckWord
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic
 
 namespace RTL
 
@@ -569,5 +570,336 @@ theorem card_general (n m : ℕ) : Fintype.card (TLDiagram n m) =
     have h1 := (toDyck d.w d.bal).two_mul_semilength_eq_length
     have h2 : (toDyck d.w d.bal).toList.length = n + m := by simp [toDyck, d.len]
     omega
+
+/-! ### Stack-matching structure of `pairs` and recovery of a diagram (moved from `RTL/Injective.lean`)
+
+General lemmas for all word lengths, proved by F16 (#10768) and moved here so that `Injective.lean`
+and G-assoc/G-planar import one copy: `acc_split`, `pos_inv`, `bit_inv`, `fst_nodup`, `snd_nodup`,
+`complete`; for `TLDiagram n n`: `dsound`, `dpair_disj`, the zero sets `topZ`/`botZ` and `recover`
+(a diagram is determined by its cup first ends and cap second ends). -/
+
+namespace Pairs
+
+
+
+theorem acc_split : ∀ (w : List Bool) (i : ℕ) (st : List ℕ) (acc : List (ℕ × ℕ)),
+    pairsGo w i st acc = pairsGo w i st [] ++ acc
+  | [], _, _, _ => by simp [pairsGo]
+  | true :: w, i, st, acc => by simp only [pairsGo]; exact acc_split w _ _ _
+  | false :: w, i, [], acc => by simp only [pairsGo]; exact acc_split w _ _ _
+  | false :: w, i, s :: st, acc => by
+      simp only [pairsGo]
+      rw [acc_split w _ _ ((s, i) :: acc), acc_split w _ _ [(s, i)]]
+      simp
+
+theorem drop_cons {W w : List Bool} {i : ℕ} {b : Bool} (h : W.drop i = b :: w) :
+    W.getD i false = b ∧ W.drop (i + 1) = w ∧ i < W.length := by
+  have hlt : i < W.length := by
+    by_contra hc; push_neg at hc; rw [List.drop_eq_nil_of_le hc] at h; simp at h
+  refine ⟨?_, ?_, hlt⟩
+  · have := congrArg List.head? h
+    rw [List.head?_drop] at this
+    simp [List.getD_eq_getElem?_getD, this]
+  · rw [← List.drop_drop, h]; rfl
+
+/-- Positional invariant of new pairs. -/
+theorem pos_inv : ∀ (w : List Bool) (i : ℕ) (st : List ℕ),
+    ∀ e ∈ pairsGo w i st [], i ≤ e.2 ∧ e.2 < i + w.length ∧ (e.1 ∈ st ∨ (i ≤ e.1 ∧ e.1 < e.2))
+  | [], _, _ => by simp [pairsGo]
+  | true :: w, i, st => by
+      intro e he
+      simp only [pairsGo] at he
+      obtain ⟨h1, h2, h3⟩ := pos_inv w (i + 1) (i :: st) e he
+      refine ⟨by omega, by simp; omega, ?_⟩
+      rcases h3 with h | h
+      · rcases List.mem_cons.mp h with h | h
+        · right; omega
+        · left; exact h
+      · right; omega
+  | false :: w, i, [] => by
+      intro e he
+      simp only [pairsGo] at he
+      obtain ⟨h1, h2, h3⟩ := pos_inv w (i + 1) [] e he
+      refine ⟨by omega, by simp; omega, ?_⟩
+      rcases h3 with h | h
+      · simp at h
+      · right; omega
+  | false :: w, i, s :: st => by
+      intro e he
+      simp only [pairsGo] at he
+      rw [acc_split] at he
+      rcases List.mem_append.mp he with he | he
+      · obtain ⟨h1, h2, h3⟩ := pos_inv w (i + 1) st e he
+        refine ⟨by omega, by simp; omega, ?_⟩
+        rcases h3 with h | h
+        · left; exact List.mem_cons_of_mem _ h
+        · right; omega
+      · simp at he; subst he; simp
+
+/-- Bit soundness against the global word: first ends carry `true`, second ends `false`. -/
+theorem bit_inv (W : List Bool) : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), W.drop i = w →
+    (∀ s ∈ st, W.getD s false = true) →
+    ∀ e ∈ pairsGo w i st [], W.getD e.1 false = true ∧ W.getD e.2 false = false ∧ e.2 < W.length
+  | [], _, _, _, _ => by simp [pairsGo]
+  | true :: w, i, st, hw, hst => by
+      obtain ⟨hb, hw', _⟩ := drop_cons hw
+      intro e he
+      simp only [pairsGo] at he
+      refine bit_inv W w (i + 1) (i :: st) hw' ?_ e he
+      intro s hs; rcases List.mem_cons.mp hs with h | h
+      · subst h; exact hb
+      · exact hst s h
+  | false :: w, i, [], hw, _ => by
+      obtain ⟨_, hw', _⟩ := drop_cons hw
+      intro e he
+      simp only [pairsGo] at he
+      exact bit_inv W w (i + 1) [] hw' (by simp) e he
+  | false :: w, i, s :: st, hw, hst => by
+      obtain ⟨hb, hw', hlt⟩ := drop_cons hw
+      intro e he
+      simp only [pairsGo] at he
+      rw [acc_split] at he
+      rcases List.mem_append.mp he with he | he
+      · exact bit_inv W w (i + 1) st hw' (fun x hx => hst x (List.mem_cons_of_mem _ hx)) e he
+      · simp at he; subst he
+        exact ⟨hst s (by simp), hb, hlt⟩
+
+/-- Second ends are pairwise distinct. -/
+theorem snd_nodup : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), ((pairsGo w i st []).map Prod.snd).Nodup
+  | [], _, _ => by simp [pairsGo]
+  | true :: w, i, st => by simp only [pairsGo]; exact snd_nodup w _ _
+  | false :: w, i, [] => by simp only [pairsGo]; exact snd_nodup w _ _
+  | false :: w, i, s :: st => by
+      simp only [pairsGo]
+      rw [acc_split, List.map_append, List.nodup_append]
+      refine ⟨snd_nodup w _ _, by simp, ?_⟩
+      intro a ha c hc
+      simp at hc; rw [hc]
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp ha
+      have := (pos_inv w (i + 1) st e he).1
+      omega
+
+/-- First ends are pairwise distinct, and lie on the stack or at later positions. -/
+theorem fst_nodup : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), st.Nodup → (∀ s ∈ st, s < i) →
+    ((pairsGo w i st []).map Prod.fst).Nodup
+  | [], _, _, _, _ => by simp [pairsGo]
+  | true :: w, i, st, hnd, hlt => by
+      simp only [pairsGo]
+      refine fst_nodup w (i + 1) (i :: st) ?_ ?_
+      · exact List.nodup_cons.mpr ⟨fun h => by have := hlt i h; omega, hnd⟩
+      · intro s hs; rcases List.mem_cons.mp hs with h | h
+        · omega
+        · have := hlt s h; omega
+  | false :: w, i, [], _, _ => by
+      simp only [pairsGo]; exact fst_nodup w (i + 1) [] (by simp) (by simp)
+  | false :: w, i, s :: st, hnd, hlt => by
+      simp only [pairsGo]
+      rw [acc_split, List.map_append, List.nodup_append]
+      have hnd' := (List.nodup_cons.mp hnd).2
+      have hs : s ∉ st := (List.nodup_cons.mp hnd).1
+      refine ⟨fst_nodup w (i + 1) st hnd' (fun x hx => by
+        have := hlt x (List.mem_cons_of_mem _ hx); omega), by simp, ?_⟩
+      intro a ha c hc
+      simp at hc; rw [hc]
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp ha
+      rcases (pos_inv w (i + 1) st e he).2.2 with h | h
+      · intro heq; rw [heq] at h; exact hs h
+      · have := hlt s (by simp); omega
+
+/-- Completeness under balance: stack entries get popped, every `true` position is a first end
+and every `false` position is a second end. -/
+theorem complete : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), balGo st.length w = true →
+    (∀ s ∈ st, s ∈ (pairsGo w i st []).map Prod.fst) ∧
+    (∀ k < w.length, w.getD k false = true → i + k ∈ (pairsGo w i st []).map Prod.fst) ∧
+    (∀ k < w.length, w.getD k false = false → i + k ∈ (pairsGo w i st []).map Prod.snd)
+  | [], _, st, hb => by
+      simp only [balGo, beq_iff_eq, List.length_eq_zero_iff] at hb
+      subst hb; simp
+  | true :: w, i, st, hb => by
+      simp only [balGo] at hb
+      simp only [pairsGo]
+      obtain ⟨h1, h2, h3⟩ := complete w (i + 1) (i :: st) (by simpa using hb)
+      refine ⟨fun s hs => h1 s (List.mem_cons_of_mem _ hs), ?_, ?_⟩
+      · intro k hk hbit
+        cases k with
+        | zero => simpa using h1 i (by simp)
+        | succ k =>
+          have := h2 k (by simpa using hk) (by simpa using hbit)
+          rwa [show i + 1 + k = i + (k + 1) by omega] at this
+      · intro k hk hbit
+        cases k with
+        | zero => simp at hbit
+        | succ k =>
+          have := h3 k (by simpa using hk) (by simpa using hbit)
+          rwa [show i + 1 + k = i + (k + 1) by omega] at this
+  | false :: w, i, [], hb => by simp [balGo] at hb
+  | false :: w, i, s :: st, hb => by
+      simp only [List.length_cons, balGo] at hb
+      simp only [pairsGo]
+      obtain ⟨h1, h2, h3⟩ := complete w (i + 1) st hb
+      rw [acc_split]
+      refine ⟨?_, ?_, ?_⟩
+      · intro x hx
+        rcases List.mem_cons.mp hx with h | h
+        · subst h; simp
+        · simp only [List.map_append, List.mem_append]; left; exact h1 x h
+      · intro k hk hbit
+        cases k with
+        | zero => simp at hbit
+        | succ k =>
+          have := h2 k (by simpa using hk) (by simpa using hbit)
+          simp only [List.map_append, List.mem_append]; left
+          rwa [show i + 1 + k = i + (k + 1) by omega] at this
+      · intro k hk hbit
+        cases k with
+        | zero => simp
+        | succ k =>
+          have := h3 k (by simpa using hk) (by simpa using hbit)
+          simp only [List.map_append, List.mem_append]; left
+          rwa [show i + 1 + k = i + (k + 1) by omega] at this
+
+
+
+section Diagram
+
+open Finset
+
+variable {n : ℕ}
+
+theorem dsound (d : TLDiagram n n) : ∀ e ∈ pairs d.w,
+    e.1 < e.2 ∧ e.2 < n + n ∧ d.w.getD e.1 false = true ∧ d.w.getD e.2 false = false := by
+  intro e he
+  have h1 := pos_inv d.w 0 [] e he
+  have h2 := bit_inv d.w d.w 0 [] (by simp) (by simp) e he
+  refine ⟨?_, ?_, h2.1, h2.2.1⟩
+  · rcases h1.2.2 with h | h
+    · simp at h
+    · exact h.2
+  · have := h2.2.2; rw [d.len] at this; exact this
+
+theorem dfst (d : TLDiagram n n) : ((pairs d.w).map Prod.fst).Nodup :=
+  fst_nodup d.w 0 [] (by simp) (by simp)
+
+theorem dsnd (d : TLDiagram n n) : ((pairs d.w).map Prod.snd).Nodup := snd_nodup d.w 0 []
+
+theorem dcomplete (d : TLDiagram n n) :
+    (∀ p < n + n, d.w.getD p false = true → p ∈ (pairs d.w).map Prod.fst) ∧
+    (∀ p < n + n, d.w.getD p false = false → p ∈ (pairs d.w).map Prod.snd) := by
+  have hb : balGo ([] : List ℕ).length d.w = true := by simpa [balanced] using d.bal
+  obtain ⟨_, h2, h3⟩ := complete d.w 0 [] hb
+  refine ⟨fun p hp hbit => ?_, fun p hp hbit => ?_⟩
+  · simpa using h2 p (by rw [d.len]; exact hp) hbit
+  · simpa using h3 p (by rw [d.len]; exact hp) hbit
+
+/-- Distinct pairs of a diagram share no endpoint. -/
+theorem dpair_disj (d : TLDiagram n n) {e e' : ℕ × ℕ} (he : e ∈ pairs d.w) (he' : e' ∈ pairs d.w)
+    (hne : e ≠ e') : e.1 ≠ e'.1 ∧ e.1 ≠ e'.2 ∧ e.2 ≠ e'.1 ∧ e.2 ≠ e'.2 := by
+  have s := dsound d e he
+  have s' := dsound d e' he'
+  refine ⟨fun h => hne (List.inj_on_of_nodup_map (dfst d) he he' h), fun h => ?_, fun h => ?_,
+    fun h => hne (List.inj_on_of_nodup_map (dsnd d) he he' h)⟩
+  · have := s.2.2.1; rw [h, s'.2.2.2] at this; simp at this
+  · have := s.2.2.2; rw [h, s'.2.2.1] at this; simp at this
+
+def cups (d : TLDiagram n n) : Finset (ℕ × ℕ) := ((pairs d.w).filter fun e => n ≤ e.1).toFinset
+def caps (d : TLDiagram n n) : Finset (ℕ × ℕ) := ((pairs d.w).filter fun e => e.2 < n).toFinset
+
+theorem mem_cups (d : TLDiagram n n) (e : ℕ × ℕ) : e ∈ cups d ↔ e ∈ pairs d.w ∧ n ≤ e.1 := by
+  simp [cups]
+
+theorem mem_caps (d : TLDiagram n n) (e : ℕ × ℕ) : e ∈ caps d ↔ e ∈ pairs d.w ∧ e.2 < n := by
+  simp [caps]
+
+/-- Top zero set: first ends of cups = the true bits in the top half. -/
+def topZ (d : TLDiagram n n) : Finset ℕ := (cups d).image Prod.fst
+/-- Bottom zero set: second ends of caps = the false bits in the bottom half. -/
+def botZ (d : TLDiagram n n) : Finset ℕ := (caps d).image Prod.snd
+
+theorem mem_topZ (d : TLDiagram n n) (p : ℕ) :
+    p ∈ topZ d ↔ n ≤ p ∧ p < n + n ∧ d.w.getD p false = true := by
+  constructor
+  · intro hp
+    obtain ⟨e, he, rfl⟩ := mem_image.mp hp
+    obtain ⟨hep, hn⟩ := (mem_cups d e).mp he
+    have s := dsound d e hep
+    exact ⟨hn, by omega, s.2.2.1⟩
+  · rintro ⟨hn, hp, hb⟩
+    obtain ⟨e, he, rfl⟩ := List.mem_map.mp ((dcomplete d).1 p hp hb)
+    exact mem_image.mpr ⟨e, (mem_cups d e).mpr ⟨he, hn⟩, rfl⟩
+
+theorem mem_botZ (d : TLDiagram n n) (p : ℕ) :
+    p ∈ botZ d ↔ p < n ∧ d.w.getD p false = false := by
+  constructor
+  · intro hp
+    obtain ⟨e, he, rfl⟩ := mem_image.mp hp
+    obtain ⟨hep, hn⟩ := (mem_caps d e).mp he
+    exact ⟨hn, (dsound d e hep).2.2.2⟩
+  · rintro ⟨hn, hb⟩
+    obtain ⟨e, he, rfl⟩ := List.mem_map.mp ((dcomplete d).2 p (by omega) hb)
+    exact mem_image.mpr ⟨e, (mem_caps d e).mpr ⟨he, hn⟩, rfl⟩
+
+/-- **Recovery.** A diagram is determined by its two zero sets. -/
+theorem recover (d d' : TLDiagram n n) (ht : topZ d = topZ d') (hb : botZ d = botZ d') :
+    d = d' := by
+  apply TLDiagram.ext'
+  apply List.ext_getElem (by rw [d.len, d'.len])
+  intro p hp hp'
+  have hpN : p < n + n := by rw [← d.len]; exact hp
+  have g1 : d.w[p] = d.w.getD p false := by simp [List.getD_eq_getElem?_getD, hp]
+  have g2 : d'.w[p] = d'.w.getD p false := by simp [List.getD_eq_getElem?_getD, hp']
+  rw [g1, g2]
+  by_cases hn : p < n
+  · have h1 := mem_botZ d p
+    have h2 := mem_botZ d' p
+    rw [hb] at h1
+    cases h : d.w.getD p false <;> cases h' : d'.w.getD p false <;> simp_all
+  · have h1 := mem_topZ d p
+    have h2 := mem_topZ d' p
+    rw [ht] at h1
+    push_neg at hn
+    cases h : d.w.getD p false <;> cases h' : d'.w.getD p false <;> simp_all
+
+theorem card_topZ (d : TLDiagram n n) : (topZ d).card = (cups d).card :=
+  card_image_of_injOn fun e he e' he' h =>
+    List.inj_on_of_nodup_map (dfst d) ((mem_cups d e).mp he).1 ((mem_cups d e').mp he').1 h
+
+theorem card_botZ (d : TLDiagram n n) : (botZ d).card = (caps d).card :=
+  card_image_of_injOn fun e he e' he' h =>
+    List.inj_on_of_nodup_map (dsnd d) ((mem_caps d e).mp he).1 ((mem_caps d e').mp he').1 h
+
+theorem sum_topZ (d : TLDiagram n n) : ∑ z ∈ topZ d, z = ∑ c ∈ cups d, c.1 :=
+  sum_image fun e he e' he' h =>
+    List.inj_on_of_nodup_map (dfst d) ((mem_cups d e).mp he).1 ((mem_cups d e').mp he').1 h
+
+theorem sum_botZ (d : TLDiagram n n) : ∑ z ∈ botZ d, z = ∑ c ∈ caps d, c.2 :=
+  sum_image fun e he e' he' h =>
+    List.inj_on_of_nodup_map (dsnd d) ((mem_caps d e).mp he).1 ((mem_caps d e').mp he').1 h
+
+/-- Crude bounds used by the key. -/
+theorem card_le (d : TLDiagram n n) (C : Finset (ℕ × ℕ)) (hC : ∀ e ∈ C, e ∈ pairs d.w) :
+    C.card ≤ n + n := by
+  have : C.card ≤ (range (n + n)).card :=
+    card_le_card_of_injOn Prod.fst (fun e he => mem_range.mpr (by
+      have := dsound d e (hC e he); omega))
+      (fun e he e' he' h => List.inj_on_of_nodup_map (dfst d) (hC e he) (hC e' he') h)
+  simpa using this
+
+theorem sum_fst_le (d : TLDiagram n n) (C : Finset (ℕ × ℕ)) (hC : ∀ e ∈ C, e ∈ pairs d.w) :
+    ∑ c ∈ C, c.1 ≤ (n + n) * (n + n) := by
+  calc ∑ c ∈ C, c.1 ≤ ∑ c ∈ C, (n + n) := sum_le_sum fun e he => by
+        have := dsound d e (hC e he); omega
+    _ = C.card * (n + n) := by rw [sum_const, smul_eq_mul]
+    _ ≤ (n + n) * (n + n) := Nat.mul_le_mul_right _ (card_le d C hC)
+
+theorem sum_snd_le (d : TLDiagram n n) (C : Finset (ℕ × ℕ)) (hC : ∀ e ∈ C, e ∈ pairs d.w) :
+    ∑ c ∈ C, c.2 ≤ (n + n) * (n + n) := by
+  calc ∑ c ∈ C, c.2 ≤ ∑ c ∈ C, (n + n) := sum_le_sum fun e he => by
+        have := dsound d e (hC e he); omega
+    _ = C.card * (n + n) := by rw [sum_const, smul_eq_mul]
+    _ ≤ (n + n) * (n + n) := Nat.mul_le_mul_right _ (card_le d C hC)
+
+end Diagram
+
+end Pairs
 
 end RTL

@@ -47,7 +47,7 @@ speaks to it.
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5
 -/
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
-import MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 
 namespace QOU.QBeta.FiveTwoComplexPentagon

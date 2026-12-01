@@ -1,32 +1,26 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Real.StarOrdered
 
 /-!
-# Log-det is submodular under positive semidefinite glue
+# Determinant submodularity & PSD resolvent bounds (algebraic core, `0` `Real.log`)
 
-Bean `qou-mx0b`, front F15c option (b), under the owner rule "formalize first.... only reduce
-fittings from here on out.. do not add" (#10604). Pre-registration
-`computations/probes/mtower/mx0b/logdet_submodular_preregistration.md`. No numerics.
-
-Over `ℝ`, with Mathlib's `PosDef` / `PosSemidef`:
+Algebraic core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/LogDetSubmodular.lean`
+(bean `qou-mx0b`, front F15c).
 
 1. `variational_bound`: `Y` positive definite: `2 g·x − x·Yx ≤ g·Y⁻¹g`.
 2. `inv_quad_antitone`: `Y` positive definite, `H` positive semidefinite:
    `g·(Y + H)⁻¹g ≤ g·Y⁻¹g`.
 3. `det_add_vecMulVec_self`: `det(Z + g gᵀ) = det Z · (1 + g·Z⁻¹g)`.
-4. `gain_antitone`: `ln det(Y + H + ggᵀ) − ln det(Y + H) ≤ ln det(Y + ggᵀ) − ln det Y`.
-5. `group_diminishing`: for `D(S) = ln det(X + Σ_{e∈S} g_e g_eᵀ)` and disjoint edge sets
-   `P, Q`: `D(P ∪ Q) − D(Q) ≤ D(P) − D(∅)`.
-6. `sub_pairwise`: for pairwise disjoint edge groups `G_p`,
-   `D(⋃_p G_p) − D(∅) ≤ Σ_p (D(G_p) − D(∅))`.
+4. `det_gain_antitone`: multiplicative determinant submodularity
+   `det(Y + H + ggᵀ) · det Y ≤ det(Y + ggᵀ) · det(Y + H)` (`0` `Real.log`!).
+5. `gain_antitone_gen`, `group_diminishing_gen`, `sub_pairwise_gen`: submodularity of
+   `DGen L X g S = L (det (X + glue g S))` for ANY monotone multiplicative-to-additive
+   map `L : ℝ → ℝ` on `(0, ∞)`.
 
-Every electrical coupler is a sum of edge terms `c (e_u − e_v)(e_u − e_v)ᵀ = g gᵀ` with
-`g = √c (e_u − e_v)`. At a slot level `ε`, `X = 1 + ε(⊕ M)` and `g_e = √(ε c_e)(e_u − e_v)`, so
-item 6 is `B(K_A) ≤ Σ_pairs B(pair)` at every level, for ANY positive glue, wherever it attaches.
-
-No `sorry`, no axiom.
+The `Real.log` instantiation (`D := DGen Real.log`, `gain_antitone`, `group_diminishing`,
+`sub_pairwise`) lives in `QOU/Transcendental/MassTheory/MTower/LogDetSubmodularReal.lean`,
+leaving importers `Cushion.lean` and `CushionDrives.lean` 100% untainted. No `sorry`, no axiom.
 -/
 
 set_option linter.unusedSectionVars false
@@ -92,10 +86,25 @@ theorem det_add_vecMulVec_self {Z : Matrix n n ℝ} (hZ : IsUnit Z.det) (g : n �
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   ring
 
-/-- **4. Diminishing returns for one edge.** -/
-theorem gain_antitone {Y H : Matrix n n ℝ} (hY : Y.PosDef) (hH : H.PosSemidef) (g : n → ℝ) :
-    Real.log (det (Y + H + vecMulVec g g)) - Real.log (det (Y + H)) ≤
-      Real.log (det (Y + vecMulVec g g)) - Real.log (det Y) := by
+/-- **4a. Multiplicative diminishing returns (`0` `Real.log`).** -/
+theorem det_gain_antitone {Y H : Matrix n n ℝ} (hY : Y.PosDef) (hH : H.PosSemidef) (g : n → ℝ) :
+    det (Y + H + vecMulVec g g) * det Y ≤ det (Y + vecMulVec g g) * det (Y + H) := by
+  have hYH : (Y + H).PosDef := hY.add_posSemidef hH
+  have dY := hY.det_pos
+  have dYH := hYH.det_pos
+  rw [det_add_vecMulVec_self (isUnit_iff_ne_zero.mpr dYH.ne') g,
+    det_add_vecMulVec_self (isUnit_iff_ne_zero.mpr dY.ne') g]
+  have h := inv_quad_antitone hY hH g
+  have hprod : 0 < det Y * det (Y + H) := mul_pos dY dYH
+  nlinarith
+
+/-- **4b. Diminishing returns for any monotone log-homomorphism `L : ℝ → ℝ`.** -/
+theorem gain_antitone_gen {L : ℝ → ℝ}
+    (hL_mul : ∀ a b, 0 < a → 0 < b → L (a * b) = L a + L b)
+    (hL_mono : ∀ a b, 0 < a → a ≤ b → L a ≤ L b)
+    {Y H : Matrix n n ℝ} (hY : Y.PosDef) (hH : H.PosSemidef) (g : n → ℝ) :
+    L (det (Y + H + vecMulVec g g)) - L (det (Y + H)) ≤
+      L (det (Y + vecMulVec g g)) - L (det Y) := by
   have hYH : (Y + H).PosDef := hY.add_posSemidef hH
   have dY := hY.det_pos
   have dYH := hYH.det_pos
@@ -103,10 +112,9 @@ theorem gain_antitone {Y H : Matrix n n ℝ} (hY : Y.PosDef) (hH : H.PosSemidef)
   have q2 := quad_nonneg hYH.inv.posSemidef g
   rw [det_add_vecMulVec_self (isUnit_iff_ne_zero.mpr dYH.ne') g,
     det_add_vecMulVec_self (isUnit_iff_ne_zero.mpr dY.ne') g,
-    Real.log_mul dYH.ne' (by linarith), Real.log_mul dY.ne' (by linarith)]
-  have := inv_quad_antitone hY hH g
-  have hlog := Real.log_le_log (by linarith) (by linarith : 1 + g ⬝ᵥ ((Y + H)⁻¹ *ᵥ g) ≤
-    1 + g ⬝ᵥ (Y⁻¹ *ᵥ g))
+    hL_mul _ _ dYH (by linarith), hL_mul _ _ dY (by linarith)]
+  have h := inv_quad_antitone hY hH g
+  have hLm := hL_mono (1 + g ⬝ᵥ ((Y + H)⁻¹ *ᵥ g)) (1 + g ⬝ᵥ (Y⁻¹ *ᵥ g)) (by linarith) (by linarith)
   linarith
 
 variable {E : Type*} [DecidableEq E]
@@ -133,39 +141,47 @@ theorem glue_insert (g : E → n → ℝ) {a : E} {S : Finset E} (ha : a ∉ S) 
     glue g (insert a S) = glue g S + vecMulVec (g a) (g a) := by
   unfold glue; rw [Finset.sum_insert ha, add_comm]
 
-/-- `D(S) = ln det(X + Σ_{e∈S} g_e g_eᵀ)`. -/
-noncomputable def D (X : Matrix n n ℝ) (g : E → n → ℝ) (S : Finset E) : ℝ :=
-  Real.log (det (X + glue g S))
+/-- Parameterized log-det set function `DGen L X g S = L (det (X + glue g S))`. -/
+noncomputable def DGen (L : ℝ → ℝ) (X : Matrix n n ℝ) (g : E → n → ℝ) (S : Finset E) : ℝ :=
+  L (det (X + glue g S))
 
-/-- **5. Diminishing returns for a group of edges.** -/
-theorem group_diminishing {X : Matrix n n ℝ} (hX : X.PosDef) (g : E → n → ℝ)
+/-- **5. Diminishing returns for a group of edges (`DGen L`).** -/
+theorem group_diminishing_gen {L : ℝ → ℝ}
+    (hL_mul : ∀ a b, 0 < a → 0 < b → L (a * b) = L a + L b)
+    (hL_mono : ∀ a b, 0 < a → a ≤ b → L a ≤ L b)
+    {X : Matrix n n ℝ} (hX : X.PosDef) (g : E → n → ℝ)
     (P Q : Finset E) (hPQ : Disjoint P Q) :
-    D X g (P ∪ Q) - D X g Q ≤ D X g P - D X g ∅ := by
+    DGen L X g (P ∪ Q) - DGen L X g Q ≤ DGen L X g P - DGen L X g ∅ := by
   induction P using Finset.induction_on with
   | empty => simp
   | insert a P ha ih =>
     have hPQ' : Disjoint P Q := Finset.disjoint_of_subset_left (Finset.subset_insert _ _) hPQ
     have haQ : a ∉ Q := Finset.disjoint_left.mp hPQ (Finset.mem_insert_self _ _)
     have haPQ : a ∉ P ∪ Q := by simp [ha, haQ]
-    have step := gain_antitone (hX.add_posSemidef (glue_psd g P)) (glue_psd g Q) (g a)
+    have step := gain_antitone_gen hL_mul hL_mono
+      (hX.add_posSemidef (glue_psd g P)) (glue_psd g Q) (g a)
     have e1 : insert a P ∪ Q = insert a (P ∪ Q) := Finset.insert_union _ _ _
-    have h1 : D X g (insert a P ∪ Q) =
-        Real.log (det (X + glue g P + glue g Q + vecMulVec (g a) (g a))) := by
-      rw [D, e1, glue_insert g haPQ, glue_union g hPQ']; congr 2; abel
-    have h2 : D X g (P ∪ Q) = Real.log (det (X + glue g P + glue g Q)) := by
-      rw [D, glue_union g hPQ']; congr 2; abel
-    have h3 : D X g (insert a P) = Real.log (det (X + glue g P + vecMulVec (g a) (g a))) := by
-      rw [D, glue_insert g ha]; congr 2; abel
-    have h4 : D X g P = Real.log (det (X + glue g P)) := rfl
+    have h1 : DGen L X g (insert a P ∪ Q) =
+        L (det (X + glue g P + glue g Q + vecMulVec (g a) (g a))) := by
+      rw [DGen, e1, glue_insert g haPQ, glue_union g hPQ']; congr 2; abel
+    have h2 : DGen L X g (P ∪ Q) = L (det (X + glue g P + glue g Q)) := by
+      rw [DGen, glue_union g hPQ']; congr 2; abel
+    have h3 : DGen L X g (insert a P) = L (det (X + glue g P + vecMulVec (g a) (g a))) := by
+      rw [DGen, glue_insert g ha]; congr 2; abel
+    have h4 : DGen L X g P = L (det (X + glue g P)) := rfl
     have := ih hPQ'
     rw [h1, h2, h3, h4] at *
     linarith
 
-/-- **6. Sub-pairwise for any positive glue.** -/
-theorem sub_pairwise {ι : Type*} [DecidableEq ι] {X : Matrix n n ℝ} (hX : X.PosDef)
+/-- **6. Sub-pairwise for any positive glue (`DGen L`).** -/
+theorem sub_pairwise_gen {L : ℝ → ℝ}
+    (hL_mul : ∀ a b, 0 < a → 0 < b → L (a * b) = L a + L b)
+    (hL_mono : ∀ a b, 0 < a → a ≤ b → L a ≤ L b)
+    {ι : Type*} [DecidableEq ι] {X : Matrix n n ℝ} (hX : X.PosDef)
     (g : E → n → ℝ) (G : ι → Finset E) (pairs : Finset ι)
     (hdisj : ∀ p ∈ pairs, ∀ p' ∈ pairs, p ≠ p' → Disjoint (G p) (G p')) :
-    D X g (pairs.biUnion G) - D X g ∅ ≤ ∑ p ∈ pairs, (D X g (G p) - D X g ∅) := by
+    DGen L X g (pairs.biUnion G) - DGen L X g ∅ ≤
+      ∑ p ∈ pairs, (DGen L X g (G p) - DGen L X g ∅) := by
   induction pairs using Finset.induction_on with
   | empty => simp
   | insert p rest hp ih =>
@@ -176,7 +192,7 @@ theorem sub_pairwise {ι : Type*} [DecidableEq ι] {X : Matrix n n ℝ} (hX : X.
       intro b hb
       exact hdisj p (Finset.mem_insert_self _ _) b (Finset.mem_insert_of_mem hb)
         (fun h => hp (h ▸ hb))
-    have step := group_diminishing hX g (G p) (rest.biUnion G) hd
+    have step := group_diminishing_gen hL_mul hL_mono hX g (G p) (rest.biUnion G) hd
     rw [Finset.biUnion_insert, Finset.sum_insert hp]
     have := ih hdisj'
     linarith

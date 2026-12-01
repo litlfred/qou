@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.ThreeSubstantiveMathlibFillersReal
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 
