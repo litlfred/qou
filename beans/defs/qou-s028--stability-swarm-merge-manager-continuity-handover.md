@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T17:40:49Z
+updated_at: 2026-12-01T19:46:51Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,10 +48,10 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T17:40:49Z` — Dec 01 Swarm Revival @ `origin/main` `1f7da74faec9688c452ea5810b88e0ceaeee2021`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T19:46:51Z` — Dec 01 Swarm Revival @ `origin/main` `187c06657f8a53df9ccc0020dc2f9eb8f6d57225`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `1f7da74faec9688c452ea5810b88e0ceaeee2021` (landed `#10725..#10746` `303->100` + `#10747` `1f7da74faec9` Batch W3e sweeping `MassTheory`/`PhiB*` `100->77`, `cut_edges: 14->7`)
+- **`origin/main` Tip:** `187c06657f8a53df9ccc0020dc2f9eb8f6d57225` (post-quota-reset restart; `/en/beans/` & `/en/qa/` live on `gh-pages`; landed `#10755` `187c06657f8a` syncing `ACCURACY.md` witness hash; strangler baseline at `77`, `new 73, gone 0`, `cut_edges=7`)
 - **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `77` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100 -> 77` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
@@ -275,3 +275,5 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (`#10063`, `#10065`, `cat-harness#1411`, `folio-assistant-sci#226`, `#10066` landed — `#78` PRs in session!)**: Merged `litlfred/qou#10063` (`9c5c5e6f92fc` -> `fa5511b0aa85d1c0af7af20936ca71067d7f1322`, closing `b9gl`, `qou-zx9y`, `qou-zq1r`), `litlfred/qou#10065` (`cabd5bcf90a2` -> `9eb571ce75ea2ed078c028d0413a3b733202e4b2`, `crates/qou-values` 250-dps MPFR `vol_4_1`/`catalan_g` binary splitting + `StateIntegralResidueHolomorphicBlocks.lean` + `HuygensTautochroneAndAbelCatalanBridge.lean`), `litlfred/cat-harness#1411` (`c7a1616011ed`) + `litlfred/folio-assistant-sci#226` (`8e98fc6817cd`, closing `qou-oeis`), and `litlfred/qou#10066` (`12864964686f` -> `9f90c657b910ec5158217acac78ea3fc42e98c7f`, narrowing `qou-npdq` via `QBetaSixStrandHaarCatalanSynthesis.lean` discharging `C2` for all $k \ge 1$); `74` QOU PRs + `4` platform KG PRs = `78` PRs landed in session, `cargo test -p qou-values` + 11/11 post-merge gates GREEN.
 - **2026-11-28 (`#10067` landed — `#79` PRs in session!)**: Merged PR `#10067` (`bbe3ddcaa8d1` -> `c1f8b11e987e06b8aaae80f41f98ecad025de44c`, narrowing `qou-aemd` via `AlphaEmBlochCatalanConditionalDischarge.lean` + `AlphaEmBlochSuslinRealBridge.lean` discharging `ArchimedeanLimit` & `BlochSuslinRigidity` + Form C `-0.0241 ppb / -0.157\sigma` 85-dps audit); `75` QOU PRs + `4` platform KG PRs = `79` PRs landed in session, 11/11 post-merge gates GREEN.
 - **2026-11-28 (`#10068`, `#10069`, `#10072` landed — `#82` PRs in session + Stall-Safe `LIVE RELAY SNAPSHOT` installed!)**: Merged PR `#10068` (`cf757afbd6fe` -> `780e415c0e5ce8df7a3aed821b2d3d7a39db33e9`, closing `qou-oeis`), PR `#10069` (`e06f47b120e2` -> `75d8d91c2eb23e8eb954847693373ffd4fcd5362`, closing `cjo1`, updating `cj8c`/`cj1f2`/`cj463`, shrinking `transcendental-boundary-baseline.json` `378 -> 377`), and PR `#10072` (`8ff8e0aaf5f4` -> `c8ef63caad3aaa1cdddd83e2abd4aefcbb665de4`, closing `qou-visr` with `crates/qou-visualizer-core`, `crates/qou-visualizer-wasm`, `folio/visualizer/`, `VisualizerState.lean`, and 12 simulator fixes); registered `qou-rlay`, `qou-acfc`, `qou-sihb`, `qou-dfrg` and installed the canonical top-level `LIVE RELAY SNAPSHOT (§A–§E)` per Owner Continuity Directive.
+
+Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resumed in /Users/litlfred/space_cats/qou-wt/merge-runner, landed PR #10755 (9eeaa18c4fd6 -> 187c06657f8a, ACCURACY.md witness hash sync unblocking site rebuild; /en/beans/ & /en/qa/ live on gh-pages). Epic-bean handover active on cat/cat-harness/beans per 2026-12-01 19:12Z owner ruling (zero handover files committed to main).
