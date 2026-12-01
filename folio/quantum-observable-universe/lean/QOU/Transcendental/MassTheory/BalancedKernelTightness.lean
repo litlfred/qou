@@ -85,7 +85,7 @@ tails of both explicit kernels, uniform tightness certificate; 60 dps).
 import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.MeasureTheory.Measure.TightNormed
 import QOU.Transcendental.FrechetShohat
-import QOU.MassTheory.BalancedKernelConfluence
+import QOU.Transcendental.MassTheory.BalancedKernelConfluence
 
 namespace QOU.Archimedean.BalancedKernelTightness
 
