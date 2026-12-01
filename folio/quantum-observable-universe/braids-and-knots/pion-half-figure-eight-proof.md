@@ -20,17 +20,17 @@ we get $c = 1$: $\rho(\Delta^2) = I$.
 $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$ we have
 $\sigma_1^{-1}\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2^{-1}$, so in $B_3$
 $$
-  \mathfrak{M}_+ = (\sigma_1\sigma_2)^2\sigma_2\sigma_1
+  \beta_6 = (\sigma_1\sigma_2)^2\sigma_2\sigma_1
   = \Delta^2\,\sigma_2^{-1}\sigma_1^{-1}\sigma_2\sigma_1
   = \Delta^2\,\sigma_2^{-1}\sigma_2\sigma_1\sigma_2^{-1}
   = \Delta^2\,\sigma_1\sigma_2^{-1}.
 $$
-By Step 1, $\rho(\mathfrak{M}_+) = \rho(\sigma_1\sigma_2^{-1})$. The two
+By Step 1, $\rho(\beta_6) = \rho(\sigma_1\sigma_2^{-1})$. The two
 operators coincide, so they have the same eigenvalues and the same
 eigenvalue phases, which is the displayed identity. Squaring,
-$\rho(\sigma_1\sigma_2^{-1})^2 = \rho(\mathfrak{M}_+)^2$, which is the
+$\rho(\sigma_1\sigma_2^{-1})^2 = \rho(\beta_6)^2$, which is the
 second assertion: on $V_{(2,1)}$ the figure-eight operator is the square
-of the pion rotation.
+of the rotation $\rho(\beta_6)$.
 
 **Step 3: the common eigenvalues.** Let $X = \rho(\sigma_1\sigma_2)$. Then
 $X^3 = \rho(\Delta^2) = I$ and $\det X = 1$. $X$ is not scalar (otherwise
