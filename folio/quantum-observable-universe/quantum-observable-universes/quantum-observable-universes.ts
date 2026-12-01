@@ -178,6 +178,7 @@ export default chapter({
         "quantum-gauge-group-remark",
         "su2-characters-and-quantum-dimension",
         "transcription-fibre-rank-two",
+        "two-layer-pre-vs-post-tau-readout",
         "q-step",
         "quantum-planck-constant",
         "planck-limits",

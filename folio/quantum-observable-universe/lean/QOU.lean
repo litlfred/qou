@@ -2565,3 +2565,4 @@ import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
 import QOU.MassTheory.MTower.H4Octet
+import QOU.Core.FunctorialQOUModelsAndNaturality

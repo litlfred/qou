@@ -20,6 +20,19 @@
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
   ],
+  "cites": [
+    "references/lawvere1963",
+    "references/toen-vaquie2009",
+    "references/vandaele1998",
+    "references/lyubashenko1995",
+    "references/bartlett-rudolph-spekkens2007",
+    "references/giacomini-castro-ruiz-brukner2019",
+    "references/vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "references/pareigis1971",
+    "references/lack2004",
+    "references/cooper-long1997",
+    "references/bigelow1999"
+  ],
   "tags": [
     "category-theory",
     "quantum"

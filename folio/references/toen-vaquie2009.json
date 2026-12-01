@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "toen-vaquie2009",
+  "type": "article-journal",
+  "title": "Au-dessous de Spec Z",
+  "author": [
+    {
+      "family": "Toën",
+      "given": "Bertrand"
+    },
+    {
+      "family": "Vaquié",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Journal of K-Theory",
+  "volume": "3",
+  "issue": "3",
+  "page": "437-500",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1017/is008004027jkt048"
+}
