@@ -34,7 +34,8 @@ At `q = 2` these are `85, 85/4, 25/4, 85/16, 85/64`, matching F18's probe.
 * **`E31_idem`, `E211_idem`**: `E_λ² = E_λ`.
 * **`E31_E211`, `E211_E31`**: `E₃₁ E₂₁₁ = 0 = E₂₁₁ E₃₁`.
 * `E31_eigen`, `E211_eigen`: `z E_λ = c_λ E_λ`.
-* **`psi_E31`**: `ψ(E₃₁) = E₂₁₁`, the swap of the two `M₃` block idempotents.
+* **`psi_E31`**: `ψ(E₃₁) = E₂₁₁`, the swap of the two `M₃` block idempotents (needs only
+  `D₂₁₁ ≠ 0`, since `D₃₁ = q⁶ D₂₁₁`, `D31_eq`).
 
 Not covered: the blocks `(4)`, `(2,2)`, `(1⁴)` (same construction), the dimensions `9` of the two
 blocks, and `ψ` as an algebra map on the model (`mulNF` associativity is not proved).
@@ -752,7 +753,7 @@ theorem D31_eq : D31 q = q ^ 6 * D211 q := by
   field_simp
   ring
 
-include h31 h211 in
+include h211 in
 /-- **`ψ(E₃₁) = E₂₁₁`**: the involution `σ ↦ h − σ` swaps the two `M₃` block idempotents. -/
 theorem psi_E31 : psiNF (q - q⁻¹) (E31 q) = E211 q := by
   have hpsi := psi_N31 q q⁻¹ (mul_inv_cancel₀ hq)
