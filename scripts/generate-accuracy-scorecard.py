@@ -1257,6 +1257,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
             f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
             f"The scored vacuum form is $D$ (vacuum $0$); the unsubtracted form $F$ and $S = -D$ are kept in the witness as flagged, unscored backups, and give the opposite sign, $B_F = B_S = -B_D$. "
+            f"In this cell $D$ predicts every nucleus unbound; the sign of the tower functional is open (research: F12e). "
             f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
             f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
             f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "
