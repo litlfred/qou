@@ -3,6 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:two-layer-pre-vs-post-tau-readout",
   title: "Pre-transcription closed evaluation and post-transcription fibre trace",
+  interprets: "def:quantum-observable-universe",
   tags: ["category-theory", "fibre-functor", "trace", "readout"],
   lean: {
     ref: "qou:QOU.Core.FunctorialModels.matrix_tracial_eq_smul_trace",
@@ -10,7 +11,7 @@ export default remark({
   },
   uses: [
     "def:quantum-observable-universe",
-    "prop:ontological-transcription-counting-ring",
+    "thm:ontological-transcription-counting-ring",
     "prop:transcription-fibre-rank-two",
   ],
   cites: ["reshetikhin-turaev1990"],

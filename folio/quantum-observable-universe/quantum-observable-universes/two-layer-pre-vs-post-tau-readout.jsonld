@@ -15,9 +15,10 @@
   "title": "Pre-transcription closed evaluation and post-transcription fibre trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/prop-ontological-transcription-counting-ring",
+    "papers/quantum-observable-universe/blocks/thm-ontological-transcription-counting-ring",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [
     "references/reshetikhin-turaev1990"
   ],
