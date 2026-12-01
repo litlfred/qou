@@ -73,6 +73,6 @@ At the bound, the most favourable case, every step in the Fe, Sn and Pb chains r
 - A = 56: Q runs from −7.9 to −9.7 MeV for Z = 23…28.
 - A = 208: Q runs from −17.9 to −19.0 MeV for Z = 79…84.
 
-The derived braid-channel 1/A term is about 2·10⁻⁴ of a classical symmetry coefficient (≈ 4a_sym/A ≈ 93/A MeV per T², against ≤ 0.17/A). For **any** bond signs, it reproduces the Coulomb-only, one-sided line. It cannot supply the valley.
+The derived braid-channel 1/A term is about 1.9·10⁻³ (≈ 1/540) of a classical symmetry coefficient (≈ 4a_sym/A ≈ 93/A MeV per T², against ≤ 0.17/A). For **any** bond signs, it reproduces the Coulomb-only, one-sided line. It cannot supply the valley.
 
 **Not changed.** The scored β line, the mass table and every existing witness field (the diff only adds fields). The symmetry energy has to come from elsewhere: the block multiplicity (−2T²/N, qou-o8lo; no energy map yet), another functional, or non-γγ words (qou-qve5).
