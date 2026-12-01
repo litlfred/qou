@@ -15,11 +15,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 import f10j_fusion_probe as J  # noqa: E402
 
 mp, X, F2C = J.mp, J.X, J.F2C
 h, g, chars, channels, qi, tau3 = J.h, J.g, J.chars, J.channels, J.qi, J.tau3
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "3He": mp.mpf("7.718043"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry, AME2020
 NUC = {"2H": "pn", "3H": "pnn", "3He": "ppn", "4He": "ppnn"}
 
 

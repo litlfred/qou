@@ -92,5 +92,5 @@ if __name__=="__main__":
         print(f"q={q} n={n}: {N} flags; relations hold: {ok}; GS normal form = Weyl-distance expansion in {agree}/{tr} words")
     out=os.path.join(os.path.dirname(__file__),"flag-graph-gs.witness.json")
     json.dump({"schema":"qou-witness/v1","computation":"flag-graph-gs-normal-form","arithmetic":"exact integer",
-               "seed":1,"all_pass":all(r["relations_hold"] and r["words_agree"]==r["words"] for r in rows),"rows":rows},
+               "seed":1,"q0Anchor":"independent","q0AnchorReason":"exact integer check at integer q (a prime power); not the physical q0","all_pass":all(r["relations_hold"] and r["words_agree"]==r["words"] for r in rows),"rows":rows},
               open(out,"w"),indent=2)

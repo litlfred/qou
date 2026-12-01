@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-29T10:03:47.961745+00:00",
-  "commitSha": "7cc8c2eb2f531e30c7b17d3d91f079cd77005c73",
+  "computedAt": "2026-12-01T14:16:44.113379+00:00",
+  "commitSha": "771cb3964cf1b904ff44117e621b3b4e9c4aba5b",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 10735,
+  "durationMs": 14046,
   "computation": "collision-height-cut-probe",
   "scriptFile": "collision_height_cut_probe.py",
-  "scriptHash": "6504fa3511ce",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "0368646eb132",
+  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -20,9 +20,9 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.3"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -64,5 +64,7 @@
       ]
     ],
     "all_checks_pass": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact fmpq/arb character arithmetic over Hecke tableaux; no q0 is read"
 }

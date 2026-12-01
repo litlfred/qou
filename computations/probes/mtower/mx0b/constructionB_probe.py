@@ -6,12 +6,18 @@ B(K_N) = h sum_m (N-1) ln(1 + N z_m),  z_m = eps_m c / (1 + eps_m s)   (Lean det
 Measured AME ratios are a comparison only (never in a proof).
 """
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[4] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 
 mp.mp.dps = 60
-q = mp.mpf("1.109978582751380807591669")   # q0 as quoted by f3c_closure_probe.out.txt
+q = +Q_MP  # proton pin (registry)
 h = q - 1 / q
 m2 = q + 1 / q - 2
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry
 
 def B(N, s, c):
     tot, m = mp.mpf(0), 0

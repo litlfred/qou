@@ -7,6 +7,10 @@ Run from the repository root:
 """
 import sympy as sp
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 qs = sp.symbols("q", positive=True)
 hs = qs - 1 / qs
@@ -46,7 +50,7 @@ check("j = 2: y = 1 + q sigma satisfies y^2 = P_(S_2)(q^2) y = (1 + q^2) y  (ide
 
 print("\n== Euler's identity, numerically at proton q0 (60 dps) ==")
 mp.mp.dps = 60
-q = mp.mpf("1.1099785827513808"); h = q - 1 / q; p = q ** -2
+q = +Q_MP; h = q - 1 / q; p = q ** -2  # proton pin (registry)
 E = lambda x: mp.fprod(1 + x * q ** (-(2 * m + 1)) for m in range(4000))
 Pn = lambda j: mp.fprod(mp.fsum(q ** (2 * a) for a in range(i)) for i in range(1, j + 1))
 ser = lambda x: mp.fsum((x / h) ** j / Pn(j) for j in range(0, 400))

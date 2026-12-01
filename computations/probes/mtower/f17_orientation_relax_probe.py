@@ -20,6 +20,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.argv = sys.argv[:1] + ["1"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 import f6b_colour_tower_probe as T  # noqa: E402  (q0, h)
 from mpmath import mp  # noqa: E402
 
@@ -27,7 +30,7 @@ mp.dps = 90
 q = mp.mpf(mp.nstr(T.q, 70))
 h = q - 1 / q
 QB = mp.mpf("0.78233")
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "3He": mp.mpf("7.718043"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry, AME2020
 PIECES = {"2H": "pn", "3H": "pnn", "3He": "ppn", "4He": "ppnn"}
 
 

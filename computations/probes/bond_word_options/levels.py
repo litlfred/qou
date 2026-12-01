@@ -2,8 +2,12 @@ import sys, json; sys.path.insert(0,'.')
 from hecke_exact import *
 from sympy import factor, symbols, series, log, sqrt, simplify, lambdify, Rational, cancel
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 mp.mp.dps=60
-Q0=mp.mpf('1.10997858275138080759166909561076887987449912187357873607')
+Q0=+Q_MP  # proton pin (registry)
 R=Rep(6); qs=symbols('q'); hs=symbols('h',positive=True)
 F=V(0)*3+V(3)*3
 trF,_=R.evaluate(F)

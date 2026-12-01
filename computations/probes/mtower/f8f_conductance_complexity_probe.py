@@ -26,10 +26,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 import f2c_gg_bond_links_probe as F2C  # noqa: E402
 
-AME = {"2H": Fraction("2.224566"), "3H": Fraction("8.481798"), "3He": Fraction("7.718043"),
-       "4He": Fraction("28.295673")}
+# AME2020 from the registry, as exact decimals
+AME = {k: Fraction(str(v)) for k, v in {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION,
+       "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}.items()}
 
 
 # ---------------------------------------------------------------- dual-number integer matrices
