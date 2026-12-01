@@ -51,7 +51,7 @@ strands, i.e. maximal shared history, while disjoint strands give the free produ
    rem:light-cone-affine; conj:reeb-linking-cwf-normalization
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import QOU.MassTheory.BlockMeasureBindingFormArchimedean
+import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
 
 namespace QOU.MassTheory.BlockMeasure
 

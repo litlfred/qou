@@ -59,7 +59,7 @@ Base ring (§7c): `ℝ` throughout — archimedean (ordering, `Real.log`), inher
    (required m*, forward derived-constant table, the straddle bracket; 0-fit, nothing wired).
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors", Invent. Math. 92 (1988) 349-383.
 -/
-import QOU.MassTheory.A4InterfaceMagnitude
+import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
 
 namespace QOU.MassTheory.B4NonSaturatingBracket
 

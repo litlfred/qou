@@ -1,4 +1,4 @@
-import QOU.MassTheory.ChainTraceFactor
+import QOU.Transcendental.MassTheory.ChainTraceFactorReal
 import BraidKnotOctonion.BorromeanMarkovTrace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
@@ -134,8 +134,8 @@ noncomputable def groupedConfinement (q : ℝ) : ℝ := twoStrandCube q * twoStr
 noncomputable def borromeanConfinement (q : ℝ) : ℝ :=
   trM_borromean_num (heckeH q) / trM_borromean_den (heckeH q)
 
-theorem heckeH_at_one : heckeH 1 = 0 := by
-  unfold heckeH; norm_num
+theorem heckeH_at_one : heckeH (1 : ℝ) = 0 := by
+  unfold heckeH QOU.Core.QStep.stepTwo; norm_num
 
 theorem trM_borromean_den_pos_real (h : ℝ) : (0 : ℝ) < trM_borromean_den h := by
   unfold trM_borromean_den; positivity
@@ -165,10 +165,10 @@ theorem borromeanConfinement_at_one : borromeanConfinement 1 = 1 := by
   rw [heckeH_at_one]
   norm_num
 
-theorem wPlus_at_one : wPlus 1 = 3 / 4 := by
+theorem wPlus_at_one : wPlus (1 : ℝ) = 3 / 4 := by
   unfold wPlus qint3; norm_num
 
-theorem wMinus_at_one : wMinus 1 = 1 / 4 := by
+theorem wMinus_at_one : wMinus (1 : ℝ) = 1 / 4 := by
   unfold wMinus qint3; norm_num
 
 /-- At `q = 1` the grouped per-generator product is `1/4`: each factor is

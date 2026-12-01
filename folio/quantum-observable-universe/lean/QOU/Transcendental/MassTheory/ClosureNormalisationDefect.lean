@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.MarkovTraceMultiplicative
-import QOU.MassTheory.ArchimedeanTraceBridge
+import QOU.Transcendental.MassTheory.ArchimedeanTraceBridge
 import Mathlib.Tactic
 
 /-!

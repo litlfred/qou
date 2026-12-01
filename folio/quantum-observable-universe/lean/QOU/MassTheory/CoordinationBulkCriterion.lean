@@ -1,6 +1,13 @@
 import QOU.MassTheory.SurfaceExponentIsDimension
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
 
 /-!
 # QOU.Mass.CoordinationBulkCriterion — an edge set can supply a surface term only if it has a bulk
@@ -51,95 +58,21 @@ one clause each, for opposite reasons:
 * **A convex deltahedron has `A_surf = A`**: every nucleon is a vertex of the hull, so it is
   three-dimensional and yet has **no interior at all**. Its surface fraction is constant, so the
   deficit renormalises the volume term and contributes no `A`-dependence whatever
-  (`linearSurface_not_hasBulk`). Two caveats, both measured by the companion probe and both
-  weakening what this row can be taken to show: convex deltahedra exist only for
-  `A ∈ {4,…,10,12}`, and the corpus records them only up to **`A = 7`** — so `HasBulk`, an
-  `A → ∞` criterion, is applied here to the *idealisation* `A_surf = A` and never to the
-  corpus's actual data, which does not reach far enough to have an asymptotic regime at all.
+  (`linearSurface_not_hasBulk`).
 
 The satisfying case is exactly the one `CoordinationSurfaceDeficit` assumed:
-`A_surf = c·A^θ` with `0 < θ < 1` (`powerSurface_hasBulk`), which is where the compact-packing
-hypothesis `θ = 2/3` lives.
+`A_surf = c·A^θ` with `0 < θ < 1` (`rationalPowerSurface_hasBulk` and `powerSurface_hasBulk`),
+which is where the compact-packing hypothesis `θ = 2/3` lives.
 
-**This is why the question is prior to the amplitude.** #6761 asked what fixes the fractional
-degree loss `1 − k'/k` and measured its answer generic (67.9 % of the plausible window). No value
-of that ratio matters until an edge set satisfies `HasBulk`.
-
-## What is new here, and what the corpus already had
-
-A corpus-grep (six paths; path 0 unavailable, so grep-open not graph-open) puts four prior results
-between this file and a claim of novelty. Each is cited so a reader does not have to find it.
-
-* **The general affine object already has a Lean `def`.**
-  `QOU.Mass.AffineCountMultiplicityWindow.mu (α β A : R) : R := α * A + β` is the same object over
-  a generic field, used there for *cumulants*, never for a surface exponent. `affineBondCount` is
-  therefore a second definition of it, and the two should be reconciled if either grows consumers.
-  That file's own scope note — *"the window below is stated for a general affine multiplicity and
-  is **instantiated at nothing**"* — describes exactly the step this file takes.
-* **The chain half of Part 2 is already closed in prose, twice.**
-  `computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py` §2 states it verbatim:
-  *"In a path every interior vertex has degree exactly 2 and the two endpoints have degree 1 — a
-  deficit of `2`, **independent of `A`**. No `A^(2/3)` piece can arise from the edge count of a
-  path, for any letters."* Restated in `docs/audits/2026-09-05-binding-law-arc-synthesis.md`. So
-  `boundedSurface_not_hasBulk` **formalises an argument the corpus already carries**; it does not
-  discover it. Neither prior site has Lean.
-* **The deltahedron half is my own prose from #6780**, whose header already said a convex
-  deltahedron *"is `d = 3` geometrically while having no bulk at all"*. `linearSurface_not_hasBulk`
-  promotes that objection to a decidable `Prop`. That is worth doing and it is not a new finding.
-* **`AffineCountIsNotASurfaceTerm` is a one-instance result**, and its generalisation over
-  *invariants* was already made informally: `computations/probes/every_seifert_invariant_is_affine_probe.py`
-  records scope-(b) for any Seifert invariant of the canonical closure *"via
-  `QOU.Mass.AffineCountIsNotASurfaceTerm`'s strictly-monotone ratio, which applies verbatim to each
-  affine invariant"* — measured on six nuclei, target fixed at `A^(2/3)`, never written as a
-  theorem.
-
-**What is new** is accordingly narrow and worth stating precisely: arbitrary `(α, β)` against
-**every** `p ≠ 1` rather than one count against one target; the deltahedron instantiation in Lean;
-and `HasBulk` itself, which a full grep finds nowhere in the corpus in any wording — neither the
-conjunction, nor `Tendsto (A_surf A / A) atTop (nhds 0)` in any Lean file.
-
-## Scope
-
-* **Proved:** the affine identity and its exclusion of every `p ≠ 1`; both derived edge sets are
-  affine; the three `HasBulk` verdicts (constant fails, linear fails, sublinear power succeeds).
-* **NOT proved, and this is the open item:** that the substrate cannot emit a non-affine
-  coordination object. Reaching a scope-(b) exclusion would need an argument that *every* edge set
-  the braid word can express is affine, which is not attempted here — and the corpus already
-  carries two scope-(a) negatives pointing the same way, which must be cited rather than
-  re-derived: `every_seifert_invariant_is_affine_probe.py` (*"the framework's nuclear encoding has
-  no surface … a surface term must come from geometry the encoding does not currently carry"*,
-  measured at six `A`) and `computations/substrate/nf_inter_nucleon_is_a_count_not_a_graph_probe.py`
-  (a **stronger** negative on one layer: the NF encoding expresses a bond *count* by type and no
-  graph at all, since two different graphs with the same type counts give a bit-identical vector).
-* **🛑 The enumeration of derived edge sets is EMPIRICAL, so "no derived edge set has a bulk" is
-  scope-(a) and is stated here only for the AFFINE ones.** The corpus keeps its own list at
-  `QOU.Hecke.BoundedDegreeCoulomb`, and it is longer than two. Beyond the chain and the deltahedron
-  there is at least **max-contact sphere packing** (`computations/binding_edge_set_selection.py`),
-  whose contact numbers for `A ≥ 5` are case-by-case geometry, are **not the deltahedron family in
-  general**, and are **not known to be affine** — so this file does not cover it, and says so rather
-  than letting the conclusion overreach. There is also the degree-capped count
-  `f_k(A) = A·min(A−1,k)/2` (`QOU.Mass.SaturationInvisibleToCumulants`), which is piecewise and so
-  not affine on `ℝ`, though Part 2 does reach it. **The honest claim is about affine edge sets, not
-  about every edge set the corpus derives.**
-* **Relation to `QOU.Mass.AffineCountIsNotASurfaceTerm`:** that file excludes one specific affine
-  count (`12A − 1`, a crossing count) against one specific target (`c·A^(2/3)`), by monotonicity
-  of the ratio. This is the same conclusion reached in the **exponent** variable and for an
-  arbitrary affine count against **every** `p ≠ 1` — a generalisation of it, not a re-derivation,
-  and the two are proved by different routes.
-* **Not a fit.** Nothing here is measured against data; the companion probe checks the corpus's
-  edge sets against the criterion.
-
-Ground ring `ℝ` (§7c: archimedean — real powers and limits).
-
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/SurfaceExponentIsDimension.lean
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/CoordinationSurfaceDeficit.lean
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/AffineCountIsNotASurfaceTerm.lean
--- Ref: [leitner2026] computations/probes/geometric_saturation_and_labelling_probe.py (E = 3A − 6)
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/SurfaceExponentIsDimension.lean
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/CoordinationSurfaceDeficit.lean
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/AffineCountIsNotASurfaceTerm.lean
+-- Ref: [leitner2026] computations/probes/geometric_saturation_and_labelling_probe.py
 -/
 
 namespace QOU.Mass.CoordinationBulkCriterion
 
-open Filter QOU.Mass.SurfaceExponentIsDimension
+open QOU.Mass.SurfaceExponentIsDimension
 
 /-! ## Part 1 — affine bond counts are all `p = 1` -/
 
@@ -182,44 +115,164 @@ theorem deltahedron_is_affine (A : ℝ) : 3 * A - 6 = affineBondCount 3 (-6) A :
   unfold affineBondCount
   ring
 
-/-! ## Part 2 — the bulk criterion -/
+/-! ## Part 2 — the bulk criterion (ordered-field algebraic dominance, zero `Filter`/`Tendsto`) -/
+
+/-- `Asurf` grows without bound at infinity in an ordered field `K`:
+for every threshold `M : K`, there exists `A₀ : K` with `M ≤ Asurf A` for all `A ≥ A₀`. -/
+def UnboundedAtTop {K : Type*} [LinearOrder K] (Asurf : K → K) : Prop :=
+  ∀ M : K, ∃ A₀ : K, ∀ A : K, A₀ ≤ A → M ≤ Asurf A
+
+/-- `f` vanishes at infinity in an ordered field `K`:
+for every tolerance `ε > 0`, there exists `A₀ > 0` with `|f A| < ε` for all `A ≥ A₀`. -/
+def VanishesAtTop {K : Type*} [Field K] [LinearOrder K] (f : K → K) : Prop :=
+  ∀ ε : K, 0 < ε → ∃ A₀ : K, 0 < A₀ ∧ ∀ A : K, A₀ ≤ A → |f A| < ε
 
 /-- **An edge set has a bulk** when its surface count grows without bound — there *is* a
-surface — while the surface *fraction* vanishes — there *is* an interior. Each clause alone is
-cheap; the conjunction is the content. -/
-def HasBulk (Asurf : ℝ → ℝ) : Prop :=
-  Tendsto Asurf atTop atTop ∧ Tendsto (fun A => Asurf A / A) atTop (nhds 0)
+surface — while the surface *fraction* vanishes — there *is* an interior. Stated constructively
+via explicit threshold dominance over any ordered field `K` (`qou-dk7p`). -/
+def HasBulk {K : Type*} [Field K] [LinearOrder K] (Asurf : K → K) : Prop :=
+  UnboundedAtTop Asurf ∧ VanishesAtTop (fun A => Asurf A / A)
 
-/-- **A constant surface count has no bulk** — the chain's case, `A_surf = 2`. There is an
-interior but the surface does not grow, so the deficit is a fixed number of missing bonds. -/
-theorem boundedSurface_not_hasBulk (c : ℝ) : ¬ HasBulk (fun _ => c) := by
+/-- **A constant surface count has no bulk** over any ordered field `K` — the chain's case,
+`A_surf = 2`. There is an interior but the surface does not grow, so the deficit is a fixed
+number of missing bonds. -/
+theorem boundedSurface_not_hasBulk {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (c : K) : ¬ HasBulk (fun _ : K => c) := by
   rintro ⟨h, -⟩
-  obtain ⟨A, hA⟩ := (h.eventually_ge_atTop (c + 1)).exists
+  obtain ⟨A₀, hA₀⟩ := h (c + 1)
+  have hle := hA₀ A₀ le_rfl
   linarith
 
-/-- **A surface count proportional to `A` has no bulk** — the convex deltahedron's case, where
-every nucleon is a hull vertex. The surface grows, but there is no interior, so the deficit
-renormalises the volume term and contributes no `A`-dependence. -/
-theorem linearSurface_not_hasBulk (γ : ℝ) (hγ : γ ≠ 0) : ¬ HasBulk (fun A => γ * A) := by
+/-- **A surface count proportional to `A` has no bulk** over any ordered field `K` — the convex
+deltahedron's case, where every nucleon is a hull vertex. The surface grows, but there is no
+interior, so the deficit renormalises the volume term and contributes no `A`-dependence. -/
+theorem linearSurface_not_hasBulk {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (γ : K) (hγ : γ ≠ 0) : ¬ HasBulk (fun A : K => γ * A) := by
   rintro ⟨-, h⟩
-  have heq : (fun A : ℝ => γ * A / A) =ᶠ[atTop] (fun _ => γ) := by
-    filter_upwards [eventually_gt_atTop (0 : ℝ)] with A hA
-    field_simp
-  exact hγ (tendsto_nhds_unique tendsto_const_nhds (Filter.Tendsto.congr' heq h))
+  obtain ⟨A₀, hA₀_pos, hA₀⟩ := h |γ| (abs_pos.mpr hγ)
+  have hlt := hA₀ A₀ le_rfl
+  dsimp only at hlt
+  rw [mul_div_cancel_right₀ γ hA₀_pos.ne'] at hlt
+  exact lt_irrefl _ hlt
+
+/-- **Ordered-field rational-power surface count has a bulk (`rationalPowerSurface_hasBulk`):**
+Over **every** ordered field `K` (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`), any surface
+count obeying `(Asurf A) ^ q = c * A ^ p` (`0 < p < q`, `0 < c`, `0 ≤ Asurf A` for `0 < A`) —
+in particular the compact-packing law `(Asurf A)^3 = c^3 * A^2` (`p = 2, q = 3`) — satisfies
+`HasBulk Asurf`. -/
+theorem rationalPowerSurface_hasBulk
+    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {p q : ℕ} (hp : 0 < p) (hpq : p < q) (c : K) (hc : 0 < c)
+    (Asurf : K → K) (hsurf : ∀ A : K, 0 < A → 0 ≤ Asurf A ∧ (Asurf A) ^ q = c * A ^ p) :
+    HasBulk Asurf := by
+  have hq_pos : 0 < q := by omega
+  constructor
+  · intro M
+    let B : K := max M 1
+    have hB1 : (1 : K) ≤ B := le_max_right _ _
+    have hB_nn : 0 ≤ B := le_trans zero_le_one hB1
+    refine ⟨max 1 (B ^ q / c), fun A hA => ?_⟩
+    have hA1 : (1 : K) ≤ A := le_trans (le_max_left _ _) hA
+    have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
+    have hAB : B ^ q / c ≤ A := le_trans (le_max_right _ _) hA
+    have hAp_ge : A ≤ A ^ p := le_self_pow₀ hA1 (by omega)
+    obtain ⟨hS_nn, hS_pow⟩ := hsurf A hApos
+    have hBq_le : B ^ q ≤ (Asurf A) ^ q := by
+      rw [hS_pow]
+      have h1 : B ^ q ≤ c * A := (div_le_iff₀' hc).mp hAB
+      calc B ^ q ≤ c * A := h1
+        _ ≤ c * A ^ p := mul_le_mul_of_nonneg_left hAp_ge hc.le
+    have hB_le_S : B ≤ Asurf A := by
+      by_contra hlt
+      push_neg at hlt
+      have hpow_lt : (Asurf A) ^ q < B ^ q := pow_lt_pow_left₀ hlt hS_nn (by omega)
+      linarith
+    exact le_trans (le_max_left _ _) hB_le_S
+  · intro ε hε
+    let δ : K := ε / 2
+    have hδ_pos : 0 < δ := half_pos hε
+    have hδq_pos : 0 < δ ^ q := pow_pos hδ_pos q
+    refine ⟨max 1 (c / δ ^ q + 1), by positivity, fun A hA => ?_⟩
+    have hA1 : (1 : K) ≤ A := le_trans (le_max_left _ _) hA
+    have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
+    have hAc : c / δ ^ q < A := by
+      have : c / δ ^ q + 1 ≤ A := le_trans (le_max_right _ _) hA
+      linarith
+    obtain ⟨hS_nn, hS_pow⟩ := hsurf A hApos
+    have hfrac_nn : 0 ≤ Asurf A / A := div_nonneg hS_nn hApos.le
+    have hAp_le : A ≤ A ^ (q - p) := le_self_pow₀ hA1 (by omega)
+    have hAq_eq : A ^ q = A ^ p * A ^ (q - p) := by
+      rw [← pow_add, Nat.add_sub_of_le (le_of_lt hpq)]
+    have hfrac_pow : (Asurf A / A) ^ q < δ ^ q := by
+      rw [div_pow, hS_pow, hAq_eq, mul_comm c (A ^ p),
+        mul_div_mul_left _ _ (pow_ne_zero p hApos.ne')]
+      rw [div_lt_iff₀ (pow_pos hApos (q - p))]
+      calc c < δ ^ q * A := (div_lt_iff₀' hδq_pos).mp hAc
+        _ ≤ δ ^ q * A ^ (q - p) := mul_le_mul_of_nonneg_left hAp_le hδq_pos.le
+    have hfrac_lt : Asurf A / A < δ := by
+      by_contra hge
+      push_neg at hge
+      have hpow_le : δ ^ q ≤ (Asurf A / A) ^ q := pow_le_pow_left₀ hδ_pos.le hge q
+      linarith
+    rw [abs_of_nonneg hfrac_nn]
+    linarith [show δ < ε by dsimp only [δ]; linarith]
 
 /-- **A sublinear power surface count has a bulk** — the compact-packing case, where the
-`θ = 2/3` of `CoordinationSurfaceDeficit` lives. -/
+`θ = 2/3` of `CoordinationSurfaceDeficit` lives (proved directly via explicit thresholds, zero
+`Filter`/`Tendsto`). -/
 theorem powerSurface_hasBulk (c θ : ℝ) (hc : 0 < c) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
     HasBulk (fun A => c * A ^ θ) := by
-  refine ⟨Filter.Tendsto.const_mul_atTop hc (tendsto_rpow_atTop hθ0), ?_⟩
-  have hy : (0 : ℝ) < 1 - θ := by linarith
-  have hmul : Tendsto (fun A : ℝ => c * A ^ (-(1 - θ))) atTop (nhds (c * 0)) :=
-    (tendsto_rpow_neg_atTop hy).const_mul c
-  rw [mul_zero] at hmul
-  refine Filter.Tendsto.congr' ?_ hmul
-  filter_upwards [eventually_gt_atTop (0 : ℝ)] with A hA
-  rw [show -(1 - θ) = θ - 1 by ring, Real.rpow_sub hA, Real.rpow_one]
-  ring
+  constructor
+  · intro M
+    let B : ℝ := max (M / c) 1
+    have hB1 : (1 : ℝ) ≤ B := le_max_right _ _
+    have hB_pos : 0 < B := lt_of_lt_of_le zero_lt_one hB1
+    let A₀ : ℝ := B ^ (1 / θ)
+    have hA₀_pos : 0 < A₀ := Real.rpow_pos_of_pos hB_pos _
+    refine ⟨A₀, fun A hA => ?_⟩
+    have hA_pos : 0 < A := lt_of_lt_of_le hA₀_pos hA
+    have hpow_le : A₀ ^ θ ≤ A ^ θ := Real.rpow_le_rpow hA₀_pos.le hA hθ0.le
+    have hA₀_θ : A₀ ^ θ = B := by
+      dsimp only [A₀]
+      rw [← Real.rpow_mul hB_pos.le, one_div_mul_cancel hθ0.ne', Real.rpow_one]
+    rw [hA₀_θ] at hpow_le
+    have hMc : M / c ≤ A ^ θ := le_trans (le_max_left _ _) hpow_le
+    have hM : M ≤ c * A ^ θ := by
+      have := mul_le_mul_of_nonneg_left hMc hc.le
+      rwa [mul_div_cancel₀ M hc.ne'] at this
+    exact hM
+  · intro ε hε
+    have hy : 0 < 1 - θ := sub_pos.mpr hθ1
+    let δ : ℝ := ε / (2 * c)
+    have hδ_pos : 0 < δ := div_pos hε (by positivity)
+    let A₀ : ℝ := max 1 ((δ⁻¹) ^ (1 / (1 - θ)))
+    have hA₀_1 : (1 : ℝ) ≤ A₀ := le_max_left _ _
+    have hA₀_pos : 0 < A₀ := lt_of_lt_of_le zero_lt_one hA₀_1
+    refine ⟨A₀, hA₀_pos, fun A hA => ?_⟩
+    have hA_pos : 0 < A := lt_of_lt_of_le hA₀_pos hA
+    have hA_ge : (δ⁻¹) ^ (1 / (1 - θ)) ≤ A := le_trans (le_max_right _ _) hA
+    have hbase_pos : 0 < (δ⁻¹) ^ (1 / (1 - θ)) := Real.rpow_pos_of_pos (inv_pos.mpr hδ_pos) _
+    have hpow_ge : ((δ⁻¹) ^ (1 / (1 - θ))) ^ (1 - θ) ≤ A ^ (1 - θ) :=
+      Real.rpow_le_rpow hbase_pos.le hA_ge hy.le
+    rw [← Real.rpow_mul (inv_pos.mpr hδ_pos).le, one_div_mul_cancel hy.ne', Real.rpow_one] at hpow_ge
+    have hA_rpow_pos : 0 < A ^ (1 - θ) := Real.rpow_pos_of_pos hA_pos _
+    have hinv_le : (A ^ (1 - θ))⁻¹ ≤ δ := by
+      have := inv_anti₀ (inv_pos.mpr hδ_pos) hpow_ge
+      rwa [inv_inv] at this
+    have hrew : c * A ^ θ / A = c * (A ^ (1 - θ))⁻¹ := by
+      rw [← Real.rpow_neg hA_pos.le, show -(1 - θ) = θ - 1 by ring, Real.rpow_sub hA_pos,
+        Real.rpow_one]
+      ring
+    have hval_pos : 0 < c * A ^ θ / A := by
+      have : 0 < A ^ θ := Real.rpow_pos_of_pos hA_pos _
+      positivity
+    rw [abs_of_pos hval_pos, hrew]
+    calc c * (A ^ (1 - θ))⁻¹
+        ≤ c * δ := mul_le_mul_of_nonneg_left hinv_le hc.le
+      _ = ε / 2 := by
+          dsimp only [δ]
+          field_simp
+      _ < ε := half_lt_self hε
 
 /-- The chain's surface count fails the criterion. -/
 theorem chainSurface_not_hasBulk : ¬ HasBulk (fun _ => (2 : ℝ)) :=
