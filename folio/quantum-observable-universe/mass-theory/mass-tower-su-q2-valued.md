@@ -21,4 +21,4 @@ $$
   \varphi_{\mathrm{M}}[V_k] = \tau(P_k) = \frac{[k+1]_q}{[2]_q^{\,k}},
 $$
 
-so that $\mathcal M = \varphi_{\mathrm M} \circ S$ on $\sum_k [V_k] \otimes x_k(W)$. This is the same number as the scalar definition, not a modification of it. The Molien colour measure enters inside $f$, as the weight $1/P_{S_j}(q^2)$ of the $j$-strand symmetric cable; the outer weights $\tau(P_k)$ are those of the Markov state. The vector $\mathbf M(W)$ carries the colour slots separately; passing to a number is the choice of a state, and the states and the axioms that force them are classified in the proposition that follows.
+so that $\mathcal M = \varphi_{\mathrm M} \circ S$ on $\sum_k [V_k] \otimes x_k(W)$. This is the same number as the scalar definition, not a modification of it. The Molien colour measure enters only inside $f$ ([assumed principles](#rem:mtower-assumed-principles), item 11); the outer weights are those of the Markov state. The vector $\mathbf M(W)$ carries the colour slots separately; passing to a number is the choice of a state, and the states and the axioms that force them are classified in the proposition that follows.
