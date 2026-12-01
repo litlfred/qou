@@ -13,9 +13,6 @@
   "label": "prop:mass-states-classification",
   "kind": "proposition",
   "title": "States on the $K_0$-valued mass, classified by their forcing axiom",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/def-mass-tower-su-q2-valued"
-  ],
   "tags": [
     "mass-tower",
     "quantum-group",

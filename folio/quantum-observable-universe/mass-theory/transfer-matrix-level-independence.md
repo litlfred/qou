@@ -1,4 +1,3 @@
-**Conditional on [Hecke normal forms realise crystal highest-weight vectors](#conj:crystal-graph-realization).**
 Let $\mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a :refterm[hadron]{#hadron}
 with composite knot $K_{\mathfrak{H}} = \hat{\beta}_{\mathfrak{H}}$.  Let $\mathcal{T}(\mathfrak{H}_p)$
 be the categorical transfer matrix

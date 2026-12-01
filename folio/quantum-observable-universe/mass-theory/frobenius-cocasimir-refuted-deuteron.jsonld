@@ -13,9 +13,6 @@
   "label": "lem:frobenius-cocasimir-refuted-deuteron",
   "kind": "lemma",
   "title": "Frobenius co-Casimir $\\Delta_\\lambda$ ansatz refuted at the deuteron",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-rho-prefactor-structural"
-  ],
   "tags": [
     "delta-lambda",
     "refutation",
