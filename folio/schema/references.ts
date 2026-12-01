@@ -3458,6 +3458,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "toen-vaquie2009" },
   { id: "bigelow1999" },
   { id: "cooper-long1997" },
+  // ── Classical piecewise-linear knot theory (Reidemeister 1932; 2026-12-01) ──
+  { id: "reidemeister1932" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

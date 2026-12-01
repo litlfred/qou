@@ -1,25 +1,30 @@
 import { paper, chapterRef } from "../schema/builders";
 
 /**
- * Polygonal knots, braid closures and surfaces: the PL topology library that
- * Mathlib lacks, written as a textbook. Each statement block names the Lean
- * declaration that proves it (lean.ref); the narrative states the mathematics.
+ * Formalization blueprint of classical piecewise-linear knot theory after
+ * Reidemeister (1932) and Alexander (1923), staged for Mathlib contribution.
+ * Each statement block names the Lean declaration that proves it (lean.ref);
+ * the narrative states the classical mathematics with zero original-research
+ * authorship claim.
  */
 export default paper({
   title: "Polygonal Knots, Braid Closures and Surfaces",
-  authors: ["Frederick Carl Leitner"],
+  authors: [],
   affiliations: [],
-  date: "2026-11-28",
+  date: "2026-12-01",
   abstract:
-    "We develop piecewise-linear knot theory in real three-space from first " +
-    "principles, with every result formally verified. Polygonal links are " +
-    "taken up to Reidemeister's Delta-moves. We give a criterion for a polygon " +
-    "to be simple in terms of its edge parametrisation, show that triangles and " +
-    "rectangles are unknots, and construct the closure of a braid word as an " +
-    "explicit polygonal link whose components are the cycles of the braid's " +
-    "permutation. A strand fixed by that permutation closes to an unknot. Finally we " +
-    "set up embedded triangle complexes and show that the two components " +
-    "of a pure two-strand braid closure cobound an embedded annulus.",
+    "Formalization blueprint of classical piecewise-linear knot theory after " +
+    "Reidemeister (1932) and Alexander (1923), staged for Mathlib contribution. " +
+    "Piecewise-linear knot theory in real three-space is developed from first " +
+    "principles, with every result formally verified in Lean 4. Polygonal links " +
+    "are taken up to Reidemeister's Delta-moves. A criterion for a polygon to be " +
+    "simple is given in terms of its edge parametrisation, triangles and " +
+    "rectangles are shown to be unknots, and the closure of a braid word is " +
+    "constructed as an explicit polygonal link whose components are the cycles " +
+    "of the braid's permutation. A strand fixed by that permutation closes to " +
+    "an unknot. Finally embedded triangle complexes are set up and the two " +
+    "components of a pure two-strand braid closure are shown to cobound an " +
+    "embedded annulus.",
   chapters: [
     chapterRef({ dir: "introduction" }),
     chapterRef({ dir: "polygons" }),
