@@ -27,7 +27,13 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaSum.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianSumBound.lean
 -/
-import MathlibExt.GaussianThetaSum
+import QOU.Transcendental.MathlibExt.GaussianThetaSum
+
+/-!
+# GaussianThetaBound
+
+Poisson/Jacobi-theta discrepancy bound between discrete Gaussian sums and `√(π / a)`.
+-/
 
 namespace QOU.MathlibExt
 

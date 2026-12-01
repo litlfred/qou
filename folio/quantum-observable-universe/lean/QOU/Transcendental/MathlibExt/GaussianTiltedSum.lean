@@ -21,7 +21,13 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevRatioExpansion.lean
 -/
-import MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
+
+/-!
+# GaussianTiltedSum
+
+Whole-line tilted discrete Gaussian sum via completion of the square.
+-/
 
 namespace QOU.MathlibExt
 

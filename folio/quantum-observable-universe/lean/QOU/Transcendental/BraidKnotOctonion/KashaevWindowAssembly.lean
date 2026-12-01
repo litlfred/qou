@@ -27,7 +27,14 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianWindowSum.lean
 -/
 import BraidKnotOctonion.KashaevWindowIndex
+import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
+
+/-!
+# KashaevWindowAssembly
+
+Symmetric Gaussian window assembly for the Kashaev saddle sum.
+-/
 
 namespace QOU.Knot.FigureEightVolume
 

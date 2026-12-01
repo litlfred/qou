@@ -42,9 +42,15 @@ a parameter choice is checked against.
 this hypothesis list is the specification such a record would have to meet.  The record earns its
 place once `RothGammaProducer` is retargeted onto it — tracked on `qou-ujl8`.
 -/
-import MathlibExt.RothIndexGap
+import QOU.Transcendental.MathlibExt.RothIndexGap
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import MathlibExt.RothRealLadder
+
+/-!
+# RothContradiction
+
+Logarithmic Roth inequality and Step 2–3 index collision over `ℝ`.
+-/
 
 namespace MvPolynomial
 

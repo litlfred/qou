@@ -49,7 +49,7 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean       (what consumes this)
   -- Ref: [leitner2026] computations/probes/kashaev_endpoint_split_probe.py
 -/
-import MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.TrapezoidRule
 
 namespace QOU.MathlibExt
 
