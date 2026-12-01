@@ -122,6 +122,22 @@ Comparison joins `computations/mass-table-comprehensive.witness.json` (`m_symbol
 
 **Scope of this table (owner ruling 2026-11-25).** The $K_A$ and variational rows are not the ruled binding pipeline. The ${}^2\mathrm{H}$ value $2.265\;\mathrm{MeV}$ that every $K_A$ row starts from is one cell of PR #9221's pre-registered grid of 6 models × 4 energy charts (`computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json`): model `G2_intra_casimir` with `V2_allpairs_fierz` bonds, read in the $E_{\mathrm{osc}} = m_e/(q_0-1)^2$ chart ($10.09\,E_0$). The chart is a pre-registered definition and was not tuned. The cell was reported because it is the one nearest AME, so the headline is a selection against the target. The Fierz bonds are not γγ-selected. In the $E_0$ chart, which every trace-pipeline row uses, the same model gives $0.224\;\mathrm{MeV}$ ($-89.9\%$). With the ruled γγ bond $V^3$, the same plaquette model gives ${}^2\mathrm{H}$ $0.08$–$1.4\;\mathrm{keV}$, and the full-strand trace pipeline on $K_A$ ($1, 3, 6$ $V^3$ bonds at $A = 2, 3, 4$ on $6, 9, 12$ strands, passing multi-level character positivity at every level $m = 1\ldots 3A$) gives ${}^2\mathrm{H}$ $6.36\;\mathrm{keV}$ ($-99.71\%$), $A = 3$ $18.72\;\mathrm{keV}$ ($-99.78\%$ vs ${}^3\mathrm{H}$, $-99.76\%$ vs ${}^3\mathrm{He}$), and ${}^4\mathrm{He}$ $36.71\text{--}36.73\;\mathrm{keV}$ ($-99.87\%$, scaling $B_3/B_2 = 2.944$, $B_4/B_2 = 5.775$; typed `uud`/`udd` nucleon blocks fail level-$3,4$ character positivity and unbind), shown as the *Ruled trace pipeline* row above. That row reads its 80-digit trace ratios from `computations/gg-hadron-datum-table.witness.json` (cross-checked at $A = 2$ against `computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json`) and its tower $E_0$ from `per-observable-100x-status.witness.json`; its bare $V^3$ nucleon cell has $p = n$, so ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$ share one predicted value. See `docs/audits/2026-11-25-binding-error-budget.md` §3.
 
+#### Diagnostic routes for light-nuclear binding (unscored)
+
+Unscored: no value below enters a count. Each row cites its canonical source. Witness `computations/mtower-diagnostics.witness.json`.
+
+| Route | PR | Verdict | Key number | Canonical source | Lean |
+|---|---|---|---|---|---|
+| whole-word bound under cluster decomposition | #10573 | NEGATIVE | 4He AME / upper bound (Q_beta, D): `14.45` | `docs/audits/2026-11-30-mtower-open-questions.md` | `QOU/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)` |
+| ports per nucleon and per pair (stretch sign) | #10576 (F9c-F9e) | NEGATIVE | B(2H) per nucleon, per pair (T1, tower): `-4.339056, -0.5854363` | `computations/probes/mtower/briefs/f9e_port_colours_register.md` | `computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)` |
+| Nahm multi-slot sum (pentagon / quantum exponential) | #10607 (F18) | NEGATIVE | 4He/2H (lambda = 1/2): `5.3267` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)` |
+| glued modes (PSD glue between nucleon modes) | #10620 (F15c) | NEGATIVE | max 4He/2H over the grid: `5.99872232481` | `computations/probes/mtower/mx0b/logdet_submodular_result.md` | `QOU/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)` |
+| cable full-twist couplers T1/T2 on the whole nucleus word | #10560 (F10j(c)) | NEGATIVE | 4He/2H (T1, K = 30): `3.17803` | `computations/probes/mtower/briefs/f10j_c_block_register.md` | `none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)` |
+| slot constant f(1) (Weber closed form) | #10607 | DERIVED | f(1): `0.823051314580334` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
+| orientation identity f(x) + f(1/x) (Gaussian) | #10607 | DERIVED | max residual: `6.94e-42` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
+| q-Koide value Q(q0) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)), d = [2]_q | #10623 | DIAGNOSTIC | shift from 2/3: `-1.0693%` | `docs/audits/2026-12-01-tau-open-strand-premise-memo.md` | `QOU/StandardModel/KoideQVersion.lean (koide_Q); QOU/StandardModel/KoideFibreDimension.lean (koide_from_dimension)` |
+| neutron heavier than proton (tower) | #10610, #10619 | DIAGNOSTIC | Delta D (K = 20, tower): `0.161700417017326` | `computations/probes/mtower/f10o_results.md` | `computations/probes/mtower/f10o_free_neutron.lean (termwise_sign) [#10610]; computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos) [#10619]` |
+
 #### Table 3.2b: Symbolic 1D Q-CLT Binding Proxy Across Mass-Number Bands ($A \ge 2$)
 
 | Mass-Number Band | Nuclides $N$ | Bound ($B_{\mathrm{pred}} > 0$) | Mean $\|\Delta B\|/B_{\mathrm{AME}}$ | Median $\|\Delta B\|/B_{\mathrm{AME}}$ | Median Error (`ppQ`) | Mean $B_{\mathrm{pred}}/A$ (MeV) | Mean $B_{\mathrm{AME}}/A$ (MeV) |
@@ -304,7 +320,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 
 | Upstream Witness / Dataset | SHA-256 (`[:12]`) | Gate Status | Scorecard Sections Fed |
 |---|---:|---|---|
-| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `34eae1faf69b` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
+| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `1011b5e07e95` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
 | [`computations/per-observable-100x-status.witness.json`](computations/per-observable-100x-status.witness.json) | `d23402ff5cf4` | `allPassed: true` | §2, §3.1a, §3.2a (tower E_0), §3.4a |
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `ea2dde2dea79` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `648a4b8f74ff` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
@@ -325,3 +341,4 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `d1a17bc99a50` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `10cc9608de1e` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a (row labels) |
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `d753f7fa6ebc` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
+| [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `d4d5854e5874` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
