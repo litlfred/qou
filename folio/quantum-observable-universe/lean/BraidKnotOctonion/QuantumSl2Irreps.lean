@@ -271,4 +271,135 @@ theorem Kp_hwLow :
   by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> fin_cases b <;>
     simp [ha0, ha1] <;> (try field_simp) <;> (try ring1)
 
+/-! ### Direct sums -/
+
+namespace Rep
+
+variable {q : 𝕜} {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- The direct sum `ρ ⊕ σ` (block-diagonal generators). -/
+def dsum (ρ : Rep q ι) (σ : Rep q κ) : Rep q (ι ⊕ κ) where
+  E := fromBlocks ρ.E 0 0 σ.E
+  F := fromBlocks ρ.F 0 0 σ.F
+  Kp := fromBlocks ρ.Kp 0 0 σ.Kp
+  Km := fromBlocks ρ.Km 0 0 σ.Km
+  Kp_Km := by rw [fromBlocks_multiply]; simp [ρ.Kp_Km, σ.Kp_Km, fromBlocks_one]
+  Km_Kp := by rw [fromBlocks_multiply]; simp [ρ.Km_Kp, σ.Km_Kp, fromBlocks_one]
+  KE := by
+    rw [fromBlocks_multiply, fromBlocks_multiply]; simp [ρ.KE, σ.KE, fromBlocks_smul]
+  KF := by
+    rw [fromBlocks_multiply, fromBlocks_multiply]; simp [ρ.KF, σ.KF, fromBlocks_smul]
+  EF := by
+    rw [fromBlocks_multiply, fromBlocks_multiply]
+    ext (i | i) (j | j)
+    · have e := congrFun (congrFun ρ.EF i) j
+      simp only [sub_apply, smul_apply, smul_eq_mul] at e
+      simp [sub_apply, smul_apply, e]
+    · simp
+    · simp
+    · have e := congrFun (congrFun σ.EF i) j
+      simp only [sub_apply, smul_apply, smul_eq_mul] at e
+      simp [sub_apply, smul_apply, e]
+
+end Rep
+
+/-! ### S2 — `V₁ ⊗ V₁ ≅ V₂ ⊕ V₀` -/
+
+section S2
+
+variable (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0)
+
+/-- The q-symmetriser / antisymmetriser map `V₂ ⊕ V₀ → V₁ ⊗ V₁`: `v₀ ↦ v₀⊗v₀`,
+`v₁ ↦ v₁⊗v₀ + q⁻¹ v₀⊗v₁`, `v₂ ↦ v₁⊗v₁`, `u ↦ v₁⊗v₀ − q v₀⊗v₁`. -/
+def cg11 : Matrix (Fin 2 × Fin 2) (Fin 3 ⊕ Fin 1) 𝕜 := fun p c =>
+  match p, c with
+  | (0, 0), Sum.inl 0 => 1
+  | (1, 0), Sum.inl 1 => 1
+  | (0, 1), Sum.inl 1 => q⁻¹
+  | (1, 1), Sum.inl 2 => 1
+  | (1, 0), Sum.inr 0 => 1
+  | (0, 1), Sum.inr 0 => -q
+  | _, _ => 0
+
+/-- Its inverse (needs `[2] = q + q⁻¹ ≠ 0`). -/
+noncomputable def cg11inv : Matrix (Fin 3 ⊕ Fin 1) (Fin 2 × Fin 2) 𝕜 := fun c p =>
+  match c, p with
+  | Sum.inl 0, (0, 0) => 1
+  | Sum.inl 1, (0, 1) => (q + q⁻¹)⁻¹
+  | Sum.inl 1, (1, 0) => q * (q + q⁻¹)⁻¹
+  | Sum.inl 2, (1, 1) => 1
+  | Sum.inr 0, (0, 1) => -(q + q⁻¹)⁻¹
+  | Sum.inr 0, (1, 0) => q⁻¹ * (q + q⁻¹)⁻¹
+  | _, _ => 0
+
+theorem cg11_inv_left (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) : cg11inv q * cg11 q = 1 := by
+  have h4 : 1 + q ^ 2 ≠ 0 := by
+    intro h; apply h2
+    rw [show q + q⁻¹ = (1 + q ^ 2) / q by field_simp; ring, h, zero_div]
+  have h3 : q + q ^ 3 ≠ 0 := by
+    rw [show q + q ^ 3 = q * (1 + q ^ 2) by ring]; exact mul_ne_zero hq h4
+  ext c c'
+  rcases c with c | c <;> rcases c' with c' | c' <;> fin_cases c <;> fin_cases c' <;>
+    simp [cg11, cg11inv, mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, one_apply] <;>
+    field_simp <;> ring_nf
+  all_goals (rw [← add_one_mul, add_comm, mul_inv_cancel₀ h4])
+
+theorem cg11_inv_right (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) : cg11 q * cg11inv q = 1 := by
+  have h4 : 1 + q ^ 2 ≠ 0 := by
+    intro h; apply h2
+    rw [show q + q⁻¹ = (1 + q ^ 2) / q by field_simp; ring, h, zero_div]
+  have h3 : q + q ^ 3 ≠ 0 := by
+    rw [show q + q ^ 3 = q * (1 + q ^ 2) by ring]; exact mul_ne_zero hq h4
+  ext ⟨a, b⟩ ⟨a', b'⟩
+  fin_cases a <;> fin_cases b <;> fin_cases a' <;> fin_cases b' <;>
+    simp [cg11, cg11inv, mul_apply, Fin.sum_univ_three, one_apply] <;>
+    field_simp <;> ring_nf
+  all_goals (rw [← add_one_mul, add_comm, mul_inv_cancel₀ h4])
+
+/-- The tensor square `V₁ ⊗ V₁` and the target `V₂ ⊕ V₀`. -/
+noncomputable abbrev T11 := Rep.tensor hq (irrep q hq hq1 1) (irrep q hq hq1 1)
+noncomputable abbrev S20 := Rep.dsum (irrep q hq hq1 2) (irrep q hq hq1 0)
+
+set_option maxHeartbeats 1600000 in
+/-- **S2.** `cg11` intertwines `Δ(E)`. -/
+theorem cg11_E : (T11 q hq hq1).E * cg11 q = cg11 q * (S20 q hq hq1).E := by
+  have h1 : qIntBal q 1 = 1 := by simp [qIntBal, hq1]
+  have h2 : qIntBal q 2 = q + q⁻¹ := qIntBal_two q hq hq1
+  ext ⟨a, b⟩ c
+  rcases c with c | c <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [Rep.tensor, Rep.dsum, irrep, irrepE, irrepKp, cg11, mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Fin.sum_univ_three, kroneckerMap_apply, diagonal_apply, one_apply,
+      h1, h2] <;> (try field_simp) <;> (try ring1)
+
+set_option maxHeartbeats 1600000 in
+/-- **S2.** `cg11` intertwines `Δ(F)`. -/
+theorem cg11_F : (T11 q hq hq1).F * cg11 q = cg11 q * (S20 q hq hq1).F := by
+  have h1 : qIntBal q 1 = 1 := by simp [qIntBal, hq1]
+  have h2 : qIntBal q 2 = q + q⁻¹ := qIntBal_two q hq hq1
+  ext ⟨a, b⟩ c
+  rcases c with c | c <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [Rep.tensor, Rep.dsum, irrep, irrepF, irrepKm, cg11, mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Fin.sum_univ_three, kroneckerMap_apply, diagonal_apply, one_apply,
+      h1, h2] <;> (try field_simp) <;> (try ring1)
+
+set_option maxHeartbeats 1600000 in
+/-- **S2.** `cg11` intertwines `Δ(K)`. -/
+theorem cg11_Kp : (T11 q hq hq1).Kp * cg11 q = cg11 q * (S20 q hq hq1).Kp := by
+  ext ⟨a, b⟩ c
+  rcases c with c | c <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [Rep.tensor, Rep.dsum, irrep, irrepKp, cg11, mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Fin.sum_univ_three, kroneckerMap_apply, diagonal_apply] <;>
+    (try field_simp) <;> (try ring1)
+
+set_option maxHeartbeats 1600000 in
+/-- **S2.** `cg11` intertwines `Δ(K⁻¹)`. -/
+theorem cg11_Km : (T11 q hq hq1).Km * cg11 q = cg11 q * (S20 q hq hq1).Km := by
+  ext ⟨a, b⟩ c
+  rcases c with c | c <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [Rep.tensor, Rep.dsum, irrep, irrepKm, cg11, mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Fin.sum_univ_three, kroneckerMap_apply, diagonal_apply] <;>
+    (try field_simp) <;> (try ring1)
+
+end S2
+
 end QOU.Mass.QuantumSl2
