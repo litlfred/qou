@@ -23,6 +23,11 @@ No `sorry`, no `Coev`.
 -/
 
 set_option autoImplicit false
+-- Generated per-coordinate proofs: some `simp` arguments or trailing `ring` calls are unused in some
+-- coordinates.
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace QOU.MTower.H4Integral
 
@@ -95,9 +100,9 @@ def BT23 : Fin 24 → R := ![(q - qi) ^ 6 + 3*(q - qi) ^ 4 + (q - qi) ^ 2, -(q -
 
 /-- The table of the 24 images `β T_w`. -/
 def BT : Fin 24 → Fin 24 → R :=
-  ![BT0 q qi, BT1 q qi, BT2 q qi, BT3 q qi, BT4 q qi, BT5 q qi, BT6 q qi, BT7 q qi, BT8 q qi, BT9 q qi, BT10 q qi, BT11 q qi, BT12 q qi, BT13 q qi, BT14 q qi, BT15 q qi, BT16 q qi, BT17 q qi, BT18 q qi, BT19 q qi, BT20 q qi, BT21 q qi, BT22 q qi, BT23 q qi]
+  ![BT0, BT1 q qi, BT2 q qi, BT3 q qi, BT4 q qi, BT5 q qi, BT6 q qi, BT7 q qi, BT8 q qi, BT9 q qi, BT10 q qi, BT11 q qi, BT12 q qi, BT13 q qi, BT14 q qi, BT15 q qi, BT16 q qi, BT17 q qi, BT18 q qi, BT19 q qi, BT20 q qi, BT21 q qi, BT22 q qi, BT23 q qi]
 
-theorem barBasis_0 : barBasis q qi 0 = BT0 q qi := by
+theorem barBasis_0 : barBasis q qi 0 = BT0 := by
   funext k; fin_cases k <;>
     simp [barBasis, barAct, BT0, ms, ms0, ms1, ms2, e0, word] <;> ring
 
@@ -417,6 +422,7 @@ theorem Y4_sq : mulNF (q - qi) (Y4 qi) (Y4 qi) =
   simp [Y4, len, Fin.sum_univ_succ]
   linear_combination (2*q ^ 4 + 4*q ^ 3*qi + 4*q ^ 2*qi ^ 2 + q ^ 2 + 4*q*qi ^ 3 + 2*q*qi + 2*qi ^ 4 + qi ^ 2) * hqi
 
+set_option maxHeartbeats 8000000 in
 /-- **`barNF Y₄ = Y₄` over the ground ring** (no `[2]`, `[3]`, `[4]` inverted). -/
 theorem bar_Y4 (θ : R →+* R) (hθ : θ qi = q) : barNF q qi θ (Y4 qi) = Y4 qi := by
   funext k
