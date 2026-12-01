@@ -1,4 +1,12 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic.Positivity
+
+set_option autoImplicit false
+
+/-!
 # Is the convention-D N=1 eigenphase real or imaginary?
 
 Beans `qou-cds1` (the `c_k` ladder under convention D) and `qou-pdix` (the N=1
@@ -46,11 +54,6 @@ turns imaginary on the unit circle) or a block with real positive spectrum
 "real phase ⇒ factor ≤ 1" (`Real.cos_le_one`) and for item 2; scope (a) for
 everything numeric.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Positivity
 
 namespace QOU.QBeta.DEigenphase
 

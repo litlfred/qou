@@ -1,4 +1,9 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
+
+set_option autoImplicit false
+
+/-!
 # The Q_β ladder exclusion, made INDEPENDENT OF THE SIGN of the rungs
 
 `QOU.QBeta.LadderFactorBound.ladder_lt_of_rungs` already shows the ladder
@@ -91,9 +96,6 @@ names what a future ladder would have to look like to be a lever at all.
 Verified `lean`-direct with `-DautoImplicit=false -s 65536`: exit 0, no
 diagnostics, no `sorry`, no `axiom`.
 -/
-
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 namespace QOU.QBeta.LadderUniformBound
 

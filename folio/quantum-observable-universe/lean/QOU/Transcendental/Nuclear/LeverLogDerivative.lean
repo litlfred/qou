@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option autoImplicit false
+
 /-!
 # The lever derivative decomposition (machine-checked calculus for the m(q₀) gate)
 

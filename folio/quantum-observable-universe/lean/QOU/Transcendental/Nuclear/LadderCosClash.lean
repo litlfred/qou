@@ -3,6 +3,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import QOU.Nuclear.CrossingWeightAffine
 
+set_option autoImplicit false
+
 /-!
 # G2 form-clash — the proved affine transport vs the axiomatised cosine (qou-avt1)
 

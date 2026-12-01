@@ -1,4 +1,9 @@
-/-
+import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+set_option autoImplicit false
+
+/-!
 # The eigenphase exclusion extends from Laurent to ALGEBRAIC — closing the
 # sub-case `BraidImageEigenphaseExclusion` explicitly left open
 
@@ -113,7 +118,6 @@ combination is unexplained.
 matrix entries are algebraic over `ℝ(s)` is the standard `χ_λ(T_w) ∈ ℤ[q,q⁻¹]`
 of Geck–Pfeiffer, taken here as the shape of the hypothesis, not proved here.
 -/
-import QOU.Nuclear.BraidImageEigenphaseExclusion
 
 namespace QOU.QBeta.BraidImageEigenphase
 

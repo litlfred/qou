@@ -1,4 +1,8 @@
-/-
+import Mathlib.Analysis.Complex.Trigonometric
+
+set_option autoImplicit false
+
+/-!
 # The cosine in the Q_β ladder is unfalsifiable at CODATA precision
 
 Bean `qou-cds1`. Companion to
@@ -58,7 +62,6 @@ while the residual sits far above it. Branch 3 of the eigenphase trichotomy
 remains the only place a derivation of `α` could live, and a derivation there
 would justify the cosine independently of anything measured here.
 -/
-import Mathlib.Analysis.Complex.Trigonometric
 
 namespace QOU.QBeta
 

@@ -1,4 +1,10 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
+
+/-!
 # QOU.QBeta.LadderCoeffNormalisation — `c₂` and `c̃₂` are different quantities,
 # and the offset between them is exactly `1/8`.
 
@@ -41,9 +47,6 @@ on the real side of the substrate/archimedean wall.
 -- `computations/qbeta/qbeta_alpha_eff_ladder_reconciliation_probe.py`
 -- (which measured the `−9/8` and reported it as a discrepancy).
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
