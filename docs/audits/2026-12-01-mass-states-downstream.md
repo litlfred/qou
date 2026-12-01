@@ -107,3 +107,33 @@ unchanged.
 
 The volume-conjecture limit behind m_μ; the Bloch-regulator term of Form C; the general-n Frobenius = Molien identity (F12i, checked n ≤ 7). Each is named in the
 table above.
+
+## 6. Research: is [2]/2 a single state? (owner card answer "Relabel + research (Rec.)")
+
+The relabel is #10668. This section is the research half. Lean:
+[`QOU/MassTheory/MTower/HalfRatioState.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/HalfRatioState.lean)
+(overlay build exit 0, sorry-free, standard axioms only).
+
+| claim | Lean |
+|---|---|
+| [2]/2 = cosh(ln q), q > 0 | `half_ratio_cosh` |
+| [k+1]_δ = U_k(δ/2): the multiplicative state is the second-kind Chebyshev polynomial in x = δ/2; at δ = [2], x = [2]/2 | `qi_eq_chebyshevU` |
+| (q^k + q^{−k})/2 = T_k([2]/2): the first-kind values at x are the normalised traces of K^k on V₁ | `normalised_power_trace_chebyshevT` |
+| on End(V₁) = M₂ a tracial functional with f(1) = 1 is trace/2 (forced) | `tracial_normalised_eq_half_trace` (via `OpenStrandTraceUniqueness.tracial_eq_smul_trace`) |
+| that forced state on the pivotal element K = diag(q, q⁻¹) is [2]/2 | `half_ratio_is_normalised_trace_of_K` |
+| tree: ([2]/2)[4][6][8] = c·qdim W, W = V₁⊗V₃⊗V₅⊗V₇, c = 1/2; dim V₁ = 2, dim W = 384 | `ew_tree_trace_scale`, `ew_tree_dims` |
+
+**Verdict.**
+
+1. **The factor alone: yes.** [2]/2 = cosh(ln q) = T₁(x) is one state on one object: the unique
+   normalised trace of End(V₁), forced by traciality and f(1) = 1, evaluated on the pivotal element K.
+   It is also the Chebyshev variable of the multiplicative state. "qdim V₁ / dim V₁" and "normalised
+   trace of K on V₁" are the same number, and the second reading needs only one forced state.
+2. **The tree as a whole: one trace, at a chosen scale.** Every trace on the full matrix algebra
+   End(W) is c·Tr (same uniqueness theorem). So q([2]/2)[4][6][8] is q times one trace on End(W)
+   evaluated on K^{⊗4}, at the scale c = 1/dim V₁ = 1/2. The forced alternatives are c = 1, which
+   gives the pivotal qdim W (Markov-unnormalised), and c = 1/dim W = 1/384, the normalised state.
+   Traciality does not fix c.
+3. **No reduction.** The two-state mix is traded for one choice of normalisation constant. The
+   count of choices is unchanged, and no value changes. It is a sharper statement of the same
+   choice, so it comes back as a card (relabel wording only), not as an adoption.
