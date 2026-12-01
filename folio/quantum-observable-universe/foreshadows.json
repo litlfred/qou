@@ -567,7 +567,7 @@
         "tbl:cohomological-embedding-table2-data"
       ]
     },
-    "prop:crystal-basis-resolves-mass-tower-open-problems": {
+    "conj:crystal-basis-resolves-mass-tower-open-problems": {
       "derived": [
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ],
@@ -776,7 +776,7 @@
         "rem:mass-endomorphism-tower-phi-q-history"
       ]
     },
-    "prop:mass-tower-coefficient-stratification": {
+    "conj:mass-tower-coefficient-stratification": {
       "derived": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ],
@@ -812,7 +812,7 @@
         "tbl:noble-gas-characterization-table-data"
       ]
     },
-    "prop:phi-q-aj-machinery-identification": {
+    "conj:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"
       ],

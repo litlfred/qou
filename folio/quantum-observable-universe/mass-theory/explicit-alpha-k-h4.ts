@@ -9,7 +9,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "conj:wedderburn-bratteli-recursion",
     "rem:y-lambda-sign-pattern",
   ],
   tags: [
@@ -22,6 +21,7 @@ export default proposition({
     "depth-3-stratum",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:wedderburn-bratteli-recursion` from uses: the dual-basis statement holds for every trace and is derived from five explicit representations; the 2026-11-27 note already records the edge as citational." },
     {
       kind: "status",
       date: "2026-11-27",

@@ -15,11 +15,11 @@ export default proposition({
   uses: [
     "def:q-yang-mills-levi",
     "rem:gravitational-coupling-routes",
-    "conj:gravitational-coupling-fefferman",
   ],
   cites: ["jerison-lee1987", "lee1986"],
   proofs: ["prf:gravity-trace-equation-dim3"],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:gravitational-coupling-fefferman` from uses: the trace equation holds for every coupling kappa; the conjecture is cited as the question the proposition does not settle." },
     {
       kind: "caveat",
       date: "2026-11-29",

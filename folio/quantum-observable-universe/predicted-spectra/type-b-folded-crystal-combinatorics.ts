@@ -5,7 +5,6 @@ export default proposition({
   title:
     "Type-B folded crystal combinatorics: $c(\\lambda) + c(\\lambda^T) = 0$ summand-by-summand",
   uses: [
-    "prop:crystal-basis-resolves-mass-tower-open-problems",
     "prop:chirality-writhe-ribbon-derivation",
   ],
   cites: ["kashiwara1991", "brundankleshchev2009", "lecouvey2007"],
@@ -22,6 +21,7 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-basis-resolves-mass-tower-open-problems` from uses: the content cancellation is integer arithmetic on partitions, sorry-free in Lean; the crystal-basis reduction is the context it serves (transitive step of the 2026-12-01 propagation pass)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): ## Lean structure\n\nSee [Table](#tbl:type-b-folded-crystal-combinatorics-table-data)." },
     { kind: "note", body: "The formalisation lives in the library tree, not in a co-located sibling: [`lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean`](../lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean), namespace `QOU.Archimedean.TypeBCrystal`. Contents are **integers** ($\\mathrm{col} - r$ for naturals), so per AGENTS.md §7c no archimedean specialisation over $\\mathbb{R}$ is involved or warranted." },
     {

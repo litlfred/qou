@@ -1,4 +1,4 @@
-**Proposition (conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula)).** *Working over $A = H_n(R, q)$, and assuming the [unified mass formula](#conj:unified-curvature-rank-mass-formula), every prefactor $\alpha_k$ in the unified mass formula*
+**Conjecture (conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula)).** *Working over $A = H_n(R, q)$, and assuming the [unified mass formula](#conj:unified-curvature-rank-mass-formula), every prefactor $\alpha_k$ in the unified mass formula*
 
 $$
   \mathfrak{m}_{q, \mathcal{K}}(\mathcal{T}) = \sum_{k = 0}^{n-1} \alpha_k \cdot \mathfrak{m}^{(k)}_{q, \mathcal{K}}(\mathcal{T})
