@@ -28,3 +28,14 @@ theorem split_union_norm {d X Y U V : ℝ} (hd : d ≠ 0) (hU : U ≠ 0) (hV : V
   field_simp
 
 end QOU.MTowerF10n
+
+namespace QOU.MTowerF10n
+
+/-- For a BRAID coupler `C` the bound word `W_b = W_u C` has `W_b* W_b = C⁻¹ (W_u* W_u) C` (F10m `conj_pair`), so
+`J(W_b* W_b) = J(W_u* W_u) =: P`. With `R* = c · P / J(W)²` the cluster ratio is the squared linear-trace ratio:
+`κ = R*(W_u)/R*(W_b) = (J(W_b)/J(W_u))²`. The paired-word content cancels; the hybrid adds nothing beyond `τ`. -/
+theorem kappa_eq_trace_ratio_sq {c P Ju Jb : ℝ} (hc : c ≠ 0) (hP : P ≠ 0) (hu : Ju ≠ 0) (hb : Jb ≠ 0) :
+    (c * P / Ju ^ 2) / (c * P / Jb ^ 2) = (Jb / Ju) ^ 2 := by
+  field_simp
+
+end QOU.MTowerF10n
