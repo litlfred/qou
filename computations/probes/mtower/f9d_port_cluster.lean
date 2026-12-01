@@ -41,11 +41,10 @@ theorem condExp_of_factor (ι : A →ₐ[𝕜] B) (τ : B →ₗ[𝕜] 𝕜) {W 
 theorem rhat_smul (τ₃ : A →ₗ[𝕜] 𝕜) (dag : A →ₗ[𝕜] A) (Y : A) {c : 𝕜} (hc : c ≠ 0) :
     rhat τ₃ dag (c • Y) = rhat τ₃ dag Y := by
   unfold rhat
-  rw [map_smul, smul_mul_smul_comm, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+  simp only [map_smul, smul_mul_smul_comm, smul_eq_mul]
   by_cases h : τ₃ Y = 0
   · simp [h]
   · field_simp
-    ring
 
 /-- Cluster decomposition for the port fidelity: on a split word the port sees exactly its own piece. -/
 theorem port_cluster (ι : A →ₐ[𝕜] B) (τ : B →ₗ[𝕜] 𝕜) (τ₃ : A →ₗ[𝕜] 𝕜) (dag : A →ₗ[𝕜] A)
