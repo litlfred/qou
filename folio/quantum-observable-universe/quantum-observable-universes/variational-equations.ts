@@ -10,6 +10,6 @@ export default proposition({
   },
   title: "Variational equations of the categorical action",
   tags: ["variational", "yang-mills", "einstein"],
-  uses: ["def:categorical-action"],
+  uses: ["def:categorical-action", "prop:palatini-trace-reversal"],
   proofs: ["prf:variational-equations"],
 });
