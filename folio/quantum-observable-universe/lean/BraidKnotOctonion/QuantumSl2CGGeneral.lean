@@ -242,6 +242,49 @@ theorem TKm_y (J : ℕ) (a : ℤ) :
   show (irrepKm q J ⊗ₖ irrepKm q 1) *ᵥ tv _ _ = _
   rw [kron_mulVec_tv, irrepKm_ev hq, u1Km hq, tv_smul_left, tv_smul_right, smul_smul, yv]
 
+/-! ### More scalar identities -/
+
+theorem zmul_q (hq : q ≠ 0) {e f : ℤ} (h : f = e + 1) : q ^ e * q = q ^ f := by
+  rw [h, zpow_add_one₀ hq]
+
+theorem zmul_qinv (hq : q ≠ 0) {e f : ℤ} (h : f = e - 1) : q ^ e * q⁻¹ = q ^ f := by
+  rw [h, zpow_sub_one₀ hq]
+
+theorem id_FL (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (m J : ℤ) :
+    q ^ (2 * m - J) + q ^ (m - 1 - J) * qz q m = qz q (m + 1) * q ^ (m - J) := by
+  have hX : q ^ m ≠ 0 := zpow_ne_zero _ hq
+  have hY : q ^ J ≠ 0 := zpow_ne_zero _ hq
+  have h2 : q ^ 2 - 1 ≠ 0 := by
+    intro h; apply hq1
+    rw [show q - q⁻¹ = (q ^ 2 - 1) / q by field_simp, h, zero_div]
+  unfold qz
+  simp only [two_mul, neg_sub, neg_add, zpow_neg, zpow_sub₀ hq, zpow_add₀ hq, zpow_one]
+  field_simp
+  ring
+
+theorem id_ER (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (m : ℤ) :
+    q * qz q (m + 1) - q ^ (m + 1) = qz q m := by
+  have hX : q ^ m ≠ 0 := zpow_ne_zero _ hq
+  have h2 : q ^ 2 - 1 ≠ 0 := by
+    intro h; apply hq1
+    rw [show q - q⁻¹ = (q ^ 2 - 1) / q by field_simp, h, zero_div]
+  unfold qz
+  simp only [neg_add, zpow_neg, zpow_add₀ hq, zpow_one]
+  field_simp
+  ring
+
+theorem id_FR (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (m J : ℤ) :
+    q ^ (2 * (m + 1) - J) - q ^ (m + 1) * qz q (J - m) = -(q ^ (m + 1 + 1) * qz q (J - (m + 1))) := by
+  have hX : q ^ m ≠ 0 := zpow_ne_zero _ hq
+  have hY : q ^ J ≠ 0 := zpow_ne_zero _ hq
+  have h2 : q ^ 2 - 1 ≠ 0 := by
+    intro h; apply hq1
+    rw [show q - q⁻¹ = (q ^ 2 - 1) / q by field_simp, h, zero_div]
+  unfold qz
+  simp only [two_mul, neg_sub, neg_add, zpow_neg, zpow_sub₀ hq, zpow_add₀ hq, zpow_one]
+  field_simp
+  ring
+
 /-! ### The CG columns -/
 
 /-- Image of `v_m ∈ V_{J+1}`: `x_m + q^{m−1−J} y_{m−1}`. -/
@@ -260,5 +303,55 @@ theorem col_E_L (J : ℕ) (m : ℤ) :
     rw [show m - 1 - 1 - (J : ℤ) = (m - 1 - J) + (-1) by ring, zpow_add₀ hq, zpow_neg_one]
   rw [show (J : ℤ) + 1 - (m - 1) = J + 2 - m by ring, hz]
   linear_combination (norm := module) h1 • xv J (m - 1)
+
+theorem col_F_L (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).F *ᵥ colL (q := q) J m = qz q (m + 1) • colL (q := q) J (m + 1) := by
+  simp only [colL, mulVec_add, mulVec_smul, TF_x hq hq1, TF_y hq hq1]
+  rw [show m - 1 + 1 = m by ring, show m + 1 - 1 = m by ring]
+  linear_combination (norm := module) id_FL hq hq1 m J • yv J m
+
+theorem col_Kp_L (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).Kp *ᵥ colL (q := q) J m = q ^ ((J : ℤ) + 1 - 2 * m) • colL (q := q) J m := by
+  simp only [colL, mulVec_add, mulVec_smul, TKp_x hq hq1, TKp_y hq hq1]
+  have a := zmul_q hq (e := (J : ℤ) - 2 * m) (f := (J : ℤ) + 1 - 2 * m) (by ring)
+  have b := zmul_qinv hq (e := (J : ℤ) - 2 * (m - 1)) (f := (J : ℤ) + 1 - 2 * m) (by ring)
+  linear_combination (norm := module) a • xv J m + (q ^ (m - 1 - (J : ℤ)) * b) • yv J (m - 1)
+
+theorem col_Km_L (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).Km *ᵥ colL (q := q) J m = q ^ (2 * m - J - 1) • colL (q := q) J m := by
+  simp only [colL, mulVec_add, mulVec_smul, TKm_x hq hq1, TKm_y hq hq1]
+  have a := zmul_qinv hq (e := 2 * m - (J : ℤ)) (f := 2 * m - J - 1) (by ring)
+  have b := zmul_q hq (e := 2 * (m - 1) - (J : ℤ)) (f := 2 * m - J - 1) (by ring)
+  linear_combination (norm := module) a • xv J m + (q ^ (m - 1 - (J : ℤ)) * b) • yv J (m - 1)
+
+theorem col_E_R (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).E *ᵥ colR (q := q) J m = qz q (J - m) • colR (q := q) J (m - 1) := by
+  simp only [colR, mulVec_sub, mulVec_smul, TE_x hq hq1, TE_y hq hq1]
+  rw [show m + 1 - 1 = m by ring, show m - 1 + 1 = m by ring,
+    show (J : ℤ) + 1 - (m + 1) = J - m by ring, show (J : ℤ) - (m - 1) = J + 1 - m by ring]
+  have hz : q ^ (m + 1) * q⁻¹ = q ^ m := zmul_qinv hq (by ring)
+  linear_combination (norm := module) (qz q (J - m) * id_ER hq hq1 m) • xv J m -
+    (qz q (J - m) * qz q (J + 1 - m) * hz) • yv J (m - 1)
+
+theorem col_F_R (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).F *ᵥ colR (q := q) J m = qz q (m + 1) • colR (q := q) J (m + 1) := by
+  simp only [colR, mulVec_sub, mulVec_smul, TF_x hq hq1, TF_y hq hq1]
+  linear_combination (norm := module) (qz q (m + 1) * id_FR hq hq1 m J) • yv J (m + 1)
+
+theorem col_Kp_R (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).Kp *ᵥ colR (q := q) J m = q ^ ((J : ℤ) - 1 - 2 * m) • colR (q := q) J m := by
+  simp only [colR, mulVec_sub, mulVec_smul, TKp_x hq hq1, TKp_y hq hq1]
+  have a := zmul_q hq (e := (J : ℤ) - 2 * (m + 1)) (f := (J : ℤ) - 1 - 2 * m) (by ring)
+  have b := zmul_qinv hq (e := (J : ℤ) - 2 * m) (f := (J : ℤ) - 1 - 2 * m) (by ring)
+  linear_combination (norm := module) (qz q (m + 1) * a) • xv J (m + 1) -
+    (q ^ (m + 1) * qz q (J - m) * b) • yv J m
+
+theorem col_Km_R (J : ℕ) (m : ℤ) :
+    (TJ hq hq1 J).Km *ᵥ colR (q := q) J m = q ^ (2 * m + 1 - J) • colR (q := q) J m := by
+  simp only [colR, mulVec_sub, mulVec_smul, TKm_x hq hq1, TKm_y hq hq1]
+  have a := zmul_qinv hq (e := 2 * (m + 1) - (J : ℤ)) (f := 2 * m + 1 - J) (by ring)
+  have b := zmul_q hq (e := 2 * m - (J : ℤ)) (f := 2 * m + 1 - J) (by ring)
+  linear_combination (norm := module) (qz q (m + 1) * a) • xv J (m + 1) -
+    (q ^ (m + 1) * qz q (J - m) * b) • yv J m
 
 end QOU.Mass.QuantumSl2
