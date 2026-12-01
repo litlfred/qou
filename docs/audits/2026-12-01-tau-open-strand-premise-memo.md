@@ -100,3 +100,7 @@ Under the owner's "only reduce fittings, do not add" rule, (a) is not available.
 - the classical symmetries do not decide.
 
 The positive results are new and exact: the q-version of 2/3, Q(q) = [2]_q²/(3[2]_{q²}); its split −(q²−1)²/(3(q⁴+1)); and the collapse at q = 1. They are worth stating in the paper as the precise form of the Koide condition, by card.
+
+## Owner decision
+
+Owner card answer (2026-12-01): *"Keep Conditional, record (Recommended)"*. The τ row stays Conditional; this memo and `KoideQVersion.lean` are the record. Nothing is added.
