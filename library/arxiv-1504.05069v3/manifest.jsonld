@@ -1,0 +1,60 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1504.05069v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Super q-Howe duality and web categories",
+  "contains": [
+    "library/arxiv-1504.05069v3/sections/sec-front-matter",
+    "library/arxiv-1504.05069v3/sections/sec-000",
+    "library/arxiv-1504.05069v3/sections/sec-001",
+    "library/arxiv-1504.05069v3/sections/sec-002",
+    "library/arxiv-1504.05069v3/sections/sec-003",
+    "library/arxiv-1504.05069v3/sections/sec-004",
+    "library/arxiv-1504.05069v3/sections/sec-005",
+    "library/arxiv-1504.05069v3/sections/sec-006",
+    "library/arxiv-1504.05069v3/sections/sec-007",
+    "library/arxiv-1504.05069v3/sections/sec-008",
+    "library/arxiv-1504.05069v3/sections/sec-009",
+    "library/arxiv-1504.05069v3/sections/sec-010",
+    "library/arxiv-1504.05069v3/sections/sec-011",
+    "library/arxiv-1504.05069v3/sections/sec-012",
+    "library/arxiv-1504.05069v3/sections/sec-013",
+    "library/arxiv-1504.05069v3/sections/sec-014",
+    "library/arxiv-1504.05069v3/sections/sec-015",
+    "library/arxiv-1504.05069v3/sections/sec-016"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page (https://export.arxiv.org/abs/1504.05069v3), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/1504.05069v3 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+    "written_by": "F16 ingest (session_01EucfRnGJKhaT2dpdYA3AsQ)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1504.05069v3",
+    "title_source": "pdf-info",
+    "title_from": "structure.json metadata.docinfo.Title",
+    "source_file": "1504.05069v3.pdf",
+    "source_sha256": "a05a9557b19fadfa4585b6515f78ff3c7f3c2c79fe09443619ea600d464dc892",
+    "pages": 38,
+    "arxiv": {
+      "id": "1504.05069",
+      "version": "3",
+      "primary_class": "math.QA",
+      "stamp_date": "21 Nov 2017"
+    },
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}
