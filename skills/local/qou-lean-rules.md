@@ -225,6 +225,12 @@ rule); other kinds have no Lean requirement.
 
 ### 3b. Conjectural propagation and Lean formalization of conjectures
 
+**Propagation runs both ways (owner, 2026-12-01, STRICT).** Owner, verbatim: *"go ahead and flip all th ecojectures according to dependent.  need to be honest.  update process - - if conjecture proved, refview/flip downstream"*.
+- **Down (demote):** when a claim is recast as a conjecture (or a premise is found unproved), walk its dependents transitively (`uses[]`, lean.ref imports, prose links). Each dependent becomes a `conjecture`, or a provable kind under the conditional-class exception (§3b-cond) with the hypothesis stated, in the same PR. Values do not change; status does.
+- **Up (promote):** when a conjecture is PROVED (Lean sorry-free, or the owner accepts the proof), the same PR (or an immediate follow-up) lists every dependent and reviews each one: flip it to the provable kind if nothing else conjectural remains under it; otherwise keep it and name the remaining premise. Never leave a dependent conjectural only because nobody re-checked it.
+- Each flip, either way, records a one-line status authorNote citing the proof or premise. The register (rem:named-choices) and the Classification tables are updated in the same PR.
+
+
 **Conjectural propagation rule (STRICT, with conditional-class
 exception per §3b-cond below):** A statement that depends on (is
 downstream of) a conjecture **cannot** be a `theorem`,
