@@ -188,8 +188,14 @@ def main() -> int:
     # ---- (4) q-Koide ---------------------------------------------------------------------------------
     Qk = (q ** 2 + 1) ** 2 / (3 * (q ** 4 + 1))
     split = -(q ** 2 - 1) ** 2 / (3 * (q ** 4 + 1))
+    d2 = q + 1 / q
+    Q_sech = (1 + mp.sech(2 * mp.log(q))) / 3
+    Q_fibre = d2 ** 2 / (3 * (d2 ** 2 - 2))
+    koide_forms_dev = max(abs(Qk - Q_sech), abs(Qk - Q_fibre))
     koide = {"Q_of_q": "Q(q) = [2]_q^2/(3 [2]_{q^2}) = (q^2+1)^2/(3(q^4+1))", "Q_q0": fmt(Q_k := Qk),
-             "Q_minus_two_thirds": fmt(Qk - mp.mpf(2) / 3), "split_formula_residual": fmt(Qk - mp.mpf(2) / 3 - split, 5),
+             "Q_minus_two_thirds": fmt(Qk - mp.mpf(2) / 3),
+             "closed_forms": "Q(q) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)) at d = [2]_q (KoideFibreDimension)",
+             "closed_forms_max_dev": fmt(koide_forms_dev, 5), "split_formula_residual": fmt(Qk - mp.mpf(2) / 3 - split, 5),
              "relative_shift_vs_two_thirds": fmt((Qk - mp.mpf(2) / 3) / (mp.mpf(2) / 3), 12),
              "untwisted": "X = 1 gives Q = 2/3 exactly (koide_untwisted)",
              "verdict": "DIAGNOSTIC: the twisted (Temperley-Lieb) weights shift Q(q0) below 2/3; the bridge to m_tau stays a premise",
@@ -216,14 +222,17 @@ def main() -> int:
         {"route": "orientation identity f(x) + f(1/x) (Gaussian)", "pr": "#10607", "verdict": "DERIVED",
          "numbers": {"max residual": fmt(gauss_max, 3)}, "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
          "lean": "none (asserted numerically to e^(-pi^2/ln q))"},
-        {"route": "q-Koide value Q(q0)", "pr": "#10623", "verdict": "DIAGNOSTIC",
+        {"route": "q-Koide value Q(q0) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)), d = [2]_q", "pr": "#10623",
+         "verdict": "DIAGNOSTIC",
          "numbers": {"shift from 2/3": fmt((Qk - mp.mpf(2) / 3) / (mp.mpf(2) / 3) * 100, 5) + "%"},
-         "canonical": "docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md",
-         "lean": f"{LEAN}/StandardModel/KoideQVersion.lean (koide_Q, koide_pivotal_split)"},
+         "canonical": "docs/audits/2026-12-01-tau-open-strand-premise-memo.md",
+         "lean": f"{LEAN}/StandardModel/KoideQVersion.lean (koide_Q); {LEAN}/StandardModel/KoideFibreDimension.lean "
+                 "(koide_from_dimension)"},
         {"route": "neutron heavier than proton (tower)", "pr": "#10610, #10619", "verdict": "DIAGNOSTIC",
          "numbers": {"Delta D (K = 20, tower)": g20["dnp"]},
          "canonical": "computations/probes/mtower/f10o_results.md",
-         "lean": "computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos)"},
+         "lean": "computations/probes/mtower/f10o_free_neutron.lean (termwise_sign) [#10610]; "
+                 "computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos) [#10619]"},
     ]
 
     wb = (WitnessBuilder("mtower-diagnostics", engine="mpmath")
@@ -252,6 +261,9 @@ def main() -> int:
                      source="F10o f10o_highk_probe.out.txt K = 20 row (15 printed digits)")
     wb.add_assertion("q_koide_split_exact", computed=fmt(abs(Qk - mp.mpf(2) / 3 - split), 5), expected="0",
                      tolerance="1e-90", source="KoideQVersion.koide_pivotal_split")
+    wb.add_assertion("q_koide_closed_forms_agree", computed=fmt(koide_forms_dev, 5), expected="0",
+                     tolerance="1e-90", source="Q(q) = (1 + sech(2 ln q))/3 = d^2/(3(d^2-2)), d = [2]_q "
+                     "(KoideQVersion, KoideFibreDimension.koide_from_dimension)")
     wb.add_assertion("neutron_heavier_on_every_tested_k", computed=1 if all_pos else 0, expected=1, tolerance=0,
                      source="F10o f10o_highk_probe.out.txt")
     path = wb.save()

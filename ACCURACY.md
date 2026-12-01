@@ -135,8 +135,8 @@ Unscored: no value below enters a count. Each row cites its canonical source. Wi
 | cable full-twist couplers T1/T2 on the whole nucleus word | #10560 (F10j(c)) | NEGATIVE | 4He/2H (T1, K = 30): `3.17803` | `computations/probes/mtower/briefs/f10j_c_block_register.md` | `none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)` |
 | slot constant f(1) (Weber closed form) | #10607 | DERIVED | f(1): `0.823051314580334` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
 | orientation identity f(x) + f(1/x) (Gaussian) | #10607 | DERIVED | max residual: `6.94e-42` | `docs/audits/2026-12-01-mtower-f18-dilog-routes.md` | `none (asserted numerically to e^(-pi^2/ln q))` |
-| q-Koide value Q(q0) | #10623 | DIAGNOSTIC | shift from 2/3: `-1.0693%` | `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md` | `QOU/StandardModel/KoideQVersion.lean (koide_Q, koide_pivotal_split)` |
-| neutron heavier than proton (tower) | #10610, #10619 | DIAGNOSTIC | Delta D (K = 20, tower): `0.161700417017326` | `computations/probes/mtower/f10o_results.md` | `computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos)` |
+| q-Koide value Q(q0) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)), d = [2]_q | #10623 | DIAGNOSTIC | shift from 2/3: `-1.0693%` | `docs/audits/2026-12-01-tau-open-strand-premise-memo.md` | `QOU/StandardModel/KoideQVersion.lean (koide_Q); QOU/StandardModel/KoideFibreDimension.lean (koide_from_dimension)` |
+| neutron heavier than proton (tower) | #10610, #10619 | DIAGNOSTIC | Delta D (K = 20, tower): `0.161700417017326` | `computations/probes/mtower/f10o_results.md` | `computations/probes/mtower/f10o_free_neutron.lean (termwise_sign) [#10610]; computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos) [#10619]` |
 
 #### Table 3.2b: Symbolic 1D Q-CLT Binding Proxy Across Mass-Number Bands ($A \ge 2$)
 
@@ -341,4 +341,4 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `d1a17bc99a50` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `10cc9608de1e` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a (row labels) |
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `d753f7fa6ebc` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
-| [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `085a8e089e41` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
+| [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `d4d5854e5874` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
