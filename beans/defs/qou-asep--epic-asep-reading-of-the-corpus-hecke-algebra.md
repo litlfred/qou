@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-30T13:20:00Z
-updated_at: 2026-11-30T13:20:00Z
+updated_at: 2026-12-01T00:25:00Z
 ---
 
 Owner, 2026-11-30, verbatim: "epxlore the ASEP too". Research child session_01EucfRqDJ54PGNzSPcZY6uU (coordinator session_01EucfRmMzrEARLFNgZfhwsQ). Draft PR https://github.com/litlfred/qou/pull/10498. Audit docs/audits/2026-11-30-asep-hecke-exploration.md. Probe computations/asep_hecke_probe.py (A1-A10 PASS). Lean QOU/BraidsAndKnots/HeckeASEP.lean (9 theorems, sorry-free).
@@ -22,3 +22,5 @@ Headline results:
 - R7: type-B boundary relation iff s0 ~ B - alpha.
 
 Children: qou-asp1..qou-asp8.
+
+2026-12-01T00:20Z: PR #10498 merged (owner). qou-asp1 is completed; qou-asp2..asp8 stay open as follow-ups.
