@@ -176,6 +176,7 @@ export default chapter({
         "quantum-gauge-group",
         "quantum-gauge-group-remark",
         "su2-characters-and-quantum-dimension",
+        "transcription-fibre-rank-two",
         "q-step",
         "quantum-planck-constant",
         "planck-limits",
