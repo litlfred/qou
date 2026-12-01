@@ -596,8 +596,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
             f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
-            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`; no record says why `R2a` is "
-            f"scored over the measured-$m_\\mu$ resolvent `R1`, which shows the same Koide residual (`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
+            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`. `R2a` is scored over the measured-$m_\\mu$ resolvent `R1` by the "
+            f"owner's proton-default directive (a row that evaluates an observable pins $q_0$ on the proton and predicts $m_\\mu$; "
+            f"`docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`); `R1` shows the same Koide residual "
+            f"(`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
