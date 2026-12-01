@@ -81,3 +81,12 @@ for every generator. `trace_reversal_forced` then gives c = ½ if some generator
 - The Bianchi route then derives −½ only under (P4) and the existence of a symmetry generator with
   tr(R_∫)·⟨1, X⟩ ≠ 0. The obstruction lemma shows that traceless (commutator) generators give no constraint.
 - Nothing is adopted. N26 (Choice.PalatiniAction4D) stays registered.
+
+**Relation to F14 (#10781, `QOU/Gravity/EinsteinBianchiHalf.lean`).** F14 proves the same forcing in
+derivation form: δ is linear on End(A) and δ(t·1) = d(t)·1. In F14's sign, `categorical_half_add_c` gives
+(½ + c)·d(tr R) = 0, and `inner_derivation_blind` gives [X, R + c·t·1] = [X, R]. The lemmas here are the dual,
+pairing form. Both reach the same obstruction: everything needs a symmetry that moves scalars, i.e. ⟨1, X⟩ ≠ 0,
+equivalently an outer derivation with d ≠ 0 on scalars. The corpus defines no such derivation. The
+conservation proved here (`noether_weak_conservation`) is along the abstract symmetry action ρ_∫, which the
+corpus does not supply. It discharges F14's δT_q = 0 only for a δ in the image of ρ_∫, and such a δ is useful
+only if it is outer.
