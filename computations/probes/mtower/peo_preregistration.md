@@ -1,9 +1,9 @@
 # P-EO pre-registration: fibre functors on Rep U_q(sl₂) ↔ invertible E with tr(E⁻¹Eᵗ) = −[2]
 
 Lead task, from the owner: *"Three premises remain cited --> start lean proof"*. Formalise first.
-Sources ingested (export.arxiv.org): library/math0302130 (Etingof–Ostrik, ref etingof-ostrik2004:
+Sources ingested (export.arxiv.org): uploads/arxiv-source/math0302130 (Etingof–Ostrik, ref etingof-ostrik2004:
 Thm "main", eqs (1)–(3), Remark "four" (iv), Turaev's universal property Thm "turaev1"), and
-library/math0111114 (Bichon, ref bichon2003: Thm 1.1, q² + tr(EᵗE⁻¹)q + 1 = 0; Thm 1.2 / §5,
+uploads/arxiv-source/math0111114 (Bichon, ref bichon2003: Thm 1.1, q² + tr(EᵗE⁻¹)q + 1 = 0; Thm 1.2 / §5,
 B(E) ≅ B(F) iff F = MᵗEM).
 
 ## Split (fixed here)

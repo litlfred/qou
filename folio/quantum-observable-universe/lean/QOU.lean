@@ -496,8 +496,6 @@ import QOU.Transcendental.MassTheory.MassDerivationReal
 import QOU.MassTheory.LinkingWeightWedderburn
 -- Also brings QOU.Mass.ChainTraceFactor under the umbrella; nothing had
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
-import QOU.Transcendental.MassTheory.IntraOrderingInvariance
-import QOU.Transcendental.MassTheory.FreeEnergyReadingIsSigned
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TraceConventionGate
@@ -1521,7 +1519,6 @@ import BraidKnotOctonion.BrunnianDeficitLeadingOrderDerived
 -- A=4 interface-operator magnitude: the derived -ln det(I+G) form (spectrum {±√5,±1})
 -- is surjective onto (0,∞) in its one free scalar m ⇒ WALL(scope-(a)); naive z scope-(b)
 -- excluded. Formalize-first, 0-fit, sorry-free.
-import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
 import QOU.MassTheory.BindingSaturationCapA4
 import QOU.MassTheory.BraneGeometricResummation
 -- front-1: the radial handle C_knot = Vol(K)·ρ(K)/ℏ_q² with ρ = tr_M is refuted
@@ -1975,10 +1972,8 @@ import QOU.Nuclear.PretzelLevelTwoBlockFactorization
 import QOU.Transcendental.MassTheory.VolumeTranscendental
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import HeckeTemperleyLieb.BranchingPushforwardMultiplicativity
-import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.CompositionFeasibilityProgram
-import QOU.Transcendental.MassTheory.RelativeReebDatum
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
@@ -1991,7 +1986,6 @@ import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.LagrangianKZIdentification
 import QOU.MassTheory.KZPullbackHypothesis
-import QOU.Transcendental.MassTheory.KohnoTwoPoint
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.BridgeADeligneGauge
@@ -2441,3 +2435,9 @@ import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionRea
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
 import QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace
+import QOU.Transcendental.MassTheory.IntraOrderingInvariance
+import QOU.Transcendental.MassTheory.FreeEnergyReadingIsSigned
+import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
+import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
+import QOU.Transcendental.MassTheory.RelativeReebDatum
+import QOU.Transcendental.MassTheory.KohnoTwoPoint
