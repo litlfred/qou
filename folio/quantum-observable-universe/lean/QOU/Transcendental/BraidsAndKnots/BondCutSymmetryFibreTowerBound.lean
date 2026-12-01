@@ -96,7 +96,7 @@ against, never search directions (AGENTS.md §NO FITTING).
 Bean `qou-brng`.
 -/
 
-import QOU.BraidsAndKnots.BondCutSymmetryLogBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
 import QOU.BraidsAndKnots.BondCutSymmetryFibreTower
 
 namespace QOU.Hecke.BondCutSymmetryFibreTowerBound

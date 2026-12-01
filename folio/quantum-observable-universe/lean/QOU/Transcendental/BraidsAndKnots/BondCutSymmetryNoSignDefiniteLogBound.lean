@@ -38,7 +38,7 @@ Bean `qou-brng`.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import QOU.BraidsAndKnots.BondCutSymmetryLogBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
 import QOU.BraidsAndKnots.BondCutSymmetryNoSignDefinite
 
 namespace QOU.Hecke.BondCutSymmetryNoSignDefiniteLogBound

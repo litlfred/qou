@@ -156,7 +156,7 @@ theorem no_finite_root_set_suffices (S : Finset ℝ) (V : ℝ[X]) :
 /-- **Four roots are not enough**, so five is the threshold rather than merely a
 sufficient count: with the measured degree bound `< 5`, `muon_block_pinned_level6`
 closes at five and this fails at four. -/
-theorem four_roots_insufficient (S : Finset ℝ) (hS : S.card = 4) (V : ℝ[X]) :
+theorem four_roots_insufficient (S : Finset ℝ) (_hS : S.card = 4) (V : ℝ[X]) :
     ∃ W : ℝ[X], W ≠ V ∧ ∀ x ∈ S, W.eval x = V.eval x :=
   no_finite_root_set_suffices S V
 
