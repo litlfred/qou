@@ -20,3 +20,16 @@ q0 = 1.109978582751380807591669; mirror d -> -h - d; k = 1 by the TL route (per-
           nn  complete: identical to an earlier word (chain = complete for pairs); counted once
           nn  f2c-bond: t_1 =   -0.522151969  c_1 =     1.03885007  wr =     2  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.240189
      pnn(3H)        T1: t_1 =   -0.999999971  c_1 =    0.479539092  wr =    59  sig(coupler) = 28  rho_1 = R^/prod R^ = 0.489134807  ln rho = -0.715117  Delta|t| = 0.670127
+     pnn(3H)        T2: t_1 =   -0.999995551  c_1 =    0.494313831  wr =    41  sig(coupler) = 18  rho_1 = R^/prod R^ = 0.572044537  ln rho = -0.558538  Delta|t| = 0.670122
+     pnn(3H)     chain: t_1 =   -0.989080693  c_1 =    -3.89456938  wr =    23  sig(coupler) = 8  rho_1 = R^/prod R^ = 8.97159958  ln rho = 2.19406  Delta|t| = 0.659208
+     pnn(3H)  complete: t_1 =   -0.999799259  c_1 =     -1.3330533  wr =    32  sig(coupler) = 13  rho_1 = R^/prod R^ = 0.980034616  ln rho = -0.0201674  Delta|t| = 0.669926
+     pnn(3H)    B3-Bor: t_1 =   -0.811899441  c_1 =     1.39332111  wr =     5  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.07234721  ln rho = 0.728682  Delta|t| = 0.482026
+     pnn(3H)    B3-Com: t_1 =   -0.811899441  c_1 =     1.39332111  wr =     5  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.07234721  ln rho = 0.728682  Delta|t| = 0.482026
+     pnn(3H)  f2c-bond: t_1 =   -0.775342015  c_1 =    0.950238409  wr =     5  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.994105357  ln rho = -0.00591208  Delta|t| = 0.445469
+    ppn(3He)        T1: t_1 =    -0.99999998  c_1 =    0.168425408  wr =    61  sig(coupler) = 28  rho_1 = R^/prod R^ = 0.60145855  ln rho = -0.508398  Delta|t| = 0.622217
+    ppn(3He)        T2: t_1 =   -0.999996918  c_1 =    0.198283392  wr =    43  sig(coupler) = 18  rho_1 = R^/prod R^ = 0.680420081  ln rho = -0.385045  Delta|t| = 0.622214
+    ppn(3He)     chain: t_1 =   -0.992855728  c_1 =     -4.2683769  wr =    25  sig(coupler) = 8  rho_1 = R^/prod R^ = 9.58167835  ln rho = 2.25985  Delta|t| = 0.615073
+    ppn(3He)  complete: t_1 =   -0.999857642  c_1 =    -1.83129417  wr =    34  sig(coupler) = 13  rho_1 = R^/prod R^ = 1.06048734  ln rho = 0.0587286  Delta|t| = 0.622075
+    ppn(3He)    B3-Bor: t_1 =   -0.858728993  c_1 =     0.76772204  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.04543724  ln rho = 0.715612  Delta|t| = 0.480946
+    ppn(3He)    B3-Com: t_1 =   -0.858728993  c_1 =     0.76772204  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.04543724  ln rho = 0.715612  Delta|t| = 0.480946
+    ppn(3He)  f2c-bond: t_1 =   -0.833151772  c_1 =    0.346391863  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.996774692  ln rho = -0.00323052  Delta|t| = 0.455369
