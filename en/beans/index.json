@@ -13732,7 +13732,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T00:38:04Z",
-      "updatedAt": "2026-12-01T18:47:07Z",
+      "updatedAt": "2026-12-01T20:45:58Z",
       "preview": "Owner ask 2026-11-25: \"derive BraidBoostInertialEquivalence\" (QOU/Core/CategoricalHamiltonianLegendre.lean:501, from 1e8db432857). Related: qou-91w7 (E -> MeV map, owner call).\n\nFINDING (measured from the Lean source; this is not a derivation):\n1. The class takes `inertialMass` and `holonomyMass` as FREE functions `BraidClass -> R` and asserts that they are equal. The corpus nowhere defines inerti",
       "file": "beans/defs/qou-2k68--gap-braidboostinertialequivalence-cannot-be-derive.md",
       "page": "qou-2k68/"
@@ -39633,7 +39633,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:50:12Z",
-      "updatedAt": "2026-12-01T20:04:20Z",
+      "updatedAt": "2026-12-01T20:45:57Z",
       "preview": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definition",
       "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
       "page": "qou-dk7p/"
@@ -59785,7 +59785,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T12:45:00Z",
-      "updatedAt": "2026-12-01T20:04:20Z",
+      "updatedAt": "2026-12-01T20:22:33Z",
       "preview": "Gap, recorded 2026-11-30 (owner: \"Record the gap as open and keep production on S\"): Li₂^q is NOT derived from def:mass-identity. The proof of prop:mass-endomorphism-tower inserts it through conj:topological-mass plus a chosen abelian flow integral. F1 proved −Li₂^q(−x) = h·ln∏_m(1 + xq^{−(2m+1)}) (Lean QDilogCoeffHasSum.lean): h × log of a q-exponential.\n\nLinks of the def → polylog map, with thei",
       "file": "beans/defs/qou-mfx2--epic-def-to-polylog-derivation-of-the-mass-tower.md",
       "page": "qou-mfx2/"
@@ -74013,8 +74013,8 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-12-01T20:04:20Z",
-      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-12-01T20:04:20Z` — Dec 01 Swarm Revival @ `origin/main` `907be05c023b7eb04ea84f8646997977f020bc7d`)\n\n### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)\n- **`origin/main` Tip:** `907be05c023b7eb04ea84f8646997977f020bc7d` (landed `#10755`, `#10748` Batch W3d `77->52`, `#10780` `5f87e0666085` `RTL.Pairs`, and `#10799`",
+      "updatedAt": "2026-12-01T20:45:58Z",
+      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-12-01T20:35:50Z` — Dec 01 Swarm Revival @ `origin/main` `19f5af417ee25626ec93d141e390b7048179c227`)\n\n### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)\n- **`origin/main` Tip:** `19f5af417ee25626ec93d141e390b7048179c227` (landed `#10755..#10810` + `#10811` `19f5af417ee2` Batch W3c completing `MathlibExt/*` `27->0`: ",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md",
       "page": "qou-s028/"
     },
@@ -84363,7 +84363,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T23:07:46Z",
-      "updatedAt": "2026-12-01T16:56:32Z",
+      "updatedAt": "2026-12-01T20:22:33Z",
       "preview": "## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), wired into `QOU.lean`.\n- **Theorem:** `balanced_gen_two_sided_inverse_and_eigen_factor`",
       "file": "beans/defs/qou-w4la--push-qou-lean-decls-to-generic-r-7c-base-ring.md",
       "page": "qou-w4la/"

@@ -16,16 +16,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/SuqHaar.lean",
-      "line": 152
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean",
+      "line": 58
      },
      "package": "qou",
-     "module": "QOU.MassTheory.MTower.SuqHaar",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.MTower.SuqHaar/QOU.MTowerF10.towerSum_symm_qdiff",
-     "description": {
-      "layer": "L2",
-      "text": "With `s = q⁻¹`, `∏ₘ(1 + x q^{−(2m+1)}) = Ψ_s(x)⁻¹`, and FG (52) `Ψ_s(s²x) = (1 + s x) Ψ_s(x)` is\nthis equation (checked numerically to 1e-71 in the probe). Also `f = −h · L₂(−x; q)` with\n`L₂(x; q) = Σ xⁿ/(n(qⁿ − q⁻ⁿ))`. FG p. 34 prints `log Ψ = L₂(x; q)`; the correct form is\n`−L₂(−x; q)` (erratum, see `folio/references/fock-goncharov2009.json` errata[]). FG normalise by `log q²` (the classical limit); the code uses `h`,\nand `h/ln q₀² = 1.0018`. The proof here is independent of FG and uses no hypothesis."
-     },
+     "module": "QOU.Transcendental.MassTheory.MTower.SuqHaarReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.SuqHaarReal/QOU.MTowerF10.towerSum_symm_qdiff",
      "usedBy": [
       {
        "label": "prop:mtower-radial-trace-log",

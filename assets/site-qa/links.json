@@ -3,6 +3,10 @@
  "pages": 85191,
  "unresolved": [
   {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
    "page": "en/beans/1j39/index.html",
    "href": "../computations/_witness_q0_stamp.py"
   },
@@ -2109,6 +2113,26 @@
   {
    "page": "en/beans/wpdb/index.html",
    "href": "../docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   }
  ],
  "selfAddress": [
