@@ -894,7 +894,6 @@ import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.Core.MathConstants
 import QOU.StandardModel.PhotonThreading
 import QOU.InformationTheory.QBirchSwinnertonDyer
-import QOU.InformationTheory.QCollatz
 import QOU.InformationTheory.QGeometricLanglands
 -- The four §3b conjecture-class carriers for the `conj:q-gl-*` blocks.
 -- They sat outside the import graph, so `lake build` never compiled them:
@@ -1382,7 +1381,6 @@ import QOU.Observations.RydbergContentLadder
 import QOU.Observations.ShellClosureNfTermCount
 
 import QOU.Core.ShellTransitionKnot
-import QOU.Core.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import QOU.Core.WeakSpectralCompleteness
@@ -1827,7 +1825,6 @@ import BraidKnotOctonion.StandardYoungCountInstance
 import MathlibExt.LieValuedForms
 import QOU.Transcendental.MathlibExt.ManifoldForms
 import MathlibExt.ContactForms
-import CompactQuantumMetrics.SDPStrongDuality
 
 -- The p-n interface bar structure, in three files.  `ClosedFormInterfaceFactors`
 -- carries the convention-D factors f_pp = z, f_nn = z - h, f_pn and their q-bar
@@ -2134,7 +2131,6 @@ import QOU.StandardModel.SixStrandClusterChargeGellMannNishijima
 import QOU.Nuclear.BorromeanFlavourPivotalUnification
 import QOU.Nuclear.ThomaeJacksonCoulombAndAlphaTunneling
 import QOU.Transcendental.Nuclear.ThomaeJacksonCoulombAndAlphaTunnelingReal
-import QOU.Observations.DeBroglieBoostedReebPhase
 import QOU.Nuclear.ChargedCurrentChiralitySelection
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
 import QOU.StandardModel.BringPrymRiemannRochGenerations
@@ -2544,3 +2540,27 @@ import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
+import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.Core.KnotFactorFrobeniusPairing
+import QOU.Transcendental.CompactQuantumMetrics.SDPStrongDuality
+import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
+import QOU.Core.ProtonMassEMSignBlock
+import QOU.Core.QAnalysisUniquenessCounterexamples
+import QOU.Core.observation_energy
+import QOU.Observations.h2_lp_dual_binding
+import QOU.Transcendental.CompactQuantumMetrics.AlgebraicGnsEmbeddingReal
+import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
+import QOU.Transcendental.Core.observation_energyReal
+import QOU.Transcendental.InformationTheory.ComputationalHorizonReal
+import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
+import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
+import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
+import QOU.Transcendental.Observations.ConjecturesReal
+import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
+import QOU.Transcendental.Observations.DiophantineBirthdayReal
+import QOU.Transcendental.Observations.EnergyScaleMap
+import QOU.Transcendental.Observations.QVolumeCarrier
+import QOU.Transcendental.Observations.collatz_three_forms
+import QOU.Transcendental.Observations.collatz_three_forms_bridge
+import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
