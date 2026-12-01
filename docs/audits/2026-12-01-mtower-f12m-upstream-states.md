@@ -60,12 +60,17 @@ No content block is changed by this memo.
 
 ## Ruling and placement (2026-12-01)
 
-Owner card answer: "Named open premise (Rec.)". The premise rank τ(V₁) = 2 now has one canonical
-home, `conj:transcription-fibre-rank-two` (quantum-observable-universes chapter, before
-`thm:su2-emergence`; Lean class `TranscriptionFibreRankTwo`, no instance). Linked from:
-`thm:su2-emergence` (hypothesis (1), the dimension-count reading), `conj:koide-fibre-generation-weight`
-item 3, and `rem:mass-roles-as-states` (Koide row). Owner rule #10648.
+First owner card answer: "Named open premise (Rec.)". Superseded the same day: the owner ruled that
+rank τ(V₁) = 2 is DERIVED from unitarity plus Bichon–De Rijdt–Vaes (F20, PR #10667). The paper block
+is `prop:transcription-fibre-rank-two` (quantum-observable-universes, sec:aether-parameter, after
+`su2-characters-and-quantum-dimension`, where q is introduced). Its hypothesis is the dagger
+(unitarity) hypothesis of `lem:su2-emergence-dagger-unitarity`. Lean, ported from F20:
+`n_le_sum_of_prod_one`, `even_of_neg_pow_pos`, `unitary_rank_two`, `q0_qtwo_lt_four`,
+`classical_dim_of_unitary`. The BDV classification is cited (`bichon-de-rijdt-vaes2006`, added to
+folio/references with its ORDER line), not formalised. Finding 1 above stands as stated for the
+axioms without unitarity. Linked from `conj:koide-fibre-generation-weight` item 3 and
+`rem:mass-roles-as-states`; the Koide Conditional rests only on the layering premise (the generation
+weight is post-τ). Owner rule #10648.
 
-Not linked, reported instead: `prop:spin-labels` asserts dim τ(V_j) = 2j + 1 as a proposition. That is
-the premise's consequence; making the proposition cite a conjecture would trigger the conjectural-
-propagation rule (a provable block downstream of a conjecture), which is a content decision for the owner.
+Not linked, reported: `prop:spin-labels` asserts dim τ(V_j) = 2j + 1. With rank two now derived
+from unitarity, it would cite this proposition plus the unitarity hypothesis; left to the owner.

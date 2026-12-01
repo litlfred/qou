@@ -2,6 +2,8 @@ import QOU.MassTheory.MTower.SuqStates
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # F12m: where the states on the K₀-valued mass come from (upstream, categorical)
@@ -22,7 +24,7 @@ the hypotheses (the categorical input) and conclude `d_k = [k+1]_{d₁}` by
 For every δ the Chebyshev sequence is a multiplicative state. So multiplicative states are in
 bijection with the value δ = φ[V₁]: nothing in the K₀ product fixes δ.
 
-## 3. What the volume constraint (axiom 5) pins at the level of states
+## 3. What the volume constraint (axiom 5) pins at the level of states (rank two itself: §3a)
 `V₁ ⊗ V₁ = V₂ ⊕ Λ²V₁` with `Λ²V₁ ≅ 𝟙`. For EVERY δ the multiplicative state gives the complement of
 `V₂` in `V₁ ⊗ V₁` the value `δ² − [3]_δ = 1` (`volume_summand_one`). So the categorical
 statement `Λ²V ≅ 𝟙` holds for every δ and does not by itself fix `δ = 2`. The step
@@ -106,21 +108,54 @@ theorem classical_exterior_pins_two (N : ℕ) (h : N.choose 2 = 1) : N = 2 := by
     have h' : (N + 3).choose 2 = 1 := h
     omega
 
-/-- **`conj:transcription-fibre-rank-two`** (named open premise; owner card 2026-12-01
-"Named open premise (Rec.)"). For the ranks `d k = rank τ(V_k)` of the transcription functor, the
-rank on the fundamental object is 2. The class carries only this hypothesis; the classical
-dimension is derived from it below. No instance is given: the premise is open. -/
-class TranscriptionFibreRankTwo (d : ℕ → ℤ) : Prop where
-  rank_fundamental : d 1 = 2
+/-! ### `prop:transcription-fibre-rank-two`: unitarity forces rank two (ported from F20, PR #10667)
 
-/-- Conditional on the premise: the ranks of a monoidal fibre functor are the classical dimensions. -/
-theorem classical_dim_of_fibreRankTwo (d : ℕ → ℤ) [h : TranscriptionFibreRankTwo d]
-    (h0 : d 0 = 1) (hCG : ∀ k, d 1 * d (k + 1) = d (k + 2) + d k) : ∀ k, d k = k + 1 :=
-  fibre_state_two d h0 hCG h.rank_fundamental
+Owner ruling 2026-12-01 (relayed by the M_tower lead): rank τ(V₁) = 2 is DERIVED from unitarity
+plus Bichon–De Rijdt–Vaes. By BDV (Comm. Math. Phys. 262 (2006), arXiv math/0502018) the unitary
+fibre functors on Rep SU_q(2) are the A_o(F₁) with F₁F̄₁ = c·1, c < 0 for q > 0, and
+Tr(F₁*F₁) = q + q⁻¹. The eigenvalues of F₁*F₁ are positive with product |det F₁|² = 1, so
+n ≤ q + q⁻¹ (`n_le_sum_of_prod_one`), and c < 0 with c^n = |det F₁|² > 0 forces n even
+(`even_of_neg_pow_pos`). With 2 ≤ n, [2]_q < 4 forces n = 2 (`unitary_rank_two`); q₀ qualifies
+(`q0_qtwo_lt_four`). The BDV classification itself is cited, not formalised. -/
 
-/-- The premise is not vacuous and not implied by the multiplicative-state axioms: the Chebyshev
-sequence at `δ = 3` is a multiplicative state (`chebyshev_multiplicative`) whose rank on `V₁` is 3. -/
-theorem fibreRankTwo_not_forced : qi (3 : ℤ) (1 + 1) ≠ 2 := by
+/-- AM–GM in the form needed: positive reals with product 1 sum to at least their number. -/
+theorem n_le_sum_of_prod_one {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i)
+    (hp : ∏ i, x i = 1) : (n : ℝ) ≤ ∑ i, x i := by
+  have hlog : ∑ i, Real.log (x i) = 0 := by
+    rw [← Real.log_prod Finset.univ x (fun i _ => (hx i).ne'), hp, Real.log_one]
+  have : ∑ i, Real.log (x i) ≤ ∑ i, (x i - 1) :=
+    Finset.sum_le_sum fun i _ => Real.log_le_sub_one_of_pos (hx i)
+  rw [hlog, Finset.sum_sub_distrib] at this
+  simpa using this
+
+/-- `c < 0` and `c^n > 0` (`c^n = |det F|²`) force `n` even. -/
+theorem even_of_neg_pow_pos {c : ℝ} (hc : c < 0) {n : ℕ} (h : 0 < c ^ n) : Even n := by
+  rcases Nat.even_or_odd n with he | ho
+  · exact he
+  · exact absurd h (not_lt.2 (Odd.pow_nonpos ho hc.le))
+
+/-- **Unitarity forces rank 2 whenever `[2]_q < 4`.** -/
+theorem unitary_rank_two (n : ℕ) (q : ℝ) (h2 : 2 ≤ n) (he : Even n)
+    (hle : (n : ℝ) ≤ q + q⁻¹) (h4 : q + q⁻¹ < 4) : n = 2 := by
+  have : (n : ℝ) < 4 := lt_of_le_of_lt hle h4
+  have hn : n < 4 := by exact_mod_cast this
+  obtain ⟨k, rfl⟩ := he
+  omega
+
+theorem q0_qtwo_lt_four : (110998 / 100000 : ℝ) + (110998 / 100000 : ℝ)⁻¹ < 4 := by norm_num
+
+/-- With rank two derived, the ranks of the fibre functor are the classical dimensions. -/
+theorem classical_dim_of_unitary (d : ℕ → ℤ) (q : ℝ) (h0 : d 0 = 1)
+    (hCG : ∀ k, d 1 * d (k + 1) = d (k + 2) + d k)
+    (h2 : 2 ≤ (d 1).toNat) (he : Even (d 1).toNat) (hle : ((d 1).toNat : ℝ) ≤ q + q⁻¹)
+    (h4 : q + q⁻¹ < 4) (hpos : 0 ≤ d 1) : ∀ k, d k = k + 1 := by
+  have hn := unitary_rank_two _ q h2 he hle h4
+  have h1 : d 1 = 2 := by omega
+  exact fibre_state_two d h0 hCG h1
+
+/-- The rank is not forced by the multiplicative-state axioms alone: the Chebyshev state at
+`δ = 3` satisfies them (`chebyshev_multiplicative`) with rank 3 on `V₁`. -/
+theorem rank_two_not_from_states_alone : qi (3 : ℤ) (1 + 1) ≠ 2 := by
   simp [qi]
 
 /-- §4: the pivotal element on the fundamental two-dimensional module. -/

@@ -5,23 +5,27 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-transcription-fibre-rank-two",
+  "@id": "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:transcription-fibre-rank-two",
-  "kind": "conjecture",
-  "title": "The transcription functor has rank two on the fundamental object",
+  "label": "prop:transcription-fibre-rank-two",
+  "kind": "proposition",
+  "title": "Unitarity forces the transcription functor to have rank two",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
+  ],
+  "cites": [
+    "references/bichon-de-rijdt-vaes2006",
+    "references/bichon2003"
   ],
   "tags": [
     "fibre-functor",
-    "named-premise",
-    "open-problem"
+    "unitarity"
   ],
-  "leanRef": "qou:QOU.MTower.SuqStatesUpstream.TranscriptionFibreRankTwo",
+  "leanRef": "qou:QOU.MTower.SuqStatesUpstream.unitary_rank_two",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

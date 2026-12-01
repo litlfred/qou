@@ -11,7 +11,7 @@ What is proved, and what the conjecture would give:
 $$
 Q = \frac{d^2}{3(d^2 - 2)}, \qquad Q = \tfrac23 \iff d^2 = 4 .
 $$
-3. The fibre functor $\tau$ has $\dim \tau(V_{1/2}) = 2$ ([spin labels](#prop:spin-labels)), so under the conjecture $Q = 2/3$ exactly, at every $q$. Welded to $(m_e, m_\mu)$, this gives $m_\tau/m_e = 3477.4423$. The dimension $2$ is itself the [rank-two premise](#conj:transcription-fibre-rank-two). Fibre functors of every dimension $n \ge 2$ exist, and give $Q = n^2/(3(n^2 - 2))$.
+3. The fibre functor $\tau$ has $\dim \tau(V_{1/2}) = 2$ ([spin labels](#prop:spin-labels)), so under the conjecture $Q = 2/3$ exactly, at every $q$. Welded to $(m_e, m_\mu)$, this gives $m_\tau/m_e = 3477.4423$. The dimension $2$ is [derived from unitarity](#prop:transcription-fibre-rank-two). Fibre functors of every dimension $n \ge 2$ exist, and give $Q = n^2/(3(n^2 - 2))$.
 4. The pivotal (quantum) dimension $d = [2]_q$ gives instead
 $$
 Q(q) = \frac{[2]_q^{\,2}}{3\,[2]_{q^2}}, \qquad Q(q) - \tfrac23 = -\frac{(q^2-1)^2}{3(q^4+1)},

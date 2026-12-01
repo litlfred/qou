@@ -1,12 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:transcription-fibre-rank-two",
-  title: "The transcription functor has rank two on the fundamental object",
-  lean: { ref: "qou:QOU.MTower.SuqStatesUpstream.TranscriptionFibreRankTwo", validation: "validated" },
-  uses: ["def:quantum-observable-universe"],
-  tags: ["fibre-functor", "named-premise", "open-problem"],
+export default proposition({
+  label: "prop:transcription-fibre-rank-two",
+  title: "Unitarity forces the transcription functor to have rank two",
+  lean: { ref: "qou:QOU.MTower.SuqStatesUpstream.unitary_rank_two", validation: "validated" },
+  uses: ["def:quantum-observable-universe", "lem:su2-emergence-dagger-unitarity"],
+  cites: ["bichon-de-rijdt-vaes2006", "bichon2003"],
+  tags: ["fibre-functor", "unitarity"],
   authorNotes: [
-    { kind: "status", date: "2026-12-01", body: "Named open premise. Owner card answer 2026-12-01 (relayed by the M_tower lead): \"Named open premise (Rec.)\": recorded, no content change elsewhere. Owner rule #10648: \"conditojnallyiy should be linked to conjeture/stmat/rmk in paper so people can easily see on what.\" F12m (epic qou-mfx2, PR #10643; memo docs/audits/2026-12-01-mtower-f12m-upstream-states.md). Lean `QOU/MassTheory/MTower/SuqStatesUpstream.lean`: class `TranscriptionFibreRankTwo`; `classical_dim_of_fibreRankTwo` (conditional); `volume_summand_one` (the volume constraint holds at state level for every δ); `classical_exterior_pins_two`; `fibreRankTwo_not_forced` (the Chebyshev state at δ = 3 satisfies the multiplicative axioms with rank 3). lean-direct exit 0, standard axioms only, no sorry. Literature for other ranks: Bichon 2003, monoidal equivalences between Rep O(SL_q(2)) and comodules of quantum groups of non-degenerate bilinear forms of every dimension n ≥ 2 (classification: sibling F12n)." },
+    { kind: "status", date: "2026-12-01", body: "Owner ruling 2026-12-01 (relayed by the M_tower lead): rank τ(V₁) = 2 is DERIVED from unitarity plus BDV (F20, PR #10667, merged); this replaces the named open premise of the earlier draft (owner card \"Named open premise (Rec.)\"). Lean `QOU/MassTheory/MTower/SuqStatesUpstream.lean`, ported from F20 `computations/probes/mtower/f12n_trace_classification.lean`: `n_le_sum_of_prod_one`, `even_of_neg_pow_pos`, `unitary_rank_two`, `q0_qtwo_lt_four`, `classical_dim_of_unitary`; also `volume_summand_one`, `rank_two_not_from_states_alone`. lean-direct exit 0, standard axioms only, no sorry. The BDV classification is cited, not formalised. F20 also proves no braided fibre functor exists at q⁴ ≠ 1 (`braided_fibre_forces`), so braiding is not the route. Memo docs/audits/2026-12-01-mtower-f12m-upstream-states.md; F20 docs/audits/2026-12-01-mtower-f12n-trace-classification.md. Owner rule #10648." },
   ],
 });

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spin-labels",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
-    "papers/quantum-observable-universe/blocks/conj-transcription-fibre-rank-two"
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "tags": [
     "koide",

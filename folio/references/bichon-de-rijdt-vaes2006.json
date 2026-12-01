@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bichon-de-rijdt-vaes2006",
+  "type": "article-journal",
+  "title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups",
+  "author": [
+    { "family": "Bichon", "given": "Julien" },
+    { "family": "De Rijdt", "given": "An" },
+    { "family": "Vaes", "given": "Stefaan" }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "262",
+  "page": "703-728",
+  "issued": { "date-parts": [[2006]] },
+  "note": "Classifies the unitary fibre functors on Rep SU_q(2): they are the A_o(F) with F F-bar = c 1, c < 0 for q > 0, and Tr(F*F) = q + q^{-1}. Consumed by prop:transcription-fibre-rank-two (unitarity forces rank two when [2]_q < 4). Metadata verified 2026-12-01 against the arXiv API record (math/0502018: journal_ref and DOI).",
+  "DOI": "10.1007/s00220-005-1442-2",
+  "URL": "https://arxiv.org/abs/math/0502018"
+}

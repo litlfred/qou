@@ -1944,6 +1944,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "bichon-de-rijdt-vaes2006" },
 
   { id: "etingof-ostrik2004" },
 
