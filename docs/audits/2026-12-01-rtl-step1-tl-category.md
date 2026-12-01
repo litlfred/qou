@@ -32,10 +32,19 @@
 A separate run also checked associativity for all sizes ≤ 4 (the `assocOK` checker over `Fin 5`, about
 7 min of kernel time). It is not kept in the file, to hold the check time down.
 
+## Injectivity glue for F16's triangular argument (F20's item (ii))
+
+| Statement | Scope | Lean |
+|---|---|---|
+| A diagram is determined by the set of its arcs' left ends (the open positions of its word) | **general**, all n, m | `openSet_injective` |
+| F20's map d ↦ (left ends of top–top arcs, left ends of bottom–bottom arcs), indices on their own side, is injective | n, m ≤ 4 (`decide`) | `capCupLefts_injective_small` |
+
 ## Named gaps (not proved)
 
 - **G-planar:** stacking two non-crossing matchings gives a non-crossing matching, for all sizes.
 - **G-assoc:** associativity, with loop counts adding, for all sizes.
+- **G-capcup:** F20's (cup, cap) left-end map is injective for all sizes. The general `openSet_injective`
+  covers all left ends, through-strands included; dropping the through ends is checked only for ≤ 4.
 - **G-card:** the Catalan count for all n, m. Mathlib has `DyckWord.card_dyckWord_semilength_eq_catalan`.
   What is missing is the bridge between `balanced` words and Mathlib's `DyckWord`.
 
