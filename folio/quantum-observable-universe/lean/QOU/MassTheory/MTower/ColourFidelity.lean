@@ -162,4 +162,65 @@ theorem towerMass_le {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤
           nlinarith [(colourWeight_pos hq k).le]
     _ ≤ (q + q⁻¹) ^ 2 := sum_le_hasSum s (fun k _ => (colourWeight_pos hq k).le) hw
 
+/-- Summability of the slot series for `x ≥ 0`. -/
+theorem slotF_summable {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) :
+    Summable (fun m : ℕ => Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)) := by
+  have hq0 : 0 < q := by linarith
+  have hwx := (verma_weights_hasSum hq).mul_left x
+  refine Summable.of_nonneg_of_le (fun m => Real.log_nonneg ?_) (fun m => ?_) hwx.summable
+  · have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+    linarith
+  · have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
+      have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+      linarith
+    have := Real.log_le_sub_one_of_pos hpos
+    linarith
+
+/-- The slot functional is monotone on `[0, ∞)`. -/
+theorem slotF_mono {q : ℝ} (hq : 1 < q) {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    slotF q x ≤ slotF q y := by
+  have hq0 : 0 < q := by linarith
+  have hh : 0 ≤ q - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  unfold slotF
+  refine mul_le_mul_of_nonneg_left ?_ hh
+  refine Summable.tsum_le_tsum (fun m => ?_) (slotF_summable hq hx)
+    (slotF_summable hq (hx.trans hxy))
+  have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
+    have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+    linarith
+  refine Real.log_le_log hpos ?_
+  have : x * (q ^ (2 * m + 1))⁻¹ ≤ y * (q ^ (2 * m + 1))⁻¹ :=
+    mul_le_mul_of_nonneg_right hxy (by positivity)
+  linarith
+
+/-- **The ruled vacuum form `D`** (owner, 2026-11-30, "D = −S, masses ≥ 0"):
+`D(W) = Σ_k w_k (f(1) − f(x_k))`. -/
+noncomputable def towerMassD (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  ∑' k : ℕ, colourWeight q k * (slotF q 1 - slotF q (x k))
+
+/-- The vacuum (all fidelities `1`, the unknot) has `D = 0`. -/
+theorem towerMassD_vacuum (q : ℝ) : towerMassD q (fun _ => 1) = 0 := by
+  simp [towerMassD]
+
+/-- With fidelities in `[0, 1]`, `0 ≤ D ≤ f(1)·[2]²`. -/
+theorem towerMassD_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    0 ≤ towerMassD q x ∧ towerMassD q x ≤ slotF q 1 * (q + q⁻¹) ^ 2 := by
+  have hw := colourWeight_hasSum hq
+  have hterm : ∀ k, 0 ≤ slotF q 1 - slotF q (x k) ∧ slotF q 1 - slotF q (x k) ≤ slotF q 1 :=
+    fun k => ⟨by linarith [slotF_mono hq (hx k).1 (hx k).2],
+      by linarith [slotF_nonneg hq (hx k).1]⟩
+  have hs : Summable (fun k => colourWeight q k * (slotF q 1 - slotF q (x k))) :=
+    Summable.of_nonneg_of_le (fun k => mul_nonneg (colourWeight_pos hq k).le (hterm k).1)
+      (fun k => mul_le_mul_of_nonneg_left (hterm k).2 (colourWeight_pos hq k).le)
+      (hw.summable.mul_right _)
+  refine ⟨tsum_nonneg fun k => mul_nonneg (colourWeight_pos hq k).le (hterm k).1, ?_⟩
+  unfold towerMassD
+  calc ∑' k, colourWeight q k * (slotF q 1 - slotF q (x k))
+      ≤ ∑' k, colourWeight q k * slotF q 1 :=
+        Summable.tsum_le_tsum (fun k => mul_le_mul_of_nonneg_left (hterm k).2
+          (colourWeight_pos hq k).le) hs (hw.summable.mul_right _)
+    _ = slotF q 1 * (q + q⁻¹) ^ 2 := by rw [(hw.mul_right _).tsum_eq, mul_comm]
+
 end QOU.MTower.ColourFidelity
