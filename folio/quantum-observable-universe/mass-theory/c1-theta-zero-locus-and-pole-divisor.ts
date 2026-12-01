@@ -39,10 +39,10 @@ export default proposition({
       date: "2026-08-08",
       body:
         "**The converse zero locus is proved.** `qThetaC_eq_zero_iff` " +
-        "(`QOU/Nuclear/C1ThetaZeroLocus.lean`): for w ≠ 0, θ_P(w) = 0 ↔ w ∈ " +
+        "(`QOU/Transcendental/Nuclear/C1ThetaZeroLocus.lean`): for w ≠ 0, θ_P(w) = 0 ↔ w ∈ " +
         "−P^{2ℤ}, with `qThetaC_analyticOrderAt_neg_zpow` proving every zero " +
         "simple (`[propext, Classical.choice, Quot.sound]`).",
-      see: "folio/quantum-observable-universe/lean/QOU/Nuclear/C1ThetaZeroLocus.lean",
+      see: "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ThetaZeroLocus.lean",
     },
     {
       kind: "note",

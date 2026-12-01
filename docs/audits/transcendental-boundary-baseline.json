@@ -632,73 +632,11 @@
     "QOU/MassTheory/UICPerBlockLogSymmetryCurvature.lean": [
       "transcendental-function"
     ],
-    "QOU/Nuclear/ArgUPhaseBranchSelection.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/BarEvenForcesStationarity.lean": [
-      "analysis"
-    ],
-    "QOU/Nuclear/BarEvenJetArchimedean.lean": [
-      "analysis"
-    ],
-    "QOU/Nuclear/BondDecayRates.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/BondScaleUniversality.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/BoostFactorNZNormalization.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/C1ConnectionAlgebraicIdentities.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/C1ConnectionPoles.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/C1SeriesConvergence.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/C1ThetaZeroLocus.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/CharacterDoubling.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/CrossNucleonPairWedderburnZRemoval.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/DLadderRadiusAlgebraicity.lean": [
-      "analysis",
-      "real-completion"
-    ],
     "QOU/Nuclear/DeltaCouplingSubstrateForm.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/DeltaLambdaBindingAssembly.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/DeltaLambdaT5Assembly.lean": [
       "transcendental-function"
     ],
     "QOU/Nuclear/E0WeightAllWords.lean": [
       "analysis"
-    ],
-    "QOU/Nuclear/ECatBlockDecomposition.lean": [
-      "analysis"
-    ],
-    "QOU/Nuclear/EllipticRTheta.lean": [
-      "transcendental-function"
     ],
     "QOU/Nuclear/FiveTwoCurveDeriv.lean": [
       "analysis"
@@ -712,9 +650,6 @@
     ],
     "QOU/Nuclear/HadronChargeLineCoulomb.lean": [
       "transcendental-function"
-    ],
-    "QOU/Nuclear/ImQAnchorCarrier.lean": [
-      "analysis"
     ],
     "QOU/Nuclear/LogFormUniqueness.lean": [
       "analysis"
@@ -744,22 +679,6 @@
     "QOU/Nuclear/OptionELevelAcceptanceTest.lean": [
       "analysis"
     ],
-    "QOU/Nuclear/PhiBProdStripBound.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/PhiBProdStripLowerBound.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/PhiBProdUniquenessAssembly.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/PhiBProdUniquenessMeromorphic.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/PhiBSArgumentIdentification.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
     "QOU/Nuclear/PretzelRemainderFromPtolemy.lean": [
       "analysis"
     ],
@@ -773,10 +692,6 @@
       "transcendental-function"
     ],
     "QOU/Nuclear/UnitaryLineNoEnergy.lean": [
-      "transcendental-function"
-    ],
-    "QOU/Nuclear/WindingGFTransform.lean": [
-      "analysis",
       "transcendental-function"
     ],
     "QOU/Observations/Calculations.lean": [

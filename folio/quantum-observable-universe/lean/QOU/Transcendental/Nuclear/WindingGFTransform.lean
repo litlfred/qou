@@ -6,7 +6,7 @@ import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import QOU.Nuclear.PhiBSArgumentIdentification
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
 
 /-!
 # QOU.QBeta.WindingGFTransform — the winding generating-function transform

@@ -6,7 +6,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Field
 # `phiBProd` strip bounds from the product (growth-estimate epic, bricks G1 + G3)
 
 Route-B bricks of the Faddeev keystone growth-estimate epic (`qou-mz4f`;
-[scope](../../../../../docs/workplans/2026-07-26-faddeev-growth-estimate-epic-scope.md)).
+[scope](../../../../../../docs/workplans/2026-07-26-faddeev-growth-estimate-epic-scope.md)).
 The scoping survey established that `phiBProd`'s strip growth needs **no contour integral**:
 input 1's product form gives it by elementary product-norm estimates already in Mathlib
 (`Multipliable.norm_tprod`, `Real.rexp_tsum_eq_tprod`, `Real.log_le_sub_one_of_pos`).

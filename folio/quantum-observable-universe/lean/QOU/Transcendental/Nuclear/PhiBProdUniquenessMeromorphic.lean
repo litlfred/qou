@@ -27,11 +27,12 @@ Verified `lean`-direct against the merged `phiBProd` chain. Sorry-free.
 -/
 
 open Complex Set
+open QOU.QBeta
 open QOU.MathlibExt.PhiBProd
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 open QOU.QBeta.PhiBProdProductConvergence
 
-namespace QOU.QBeta.PhiBProdUniquenessMeromorphic
+namespace QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic
 
 /-- **`hr_ratio` for a continuous meromorphic second solution.** If `Φ₁` is meromorphic on `ℂ`
 and continuous at `z` (where `phiBProd b z ≠ 0`), then `Φ₁` is analytic at `z`
@@ -101,4 +102,4 @@ theorem phiBProd_uniqueUpToScalar_of_meromorphic {t : ℝ} (ht : 0 < t) {Φ₁ :
     (fun z hz => hr_ratio_of_continuous b z hβ hmer (hcont z hz) hz)
     hdenseS₀ hdenseS₁ (fun z hz => hz) (fun z hz => hz)
 
-end QOU.QBeta.PhiBProdUniquenessMeromorphic
+end QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic
