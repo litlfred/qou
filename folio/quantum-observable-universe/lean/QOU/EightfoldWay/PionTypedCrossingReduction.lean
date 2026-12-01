@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Pion words from the typed crossing operator: closed forms, mirror = bar, and the forced C-average
@@ -68,6 +72,8 @@ theorem tr_piMinus (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 /-- `π⁰ = (σ − h/2)² = 1 + h²/4` is a scalar, so its trace does not depend on `z`. -/
 theorem piZero_scalar (q : K) (h2 : (2 : K) ≠ 0) :
     mul (hq q) (mixed q) (mixed q) = (1 + hq q ^ 2 / 4, 0) := by
+  have h4 : (4 : K) ≠ 0 := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
   simp only [mul, mixed, Prod.mk.injEq]
   constructor
   · field_simp
@@ -77,6 +83,8 @@ theorem piZero_scalar (q : K) (h2 : (2 : K) ≠ 0) :
 
 theorem tr_piZero (q : K) (z : K) (hq0 : q ≠ 0) (h2 : (2 : K) ≠ 0) :
     tr z (mul (hq q) (mixed q) (mixed q)) = (q ^ 2 + 1) ^ 2 / (4 * q ^ 2) := by
+  have h4 : (4 : K) ≠ 0 := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
   rw [piZero_scalar q h2]
   simp only [tr, hq]
   field_simp
@@ -92,6 +100,7 @@ theorem zD_inv (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     have : q ^ 2 * ((q ^ 2)⁻¹ + 1) = 0 := by rw [h, mul_zero]
     rw [mul_add, mul_inv_cancel₀ (pow_ne_zero 2 hq0), mul_one] at this
     rw [add_comm]; exact this
+  have hq2c : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   simp only [zD, hq]
   field_simp
   ring
@@ -101,6 +110,7 @@ theorem tr_piMinus_eq_bar_piPlus (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hq2' : (q⁻¹) ^ 2 + 1 ≠ 0) :
     tr (zD q) (mul (hq q) (sigInv q) (sigInv q)) =
       tr (zD q⁻¹) (mul (hq q⁻¹) (0, 1) (0, 1)) := by
+  have hq2c : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   rw [tr_piMinus q hq0 hq2, tr_piPlus q⁻¹ (inv_ne_zero hq0) hq2']
   field_simp
   ring
@@ -112,7 +122,6 @@ theorem tr_piPlus_sub_piMinus (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
       (q ^ 2 - 1) * (q ^ 4 + 1) / (q ^ 2 * (q ^ 2 + 1)) := by
   rw [tr_piPlus q hq0 hq2, tr_piMinus q hq0 hq2]
   field_simp
-  ring
 
 /-- The C-average of the charged traces: `½(tr π⁺ + tr π⁻) = (q⁴ + 1)/(2q²)`, bar-invariant. -/
 theorem tr_C_average (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : K) ≠ 0) :
@@ -120,7 +129,6 @@ theorem tr_C_average (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : 
       (q ^ 4 + 1) / (2 * q ^ 2) := by
   rw [tr_piPlus q hq0 hq2, tr_piMinus q hq0 hq2]
   field_simp
-  ring
 
 theorem C_average_bar_invariant (q : K) (hq0 : q ≠ 0) :
     ((q⁻¹) ^ 4 + 1) / (2 * (q⁻¹) ^ 2) = (q ^ 4 + 1) / (2 * q ^ 2) := by
