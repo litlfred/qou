@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "boundary-non-trivial representation",
+          "term": "ptolemy field",
           "heading": false
         },
         {
-          "term": "ptolemy field",
+          "term": "boundary-non-trivial representation",
           "heading": false
         },
         {
@@ -675,11 +675,11 @@
           "heading": false
         },
         {
-          "term": "cij",
+          "term": "ﬁgure knot",
           "heading": false
         },
         {
-          "term": "ﬁgure knot",
+          "term": "cij",
           "heading": false
         },
         {
@@ -867,7 +867,7 @@
           "heading": false
         },
         {
-          "term": "edges varepsilon",
+          "term": "varepsilon end",
           "heading": false
         }
       ],
@@ -962,11 +962,11 @@
           "heading": false
         },
         {
-          "term": "edge path",
+          "term": "natural cocycle",
           "heading": false
         },
         {
-          "term": "natural cocycle",
+          "term": "edge path",
           "heading": false
         }
       ],
@@ -1062,7 +1062,7 @@
           "heading": false
         },
         {
-          "term": "rotatebox",
+          "term": "varepsilon end",
           "heading": false
         }
       ],
@@ -1177,7 +1177,7 @@
           "heading": false
         },
         {
-          "term": "coor",
+          "term": "decorated",
           "heading": false
         }
       ],
@@ -1354,7 +1354,7 @@
       "heading": false
     },
     {
-      "term": "ptolemy coordinates",
+      "term": "ptolemy field",
       "heading": true
     }
   ],

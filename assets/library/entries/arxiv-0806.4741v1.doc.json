@@ -751,11 +751,11 @@
           "heading": false
         },
         {
-          "term": "equation noindent",
+          "term": "quad end",
           "heading": false
         },
         {
-          "term": "quad end",
+          "term": "equation noindent",
           "heading": false
         }
       ],
@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "hbar left",
+          "term": "hbar end",
           "heading": false
         },
         {
-          "term": "hbar end",
+          "term": "hbar left",
           "heading": false
         },
         {
@@ -1020,11 +1020,11 @@
       "heading": false
     },
     {
-      "term": "star end",
+      "term": "frac hbar",
       "heading": false
     },
     {
-      "term": "frac hbar",
+      "term": "star end",
       "heading": false
     },
     {

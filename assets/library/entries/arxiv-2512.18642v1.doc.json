@@ -476,10 +476,6 @@
           "heading": false
         },
         {
-          "term": "markov chains",
-          "heading": false
-        },
-        {
           "term": "spt phases",
           "heading": false
         },
@@ -489,6 +485,10 @@
         },
         {
           "term": "measurement-based quantum",
+          "heading": false
+        },
+        {
+          "term": "markov chains",
           "heading": false
         }
       ],

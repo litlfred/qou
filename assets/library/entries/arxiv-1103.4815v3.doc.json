@@ -592,11 +592,11 @@
           "heading": false
         },
         {
-          "term": "mathscr big",
+          "term": "beta circ",
           "heading": false
         },
         {
-          "term": "beta circ",
+          "term": "mathscr big",
           "heading": false
         },
         {
@@ -748,11 +748,11 @@
           "heading": true
         },
         {
-          "term": "grb gamma",
+          "term": "otimes varphi",
           "heading": false
         },
         {
-          "term": "otimes varphi",
+          "term": "grb gamma",
           "heading": false
         },
         {
@@ -1281,11 +1281,11 @@
       "heading": false
     },
     {
-      "term": "gamma bundle",
+      "term": "smooth gamma",
       "heading": false
     },
     {
-      "term": "smooth gamma",
+      "term": "gamma bundle",
       "heading": false
     },
     {

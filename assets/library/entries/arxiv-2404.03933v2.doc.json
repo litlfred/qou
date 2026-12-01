@@ -261,7 +261,7 @@
           "heading": false
         },
         {
-          "term": "character measure",
+          "term": "qsl",
           "heading": false
         }
       ],
@@ -301,15 +301,15 @@
           "heading": false
         },
         {
-          "term": "indecomposable tilting",
-          "heading": false
-        },
-        {
           "term": "array right",
           "heading": false
         },
         {
-          "term": "weyl modules",
+          "term": "indecomposable tilting",
+          "heading": false
+        },
+        {
+          "term": "begin array",
           "heading": false
         }
       ],
@@ -481,11 +481,11 @@
           "heading": false
         },
         {
-          "term": "elementary steps",
+          "term": "steps mathbb",
           "heading": false
         },
         {
-          "term": "steps mathbb",
+          "term": "elementary steps",
           "heading": false
         },
         {
@@ -629,12 +629,12 @@
           "heading": false
         },
         {
-          "term": "character measure",
+          "term": "alpha frac",
           "heading": false
         },
         {
-          "term": "alpha frac",
-          "heading": false
+          "term": "character",
+          "heading": true
         }
       ],
       "extract": "[]{#as9 label=\"as9\"} In this section we will compute the asymptotic of the character and the Plancherel measures on tilting submodules of $T(1)^{\\otimes N}$ when $N\\to \\infty$. We will start with computing the asymptotic of the multiplicity of $T(k)\\subset T(1)^{\\otimes N}$. ## The asymptotic of the multiplicity function Note that in the tensor product $T(1)^{\\otimes N}$ only submodules $T(k)$ with $k\\equiv N",
@@ -665,15 +665,15 @@
           "heading": false
         },
         {
+          "term": "frac mathrm",
+          "heading": false
+        },
+        {
           "term": "markov processes",
           "heading": false
         },
         {
           "term": "markov process",
-          "heading": false
-        },
-        {
-          "term": "frac mathrm",
           "heading": false
         },
         {

@@ -128,11 +128,11 @@
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "ﬁgure-eight knot",
           "heading": false
         },
         {
-          "term": "ﬁgure-eight knot",
+          "term": "character variety",
           "heading": false
         },
         {
@@ -387,12 +387,12 @@
       "heading": true
     },
     {
-      "term": "torus knot",
-      "heading": false
-    },
-    {
       "term": "cinquefoil knot",
       "heading": true
+    },
+    {
+      "term": "torus knot",
+      "heading": false
     },
     {
       "term": "volume conjecture",

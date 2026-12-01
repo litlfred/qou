@@ -1424,11 +1424,11 @@
           "heading": false
         },
         {
-          "term": "wrt invariants",
+          "term": "tau zeta",
           "heading": false
         },
         {
-          "term": "tau zeta",
+          "term": "wrt invariants",
           "heading": false
         },
         {
@@ -1816,7 +1816,7 @@
           "heading": false
         },
         {
-          "term": "ordered framed",
+          "term": "framed link",
           "heading": false
         }
       ],
@@ -2141,11 +2141,11 @@
           "heading": false
         },
         {
-          "term": "thm",
+          "term": "reference-type",
           "heading": false
         },
         {
-          "term": "reference-type",
+          "term": "thm",
           "heading": false
         }
       ],
@@ -3927,11 +3927,11 @@
           "heading": true
         },
         {
-          "term": "homology spheres",
+          "term": "ohtsuki invariants",
           "heading": false
         },
         {
-          "term": "ohtsuki invariants",
+          "term": "homology spheres",
           "heading": false
         },
         {
@@ -3947,11 +3947,11 @@
           "heading": false
         },
         {
-          "term": "integral homology",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "integral homology",
           "heading": false
         }
       ],

@@ -463,11 +463,11 @@
           "heading": false
         },
         {
-          "term": "determinantal formulas",
+          "term": "thmpalmbessel",
           "heading": false
         },
         {
-          "term": "thmpalmbessel",
+          "term": "determinantal formulas",
           "heading": false
         },
         {
@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "polynomial ensemble",
+          "term": "thmpalmbessel",
           "heading": false
         }
       ],
@@ -668,11 +668,11 @@
           "heading": false
         },
         {
-          "term": "pochhammer symbol",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "pochhammer symbol",
           "heading": false
         },
         {
@@ -768,15 +768,15 @@
           "heading": false
         },
         {
+          "term": "begin aligned",
+          "heading": false
+        },
+        {
           "term": "text conf",
           "heading": false
         },
         {
           "term": "measure mathbb",
-          "heading": false
-        },
-        {
-          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -824,7 +824,7 @@
           "heading": false
         },
         {
-          "term": "measure omega",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -955,11 +955,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "alpha nre",
+          "term": "alpha sqrt",
           "heading": false
         },
         {
-          "term": "alpha sqrt",
+          "term": "alpha nre",
           "heading": false
         },
         {
@@ -967,7 +967,7 @@
           "heading": false
         },
         {
-          "term": "nre theta",
+          "term": "theta sqrt",
           "heading": false
         },
         {
@@ -1130,11 +1130,11 @@
           "heading": true
         },
         {
-          "term": "det left",
+          "term": "aligned left",
           "heading": false
         },
         {
-          "term": "aligned left",
+          "term": "det left",
           "heading": false
         },
         {
@@ -1142,7 +1142,7 @@
           "heading": false
         },
         {
-          "term": "process mathbb",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -1254,15 +1254,15 @@
           "heading": false
         },
         {
-          "term": "bufetov",
-          "heading": false
-        },
-        {
           "term": "point processes",
           "heading": false
         },
         {
           "term": "borodin",
+          "heading": false
+        },
+        {
+          "term": "bufetov",
           "heading": false
         },
         {
@@ -1312,19 +1312,19 @@
       "heading": false
     },
     {
-      "term": "determinantal point",
-      "heading": true
-    },
-    {
       "term": "aligned omega",
       "heading": false
     },
     {
-      "term": "aligned frac",
-      "heading": false
+      "term": "determinantal point",
+      "heading": true
     },
     {
       "term": "end aligned",
+      "heading": false
+    },
+    {
+      "term": "aligned frac",
       "heading": false
     },
     {

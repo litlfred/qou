@@ -651,12 +651,12 @@
           "heading": false
         },
         {
-          "term": "bipartite",
-          "heading": true
-        },
-        {
           "term": "holographic code",
           "heading": false
+        },
+        {
+          "term": "bipartite",
+          "heading": true
         },
         {
           "term": "bipartite residual",
@@ -767,7 +767,7 @@
           "heading": false
         },
         {
-          "term": "n-index perfect",
+          "term": "residual region",
           "heading": false
         }
       ],
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "triangle code",
+          "term": "greedy entanglement",
           "heading": false
         },
         {
-          "term": "greedy entanglement",
+          "term": "triangle code",
           "heading": false
         }
       ],
@@ -1119,11 +1119,11 @@
           "heading": false
         },
         {
-          "term": "stabilizer generators",
+          "term": "encoding isometry",
           "heading": false
         },
         {
-          "term": "encoding isometry",
+          "term": "stabilizer generators",
           "heading": false
         },
         {
@@ -1251,11 +1251,11 @@
           "heading": false
         },
         {
-          "term": "ads cft",
+          "term": "entanglement wedge",
           "heading": false
         },
         {
-          "term": "entanglement wedge",
+          "term": "ads cft",
           "heading": false
         },
         {
@@ -1451,11 +1451,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tensor network",
+          "term": "circuit interpretation",
           "heading": false
         },
         {
-          "term": "circuit interpretation",
+          "term": "tensor network",
           "heading": false
         },
         {
@@ -1706,7 +1706,7 @@
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "hexagons",
           "heading": false
         }
       ],
@@ -1782,7 +1782,7 @@
           "heading": false
         },
         {
-          "term": "tensor network",
+          "term": "logical qudit",
           "heading": false
         }
       ],

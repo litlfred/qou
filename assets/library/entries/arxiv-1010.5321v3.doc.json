@@ -461,7 +461,7 @@
           "heading": false
         },
         {
-          "term": "cdots sin",
+          "term": "phi cdots",
           "heading": false
         }
       ],
@@ -700,11 +700,11 @@
           "heading": false
         },
         {
-          "term": "beta sinh",
+          "term": "frac sinh",
           "heading": false
         },
         {
-          "term": "frac sinh",
+          "term": "beta sinh",
           "heading": false
         },
         {
@@ -712,7 +712,7 @@
           "heading": false
         },
         {
-          "term": "sin beta",
+          "term": "sin frac",
           "heading": false
         },
         {
@@ -748,11 +748,11 @@
           "heading": false
         },
         {
-          "term": "frac tanh",
+          "term": "bot cap",
           "heading": false
         },
         {
-          "term": "bot cap",
+          "term": "frac tanh",
           "heading": false
         },
         {

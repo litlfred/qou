@@ -203,7 +203,7 @@
           "heading": false
         },
         {
-          "term": "regulator",
+          "term": "qingxue",
           "heading": false
         }
       ],
@@ -234,11 +234,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "character variety",
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "line bundle",
           "heading": false
         },
         {
@@ -436,11 +436,11 @@
           "heading": false
         },
         {
-          "term": "zero locus",
+          "term": "generalized volume",
           "heading": false
         },
         {
-          "term": "generalized volume",
+          "term": "zero locus",
           "heading": false
         },
         {
@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "irreducible affine",
+          "term": "mathbb defined",
           "heading": false
         },
         {
-          "term": "mathbb defined",
+          "term": "irreducible affine",
           "heading": false
         },
         {
@@ -814,15 +814,15 @@
       "heading": false
     },
     {
-      "term": "volume conjecture",
-      "heading": false
-    },
-    {
       "term": "hence rho",
       "heading": false
     },
     {
-      "term": "ccgls proposition",
+      "term": "volume conjecture",
+      "heading": false
+    },
+    {
+      "term": "knot complement",
       "heading": false
     }
   ],

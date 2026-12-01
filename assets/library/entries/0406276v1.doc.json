@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "parsley",
+          "term": "electrodynamics",
           "heading": false
         },
         {
-          "term": "electrodynamics",
+          "term": "parsley",
           "heading": false
         },
         {
@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "vector laplacian",
+          "term": "lyx",
           "heading": false
         },
         {
-          "term": "lyx",
+          "term": "vector laplacian",
           "heading": false
         },
         {
@@ -526,11 +526,11 @@
           "heading": false
         },
         {
-          "term": "kernel function",
+          "term": "electric field",
           "heading": false
         },
         {
-          "term": "electric field",
+          "term": "kernel function",
           "heading": false
         },
         {
@@ -988,7 +988,7 @@
       "heading": false
     },
     {
-      "term": "vector laplacian",
+      "term": "gradient field",
       "heading": false
     },
     {
@@ -996,7 +996,7 @@
       "heading": false
     },
     {
-      "term": "gradient field",
+      "term": "vector laplacian",
       "heading": false
     },
     {

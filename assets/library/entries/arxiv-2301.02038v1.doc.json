@@ -474,12 +474,12 @@
           "heading": false
         },
         {
-          "term": "horizontal cohomology",
-          "heading": true
-        },
-        {
           "term": "wedge bullet",
           "heading": false
+        },
+        {
+          "term": "horizontal cohomology",
+          "heading": true
         },
         {
           "term": "longrightarrow mathscr",

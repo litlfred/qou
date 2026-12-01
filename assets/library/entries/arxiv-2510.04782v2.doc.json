@@ -388,11 +388,11 @@
           "heading": false
         },
         {
-          "term": "stacky approach",
+          "term": "prismatic cohomology",
           "heading": false
         },
         {
-          "term": "prismatic cohomology",
+          "term": "stacky approach",
           "heading": false
         },
         {
@@ -608,11 +608,11 @@
           "heading": false
         },
         {
-          "term": "lims",
+          "term": "symmetric monoidal",
           "heading": false
         },
         {
-          "term": "symmetric monoidal",
+          "term": "lims",
           "heading": false
         },
         {
@@ -624,7 +624,7 @@
           "heading": false
         },
         {
-          "term": "non-empty subsets",
+          "term": "monoidal structure",
           "heading": false
         }
       ],
@@ -1212,11 +1212,11 @@
           "heading": false
         },
         {
-          "term": "hodge derham",
+          "term": "qhodge star",
           "heading": false
         },
         {
-          "term": "qhodge star",
+          "term": "hodge derham",
           "heading": false
         }
       ],
@@ -1506,11 +1506,11 @@
       "heading": false
     },
     {
-      "term": "fil hodge",
+      "term": "qhodge qderham",
       "heading": false
     },
     {
-      "term": "qhodge qderham",
+      "term": "fil hodge",
       "heading": false
     },
     {

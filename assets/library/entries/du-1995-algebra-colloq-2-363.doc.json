@@ -159,6 +159,10 @@
           "heading": false
         },
         {
+          "term": "n-step",
+          "heading": false
+        },
+        {
           "term": "eir",
           "heading": false
         },
@@ -172,10 +176,6 @@
         },
         {
           "term": "corresponding representation",
-          "heading": false
-        },
-        {
-          "term": "dim",
           "heading": false
         }
       ],
@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst equality",
+          "term": "contemp",
           "heading": false
         },
         {
-          "term": "contemp",
+          "term": "ﬁrst equality",
           "heading": false
         }
       ],

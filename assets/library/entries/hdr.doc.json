@@ -538,7 +538,7 @@
           "heading": false
         },
         {
-          "term": "modular reduction",
+          "term": "simple modules",
           "heading": false
         }
       ],
@@ -666,12 +666,12 @@
           "heading": false
         },
         {
-          "term": "a-function",
-          "heading": true
-        },
-        {
           "term": "irr",
           "heading": false
+        },
+        {
+          "term": "a-function",
+          "heading": true
         },
         {
           "term": "irreducible representations",
@@ -1346,11 +1346,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite coxeter",
+          "term": "kz-functor",
           "heading": false
         },
         {
-          "term": "kz-functor",
+          "term": "ﬁnite coxeter",
           "heading": false
         }
       ],

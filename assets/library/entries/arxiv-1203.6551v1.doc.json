@@ -335,11 +335,11 @@
           "heading": false
         },
         {
-          "term": "cusp torus",
+          "term": "orientable cusped",
           "heading": false
         },
         {
-          "term": "orientable cusped",
+          "term": "cusp torus",
           "heading": false
         },
         {
@@ -419,11 +419,11 @@
           "heading": true
         },
         {
-          "term": "white faces",
+          "term": "punctured spheres",
           "heading": false
         },
         {
-          "term": "punctured spheres",
+          "term": "white faces",
           "heading": false
         },
         {
@@ -435,11 +435,11 @@
           "heading": false
         },
         {
-          "term": "geodesic boundary",
+          "term": "crossing circle",
           "heading": false
         },
         {
-          "term": "crossing circle",
+          "term": "geodesic boundary",
           "heading": false
         }
       ],
@@ -673,12 +673,12 @@
       "heading": false
     },
     {
-      "term": "cusp torus",
-      "heading": true
-    },
-    {
       "term": "orientable hyperbolic",
       "heading": false
+    },
+    {
+      "term": "cusp torus",
+      "heading": true
     },
     {
       "term": "cusp shape",

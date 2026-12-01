@@ -777,7 +777,7 @@
           "heading": false
         },
         {
-          "term": "density theorem",
+          "term": "hecke algebras",
           "heading": false
         }
       ],
@@ -1056,7 +1056,7 @@
           "heading": false
         },
         {
-          "term": "ofh",
+          "term": "ciubotaru",
           "heading": false
         }
       ],
@@ -1167,15 +1167,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "andk",
-          "heading": false
-        },
-        {
           "term": "wjw",
           "heading": false
         },
         {
           "term": "δ-invariant",
+          "heading": false
+        },
+        {
+          "term": "andk",
           "heading": false
         }
       ],
@@ -1290,11 +1290,11 @@
           "heading": false
         },
         {
-          "term": "forw",
+          "term": "opo",
           "heading": false
         },
         {
-          "term": "opo",
+          "term": "wjw",
           "heading": false
         }
       ],
@@ -1369,7 +1369,7 @@
           "heading": false
         },
         {
-          "term": "theore",
+          "term": "equal parameter",
           "heading": false
         }
       ],
@@ -1621,11 +1621,11 @@
           "heading": false
         },
         {
-          "term": "elliptic quotient",
+          "term": "ell",
           "heading": false
         },
         {
-          "term": "ell",
+          "term": "elliptic quotient",
           "heading": false
         },
         {
@@ -2301,11 +2301,11 @@
       "heading": false
     },
     {
-      "term": "dan ciubotaru",
+      "term": "graded hecke",
       "heading": false
     },
     {
-      "term": "graded hecke",
+      "term": "dan ciubotaru",
       "heading": false
     },
     {

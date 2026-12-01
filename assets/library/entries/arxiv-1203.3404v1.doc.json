@@ -200,11 +200,11 @@
           "heading": false
         },
         {
-          "term": "airy put",
+          "term": "infty varphi",
           "heading": false
         },
         {
-          "term": "infty varphi",
+          "term": "airy put",
           "heading": false
         },
         {
@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "operatorname res",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "operatorname res",
           "heading": false
         },
         {
@@ -616,8 +616,8 @@
           "heading": false
         },
         {
-          "term": "alternate",
-          "heading": true
+          "term": "mathbb setminus",
+          "heading": false
         }
       ],
       "extract": "At first, we show the following connection formula between $e_q(\\cdot )$ and $E_q(\\cdot )$. ::: thm []{#eqEq label=\"eqEq\"} For any $x\\in\\mathbb{C}^*\\setminus [1;q]$, $$e_q(x)=\\frac{(q;q)_\\infty}{\\theta_q(-x)}E_q\\left(-\\frac{q}{x}\\right)$$ where $|x|<1$. ::: ::: proof *Proof.* The function $e_q(x)$ and $E_q(x)$ have infinite product as follows: $$e_q(x)=\\frac{1}{(x;q)_\\infty},\\qquad |x|<1$$ and $$E_q(x)=(-x;q)_\\infty",

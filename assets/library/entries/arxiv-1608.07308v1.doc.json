@@ -1163,11 +1163,11 @@
           "heading": false
         },
         {
-          "term": "fhilbdg",
+          "term": "hilbert scheme",
           "heading": false
         },
         {
-          "term": "hilbert scheme",
+          "term": "fhilbdg",
           "heading": false
         },
         {
@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "serre label",
+          "term": "fhilb text",
           "heading": false
         },
         {
-          "term": "fhilb text",
+          "term": "serre label",
           "heading": false
         },
         {
@@ -1945,6 +1945,10 @@
           "heading": false
         },
         {
+          "term": "soergel label",
+          "heading": false
+        },
+        {
           "term": "label eqn",
           "heading": false
         },
@@ -1962,10 +1966,6 @@
         },
         {
           "term": "graded",
-          "heading": false
-        },
-        {
-          "term": "grading",
           "heading": false
         }
       ],
@@ -2221,11 +2221,11 @@
           "heading": false
         },
         {
-          "term": "markov int",
+          "term": "cdot wedge",
           "heading": false
         },
         {
-          "term": "cdot wedge",
+          "term": "markov int",
           "heading": false
         },
         {
@@ -2317,12 +2317,12 @@
           "heading": false
         },
         {
-          "term": "mirror",
-          "heading": true
-        },
-        {
           "term": "xleftarrow mathcal",
           "heading": false
+        },
+        {
+          "term": "mirror",
+          "heading": true
         },
         {
           "term": "mathrm sbim",
@@ -2931,11 +2931,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "overline xrightarrow",
+          "term": "overline mathbf",
           "heading": false
         },
         {
-          "term": "overline mathbf",
+          "term": "overline xrightarrow",
           "heading": false
         },
         {
@@ -2959,7 +2959,7 @@
           "heading": false
         },
         {
-          "term": "overline rightarrow",
+          "term": "frac overline",
           "heading": false
         }
       ],
@@ -3242,11 +3242,11 @@
           "heading": false
         },
         {
-          "term": "mathrm cone",
+          "term": "mathcal oplus",
           "heading": false
         },
         {
-          "term": "mathcal oplus",
+          "term": "mathrm cone",
           "heading": false
         },
         {
@@ -3485,11 +3485,11 @@
           "heading": false
         },
         {
-          "term": "subtorus",
+          "term": "semi-orthogonal",
           "heading": false
         },
         {
-          "term": "semi-orthogonal",
+          "term": "subtorus",
           "heading": false
         }
       ],
@@ -3572,12 +3572,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "charts",
-          "heading": true
-        },
-        {
           "term": "blacksquare square",
           "heading": false
+        },
+        {
+          "term": "charts",
+          "heading": true
         },
         {
           "term": "weight blacksquare",
@@ -3879,12 +3879,12 @@
           "heading": false
         },
         {
-          "term": "spectral sequence",
-          "heading": true
-        },
-        {
           "term": "i-u",
           "heading": false
+        },
+        {
+          "term": "spectral sequence",
+          "heading": true
         },
         {
           "term": "mathrm sbim",
@@ -4102,11 +4102,11 @@
           "heading": false
         },
         {
-          "term": "hom spaces",
+          "term": "text mod",
           "heading": false
         },
         {
-          "term": "text mod",
+          "term": "hom spaces",
           "heading": false
         },
         {
@@ -4138,11 +4138,11 @@
           "heading": false
         },
         {
-          "term": "sym ext",
+          "term": "otimes stackrel",
           "heading": false
         },
         {
-          "term": "otimes stackrel",
+          "term": "sym ext",
           "heading": false
         },
         {
@@ -4294,11 +4294,11 @@
           "heading": false
         },
         {
-          "term": "floer homology",
+          "term": "analiz ego",
           "heading": false
         },
         {
-          "term": "analiz ego",
+          "term": "floer homology",
           "heading": false
         },
         {

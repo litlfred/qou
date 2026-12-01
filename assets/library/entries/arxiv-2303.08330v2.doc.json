@@ -199,11 +199,11 @@
           "heading": false
         },
         {
-          "term": "nonzero initial",
+          "term": "functions left",
           "heading": false
         },
         {
-          "term": "functions left",
+          "term": "nonzero initial",
           "heading": false
         },
         {
@@ -453,11 +453,11 @@
           "heading": false
         },
         {
-          "term": "omial",
+          "term": "polyn",
           "heading": false
         },
         {
-          "term": "polyn",
+          "term": "omial",
           "heading": false
         }
       ],
@@ -481,11 +481,11 @@
           "heading": false
         },
         {
-          "term": "omial",
+          "term": "polyn",
           "heading": false
         },
         {
-          "term": "polyn",
+          "term": "omial",
           "heading": false
         }
       ],
@@ -572,15 +572,11 @@
       "heading": false
     },
     {
-      "term": "recursion match",
-      "heading": false
-    },
-    {
       "term": "aligned delta",
       "heading": false
     },
     {
-      "term": "nonzero initial",
+      "term": "recursion match",
       "heading": false
     },
     {
@@ -588,15 +584,19 @@
       "heading": false
     },
     {
+      "term": "nonzero initial",
+      "heading": false
+    },
+    {
       "term": "recursion relation",
       "heading": true
     },
     {
-      "term": "initial data",
+      "term": "hbar cdots",
       "heading": false
     },
     {
-      "term": "hbar cdots",
+      "term": "initial data",
       "heading": false
     },
     {

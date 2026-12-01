@@ -483,7 +483,7 @@
           "heading": false
         },
         {
-          "term": "itj",
+          "term": "vij",
           "heading": false
         }
       ],
@@ -821,11 +821,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "oriented edges",
+          "term": "non-oriented link",
           "heading": false
         },
         {
-          "term": "non-oriented link",
+          "term": "oriented edges",
           "heading": false
         },
         {
@@ -849,7 +849,7 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "sect",
           "heading": false
         }
       ],

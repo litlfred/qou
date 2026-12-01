@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "laws",
+          "term": "esseen",
           "heading": false
         },
         {
-          "term": "esseen",
+          "term": "laws",
           "heading": false
         }
       ],
@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "lévy exponent",
+          "term": "frac beta",
           "heading": false
         },
         {
-          "term": "frac beta",
+          "term": "lévy exponent",
           "heading": false
         },
         {
@@ -556,11 +556,11 @@
           "heading": false
         },
         {
-          "term": "exponent eta",
+          "term": "alpha right",
           "heading": false
         },
         {
-          "term": "alpha right",
+          "term": "exponent eta",
           "heading": false
         },
         {
@@ -1242,12 +1242,12 @@
           "heading": false
         },
         {
-          "term": "unbounded",
-          "heading": true
-        },
-        {
           "term": "cumulants kol",
           "heading": false
+        },
+        {
+          "term": "unbounded",
+          "heading": true
         },
         {
           "term": "mathrm var",
@@ -1286,16 +1286,16 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dependency graph",
-          "heading": false
-        },
-        {
           "term": "boundcumulantuwdg",
           "heading": false
         },
         {
-          "term": "markov",
-          "heading": true
+          "term": "dependency graph",
+          "heading": false
+        },
+        {
+          "term": "uniform bounds",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:markov label=\"sec:markov\"} In this section, we present examples of random variables that admit uniform bounds on cumulants, which do not come from dependency graphs. Their structure is nevertheless not so different since the variables that we consider write as sums of random variables that are *weakly dependent*. The technique to prove uniform bounds on cumulants relies then on the notion of *uniform",
@@ -1494,11 +1494,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "markov chains",
+          "term": "ashkan nikeghbali",
           "heading": false
         },
         {
-          "term": "ashkan nikeghbali",
+          "term": "markov chains",
           "heading": false
         },
         {
@@ -1518,11 +1518,11 @@
           "heading": false
         },
         {
-          "term": "ergodic markov",
+          "term": "normality zone",
           "heading": false
         },
         {
-          "term": "normality zone",
+          "term": "ergodic markov",
           "heading": false
         }
       ],

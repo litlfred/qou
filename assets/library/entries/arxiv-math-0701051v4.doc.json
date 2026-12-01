@@ -896,15 +896,15 @@
           "heading": false
         },
         {
-          "term": "graph tilde",
-          "heading": false
-        },
-        {
           "term": "mathrm orbits",
           "heading": false
         },
         {
           "term": "mathop mathrm",
+          "heading": false
+        },
+        {
+          "term": "graph tilde",
           "heading": false
         },
         {
@@ -1004,7 +1004,7 @@
           "heading": false
         },
         {
-          "term": "bicolored",
+          "term": "longs",
           "heading": false
         }
       ],
@@ -1092,15 +1092,15 @@
           "heading": false
         },
         {
+          "term": "sigma",
+          "heading": false
+        },
+        {
           "term": "mathrm orbits",
           "heading": false
         },
         {
           "term": "equiv-cumulants",
-          "heading": false
-        },
-        {
-          "term": "sigma",
           "heading": false
         }
       ],
@@ -1196,15 +1196,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "polonium",
+          "heading": false
+        },
+        {
           "term": "qp-applications",
           "heading": false
         },
         {
           "term": "contract",
-          "heading": false
-        },
-        {
-          "term": "p03a",
           "heading": false
         }
       ],

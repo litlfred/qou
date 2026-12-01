@@ -284,11 +284,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mij",
+          "term": "tsi",
           "heading": false
         },
         {
-          "term": "tsi",
+          "term": "mij",
           "heading": false
         },
         {
@@ -296,11 +296,11 @@
           "heading": false
         },
         {
-          "term": "coxeter system",
+          "term": "iwahori hecke",
           "heading": false
         },
         {
-          "term": "iwahori hecke",
+          "term": "coxeter system",
           "heading": false
         },
         {
@@ -531,11 +531,11 @@
           "heading": false
         },
         {
-          "term": "degree monomial",
+          "term": "trx",
           "heading": false
         },
         {
-          "term": "trx",
+          "term": "degree monomial",
           "heading": false
         },
         {
@@ -637,11 +637,11 @@
       "heading": false
     },
     {
-      "term": "murphy elements",
+      "term": "trace trd",
       "heading": false
     },
     {
-      "term": "trace trd",
+      "term": "murphy elements",
       "heading": false
     },
     {

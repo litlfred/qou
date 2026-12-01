@@ -655,12 +655,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "resurgent structure",
-          "heading": true
-        },
-        {
           "term": "pmatrix phi",
           "heading": false
+        },
+        {
+          "term": "resurgent structure",
+          "heading": true
         },
         {
           "term": "stokes rays",
@@ -767,11 +767,11 @@
           "heading": false
         },
         {
-          "term": "series phi",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "series phi",
           "heading": false
         },
         {
@@ -931,11 +931,11 @@
           "heading": false
         },
         {
-          "term": "z2p caption",
+          "term": "stokes rays",
           "heading": false
         },
         {
-          "term": "stokes rays",
+          "term": "z2p caption",
           "heading": false
         },
         {
@@ -1323,12 +1323,12 @@
       "heading": true
     },
     {
-      "term": "string series",
-      "heading": true
-    },
-    {
       "term": "singularities stokes",
       "heading": false
+    },
+    {
+      "term": "string series",
+      "heading": true
     },
     {
       "term": "asymptotic series",

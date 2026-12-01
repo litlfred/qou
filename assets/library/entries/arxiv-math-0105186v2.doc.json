@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "mirror symmetry",
+          "term": "coherent sheaves",
           "heading": false
         },
         {
-          "term": "coherent sheaves",
+          "term": "mirror symmetry",
           "heading": false
         }
       ],
@@ -344,12 +344,12 @@
           "heading": true
         },
         {
-          "term": "symplectic geometry",
-          "heading": true
-        },
-        {
           "term": "iota theta",
           "heading": false
+        },
+        {
+          "term": "symplectic geometry",
+          "heading": true
         },
         {
           "term": "theta tilde",
@@ -978,12 +978,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "exact symplectic",
-      "heading": true
-    },
-    {
       "term": "exact lagrangian",
       "heading": false
+    },
+    {
+      "term": "exact symplectic",
+      "heading": true
     },
     {
       "term": "symplectic ﬁbration",
@@ -1014,11 +1014,11 @@
       "heading": false
     },
     {
-      "term": "symplectic monodromy",
+      "term": "some exact",
       "heading": false
     },
     {
-      "term": "some exact",
+      "term": "symplectic monodromy",
       "heading": false
     },
     {

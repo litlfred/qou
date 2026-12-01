@@ -436,11 +436,11 @@
           "heading": false
         },
         {
-          "term": "quantum teichm",
+          "term": "uller theory",
           "heading": false
         },
         {
-          "term": "uller theory",
+          "term": "quantum teichm",
           "heading": false
         },
         {
@@ -1055,11 +1055,11 @@
           "heading": false
         },
         {
-          "term": "poisson bracket",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "poisson bracket",
           "heading": false
         }
       ],
@@ -1107,7 +1107,7 @@
           "heading": false
         },
         {
-          "term": "darboux",
+          "term": "equation label",
           "heading": false
         }
       ],
@@ -1147,11 +1147,11 @@
           "heading": false
         },
         {
-          "term": "pants",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "pants",
           "heading": false
         },
         {
@@ -1430,12 +1430,12 @@
           "heading": false
         },
         {
-          "term": "three-dimensional",
-          "heading": true
-        },
-        {
           "term": "cite dimofte",
           "heading": false
+        },
+        {
+          "term": "three-dimensional",
+          "heading": true
         },
         {
           "term": "supersymmetric gauge",
@@ -1680,15 +1680,15 @@
           "heading": false
         },
         {
-          "term": "quantum teichm",
-          "heading": false
-        },
-        {
           "term": "spiridonov",
           "heading": false
         },
         {
           "term": "liouville theory",
+          "heading": false
+        },
+        {
+          "term": "quantum teichm",
           "heading": false
         },
         {
@@ -1700,7 +1700,7 @@
           "heading": false
         },
         {
-          "term": "teschner",
+          "term": "susy gauge",
           "heading": false
         }
       ],

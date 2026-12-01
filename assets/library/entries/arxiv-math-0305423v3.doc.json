@@ -218,7 +218,7 @@
           "heading": true
         },
         {
-          "term": "markov chain",
+          "term": "gamma frac",
           "heading": false
         }
       ],
@@ -350,15 +350,15 @@
           "heading": false
         },
         {
-          "term": "markov chain",
-          "heading": false
-        },
-        {
           "term": "frac dim",
           "heading": false
         },
         {
           "term": "beta leq",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
           "heading": false
         },
         {
@@ -417,11 +417,11 @@
           "heading": false
         },
         {
-          "term": "poisson approximation",
+          "term": "probab",
           "heading": false
         },
         {
-          "term": "probab",
+          "term": "poisson approximation",
           "heading": false
         },
         {

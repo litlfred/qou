@@ -282,11 +282,11 @@
           "heading": false
         },
         {
-          "term": "magnetic line",
+          "term": "rightarrow theta",
           "heading": false
         },
         {
-          "term": "rightarrow theta",
+          "term": "magnetic line",
           "heading": false
         },
         {
@@ -382,12 +382,12 @@
           "heading": false
         },
         {
-          "term": "standard model",
-          "heading": true
-        },
-        {
           "term": "underline gamma",
           "heading": false
+        },
+        {
+          "term": "standard model",
+          "heading": true
         },
         {
           "term": "wilson lines",
@@ -570,7 +570,7 @@
           "heading": false
         },
         {
-          "term": "dirac quantisation",
+          "term": "underline gamma",
           "heading": false
         }
       ],
@@ -716,16 +716,16 @@
       "heading": false
     },
     {
-      "term": "electric line",
-      "heading": false
-    },
-    {
       "term": "para underline",
       "heading": false
     },
     {
       "term": "theta angles",
       "heading": true
+    },
+    {
+      "term": "electric line",
+      "heading": false
     },
     {
       "term": "abelian theta",

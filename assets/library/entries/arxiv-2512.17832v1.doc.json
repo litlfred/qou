@@ -155,12 +155,12 @@
           "heading": true
         },
         {
-          "term": "systems",
-          "heading": true
-        },
-        {
           "term": "ubingen",
           "heading": false
+        },
+        {
+          "term": "systems",
+          "heading": true
         },
         {
           "term": "collision",
@@ -255,12 +255,12 @@
           "heading": false
         },
         {
-          "term": "path length",
-          "heading": false
-        },
-        {
           "term": "modification",
           "heading": true
+        },
+        {
+          "term": "path length",
+          "heading": false
         }
       ],
       "extract": "The standard candle of final-state partonic energy loss in high-energy hadronic collisions is the nuclear modification factor, Rh AB(pT ) = 1 Ncoll dN h AB/dpT dN h pp/dpT , (1) where dN h AB/dpT and dN h pp/dpT are the pT -differential numbers of hadrons h produced in A + B and p + p col- lisions, respectively, and Ncoll is the number of binary collisions, typically computed by experiments using the Glauber model",
@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "rev",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "arxiv",
           "heading": false
         },
         {

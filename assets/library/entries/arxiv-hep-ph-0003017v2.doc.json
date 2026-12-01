@@ -758,11 +758,11 @@
           "heading": false
         },
         {
-          "term": "chiral random",
+          "term": "qcd partition",
           "heading": false
         },
         {
-          "term": "qcd partition",
+          "term": "chiral random",
           "heading": false
         },
         {
@@ -1006,12 +1006,12 @@
           "heading": false
         },
         {
-          "term": "random matrix",
-          "heading": true
-        },
-        {
           "term": "sigma cos",
           "heading": false
+        },
+        {
+          "term": "random matrix",
+          "heading": true
         }
       ],
       "extract": "The chiral random matrix partition function can be evaluated using standard random matrix methods. For simplicity, let us consider the case $\\beta=2$. The fermion determinant can be written as a Grassmann integral, and averaging over the Gaussian distribution function results in a four-fermion interaction. Because of the underlying unitary invariance ([\\[inv\\]](#inv){reference-type=\"ref\" reference=\"inv\"}) of the",
@@ -1309,11 +1309,11 @@
           "heading": false
         },
         {
-          "term": "effective partition",
+          "term": "chiral condensate",
           "heading": false
         },
         {
-          "term": "chiral condensate",
+          "term": "effective partition",
           "heading": false
         }
       ],
@@ -1389,11 +1389,11 @@
           "heading": false
         },
         {
-          "term": "zspect",
+          "term": "goldstone modes",
           "heading": false
         },
         {
-          "term": "goldstone modes",
+          "term": "zspect",
           "heading": false
         },
         {
@@ -1560,23 +1560,23 @@
           "heading": false
         },
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "staggered fermions",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "anti-unitary symmetries",
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "continuum limit",
           "heading": false
         },
         {
-          "term": "continuum limit",
+          "term": "lattice spacing",
           "heading": false
         },
         {
@@ -1967,11 +1967,11 @@
           "heading": false
         },
         {
-          "term": "dirac operator",
+          "term": "nucleon mass",
           "heading": false
         },
         {
-          "term": "nucleon mass",
+          "term": "dirac operator",
           "heading": false
         },
         {
@@ -2055,11 +2055,11 @@
           "heading": false
         },
         {
-          "term": "lattice sites",
+          "term": "chemical potential",
           "heading": false
         },
         {
-          "term": "chemical potential",
+          "term": "lattice sites",
           "heading": false
         },
         {
@@ -2415,11 +2415,11 @@
           "heading": true
         },
         {
-          "term": "diffusion time",
+          "term": "localized states",
           "heading": false
         },
         {
-          "term": "localized states",
+          "term": "diffusion time",
           "heading": false
         },
         {
@@ -2707,11 +2707,11 @@
       "heading": false
     },
     {
-      "term": "chiral random",
+      "term": "quenched qcd",
       "heading": true
     },
     {
-      "term": "quenched qcd",
+      "term": "chiral random",
       "heading": true
     },
     {

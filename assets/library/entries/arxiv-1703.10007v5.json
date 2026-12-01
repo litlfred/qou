@@ -1,0 +1,1222 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1703.10007v5",
+  "blocks": [
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 7,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "A Course in Interacting Particle Systems\nJan M. Swart\narXiv:1703.10007v5  [math.PR]  7 Nov 2025\nEveryone has the right to life, liberty and the security of person.\n(Universal Declaration of Human Rights, Article 3.)\nThis material will be published by Cambridge University Press asA Course in Interacting\nParticle Systemsby Jan M. Swart. This pre-publication version is free to view and\ndownload for personal use only. Not for re-distribution, re-sale or use in derivative works.\n©Institute of Information Theory and Automation of the Czech Academy of Sciences,\nPod Vod´arenskou vˇeˇ z´ı 1143/4, 182 0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Preface",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "../sections/sec-000-preface.md",
+      "narrative": null,
+      "content": "Interacting particle systems, in the sense we will be using the word in this book, are countable\nsystems of locally interacting Markov processes. Each interacting particle system is defined\non a lattice: a countable set with (usually) some concept of distance defined on it; the\ncanonical choice is the𝑑-dimensional integer latticeZ 𝑑. Situated on each point in this\nlattice, there is a continuous-time Markov process with a finite state space (often even of\ncardinality two) whose jump rates depend on the states of the Markov processes on near-by\nsites. Interacting particle systems are often use",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-001-introduction.md",
+      "narrative": null,
+      "content": "Introduction",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General set-up",
+      "pageStart": 11,
+      "pageEnd": 12,
+      "target": "../sections/sec-002-general-set-up.md",
+      "narrative": null,
+      "content": "Let𝑆be a finite set, called thelocal state space, and letΛbe a countable set, called the\nlattice. We let𝑆Λ denote the Cartesian product space ofΛcopies of𝑆, that is, elements𝑥of\n𝑆Λ are of the form\n𝑥= \u0000𝑥(𝑖) \u0001\n𝑖∈Λ with𝑥(𝑖)∈𝑆∀𝑖∈Λ.\nEquivalently,𝑆Λ is nothing else than the set of all functions𝑥:Λ→𝑆.\nInteracting particle systemsare continuous-time Markov processes𝑋=(𝑋 𝑡)𝑡≥0 with a\nstate space of the form𝑆 Λ. Thus,(𝑋 𝑡)𝑡≥0 is a Markov process such that at each time𝑡≥0,\nthe state of𝑋is of the form\n𝑋𝑡 = \u0000𝑋𝑡(𝑖)\u0001\n𝑖∈Λ with𝑋 𝑡(𝑖)∈𝑆∀𝑖∈Λ.\nWe call𝑋𝑡(𝑖)thelocal stateof𝑋",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The voter model",
+      "pageStart": 12,
+      "pageEnd": 14,
+      "target": "../sections/sec-003-the-voter-model.md",
+      "narrative": null,
+      "content": "For each𝑖,𝑗∈Λ, thevoter model mapvot 𝑖𝑗 :𝑆 Λ→𝑆 Λ is defined as\nvot𝑖𝑗(𝑥)(𝑘):=\n(\n𝑥(𝑖)if𝑘=𝑗,\n𝑥(𝑘)otherwise.\n(1.4)\nApplyingvot𝑖𝑗 to a configuration𝑥has the effect that local state of the site𝑖is copied onto\nthe site𝑗. Thenearest neighbor voter modelonZ 𝑑 is the interacting particle system with\ngenerator\n𝐺vot𝑓(𝑥):= 1\n|N0|\n∑︁\n(𝑖,𝑗)∈E 𝑑\n\b\n𝑓 \u0000vot𝑖𝑗(𝑥)\u0001−𝑓 \u0000𝑥\u0001\t\n(𝑥∈𝑆 Z𝑑\n).(1.5)\nHereN 0 is the neighborhood of the origin and|N 0|=2𝑑denotes its cardinality. Similarly,\nreplacing the set of directed edgesE 𝑑 byE 𝑑\n𝑅 and replacingN 0 by the appropriate set of\nneighbors",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The contact process",
+      "pageStart": 14,
+      "pageEnd": 17,
+      "target": "../sections/sec-004-the-contact-process.md",
+      "narrative": null,
+      "content": "The contact process is another interacting particle system with a biological interpretation.\nFor this process, we choose the local state space𝑆={0,1}. We interpret a site such that\n𝑋𝑡(𝑖)=1 asoccupiedby an organism, and a site such that𝑋 𝑡(𝑖)=0 asempty. Alternatively,\nthe contact process can be seen as a model for the spread of an infection. In this case, sites\nwith𝑋 𝑡(𝑖)=1 are calledinfectedand sites with𝑋 𝑡(𝑖)=0 are calledhealthy.\nFor each𝑖,𝑗∈Λ, we define abranching mapbra 𝑖𝑗 :{0,1} Λ→{0,1} Λ as\nbra𝑖𝑗(𝑥)(𝑘):=\n(\n𝑥(𝑖)∨𝑥(𝑗)if𝑘=𝑗,\n𝑥(𝑘)otherwise.\n(1.6)\nNote that this s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ising and Potts models",
+      "pageStart": 17,
+      "pageEnd": 20,
+      "target": "../sections/sec-005-ising-and-potts-models.md",
+      "narrative": null,
+      "content": "the point𝜆 c was proved only in 1990 [BG90], seventeen years after the introduction of the\nmodel in [CS73, Har74]. The best 4 rigorous upper bound on the constant from (1.10) is\n𝜆c(1)≤1.942 which is proved in [Lig95].\nKrone [Kro99] introduced atwo-stage contact process. In this model, the local state space\nis{0,1,2}where 0 represents an empty site, 1 a young organism, and 2 an adult organism. In\na branching event, an adult organism produces a young organism on an empty neighboring\nsite. In addition, young organisms can grow up. Both young and adults can die, the young\npossibly at a higher ra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Phase transitions",
+      "pageStart": 20,
+      "pageEnd": 22,
+      "target": "../sections/sec-006-phase-transitions.md",
+      "narrative": null,
+      "content": "Figures 1.4 and 1.6 are examples of a phenomenon that is often observed in interacting\nparticle systems. As a parameter governing the dynamics crosses a particular value, the\nsystem goes through an abrupt change in behavior. This is called aphase transitionand\nthe value of the parameter is called thepoint of the phase transitionor, in the mathematical\nliterature,critical point. As we will see in a moment, in the physics literature, the term critical\npoint has a more restricted meaning. The term “phase transition” of course also describes the\nbehavior that certain materials change from a gas, f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Variations on the voter model",
+      "pageStart": 22,
+      "pageEnd": 25,
+      "target": "../sections/sec-007-variations-on-the-voter-model.md",
+      "narrative": null,
+      "content": "Apart from the models discussed so far, lots of other interacting particle systems have been\nintroduced and studied in the literature to model a plethora of phenomena. Some of these\nbehave very similarly to the models we have already seen (and even appear to have the same\ncritical exponents), while others are completely different. In this and the next sections, we\ntake a brief look at some of these models to get an impression of the possibilities.\nThebiased voter modelwithbias𝑠≥0 is the interacting particle system with state space\n{0,1} Z𝑑\nand generator (compare (1.5))\n𝐺bias𝑓(𝑥):= 1\n|N0|",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The exclusion process",
+      "pageStart": 25,
+      "pageEnd": 26,
+      "target": "../sections/sec-008-the-exclusion-process.md",
+      "narrative": null,
+      "content": "the model behaves essentially as a voter model, with clusters growing in time, but for small\nvalues of𝛼(which represent strong rebellious behavior), the cluster size tends to a finite\nlimit. The latter statement has been rigorously proved, but proving voter-like behavior for𝛼\nsufficiently close to one is an open problem.\n1.7 The exclusion process\nThe exclusion process is a model for traffic or other forms of transport. The local state space\nis𝑆={0,1}. Sites𝑖∈Λwith𝑥(𝑖)=1 are interpreted as beingoccupiedby a particle. Sites\nwith𝑥(𝑖)=0 areempty. For each𝑖,𝑗∈Λwith𝑖≠𝑗, we define anasymm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Branching and coalescing particles",
+      "pageStart": 26,
+      "pageEnd": 28,
+      "target": "../sections/sec-009-branching-and-coalescing-particles.md",
+      "narrative": null,
+      "content": "For each𝑖,𝑗∈Z 𝑑, we define acoalescing random walk maprw 𝑖𝑗 :{0,1} Z𝑑\n→{0,1} Z𝑑\nby\nrw𝑖𝑗(𝑥)(𝑘):=\n \n\n0 if𝑘=𝑖,\n𝑥(𝑖)∨𝑥(𝑗)if𝑘=𝑗,\n𝑥(𝑘)otherwise.\n(1.24)\nApplyingrw 𝑖𝑗 to a configuration𝑥has the effect that if the site𝑖is occupied by a particle,\nthen this particle jumps to the site𝑗. If there is already a particle at𝑗, then the two particles\ncoalesce.\nThe interacting particle system with generator\n𝐺rw𝑓(𝑥)= 1\n|N0|\n∑︁\n(𝑖,𝑗)∈E 𝑑\n\b\n𝑓 \u0000rw𝑖𝑗(𝑥)\u0001−𝑓 \u0000𝑥\u0001\t\n(𝑥∈{0,1} Z𝑑\n)(1.25)\ndescribes a system of coalescing random walks, where each particle jumps with rate 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Periodic behavior",
+      "pageStart": 28,
+      "pageEnd": 32,
+      "target": "../sections/sec-010-periodic-behavior.md",
+      "narrative": null,
+      "content": "The previous sections served to give a short introduction to some of the main lines of research\nin interacting particle systems and to showcase how much is known. By contrast, the present\nsection is about a subject that is certainly not, at present, a main line of research and mainly\nserves to demonstrate how much there still is that we know very little about.\nAn invariant law of an interacting particle system is a probability distribution on the\n1.9 Periodic behavior19\nspace\ntime\n0 50 100 150 200\n0\n100\n200\n300\n400\nFigure 1.12A system with branching and killing.\nspace𝑆 Λ of all possible confi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Continuous-time Markov chains",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/sec-011-continuous-time-markov-chains.md",
+      "narrative": null,
+      "content": "Continuous-time Markov chains",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Finite state space",
+      "pageStart": 32,
+      "pageEnd": 37,
+      "target": "../sections/sec-012-finite-state-space.md",
+      "narrative": null,
+      "content": "Let𝑆be any finite set. A (real) matrix indexed by𝑆is a collection of real constants𝐴=\n(𝐴(𝑥,𝑦)) 𝑥,𝑦∈𝑆 . We calculate with such matrices in the same way as with normal square\nmatrices. Thus, the product𝐴𝐵of two matrices is defined as\n(𝐴𝐵)(𝑥,𝑧):=\n∑︁\n𝑦∈𝑆\n𝐴(𝑥,𝑦)𝐵(𝑦,𝑧) (𝑥,𝑧∈𝑆).\nWe let 1 denote the identity matrix which has 1(𝑥,𝑦)=1 if𝑥=𝑦and=0 if𝑥≠𝑦. We\nwill sometimes denote this as 1(𝑥,𝑦)=1 {𝑥=𝑦} , where quite generally we let 1{...} denote the\nindicator of the event{...}, that is, this is one if the conditions inside{...}are satisfied and\nzero otherwise. We defin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The embedded Markov chain",
+      "pageStart": 37,
+      "pageEnd": 38,
+      "target": "../sections/sec-013-the-embedded-markov-chain.md",
+      "narrative": null,
+      "content": "2.2 The embedded Markov chain\nContinuous-time Markov processes with countable state space (also known as continuous-\ntime Markov chains) can in many ways be treated in the same way as those with a finite\nstate space, but there are some complications. The first complication one has to deal with is\nthat such processes may explode. The second complication is that their long-time behavior\nis more complicated than in the finite case: they may fail to have invariant laws, or have\ninvariant (in particular reversible) measures that are infinite. For this reason, they need to be\ndistinguished into posi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generator construction",
+      "pageStart": 38,
+      "pageEnd": 41,
+      "target": "../sections/sec-014-generator-construction.md",
+      "narrative": null,
+      "content": "Let𝐺be the generator of a continuous-time Markov chain with countable state space\n𝑆. Generalizing our earlier definition to countable state spaces, we call the collection of\nsubprobability kernels(𝑃 𝑡)𝑡≥0 defined in (2.12) theMarkov semigroupwith generator𝐺. In\nthis section we make a more direct link between(𝑃 𝑡)𝑡≥0 and𝐺.\nWe calculate with infinite matrices as in the finite case. We observe that if𝑓:𝑆→Ris\nnonnegative, then all terms in the infinite sum𝐺𝑓(𝑥):= ˝\n𝑦∈𝑆 𝐺(𝑥,𝑦)𝑓(𝑦)except one are\nnonnegative so\n𝐺𝑓:𝑆→(−∞,∞]is well-defined for all𝑓:𝑆→[0,∞).(2.13)\nLet𝑢:𝑆×[0,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lyapunov functions",
+      "pageStart": 41,
+      "pageEnd": 43,
+      "target": "../sections/sec-015-lyapunov-functions.md",
+      "narrative": null,
+      "content": "We claim that𝑢(𝑛)\n𝑡 (𝑥)≤𝑢 𝑡(𝑥)(𝑛≥0, 𝑡≥0). The proof is by induction. Clearly𝑢 (0)\n𝑡 (𝑥)=\n0≤𝑢 𝑡(𝑥)(𝑡≥0). Assuming that the statement holds for𝑛, we have\n𝑢𝑡(𝑥)≥𝑢 0(𝑥)e−𝑐(𝑥)𝑡 +\n∫ 𝑡\n0\nd𝑠e−𝑐(𝑥)𝑠 ∑︁\n𝑦:𝑦≠𝑥\n𝐺(𝑥,𝑦)𝑢 𝑡−𝑠(𝑦)\n≥𝑢 0(𝑥)e−𝑐(𝑥)𝑡 +\n∫ 𝑡\n0\nd𝑠e−𝑐(𝑥)𝑠 ∑︁\n𝑦:𝑦≠𝑥\n𝐺(𝑥,𝑦)𝑢 (𝑛)\n𝑡−𝑠(𝑦)=𝑢 (𝑛+1)\n𝑡 (𝑥).\nLetting𝑛→∞we obtain𝑢 𝑡(𝑥)≥𝑃 𝑡(𝑥).\nProof of Theorem 2.7By Lemmas 2.8 and 2.9,𝑢solves the Kolmogorov backward equation\n(2.14) with initial condition𝑓. If𝑢 ′ is another solution, then Lemma 2.10 implies that𝑢≤𝑢 ′,\nshowing that𝑢is minim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson point sets",
+      "pageStart": 43,
+      "pageEnd": 46,
+      "target": "../sections/sec-016-poisson-point-sets.md",
+      "narrative": null,
+      "content": "We let(𝑋 𝑥\n𝑡)𝑡≥0 and(𝑋 𝑥,𝐶\n𝑡 )𝑡≥0 denote the continuous-time Markov chains with generators𝐺\nand𝐺 𝐶 respectively. It follows from the construction of these processes in terms of their\nembedded Markov chains that we can naturally couple these processes such that\n𝑋𝑥\n𝑡 =𝑋 𝑥,𝐶\n𝑡 ∀𝑡≤𝜏 𝐶 :=inf\n\b\n𝑡≥0 :𝑋 𝑥\n𝑡 ∉𝑆 𝐶\n\t\n.\nIn fact, we then have\n𝑋𝑥,𝐶\n𝑡 =𝑋 𝑥\n𝑡∧𝜏𝐶 (𝑡≥0),\nthat is,(𝑋 𝑥,𝐶\n𝑡 )𝑡≥0 corresponds to the process(𝑋 𝑥\n𝑡)𝑡≥0 stopped as soon as it leaves𝑆𝐶.\nLet𝜏denote the explosion time of(𝑋 𝑥\n𝑡)𝑡≥0 . Lemma 2.14 and assumption (i) of the theorem\nimply tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson construction of Markov processes",
+      "pageStart": 46,
+      "pageEnd": 51,
+      "target": "../sections/sec-017-poisson-construction-of-markov-processes.md",
+      "narrative": null,
+      "content": "In the present section we will show how a continuous-time Markov chain with countable state\nspace𝑆can be constructed by applying certain maps𝑚:𝑆→𝑆at the times of a Poisson\npoint process. We start with the following observation.\nLemma 2.21(Random mapping representation)Let𝑆be a countable set, letGbe a\ncountable collection of maps𝑚:𝑆→𝑆, and let(𝑟 𝑚)𝑚∈G be nonnegative real numbers such\nthat\n𝑐(𝑥):=\n∑︁\n𝑚:𝑚(𝑥)≠𝑥\n𝑟𝑚<∞for all𝑥∈𝑆.(2.20)\n2.6 Poisson construction of Markov processes37\nThen there exists a generator𝐺of a continuous-time Markov chain with state space𝑆such\nthat\n𝐺𝑓(𝑥",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "An example: ASEP",
+      "pageStart": 51,
+      "pageEnd": 54,
+      "target": "../sections/sec-018-an-example-asep.md",
+      "narrative": null,
+      "content": "difference is that this time, we will apply the maps associated with elements of𝜔in the\nreverse order. By definition, we say that a random function𝑋:(∞,𝑢] →𝑆 ∞ solves the\nevolution equation\n𝑋𝑡− =𝔪 𝜔\n𝑡(𝑋𝑡) (𝑡≤𝑢)(2.27)\nif\n(i) lim 𝑟↓𝑡 𝑋𝑟 =𝑋 𝑡(𝑡 <𝑢)and lim 𝑟↑𝑡 𝑋𝑟 =:𝑋 𝑡− exists(𝑡≤𝑢),\n(ii)𝑋 𝑡− =∞for all𝑡≤𝜏:=sup{𝑡≤𝑢:𝑋 𝑡 =∞},\nand (2.27) holds. Note that we allow for the case that(𝑚,𝑢)∈𝜔for some𝑚∈Gand in\nthis case it is possible that𝑋 𝑢− ≠𝑋 𝑢. This is a difference with solutions of (2.23) which\nnever make a jump at the initial time𝑠. Because we work “backwa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Local maps",
+      "pageStart": 54,
+      "pageEnd": 58,
+      "target": "../sections/sec-019-local-maps.md",
+      "narrative": null,
+      "content": "In this section we return to the general set-up of Section 1.1. Thus,𝑆is a finite set, called\nthelocal state space,Λis a countable set, called thelattice, and𝑆 Λ denotes the Cartesian\nproduct ofΛcopies of𝑆, that is, this is the space of all functions𝑥:Λ→𝑆. The interacting\nparticle systems we are interested in are Markov processes with state space𝑆Λ and generator\n2.8 Local maps45\n𝐺of the form (1.1), that is,\n𝐺𝑓(𝑥)=\n∑︁\n𝑚∈G\n𝑟𝑚\n\b\n𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001\t\n,\nwereGis a set whose elements are maps𝑚:𝑆 Λ→𝑆 Λ and(𝑟 𝑚)𝑚∈G are nonnegative rates.\nIf the latticeΛis finite, then so is𝑆 Λ and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Systems of finitely many particles",
+      "pageStart": 58,
+      "pageEnd": 62,
+      "target": "../sections/sec-020-systems-of-finitely-many-particles.md",
+      "narrative": null,
+      "content": "Throughout this section we assume that𝑆is a finite set containing a special element that we\ndenote by 0. For𝑥∈𝑆 Λ we introduce the notation\n|𝑥|:=\n\n{𝑖∈Λ:𝑥(𝑖)≠0}\n\n (𝑥∈𝑆 Λ)\nand we write\nS(Λ):=𝑆 Λ andS fin(Λ):=\n\b\n𝑥∈S(Λ):|𝑥|<∞\n\t\n.\nIt is easy to see thatS fin(Λ)is countable. We let 0 ∈S(Λ)denote the configuration that is\nidentically zero, that is, this is the constant function defined as 0(𝑖):=0(𝑖∈Λ). We will be\ninterested in local maps𝑚:S(Λ)→S(Λ)that satisfy\n𝑚(0)=0 .(2.39)\nAlmost all the examples of local maps mentioned in the previous section satisfy (2.39).\nIndeed, this holds for",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The mean-field limit",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/sec-021-the-mean-field-limit.md",
+      "narrative": null,
+      "content": "The mean-field limit",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Processes on the complete graph",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/sec-022-processes-on-the-complete-graph.md",
+      "narrative": null,
+      "content": "In Chapter 1, we have made acquaintances with a number of interacting particle systems.\nWhile some properties of these systems turn out easy to prove, other seemingly elementary\nquestions can sometimes be remarkably difficult. A few examples of such hard problems have\nbeen mentioned in Chapter 1. In view of this, interacting particle systems are being studied\nby a range of different methods, from straightforward numerical simulations as we have seen\nin Chapter 1, to nonrigorous renormalization group techniques and rigorous mathematical\nmethods. All these approaches complement each other. In ad",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The mean-field limit of the Ising model",
+      "pageStart": 62,
+      "pageEnd": 65,
+      "target": "../sections/sec-023-the-mean-field-limit-of-the-ising-model.md",
+      "narrative": null,
+      "content": "In this section we study the mean-field Ising model, also known as theCurie–Weiss model,\nwith Glauber dynamics. We recall from formulas (1.11) and (1.12) in Chapter 1 that the\nIsing model is an interacting particle system with local state space𝑆={−1,+1}, where each\nsite𝑖updates its spin value𝑥(𝑖)∈{−1,+1}at rate one. When a spin value is updated, the\nprobability that the new value is+1 respectively−1 is proportional to𝑒 𝛽𝑁𝑥,𝑖(+1) respectively\n𝑒𝛽𝑁𝑥,𝑖(−1) , where𝑁 𝑥,𝑖(𝜎):= ˝\n𝑗∈N𝑖 1{𝑥(𝑗)=𝜎} denotes the number of neighboring sites that\nhave the spin value𝜎.\n52\n3.2 The mean-f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Analysis of the mean-field model",
+      "pageStart": 65,
+      "pageEnd": 67,
+      "target": "../sections/sec-024-analysis-of-the-mean-field-model.md",
+      "narrative": null,
+      "content": "we expect( 𝑋𝑡)𝑡≥0 to converge in distribution, as𝑁→∞, to a solution of the differential\nequation\n𝜕\n𝜕𝑡𝑋𝑡 =𝑔 𝛽(𝑋𝑡) (𝑡≥0).(3.4)\n3.3 Analysis of the mean-field model\nAssuming the correctness of (3.4) for the moment, we can study the behavior of the mean-\nfield Ising model 𝑋in the limit that we first send𝑁→∞, and then𝑡→∞. A simple\nanalysis of the function𝑔 𝛽 (see Figure 3.2) reveals that the differential equation (3.4) has a\nsingle fixed point for𝛽≤2, and three fixed points for𝛽 >2. Here, with afixed pointof the\ndifferential equation, we mean a point𝑧such that 𝑥0=𝑧implies 𝑥",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Functions of Markov processes",
+      "pageStart": 67,
+      "pageEnd": 71,
+      "target": "../sections/sec-025-functions-of-markov-processes.md",
+      "narrative": null,
+      "content": "𝑡\n𝑋 𝑡\n5000 10,000 15,000 20,000\n-1\n-0.5\n0\n0.5\n1\nFigure 3.4Metastable behavior of a mean-field Ising model with𝑁=50 and\n𝛽=3. Note the different time scale compared to Figure 3.1.\nIn Figure 3.4, we have plotted the time evolution of a mean-field Ising model𝑋on a lattice\nwith𝑁=50 sites, for a value of𝛽above the critical point (concretely𝛽=3, which lies\nabove𝛽 c=2). Although the average of 𝑋in the long run is 0, we see that the process spends\nmost of its time around the values𝑥 upp and−𝑥 upp, with rare transitions between the two. This\nsort of behavior is calledmetastable behavior.\nTh",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The mean-field contact process",
+      "pageStart": 71,
+      "pageEnd": 73,
+      "target": "../sections/sec-026-the-mean-field-contact-process.md",
+      "narrative": null,
+      "content": "Then [DN08, Thm 4.1] tells us that\nP\n\u0002\nsup\n𝑡∈[0,𝑇]\n|𝑓(𝑋 𝑡)−𝑦 𝑡|>𝜀\n\u0003\n≤4𝐾𝑇𝛿 −2+P \u0000Ωc\n0∪Ω c\n1∪Ω c\n𝐾,2\n\u0001.(3.20)\nOur assumption that𝑓 𝑁(𝑋𝑁\n0)→𝑦 0 in probability implies thatP(Ω c\n0)→0 as𝑁→∞. Set\n𝐴𝑁 :=sup\n𝑥∈𝑆𝑁\n𝛼𝑁(𝑥)and𝐵 𝑁 :=sup\n𝑥∈𝑆𝑁\n\n𝛽𝑁(𝑥)−𝑏 \u0000𝑓𝑁(𝑥)\u0001\n\nThen𝐴 𝑁→0 by (3.18) and𝐵 𝑁→0 by (3.16). Since\n∫ 𝑇\n0\n|𝛽(𝑋 𝑡)−𝑏 \u0000𝑓(𝑋 𝑡)\u0001|d𝑡≤𝐵 𝑁𝑇≤𝛿\nfor𝑁sufficiently large, we see thatP(Ω c\n1)=0 for𝑁sufficiently large. Also, since\n∫ 𝑇\n0\n𝛼(𝑋𝑡)d𝑡≤𝐴 𝑁𝑇,\nwe see thatP(Ω c\n𝐴𝑁,2)=0 for all𝑁. Inserting𝐾=𝐴 𝑁 in (3.20), we see that the right-hand\nside tends to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The mean-field voter model",
+      "pageStart": 73,
+      "pageEnd": 75,
+      "target": "../sections/sec-027-the-mean-field-voter-model.md",
+      "narrative": null,
+      "content": "𝜆\n𝑥\n1 2 3 4 5\n0\n0.2\n0.4\n0.6\n0.8\n1\n𝑥upp (𝜆)\nFigure 3.6Mean-field analysis of the contact process.\nLetting𝑥upp(𝜆):=0∨(1−𝜆 −1)denote the stable fixed point, we see that the mean-field\ncontact process exhibits a second-order phase transition at the critical point𝜆 c=1. Since\n𝑥upp(𝜆)∝(𝜆−𝜆 c)as𝜆↓𝜆 c,\nthe associated critical exponent is𝑐=1, in line with what we know for contact processes in\ndimensions𝑑≥4 (see the discussion in Section 1.5).\n3.6 The mean-field voter model\nRecall the definition of the generator of the voter model from (1.5). For simplicity, we will\nonly consider the two",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exercises",
+      "pageStart": 75,
+      "pageEnd": 77,
+      "target": "../sections/sec-028-exercises.md",
+      "narrative": null,
+      "content": "calculated. Solutions to this SDE areWright–Fisher diffusions, that is, Markov processes\nwith continuous sample paths and generator\n𝐺𝑓( 𝑥)= 𝑥(1− 𝑥) 𝜕2\n𝜕𝑥2 𝑓(𝑥).(3.26)\nThese calculations can be made rigorous using methods from the theory of convergence of\nMarkov processes; see, for example, the book [EK86]. See Figure 3.7 for a simulation of the\nprocess𝑋when𝑋has the generator in (3.25) and𝑁=100.\n3.7 Exercises\nExercise 3.3Do a mean-field analysis of the process with generator\n𝐺𝑓(𝑥)=𝑏|Λ| −2\n∑︁\n𝑖𝑖′𝑗\n\b\n𝑓 \u0000coop𝑖𝑖′𝑗𝑥\u0001−𝑓 \u0000𝑥\u0001\t\n+\n∑︁\n𝑖\n\b\n𝑓 \u0000death𝑖𝑥\u0001−𝑓 \u0000𝑥\u0001\t\n,\nwhere the map",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Construction and ergodicity",
+      "pageStart": 77,
+      "pageEnd": 77,
+      "target": "../sections/sec-029-construction-and-ergodicity.md",
+      "narrative": null,
+      "content": "Construction and ergodicity",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 77,
+      "pageEnd": 78,
+      "target": "../sections/sec-030-introduction.md",
+      "narrative": null,
+      "content": "Throughout this chapter,𝑆is a finite set called thelocal state space,Λis a countable set\ncalled thelattice,Gis a countable collection of continuous maps𝑚:𝑆 Λ→𝑆 Λ, and(𝑟 𝑚)𝑚∈G\nare nonnegative rates. Our aim is to construct a Markov process with state space𝑆 Λ and\nformal generator of the form\n𝐺𝑓(𝑥)=\n∑︁\n𝑚∈G\n𝑟𝑚\n\b\n𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001\t\n(𝑥∈𝑆 Λ).(4.1)\nWe will usually be interested in the case that all𝑚∈Gare local maps, that is, the setD(𝑚)\nof lattice points whose values can be changed by𝑚as defined in Section 2.8 is finite, but our\nproofs do not need the finiteness ofD(𝑚). Under t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Feller processes",
+      "pageStart": 78,
+      "pageEnd": 86,
+      "target": "../sections/sec-031-feller-processes.md",
+      "narrative": null,
+      "content": "In Section 2.1, we showed how the semigroup of a Markov process on a finite state space can\nbe characterized in terms of its generator and in Section 2.3 we generalized this to countable\nstate spaces. In the present section, we will treat a class of Markov processes with compact\nmetrizable state spaces. The basic assumption we will make is that the transition probabilities\n(𝑃𝑡)𝑡≥0 are continuous, which means that we will be discussingFeller processes. We will\nlater apply the theory of Feller processes to state spaces of the form𝑆 Λ equipped with the\nproduct topology, which are compact by T",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson construction",
+      "pageStart": 86,
+      "pageEnd": 93,
+      "target": "../sections/sec-032-poisson-construction.md",
+      "narrative": null,
+      "content": "We briefly recall the set-up introduced in Section 4.1.𝑆is a finite set, called thelocal state\nspace, andΛis a countable set, called thelattice. We equip the product space𝑆 Λ with the\nproduct topology, making it into a compact metrizable space. Elements of𝑆 Λ are denoted\n𝑥=(𝑥(𝑖)) 𝑖∈Λ . We fix a countable setGwhose elements are continuous maps𝑚:𝑆 Λ→𝑆 Λ\nas well as nonnegative rates(𝑟 𝑚)𝑚∈G . Our aim is to construct a Markov process with formal\ngenerator of the form (4.1), that is,\n𝐺𝑓(𝑥)=\n∑︁\n𝑚∈G\n𝑟𝑚\n\b\n𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001\t\n(𝑥∈𝑆 Λ).\nOur approach is very similar to the Poisson c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Finite approximation and perturbations",
+      "pageStart": 93,
+      "pageEnd": 97,
+      "target": "../sections/sec-033-finite-approximation-and-perturbations.md",
+      "narrative": null,
+      "content": "thatX 0,𝑡𝑛(𝑥𝑛)(𝑖)converges toX 0,𝑡(𝑥)(𝑖)for each𝑖∈Λ. Since𝑡is deterministic, by (4.21)\nthere a.s. exists an𝜀>0 such that\n𝑖∉D(𝑚) ∀(𝑚,𝑟)∈𝜔with𝑡−𝜀<𝑟 <𝑡+𝜀.\nIt follows thatX 0,𝑡𝑛[𝑖]=X 0,𝑡[𝑖]for all𝑛large enough such that𝑡−𝜀 < 𝑡 𝑛 < 𝑡+𝜀. Since\n𝑥𝑛→𝑥, Lemma 4.20 now tells us thatX 0,𝑡(𝑥𝑛)(𝑖)=X 0,𝑡(𝑥)(𝑖)for all𝑛large enough.\nProof of Theorem 4.18By Lemma 4.19, almost surely, for each𝑠∈Rand𝑥∈𝑆 Λ, the\nevolution equation (4.10) has a unique solution(𝑋 𝑠,𝑥\n𝑡 )𝑡≥𝑠 with initial state𝑋 𝑠,𝑥\n𝑠 =𝑥, which\nallows us to define random maps(X𝑠,𝑡)𝑠≤𝑡 satisf",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generator construction",
+      "pageStart": 97,
+      "pageEnd": 104,
+      "target": "../sections/sec-034-generator-construction.md",
+      "narrative": null,
+      "content": "in (4.32) is contained inZ 𝑠,𝑡(𝐴). The basic observation we need is that for each𝑚∈Gand\n𝑥,𝑦∈𝑆 Λ such that{𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)}is finite\n\b\n𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)\n\t\n⊂𝐴implies\n\b\n𝑖∈Λ:𝑚(𝑥)(𝑖)≠𝑚(𝑦)(𝑖)\n\t\n⊂𝑚(𝐴).\nUsing this, we see that for each𝑥,𝑦∈𝑆 Λ such that{𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)}is finite, for each\n𝑠≤𝑢, and for each finite𝜔 𝑛⊂𝜔,\n\b\n𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)\n\t\n⊂𝐴implies\n\b\n𝑖∈Λ:X 𝜔𝑛\n𝑠,𝑢(𝑥)(𝑖)≠X 𝜔𝑛\n𝑠,𝑢(𝑦)(𝑖)\n\t\n⊂Z 𝜔𝑛\n𝑠,𝑢(𝐴).\nThe claim now follows by letting𝜔𝑛↑𝜔, using Lemma 4.22 and Proposition 4.23.\n4.5 Generator construction\nAlthough Theorem 4.14 gives us an explicit wa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ergodicity",
+      "pageStart": 104,
+      "pageEnd": 107,
+      "target": "../sections/sec-035-ergodicity.md",
+      "narrative": null,
+      "content": "backward in time process is no longer countable if𝑆is not finite and, as explained above\nExercise 4.15, solutions to the evolution equation (4.10) may no longer be unique if𝑆is\nallowed to be a general compact metrizable space. With some extra work, these difficulties\ncan presumably be overcome (for example by requiring that solutions to (4.10) are cadlag\nwith respect to the discrete topology on𝑆) but for simplicity we restrict ourselves to finite\nlocal state spaces. Non-compact local state spaces are more tricky, see [Lig85, Chapter IX].\nAn alternative treatment of non-compact local state s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Application to the Ising model",
+      "pageStart": 107,
+      "pageEnd": 110,
+      "target": "../sections/sec-036-application-to-the-ising-model.md",
+      "narrative": null,
+      "content": "that the constant𝐾 ↓ from (4.16) is negative. For [Lig85, Thm I.4.1], one needs to express\nthe generator in a convenient way in terms of local transition kernels. For certain problems,\nthe latter approach is more natural and [Lig85, Thm I.4.1] yields sharper estimates for the\nregime where ergodicity holds.\n4.7 Application to the Ising model\nThe Ising model with Glauber dynamics has been introduced in Section 1.4. So far, we have\nnot shown how to represent the generator of this interacting particle system in terms of local\nmaps. In the present section, we will fill this gap. We willl only cons",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Further results",
+      "pageStart": 110,
+      "pageEnd": 114,
+      "target": "../sections/sec-037-further-results.md",
+      "narrative": null,
+      "content": "In the present section we collect a number of technical results of a general nature that will be\nneeded in later chapters. On a first reading, readers are advised to skip the present section and\nrefer back to specific results when the need arises. The only result of the present section that\nis perhaps of some intrinsic value is Theorem 4.43 which together with Corollary 4.44 below\nimplies that the transition probabilities of interacting particle systems on infinite lattices can\nbe approximated by those on finite lattices, something that we have been using implicitly\nwhen doing simulations. An",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Monotonicity",
+      "pageStart": 114,
+      "pageEnd": 114,
+      "target": "../sections/sec-038-monotonicity.md",
+      "narrative": null,
+      "content": "Monotonicity",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The stochastic order",
+      "pageStart": 114,
+      "pageEnd": 116,
+      "target": "../sections/sec-039-the-stochastic-order.md",
+      "narrative": null,
+      "content": "If the local state space𝑆of an interacting particle system is partially ordered, then we equip\nthe product space𝑆 Λ with theproduct order\n𝑥≤𝑦iff𝑥(𝑖)≤𝑦(𝑖)∀𝑖∈Λ.\nMany well-known interacting particle systems use the local state space𝑆={0,1}, which is\nof course equipped with a natural order 0≤1. Often, it is often useful to prove comparison\nresults, that say that two interacting particle systems𝑋and𝑌can be coupled in such a way\nthat𝑋 𝑡≤𝑌𝑡 for all𝑡≥0. Here𝑋and𝑌may be different systems, started in the same initial\nstate, or also two copies of the same interacting particle system, s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Monotone interacting particle systems",
+      "pageStart": 116,
+      "pageEnd": 119,
+      "target": "../sections/sec-040-monotone-interacting-particle-systems.md",
+      "narrative": null,
+      "content": "In this section we specialize to spaces of the form𝑆Λ where𝑆is a finite partially ordered set\nandΛis countable. In particular, sinceΛcan be a set with only one element, this includes\narbitrary finite partially ordered sets. We equip𝑆 Λ with the product topology and product\npartial order. We start with a simple observation.\nLemma 5.5(Compatibility of the product order)Let𝑆be a finite partially ordered set and\nletΛbe countable. Then the product partial order on𝑆 Λ is compatible with the product\ntopology on𝑆 Λ .\nProofAssume that𝑥 𝑛,𝑦 𝑛,𝑥,𝑦∈𝑆 Λ satisfy𝑥 𝑛≤𝑦 𝑛 for all𝑛and𝑥 𝑛→𝑥a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Positive correlations",
+      "pageStart": 119,
+      "pageEnd": 120,
+      "target": "../sections/sec-041-positive-correlations.md",
+      "narrative": null,
+      "content": "•The antiferromagnetic Ising model with Glauber dynamics.\n•The Neuhauser–Pacala model from (1.18) for small values of𝛼.\n•Systems of annihilating random walks.\n•The biased annihilating branching process of (1.29).\n5.3 Positive correlations\nIn this section, we study positive correlations. Positive correlations play an important role\nin many more involved arguments but unfortunately we will not see an example of this so\nreaders may skip the present section at an initial reading. Let𝑆be a finite partially ordered\nset and letΛbe countable. A probability measure𝜇on𝑆 Λ haspositive correlationsif",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The upper and lower invariant laws",
+      "pageStart": 120,
+      "pageEnd": 123,
+      "target": "../sections/sec-042-the-upper-and-lower-invariant-laws.md",
+      "narrative": null,
+      "content": "In the present section, we assume that the local state space is𝑆={0,1}, which covers all\nexamples of monotone interacting particle systems mentioned in Section 5.2. We will use\nthe phrase “an interacting particle system with state space{0,1} Λ” as a shorthand for any\ninteracting particle that can be constructed from a graphical representation with rates that\nsatisfy (4.11) or possibly the weaker conditions from Theorem 4.18. We use the symbols 0\nand 1 to denote the states in𝑆Λ that are identically 0 or 1, respectively. Below,𝛿0 denotes the\ndelta measure at the configuration that is identica",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The contact process",
+      "pageStart": 123,
+      "pageEnd": 125,
+      "target": "../sections/sec-043-the-contact-process.md",
+      "narrative": null,
+      "content": "where(𝑝(𝜇)) 𝜇∈Ie are nonnegative constants, summing up to one. In view of this, we are\nnaturally interested in finding all extremal invariant laws of a given interacting particle\nsystem.\nLemma 5.17(The lower and upper invariant law are extremal)Let𝑋be a monotone\ninteracting particle system with state space{0,1} Λ and lower and upper invariant laws𝜈\nand𝜈. Then𝜈 and𝜈are extremal invariant laws of𝑋.\nProofBy symmetry, it suffices to prove the statement for 𝜈. Imagine that\n𝜈=𝑝𝜈 1+(1−𝑝)𝜈 2 for some 0< 𝑝 <1, 𝜈 1,𝜈 2∈I.\nBy Theorem 5.13, for each𝑓∈𝐵 +({0,1} Λ), one has𝜈 1𝑓≤ 𝜈𝑓an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other examples",
+      "pageStart": 125,
+      "pageEnd": 126,
+      "target": "../sections/sec-044-other-examples.md",
+      "narrative": null,
+      "content": "intensity measure𝜌 𝜆 given by\n𝜌𝜆({bra𝑖𝑗}×[𝑠,𝑡]):=𝜆𝑝(𝑖,𝑗)(𝑡−𝑠),\n𝜌𝜆({death𝑖}×[𝑠,𝑡]):=(𝑡−𝑠),\n)\n(𝑖,𝑗∈Λ, 𝑠≤𝑡).\nLikewise,𝑋 ′ can be constructed from a Poisson point set𝜔 ′ with intensity𝜌 𝜆′. We claim\nthat we can couple𝜔and𝜔 ′ in such a way that the latter has more branching maps, and the\nsame death maps as𝜔. This can be done as follows. Let𝜔′′ be a Poisson point set onG×R,\nindependent of𝜔, with intensity measure𝜌 ′′ :=𝜌 𝜆′−𝜌 𝜆, that is,\n𝜌′′({bra𝑖𝑗}×[𝑠,𝑡]):=(𝜆 ′−𝜆)𝑝(𝑖,𝑗)(𝑡−𝑠),\n𝜌′′({death𝑖}×[𝑠,𝑡]):=0,\n)\n(𝑖,𝑗∈Λ, 𝑠≤𝑡).\nSince the sum of two inde",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exercises",
+      "pageStart": 126,
+      "pageEnd": 129,
+      "target": "../sections/sec-045-exercises.md",
+      "narrative": null,
+      "content": "Exercise 5.22Give an example of two probability measures𝜇,𝜈on a set of the form{0,1} Λ\nthat satisfy ∫\n𝜇(d𝑥)𝑥(𝑖)≤\n∫\n𝜈(d𝑥)𝑥(𝑖) (𝑖∈Λ),\nbut that arenotstochastically ordered as𝜇≤𝜈.\n5.7 Exercises117\nExercise 5.23Let(𝑋 𝜆\n𝑡)𝑡≥0 denote the contact process with infection rate𝜆(and death rate\none), started in𝑋 𝜆\n0 =1. Apply Corollary 4.44 to prove that for each fixed𝑡≥0, the function\n𝜃𝑡(𝜆):=P[X 𝜆\n0,𝑡(1)(𝑖)=1](5.9)\ndepends continuously on𝜆. Use this to conclude that the function𝜃(𝜆)from (5.8) is right-\ncontinuous.Hint:Use that the decreasing limit of continuous functions is",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Duality",
+      "pageStart": 129,
+      "pageEnd": 129,
+      "target": "../sections/sec-046-duality.md",
+      "narrative": null,
+      "content": "Duality",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Basic definitions",
+      "pageStart": 129,
+      "pageEnd": 131,
+      "target": "../sections/sec-047-basic-definitions.md",
+      "narrative": null,
+      "content": "Let𝑆be a finite set, letΛbe countable, letGbe a collection of local maps𝑚:𝑆 Λ→𝑆 Λ,\nand let(𝑟 𝑚)𝑚∈G be nonnegative rates satisfying (4.11). Then Theorem 4.14 tells us how the\ninteracting particle system with generator\n𝐺𝑓(𝑥):=\n∑︁\n𝑚∈G\n𝑟𝑚\n\b\n𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001\t\n(𝑥∈𝑆 Λ).(6.1)\ncan be constructed from a graphical representation𝜔, which is a Poisson point set onG×R\nwith intensity as in (4.8). More precisely, in (4.12), we have seen how in terms of𝜔it is\npossible to define a stationary stochastic flow(X𝑠,𝑡)𝑠≤𝑡 with independent increments, so that\nif𝑠∈Rand𝑋 0 is an𝑆 Λ-valued ran",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Additive systems",
+      "pageStart": 131,
+      "pageEnd": 134,
+      "target": "../sections/sec-048-additive-systems.md",
+      "narrative": null,
+      "content": "mapped into itself under the backward stochastic flow(F𝑡,𝑠)𝑡≥𝑠 , and this then leads to a more\nuseful pathwise duality.\n6.2 Additive systems\nThere exists a useful duality theory for additive systems. We first discuss additive systems and\nthen in the next section discuss their duality. In line with notation introduced in Section 2.9,\nbut specialized to𝑆={0,1}, we set\nS(Λ):={0,1} Λ andS fin(Λ):=\n\b\n𝑥∈S(Λ):|𝑥|<∞\n\t\n,\nwhere\n|𝑥|:=\n∑︁\n𝑖∈Λ\n𝑥(𝑖) \u0000𝑥∈S(Λ) \u0001.\nWe equipS(Λ):={0,1} Λ with the product topology andSfin(Λ), which is countable, with the\ndiscrete topology. As we have done before, we le",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Additive duality",
+      "pageStart": 134,
+      "pageEnd": 140,
+      "target": "../sections/sec-049-additive-duality.md",
+      "narrative": null,
+      "content": "Recall the definition ofS fin(Λ)from the beginning of the previous section. For countable\nsetsΛ,Δ, we let\nCadd\n\u0000S(Λ),S(Δ) \u0001 andC add\n\u0000Sfin(Λ),S fin(Δ)\u0001\n6.3 Additive duality125\ndenote the space of continuous additive maps𝑚:S(Λ)→S(Δ)and the space of additive\nmaps𝑚:S fin(Λ)→S fin(Δ), respectively. SinceS fin(Λ)is equipped with the discrete topol-\nogy, the latter are automatically continuous. We define a function𝜓 add :S(Λ)×S(Λ)→\n{0,1}by\n𝜓add(𝑥,𝑦):=1 {𝑥∧𝑦≠0 }\n\u0000𝑥,𝑦∈S(Λ) \u0001,(6.13)\nwhere𝑥∧𝑦denotes the pointwise minimum of𝑥and𝑦and 0 denotes the all zero configuration.\nWe adopt the followi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cancellative systems and their duals",
+      "pageStart": 140,
+      "pageEnd": 146,
+      "target": "../sections/sec-050-cancellative-systems-and-their-duals.md",
+      "narrative": null,
+      "content": "Let⊕denote addition modulo two, that is,\n0⊕0 :=0,0⊕1 :=1,1⊕0 :=1,and 1⊕1 :=0.\nLetΛandΔbe countable sets. For𝑥,𝑦∈S(Λ), we define(𝑥⊕𝑦)(𝑖):=𝑥(𝑖)⊕𝑦(𝑖)(𝑖∈Λ)\nin a pointwise way. By definition, a map𝑚:S(Λ)→S(Δ)iscancellativeiff\n(i)𝑚(0)=0 ,\n(ii)𝑚(𝑥⊕𝑦)=𝑚(𝑥)⊕𝑚(𝑦) \u0000𝑥,𝑦∈S(Λ) \u0001.\nThe same definition applies to maps𝑚:S fin(Λ)→S fin(Δ), where in this case (ii) only needs\nto hold for𝑥,𝑦∈S fin(Λ). An interacting particle system is calledcancellativeif its generator\ncan be represented in cancellative local maps. Examples of cancellative maps are:\n•The voter mapvot 𝑖𝑗 defined in (1.4).\n•",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lloyd–Sudbury duality",
+      "pageStart": 146,
+      "pageEnd": 151,
+      "target": "../sections/sec-051-lloydsudbury-duality.md",
+      "narrative": null,
+      "content": "The additive systems duality function (6.13) and cancellative systems duality function (6.25)\nare not the only choices of𝜓that lead to useful dualities. There are two approaches to finding\nuseful duality functions: the pathwise approach, that aims to find dualities between stochastic\nflows in the sense of (6.5), and the algebraic approach, that only aims to prove distributional\nrelations of the form (6.7). There has been a lot of recent work on the algebraic approach,\nstarting with the paper [GK+09], linking dualities to representations of Lie algebras. For an\noverview of this work, we refer",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The contact-voter model",
+      "pageStart": 151,
+      "pageEnd": 153,
+      "target": "../sections/sec-052-the-contact-voter-model.md",
+      "narrative": null,
+      "content": "so we omit them here. They can be found in [Sud00, formula (9)], which is a simplification\nof [SL95, formula (21)].\nWe note that a generalization of Theorem 6.22 to directed graphs can be found in [Swa06,\nProp. 10].\n6.6 The contact-voter model\nAs we have already seen,𝜓 1 =1−𝜓 add and𝜓 2 =(−1) 𝜓canc correspond to additive and\ncancellative duality. It seems that for𝑟≠1,2, dualities of the form (6.46) are almost never 5\npathwise dualities. To give an example with𝑟≠1,2, consider an interacting particle system\non a (possibly infinite) graph(Λ,𝐸)whose dynamics are a mixture of contact process",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Invariant laws of the voter model",
+      "pageStart": 153,
+      "pageEnd": 156,
+      "target": "../sections/sec-053-invariant-laws-of-the-voter-model.md",
+      "narrative": null,
+      "content": "branching and coalescing random walks with generator as in (6.48), respectively. Let𝐾 𝑟\ndenote the thinning kernel defined in (6.43) with𝑝:=𝜆/(𝛼+𝜆). Then\n𝑃𝑡𝐾𝑝 =𝐾 𝑝𝑄𝑡 (𝑡≥0).(6.52)\nProofWe first prove the statement for finite graphs. Additive duality tells us that (i)𝐺covo𝜓1=\n𝜓1𝐺†\ncorw, and Proposition 6.23 tells us that (ii)𝐺 covo𝜓𝑝 =𝜓 𝑝𝐺†\ncovo. By Lemma 6.21, this\nimplies (iii)𝐺 covo𝐾𝑝 =𝐾 𝑝𝐺corw, which implies (6.52).\nTo also get the result for infinite graphs, we use approximation with finite graphs. In\nthis case, the argument is simpler than in the proof of Pro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-054",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Homogeneous invariant laws",
+      "pageStart": 156,
+      "pageEnd": 161,
+      "target": "../sections/sec-054-homogeneous-invariant-laws.md",
+      "narrative": null,
+      "content": "In the present section, we show how the self-duality of the contact process can be used to\nprove that for contact processes with some sort of translation invariant structure, the upper\ninvariant law is the limit law started from any nontrivial translation invariant initial law,\nand we will show that this in turn implies that the function𝜃(𝜆)from (5.8) is continuous\neverywhere, except possibly at the critical point. The methods of the present section are not\nrestricted to additive particle systems. Applications of the technique to cancellative systems\ncan be found in [BDD91, SS08, CP14] while",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-055",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Equality of critical points",
+      "pageStart": 161,
+      "pageEnd": 163,
+      "target": "../sections/sec-055-equality-of-critical-points.md",
+      "narrative": null,
+      "content": "Exercise 6.37Let(𝑋 𝑡)𝑡≥0 be a cancellative interacting particle system and let(𝑌𝑡)𝑡≥0 be it\ncancellative dual. Let𝜋 1/2 denote product measure with intensity1/2. Show that\nP𝜋1/2\n\u0002\n𝑋𝑡∈·\n\u0003\n=⇒\n𝑡→∞\n𝜈1/2,\nwhere𝜈 1/2 is an invariant law that is uniquely characterized by the relation\n∫\n𝜈1/2(d𝑥)1{|𝑥∧𝑦|is odd} = 1\n2P𝑦\u0002\n𝑌𝑡 ≠0∀𝑡≥0\n\u0003 \u0000𝑦∈S fin(Λ)\u0001.\nBecause of the similarity of this formula to the characterization of the upper invariant law\nof an additive interacting particle system in (6.60), the measure𝜈 1/2 is sometimes called the\nodd upper invariant law.\nExercise 6.38If we drop th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-056",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Oriented percolation",
+      "pageStart": 163,
+      "pageEnd": 163,
+      "target": "../sections/sec-056-oriented-percolation.md",
+      "narrative": null,
+      "content": "Oriented percolation",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-057",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 163,
+      "pageEnd": 164,
+      "target": "../sections/sec-057-introduction.md",
+      "narrative": null,
+      "content": "Although we have seen phase transitions in our simulations of interacting particle systems\nin Chapter 1, and we have seen how phase transitions are defined and can be calculated in\nthe mean-field limit in Chapter 3, we have not yet proved the existence of a phase transition\nfor any of the spatial models that we have seen so far.\nIn the present chapter, we fill this gap by proving that the contact process onZ 𝑑 with\ngenerator as in (1.8) and death rate𝛿=1 undergoes a phase transition. We will show that\nthe critical point𝜆 c defined in (6.59) is nontrivial in the sense that 0<𝜆 c<∞. Note tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-058",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Oriented percolation",
+      "pageStart": 164,
+      "pageEnd": 166,
+      "target": "../sections/sec-058-oriented-percolation.md",
+      "narrative": null,
+      "content": "7.2 Oriented percolation\nIn order to prepare for the proof that the critical infection rate of the contact process is finite,\nin the present section, we will studyoriented(ordirected)bond percolationonZ 𝑑. For\n𝑖,𝑗∈Z 𝑑, we write𝑖≤𝑗if𝑖=(𝑖 1,...,𝑖 𝑑)and𝑗=(𝑗 1,...,𝑗 𝑑)satisfy𝑖 𝑘 ≤𝑗 𝑘 for all\n𝑘=1,...,𝑑. Let\nA:=\n\b\n(𝑖,𝑗):𝑖,𝑗∈Z 𝑑, 𝑖≤𝑗,|𝑖−𝑗|=1\n\t\n.(7.1)\nWe viewZ 𝑑 as an infinite directed graph, where elements(𝑖,𝑗)∈Arepresent arrows (or\ndirected bonds) between neighboring sites. Note that all arrows point “upwards” in the sense\nof the natural order onZ 𝑑. See Figure 7.1.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-059",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Survival",
+      "pageStart": 166,
+      "pageEnd": 168,
+      "target": "../sections/sec-059-survival.md",
+      "narrative": null,
+      "content": "The main result of the present chapter is the following theorem, which rigorously establishes\nthe existence of a phase transition for the contact process onZ𝑑.\nTheorem 7.3(Nontrivial critical point)For the nearest-neighbor or range𝑅contact\nprocess onZ𝑑(𝑑≥1), the critical infection rate satisfies0<𝜆 c<∞.\n7.3 Survival157\nFigure 7.4Comparison with oriented percolation. Good events in the graphical\nrepresentation of the contact process (blue) correspond to open percolation arrows\n(black). An infinite open path along percolation arrows implies an infinite open path\nin the graphical representat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-060",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "K-dependence",
+      "pageStart": 168,
+      "pageEnd": 173,
+      "target": "../sections/sec-060-k-dependence.md",
+      "narrative": null,
+      "content": "To finish the proof of Theorem 7.3 we need to provide the proof of Theorem 7.4 below, which\nstates that𝐾-dependent random variables with success probability𝑝can be estimated from\nbelow by i.i.d. random variables with a success probability ˜𝑝that tends to one as𝑝→1.\nTraditionally, for𝑘≥0, one says that a collection(𝑋 𝑖)𝑖∈Z𝑑 of random variables, indexed\nby the integer square lattice, is𝑘-dependent if for any𝐴,𝐵⊂Z 𝑑 with\ninf\n\b\n|𝑖−𝑗|:𝑖∈𝐴, 𝑗∈𝐵\n\t\n> 𝑘,\n7.4 K-dependence159\nthe collections of random variables(𝑋 𝑖)𝑖∈𝐴 and(𝑋 𝑗)𝑗∈𝐵 are independent of each other. Note\nthat in pa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-061",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bibliography",
+      "pageStart": 173,
+      "pageEnd": 177,
+      "target": "../sections/sec-061-bibliography.md",
+      "narrative": null,
+      "content": "[AB05] D.J. Aldous and A. Bandyopadhyay. A survey of max-type recursive distributional equations.\nAnn. Appl. Probab.15(2) (2005), 1047–1110.\n[ADS15] M. Aizenman, H. Duminil-Copin, and V. Sidoravicius. Random currents and continuity of Ising\nmodel’s spontaneous magnetization.Commun. Math. Phys.334 (2015), 719–742.\n[BD01] W.A. Brock and S.N. Durlauf. Discrete choice with social interactions.The Review of Economic\nStudies68(2) (2001), 235–260.\n[BDD91] M. Bramson, W. Ding, and R. Durrett. Annihilating branching processes.Stoch. Process. Appl.37\n(1991), 1–17,\n[BDT19] O. Blondel, A. Deshayes, and C.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.10007v5/blocks/prose-sec-062",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Index",
+      "pageStart": 177,
+      "pageEnd": 179,
+      "target": "../sections/sec-062-index.md",
+      "narrative": null,
+      "content": "∥·∥ 1, 2\n∥·∥ ∞, 2, 68\n|𝐴|, 2\n|𝑥|, 48, 121\n𝑥∨𝑦, 121\n𝑥∧𝑦, 125\n𝑥⊕𝑦, 130\n{, 124\n0,1 , 48, 110\n1{...} , 22\n1𝐴, 48\n𝐵(𝐸), 68\nB(𝐸), 68\n𝐵+(𝐸), 104\nC(𝐸), 68\nC+(𝐸), 104\nCadd, 124\nCcanc, 131\nCfin, 88\nCsum, 88\nCov𝜇(𝑓,𝑔), 24\nD(𝑚), 46\nE, 1\nE𝑥, 23\nF𝑡,𝑠 , 78, 82, 119\nI, 112\nIe, 112\n𝐾0, 77\n𝐾↓, 77\n𝐾↑, 77\n𝐾𝑓, 69\nM1(𝐸), 68\n𝑀𝑥,𝑖 , 97\nN𝑖, 2\nN 2\n𝑖 , 20\n𝑁𝑥,𝑖 , 7\n𝑃𝑡𝑓, 69\nP𝑥, 23\nR(𝑓), 45\nR(𝑚), 48\nR↓\n𝑖(𝑚), 48\nR↑\n𝑖(𝑚), 48\nSloc, 34\nS(Λ),S fin(Λ), 48, 121\nVar𝜇(𝑓), 24\nX𝑠,𝑡 , 38, 77\nX𝑠,𝑡[𝑖], 82, 85\n𝑋𝑥\n𝑡 , 147\nY𝑡,𝑠 , 120\nabra𝑖𝑗 , 131\narw𝑖𝑗 , 16\nasep𝑖𝑗 , 15\nbirth\ud835",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

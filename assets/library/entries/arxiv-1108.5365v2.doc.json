@@ -1877,11 +1877,11 @@
           "heading": false
         },
         {
-          "term": "monomial",
+          "term": "coproduct",
           "heading": false
         },
         {
-          "term": "coproduct",
+          "term": "monomial",
           "heading": false
         },
         {
@@ -1961,11 +1961,11 @@
           "heading": false
         },
         {
-          "term": "eqnarray lim",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "eqnarray lim",
           "heading": false
         },
         {
@@ -2197,6 +2197,10 @@
           "heading": false
         },
         {
+          "term": "quantum teichm",
+          "heading": false
+        },
+        {
           "term": "teichm uller",
           "heading": false
         },
@@ -2205,11 +2209,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "quantum group",
           "heading": false
         },
         {
-          "term": "quantum group",
+          "term": "phys",
           "heading": false
         },
         {
@@ -2218,10 +2222,6 @@
         },
         {
           "term": "modular double",
-          "heading": false
-        },
-        {
-          "term": "kustermans",
           "heading": false
         }
       ],
@@ -2266,11 +2266,11 @@
       "heading": false
     },
     {
-      "term": "inv dsdt",
+      "term": "inv frac",
       "heading": false
     },
     {
-      "term": "inv frac",
+      "term": "inv dsdt",
       "heading": false
     },
     {

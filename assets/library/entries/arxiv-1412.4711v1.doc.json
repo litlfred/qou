@@ -348,11 +348,11 @@
           "heading": false
         },
         {
-          "term": "pgl",
+          "term": "irreducible components",
           "heading": false
         },
         {
-          "term": "irreducible components",
+          "term": "pgl",
           "heading": false
         },
         {
@@ -416,7 +416,7 @@
           "heading": false
         },
         {
-          "term": "monodromy variety",
+          "term": "chi rho",
           "heading": false
         },
         {
@@ -424,7 +424,7 @@
           "heading": false
         },
         {
-          "term": "chi rho",
+          "term": "monodromy variety",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "face ijk",
+          "term": "rho mathrm",
           "heading": false
         },
         {
-          "term": "rho mathrm",
+          "term": "face ijk",
           "heading": false
         },
         {
@@ -1271,11 +1271,11 @@
           "heading": false
         },
         {
-          "term": "variety",
+          "term": "traces",
           "heading": false
         },
         {
-          "term": "traces",
+          "term": "variety",
           "heading": false
         }
       ],

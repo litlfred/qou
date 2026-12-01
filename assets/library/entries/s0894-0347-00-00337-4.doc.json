@@ -605,12 +605,12 @@
           "heading": false
         },
         {
-          "term": "measures",
-          "heading": true
-        },
-        {
           "term": "trick",
           "heading": false
+        },
+        {
+          "term": "measures",
+          "heading": true
         },
         {
           "term": "tends",
@@ -661,12 +661,12 @@
           "heading": false
         },
         {
-          "term": "diﬀerence",
-          "heading": false
-        },
-        {
           "term": "formulas",
           "heading": true
+        },
+        {
+          "term": "diﬀerence",
+          "heading": false
         }
       ],
       "extract": "tion of x, the function J(x, y) is entire in x and y. We shall now obtain several denominator–free formulas for the kernel J. Proposition 2.6. J(x, y; θ) = ∞ X m=0 (−1)m (x + y + m + 2)m Γ(x + m + 2)Γ(y + m + 2) θ x+y 2 +m+1 m! . (2.14) Proof. Straightforward computation using a formula due to Nielsen (see Section 5.41 of [43] or [14], formula 7.2.(48)). Proposition 2.7. Suppose x + y > −2. Then J(x, y; θ) = 1 2 Z 2",
@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "airy ensemble",
+          "term": "airy kernel",
           "heading": false
         },
         {
-          "term": "airy kernel",
+          "term": "airy ensemble",
           "heading": false
         },
         {
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "nonnegative",
+          "term": "det",
           "heading": false
         },
         {
-          "term": "det",
+          "term": "nonnegative",
           "heading": false
         },
         {

@@ -580,7 +580,7 @@
           "heading": false
         },
         {
-          "term": "strict monoidal",
+          "term": "monoidal category",
           "heading": false
         }
       ],
@@ -817,11 +817,11 @@
           "heading": false
         },
         {
-          "term": "commutative diagram",
+          "term": "hom",
           "heading": false
         },
         {
-          "term": "hom",
+          "term": "commutative diagram",
           "heading": false
         },
         {
@@ -936,7 +936,7 @@
           "heading": false
         },
         {
-          "term": "jussieu",
+          "term": "mazorchuk",
           "heading": false
         }
       ],

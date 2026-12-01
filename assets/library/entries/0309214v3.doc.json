@@ -701,15 +701,15 @@
           "heading": false
         },
         {
-          "term": "planar projection",
-          "heading": false
-        },
-        {
           "term": "proper hypergeometric",
           "heading": false
         },
         {
           "term": "local building",
+          "heading": false
+        },
+        {
+          "term": "planar projection",
           "heading": false
         },
         {
@@ -972,11 +972,11 @@
           "heading": false
         },
         {
-          "term": "discrete function",
+          "term": "quantum trace",
           "heading": false
         },
         {
-          "term": "quantum trace",
+          "term": "discrete function",
           "heading": false
         }
       ],
@@ -1020,11 +1020,11 @@
           "heading": false
         },
         {
-          "term": "long knot",
-          "heading": false
+          "term": "knot",
+          "heading": true
         },
         {
-          "term": "ﬁrst crossing",
+          "term": "long knot",
           "heading": false
         }
       ],
@@ -1387,11 +1387,11 @@
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "word",
           "heading": false
         },
         {
-          "term": "word",
+          "term": "lattice",
           "heading": false
         }
       ],
@@ -1933,7 +1933,7 @@
           "heading": false
         },
         {
-          "term": "ent",
+          "term": "nvn",
           "heading": false
         }
       ],
@@ -2119,11 +2119,11 @@
       "heading": false
     },
     {
-      "term": "hypergeometric function",
+      "term": "colored links",
       "heading": false
     },
     {
-      "term": "colored links",
+      "term": "hypergeometric function",
       "heading": false
     },
     {

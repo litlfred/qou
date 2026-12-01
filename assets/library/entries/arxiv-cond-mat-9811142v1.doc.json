@@ -1062,11 +1062,11 @@
           "heading": false
         },
         {
-          "term": "hard",
+          "term": "begin array",
           "heading": false
         },
         {
-          "term": "begin array",
+          "term": "hard",
           "heading": false
         },
         {
@@ -1125,6 +1125,10 @@
           "heading": false
         },
         {
+          "term": "solv-int",
+          "heading": false
+        },
+        {
           "term": "widom",
           "heading": false
         },
@@ -1134,10 +1138,6 @@
         },
         {
           "term": "laguerre polynomial",
-          "heading": false
-        },
-        {
-          "term": "sgn",
           "heading": false
         }
       ],

@@ -965,11 +965,11 @@
           "heading": true
         },
         {
-          "term": "probability theory",
+          "term": "dots",
           "heading": false
         },
         {
-          "term": "dots",
+          "term": "probability theory",
           "heading": false
         }
       ],
@@ -1153,11 +1153,11 @@
           "heading": false
         },
         {
-          "term": "transitionanalytic",
+          "term": "mathbb frac",
           "heading": false
         },
         {
-          "term": "mathbb frac",
+          "term": "transitionanalytic",
           "heading": false
         },
         {
@@ -1451,11 +1451,11 @@
           "heading": false
         },
         {
-          "term": "disjoint product",
+          "term": "product bullet",
           "heading": false
         },
         {
-          "term": "product bullet",
+          "term": "disjoint product",
           "heading": false
         },
         {
@@ -1748,7 +1748,7 @@
           "heading": false
         },
         {
-          "term": "j-th",
+          "term": "constructions",
           "heading": false
         }
       ],
@@ -2048,11 +2048,11 @@
       "heading": false
     },
     {
-      "term": "random young",
+      "term": "partitions sigma",
       "heading": false
     },
     {
-      "term": "partitions sigma",
+      "term": "random young",
       "heading": false
     },
     {

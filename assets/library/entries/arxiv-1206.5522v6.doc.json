@@ -494,11 +494,11 @@
           "heading": false
         },
         {
-          "term": "mathsf bigl",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathsf bigl",
           "heading": false
         },
         {
@@ -1030,11 +1030,11 @@
           "heading": false
         },
         {
-          "term": "conﬁguration spaces",
+          "term": "selecta math",
           "heading": false
         },
         {
-          "term": "selecta math",
+          "term": "conﬁguration spaces",
           "heading": false
         },
         {

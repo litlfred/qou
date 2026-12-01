@@ -1472,7 +1472,7 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "index sum",
           "heading": false
         }
       ],
@@ -1508,11 +1508,11 @@
           "heading": false
         },
         {
-          "term": "valleys",
+          "term": "index sequence",
           "heading": false
         },
         {
-          "term": "index sequence",
+          "term": "valleys",
           "heading": false
         },
         {
@@ -2294,11 +2294,11 @@
           "heading": false
         },
         {
-          "term": "fibre surface",
+          "term": "dean knot",
           "heading": false
         },
         {
-          "term": "dean knot",
+          "term": "fibre surface",
           "heading": false
         }
       ],
@@ -2431,11 +2431,11 @@
       "heading": false
     },
     {
-      "term": "mwf inequality",
+      "term": "alternating braid",
       "heading": true
     },
     {
-      "term": "alternating braid",
+      "term": "mwf inequality",
       "heading": true
     }
   ],

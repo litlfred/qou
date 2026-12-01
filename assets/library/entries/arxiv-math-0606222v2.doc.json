@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "lambda subseteq",
+          "term": "simeq mathbb",
           "heading": false
         },
         {
-          "term": "simeq mathbb",
+          "term": "lambda subseteq",
           "heading": false
         }
       ],
@@ -723,7 +723,7 @@
           "heading": false
         },
         {
-          "term": "d-r",
+          "term": "dim bigl",
           "heading": false
         }
       ],

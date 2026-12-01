@@ -302,8 +302,8 @@
           "heading": false
         },
         {
-          "term": "helicities",
-          "heading": true
+          "term": "cup mathcal",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:invariants-flows label=\"sec:invariants-flows\"} Given finitely many volume preserving vector fields $B_1$, $B_2$, $\\ldots B_k\\in \\text{\\rm SVect}(M)$ on $M=S^3$ or a homology 3-sphere one seeks quantities $\\mathsf{I}(B_1,B_2,\\ldots,B_k)$ invariant under the action of volumorphisms isotopic to the identity $g\\in \\text{\\rm SDiff}_0(M)$, commonly known as *helicities* or *higher helicities*: $$\\begin{gathered}",
@@ -692,11 +692,11 @@
       "heading": false
     },
     {
-      "term": "vector mathsf",
+      "term": "mathcal text",
       "heading": false
     },
     {
-      "term": "mathcal text",
+      "term": "vector mathsf",
       "heading": false
     },
     {

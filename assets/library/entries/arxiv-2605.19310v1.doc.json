@@ -253,11 +253,11 @@
           "heading": false
         },
         {
-          "term": "pos",
+          "term": "progression",
           "heading": false
         },
         {
-          "term": "progression",
+          "term": "pos",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "gtrsim eta",
+          "term": "gtrsim alpha",
           "heading": false
         },
         {
-          "term": "gtrsim alpha",
+          "term": "gtrsim eta",
           "heading": false
         },
         {
@@ -539,11 +539,11 @@
       "heading": false
     },
     {
-      "term": "sum lvert",
+      "term": "rvert geq",
       "heading": false
     },
     {
-      "term": "rvert geq",
+      "term": "sum lvert",
       "heading": false
     },
     {

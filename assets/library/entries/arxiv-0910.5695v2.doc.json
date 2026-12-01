@@ -914,11 +914,11 @@
           "heading": false
         },
         {
-          "term": "nonnegative integer",
+          "term": "underline operatorname",
           "heading": false
         },
         {
-          "term": "underline operatorname",
+          "term": "nonnegative integer",
           "heading": false
         }
       ],
@@ -1074,11 +1074,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gensim",
+          "term": "stackrel sim",
           "heading": false
         },
         {
-          "term": "stackrel sim",
+          "term": "gensim",
           "heading": false
         },
         {
@@ -1241,11 +1241,11 @@
           "heading": false
         },
         {
-          "term": "operatorname inc",
+          "term": "circ operatorname",
           "heading": false
         },
         {
-          "term": "circ operatorname",
+          "term": "operatorname inc",
           "heading": false
         },
         {
@@ -1309,7 +1309,7 @@
           "heading": false
         },
         {
-          "term": "nontrivial block",
+          "term": "begin array",
           "heading": false
         }
       ],

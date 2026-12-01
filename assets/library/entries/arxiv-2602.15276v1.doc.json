@@ -347,7 +347,7 @@
           "heading": false
         },
         {
-          "term": "model incorporating",
+          "term": "derrick theorem",
           "heading": false
         }
       ],
@@ -410,7 +410,7 @@
           "heading": false
         },
         {
-          "term": "partial tilde",
+          "term": "alpha beta",
           "heading": false
         }
       ],
@@ -1114,15 +1114,15 @@
           "heading": false
         },
         {
-          "term": "hep-th",
-          "heading": false
-        },
-        {
           "term": "klimas",
           "heading": false
         },
         {
           "term": "compact q-balls",
+          "heading": false
+        },
+        {
+          "term": "hep-th",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "compacton solutions",
+      "term": "compact q-balls",
       "heading": true
     },
     {
-      "term": "compact q-balls",
+      "term": "compacton solutions",
       "heading": true
     },
     {

@@ -848,8 +848,8 @@
           "heading": false
         },
         {
-          "term": "irreducible",
-          "heading": true
+          "term": "alpha",
+          "heading": false
         }
       ],
       "extract": "In the current paper we will use another, more general, family $(\\chi^{(\\alpha)}_\\lambda)$ of irreducible characters in [\\[eq:proba-linearcomb\\]](#eq:proba-linearcomb){reference-type=\"eqref\" reference=\"eq:proba-linearcomb\"}. Our starting point is the family of *Jack polynomials* $J^{(\\alpha)}_\\lambda$ [@Jack1970/1971] which can be regarded as a deformation of the family of Schur polynomials; a deformation that",
@@ -1260,15 +1260,15 @@
           "heading": false
         },
         {
-          "term": "random young",
-          "heading": false
-        },
-        {
           "term": "sqrt alpha",
           "heading": false
         },
         {
           "term": "lambda infty",
+          "heading": false
+        },
+        {
+          "term": "random young",
           "heading": false
         },
         {
@@ -1868,12 +1868,12 @@
           "heading": false
         },
         {
-          "term": "measure",
-          "heading": true
-        },
-        {
           "term": "mathbb dif",
           "heading": false
+        },
+        {
+          "term": "measure",
+          "heading": true
         },
         {
           "term": "carleman",
@@ -2028,7 +2028,7 @@
           "heading": false
         },
         {
-          "term": "kerov-polynomial-subtle",
+          "term": "ell geq",
           "heading": false
         }
       ],
@@ -2312,12 +2312,12 @@
           "heading": false
         },
         {
-          "term": "probability",
-          "heading": true
-        },
-        {
           "term": "lambda converges",
           "heading": false
+        },
+        {
+          "term": "probability",
+          "heading": true
         },
         {
           "term": "int dif",
@@ -2455,11 +2455,11 @@
           "heading": false
         },
         {
-          "term": "grigori olshanski",
+          "term": "doł ega",
           "heading": false
         },
         {
-          "term": "doł ega",
+          "term": "grigori olshanski",
           "heading": false
         },
         {
@@ -2513,11 +2513,11 @@
       "heading": false
     },
     {
-      "term": "left lambda",
+      "term": "mathbb dots",
       "heading": false
     },
     {
-      "term": "mathbb dots",
+      "term": "left lambda",
       "heading": false
     },
     {

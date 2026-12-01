@@ -612,11 +612,11 @@
           "heading": false
         },
         {
-          "term": "tikzpicture caption",
+          "term": "begin minipage",
           "heading": false
         },
         {
-          "term": "begin minipage",
+          "term": "tikzpicture caption",
           "heading": false
         },
         {
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "prog pari",
+          "term": "gets rational",
           "heading": false
         },
         {
-          "term": "gets rational",
+          "term": "prog pari",
           "heading": false
         }
       ],
@@ -1138,11 +1138,11 @@
       "heading": true
     },
     {
-      "term": "geometric volumes",
+      "term": "hyperbolic manifolds",
       "heading": false
     },
     {
-      "term": "hyperbolic manifolds",
+      "term": "geometric volumes",
       "heading": false
     },
     {
@@ -1178,7 +1178,7 @@
       "heading": false
     },
     {
-      "term": "definedterm edge",
+      "term": "end conjecture",
       "heading": false
     }
   ],

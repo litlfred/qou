@@ -123,11 +123,11 @@
           "heading": false
         },
         {
-          "term": "free monoid",
+          "term": "verma module",
           "heading": false
         },
         {
-          "term": "verma module",
+          "term": "free monoid",
           "heading": false
         },
         {
@@ -540,11 +540,11 @@
           "heading": false
         },
         {
-          "term": "highest weight",
+          "term": "modk",
           "heading": false
         },
         {
-          "term": "modk",
+          "term": "highest weight",
           "heading": false
         }
       ],
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "composition-diamond lemma",
+      "term": "weight module",
       "heading": false
     },
     {
-      "term": "weight module",
+      "term": "composition-diamond lemma",
       "heading": false
     },
     {

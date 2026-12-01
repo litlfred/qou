@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "cite fkg",
+          "term": "pemantle cite",
           "heading": false
         },
         {
-          "term": "pemantle cite",
+          "term": "cite fkg",
           "heading": false
         },
         {
@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "exclusion processes",
+          "term": "cite grimmett",
           "heading": false
         }
       ],
@@ -587,11 +587,11 @@
           "heading": false
         },
         {
-          "term": "phr measures",
+          "term": "text cna",
           "heading": false
         },
         {
-          "term": "text cna",
+          "term": "phr measures",
           "heading": false
         },
         {
@@ -782,6 +782,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "spanning",
+          "heading": true
+        },
+        {
           "term": "spanning forests",
           "heading": false
         },
@@ -808,10 +812,6 @@
         {
           "term": "model",
           "heading": true
-        },
-        {
-          "term": "entry equal",
-          "heading": false
         }
       ],
       "extract": "\\label{ss-trees} Let $G=(V,E)$ be a graph with vertex set $V=[n]$ and edge set $E$. Associate to each edge $e \\in E$ a variable $w_e$. If $e$ connects $i$ and $j$ let $A_e$ be the $n \\times n$ positive semi-definite matrix with the $ii$-entry and the $jj$-entry equal to $1$, the $ij$-entry and $ji$-entry equal to $-1$, and all other entries equal to $0$. The {\\em Laplacian}, $L(G)$, of $G$ is defined by $$ L(G)=",
@@ -838,15 +838,15 @@
           "heading": false
         },
         {
+          "term": "ref p-see",
+          "heading": false
+        },
+        {
           "term": "symmetric exclusion",
           "heading": false
         },
         {
           "term": "exclusion process",
-          "heading": false
-        },
-        {
-          "term": "ref p-see",
           "heading": false
         },
         {
@@ -990,8 +990,8 @@
           "heading": false
         },
         {
-          "term": "probability measures",
-          "heading": false
+          "term": "association",
+          "heading": true
         }
       ],
       "extract": "\\label{s-sna} The main argument in the proof of the following theorem goes back to Feder-Mihail \\cite{feder} although the proof of the full theorem is scattered over the literature \\cite{DJR,Lyons,Lyons-Peres,W}. \\begin{theorem}\\label{FM} Let $\\mathcal{S}$ be a class of probability measures satisfying: \\begin{enumerate} \\item Each $\\mu \\in \\mathcal{S}$ is a measure on $2^{E}$, where $E$ is a finite subset of",
@@ -1034,11 +1034,11 @@
           "heading": true
         },
         {
-          "term": "rayleigh probability",
+          "term": "alpha leq",
           "heading": false
         },
         {
-          "term": "alpha leq",
+          "term": "rayleigh probability",
           "heading": false
         }
       ],
@@ -1130,11 +1130,11 @@
           "heading": false
         },
         {
-          "term": "exclusion process",
+          "term": "split eta",
           "heading": false
         },
         {
-          "term": "split eta",
+          "term": "exclusion process",
           "heading": false
         }
       ],
@@ -1278,7 +1278,7 @@
           "heading": false
         },
         {
-          "term": "spanning trees",
+          "term": "borcea",
           "heading": false
         }
       ],

@@ -331,7 +331,7 @@
           "heading": false
         },
         {
-          "term": "integral homology",
+          "term": "casson invariant",
           "heading": false
         }
       ],
@@ -966,12 +966,12 @@
       "heading": false
     },
     {
-      "term": "asl link",
-      "heading": true
-    },
-    {
       "term": "knot invariants",
       "heading": false
+    },
+    {
+      "term": "asl link",
+      "heading": true
     },
     {
       "term": "fermat little",

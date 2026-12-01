@@ -299,11 +299,11 @@
           "heading": false
         },
         {
-          "term": "marked points",
+          "term": "artin",
           "heading": false
         },
         {
-          "term": "artin",
+          "term": "marked points",
           "heading": false
         }
       ],
@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "braids",
           "heading": false
         },
         {
-          "term": "braids",
+          "term": "strands",
           "heading": false
         },
         {
@@ -590,12 +590,12 @@
           "heading": true
         },
         {
-          "term": "markov move",
-          "heading": false
-        },
-        {
           "term": "conway",
           "heading": true
+        },
+        {
+          "term": "markov move",
+          "heading": false
         },
         {
           "term": "markov theorem",
@@ -642,11 +642,11 @@
           "heading": false
         },
         {
-          "term": "counterclockwise direction",
+          "term": "group homomorphism",
           "heading": false
         },
         {
-          "term": "group homomorphism",
+          "term": "counterclockwise direction",
           "heading": false
         },
         {
@@ -849,7 +849,7 @@
           "heading": false
         },
         {
-          "term": "natural isomorphisms",
+          "term": "braided monoidal",
           "heading": false
         }
       ],
@@ -945,15 +945,15 @@
       "heading": false
     },
     {
-      "term": "conﬁguration space",
-      "heading": false
-    },
-    {
       "term": "lawrence-krammer-bigelow representation",
       "heading": true
     },
     {
       "term": "pure braid",
+      "heading": false
+    },
+    {
+      "term": "conﬁguration space",
       "heading": false
     },
     {

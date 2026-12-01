@@ -242,7 +242,7 @@
           "heading": false
         },
         {
-          "term": "quark masses",
+          "term": "qed contribution",
           "heading": false
         }
       ],
@@ -336,12 +336,12 @@
       "heading": false
     },
     {
-      "term": "lattice qcd",
-      "heading": false
-    },
-    {
       "term": "baryon masses",
       "heading": true
+    },
+    {
+      "term": "lattice qcd",
+      "heading": false
     },
     {
       "term": "pseudoscalar meson",

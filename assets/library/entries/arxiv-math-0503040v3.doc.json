@@ -259,16 +259,16 @@
           "heading": false
         },
         {
-          "term": "branching graph",
-          "heading": false
-        },
-        {
           "term": "young diagrams",
           "heading": false
         },
         {
           "term": "coxeter",
           "heading": true
+        },
+        {
+          "term": "branching graph",
+          "heading": false
         },
         {
           "term": "branching rule",
@@ -1343,15 +1343,15 @@
           "heading": false
         },
         {
-          "term": "olshanski",
-          "heading": false
-        },
-        {
           "term": "vershik",
           "heading": false
         },
         {
-          "term": "symmetric group",
+          "term": "olshanski",
+          "heading": false
+        },
+        {
+          "term": "tsetlin",
           "heading": false
         }
       ],

@@ -117,11 +117,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sweet spot",
+          "term": "charge noise",
           "heading": false
         },
         {
-          "term": "charge noise",
+          "term": "sweet spot",
           "heading": false
         },
         {
@@ -433,7 +433,7 @@
           "heading": false
         },
         {
-          "term": "response",
+          "term": "excited state",
           "heading": false
         }
       ],
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "decay rates",
+          "term": "dipole moment",
           "heading": false
         },
         {
-          "term": "dipole moment",
+          "term": "decay rates",
           "heading": false
         },
         {
@@ -717,11 +717,11 @@
           "heading": false
         },
         {
-          "term": "acquisition time",
+          "term": "typical acquisition",
           "heading": false
         },
         {
-          "term": "typical acquisition",
+          "term": "πng",
           "heading": false
         }
       ],
@@ -861,11 +861,11 @@
           "heading": false
         },
         {
-          "term": "capaci",
+          "term": "cijφ",
           "heading": false
         },
         {
-          "term": "odinger equation",
+          "term": "capaci",
           "heading": false
         }
       ],

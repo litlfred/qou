@@ -302,11 +302,11 @@
           "heading": false
         },
         {
-          "term": "rational map",
+          "term": "winding number",
           "heading": false
         },
         {
-          "term": "winding number",
+          "term": "rational map",
           "heading": false
         },
         {
@@ -711,8 +711,8 @@
       "heading": false
     },
     {
-      "term": "type potential",
-      "heading": false
+      "term": "energy isosurfaces",
+      "heading": true
     }
   ],
   "pageLabels": [

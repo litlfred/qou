@@ -81,6 +81,15 @@ AB  - We introduce an invariant of a hyperbolic knot which is a map α 7→Φα(
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-0911.3693v1
+AU  - †, AND TETRAHEDRON EQUATION
+TI  - QUANTUM GEOMETRY OF 3-DIMENSIONAL LATTICES
+DA  - D:20181026
+UR  - https://arxiv.org/abs/0911.3693
+AB  - We study geometric consistency relations between angles of 3-dime nsional (3D) circu- lar quadrilateral lattices — lattices whose faces are planar quadrilat erals inscribable into a circle. We show that these relations generate canonical transfo rmations of a remarkable “ultra-local” Poisson bracket algebra deﬁned on discrete 2D surfa ces consisting of circular quadrilaterals. Quantization of this structure allowed us to obtain n ew solutions of the tetrahedron equation (the 3D analog of the Yang-Baxter equatio n) as well as reproduce all those that were previously known. These solutions generate an inﬁ nite number of non-trivial solutions of the Yang-Baxter equation and also deﬁne integrable 3D models of statistical mechanics and quantum ﬁeld theory. The latter can be thought of a s describing quantum ﬂuctuations of lattice geometry.
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0911.1038v2
 AU  - ˛EGA, MACIEJ DOŁ
 AU  - ŚNIADY, PIOTR
@@ -387,6 +396,20 @@ IS  - 4
 SP  - 601
 EP  - 606
 DO  - 10.2307/2045438
+ER  - 
+
+TY  - JOUR
+ID  - adams-balazs-jay2026
+AU  - Adams, Daniel
+AU  - Balázs, Márton
+AU  - Jay, Jessica
+TI  - Second class particle behaviour in blocking ASEP
+T2  - ALEA Latin American Journal of Probability and Mathematical Statistics
+PY  - 2026
+DA  - 2026
+VL  - 23
+DO  - 10.30757/ALEA.v23-15
+UR  - https://arxiv.org/abs/2305.16769
 ER  - 
 
 TY  - BOOK
@@ -1224,6 +1247,35 @@ AB  - In this paper we present the category of generalized Lie algebroids. Impor
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-0809.5123v1
+AU  - ARDILA, FEDERICO
+AU  - BECK, MATTHIAS
+AU  - ¸TEN, SERKAN HOS
+AU  - PFEIFLE, JULIAN
+TI  - ROOT POLYTOPES AND GROWTH SERIES OF ROOT LATTICES
+DA  - D:20180802
+UR  - https://arxiv.org/abs/0809.5123
+AB  - The convex hull of the roots of a classical root lattice is called a root polytope. We determine explicit unimodular triangulations of the boundaries of the root polytopes associated to the root lattices An, Cn and Dn, and compute their f-and h-vectors. This leads us to recover formulae for the growth series of these root lattices, which were ﬁrst conjectured by Conway–Mallows–Sloane and Baake–Grimm and proved by Conway–Sloane and Bacher–de la Harpe–Venkov.
+ER  - 
+
+TY  - JOUR
+ID  - ardila-beck-hosten-pfeifle-seashore2011
+AU  - Ardila, Federico
+AU  - Beck, Matthias
+AU  - Hoşten, Serkan
+AU  - Pfeifle, Julian
+AU  - Seashore, Kim
+TI  - Root polytopes and growth series of root lattices
+T2  - SIAM Journal on Discrete Mathematics
+PY  - 2011
+DA  - 2011
+VL  - 25
+SP  - 360
+EP  - 378
+UR  - https://arxiv.org/abs/0809.5123
+ER  - 
+
+TY  - JOUR
 ID  - ariasabad2015
 AU  - Arias Abad, Camilo
 TI  - Introduction to representations of braid groups
@@ -2049,6 +2101,22 @@ UR  - https://arxiv.org/abs/1507.06276
 ER  - 
 
 TY  - JOUR
+ID  - balazs-bowen2018
+AU  - Balázs, Márton
+AU  - Bowen, Ross
+TI  - Product blocking measures and a particle system proof of the Jacobi triple product
+T2  - Annales de l'Institut Henri Poincaré, Probabilités et Statistiques
+PY  - 2018
+DA  - 2018
+VL  - 54
+IS  - 1
+SP  - 514
+EP  - 528
+DO  - 10.1214/16-AIHP813
+UR  - https://arxiv.org/abs/1606.00639
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2501.00914v2
 AU  - BALDWIN, JOHN A.
 AU  - SIVEK, STEVEN
@@ -2401,6 +2469,45 @@ AB  - Using Buchberger-Shirshov Algorithm and Composition-Diamond lemma we obtai
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-0801.0129v3
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Quantum geometry of 3-dimensional lattices
+DA  - D:20181024
+UR  - https://arxiv.org/abs/0801.0129
+AB  - We study geometric consistency relations between angles on 3-dime nsional (3D) circu- lar quadrilateral lattices — lattices whose faces are planar quadrilat erals inscribable into a circle. We show that these relations generate canonical transfo rmations of a remarkable “ultra-local” Poisson bracket algebra deﬁned on discrete 2D surfa ces consisting of circu- lar quadrilaterals. Quantization of this structure leads to new solut ions of the tetrahedron equation (the 3D analog of the Yang-Baxter equation). These solu tions generate an inﬁnite number of non-trivial solutions of the Yang-Baxter equation and a lso deﬁne integrable 3D models of statistical mechanics and quantum ﬁeld theory. The latte r can be thought of as describing quantum ﬂuctuations of lattice geometry. The classic al geometry of the 3D circular lattices arises as a stationary conﬁguration giving the leadin g contribution to the partition function in the quasi-classical limit. 1
+ER  - 
+
+TY  - JOUR
+ID  - bazhanov-mangazeev-sergeev2008
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Quantum geometry of 3-dimensional lattices
+T2  - Journal of Statistical Mechanics: Theory and Experiment
+PY  - 2008
+DA  - 2008
+SP  - P07004
+DO  - 10.1088/1742-5468/2008/07/P07004
+UR  - https://arxiv.org/abs/0801.0129
+ER  - 
+
+TY  - CPAPER
+ID  - bazhanov-mangazeev-sergeev2010
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Quantum geometry of 3-dimensional lattices and tetrahedron equation
+T2  - XVIth International Congress on Mathematical Physics
+PY  - 2010
+DA  - 2010
+PB  - World Scientific
+DO  - 10.1142/9789814304634_0001
+UR  - https://arxiv.org/abs/0911.3693
+ER  - 
+
+TY  - JOUR
 ID  - beale-kato-majda1984
 AU  - Beale, J. Thomas
 AU  - Kato, Tosio
@@ -2438,6 +2545,16 @@ PY  - 2005
 DA  - 2005
 DO  - 10.4310/jdg/1143593746
 UR  - https://doi.org/10.4310/jdg/1143593746
+ER  - 
+
+TY  - BOOK
+ID  - beck-robins2015
+AU  - Beck, Matthias
+AU  - Robins, Sinai
+TI  - Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra
+PY  - 2015
+DA  - 2015
+PB  - Springer
 ER  - 
 
 TY  - JOUR
@@ -3855,6 +3972,17 @@ DO  - 10.1016/0029-5582(58)90136-6
 UR  - https://doi.org/10.1016/0029-5582(58)90136-6
 ER  - 
 
+TY  - JOUR
+ID  - bloch-kerr-vanhove2016
+AU  - Bloch, Spencer
+AU  - Kerr, Matt
+AU  - Vanhove, Pierre
+TI  - Local mirror symmetry and the sunset Feynman integral
+PY  - 2016
+DA  - 2016
+UR  - https://arxiv.org/abs/1601.08181
+ER  - 
+
 TY  - BOOK
 ID  - bloch2000
 AU  - Bloch, Spencer J.
@@ -4424,6 +4552,35 @@ SP  - 3090
 EP  - 3103
 DO  - 10.1103/PhysRevD.22.3090
 UR  - https://doi.org/10.1103/PhysRevD.22.3090
+ER  - 
+
+TY  - JOUR
+ID  - bramson-mountford2002
+AU  - Bramson, Maury
+AU  - Mountford, Thomas
+TI  - Stationary blocking measures for one-dimensional nonzero mean exclusion processes
+T2  - The Annals of Probability
+PY  - 2002
+DA  - 2002
+VL  - 30
+IS  - 3
+SP  - 1082
+EP  - 1130
+ER  - 
+
+TY  - JOUR
+ID  - bramson-liggett2005
+AU  - Bramson, Maury
+AU  - Liggett, Thomas M.
+TI  - Exclusion processes in higher dimensions: stationary measures and convergence
+T2  - The Annals of Probability
+PY  - 2005
+DA  - 2005
+VL  - 33
+IS  - 6
+SP  - 2255
+EP  - 2313
+DO  - 10.1214/009117905000000341
 ER  - 
 
 TY  - JOUR
@@ -6297,6 +6454,30 @@ DA  - 1976
 PB  - Academic Press
 ER  - 
 
+TY  - CHAP
+ID  - conway-sloane1991
+AU  - Conway, John H.
+AU  - Sloane, N. J. A.
+TI  - The cell structures of certain lattices
+T2  - Miscellanea Mathematica
+PY  - 1991
+DA  - 1991
+PB  - Springer
+ER  - 
+
+TY  - JOUR
+ID  - conway-sloane1997
+AU  - Conway, John H.
+AU  - Sloane, N. J. A.
+TI  - Low-dimensional lattices. VII. Coordination sequences
+T2  - Proceedings of the Royal Society of London. Series A
+PY  - 1997
+DA  - 1997
+VL  - 453
+SP  - 2369
+EP  - 2389
+ER  - 
+
 TY  - GEN
 ID  - 210811825v1
 AU  - Cook, Joseph
@@ -6428,6 +6609,17 @@ AU  - COUNTERPARTS, INFINITE/INFINITESIMAL
 TI  - Quantum gl_n, q-Schur algebras and their infinite/infinitesimal counterparts
 DA  - D:20071012
 AB  - We present a survey of recent developments of the Beilinson–Lusztig–MacPherson approach in the study of quantum gln, inﬁnitesimal quantum gln, quantum gl∞and their associated q-Schur algebras, little q-Schur algebras and inﬁnite q-Schur algebras. We also use the relationship between quantum gl∞and inﬁnite q-Schur algebras to discuss their representations.
+ER  - 
+
+TY  - BOOK
+ID  - cox-little-schenck2011
+AU  - Cox, David A.
+AU  - Little, John B.
+AU  - Schenck, Henry K.
+TI  - Toric Varieties
+PY  - 2011
+DA  - 2011
+PB  - American Mathematical Society
 ER  - 
 
 TY  - JOUR
@@ -6730,6 +6922,15 @@ TI  - Cusp shape and tunnel number
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-2305.16769v3
+AU  - DANIEL ADAMS, MÁRTON BALÁZS
+AU  - JAY, JESSICA
+TI  - Second Class Particle Behaviour in Blocking ASEP
+UR  - https://arxiv.org/abs/2305.16769
+AB  - We consider any fixedd∈Z >0 number of second class particles in the asymmetric simple exclusion process (ASEP), constructed via a basic coupling of two ASEPs. We give the joint distribution of the positions of the second class particles and also the probability of there being a second class particle at a given site, under the natural blocking measure for ASEP. In order to find these distributions we use results about the number of particles in half-infinite and finite site ranges of ASEP. Our investigations also lead to probabilistic proofs of well-known combinatorial identities; the Durfee rectangles identity, Euler’s identity, and theq-Binomial Theorem. 1.Introduction The Asymmetric Simple Exclusion Process (ASEP) is a classic nearest-neighbour interacting particle system onZ, introduced in 1970 by Spitzer [28]. In 1976, Liggett [26] showed that ASEP has reversible stationary measures known as blocking measures. Blocking measures concentrate on a countable set of states where informally speaking an ASEP state can be split into blocks, an infinite block of empty sites to the left, an infinite block of full sites to the right and some block in the middle of empty and full sites. The infinite block of full sites to the right means that any given particle can only drift so far to the right, i.e. it’s motion is blocked, hence the name blocking measure. The simplest form of blocking measures are of product structure, however these are not ergodic as they possess a conserved quantity. Conditioning on this quantity gives rise to ergodic blocking measures. These measures were further investigated for a family of interacting particle systems by Bal´ azs and Bowen in [7]; here we return to ASEP only and extend the work of [7] by considering the distribution of second class particles. Whilst second class particles have been well studied under non-reversible scenarios, the blocking case has been investigated much less. Second class particles are natural coupling objects that a
+ER  - 
+
+TY  - JOUR
 ID  - dantzig-wolfe1960
 AU  - Dantzig, George B.
 AU  - Wolfe, Philip
@@ -6877,6 +7078,15 @@ TI  - Isospin breaking in octet baryon mass splittings
 DA  - D:20180925
 UR  - https://arxiv.org/abs/1206.3156
 AB  - Using an SU(3) ﬂavour symmetry breaking expansion in the quark mass, we determine the QCD component of the nucleon, Sigma and Xi mass splittings of the baryon octet due to up-down (and strange) quark mass diﬀerences in terms of the kaon mass splitting. Provided the average quark mass is kept constant, the expansion coeﬃcients in our procedure can be determined from computationally cheaper simulations with mass degen- erate sea quarks and partially quenched valence quarks. Both the linear and quadratic terms in the SU(3) ﬂavour symmetry breaking expansion are considered; it is found that the quadratic terms only change the result by a few percent, indicating that the expansion is highly convergent.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1606.00639v2
+AU  - December 9, 2016
+TI  - Product blocking measures and a particle system proof of the Jacobi triple product Márton Balázs∗ Ross Bowen †
+DA  - D:20161208
+UR  - https://arxiv.org/abs/1606.00639
+AB  - We review product form blocking measures in the general fram ework of nearest neighbor asymmetric one dimensional misanthrop e processes. This class includes exclusion, zero range, bricklayers, an d many other models. We characterize the cases when such measures exist i n inﬁnite volume, and when ﬁnite boundaries need to be added. By lookin g at inter-particle distances, we extend the construction to so me 0-1 valued particle systems e.g., q-ASEP and the Katz-Lebowitz-Spohn process, even outside the misanthrope class. Along the way we provide a ful l ergodic decomposition of the product blocking measure into compone nts that are characterized by a non-trivial conserved quantity. Substi tuting in sim- ple exclusion and zero range has an interesting consequence : a purely probabilistic proof of the Jacobi triple product, a famous i dentity that mostly occurs in number theory and the combinatorics of part itions. Sur- prisingly, here it follows very naturally from the exclusio n – zero range correspondence.
 ER  - 
 
 TY  - JOUR
@@ -9394,6 +9604,30 @@ UR  - https://doi.org/10.1017/CBO9780511626272
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-math-0311245v7
+AU  - Fock, V.V.
+AU  - Goncharov, A. B.
+TI  - Cluster ensembles, quantization and the dilogarithm
+DA  - D:20241126
+UR  - https://arxiv.org/abs/math/0311245
+ER  - 
+
+TY  - JOUR
+ID  - fock-goncharov2009
+AU  - Fock, Vladimir V.
+AU  - Goncharov, Alexander B.
+TI  - Cluster ensembles, quantization and the dilogarithm
+T2  - Annales scientifiques de l'École normale supérieure
+PY  - 2009
+DA  - 2009
+VL  - 42
+IS  - 6
+SP  - 865
+EP  - 930
+UR  - https://arxiv.org/abs/math/0311245
+ER  - 
+
+TY  - JOUR
 ID  - fomin1994
 AU  - Fomin, Sergey
 TI  - Duality of graded graphs
@@ -11546,6 +11780,16 @@ UR  - https://doi.org/10.1112/blms.12445
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1107.5588v2
+AU  - Goncharov, A.B.
+AU  - Kenyon, R.
+TI  - Dimers and cluster integrable systems
+DA  - D:20241126
+UR  - https://arxiv.org/abs/1107.5588
+AB  - We show that the dimer model on a bipartite graph Γ on a torus gi ves rise to a quantum integrable system of special type, which we call a cluster integrable system. The phase space of the classical system contains, as an open dense subset, the moduli space LΓ of line bundles with connections on the graph Γ. The sum of Hamiltonians is essentially the partition function of the d imer model. We say that two such graphs Γ 1 and Γ 2 are equivalent if the Newton polygons of the corresponding partition functions coincide up to tra nslation. We deﬁne ele- mentary transformations of bipartite surface graphs, and s how that two equivalent minimal bipartite graphs are related by a sequence of elemen tary transformations. For each elementary transformation we deﬁne a birational Po isson isomorphism LΓ 1→L Γ 2 providing an equivalence of the integrable systems. We show that it is a cluster Poisson transformation, as deﬁned in [FG03b]. We show that for any convex integral polygon N there is a non-empty ﬁnite set of minimal graphs Γ for which N is the Newton polygon of the partition function related to Γ. Gluing the varieties LΓ for graphs Γ related by elementary transfor- mations via the corresponding cluster Poisson transformat ions, we get a Poisson spaceXN . It is a natural phase space for the integrable system. The Ha miltonians are functions onXN , parametrized by the interior points of the Newton polygon N . We construct Casimir functions whose level sets are the symp lectic leaves of XN . The spaceXN has a structure of a cluster Poisson variety. Therefore the a lgebra of regular functions on XN has a non-commutative q-deformation to a ∗-algebra Oq(XN ). We show that the Hamiltonians give rise to a commuting fami ly of quan- tum Hamiltonians. Together with the quantum Casimirs, they provide a quantum integrable system. Applying the general quantization sche me [FG07], we get a ∗-representation of the ∗-algebraOq(XN ) in a Hilbert space. The quantum Hamil- tonians act by co
+ER  - 
+
+TY  - JOUR
 ID  - goncharov-spradlin-vergu-volovich2010
 AU  - Goncharov, Alexander B.
 AU  - Spradlin, Marcus
@@ -11560,6 +11804,21 @@ IS  - 15
 SP  - 151605
 DO  - 10.1103/PhysRevLett.105.151605
 UR  - https://arxiv.org/abs/1006.5703
+ER  - 
+
+TY  - JOUR
+ID  - goncharov-kenyon2013
+AU  - Goncharov, Alexander B.
+AU  - Kenyon, Richard
+TI  - Dimers and cluster integrable systems
+T2  - Annales scientifiques de l'École normale supérieure
+PY  - 2013
+DA  - 2013
+VL  - 46
+IS  - 5
+SP  - 747
+EP  - 813
+UR  - https://arxiv.org/abs/1107.5588
 ER  - 
 
 TY  - BOOK
@@ -12336,6 +12595,28 @@ VL  - 150
 SP  - 117
 EP  - 149
 UR  - https://arxiv.org/abs/math/0407155
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1004.1435v1
+AU  - Guttmann, Anthony J
+TI  - Lattice Green functions in all dimensions-version 9/4
+DA  - D:20181022
+UR  - https://arxiv.org/abs/1004.1435
+AB  - We give a systematic treatment of lattice Green functions (LGF) on the d-dimensional diamond, simple cubic, body-centred cubic and face-centred cubic lattices for arbi- trary dimensionality d ≥ 2 for the ﬁrst three lattices, and for 2 ≤ d ≤ 5 for the hyper-fcc lattice. We show that there is a close connection betwee n the LGF of the d-dimensional hypercubic lattice and that of the ( d − 1)-dimensional diamond lattice. We give constant-term formulations of LGFs for all lattices and dime nsions. Through a still under-developed connection with Mahler measures, we point o ut an unexpected connection between the coeﬃcients of the s.c., b.c.c. and diamond LG Fs and some Ramanujan-type formulae for 1 /π.
+ER  - 
+
+TY  - JOUR
+ID  - guttmann2010
+AU  - Guttmann, Anthony J.
+TI  - Lattice Green functions in all dimensions
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2010
+DA  - 2010
+VL  - 43
+SP  - 305205
+DO  - 10.1088/1751-8113/43/30/305205
+UR  - https://arxiv.org/abs/1004.1435
 ER  - 
 
 TY  - JOUR
@@ -14725,6 +15006,23 @@ UR  - https://arxiv.org/abs/q-alg/9504020
 ER  - 
 
 TY  - JOUR
+ID  - kashaev-korepanov-sergeev1998
+AU  - Kashaev, R. M.
+AU  - Korepanov, I. G.
+AU  - Sergeev, S. M.
+TI  - Functional tetrahedron equation
+T2  - Theoretical and Mathematical Physics
+PY  - 1998
+DA  - 1998
+VL  - 117
+IS  - 3
+SP  - 1402
+EP  - 1413
+DO  - 10.1007/BF02557179
+UR  - https://arxiv.org/abs/solv-int/9801015
+ER  - 
+
+TY  - JOUR
 ID  - kashaev-tirkkonen2014
 AU  - Kashaev, R. M.
 AU  - Tirkkonen, O.
@@ -14736,6 +15034,15 @@ VL  - 115
 IS  - 1
 SP  - 2033
 EP  - 2036
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-solv-int-9801015v1
+AU  - Kashaev, R.M.
+TI  - arXiv:solv-int/9801015v1 13 Jan 1998
+DA  - D:20181026
+UR  - https://arxiv.org/abs/solv-int/9801015
+AB  - We describe a scheme of constructing classical integrable m odels in 2 + 1-dimen- sional discrete space-time, based on the functional tetrah edron equation—equation that makes manifest the symmetries of a model in local form. W e construct a very general “block-matrix model” together with its algebr o-geometric solutions, study its various particular cases, and also present a remar kably simple scheme of quantization for one of those cases.
 ER  - 
 
 TY  - JOUR
@@ -15159,6 +15466,26 @@ DO  - 10.1080/00927879708825957
 UR  - https://doi.org/10.1080/00927879708825957
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-1102.4148v4
+AU  - Keller, Bernhard
+TI  - On cluster theory and quantum dilogarithm identities
+DA  - D:20180528
+UR  - https://arxiv.org/abs/1102.4148
+AB  - These are expanded notes from three survey lectures given at the 14th In- ternational Conference on Representations of Algebras (IC RA XIV) held in Tokyo in August 2010. We ﬁrst study identities between products of qu antum dilogarithm series associated with Dynkin quivers following Reineke. We then e xamine similar identities for quivers with potential and link them to Fomin-Zelevinsky’s theory of cluster algebras. Here we mainly follow ideas due to Bridgeland, Fock-Gonchar ov, Kontsevich-Soibelman and Nagao.
+ER  - 
+
+TY  - CHAP
+ID  - keller2011
+AU  - Keller, Bernhard
+TI  - On cluster theory and quantum dilogarithm identities
+T2  - Representations of Algebras and Related Topics
+PY  - 2011
+DA  - 2011
+PB  - European Mathematical Society
+UR  - https://arxiv.org/abs/1102.4148
+ER  - 
+
 TY  - BOOK
 ID  - kelly1982
 AU  - Kelly, G. M.
@@ -15180,6 +15507,36 @@ DA  - 1899
 VL  - 34
 SP  - 413
 EP  - 414
+ER  - 
+
+TY  - JOUR
+ID  - kenyon2012
+AU  - Kenyon, Richard
+TI  - The Laplacian on planar graphs and graphs on surfaces
+PY  - 2012
+DA  - 2012
+UR  - https://arxiv.org/abs/1203.1256
+ER  - 
+
+TY  - JOUR
+ID  - kenyon-pemantle2014
+AU  - Kenyon, Richard
+AU  - Pemantle, Robin
+TI  - Principal minors and rhombus tilings
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2014
+DA  - 2014
+VL  - 47
+UR  - https://arxiv.org/abs/1404.1354
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1404.1354v2
+AU  - Kenyon∗, Richard
+TI  - Principal minors and rhombus tilings
+DA  - D:20141001
+UR  - https://arxiv.org/abs/1404.1354
+AB  - The algebraic relations between the principal minors of a generic n× n matrix are somewhat mysterious, see e.g. [LS09]. We show, however, that by adding in certain almost principal minors, the ideal of relations is generated by translations of a sin- gle relation, the so-called hexahedron relation, which is a composition of six cluster mutations. We give in particular a Laurent-polynomial parameterization of the space of n× n matrices, whose parameters consist of certain principal and almost principal minors. The parameters naturally live on vertices and faces of the tiles in a rhombus tiling of a convex 2 n-gon. A matrix is associated to an equivalence class of tilings, all related to each other by Yang-Baxter-like transformations. By specializing the initial data we can similarly parametrize the space of Hermitian symmetric matrices over R, C or H the quaternions. Moreover by further specialization we can parametrize the space of positive deﬁnite matrices over these rings.
 ER  - 
 
 TY  - JOUR
@@ -16082,6 +16439,29 @@ AB  - We give a simple construction of Markov traces for Iwahori-Hecke algebras 
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1108.2164v2
+AU  - Koutschan, Christoph
+TI  - Lattice Green’s Functions of the Higher-Dimensional Face-Centered Cubic Lattices
+DA  - D:20181012
+DO  - 10.1088/1751-8113/46/12/125005
+UR  - https://arxiv.org/abs/1108.2164
+AB  - We study the face-centered cubic lattice (fcc) in up to six di mensions. In particular, we are concerned with lattice Green’s function s (LGF) and return probabilities. Computer algebra techniques, such as the me thod of creative telescoping, are used for deriving an ODE for a given LGF. For the four- and ﬁve-dimensional fcc lattices, we give rigorous proofs of th e ODEs that were conjectured by Guttmann and Broadhurst. Additionally, we ﬁ nd the ODE of the LGF of the six-dimensional fcc lattice, a result that was not believed to be achievable with current computer hardware.
+ER  - 
+
+TY  - JOUR
+ID  - koutschan2013
+AU  - Koutschan, Christoph
+TI  - Lattice Green's functions of the higher-dimensional face-centered cubic lattices
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2013
+DA  - 2013
+VL  - 46
+SP  - 125005
+DO  - 10.1088/1751-8113/46/12/125005
+UR  - https://arxiv.org/abs/1108.2164
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1208.3475v2
 AU  - Kovács, Tamás G.
 TI  - Poisson - Random Matrix transition in the QCD Dirac spectrum
@@ -16379,6 +16759,16 @@ SN  - 978-0-8218-4940-8
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1103.3475v3
+AU  - LAM, THOMAS
+AU  - VSKYY, PA VLO PYLYA
+TI  - ELECTRICAL NETWORKS AND LIE THEORY
+DA  - D:20180602
+UR  - https://arxiv.org/abs/1103.3475
+AB  - We introduce a new class of “electrical” Lie groups. These Lie groups , or more precisely their nonnegative parts, act on the space of planar elect rical networks via com- binatorial operations previously studied by Curtis-Ingerman-Mor row. The corresponding electrical Lie algebras are obtained by deforming the Serre relation s of a semisimple Lie al- gebra in a way suggested by the star-triangle transformation of e lectrical networks. Rather surprisingly, we show that the type A electrical Lie group is isomorphic to the symplectic group. The electrically nonnegative part ( EL2n)≥ 0 of the electrical Lie group is an ana- logue of the totally nonnegative subsemigroup ( Un)≥ 0 of the unipotent subgroup of SLn. We establish decomposition and parametrization results for ( EL2n)≥ 0, paralleling Lusztig’s work in total nonnegativity, and work of Curtis-Ingerman-Morro w and de Verdi` ere-Gitler- Vertigan for networks. Finally, we suggest a generalization of elect rical Lie algebras to all Dynkin types.
+ER  - 
+
+TY  - JOUR
 ID  - lam-pylyavskyy2015
 AU  - Lam, Thomas
 AU  - Pylyavskyy, Pavlo
@@ -16390,6 +16780,8 @@ VL  - 9
 IS  - 6
 SP  - 1401
 EP  - 1418
+DO  - 10.2140/ant.2015.9.1401
+UR  - https://arxiv.org/abs/1103.3475
 ER  - 
 
 TY  - JOUR
@@ -23833,6 +24225,16 @@ UR  - https://arxiv.org/abs/1004.2461
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1601.08181v3
+AU  - Spencer Bloch, Matt Kerr
+AU  - Vanhove, Pierre
+TI  - LOCAL MIRROR SYMMETRY AND THE SUNSET FEYNMAN INTEGRAL
+DA  - D:20180308
+UR  - https://arxiv.org/abs/1601.08181
+AB  - — We study the sunset Feynman integral deﬁned as the scalar two-point self-energy at two-loop order in a two dimensional space-time. We ﬁrstly compute the Feynman integral, for arbitrary internal masses, in terms of the regulator of a class in the motivic cohomology of a 1-parameter family of open elliptic curves. Using an Hodge theoretic (B-model) approach, we show that the integral is given by a sum of elliptic dilogarithms evaluated at the divisors determined by the punctures. Secondly we associate to the sunset elliptic curve a local non-compact Calabi-Yau 3-fold, obtained as a limit of elliptically ﬁbered compact Calabi-Yau 3-folds. By consid- ering the limiting mixed Hodge structure of the Batyrev dual A-model, we arrive at an expression for the sunset Feynman integral in terms of the local Gromov-Witten prepo- tential of the del Pezzo surface of degree 6. This expression is obtained by proving a strong form of local mirror symmetry which identiﬁes this prepotential with the second regulator period of the motivic cohomology class. IPHT-t15/135, DAMTP-2016-1. arXiv:1601.08181v3 [hep-th] 7 Mar 2018
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1811.05376v4
 AU  - Spheres, Fibered Homology
 TI  - Resurgence Analysis of Quantum Invariants of Seifert Fibered Homology Spheres
@@ -24223,6 +24625,24 @@ TI  - SL2 tilting modules in the mixed case
 PY  - 2023
 DA  - 2023
 UR  - https://arxiv.org/abs/2105.07724
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1703.10007v5
+AU  - Swart, Jan M.
+TI  - A Course in Interacting Particle Systems
+UR  - https://arxiv.org/abs/1703.10007
+ER  - 
+
+TY  - BOOK
+ID  - swart2026
+AU  - Swart, Jan M.
+TI  - A Course in Interacting Particle Systems
+PY  - 2026
+DA  - 2026
+PB  - Cambridge University Press
+DO  - 10.1017/9781009843485
+UR  - https://arxiv.org/abs/1703.10007
 ER  - 
 
 TY  - BOOK
@@ -24675,6 +25095,13 @@ TI  - arXiv:astro-ph/0203462v1 26 Mar 2002
 DA  - D:20181116
 UR  - https://arxiv.org/abs/astro-ph/0203462
 AB  - We present a high-resolution (R=75,000, S/N ∼500) spectroscopic analysis of the bright (V=11.7), extreme halo giant CS 31082-001 ([Fe/H] = −2.9), obtained in an ESO-VLT Large Programme dedicated to very metal-poor stars. We ﬁnd CS 31082-001 to be extremely rich in r-process elements, comparable in this respect only to the similarly metal-poor, but carbon-enriched, giant CS 22892-052 . As a result of the extreme overabundance of the heaviest r-process elements, and negligible blending from CH and CN molecular lines, a reliable measurement is obtained of the U II line at 386 nm, for the ﬁrst time in a halo star, along with numerous lines of Th II, as well as lines of 25 other r-process elements. Abundance estimates for a total of 43 elements (44 counting Hydrogen) are reported in CS 31082-001 , almost half of the entire periodic table. The main atmospheric parameters of CS 31082-001 are as follows: Teff = 4825 ± 50 K, log g = 1.5 ± 0.3 (cgs), [Fe/H] = −2.9 ±0.1 (in LTE), and microturbulence 1.8± 0.2 km/s. Carbon and nitrogen are not signiﬁcantly enhanced relative to iron. As usual in giant stars, Li is depleted by dilution (log(Li/H)=0.85). The α-elements show the usual enhancements with respect to iron, with [O/Fe]= 0.6 ± 0.2 (from [O I] 6300 ˚A), [Mg/Fe]= 0.45 ± 0.16, [Si/Fe]= 0.24 ± 0.1, and [Ca/Fe]= 0.41 ± 0.08, while [Al/Fe] is near −0.5. The r-process elements show unusual patterns: among the lightest elements (Z∼40), Sr and Zr follow the Solar r-element distribution, but Ag is down by 0.8 dex. All elements with 56 ≤Z ≤72 follow the Solar r-element pattern, reduced by about 1.25 dex. Accordingly, the [r/Fe] enhancement is about +1.7 dex (a factor of 50), very similar to that of CS 22892-052 . Pb, in contrast, seems to be below the shifted Solar r-process distribution, possibly indicating an error in the latter, while thorium is more enhanced than the lighter nuclides. In CS 31082-001 , log(Th/Eu) is −0.22± 0.07, higher than in the Solar System (−0.46) or in CS 2
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1203.1256v1
+TI  - The Laplacian on planar graphs and graphs on surfaces R. Kenyon ∗
+DA  - D:20241127
+UR  - https://arxiv.org/abs/1203.1256
 ER  - 
 
 TY  - GEN

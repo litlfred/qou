@@ -420,7 +420,7 @@
           "heading": false
         },
         {
-          "term": "lifted ﬁve",
+          "term": "simplices meeting",
           "heading": false
         }
       ],
@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "faces",
+          "term": "simplex",
           "heading": false
         },
         {
-          "term": "simplex",
+          "term": "faces",
           "heading": false
         },
         {
@@ -640,7 +640,7 @@
           "heading": false
         },
         {
-          "term": "adjacent faces",
+          "term": "cross-ratio parameters",
           "heading": false
         }
       ],
@@ -912,11 +912,11 @@
           "heading": false
         },
         {
-          "term": "adjacent simplices",
+          "term": "ﬂattening condition",
           "heading": false
         },
         {
-          "term": "ﬂattening condition",
+          "term": "adjacent simplices",
           "heading": false
         },
         {

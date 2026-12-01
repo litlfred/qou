@@ -851,12 +851,12 @@
           "heading": false
         },
         {
-          "term": "sta",
-          "heading": true
-        },
-        {
           "term": "phi sig",
           "heading": false
+        },
+        {
+          "term": "sta",
+          "heading": true
         },
         {
           "term": "csa elements",
@@ -1009,15 +1009,15 @@
       "heading": false
     },
     {
+      "term": "phi sig",
+      "heading": false
+    },
+    {
       "term": "unit sta",
       "heading": false
     },
     {
       "term": "ordinary sta",
-      "heading": false
-    },
-    {
-      "term": "phi sig",
       "heading": false
     }
   ],

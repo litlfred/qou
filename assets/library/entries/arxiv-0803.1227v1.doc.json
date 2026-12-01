@@ -191,12 +191,12 @@
           "heading": false
         },
         {
-          "term": "finite subset",
-          "heading": false
-        },
-        {
           "term": "programming",
           "heading": true
+        },
+        {
+          "term": "finite subset",
+          "heading": false
         }
       ],
       "extract": "We briefly describe the linear programming method on homogeneous spaces. For more details we refer to [@LEVEN], [@CS Chapter 9] for a treatment of 2-point homogeneous spaces, and to [@CHRISTINE1] for the prominent case of Grassmann codes. Let $G$ be a compact group acting transitively and continuously on a compact space $X$, and $\\tau : X\\times X \\to Y$ such that $\\tau$ characterizes the orbits of $G$ acting on",

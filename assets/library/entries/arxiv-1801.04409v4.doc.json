@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "charneg",
+          "term": "lambda dim",
           "heading": false
         },
         {
-          "term": "lambda dim",
+          "term": "charneg",
           "heading": false
         },
         {
@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "morphism spaces",
+          "term": "exists pivotal",
           "heading": false
         },
         {
-          "term": "exists pivotal",
+          "term": "morphism spaces",
           "heading": false
         }
       ],
@@ -618,11 +618,11 @@
           "heading": false
         },
         {
-          "term": "rep nolimits",
+          "term": "cong overline",
           "heading": false
         },
         {
-          "term": "cong overline",
+          "term": "rep nolimits",
           "heading": false
         },
         {
@@ -1121,15 +1121,15 @@
           "heading": false
         },
         {
-          "term": "mathrm ver",
-          "heading": false
-        },
-        {
           "term": "overline psi",
           "heading": false
         },
         {
           "term": "mathcal overline",
+          "heading": false
+        },
+        {
+          "term": "mathrm ver",
           "heading": false
         },
         {

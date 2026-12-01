@@ -319,15 +319,15 @@
           "heading": false
         },
         {
+          "term": "ultra log-concave",
+          "heading": false
+        },
+        {
           "term": "exclusion evolutions",
           "heading": false
         },
         {
           "term": "exclusion processes",
-          "heading": false
-        },
-        {
-          "term": "ultra log-concave",
           "heading": false
         },
         {
@@ -746,6 +746,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "spanning",
+          "heading": true
+        },
+        {
           "term": "spanning forests",
           "heading": false
         },
@@ -771,10 +775,6 @@
         },
         {
           "term": "random",
-          "heading": true
-        },
-        {
-          "term": "cluster",
           "heading": true
         }
       ],
@@ -894,11 +894,11 @@
           "heading": false
         },
         {
-          "term": "let zij",
+          "term": "stable polynomials",
           "heading": false
         },
         {
-          "term": "stable polynomials",
+          "term": "let zij",
           "heading": false
         },
         {
@@ -926,12 +926,12 @@
           "heading": false
         },
         {
-          "term": "probability measures",
-          "heading": false
-        },
-        {
           "term": "association",
           "heading": true
+        },
+        {
+          "term": "probability measures",
+          "heading": false
         },
         {
           "term": "cna",
@@ -1142,7 +1142,7 @@
           "heading": false
         },
         {
-          "term": "pemantle conjecture",
+          "term": "bkek",
           "heading": false
         }
       ],

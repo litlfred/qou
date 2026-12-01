@@ -796,11 +796,11 @@
           "heading": true
         },
         {
-          "term": "hodge correlators",
+          "term": "clmot",
           "heading": false
         },
         {
-          "term": "clmot",
+          "term": "hodge correlators",
           "heading": false
         },
         {
@@ -1312,7 +1312,7 @@
           "heading": false
         },
         {
-          "term": "hodge-tate structures",
+          "term": "corhod",
           "heading": false
         }
       ],
@@ -1558,11 +1558,11 @@
           "heading": false
         },
         {
-          "term": "generating series",
+          "term": "corhod",
           "heading": false
         },
         {
-          "term": "corhod",
+          "term": "generating series",
           "heading": false
         }
       ],
@@ -1968,11 +1968,11 @@
           "heading": false
         },
         {
-          "term": "motivic fundamental",
+          "term": "multiple polylogarithms",
           "heading": false
         },
         {
-          "term": "multiple polylogarithms",
+          "term": "motivic fundamental",
           "heading": false
         }
       ],
@@ -2027,11 +2027,11 @@
       "heading": false
     },
     {
-      "term": "mixed hodge",
+      "term": "lower-depth shuﬄe",
       "heading": false
     },
     {
-      "term": "lower-depth shuﬄe",
+      "term": "mixed hodge",
       "heading": false
     },
     {
@@ -2043,19 +2043,19 @@
       "heading": false
     },
     {
-      "term": "point hodge",
-      "heading": false
-    },
-    {
       "term": "modulo shuﬄe",
       "heading": false
     },
     {
-      "term": "hodge realization",
+      "term": "point hodge",
       "heading": false
     },
     {
-      "term": "r-mixed hodge",
+      "term": "double shuﬄe",
+      "heading": false
+    },
+    {
+      "term": "hodge realization",
       "heading": false
     }
   ],

@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "chl models",
+          "term": "non-geometric chl",
           "heading": false
         },
         {
-          "term": "non-geometric chl",
+          "term": "chl models",
           "heading": false
         },
         {
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "chl models",
+          "term": "govindarajan",
           "heading": false
         },
         {
-          "term": "govindarajan",
+          "term": "chl models",
           "heading": false
         },
         {
@@ -545,11 +545,11 @@
           "heading": false
         },
         {
-          "term": "bps-states",
+          "term": "frac eta",
           "heading": false
         },
         {
-          "term": "frac eta",
+          "term": "bps-states",
           "heading": false
         }
       ],
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "chl model",
+          "term": "taormina",
           "heading": false
         },
         {
-          "term": "taormina",
+          "term": "chl model",
           "heading": false
         },
         {
@@ -641,11 +641,11 @@
           "heading": false
         },
         {
-          "term": "charge lattices",
+          "term": "emlattices",
           "heading": false
         },
         {
-          "term": "emlattices",
+          "term": "charge lattices",
           "heading": false
         }
       ],
@@ -1840,7 +1840,7 @@
           "heading": true
         },
         {
-          "term": "black holes",
+          "term": "corresponding chl",
           "heading": false
         }
       ],
@@ -1904,16 +1904,16 @@
       "heading": false
     },
     {
-      "term": "iia frac",
-      "heading": false
-    },
-    {
       "term": "non-geometric chl",
       "heading": true
     },
     {
       "term": "same chl",
       "heading": true
+    },
+    {
+      "term": "iia frac",
+      "heading": false
     },
     {
       "term": "iia tilde",

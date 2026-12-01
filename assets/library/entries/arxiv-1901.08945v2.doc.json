@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "operatorname fppf",
+          "term": "colon operatorname",
           "heading": false
         },
         {
-          "term": "colon operatorname",
+          "term": "operatorname fppf",
           "heading": false
         },
         {
@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "brauer--severi scheme",
+          "term": "mathbb operatorname",
           "heading": false
         },
         {
-          "term": "mathbb operatorname",
+          "term": "brauer--severi scheme",
           "heading": false
         },
         {
@@ -454,7 +454,7 @@
           "heading": false
         },
         {
-          "term": "daniel bergh",
+          "term": "max lieblich",
           "heading": false
         }
       ],
@@ -516,7 +516,7 @@
       "heading": false
     },
     {
-      "term": "decomposition operatorname",
+      "term": "operatorname lis",
       "heading": false
     }
   ],

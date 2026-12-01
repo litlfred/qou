@@ -827,11 +827,11 @@
           "heading": true
         },
         {
-          "term": "conjugate transpose",
+          "term": "ket",
           "heading": false
         },
         {
-          "term": "ket",
+          "term": "conjugate transpose",
           "heading": false
         },
         {
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "transforma tions",
+          "term": "initial state",
           "heading": false
         },
         {
-          "term": "initial state",
+          "term": "transforma tions",
           "heading": false
         },
         {
@@ -1299,11 +1299,11 @@
           "heading": false
         },
         {
-          "term": "bra",
+          "term": "mappings",
           "heading": false
         },
         {
-          "term": "mappings",
+          "term": "bra",
           "heading": false
         },
         {
@@ -1543,11 +1543,11 @@
           "heading": false
         },
         {
-          "term": "theta graph",
+          "term": "bracket polynomial",
           "heading": false
         },
         {
-          "term": "bracket polynomial",
+          "term": "theta graph",
           "heading": false
         },
         {
@@ -1861,10 +1861,6 @@
           "heading": false
         },
         {
-          "term": "figure calculate",
-          "heading": false
-        },
-        {
           "term": "calculate tetrahedron",
           "heading": false
         },
@@ -1878,6 +1874,10 @@
         },
         {
           "term": "braiding operator",
+          "heading": false
+        },
+        {
+          "term": "projector",
           "heading": false
         }
       ],
@@ -2027,15 +2027,15 @@
       "heading": true
     },
     {
-      "term": "figure braiding",
-      "heading": true
-    },
-    {
       "term": "lieb recoupling",
       "heading": false
     },
     {
       "term": "recoupling coeﬃcients",
+      "heading": true
+    },
+    {
+      "term": "figure braiding",
       "heading": true
     }
   ],

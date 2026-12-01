@@ -280,7 +280,7 @@
           "heading": false
         },
         {
-          "term": "discrete",
+          "term": "categories",
           "heading": false
         }
       ],
@@ -491,11 +491,11 @@
           "heading": false
         },
         {
-          "term": "discrete multiplier",
+          "term": "multiplier hopf",
           "heading": false
         },
         {
-          "term": "multiplier hopf",
+          "term": "discrete multiplier",
           "heading": false
         },
         {
@@ -735,7 +735,7 @@
           "heading": false
         },
         {
-          "term": "sum overline",
+          "term": "rightarrow overline",
           "heading": false
         }
       ],
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "discrete multiplier",
+          "term": "functional hat",
           "heading": false
         },
         {
-          "term": "functional hat",
+          "term": "discrete multiplier",
           "heading": false
         },
         {

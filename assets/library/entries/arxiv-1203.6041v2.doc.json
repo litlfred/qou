@@ -405,7 +405,7 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "non-interacting pions",
           "heading": false
         }
       ],
@@ -545,11 +545,11 @@
           "heading": true
         },
         {
-          "term": "dic",
+          "term": "irreps",
           "heading": false
         },
         {
-          "term": "irreps",
+          "term": "dic",
           "heading": false
         }
       ],
@@ -1398,11 +1398,11 @@
       "heading": false
     },
     {
-      "term": "dic little",
+      "term": "dimensional irrep",
       "heading": false
     },
     {
-      "term": "dimensional irrep",
+      "term": "target irrep",
       "heading": false
     }
   ],

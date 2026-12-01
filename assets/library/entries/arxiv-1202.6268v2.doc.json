@@ -728,11 +728,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "combinatorial flattening",
           "heading": false
         },
         {
-          "term": "combinatorial flattening",
+          "term": "bloch group",
           "heading": false
         }
       ],
@@ -900,12 +900,12 @@
           "heading": true
         },
         {
-          "term": "valencies",
-          "heading": false
-        },
-        {
           "term": "feynman",
           "heading": true
+        },
+        {
+          "term": "valencies",
+          "heading": false
         },
         {
           "term": "n-vector",
@@ -1147,19 +1147,19 @@
           "heading": false
         },
         {
-          "term": "gluing equation",
-          "heading": false
-        },
-        {
           "term": "sum big",
           "heading": false
         },
         {
-          "term": "triang",
+          "term": "gluing equation",
           "heading": false
         },
         {
           "term": "subtended",
+          "heading": false
+        },
+        {
+          "term": "triang",
           "heading": false
         }
       ],
@@ -1243,11 +1243,11 @@
           "heading": false
         },
         {
-          "term": "gluing equations",
+          "term": "triangulation mathcal",
           "heading": false
         },
         {
-          "term": "triangulation mathcal",
+          "term": "gluing equations",
           "heading": false
         },
         {
@@ -1963,11 +1963,11 @@
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "ﬂattening",
           "heading": false
         },
         {
-          "term": "ﬂattening",
+          "term": "character variety",
           "heading": false
         },
         {
@@ -2379,11 +2379,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "character variety",
+          "term": "shape parameters",
           "heading": true
         },
         {
-          "term": "shape parameters",
+          "term": "character variety",
           "heading": true
         },
         {
@@ -2651,8 +2651,8 @@
           "heading": false
         },
         {
-          "term": "cyclic permutation",
-          "heading": false
+          "term": "invariance",
+          "heading": true
         }
       ],
       "extract": "has always been a subtle issue. For the integral of [Dim], ambiguities in the normalization come from two sources: the projectivity of the Weil representation, and the incomplete invariance of the integral (even formally) under a change of “quad type” and a 2–3 move. Let us consider the Weil representation ﬁrst. We will assume that all symplectic matrices are in Sp(2N, Z), and that all shifts involve integers (like",

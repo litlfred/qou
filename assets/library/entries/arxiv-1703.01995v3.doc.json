@@ -494,7 +494,7 @@
           "heading": false
         },
         {
-          "term": "exponential ﬁeld",
+          "term": "o-minimal structure",
           "heading": false
         }
       ],
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "number belongs",
+          "term": "ordinals",
           "heading": false
         },
         {
-          "term": "ordinals",
+          "term": "number belongs",
           "heading": false
         }
       ],
@@ -1058,11 +1058,11 @@
           "heading": false
         },
         {
-          "term": "subﬁeld",
+          "term": "elt",
           "heading": false
         },
         {
-          "term": "elt",
+          "term": "subﬁeld",
           "heading": false
         }
       ],
@@ -1278,7 +1278,7 @@
           "heading": false
         },
         {
-          "term": "unique substitution",
+          "term": "pre-substitution",
           "heading": false
         }
       ],
@@ -1590,11 +1590,11 @@
           "heading": false
         },
         {
-          "term": "extract subsequence",
+          "term": "λij",
           "heading": false
         },
         {
-          "term": "λij",
+          "term": "extract subsequence",
           "heading": false
         },
         {

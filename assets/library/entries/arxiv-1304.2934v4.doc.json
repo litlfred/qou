@@ -706,7 +706,7 @@
           "heading": false
         },
         {
-          "term": "independent random",
+          "term": "modphi",
           "heading": false
         }
       ],
@@ -1128,12 +1128,12 @@
           "heading": false
         },
         {
-          "term": "divisible distribution",
-          "heading": false
-        },
-        {
           "term": "non-lattice",
           "heading": true
+        },
+        {
+          "term": "divisible distribution",
+          "heading": false
         }
       ],
       "extract": "If $\\phi$ is an infinitely divisible distribution, recall that its characteristic function writes uniquely as \\begin{equation} \\int_{\\R} \\E^{\\I u x }\\,\\phi(dx)=\\exp\\left(\\I m u - \\frac{\\sigma^2 u^2}{2}+\\int_{\\R \\setminus \\{0\\}} \\left(\\E^{\\I u x}-1-\\frac{\\I u x}{1+x^2}\\right)\\Pi(dx)\\right),\\label{eq:levykhintchine} \\end{equation} where $\\Pi$ is the L\\'evy measure of $\\phi$, and is required to integrate $1 \\wedge x^2$",
@@ -1704,11 +1704,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "inf",
+          "term": "vspace",
           "heading": false
         },
         {
-          "term": "vspace",
+          "term": "inf",
           "heading": false
         },
         {
@@ -2104,11 +2104,11 @@
           "heading": false
         },
         {
-          "term": "mathrm right",
+          "term": "frac gamma",
           "heading": false
         },
         {
-          "term": "frac gamma",
+          "term": "mathrm right",
           "heading": false
         }
       ],
@@ -2164,12 +2164,12 @@
           "heading": false
         },
         {
-          "term": "speer",
-          "heading": false
-        },
-        {
           "term": "zeros",
           "heading": true
+        },
+        {
+          "term": "speer",
+          "heading": false
         },
         {
           "term": "pittel",
@@ -2412,7 +2412,7 @@
           "heading": false
         },
         {
-          "term": "fill",
+          "term": "alpha leq",
           "heading": false
         }
       ],
@@ -2720,11 +2720,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dependency graph",
+          "term": "subgraph gamma",
           "heading": false
         },
         {
-          "term": "subgraph gamma",
+          "term": "dependency graph",
           "heading": false
         },
         {
@@ -2840,11 +2840,11 @@
           "heading": false
         },
         {
-          "term": "non-commutative probability",
+          "term": "widehat chi",
           "heading": false
         },
         {
-          "term": "widehat chi",
+          "term": "non-commutative probability",
           "heading": false
         }
       ],
@@ -3036,7 +3036,7 @@
           "heading": false
         },
         {
-          "term": "random permutations",
+          "term": "nikeghbali",
           "heading": false
         }
       ],

@@ -533,15 +533,15 @@
           "heading": false
         },
         {
-          "term": "continuous spectral",
-          "heading": false
-        },
-        {
           "term": "knot invariants",
           "heading": false
         },
         {
           "term": "color",
+          "heading": false
+        },
+        {
+          "term": "continuous spectral",
           "heading": false
         }
       ],
@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "r-matrix coeﬃcients",
+          "term": "descendant colored",
           "heading": false
         },
         {
-          "term": "descendant colored",
+          "term": "r-matrix coeﬃcients",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
           "heading": true
         },
         {
-          "term": "continuous spectral",
+          "term": "kas",
           "heading": false
         },
         {
-          "term": "kas",
+          "term": "continuous spectral",
           "heading": false
         },
         {

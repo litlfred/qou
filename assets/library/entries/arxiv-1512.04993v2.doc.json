@@ -650,11 +650,11 @@
           "heading": true
         },
         {
-          "term": "black holes",
+          "term": "ca-duality",
           "heading": false
         },
         {
-          "term": "ca-duality",
+          "term": "black holes",
           "heading": false
         },
         {
@@ -1122,7 +1122,7 @@
           "heading": false
         },
         {
-          "term": "black",
+          "term": "btz",
           "heading": true
         }
       ],
@@ -1494,11 +1494,11 @@
           "heading": false
         },
         {
-          "term": "multiple-precursors",
+          "term": "thermal scale",
           "heading": false
         },
         {
-          "term": "thermal scale",
+          "term": "multiple-precursors",
           "heading": false
         },
         {
@@ -1550,11 +1550,11 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "ref kruskal",
           "heading": false
         },
         {
-          "term": "ref kruskal",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -1774,11 +1774,11 @@
           "heading": true
         },
         {
-          "term": "complexity growth",
+          "term": "text tfd",
           "heading": false
         },
         {
-          "term": "text tfd",
+          "term": "complexity growth",
           "heading": false
         },
         {
@@ -2221,11 +2221,11 @@
           "heading": false
         },
         {
-          "term": "time translation",
+          "term": "action starts",
           "heading": false
         },
         {
-          "term": "action starts",
+          "term": "time translation",
           "heading": false
         },
         {
@@ -2357,8 +2357,8 @@
           "heading": false
         },
         {
-          "term": "comments",
-          "heading": true
+          "term": "superpositions",
+          "heading": false
         }
       ],
       "extract": "Further comments on the complexiﬁcation bound If we want a notion of complexity such that local Hamiltonian evolution leads to com- plexity growth linear in t and the number n of active degrees of freedom, then the Hamiltonian should ﬁrst be normalized so that the energy is extensive in n. The com- plexity can then be preliminarily deﬁned by a limiting procedure where we take the gate set {Gα} to consist of elements",
@@ -2605,11 +2605,11 @@
       "heading": true
     },
     {
-      "term": "extremal black",
+      "term": "complexity growth",
       "heading": true
     },
     {
-      "term": "complexity growth",
+      "term": "extremal black",
       "heading": true
     },
     {

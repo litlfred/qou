@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "exercise",
+          "term": "parallelogram identity",
           "heading": false
         },
         {
-          "term": "parallelogram identity",
+          "term": "exercise",
           "heading": false
         }
       ],
@@ -2155,11 +2155,11 @@
           "heading": true
         },
         {
-          "term": "free ergodic",
+          "term": "von neumann",
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "free ergodic",
           "heading": false
         },
         {
@@ -2171,11 +2171,11 @@
           "heading": false
         },
         {
-          "term": "countable dense",
+          "term": "algebraic crossed",
           "heading": false
         },
         {
-          "term": "algebraic crossed",
+          "term": "countable dense",
           "heading": false
         },
         {
@@ -2709,11 +2709,11 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "deﬁned operator",
           "heading": false
         },
         {
-          "term": "deﬁned operator",
+          "term": "graph",
           "heading": false
         }
       ],
@@ -3430,11 +3430,11 @@
           "heading": false
         },
         {
-          "term": "isotropic subspace",
+          "term": "voiculescu trace",
           "heading": false
         },
         {
-          "term": "voiculescu trace",
+          "term": "isotropic subspace",
           "heading": false
         },
         {
@@ -3694,11 +3694,11 @@
           "heading": false
         },
         {
-          "term": "inclusion matrix",
+          "term": "trace vector",
           "heading": false
         },
         {
-          "term": "trace vector",
+          "term": "inclusion matrix",
           "heading": false
         }
       ],

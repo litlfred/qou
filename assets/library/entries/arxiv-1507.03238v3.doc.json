@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "gluing equations",
+          "term": "boundary-borel",
           "heading": false
         },
         {
-          "term": "boundary-borel",
+          "term": "gluing equations",
           "heading": false
         },
         {
@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "degenerate simplex",
+          "term": "invariantptolemy",
           "heading": false
         },
         {
-          "term": "invariantptolemy",
+          "term": "degenerate simplex",
           "heading": false
         },
         {
@@ -1231,11 +1231,11 @@
           "heading": false
         },
         {
-          "term": "exists bruhat",
+          "term": "widetilde overline",
           "heading": false
         },
         {
-          "term": "widetilde overline",
+          "term": "exists bruhat",
           "heading": false
         }
       ],
@@ -1982,11 +1982,11 @@
           "heading": false
         },
         {
-          "term": "ptolemy relations",
+          "term": "begin gathered",
           "heading": false
         },
         {
-          "term": "begin gathered",
+          "term": "ptolemy relations",
           "heading": false
         },
         {
@@ -2160,11 +2160,11 @@
       "heading": true
     },
     {
-      "term": "independent ptolemy",
+      "term": "mathcal overline",
       "heading": false
     },
     {
-      "term": "mathcal overline",
+      "term": "independent ptolemy",
       "heading": false
     },
     {

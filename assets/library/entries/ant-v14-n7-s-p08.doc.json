@@ -332,7 +332,7 @@
           "heading": false
         },
         {
-          "term": "learn",
+          "term": "char",
           "heading": false
         }
       ],
@@ -420,11 +420,11 @@
           "heading": false
         },
         {
-          "term": "inclusion-exclusion",
+          "term": "character sum",
           "heading": false
         },
         {
-          "term": "character sum",
+          "term": "inclusion-exclusion",
           "heading": false
         },
         {

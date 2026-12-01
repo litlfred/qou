@@ -580,11 +580,11 @@
           "heading": false
         },
         {
-          "term": "reﬂection equation",
+          "term": "enveloping algebras",
           "heading": false
         },
         {
-          "term": "enveloping algebras",
+          "term": "reﬂection equation",
           "heading": false
         },
         {
@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "cylinder twist",
           "heading": false
         }
       ],
@@ -676,11 +676,11 @@
           "heading": false
         },
         {
-          "term": "sl2n",
+          "term": "bar involution",
           "heading": false
         },
         {
-          "term": "bar involution",
+          "term": "sl2n",
           "heading": false
         },
         {
@@ -724,15 +724,15 @@
           "heading": false
         },
         {
-          "term": "ents",
-          "heading": false
-        },
-        {
           "term": "bar involution",
           "heading": false
         },
         {
-          "term": "sl2n",
+          "term": "ents",
+          "heading": false
+        },
+        {
+          "term": "gln",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "ext",
+          "term": "qext",
           "heading": false
         },
         {
-          "term": "qext",
+          "term": "ext",
           "heading": false
         },
         {
@@ -1087,11 +1087,11 @@
           "heading": true
         },
         {
-          "term": "graphical calculus",
+          "term": "coideal subalgebra",
           "heading": false
         },
         {
-          "term": "coideal subalgebra",
+          "term": "graphical calculus",
           "heading": false
         },
         {
@@ -1543,7 +1543,7 @@
           "heading": true
         },
         {
-          "term": "sl2n",
+          "term": "gln",
           "heading": false
         }
       ],
@@ -1667,6 +1667,10 @@
           "heading": false
         },
         {
+          "term": "spann",
+          "heading": false
+        },
+        {
           "term": "aji",
           "heading": false
         },
@@ -1684,10 +1688,6 @@
         },
         {
           "term": "implies",
-          "heading": false
-        },
-        {
-          "term": "satisﬁes",
           "heading": false
         }
       ],
@@ -1755,11 +1755,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hey",
+          "term": "xbx",
           "heading": false
         },
         {
-          "term": "xbx",
+          "term": "hey",
           "heading": false
         },
         {
@@ -1839,11 +1839,11 @@
           "heading": false
         },
         {
-          "term": "aij",
+          "term": "uqi",
           "heading": false
         },
         {
-          "term": "uqi",
+          "term": "aij",
           "heading": false
         },
         {
@@ -2058,7 +2058,7 @@
           "heading": true
         },
         {
-          "term": "atrix",
+          "term": "xξt",
           "heading": false
         }
       ],
@@ -2246,11 +2246,11 @@
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "quantum groups",
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "symmetric pairs",
           "heading": false
         }
       ],

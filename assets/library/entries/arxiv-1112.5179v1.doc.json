@@ -1010,11 +1010,11 @@
           "heading": false
         },
         {
-          "term": "product polarization",
+          "term": "index mathcal",
           "heading": false
         },
         {
-          "term": "index mathcal",
+          "term": "product polarization",
           "heading": false
         },
         {
@@ -1346,12 +1346,12 @@
           "heading": false
         },
         {
-          "term": "four-dimensional gauge",
-          "heading": false
-        },
-        {
           "term": "index",
           "heading": true
+        },
+        {
+          "term": "four-dimensional gauge",
+          "heading": false
         },
         {
           "term": "orthogonal line",

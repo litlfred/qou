@@ -676,15 +676,15 @@
           "heading": false
         },
         {
-          "term": "section mchpt",
-          "heading": false
-        },
-        {
           "term": "pseudoscalar octet",
           "heading": false
         },
         {
-          "term": "chiral expansion",
+          "term": "section mchpt",
+          "heading": false
+        },
+        {
+          "term": "table qcd",
           "heading": false
         }
       ],
@@ -2461,11 +2461,11 @@
           "heading": false
         },
         {
-          "term": "delta right",
+          "term": "frac gamma",
           "heading": false
         },
         {
-          "term": "frac gamma",
+          "term": "delta right",
           "heading": false
         },
         {
@@ -2792,11 +2792,11 @@
           "heading": false
         },
         {
-          "term": "axial-vector current",
+          "term": "mbox gev",
           "heading": false
         },
         {
-          "term": "mbox gev",
+          "term": "axial-vector current",
           "heading": false
         }
       ],

@@ -407,7 +407,7 @@
           "heading": false
         },
         {
-          "term": "cos",
+          "term": "h2k",
           "heading": false
         }
       ],
@@ -512,11 +512,11 @@
       "heading": false
     },
     {
-      "term": "cfrac ddots",
+      "term": "frac n-k",
       "heading": false
     },
     {
-      "term": "frac n-k",
+      "term": "cfrac ddots",
       "heading": false
     },
     {

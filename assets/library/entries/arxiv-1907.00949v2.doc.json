@@ -958,12 +958,12 @@
           "heading": true
         },
         {
-          "term": "llbracket rrbracket",
-          "heading": false
-        },
-        {
           "term": "flag manifold",
           "heading": true
+        },
+        {
+          "term": "llbracket rrbracket",
+          "heading": false
         },
         {
           "term": "rrbracket mathop",
@@ -1102,12 +1102,12 @@
           "heading": false
         },
         {
-          "term": "projection coordinates",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "projection coordinates",
+          "heading": true
         },
         {
           "term": "reduced coord",
@@ -1534,15 +1534,15 @@
           "heading": false
         },
         {
+          "term": "riemannian manifolds",
+          "heading": false
+        },
+        {
           "term": "brace jovanovich",
           "heading": false
         },
         {
           "term": "harcourt brace",
-          "heading": false
-        },
-        {
-          "term": "riemannian manifolds",
           "heading": false
         },
         {

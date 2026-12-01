@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "multi-step",
+          "term": "two-terminal",
           "heading": true
         },
         {
-          "term": "two-terminal",
+          "term": "multi-step",
           "heading": true
         },
         {
@@ -1041,15 +1041,15 @@
           "heading": false
         },
         {
-          "term": "edge kernel",
-          "heading": false
-        },
-        {
           "term": "edge singularity",
           "heading": false
         },
         {
           "term": "sambe",
+          "heading": false
+        },
+        {
+          "term": "frequency omega",
           "heading": false
         }
       ],
@@ -1093,12 +1093,12 @@
           "heading": false
         },
         {
-          "term": "edge",
-          "heading": true
-        },
-        {
           "term": "detection kernel",
           "heading": false
+        },
+        {
+          "term": "edge",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:readout-edge label=\"sec:readout-edge\"} We can now bring the threads of the paper together. The Airy kernel is a property of the outgoing many-body state at fixed central energy $E$ [@TracyWidom1994; @DeanLeDoussal2019], not of the instrument. The role of the detection kernel is to select the coherence order $k$ of the Floquet correlator; it does not by itself isolate the soft edge. Combining the projection",
@@ -1213,11 +1213,11 @@
           "heading": false
         },
         {
-          "term": "airy edge",
+          "term": "hbar omega",
           "heading": false
         },
         {
-          "term": "hbar omega",
+          "term": "airy edge",
           "heading": false
         },
         {
@@ -1516,12 +1516,12 @@
           "heading": false
         },
         {
-          "term": "kardar parisi",
-          "heading": false
-        },
-        {
           "term": "correlator",
           "heading": true
+        },
+        {
+          "term": "kardar parisi",
+          "heading": false
         },
         {
           "term": "floquet scattering",
@@ -1532,7 +1532,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "noninteracting fermions",
           "heading": false
         }
       ],

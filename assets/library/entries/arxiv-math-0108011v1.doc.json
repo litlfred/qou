@@ -241,11 +241,11 @@
           "heading": false
         },
         {
-          "term": "decorations",
+          "term": "manifold invariants",
           "heading": false
         },
         {
-          "term": "manifold invariants",
+          "term": "decorations",
           "heading": false
         }
       ],
@@ -308,7 +308,7 @@
           "heading": false
         },
         {
-          "term": "local relation",
+          "term": "vwr",
           "heading": false
         }
       ],
@@ -695,11 +695,11 @@
           "heading": false
         },
         {
-          "term": "qij",
+          "term": "correction factor",
           "heading": false
         },
         {
-          "term": "correction factor",
+          "term": "qij",
           "heading": false
         }
       ],

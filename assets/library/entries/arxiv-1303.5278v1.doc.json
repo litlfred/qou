@@ -1524,12 +1524,12 @@
           "heading": false
         },
         {
-          "term": "fan",
-          "heading": false
-        },
-        {
           "term": "index",
           "heading": true
+        },
+        {
+          "term": "fan",
+          "heading": false
         }
       ],
       "extract": "52 knot complement uses 3 ideal tetrahedra. The Epstein-Penner decomposition TEP uses 4 ideal tetrahedra. Both triangulations carry geometric shape structures and thus canonical strict angle structures. One can show that T and TEP are related by geometric 2–3 moves hence they have equal indices. For reasons of eﬃciency, we will work with the triangulation T. Its angle structure matrices are given by: A =   1 1 1 0",
@@ -1716,7 +1716,7 @@
           "heading": false
         },
         {
-          "term": "equatorial vertices",
+          "term": "normal arcs",
           "heading": false
         }
       ],

@@ -884,12 +884,12 @@
           "heading": false
         },
         {
-          "term": "object step",
-          "heading": false
-        },
-        {
           "term": "tube",
           "heading": true
+        },
+        {
+          "term": "object step",
+          "heading": false
         },
         {
           "term": "alpha step",
@@ -972,11 +972,11 @@
           "heading": false
         },
         {
-          "term": "hcoev step",
+          "term": "obj hstep",
           "heading": false
         },
         {
-          "term": "obj hstep",
+          "term": "hcoev step",
           "heading": false
         },
         {
@@ -1183,16 +1183,16 @@
           "heading": false
         },
         {
-          "term": "conject",
-          "heading": false
-        },
-        {
           "term": "mue",
           "heading": false
         },
         {
           "term": "invariants",
           "heading": true
+        },
+        {
+          "term": "conject",
+          "heading": false
         },
         {
           "term": "bprop",
@@ -1325,11 +1325,11 @@
       "heading": false
     },
     {
-      "term": "obj step",
+      "term": "boxtimes otimes",
       "heading": false
     },
     {
-      "term": "boxtimes otimes",
+      "term": "obj step",
       "heading": false
     },
     {

@@ -1400,11 +1400,11 @@
           "heading": false
         },
         {
-          "term": "mfs",
+          "term": "mathbb graded",
           "heading": false
         },
         {
-          "term": "yhom",
+          "term": "mfs",
           "heading": false
         }
       ],
@@ -2107,11 +2107,11 @@
           "heading": false
         },
         {
-          "term": "calf bullet",
+          "term": "vec phi",
           "heading": false
         },
         {
-          "term": "vec phi",
+          "term": "calf bullet",
           "heading": false
         },
         {
@@ -2335,11 +2335,11 @@
           "heading": false
         },
         {
-          "term": "projection map",
+          "term": "natural embedding",
           "heading": false
         },
         {
-          "term": "natural embedding",
+          "term": "projection map",
           "heading": false
         }
       ],
@@ -3132,11 +3132,11 @@
           "heading": false
         },
         {
-          "term": "lhs",
+          "term": "regular",
           "heading": false
         },
         {
-          "term": "regular",
+          "term": "lhs",
           "heading": false
         },
         {
@@ -3424,11 +3424,11 @@
           "heading": true
         },
         {
-          "term": "link inv",
+          "term": "nested hilbert",
           "heading": false
         },
         {
-          "term": "nested hilbert",
+          "term": "link inv",
           "heading": false
         }
       ],
@@ -3820,11 +3820,11 @@
           "heading": false
         },
         {
-          "term": "heven",
+          "term": "hodd",
           "heading": false
         },
         {
-          "term": "hodd",
+          "term": "heven",
           "heading": false
         }
       ],

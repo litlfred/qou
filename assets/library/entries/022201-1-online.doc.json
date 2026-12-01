@@ -307,11 +307,11 @@
           "heading": false
         },
         {
-          "term": "abstract cluster",
+          "term": "classical algorithms",
           "heading": false
         },
         {
-          "term": "classical algorithms",
+          "term": "abstract cluster",
           "heading": false
         },
         {
@@ -678,11 +678,11 @@
           "heading": false
         },
         {
-          "term": "perkins",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "perkins",
           "heading": false
         },
         {
@@ -712,12 +712,12 @@
       "heading": false
     },
     {
-      "term": "cluster expansion",
-      "heading": true
-    },
-    {
       "term": "polymer model",
       "heading": false
+    },
+    {
+      "term": "cluster expansion",
+      "heading": true
     },
     {
       "term": "quantum cluster",
@@ -740,11 +740,11 @@
       "heading": false
     },
     {
-      "term": "partition function",
+      "term": "classical algorithms",
       "heading": false
     },
     {
-      "term": "classical algorithms",
+      "term": "partition function",
       "heading": false
     },
     {

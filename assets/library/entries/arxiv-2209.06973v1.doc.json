@@ -206,15 +206,15 @@
           "heading": false
         },
         {
-          "term": "walks",
-          "heading": false
-        },
-        {
           "term": "arc-graph",
           "heading": false
         },
         {
           "term": "ribbon functor",
+          "heading": false
+        },
+        {
+          "term": "walks",
           "heading": false
         }
       ],
@@ -262,7 +262,7 @@
           "heading": false
         },
         {
-          "term": "flows",
+          "term": "defn",
           "heading": false
         }
       ],
@@ -622,12 +622,12 @@
           "heading": false
         },
         {
-          "term": "vertex ordering",
-          "heading": true
-        },
-        {
           "term": "beta sigma",
           "heading": false
+        },
+        {
+          "term": "vertex ordering",
+          "heading": true
         },
         {
           "term": "alpha sigma",

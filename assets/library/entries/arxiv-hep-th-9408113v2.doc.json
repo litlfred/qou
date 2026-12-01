@@ -343,10 +343,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dilogarithm",
-          "heading": true
-        },
-        {
           "term": "wigner-bloch dilogarithm",
           "heading": false
         },
@@ -372,6 +368,10 @@
         },
         {
           "term": "dilogarithm relations",
+          "heading": false
+        },
+        {
+          "term": "dilogarithm identity",
           "heading": false
         }
       ],
@@ -467,7 +467,7 @@
           "heading": false
         },
         {
-          "term": "rel",
+          "term": "anatol",
           "heading": false
         }
       ],
@@ -499,11 +499,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm identities",
+          "term": "amk",
           "heading": false
         },
         {
-          "term": "amk",
+          "term": "dilogarithm identities",
           "heading": false
         },
         {
@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "wij",
+          "term": "sty",
           "heading": false
         },
         {
-          "term": "sty",
+          "term": "wij",
           "heading": false
         },
         {
@@ -703,11 +703,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm identities",
+          "term": "qnn",
           "heading": false
         },
         {
-          "term": "qnn",
+          "term": "dilogarithm identities",
           "heading": false
         }
       ],

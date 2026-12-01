@@ -393,11 +393,11 @@
           "heading": true
         },
         {
-          "term": "split een",
+          "term": "theta omega",
           "heading": false
         },
         {
-          "term": "theta omega",
+          "term": "split een",
           "heading": false
         },
         {
@@ -501,11 +501,11 @@
           "heading": false
         },
         {
-          "term": "french notation",
+          "term": "ben label",
           "heading": false
         },
         {
-          "term": "ben label",
+          "term": "french notation",
           "heading": false
         },
         {
@@ -653,11 +653,11 @@
           "heading": true
         },
         {
-          "term": "matrix model",
+          "term": "infty sum",
           "heading": false
         },
         {
-          "term": "infty sum",
+          "term": "matrix model",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "phase transition",
+          "term": "dutta",
           "heading": false
         },
         {
-          "term": "dutta",
+          "term": "phase transition",
           "heading": false
         }
       ],
@@ -1205,12 +1205,12 @@
       "heading": false
     },
     {
-      "term": "young lattice",
-      "heading": true
-    },
-    {
       "term": "duttagopakumar ben",
       "heading": false
+    },
+    {
+      "term": "young lattice",
+      "heading": true
     },
     {
       "term": "random young",

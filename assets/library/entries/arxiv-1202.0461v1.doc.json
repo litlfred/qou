@@ -205,7 +205,7 @@
           "heading": true
         },
         {
-          "term": "coalescing white",
+          "term": "convective region",
           "heading": false
         }
       ],
@@ -355,15 +355,15 @@
       "heading": false
     },
     {
+      "term": "convective corona",
+      "heading": false
+    },
+    {
       "term": "single white",
       "heading": false
     },
     {
       "term": "netic white",
-      "heading": false
-    },
-    {
-      "term": "convective corona",
       "heading": false
     }
   ],

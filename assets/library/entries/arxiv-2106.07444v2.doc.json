@@ -402,11 +402,11 @@
           "heading": false
         },
         {
-          "term": "edge node",
+          "term": "rangle circ",
           "heading": false
         },
         {
-          "term": "rangle circ",
+          "term": "edge node",
           "heading": false
         },
         {
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "let mathit",
+          "term": "bar mathbf",
           "heading": false
         },
         {
-          "term": "bar mathbf",
+          "term": "let mathit",
           "heading": false
         },
         {

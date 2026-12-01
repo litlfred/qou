@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "primal dual",
+          "term": "circuit decomposition",
           "heading": false
         },
         {
-          "term": "circuit decomposition",
+          "term": "primal dual",
           "heading": false
         },
         {
@@ -597,11 +597,11 @@
           "heading": false
         },
         {
-          "term": "n-m",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "n-m",
           "heading": false
         }
       ],
@@ -697,7 +697,7 @@
           "heading": false
         },
         {
-          "term": "kappa-max",
+          "term": "begin prop",
           "heading": false
         }
       ],
@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "hirsch conjecture",
+          "term": "n-m",
           "heading": false
         },
         {
-          "term": "n-m",
+          "term": "hirsch conjecture",
           "heading": false
         },
         {
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "neq det",
+          "term": "outcome ref",
           "heading": false
         },
         {
-          "term": "outcome ref",
+          "term": "neq det",
           "heading": false
         },
         {
@@ -1220,11 +1220,11 @@
           "heading": true
         },
         {
-          "term": "circuit walk",
+          "term": "emph circuit",
           "heading": false
         },
         {
-          "term": "emph circuit",
+          "term": "circuit walk",
           "heading": false
         },
         {
@@ -1232,12 +1232,12 @@
           "heading": false
         },
         {
-          "term": "hirsch conjecture",
-          "heading": false
-        },
-        {
           "term": "augmentation",
           "heading": true
+        },
+        {
+          "term": "hirsch conjecture",
+          "heading": false
         },
         {
           "term": "algorithms",
@@ -1368,11 +1368,11 @@
           "heading": false
         },
         {
-          "term": "residual graph",
+          "term": "emph residual",
           "heading": false
         },
         {
-          "term": "emph residual",
+          "term": "residual graph",
           "heading": false
         },
         {
@@ -1468,11 +1468,11 @@
           "heading": false
         },
         {
-          "term": "augmentation step",
+          "term": "cite dadush2021circuit",
           "heading": false
         },
         {
-          "term": "cite dadush2021circuit",
+          "term": "augmentation step",
           "heading": false
         },
         {
@@ -1576,7 +1576,7 @@
           "heading": true
         },
         {
-          "term": "feasible solution",
+          "term": "mathfrak infty",
           "heading": false
         }
       ],

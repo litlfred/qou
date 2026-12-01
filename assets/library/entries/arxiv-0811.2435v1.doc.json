@@ -865,11 +865,11 @@
           "heading": false
         },
         {
-          "term": "gromov-witten invariants",
+          "term": "gamma vee",
           "heading": false
         },
         {
-          "term": "gamma vee",
+          "term": "gromov-witten invariants",
           "heading": false
         }
       ],
@@ -956,19 +956,19 @@
           "heading": true
         },
         {
-          "term": "support property",
-          "heading": false
-        },
-        {
           "term": "gamma",
           "heading": false
         },
         {
-          "term": "parallel",
+          "term": "support property",
           "heading": false
         },
         {
           "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "parallel",
           "heading": false
         },
         {
@@ -1116,7 +1116,7 @@
           "heading": false
         },
         {
-          "term": "path sigma",
+          "term": "loop sigma",
           "heading": false
         }
       ],
@@ -1204,12 +1204,12 @@
           "heading": true
         },
         {
-          "term": "symplectic",
-          "heading": true
-        },
-        {
           "term": "strict cone",
           "heading": false
+        },
+        {
+          "term": "symplectic",
+          "heading": true
         },
         {
           "term": "convex strict",
@@ -2069,12 +2069,12 @@
           "heading": false
         },
         {
-          "term": "motivic",
-          "heading": true
-        },
-        {
           "term": "gamma",
           "heading": false
+        },
+        {
+          "term": "motivic",
+          "heading": true
         }
       ],
       "extract": "In this section the field $\\k$ can have arbitrary characteristic. Let $\\CC$ be an ind-constructible triangulated $\\A$-category over a field $\\k$. We are going to describe a motivic generalization of the derived Hall algebras from [@To]. As usual, we have a constructible countable decomposition $Ob(\\CC)=\\sqcup_{i\\in I}Y_i$ with group $GL(N_i)$ acting on $Y_i$. Let us consider a $Mot(Spec(\\k))$-module $\\oplus_i",
@@ -2161,7 +2161,7 @@
           "heading": false
         },
         {
-          "term": "simeq cal",
+          "term": "simeq oplus",
           "heading": false
         },
         {
@@ -2492,6 +2492,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "subset nilp",
+          "heading": false
+        },
+        {
           "term": "sum geqslant",
           "heading": false
         },
@@ -2517,10 +2521,6 @@
         },
         {
           "term": "dots",
-          "heading": false
-        },
-        {
-          "term": "cyclic modules",
           "heading": false
         }
       ],
@@ -2755,11 +2755,11 @@
           "heading": false
         },
         {
-          "term": "non-commutative geometry",
+          "term": "donaldson-thomas invariants",
           "heading": false
         },
         {
-          "term": "donaldson-thomas invariants",
+          "term": "non-commutative geometry",
           "heading": false
         },
         {
@@ -2844,15 +2844,15 @@
       "heading": false
     },
     {
-      "term": "ast cal",
-      "heading": false
-    },
-    {
       "term": "cal alpha",
       "heading": false
     },
     {
-      "term": "cal times",
+      "term": "ast cal",
+      "heading": false
+    },
+    {
+      "term": "cal otimes",
       "heading": false
     }
   ],

@@ -36375,6 +36375,26 @@
           "size": "10.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+          "bytes": 10705,
+          "size": "10.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/CitedLatticeBonds.lean",
+          "bytes": 18816,
+          "size": "18.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+          "bytes": 25150,
+          "size": "24.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/CitedLatticeCubBonds.lean",
+          "bytes": 18828,
+          "size": "18.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Clausen.lean",
           "bytes": 1762,
           "size": "1.7 KB"
@@ -36523,6 +36543,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/EDCoherentLocality.lean",
           "bytes": 3540,
           "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+          "bytes": 16373,
+          "size": "16.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Exhaustion.lean",
@@ -112350,6 +112375,11 @@
           "size": "741 B"
         },
         {
+          "path": "references/adams-balazs-jay2026.json",
+          "bytes": 1226,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/adams1985hyperbolic.json",
           "bytes": 480,
           "size": "480 B"
@@ -112563,6 +112593,11 @@
           "path": "references/arcus2011.json",
           "bytes": 642,
           "size": "642 B"
+        },
+        {
+          "path": "references/ardila-beck-hosten-pfeifle-seashore2011.json",
+          "bytes": 1287,
+          "size": "1.3 KB"
         },
         {
           "path": "references/ariasabad2015.json",
@@ -112855,6 +112890,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/balazs-bowen2018.json",
+          "bytes": 1180,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/ballantine2024.json",
           "bytes": 766,
           "size": "766 B"
@@ -112940,6 +112980,16 @@
           "size": "784 B"
         },
         {
+          "path": "references/bazhanov-mangazeev-sergeev2008.json",
+          "bytes": 1197,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/bazhanov-mangazeev-sergeev2010.json",
+          "bytes": 1249,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/beale-kato-majda1984.json",
           "bytes": 659,
           "size": "659 B"
@@ -112953,6 +113003,11 @@
           "path": "references/beasleywitten2005.json",
           "bytes": 1096,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/beck-robins2015.json",
+          "bytes": 1051,
+          "size": "1.0 KB"
         },
         {
           "path": "references/beem-dimofte-pasquetti2014.json",
@@ -113355,6 +113410,11 @@
           "size": "597 B"
         },
         {
+          "path": "references/bloch-kerr-vanhove2016.json",
+          "bytes": 1154,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/bloch2000.json",
           "bytes": 517,
           "size": "517 B"
@@ -113511,6 +113571,16 @@
         },
         {
           "path": "references/bralic1980.json",
+          "bytes": 1013,
+          "size": "1013 B"
+        },
+        {
+          "path": "references/bramson-liggett2005.json",
+          "bytes": 1022,
+          "size": "1022 B"
+        },
+        {
+          "path": "references/bramson-mountford2002.json",
           "bytes": 1013,
           "size": "1013 B"
         },
@@ -114000,6 +114070,16 @@
           "size": "618 B"
         },
         {
+          "path": "references/conway-sloane1991.json",
+          "bytes": 1123,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/conway-sloane1997.json",
+          "bytes": 1053,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/conway1976.json",
           "bytes": 583,
           "size": "583 B"
@@ -114053,6 +114133,11 @@
           "path": "references/cottingham1963.json",
           "bytes": 531,
           "size": "531 B"
+        },
+        {
+          "path": "references/cox-little-schenck2011.json",
+          "bytes": 1239,
+          "size": "1.2 KB"
         },
         {
           "path": "references/craciun-dickenstein-shiu-sturmfels2009.json",
@@ -114885,6 +114970,11 @@
           "size": "519 B"
         },
         {
+          "path": "references/fock-goncharov2009.json",
+          "bytes": 2642,
+          "size": "2.6 KB"
+        },
+        {
           "path": "references/fomin1994.json",
           "bytes": 430,
           "size": "430 B"
@@ -115475,6 +115565,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/goncharov-kenyon2013.json",
+          "bytes": 1182,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/goncharov-spradlin-vergu-volovich2010.json",
           "bytes": 1302,
           "size": "1.3 KB"
@@ -115663,6 +115758,11 @@
           "path": "references/guo2025.json",
           "bytes": 1679,
           "size": "1.6 KB"
+        },
+        {
+          "path": "references/guttmann2010.json",
+          "bytes": 4661,
+          "size": "4.6 KB"
         },
         {
           "path": "references/haag-kastler1964.json",
@@ -116285,6 +116385,11 @@
           "size": "556 B"
         },
         {
+          "path": "references/kashaev-korepanov-sergeev1998.json",
+          "bytes": 1310,
+          "size": "1.3 KB"
+        },
+        {
           "path": "references/kashaev-tirkkonen2014.json",
           "bytes": 859,
           "size": "859 B"
@@ -116415,6 +116520,11 @@
           "size": "493 B"
         },
         {
+          "path": "references/keller2011.json",
+          "bytes": 1163,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/kelly1982.json",
           "bytes": 488,
           "size": "488 B"
@@ -116423,6 +116533,16 @@
           "path": "references/kennelly1899.json",
           "bytes": 553,
           "size": "553 B"
+        },
+        {
+          "path": "references/kenyon-pemantle2014.json",
+          "bytes": 1102,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/kenyon2012.json",
+          "bytes": 933,
+          "size": "933 B"
         },
         {
           "path": "references/kerov1993.json",
@@ -116690,6 +116810,11 @@
           "size": "905 B"
         },
         {
+          "path": "references/koutschan2013.json",
+          "bytes": 1091,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/kraemer-dissertation.json",
           "bytes": 609,
           "size": "609 B"
@@ -116776,8 +116901,8 @@
         },
         {
           "path": "references/lam-pylyavskyy2015.json",
-          "bytes": 591,
-          "size": "591 B"
+          "bytes": 1245,
+          "size": "1.2 KB"
         },
         {
           "path": "references/lamoreaux1997.json",
@@ -118985,6 +119110,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/swart2026.json",
+          "bytes": 1087,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/sweedler1969.json",
           "bytes": 511,
           "size": "511 B"
@@ -119826,8 +119956,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 133216,
-          "size": "130.1 KB"
+          "bytes": 133918,
+          "size": "130.8 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

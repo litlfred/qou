@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "node adjacent",
+          "term": "restricted ilp",
           "heading": false
         },
         {
-          "term": "restricted ilp",
+          "term": "node adjacent",
           "heading": false
         },
         {
@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "hypersimplex facet",
+          "term": "deletion facet",
           "heading": false
         },
         {
-          "term": "deletion facet",
+          "term": "hypersimplex facet",
           "heading": false
         },
         {
@@ -494,7 +494,7 @@
           "heading": false
         },
         {
-          "term": "hypersimplex delta",
+          "term": "gomory-chvátal rank",
           "heading": false
         }
       ],
@@ -601,11 +601,11 @@
           "heading": false
         },
         {
-          "term": "conv bigl",
+          "term": "mathbb delta",
           "heading": false
         },
         {
-          "term": "mathbb delta",
+          "term": "conv bigl",
           "heading": false
         }
       ],
@@ -691,12 +691,12 @@
       "heading": false
     },
     {
-      "term": "reduced ilp",
-      "heading": true
-    },
-    {
       "term": "mathop mathrm",
       "heading": false
+    },
+    {
+      "term": "reduced ilp",
+      "heading": true
     },
     {
       "term": "hypertruncated facets",

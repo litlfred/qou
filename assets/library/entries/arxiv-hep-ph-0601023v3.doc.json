@@ -1335,7 +1335,7 @@
           "heading": false
         },
         {
-          "term": "spontaneous breaking",
+          "term": "radiative breaking",
           "heading": false
         }
       ],
@@ -2423,12 +2423,12 @@
           "heading": false
         },
         {
-          "term": "calabi-yau",
-          "heading": true
-        },
-        {
           "term": "matter parities",
           "heading": false
+        },
+        {
+          "term": "calabi-yau",
+          "heading": true
         },
         {
           "term": "states hline",
@@ -3258,8 +3258,8 @@
           "heading": false
         },
         {
-          "term": "experimental limits",
-          "heading": false
+          "term": "predictions",
+          "heading": true
         }
       ],
       "extract": "It is useful to summarize in a tabular form the range of theory predictions for the proton lifetime vs the current experimental limits. As the report exhibits the literature on this topic is enormous, and in the Table below we show only a sample of the models discussed in the report. Thus the Table should be used only as a guide to the more detailed discussion in the body of the report. Further, the numerical",

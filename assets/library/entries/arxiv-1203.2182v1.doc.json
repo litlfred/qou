@@ -770,8 +770,8 @@
           "heading": false
         },
         {
-          "term": "curves",
-          "heading": true
+          "term": "bmodel",
+          "heading": false
         }
       ],
       "extract": "The above structure -- and its \"refinement\" that we are going to construct -- is not limited to applications in knot theory. Similar mathematical structure appears in matrix models [@BIPZ; @Dijkgraaf:1990rs; @Fukuma:1990jw], in four-dimensional ${\\mathcal{N}}=2$ supersymmetric gauge theories [@SW-I; @Nekrasov; @NS; @Braverman:2004cr], and in topological string theory [@ADKMV; @DHSV; @DHS; @ACDKV]. In all of these",
@@ -866,11 +866,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "frac hbar",
+          "term": "qquad text",
           "heading": false
         },
         {
-          "term": "qquad text",
+          "term": "frac hbar",
           "heading": false
         },
         {
@@ -1282,6 +1282,10 @@
           "heading": false
         },
         {
+          "term": "reca",
+          "heading": false
+        },
+        {
           "term": "pn-single",
           "heading": false
         },
@@ -1294,15 +1298,11 @@
           "heading": false
         },
         {
-          "term": "trefoil-aqt",
-          "heading": false
-        },
-        {
           "term": "beta frac",
           "heading": false
         },
         {
-          "term": "gamma frac",
+          "term": "trefoil-aqt",
           "heading": false
         }
       ],
@@ -1614,12 +1614,12 @@
           "heading": false
         },
         {
-          "term": "algebraic k-theory",
-          "heading": true
-        },
-        {
           "term": "quantizability",
           "heading": false
+        },
+        {
+          "term": "algebraic k-theory",
+          "heading": true
         },
         {
           "term": "curve cal",
@@ -1682,11 +1682,11 @@
           "heading": false
         },
         {
-          "term": "both newton",
+          "term": "yellow crosses",
           "heading": false
         },
         {
-          "term": "yellow crosses",
+          "term": "both newton",
           "heading": false
         }
       ],
@@ -1710,10 +1710,6 @@
           "heading": true
         },
         {
-          "term": "toric calabi-yau",
-          "heading": false
-        },
-        {
           "term": "bps text",
           "heading": false
         },
@@ -1723,6 +1719,10 @@
         },
         {
           "term": "reproduces nekrasov",
+          "heading": false
+        },
+        {
+          "term": "toric calabi-yau",
           "heading": false
         },
         {
@@ -1762,20 +1762,20 @@
           "heading": true
         },
         {
+          "term": "frac widehat",
+          "heading": false
+        },
+        {
           "term": "bps text",
           "heading": false
         },
         {
-          "term": "frac widehat",
+          "term": "sqrt widehat",
           "heading": false
         },
         {
           "term": "quantum curves",
           "heading": true
-        },
-        {
-          "term": "sqrt widehat",
-          "heading": false
         },
         {
           "term": "text open",
@@ -2056,11 +2056,11 @@
           "heading": true
         },
         {
-          "term": "z1z",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "z1z",
           "heading": false
         }
       ],
@@ -2132,11 +2132,11 @@
           "heading": false
         },
         {
-          "term": "psr",
+          "term": "resq",
           "heading": false
         },
         {
-          "term": "resq",
+          "term": "psr",
           "heading": false
         },
         {

@@ -811,10 +811,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bottom zig-zag",
-          "heading": false
-        },
-        {
           "term": "acont",
           "heading": false
         },
@@ -824,6 +820,10 @@
         },
         {
           "term": "equivalence dim",
+          "heading": false
+        },
+        {
+          "term": "bottom zig-zag",
           "heading": false
         },
         {
@@ -1010,11 +1010,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "correspondences xymatrix",
+          "term": "xymatrix times",
           "heading": false
         },
         {
-          "term": "xymatrix times",
+          "term": "correspondences xymatrix",
           "heading": false
         },
         {
@@ -1038,7 +1038,7 @@
           "heading": false
         },
         {
-          "term": "graph leftarrow",
+          "term": "corr prop",
           "heading": false
         }
       ],
@@ -1266,11 +1266,11 @@
           "heading": false
         },
         {
-          "term": "continuous pushforward",
+          "term": "actual sheaf",
           "heading": false
         },
         {
-          "term": "actual sheaf",
+          "term": "continuous pushforward",
           "heading": false
         },
         {
@@ -1388,11 +1388,11 @@
       "heading": false
     },
     {
-      "term": "dimensions xymatrix",
+      "term": "dualizable morphisms",
       "heading": false
     },
     {
-      "term": "dualizable morphisms",
+      "term": "dimensions xymatrix",
       "heading": false
     },
     {

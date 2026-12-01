@@ -1,0 +1,114 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "beck-robins2015",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "beck-robins2015#theorem:3.8",
+   "kind": "theorem",
+   "number": "3.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.EhrhartTheorem",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 69
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.EhrhartTheorem",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84 of the posted text): for an integral convex\npolytope `P = conv S` of full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on\n`t ≥ 1`. Full dimension is expressed as nonempty interior."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 145
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.CuboctahedronEhrhart",
+     "description": {
+      "layer": "L2",
+      "text": "**The cuboctahedron's Ehrhart statement** (Beck–Robins Thm. 3.8 with Cor. 3.15 for `t = 0`,\napplied to the cuboctahedron, a lattice polytope of the FCC lattice whose `R`-th dilate's lattice\npoints are `cub R`; Conway–Sloane p. 2374 identify it as the FCC crystal ball): the count is a\npolynomial of degree at most `3` in `R`, for all `R ≥ 0`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.list_sum_map_range",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 205
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.list_sum_map_range",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 412
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "beck-robins2015#theorem:4.1",
+   "kind": "theorem",
+   "number": "4.1",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 78
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional\ncase: the Ehrhart polynomial `p` of `P` satisfies `p(−t) = (−1)ᵈ #(int(tP) ∩ ℤᵈ)` for `t ≥ 1`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}

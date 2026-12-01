@@ -514,11 +514,11 @@
           "heading": false
         },
         {
-          "term": "closed circular",
+          "term": "real stable",
           "heading": false
         },
         {
-          "term": "real stable",
+          "term": "convex regions",
           "heading": false
         }
       ],
@@ -985,15 +985,15 @@
           "heading": false
         },
         {
-          "term": "real stable",
-          "heading": false
-        },
-        {
           "term": "stable polynomials",
           "heading": false
         },
         {
           "term": "doesn vanish",
+          "heading": false
+        },
+        {
+          "term": "operator preserves",
           "heading": false
         }
       ],
@@ -1061,12 +1061,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "circular regions",
-          "heading": false
-        },
-        {
           "term": "laguerre theorem",
           "heading": true
+        },
+        {
+          "term": "circular regions",
+          "heading": false
         },
         {
           "term": "convex regions",
@@ -1173,11 +1173,11 @@
           "heading": false
         },
         {
-          "term": "convex",
+          "term": "contradiction",
           "heading": false
         },
         {
-          "term": "contradiction",
+          "term": "convex",
           "heading": false
         },
         {
@@ -1209,19 +1209,19 @@
           "heading": false
         },
         {
-          "term": "closed circular",
-          "heading": false
-        },
-        {
           "term": "grace pair",
           "heading": false
         },
         {
-          "term": "convex regions",
+          "term": "closed circular",
           "heading": false
         },
         {
           "term": "grace theorem",
+          "heading": false
+        },
+        {
+          "term": "convex regions",
           "heading": false
         },
         {
@@ -1740,11 +1740,11 @@
           "heading": false
         },
         {
-          "term": "rth transvectant",
+          "term": "szeg coincidence",
           "heading": false
         },
         {
-          "term": "szeg coincidence",
+          "term": "rth transvectant",
           "heading": false
         },
         {
@@ -1760,7 +1760,7 @@
           "heading": false
         },
         {
-          "term": "m-invariant bilinear",
+          "term": "grace theorem",
           "heading": false
         }
       ],

@@ -857,12 +857,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dirichlet character",
-          "heading": true
-        },
-        {
           "term": "imaginary-quadratic field",
           "heading": false
+        },
+        {
+          "term": "dirichlet character",
+          "heading": true
         },
         {
           "term": "zkq",
@@ -1604,11 +1604,11 @@
           "heading": false
         },
         {
-          "term": "broadhurst",
+          "term": "ﬁeld sig",
           "heading": false
         },
         {
-          "term": "ﬁeld sig",
+          "term": "broadhurst",
           "heading": false
         },
         {

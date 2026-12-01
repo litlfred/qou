@@ -732,11 +732,11 @@
           "heading": false
         },
         {
-          "term": "ofx",
+          "term": "order dividing",
           "heading": false
         },
         {
-          "term": "order dividing",
+          "term": "clt",
           "heading": false
         }
       ],
@@ -760,11 +760,11 @@
           "heading": false
         },
         {
-          "term": "neighborhood ofp",
+          "term": "open neighborhood",
           "heading": false
         },
         {
-          "term": "open neighborhood",
+          "term": "neighborhood ofp",
           "heading": false
         },
         {
@@ -852,11 +852,11 @@
           "heading": false
         },
         {
-          "term": "adjoint connected",
+          "term": "zariski-dense",
           "heading": false
         },
         {
-          "term": "zariski-dense",
+          "term": "adjoint connected",
           "heading": false
         },
         {
@@ -864,7 +864,7 @@
           "heading": false
         },
         {
-          "term": "ofg",
+          "term": "base point",
           "heading": false
         }
       ],
@@ -900,19 +900,19 @@
           "heading": false
         },
         {
-          "term": "cos",
-          "heading": false
-        },
-        {
           "term": "int",
           "heading": false
         },
         {
-          "term": "proviso",
+          "term": "cos",
           "heading": false
         },
         {
           "term": "associative algebra",
+          "heading": false
+        },
+        {
+          "term": "proviso",
           "heading": false
         }
       ],
@@ -1059,11 +1059,11 @@
           "heading": false
         },
         {
-          "term": "circular arc",
+          "term": "zur theorie",
           "heading": false
         },
         {
-          "term": "zur theorie",
+          "term": "circular arc",
           "heading": false
         },
         {

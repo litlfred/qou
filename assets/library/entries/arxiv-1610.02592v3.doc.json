@@ -1136,11 +1136,11 @@
           "heading": false
         },
         {
-          "term": "differentiable atlas",
+          "term": "diffeomorphism varphi",
           "heading": false
         },
         {
-          "term": "diffeomorphism varphi",
+          "term": "differentiable atlas",
           "heading": false
         },
         {
@@ -1232,11 +1232,11 @@
           "heading": false
         },
         {
-          "term": "borel measure",
+          "term": "emph borel",
           "heading": false
         },
         {
-          "term": "emph borel",
+          "term": "borel measure",
           "heading": false
         },
         {
@@ -1280,11 +1280,11 @@
           "heading": false
         },
         {
-          "term": "left-invariant forms",
+          "term": "emph lie",
           "heading": false
         },
         {
-          "term": "emph lie",
+          "term": "left-invariant forms",
           "heading": false
         },
         {
@@ -1344,15 +1344,15 @@
           "heading": false
         },
         {
+          "term": "end prop",
+          "heading": false
+        },
+        {
           "term": "isometry group",
           "heading": false
         },
         {
           "term": "riemannian structure",
-          "heading": false
-        },
-        {
-          "term": "end prop",
           "heading": false
         }
       ],
@@ -1388,12 +1388,12 @@
           "heading": false
         },
         {
-          "term": "homology",
-          "heading": true
-        },
-        {
           "term": "lefschetz duality",
           "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
         },
         {
           "term": "isom oplus",
@@ -1552,11 +1552,11 @@
           "heading": false
         },
         {
-          "term": "horocycle normals",
+          "term": "cap overline",
           "heading": false
         },
         {
-          "term": "cap overline",
+          "term": "horocycle normals",
           "heading": false
         },
         {
@@ -1668,7 +1668,7 @@
           "heading": false
         },
         {
-          "term": "label convex",
+          "term": "frac ldots",
           "heading": false
         }
       ],
@@ -1792,11 +1792,11 @@
           "heading": true
         },
         {
-          "term": "convex hull",
+          "term": "every polyhedron",
           "heading": false
         },
         {
-          "term": "every polyhedron",
+          "term": "convex hull",
           "heading": false
         }
       ],
@@ -2976,11 +2976,11 @@
           "heading": false
         },
         {
-          "term": "geodesic lamination",
+          "term": "matp calm",
           "heading": false
         },
         {
-          "term": "matp calm",
+          "term": "geodesic lamination",
           "heading": false
         },
         {
@@ -3087,12 +3087,12 @@
           "heading": false
         },
         {
-          "term": "chapter",
-          "heading": true
-        },
-        {
           "term": "orientable",
           "heading": false
+        },
+        {
+          "term": "chapter",
+          "heading": true
         },
         {
           "term": "eight",
@@ -3363,7 +3363,7 @@
           "heading": false
         },
         {
-          "term": "singular leaves",
+          "term": "singular circles",
           "heading": false
         }
       ],
@@ -3567,11 +3567,11 @@
           "heading": false
         },
         {
-          "term": "genus zero",
+          "term": "handle decomposition",
           "heading": false
         },
         {
-          "term": "handle decomposition",
+          "term": "genus zero",
           "heading": false
         },
         {
@@ -3719,11 +3719,11 @@
           "heading": false
         },
         {
-          "term": "every semi-bundle",
+          "term": "times matr",
           "heading": false
         },
         {
-          "term": "times matr",
+          "term": "every semi-bundle",
           "heading": false
         },
         {
@@ -3771,15 +3771,15 @@
           "heading": false
         },
         {
+          "term": "ref jsj",
+          "heading": false
+        },
+        {
           "term": "essential tori",
           "heading": false
         },
         {
           "term": "incompressible tori",
-          "heading": false
-        },
-        {
-          "term": "ref jsj",
           "heading": false
         }
       ],
@@ -3899,15 +3899,15 @@
           "heading": false
         },
         {
-          "term": "elliptic",
-          "heading": true
-        },
-        {
           "term": "gamma underset",
           "heading": false
         },
         {
-          "term": "binary dihedral",
+          "term": "elliptic",
+          "heading": true
+        },
+        {
+          "term": "cup big",
           "heading": false
         }
       ],
@@ -4267,15 +4267,15 @@
           "heading": false
         },
         {
+          "term": "tan alpha",
+          "heading": false
+        },
+        {
           "term": "log sin",
           "heading": false
         },
         {
           "term": "cos sin",
-          "heading": false
-        },
-        {
-          "term": "tan alpha",
           "heading": false
         },
         {
@@ -4619,11 +4619,11 @@
           "heading": false
         },
         {
-          "term": "matc times",
+          "term": "blue iftoggle",
           "heading": false
         },
         {
-          "term": "blue iftoggle",
+          "term": "matc times",
           "heading": false
         },
         {
@@ -4767,11 +4767,11 @@
           "heading": false
         },
         {
-          "term": "ricci ﬂow",
+          "term": "cusped hyperbolic",
           "heading": false
         },
         {
-          "term": "cusped hyperbolic",
+          "term": "ricci ﬂow",
           "heading": false
         },
         {
@@ -4905,11 +4905,11 @@
       "heading": false
     },
     {
-      "term": "torus matr",
+      "term": "subset matr",
       "heading": false
     },
     {
-      "term": "subset matr",
+      "term": "torus matr",
       "heading": false
     },
     {

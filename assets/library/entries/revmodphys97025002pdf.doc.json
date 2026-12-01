@@ -993,11 +993,11 @@
           "heading": false
         },
         {
-          "term": "deuterium transition",
+          "term": "electron magnetic-moment",
           "heading": false
         },
         {
-          "term": "electron magnetic-moment",
+          "term": "deuterium transition",
           "heading": false
         },
         {
@@ -1915,15 +1915,15 @@
           "heading": false
         },
         {
-          "term": "m2e",
-          "heading": false
-        },
-        {
           "term": "k0ðn",
           "heading": false
         },
         {
           "term": "lðl",
+          "heading": false
+        },
+        {
+          "term": "m2e",
           "heading": false
         },
         {
@@ -3652,11 +3652,11 @@
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "codata",
           "heading": false
         },
         {
-          "term": "codata",
+          "term": "absolute value",
           "heading": false
         }
       ],
@@ -3811,11 +3811,11 @@
           "heading": false
         },
         {
-          "term": "xxxi",
+          "term": "rms charge",
           "heading": false
         },
         {
-          "term": "rms charge",
+          "term": "xxxi",
           "heading": false
         },
         {

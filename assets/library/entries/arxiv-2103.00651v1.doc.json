@@ -70,11 +70,11 @@
           "heading": false
         },
         {
-          "term": "ece department",
+          "term": "ise department",
           "heading": false
         },
         {
-          "term": "ise department",
+          "term": "ece department",
           "heading": false
         },
         {
@@ -113,11 +113,11 @@
           "heading": false
         },
         {
-          "term": "lipschitz functions",
+          "term": "mathbb rightarrow",
           "heading": false
         },
         {
-          "term": "mathbb rightarrow",
+          "term": "lipschitz functions",
           "heading": false
         },
         {
@@ -269,11 +269,11 @@
           "heading": false
         },
         {
-          "term": "markov chain",
+          "term": "forall epsilon",
           "heading": false
         },
         {
-          "term": "forall epsilon",
+          "term": "markov chain",
           "heading": false
         }
       ],

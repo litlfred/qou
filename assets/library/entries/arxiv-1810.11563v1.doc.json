@@ -954,11 +954,11 @@
           "heading": false
         },
         {
-          "term": "product distance",
+          "term": "dag",
           "heading": false
         },
         {
-          "term": "dag",
+          "term": "product distance",
           "heading": false
         },
         {
@@ -998,12 +998,12 @@
           "heading": false
         },
         {
-          "term": "discontinuous",
-          "heading": true
-        },
-        {
           "term": "tolerance",
           "heading": false
+        },
+        {
+          "term": "discontinuous",
+          "heading": true
         }
       ],
       "extract": "\\bn In describing relative complexity I've suppressed issues having to do with coarse-graining by epsilon balls. For example in \\ref{uggggv}, \\ref{U=ggggV2}, \\ref{U=ggggV3}, and \\ref{U=ggggV4} I ignored the phrase, \\it to within a tolerance epsilon.\\rm \\ In fact as epsilon becomes small it takes an ever increasing number of gates to achieve that tolerance. The increase is only logarithmic in $\\frac{1}{\\epsilon}$ but",
@@ -1074,12 +1074,12 @@
           "heading": true
         },
         {
-          "term": "loops",
-          "heading": true
-        },
-        {
           "term": "expander end",
           "heading": false
+        },
+        {
+          "term": "loops",
+          "heading": true
         },
         {
           "term": "label expander",
@@ -1684,11 +1684,11 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "rindler time",
           "heading": false
         },
         {
-          "term": "rindler time",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -1700,12 +1700,12 @@
           "heading": false
         },
         {
-          "term": "lyapunov",
-          "heading": true
-        },
-        {
           "term": "pdf caption",
           "heading": false
+        },
+        {
+          "term": "lyapunov",
+          "heading": true
         }
       ],
       "extract": "\\label{Sec: Lyap and Rind} Let's come back to the relation between circuit clock time and Rindler time. You may think that the arguments were not very compelling but equations \\ref{difference equ} through \\ref{expgro} provide a quantitative basis for the identification. The exponential growth in \\ref{expgro} is expected and should be compared with the OTOC theory of scrambling, especially as applied to black holes.",
@@ -1776,10 +1776,6 @@
           "heading": false
         },
         {
-          "term": "white",
-          "heading": true
-        },
-        {
           "term": "white hole",
           "heading": false
         },
@@ -1796,11 +1792,15 @@
           "heading": false
         },
         {
+          "term": "tau right",
+          "heading": false
+        },
+        {
           "term": "confined gas",
           "heading": false
         },
         {
-          "term": "tau right",
+          "term": "fine-tuned",
           "heading": false
         }
       ],
@@ -1836,11 +1836,11 @@
           "heading": true
         },
         {
-          "term": "black hole",
+          "term": "decreasing complexity",
           "heading": false
         },
         {
-          "term": "decreasing complexity",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -1940,11 +1940,11 @@
           "heading": false
         },
         {
-          "term": "recurrence time",
+          "term": "alice perturbation",
           "heading": false
         },
         {
-          "term": "alice perturbation",
+          "term": "recurrence time",
           "heading": false
         }
       ],
@@ -2357,11 +2357,11 @@
           "heading": false
         },
         {
-          "term": "reversible",
+          "term": "single clean",
           "heading": false
         },
         {
-          "term": "single clean",
+          "term": "reversible",
           "heading": false
         },
         {
@@ -2649,11 +2649,11 @@
           "heading": false
         },
         {
-          "term": "black holes",
+          "term": "complexity equilibrium",
           "heading": false
         },
         {
-          "term": "complexity equilibrium",
+          "term": "black holes",
           "heading": false
         },
         {

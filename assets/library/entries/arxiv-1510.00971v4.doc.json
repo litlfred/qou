@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "systems",
+          "term": "solutions",
           "heading": false
         },
         {
-          "term": "solutions",
+          "term": "systems",
           "heading": false
         },
         {
@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "lyapunov exponent",
+          "term": "periodic potential",
           "heading": false
         },
         {
-          "term": "periodic potential",
+          "term": "band overlap",
           "heading": false
         }
       ],
@@ -819,12 +819,12 @@
           "heading": false
         },
         {
-          "term": "lattices",
-          "heading": true
-        },
-        {
           "term": "peter kuchment",
           "heading": false
+        },
+        {
+          "term": "lattices",
+          "heading": true
         },
         {
           "term": "fundamental domain",
@@ -883,15 +883,15 @@
           "heading": false
         },
         {
-          "term": "encounters",
-          "heading": false
-        },
-        {
           "term": "diﬃculties",
           "heading": false
         },
         {
-          "term": "pure point",
+          "term": "encounters",
+          "heading": false
+        },
+        {
+          "term": "fredholm",
           "heading": false
         }
       ],
@@ -1521,11 +1521,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "space",
+          "term": "parameters",
           "heading": true
         },
         {
-          "term": "parameters",
+          "term": "space",
           "heading": true
         },
         {
@@ -2295,7 +2295,7 @@
           "heading": false
         },
         {
-          "term": "eﬃcients",
+          "term": "periodic",
           "heading": false
         }
       ],
@@ -2422,19 +2422,19 @@
           "heading": false
         },
         {
-          "term": "multidimensional periodic",
-          "heading": false
-        },
-        {
           "term": "periodic waveguides",
           "heading": false
         },
         {
-          "term": "periodic elliptic",
+          "term": "multidimensional periodic",
           "heading": false
         },
         {
           "term": "periodic media",
+          "heading": false
+        },
+        {
+          "term": "periodic elliptic",
           "heading": false
         },
         {
@@ -2496,23 +2496,15 @@
       "heading": false
     },
     {
-      "term": "periodic function",
-      "heading": true
-    },
-    {
       "term": "periodic waveguides",
       "heading": false
     },
     {
+      "term": "periodic function",
+      "heading": true
+    },
+    {
       "term": "discrete periodic",
-      "heading": false
-    },
-    {
-      "term": "isospectral periodic",
-      "heading": false
-    },
-    {
-      "term": "periodic odes",
       "heading": false
     },
     {
@@ -2520,8 +2512,16 @@
       "heading": false
     },
     {
+      "term": "isospectral periodic",
+      "heading": false
+    },
+    {
       "term": "periodic coeﬃcients",
       "heading": false
+    },
+    {
+      "term": "periodic case",
+      "heading": true
     }
   ],
   "pageLabels": [

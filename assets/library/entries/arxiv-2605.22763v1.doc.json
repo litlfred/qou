@@ -344,11 +344,11 @@
           "heading": false
         },
         {
-          "term": "inductive thinning",
+          "term": "lower density",
           "heading": false
         },
         {
-          "term": "lower density",
+          "term": "inductive thinning",
           "heading": false
         }
       ],
@@ -1109,11 +1109,11 @@
           "heading": false
         },
         {
-          "term": "line connecting",
+          "term": "𝑎𝑏",
           "heading": false
         },
         {
-          "term": "𝑎𝑏",
+          "term": "line connecting",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
           "heading": false
         },
         {
-          "term": "edges form",
+          "term": "advancing mathematics",
           "heading": false
         },
         {
-          "term": "advancing mathematics",
+          "term": "edges form",
           "heading": false
         },
         {
@@ -1205,15 +1205,19 @@
           "heading": false
         },
         {
-          "term": "𝑥𝑛",
-          "heading": false
-        },
-        {
           "term": "ai-driven formal",
           "heading": false
         },
         {
+          "term": "𝑓𝑛",
+          "heading": false
+        },
+        {
           "term": "advancing mathematics",
+          "heading": false
+        },
+        {
+          "term": "𝑥𝑛",
           "heading": false
         },
         {
@@ -1222,10 +1226,6 @@
         },
         {
           "term": "lower-triangular matrix",
-          "heading": false
-        },
-        {
-          "term": "divisibility properties",
           "heading": false
         }
       ],
@@ -1253,11 +1253,15 @@
           "heading": false
         },
         {
+          "term": "degree multisets",
+          "heading": false
+        },
+        {
           "term": "bipartite isomorphism",
           "heading": false
         },
         {
-          "term": "degree multisets",
+          "term": "𝐺and",
           "heading": false
         },
         {
@@ -1265,15 +1269,11 @@
           "heading": false
         },
         {
+          "term": "𝐾is connected",
+          "heading": false
+        },
+        {
           "term": "isolated vertex",
-          "heading": false
-        },
-        {
-          "term": "vertex types",
-          "heading": false
-        },
-        {
-          "term": "ai-driven formal",
           "heading": false
         }
       ],
@@ -1313,16 +1313,16 @@
           "heading": false
         },
         {
-          "term": "𝑓is",
-          "heading": false
-        },
-        {
           "term": "𝑔is",
           "heading": false
         },
         {
           "term": "log-concavity",
           "heading": true
+        },
+        {
+          "term": "proof search",
+          "heading": false
         }
       ],
       "extract": "Pure 𝑂-sequences, introduced in the context of Stanley’s work on Hilbert functions of mono- mial level algebras in the late 1970s, have been studied intensively over the last fifteen years [57]. They exhibit surprisingly strong positivity phenomena, especially in small codimension and type. Although pure 𝑂-sequences are not log-concave in general, the case of codimension 3 and type 2 remained open for over a",
@@ -1385,11 +1385,11 @@
           "heading": false
         },
         {
-          "term": "𝐺is",
+          "term": "𝑣is",
           "heading": false
         },
         {
-          "term": "𝑣is",
+          "term": "𝐺is",
           "heading": false
         },
         {
@@ -1397,7 +1397,7 @@
           "heading": false
         },
         {
-          "term": "𝑆is",
+          "term": "𝑆and",
           "heading": false
         }
       ],

@@ -80,11 +80,11 @@
           "heading": false
         },
         {
-          "term": "hyperplanes",
+          "term": "flag",
           "heading": false
         },
         {
-          "term": "flag",
+          "term": "hyperplanes",
           "heading": false
         },
         {
@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "local systems",
+          "term": "conformal field",
           "heading": false
         },
         {
-          "term": "conformal field",
+          "term": "local systems",
           "heading": false
         },
         {
@@ -422,7 +422,7 @@
           "heading": false
         },
         {
-          "term": "lch",
+          "term": "hic",
           "heading": false
         }
       ],
@@ -573,7 +573,7 @@
           "heading": false
         },
         {
-          "term": "efl",
+          "term": "hes",
           "heading": false
         }
       ],
@@ -602,11 +602,11 @@
           "heading": false
         },
         {
-          "term": "general position",
+          "term": "rhe",
           "heading": false
         },
         {
-          "term": "rhe",
+          "term": "general position",
           "heading": false
         },
         {
@@ -1290,7 +1290,7 @@
           "heading": false
         },
         {
-          "term": "syste",
+          "term": "commutators",
           "heading": false
         }
       ],
@@ -1323,15 +1323,15 @@
           "heading": false
         },
         {
-          "term": "letn",
-          "heading": false
-        },
-        {
           "term": "fir",
           "heading": false
         },
         {
           "term": "covectors",
+          "heading": false
+        },
+        {
+          "term": "fof",
           "heading": false
         }
       ],
@@ -1404,11 +1404,11 @@
           "heading": false
         },
         {
-          "term": "isomorphism maps",
+          "term": "lemma-definition",
           "heading": false
         },
         {
-          "term": "lemma-definition",
+          "term": "isomorphism maps",
           "heading": false
         },
         {
@@ -1927,10 +1927,6 @@
           "heading": false
         },
         {
-          "term": "chikov",
-          "heading": false
-        },
-        {
           "term": "infi",
           "heading": false
         },
@@ -1940,6 +1936,10 @@
         },
         {
           "term": "put",
+          "heading": false
+        },
+        {
+          "term": "kja",
           "heading": false
         }
       ],
@@ -1986,11 +1986,11 @@
           "heading": false
         },
         {
-          "term": "vertices",
+          "term": "ones",
           "heading": false
         },
         {
-          "term": "ones",
+          "term": "vertices",
           "heading": false
         }
       ],
@@ -2118,7 +2118,7 @@
           "heading": false
         },
         {
-          "term": "lows",
+          "term": "schechtman",
           "heading": false
         }
       ],
@@ -2346,11 +2346,11 @@
       "heading": false
     },
     {
-      "term": "discriminantal arrangements",
+      "term": "we'll identify",
       "heading": false
     },
     {
-      "term": "we'll identify",
+      "term": "discriminantal arrangements",
       "heading": false
     },
     {

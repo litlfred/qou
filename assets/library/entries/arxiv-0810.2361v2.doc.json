@@ -440,15 +440,15 @@
           "heading": false
         },
         {
-          "term": "finite biproduct",
-          "heading": false
-        },
-        {
           "term": "category boldsymbol",
           "heading": false
         },
         {
           "term": "otimes vdots",
+          "heading": false
+        },
+        {
+          "term": "finite biproduct",
           "heading": false
         },
         {
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "vect presheaf",
+          "term": "ast dashv",
           "heading": false
         },
         {
-          "term": "ast dashv",
+          "term": "vect presheaf",
           "heading": false
         },
         {
@@ -840,11 +840,11 @@
           "heading": false
         },
         {
-          "term": "times aut",
+          "term": "circ lambda",
           "heading": false
         },
         {
-          "term": "circ lambda",
+          "term": "times aut",
           "heading": false
         },
         {
@@ -1274,11 +1274,11 @@
       "heading": false
     },
     {
-      "term": "operatorname aut",
+      "term": "rightarrow boldsymbol",
       "heading": false
     },
     {
-      "term": "rightarrow boldsymbol",
+      "term": "operatorname aut",
       "heading": false
     },
     {

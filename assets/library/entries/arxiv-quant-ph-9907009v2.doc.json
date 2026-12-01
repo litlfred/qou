@@ -89,11 +89,11 @@
           "heading": false
         },
         {
-          "term": "hint",
+          "term": "decoherence",
           "heading": false
         },
         {
-          "term": "decoherence",
+          "term": "hint",
           "heading": false
         },
         {
@@ -433,7 +433,7 @@
           "heading": false
         },
         {
-          "term": "density matrix",
+          "term": "environment",
           "heading": false
         }
       ],

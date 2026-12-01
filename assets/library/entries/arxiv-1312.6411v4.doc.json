@@ -266,11 +266,11 @@
           "heading": false
         },
         {
-          "term": "interval opn",
+          "term": "opn smt",
           "heading": false
         },
         {
-          "term": "opn smt",
+          "term": "interval opn",
           "heading": false
         }
       ],
@@ -302,11 +302,11 @@
           "heading": false
         },
         {
-          "term": "cohomological displacement",
+          "term": "cat subseteq",
           "heading": false
         },
         {
-          "term": "cat subseteq",
+          "term": "cohomological displacement",
           "heading": false
         },
         {

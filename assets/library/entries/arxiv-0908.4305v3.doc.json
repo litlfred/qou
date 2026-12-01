@@ -250,11 +250,11 @@
           "heading": false
         },
         {
-          "term": "dynkin diagram",
+          "term": "some groupoid",
           "heading": false
         },
         {
-          "term": "some groupoid",
+          "term": "dynkin diagram",
           "heading": false
         },
         {
@@ -410,12 +410,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "vibrational mode",
-          "heading": false
-        },
-        {
           "term": "feynman",
           "heading": true
+        },
+        {
+          "term": "vibrational mode",
+          "heading": false
         },
         {
           "term": "quanta occupying",
@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "dynkin diagram",
+          "term": "composing spans",
           "heading": false
         },
         {
-          "term": "composing spans",
+          "term": "dynkin diagram",
           "heading": false
         },
         {
@@ -526,11 +526,11 @@
           "heading": false
         },
         {
-          "term": "hall algebra",
+          "term": "rightarrow mathbb",
           "heading": false
         },
         {
-          "term": "rightarrow mathbb",
+          "term": "hall algebra",
           "heading": false
         },
         {
@@ -861,11 +861,11 @@
           "heading": false
         },
         {
-          "term": "temperley lieb",
+          "term": "hall algebras",
           "heading": false
         },
         {
-          "term": "hall algebras",
+          "term": "temperley lieb",
           "heading": false
         }
       ],

@@ -2578,11 +2578,11 @@
           "heading": false
         },
         {
-          "term": "eisenstein series",
+          "term": "cohomology classes",
           "heading": false
         },
         {
-          "term": "cohomology classes",
+          "term": "eisenstein series",
           "heading": false
         },
         {
@@ -2825,7 +2825,7 @@
           "heading": false
         },
         {
-          "term": "modulo",
+          "term": "operators",
           "heading": false
         }
       ],
@@ -3967,11 +3967,11 @@
           "heading": false
         },
         {
-          "term": "motivic galois",
+          "term": "contraction mapping",
           "heading": false
         },
         {
-          "term": "contraction mapping",
+          "term": "motivic galois",
           "heading": false
         },
         {
@@ -4190,8 +4190,8 @@
           "heading": false
         },
         {
-          "term": "noncommutative generating",
-          "heading": false
+          "term": "crystalline",
+          "heading": true
         }
       ],
       "extract": "the pull back of X by σ iterated α times. Let φ be the Frobenius of the crystalline pro-unipotent fundamental groupoid of P1 \\ {0, µN, ∞} [Deligne 1989, Sections 11 and 13.6]. It is a σ-linear isomorphism of groupoids πun,dR 1 (X(p)) ∼ −→ πun,dR 1 (X). For any α ∈N∗, the Frobenius iterated α times is φα = (σ α−1)∗φ ◦· · · ◦σ ∗(φ) ◦φ. It is a σ α- linear isomorphism of groupoids πun,dR 1 (X(pα)) ∼ −→πun,dR 1 (X).",
@@ -5022,11 +5022,11 @@
           "heading": false
         },
         {
-          "term": "har",
+          "term": "crys",
           "heading": false
         },
         {
-          "term": "crys",
+          "term": "har",
           "heading": false
         },
         {
@@ -5658,7 +5658,7 @@
           "heading": false
         },
         {
-          "term": "dans étape",
+          "term": "est dans",
           "heading": false
         }
       ],
@@ -6934,11 +6934,11 @@
           "heading": false
         },
         {
-          "term": "num",
+          "term": "closed subscheme",
           "heading": false
         },
         {
-          "term": "closed subscheme",
+          "term": "num",
           "heading": false
         }
       ],
@@ -7018,11 +7018,11 @@
           "heading": false
         },
         {
-          "term": "milnor k-theory",
+          "term": "witt groups",
           "heading": false
         },
         {
-          "term": "witt groups",
+          "term": "milnor k-theory",
           "heading": false
         }
       ],
@@ -7505,11 +7505,11 @@
           "heading": false
         },
         {
-          "term": "frobenius acts",
+          "term": "quadratic l-functions",
           "heading": false
         },
         {
-          "term": "quadratic l-functions",
+          "term": "frobenius acts",
           "heading": false
         }
       ],
@@ -7685,11 +7685,11 @@
           "heading": false
         },
         {
-          "term": "nontrivial bound",
+          "term": "g1h",
           "heading": false
         },
         {
-          "term": "g1h",
+          "term": "nontrivial bound",
           "heading": false
         },
         {
@@ -7812,7 +7812,7 @@
           "heading": false
         },
         {
-          "term": "dirichlet character",
+          "term": "upper bound",
           "heading": false
         }
       ],
@@ -8431,11 +8431,11 @@
           "heading": false
         },
         {
-          "term": "inclusion-exclusion",
+          "term": "character sum",
           "heading": false
         },
         {
-          "term": "character sum",
+          "term": "inclusion-exclusion",
           "heading": false
         },
         {
@@ -8602,7 +8602,7 @@
           "heading": false
         },
         {
-          "term": "coordinates",
+          "term": "argument",
           "heading": false
         }
       ],
@@ -9180,11 +9180,11 @@
           "heading": false
         },
         {
-          "term": "restriction deﬁnes",
+          "term": "mcg",
           "heading": false
         },
         {
-          "term": "mcg",
+          "term": "restriction deﬁnes",
           "heading": false
         }
       ],

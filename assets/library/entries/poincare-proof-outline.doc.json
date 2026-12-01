@@ -786,11 +786,11 @@
           "heading": false
         },
         {
-          "term": "h-line intersects",
+          "term": "parallels axiom",
           "heading": false
         },
         {
-          "term": "parallels axiom",
+          "term": "h-line intersects",
           "heading": false
         },
         {
@@ -1586,11 +1586,11 @@
           "heading": false
         },
         {
-          "term": "unfolding circline-set-def",
+          "term": "simp add",
           "heading": false
         },
         {
-          "term": "simp add",
+          "term": "unfolding circline-set-def",
           "heading": false
         },
         {
@@ -1757,7 +1757,7 @@
           "heading": false
         },
         {
-          "term": "let to-complex",
+          "term": "simp-all add",
           "heading": false
         }
       ],

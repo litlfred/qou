@@ -582,11 +582,11 @@
           "heading": false
         },
         {
-          "term": "angle structure",
+          "term": "mathcal admits",
           "heading": false
         },
         {
-          "term": "mathcal admits",
+          "term": "angle structure",
           "heading": false
         }
       ],
@@ -1280,6 +1280,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "x1x2z",
+          "heading": false
+        },
+        {
           "term": "x1z",
           "heading": false
         },
@@ -1305,10 +1309,6 @@
         },
         {
           "term": "qe1x",
-          "heading": false
-        },
-        {
-          "term": "qe2x",
           "heading": false
         }
       ],
@@ -1456,12 +1456,12 @@
       "heading": true
     },
     {
-      "term": "strict angle",
-      "heading": true
-    },
-    {
       "term": "index delta",
       "heading": false
+    },
+    {
+      "term": "strict angle",
+      "heading": true
     },
     {
       "term": "index mathcal",
@@ -1492,11 +1492,11 @@
       "heading": false
     },
     {
-      "term": "move sub",
+      "term": "mathbf gamma",
       "heading": false
     },
     {
-      "term": "mathbf gamma",
+      "term": "move sub",
       "heading": false
     }
   ],

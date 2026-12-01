@@ -756,11 +756,11 @@
           "heading": false
         },
         {
-          "term": "linear transformation",
+          "term": "sum subseteq",
           "heading": false
         },
         {
-          "term": "sum subseteq",
+          "term": "linear transformation",
           "heading": false
         }
       ],
@@ -848,7 +848,7 @@
           "heading": false
         },
         {
-          "term": "convex",
+          "term": "widehat",
           "heading": false
         }
       ],
@@ -1116,15 +1116,15 @@
           "heading": false
         },
         {
-          "term": "sites",
-          "heading": false
-        },
-        {
           "term": "let lambda",
           "heading": false
         },
         {
           "term": "clock",
+          "heading": false
+        },
+        {
+          "term": "sites",
           "heading": false
         },
         {
@@ -1176,11 +1176,11 @@
           "heading": false
         },
         {
-          "term": "probability distribution",
+          "term": "cite bbl",
           "heading": false
         },
         {
-          "term": "cite bbl",
+          "term": "probability distribution",
           "heading": false
         },
         {
@@ -1224,16 +1224,16 @@
           "heading": false
         },
         {
-          "term": "liggett",
-          "heading": true
-        },
-        {
           "term": "stab",
           "heading": false
         },
         {
           "term": "sum lambda",
           "heading": false
+        },
+        {
+          "term": "liggett",
+          "heading": true
         },
         {
           "term": "semigroup",

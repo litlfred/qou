@@ -391,11 +391,11 @@
           "heading": false
         },
         {
-          "term": "triangulations",
+          "term": "snappy",
           "heading": false
         },
         {
-          "term": "snappy",
+          "term": "triangulations",
           "heading": false
         }
       ],
@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "front",
+          "term": "pillow",
           "heading": false
         },
         {
-          "term": "pillow",
+          "term": "front",
           "heading": false
         },
         {
@@ -575,11 +575,11 @@
           "heading": false
         },
         {
-          "term": "face prime",
+          "term": "sim prime",
           "heading": false
         },
         {
-          "term": "sim prime",
+          "term": "face prime",
           "heading": false
         },
         {
@@ -939,7 +939,7 @@
           "heading": false
         },
         {
-          "term": "angle structure",
+          "term": "angle structures",
           "heading": false
         },
         {
@@ -947,7 +947,7 @@
           "heading": false
         },
         {
-          "term": "remaining edges",
+          "term": "diagonals",
           "heading": false
         }
       ],

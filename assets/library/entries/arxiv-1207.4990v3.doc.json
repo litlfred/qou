@@ -194,15 +194,15 @@
           "heading": false
         },
         {
+          "term": "langle sigma",
+          "heading": false
+        },
+        {
           "term": "ising model",
           "heading": false
         },
         {
           "term": "ising problem",
-          "heading": false
-        },
-        {
-          "term": "langle sigma",
           "heading": false
         },
         {
@@ -346,12 +346,12 @@
           "heading": false
         },
         {
-          "term": "ising",
-          "heading": true
-        },
-        {
           "term": "toeplitz determinant",
           "heading": false
+        },
+        {
+          "term": "ising",
+          "heading": true
         }
       ],
       "extract": "[]{#section4 label=\"section4\"} After Onsager announced formula [\\[eq15\\]](#eq15){reference-type=\"eqref\" reference=\"eq15\"} for $M_0$ in 1948, and again in 1949, but did not provide a proof, three years went by until a derivation of the formula was found by Yang in a tour de force in 1952 [@Yan1]. Yang's method is based on results of Kaufman and Onsager, but his approach is different, and he does not explicitly use",
@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "text ons",
+          "term": "frac left",
           "heading": false
         },
         {
-          "term": "frac left",
+          "term": "text ons",
           "heading": false
         },
         {
@@ -490,11 +490,11 @@
           "heading": false
         },
         {
-          "term": "conject",
+          "term": "mathcal beta",
           "heading": false
         },
         {
-          "term": "mathcal beta",
+          "term": "conject",
           "heading": false
         }
       ],

@@ -279,7 +279,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerent state",
+          "term": "manifold invariants",
           "heading": false
         }
       ],
@@ -411,11 +411,11 @@
           "heading": true
         },
         {
-          "term": "graph through",
+          "term": "gop",
           "heading": false
         },
         {
-          "term": "gop",
+          "term": "graph through",
           "heading": false
         },
         {
@@ -499,12 +499,12 @@
           "heading": false
         },
         {
-          "term": "oriented manifolds",
-          "heading": false
-        },
-        {
           "term": "triangulated",
           "heading": true
+        },
+        {
+          "term": "oriented manifolds",
+          "heading": false
         },
         {
           "term": "i-colored",
@@ -807,7 +807,7 @@
           "heading": false
         },
         {
-          "term": "closed oriented",
+          "term": "unitary center",
           "heading": false
         }
       ],
@@ -1153,11 +1153,11 @@
       "heading": false
     },
     {
-      "term": "c-colored graph",
+      "term": "fusion category",
       "heading": false
     },
     {
-      "term": "fusion category",
+      "term": "c-colored graph",
       "heading": false
     }
   ],

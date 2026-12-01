@@ -783,12 +783,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "exchange",
-          "heading": true
-        },
-        {
           "term": "ﬂype template",
           "heading": false
+        },
+        {
+          "term": "exchange",
+          "heading": true
         },
         {
           "term": "inadmissible ﬂype",
@@ -1175,11 +1175,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "singular leaf",
+          "term": "foliated disc",
           "heading": false
         },
         {
-          "term": "foliated disc",
+          "term": "singular leaf",
           "heading": false
         },
         {
@@ -1391,7 +1391,7 @@
           "heading": false
         },
         {
-          "term": "saddle singularity",
+          "term": "closed braid",
           "heading": false
         }
       ],
@@ -1471,11 +1471,11 @@
           "heading": false
         },
         {
-          "term": "singular leaf",
+          "term": "induced foliation",
           "heading": false
         },
         {
-          "term": "induced foliation",
+          "term": "singular leaf",
           "heading": false
         },
         {
@@ -1847,11 +1847,11 @@
           "heading": false
         },
         {
-          "term": "amalgamating blocks",
+          "term": "associated microblocks",
           "heading": false
         },
         {
-          "term": "associated microblocks",
+          "term": "amalgamating blocks",
           "heading": false
         },
         {
@@ -2154,11 +2154,11 @@
           "heading": false
         },
         {
-          "term": "strands entering",
+          "term": "block-strand diagram",
           "heading": false
         },
         {
-          "term": "block-strand diagram",
+          "term": "strands entering",
           "heading": false
         }
       ],

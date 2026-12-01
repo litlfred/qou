@@ -302,11 +302,11 @@
           "heading": false
         },
         {
-          "term": "minimal ideals",
+          "term": "braid groupbc",
           "heading": false
         },
         {
-          "term": "braid groupbc",
+          "term": "minimal ideals",
           "heading": false
         }
       ],
@@ -342,11 +342,11 @@
           "heading": false
         },
         {
-          "term": "evolution moves",
+          "term": "braided structures",
           "heading": false
         },
         {
-          "term": "braided structures",
+          "term": "evolution moves",
           "heading": false
         },
         {
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "σ1σ",
+          "term": "braid word",
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "σ1σ",
           "heading": false
         }
       ],
@@ -1002,12 +1002,12 @@
       "heading": true
     },
     {
-      "term": "helon model",
-      "heading": true
-    },
-    {
       "term": "braid groupbc",
       "heading": false
+    },
+    {
+      "term": "helon model",
+      "heading": true
     },
     {
       "term": "artin braid",

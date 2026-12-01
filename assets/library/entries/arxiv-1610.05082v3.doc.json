@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "prelim",
           "heading": false
         },
         {
-          "term": "prelim",
+          "term": "ising model",
           "heading": false
         }
       ],
@@ -468,15 +468,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ising model",
-          "heading": false
-        },
-        {
           "term": "limiting measure",
           "heading": false
         },
         {
           "term": "spin conﬁguration",
+          "heading": false
+        },
+        {
+          "term": "ising model",
           "heading": false
         },
         {
@@ -911,15 +911,15 @@
           "heading": false
         },
         {
+          "term": "lambda atop",
+          "heading": false
+        },
+        {
           "term": "dependency graph",
           "heading": false
         },
         {
           "term": "cov une",
-          "heading": false
-        },
-        {
-          "term": "lambda atop",
           "heading": false
         },
         {
@@ -962,11 +962,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "gibbs random",
           "heading": false
         },
         {
-          "term": "gibbs random",
+          "term": "ising model",
           "heading": false
         },
         {
@@ -1012,11 +1012,11 @@
       "heading": true
     },
     {
-      "term": "ising model",
+      "term": "joint cumulants",
       "heading": true
     },
     {
-      "term": "joint cumulants",
+      "term": "ising model",
       "heading": true
     },
     {
@@ -1048,7 +1048,7 @@
       "heading": false
     },
     {
-      "term": "ising ferromagnets",
+      "term": "lambda big",
       "heading": false
     }
   ],

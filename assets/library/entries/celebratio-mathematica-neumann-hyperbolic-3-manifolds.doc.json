@@ -246,7 +246,7 @@
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "hyperbolic structure",
           "heading": false
         }
       ],
@@ -338,11 +338,11 @@
           "heading": false
         },
         {
-          "term": "edges",
+          "term": "walter",
           "heading": false
         },
         {
-          "term": "walter",
+          "term": "edges",
           "heading": false
         }
       ],
@@ -508,12 +508,12 @@
       "heading": false
     },
     {
-      "term": "bloch group",
-      "heading": true
-    },
-    {
       "term": "hyperbolic volume",
       "heading": false
+    },
+    {
+      "term": "bloch group",
+      "heading": true
     },
     {
       "term": "extended bloch",
@@ -528,11 +528,11 @@
       "heading": false
     },
     {
-      "term": "higher bloch",
+      "term": "hyperbolic structure",
       "heading": false
     },
     {
-      "term": "hyperbolic structure",
+      "term": "higher bloch",
       "heading": false
     },
     {
@@ -544,11 +544,11 @@
       "heading": false
     },
     {
-      "term": "bloch wigner",
+      "term": "hyperbolic knot",
       "heading": false
     },
     {
-      "term": "hyperbolic knot",
+      "term": "some hyperbolic",
       "heading": false
     }
   ],

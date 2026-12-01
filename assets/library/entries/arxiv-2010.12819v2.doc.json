@@ -644,7 +644,7 @@
           "heading": false
         },
         {
-          "term": "paris saclay",
+          "term": "virasoro algebra",
           "heading": false
         }
       ],
@@ -671,10 +671,6 @@
           "heading": false
         },
         {
-          "term": "virasoro generators",
-          "heading": false
-        },
-        {
           "term": "koo-saleur generators",
           "heading": false
         },
@@ -696,6 +692,10 @@
         },
         {
           "term": "scaling states",
+          "heading": false
+        },
+        {
+          "term": "conjectured conformal",
           "heading": false
         }
       ],
@@ -835,11 +835,11 @@
           "heading": false
         },
         {
-          "term": "free sites",
+          "term": "non-contractible loops",
           "heading": false
         },
         {
-          "term": "non-contractible loops",
+          "term": "free sites",
           "heading": false
         },
         {
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "xxz spin",
+          "term": "scalar product",
           "heading": false
         },
         {
-          "term": "scalar product",
+          "term": "xxz spin",
           "heading": false
         },
         {
@@ -1745,11 +1745,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "unwanted terms",
           "heading": false
         },
         {
-          "term": "unwanted terms",
+          "term": "ising model",
           "heading": false
         },
         {
@@ -2552,19 +2552,19 @@
           "heading": false
         },
         {
-          "term": "lattice parameters",
-          "heading": false
-        },
-        {
           "term": "energy state",
           "heading": false
         },
         {
-          "term": "ﬁrst excited",
+          "term": "lattice parameters",
           "heading": false
         },
         {
           "term": "lowest energy",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst excited",
           "heading": false
         },
         {

@@ -248,11 +248,11 @@
           "heading": false
         },
         {
-          "term": "torus knots",
+          "term": "kontsevich-zagier functions",
           "heading": false
         },
         {
-          "term": "kontsevich-zagier functions",
+          "term": "torus knots",
           "heading": false
         },
         {
@@ -312,11 +312,11 @@
           "heading": false
         },
         {
-          "term": "lovejoy",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "lovejoy",
           "heading": false
         },
         {
@@ -392,7 +392,7 @@
       "heading": false
     },
     {
-      "term": "sum telescopes",
+      "term": "sum geq",
       "heading": false
     }
   ],

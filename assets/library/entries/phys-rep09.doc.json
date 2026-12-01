@@ -2035,19 +2035,19 @@
           "heading": false
         },
         {
-          "term": "periodic",
-          "heading": false
-        },
-        {
           "term": "exact solution",
           "heading": false
         },
         {
-          "term": "equating terms",
+          "term": "periodic",
           "heading": false
         },
         {
           "term": "t-dependent",
+          "heading": false
+        },
+        {
+          "term": "equating terms",
           "heading": false
         }
       ],
@@ -2478,11 +2478,11 @@
           "heading": false
         },
         {
-          "term": "transition probability",
+          "term": "magnus",
           "heading": false
         },
         {
-          "term": "magnus",
+          "term": "transition probability",
           "heading": false
         },
         {
@@ -2613,19 +2613,19 @@
           "heading": false
         },
         {
-          "term": "transition probability",
-          "heading": false
-        },
-        {
           "term": "order magnus",
           "heading": false
         },
         {
-          "term": "transition probabilities",
+          "term": "transition probability",
           "heading": false
         },
         {
           "term": "rectangular step",
+          "heading": false
+        },
+        {
+          "term": "transition probabilities",
           "heading": false
         },
         {
@@ -3016,8 +3016,8 @@
           "heading": false
         },
         {
-          "term": "numerical",
-          "heading": true
+          "term": "numerical schemes",
+          "heading": false
         },
         {
           "term": "transition probabilities",
@@ -3212,11 +3212,11 @@
           "heading": false
         },
         {
-          "term": "ith",
+          "term": "approximations",
           "heading": false
         },
         {
-          "term": "approximations",
+          "term": "ith",
           "heading": false
         }
       ],
@@ -3543,7 +3543,7 @@
           "heading": false
         },
         {
-          "term": "autonomous",
+          "term": "fourth-order",
           "heading": false
         }
       ],
@@ -3643,12 +3643,12 @@
           "heading": false
         },
         {
-          "term": "time-dependent",
-          "heading": true
-        },
-        {
           "term": "magnus expansion",
           "heading": false
+        },
+        {
+          "term": "time-dependent",
+          "heading": true
         },
         {
           "term": "magnus series",
@@ -4067,11 +4067,11 @@
           "heading": false
         },
         {
-          "term": "boundary conditions",
+          "term": "frequency",
           "heading": false
         },
         {
-          "term": "frequency",
+          "term": "boundary conditions",
           "heading": false
         },
         {
@@ -4215,12 +4215,12 @@
           "heading": false
         },
         {
-          "term": "drift",
-          "heading": false
-        },
-        {
           "term": "systems",
           "heading": true
+        },
+        {
+          "term": "drift",
+          "heading": false
         },
         {
           "term": "controllability",

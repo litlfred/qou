@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "tropical curves",
+          "term": "lagrangian submanifolds",
           "heading": false
         },
         {
-          "term": "lagrangian submanifolds",
+          "term": "main-construction",
           "heading": false
         }
       ],
@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "tropical affine",
+          "term": "omega vee",
           "heading": false
         },
         {
-          "term": "omega vee",
+          "term": "tropical affine",
           "heading": false
         },
         {
@@ -518,11 +518,11 @@
           "heading": false
         },
         {
-          "term": "anticanonical divisor",
+          "term": "manifold vee",
           "heading": false
         },
         {
-          "term": "manifold vee",
+          "term": "anticanonical divisor",
           "heading": false
         },
         {
@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "torus fibers",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "lambda cap",
           "heading": false
         }
       ],
@@ -805,7 +805,7 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
+          "term": "bar right",
           "heading": false
         }
       ],
@@ -837,11 +837,11 @@
           "heading": false
         },
         {
-          "term": "focus-focus singularity",
+          "term": "coprod epsilon",
           "heading": false
         },
         {
-          "term": "coprod epsilon",
+          "term": "focus-focus singularity",
           "heading": false
         },
         {
@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "orientation operator",
+          "term": "linearized operator",
           "heading": false
         },
         {
-          "term": "linearized operator",
+          "term": "orientation operator",
           "heading": false
         },
         {
@@ -1281,11 +1281,15 @@
           "heading": true
         },
         {
+          "term": "nabla dot",
+          "heading": false
+        },
+        {
           "term": "tropical disks",
           "heading": false
         },
         {
-          "term": "nabla dot",
+          "term": "dot gamma",
           "heading": false
         },
         {
@@ -1297,15 +1301,11 @@
           "heading": false
         },
         {
-          "term": "dot gamma",
+          "term": "vectors dot",
           "heading": false
         },
         {
           "term": "considering tropical",
-          "heading": false
-        },
-        {
-          "term": "vectors dot",
           "heading": false
         }
       ],
@@ -1381,12 +1381,12 @@
           "heading": false
         },
         {
-          "term": "monodromy",
-          "heading": true
-        },
-        {
           "term": "focus-focus",
           "heading": false
+        },
+        {
+          "term": "monodromy",
+          "heading": true
         },
         {
           "term": "directions",
@@ -1461,11 +1461,11 @@
           "heading": true
         },
         {
-          "term": "toric blowups",
+          "term": "times ell",
           "heading": false
         },
         {
-          "term": "times ell",
+          "term": "toric blowups",
           "heading": false
         },
         {
@@ -1477,11 +1477,11 @@
           "heading": false
         },
         {
-          "term": "del pezzo",
+          "term": "anticanonical divisor",
           "heading": false
         },
         {
-          "term": "anticanonical divisor",
+          "term": "vertical boundary",
           "heading": false
         }
       ],
@@ -1815,11 +1815,11 @@
       "heading": false
     },
     {
-      "term": "tropical affine",
+      "term": "fibration hat",
       "heading": false
     },
     {
-      "term": "fibration hat",
+      "term": "tropical affine",
       "heading": false
     },
     {

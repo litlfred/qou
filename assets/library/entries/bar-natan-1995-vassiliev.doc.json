@@ -575,11 +575,11 @@
           "heading": false
         },
         {
-          "term": "internal vertices",
+          "term": "chinese character",
           "heading": false
         },
         {
-          "term": "chinese character",
+          "term": "internal vertices",
           "heading": false
         },
         {
@@ -937,19 +937,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "internal vertices",
-          "heading": false
-        },
-        {
           "term": "stu relation",
           "heading": false
         },
         {
-          "term": "internal vertex",
+          "term": "internal vertices",
           "heading": false
         },
         {
           "term": "chord diagrams",
+          "heading": false
+        },
+        {
+          "term": "internal vertex",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
           "heading": false
         },
         {
-          "term": "diagrams having",
+          "term": "chord",
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "diagrams having",
           "heading": false
         }
       ],
@@ -1545,11 +1545,11 @@
           "heading": false
         },
         {
-          "term": "internal vertices",
+          "term": "induction hypothesis",
           "heading": false
         },
         {
-          "term": "induction hypothesis",
+          "term": "internal vertices",
           "heading": false
         },
         {
@@ -1577,11 +1577,11 @@
           "heading": false
         },
         {
-          "term": "weight systems",
+          "term": "gma",
           "heading": false
         },
         {
-          "term": "gma",
+          "term": "weight systems",
           "heading": false
         },
         {
@@ -2093,11 +2093,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "external",
           "heading": false
         },
         {
-          "term": "external",
+          "term": "deﬁnition",
           "heading": false
         },
         {
@@ -2133,11 +2133,11 @@
           "heading": false
         },
         {
-          "term": "previous exercise",
+          "term": "aligned tangents",
           "heading": false
         },
         {
-          "term": "aligned tangents",
+          "term": "previous exercise",
           "heading": false
         },
         {
@@ -2501,11 +2501,11 @@
       "heading": false
     },
     {
-      "term": "external vertices",
+      "term": "studying vassiliev",
       "heading": false
     },
     {
-      "term": "studying vassiliev",
+      "term": "external vertices",
       "heading": false
     }
   ],

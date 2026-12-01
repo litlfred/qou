@@ -420,15 +420,15 @@
           "heading": false
         },
         {
-          "term": "ponding",
-          "heading": false
-        },
-        {
           "term": "cul",
           "heading": false
         },
         {
           "term": "heh",
+          "heading": false
+        },
+        {
+          "term": "ponding",
           "heading": false
         }
       ],
@@ -803,11 +803,11 @@
           "heading": false
         },
         {
-          "term": "combinatorial rule",
+          "term": "frobenius formula",
           "heading": false
         },
         {
-          "term": "frobenius formula",
+          "term": "combinatorial rule",
           "heading": false
         }
       ],

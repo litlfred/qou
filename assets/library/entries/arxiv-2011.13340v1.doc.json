@@ -195,12 +195,12 @@
           "heading": false
         },
         {
-          "term": "poincare inequality",
-          "heading": true
-        },
-        {
           "term": "kappa mathbf",
           "heading": false
+        },
+        {
+          "term": "poincare inequality",
+          "heading": true
         },
         {
           "term": "mathbf var",
@@ -251,12 +251,12 @@
           "heading": false
         },
         {
-          "term": "valued poincare",
-          "heading": true
-        },
-        {
           "term": "theta mathbf",
           "heading": false
+        },
+        {
+          "term": "valued poincare",
+          "heading": true
         },
         {
           "term": "intop mathbf",
@@ -417,11 +417,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "concentration inequalities",
+      "term": "align mathbf",
       "heading": false
     },
     {
-      "term": "align mathbf",
+      "term": "concentration inequalities",
       "heading": false
     },
     {
@@ -449,12 +449,12 @@
       "heading": false
     },
     {
-      "term": "valued poincare",
-      "heading": true
-    },
-    {
       "term": "mathbf bigg",
       "heading": false
+    },
+    {
+      "term": "valued poincare",
+      "heading": true
     },
     {
       "term": "mathbf var",

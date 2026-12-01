@@ -364,7 +364,7 @@
           "heading": false
         },
         {
-          "term": "triangle",
+          "term": "manifold",
           "heading": false
         }
       ],
@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "subvariety",
+          "term": "holonomies",
           "heading": false
         },
         {
-          "term": "holonomies",
+          "term": "subvariety",
           "heading": false
         },
         {
@@ -667,7 +667,7 @@
           "heading": false
         },
         {
-          "term": "edges",
+          "term": "maximal",
           "heading": false
         }
       ],
@@ -786,11 +786,11 @@
           "heading": false
         },
         {
-          "term": "oriented edges",
+          "term": "simplex determined",
           "heading": false
         },
         {
-          "term": "simplex determined",
+          "term": "oriented edges",
           "heading": false
         },
         {

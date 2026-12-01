@@ -557,11 +557,11 @@
           "heading": false
         },
         {
-          "term": "duality theorem",
+          "term": "young diagram",
           "heading": false
         },
         {
-          "term": "young diagram",
+          "term": "duality theorem",
           "heading": false
         },
         {
@@ -884,11 +884,11 @@
           "heading": false
         },
         {
-          "term": "signs",
+          "term": "v-i",
           "heading": false
         },
         {
-          "term": "v-i",
+          "term": "signs",
           "heading": false
         },
         {
@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "strands rand",
+          "term": "braid groups",
           "heading": false
         },
         {
-          "term": "braid groups",
+          "term": "starkey rule",
           "heading": false
         },
         {
@@ -1020,12 +1020,12 @@
       "heading": true
     },
     {
-      "term": "alexander polynomial",
-      "heading": true
-    },
-    {
       "term": "braid generators",
       "heading": false
+    },
+    {
+      "term": "alexander polynomial",
+      "heading": true
     },
     {
       "term": "chapter iii",

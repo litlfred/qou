@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "larry rolen",
+          "term": "borel transform",
           "heading": false
         },
         {
-          "term": "borel transform",
+          "term": "larry rolen",
           "heading": false
         },
         {
@@ -457,12 +457,12 @@
           "heading": false
         },
         {
-          "term": "eichler",
-          "heading": true
-        },
-        {
           "term": "aligned rho",
           "heading": false
+        },
+        {
+          "term": "eichler",
+          "heading": true
         },
         {
           "term": "int infty",

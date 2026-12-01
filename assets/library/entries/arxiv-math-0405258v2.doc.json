@@ -132,11 +132,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "unitary random",
+          "term": "order freeness",
           "heading": false
         },
         {
-          "term": "order freeness",
+          "term": "unitary random",
           "heading": false
         },
         {
@@ -199,7 +199,7 @@
           "heading": false
         },
         {
-          "term": "random matrix",
+          "term": "independent unitary",
           "heading": false
         }
       ],
@@ -306,11 +306,11 @@
           "heading": false
         },
         {
-          "term": "cycles",
+          "term": "dots",
           "heading": false
         },
         {
-          "term": "dots",
+          "term": "cycles",
           "heading": false
         }
       ],
@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "cycle",
+          "term": "assertion",
           "heading": false
         },
         {
-          "term": "assertion",
+          "term": "cycle",
           "heading": false
         },
         {
@@ -486,11 +486,11 @@
           "heading": true
         },
         {
-          "term": "cdots epsilon",
+          "term": "epsilon gamma",
           "heading": false
         },
         {
-          "term": "epsilon gamma",
+          "term": "cdots epsilon",
           "heading": false
         },
         {
@@ -586,11 +586,11 @@
           "heading": false
         },
         {
-          "term": "free probability",
+          "term": "mingo",
           "heading": false
         },
         {
-          "term": "mingo",
+          "term": "free probability",
           "heading": false
         },
         {
@@ -632,11 +632,11 @@
       "heading": true
     },
     {
-      "term": "times random",
+      "term": "leq vert",
       "heading": false
     },
     {
-      "term": "leq vert",
+      "term": "times random",
       "heading": false
     },
     {
@@ -656,11 +656,11 @@
       "heading": false
     },
     {
-      "term": "annular non-crossing",
+      "term": "non-crossing partitions",
       "heading": false
     },
     {
-      "term": "non-crossing partitions",
+      "term": "annular non-crossing",
       "heading": false
     }
   ],

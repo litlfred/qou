@@ -399,11 +399,11 @@
           "heading": false
         },
         {
-          "term": "λ1µ",
+          "term": "λfi",
           "heading": false
         },
         {
-          "term": "λfi",
+          "term": "λ1µ",
           "heading": false
         }
       ],
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "monomials",
+          "term": "idempotents",
           "heading": false
         },
         {
-          "term": "idempotents",
+          "term": "monomials",
           "heading": false
         },
         {
@@ -1125,11 +1125,11 @@
           "heading": false
         },
         {
-          "term": "equality",
+          "term": "simpliﬁes",
           "heading": false
         },
         {
-          "term": "simpliﬁes",
+          "term": "equality",
           "heading": false
         }
       ],
@@ -1361,11 +1361,11 @@
           "heading": false
         },
         {
-          "term": "monomials",
+          "term": "idempotents",
           "heading": false
         },
         {
-          "term": "idempotents",
+          "term": "monomials",
           "heading": false
         }
       ],
@@ -1654,15 +1654,15 @@
           "heading": false
         },
         {
+          "term": "x12x13x",
+          "heading": false
+        },
+        {
           "term": "ordered cartesian",
           "heading": false
         },
         {
           "term": "cartesian product",
-          "heading": false
-        },
-        {
-          "term": "orbit",
           "heading": false
         }
       ],

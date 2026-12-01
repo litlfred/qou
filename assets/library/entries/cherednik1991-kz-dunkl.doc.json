@@ -409,7 +409,7 @@
           "heading": false
         },
         {
-          "term": "one-dimensional",
+          "term": "vals",
           "heading": false
         }
       ],
@@ -575,11 +575,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dime",
+          "term": "eigenvector",
           "heading": false
         },
         {
-          "term": "eigenvector",
+          "term": "dime",
           "heading": false
         },
         {
@@ -853,11 +853,11 @@
           "heading": false
         },
         {
-          "term": "written",
+          "term": "representations",
           "heading": false
         },
         {
-          "term": "representations",
+          "term": "written",
           "heading": false
         },
         {
@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "miwa",
+          "term": "talks",
           "heading": false
         },
         {
-          "term": "talks",
+          "term": "miwa",
           "heading": false
         }
       ],

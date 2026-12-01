@@ -740,11 +740,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential algebra",
+          "term": "formal convergence",
           "heading": false
         },
         {
-          "term": "formal convergence",
+          "term": "diﬀerential algebra",
           "heading": false
         },
         {
@@ -1078,11 +1078,11 @@
           "heading": true
         },
         {
-          "term": "euler equation",
+          "term": "ˆϕe",
           "heading": false
         },
         {
-          "term": "ˆϕe",
+          "term": "euler equation",
           "heading": false
         },
         {
@@ -1620,11 +1620,11 @@
           "heading": false
         },
         {
-          "term": "truncated path",
+          "term": "holomorphic germ",
           "heading": false
         },
         {
-          "term": "holomorphic germ",
+          "term": "truncated path",
           "heading": false
         },
         {
@@ -1636,7 +1636,7 @@
           "heading": false
         },
         {
-          "term": "initial path",
+          "term": "non-autonomous vector",
           "heading": false
         }
       ],
@@ -1772,11 +1772,11 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "logarithm",
           "heading": false
         },
         {
-          "term": "logarithm",
+          "term": "log",
           "heading": false
         }
       ],
@@ -2159,11 +2159,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential equation",
+          "term": "unique formal",
           "heading": false
         },
         {
-          "term": "unique formal",
+          "term": "diﬀerential equation",
           "heading": false
         }
       ],
@@ -2411,11 +2411,11 @@
           "heading": false
         },
         {
-          "term": "lifted horn",
+          "term": "vanishing resiter",
           "heading": false
         },
         {
-          "term": "vanishing resiter",
+          "term": "lifted horn",
           "heading": false
         },
         {

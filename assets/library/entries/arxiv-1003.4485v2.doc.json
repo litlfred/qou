@@ -311,11 +311,11 @@
           "heading": false
         },
         {
-          "term": "path groupoid",
+          "term": "functor hol",
           "heading": false
         },
         {
-          "term": "functor hol",
+          "term": "path groupoid",
           "heading": false
         },
         {
@@ -926,7 +926,7 @@
           "heading": false
         },
         {
-          "term": "alpha maps",
+          "term": "end array",
           "heading": false
         }
       ],

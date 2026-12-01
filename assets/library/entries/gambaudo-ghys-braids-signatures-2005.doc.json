@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "symplectic form",
+          "term": "maslov class",
           "heading": false
         },
         {
-          "term": "maslov class",
+          "term": "symplectic form",
           "heading": false
         },
         {
@@ -355,7 +355,7 @@
           "heading": false
         },
         {
-          "term": "inﬁnite",
+          "term": "global",
           "heading": false
         }
       ],
@@ -678,15 +678,15 @@
           "heading": false
         },
         {
-          "term": "intersection form",
-          "heading": false
-        },
-        {
           "term": "signature",
           "heading": false
         },
         {
           "term": "non degenerate",
+          "heading": false
+        },
+        {
+          "term": "intersection form",
           "heading": false
         },
         {
@@ -1042,7 +1042,7 @@
           "heading": false
         },
         {
-          "term": "surface",
+          "term": "ﬁber",
           "heading": false
         }
       ],
@@ -1785,11 +1785,11 @@
           "heading": false
         },
         {
-          "term": "diﬀer",
+          "term": "estimate",
           "heading": false
         },
         {
-          "term": "estimate",
+          "term": "diﬀer",
           "heading": false
         },
         {
@@ -1926,11 +1926,11 @@
       "heading": false
     },
     {
-      "term": "meyer function",
+      "term": "compute meyer",
       "heading": false
     },
     {
-      "term": "compute meyer",
+      "term": "meyer function",
       "heading": false
     },
     {

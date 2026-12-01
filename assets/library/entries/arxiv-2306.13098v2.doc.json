@@ -354,7 +354,7 @@
           "heading": false
         },
         {
-          "term": "notag lambda",
+          "term": "lambda alpha",
           "heading": false
         }
       ],
@@ -919,11 +919,11 @@
       "heading": false
     },
     {
-      "term": "dagger omega",
+      "term": "mathbb otimes",
       "heading": false
     },
     {
-      "term": "mathbb otimes",
+      "term": "dagger omega",
       "heading": false
     },
     {

@@ -188,11 +188,11 @@
       "heading": false
     },
     {
-      "term": "n-k nonumber",
+      "term": "frac n-k",
       "heading": false
     },
     {
-      "term": "frac n-k",
+      "term": "n-k nonumber",
       "heading": false
     },
     {
@@ -216,11 +216,11 @@
       "heading": false
     },
     {
-      "term": "aldous label",
+      "term": "lambda zeta",
       "heading": false
     },
     {
-      "term": "lambda zeta",
+      "term": "aldous label",
       "heading": false
     }
   ],

@@ -519,8 +519,8 @@
           "heading": false
         },
         {
-          "term": "markov",
-          "heading": true
+          "term": "basis mathcal",
+          "heading": false
         }
       ],
       "extract": "In order to state our main results, let us briefly explain how to associate to $B_{k,n}$ a family of Markov chains. By analogy with the space $L^2(T_k)$ of square integrable functions on $T_k$, denote by $L^2(B_{k,n})$ the Hermitian space of functions on $B_{k,n}$ with the distinguished orthonormal basis $\\mathcal{B}_0=\\left\\{ e_{I}, I\\in B_{k,n}\\right\\}$ given by $e_I(J)=\\delta_{I,J}$. The edge structure of",
@@ -563,11 +563,11 @@
           "heading": false
         },
         {
-          "term": "agz section",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "agz section",
           "heading": false
         }
       ],
@@ -603,11 +603,11 @@
           "heading": false
         },
         {
-          "term": "dyson brownian",
+          "term": "vert mathbb",
           "heading": false
         },
         {
-          "term": "vert mathbb",
+          "term": "dyson brownian",
           "heading": false
         },
         {
@@ -687,11 +687,11 @@
           "heading": false
         },
         {
-          "term": "adjacency matrix",
+          "term": "nonintersecting particles",
           "heading": false
         },
         {
-          "term": "nonintersecting particles",
+          "term": "adjacency matrix",
           "heading": false
         },
         {
@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "dimer model",
+          "term": "time markov",
           "heading": false
         },
         {
-          "term": "time markov",
+          "term": "brownian motion",
           "heading": false
         }
       ],
@@ -1478,12 +1478,12 @@
           "heading": true
         },
         {
-          "term": "ﬂags",
-          "heading": false
-        },
-        {
           "term": "grassmannian",
           "heading": true
+        },
+        {
+          "term": "ﬂags",
+          "heading": false
         },
         {
           "term": "dim",

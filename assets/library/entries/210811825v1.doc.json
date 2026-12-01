@@ -795,11 +795,11 @@
           "heading": false
         },
         {
-          "term": "grad",
+          "term": "sqrt",
           "heading": false
         },
         {
-          "term": "sqrt",
+          "term": "grad",
           "heading": false
         }
       ],
@@ -831,12 +831,12 @@
           "heading": false
         },
         {
-          "term": "dirichlet boundary",
-          "heading": false
-        },
-        {
           "term": "eigenspace",
           "heading": true
+        },
+        {
+          "term": "dirichlet boundary",
+          "heading": false
         },
         {
           "term": "nodal domains",

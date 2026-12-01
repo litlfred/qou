@@ -1167,11 +1167,11 @@
           "heading": true
         },
         {
-          "term": "ampere law",
+          "term": "magnetic field",
           "heading": false
         },
         {
-          "term": "magnetic field",
+          "term": "ampere law",
           "heading": false
         },
         {
@@ -1211,11 +1211,11 @@
           "heading": true
         },
         {
-          "term": "sin cos",
+          "term": "right-invariant vector",
           "heading": false
         },
         {
-          "term": "right-invariant vector",
+          "term": "sin cos",
           "heading": false
         },
         {
@@ -1259,11 +1259,11 @@
           "heading": false
         },
         {
-          "term": "scalar laplacian",
+          "term": "smooth real-valued",
           "heading": false
         },
         {
-          "term": "smooth real-valued",
+          "term": "scalar laplacian",
           "heading": false
         },
         {
@@ -2867,11 +2867,11 @@
           "heading": false
         },
         {
-          "term": "sinh",
+          "term": "csch",
           "heading": false
         },
         {
-          "term": "csch",
+          "term": "sinh",
           "heading": false
         },
         {
@@ -3196,11 +3196,11 @@
       "heading": false
     },
     {
-      "term": "vector laplacian",
+      "term": "cosh sinh",
       "heading": false
     },
     {
-      "term": "cosh sinh",
+      "term": "vector laplacian",
       "heading": false
     },
     {

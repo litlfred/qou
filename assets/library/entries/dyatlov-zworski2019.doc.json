@@ -1735,11 +1735,11 @@
           "heading": false
         },
         {
-          "term": "reﬂection coeﬃcients",
+          "term": "iµk",
           "heading": false
         },
         {
-          "term": "iµk",
+          "term": "reﬂection coeﬃcients",
           "heading": false
         },
         {
@@ -2275,11 +2275,11 @@
           "heading": false
         },
         {
-          "term": "stationary phase",
+          "term": "incoming",
           "heading": false
         },
         {
-          "term": "incoming",
+          "term": "stationary phase",
           "heading": false
         }
       ],
@@ -2758,11 +2758,11 @@
           "heading": false
         },
         {
-          "term": "hilbert space",
+          "term": "norms",
           "heading": false
         },
         {
-          "term": "norms",
+          "term": "hilbert space",
           "heading": false
         }
       ],
@@ -3454,11 +3454,11 @@
           "heading": false
         },
         {
-          "term": "rotating kerr",
+          "term": "hole spacetimes",
           "heading": false
         },
         {
-          "term": "hole spacetimes",
+          "term": "rotating kerr",
           "heading": false
         },
         {
@@ -3518,11 +3518,11 @@
           "heading": false
         },
         {
-          "term": "pressure condition",
+          "term": "resonance free",
           "heading": false
         },
         {
-          "term": "resonance free",
+          "term": "pressure condition",
           "heading": false
         }
       ],
@@ -3621,12 +3621,12 @@
           "heading": false
         },
         {
-          "term": "chapter",
-          "heading": true
-        },
-        {
           "term": "semiclassical",
           "heading": false
+        },
+        {
+          "term": "chapter",
+          "heading": true
         },
         {
           "term": "thp",
@@ -3669,11 +3669,11 @@
           "heading": false
         },
         {
-          "term": "ﬂow exp",
+          "term": "thp",
           "heading": false
         },
         {
-          "term": "thp",
+          "term": "ﬂow exp",
           "heading": false
         },
         {
@@ -3729,7 +3729,7 @@
           "heading": false
         },
         {
-          "term": "semiclassical diﬀerential",
+          "term": "wfh",
           "heading": false
         }
       ],
@@ -4105,7 +4105,7 @@
           "heading": false
         },
         {
-          "term": "semideﬁnite",
+          "term": "trace class",
           "heading": false
         }
       ],
@@ -4341,11 +4341,11 @@
           "heading": false
         },
         {
-          "term": "same assumptions",
+          "term": "trace formula",
           "heading": false
         },
         {
-          "term": "hint",
+          "term": "same assumptions",
           "heading": false
         }
       ],
@@ -5050,11 +5050,11 @@
           "heading": false
         },
         {
-          "term": "banach spaces",
+          "term": "ωif",
           "heading": false
         },
         {
-          "term": "ωif",
+          "term": "banach spaces",
           "heading": false
         }
       ],
@@ -5709,7 +5709,7 @@
           "heading": false
         },
         {
-          "term": "box hamiltonians",
+          "term": "pseudodiﬀerential operator",
           "heading": false
         }
       ],

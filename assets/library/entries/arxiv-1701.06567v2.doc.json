@@ -623,7 +623,7 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "unreﬁned",
           "heading": false
         }
       ],
@@ -861,7 +861,7 @@
           "heading": false
         },
         {
-          "term": "iib string",
+          "term": "qquad mathbb",
           "heading": false
         }
       ],
@@ -1261,12 +1261,12 @@
           "heading": false
         },
         {
-          "term": "langlands",
-          "heading": true
-        },
-        {
           "term": "homfly-pt homology",
           "heading": false
+        },
+        {
+          "term": "langlands",
+          "heading": true
         },
         {
           "term": "catgeom",
@@ -1377,11 +1377,11 @@
           "heading": false
         },
         {
-          "term": "chiral multiplet",
+          "term": "partial overline",
           "heading": false
         },
         {
-          "term": "partial overline",
+          "term": "chiral multiplet",
           "heading": false
         }
       ],
@@ -1513,11 +1513,11 @@
           "heading": false
         },
         {
-          "term": "semi-stable stratum",
+          "term": "moduli stack",
           "heading": false
         },
         {
-          "term": "moduli stack",
+          "term": "semi-stable stratum",
           "heading": false
         },
         {
@@ -1601,11 +1601,11 @@
           "heading": false
         },
         {
-          "term": "index mathcal",
+          "term": "mathcal text",
           "heading": false
         },
         {
-          "term": "mathcal text",
+          "term": "index mathcal",
           "heading": false
         },
         {
@@ -1753,11 +1753,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "itm",
           "heading": false
         },
         {
-          "term": "itm",
+          "term": "ﬂat connections",
           "heading": false
         },
         {
@@ -1841,11 +1841,11 @@
           "heading": false
         },
         {
-          "term": "moves",
+          "term": "superconformal",
           "heading": false
         },
         {
-          "term": "superconformal",
+          "term": "moves",
           "heading": false
         },
         {
@@ -1997,15 +1997,15 @@
           "heading": false
         },
         {
-          "term": "wilson loops",
-          "heading": false
-        },
-        {
           "term": "otimes mathcal",
           "heading": false
         },
         {
           "term": "mathfrak degree",
+          "heading": false
+        },
+        {
+          "term": "wilson loops",
           "heading": false
         }
       ],
@@ -2261,11 +2261,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "knot homology",
           "heading": false
         },
         {
-          "term": "knot homology",
+          "term": "jhep",
           "heading": false
         }
       ],

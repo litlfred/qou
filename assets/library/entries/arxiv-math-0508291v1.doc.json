@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "twisted gelfand",
           "heading": false
         },
         {
-          "term": "twisted gelfand",
+          "term": "random walk",
           "heading": false
         },
         {
@@ -456,7 +456,7 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "orth let",
           "heading": false
         }
       ],
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "frac choose",
           "heading": false
         },
         {
-          "term": "frac choose",
+          "term": "random walk",
           "heading": false
         },
         {
@@ -1233,11 +1233,11 @@
       "heading": true
     },
     {
-      "term": "probability frac",
+      "term": "frac lambda",
       "heading": false
     },
     {
-      "term": "frac lambda",
+      "term": "probability frac",
       "heading": false
     },
     {
@@ -1250,6 +1250,10 @@
     },
     {
       "term": "frac sum",
+      "heading": false
+    },
+    {
+      "term": "leq frac",
       "heading": false
     },
     {
@@ -1266,10 +1270,6 @@
     },
     {
       "term": "frac choose",
-      "heading": false
-    },
-    {
-      "term": "frac chi",
       "heading": false
     }
   ],

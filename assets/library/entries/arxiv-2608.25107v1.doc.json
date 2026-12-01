@@ -281,7 +281,7 @@
           "heading": false
         },
         {
-          "term": "response",
+          "term": "predictions",
           "heading": false
         }
       ],
@@ -413,12 +413,12 @@
           "heading": false
         },
         {
-          "term": "event",
-          "heading": true
-        },
-        {
           "term": "fit performance",
           "heading": false
+        },
+        {
+          "term": "event",
+          "heading": true
         },
         {
           "term": "cpu core",
@@ -541,11 +541,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "adonis vertex",
+          "term": "adonis amplitudes",
           "heading": false
         },
         {
-          "term": "adonis amplitudes",
+          "term": "adonis vertex",
           "heading": false
         },
         {

@@ -349,8 +349,8 @@
           "heading": false
         },
         {
-          "term": "ideal vertices",
-          "heading": false
+          "term": "meets",
+          "heading": true
         }
       ],
       "extract": "in P Proj meets H3. Proof. — Modifying P with an element of PO(3, 1) if necessary, we can assume that P Proj ⊂R3 ⊂RP3 without loss of generality. Then, consider the radial projection R3 −{v} →S2 to the unit sphere centered at v. The image ϕ(H3) is a spherical open disk contained in a hemisphere of S2, and ϕ(P) is a convex spherical polygon whose vertices are contained in ϕ(H3). It follows that ϕ(P) is contained in",
@@ -393,11 +393,11 @@
           "heading": false
         },
         {
-          "term": "ideal vertex",
+          "term": "gauss-bonnet formula",
           "heading": false
         },
         {
-          "term": "gauss-bonnet formula",
+          "term": "ideal vertex",
           "heading": false
         }
       ],
@@ -433,19 +433,19 @@
           "heading": false
         },
         {
-          "term": "four faces",
-          "heading": false
-        },
-        {
           "term": "induces homeomorphism",
           "heading": false
         },
         {
-          "term": "corresponding faces",
+          "term": "four faces",
           "heading": false
         },
         {
           "term": "open neighborhood",
+          "heading": false
+        },
+        {
+          "term": "corresponding faces",
           "heading": false
         }
       ],
@@ -477,11 +477,11 @@
           "heading": false
         },
         {
-          "term": "hyperideal polygon",
+          "term": "hyperideal polyhedra",
           "heading": false
         },
         {
-          "term": "hyperideal polyhedra",
+          "term": "hyperideal polygon",
           "heading": false
         },
         {
@@ -525,11 +525,11 @@
           "heading": false
         },
         {
-          "term": "convex polygon",
+          "term": "projective polyhedron",
           "heading": false
         },
         {
-          "term": "projective polyhedron",
+          "term": "convex polygon",
           "heading": false
         },
         {
@@ -537,11 +537,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic planes",
+          "term": "dihedral angle",
           "heading": false
         },
         {
-          "term": "limit edge",
+          "term": "hyperbolic planes",
           "heading": false
         }
       ],
@@ -683,11 +683,11 @@
       "heading": false
     },
     {
-      "term": "convex polyhedron",
+      "term": "hyperbolic polyhedron",
       "heading": false
     },
     {
-      "term": "hyperbolic polyhedron",
+      "term": "convex polyhedron",
       "heading": false
     },
     {

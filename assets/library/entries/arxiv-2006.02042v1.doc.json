@@ -260,12 +260,12 @@
           "heading": true
         },
         {
-          "term": "principal left-ideal",
-          "heading": false
-        },
-        {
           "term": "colored jones",
           "heading": true
+        },
+        {
+          "term": "principal left-ideal",
+          "heading": false
         },
         {
           "term": "left-ideal domain",
@@ -717,24 +717,24 @@
       "heading": false
     },
     {
-      "term": "recurrence polynomial",
-      "heading": true
-    },
-    {
       "term": "eight knot",
       "heading": false
+    },
+    {
+      "term": "recurrence polynomial",
+      "heading": true
     },
     {
       "term": "non-homogeneous recurrence",
       "heading": false
     },
     {
-      "term": "recurrence ideal",
-      "heading": true
-    },
-    {
       "term": "ﬁgure eight",
       "heading": false
+    },
+    {
+      "term": "recurrence ideal",
+      "heading": true
     },
     {
       "term": "polynomial conditions",

@@ -441,15 +441,15 @@
           "heading": false
         },
         {
-          "term": "displacement concavity",
-          "heading": false
-        },
-        {
           "term": "log textnormal",
           "heading": false
         },
         {
           "term": "frac textnormal",
+          "heading": false
+        },
+        {
+          "term": "displacement concavity",
           "heading": false
         },
         {
@@ -505,7 +505,7 @@
           "heading": false
         },
         {
-          "term": "displacement concavity",
+          "term": "langle nabla",
           "heading": false
         }
       ],

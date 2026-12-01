@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "motivic gauss",
+          "term": "lci morphism",
           "heading": false
         },
         {
-          "term": "lci morphism",
+          "term": "motivic gauss",
           "heading": false
         }
       ],
@@ -583,11 +583,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gl-oriented motivic",
+          "term": "kmw",
           "heading": false
         },
         {
-          "term": "kmw",
+          "term": "gl-oriented motivic",
           "heading": false
         },
         {
@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "milnor k-theory",
+          "term": "witt groups",
           "heading": false
         },
         {
-          "term": "witt groups",
+          "term": "milnor k-theory",
           "heading": false
         }
       ],
@@ -729,19 +729,15 @@
       "heading": false
     },
     {
-      "term": "motivic euler",
-      "heading": false
-    },
-    {
       "term": "gauss bonnet",
       "heading": true
     },
     {
-      "term": "motivic homotopy",
+      "term": "motivic euler",
       "heading": false
     },
     {
-      "term": "gl-oriented motivic",
+      "term": "motivic homotopy",
       "heading": false
     },
     {
@@ -749,11 +745,15 @@
       "heading": false
     },
     {
-      "term": "motivic commutative",
+      "term": "marc levine",
       "heading": false
     },
     {
-      "term": "marc levine",
+      "term": "gl-oriented motivic",
+      "heading": false
+    },
+    {
+      "term": "motivic commutative",
       "heading": false
     },
     {

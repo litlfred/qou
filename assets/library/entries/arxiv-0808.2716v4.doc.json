@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "punctured",
+          "term": "efstratia",
           "heading": false
         },
         {
-          "term": "efstratia",
+          "term": "punctured",
           "heading": false
         }
       ],
@@ -452,11 +452,11 @@
           "heading": false
         },
         {
-          "term": "punctured torus",
+          "term": "bmatrix end",
           "heading": false
         },
         {
-          "term": "bmatrix end",
+          "term": "punctured torus",
           "heading": false
         }
       ],
@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "volume3braids",
+          "term": "cusp area",
           "heading": false
         },
         {
-          "term": "cusp area",
+          "term": "volume3braids",
           "heading": false
         },
         {
@@ -784,11 +784,11 @@
           "heading": false
         },
         {
-          "term": "bi-infinite word",
+          "term": "gamma varphi",
           "heading": false
         },
         {
-          "term": "gamma varphi",
+          "term": "bi-infinite word",
           "heading": false
         },
         {
@@ -1000,16 +1000,12 @@
           "heading": false
         },
         {
-          "term": "circles meet",
-          "heading": false
-        },
-        {
           "term": "beta alpha",
           "heading": false
         },
         {
-          "term": "faces",
-          "heading": true
+          "term": "circles meet",
+          "heading": false
         },
         {
           "term": "angle beta",
@@ -1018,6 +1014,10 @@
         {
           "term": "beta sin",
           "heading": false
+        },
+        {
+          "term": "faces",
+          "heading": true
         }
       ],
       "extract": "[]{#subsec:param label=\"subsec:param\"} We now restrict our attention to the case of Farey manifolds. Suppose, for the moment, that $M$ is a punctured torus bundle. Consider one zigzag of $M$; this is a punctured torus $T$. From the canonical triangulation on $M$, $T$ inherits a triangulation. Edges are dual to faces of the Ford domain of $M$. Since $T$ is a punctured torus, there are only three edges in a",

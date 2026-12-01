@@ -269,15 +269,15 @@
           "heading": false
         },
         {
-          "term": "poisson summation",
-          "heading": false
-        },
-        {
           "term": "twisted reidemeister",
           "heading": false
         },
         {
           "term": "hyperbolic volume",
+          "heading": false
+        },
+        {
+          "term": "poisson summation",
           "heading": false
         }
       ],
@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "e2π",
           "heading": false
         },
         {

@@ -559,12 +559,12 @@
           "heading": false
         },
         {
-          "term": "markov",
-          "heading": true
-        },
-        {
           "term": "sum-to-unity",
           "heading": false
+        },
+        {
+          "term": "markov",
+          "heading": true
         },
         {
           "term": "toi",
@@ -874,7 +874,7 @@
           "heading": false
         },
         {
-          "term": "takeyama",
+          "term": "grants-in-aid",
           "heading": false
         }
       ],
@@ -914,11 +914,11 @@
           "heading": false
         },
         {
-          "term": "asymmetric simple",
+          "term": "e-mail address",
           "heading": false
         },
         {
-          "term": "e-mail address",
+          "term": "asymmetric simple",
           "heading": false
         },
         {

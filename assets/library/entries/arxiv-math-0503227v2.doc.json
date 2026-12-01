@@ -291,6 +291,10 @@
           "heading": false
         },
         {
+          "term": "arxive",
+          "heading": false
+        },
+        {
           "term": "fulman",
           "heading": false
         },
@@ -300,10 +304,6 @@
         },
         {
           "term": "character ratios",
-          "heading": false
-        },
-        {
-          "term": "gaussian ﬂuctuations",
           "heading": false
         }
       ],
@@ -361,11 +361,11 @@
       "heading": false
     },
     {
-      "term": "random transpositions",
+      "term": "choose lambda",
       "heading": false
     },
     {
-      "term": "choose lambda",
+      "term": "random transpositions",
       "heading": false
     }
   ],

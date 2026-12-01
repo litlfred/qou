@@ -470,11 +470,11 @@
           "heading": false
         },
         {
-          "term": "string-net condensation",
+          "term": "ijm kln",
           "heading": false
         },
         {
-          "term": "ijm kln",
+          "term": "string-net condensation",
           "heading": false
         },
         {
@@ -638,7 +638,7 @@
           "heading": false
         },
         {
-          "term": "honeycomb lattice",
+          "term": "string-net picture",
           "heading": false
         }
       ],
@@ -737,11 +737,11 @@
           "heading": false
         },
         {
-          "term": "sal quantum",
+          "term": "type string",
           "heading": false
         },
         {
-          "term": "type string",
+          "term": "sal quantum",
           "heading": false
         },
         {
@@ -933,7 +933,7 @@
           "heading": false
         },
         {
-          "term": "honeycomb lattice",
+          "term": "mlq",
           "heading": false
         },
         {
@@ -941,7 +941,7 @@
           "heading": false
         },
         {
-          "term": "mlq",
+          "term": "honeycomb lattice",
           "heading": false
         }
       ],
@@ -973,7 +973,7 @@
           "heading": true
         },
         {
-          "term": "honeycomb lattice",
+          "term": "fattened lattice",
           "heading": false
         },
         {
@@ -1055,11 +1055,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "string-net condensation",
+      "term": "string-net hamiltonian",
       "heading": true
     },
     {
-      "term": "string-net hamiltonian",
+      "term": "string-net condensation",
       "heading": true
     },
     {

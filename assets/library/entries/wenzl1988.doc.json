@@ -425,11 +425,11 @@
           "heading": false
         },
         {
-          "term": "dime",
+          "term": "trg",
           "heading": false
         },
         {
-          "term": "trg",
+          "term": "dime",
           "heading": false
         }
       ],
@@ -884,7 +884,7 @@
           "heading": false
         },
         {
-          "term": "bys",
+          "term": "gyn",
           "heading": false
         }
       ],
@@ -946,6 +946,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "irreduc",
+          "heading": false
+        },
+        {
           "term": "k2m",
           "heading": false
         },
@@ -955,10 +959,6 @@
         },
         {
           "term": "len",
-          "heading": false
-        },
-        {
-          "term": "ible",
           "heading": false
         }
       ],
@@ -997,7 +997,7 @@
           "heading": false
         },
         {
-          "term": "ney",
+          "term": "boxes",
           "heading": false
         }
       ],
@@ -1153,7 +1153,7 @@
           "heading": false
         },
         {
-          "term": "special choice",
+          "term": "jea",
           "heading": false
         }
       ],
@@ -1476,11 +1476,11 @@
       "heading": false
     },
     {
-      "term": "minimal projection",
+      "term": "dimensional algebras",
       "heading": false
     },
     {
-      "term": "dimensional algebras",
+      "term": "minimal projection",
       "heading": false
     },
     {

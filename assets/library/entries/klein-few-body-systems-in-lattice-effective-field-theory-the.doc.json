@@ -717,11 +717,11 @@
           "heading": false
         },
         {
-          "term": "lattice effective",
+          "term": "tjon band",
           "heading": false
         },
         {
-          "term": "tjon band",
+          "term": "lattice effective",
           "heading": false
         }
       ],
@@ -776,12 +776,12 @@
           "heading": false
         },
         {
-          "term": "weak force",
-          "heading": false
-        },
-        {
           "term": "chromodynamics",
           "heading": true
+        },
+        {
+          "term": "weak force",
+          "heading": false
         },
         {
           "term": "strong coupling",
@@ -868,11 +868,11 @@
           "heading": false
         },
         {
-          "term": "lattice qcd",
+          "term": "light quark",
           "heading": false
         },
         {
-          "term": "light quark",
+          "term": "lattice qcd",
           "heading": false
         },
         {
@@ -1307,12 +1307,12 @@
           "heading": false
         },
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "eﬀective ﬁeld",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "lattice spacing",
@@ -1785,12 +1785,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "smearing function",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "pion propagator",
@@ -1801,11 +1801,11 @@
           "heading": false
         },
         {
-          "term": "contact interaction",
+          "term": "kωk cos",
           "heading": false
         },
         {
-          "term": "kωk cos",
+          "term": "contact interaction",
           "heading": false
         },
         {
@@ -1909,7 +1909,7 @@
           "heading": false
         },
         {
-          "term": "smaller lattice",
+          "term": "smeared contact",
           "heading": false
         }
       ],
@@ -2071,10 +2071,6 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
-          "heading": false
-        },
-        {
           "term": "smearing parameter",
           "heading": false
         },
@@ -2083,7 +2079,11 @@
           "heading": false
         },
         {
-          "term": "coarse lattice",
+          "term": "lattice spacing",
+          "heading": false
+        },
+        {
+          "term": "partial waves",
           "heading": false
         }
       ],
@@ -2119,7 +2119,7 @@
           "heading": false
         },
         {
-          "term": "phase shift",
+          "term": "phase shifts",
           "heading": false
         },
         {
@@ -2203,11 +2203,11 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "three-body sector",
           "heading": false
         },
         {
-          "term": "three-body sector",
+          "term": "lattice spacing",
           "heading": false
         },
         {
@@ -2371,11 +2371,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnite time",
+          "term": "errors",
           "heading": false
         },
         {
-          "term": "errors",
+          "term": "inﬁnite time",
           "heading": false
         }
       ],
@@ -2610,11 +2610,11 @@
           "heading": false
         },
         {
-          "term": "lattice action",
+          "term": "improvement program",
           "heading": false
         },
         {
-          "term": "improvement program",
+          "term": "lattice action",
           "heading": false
         }
       ],
@@ -2726,15 +2726,15 @@
           "heading": false
         },
         {
-          "term": "lattice improvement",
-          "heading": false
-        },
-        {
           "term": "volume errors",
           "heading": false
         },
         {
           "term": "bound-state energy",
+          "heading": false
+        },
+        {
+          "term": "lattice improvement",
           "heading": false
         },
         {
@@ -2810,11 +2810,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnest lattice",
+          "term": "nuclear eﬀective",
           "heading": false
         },
         {
-          "term": "nuclear eﬀective",
+          "term": "ﬁnest lattice",
           "heading": false
         },
         {
@@ -3203,12 +3203,12 @@
       "heading": false
     },
     {
-      "term": "diﬀerent lattice",
-      "heading": true
-    },
-    {
       "term": "wave eﬀective",
       "heading": false
+    },
+    {
+      "term": "diﬀerent lattice",
+      "heading": true
     },
     {
       "term": "lattice artifacts",

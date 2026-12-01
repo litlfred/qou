@@ -583,12 +583,12 @@
           "heading": true
         },
         {
-          "term": "relations",
-          "heading": true
-        },
-        {
           "term": "mpvs",
           "heading": false
+        },
+        {
+          "term": "relations",
+          "heading": true
         },
         {
           "term": "relations among",
@@ -739,7 +739,7 @@
           "heading": false
         },
         {
-          "term": "standard relations",
+          "term": "ω1xω",
           "heading": false
         }
       ],
@@ -971,19 +971,19 @@
           "heading": false
         },
         {
-          "term": "broadhurst",
-          "heading": false
-        },
-        {
           "term": "weight",
           "heading": true
         },
         {
-          "term": "borwein",
+          "term": "broadhurst",
           "heading": false
         },
         {
           "term": "polylogarithm values",
+          "heading": false
+        },
+        {
+          "term": "borwein",
           "heading": false
         }
       ],

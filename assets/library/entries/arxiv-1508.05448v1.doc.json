@@ -1051,11 +1051,11 @@
           "heading": false
         },
         {
-          "term": "markov chain",
+          "term": "geq frac",
           "heading": false
         },
         {
-          "term": "geq frac",
+          "term": "markov chain",
           "heading": false
         }
       ],
@@ -1163,12 +1163,12 @@
           "heading": true
         },
         {
-          "term": "matrix moments",
-          "heading": true
-        },
-        {
           "term": "spin glasses",
           "heading": false
+        },
+        {
+          "term": "matrix moments",
+          "heading": true
         },
         {
           "term": "overlap functions",
@@ -1235,7 +1235,7 @@
           "heading": false
         },
         {
-          "term": "gcom",
+          "term": "theta mathbb",
           "heading": false
         }
       ],
@@ -1323,11 +1323,11 @@
           "heading": false
         },
         {
-          "term": "tridiagonal matrix",
+          "term": "ginibre ensemble",
           "heading": false
         },
         {
-          "term": "ginibre ensemble",
+          "term": "tridiagonal matrix",
           "heading": false
         },
         {
@@ -1987,8 +1987,8 @@
       "heading": true
     },
     {
-      "term": "random matrix",
-      "heading": true
+      "term": "frac omega",
+      "heading": false
     }
   ],
   "pageLabels": [

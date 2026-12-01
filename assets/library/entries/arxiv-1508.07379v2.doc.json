@@ -311,11 +311,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "connected graphs",
+          "term": "mathcal",
           "heading": false
         },
         {
-          "term": "mathcal",
+          "term": "connected graphs",
           "heading": false
         },
         {
@@ -411,11 +411,11 @@
           "heading": false
         },
         {
-          "term": "bigcup tau",
+          "term": "setminus tau",
           "heading": false
         },
         {
-          "term": "setminus tau",
+          "term": "bigcup tau",
           "heading": false
         }
       ],
@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "teo",
+          "term": "prod left",
           "heading": false
         },
         {
-          "term": "prod left",
+          "term": "teo",
           "heading": false
         },
         {

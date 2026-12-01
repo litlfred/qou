@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "generic subseries",
+          "term": "pasquier verlinde",
           "heading": false
         },
         {
-          "term": "pasquier verlinde",
+          "term": "generic subseries",
           "heading": false
         },
         {
@@ -413,10 +413,6 @@
           "heading": true
         },
         {
-          "term": "integrable characters",
-          "heading": false
-        },
-        {
           "term": "integrable alcove",
           "heading": false
         },
@@ -438,6 +434,10 @@
         },
         {
           "term": "triality zero",
+          "heading": false
+        },
+        {
+          "term": "aﬃne weyl",
           "heading": false
         }
       ],
@@ -611,11 +611,11 @@
       "heading": false
     },
     {
-      "term": "integrable alcove",
+      "term": "verma support",
       "heading": false
     },
     {
-      "term": "verma support",
+      "term": "integrable alcove",
       "heading": false
     },
     {

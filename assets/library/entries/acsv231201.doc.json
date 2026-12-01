@@ -1263,11 +1263,11 @@
           "heading": false
         },
         {
-          "term": "chapters",
+          "term": "analytic combinatorics",
           "heading": false
         },
         {
-          "term": "analytic combinatorics",
+          "term": "chapters",
           "heading": false
         }
       ],
@@ -1499,11 +1499,11 @@
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "gf-sequence method",
           "heading": false
         },
         {
-          "term": "gf-sequence method",
+          "term": "critical points",
           "heading": false
         },
         {
@@ -2019,11 +2019,11 @@
           "heading": true
         },
         {
-          "term": "random walk",
+          "term": "cauchy integral",
           "heading": false
         },
         {
-          "term": "cauchy integral",
+          "term": "random walk",
           "heading": false
         },
         {
@@ -2035,11 +2035,11 @@
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "flajolet",
           "heading": false
         },
         {
-          "term": "flajolet",
+          "term": "generating function",
           "heading": false
         },
         {
@@ -2334,15 +2334,15 @@
           "heading": false
         },
         {
+          "term": "multivariate fourier",
+          "heading": false
+        },
+        {
           "term": "phase function",
           "heading": false
         },
         {
           "term": "gradient ﬂow",
-          "heading": false
-        },
-        {
-          "term": "multivariate fourier",
           "heading": false
         },
         {
@@ -2630,7 +2630,7 @@
           "heading": false
         },
         {
-          "term": "nonempty interior",
+          "term": "arzr",
           "heading": false
         }
       ],
@@ -2726,7 +2726,7 @@
           "heading": false
         },
         {
-          "term": "newton polytope",
+          "term": "normalx",
           "heading": false
         }
       ],
@@ -3050,15 +3050,15 @@
           "heading": false
         },
         {
-          "term": "arrangement points",
-          "heading": false
-        },
-        {
           "term": "quasi-local cycle",
           "heading": false
         },
         {
           "term": "quadratic cone",
+          "heading": false
+        },
+        {
+          "term": "arrangement points",
           "heading": false
         },
         {
@@ -3290,11 +3290,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne critical",
+          "term": "cpai",
           "heading": false
         },
         {
-          "term": "cpai",
+          "term": "aﬃne critical",
           "heading": false
         },
         {
@@ -3350,7 +3350,7 @@
           "heading": false
         },
         {
-          "term": "singular points",
+          "term": "hessian matrix",
           "heading": false
         }
       ],
@@ -3538,11 +3538,11 @@
           "heading": false
         },
         {
-          "term": "intersection cycle",
+          "term": "descending regions",
           "heading": false
         },
         {
-          "term": "descending regions",
+          "term": "intersection cycle",
           "heading": false
         }
       ],
@@ -3578,11 +3578,11 @@
           "heading": false
         },
         {
-          "term": "quantum walk",
+          "term": "smooth critical",
           "heading": false
         },
         {
-          "term": "smooth critical",
+          "term": "quantum walk",
           "heading": false
         },
         {
@@ -3878,7 +3878,7 @@
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "leading term",
           "heading": false
         }
       ],
@@ -4294,11 +4294,11 @@
           "heading": false
         },
         {
-          "term": "trees",
+          "term": "power series",
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "trees",
           "heading": false
         }
       ],
@@ -4342,11 +4342,11 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "group members",
           "heading": false
         },
         {
-          "term": "group members",
+          "term": "random walk",
           "heading": false
         }
       ],
@@ -4894,12 +4894,12 @@
           "heading": false
         },
         {
-          "term": "obner basis",
-          "heading": false
-        },
-        {
           "term": "conclusion",
           "heading": true
+        },
+        {
+          "term": "obner basis",
+          "heading": false
         },
         {
           "term": "eﬀective methods",
@@ -4954,11 +4954,11 @@
           "heading": true
         },
         {
-          "term": "embedded real",
+          "term": "r2d",
           "heading": false
         },
         {
-          "term": "r2d",
+          "term": "embedded real",
           "heading": false
         }
       ],
@@ -5054,7 +5054,7 @@
           "heading": false
         },
         {
-          "term": "boundary operator",
+          "term": "dxd",
           "heading": false
         }
       ],
@@ -5382,11 +5382,11 @@
           "heading": false
         },
         {
-          "term": "analytic hypersurface",
+          "term": "smooth poles",
           "heading": false
         },
         {
-          "term": "smooth poles",
+          "term": "analytic hypersurface",
           "heading": false
         },
         {
@@ -5722,11 +5722,11 @@
           "heading": false
         },
         {
-          "term": "princeton university",
+          "term": "asymptotic enumeration",
           "heading": false
         },
         {
-          "term": "asymptotic enumeration",
+          "term": "princeton university",
           "heading": false
         }
       ],
@@ -5921,12 +5921,12 @@
       "heading": false
     },
     {
-      "term": "algebraic generating",
-      "heading": true
-    },
-    {
       "term": "near critical",
       "heading": false
+    },
+    {
+      "term": "algebraic generating",
+      "heading": true
     }
   ],
   "pageLabels": [

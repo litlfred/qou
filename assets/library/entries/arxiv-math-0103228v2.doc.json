@@ -206,7 +206,7 @@
           "heading": false
         },
         {
-          "term": "root vectors",
+          "term": "adjoint action",
           "heading": false
         }
       ],
@@ -238,11 +238,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite-dimensional simple",
+          "term": "one-sided coideal",
           "heading": false
         },
         {
-          "term": "one-sided coideal",
+          "term": "ﬁnite-dimensional simple",
           "heading": false
         },
         {
@@ -494,7 +494,7 @@
           "heading": false
         },
         {
-          "term": "yij",
+          "term": "cartan subspace",
           "heading": false
         }
       ],
@@ -556,7 +556,7 @@
       "heading": false
     },
     {
-      "term": "ﬁnite-dimensional module",
+      "term": "harish-chandra module",
       "heading": false
     }
   ],

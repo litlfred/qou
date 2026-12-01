@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "cal scft",
+          "term": "cal theories",
           "heading": false
         },
         {
-          "term": "cal theories",
+          "term": "cal scft",
           "heading": false
         },
         {
@@ -599,11 +599,11 @@
           "heading": false
         },
         {
-          "term": "tetpols",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "tetpols",
           "heading": false
         }
       ],
@@ -635,11 +635,11 @@
           "heading": false
         },
         {
-          "term": "internal edge",
+          "term": "delta prod",
           "heading": false
         },
         {
-          "term": "delta prod",
+          "term": "internal edge",
           "heading": false
         },
         {
@@ -679,11 +679,11 @@
           "heading": false
         },
         {
-          "term": "equatorial edges",
+          "term": "shear coordinates",
           "heading": false
         },
         {
-          "term": "shear coordinates",
+          "term": "equatorial edges",
           "heading": false
         },
         {
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "superpotential coupling",
+          "term": "multiplet phi",
           "heading": false
         },
         {
-          "term": "multiplet phi",
+          "term": "superpotential coupling",
           "heading": false
         },
         {
@@ -1098,11 +1098,11 @@
           "heading": false
         },
         {
-          "term": "internal edges",
+          "term": "boxed phantom",
           "heading": false
         },
         {
-          "term": "boxed phantom",
+          "term": "internal edges",
           "heading": false
         },
         {
@@ -1226,11 +1226,11 @@
           "heading": false
         },
         {
-          "term": "four-dimensional theory",
+          "term": "electric-magnetic charges",
           "heading": false
         },
         {
-          "term": "electric-magnetic charges",
+          "term": "four-dimensional theory",
           "heading": false
         },
         {
@@ -1242,11 +1242,11 @@
           "heading": false
         },
         {
-          "term": "symplectic lattice",
+          "term": "ops",
           "heading": false
         },
         {
-          "term": "ops",
+          "term": "gauge4d",
           "heading": false
         }
       ],
@@ -1582,7 +1582,7 @@
           "heading": false
         },
         {
-          "term": "ellipsoid partition",
+          "term": "mathcal mirror",
           "heading": false
         }
       ],

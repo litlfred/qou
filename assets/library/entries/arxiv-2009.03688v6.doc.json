@@ -300,20 +300,12 @@
           "heading": false
         },
         {
-          "term": "modular forms",
-          "heading": true
-        },
-        {
           "term": "z1z z2z",
           "heading": false
         },
         {
-          "term": "a0a a1a",
-          "heading": false
-        },
-        {
-          "term": "a0a a3a",
-          "heading": false
+          "term": "modular forms",
+          "heading": true
         },
         {
           "term": "d0d d5d",
@@ -321,6 +313,14 @@
         },
         {
           "term": "d0d d6d",
+          "heading": false
+        },
+        {
+          "term": "a0a a1a",
+          "heading": false
+        },
+        {
+          "term": "d0d d2d",
           "heading": false
         }
       ],
@@ -466,15 +466,15 @@
       "heading": false
     },
     {
-      "term": "elliptic modular",
-      "heading": false
-    },
-    {
       "term": "d0d d5d",
       "heading": false
     },
     {
       "term": "d0d d6d",
+      "heading": false
+    },
+    {
+      "term": "elliptic modular",
       "heading": false
     },
     {

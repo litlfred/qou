@@ -391,11 +391,11 @@
           "heading": false
         },
         {
-          "term": "soibelman",
+          "term": "index theorem",
           "heading": false
         },
         {
-          "term": "index theorem",
+          "term": "soibelman",
           "heading": false
         },
         {
@@ -435,11 +435,11 @@
           "heading": false
         },
         {
-          "term": "pois",
+          "term": "adjoined",
           "heading": false
         },
         {
-          "term": "adjoined",
+          "term": "pois",
           "heading": false
         }
       ],
@@ -634,11 +634,11 @@
           "heading": false
         },
         {
-          "term": "hcn",
+          "term": "graded lie",
           "heading": false
         },
         {
-          "term": "graded lie",
+          "term": "factorizes through",
           "heading": false
         }
       ],
@@ -885,15 +885,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "bnx",
+          "heading": false
+        },
+        {
           "term": "lie algebra",
           "heading": false
         },
         {
           "term": "word",
-          "heading": false
-        },
-        {
-          "term": "nest",
           "heading": false
         }
       ],
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "flato",
+          "term": "lie algebra",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "flato",
           "heading": false
         },
         {

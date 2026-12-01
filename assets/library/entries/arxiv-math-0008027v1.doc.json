@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "wavy lines",
+          "term": "twisted octahedra",
           "heading": false
         },
         {
-          "term": "twisted octahedra",
+          "term": "wavy lines",
           "heading": false
         },
         {
@@ -454,16 +454,16 @@
       "heading": true
     },
     {
-      "term": "tetrahedron decomposition",
-      "heading": true
-    },
-    {
       "term": "takata yokota",
       "heading": false
     },
     {
       "term": "murakami okamoto",
       "heading": false
+    },
+    {
+      "term": "tetrahedron decomposition",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -1317,11 +1317,11 @@
           "heading": false
         },
         {
-          "term": "tanh left",
+          "term": "operatorname phi",
           "heading": false
         },
         {
-          "term": "operatorname phi",
+          "term": "tanh left",
           "heading": false
         }
       ],
@@ -1480,11 +1480,11 @@
       "heading": false
     },
     {
-      "term": "matrix mathbf",
+      "term": "tau mathcal",
       "heading": false
     },
     {
-      "term": "tau mathcal",
+      "term": "matrix mathbf",
       "heading": false
     },
     {

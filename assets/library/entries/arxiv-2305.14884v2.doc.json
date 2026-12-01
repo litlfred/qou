@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "ideal polygon",
+          "term": "regular triangulations",
           "heading": false
         },
         {
-          "term": "regular triangulations",
+          "term": "ideal polygon",
           "heading": false
         }
       ],
@@ -511,19 +511,19 @@
           "heading": false
         },
         {
-          "term": "llbracket hroot",
-          "heading": false
-        },
-        {
           "term": "hbar rrbracket",
           "heading": false
         },
         {
-          "term": "hbar widehat",
+          "term": "llbracket hroot",
           "heading": false
         },
         {
           "term": "hbar big",
+          "heading": false
+        },
+        {
+          "term": "hbar widehat",
           "heading": false
         },
         {
@@ -679,7 +679,7 @@
           "heading": false
         },
         {
-          "term": "hsqrt tilde",
+          "term": "hline mathbf",
           "heading": false
         }
       ],
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "doron zeilberger",
+          "term": "jørgen ellegaard",
           "heading": false
         },
         {
-          "term": "jørgen ellegaard",
+          "term": "doron zeilberger",
           "heading": false
         }
       ],
@@ -1034,7 +1034,7 @@
       "heading": false
     },
     {
-      "term": "hbar series",
+      "term": "hbar langle",
       "heading": false
     }
   ],

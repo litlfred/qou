@@ -753,11 +753,11 @@
           "heading": false
         },
         {
-          "term": "informal",
+          "term": "firstorder",
           "heading": false
         },
         {
-          "term": "firstorder",
+          "term": "informal",
           "heading": false
         }
       ],
@@ -977,11 +977,11 @@
           "heading": false
         },
         {
-          "term": "clt",
+          "term": "sectdefkerov",
           "heading": false
         },
         {
-          "term": "sectdefkerov",
+          "term": "clt",
           "heading": false
         },
         {
@@ -1076,11 +1076,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "transition measure",
+          "term": "free cumulants",
           "heading": true
         },
         {
-          "term": "free cumulants",
+          "term": "transition measure",
           "heading": true
         },
         {
@@ -1722,11 +1722,11 @@
           "heading": false
         },
         {
-          "term": "fixed matchings",
+          "term": "sigma mathop",
           "heading": false
         },
         {
-          "term": "sigma mathop",
+          "term": "fixed matchings",
           "heading": false
         },
         {
@@ -1982,11 +1982,11 @@
           "heading": false
         },
         {
-          "term": "reversible markov",
+          "term": "rho vdash",
           "heading": false
         },
         {
-          "term": "rho vdash",
+          "term": "reversible markov",
           "heading": false
         },
         {
@@ -2174,15 +2174,15 @@
           "heading": false
         },
         {
+          "term": "mathcal mathbb",
+          "heading": false
+        },
+        {
           "term": "boundtripleproductgoodcase",
           "heading": false
         },
         {
           "term": "technicalbound",
-          "heading": false
-        },
-        {
-          "term": "mathcal mathbb",
           "heading": false
         },
         {
@@ -2358,11 +2358,11 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "ext",
           "heading": false
         },
         {
-          "term": "ext",
+          "term": "random variables",
           "heading": false
         }
       ],
@@ -2490,11 +2490,11 @@
           "heading": true
         },
         {
-          "term": "ﬁrst kind",
+          "term": "stirling",
           "heading": false
         },
         {
-          "term": "stirling",
+          "term": "ﬁrst kind",
           "heading": false
         },
         {
@@ -2803,11 +2803,11 @@
       "heading": false
     },
     {
-      "term": "lambda sum",
+      "term": "lambda tau",
       "heading": false
     },
     {
-      "term": "lambda tau",
+      "term": "lambda sum",
       "heading": false
     },
     {

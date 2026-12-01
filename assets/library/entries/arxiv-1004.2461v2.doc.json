@@ -426,7 +426,7 @@
           "heading": false
         },
         {
-          "term": "ahler leaf",
+          "term": "sasaki-einstein structure",
           "heading": false
         }
       ],
@@ -532,12 +532,12 @@
       "heading": false
     },
     {
-      "term": "toric sasaki-einstein",
-      "heading": true
-    },
-    {
       "term": "simply-connected sasaki-einstein",
       "heading": false
+    },
+    {
+      "term": "toric sasaki-einstein",
+      "heading": true
     },
     {
       "term": "sasaki-einstein orbifold",

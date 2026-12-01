@@ -133,11 +133,11 @@
           "heading": false
         },
         {
-          "term": "ideal tetrahedron",
+          "term": "walter neumann",
           "heading": false
         },
         {
-          "term": "walter neumann",
+          "term": "ideal tetrahedron",
           "heading": false
         },
         {
@@ -285,11 +285,11 @@
           "heading": false
         },
         {
-          "term": "edges",
+          "term": "walter",
           "heading": false
         },
         {
-          "term": "walter",
+          "term": "edges",
           "heading": false
         }
       ],
@@ -455,12 +455,12 @@
       "heading": true
     },
     {
-      "term": "extended bloch",
-      "heading": true
-    },
-    {
       "term": "walter neumann",
       "heading": false
+    },
+    {
+      "term": "extended bloch",
+      "heading": true
     },
     {
       "term": "hyperbolic manifolds",

@@ -235,11 +235,11 @@
           "heading": false
         },
         {
-          "term": "intro",
+          "term": "sec",
           "heading": false
         },
         {
-          "term": "sec",
+          "term": "intro",
           "heading": false
         },
         {
@@ -482,15 +482,15 @@
           "heading": false
         },
         {
-          "term": "increments",
-          "heading": false
-        },
-        {
           "term": "inequalities",
           "heading": false
         },
         {
           "term": "martingale",
+          "heading": false
+        },
+        {
+          "term": "increments",
           "heading": false
         },
         {
@@ -852,15 +852,15 @@
       "heading": false
     },
     {
-      "term": "random spanning",
-      "heading": false
-    },
-    {
       "term": "let mathbb",
       "heading": false
     },
     {
-      "term": "random tree",
+      "term": "random spanning",
+      "heading": false
+    },
+    {
+      "term": "mathbb left",
       "heading": false
     }
   ],

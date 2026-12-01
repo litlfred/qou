@@ -338,12 +338,12 @@
           "heading": false
         },
         {
-          "term": "interpretation",
-          "heading": true
-        },
-        {
           "term": "proba",
           "heading": false
+        },
+        {
+          "term": "interpretation",
+          "heading": true
         },
         {
           "term": "mod-gaussian",
@@ -394,11 +394,11 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "dependent random",
           "heading": false
         },
         {
-          "term": "dependent random",
+          "term": "random variables",
           "heading": false
         }
       ],
@@ -494,8 +494,8 @@
           "heading": false
         },
         {
-          "term": "ising",
-          "heading": true
+          "term": "log esper",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:ising} In this section, $(\\sigma(i))_{i \\in \\lle 1,n\\rre}$ is a random configuration of spins under the Ising measure \\eqref{eq:isingmeasure}, and $M_n=\\sum_{i=1}^n \\sigma(i)$ is its magnetization. The mod-Gaussian convergence of $M_n$ after appropriate rescaling can be obtained by two different methods: the \\emph{transfer matrix method}, which yields an explicit formula for $\\esper[\\E^{zM_n}]$; and the",
@@ -726,11 +726,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "mapsto frac",
           "heading": false
         },
         {
-          "term": "mapsto frac",
+          "term": "ising model",
           "heading": false
         }
       ],
@@ -822,11 +822,11 @@
           "heading": false
         },
         {
-          "term": "int theta",
+          "term": "residues psi",
           "heading": false
         },
         {
-          "term": "residues psi",
+          "term": "int theta",
           "heading": false
         }
       ],
@@ -890,11 +890,11 @@
           "heading": false
         },
         {
-          "term": "eps widehat",
+          "term": "leq eps",
           "heading": false
         },
         {
-          "term": "leq eps",
+          "term": "eps widehat",
           "heading": false
         },
         {
@@ -1010,11 +1010,11 @@
           "heading": true
         },
         {
-          "term": "planar rooted",
+          "term": "labelled dyck",
           "heading": false
         },
         {
-          "term": "labelled dyck",
+          "term": "planar rooted",
           "heading": false
         },
         {

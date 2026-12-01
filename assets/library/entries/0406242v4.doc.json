@@ -595,8 +595,8 @@
           "heading": false
         },
         {
-          "term": "few consecutive",
-          "heading": false
+          "term": "combinatorics",
+          "heading": true
         }
       ],
       "extract": "Combinatorics of the torus at inﬁnity The manifold Vϕ is naturally homeomorphic to the interior of a compact manifold with boundary, denoted by Vϕ and deﬁned as a bundle over the circle with ﬁber T −δ, where δ is a regular neighborhood of the puncture. Geometry & Topology 10 (2006) Canonical triangulations 1245 R D \u0012 1 1 0 1 \u0013 L D \u0012 1 0 1 1 \u0013 Figure 2 The torus at inﬁnity of the manifold Vϕ is the boundary of Vϕ,",
@@ -723,11 +723,11 @@
           "heading": true
         },
         {
-          "term": "valent vertex",
+          "term": "sublemma",
           "heading": false
         },
         {
-          "term": "sublemma",
+          "term": "valent vertex",
           "heading": false
         },
         {
@@ -739,11 +739,11 @@
           "heading": false
         },
         {
-          "term": "valent vertices",
+          "term": "franc ois",
           "heading": false
         },
         {
-          "term": "franc ois",
+          "term": "valent vertices",
           "heading": false
         },
         {
@@ -1191,11 +1191,11 @@
           "heading": false
         },
         {
-          "term": "peripheral edges",
+          "term": "punctured spheres",
           "heading": false
         },
         {
-          "term": "punctured spheres",
+          "term": "peripheral edges",
           "heading": false
         },
         {
@@ -1355,8 +1355,8 @@
           "heading": true
         },
         {
-          "term": "fan",
-          "heading": false
+          "term": "tetrahedra",
+          "heading": true
         }
       ],
       "extract": "Flat tetrahedra never maximize volume The proof that the maximum of V occurs in the interior of P closely tracks Section 7– Section 9 of Gu´eritaud’s paper. We begin by ruling out many types of degeneracies on ∂¯P. Lemma A.4 Let (w1, . . . , wc−1) be the point of ¯P at which the volume functional V attains its maximum. Then (wi) has the following properties: (1) For each i, if one of xi, yi, zi is 0, then two are 0,",
@@ -1451,11 +1451,11 @@
           "heading": false
         },
         {
-          "term": "crossing disk",
+          "term": "twist region",
           "heading": false
         },
         {
-          "term": "twist region",
+          "term": "crossing disk",
           "heading": false
         },
         {
@@ -1507,11 +1507,11 @@
           "heading": true
         },
         {
-          "term": "ford domains",
+          "term": "two-bridge link",
           "heading": false
         },
         {
-          "term": "two-bridge link",
+          "term": "ford domains",
           "heading": false
         },
         {
@@ -1572,6 +1572,10 @@
       "heading": false
     },
     {
+      "term": "ideal triangulations",
+      "heading": false
+    },
+    {
       "term": "canonical triangulations",
       "heading": false
     },
@@ -1580,15 +1584,11 @@
       "heading": true
     },
     {
-      "term": "dihedral angles",
-      "heading": false
-    },
-    {
       "term": "farey triangles",
       "heading": false
     },
     {
-      "term": "pleated punctured",
+      "term": "dihedral angles",
       "heading": false
     }
   ],

@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "nonzero dependency",
+          "term": "dots leq",
           "heading": false
         },
         {
-          "term": "dots leq",
+          "term": "nonzero dependency",
           "heading": false
         },
         {
@@ -426,12 +426,12 @@
           "heading": true
         },
         {
-          "term": "transportation polytopes",
-          "heading": false
-        },
-        {
           "term": "polynomial time",
           "heading": true
+        },
+        {
+          "term": "transportation polytopes",
+          "heading": false
         },
         {
           "term": "generalized n-fold",

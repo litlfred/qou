@@ -539,11 +539,11 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "creative commons",
           "heading": false
         },
         {
-          "term": "creative commons",
+          "term": "random variables",
           "heading": false
         },
         {
@@ -641,11 +641,11 @@
       "heading": true
     },
     {
-      "term": "binary random",
+      "term": "submodular maximization",
       "heading": false
     },
     {
-      "term": "submodular maximization",
+      "term": "binary random",
       "heading": false
     },
     {
@@ -661,15 +661,15 @@
       "heading": false
     },
     {
-      "term": "associated random",
-      "heading": false
-    },
-    {
       "term": "read-k families",
       "heading": true
     },
     {
-      "term": "correlated random",
+      "term": "chernoff bound",
+      "heading": false
+    },
+    {
+      "term": "associated random",
       "heading": false
     }
   ],

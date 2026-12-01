@@ -229,15 +229,15 @@
           "heading": false
         },
         {
-          "term": "𝑡𝑓",
-          "heading": false
-        },
-        {
           "term": "first-passage",
           "heading": true
         },
         {
           "term": "bohmian",
+          "heading": false
+        },
+        {
+          "term": "𝑡𝑓",
           "heading": false
         },
         {
@@ -465,11 +465,11 @@
       "heading": false
     },
     {
-      "term": "tof distribution",
+      "term": "smash sigma",
       "heading": false
     },
     {
-      "term": "smash sigma",
+      "term": "tof distribution",
       "heading": false
     },
     {

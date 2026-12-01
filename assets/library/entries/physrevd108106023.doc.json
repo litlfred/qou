@@ -195,11 +195,11 @@
           "heading": false
         },
         {
-          "term": "quiver presentation",
+          "term": "universal arborescent",
           "heading": false
         },
         {
-          "term": "universal arborescent",
+          "term": "quiver presentation",
           "heading": false
         },
         {
@@ -391,11 +391,11 @@
           "heading": false
         },
         {
-          "term": "double twist",
+          "term": "twist knots",
           "heading": false
         },
         {
-          "term": "ð0þ",
+          "term": "double twist",
           "heading": false
         }
       ],
@@ -553,11 +553,11 @@
       "heading": true
     },
     {
-      "term": "quiver form",
+      "term": "type kðp",
       "heading": false
     },
     {
-      "term": "type kðp",
+      "term": "quiver form",
       "heading": false
     },
     {
@@ -577,12 +577,12 @@
       "heading": false
     },
     {
-      "term": "quiver qkðp",
-      "heading": false
-    },
-    {
       "term": "double twist",
       "heading": true
+    },
+    {
+      "term": "quiver qkðp",
+      "heading": false
     },
     {
       "term": "quiver representation",

@@ -484,12 +484,12 @@
       "heading": true
     },
     {
-      "term": "braid word",
-      "heading": false
-    },
-    {
       "term": "framed braid",
       "heading": true
+    },
+    {
+      "term": "braid word",
+      "heading": false
     },
     {
       "term": "pure twist-word",
@@ -500,11 +500,11 @@
       "heading": true
     },
     {
-      "term": "ribbon strands",
+      "term": "ﬁrst braid",
       "heading": false
     },
     {
-      "term": "ﬁrst braid",
+      "term": "ribbon strands",
       "heading": false
     },
     {

@@ -849,6 +849,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "variet aten",
+          "heading": false
+        },
+        {
           "term": "perverse sheaves",
           "heading": false
         },
@@ -874,10 +878,6 @@
         },
         {
           "term": "generic vanishing",
-          "heading": false
-        },
-        {
-          "term": "jacobian varieties",
           "heading": false
         }
       ],
@@ -964,11 +964,11 @@
           "heading": false
         },
         {
-          "term": "ith",
+          "term": "l-adic",
           "heading": false
         },
         {
-          "term": "l-adic",
+          "term": "ith",
           "heading": false
         }
       ],
@@ -2000,11 +2000,11 @@
           "heading": false
         },
         {
-          "term": "jacobian locus",
+          "term": "every ppav",
           "heading": false
         },
         {
-          "term": "every ppav",
+          "term": "jacobian locus",
           "heading": false
         },
         {
@@ -2340,11 +2340,11 @@
           "heading": false
         },
         {
-          "term": "etale double",
+          "term": "complex ppav",
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "etale double",
           "heading": false
         },
         {
@@ -2372,12 +2372,12 @@
           "heading": true
         },
         {
-          "term": "variations",
-          "heading": true
-        },
-        {
           "term": "zariski-open dense",
           "heading": false
+        },
+        {
+          "term": "variations",
+          "heading": true
         },
         {
           "term": "general ppav",
@@ -2668,11 +2668,11 @@
           "heading": false
         },
         {
-          "term": "group s2n",
+          "term": "autc",
           "heading": false
         },
         {
-          "term": "autc",
+          "term": "group s2n",
           "heading": false
         },
         {
@@ -2912,11 +2912,11 @@
           "heading": false
         },
         {
-          "term": "cup product",
+          "term": "dense subset",
           "heading": false
         },
         {
-          "term": "dense subset",
+          "term": "cup product",
           "heading": false
         },
         {

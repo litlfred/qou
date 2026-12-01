@@ -483,12 +483,12 @@
           "heading": false
         },
         {
-          "term": "tensor product",
-          "heading": false
-        },
-        {
           "term": "quantum",
           "heading": true
+        },
+        {
+          "term": "tensor product",
+          "heading": false
         },
         {
           "term": "unitary",

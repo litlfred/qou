@@ -524,15 +524,15 @@
           "heading": true
         },
         {
+          "term": "ategory",
+          "heading": false
+        },
+        {
           "term": "algebras",
           "heading": true
         },
         {
           "term": "ensor",
-          "heading": false
-        },
-        {
-          "term": "leclerc",
           "heading": false
         }
       ],
@@ -1227,11 +1227,11 @@
           "heading": false
         },
         {
-          "term": "ina",
+          "term": "multisegment associated",
           "heading": false
         },
         {
-          "term": "multisegment associated",
+          "term": "ina",
           "heading": false
         },
         {
@@ -1334,11 +1334,11 @@
           "heading": false
         },
         {
-          "term": "unique isomorphism",
+          "term": "tensor categories",
           "heading": false
         },
         {
-          "term": "tensor categories",
+          "term": "unique isomorphism",
           "heading": false
         },
         {
@@ -1709,7 +1709,7 @@
           "heading": false
         },
         {
-          "term": "ofa",
+          "term": "tensor category",
           "heading": false
         }
       ],

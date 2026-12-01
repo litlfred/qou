@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "fusion graph",
+          "term": "fusion rule",
           "heading": false
         },
         {
-          "term": "fusion rule",
+          "term": "fusion graph",
           "heading": false
         },
         {
@@ -505,11 +505,11 @@
           "heading": false
         },
         {
-          "term": "selecta math",
+          "term": "lieb algebras",
           "heading": false
         },
         {
-          "term": "lieb algebras",
+          "term": "selecta math",
           "heading": false
         }
       ],
@@ -567,11 +567,11 @@
       "heading": false
     },
     {
-      "term": "zeroth digit",
+      "term": "projectors agree",
       "heading": false
     },
     {
-      "term": "projectors agree",
+      "term": "zeroth digit",
       "heading": false
     }
   ],

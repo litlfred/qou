@@ -335,11 +335,11 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "knot complements",
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "electric charge",
           "heading": false
         },
         {
@@ -575,12 +575,12 @@
           "heading": false
         },
         {
-          "term": "embedded cork",
-          "heading": false
-        },
-        {
           "term": "spacetime",
           "heading": true
+        },
+        {
+          "term": "embedded cork",
+          "heading": false
         },
         {
           "term": "spacetime event",
@@ -811,11 +811,11 @@
           "heading": false
         },
         {
-          "term": "tangent bundle",
+          "term": "curvature tilde",
           "heading": false
         },
         {
-          "term": "curvature tilde",
+          "term": "tangent bundle",
           "heading": false
         },
         {
@@ -983,15 +983,15 @@
           "heading": false
         },
         {
+          "term": "magnetic charge",
+          "heading": false
+        },
+        {
           "term": "magnetic monopole",
           "heading": false
         },
         {
           "term": "branched covering",
-          "heading": false
-        },
-        {
-          "term": "frame bundle",
           "heading": false
         }
       ],

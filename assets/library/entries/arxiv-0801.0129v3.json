@@ -1,0 +1,272 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0801.0129v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:0801.0129v3  [hep-th]  9 May 2008\nQuantum geometry of 3-dimensional lattices\nVladimir V. Bazhanov, Vladimir V. Mangazeev and Sergey M. Sergeev\nDepartment of Theoretical Physics,\nResearch School of Physical Sciences and Engineering,\nAustralian National University, Canberra, ACT 0200, Austral ia.\nAbstract\nWe study geometric consistency relations between angles on 3-dime nsional (3D) circu-\nlar quadrilateral lattices — lattices whose faces are planar quadrilat erals inscribable into\na circle. We show that these relations generate canonical transfo rmations of a remarkable\n“ultra-local” Pois",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "Currently the quantum integrability is mostly understood a s a purely algebraic phenomenon.\nIt stems from the Yang-Baxter equation [1, 2] and other algeb raic structures such as the aﬃne\nquantum groups [3, 4] (also called the quantized Kac-Moody a lgebras), the Virasoro algebra [5]\nand their representation theory. It is, therefore, quite in teresting to learn that some integrable\nmodels of statistical mechanics and quantum ﬁeld theory ari se also in quantization of models of\ndiscrete diﬀerential geometry. Recently, we have shown [6,7 ] that the two-dimensional integrable\nmodel associated with",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discrete differential geometry: ``Existence as integrability''",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-discrete-differential-geometry-existence-as-inte.md",
+      "narrative": null,
+      "content": "In this section we consider classical discrete integrable s ystems associated with the quadrilateral\nlattices. There are several ways to extract algebraic integ rable systems from the geometry\nof these lattices. One approach, developed in [30, 32, 39–41 ], leads to discrete analogs of the\nKadomtsev-Petviashvili integrable hierarchy. Here we pre sent a diﬀerent approach exploiting",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quadrilateral lattices",
+      "pageStart": 3,
+      "pageEnd": 7,
+      "target": "../sections/sec-002-quadrilateral-lattices.md",
+      "narrative": null,
+      "content": "2.1 Quadrilateral lattices\nConsider three-dimensional lattices, obtained by embeddi ngs of the integer cubic lattice Z3 into\nthe N -dimensional Euclidean space RN , with N ≥ 3. Let x(m) ∈ RN , denote coordinates of the\nlattice vertices, labeled by the 3-dimensional integer vec tor m = m1e1 +m2e2 +m3e3 ∈ Z3, where\ne1 = (1 , 0, 0), e2 = (0 , 1, 0) and e3 = (0 , 0, 1). Further, for any given lattice vertex x0 = x(m),\nthe symbols xi = x(m + ei), xij = x(m + ei + ej), etc., will denote neighboring lattice vertices.\n3\nThe lattice is called quadrilateral if all its faces ( x0, xi, xj, xij) are planar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discrete evolution systems: ``Existence as integrability''",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-003-discrete-evolution-systems-existence-as-integrab.md",
+      "narrative": null,
+      "content": "Consider a sub-lattice L of the 3D quadrilateral lattice, which only includes points x(m) with\nm1, m2, m3 ≥ 0. The boundary of this sub-lattice is a 2D discrete surface f ormed by quadrilat-\nerals with the vertices x(m) having at least one of their integer coordinates m1, m2, m3 equal to\nzero and the other two non-negative. Assume that all quadril ateral angles on this surface are\nknown, and consider them as initial data. Then repeatedly ap plying the map (3) one can calcu-\nlate angles on all faces of the sub-lattice L, deﬁned above (one has to start from the corner x(0)).\nThe process can be v",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Variational principle for the 3D circular lattices",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-004-variational-principle-for-the-3d-circular-lattic.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson structure of circular lattices",
+      "pageStart": 9,
+      "pageEnd": 11,
+      "target": "../sections/sec-005-poisson-structure-of-circular-lattices.md",
+      "narrative": null,
+      "content": "The 3D circular lattice [24,33,34] is a special 3D quadrilateral lattice where all f aces are circular\nquadrilaterals (i.e., quadrilaterals which can be inscrib ed into a circle). The existence of these\nlattices is established by the following beautiful geometr y theorem due to Miquel [42] (see Fig. 7)\nFigure 7: Miquel conﬁguration of circles in 3D space, an elementary h exahedron and its circumsphere.\nMiquel theorem. Consider four points x0, x1, x2, x3 in general position in RN , N ≥ 3. On\neach of the three circles c(x0, xi, xj), 1 ≤ i < j ≤ 3 choose an additional new point xij. Then\nthere ex",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Variational principle: the Lagrangian and action.",
+      "pageStart": 11,
+      "pageEnd": 14,
+      "target": "../sections/sec-006-variational-principle-the-lagrangian-and-action.md",
+      "narrative": null,
+      "content": "Every canonical transformation\nPi, Qi → P ′\ni , Q′\ni :\n∑\ni\ndPi ∧ dQi =\n∑\ni\ndP ′\ni ∧ dQ′\ni (30)\ndeﬁnes a generating function L(Q, Q′):\nPi = ∂L\n∂Qi\n, P ′\ni = − ∂L\n∂Q′\ni\n: dL =\n∑\ni\n(\nPi dQi − P ′\ni dQ′\ni\n)\n. (31)\nFor discrete (in time) canonical transformations, this gen erating function coincides with the\nLagrangian density of the action functional. There are many ways to choose canonical variables;\nthe resulting Lagrangians diﬀer by equivalence transformat ions. A convenient choice is the\nvariables log ki and 1\n2 log vi,\nvi = a∗\ni\nai\n,\n{\nlog ki , log vj\n}\n= 2 δij . (32)\nThe Lagrangian density L",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantization.",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/sec-007-quantization.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Tetrahedron equation",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-008-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "In this section we construct two diﬀerent, but related quanti zations of the map (22) and obtain\ntwo solutions of the full quantum tetrahedron equation (see Eq.(56) below). In both cases we\nstart with the canonical quantization of the Poisson algebr a (25),\n[αi, βj] = ξ ℏ δij , [αi, αj] = 0 , [βi, βj] = 0 , (49)\nwhere ℏ is the quantum parameter (the Planck constant) and ξ is a numerical coeﬃcient, in-\ntroduced for a further convenience. The indices i, j label the faces of the “surface of initial\ndata” discussed above. Since the commutation relations (49 ) are ultra-local (in the sense that\nthe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fock space representation model",
+      "pageStart": 15,
+      "pageEnd": 17,
+      "target": "../sections/sec-009-fock-space-representation-model.md",
+      "narrative": null,
+      "content": "In this subsection we set ξ = 1 in (49). Assuming ℏ > 0 we have q = e−ℏ < 1. Deﬁne the Fock\nspace representation of a single q-oscillator algebra (53),\nFq : a |0⟩ = 0 , |n⟩ = (a∗)n\n√\n(q2; q2)n\n|0⟩ , k |n⟩ = qn+1/2 |n⟩ , n ≥ 0 (57)\nThen using (22), (53), (54) and (55) one can show that the the m atrix elements of R are given\nby\n⟨n1, n2, n3|R |n′\n1, n′\n2, n3⟩ = δn1+n2,n′\n1+n′\n2\nδn2+n3,n′\n2+n′\n3\n√\n(q2; q2)n′\n1\n(q2; q2)n′\n2\n(q2; q2)n′\n3\n(q2; q2)n1 (q2; q2)n2 (q2; q2)n3\n× (−1)n2 q(n′\n1−n2)(n′\n3−n2)\n(q2; q2)n′\n2\n(q2(1−n′\n2+n3); q2)∞\n(q2(1+n3); q2)∞\n2φ1(q−2n′\n2, q2(1+n′\n3), q2(1−n′\n2+n3); q2, q2(1+n1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Modular double model",
+      "pageStart": 17,
+      "pageEnd": 21,
+      "target": "../sections/sec-010-modular-double-model.md",
+      "narrative": null,
+      "content": "In this subsection we set in (49)\nξ = −i, ℏ = π b2, (67)\nwhere b is a free parameter, Re b ⁄= 0. Here it will be more convenient to work with a slightly\nmodiﬁed version 5 of the map (22), with the value ε = −1. It is worth noting that this modiﬁca-\ntion does not aﬀect the bulk properties of the classical syste m (41) and leads only to boundary\neﬀects. In particular the equations of motion (44) remain unc hanged.\nConsider a non-compact representation [44] of the q-oscillator algebra (53) in the space of\nfunctions f (σ) ∈ L2(R) on the real line admitting an analytical continuation into an approp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The ``interaction-round-a-cube'' formulation of the modular model",
+      "pageStart": 21,
+      "pageEnd": 23,
+      "target": "../sections/sec-011-the-interaction-round-a-cube-formulation-of-the.md",
+      "narrative": null,
+      "content": "An inconvenient feature of the modular representation mode l formulated above is that the\nedge spins are constrained by the relations (83). Here we re- formulate this model in terms of\nunconstrained corner spins, which also take continuous values on the real line. Fi g. 9 shows an\nelementary cube of the lattice with the corner spins “ a, b, c, d, e, f, g, h” arranged in the same\nway as in [15]. The corresponding Boltzmann weight reads\na\ne\nc\nd\ng\nf\nb\nh\nFigure 9: The arrangement of corner spins around a cube.\nW (a|e, f, g|b, c, d|h; T1, T2, T3; a1, a2, a3) = exp\n[ 3∑\ni=1\nai(σi + σ′\ni)η(−1)δi, 3\n]",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0801.0129v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 23,
+      "pageEnd": 27,
+      "target": "../sections/sec-012-conclusion.md",
+      "narrative": null,
+      "content": "In this paper we have exposed various connections between di screte diﬀerential geometry, sta-\ntistical mechanics and quantum ﬁeld theory, displaying geo metric origins of algebraic structures\nunderlying integrability of quantum systems.\nWe have shown that the 3D circular lattices are associated wi th an integrable discrete Hamil-\ntonian system and constructed two diﬀerent quantizations of this system. The resulting 3D\nintegrable models can be thought of as describing quantum ﬂu ctuations of the lattice geometry.\nThe classical geometry of the 3D circular lattices arises as a stationary conﬁgur",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

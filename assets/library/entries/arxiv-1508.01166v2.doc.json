@@ -233,11 +233,11 @@
           "heading": false
         },
         {
-          "term": "discretization",
+          "term": "ravi",
           "heading": false
         },
         {
-          "term": "ravi",
+          "term": "discretization",
           "heading": false
         }
       ],
@@ -272,11 +272,11 @@
           "heading": false
         },
         {
-          "term": "presented discretization",
+          "term": "staggered mesh",
           "heading": false
         },
         {
-          "term": "staggered mesh",
+          "term": "presented discretization",
           "heading": false
         },
         {
@@ -492,6 +492,10 @@
           "heading": false
         },
         {
+          "term": "velocity formv",
+          "heading": false
+        },
+        {
           "term": "primal edges",
           "heading": false
         },
@@ -500,15 +504,11 @@
           "heading": false
         },
         {
-          "term": "discrete primal",
-          "heading": false
-        },
-        {
           "term": "normal velocity",
           "heading": false
         },
         {
-          "term": "velocity formu",
+          "term": "discrete primal",
           "heading": false
         }
       ],
@@ -552,11 +552,11 @@
           "heading": false
         },
         {
-          "term": "dual cells",
+          "term": "velocity forms",
           "heading": false
         },
         {
-          "term": "velocity forms",
+          "term": "dual cells",
           "heading": false
         }
       ],
@@ -628,7 +628,7 @@
           "heading": true
         },
         {
-          "term": "boundary conditions",
+          "term": "carried out",
           "heading": false
         }
       ],

@@ -782,11 +782,11 @@
           "heading": false
         },
         {
-          "term": "coupling",
+          "term": "charge",
           "heading": false
         },
         {
-          "term": "charge",
+          "term": "coupling",
           "heading": false
         },
         {
@@ -838,7 +838,7 @@
           "heading": false
         },
         {
-          "term": "monodromies",
+          "term": "monodromy",
           "heading": false
         }
       ],
@@ -1546,11 +1546,11 @@
           "heading": false
         },
         {
-          "term": "dynkin diagram",
+          "term": "w-cover",
           "heading": false
         },
         {
-          "term": "w-cover",
+          "term": "dynkin diagram",
           "heading": false
         },
         {
@@ -1634,7 +1634,7 @@
           "heading": false
         },
         {
-          "term": "rable",
+          "term": "aps",
           "heading": false
         }
       ],
@@ -1796,8 +1796,8 @@
       "heading": true
     },
     {
-      "term": "toda system",
-      "heading": true
+      "term": "toda curves",
+      "heading": false
     },
     {
       "term": "stringy integrable",

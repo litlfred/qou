@@ -303,11 +303,11 @@
           "heading": false
         },
         {
-          "term": "ample line",
+          "term": "eigenfunctions",
           "heading": false
         },
         {
-          "term": "eigenfunctions",
+          "term": "ample line",
           "heading": false
         },
         {
@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "omega",
           "heading": false
         },
         {
-          "term": "omega",
+          "term": "line bundle",
           "heading": false
         },
         {
@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "heisenberg class",
+          "term": "scaling asymptotics",
           "heading": false
         },
         {
-          "term": "scaling asymptotics",
+          "term": "heisenberg class",
           "heading": false
         },
         {
@@ -802,7 +802,7 @@
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "end array",
           "heading": false
         }
       ],
@@ -850,11 +850,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum ergodicity",
+          "term": "random waves",
           "heading": true
         },
         {
-          "term": "random waves",
+          "term": "quantum ergodicity",
           "heading": true
         },
         {

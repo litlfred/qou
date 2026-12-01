@@ -510,11 +510,11 @@
           "heading": false
         },
         {
-          "term": "directed edges",
+          "term": "weighted digraph",
           "heading": false
         },
         {
-          "term": "weighted digraph",
+          "term": "directed edges",
           "heading": false
         },
         {
@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "blue edges",
+          "term": "prod binom",
           "heading": false
         },
         {
-          "term": "prod binom",
+          "term": "blue edges",
           "heading": false
         }
       ],
@@ -1080,11 +1080,11 @@
           "heading": false
         },
         {
-          "term": "claim",
+          "term": "ordering",
           "heading": false
         },
         {
-          "term": "ordering",
+          "term": "claim",
           "heading": false
         },
         {
@@ -1203,12 +1203,12 @@
       "heading": false
     },
     {
-      "term": "blue edges",
-      "heading": true
-    },
-    {
       "term": "lbl lem",
       "heading": false
+    },
+    {
+      "term": "blue edges",
+      "heading": true
     },
     {
       "term": "lbl sub",
@@ -1219,11 +1219,11 @@
       "heading": false
     },
     {
-      "term": "directed edges",
+      "term": "remark lbl",
       "heading": false
     },
     {
-      "term": "remark lbl",
+      "term": "red arcs",
       "heading": false
     }
   ],

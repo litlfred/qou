@@ -144,11 +144,11 @@
           "heading": false
         },
         {
-          "term": "a-model",
+          "term": "supermanifolds",
           "heading": false
         },
         {
-          "term": "b-model",
+          "term": "calt",
           "heading": false
         }
       ],
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "node bullet",
+          "term": "unreduced colored",
           "heading": false
         },
         {
-          "term": "unreduced colored",
+          "term": "node bullet",
           "heading": false
         }
       ],
@@ -419,6 +419,10 @@
           "heading": true
         },
         {
+          "term": "superpotential super",
+          "heading": false
+        },
+        {
           "term": "open b-model",
           "heading": false
         },
@@ -427,19 +431,15 @@
           "heading": false
         },
         {
-          "term": "superpotential super",
-          "heading": false
-        },
-        {
-          "term": "topological b-model",
-          "heading": false
-        },
-        {
           "term": "partial super",
           "heading": false
         },
         {
           "term": "eqref super",
+          "heading": false
+        },
+        {
+          "term": "topological b-model",
           "heading": false
         }
       ],

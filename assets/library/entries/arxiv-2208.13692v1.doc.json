@@ -348,12 +348,12 @@
           "heading": false
         },
         {
-          "term": "plane model",
-          "heading": false
-        },
-        {
           "term": "defining equations",
           "heading": true
+        },
+        {
+          "term": "plane model",
+          "heading": false
         },
         {
           "term": "pmod phantom",
@@ -404,15 +404,15 @@
           "heading": false
         },
         {
+          "term": "aligned frac",
+          "heading": false
+        },
+        {
           "term": "birational map",
           "heading": false
         },
         {
           "term": "cubic surface",
-          "heading": false
-        },
-        {
-          "term": "aligned frac",
           "heading": false
         }
       ],
@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "stellated dodecahedron",
+          "term": "delta prime",
           "heading": false
         },
         {
-          "term": "delta prime",
+          "term": "stellated dodecahedron",
           "heading": false
         }
       ],
@@ -632,16 +632,16 @@
           "heading": false
         },
         {
-          "term": "vertices",
-          "heading": true
-        },
-        {
           "term": "fcprop",
           "heading": false
         },
         {
           "term": "vprop",
           "heading": false
+        },
+        {
+          "term": "vertices",
+          "heading": true
         },
         {
           "term": "automorphism group",
@@ -788,11 +788,11 @@
           "heading": false
         },
         {
-          "term": "riemann-hurwitz",
+          "term": "subsec",
           "heading": false
         },
         {
-          "term": "subsec",
+          "term": "riemann-hurwitz",
           "heading": false
         },
         {
@@ -844,7 +844,7 @@
           "heading": false
         },
         {
-          "term": "bring curve",
+          "term": "langle right",
           "heading": false
         }
       ],
@@ -864,11 +864,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathcal arrow",
+          "term": "right rangle",
           "heading": false
         },
         {
-          "term": "right rangle",
+          "term": "mathcal arrow",
           "heading": false
         },
         {
@@ -1100,11 +1100,11 @@
           "heading": true
         },
         {
-          "term": "points ijk",
+          "term": "theta characteristics",
           "heading": false
         },
         {
-          "term": "theta characteristics",
+          "term": "points ijk",
           "heading": false
         },
         {
@@ -1310,19 +1310,19 @@
       "heading": false
     },
     {
-      "term": "modular curve",
-      "heading": false
-    },
-    {
       "term": "klein curve",
       "heading": false
     },
     {
-      "term": "plane curve",
+      "term": "modular curve",
       "heading": false
     },
     {
       "term": "mathcal left",
+      "heading": false
+    },
+    {
+      "term": "plane curve",
       "heading": false
     },
     {

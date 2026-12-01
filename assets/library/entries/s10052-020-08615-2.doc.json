@@ -726,7 +726,7 @@
           "heading": false
         },
         {
-          "term": "cross sections",
+          "term": "m2x",
           "heading": false
         }
       ],
@@ -1469,11 +1469,11 @@
           "heading": false
         },
         {
-          "term": "spike",
+          "term": "region",
           "heading": false
         },
         {
-          "term": "region",
+          "term": "spike",
           "heading": false
         },
         {
@@ -1529,12 +1529,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "elastic contribution",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "mqed",

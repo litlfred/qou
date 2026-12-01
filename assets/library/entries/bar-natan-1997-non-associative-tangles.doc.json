@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "higher degree",
+          "term": "link invariant",
           "heading": false
         },
         {
-          "term": "link invariant",
+          "term": "higher degree",
           "heading": false
         },
         {
@@ -861,11 +861,11 @@
           "heading": false
         },
         {
-          "term": "strand",
+          "term": "chord",
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "strand",
           "heading": false
         },
         {
@@ -941,11 +941,11 @@
           "heading": true
         },
         {
-          "term": "ker",
+          "term": "app",
           "heading": false
         },
         {
-          "term": "app",
+          "term": "ker",
           "heading": false
         },
         {
@@ -1081,15 +1081,15 @@
           "heading": false
         },
         {
-          "term": "asl",
-          "heading": false
-        },
-        {
           "term": "hexagons",
           "heading": false
         },
         {
           "term": "gim",
+          "heading": false
+        },
+        {
+          "term": "asl",
           "heading": false
         },
         {

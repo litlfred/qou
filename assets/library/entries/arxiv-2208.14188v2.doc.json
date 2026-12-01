@@ -323,11 +323,11 @@
           "heading": false
         },
         {
-          "term": "stokes automorphisms",
+          "term": "cite witten",
           "heading": false
         },
         {
-          "term": "cite witten",
+          "term": "stokes automorphisms",
           "heading": false
         },
         {
@@ -442,7 +442,7 @@
           "heading": false
         },
         {
-          "term": "stokes automorphisms",
+          "term": "rho theta",
           "heading": false
         }
       ],
@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "varphi knot",
           "heading": false
         },
         {
-          "term": "varphi knot",
+          "term": "zeta theta",
           "heading": false
         },
         {
@@ -589,6 +589,10 @@
           "heading": false
         },
         {
+          "term": "begin align",
+          "heading": false
+        },
+        {
           "term": "begin pmatrix",
           "heading": false
         },
@@ -597,11 +601,7 @@
           "heading": false
         },
         {
-          "term": "end pmatrix",
-          "heading": false
-        },
-        {
-          "term": "cite garoufalidis",
+          "term": "align end",
           "heading": false
         }
       ],
@@ -692,11 +692,11 @@
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "varphi knot",
           "heading": false
         },
         {
-          "term": "varphi knot",
+          "term": "zeta theta",
           "heading": false
         },
         {
@@ -990,11 +990,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "arxiv",
           "heading": false
         },
         {

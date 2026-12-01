@@ -57,11 +57,11 @@
           "heading": false
         },
         {
-          "term": "com ptp",
+          "term": "naive continuum",
           "heading": false
         },
         {
-          "term": "naive continuum",
+          "term": "com ptp",
           "heading": false
         },
         {
@@ -77,7 +77,7 @@
           "heading": false
         },
         {
-          "term": "lattice gauge",
+          "term": "gravity theory",
           "heading": false
         }
       ],
@@ -167,11 +167,11 @@
           "heading": false
         },
         {
-          "term": "nuc",
+          "term": "hawking",
           "heading": false
         },
         {
-          "term": "hawking",
+          "term": "nuc",
           "heading": false
         },
         {
@@ -215,19 +215,19 @@
       "heading": false
     },
     {
-      "term": "lattice formulation",
-      "heading": false
-    },
-    {
       "term": "einstein gravity",
       "heading": false
     },
     {
-      "term": "lattice gauge",
+      "term": "lattice formulation",
       "heading": false
     },
     {
       "term": "quantum gravity",
+      "heading": false
+    },
+    {
+      "term": "lattice gauge",
       "heading": false
     },
     {

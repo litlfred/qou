@@ -640,12 +640,12 @@
           "heading": false
         },
         {
-          "term": "coalgebra anti-homomorphism",
-          "heading": false
-        },
-        {
           "term": "antipode",
           "heading": true
+        },
+        {
+          "term": "coalgebra anti-homomorphism",
+          "heading": false
         }
       ],
       "extract": "The properties of the antipode of a quantum groupoid are similar to those of a finite-dimensional Hopf algebra. ::: proposition []{#properties of S label=\"properties of S\"} The antipode $S$ is unique and bijective. Also, it is both algebra and coalgebra anti-homomorphism. ::: ::: proof *Proof.* Let $f*g = m(f\\otimes g)\\Delta$ be the convolution of $f,g \\in \\mbox{End}_k(H)$. Then $S*\\mbox{id}=\\varepsilon_s,\\,",
@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "quantum groupoid",
+          "term": "quad mbox",
           "heading": false
         },
         {
-          "term": "quad mbox",
+          "term": "quantum groupoid",
           "heading": false
         },
         {
@@ -892,11 +892,11 @@
           "heading": false
         },
         {
-          "term": "counital maps",
+          "term": "otimes mbox",
           "heading": false
         },
         {
-          "term": "otimes mbox",
+          "term": "counital maps",
           "heading": false
         },
         {
@@ -956,11 +956,11 @@
           "heading": false
         },
         {
-          "term": "ker eps",
+          "term": "otimes end",
           "heading": false
         },
         {
-          "term": "otimes end",
+          "term": "ker eps",
           "heading": false
         },
         {
@@ -1259,11 +1259,11 @@
           "heading": false
         },
         {
-          "term": "invertible central",
+          "term": "end eqnarray",
           "heading": false
         },
         {
-          "term": "end eqnarray",
+          "term": "invertible central",
           "heading": false
         }
       ],
@@ -1287,12 +1287,12 @@
           "heading": false
         },
         {
-          "term": "quantum groupoids",
-          "heading": true
-        },
-        {
           "term": "otimes theta",
           "heading": false
+        },
+        {
+          "term": "quantum groupoids",
+          "heading": true
         },
         {
           "term": "otimes varepsilon",
@@ -1841,15 +1841,19 @@
       "heading": false
     },
     {
-      "term": "groupoid algebra",
-      "heading": false
-    },
-    {
       "term": "cdot otimes",
       "heading": false
     },
     {
+      "term": "groupoid algebra",
+      "heading": false
+    },
+    {
       "term": "otimes end",
+      "heading": false
+    },
+    {
+      "term": "groupoid label",
       "heading": false
     },
     {
@@ -1859,10 +1863,6 @@
     {
       "term": "groupoid dual",
       "heading": true
-    },
-    {
-      "term": "groupoid label",
-      "heading": false
     }
   ],
   "pageLabels": [

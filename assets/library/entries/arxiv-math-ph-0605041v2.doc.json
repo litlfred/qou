@@ -44,11 +44,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "improved dobrushin",
+          "term": "penrose trees",
           "heading": false
         },
         {
-          "term": "penrose trees",
+          "term": "improved dobrushin",
           "heading": false
         },
         {
@@ -110,15 +110,15 @@
           "heading": false
         },
         {
+          "term": "aernout",
+          "heading": false
+        },
+        {
           "term": "rouen",
           "heading": false
         },
         {
           "term": "scoppola",
-          "heading": false
-        },
-        {
-          "term": "log-convexity",
           "heading": false
         }
       ],
@@ -224,11 +224,11 @@
       "heading": false
     },
     {
-      "term": "penrose scheme",
+      "term": "koteck",
       "heading": false
     },
     {
-      "term": "koteck",
+      "term": "penrose scheme",
       "heading": false
     }
   ],

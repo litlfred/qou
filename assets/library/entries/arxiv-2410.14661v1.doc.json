@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "theorem-main",
+          "term": "sqrt mathbb",
           "heading": false
         },
         {
-          "term": "sqrt mathbb",
+          "term": "theorem-main",
           "heading": false
         }
       ],
@@ -737,11 +737,11 @@
           "heading": false
         },
         {
-          "term": "equantion-geom",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "equantion-geom",
           "heading": false
         }
       ],

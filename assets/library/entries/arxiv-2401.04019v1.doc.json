@@ -389,7 +389,7 @@
           "heading": false
         },
         {
-          "term": "coeﬃcient",
+          "term": "non-negative",
           "heading": false
         }
       ],
@@ -671,7 +671,7 @@
       "heading": false
     },
     {
-      "term": "r-s frac",
+      "term": "infty sum",
       "heading": false
     }
   ],

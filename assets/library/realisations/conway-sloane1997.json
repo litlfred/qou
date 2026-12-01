@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "conway-sloane1997",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "conway-sloane1997#equation:3.7",
+   "kind": "equation",
+   "number": "3.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.a3_coordinator",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 105
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator",
+     "description": {
+      "layer": "L2",
+      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\nThe coefficients `1, 9, 9, 1` are the coordinator polynomial `Σ C(3,k)² xᵏ`, which is also\nArdila–Beck–Hoşten–Pfeifle–Seashore Thm. 13 for `n = 3`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "conway-sloane1997#theorem:2.4",
+   "kind": "theorem",
+   "number": "2.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.fcc_reciprocity",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 98
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.fcc_reciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**FCC reciprocity `G(−n) = −G(n−1)`** (Conway–Sloane Thm. 2.4 for `d = 3`, with `i(n) = G(n−1)`"
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}

@@ -865,11 +865,11 @@
           "heading": false
         },
         {
-          "term": "université pierre",
+          "term": "marie curie",
           "heading": false
         },
         {
-          "term": "marie curie",
+          "term": "université pierre",
           "heading": false
         },
         {
@@ -1640,11 +1640,11 @@
           "heading": false
         },
         {
-          "term": "tov",
+          "term": "unρ",
           "heading": false
         },
         {
-          "term": "unρ",
+          "term": "tov",
           "heading": false
         },
         {
@@ -2351,8 +2351,8 @@
           "heading": true
         },
         {
-          "term": "singularities",
-          "heading": true
+          "term": "γ-modules",
+          "heading": false
         }
       ],
       "extract": "Interpretation of the Theorem : singularities and Alexan- der module The aim of this section is to provide a geometric signiﬁcation to the length of the module H1(M, Ad ◦ρ)v that appears in the statement of the Main Theorem 1. Notice that if v corresponds to an irreducible character, H1(M, Ad ◦ρ)v ≃Ω¯B[Γ]/k ⊗ Ov. If ν(v) is a smooth point, the latter is isomorphic to the localization of the module of diﬀerentials at",
@@ -2655,6 +2655,10 @@
           "heading": false
         },
         {
+          "term": "semi-simple representation",
+          "heading": false
+        },
+        {
           "term": "tautological representation",
           "heading": false
         },
@@ -2672,10 +2676,6 @@
         },
         {
           "term": "irreducible representation",
-          "heading": false
-        },
-        {
-          "term": "geometric component",
           "heading": false
         }
       ],

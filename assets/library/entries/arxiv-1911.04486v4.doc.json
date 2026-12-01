@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "partial theta",
+          "term": "bar theta",
           "heading": false
         },
         {
-          "term": "bar theta",
+          "term": "partial theta",
           "heading": false
         }
       ],
@@ -512,11 +512,11 @@
           "heading": false
         },
         {
-          "term": "non-linear born-infeld",
+          "term": "field mathbf",
           "heading": false
         },
         {
-          "term": "field mathbf",
+          "term": "non-linear born-infeld",
           "heading": false
         },
         {

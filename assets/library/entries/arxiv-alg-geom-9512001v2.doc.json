@@ -299,11 +299,11 @@
           "heading": false
         },
         {
-          "term": "hodge structure",
+          "term": "nilpotent lie",
           "heading": false
         },
         {
-          "term": "nilpotent lie",
+          "term": "hodge structure",
           "heading": false
         }
       ],
@@ -339,15 +339,15 @@
           "heading": true
         },
         {
-          "term": "gysin",
-          "heading": false
-        },
-        {
           "term": "pure braids",
           "heading": false
         },
         {
           "term": "exact sequence",
+          "heading": false
+        },
+        {
+          "term": "gysin",
           "heading": false
         },
         {
@@ -479,11 +479,11 @@
           "heading": false
         },
         {
-          "term": "hodge lie",
+          "term": "nilpotent quotients",
           "heading": false
         },
         {
-          "term": "nilpotent quotients",
+          "term": "hodge lie",
           "heading": false
         },
         {
@@ -539,11 +539,11 @@
           "heading": false
         },
         {
-          "term": "hodge structure",
+          "term": "sph",
           "heading": false
         },
         {
-          "term": "sph",
+          "term": "hodge structure",
           "heading": false
         }
       ],
@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "hodge structure",
+          "term": "arithmetic groups",
           "heading": false
         },
         {
-          "term": "arithmetic groups",
+          "term": "hodge structure",
           "heading": false
         },
         {

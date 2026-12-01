@@ -322,16 +322,16 @@
           "heading": false
         },
         {
+          "term": "pνn",
+          "heading": false
+        },
+        {
           "term": "lier",
           "heading": false
         },
         {
           "term": "random",
           "heading": true
-        },
-        {
-          "term": "semistandard",
-          "heading": false
         }
       ],
       "extract": "In this section we will prove our results on random words. Proof of Proposition 1.5. Let L(M, N, λ) denote the number of pairs (P, Q) of tableaux of shape λ ∈Ω(N) M with P semistandard with elements in {1, . . . , M} and Q standard with elements in {1, . . . , N}. Then (4.1) PW,M,N[S−1(λ)] = 1 MN L(M, N, λ). The number of possible P’s is, by [Fu], (4.2) dλ(M) = Y 1≤i<j≤M λi −λj + j −i j −i =   M−1 Y j=1 1 j! ",
@@ -370,15 +370,15 @@
           "heading": false
         },
         {
-          "term": "zig-zag path",
-          "heading": false
-        },
-        {
           "term": "east south",
           "heading": false
         },
         {
           "term": "gov abs",
+          "heading": false
+        },
+        {
+          "term": "zig-zag path",
           "heading": false
         }
       ],

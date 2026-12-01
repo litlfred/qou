@@ -604,12 +604,12 @@
           "heading": true
         },
         {
-          "term": "neighbor",
-          "heading": true
-        },
-        {
           "term": "gse",
           "heading": false
+        },
+        {
+          "term": "neighbor",
+          "heading": true
         },
         {
           "term": "nearest",

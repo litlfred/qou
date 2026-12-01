@@ -467,11 +467,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sp2n",
+          "term": "character formula",
           "heading": false
         },
         {
-          "term": "character formula",
+          "term": "sp2n",
           "heading": false
         },
         {
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "cart",
+          "term": "theoréme",
           "heading": false
         },
         {
-          "term": "theoréme",
+          "term": "cart",
           "heading": false
         }
       ],
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "just constructed",
+          "term": "denominator",
           "heading": false
         },
         {
-          "term": "denominator",
+          "term": "just constructed",
           "heading": false
         },
         {
@@ -1139,11 +1139,11 @@
           "heading": false
         },
         {
-          "term": "ith",
+          "term": "condition implies",
           "heading": false
         },
         {
-          "term": "condition implies",
+          "term": "ith",
           "heading": false
         },
         {
@@ -1234,15 +1234,15 @@
           "heading": false
         },
         {
-          "term": "king",
-          "heading": false
-        },
-        {
           "term": "samra",
           "heading": false
         },
         {
           "term": "terada",
+          "heading": false
+        },
+        {
+          "term": "king",
           "heading": false
         },
         {

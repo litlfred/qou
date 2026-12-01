@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "symplectic group",
+          "term": "sigma",
           "heading": false
         },
         {
-          "term": "sigma",
+          "term": "symplectic group",
           "heading": false
         }
       ],
@@ -1265,11 +1265,11 @@
           "heading": false
         },
         {
-          "term": "cycle class",
+          "term": "lagrangian spheres",
           "heading": false
         },
         {
-          "term": "lagrangian spheres",
+          "term": "cycle class",
           "heading": false
         },
         {
@@ -1532,11 +1532,11 @@
           "heading": false
         },
         {
-          "term": "singular ﬁbres",
+          "term": "lagrangian sphere",
           "heading": false
         },
         {
-          "term": "lagrangian sphere",
+          "term": "singular ﬁbres",
           "heading": false
         }
       ],
@@ -1608,12 +1608,12 @@
           "heading": false
         },
         {
-          "term": "homh",
-          "heading": false
-        },
-        {
           "term": "idempotents",
           "heading": true
+        },
+        {
+          "term": "homh",
+          "heading": false
         },
         {
           "term": "maps homb",
@@ -1660,11 +1660,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian torus",
+          "term": "lagrangian submanifold",
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "lagrangian torus",
           "heading": false
         },
         {
@@ -1676,11 +1676,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian graph",
+          "term": "lagrangian spheres",
           "heading": false
         },
         {
-          "term": "lagrangian spheres",
+          "term": "lagrangian graph",
           "heading": false
         }
       ],
@@ -2163,8 +2163,8 @@
       "heading": false
     },
     {
-      "term": "monotone lagrangian",
-      "heading": true
+      "term": "floer theory",
+      "heading": false
     }
   ],
   "pageLabels": [

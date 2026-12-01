@@ -809,11 +809,11 @@
           "heading": false
         },
         {
-          "term": "rho ordered",
+          "term": "cdot sigma",
           "heading": false
         },
         {
-          "term": "cdot sigma",
+          "term": "rho ordered",
           "heading": false
         },
         {
@@ -841,12 +841,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "spe",
-          "heading": false
-        },
-        {
           "term": "cumulants",
           "heading": true
+        },
+        {
+          "term": "spe",
+          "heading": false
         },
         {
           "term": "non crossing",

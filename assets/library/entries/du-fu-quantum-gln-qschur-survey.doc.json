@@ -92,11 +92,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnite",
+          "term": "segment",
           "heading": false
         },
         {
-          "term": "segment",
+          "term": "inﬁnite",
           "heading": false
         },
         {
@@ -294,6 +294,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "diji",
+          "heading": false
+        },
+        {
           "term": "kδj",
           "heading": false
         },
@@ -307,10 +311,6 @@
         },
         {
           "term": "resp",
-          "heading": false
-        },
-        {
-          "term": "diagonal",
           "heading": false
         }
       ],

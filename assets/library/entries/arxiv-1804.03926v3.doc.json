@@ -133,11 +133,11 @@
           "heading": false
         },
         {
-          "term": "weighted poincar",
+          "term": "tail bounds",
           "heading": false
         },
         {
-          "term": "tail bounds",
+          "term": "weighted poincar",
           "heading": false
         },
         {
@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "higher dimension",
+          "term": "bobkov",
           "heading": false
         }
       ],
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "measure",
+          "term": "inequality",
           "heading": false
         },
         {
-          "term": "inequality",
+          "term": "measure",
           "heading": false
         },
         {
@@ -560,15 +560,15 @@
           "heading": false
         },
         {
+          "term": "eric joulin",
+          "heading": false
+        },
+        {
           "term": "stein method",
           "heading": false
         },
         {
           "term": "stein kernels",
-          "heading": false
-        },
-        {
-          "term": "min ν-almost",
           "heading": false
         }
       ],

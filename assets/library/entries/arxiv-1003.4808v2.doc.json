@@ -479,8 +479,8 @@
           "heading": false
         },
         {
-          "term": "holonomy exp",
-          "heading": false
+          "term": "links",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:links label=\"sec:links\"} The final generalization of the volume conjecture that we consider is to arbitrary links in arbitrary three-manifolds. Here we really begin to require a true TQFT description of the \"quantum $G$-invariants\" of knots and links. This was supplied by quantum Chern-Simons theory with compact gauge group $G$ in [@Wit-Jones], and reinterpreted via quantum groups and R-matrices in",
@@ -897,11 +897,11 @@
       "heading": false
     },
     {
-      "term": "cal widehat",
+      "term": "hbar right",
       "heading": false
     },
     {
-      "term": "hbar right",
+      "term": "cal widehat",
       "heading": false
     },
     {
@@ -917,11 +917,11 @@
       "heading": false
     },
     {
-      "term": "delta cal",
+      "term": "overset hbar",
       "heading": false
     },
     {
-      "term": "overset hbar",
+      "term": "delta cal",
       "heading": false
     }
   ],

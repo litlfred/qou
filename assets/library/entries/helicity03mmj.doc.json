@@ -409,7 +409,7 @@
           "heading": false
         },
         {
-          "term": "closed orbits",
+          "term": "direct energy",
           "heading": false
         }
       ],
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "poincare map",
           "heading": false
         },
         {
-          "term": "poincare map",
+          "term": "solid torus",
           "heading": false
         },
         {
@@ -501,11 +501,11 @@
           "heading": false
         },
         {
-          "term": "double integral",
+          "term": "gauss",
           "heading": false
         },
         {
-          "term": "gauss",
+          "term": "double integral",
           "heading": false
         }
       ],
@@ -656,11 +656,11 @@
           "heading": false
         },
         {
-          "term": "intersection points",
+          "term": "codimensions",
           "heading": false
         },
         {
-          "term": "codimensions",
+          "term": "intersection points",
           "heading": false
         },
         {
@@ -869,11 +869,11 @@
       "heading": false
     },
     {
-      "term": "linking num",
+      "term": "pairwise linking",
       "heading": false
     },
     {
-      "term": "pairwise linking",
+      "term": "linking num",
       "heading": false
     },
     {

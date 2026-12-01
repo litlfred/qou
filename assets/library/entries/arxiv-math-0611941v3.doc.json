@@ -503,7 +503,7 @@
           "heading": false
         },
         {
-          "term": "expdim",
+          "term": "qquad mbox",
           "heading": false
         }
       ],
@@ -589,12 +589,12 @@
       "heading": false
     },
     {
-      "term": "kazhdan lusztig",
-      "heading": true
-    },
-    {
       "term": "lambda mbox",
       "heading": false
+    },
+    {
+      "term": "kazhdan lusztig",
+      "heading": true
     },
     {
       "term": "lusztig a-function",

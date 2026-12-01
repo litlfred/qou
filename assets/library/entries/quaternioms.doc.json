@@ -1165,11 +1165,11 @@
           "heading": false
         },
         {
-          "term": "costs",
+          "term": "dickson",
           "heading": false
         },
         {
-          "term": "dickson",
+          "term": "costs",
           "heading": false
         }
       ],
@@ -1907,19 +1907,19 @@
           "heading": false
         },
         {
-          "term": "quaternionic quantum",
-          "heading": false
-        },
-        {
           "term": "gate overhead",
           "heading": false
         },
         {
-          "term": "quaternionic phases",
+          "term": "quaternionic quantum",
           "heading": false
         },
         {
           "term": "g2-symmetric codes",
+          "heading": false
+        },
+        {
+          "term": "quaternionic phases",
           "heading": false
         },
         {
@@ -2139,11 +2139,11 @@
           "heading": false
         },
         {
-          "term": "quantum mechanics",
+          "term": "non-associative",
           "heading": false
         },
         {
-          "term": "non-associative",
+          "term": "quantum mechanics",
           "heading": false
         },
         {
@@ -2243,7 +2243,7 @@
           "heading": false
         },
         {
-          "term": "strategy",
+          "term": "octonions",
           "heading": false
         }
       ],
@@ -2405,12 +2405,12 @@
       "heading": false
     },
     {
-      "term": "quaternionic model",
-      "heading": true
-    },
-    {
       "term": "octonionic gates",
       "heading": false
+    },
+    {
+      "term": "quaternionic model",
+      "heading": true
     },
     {
       "term": "quaternionic rotations",

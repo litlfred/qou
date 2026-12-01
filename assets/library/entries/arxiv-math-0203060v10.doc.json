@@ -1594,7 +1594,7 @@
           "heading": false
         },
         {
-          "term": "gory",
+          "term": "semisimple",
           "heading": false
         }
       ],
@@ -2331,11 +2331,11 @@
           "heading": false
         },
         {
-          "term": "squar",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "squar",
           "heading": false
         }
       ],
@@ -3069,12 +3069,12 @@
       "heading": false
     },
     {
-      "term": "weak hopf",
-      "heading": true
-    },
-    {
       "term": "mathcal text",
       "heading": false
+    },
+    {
+      "term": "weak hopf",
+      "heading": true
     },
     {
       "term": "let mathcal",

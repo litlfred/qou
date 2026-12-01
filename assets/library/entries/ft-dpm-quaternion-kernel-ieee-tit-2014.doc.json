@@ -1052,11 +1052,11 @@
           "heading": false
         },
         {
-          "term": "deﬁniteness",
+          "term": "dxdy",
           "heading": false
         },
         {
-          "term": "dxdy",
+          "term": "deﬁniteness",
           "heading": false
         }
       ],
@@ -1509,11 +1509,11 @@
       "heading": false
     },
     {
-      "term": "quaternion hilbert",
+      "term": "quaternion riesz",
       "heading": false
     },
     {
-      "term": "quaternion riesz",
+      "term": "quaternion hilbert",
       "heading": false
     },
     {

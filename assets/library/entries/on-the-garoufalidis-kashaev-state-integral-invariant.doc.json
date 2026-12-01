@@ -1687,7 +1687,7 @@
           "heading": false
         },
         {
-          "term": "integrable",
+          "term": "test functions",
           "heading": false
         }
       ],
@@ -1806,12 +1806,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "triangular faces",
-          "heading": false
-        },
-        {
           "term": "state variables",
           "heading": true
+        },
+        {
+          "term": "triangular faces",
+          "heading": false
         },
         {
           "term": "ideal triangulation",
@@ -2080,12 +2080,12 @@
           "heading": false
         },
         {
-          "term": "boundary",
-          "heading": true
-        },
-        {
           "term": "holonomy data",
           "heading": false
+        },
+        {
+          "term": "boundary",
+          "heading": true
         },
         {
           "term": "meridional",
@@ -2168,11 +2168,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "internal edges",
+          "term": "ordered ideal",
           "heading": false
         },
         {
-          "term": "ordered ideal",
+          "term": "internal edges",
           "heading": false
         },
         {
@@ -2749,8 +2749,8 @@
       "heading": true
     },
     {
-      "term": "quantum dilogarithm",
-      "heading": true
+      "term": "angle deformation",
+      "heading": false
     }
   ],
   "pageLabels": [

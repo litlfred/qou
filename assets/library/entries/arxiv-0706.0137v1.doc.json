@@ -1728,8 +1728,8 @@
           "heading": false
         },
         {
-          "term": "sing",
-          "heading": true
+          "term": "singint",
+          "heading": false
         }
       ],
       "extract": "The convolution algebra SING Starting with Section 1.3, we have dealt with convolution of regular germs. But the space C{ζ} of regular germs is contained in the space ANAint of integrable minors, and we can extend the convolution law: ∧ϕ1, ∧ϕ2 ∈ANAint 7→ ∧ϕ3 = ∧ϕ1 ∗ ∧ϕ2 ∈ANAint, ∧ϕ3(ζ) = Z ζ 0 ∧ϕ1(ζ1) ∧ϕ2(ζ −ζ1). Indeed, in any sector θ1 ≤arg ζ ≤θ2, using integrable functions f1, f2 : ]0, r∗] →]0, +∞[ such that |",

@@ -281,6 +281,10 @@
           "heading": false
         },
         {
+          "term": "stru tures",
+          "heading": false
+        },
+        {
           "term": "kahler structure",
           "heading": false
         },
@@ -294,10 +298,6 @@
         },
         {
           "term": "kähler manifolds",
-          "heading": false
-        },
-        {
-          "term": "riemannian manifolds",
           "heading": false
         }
       ],

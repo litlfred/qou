@@ -560,7 +560,7 @@
           "heading": false
         },
         {
-          "term": "quantization",
+          "term": "categories",
           "heading": false
         }
       ],
@@ -610,15 +610,15 @@
       "heading": false
     },
     {
-      "term": "subgroupoid gerbe",
-      "heading": false
-    },
-    {
       "term": "gerbe twoiso",
       "heading": false
     },
     {
       "term": "gerbe end",
+      "heading": false
+    },
+    {
+      "term": "subgroupoid gerbe",
       "heading": false
     },
     {

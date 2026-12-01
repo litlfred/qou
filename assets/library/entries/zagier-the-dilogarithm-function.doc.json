@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "log",
           "heading": false
         },
         {
-          "term": "log",
+          "term": "dilogarithm function",
           "heading": false
         },
         {
@@ -477,19 +477,19 @@
           "heading": false
         },
         {
-          "term": "bloch group",
-          "heading": false
-        },
-        {
           "term": "dedekind zeta",
           "heading": false
         },
         {
-          "term": "rational multiple",
+          "term": "bloch group",
           "heading": false
         },
         {
           "term": "ideal tetrahedra",
+          "heading": false
+        },
+        {
+          "term": "rational multiple",
           "heading": false
         }
       ],
@@ -513,11 +513,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "zagier",
           "heading": false
         },
         {
-          "term": "zagier",
+          "term": "dilogarithm function",
           "heading": false
         },
         {
@@ -709,11 +709,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "torsion element",
           "heading": false
         },
         {
-          "term": "torsion element",
+          "term": "dilogarithm function",
           "heading": false
         }
       ],
@@ -749,11 +749,11 @@
           "heading": false
         },
         {
-          "term": "rogers dilogarithm",
+          "term": "don zagier",
           "heading": false
         },
         {
-          "term": "don zagier",
+          "term": "rogers dilogarithm",
           "heading": false
         },
         {
@@ -845,11 +845,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "conformal ﬁeld",
           "heading": false
         },
         {
-          "term": "conformal ﬁeld",
+          "term": "dilogarithm function",
           "heading": false
         },
         {

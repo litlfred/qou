@@ -548,11 +548,11 @@
           "heading": false
         },
         {
-          "term": "sigma geo",
+          "term": "equation lbl",
           "heading": false
         },
         {
-          "term": "equation lbl",
+          "term": "sigma geo",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "decorated representations",
           "heading": false
         },
         {
-          "term": "decorated representations",
+          "term": "extended bloch",
           "heading": false
         },
         {
@@ -1080,12 +1080,12 @@
           "heading": true
         },
         {
-          "term": "decorated",
-          "heading": true
-        },
-        {
           "term": "overline delta",
           "heading": false
+        },
+        {
+          "term": "decorated",
+          "heading": true
         },
         {
           "term": "rho colon",
@@ -1372,11 +1372,11 @@
           "heading": false
         },
         {
-          "term": "ptolemy coordinates",
+          "term": "lambda colon",
           "heading": false
         },
         {
-          "term": "lambda colon",
+          "term": "ptolemy coordinates",
           "heading": false
         },
         {
@@ -1412,11 +1412,11 @@
           "heading": false
         },
         {
-          "term": "lift widetilde",
+          "term": "widetilde colon",
           "heading": false
         },
         {
-          "term": "widetilde colon",
+          "term": "lift widetilde",
           "heading": false
         },
         {
@@ -1588,11 +1588,11 @@
           "heading": false
         },
         {
-          "term": "short edges",
+          "term": "φ2k",
           "heading": false
         },
         {
-          "term": "φ2k",
+          "term": "short edges",
           "heading": false
         },
         {
@@ -1620,12 +1620,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rho geo",
-          "heading": false
-        },
-        {
           "term": "essential",
           "heading": true
+        },
+        {
+          "term": "rho geo",
+          "heading": false
         },
         {
           "term": "cup infty",
@@ -1720,15 +1720,15 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
-          "heading": false
-        },
-        {
           "term": "rho",
           "heading": false
         },
         {
           "term": "widehat",
+          "heading": false
+        },
+        {
+          "term": "extended bloch",
           "heading": false
         },
         {

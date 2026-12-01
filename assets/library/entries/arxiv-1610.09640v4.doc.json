@@ -1700,11 +1700,11 @@
           "heading": false
         },
         {
-          "term": "triangulated functors",
+          "term": "dualizing complex",
           "heading": false
         },
         {
-          "term": "dualizing complex",
+          "term": "triangulated functors",
           "heading": false
         },
         {
@@ -1772,11 +1772,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "books",
+          "term": "derived categories",
           "heading": false
         },
         {
-          "term": "derived categories",
+          "term": "books",
           "heading": false
         },
         {
@@ -3373,6 +3373,10 @@
           "heading": false
         },
         {
+          "term": "cohomological functor",
+          "heading": false
+        },
+        {
           "term": "contravariant cohomological",
           "heading": false
         },
@@ -3390,10 +3394,6 @@
         },
         {
           "term": "additive functor",
-          "heading": false
-        },
-        {
-          "term": "every distinguished",
           "heading": false
         }
       ],
@@ -3429,11 +3429,11 @@
           "heading": false
         },
         {
-          "term": "distinguished triangle",
+          "term": "triangulated category",
           "heading": false
         },
         {
-          "term": "triangulated category",
+          "term": "distinguished triangle",
           "heading": false
         },
         {
@@ -3485,11 +3485,11 @@
           "heading": false
         },
         {
-          "term": "distinguished triangles",
+          "term": "amnon yekutieli",
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "distinguished triangles",
           "heading": false
         }
       ],
@@ -3577,11 +3577,11 @@
           "heading": false
         },
         {
-          "term": "top flip",
+          "term": "triangulated functor",
           "heading": false
         },
         {
-          "term": "triangulated functor",
+          "term": "top flip",
           "heading": false
         },
         {
@@ -3657,11 +3657,11 @@
           "heading": false
         },
         {
-          "term": "loc",
+          "term": "single object",
           "heading": false
         },
         {
-          "term": "single object",
+          "term": "loc",
           "heading": false
         }
       ],
@@ -3689,15 +3689,15 @@
           "heading": false
         },
         {
-          "term": "left ore",
-          "heading": false
-        },
-        {
           "term": "localization functor",
           "heading": false
         },
         {
           "term": "category cat",
+          "heading": false
+        },
+        {
+          "term": "left ore",
           "heading": false
         },
         {
@@ -3749,15 +3749,15 @@
           "heading": false
         },
         {
-          "term": "right ore",
-          "heading": false
-        },
-        {
           "term": "right denominator",
           "heading": false
         },
         {
           "term": "amnon yekutieli",
+          "heading": false
+        },
+        {
+          "term": "yekutieli apr",
           "heading": false
         }
       ],
@@ -4788,11 +4788,11 @@
           "heading": false
         },
         {
-          "term": "inverse system",
+          "term": "mittag-leﬄer property",
           "heading": false
         },
         {
-          "term": "mittag-leﬄer property",
+          "term": "inverse system",
           "heading": false
         },
         {
@@ -5240,19 +5240,19 @@
           "heading": false
         },
         {
-          "term": "nondegenerate backward",
-          "heading": false
-        },
-        {
           "term": "functor lindu",
           "heading": false
         },
         {
-          "term": "backward morphism",
+          "term": "nondegenerate backward",
           "heading": false
         },
         {
           "term": "functor indu",
+          "heading": false
+        },
+        {
+          "term": "backward morphism",
           "heading": false
         },
         {
@@ -5820,11 +5820,11 @@
           "heading": false
         },
         {
-          "term": "triangulated subcategory",
+          "term": "k-ﬂat objects",
           "heading": false
         },
         {
-          "term": "k-ﬂat objects",
+          "term": "triangulated subcategory",
           "heading": false
         }
       ],
@@ -6428,8 +6428,8 @@
           "heading": false
         },
         {
-          "term": "representability",
-          "heading": true
+          "term": "amnon yekutieli",
+          "heading": false
         }
       ],
       "extract": "an adaptation of results from [157, Section 7] to the connected graded setting. In Section 17 we are going to use the representability of derived torsion to give an alternative proof of M. Van den Bergh’s theorem on existence of balanced dualizing complexes (see Theorem 17.3.19). Recall that Conventions 15.1.17 and 15.2.1 are in force. In this subsection we assume the following strengthening of Setup 16.3.1. Setup",
@@ -6644,12 +6644,12 @@
           "heading": false
         },
         {
-          "term": "local duality",
-          "heading": true
-        },
-        {
           "term": "balanced dualizing",
           "heading": false
+        },
+        {
+          "term": "local duality",
+          "heading": true
         },
         {
           "term": "cohomological displacement",

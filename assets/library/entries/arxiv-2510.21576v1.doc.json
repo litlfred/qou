@@ -572,11 +572,11 @@
           "heading": false
         },
         {
-          "term": "response density",
+          "term": "two-nucleon correlations",
           "heading": false
         },
         {
-          "term": "two-nucleon correlations",
+          "term": "response density",
           "heading": false
         }
       ],
@@ -986,16 +986,16 @@
       "heading": true
     },
     {
-      "term": "transverse response",
-      "heading": true
-    },
-    {
       "term": "sta calculations",
       "heading": true
     },
     {
       "term": "relativistic current",
       "heading": false
+    },
+    {
+      "term": "transverse response",
+      "heading": true
     },
     {
       "term": "relativistic final-state",
@@ -1022,7 +1022,7 @@
       "heading": true
     },
     {
-      "term": "original sta",
+      "term": "boldsymbol prime",
       "heading": false
     }
   ],

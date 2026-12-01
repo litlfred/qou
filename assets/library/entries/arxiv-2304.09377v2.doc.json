@@ -352,11 +352,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum modular",
+          "term": "matrix-valued",
           "heading": false
         },
         {
-          "term": "matrix-valued",
+          "term": "quantum modular",
           "heading": false
         },
         {
@@ -698,10 +698,6 @@
           "heading": false
         },
         {
-          "term": "growth rates",
-          "heading": false
-        },
-        {
           "term": "real axis",
           "heading": false
         },
@@ -711,6 +707,10 @@
         },
         {
           "term": "power series",
+          "heading": false
+        },
+        {
+          "term": "optimal truncation",
           "heading": false
         }
       ],
@@ -1186,11 +1186,11 @@
           "heading": false
         },
         {
-          "term": "periodic function",
+          "term": "current paper",
           "heading": false
         },
         {
-          "term": "current paper",
+          "term": "periodic function",
           "heading": false
         },
         {
@@ -1234,11 +1234,11 @@
           "heading": false
         },
         {
-          "term": "completed power",
+          "term": "pretzel knot",
           "heading": false
         },
         {
-          "term": "pretzel knot",
+          "term": "completed power",
           "heading": false
         },
         {
@@ -1286,12 +1286,12 @@
           "heading": false
         },
         {
-          "term": "jacobi",
-          "heading": false
-        },
-        {
           "term": "remarks",
           "heading": true
+        },
+        {
+          "term": "jacobi",
+          "heading": false
         }
       ],
       "extract": "Final remarks In this paper, we discussed the properties of a 2 by 2 matrix Q of periodic functions on C \\ R associated to the 41 knot (see equation (4.4)). On the other hand, in our companion paper [32], we constructed a 3 by 3 matrix Q+ of periodic functions on Q (see equation (5.5)). Wheeler [51] has found an extension of our 2 by 2 matrix Q (with one boring column (1, 0, 0)t and one interesting row) using the",
@@ -1643,7 +1643,7 @@
       "heading": false
     },
     {
-      "term": "asymptotic series",
+      "term": "quantum knot",
       "heading": false
     },
     {
@@ -1651,7 +1651,7 @@
       "heading": false
     },
     {
-      "term": "quantum knot",
+      "term": "asymptotic series",
       "heading": false
     },
     {

@@ -1058,7 +1058,7 @@
           "heading": false
         },
         {
-          "term": "quasi bialgebra",
+          "term": "unitary tensor",
           "heading": false
         }
       ],
@@ -1150,11 +1150,11 @@
           "heading": false
         },
         {
-          "term": "discrete weak",
+          "term": "unitary weak",
           "heading": false
         },
         {
-          "term": "unitary weak",
+          "term": "discrete weak",
           "heading": false
         }
       ],
@@ -1294,11 +1294,11 @@
           "heading": false
         },
         {
-          "term": "integral weak",
+          "term": "semisimple tensor",
           "heading": false
         },
         {
-          "term": "semisimple tensor",
+          "term": "integral weak",
           "heading": false
         }
       ],
@@ -1538,7 +1538,7 @@
           "heading": false
         },
         {
-          "term": "virasoro algebra",
+          "term": "irreducible admissible",
           "heading": false
         }
       ],
@@ -1574,12 +1574,12 @@
           "heading": false
         },
         {
-          "term": "vertex operator",
-          "heading": true
-        },
-        {
           "term": "equivalence rep",
           "heading": false
+        },
+        {
+          "term": "vertex operator",
+          "heading": true
         },
         {
           "term": "ω-involutive weak",
@@ -1630,11 +1630,11 @@
           "heading": false
         },
         {
-          "term": "net analogue",
+          "term": "local voas",
           "heading": false
         },
         {
-          "term": "local voas",
+          "term": "net analogue",
           "heading": false
         }
       ],
@@ -1950,11 +1950,11 @@
           "heading": true
         },
         {
-          "term": "quantum casimir",
+          "term": "unitary structure",
           "heading": true
         },
         {
-          "term": "unitary structure",
+          "term": "quantum casimir",
           "heading": true
         },
         {
@@ -1966,12 +1966,12 @@
           "heading": false
         },
         {
-          "term": "specialized weyl",
-          "heading": false
-        },
-        {
           "term": "wenzl",
           "heading": true
+        },
+        {
+          "term": "specialized weyl",
+          "heading": false
         }
       ],
       "extract": "31. Wenzl’s unitary structure of C(g, q, ℓ), square root of the quantum Casimir Recall that the algebra Uq(g) at complex roots of unity was introduced in Sect. 19, and we assume the same setting as there. In particular, it becomes a (topological) ribbon complex Hopf algebra with a ∗–involution. For the reader convenience we recall two main results from [185] concerning the unitary structure. They center on a",
@@ -2150,11 +2150,11 @@
           "heading": true
         },
         {
-          "term": "primary fields",
+          "term": "fusion tensor",
           "heading": false
         },
         {
-          "term": "fusion tensor",
+          "term": "primary fields",
           "heading": false
         },
         {
@@ -2442,12 +2442,12 @@
       "heading": false
     },
     {
-      "term": "quasi-hopf structure",
-      "heading": false
-    },
-    {
       "term": "category tensor",
       "heading": true
+    },
+    {
+      "term": "quasi-hopf structure",
+      "heading": false
     },
     {
       "term": "weak hopf",

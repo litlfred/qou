@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "lawrence-krammer-bigelow representation",
           "heading": false
         },
         {
-          "term": "lawrence-krammer-bigelow representation",
+          "term": "yang-baxter equation",
           "heading": false
         },
         {
@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "braids",
           "heading": false
         },
         {
-          "term": "braids",
+          "term": "strands",
           "heading": false
         },
         {
@@ -739,12 +739,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "markov move",
-          "heading": false
-        },
-        {
           "term": "braids",
           "heading": true
+        },
+        {
+          "term": "markov move",
+          "heading": false
         },
         {
           "term": "markov theorem",
@@ -811,11 +811,11 @@
           "heading": false
         },
         {
-          "term": "counterclockwise direction",
+          "term": "group homomorphism",
           "heading": false
         },
         {
-          "term": "group homomorphism",
+          "term": "counterclockwise direction",
           "heading": false
         }
       ],

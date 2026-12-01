@@ -800,11 +800,11 @@
           "heading": false
         },
         {
-          "term": "c1c",
+          "term": "subsecproof",
           "heading": false
         },
         {
-          "term": "subsecproof",
+          "term": "c1c",
           "heading": false
         },
         {
@@ -1154,8 +1154,8 @@
           "heading": false
         },
         {
-          "term": "evolution",
-          "heading": true
+          "term": "begin aligned",
+          "heading": false
         },
         {
           "term": "fadvol",
@@ -1624,11 +1624,11 @@
           "heading": false
         },
         {
-          "term": "liouville model",
+          "term": "liouville theory",
           "heading": false
         },
         {
-          "term": "liouville theory",
+          "term": "liouville model",
           "heading": false
         },
         {
@@ -1674,12 +1674,12 @@
       "heading": false
     },
     {
-      "term": "lattice liouville",
-      "heading": true
-    },
-    {
       "term": "chi infty",
       "heading": false
+    },
+    {
+      "term": "lattice liouville",
+      "heading": true
     },
     {
       "term": "liouville equation",

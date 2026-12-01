@@ -1016,11 +1016,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathrm res",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathrm res",
           "heading": false
         },
         {

@@ -1285,11 +1285,11 @@
           "heading": false
         },
         {
-          "term": "segment",
+          "term": "wirtinger",
           "heading": false
         },
         {
-          "term": "wirtinger",
+          "term": "segment",
           "heading": false
         },
         {
@@ -1477,7 +1477,7 @@
           "heading": false
         },
         {
-          "term": "planar isotopy",
+          "term": "braiding maps",
           "heading": false
         }
       ],
@@ -1517,11 +1517,11 @@
           "heading": false
         },
         {
-          "term": "simple object",
+          "term": "distinguished component",
           "heading": false
         },
         {
-          "term": "distinguished component",
+          "term": "simple object",
           "heading": false
         },
         {
@@ -2025,12 +2025,12 @@
           "heading": false
         },
         {
-          "term": "decorated representation",
-          "heading": false
-        },
-        {
           "term": "link",
           "heading": true
+        },
+        {
+          "term": "decorated representation",
+          "heading": false
         },
         {
           "term": "isotopy invariant",
@@ -2679,11 +2679,11 @@
       "heading": true
     },
     {
-      "term": "e-nilpotent shadow",
+      "term": "choose tangle",
       "heading": false
     },
     {
-      "term": "choose tangle",
+      "term": "e-nilpotent shadow",
       "heading": false
     },
     {

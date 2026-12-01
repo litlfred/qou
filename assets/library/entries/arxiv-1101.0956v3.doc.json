@@ -401,7 +401,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerential geometry",
+          "term": "cartan type",
           "heading": false
         }
       ],
@@ -735,11 +735,11 @@
       "heading": true
     },
     {
-      "term": "involutive ids",
+      "term": "ast rho",
       "heading": false
     },
     {
-      "term": "ast rho",
+      "term": "involutive ids",
       "heading": false
     },
     {

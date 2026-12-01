@@ -222,11 +222,11 @@
           "heading": false
         },
         {
-          "term": "changeofbasis",
+          "term": "lambda sqrt",
           "heading": false
         },
         {
-          "term": "lambda sqrt",
+          "term": "changeofbasis",
           "heading": false
         }
       ],
@@ -246,11 +246,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "frac downarrow",
+          "term": "lfloor frac",
           "heading": false
         },
         {
-          "term": "lfloor frac",
+          "term": "frac downarrow",
           "heading": false
         },
         {
@@ -402,11 +402,11 @@
           "heading": false
         },
         {
-          "term": "random process",
+          "term": "almosttheorem",
           "heading": false
         },
         {
-          "term": "almosttheorem",
+          "term": "random process",
           "heading": false
         },
         {
@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "mathematical society",
+          "term": "marne-la-vallée",
           "heading": false
         },
         {
-          "term": "marne-la-vallée",
+          "term": "mathematical society",
           "heading": false
         },
         {
@@ -466,7 +466,7 @@
           "heading": false
         },
         {
-          "term": "wilf",
+          "term": "probab",
           "heading": false
         }
       ],

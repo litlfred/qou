@@ -213,11 +213,11 @@
           "heading": false
         },
         {
-          "term": "every thick",
+          "term": "hom mathcal",
           "heading": false
         },
         {
-          "term": "hom mathcal",
+          "term": "every thick",
           "heading": false
         }
       ],
@@ -553,7 +553,7 @@
           "heading": false
         },
         {
-          "term": "subset tilt",
+          "term": "leq underline",
           "heading": false
         }
       ],
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "weyl chamber",
+          "term": "lambda geq",
           "heading": false
         },
         {
-          "term": "lambda geq",
+          "term": "weyl chamber",
           "heading": false
         },
         {
@@ -665,11 +665,11 @@
           "heading": false
         },
         {
-          "term": "postdoc",
+          "term": "thorge",
           "heading": false
         },
         {
-          "term": "thorge",
+          "term": "postdoc",
           "heading": false
         }
       ],
@@ -747,12 +747,12 @@
       "heading": false
     },
     {
-      "term": "tilting modules",
-      "heading": true
-    },
-    {
       "term": "negligible ideals",
       "heading": false
+    },
+    {
+      "term": "tilting modules",
+      "heading": true
     },
     {
       "term": "bbbk mathfrak",
@@ -771,15 +771,15 @@
       "heading": false
     },
     {
+      "term": "maximal mathfrak",
+      "heading": false
+    },
+    {
       "term": "quantum tilting",
       "heading": true
     },
     {
       "term": "define tilting",
-      "heading": false
-    },
-    {
-      "term": "maximal mathfrak",
       "heading": false
     }
   ],

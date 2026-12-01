@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "unimodular inner",
+          "term": "dirac operator",
           "heading": false
         },
         {
-          "term": "dirac operator",
+          "term": "unimodular inner",
           "heading": false
         },
         {
@@ -551,19 +551,19 @@
       "heading": false
     },
     {
-      "term": "involutive subalgebra",
-      "heading": false
-    },
-    {
       "term": "dimension fulﬁlls",
       "heading": false
     },
     {
-      "term": "unique involutive",
+      "term": "involutive subalgebra",
       "heading": false
     },
     {
       "term": "standard model",
+      "heading": false
+    },
+    {
+      "term": "unique involutive",
       "heading": false
     },
     {

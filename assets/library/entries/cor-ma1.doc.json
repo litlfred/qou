@@ -71,11 +71,11 @@
           "heading": false
         },
         {
-          "term": "durfee squares",
+          "term": "rogers-ramanujan identities",
           "heading": false
         },
         {
-          "term": "rogers-ramanujan identities",
+          "term": "durfee squares",
           "heading": false
         },
         {
@@ -123,11 +123,11 @@
           "heading": false
         },
         {
-          "term": "jacobi triple",
+          "term": "gordon theorem",
           "heading": false
         },
         {
-          "term": "gordon theorem",
+          "term": "jacobi triple",
           "heading": false
         },
         {
@@ -171,11 +171,11 @@
           "heading": false
         },
         {
-          "term": "paths counted",
+          "term": "q2k",
           "heading": false
         },
         {
-          "term": "q2k",
+          "term": "paths counted",
           "heading": false
         },
         {
@@ -529,11 +529,11 @@
           "heading": false
         },
         {
-          "term": "ranks lie",
+          "term": "qkn",
           "heading": false
         },
         {
-          "term": "qkn",
+          "term": "ranks lie",
           "heading": false
         },
         {
@@ -1216,11 +1216,11 @@
           "heading": false
         },
         {
-          "term": "lattice paths",
+          "term": "lovejoy",
           "heading": false
         },
         {
-          "term": "lovejoy",
+          "term": "lattice paths",
           "heading": false
         },
         {
@@ -1281,15 +1281,15 @@
       "heading": true
     },
     {
-      "term": "lattice paths",
-      "heading": false
-    },
-    {
       "term": "sylvie corteel",
       "heading": false
     },
     {
       "term": "less overlined",
+      "heading": false
+    },
+    {
+      "term": "lattice paths",
       "heading": false
     }
   ],

@@ -213,11 +213,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential",
+          "term": "quantities",
           "heading": false
         },
         {
-          "term": "quantities",
+          "term": "diﬀerential",
           "heading": false
         },
         {
@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "random matrix",
+          "term": "level spacing",
           "heading": false
         },
         {
@@ -757,11 +757,11 @@
       "heading": false
     },
     {
-      "term": "logarithmic diﬀerential",
+      "term": "painlev equations",
       "heading": false
     },
     {
-      "term": "painlev equations",
+      "term": "logarithmic diﬀerential",
       "heading": false
     },
     {
@@ -773,11 +773,11 @@
       "heading": false
     },
     {
-      "term": "sine kernel",
+      "term": "painlev transcendent",
       "heading": false
     },
     {
-      "term": "painlev transcendent",
+      "term": "sine kernel",
       "heading": false
     },
     {

@@ -697,11 +697,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "characteristic variety",
+          "term": "g-colored jones",
           "heading": false
         },
         {
-          "term": "g-colored jones",
+          "term": "characteristic variety",
           "heading": false
         },
         {
@@ -837,12 +837,12 @@
       "heading": false
     },
     {
-      "term": "characteristic variety",
-      "heading": true
-    },
-    {
       "term": "knot complement",
       "heading": false
+    },
+    {
+      "term": "characteristic variety",
+      "heading": true
     },
     {
       "term": "noncommutative a-polynomial",

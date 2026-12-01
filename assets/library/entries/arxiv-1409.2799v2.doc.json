@@ -654,7 +654,7 @@
           "heading": false
         },
         {
-          "term": "circ theta",
+          "term": "lambda circ",
           "heading": false
         },
         {
@@ -798,11 +798,11 @@
           "heading": false
         },
         {
-          "term": "bbi circ",
+          "term": "leq bbm",
           "heading": false
         },
         {
-          "term": "leq bbm",
+          "term": "bbi circ",
           "heading": false
         }
       ],
@@ -953,11 +953,11 @@
           "heading": false
         },
         {
-          "term": "qdk",
+          "term": "colon endo",
           "heading": false
         },
         {
-          "term": "colon endo",
+          "term": "qdk",
           "heading": false
         },
         {

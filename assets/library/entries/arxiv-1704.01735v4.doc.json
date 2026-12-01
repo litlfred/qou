@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "midpoints",
+          "term": "theta constants",
           "heading": false
         },
         {
-          "term": "theta constants",
+          "term": "midpoints",
           "heading": false
         }
       ],
@@ -482,14 +482,6 @@
           "heading": false
         },
         {
-          "term": "a0a a1a",
-          "heading": false
-        },
-        {
-          "term": "a0a a3a",
-          "heading": false
-        },
-        {
           "term": "d0d d5d",
           "heading": false
         },
@@ -498,7 +490,15 @@
           "heading": false
         },
         {
+          "term": "a0a a1a",
+          "heading": false
+        },
+        {
           "term": "d0d d2d",
+          "heading": false
+        },
+        {
+          "term": "a0a a3a",
           "heading": false
         }
       ],

@@ -878,11 +878,11 @@
           "heading": false
         },
         {
-          "term": "log sin",
+          "term": "ˆgi",
           "heading": false
         },
         {
-          "term": "ˆgi",
+          "term": "log sin",
           "heading": false
         },
         {
@@ -1462,7 +1462,7 @@
           "heading": false
         },
         {
-          "term": "variable cases",
+          "term": "rewritten",
           "heading": false
         }
       ],
@@ -1554,11 +1554,11 @@
           "heading": false
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "chern-simons theory",
           "heading": false
         }
       ],

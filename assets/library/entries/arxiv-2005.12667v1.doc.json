@@ -1477,12 +1477,12 @@
           "heading": false
         },
         {
-          "term": "ˆhjc",
-          "heading": false
-        },
-        {
           "term": "spectrum",
           "heading": true
+        },
+        {
+          "term": "ˆhjc",
+          "heading": false
         },
         {
           "term": "energy levels",
@@ -1761,11 +1761,11 @@
           "heading": true
         },
         {
-          "term": "center conductor",
+          "term": "ˆhz",
           "heading": false
         },
         {
-          "term": "ˆhz",
+          "term": "center conductor",
           "heading": false
         },
         {
@@ -1989,11 +1989,11 @@
           "heading": false
         },
         {
-          "term": "purcell rate",
+          "term": "purcell decay",
           "heading": false
         },
         {
-          "term": "purcell decay",
+          "term": "purcell rate",
           "heading": false
         },
         {
@@ -2348,7 +2348,7 @@
           "heading": false
         },
         {
-          "term": "qubit state",
+          "term": "qubit states",
           "heading": false
         }
       ],
@@ -2399,7 +2399,7 @@
           "heading": false
         },
         {
-          "term": "jba",
+          "term": "bifurcates",
           "heading": false
         }
       ],
@@ -3194,6 +3194,10 @@
           "heading": false
         },
         {
+          "term": "ˆcz",
+          "heading": false
+        },
+        {
           "term": "dicarlo",
           "heading": false
         },
@@ -3203,10 +3207,6 @@
         },
         {
           "term": "cphase",
-          "heading": false
-        },
-        {
-          "term": "strauch",
           "heading": false
         }
       ],
@@ -3478,15 +3478,15 @@
           "heading": false
         },
         {
+          "term": "superconducting",
+          "heading": false
+        },
+        {
           "term": "kerr",
           "heading": false
         },
         {
           "term": "eiπ",
-          "heading": false
-        },
-        {
-          "term": "superconducting",
           "heading": false
         }
       ],
@@ -4037,12 +4037,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "diﬀerent subspaces",
-          "heading": false
-        },
-        {
           "term": "perturbation theory",
           "heading": true
+        },
+        {
+          "term": "diﬀerent subspaces",
+          "heading": false
         },
         {
           "term": "ˆpµ",
@@ -4061,11 +4061,11 @@
           "heading": false
         },
         {
-          "term": "unitary transformation",
+          "term": "hamiltonian",
           "heading": false
         },
         {
-          "term": "hamiltonian",
+          "term": "unitary transformation",
           "heading": false
         }
       ],

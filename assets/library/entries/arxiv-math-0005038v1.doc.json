@@ -561,7 +561,7 @@
           "heading": false
         },
         {
-          "term": "noodle",
+          "term": "epsilon",
           "heading": false
         }
       ],
@@ -597,7 +597,7 @@
           "heading": false
         },
         {
-          "term": "monomials",
+          "term": "sign",
           "heading": false
         }
       ],
@@ -637,11 +637,11 @@
           "heading": false
         },
         {
-          "term": "key lemma",
+          "term": "subarc",
           "heading": false
         },
         {
-          "term": "subarc",
+          "term": "key lemma",
           "heading": false
         },
         {
@@ -747,15 +747,15 @@
       "heading": false
     },
     {
-      "term": "standard fork",
-      "heading": false
-    },
-    {
       "term": "let alpha",
       "heading": false
     },
     {
       "term": "rangle langle",
+      "heading": false
+    },
+    {
+      "term": "suppose sigma",
       "heading": false
     }
   ],

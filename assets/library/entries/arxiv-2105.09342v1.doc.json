@@ -314,7 +314,7 @@
           "heading": false
         },
         {
-          "term": "plancherel measure",
+          "term": "frac prod",
           "heading": false
         }
       ],
@@ -502,11 +502,11 @@
           "heading": false
         },
         {
-          "term": "h-b",
+          "term": "coth frac",
           "heading": false
         },
         {
-          "term": "coth frac",
+          "term": "h-b",
           "heading": false
         },
         {

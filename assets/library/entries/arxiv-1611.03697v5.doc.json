@@ -929,7 +929,7 @@
           "heading": false
         },
         {
-          "term": "poisson",
+          "term": "begin equation",
           "heading": false
         }
       ],
@@ -1911,7 +1911,7 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "end equation",
           "heading": false
         }
       ],
@@ -2019,12 +2019,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gromov-witten",
-          "heading": true
-        },
-        {
           "term": "bps structures",
           "heading": false
+        },
+        {
+          "term": "gromov-witten",
+          "heading": true
         },
         {
           "term": "tocome",
@@ -2247,11 +2247,11 @@
           "heading": false
         },
         {
-          "term": "nakanishi cite",
+          "term": "bps structures",
           "heading": false
         },
         {
-          "term": "bps structures",
+          "term": "nakanishi cite",
           "heading": false
         },
         {
@@ -2826,12 +2826,12 @@
           "heading": false
         },
         {
-          "term": "birational",
-          "heading": true
-        },
-        {
           "term": "cdot exp",
           "heading": false
+        },
+        {
+          "term": "birational",
+          "heading": true
         }
       ],
       "extract": "\\label{birat} The following example was first observed by Kontsevich and Soibelman \\cite[Section 2.5]{KS1}. Suppose that a ray $\\ell$ contains a single active class $\\gamma$, and that moreover $\\Omega(\\gamma)=1$. The series $\\DT(\\ell)$ is then the dilogarithm \\[\\DT(\\ell)=-\\sum_{n\\geq 1} \\frac{x_{n\\gamma}}{n^2}=-\\sum_{n\\geq 1} \\frac{x_{\\gamma}^n}{n^2}.\\] This converges absolutely for $|x_\\gamma|<1$ and hence defines",
@@ -2874,11 +2874,11 @@
           "heading": false
         },
         {
-          "term": "tropical",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "stoppa",
           "heading": false
         }
       ],
@@ -2928,16 +2928,16 @@
       "heading": false
     },
     {
+      "term": "frac gamma",
+      "heading": false
+    },
+    {
       "term": "convergent bps",
       "heading": true
     },
     {
       "term": "bps automorphisms",
       "heading": true
-    },
-    {
-      "term": "frac gamma",
-      "heading": false
     },
     {
       "term": "gamma function",

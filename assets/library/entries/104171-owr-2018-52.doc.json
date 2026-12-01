@@ -385,7 +385,7 @@
           "heading": false
         },
         {
-          "term": "christof",
+          "term": "junior",
           "heading": false
         }
       ],
@@ -1056,11 +1056,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne vertex",
+          "term": "argyres-douglas theories",
           "heading": false
         },
         {
-          "term": "argyres-douglas theories",
+          "term": "aﬃne vertex",
           "heading": false
         }
       ],
@@ -1377,12 +1377,12 @@
       "heading": false
     },
     {
-      "term": "aﬃne weyl",
-      "heading": false
-    },
-    {
       "term": "representation theory",
       "heading": true
+    },
+    {
+      "term": "aﬃne weyl",
+      "heading": false
     }
   ],
   "pageLabels": [

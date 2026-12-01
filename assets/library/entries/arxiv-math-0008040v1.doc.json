@@ -114,11 +114,11 @@
           "heading": false
         },
         {
-          "term": "canonical basis",
+          "term": "piecewise-linear",
           "heading": false
         },
         {
-          "term": "piecewise-linear",
+          "term": "canonical basis",
           "heading": false
         },
         {
@@ -261,12 +261,12 @@
           "heading": false
         },
         {
-          "term": "directed edge",
-          "heading": false
-        },
-        {
           "term": "lusztig",
           "heading": true
+        },
+        {
+          "term": "directed edge",
+          "heading": false
         },
         {
           "term": "satisfying leq",
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "chamber diagram",
+          "term": "lrl",
           "heading": false
         },
         {
-          "term": "lrl",
+          "term": "chamber diagram",
           "heading": false
         }
       ],

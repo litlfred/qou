@@ -211,11 +211,11 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "hyperbolic structures",
           "heading": false
         },
         {
-          "term": "hyperbolic structures",
+          "term": "elliptic curve",
           "heading": false
         },
         {
@@ -231,11 +231,11 @@
           "heading": false
         },
         {
-          "term": "degeneration",
+          "term": "psl",
           "heading": false
         },
         {
-          "term": "psl",
+          "term": "degeneration",
           "heading": false
         }
       ],
@@ -307,11 +307,11 @@
           "heading": true
         },
         {
-          "term": "birational map",
+          "term": "deformation curve",
           "heading": true
         },
         {
-          "term": "deformation curve",
+          "term": "birational map",
           "heading": true
         },
         {

@@ -1827,11 +1827,11 @@
           "heading": false
         },
         {
-          "term": "graded lie",
+          "term": "pre-l morphism",
           "heading": false
         },
         {
-          "term": "pre-l morphism",
+          "term": "graded lie",
           "heading": false
         },
         {
@@ -2193,11 +2193,11 @@
           "heading": false
         },
         {
-          "term": "evolution",
+          "term": "exotic",
           "heading": false
         },
         {
-          "term": "exotic",
+          "term": "evolution",
           "heading": false
         },
         {
@@ -2372,12 +2372,12 @@
           "heading": true
         },
         {
-          "term": "graphs",
-          "heading": true
-        },
-        {
           "term": "ﬁrst type",
           "heading": false
+        },
+        {
+          "term": "graphs",
+          "heading": true
         }
       ],
       "extract": "Deﬁnition. Admissible graph Γ is an oriented graph with labels such that 1) the set of vertices VΓ is {1, . . ., n} ⊔{1, . . . , m} where n, m ∈Z≥0, 2n + 2 −m ≥0; vertices from the set {1, . . . , n} are called vertices of the ﬁrst type, vertices from {1, . . . , m} are called vertices of the second type, 2) every edge (v1, v2) ∈EΓ starts at a vertex of ﬁrst type, v1 ∈{1, . . ., n}, 3) there are no loops, i.e. no",
@@ -2611,7 +2611,7 @@
           "heading": false
         },
         {
-          "term": "connecting",
+          "term": "horizontal",
           "heading": false
         }
       ],
@@ -3631,7 +3631,7 @@
           "heading": false
         },
         {
-          "term": "one-parameter group",
+          "term": "idk",
           "heading": false
         }
       ],

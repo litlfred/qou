@@ -611,11 +611,11 @@
           "heading": false
         },
         {
-          "term": "ind sch",
+          "term": "vee cdot",
           "heading": false
         },
         {
-          "term": "vee cdot",
+          "term": "ind sch",
           "heading": false
         },
         {
@@ -715,11 +715,11 @@
       "heading": false
     },
     {
-      "term": "vee neq",
+      "term": "mid alpha",
       "heading": false
     },
     {
-      "term": "mid alpha",
+      "term": "vee neq",
       "heading": false
     },
     {
@@ -739,7 +739,7 @@
       "heading": false
     },
     {
-      "term": "roots alpha",
+      "term": "alpha notin",
       "heading": false
     }
   ],

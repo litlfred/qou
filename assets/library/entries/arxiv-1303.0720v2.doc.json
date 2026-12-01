@@ -1076,7 +1076,7 @@
           "heading": false
         },
         {
-          "term": "text ding",
+          "term": "otimes frac",
           "heading": false
         }
       ],
@@ -1354,8 +1354,8 @@
           "heading": false
         },
         {
-          "term": "weights",
-          "heading": true
+          "term": "asymptotic expansion",
+          "heading": false
         }
       ],
       "extract": "We should observe first that the above setting of power weights $\\omega=\\mathrm{e}^{-2mQ}$ has a natural extension to the setting of line bundles over (usually compact) complex manifolds in one or more dimensions. As the Bergman kernel is of geometric importance, it has been studied extensively in the line bundle setting (see, e.g., [@mm]). To make matters more precise, suppose we are given a (compact) complex",
@@ -1657,11 +1657,11 @@
           "heading": false
         },
         {
-          "term": "label eq-fundid",
+          "term": "partial theta",
           "heading": false
         },
         {
-          "term": "partial theta",
+          "term": "label eq-fundid",
           "heading": false
         },
         {
@@ -2243,11 +2243,11 @@
           "heading": false
         },
         {
-          "term": "pointwise",
+          "term": "pointwiseneg",
           "heading": false
         },
         {
-          "term": "pointwiseneg",
+          "term": "pointwise",
           "heading": false
         }
       ],
@@ -2397,11 +2397,11 @@
           "heading": false
         },
         {
-          "term": "gathered mathbf",
+          "term": "langle rangle",
           "heading": false
         },
         {
-          "term": "langle rangle",
+          "term": "gathered mathbf",
           "heading": false
         },
         {
@@ -2750,11 +2750,11 @@
       "heading": false
     },
     {
-      "term": "mathbb mathrm",
+      "term": "frac mathrm",
       "heading": false
     },
     {
-      "term": "frac mathrm",
+      "term": "mathbb mathrm",
       "heading": false
     },
     {

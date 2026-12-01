@@ -245,11 +245,11 @@
           "heading": false
         },
         {
-          "term": "map har",
+          "term": "p-adic pro-unipotent",
           "heading": false
         },
         {
-          "term": "p-adic pro-unipotent",
+          "term": "map har",
           "heading": false
         },
         {
@@ -599,12 +599,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "pro-unipotent harmonic",
-      "heading": true
-    },
-    {
       "term": "p-adic pro-unipotent",
       "heading": false
+    },
+    {
+      "term": "pro-unipotent harmonic",
+      "heading": true
     },
     {
       "term": "cyclotomic p-adic",
@@ -619,7 +619,7 @@
       "heading": false
     },
     {
-      "term": "multiple harmonic",
+      "term": "p-adic multiple",
       "heading": false
     },
     {
@@ -635,15 +635,15 @@
       "heading": false
     },
     {
-      "term": "har deﬁned",
-      "heading": false
-    },
-    {
       "term": "harmonic actions",
       "heading": false
     },
     {
       "term": "multiple zeta",
+      "heading": false
+    },
+    {
+      "term": "har deﬁned",
       "heading": false
     }
   ],

@@ -307,7 +307,7 @@
           "heading": false
         },
         {
-          "term": "unimodular lattice",
+          "term": "noam elkies",
           "heading": false
         }
       ],
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "hexagonal lattice",
+          "term": "leech lattice",
           "heading": false
         },
         {
-          "term": "leech lattice",
+          "term": "hexagonal lattice",
           "heading": false
         },
         {
@@ -711,12 +711,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "convex",
-          "heading": true
-        },
-        {
           "term": "packings",
           "heading": false
+        },
+        {
+          "term": "convex",
+          "heading": true
         },
         {
           "term": "body",
@@ -789,11 +789,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "sphere packing",
+      "term": "sphere packings",
       "heading": false
     },
     {
-      "term": "lattice packing",
+      "term": "lattice packings",
       "heading": false
     },
     {
@@ -805,7 +805,7 @@
       "heading": false
     },
     {
-      "term": "periodic packing",
+      "term": "periodic packings",
       "heading": false
     },
     {
@@ -821,7 +821,7 @@
       "heading": false
     },
     {
-      "term": "packing known",
+      "term": "packings known",
       "heading": false
     },
     {

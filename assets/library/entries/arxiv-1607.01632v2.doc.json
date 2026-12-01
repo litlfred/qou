@@ -308,11 +308,11 @@
           "heading": false
         },
         {
-          "term": "δij",
+          "term": "aij",
           "heading": false
         },
         {
-          "term": "aij",
+          "term": "δij",
           "heading": false
         }
       ],
@@ -384,11 +384,11 @@
           "heading": false
         },
         {
-          "term": "eiπ",
+          "term": "mass relations",
           "heading": false
         },
         {
-          "term": "mass relations",
+          "term": "eiπ",
           "heading": false
         }
       ],

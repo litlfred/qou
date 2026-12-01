@@ -1068,11 +1068,11 @@
           "heading": false
         },
         {
-          "term": "non intersecting",
+          "term": "constant term",
           "heading": false
         },
         {
-          "term": "constant term",
+          "term": "non intersecting",
           "heading": false
         }
       ],
@@ -1160,11 +1160,11 @@
           "heading": false
         },
         {
-          "term": "det",
+          "term": "right-hand side",
           "heading": false
         },
         {
-          "term": "right-hand side",
+          "term": "det",
           "heading": false
         },
         {

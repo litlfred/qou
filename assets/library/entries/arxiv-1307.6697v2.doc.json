@@ -204,11 +204,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ﬂags",
+          "term": "line containing",
           "heading": false
         },
         {
-          "term": "line containing",
+          "term": "ﬂags",
           "heading": false
         },
         {
@@ -312,7 +312,7 @@
           "heading": false
         },
         {
-          "term": "ﬂags",
+          "term": "parabolic decoration",
           "heading": false
         },
         {
@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "parabolic decoration",
+          "term": "ﬂags",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "primitive sixth",
+          "term": "holonomy representation",
           "heading": false
         },
         {
-          "term": "holonomy representation",
+          "term": "primitive sixth",
           "heading": false
         },
         {
@@ -610,15 +610,15 @@
       "heading": false
     },
     {
-      "term": "aﬃne ﬂags",
-      "heading": false
-    },
-    {
       "term": "unipotent holonomy",
       "heading": false
     },
     {
       "term": "boundary holonomy",
+      "heading": false
+    },
+    {
+      "term": "aﬃne ﬂags",
       "heading": false
     },
     {
@@ -630,20 +630,20 @@
       "heading": false
     },
     {
+      "term": "holonomy equations",
+      "heading": false
+    },
+    {
       "term": "coordinate zij",
       "heading": false
     },
     {
-      "term": "holonomy equations",
+      "term": "holonomy representation",
       "heading": false
     },
     {
       "term": "hyperbolic solutions",
       "heading": true
-    },
-    {
-      "term": "holonomy representation",
-      "heading": false
     },
     {
       "term": "zij zik",

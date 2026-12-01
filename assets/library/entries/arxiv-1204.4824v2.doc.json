@@ -775,11 +775,11 @@
           "heading": false
         },
         {
-          "term": "spectral networks",
+          "term": "parameter vartheta",
           "heading": false
         },
         {
-          "term": "parameter vartheta",
+          "term": "spectral networks",
           "heading": false
         },
         {
@@ -1078,11 +1078,11 @@
           "heading": false
         },
         {
-          "term": "fro",
+          "term": "bps degeneracies",
           "heading": false
         },
         {
-          "term": "bps degeneracies",
+          "term": "fro",
           "heading": false
         },
         {
@@ -1230,20 +1230,20 @@
           "heading": false
         },
         {
-          "term": "spectral network",
-          "heading": true
+          "term": "supporting bar",
+          "heading": false
         },
         {
           "term": "cross wnet",
           "heading": false
         },
         {
-          "term": "supporting bar",
+          "term": "charge bar",
           "heading": false
         },
         {
-          "term": "charge bar",
-          "heading": false
+          "term": "spectral network",
+          "heading": true
         },
         {
           "term": "lifting bar",
@@ -1326,11 +1326,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "wall dies",
+          "term": "walls meet",
           "heading": false
         },
         {
-          "term": "walls meet",
+          "term": "wall dies",
           "heading": false
         },
         {
@@ -1710,7 +1710,7 @@
           "heading": false
         },
         {
-          "term": "spectral network",
+          "term": "tilde right",
           "heading": false
         }
       ],
@@ -1965,11 +1965,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "phases vartheta",
+          "term": "wnet vartheta",
           "heading": false
         },
         {
-          "term": "wnet vartheta",
+          "term": "phases vartheta",
           "heading": false
         },
         {
@@ -2077,11 +2077,11 @@
           "heading": false
         },
         {
-          "term": "degenerate network",
+          "term": "tilde gamma",
           "heading": false
         },
         {
-          "term": "tilde gamma",
+          "term": "degenerate network",
           "heading": false
         },
         {
@@ -2193,11 +2193,11 @@
           "heading": false
         },
         {
-          "term": "phases vartheta",
+          "term": "vartheta frac",
           "heading": false
         },
         {
-          "term": "vartheta frac",
+          "term": "phases vartheta",
           "heading": false
         },
         {
@@ -2345,11 +2345,11 @@
           "heading": false
         },
         {
-          "term": "sheets",
+          "term": "covering sigma",
           "heading": false
         },
         {
-          "term": "covering sigma",
+          "term": "sheets",
           "heading": false
         }
       ],
@@ -2613,11 +2613,11 @@
           "heading": false
         },
         {
-          "term": "extra structure",
+          "term": "hat",
           "heading": false
         },
         {
-          "term": "hat",
+          "term": "extra structure",
           "heading": false
         },
         {
@@ -2941,15 +2941,15 @@
           "heading": false
         },
         {
-          "term": "network wnet",
-          "heading": false
-        },
-        {
           "term": "zeta bar",
           "heading": false
         },
         {
           "term": "tilde wnet",
+          "heading": false
+        },
+        {
+          "term": "network wnet",
           "heading": false
         },
         {
@@ -3389,11 +3389,11 @@
       "heading": false
     },
     {
-      "term": "equation wnet",
+      "term": "tilde wnet",
       "heading": false
     },
     {
-      "term": "tilde wnet",
+      "term": "equation wnet",
       "heading": false
     },
     {

@@ -561,12 +561,12 @@
           "heading": false
         },
         {
-          "term": "folding row",
-          "heading": false
-        },
-        {
           "term": "linear program",
           "heading": true
+        },
+        {
+          "term": "folding row",
+          "heading": false
         },
         {
           "term": "transpose holds",
@@ -753,11 +753,11 @@
           "heading": false
         },
         {
-          "term": "bipolar symmetric",
+          "term": "widehat coloneqq",
           "heading": false
         },
         {
-          "term": "widehat coloneqq",
+          "term": "bipolar symmetric",
           "heading": false
         },
         {
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "ell coloneqq",
+          "term": "lambda widehat",
           "heading": false
         },
         {
-          "term": "lambda widehat",
+          "term": "ell coloneqq",
           "heading": false
         },
         {
@@ -1237,8 +1237,8 @@
           "heading": false
         },
         {
-          "term": "folding",
-          "heading": true
+          "term": "instances",
+          "heading": false
         }
       ],
       "extract": "[]{#sec_lp_folding_results label=\"sec_lp_folding_results\"} As a baseline, we compare our dimension reduction algorithm against DRCR as described in [@Grohe2014]. The improved DRCR algorithm as presented [\\[sec_reflection_symmetry\\]](#sec_reflection_symmetry){reference-type=\"ref\" reference=\"sec_reflection_symmetry\"} is denoted by R-DRCR. We use the linear programming relaxations of problems in the MIPLIB 2017",
@@ -1411,11 +1411,11 @@
       "heading": false
     },
     {
-      "term": "folding row",
+      "term": "gamma equitable",
       "heading": false
     },
     {
-      "term": "gamma equitable",
+      "term": "folding row",
       "heading": false
     },
     {

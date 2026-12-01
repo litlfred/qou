@@ -393,15 +393,15 @@
           "heading": false
         },
         {
-          "term": "transition probabilities",
-          "heading": false
-        },
-        {
           "term": "raychev",
           "heading": false
         },
         {
           "term": "roussev",
+          "heading": false
+        },
+        {
+          "term": "transition probabilities",
           "heading": false
         },
         {
@@ -549,7 +549,7 @@
       "heading": false
     },
     {
-      "term": "intraband transitions",
+      "term": "corresponding gsb",
       "heading": false
     }
   ],

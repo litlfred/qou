@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "euler integral",
+          "term": "eqref euler",
           "heading": false
         },
         {
-          "term": "eqref euler",
+          "term": "euler integral",
           "heading": false
         },
         {
@@ -644,7 +644,7 @@
           "heading": false
         },
         {
-          "term": "sum substack",
+          "term": "mathcal sum",
           "heading": false
         },
         {
@@ -780,15 +780,15 @@
           "heading": false
         },
         {
-          "term": "rogers dilogarithm",
-          "heading": false
-        },
-        {
           "term": "mathrm vol",
           "heading": false
         },
         {
           "term": "scissors congruence",
+          "heading": false
+        },
+        {
+          "term": "rogers dilogarithm",
           "heading": false
         },
         {

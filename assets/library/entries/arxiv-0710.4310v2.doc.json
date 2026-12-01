@@ -457,7 +457,7 @@
           "heading": false
         },
         {
-          "term": "two-dimensional holonomy",
+          "term": "lie crossed",
           "heading": false
         }
       ],
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "connection form",
+          "term": "crossed module",
           "heading": false
         },
         {
-          "term": "crossed module",
+          "term": "connection form",
           "heading": false
         },
         {
@@ -1575,12 +1575,12 @@
           "heading": false
         },
         {
-          "term": "ccg",
-          "heading": false
-        },
-        {
           "term": "categorical",
           "heading": true
+        },
+        {
+          "term": "ccg",
+          "heading": false
         },
         {
           "term": "sigma left",

@@ -604,12 +604,12 @@
           "heading": true
         },
         {
-          "term": "frobenius relations",
-          "heading": true
-        },
-        {
           "term": "tau epsilon",
           "heading": false
+        },
+        {
+          "term": "frobenius relations",
+          "heading": true
         },
         {
           "term": "excellent morse",
@@ -687,7 +687,7 @@
           "heading": false
         },
         {
-          "term": "admissible morse",
+          "term": "prime manifold",
           "heading": false
         }
       ],
@@ -874,11 +874,11 @@
           "heading": false
         },
         {
-          "term": "frobenius monoid",
+          "term": "prime endomorphisms",
           "heading": false
         },
         {
-          "term": "prime endomorphisms",
+          "term": "frobenius monoid",
           "heading": false
         },
         {
@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "simplicial categories",
+          "term": "ordinary nerve",
           "heading": false
         },
         {
-          "term": "ordinary nerve",
+          "term": "simplicial categories",
           "heading": false
         },
         {

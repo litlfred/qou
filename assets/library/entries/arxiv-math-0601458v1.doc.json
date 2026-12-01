@@ -401,15 +401,15 @@
           "heading": false
         },
         {
-          "term": "fock space",
-          "heading": false
-        },
-        {
           "term": "harmoscsec",
           "heading": false
         },
         {
           "term": "stuff-types-sec",
+          "heading": false
+        },
+        {
+          "term": "fock space",
           "heading": false
         }
       ],
@@ -588,11 +588,11 @@
           "heading": false
         },
         {
-          "term": "ordered n-element",
+          "term": "categoriﬁed version",
           "heading": false
         },
         {
-          "term": "categoriﬁed version",
+          "term": "ordered n-element",
           "heading": false
         },
         {
@@ -1152,11 +1152,11 @@
           "heading": false
         },
         {
-          "term": "groupoid cardinality",
+          "term": "usual stuff",
           "heading": false
         },
         {
-          "term": "usual stuff",
+          "term": "groupoid cardinality",
           "heading": false
         },
         {
@@ -1635,11 +1635,11 @@
       "heading": false
     },
     {
-      "term": "groupoid cardinality",
+      "term": "phi stuff",
       "heading": false
     },
     {
-      "term": "phi stuff",
+      "term": "groupoid cardinality",
       "heading": false
     },
     {

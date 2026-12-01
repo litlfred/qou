@@ -422,11 +422,11 @@
           "heading": false
         },
         {
-          "term": "higgs ﬁeld",
+          "term": "neutrino mixing",
           "heading": false
         },
         {
-          "term": "neutrino mixing",
+          "term": "higgs ﬁeld",
           "heading": false
         },
         {
@@ -862,11 +862,11 @@
           "heading": false
         },
         {
-          "term": "jfj",
+          "term": "ﬁnite noncommutative",
           "heading": false
         },
         {
-          "term": "ﬁnite noncommutative",
+          "term": "jfj",
           "heading": false
         },
         {
@@ -1154,12 +1154,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "spectral action",
-          "heading": true
-        },
-        {
           "term": "d4x",
           "heading": false
+        },
+        {
+          "term": "spectral action",
+          "heading": true
         },
         {
           "term": "bµν",
@@ -1632,11 +1632,11 @@
       "heading": true
     },
     {
-      "term": "chamseddine",
+      "term": "tau neutrino",
       "heading": false
     },
     {
-      "term": "tau neutrino",
+      "term": "chamseddine",
       "heading": false
     }
   ],

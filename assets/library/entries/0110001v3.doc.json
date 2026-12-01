@@ -107,10 +107,6 @@
           "heading": false
         },
         {
-          "term": "εij",
-          "heading": false
-        },
-        {
           "term": "pairwise linking",
           "heading": false
         },
@@ -120,6 +116,10 @@
         },
         {
           "term": "triple linking",
+          "heading": false
+        },
+        {
+          "term": "εij",
           "heading": false
         },
         {
@@ -257,11 +257,11 @@
       "heading": false
     },
     {
-      "term": "triple linking",
+      "term": "blake mellor",
       "heading": false
     },
     {
-      "term": "blake mellor",
+      "term": "triple linking",
       "heading": false
     },
     {

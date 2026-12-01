@@ -383,11 +383,11 @@
           "heading": false
         },
         {
-          "term": "cite strzelecki-etal",
+          "term": "big gamma",
           "heading": false
         },
         {
-          "term": "big gamma",
+          "term": "cite strzelecki-etal",
           "heading": false
         },
         {
@@ -586,11 +586,11 @@
           "heading": false
         },
         {
-          "term": "gradient flow",
+          "term": "palais",
           "heading": false
         },
         {
-          "term": "palais",
+          "term": "gradient flow",
           "heading": false
         },
         {
@@ -1190,6 +1190,10 @@
           "heading": false
         },
         {
+          "term": "𝜎𝑖",
+          "heading": false
+        },
+        {
           "term": "d𝑥",
           "heading": false
         },
@@ -1199,10 +1203,6 @@
         },
         {
           "term": "well-defined",
-          "heading": false
-        },
-        {
-          "term": "funded",
           "heading": false
         }
       ],

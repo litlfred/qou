@@ -354,11 +354,11 @@
           "heading": false
         },
         {
-          "term": "probability distribution",
+          "term": "nσ2im",
           "heading": false
         },
         {
-          "term": "nσ2im",
+          "term": "probability distribution",
           "heading": false
         },
         {
@@ -759,11 +759,11 @@
       "heading": false
     },
     {
-      "term": "bessel function",
+      "term": "discretized gaussian",
       "heading": false
     },
     {
-      "term": "discretized gaussian",
+      "term": "bessel function",
       "heading": false
     },
     {

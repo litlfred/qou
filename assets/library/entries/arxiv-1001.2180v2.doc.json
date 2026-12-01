@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "borodin",
+          "term": "precise behavior",
           "heading": false
         },
         {
-          "term": "precise behavior",
+          "term": "borodin",
           "heading": false
         }
       ],
@@ -1169,11 +1169,11 @@
           "heading": false
         },
         {
-          "term": "probability measures",
+          "term": "probability towards",
           "heading": false
         },
         {
-          "term": "probability towards",
+          "term": "probability measures",
           "heading": false
         },
         {
@@ -1409,23 +1409,23 @@
           "heading": false
         },
         {
-          "term": "probability measure",
-          "heading": false
-        },
-        {
           "term": "fluctuations",
           "heading": true
+        },
+        {
+          "term": "probability measure",
+          "heading": false
         },
         {
           "term": "fluctuations row",
           "heading": false
         },
         {
-          "term": "towards gaussian",
+          "term": "infty",
           "heading": false
         },
         {
-          "term": "mathscr",
+          "term": "towards gaussian",
           "heading": false
         }
       ],

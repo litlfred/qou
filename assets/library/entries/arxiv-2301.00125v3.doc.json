@@ -356,11 +356,11 @@
           "heading": false
         },
         {
-          "term": "directed landscape",
+          "term": "leading-order fluctuations",
           "heading": false
         },
         {
-          "term": "leading-order fluctuations",
+          "term": "directed landscape",
           "heading": false
         },
         {
@@ -588,6 +588,10 @@
           "heading": false
         },
         {
+          "term": "sqrt mathcal",
+          "heading": false
+        },
+        {
           "term": "oint mathcal",
           "heading": false
         },
@@ -601,10 +605,6 @@
         },
         {
           "term": "setminus big",
-          "heading": false
-        },
-        {
-          "term": "draw",
           "heading": false
         }
       ],

@@ -106,12 +106,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "poisson",
-          "heading": true
-        },
-        {
           "term": "splay algebras",
           "heading": false
+        },
+        {
+          "term": "poisson",
+          "heading": true
         },
         {
           "term": "poisson bracket",

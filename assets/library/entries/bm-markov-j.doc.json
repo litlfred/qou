@@ -198,11 +198,11 @@
           "heading": false
         },
         {
-          "term": "leaves",
+          "term": "non-singular",
           "heading": false
         },
         {
-          "term": "non-singular",
+          "term": "leaves",
           "heading": false
         }
       ],
@@ -336,11 +336,11 @@
           "heading": false
         },
         {
-          "term": "move",
+          "term": "stabilize",
           "heading": false
         },
         {
-          "term": "stabilize",
+          "term": "move",
           "heading": false
         }
       ],

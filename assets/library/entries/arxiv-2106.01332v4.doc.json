@@ -222,11 +222,11 @@
           "heading": false
         },
         {
-          "term": "networks",
+          "term": "quantum gravity",
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "networks",
           "heading": false
         }
       ],
@@ -349,10 +349,6 @@
           "heading": true
         },
         {
-          "term": "graph gamma",
-          "heading": false
-        },
-        {
           "term": "gamma mathcal",
           "heading": false
         },
@@ -374,6 +370,10 @@
         },
         {
           "term": "begin equation",
+          "heading": false
+        },
+        {
+          "term": "end equation",
           "heading": false
         }
       ],
@@ -417,7 +417,7 @@
           "heading": false
         },
         {
-          "term": "spin networks",
+          "term": "trivalent spin",
           "heading": false
         }
       ],
@@ -520,15 +520,15 @@
           "heading": false
         },
         {
-          "term": "braided network",
+          "term": "cite matsuzaki",
+          "heading": false
+        },
+        {
+          "term": "braided networks",
           "heading": false
         },
         {
           "term": "network embedded",
-          "heading": false
-        },
-        {
-          "term": "cite matsuzaki",
           "heading": false
         }
       ],
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "cite kos",
+          "term": "partial times",
           "heading": false
         },
         {
-          "term": "partial times",
+          "term": "cite kos",
           "heading": false
         },
         {
@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "braided network",
+          "term": "attached handle",
           "heading": false
         },
         {
-          "term": "attached handle",
+          "term": "braided network",
           "heading": false
         },
         {
@@ -664,15 +664,15 @@
           "heading": false
         },
         {
-          "term": "reidemeister moves",
-          "heading": false
-        },
-        {
           "term": "framed reidemeister",
           "heading": false
         },
         {
           "term": "jones-wenzl projector",
+          "heading": false
+        },
+        {
+          "term": "symbol theta",
           "heading": false
         }
       ],
@@ -842,7 +842,7 @@
       "heading": true
     },
     {
-      "term": "trivalent networks",
+      "term": "trivalent braided",
       "heading": false
     },
     {
@@ -862,23 +862,23 @@
       "heading": false
     },
     {
-      "term": "ribbon graphs",
-      "heading": true
-    },
-    {
       "term": "bilson-thompson model",
       "heading": false
     },
     {
-      "term": "spin networks",
-      "heading": false
-    },
-    {
-      "term": "network embedded",
+      "term": "ribbon graphs",
       "heading": true
     },
     {
       "term": "matsuzaki moves",
+      "heading": false
+    },
+    {
+      "term": "pachner moves",
+      "heading": false
+    },
+    {
+      "term": "spin networks",
       "heading": false
     }
   ],

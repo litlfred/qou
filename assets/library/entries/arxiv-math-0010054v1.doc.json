@@ -480,7 +480,7 @@
           "heading": false
         },
         {
-          "term": "complex structure",
+          "term": "complex structures",
           "heading": false
         },
         {
@@ -1160,16 +1160,16 @@
           "heading": false
         },
         {
-          "term": "d2f",
-          "heading": false
-        },
-        {
           "term": "surjectivity",
           "heading": false
         },
         {
           "term": "derivative",
           "heading": true
+        },
+        {
+          "term": "d2f",
+          "heading": false
         },
         {
           "term": "invertibility",
@@ -1216,11 +1216,11 @@
           "heading": false
         },
         {
-          "term": "symplectic form",
+          "term": "λ3w",
           "heading": false
         },
         {
-          "term": "λ3w",
+          "term": "symplectic form",
           "heading": false
         },
         {
@@ -1319,11 +1319,11 @@
           "heading": true
         },
         {
-          "term": "d2φ",
+          "term": "closed manifold",
           "heading": false
         },
         {
-          "term": "closed manifold",
+          "term": "d2φ",
           "heading": false
         },
         {
@@ -1331,11 +1331,11 @@
           "heading": false
         },
         {
-          "term": "deﬁne functional",
+          "term": "λ3w",
           "heading": false
         },
         {
-          "term": "λ3w",
+          "term": "deﬁne functional",
           "heading": false
         }
       ],

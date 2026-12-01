@@ -348,11 +348,11 @@
           "heading": true
         },
         {
-          "term": "generators",
+          "term": "closes",
           "heading": false
         },
         {
-          "term": "closes",
+          "term": "generators",
           "heading": false
         }
       ],
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "dimensional blocks",
+      "term": "quantum case",
       "heading": false
     },
     {
-      "term": "quantum case",
+      "term": "dimensional blocks",
       "heading": false
     },
     {

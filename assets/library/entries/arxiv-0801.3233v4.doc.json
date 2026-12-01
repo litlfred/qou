@@ -162,7 +162,7 @@
           "heading": false
         },
         {
-          "term": "poisson",
+          "term": "defor",
           "heading": false
         }
       ],
@@ -213,7 +213,7 @@
           "heading": false
         },
         {
-          "term": "poisson",
+          "term": "gauge equivalence",
           "heading": false
         }
       ],
@@ -485,11 +485,11 @@
           "heading": true
         },
         {
-          "term": "twisted poisson",
+          "term": "deformation bsym",
           "heading": false
         },
         {
-          "term": "deformation bsym",
+          "term": "twisted poisson",
           "heading": false
         },
         {
@@ -549,7 +549,7 @@
           "heading": false
         },
         {
-          "term": "poisson deformations",
+          "term": "diﬀerential operators",
           "heading": false
         }
       ],
@@ -669,6 +669,10 @@
           "heading": true
         },
         {
+          "term": "cdd del",
+          "heading": false
+        },
+        {
           "term": "cosimplicial groupoid",
           "heading": false
         },
@@ -690,10 +694,6 @@
         },
         {
           "term": "twisted associative",
-          "heading": false
-        },
-        {
-          "term": "poisson deformations",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
       "heading": false
     },
     {
-      "term": "poisson deformation",
+      "term": "bsym mcal",
       "heading": false
     },
     {
-      "term": "bsym mcal",
+      "term": "poisson deformation",
       "heading": false
     },
     {

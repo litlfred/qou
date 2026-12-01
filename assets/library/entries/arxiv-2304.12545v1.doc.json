@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "eqref edge",
+          "term": "complete hyperbolic",
           "heading": false
         },
         {
-          "term": "complete hyperbolic",
+          "term": "eqref edge",
           "heading": false
         },
         {
@@ -385,7 +385,7 @@
           "heading": false
         },
         {
-          "term": "nahm equation",
+          "term": "label nahm",
           "heading": false
         }
       ],
@@ -487,15 +487,15 @@
       "heading": false
     },
     {
-      "term": "times2n symplectic",
-      "heading": false
-    },
-    {
       "term": "cite cgz",
       "heading": false
     },
     {
       "term": "sum bigl",
+      "heading": false
+    },
+    {
+      "term": "cite snappy",
       "heading": false
     }
   ],

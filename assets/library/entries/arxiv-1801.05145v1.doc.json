@@ -582,19 +582,19 @@
           "heading": false
         },
         {
-          "term": "cluster algebras",
-          "heading": false
-        },
-        {
           "term": "klr algebras",
           "heading": false
         },
         {
-          "term": "monoidal seed",
+          "term": "cluster algebras",
           "heading": false
         },
         {
           "term": "quantum cluster",
+          "heading": false
+        },
+        {
+          "term": "monoidal seed",
           "heading": false
         },
         {
@@ -606,7 +606,7 @@
           "heading": false
         },
         {
-          "term": "leclerc conjecture",
+          "term": "global bases",
           "heading": false
         }
       ],
@@ -641,14 +641,6 @@
           "heading": false
         },
         {
-          "term": "seed mathscr",
-          "heading": false
-        },
-        {
-          "term": "quantum seed",
-          "heading": false
-        },
-        {
           "term": "category shc",
           "heading": false
         },
@@ -657,7 +649,15 @@
           "heading": false
         },
         {
-          "term": "cluster monomial",
+          "term": "seed mathscr",
+          "heading": false
+        },
+        {
+          "term": "quantum seed",
+          "heading": false
+        },
+        {
+          "term": "cluster algebras",
           "heading": false
         }
       ],
@@ -677,11 +677,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rootl sum",
+          "term": "alpha ran",
           "heading": false
         },
         {
-          "term": "alpha ran",
+          "term": "rootl sum",
           "heading": false
         },
         {
@@ -1328,15 +1328,15 @@
           "heading": false
         },
         {
-          "term": "monoidal seed",
-          "heading": false
-        },
-        {
           "term": "shc gamma",
           "heading": false
         },
         {
           "term": "category shc",
+          "heading": false
+        },
+        {
+          "term": "monoidal seed",
           "heading": false
         },
         {
@@ -1348,11 +1348,11 @@
           "heading": false
         },
         {
-          "term": "let seed",
+          "term": "sodot ell",
           "heading": false
         },
         {
-          "term": "sodot ell",
+          "term": "let seed",
           "heading": false
         }
       ],
@@ -1695,15 +1695,15 @@
           "heading": false
         },
         {
-          "term": "crystal lattice",
-          "heading": false
-        },
-        {
           "term": "lambda vee",
           "heading": false
         },
         {
           "term": "lambda otimes",
+          "heading": false
+        },
+        {
+          "term": "crystal lattice",
           "heading": false
         }
       ],
@@ -1798,15 +1798,15 @@
           "heading": false
         },
         {
-          "term": "tens longmapsto",
-          "heading": false
-        },
-        {
           "term": "cdots tau",
           "heading": false
         },
         {
           "term": "tau big",
+          "heading": false
+        },
+        {
+          "term": "tens longmapsto",
           "heading": false
         },
         {
@@ -2056,15 +2056,15 @@
       "heading": false
     },
     {
-      "term": "lan tens",
-      "heading": false
-    },
-    {
       "term": "lambda tens",
       "heading": false
     },
     {
-      "term": "seteq lan",
+      "term": "lan tens",
+      "heading": false
+    },
+    {
+      "term": "lambda seteq",
       "heading": false
     },
     {

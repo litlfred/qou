@@ -1841,12 +1841,12 @@
           "heading": false
         },
         {
-          "term": "log",
-          "heading": true
-        },
-        {
           "term": "localement constante",
           "heading": false
+        },
+        {
+          "term": "log",
+          "heading": true
         },
         {
           "term": "posé",

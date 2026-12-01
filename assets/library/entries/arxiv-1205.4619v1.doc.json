@@ -343,11 +343,11 @@
           "heading": false
         },
         {
-          "term": "align psi",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "qquad lambda",
+          "term": "align psi",
           "heading": false
         }
       ],
@@ -383,11 +383,11 @@
           "heading": false
         },
         {
-          "term": "bcd ade",
+          "term": "align left",
           "heading": false
         },
         {
-          "term": "align left",
+          "term": "bcd ade",
           "heading": false
         },
         {
@@ -515,11 +515,11 @@
           "heading": false
         },
         {
-          "term": "lambda star",
+          "term": "nonumber dagger",
           "heading": false
         },
         {
-          "term": "nonumber dagger",
+          "term": "lambda star",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
       "heading": false
     },
     {
-      "term": "align hat",
+      "term": "begin align",
       "heading": false
     },
     {
-      "term": "begin align",
+      "term": "align hat",
       "heading": false
     },
     {

@@ -1,0 +1,291 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1103.3475v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "In this paper we consider the simplest of electrical networks, name ly those that consist\nof only resistors. The electrical properties of such a network N are completely described\nby the response matrix L(N), which computes the current that ﬂows through the network\nwhen certain voltages are ﬁxed at the boundary vertices of N. The study of the response\nmatrices of planar electrical networks has led to a robust theory, see Curtis-Inger man-Morrow\n[CIM], or de Verdi` ere-Gitler-Vertigan [dVGV]. In 1899, Kennelly [Ke n] described a local\ntransformation (see Figure 3) of a network, called the star-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1103.3475v3  [math.RT]  21 Jan 2016\nELECTRICAL NETWORKS AND LIE THEORY\nTHOMAS LAM AND PA VLO PYLYA VSKYY\nAbstract. We introduce a new class of “electrical” Lie groups. These Lie groups , or more\nprecisely their nonnegative parts, act on the space of planar elect rical networks via com-\nbinatorial operations previously studied by Curtis-Ingerman-Mor row. The corresponding\nelectrical Lie algebras are obtained by deforming the Serre relation s of a semisimple Lie al-\ngebra in a way suggested by the star-triangle transformation of e lectrical networks. Rather\nsurprisingly, we show that the t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Electrical networks",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-2-electrical-networks.md",
+      "narrative": null,
+      "content": "subset of all response matrices of planar networks in this way. This nonnegative part is a\nrather precise analogue of the totally nonnegative subsemigroup ( U2n+1)≥0 of the unipotent\nsubgroup of SL2n+1, studied in Lie-theoretic terms by Lusztig [Lus]. We show (Propositio n\n4.2) that ( EL2n)≥0 has a cell decomposition labeled by permutations w ∈ S2n+1, precisely\nparalleling one of Lusztig’s results for ( U2n)≥0 and reminiscent of the Bruhat decomposition.\nThis can be considered an algebraic analogue of parametrization res ults in the theory of\nelectrical networks [CIM, dVGV]. Surprisingly, EL2n",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Response matrix",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-002-21-response-matrix.md",
+      "narrative": null,
+      "content": "rected graph N, where the vertex set is divided into the boundary vertices and the interior\nvertices. The weight w(e) of an edge is to be thought of as the conductance of the corresp ond-\ning resistor, and is generally taken to be a positive real number. A 0- weighted edge would\nsame as having no edge, and an edge with inﬁnite weight would be the sa me as identifying\nthe endpoint vertices.\n2\nWe deﬁne the Kirchhoﬀ matrix K(N) to be the square matrix with rows and columns\nlabeled by the vertices of N as follows:\nKij =\n{\n− ∑\ne joins i and jw(e) for i ⁄=j∑\ne incident to iw(e) for i =j.\nWe deﬁne th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Planar electrical networks",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-003-22-planar-electrical-networks.md",
+      "narrative": null,
+      "content": "ded into a disk, so that the boundary vertices, numbered 1 , 2,...,n + 1, lie on the boundary\nof the disk. Given an odd integer 2 k − 1, for k = 1, 2,...,n + 1, and a nonnegative real\n1\n2\n4\n...\n3\n1/t\nN\n1\n2\n3\n4\n...\n1\n2\n3\n4\n...\ntv4(t)(N ) v5(t)(N )\nn + 1 n + 1 n + 1\nFigure 1. The operations vi(t) acting on a network N.\nnumber t, we deﬁne v2k−1(t)(N) to be the electrical network obtained from N by adding a\nnew edge from a new vertex v to k, with weight 1 /t, followed by treating k as an interior\nvertex, and the new vertex v as a boundary vertex (now named k).\nGiven an even integer 2 k, for k = 1,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Electrically-equivalent transformations of networks",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-004-23-electrically-equivalent-transformations-of-ne.md",
+      "narrative": null,
+      "content": "tions are shown in Figure 2. The following proposition is well-known and c an be found for\nexample in [dVGV].\na\nb\na b ab/(a + b)a + b\nFigure 2. Series-parallel transformations.\nProposition 2.1. Series-parallel transformations, removing loops, and rem oving interior\ndegree 1 vertices, do not change the response matrix of a netw ork.\nb\nA\nC\nB\na\nc\nFigure 3. The Y − ∆, or star-triangle, transformation.\nThe following theorem is attributed to Kennelly [Ken].\nProposition 2.2 (Y − ∆ transformation) . Assume that parameters a,b,c and A,B,C are\nrelated by\nA = bc\na +b +c, B = ac\na +b +c, C = ab\na +b +c,\no",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The electrical Lie algebra el2n",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-005-3-the-electrical-lie-algebra-el2n.md",
+      "narrative": null,
+      "content": "Let el2n be the Lie algebra generated over R byei, i = 1,..., 2n subject to relations\n• [ei,e j] = 0 for |i −j|> 1;\n• [ei, [ei,e j]] = −2ei, |i −j| = 1.\nTheorem 3.1. The Lie algebra el2n is isomorphic to the real symplectic Lie algebra sp2n.\nProof. We identify the symplectic algebra sp2n with the space of 2 n × 2n matrices which in\nblock form (\nA B\nC D\n)\nsatisfyA = −DT ,B =BT andC =C T (see [FH, Lecture 16]). Note that the subLie algebra\nconsisting of the matrices where B =C = 0 is naturally isomorphic to gln.\nLet εi ∈ Rn denote the standard basis column vector with a 1 in the i-th position. L",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The electrical Lie group EL2n",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-006-4-the-electrical-lie-group-el2n.md",
+      "narrative": null,
+      "content": "LetEL2n be a split real Lie group with Lie algebra el2n. For concreteness, we shall choose\nEL2n to be the real symplectic group, but we will use the notation EL2n to remind the\nreader that the generators we consider are associated to the pr esentation of el2n, rather than\nthe usual presentation of sp2n. Let ui(a) = exp(aei) denote the the one-parameter subgroups\ncorresponding to the generators of el2n.\nTheorem 4.1. The elements ui(a) satisfy the relations\n(1) ui(a)ui(b) = ui(a +b),\n(2) ui(a)uj(b) = uj(b)ui(a), if |i −j|> 1;\n(3) ui(a)uj(b)ui(c) = uj(bc/(a +c +abc))ui(a+c+abc)uj(ab/(a +c +abc)),",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Nonnegative part of EL2n",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-41-nonnegative-part-of-el2n.md",
+      "narrative": null,
+      "content": "alently the electrically nonnegative part of Sp2n, to be the subsemigroup generated by the\nui(a) with nonnegative parameters a.\nFor a reduced word i =i1...i ℓ ofw ∈S2n+1 denote by E(w) ⊂ (EL2n)≥0 the image of the\nmap\nψi : (a1,...,a ℓ) ∈ Rℓ\n>0 ↦→ui1(a1)...u iℓ(aℓ).\nIt follows from the relations in Theorem 4.1 that the set E(w) depends only on w, and not\non the chosen reduced word. The following proposition is similar to [Lus , Proposition 2.7]\nwhich gives a decomposition U≥0 = ⊔wU w\n≥0 of the totally nonnegative part of the unipotent\ngroup.\nProposition 4.2. The sets E(w) are disjoint and cover",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Action on electrical networks",
+      "pageStart": 8,
+      "pageEnd": 10,
+      "target": "../sections/sec-008-42-action-on-electrical-networks.md",
+      "narrative": null,
+      "content": "denote the set of response\nmatrices of planar electrical networks with n+1 boundary vertices. In [CIM], it is shown that\nP(n+1) is exactly the set of symmetric, circular totally-nonnegative ( n+1) ×(n+1) matrices\nwith row sums equal to 0. A matrix M is circular totally-nonnegative if the signed minors\n(−1)kA(p1,p2,...,pk),(q1,q2,...,qk) are all nonnegative, whenever ( p1,p 2,...,p k,q k,q k−1,...,q 1) is in\ncircular order. In [dVGV, Th´ eor` eme 4], it is shown thatP(n+1) can be identiﬁed with the set\nof planar electrical networks with n + 1 boundary vertices modulo the local transformations\no",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Stabilizer",
+      "pageStart": 10,
+      "pageEnd": 12,
+      "target": "../sections/sec-009-43-stabilizer.md",
+      "narrative": null,
+      "content": "Lemma 4.8. The stabilizer subsemigroup of (EL2n)≥0 acting on the zero matrix L0 is the\nsubsemigroup generated by u2i+1(a) for all a ∈ R≥0 and all i.\n10\nProof. It is clear that u2i+1(a) lies in the stabilizer. But the action of any u2i(a) will change\nthe connectivity of the network, and it is impossible to return to triv ial connectivity by\nadding more edges, or by relations. □\nThe semigroup stabilizer is too small in the sense that it does not dete ct the relations\nui±1(a)ui(b) ·L0 = ui(1/a +b)L0 used in the proof of Theorem 4.5. We shall calculate the\nstabilizer subalgebra of the correspondin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Electrical Lie algebras of finite type",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-010-5-electrical-lie-algebras-of-finite-type.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Dimension",
+      "pageStart": 12,
+      "pageEnd": 13,
+      "target": "../sections/sec-011-51-dimension.md",
+      "narrative": null,
+      "content": "ciated Cartan matrix. To each node i ofD associate a generator ei, and deﬁne eD to be the\nLie algebra generated over R by the ei modulo for each i ⁄=j the relations ad(ei)1−aij (ej) = 0\nfor aij ⁄= −1 and ad(ei)2(ej) = −2ei for aij = −1.\nThese “electrical Serre relations” can be deduced from the type A electrical Serre relations\nof Section 3 by folding. Namely, the relation for an edge of multiplicity two ( aij = −2) can\nbe obtained by ﬁnding the relation for the elements e2 and e1 +e3 inside el3. Similarly, the\neG2 relation (aij = −3) can be obtained by ﬁnding the relation for the elements e1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Examples",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "target": "../sections/sec-012-52-examples.md",
+      "narrative": null,
+      "content": "it has already been veriﬁed in Theorem 3.1.\n5.2.1. ElectricalB2. Consider the case when D has two nodes connected by a double edge.\nIn that case we denote by eD = eb2 the Lie algebra generated by two generators e and f\nsubject to the relations\n[e, [e, [e,f ]]] = 0, [f, [f,e ]] = −2f.\nLemma 5.4. The Lie algebras eb2 and gl2 are isomorphic.\nProof. Consider the map\ne ↦→\n(\n1 1\n0 1\n)\n, f ↦→\n(\n0 0\n1 0\n)\n.\nOne easily checks that it is a Lie algebra homomorphism, and that it is su rjective. By Lemma\n5.1 we know the dimension of eb2 is at most four, so the map must be an isomorphism. □\n5.2.2. Electrica",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1103.3475v3/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-013-references.md",
+      "narrative": null,
+      "content": "[BZ] A. Berenstein and A. Zelevinsky: Total positivity in Schubert varieties, Comment. Math. Helv. ,\n72 (1997), no. 1, 128–166.\n[CIM] E.B. Curtis, D. Ingerman, and J.A. Morrow: Circular planar graphs and resistor networks,\nLinear Algebra Appl. , 283 (1998), no. 1-3, 115–150.\n[dVGV] Y.C. de Verdi `ere, I. Gitler, and D. Vertigan: R´ eseaux ´ electriques planaires. II,Comment.\nMath. Helv. , 71(1) (1996), 144–167\n[FH] W. Fulton and J. Harris: Representation theory. A ﬁrst course., Graduate Texts in Mathematics ,\n129, Springer-Verlag, New York, 1991. xvi+551 pp.\n14\n[Hum] J.E. Humphreys: Reﬂection",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

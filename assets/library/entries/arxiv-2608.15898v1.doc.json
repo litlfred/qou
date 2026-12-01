@@ -47,15 +47,15 @@
           "heading": false
         },
         {
-          "term": "dis thrust",
-          "heading": false
-        },
-        {
           "term": "nonperturbative hadronization",
           "heading": false
         },
         {
           "term": "leading hadronization",
+          "heading": false
+        },
+        {
+          "term": "dis thrust",
           "heading": false
         },
         {
@@ -152,11 +152,11 @@
       "heading": true
     },
     {
-      "term": "thrust event",
+      "term": "nonperturbative hadronization",
       "heading": false
     },
     {
-      "term": "nonperturbative hadronization",
+      "term": "thrust event",
       "heading": false
     },
     {

@@ -285,7 +285,7 @@
           "heading": false
         },
         {
-          "term": "sep",
+          "term": "contractions",
           "heading": false
         }
       ],
@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "universal planar",
+          "term": "coloured operad",
           "heading": false
         },
         {
-          "term": "coloured operad",
+          "term": "universal planar",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "planar algebra",
+          "term": "alt",
           "heading": false
         },
         {
-          "term": "alt",
+          "term": "planar algebra",
           "heading": false
         },
         {
@@ -516,11 +516,11 @@
           "heading": false
         },
         {
-          "term": "planar subalgebra",
+          "term": "annular tangle",
           "heading": false
         },
         {
-          "term": "annular tangle",
+          "term": "planar subalgebra",
           "heading": false
         },
         {
@@ -663,11 +663,11 @@
           "heading": false
         },
         {
-          "term": "general planar",
+          "term": "ppp",
           "heading": false
         },
         {
-          "term": "ppp",
+          "term": "general planar",
           "heading": false
         },
         {
@@ -815,11 +815,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "planar",
+          "term": "subfactors",
           "heading": true
         },
         {
-          "term": "subfactors",
+          "term": "planar",
           "heading": true
         },
         {
@@ -939,11 +939,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "planar",
+          "term": "subfactors",
           "heading": true
         },
         {
-          "term": "subfactors",
+          "term": "planar",
           "heading": true
         },
         {
@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "regular graphs",
+          "term": "relative commutants",
           "heading": false
         },
         {
-          "term": "relative commutants",
+          "term": "regular graphs",
           "heading": false
         },
         {
@@ -1057,15 +1057,15 @@
       "heading": false
     },
     {
-      "term": "planar networks",
-      "heading": false
-    },
-    {
       "term": "planar isotopy",
       "heading": false
     },
     {
       "term": "planar structure",
+      "heading": false
+    },
+    {
+      "term": "planar networks",
       "heading": false
     },
     {

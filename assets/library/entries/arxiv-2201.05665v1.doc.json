@@ -253,11 +253,11 @@
           "heading": false
         },
         {
-          "term": "ode",
+          "term": "kernel",
           "heading": false
         },
         {
-          "term": "kernel",
+          "term": "ode",
           "heading": false
         },
         {
@@ -485,15 +485,15 @@
           "heading": false
         },
         {
-          "term": "corwin",
-          "heading": false
-        },
-        {
           "term": "harold widom",
           "heading": false
         },
         {
           "term": "deift",
+          "heading": false
+        },
+        {
+          "term": "corwin",
           "heading": false
         },
         {
@@ -551,11 +551,11 @@
       "heading": false
     },
     {
-      "term": "wigner random",
+      "term": "tracy-widom system",
       "heading": false
     },
     {
-      "term": "tracy-widom system",
+      "term": "wigner random",
       "heading": false
     },
     {

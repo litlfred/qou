@@ -966,11 +966,11 @@
           "heading": false
         },
         {
-          "term": "phi biggl",
+          "term": "cdot frac",
           "heading": false
         },
         {
-          "term": "cdot frac",
+          "term": "phi biggl",
           "heading": false
         },
         {
@@ -1645,12 +1645,12 @@
           "heading": false
         },
         {
-          "term": "bloch group",
-          "heading": false
-        },
-        {
           "term": "series",
           "heading": true
+        },
+        {
+          "term": "bloch group",
+          "heading": false
         },
         {
           "term": "sec",
@@ -1681,12 +1681,12 @@
           "heading": false
         },
         {
-          "term": "bloch group",
-          "heading": true
-        },
-        {
           "term": "smallmatrix endsmallmatrix",
           "heading": false
+        },
+        {
+          "term": "bloch group",
+          "heading": true
         },
         {
           "term": "endsmallmatrix bigr",
@@ -1729,11 +1729,11 @@
           "heading": false
         },
         {
-          "term": "gluing equations",
+          "term": "mathbb big",
           "heading": false
         },
         {
-          "term": "mathbb big",
+          "term": "gluing equations",
           "heading": false
         },
         {
@@ -2233,11 +2233,11 @@
           "heading": false
         },
         {
-          "term": "as41at",
+          "term": "mathbb bigl",
           "heading": false
         },
         {
-          "term": "mathbb bigl",
+          "term": "as41at",
           "heading": false
         },
         {
@@ -2537,11 +2537,11 @@
           "heading": true
         },
         {
-          "term": "kdk",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "kdk",
           "heading": false
         },
         {
@@ -2699,11 +2699,11 @@
       "heading": false
     },
     {
-      "term": "mathbf widehat",
+      "term": "zeta mathbf",
       "heading": false
     },
     {
-      "term": "zeta mathbf",
+      "term": "mathbf widehat",
       "heading": false
     },
     {

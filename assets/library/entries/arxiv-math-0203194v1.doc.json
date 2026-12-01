@@ -1664,11 +1664,11 @@
           "heading": true
         },
         {
-          "term": "almost self-contained",
+          "term": "medskip",
           "heading": false
         },
         {
-          "term": "medskip",
+          "term": "almost self-contained",
           "heading": false
         },
         {
@@ -1752,11 +1752,11 @@
           "heading": false
         },
         {
-          "term": "open neighborhoods",
+          "term": "mathcal satisfies",
           "heading": false
         },
         {
-          "term": "mathcal satisfies",
+          "term": "open neighborhoods",
           "heading": false
         }
       ],
@@ -1880,11 +1880,11 @@
           "heading": true
         },
         {
-          "term": "kummer covering",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "kummer covering",
           "heading": false
         },
         {
@@ -1944,11 +1944,11 @@
           "heading": false
         },
         {
-          "term": "integrable connection",
+          "term": "omega mathrm",
           "heading": false
         },
         {
-          "term": "omega mathrm",
+          "term": "integrable connection",
           "heading": false
         }
       ],
@@ -2152,11 +2152,11 @@
           "heading": false
         },
         {
-          "term": "gamma biggl",
+          "term": "beta psi",
           "heading": false
         },
         {
-          "term": "beta psi",
+          "term": "gamma biggl",
           "heading": false
         },
         {
@@ -2208,11 +2208,11 @@
           "heading": false
         },
         {
-          "term": "pmod",
+          "term": "frac",
           "heading": false
         },
         {
-          "term": "frac",
+          "term": "pmod",
           "heading": false
         },
         {
@@ -2480,15 +2480,15 @@
           "heading": false
         },
         {
-          "term": "equation matheur",
-          "heading": false
-        },
-        {
           "term": "ovl bigr",
           "heading": false
         },
         {
           "term": "ring matheur",
+          "heading": false
+        },
+        {
+          "term": "equation matheur",
           "heading": false
         },
         {
@@ -2640,11 +2640,11 @@
           "heading": false
         },
         {
-          "term": "subset ovl",
+          "term": "prod bigl",
           "heading": false
         },
         {
-          "term": "prod bigl",
+          "term": "subset ovl",
           "heading": false
         },
         {
@@ -2680,7 +2680,7 @@
           "heading": false
         },
         {
-          "term": "picard-fuchs",
+          "term": "p-adic",
           "heading": false
         }
       ],
@@ -2827,11 +2827,11 @@
           "heading": false
         },
         {
-          "term": "resp moduli",
+          "term": "ast polarization",
           "heading": false
         },
         {
-          "term": "ast polarization",
+          "term": "resp moduli",
           "heading": false
         }
       ],
@@ -2967,15 +2967,15 @@
           "heading": false
         },
         {
+          "term": "rightarrow lambda",
+          "heading": false
+        },
+        {
           "term": "let ovl",
           "heading": false
         },
         {
           "term": "nil mathfrak",
-          "heading": false
-        },
-        {
-          "term": "rightarrow lambda",
           "heading": false
         }
       ],
@@ -4045,11 +4045,11 @@
           "heading": true
         },
         {
-          "term": "mathrm sing",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "mathrm sing",
           "heading": false
         },
         {
@@ -4457,8 +4457,8 @@
           "heading": true
         },
         {
-          "term": "local",
-          "heading": true
+          "term": "abst",
+          "heading": false
         }
       ],
       "extract": "\\label{sec::3} \\markboth{\\thechapter. $p$-ADIC ORBIFOLDS AND MONODROMY.} {\\thesection. LOCAL AND GLOBAL MONODROMY.} \\begin{abst} We briefly review and compare the theory of singularities of ordinary linear differential equations in the formal, complex and $p$-adic contexts. We then outline the Christol-Mebkhout theory of $p$-adic slopes of differential modules over annuli. There is a close relation with Galois",
@@ -4489,11 +4489,11 @@
           "heading": false
         },
         {
-          "term": "hat converge",
+          "term": "noindent bullet",
           "heading": false
         },
         {
-          "term": "noindent bullet",
+          "term": "hat converge",
           "heading": false
         },
         {
@@ -4541,11 +4541,11 @@
           "heading": false
         },
         {
-          "term": "greatest slope",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "greatest slope",
           "heading": false
         },
         {
@@ -4593,16 +4593,16 @@
           "heading": false
         },
         {
-          "term": "galois",
-          "heading": true
-        },
-        {
           "term": "end para",
           "heading": false
         },
         {
-          "term": "local monodromy",
+          "term": "galois",
           "heading": true
+        },
+        {
+          "term": "ell adic",
+          "heading": false
         }
       ],
       "extract": "\\label{sub::3.3} \\begin{para}\\label{para::3.3.1} The differential sub-$K$-algebra \\begin{equation*} \\mathcal{E}^{\\dag} = \\{\\text{bounded $K$-analytic functions on some } \\mathcal{C}(]1,r[)\\} \\end{equation*} of bounded functions in $\\mathcal{R}$ is actually a field. With the $p$-adic sup-norm, it is even a henselian field, with residue field $k((\\frac{1}{z}))$ (where $k$ stands for the residue field of $K$). Hence",
@@ -5381,12 +5381,12 @@
           "heading": false
         },
         {
-          "term": "triangle groups",
-          "heading": true
-        },
-        {
           "term": "ast mathfrak",
           "heading": false
+        },
+        {
+          "term": "triangle groups",
+          "heading": true
         },
         {
           "term": "amalgam mathfrak",
@@ -5733,7 +5733,7 @@
           "heading": false
         },
         {
-          "term": "lattices",
+          "term": "simplex",
           "heading": false
         }
       ],
@@ -6045,11 +6045,11 @@
           "heading": false
         },
         {
-          "term": "one-parameter subgroups",
+          "term": "van der",
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "one-parameter subgroups",
           "heading": false
         },
         {

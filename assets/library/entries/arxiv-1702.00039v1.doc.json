@@ -912,11 +912,11 @@
           "heading": true
         },
         {
-          "term": "honey",
+          "term": "tesselation",
           "heading": false
         },
         {
-          "term": "tesselation",
+          "term": "honey",
           "heading": false
         },
         {
@@ -964,7 +964,7 @@
           "heading": false
         },
         {
-          "term": "polytopes",
+          "term": "symmetric group",
           "heading": false
         }
       ],
@@ -996,11 +996,11 @@
           "heading": false
         },
         {
-          "term": "symmetry groups",
+          "term": "groups appear",
           "heading": false
         },
         {
-          "term": "groups appear",
+          "term": "symmetry groups",
           "heading": false
         },
         {
@@ -1095,11 +1095,11 @@
           "heading": false
         },
         {
-          "term": "self-dual element",
+          "term": "thkl",
           "heading": false
         },
         {
-          "term": "thkl",
+          "term": "self-dual element",
           "heading": false
         },
         {
@@ -1693,11 +1693,11 @@
           "heading": false
         },
         {
-          "term": "bsbsrs",
+          "term": "graded bimodule",
           "heading": false
         },
         {
-          "term": "graded bimodule",
+          "term": "bsbsrs",
           "heading": false
         },
         {
@@ -2136,11 +2136,11 @@
           "heading": false
         },
         {
-          "term": "child nodes",
+          "term": "bott-samelson bimodule",
           "heading": false
         },
         {
-          "term": "bott-samelson bimodule",
+          "term": "child nodes",
           "heading": false
         },
         {

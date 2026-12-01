@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "forward drift",
+          "term": "diﬀusion process",
           "heading": false
         },
         {
-          "term": "diﬀusion process",
+          "term": "forward drift",
           "heading": false
         },
         {
@@ -490,7 +490,7 @@
       "heading": false
     },
     {
-      "term": "markov diﬀusion",
+      "term": "smoluchowski-type diﬀusion",
       "heading": false
     }
   ],

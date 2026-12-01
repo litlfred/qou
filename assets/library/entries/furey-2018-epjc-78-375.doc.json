@@ -464,11 +464,11 @@
           "heading": true
         },
         {
-          "term": "wilberforce",
+          "term": "cambridge",
           "heading": false
         },
         {
-          "term": "cambridge",
+          "term": "wilberforce",
           "heading": false
         }
       ],
@@ -536,15 +536,15 @@
           "heading": false
         },
         {
+          "term": "breaks down",
+          "heading": false
+        },
+        {
           "term": "alge braic",
           "heading": false
         },
         {
           "term": "standard model",
-          "heading": false
-        },
-        {
-          "term": "breaks down",
           "heading": false
         },
         {
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "minimal left",
+          "term": "multiplication rules",
           "heading": false
         },
         {
-          "term": "multiplication rules",
+          "term": "minimal left",
           "heading": false
         },
         {
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "transitions",
+          "term": "faithful representation",
           "heading": false
         },
         {
-          "term": "faithful representation",
+          "term": "transitions",
           "heading": false
         },
         {
@@ -1230,7 +1230,7 @@
           "heading": false
         },
         {
-          "term": "ticle",
+          "term": "fragments",
           "heading": false
         }
       ],

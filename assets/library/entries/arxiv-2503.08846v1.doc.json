@@ -755,11 +755,11 @@
           "heading": false
         },
         {
-          "term": "net zero",
+          "term": "wilson lines",
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "net zero",
           "heading": false
         }
       ],
@@ -1376,15 +1376,15 @@
       "heading": true
     },
     {
-      "term": "bipartite entanglement",
-      "heading": false
-    },
-    {
       "term": "diagrammatic states",
       "heading": false
     },
     {
       "term": "tqft hilbert",
+      "heading": false
+    },
+    {
+      "term": "bipartite entanglement",
       "heading": false
     },
     {

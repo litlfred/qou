@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "knot complements",
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "electric charge",
           "heading": false
         },
         {
@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "branching",
+          "term": "piergallini",
           "heading": false
         },
         {
-          "term": "piergallini",
+          "term": "branching",
           "heading": false
         }
       ],
@@ -582,12 +582,12 @@
           "heading": false
         },
         {
-          "term": "embedded cork",
-          "heading": false
-        },
-        {
           "term": "spacetime",
           "heading": true
+        },
+        {
+          "term": "embedded cork",
+          "heading": false
         },
         {
           "term": "spacetime event",
@@ -990,15 +990,15 @@
           "heading": false
         },
         {
+          "term": "magnetic charge",
+          "heading": false
+        },
+        {
           "term": "magnetic monopole",
           "heading": false
         },
         {
           "term": "branched covering",
-          "heading": false
-        },
-        {
-          "term": "frame bundle",
           "heading": false
         }
       ],
@@ -1262,7 +1262,7 @@
           "heading": false
         },
         {
-          "term": "torus bundles",
+          "term": "global symmetry",
           "heading": false
         }
       ],
@@ -1372,8 +1372,8 @@
       "heading": false
     },
     {
-      "term": "torus bundle",
-      "heading": true
+      "term": "corresponding manifold",
+      "heading": false
     }
   ],
   "pageLabels": [

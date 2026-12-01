@@ -506,7 +506,7 @@
           "heading": false
         },
         {
-          "term": "chain",
+          "term": "interval",
           "heading": false
         }
       ],
@@ -1262,16 +1262,16 @@
           "heading": false
         },
         {
-          "term": "trees",
-          "heading": true
+          "term": "mathop mathrm",
+          "heading": false
         },
         {
           "term": "permutation zeta",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
-          "heading": false
+          "term": "trees",
+          "heading": true
         },
         {
           "term": "mathrm supp",

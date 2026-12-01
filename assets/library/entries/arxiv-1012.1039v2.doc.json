@@ -338,11 +338,11 @@
           "heading": false
         },
         {
-          "term": "singular simplex",
+          "term": "thinspace delta",
           "heading": false
         },
         {
-          "term": "thinspace delta",
+          "term": "singular simplex",
           "heading": false
         }
       ],
@@ -414,10 +414,6 @@
           "heading": false
         },
         {
-          "term": "singular chain",
-          "heading": false
-        },
-        {
           "term": "chain homotopy",
           "heading": false
         },
@@ -439,6 +435,10 @@
         },
         {
           "term": "same piece",
+          "heading": false
+        },
+        {
+          "term": "injectivity radius",
           "heading": false
         }
       ],
@@ -474,12 +474,12 @@
           "heading": false
         },
         {
-          "term": "coning",
-          "heading": false
-        },
-        {
           "term": "symmetrization",
           "heading": true
+        },
+        {
+          "term": "coning",
+          "heading": false
         },
         {
           "term": "sign",
@@ -604,11 +604,11 @@
       "heading": false
     },
     {
-      "term": "whose simplicial",
+      "term": "singular homology",
       "heading": false
     },
     {
-      "term": "singular homology",
+      "term": "whose simplicial",
       "heading": false
     },
     {

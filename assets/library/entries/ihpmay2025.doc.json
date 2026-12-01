@@ -654,11 +654,11 @@
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "kleinian group",
           "heading": false
         },
         {
-          "term": "kleinian group",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "fellow traveller",
+          "term": "orientation-preserving homeomorphism",
           "heading": false
         },
         {
-          "term": "orientation-preserving homeomorphism",
+          "term": "fellow traveller",
           "heading": false
         }
       ],
@@ -1137,11 +1137,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "γ-invariant measurable",
+          "term": "compressible boundary",
           "heading": false
         },
         {
-          "term": "compressible boundary",
+          "term": "γ-invariant measurable",
           "heading": false
         },
         {

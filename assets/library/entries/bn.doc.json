@@ -557,11 +557,11 @@
           "heading": true
         },
         {
-          "term": "arithmetic lattice",
+          "term": "sp2g",
           "heading": false
         },
         {
-          "term": "sp2g",
+          "term": "arithmetic lattice",
           "heading": false
         },
         {
@@ -917,20 +917,16 @@
       "heading": true
     },
     {
-      "term": "period map",
-      "heading": true
-    },
-    {
       "term": "complex teichm",
       "heading": false
     },
     {
-      "term": "uller curves",
+      "term": "period map",
       "heading": true
     },
     {
-      "term": "uller space",
-      "heading": false
+      "term": "uller curves",
+      "heading": true
     },
     {
       "term": "reﬂection group",
@@ -938,6 +934,10 @@
     },
     {
       "term": "mapping-class group",
+      "heading": false
+    },
+    {
+      "term": "uller space",
       "heading": false
     },
     {

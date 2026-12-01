@@ -153,11 +153,11 @@
           "heading": false
         },
         {
-          "term": "convex rational",
+          "term": "lower bounds",
           "heading": false
         },
         {
-          "term": "lower bounds",
+          "term": "convex rational",
           "heading": false
         }
       ],
@@ -359,7 +359,7 @@
       "heading": false
     },
     {
-      "term": "rational polytope",
+      "term": "mathbb alpha",
       "heading": false
     },
     {

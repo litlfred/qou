@@ -1231,19 +1231,19 @@
           "heading": false
         },
         {
-          "term": "contact",
-          "heading": false
-        },
-        {
           "term": "points",
           "heading": false
         },
         {
-          "term": "intersection",
+          "term": "contact",
           "heading": false
         },
         {
           "term": "matrix",
+          "heading": false
+        },
+        {
+          "term": "intersection",
           "heading": false
         },
         {
@@ -1403,11 +1403,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "undergoes transformation",
+          "term": "analytic outside",
           "heading": false
         },
         {
-          "term": "analytic outside",
+          "term": "undergoes transformation",
           "heading": false
         },
         {
@@ -1587,11 +1587,11 @@
           "heading": false
         },
         {
-          "term": "prope",
+          "term": "secured",
           "heading": false
         },
         {
-          "term": "secured",
+          "term": "denom",
           "heading": false
         }
       ],
@@ -1971,11 +1971,11 @@
           "heading": false
         },
         {
-          "term": "equivalence",
+          "term": "required",
           "heading": false
         },
         {
-          "term": "required",
+          "term": "equivalence",
           "heading": false
         }
       ],
@@ -2231,11 +2231,11 @@
           "heading": false
         },
         {
-          "term": "parallel",
+          "term": "half",
           "heading": false
         },
         {
-          "term": "half",
+          "term": "parallel",
           "heading": false
         },
         {
@@ -2379,11 +2379,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "homologous points",
+          "term": "logg",
           "heading": false
         },
         {
-          "term": "logg",
+          "term": "homologous points",
           "heading": false
         },
         {
@@ -2653,11 +2653,11 @@
       "heading": false
     },
     {
-      "term": "matrices analytic",
+      "term": "sat",
       "heading": false
     },
     {
-      "term": "sat",
+      "term": "matrices analytic",
       "heading": false
     },
     {

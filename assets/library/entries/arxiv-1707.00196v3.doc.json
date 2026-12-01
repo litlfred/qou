@@ -230,11 +230,11 @@
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "thoma parameters",
           "heading": false
         },
         {
-          "term": "thoma parameters",
+          "term": "yang-baxter equation",
           "heading": false
         },
         {
@@ -310,11 +310,11 @@
           "heading": true
         },
         {
-          "term": "extremal character",
+          "term": "thoma parameters",
           "heading": false
         },
         {
-          "term": "thoma parameters",
+          "term": "extremal character",
           "heading": false
         },
         {
@@ -326,12 +326,12 @@
           "heading": false
         },
         {
-          "term": "r-matrices",
-          "heading": false
-        },
-        {
           "term": "extremality",
           "heading": true
+        },
+        {
+          "term": "r-matrices",
+          "heading": false
         },
         {
           "term": "n-cycle",
@@ -489,11 +489,11 @@
           "heading": false
         },
         {
-          "term": "yang-baxter characters",
+          "term": "dimensions dαi",
           "heading": false
         },
         {
-          "term": "dimensions dαi",
+          "term": "yang-baxter characters",
           "heading": false
         }
       ],
@@ -533,11 +533,11 @@
           "heading": true
         },
         {
-          "term": "abelian semigroup",
+          "term": "λ-operation",
           "heading": false
         },
         {
-          "term": "λ-operation",
+          "term": "abelian semigroup",
           "heading": false
         },
         {

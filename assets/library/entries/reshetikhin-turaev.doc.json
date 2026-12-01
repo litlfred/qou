@@ -290,11 +290,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "graphs",
+          "term": "fontanka",
           "heading": false
         },
         {
-          "term": "fontanka",
+          "term": "graphs",
           "heading": false
         },
         {
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "white side",
+          "term": "final base",
           "heading": false
         },
         {
-          "term": "final base",
+          "term": "white side",
           "heading": false
         }
       ],
@@ -617,11 +617,11 @@
           "heading": false
         },
         {
-          "term": "graphs derived",
+          "term": "fix bases",
           "heading": false
         },
         {
-          "term": "fix bases",
+          "term": "graphs derived",
           "heading": false
         }
       ],
@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "directed ribbon",
+          "term": "coloured framed",
           "heading": false
         },
         {
-          "term": "coloured framed",
+          "term": "directed ribbon",
           "heading": false
         },
         {
@@ -930,11 +930,11 @@
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "lie groups",
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "yang-baxter equation",
           "heading": false
         }
       ],

@@ -674,7 +674,7 @@
           "heading": false
         },
         {
-          "term": "boundary conditions",
+          "term": "wheeler-dewitt equation",
           "heading": false
         }
       ],
@@ -1005,7 +1005,7 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "chern-simons action",
           "heading": false
         }
       ],
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "jones polynomial",
           "heading": false
         },
         {

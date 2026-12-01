@@ -892,11 +892,11 @@
           "heading": false
         },
         {
-          "term": "coordinate ring",
+          "term": "work addresses",
           "heading": false
         },
         {
-          "term": "work addresses",
+          "term": "coordinate ring",
           "heading": false
         }
       ],
@@ -1200,11 +1200,11 @@
           "heading": false
         },
         {
-          "term": "seed mathcal",
+          "term": "lambda ast",
           "heading": false
         },
         {
-          "term": "lambda ast",
+          "term": "seed mathcal",
           "heading": false
         },
         {
@@ -1216,15 +1216,15 @@
           "heading": false
         },
         {
-          "term": "defined seed",
-          "heading": false
-        },
-        {
           "term": "ast begin",
           "heading": false
         },
         {
-          "term": "cluster ensemble",
+          "term": "defined seed",
+          "heading": false
+        },
+        {
+          "term": "mathcal coordinates",
           "heading": false
         }
       ],
@@ -1260,11 +1260,11 @@
           "heading": false
         },
         {
-          "term": "prod prec",
+          "term": "frac ell",
           "heading": false
         },
         {
-          "term": "frac ell",
+          "term": "prod prec",
           "heading": false
         },
         {
@@ -1304,11 +1304,11 @@
           "heading": false
         },
         {
-          "term": "lifttog",
+          "term": "cref rem",
           "heading": false
         },
         {
-          "term": "cref rem",
+          "term": "lifttog",
           "heading": false
         },
         {
@@ -1424,11 +1424,11 @@
           "heading": false
         },
         {
-          "term": "item facemap",
+          "term": "cref def",
           "heading": false
         },
         {
-          "term": "cref def",
+          "term": "item facemap",
           "heading": false
         },
         {
@@ -1620,7 +1620,7 @@
           "heading": false
         },
         {
-          "term": "smaller mutations",
+          "term": "darkgray",
           "heading": false
         }
       ],
@@ -1752,7 +1752,7 @@
           "heading": false
         },
         {
-          "term": "seeds",
+          "term": "muflip",
           "heading": false
         }
       ],

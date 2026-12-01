@@ -187,11 +187,11 @@
           "heading": false
         },
         {
-          "term": "poisson summation",
+          "term": "hyperbolic knot",
           "heading": false
         },
         {
-          "term": "hyperbolic knot",
+          "term": "poisson summation",
           "heading": false
         },
         {
@@ -323,6 +323,10 @@
           "heading": true
         },
         {
+          "term": "ncc",
+          "heading": false
+        },
+        {
           "term": "nct",
           "heading": false
         },
@@ -331,19 +335,15 @@
           "heading": false
         },
         {
-          "term": "kashaev invariant",
-          "heading": false
-        },
-        {
           "term": "k2z",
           "heading": false
         },
         {
-          "term": "generalize proposition",
+          "term": "kashaev invariant",
           "heading": false
         },
         {
-          "term": "ˇˇˇ",
+          "term": "generalize proposition",
           "heading": false
         }
       ],
@@ -371,11 +371,11 @@
           "heading": false
         },
         {
-          "term": "critical point",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "critical point",
           "heading": false
         },
         {

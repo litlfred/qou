@@ -465,11 +465,11 @@
           "heading": false
         },
         {
-          "term": "mass lattice",
+          "term": "meson masses",
           "heading": false
         },
         {
-          "term": "meson masses",
+          "term": "mass lattice",
           "heading": false
         },
         {
@@ -531,6 +531,10 @@
       "heading": true
     },
     {
+      "term": "physical mass",
+      "heading": false
+    },
+    {
       "term": "physical masses",
       "heading": false
     },
@@ -540,10 +544,6 @@
     },
     {
       "term": "mass diﬀerence",
-      "heading": false
-    },
-    {
-      "term": "quark masses",
       "heading": false
     }
   ],

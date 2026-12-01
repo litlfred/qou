@@ -750,7 +750,7 @@
           "heading": false
         },
         {
-          "term": "reconstructrep",
+          "term": "ref thm",
           "heading": false
         }
       ],
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "emph ordered",
+          "term": "captionsetup width",
           "heading": false
         },
         {
-          "term": "captionsetup width",
+          "term": "emph ordered",
           "heading": false
         },
         {
@@ -1013,7 +1013,7 @@
           "heading": false
         },
         {
-          "term": "ordering",
+          "term": "identification",
           "heading": false
         }
       ],
@@ -1649,7 +1649,7 @@
           "heading": false
         },
         {
-          "term": "torus boundary",
+          "term": "align end",
           "heading": false
         }
       ],
@@ -1913,11 +1913,11 @@
           "heading": false
         },
         {
-          "term": "long edges",
+          "term": "unique cochain",
           "heading": false
         },
         {
-          "term": "unique cochain",
+          "term": "long edges",
           "heading": false
         }
       ],
@@ -2081,11 +2081,11 @@
           "heading": false
         },
         {
-          "term": "generic pgl",
+          "term": "εv0v1v",
           "heading": false
         },
         {
-          "term": "εv0v1v",
+          "term": "generic pgl",
           "heading": false
         },
         {

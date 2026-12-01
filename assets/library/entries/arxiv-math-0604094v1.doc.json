@@ -170,11 +170,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "hyperbolic volume",
           "heading": false
         },
         {
-          "term": "hyperbolic volume",
+          "term": "dilogarithm function",
           "heading": false
         },
         {
@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "dilogarithm function",
+          "term": "quantum dilogarithm",
           "heading": true
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "dilogarithm function",
           "heading": true
         },
         {
@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "eqref pentagon",
+          "term": "mathcal prime",
           "heading": false
         }
       ],
@@ -292,11 +292,11 @@
           "heading": false
         },
         {
-          "term": "eqref consistency",
+          "term": "mathcal right",
           "heading": false
         },
         {
-          "term": "mathcal right",
+          "term": "eqref consistency",
           "heading": false
         }
       ],
@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "quantum dilogarithm",
           "heading": false
         }
       ],

@@ -514,7 +514,7 @@
           "heading": false
         },
         {
-          "term": "name",
+          "term": "surgery",
           "heading": false
         }
       ],
@@ -670,11 +670,11 @@
           "heading": false
         },
         {
-          "term": "ures",
+          "term": "ays",
           "heading": false
         },
         {
-          "term": "ays",
+          "term": "ures",
           "heading": false
         }
       ],
@@ -694,11 +694,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "joins",
+          "term": "fuω",
           "heading": false
         },
         {
-          "term": "fuω",
+          "term": "joins",
           "heading": false
         },
         {
@@ -718,7 +718,7 @@
           "heading": false
         },
         {
-          "term": "figure",
+          "term": "fiber",
           "heading": false
         }
       ],
@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "crossing",
+          "term": "meets",
           "heading": false
         },
         {
-          "term": "meets",
+          "term": "crossing",
           "heading": false
         }
       ],
@@ -1210,7 +1210,7 @@
           "heading": false
         },
         {
-          "term": "backward",
+          "term": "non-standard",
           "heading": false
         }
       ],
@@ -1933,11 +1933,11 @@
           "heading": false
         },
         {
-          "term": "backward",
+          "term": "nsf-singularity",
           "heading": false
         },
         {
-          "term": "nsf-singularity",
+          "term": "backward",
           "heading": false
         },
         {
@@ -1973,11 +1973,11 @@
           "heading": false
         },
         {
-          "term": "block",
+          "term": "digons",
           "heading": false
         },
         {
-          "term": "digons",
+          "term": "block",
           "heading": false
         },
         {
@@ -2285,7 +2285,7 @@
           "heading": false
         },
         {
-          "term": "clemens",
+          "term": "utah",
           "heading": false
         }
       ],
@@ -2422,11 +2422,11 @@
       "heading": false
     },
     {
-      "term": "parallel digon",
+      "term": "joan birman",
       "heading": false
     },
     {
-      "term": "joan birman",
+      "term": "parallel digon",
       "heading": false
     },
     {

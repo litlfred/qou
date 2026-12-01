@@ -1201,12 +1201,12 @@
           "heading": false
         },
         {
-          "term": "χpt",
-          "heading": false
-        },
-        {
           "term": "proton",
           "heading": true
+        },
+        {
+          "term": "χpt",
+          "heading": false
         }
       ],
       "extract": "We start the discussion of the cross section integrals with the one over the transverse cross section, ΣT(Q2), which is speciﬁed in (22). The value at the origin is relevant for the sum of the electric and magnetic po- larizabilities, ΣT (0) = αE + βM. Since the longitu- dinal cross section vanishes at Q2 = 0, the function Σ2(Q2) = ΣT (Q2) + ΣL 2 (Q2) takes the same value there. In fact, ﬁgure 4 shows that Σ2(Q2) is",
@@ -2005,7 +2005,7 @@
           "heading": false
         },
         {
-          "term": "parallel",
+          "term": "decomposition",
           "heading": false
         }
       ],

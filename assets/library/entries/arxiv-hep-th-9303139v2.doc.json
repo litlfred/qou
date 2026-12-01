@@ -730,12 +730,12 @@
           "heading": false
         },
         {
-          "term": "kontsevich model",
-          "heading": true
-        },
-        {
           "term": "lambda otimes",
           "heading": false
+        },
+        {
+          "term": "kontsevich model",
+          "heading": true
         },
         {
           "term": "cal bar",
@@ -1683,11 +1683,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich models",
+          "term": "integrable hierarchies",
           "heading": false
         },
         {
-          "term": "integrable hierarchies",
+          "term": "kontsevich models",
           "heading": false
         },
         {

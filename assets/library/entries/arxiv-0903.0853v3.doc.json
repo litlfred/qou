@@ -2082,7 +2082,7 @@
           "heading": false
         },
         {
-          "term": "non integral",
+          "term": "pure modules",
           "heading": false
         }
       ],
@@ -2553,11 +2553,11 @@
           "heading": false
         },
         {
-          "term": "fibre functor",
+          "term": "sigma gamma",
           "heading": false
         },
         {
-          "term": "sigma gamma",
+          "term": "fibre functor",
           "heading": false
         },
         {
@@ -2908,11 +2908,11 @@
           "heading": false
         },
         {
-          "term": "qgevreylevels",
+          "term": "simeq oplus",
           "heading": false
         },
         {
-          "term": "simeq oplus",
+          "term": "qgevreylevels",
           "heading": false
         },
         {
@@ -3882,11 +3882,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "divisor lambda",
+          "term": "mathbb lambda",
           "heading": false
         },
         {
-          "term": "mathbb lambda",
+          "term": "divisor lambda",
           "heading": false
         },
         {
@@ -4708,11 +4708,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "tshakaloff",
           "heading": false
         },
         {
-          "term": "tshakaloff",
+          "term": "stokes phenomenon",
           "heading": false
         },
         {
@@ -5268,11 +5268,11 @@
           "heading": false
         },
         {
-          "term": "recurrence",
+          "term": "ramanujan",
           "heading": false
         },
         {
-          "term": "ramanujan",
+          "term": "recurrence",
           "heading": false
         },
         {
@@ -5362,12 +5362,12 @@
           "heading": true
         },
         {
-          "term": "eiπ",
-          "heading": false
-        },
-        {
           "term": "cocycles",
           "heading": true
+        },
+        {
+          "term": "eiπ",
+          "heading": false
         },
         {
           "term": "theta functions",

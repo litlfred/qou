@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "ccc left",
+          "term": "aligned text",
           "heading": false
         },
         {
-          "term": "aligned text",
+          "term": "ccc left",
           "heading": false
         }
       ],
@@ -374,19 +374,19 @@
           "heading": false
         },
         {
-          "term": "skew",
-          "heading": true
-        },
-        {
           "term": "bar exp",
           "heading": false
         },
         {
-          "term": "skew schur",
-          "heading": false
+          "term": "skew",
+          "heading": true
         },
         {
           "term": "cauchy identity",
+          "heading": false
+        },
+        {
+          "term": "skew schur",
           "heading": false
         },
         {
@@ -774,11 +774,11 @@
           "heading": false
         },
         {
-          "term": "amusing",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "amusing",
           "heading": false
         }
       ],

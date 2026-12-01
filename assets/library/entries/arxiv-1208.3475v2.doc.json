@@ -344,8 +344,8 @@
           "heading": false
         },
         {
-          "term": "transition",
-          "heading": true
+          "term": "unfolded level",
+          "heading": false
         }
       ],
       "extract": "[]{#se:AtitDs label=\"se:AtitDs\"} Previously it was seen that in the high temperature deconfining phase of $SU(2)$ Yang-Mills theory there is a transition in the staggered Dirac spectrum from localized low modes to delocalized modes higher up in the spectrum [@Kovacs:2010wx]. The question we ask here is whether such a transition also occurs in real QCD with light dynamical quarks. This is a non-trivial question since",
@@ -612,11 +612,11 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "spacing statistics",
           "heading": false
         },
         {
-          "term": "spacing statistics",
+          "term": "lattice spacing",
           "heading": false
         },
         {

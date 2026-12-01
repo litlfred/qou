@@ -859,11 +859,11 @@
           "heading": false
         },
         {
-          "term": "cor gradientcoarseconsequence",
+          "term": "nabla rangle",
           "heading": false
         },
         {
-          "term": "nabla rangle",
+          "term": "cor gradientcoarseconsequence",
           "heading": false
         }
       ],
@@ -949,11 +949,11 @@
       "heading": false
     },
     {
-      "term": "eta vert",
+      "term": "vert langle",
       "heading": false
     },
     {
-      "term": "vert langle",
+      "term": "eta vert",
       "heading": false
     },
     {

@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "label eqn",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "label eqn",
           "heading": false
         },
         {
@@ -661,11 +661,11 @@
           "heading": true
         },
         {
-          "term": "hbar psi",
+          "term": "otimes hbar",
           "heading": false
         },
         {
-          "term": "otimes hbar",
+          "term": "hbar psi",
           "heading": false
         },
         {

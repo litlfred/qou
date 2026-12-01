@@ -614,19 +614,19 @@
           "heading": true
         },
         {
-          "term": "eqns sum",
-          "heading": false
-        },
-        {
           "term": "cusp equations",
           "heading": false
         },
         {
-          "term": "thurston gluing",
+          "term": "eqns sum",
           "heading": false
         },
         {
           "term": "label log",
+          "heading": false
+        },
+        {
+          "term": "thurston gluing",
           "heading": false
         },
         {
@@ -1146,11 +1146,11 @@
           "heading": false
         },
         {
-          "term": "normal surface",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "normal surface",
           "heading": false
         },
         {
@@ -1386,11 +1386,11 @@
           "heading": false
         },
         {
-          "term": "embedded generalised",
+          "term": "surface tilde",
           "heading": false
         },
         {
-          "term": "surface tilde",
+          "term": "embedded generalised",
           "heading": false
         },
         {
@@ -1893,7 +1893,7 @@
           "heading": false
         },
         {
-          "term": "atz",
+          "term": "formal angle",
           "heading": false
         }
       ],
@@ -2012,11 +2012,11 @@
       "heading": false
     },
     {
-      "term": "quadrilateral normal",
+      "term": "closed normal",
       "heading": false
     },
     {
-      "term": "closed normal",
+      "term": "quadrilateral normal",
       "heading": false
     },
     {

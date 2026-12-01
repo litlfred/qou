@@ -548,12 +548,12 @@
           "heading": false
         },
         {
-          "term": "partition function",
-          "heading": true
-        },
-        {
           "term": "factorization eqref",
           "heading": false
+        },
+        {
+          "term": "partition function",
+          "heading": true
         },
         {
           "term": "begin itemize",
@@ -1130,12 +1130,12 @@
           "heading": false
         },
         {
-          "term": "taylor series",
-          "heading": true
-        },
-        {
           "term": "end subequations",
           "heading": false
+        },
+        {
+          "term": "taylor series",
+          "heading": true
         },
         {
           "term": "begin align",

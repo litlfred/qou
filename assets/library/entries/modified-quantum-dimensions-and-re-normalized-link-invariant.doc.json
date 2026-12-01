@@ -504,12 +504,12 @@
       "heading": false
     },
     {
-      "term": "ribbon graphs",
-      "heading": true
-    },
-    {
       "term": "ambidextrous elements",
       "heading": false
+    },
+    {
+      "term": "ribbon graphs",
+      "heading": true
     },
     {
       "term": "ribbon functor",
@@ -520,7 +520,7 @@
       "heading": false
     },
     {
-      "term": "usual ribbon",
+      "term": "bertrand patureau-mirand",
       "heading": false
     }
   ],

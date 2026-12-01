@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "loop",
+          "term": "dim",
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "loop",
           "heading": false
         },
         {
@@ -348,11 +348,11 @@
           "heading": false
         },
         {
-          "term": "ine",
+          "term": "sign",
           "heading": false
         },
         {
-          "term": "sign",
+          "term": "ine",
           "heading": false
         }
       ],
@@ -1076,7 +1076,7 @@
           "heading": false
         },
         {
-          "term": "walker",
+          "term": "freed",
           "heading": false
         },
         {
@@ -1084,7 +1084,7 @@
           "heading": false
         },
         {
-          "term": "freed",
+          "term": "walker",
           "heading": false
         },
         {

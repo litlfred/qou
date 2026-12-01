@@ -314,11 +314,11 @@
           "heading": false
         },
         {
-          "term": "homomorphism",
+          "term": "letter",
           "heading": false
         },
         {
-          "term": "letter",
+          "term": "homomorphism",
           "heading": false
         },
         {
@@ -562,7 +562,7 @@
           "heading": false
         },
         {
-          "term": "aqs rightarrow",
+          "term": "qqs rightarrow",
           "heading": false
         }
       ],

@@ -1154,12 +1154,12 @@
           "heading": false
         },
         {
-          "term": "pinched limit",
-          "heading": true
-        },
-        {
           "term": "modb text",
           "heading": false
+        },
+        {
+          "term": "pinched limit",
+          "heading": true
         },
         {
           "term": "modb equiv",

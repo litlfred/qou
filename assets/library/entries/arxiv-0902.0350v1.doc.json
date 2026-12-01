@@ -232,11 +232,11 @@
           "heading": false
         },
         {
-          "term": "blueprint",
+          "term": "reviewing",
           "heading": false
         },
         {
-          "term": "reviewing",
+          "term": "blueprint",
           "heading": false
         }
       ],
@@ -571,19 +571,19 @@
           "heading": false
         },
         {
-          "term": "graph system",
-          "heading": false
-        },
-        {
           "term": "cite hales",
           "heading": false
         },
         {
-          "term": "potential counterexample",
+          "term": "graph system",
           "heading": false
         },
         {
           "term": "linear programming",
+          "heading": false
+        },
+        {
+          "term": "potential counterexample",
           "heading": false
         },
         {
@@ -642,11 +642,11 @@
           "heading": false
         },
         {
-          "term": "cite hales",
+          "term": "w-u",
           "heading": false
         },
         {
-          "term": "w-u",
+          "term": "cite hales",
           "heading": false
         },
         {

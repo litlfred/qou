@@ -508,12 +508,12 @@
           "heading": false
         },
         {
-          "term": "bootstrap",
-          "heading": true
-        },
-        {
           "term": "primaries",
           "heading": false
+        },
+        {
+          "term": "bootstrap",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:2} The goal of this section is to define a statistical theory that models compact irrational CFT$_2$'s with a pure Einstein gravity dual at large central charge $c$ \\cite{Hartman:2014oaa}. Such CFT$_2$'s have no extended chiral algebra beyond Virasoro symmetry, so we will organize the spectrum of $(L_0,\\bar L_0)$ into Virasoro primaries and descendants. The descendant states are fixed by symmetry, so they",
@@ -696,15 +696,15 @@
           "heading": false
         },
         {
-          "term": "spectral form",
-          "heading": false
-        },
-        {
           "term": "ngj",
           "heading": false
         },
         {
           "term": "constraints imposed",
+          "heading": false
+        },
+        {
+          "term": "diubaldo",
           "heading": false
         }
       ],
@@ -1276,11 +1276,11 @@
           "heading": false
         },
         {
-          "term": "dyck surface",
+          "term": "thick",
           "heading": false
         },
         {
-          "term": "thick",
+          "term": "dyck surface",
           "heading": false
         },
         {
@@ -1676,12 +1676,12 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "group orbit",
           "heading": false
         },
         {
-          "term": "group orbit",
-          "heading": false
+          "term": "acting",
+          "heading": true
         }
       ],
       "extract": "Groups acting on trees The motivation for studying Bass-Serre theory is that the fundamental groups gen- erated by the gravitational machine are described using amalgamated products and HNN extensions. In this setting, the machine provides a graph of groups, and our goal is to reconstruct the associated group from this graph. We also want to build a tree on which this group acts. The passage from a graph of groups",

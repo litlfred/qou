@@ -564,12 +564,12 @@
           "heading": false
         },
         {
-          "term": "lorentz transformations",
-          "heading": false
-        },
-        {
           "term": "spacetime",
           "heading": true
+        },
+        {
+          "term": "lorentz transformations",
+          "heading": false
         },
         {
           "term": "minkowski space",

@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "mrm fin",
+          "term": "bsym xar",
           "heading": false
         },
         {
-          "term": "bsym xar",
+          "term": "mrm fin",
           "heading": false
         },
         {
@@ -497,11 +497,11 @@
           "heading": false
         },
         {
-          "term": "local cohomology",
+          "term": "flatness",
           "heading": false
         },
         {
-          "term": "flatness",
+          "term": "local cohomology",
           "heading": false
         },
         {
@@ -547,11 +547,11 @@
       "heading": false
     },
     {
-      "term": "opn tor",
+      "term": "cong mrm",
       "heading": false
     },
     {
-      "term": "cong mrm",
+      "term": "opn tor",
       "heading": false
     },
     {

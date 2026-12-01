@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "rex graph",
+          "term": "eqref misomstd",
           "heading": false
         },
         {
-          "term": "eqref misomstd",
+          "term": "rex graph",
           "heading": false
         },
         {
@@ -1964,11 +1964,11 @@
           "heading": false
         },
         {
-          "term": "mixed graph",
+          "term": "kar",
           "heading": false
         },
         {
-          "term": "kar",
+          "term": "mixed graph",
           "heading": false
         },
         {
@@ -2016,11 +2016,11 @@
           "heading": false
         },
         {
-          "term": "valent vertices",
+          "term": "eqref dot2m",
           "heading": false
         },
         {
-          "term": "eqref dot2m",
+          "term": "valent vertices",
           "heading": false
         },
         {
@@ -2332,11 +2332,11 @@
           "heading": false
         },
         {
-          "term": "valent vertices",
+          "term": "hom spaces",
           "heading": false
         },
         {
-          "term": "hom spaces",
+          "term": "valent vertices",
           "heading": false
         },
         {
@@ -2606,12 +2606,12 @@
       "heading": false
     },
     {
-      "term": "soergel graph",
-      "heading": true
-    },
-    {
       "term": "soergel cite",
       "heading": false
+    },
+    {
+      "term": "soergel graph",
+      "heading": true
     },
     {
       "term": "indecomposable soergel",
@@ -2626,11 +2626,11 @@
       "heading": false
     },
     {
-      "term": "soergel categorification",
+      "term": "bbbk end",
       "heading": false
     },
     {
-      "term": "bbbk end",
+      "term": "soergel categorification",
       "heading": false
     },
     {

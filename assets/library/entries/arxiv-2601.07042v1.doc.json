@@ -277,11 +277,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathrm kal",
+          "term": "mathrm isoc",
           "heading": false
         },
         {
-          "term": "mathrm isoc",
+          "term": "mathrm kal",
           "heading": false
         },
         {
@@ -297,7 +297,7 @@
           "heading": false
         },
         {
-          "term": "gerbe mathcal",
+          "term": "mathcal mathop",
           "heading": false
         },
         {
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "nsf grant",
+          "term": "rigisocf",
           "heading": false
         },
         {
-          "term": "rigisocf",
+          "term": "nsf grant",
           "heading": false
         }
       ],
@@ -485,11 +485,11 @@
           "heading": false
         },
         {
-          "term": "arrow text",
+          "term": "tannakian categories",
           "heading": false
         },
         {
-          "term": "tannakian categories",
+          "term": "arrow text",
           "heading": false
         }
       ],
@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "mathfrak semilinear",
+          "term": "prod gamma",
           "heading": false
         },
         {
-          "term": "prod gamma",
+          "term": "mathfrak semilinear",
           "heading": false
         },
         {
@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "gamma semilinear",
+          "term": "circ gamma",
           "heading": false
         },
         {
-          "term": "circ gamma",
+          "term": "gamma tau",
           "heading": false
         }
       ],
@@ -609,11 +609,11 @@
           "heading": false
         },
         {
-          "term": "otimes tilde",
+          "term": "gamma sigma",
           "heading": false
         },
         {
-          "term": "gamma sigma",
+          "term": "otimes tilde",
           "heading": false
         },
         {
@@ -677,12 +677,12 @@
           "heading": false
         },
         {
-          "term": "transition maps",
-          "heading": true
-        },
-        {
           "term": "otimes mathfrak",
           "heading": false
+        },
+        {
+          "term": "transition maps",
+          "heading": true
         }
       ],
       "extract": "Consider a tower of finite Galois extensions $K/E/F$. Fix an anti-uniformizer $\\varpi_E$ of $E$. Let $K' \\subset K$ be the maximal unramified extension of $E$. Then $K/K'$ is totally ramified and we have our fixed anti-uniformizer $\\varpi_K$ such that $N_{K/K'}(\\varpi_K)=\\varpi_E$. We define a transition functor $p_{K/E}: R\\mathcal{I}_{E/F, s} \\to R\\mathcal{I}_{K/F, s}$ defined according to our choices of",
@@ -816,11 +816,11 @@
           "heading": false
         },
         {
-          "term": "mathrm kal",
+          "term": "text isoc",
           "heading": false
         },
         {
-          "term": "text isoc",
+          "term": "mathrm kal",
           "heading": false
         },
         {
@@ -832,7 +832,7 @@
           "heading": false
         },
         {
-          "term": "kal times",
+          "term": "mathcal mathop",
           "heading": false
         },
         {
@@ -840,7 +840,7 @@
           "heading": false
         },
         {
-          "term": "mathcal mathop",
+          "term": "kal times",
           "heading": false
         }
       ],
@@ -1058,11 +1058,11 @@
       "heading": false
     },
     {
-      "term": "mathrm kal",
+      "term": "sigma otimes",
       "heading": false
     },
     {
-      "term": "sigma otimes",
+      "term": "mathrm kal",
       "heading": false
     },
     {

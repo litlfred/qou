@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "non-commutative spaces",
+          "term": "hochschild homological",
           "heading": false
         },
         {
-          "term": "hochschild homological",
+          "term": "non-commutative spaces",
           "heading": false
         },
         {
@@ -368,12 +368,12 @@
           "heading": false
         },
         {
-          "term": "poisson bracket",
-          "heading": false
-        },
-        {
           "term": "quantum groups",
           "heading": true
+        },
+        {
+          "term": "poisson bracket",
+          "heading": false
         },
         {
           "term": "lie bialgebra",
@@ -416,23 +416,23 @@
           "heading": false
         },
         {
-          "term": "poisson lie",
-          "heading": false
-        },
-        {
           "term": "spectral sequence",
           "heading": true
+        },
+        {
+          "term": "poisson lie",
+          "heading": false
         },
         {
           "term": "algebra homology",
           "heading": false
         },
         {
-          "term": "left translation",
+          "term": "filtered complex",
           "heading": false
         },
         {
-          "term": "filtered complex",
+          "term": "left translation",
           "heading": false
         },
         {
@@ -700,11 +700,11 @@
           "heading": false
         },
         {
-          "term": "poisson lie",
+          "term": "algebra homology",
           "heading": false
         },
         {
-          "term": "algebra homology",
+          "term": "poisson lie",
           "heading": false
         },
         {
@@ -789,12 +789,12 @@
       "heading": true
     },
     {
-      "term": "poisson lie",
-      "heading": false
-    },
-    {
       "term": "lie groups",
       "heading": true
+    },
+    {
+      "term": "poisson lie",
+      "heading": false
     },
     {
       "term": "quantum formal",

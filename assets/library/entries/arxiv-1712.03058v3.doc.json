@@ -744,7 +744,7 @@
           "heading": false
         },
         {
-          "term": "time interval",
+          "term": "interval tau",
           "heading": false
         }
       ],
@@ -835,11 +835,11 @@
           "heading": false
         },
         {
-          "term": "observation model",
+          "term": "compartment",
           "heading": false
         },
         {
-          "term": "compartment",
+          "term": "observation model",
           "heading": false
         },
         {
@@ -1106,7 +1106,7 @@
           "heading": false
         },
         {
-          "term": "markov",
+          "term": "expensive",
           "heading": false
         }
       ],
@@ -1176,15 +1176,15 @@
       "heading": false
     },
     {
-      "term": "markov transmission",
-      "heading": true
-    },
-    {
       "term": "transmission model",
       "heading": true
     },
     {
       "term": "iterated filtering",
+      "heading": true
+    },
+    {
+      "term": "markov transmission",
       "heading": true
     },
     {

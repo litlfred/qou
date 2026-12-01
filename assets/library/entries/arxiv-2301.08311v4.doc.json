@@ -157,19 +157,19 @@
           "heading": false
         },
         {
+          "term": "floer cohomology",
+          "heading": false
+        },
+        {
           "term": "mutation neighborhood",
           "heading": false
         },
         {
-          "term": "higher mutations",
+          "term": "higher mutation",
           "heading": false
         },
         {
           "term": "stretched mutation",
-          "heading": false
-        },
-        {
-          "term": "floer cohomology",
           "heading": false
         }
       ],
@@ -201,10 +201,6 @@
           "heading": false
         },
         {
-          "term": "higher mutation",
-          "heading": false
-        },
-        {
           "term": "lagrangian isotopy",
           "heading": false
         },
@@ -213,11 +209,15 @@
           "heading": false
         },
         {
+          "term": "higher mutation",
+          "heading": false
+        },
+        {
           "term": "lagrangian torus",
           "heading": false
         },
         {
-          "term": "mutated admissible",
+          "term": "admissible path",
           "heading": false
         }
       ],
@@ -555,11 +555,11 @@
       "heading": false
     },
     {
-      "term": "higher mutations",
+      "term": "holomorphic discs",
       "heading": false
     },
     {
-      "term": "holomorphic discs",
+      "term": "higher mutations",
       "heading": false
     },
     {

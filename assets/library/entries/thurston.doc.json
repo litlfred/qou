@@ -753,20 +753,20 @@
           "heading": false
         },
         {
-          "term": "euler characteristic",
-          "heading": false
-        },
-        {
           "term": "icosahedron",
           "heading": false
         },
         {
-          "term": "faces",
+          "term": "euler characteristic",
           "heading": false
         },
         {
           "term": "geometry",
           "heading": true
+        },
+        {
+          "term": "faces",
+          "heading": false
         }
       ],
       "extract": "1. GEOMETRY AND THREE-MANIFOLDS 5. Heegaard decompositions. Every three-manifold can be obtained from two handlebodies (of some genus) by gluing their boundaries together. 1.4 The set of possible gluing maps is large and complicated. It is hard to tell, given two gluing maps, whether or not they represent the same three-manifold (except when there are homological invariants to distinguish them). 6. Identifying faces",
@@ -975,11 +975,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hyperbolic space",
+          "term": "tractrix",
           "heading": false
         },
         {
-          "term": "tractrix",
+          "term": "hyperbolic space",
           "heading": false
         },
         {
@@ -1363,12 +1363,12 @@
           "heading": false
         },
         {
-          "term": "speed",
-          "heading": false
-        },
-        {
           "term": "geometry",
           "heading": true
+        },
+        {
+          "term": "speed",
+          "heading": false
         },
         {
           "term": "thurston",
@@ -1627,11 +1627,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne",
+          "term": "restrictions",
           "heading": false
         },
         {
-          "term": "restrictions",
+          "term": "aﬃne",
           "heading": false
         }
       ],
@@ -1711,11 +1711,11 @@
           "heading": false
         },
         {
-          "term": "simplex",
+          "term": "knot complement",
           "heading": false
         },
         {
-          "term": "knot complement",
+          "term": "simplex",
           "heading": false
         },
         {
@@ -2358,8 +2358,8 @@
           "heading": false
         },
         {
-          "term": "non-parallel",
-          "heading": false
+          "term": "thurston",
+          "heading": true
         }
       ],
       "extract": "4. HYPERBOLIC DEHN SURGERY It follows that T is determined by the three dihedral angles α, β and γ of edges incident to the ideal vertex v, and that α + β + γ = π. Using similar relations among angles coming from the other three vertices, we can determine the other three dihedral angles: 4.3 Thus, dihedral angles of opposite edges are equal, and the oriented similarity class of L(v) does not depend on the choice of",
@@ -2382,11 +2382,11 @@
           "heading": true
         },
         {
-          "term": "topology",
+          "term": "manifolds",
           "heading": true
         },
         {
-          "term": "manifolds",
+          "term": "topology",
           "heading": true
         }
       ],
@@ -2542,7 +2542,7 @@
           "heading": false
         },
         {
-          "term": "topology",
+          "term": "manifolds",
           "heading": true
         }
       ],
@@ -2866,12 +2866,12 @@
           "heading": false
         },
         {
-          "term": "degeneration",
-          "heading": false
-        },
-        {
           "term": "manifolds",
           "heading": true
+        },
+        {
+          "term": "degeneration",
+          "heading": false
         },
         {
           "term": "foliation",
@@ -2990,12 +2990,12 @@
           "heading": false
         },
         {
-          "term": "times around",
-          "heading": false
-        },
-        {
           "term": "manifolds",
           "heading": true
+        },
+        {
+          "term": "times around",
+          "heading": false
         }
       ],
       "extract": "4. HYPERBOLIC DEHN SURGERY Proof. Choose a plane ﬁeld τ k transverse to F (so that τ is a complementary subspace to the tangent space to the leaves of F, called TF, at each point). Let h be an invariant Riemannian metric on N k and let g be any Riemannian metric on M. Note that there is an upper bound K for the diﬀerence between the g-length of a nonzero vector in τ and the k-length of its local projection to N k.",
@@ -3318,7 +3318,7 @@
           "heading": false
         },
         {
-          "term": "topology",
+          "term": "manifolds",
           "heading": true
         }
       ],
@@ -3618,12 +3618,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "corner",
-          "heading": false
-        },
-        {
           "term": "thurston",
           "heading": true
+        },
+        {
+          "term": "corner",
+          "heading": false
         },
         {
           "term": "nonzero",
@@ -4157,11 +4157,11 @@
           "heading": false
         },
         {
-          "term": "incompressible tori",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "incompressible tori",
           "heading": false
         },
         {
@@ -4313,10 +4313,6 @@
           "heading": false
         },
         {
-          "term": "triangular faces",
-          "heading": false
-        },
-        {
           "term": "dihedral angles",
           "heading": false
         },
@@ -4326,6 +4322,10 @@
         },
         {
           "term": "d2k",
+          "heading": false
+        },
+        {
+          "term": "triangular faces",
           "heading": false
         }
       ],
@@ -4489,11 +4489,11 @@
           "heading": false
         },
         {
-          "term": "fundamental group",
+          "term": "hyperbolic manifold",
           "heading": false
         },
         {
-          "term": "hyperbolic manifold",
+          "term": "fundamental group",
           "heading": false
         },
         {
@@ -4537,11 +4537,11 @@
           "heading": false
         },
         {
-          "term": "discrete subgroup",
+          "term": "covering projection",
           "heading": false
         },
         {
-          "term": "covering projection",
+          "term": "discrete subgroup",
           "heading": false
         },
         {
@@ -4769,15 +4769,15 @@
           "heading": false
         },
         {
+          "term": "closed geodesic",
+          "heading": false
+        },
+        {
           "term": "convex hull",
           "heading": false
         },
         {
           "term": "fuchsian group",
-          "heading": false
-        },
-        {
-          "term": "closed geodesic",
           "heading": false
         },
         {
@@ -4821,10 +4821,6 @@
           "heading": false
         },
         {
-          "term": "straight line",
-          "heading": false
-        },
-        {
           "term": "line segments",
           "heading": false
         },
@@ -4834,6 +4830,10 @@
         },
         {
           "term": "closed geodesic",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic three-manifold",
           "heading": false
         }
       ],
@@ -4917,11 +4917,11 @@
           "heading": false
         },
         {
-          "term": "laminations carried",
+          "term": "train route",
           "heading": false
         },
         {
-          "term": "train route",
+          "term": "laminations carried",
           "heading": false
         },
         {
@@ -5088,7 +5088,7 @@
           "heading": false
         },
         {
-          "term": "geometric limit",
+          "term": "group psl",
           "heading": false
         }
       ],
@@ -5212,7 +5212,7 @@
           "heading": false
         },
         {
-          "term": "train path",
+          "term": "punctured monogons",
           "heading": false
         },
         {
@@ -5220,7 +5220,7 @@
           "heading": false
         },
         {
-          "term": "punctured monogons",
+          "term": "train path",
           "heading": false
         },
         {
@@ -5548,7 +5548,7 @@
           "heading": false
         },
         {
-          "term": "uncrumpled surface",
+          "term": "dehn ﬁlling",
           "heading": false
         }
       ],

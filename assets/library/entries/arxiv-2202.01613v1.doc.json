@@ -377,6 +377,10 @@
           "heading": true
         },
         {
+          "term": "𝐴𝑛",
+          "heading": false
+        },
+        {
           "term": "gev",
           "heading": false
         },
@@ -386,10 +390,6 @@
         },
         {
           "term": "𝑄𝐶𝐷",
-          "heading": false
-        },
-        {
-          "term": "extrapolation",
           "heading": false
         }
       ],
@@ -461,11 +461,11 @@
           "heading": false
         },
         {
-          "term": "𝑀𝑛 𝑀𝑝in",
+          "term": "simone romiti",
           "heading": false
         },
         {
-          "term": "simone romiti",
+          "term": "𝑀𝑛 𝑀𝑝in",
           "heading": false
         },
         {
@@ -473,11 +473,11 @@
           "heading": false
         },
         {
-          "term": "mass lattice",
+          "term": "qcd qed",
           "heading": false
         },
         {
-          "term": "qcd qed",
+          "term": "mass lattice",
           "heading": false
         },
         {
@@ -539,11 +539,11 @@
       "heading": false
     },
     {
-      "term": "physical masses",
+      "term": "physical mass",
       "heading": false
     },
     {
-      "term": "mass corrections",
+      "term": "physical masses",
       "heading": false
     }
   ],

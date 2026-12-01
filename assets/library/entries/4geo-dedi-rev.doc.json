@@ -273,12 +273,12 @@
           "heading": false
         },
         {
-          "term": "teichm uller",
-          "heading": true
-        },
-        {
           "term": "unreduced qhi",
           "heading": false
+        },
+        {
+          "term": "teichm uller",
+          "heading": true
         },
         {
           "term": "reduced qhi",
@@ -317,11 +317,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "face co-orientations",
+          "term": "taut pre-branching",
           "heading": false
         },
         {
-          "term": "taut pre-branching",
+          "term": "face co-orientations",
           "heading": false
         },
         {
@@ -337,11 +337,11 @@
           "heading": false
         },
         {
-          "term": "abstract tetrahedron",
+          "term": "ideal triangulation",
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "abstract tetrahedron",
           "heading": false
         },
         {
@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "branching",
+          "term": "moebius",
           "heading": false
         },
         {
-          "term": "moebius",
+          "term": "branching",
           "heading": false
         },
         {
@@ -477,11 +477,11 @@
           "heading": false
         },
         {
-          "term": "abstract edges",
+          "term": "quantum hyperbolic",
           "heading": false
         },
         {
-          "term": "quantum hyperbolic",
+          "term": "abstract edges",
           "heading": false
         },
         {
@@ -1017,7 +1017,7 @@
           "heading": false
         },
         {
-          "term": "every edge",
+          "term": "aiy",
           "heading": false
         }
       ],

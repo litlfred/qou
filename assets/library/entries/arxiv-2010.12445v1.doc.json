@@ -235,11 +235,11 @@
           "heading": false
         },
         {
-          "term": "loc stx",
+          "term": "colon stx",
           "heading": false
         },
         {
-          "term": "colon stx",
+          "term": "loc stx",
           "heading": false
         }
       ],
@@ -514,12 +514,12 @@
           "heading": false
         },
         {
-          "term": "tannaka reconstruction",
-          "heading": true
-        },
-        {
           "term": "shc mathop",
           "heading": false
+        },
+        {
+          "term": "tannaka reconstruction",
+          "heading": true
         },
         {
           "term": "sty arr",
@@ -852,11 +852,11 @@
       "heading": false
     },
     {
-      "term": "arr stx",
+      "term": "stx mathop",
       "heading": false
     },
     {
-      "term": "stx mathop",
+      "term": "arr stx",
       "heading": false
     },
     {

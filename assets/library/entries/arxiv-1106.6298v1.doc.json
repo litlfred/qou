@@ -683,11 +683,11 @@
           "heading": true
         },
         {
-          "term": "equation tau",
+          "term": "frac tau",
           "heading": false
         },
         {
-          "term": "frac tau",
+          "term": "equation tau",
           "heading": false
         },
         {
@@ -907,12 +907,12 @@
           "heading": true
         },
         {
-          "term": "unified invariant",
-          "heading": false
-        },
-        {
           "term": "diagonalization",
           "heading": true
+        },
+        {
+          "term": "unified invariant",
+          "heading": false
         },
         {
           "term": "homology sphere",
@@ -1353,12 +1353,12 @@
       "heading": false
     },
     {
-      "term": "rational homology",
-      "heading": true
-    },
-    {
       "term": "ruto tau",
       "heading": false
+    },
+    {
+      "term": "rational homology",
+      "heading": true
     }
   ],
   "pageLabels": [

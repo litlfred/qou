@@ -652,7 +652,7 @@
           "heading": false
         },
         {
-          "term": "cross sections",
+          "term": "m2x",
           "heading": false
         }
       ],
@@ -1443,7 +1443,7 @@
           "heading": false
         },
         {
-          "term": "spike",
+          "term": "region",
           "heading": false
         }
       ],
@@ -1940,11 +1940,11 @@
       "heading": true
     },
     {
-      "term": "spin contributions",
+      "term": "compton amplitude",
       "heading": false
     },
     {
-      "term": "compton amplitude",
+      "term": "spin contributions",
       "heading": false
     },
     {

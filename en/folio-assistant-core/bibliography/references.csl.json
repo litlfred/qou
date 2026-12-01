@@ -172,6 +172,23 @@
     "note": "arXiv:2111.06645"
   },
   {
+    "id": "arxiv-0911.3693v1",
+    "type": "article-journal",
+    "title": "QUANTUM GEOMETRY OF 3-DIMENSIONAL LATTICES",
+    "author": [
+      {
+        "family": "†",
+        "given": "AND TETRAHEDRON EQUATION"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181026"
+    },
+    "URL": "https://arxiv.org/abs/0911.3693",
+    "abstract": "We study geometric consistency relations between angles of 3-dime nsional (3D) circu- lar quadrilateral lattices — lattices whose faces are planar quadrilat erals inscribable into a circle. We show that these relations generate canonical transfo rmations of a remarkable “ultra-local” Poisson bracket algebra deﬁned on discrete 2D surfa ces consisting of circular quadrilaterals. Quantization of this structure allowed us to obtain n ew solutions of the tetrahedron equation (the 3D analog of the Yang-Baxter equatio n) as well as reproduce all those that were previously known. These solutions generate an inﬁ nite number of non-trivial solutions of the Yang-Baxter equation and also deﬁne integrable 3D models of statistical mechanics and quantum ﬁeld theory. The latter can be thought of a s describing quantum ﬂuctuations of lattice geometry.",
+    "note": "arXiv:0911.3693"
+  },
+  {
     "id": "arxiv-0911.1038v2",
     "type": "article-journal",
     "title": "ASYMPTOTICS OF CHARACTERS OF SYMMETRIC GROUPS: STRUCTURE OF KEROV CHARACTER POLYNOMIALS",
@@ -763,6 +780,37 @@
     "issue": "4",
     "page": "601-606",
     "DOI": "10.2307/2045438"
+  },
+  {
+    "id": "adams-balazs-jay2026",
+    "type": "article-journal",
+    "title": "Second class particle behaviour in blocking ASEP",
+    "author": [
+      {
+        "family": "Adams",
+        "given": "Daniel"
+      },
+      {
+        "family": "Balázs",
+        "given": "Márton"
+      },
+      {
+        "family": "Jay",
+        "given": "Jessica"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "ALEA Latin American Journal of Probability and Mathematical Statistics",
+    "volume": "23",
+    "DOI": "10.30757/ALEA.v23-15",
+    "URL": "https://arxiv.org/abs/2305.16769",
+    "note": "arXiv:2305.16769v3 (CC BY 4.0); DOI from arXiv; volume inferred from the DOI. Not in the M_tower bibliography (new; section G: q-binomial theorem from blocking ASEP). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/2305.16769v3.pdf); PDF stays in qou-private."
   },
   {
     "id": "adamsloustaunau1994",
@@ -2486,6 +2534,74 @@
     "note": "arXiv:1101.0956"
   },
   {
+    "id": "arxiv-0809.5123v1",
+    "type": "article-journal",
+    "title": "ROOT POLYTOPES AND GROWTH SERIES OF ROOT LATTICES",
+    "author": [
+      {
+        "family": "ARDILA",
+        "given": "FEDERICO"
+      },
+      {
+        "family": "BECK",
+        "given": "MATTHIAS"
+      },
+      {
+        "family": "¸TEN",
+        "given": "SERKAN HOS"
+      },
+      {
+        "family": "PFEIFLE",
+        "given": "JULIAN"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180802"
+    },
+    "URL": "https://arxiv.org/abs/0809.5123",
+    "abstract": "The convex hull of the roots of a classical root lattice is called a root polytope. We determine explicit unimodular triangulations of the boundaries of the root polytopes associated to the root lattices An, Cn and Dn, and compute their f-and h-vectors. This leads us to recover formulae for the growth series of these root lattices, which were ﬁrst conjectured by Conway–Mallows–Sloane and Baake–Grimm and proved by Conway–Sloane and Bacher–de la Harpe–Venkov.",
+    "note": "arXiv:0809.5123"
+  },
+  {
+    "id": "ardila-beck-hosten-pfeifle-seashore2011",
+    "type": "article-journal",
+    "title": "Root polytopes and growth series of root lattices",
+    "author": [
+      {
+        "family": "Ardila",
+        "given": "Federico"
+      },
+      {
+        "family": "Beck",
+        "given": "Matthias"
+      },
+      {
+        "family": "Hoşten",
+        "given": "Serkan"
+      },
+      {
+        "family": "Pfeifle",
+        "given": "Julian"
+      },
+      {
+        "family": "Seashore",
+        "given": "Kim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "SIAM Journal on Discrete Mathematics",
+    "volume": "25",
+    "page": "360-378",
+    "URL": "https://arxiv.org/abs/0809.5123",
+    "note": "arXiv:0809.5123v1; journal ref from arXiv. Not in the M_tower bibliography (new; section F: growth series of A_n = FCC for n = 3). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0809.5123v1.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "ariasabad2015",
     "type": "article-journal",
     "title": "Introduction to representations of braid groups",
@@ -4114,6 +4230,35 @@
     "note": "arXiv:1507.06276v2 [math.QA], 29 Jan 2016 (v1 2015, per the identifier). No journal reference is printed on the arXiv copy, so none is added. Ingested 2026-11-22 as library/arxiv-1507.06276v2/ from an owner chat upload. Constructs a universal K-matrix for quantum symmetric pair coideal subalgebras B_{c,s} of U_q(g) for g of finite type: it commutes with B_{c,s} and solves the reflection equation in integrable category-O modules (braids in a cylinder, tom Dieck-Haring-Oldenburg). HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "balazs-bowen2018",
+    "type": "article-journal",
+    "title": "Product blocking measures and a particle system proof of the Jacobi triple product",
+    "author": [
+      {
+        "family": "Balázs",
+        "given": "Márton"
+      },
+      {
+        "family": "Bowen",
+        "given": "Ross"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+    "volume": "54",
+    "issue": "1",
+    "page": "514-528",
+    "DOI": "10.1214/16-AIHP813",
+    "URL": "https://arxiv.org/abs/1606.00639",
+    "note": "arXiv:1606.00639v2; journal ref and DOI from arXiv. Not in the M_tower bibliography (new; section G, blocking measures). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1606.00639v2.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "arxiv-2501.00914v2",
     "type": "article-journal",
     "title": "L-spaces and knot traces",
@@ -4833,6 +4978,93 @@
     "note": "arXiv:1203.6531"
   },
   {
+    "id": "arxiv-0801.0129v3",
+    "type": "article-journal",
+    "title": "Quantum geometry of 3-dimensional lattices",
+    "author": [
+      {
+        "family": "Bazhanov",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Mangazeev",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Sergeev",
+        "given": "Sergey M."
+      }
+    ],
+    "issued": {
+      "raw": "D:20181024"
+    },
+    "URL": "https://arxiv.org/abs/0801.0129",
+    "abstract": "We study geometric consistency relations between angles on 3-dime nsional (3D) circu- lar quadrilateral lattices — lattices whose faces are planar quadrilat erals inscribable into a circle. We show that these relations generate canonical transfo rmations of a remarkable “ultra-local” Poisson bracket algebra deﬁned on discrete 2D surfa ces consisting of circu- lar quadrilaterals. Quantization of this structure leads to new solut ions of the tetrahedron equation (the 3D analog of the Yang-Baxter equation). These solu tions generate an inﬁnite number of non-trivial solutions of the Yang-Baxter equation and a lso deﬁne integrable 3D models of statistical mechanics and quantum ﬁeld theory. The latte r can be thought of as describing quantum ﬂuctuations of lattice geometry. The classic al geometry of the 3D circular lattices arises as a stationary conﬁguration giving the leadin g contribution to the partition function in the quasi-classical limit. 1",
+    "note": "arXiv:0801.0129"
+  },
+  {
+    "id": "bazhanov-mangazeev-sergeev2008",
+    "type": "article-journal",
+    "title": "Quantum geometry of 3-dimensional lattices",
+    "author": [
+      {
+        "family": "Bazhanov",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Mangazeev",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Sergeev",
+        "given": "Sergey M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "container-title": "Journal of Statistical Mechanics: Theory and Experiment",
+    "page": "P07004",
+    "DOI": "10.1088/1742-5468/2008/07/P07004",
+    "URL": "https://arxiv.org/abs/0801.0129",
+    "note": "arXiv:0801.0129v3; journal ref and DOI from arXiv. The M_tower bibliography lists it as arXiv:0801.0149, which is a typo. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0801.0129v3.pdf); PDF stays in qou-private."
+  },
+  {
+    "id": "bazhanov-mangazeev-sergeev2010",
+    "type": "paper-conference",
+    "title": "Quantum geometry of 3-dimensional lattices and tetrahedron equation",
+    "author": [
+      {
+        "family": "Bazhanov",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Mangazeev",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Sergeev",
+        "given": "Sergey M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "XVIth International Congress on Mathematical Physics",
+    "publisher": "World Scientific",
+    "DOI": "10.1142/9789814304634_0001",
+    "URL": "https://arxiv.org/abs/0911.3693",
+    "note": "arXiv:0911.3693v1; DOI from arXiv. Proceedings companion of bazhanov-mangazeev-sergeev2008. Not in the M_tower bibliography (new; section E). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0911.3693v1.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "beale-kato-majda1984",
     "type": "article-journal",
     "title": "Remarks on the breakdown of smooth solutions for the 3-D Euler equations",
@@ -4914,6 +5146,33 @@
     "DOI": "10.4310/jdg/1143593746",
     "URL": "https://doi.org/10.4310/jdg/1143593746",
     "note": "DOI written by the author at all three citing sites (KeystoneFramingTrivialAtRootsOfUnity, KeystoneVerlindeSMatrixBridge, KeystoneRTSurgeryConstruction), identically; the jdg/ prefix is the container. KeystoneVerlindeSMatrixBridge annotates it in-line as `non-abelian CS localization`, which is the title corroboration. Year 2005 from the key. UNVERIFIED: volume and page range — deliberately omitted rather than guessed. Cited for the Beasley-Witten localization program (bwse) in the s5-so3 keystone. Registered by the dangling-citation drain, bean qou-ghy5."
+  },
+  {
+    "id": "beck-robins2015",
+    "type": "book",
+    "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+    "author": [
+      {
+        "family": "Beck",
+        "given": "Matthias"
+      },
+      {
+        "family": "Robins",
+        "given": "Sinai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "edition": "2",
+    "collection-title": "Undergraduate Texts in Mathematics",
+    "publisher-place": "New York",
+    "note": "The uploaded file is the authors' posted text dated 19 June 2020. Uses: Theorem 3.8 (Ehrhart), Theorem 4.1 (Ehrhart–Macdonald reciprocity). Bibliography section F. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/ccd.pdf); PDF stays in qou-private."
   },
   {
     "id": "beem-dimofte-pasquetti2014",
@@ -7765,6 +8024,34 @@
     "URL": "https://doi.org/10.1016/0029-5582(58)90136-6"
   },
   {
+    "id": "bloch-kerr-vanhove2016",
+    "type": "article",
+    "title": "Local mirror symmetry and the sunset Feynman integral",
+    "author": [
+      {
+        "family": "Bloch",
+        "given": "Spencer"
+      },
+      {
+        "family": "Kerr",
+        "given": "Matt"
+      },
+      {
+        "family": "Vanhove",
+        "given": "Pierre"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1601.08181",
+    "note": "arXiv:1601.08181v3. The M_tower bibliography pairs this title with arXiv:1406.2664 and ATMP 19 (2015); 1406.2664 is a different paper of the same authors, so the journal data there is not this paper's. Published-version data not verified here. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1601.08181v3.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "bloch2000",
     "type": "book",
     "title": "Higher Regulators, Algebraic K-Theory, and Zeta Functions of Elliptic Curves",
@@ -8981,6 +9268,61 @@
     "DOI": "10.1103/PhysRevD.22.3090",
     "URL": "https://doi.org/10.1103/PhysRevD.22.3090",
     "note": "Phys. Rev. D 22(12) (1980), 3090-3103. Verified via Crossref REST API (DOI 10.1103/PhysRevD.22.3090) and OpenAlex abstract (2026-11-28). Formulates and applies the non-abelian surface Stokes theorem expressing path-ordered Wilson loop holonomies around partial S as surface-ordered exponentials of parallel-transported curvature (Section II), yielding exact entangled loop expectations in 2d Yang-Mills gauge theory (Sections III-IV); physics precursor to Yekutieli (2015)."
+  },
+  {
+    "id": "bramson-mountford2002",
+    "type": "article-journal",
+    "title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes",
+    "author": [
+      {
+        "family": "Bramson",
+        "given": "Maury"
+      },
+      {
+        "family": "Mountford",
+        "given": "Thomas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "The Annals of Probability",
+    "volume": "30",
+    "issue": "3",
+    "page": "1082-1130",
+    "note": "Metadata from page 1 of the PDF (no DOI printed). Not in the M_tower bibliography (new; section G). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/Download (1).pdf); PDF stays in qou-private."
+  },
+  {
+    "id": "bramson-liggett2005",
+    "type": "article-journal",
+    "title": "Exclusion processes in higher dimensions: stationary measures and convergence",
+    "author": [
+      {
+        "family": "Bramson",
+        "given": "Maury"
+      },
+      {
+        "family": "Liggett",
+        "given": "Thomas M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "The Annals of Probability",
+    "volume": "33",
+    "issue": "6",
+    "page": "2255-2313",
+    "DOI": "10.1214/009117905000000341",
+    "note": "Metadata from page 1 of the PDF (DOI printed there). Bibliography section G. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/009117905000000341.pdf); PDF stays in qou-private."
   },
   {
     "id": "brandao-cramer2015",
@@ -12835,6 +13177,58 @@
     "note": "Original construction of the surreal numbers $\\mathbf{No}$ as a proper-class real-closed field via the recursive $\\{L \\mid R\\}$ construction.  Basis for the birthday filtration and sign-sequence grading used in the surreal appendix."
   },
   {
+    "id": "conway-sloane1991",
+    "type": "chapter",
+    "title": "The cell structures of certain lattices",
+    "author": [
+      {
+        "family": "Conway",
+        "given": "John H."
+      },
+      {
+        "family": "Sloane",
+        "given": "N. J. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Miscellanea Mathematica",
+    "publisher": "Springer",
+    "publisher-place": "Berlin",
+    "note": "Identified from the first page of an image-only scan (two book pages per sheet); no text layer and no OCR backend here, so no sections or claims were extracted. Pages and editors not verified. Not in the M_tower bibliography (new; section F: Voronoi/Delaunay cells of A_n, D_n, E_n). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/structure.pdf); PDF stays in qou-private."
+  },
+  {
+    "id": "conway-sloane1997",
+    "type": "article-journal",
+    "title": "Low-dimensional lattices. VII. Coordination sequences",
+    "author": [
+      {
+        "family": "Conway",
+        "given": "John H."
+      },
+      {
+        "family": "Sloane",
+        "given": "N. J. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Royal Society of London. Series A",
+    "volume": "453",
+    "page": "2369-2389",
+    "note": "Metadata from the PDF (JSTOR download). Uses: Theorem 2.4, the FCC example (S(n) = 10n²+2), eq. (3.7) (A_d coordinator polynomial). Not in the M_tower bibliography (new; section F). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/Me220.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "210811825v1",
     "type": "document",
     "title": "Properties of Eigenvalues on Riemann Surfaces with Large Symmetry Groups",
@@ -13106,6 +13500,37 @@
       "raw": "D:20071012"
     },
     "abstract": "We present a survey of recent developments of the Beilinson–Lusztig–MacPherson approach in the study of quantum gln, inﬁnitesimal quantum gln, quantum gl∞and their associated q-Schur algebras, little q-Schur algebras and inﬁnite q-Schur algebras. We also use the relationship between quantum gl∞and inﬁnite q-Schur algebras to discuss their representations."
+  },
+  {
+    "id": "cox-little-schenck2011",
+    "type": "book",
+    "title": "Toric Varieties",
+    "author": [
+      {
+        "family": "Cox",
+        "given": "David A."
+      },
+      {
+        "family": "Little",
+        "given": "John B."
+      },
+      {
+        "family": "Schenck",
+        "given": "Henry K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "publisher": "American Mathematical Society",
+    "collection-title": "Graduate Studies in Mathematics",
+    "collection-number": "124",
+    "publisher-place": "Providence, RI",
+    "note": "The uploaded file is the authors' January 2010 draft, chapters 1-7 only: numbering may differ from the published book, and the Ehrhart chapter (§9.4 of the book) is NOT in the upload. Uses: Prop. 4.3.3 and (7.1.4) (global sections = lattice points of P). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/CoxLittleSchenckJan2010.pdf); PDF stays in qou-private."
   },
   {
     "id": "craciun-dickenstein-shiu-sturmfels2009",
@@ -13750,6 +14175,24 @@
     "note": "PDF library/cuspshapes/ — No year is printed on the held copy, so none is recorded."
   },
   {
+    "id": "arxiv-2305.16769v3",
+    "type": "article-journal",
+    "title": "Second Class Particle Behaviour in Blocking ASEP",
+    "author": [
+      {
+        "family": "DANIEL ADAMS",
+        "given": "MÁRTON BALÁZS"
+      },
+      {
+        "family": "JAY",
+        "given": "JESSICA"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2305.16769",
+    "abstract": "We consider any fixedd∈Z >0 number of second class particles in the asymmetric simple exclusion process (ASEP), constructed via a basic coupling of two ASEPs. We give the joint distribution of the positions of the second class particles and also the probability of there being a second class particle at a given site, under the natural blocking measure for ASEP. In order to find these distributions we use results about the number of particles in half-infinite and finite site ranges of ASEP. Our investigations also lead to probabilistic proofs of well-known combinatorial identities; the Durfee rectangles identity, Euler’s identity, and theq-Binomial Theorem. 1.Introduction The Asymmetric Simple Exclusion Process (ASEP) is a classic nearest-neighbour interacting particle system onZ, introduced in 1970 by Spitzer [28]. In 1976, Liggett [26] showed that ASEP has reversible stationary measures known as blocking measures. Blocking measures concentrate on a countable set of states where informally speaking an ASEP state can be split into blocks, an infinite block of empty sites to the left, an infinite block of full sites to the right and some block in the middle of empty and full sites. The infinite block of full sites to the right means that any given particle can only drift so far to the right, i.e. it’s motion is blocked, hence the name blocking measure. The simplest form of blocking measures are of product structure, however these are not ergodic as they possess a conserved quantity. Conditioning on this quantity gives rise to ergodic blocking measures. These measures were further investigated for a family of interacting particle systems by Bal´ azs and Bowen in [7]; here we return to ASEP only and extend the work of [7] by considering the distribution of second class particles. Whilst second class particles have been well studied under non-reversible scenarios, the blocking case has been investigated much less. Second class particles are natural coupling objects that a",
+    "note": "arXiv:2305.16769"
+  },
+  {
     "id": "dantzig-wolfe1960",
     "type": "article-journal",
     "title": "Decomposition Principle for Linear Programs",
@@ -14059,6 +14502,23 @@
     "URL": "https://arxiv.org/abs/1206.3156",
     "abstract": "Using an SU(3) ﬂavour symmetry breaking expansion in the quark mass, we determine the QCD component of the nucleon, Sigma and Xi mass splittings of the baryon octet due to up-down (and strange) quark mass diﬀerences in terms of the kaon mass splitting. Provided the average quark mass is kept constant, the expansion coeﬃcients in our procedure can be determined from computationally cheaper simulations with mass degen- erate sea quarks and partially quenched valence quarks. Both the linear and quadratic terms in the SU(3) ﬂavour symmetry breaking expansion are considered; it is found that the quadratic terms only change the result by a few percent, indicating that the expansion is highly convergent.",
     "note": "arXiv:1206.3156"
+  },
+  {
+    "id": "arxiv-1606.00639v2",
+    "type": "article-journal",
+    "title": "Product blocking measures and a particle system proof of the Jacobi triple product Márton Balázs∗ Ross Bowen †",
+    "author": [
+      {
+        "family": "December 9",
+        "given": "2016"
+      }
+    ],
+    "issued": {
+      "raw": "D:20161208"
+    },
+    "URL": "https://arxiv.org/abs/1606.00639",
+    "abstract": "We review product form blocking measures in the general fram ework of nearest neighbor asymmetric one dimensional misanthrop e processes. This class includes exclusion, zero range, bricklayers, an d many other models. We characterize the cases when such measures exist i n inﬁnite volume, and when ﬁnite boundaries need to be added. By lookin g at inter-particle distances, we extend the construction to so me 0-1 valued particle systems e.g., q-ASEP and the Katz-Lebowitz-Spohn process, even outside the misanthrope class. Along the way we provide a ful l ergodic decomposition of the product blocking measure into compone nts that are characterized by a non-trivial conserved quantity. Substi tuting in sim- ple exclusion and zero range has an interesting consequence : a purely probabilistic proof of the Jacobi triple product, a famous i dentity that mostly occurs in number theory and the combinatorics of part itions. Sur- prisingly, here it follows very naturally from the exclusio n – zero range correspondence.",
+    "note": "arXiv:1606.00639"
   },
   {
     "id": "arxiv-1407.1950v1",
@@ -19178,6 +19638,65 @@
     "publisher-place": "Cambridge"
   },
   {
+    "id": "arxiv-math-0311245v7",
+    "type": "article-journal",
+    "title": "Cluster ensembles, quantization and the dilogarithm",
+    "author": [
+      {
+        "family": "Fock",
+        "given": "V.V."
+      },
+      {
+        "family": "Goncharov",
+        "given": "A. B."
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/math/0311245",
+    "note": "arXiv:math/0311245"
+  },
+  {
+    "id": "fock-goncharov2009",
+    "type": "article-journal",
+    "title": "Cluster ensembles, quantization and the dilogarithm",
+    "author": [
+      {
+        "family": "Fock",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Goncharov",
+        "given": "Alexander B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Annales scientifiques de l'École normale supérieure",
+    "volume": "42",
+    "issue": "6",
+    "page": "865-930",
+    "URL": "https://arxiv.org/abs/math/0311245",
+    "note": "arXiv:math/0311245v7. Journal data from the M_tower bibliography (section E); pages not verified against the journal (Crossref blocked in this session). Uses: eq. (51) Ψ_q, Prop. 3.8 + Lemma 3.9 (quantum pentagon as the A_2 (h+2)-gon). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0311245v7.pdf); PDF stays in qou-private. ERRATUM: p. 34 defines L2(x;q) = Σ xⁿ/(n(qⁿ−q⁻ⁿ)) without the factor (−1)^{n+1}; see errata[].",
+    "errata": [
+      {
+        "location": "arXiv:math/0311245v7, §3.2, p. 34, unnumbered display defining L2(x;q), and the identity log Ψ_q(x) = L2(x;q)",
+        "as_printed": "L2(x;q) := Σ_{n≥1} xⁿ/(n(qⁿ−q⁻ⁿ)); log Ψ_q(x) = L2(x;q)",
+        "nature": "sign: the definition lacks (−1)^{n+1}; as printed, log Ψ_q(x) = −L2(−x;q), and L2(x;q) ~ −L2(−x)/log q², contradicting (54)",
+        "qou_uses": "L2(x;q) := Σ_{n≥1} (−1)^{n+1} xⁿ/(n(qⁿ−q⁻ⁿ)); with it log Ψ_q(x) = L2(x;q) and (54) L2(x;q) ~ L2(x)/log q² both hold. Equivalently, keep the printed series and use log Ψ_q(x) = −L2(−x;q).",
+        "reason": "Expanding log Ψ_q(x) = −Σ_a log(1+q^{2a−1}x) gives Σ_n (−x)ⁿ/(n(q⁻ⁿ−qⁿ)) for |q|<1, which is the signed series, not the printed one.",
+        "evidence": "mpmath 40 dps at q = 0.7, x = 0.3 (F12, 2026-11-30): log Ψ − printed L2(x;q) = 0.0591; log Ψ + printed L2(−x;q) = −5.7e−42; log Ψ − signed L2(x;q) = −5.7e−42. Found independently by F10 (session_01EucfRqdHx8qPSVGBwEEdwG) at q0, 70 dps, branch claude/mtower-f10-suq2-haar @ 34bd4d3f.",
+        "where_used": "library/arxiv-math-0311245v7 claim equation:51; F10 q-difference code (claude/mtower-f10-suq2-haar), which uses f = −h·L2(−x;q)."
+      }
+    ]
+  },
+  {
     "id": "fomin1994",
     "type": "article-journal",
     "title": "Duality of graded graphs",
@@ -23636,6 +24155,27 @@
     "note": "arXiv:1904.12095 [math.GT]. Crossref-verified DOI 10.1112/blms.12445. Held at library/arxiv-1904.12095v2/. Rated supporting in the bean qou-jl8h library relevance triage (verified hyperbolic structures on closed triangulations (interval arithmetic))."
   },
   {
+    "id": "arxiv-1107.5588v2",
+    "type": "article-journal",
+    "title": "Dimers and cluster integrable systems",
+    "author": [
+      {
+        "family": "Goncharov",
+        "given": "A.B."
+      },
+      {
+        "family": "Kenyon",
+        "given": "R."
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/1107.5588",
+    "abstract": "We show that the dimer model on a bipartite graph Γ on a torus gi ves rise to a quantum integrable system of special type, which we call a cluster integrable system. The phase space of the classical system contains, as an open dense subset, the moduli space LΓ of line bundles with connections on the graph Γ. The sum of Hamiltonians is essentially the partition function of the d imer model. We say that two such graphs Γ 1 and Γ 2 are equivalent if the Newton polygons of the corresponding partition functions coincide up to tra nslation. We deﬁne ele- mentary transformations of bipartite surface graphs, and s how that two equivalent minimal bipartite graphs are related by a sequence of elemen tary transformations. For each elementary transformation we deﬁne a birational Po isson isomorphism LΓ 1→L Γ 2 providing an equivalence of the integrable systems. We show that it is a cluster Poisson transformation, as deﬁned in [FG03b]. We show that for any convex integral polygon N there is a non-empty ﬁnite set of minimal graphs Γ for which N is the Newton polygon of the partition function related to Γ. Gluing the varieties LΓ for graphs Γ related by elementary transfor- mations via the corresponding cluster Poisson transformat ions, we get a Poisson spaceXN . It is a natural phase space for the integrable system. The Ha miltonians are functions onXN , parametrized by the interior points of the Newton polygon N . We construct Casimir functions whose level sets are the symp lectic leaves of XN . The spaceXN has a structure of a cluster Poisson variety. Therefore the a lgebra of regular functions on XN has a non-commutative q-deformation to a ∗-algebra Oq(XN ). We show that the Hamiltonians give rise to a commuting fami ly of quan- tum Hamiltonians. Together with the quantum Casimirs, they provide a quantum integrable system. Applying the general quantization sche me [FG07], we get a ∗-representation of the ∗-algebraOq(XN ) in a Hilbert space. The quantum Hamil- tonians act by co",
+    "note": "arXiv:1107.5588"
+  },
+  {
     "id": "goncharov-spradlin-vergu-volovich2010",
     "type": "article-journal",
     "title": "Classical polylogarithms for amplitudes and Wilson loops",
@@ -23671,6 +24211,34 @@
     "DOI": "10.1103/PhysRevLett.105.151605",
     "URL": "https://arxiv.org/abs/1006.5703",
     "note": "Journal, volume, issue and DOI checked on the OSTI record 21467010; article number 151605 not shown there. arXiv:1006.5703. §III.2 eqs. (10)-(14): the symbol of a weight-k iterated integral of dlog R_i is R_1 ⊗ … ⊗ R_k; eq. (16): symbol of Li_k(z) is -(1-z) ⊗ z ⊗ … ⊗ z; §III.3 eq. (17): the symmetry condition on the symbol. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
+    "id": "goncharov-kenyon2013",
+    "type": "article-journal",
+    "title": "Dimers and cluster integrable systems",
+    "author": [
+      {
+        "family": "Goncharov",
+        "given": "Alexander B."
+      },
+      {
+        "family": "Kenyon",
+        "given": "Richard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Annales scientifiques de l'École normale supérieure",
+    "volume": "46",
+    "issue": "5",
+    "page": "747-813",
+    "URL": "https://arxiv.org/abs/1107.5588",
+    "note": "arXiv:1107.5588v2. Journal data from the M_tower bibliography (section E); pages not verified. Uses: eqs. (49)-(50) (Y–Δ), Theorem 4.7, Lemma 5.11 (Y–Δ = four cluster mutations), Prop. 4.9 (quantum). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1107.5588v2.pdf); PDF stays in qou-private."
   },
   {
     "id": "gonshor1986",
@@ -25261,6 +25829,85 @@
     "page": "117-149",
     "URL": "https://arxiv.org/abs/math/0407155",
     "note": "arXiv:math/0407155 (v1, 2004-07-09): title and authors checked on the arXiv abstract page. Journal (Adv. Math. 150 (2000) 117-149) from the bibliography of Guo's arXiv:math/0506418 (ref. [23], which spells the title 'Free Baxter algebras and shuffle products'); DOI not checked. Thm 4.1: the mixable shuffle product algebra on a C-algebra A is the free Baxter (Rota–Baxter) algebra of weight λ on A; mixable shuffles are Def. 3.2(3) / 3.4(2). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
+    "id": "arxiv-1004.1435v1",
+    "type": "article-journal",
+    "title": "Lattice Green functions in all dimensions-version 9/4",
+    "author": [
+      {
+        "family": "Guttmann",
+        "given": "Anthony J"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181022"
+    },
+    "URL": "https://arxiv.org/abs/1004.1435",
+    "abstract": "We give a systematic treatment of lattice Green functions (LGF) on the d-dimensional diamond, simple cubic, body-centred cubic and face-centred cubic lattices for arbi- trary dimensionality d ≥ 2 for the ﬁrst three lattices, and for 2 ≤ d ≤ 5 for the hyper-fcc lattice. We show that there is a close connection betwee n the LGF of the d-dimensional hypercubic lattice and that of the ( d − 1)-dimensional diamond lattice. We give constant-term formulations of LGFs for all lattices and dime nsions. Through a still under-developed connection with Mahler measures, we point o ut an unexpected connection between the coeﬃcients of the s.c., b.c.c. and diamond LG Fs and some Ramanujan-type formulae for 1 /π.",
+    "note": "arXiv:1004.1435"
+  },
+  {
+    "id": "guttmann2010",
+    "type": "article-journal",
+    "title": "Lattice Green functions in all dimensions",
+    "author": [
+      {
+        "family": "Guttmann",
+        "given": "Anthony J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and Theoretical",
+    "volume": "43",
+    "page": "305205",
+    "DOI": "10.1088/1751-8113/43/30/305205",
+    "URL": "https://arxiv.org/abs/1004.1435",
+    "note": "arXiv:1004.1435v1; journal ref and DOI from arXiv. Uses: eq. (22) (f.c.c. LGF as a squared Heun function), Watson integrals §1.1. ERRATUM: four closed forms on p. 4 of v1 are misprinted; see errata[]. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1004.1435v1.pdf); PDF stays in qou-private. ERRATA: on v1 p. 4 the bcc and fcc denominators are swapped, the diamond prefactor is wrong and the Glasser–Zucker sc form has the wrong denominator and a spurious square; the printed decimals and the Borwein–Zucker sc form are right. See errata[].",
+    "errata": [
+      {
+        "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+        "as_printed": "P_bcc = [Γ(1/4)]⁴/(2^{14/3}π⁴) ≈ 1.3932039",
+        "nature": "the bcc and fcc denominators are swapped",
+        "qou_uses": "P_bcc = Γ(1/4)⁴/(4π³) = 1.393203929685676859…",
+        "reason": "As printed the bcc line evaluates to 0.0698422…, not the printed 1.3932039.",
+        "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+        "where_used": "claim arxiv-1004.1435v1#display:p4-watson; not used by any M_tower probe (F11 audit §I12)."
+      },
+      {
+        "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+        "as_printed": "P_fcc = (9/(4π³))[Γ(1/3)]⁶ ≈ 1.344661",
+        "nature": "the bcc and fcc denominators are swapped",
+        "qou_uses": "P_fcc = 9Γ(1/3)⁶/(2^{14/3}π⁴) = 1.344661183165144296…",
+        "reason": "As printed the fcc line evaluates to 26.823126…, not the printed 1.344661.",
+        "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+        "where_used": "claim arxiv-1004.1435v1#display:p4-watson; Lean MathlibExt/CitedLatticeCounts.lean:WatsonFCC (corrected form)."
+      },
+      {
+        "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+        "as_printed": "P_diamond = (3/π³)[Γ(1/3)]⁶ = (4/3)P_fcc ≈ 1.79288",
+        "nature": "wrong prefactor (the relation (4/3)P_fcc and the decimal are right)",
+        "qou_uses": "P_diamond = (4/3)P_fcc = 12Γ(1/3)⁶/(2^{14/3}π⁴) = 3Γ(1/3)⁶/(2^{8/3}π⁴) = 1.792881577553525…",
+        "reason": "As printed the diamond line evaluates to 35.764168…, not the printed 1.79288.",
+        "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+        "where_used": "claim arxiv-1004.1435v1#display:p4-watson."
+      },
+      {
+        "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals); Glasser–Zucker form, after the text \"Glasser and Zucker [26] showed\"",
+        "as_printed": "P_sc = (√6/(96π³))[Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24)]²",
+        "nature": "wrong denominator (96 for 32) and a spurious square",
+        "qou_uses": "P_sc = √6/(32π³)·Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24) = 1.516386059151978…",
+        "reason": "As printed it evaluates to 310.47188…, not the printed 1.516386.",
+        "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1). The Borwein–Zucker form printed on the same page, (√3−1)/(32π³)[Γ(1/24)Γ(11/24)]² ≈ 1.516386, is CORRECT.",
+        "where_used": "claim arxiv-1004.1435v1#display:p4-watson."
+      }
+    ]
   },
   {
     "id": "haag-kastler1964",
@@ -30017,6 +30664,39 @@
     "note": "PDF library/arxiv-q-alg-9504020v1/ — The original quantum-dilogarithm link invariant, cited from 5 sites including kashaev-link-statesum.witness.json."
   },
   {
+    "id": "kashaev-korepanov-sergeev1998",
+    "type": "article-journal",
+    "title": "Functional tetrahedron equation",
+    "author": [
+      {
+        "family": "Kashaev",
+        "given": "R. M."
+      },
+      {
+        "family": "Korepanov",
+        "given": "I. G."
+      },
+      {
+        "family": "Sergeev",
+        "given": "S. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Theoretical and Mathematical Physics",
+    "volume": "117",
+    "issue": "3",
+    "page": "1402-1413",
+    "DOI": "10.1007/BF02557179",
+    "URL": "https://arxiv.org/abs/solv-int/9801015",
+    "note": "arXiv:solv-int/9801015v1; journal ref and DOI from arXiv (Teor. Mat. Fiz. 117:3 (1998) 370-384). Uses: eq. (3) (FTE), §3.5 case (ε) eq. (7) (electric network map solves the FTE; builds on Kashaev, LMP 35 (1996) 389). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/9801015v1.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "kashaev-tirkkonen2014",
     "type": "article-journal",
     "title": "A proof of the volume conjecture on torus knots",
@@ -30042,6 +30722,23 @@
     "issue": "1",
     "page": "2033-2036",
     "note": "Cited in q-geometric-langlands/modular-s-transform-q-q-tilde for the Volume Conjecture. The citing key says 2014, but the sole Kashaev-Tirkkonen paper is the torus-knot VC proof: Zap. Nauchn. Sem. POMI 269 (2000) 262-268, English transl. J. Math. Sci. 115 (2003) 2033-2036. Key year is wrong; entry carries the true year. No DOI asserted this session."
+  },
+  {
+    "id": "arxiv-solv-int-9801015v1",
+    "type": "article-journal",
+    "title": "arXiv:solv-int/9801015v1 13 Jan 1998",
+    "author": [
+      {
+        "family": "Kashaev",
+        "given": "R.M."
+      }
+    ],
+    "issued": {
+      "raw": "D:20181026"
+    },
+    "URL": "https://arxiv.org/abs/solv-int/9801015",
+    "abstract": "We describe a scheme of constructing classical integrable m odels in 2 + 1-dimen- sional discrete space-time, based on the functional tetrah edron equation—equation that makes manifest the symmetries of a model in local form. W e construct a very general “block-matrix model” together with its algebr o-geometric solutions, study its various particular cases, and also present a remar kably simple scheme of quantization for one of those cases.",
+    "note": "arXiv:solv-int/9801015"
   },
   {
     "id": "kashaev1997",
@@ -30878,6 +31575,46 @@
     "URL": "https://doi.org/10.1080/00927879708825957"
   },
   {
+    "id": "arxiv-1102.4148v4",
+    "type": "article-journal",
+    "title": "On cluster theory and quantum dilogarithm identities",
+    "author": [
+      {
+        "family": "Keller",
+        "given": "Bernhard"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180528"
+    },
+    "URL": "https://arxiv.org/abs/1102.4148",
+    "abstract": "These are expanded notes from three survey lectures given at the 14th In- ternational Conference on Representations of Algebras (IC RA XIV) held in Tokyo in August 2010. We ﬁrst study identities between products of qu antum dilogarithm series associated with Dynkin quivers following Reineke. We then e xamine similar identities for quivers with potential and link them to Fomin-Zelevinsky’s theory of cluster algebras. Here we mainly follow ideas due to Bridgeland, Fock-Gonchar ov, Kontsevich-Soibelman and Nagao.",
+    "note": "arXiv:1102.4148"
+  },
+  {
+    "id": "keller2011",
+    "type": "chapter",
+    "title": "On cluster theory and quantum dilogarithm identities",
+    "author": [
+      {
+        "family": "Keller",
+        "given": "Bernhard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Representations of Algebras and Related Topics",
+    "publisher": "European Mathematical Society",
+    "URL": "https://arxiv.org/abs/1102.4148",
+    "collection-title": "EMS Series of Congress Reports",
+    "note": "arXiv:1102.4148v4 (ICRA XIV lecture notes). Book data from memory, not verified (Crossref blocked); arXiv gives no journal ref. Uses: Theorem 1.2, eq. (1.3) (quantum pentagon identity; proved in Faddeev–Kashaev [16]). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1102.4148v4.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "kelly1982",
     "type": "book",
     "title": "Basic Concepts of Enriched Category Theory",
@@ -30921,6 +31658,69 @@
     "volume": "34",
     "page": "413-414",
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+  },
+  {
+    "id": "kenyon2012",
+    "type": "article",
+    "title": "The Laplacian on planar graphs and graphs on surfaces",
+    "author": [
+      {
+        "family": "Kenyon",
+        "given": "Richard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1203.1256",
+    "note": "arXiv:1203.1256v1 (survey; response matrix, Kron reduction, spanning trees). Published-version data not verified. Not in the M_tower bibliography (new; section E). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1203.1256v1.pdf); PDF stays in qou-private."
+  },
+  {
+    "id": "kenyon-pemantle2014",
+    "type": "article-journal",
+    "title": "Principal minors and rhombus tilings",
+    "author": [
+      {
+        "family": "Kenyon",
+        "given": "Richard"
+      },
+      {
+        "family": "Pemantle",
+        "given": "Robin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and Theoretical",
+    "volume": "47",
+    "URL": "https://arxiv.org/abs/1404.1354",
+    "note": "arXiv:1404.1354v2. Journal data from the M_tower bibliography (section E); article number not verified. Uses: Theorems 4.1, 4.3 (hexahedron relations), 6.1 (Kashaev relation). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1404.1354v2.pdf); PDF stays in qou-private."
+  },
+  {
+    "id": "arxiv-1404.1354v2",
+    "type": "article-journal",
+    "title": "Principal minors and rhombus tilings",
+    "author": [
+      {
+        "family": "Kenyon∗",
+        "given": "Richard"
+      }
+    ],
+    "issued": {
+      "raw": "D:20141001"
+    },
+    "URL": "https://arxiv.org/abs/1404.1354",
+    "abstract": "The algebraic relations between the principal minors of a generic n× n matrix are somewhat mysterious, see e.g. [LS09]. We show, however, that by adding in certain almost principal minors, the ideal of relations is generated by translations of a sin- gle relation, the so-called hexahedron relation, which is a composition of six cluster mutations. We give in particular a Laurent-polynomial parameterization of the space of n× n matrices, whose parameters consist of certain principal and almost principal minors. The parameters naturally live on vertices and faces of the tiles in a rhombus tiling of a convex 2 n-gon. A matrix is associated to an equivalence class of tilings, all related to each other by Yang-Baxter-like transformations. By specializing the initial data we can similarly parametrize the space of Hermitian symmetric matrices over R, C or H the quaternions. Moreover by further specialization we can parametrize the space of positive deﬁnite matrices over these rings.",
+    "note": "arXiv:1404.1354"
   },
   {
     "id": "kerov1993",
@@ -32678,6 +33478,48 @@
     "note": "arXiv:2507.19896"
   },
   {
+    "id": "arxiv-1108.2164v2",
+    "type": "article-journal",
+    "title": "Lattice Green’s Functions of the Higher-Dimensional Face-Centered Cubic Lattices",
+    "author": [
+      {
+        "family": "Koutschan",
+        "given": "Christoph"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181012"
+    },
+    "DOI": "10.1088/1751-8113/46/12/125005",
+    "URL": "https://arxiv.org/abs/1108.2164",
+    "abstract": "We study the face-centered cubic lattice (fcc) in up to six di mensions. In particular, we are concerned with lattice Green’s function s (LGF) and return probabilities. Computer algebra techniques, such as the me thod of creative telescoping, are used for deriving an ODE for a given LGF. For the four- and ﬁve-dimensional fcc lattices, we give rigorous proofs of th e ODEs that were conjectured by Guttmann and Broadhurst. Additionally, we ﬁ nd the ODE of the LGF of the six-dimensional fcc lattice, a result that was not believed to be achievable with current computer hardware.",
+    "note": "arXiv:1108.2164"
+  },
+  {
+    "id": "koutschan2013",
+    "type": "article-journal",
+    "title": "Lattice Green's functions of the higher-dimensional face-centered cubic lattices",
+    "author": [
+      {
+        "family": "Koutschan",
+        "given": "Christoph"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and Theoretical",
+    "volume": "46",
+    "page": "125005",
+    "DOI": "10.1088/1751-8113/46/12/125005",
+    "URL": "https://arxiv.org/abs/1108.2164",
+    "note": "arXiv:1108.2164v2; journal ref and DOI from arXiv. Not in the M_tower bibliography (new; section F: 4-6 dim fcc LGF ODEs). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1108.2164v2.pdf); PDF stays in qou-private."
+  },
+  {
     "id": "arxiv-1208.3475v2",
     "type": "article-journal",
     "title": "Poisson - Random Matrix transition in the QCD Dirac spectrum",
@@ -33264,6 +34106,27 @@
     "ISBN": "978-0-8218-4940-8"
   },
   {
+    "id": "arxiv-1103.3475v3",
+    "type": "article-journal",
+    "title": "ELECTRICAL NETWORKS AND LIE THEORY",
+    "author": [
+      {
+        "family": "LAM",
+        "given": "THOMAS"
+      },
+      {
+        "family": "VSKYY",
+        "given": "PA VLO PYLYA"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180602"
+    },
+    "URL": "https://arxiv.org/abs/1103.3475",
+    "abstract": "We introduce a new class of “electrical” Lie groups. These Lie groups , or more precisely their nonnegative parts, act on the space of planar elect rical networks via com- binatorial operations previously studied by Curtis-Ingerman-Mor row. The corresponding electrical Lie algebras are obtained by deforming the Serre relation s of a semisimple Lie al- gebra in a way suggested by the star-triangle transformation of e lectrical networks. Rather surprisingly, we show that the type A electrical Lie group is isomorphic to the symplectic group. The electrically nonnegative part ( EL2n)≥ 0 of the electrical Lie group is an ana- logue of the totally nonnegative subsemigroup ( Un)≥ 0 of the unipotent subgroup of SLn. We establish decomposition and parametrization results for ( EL2n)≥ 0, paralleling Lusztig’s work in total nonnegativity, and work of Curtis-Ingerman-Morro w and de Verdi` ere-Gitler- Vertigan for networks. Finally, we suggest a generalization of elect rical Lie algebras to all Dynkin types.",
+    "note": "arXiv:1103.3475"
+  },
+  {
     "id": "lam-pylyavskyy2015",
     "type": "article-journal",
     "title": "Electrical networks and Lie theory",
@@ -33288,7 +34151,9 @@
     "volume": "9",
     "issue": "6",
     "page": "1401-1418",
-    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+    "DOI": "10.2140/ant.2015.9.1401",
+    "URL": "https://arxiv.org/abs/1103.3475",
+    "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there. DOI and arXiv:1103.3475v3 added 2026-11-30 (F12); journal data confirmed by arXiv's journal ref. Uses: Prop. 2.2 (Y–Δ), Theorem 4.1(3) (electrical braid relation). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1103.3475v3.pdf); PDF stays in qou-private."
   },
   {
     "id": "lamoreaux1997",
@@ -49732,6 +50597,27 @@
     "note": "arXiv:1004.2461v2, ingested at library/arxiv-1004.2461v2/ (58 pp., 9 sections, 67 candidates); Crossref-verified DOI 10.4310/SDG.2011.v16.n1.a6."
   },
   {
+    "id": "arxiv-1601.08181v3",
+    "type": "article-journal",
+    "title": "LOCAL MIRROR SYMMETRY AND THE SUNSET FEYNMAN INTEGRAL",
+    "author": [
+      {
+        "family": "Spencer Bloch",
+        "given": "Matt Kerr"
+      },
+      {
+        "family": "Vanhove",
+        "given": "Pierre"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180308"
+    },
+    "URL": "https://arxiv.org/abs/1601.08181",
+    "abstract": "— We study the sunset Feynman integral deﬁned as the scalar two-point self-energy at two-loop order in a two dimensional space-time. We ﬁrstly compute the Feynman integral, for arbitrary internal masses, in terms of the regulator of a class in the motivic cohomology of a 1-parameter family of open elliptic curves. Using an Hodge theoretic (B-model) approach, we show that the integral is given by a sum of elliptic dilogarithms evaluated at the divisors determined by the punctures. Secondly we associate to the sunset elliptic curve a local non-compact Calabi-Yau 3-fold, obtained as a limit of elliptically ﬁbered compact Calabi-Yau 3-folds. By consid- ering the limiting mixed Hodge structure of the Batyrev dual A-model, we arrive at an expression for the sunset Feynman integral in terms of the local Gromov-Witten prepo- tential of the del Pezzo surface of degree 6. This expression is obtained by proving a strong form of local mirror symmetry which identiﬁes this prepotential with the second regulator period of the motivic cohomology class. IPHT-t15/135, DAMTP-2016-1. arXiv:1601.08181v3 [hep-th] 7 Mar 2018",
+    "note": "arXiv:1601.08181"
+  },
+  {
     "id": "arxiv-1811.05376v4",
     "type": "article-journal",
     "title": "Resurgence Analysis of Quantum Invariants of Seifert Fibered Homology Spheres",
@@ -50501,6 +51387,43 @@
     },
     "URL": "https://arxiv.org/abs/2105.07724",
     "note": "arXiv:2105.07724v2 [math.RT] (7 Sep 2023). Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-2105.07724v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "arxiv-1703.10007v5",
+    "type": "article-journal",
+    "title": "A Course in Interacting Particle Systems",
+    "author": [
+      {
+        "family": "Swart",
+        "given": "Jan M."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/1703.10007",
+    "note": "arXiv:1703.10007"
+  },
+  {
+    "id": "swart2026",
+    "type": "book",
+    "title": "A Course in Interacting Particle Systems",
+    "author": [
+      {
+        "family": "Swart",
+        "given": "Jan M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/9781009843485",
+    "URL": "https://arxiv.org/abs/1703.10007",
+    "collection-title": "Cambridge Series in Statistical and Probabilistic Mathematics",
+    "collection-number": "59",
+    "note": "arXiv:1703.10007v5 (lecture notes, v5 of 7 Nov 2025); book data and DOI from arXiv. Not in the M_tower bibliography (new; section G). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1703.10007v5.pdf); PDF stays in qou-private."
   },
   {
     "id": "sweedler1969",
@@ -51363,6 +52286,16 @@
     "URL": "https://arxiv.org/abs/astro-ph/0203462",
     "abstract": "We present a high-resolution (R=75,000, S/N ∼500) spectroscopic analysis of the bright (V=11.7), extreme halo giant CS 31082-001 ([Fe/H] = −2.9), obtained in an ESO-VLT Large Programme dedicated to very metal-poor stars. We ﬁnd CS 31082-001 to be extremely rich in r-process elements, comparable in this respect only to the similarly metal-poor, but carbon-enriched, giant CS 22892-052 . As a result of the extreme overabundance of the heaviest r-process elements, and negligible blending from CH and CN molecular lines, a reliable measurement is obtained of the U II line at 386 nm, for the ﬁrst time in a halo star, along with numerous lines of Th II, as well as lines of 25 other r-process elements. Abundance estimates for a total of 43 elements (44 counting Hydrogen) are reported in CS 31082-001 , almost half of the entire periodic table. The main atmospheric parameters of CS 31082-001 are as follows: Teff = 4825 ± 50 K, log g = 1.5 ± 0.3 (cgs), [Fe/H] = −2.9 ±0.1 (in LTE), and microturbulence 1.8± 0.2 km/s. Carbon and nitrogen are not signiﬁcantly enhanced relative to iron. As usual in giant stars, Li is depleted by dilution (log(Li/H)=0.85). The α-elements show the usual enhancements with respect to iron, with [O/Fe]= 0.6 ± 0.2 (from [O I] 6300 ˚A), [Mg/Fe]= 0.45 ± 0.16, [Si/Fe]= 0.24 ± 0.1, and [Ca/Fe]= 0.41 ± 0.08, while [Al/Fe] is near −0.5. The r-process elements show unusual patterns: among the lightest elements (Z∼40), Sr and Zr follow the Solar r-element distribution, but Ag is down by 0.8 dex. All elements with 56 ≤Z ≤72 follow the Solar r-element pattern, reduced by about 1.25 dex. Accordingly, the [r/Fe] enhancement is about +1.7 dex (a factor of 50), very similar to that of CS 22892-052 . Pb, in contrast, seems to be below the shifted Solar r-process distribution, possibly indicating an error in the latter, while thorium is more enhanced than the lighter nuclides. In CS 31082-001 , log(Th/Eu) is −0.22± 0.07, higher than in the Solar System (−0.46) or in CS 2",
     "note": "arXiv:astro-ph/0203462"
+  },
+  {
+    "id": "arxiv-1203.1256v1",
+    "type": "article-journal",
+    "title": "The Laplacian on planar graphs and graphs on surfaces R. Kenyon ∗",
+    "issued": {
+      "raw": "D:20241127"
+    },
+    "URL": "https://arxiv.org/abs/1203.1256",
+    "note": "arXiv:1203.1256"
   },
   {
     "id": "tlcat",

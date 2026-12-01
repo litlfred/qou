@@ -135,11 +135,11 @@
           "heading": false
         },
         {
-          "term": "vector space",
+          "term": "coalgebra",
           "heading": false
         },
         {
-          "term": "coalgebra",
+          "term": "vector space",
           "heading": false
         }
       ],
@@ -190,7 +190,7 @@
           "heading": false
         },
         {
-          "term": "real lie",
+          "term": "complex hopf",
           "heading": false
         }
       ],
@@ -221,11 +221,11 @@
           "heading": false
         },
         {
-          "term": "star structure",
+          "term": "sox",
           "heading": false
         },
         {
-          "term": "sox",
+          "term": "star structure",
           "heading": false
         },
         {
@@ -515,11 +515,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "clebsch-gordan maps",
+          "term": "clebsch-gordan coefficients",
           "heading": false
         },
         {
-          "term": "clebsch-gordan coefficients",
+          "term": "clebsch-gordan maps",
           "heading": false
         },
         {
@@ -566,11 +566,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "indices labelling",
+          "term": "star hopf",
           "heading": false
         },
         {
-          "term": "star hopf",
+          "term": "indices labelling",
           "heading": false
         },
         {
@@ -1287,11 +1287,11 @@
           "heading": false
         },
         {
-          "term": "argument",
+          "term": "trace",
           "heading": false
         },
         {
-          "term": "trace",
+          "term": "argument",
           "heading": false
         },
         {
@@ -1608,7 +1608,7 @@
           "heading": false
         },
         {
-          "term": "cla",
+          "term": "fala",
           "heading": false
         },
         {
@@ -1616,7 +1616,7 @@
           "heading": false
         },
         {
-          "term": "fala",
+          "term": "vim",
           "heading": false
         }
       ],
@@ -1867,11 +1867,11 @@
           "heading": false
         },
         {
-          "term": "eigenvector",
+          "term": "right action",
           "heading": false
         },
         {
-          "term": "right action",
+          "term": "eigenvector",
           "heading": false
         },
         {
@@ -1946,11 +1946,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cdf",
+          "term": "plancherel formula",
           "heading": false
         },
         {
-          "term": "plancherel formula",
+          "term": "cdf",
           "heading": false
         },
         {
@@ -2540,11 +2540,11 @@
           "heading": false
         },
         {
-          "term": "combinatorial quantization",
+          "term": "chern-simons theory",
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "combinatorial quantization",
           "heading": false
         },
         {
@@ -2599,7 +2599,7 @@
           "heading": false
         },
         {
-          "term": "minimal models",
+          "term": "gravity",
           "heading": false
         }
       ],
@@ -2707,11 +2707,11 @@
       "heading": false
     },
     {
-      "term": "star structure",
+      "term": "complex hopf",
       "heading": false
     },
     {
-      "term": "complex hopf",
+      "term": "star structure",
       "heading": false
     },
     {

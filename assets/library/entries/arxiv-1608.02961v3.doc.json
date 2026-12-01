@@ -194,11 +194,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "complex chern-simons",
           "heading": false
         },
         {
-          "term": "complex chern-simons",
+          "term": "chern-simons theory",
           "heading": false
         },
         {
@@ -390,12 +390,12 @@
           "heading": true
         },
         {
-          "term": "widetilde calb",
-          "heading": false
-        },
-        {
           "term": "chern-simons theory",
           "heading": true
+        },
+        {
+          "term": "widetilde calb",
+          "heading": false
         },
         {
           "term": "flat connections",
@@ -526,11 +526,11 @@
           "heading": false
         },
         {
-          "term": "connection alpha",
+          "term": "text flat",
           "heading": false
         },
         {
-          "term": "text flat",
+          "term": "connection alpha",
           "heading": false
         },
         {
@@ -622,7 +622,7 @@
           "heading": false
         },
         {
-          "term": "counts surfaces",
+          "term": "index counts",
           "heading": false
         },
         {

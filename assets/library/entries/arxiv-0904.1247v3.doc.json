@@ -800,11 +800,11 @@
           "heading": false
         },
         {
-          "term": "hochschild cosimplicial",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "hochschild cosimplicial",
           "heading": false
         },
         {
@@ -876,11 +876,11 @@
           "heading": true
         },
         {
-          "term": "colim star",
+          "term": "mathrm colim",
           "heading": false
         },
         {
-          "term": "mathrm colim",
+          "term": "colim star",
           "heading": false
         },
         {
@@ -976,11 +976,11 @@
           "heading": false
         },
         {
-          "term": "cosimplicial object",
+          "term": "simeq otimes",
           "heading": false
         },
         {
-          "term": "simeq otimes",
+          "term": "cosimplicial object",
           "heading": false
         },
         {
@@ -1235,11 +1235,11 @@
           "heading": false
         },
         {
-          "term": "stacks characterized",
+          "term": "hom mathcal",
           "heading": false
         },
         {
-          "term": "hom mathcal",
+          "term": "stacks characterized",
           "heading": false
         },
         {

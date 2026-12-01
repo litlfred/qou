@@ -367,11 +367,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential structure",
+          "term": "transseries",
           "heading": false
         },
         {
-          "term": "transseries",
+          "term": "diﬀerential structure",
           "heading": false
         }
       ],
@@ -531,12 +531,12 @@
           "heading": false
         },
         {
-          "term": "subﬁeld",
-          "heading": false
-        },
-        {
           "term": "operations",
           "heading": true
+        },
+        {
+          "term": "subﬁeld",
+          "heading": false
         },
         {
           "term": "gon",
@@ -695,7 +695,7 @@
           "heading": false
         },
         {
-          "term": "class associated",
+          "term": "normal form",
           "heading": false
         }
       ],
@@ -807,11 +807,11 @@
           "heading": false
         },
         {
-          "term": "monomials",
+          "term": "ranges",
           "heading": false
         },
         {
-          "term": "ranges",
+          "term": "monomials",
           "heading": false
         },
         {
@@ -1363,11 +1363,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic integral",
+          "term": "rosenlicht",
           "heading": false
         },
         {
-          "term": "rosenlicht",
+          "term": "asymptotic integral",
           "heading": false
         },
         {

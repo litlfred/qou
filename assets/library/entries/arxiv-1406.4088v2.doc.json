@@ -634,12 +634,12 @@
           "heading": false
         },
         {
-          "term": "analytical",
-          "heading": true
-        },
-        {
           "term": "spacetime volume",
           "heading": false
+        },
+        {
+          "term": "analytical",
+          "heading": true
         },
         {
           "term": "spin fermions",
@@ -650,7 +650,7 @@
           "heading": false
         },
         {
-          "term": "charged particle",
+          "term": "pole mass",
           "heading": false
         }
       ],
@@ -746,7 +746,7 @@
           "heading": true
         },
         {
-          "term": "q2α",
+          "term": "four-torus",
           "heading": false
         }
       ],
@@ -826,11 +826,11 @@
           "heading": false
         },
         {
-          "term": "fall off",
+          "term": "massless photon",
           "heading": false
         },
         {
-          "term": "massless photon",
+          "term": "fall off",
           "heading": false
         },
         {
@@ -1310,19 +1310,19 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
-          "heading": false
-        },
-        {
           "term": "g2a",
           "heading": false
         },
         {
-          "term": "charged particle",
+          "term": "lattice spacing",
           "heading": false
         },
         {
           "term": "ﬁnite-size",
+          "heading": false
+        },
+        {
+          "term": "charged particle",
           "heading": false
         },
         {

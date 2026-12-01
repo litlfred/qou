@@ -329,11 +329,11 @@
           "heading": false
         },
         {
-          "term": "vector multiplet",
+          "term": "vec frac",
           "heading": false
         },
         {
-          "term": "vec frac",
+          "term": "vector multiplet",
           "heading": false
         },
         {
@@ -369,11 +369,11 @@
           "heading": false
         },
         {
-          "term": "plumbing graph",
+          "term": "kirby move",
           "heading": false
         },
         {
-          "term": "kirby move",
+          "term": "plumbing graph",
           "heading": false
         },
         {
@@ -439,11 +439,11 @@
       "heading": false
     },
     {
-      "term": "twisted index",
+      "term": "aligned mathcal",
       "heading": false
     },
     {
-      "term": "aligned mathcal",
+      "term": "twisted index",
       "heading": false
     },
     {
@@ -455,7 +455,7 @@
       "heading": false
     },
     {
-      "term": "reﬁned index",
+      "term": "infty theta",
       "heading": false
     }
   ],

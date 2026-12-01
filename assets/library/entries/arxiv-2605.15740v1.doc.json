@@ -369,11 +369,11 @@
           "heading": false
         },
         {
-          "term": "p-2n",
+          "term": "geq frac",
           "heading": false
         },
         {
-          "term": "geq frac",
+          "term": "p-2n",
           "heading": false
         }
       ],
@@ -516,11 +516,11 @@
           "heading": false
         },
         {
-          "term": "eichler integrals",
+          "term": "robert osburn",
           "heading": false
         },
         {
-          "term": "robert osburn",
+          "term": "eichler integrals",
           "heading": false
         },
         {
@@ -592,11 +592,11 @@
           "heading": false
         },
         {
-          "term": "misteg ard",
+          "term": "mock theta",
           "heading": false
         },
         {
-          "term": "mock theta",
+          "term": "misteg ard",
           "heading": false
         },
         {
@@ -608,11 +608,11 @@
           "heading": false
         },
         {
-          "term": "q-series identities",
+          "term": "quantum q-series",
           "heading": false
         },
         {
-          "term": "quantum q-series",
+          "term": "q-series identities",
           "heading": false
         }
       ],

@@ -976,15 +976,15 @@
           "heading": false
         },
         {
-          "term": "array right",
-          "heading": false
-        },
-        {
           "term": "begin array",
           "heading": false
         },
         {
           "term": "mbox mev",
+          "heading": false
+        },
+        {
+          "term": "bar gamma",
           "heading": false
         }
       ],
@@ -1012,11 +1012,11 @@
           "heading": false
         },
         {
-          "term": "quark masses",
+          "term": "end array",
           "heading": false
         },
         {
-          "term": "end array",
+          "term": "quark masses",
           "heading": false
         },
         {
@@ -2016,11 +2016,11 @@
           "heading": false
         },
         {
-          "term": "regulator independence",
+          "term": "counting scheme",
           "heading": false
         },
         {
-          "term": "counting scheme",
+          "term": "regulator independence",
           "heading": false
         },
         {
@@ -2471,7 +2471,7 @@
           "heading": false
         },
         {
-          "term": "unresolved",
+          "term": "item",
           "heading": false
         }
       ],
@@ -2515,11 +2515,11 @@
           "heading": false
         },
         {
-          "term": "nlo",
+          "term": "ref fig",
           "heading": false
         },
         {
-          "term": "ref fig",
+          "term": "nlo",
           "heading": false
         }
       ],
@@ -2991,11 +2991,11 @@
           "heading": false
         },
         {
-          "term": "contact terms",
+          "term": "m2π",
           "heading": false
         },
         {
-          "term": "m2π",
+          "term": "contact terms",
           "heading": false
         },
         {
@@ -3284,7 +3284,7 @@
           "heading": true
         },
         {
-          "term": "phase shift",
+          "term": "phase shifts",
           "heading": false
         },
         {
@@ -3487,6 +3487,10 @@
       "heading": false
     },
     {
+      "term": "order n3lo",
+      "heading": true
+    },
+    {
       "term": "contact potential",
       "heading": true
     },
@@ -3499,10 +3503,6 @@
       "heading": true
     },
     {
-      "term": "order n3lo",
-      "heading": true
-    },
-    {
       "term": "m2π q2x",
       "heading": false
     },
@@ -3511,12 +3511,12 @@
       "heading": false
     },
     {
-      "term": "contact interaction",
-      "heading": false
-    },
-    {
       "term": "exchange contributions",
       "heading": true
+    },
+    {
+      "term": "contact interaction",
+      "heading": false
     }
   ],
   "pageLabels": [

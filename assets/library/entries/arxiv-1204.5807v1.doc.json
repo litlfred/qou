@@ -939,11 +939,11 @@
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "weyl modules",
           "heading": false
         },
         {
-          "term": "weyl modules",
+          "term": "hopf algebras",
           "heading": false
         },
         {
@@ -951,11 +951,11 @@
           "heading": false
         },
         {
-          "term": "dominant weights",
+          "term": "fusion rules",
           "heading": false
         },
         {
-          "term": "fusion rules",
+          "term": "dominant weights",
           "heading": false
         }
       ],
@@ -1123,11 +1123,11 @@
           "heading": false
         },
         {
-          "term": "group vargamma",
+          "term": "mathcal mathfrak",
           "heading": false
         },
         {
-          "term": "mathcal mathfrak",
+          "term": "group vargamma",
           "heading": false
         },
         {
@@ -1215,11 +1215,11 @@
           "heading": false
         },
         {
-          "term": "modular categories",
+          "term": "tensor categories",
           "heading": false
         },
         {
-          "term": "tensor categories",
+          "term": "modular categories",
           "heading": false
         },
         {
@@ -1227,11 +1227,11 @@
           "heading": false
         },
         {
-          "term": "andruskiewitsch",
+          "term": "fusion categories",
           "heading": false
         },
         {
-          "term": "fusion categories",
+          "term": "andruskiewitsch",
           "heading": false
         }
       ],
@@ -1281,11 +1281,11 @@
       "heading": false
     },
     {
-      "term": "operatorname underline",
+      "term": "end operatorname",
       "heading": false
     },
     {
-      "term": "end operatorname",
+      "term": "operatorname underline",
       "heading": false
     },
     {

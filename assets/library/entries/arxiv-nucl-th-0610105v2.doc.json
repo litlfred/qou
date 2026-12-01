@@ -469,7 +469,7 @@
           "heading": false
         },
         {
-          "term": "three-body system",
+          "term": "scattering length",
           "heading": false
         }
       ],
@@ -601,11 +601,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "rev",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "arxiv",
           "heading": false
         },
         {
@@ -675,8 +675,8 @@
       "heading": false
     },
     {
-      "term": "four-body problem",
-      "heading": true
+      "term": "three-body observables",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -77,11 +77,11 @@
           "heading": false
         },
         {
-          "term": "white region",
+          "term": "alternating knot",
           "heading": false
         },
         {
-          "term": "alternating knot",
+          "term": "white region",
           "heading": false
         },
         {
@@ -261,11 +261,11 @@
           "heading": false
         },
         {
-          "term": "sgn",
+          "term": "regions except",
           "heading": false
         },
         {
-          "term": "regions except",
+          "term": "sgn",
           "heading": false
         },
         {
@@ -421,11 +421,11 @@
           "heading": false
         },
         {
-          "term": "assign",
+          "term": "bhl",
           "heading": false
         },
         {
-          "term": "bhl",
+          "term": "mha",
           "heading": false
         }
       ],
@@ -567,11 +567,11 @@
       "heading": false
     },
     {
-      "term": "regions meeting",
+      "term": "regions except",
       "heading": false
     },
     {
-      "term": "regions except",
+      "term": "regions meeting",
       "heading": false
     },
     {
@@ -591,15 +591,15 @@
       "heading": false
     },
     {
-      "term": "black class",
-      "heading": false
-    },
-    {
       "term": "corresponding crossing",
       "heading": false
     },
     {
       "term": "through crossing",
+      "heading": false
+    },
+    {
+      "term": "black class",
       "heading": false
     }
   ],

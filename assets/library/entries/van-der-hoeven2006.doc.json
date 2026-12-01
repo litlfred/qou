@@ -898,11 +898,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential newton",
+          "term": "diﬀerential riccati",
           "heading": false
         },
         {
-          "term": "diﬀerential riccati",
+          "term": "diﬀerential newton",
           "heading": false
         },
         {
@@ -1026,7 +1026,7 @@
           "heading": false
         },
         {
-          "term": "reﬂexive",
+          "term": "comparable",
           "heading": false
         }
       ],
@@ -1154,11 +1154,11 @@
           "heading": false
         },
         {
-          "term": "e-labeled tree",
+          "term": "well-quasi-ordered subset",
           "heading": false
         },
         {
-          "term": "well-quasi-ordered subset",
+          "term": "e-labeled tree",
           "heading": false
         },
         {
@@ -1981,19 +1981,19 @@
           "heading": false
         },
         {
-          "term": "monomial group",
-          "heading": false
-        },
-        {
           "term": "well-based",
           "heading": false
         },
         {
-          "term": "dominant monomials",
+          "term": "monomial group",
           "heading": false
         },
         {
           "term": "asymptotic basis",
+          "heading": false
+        },
+        {
+          "term": "dominant monomials",
           "heading": false
         }
       ],
@@ -2092,11 +2092,11 @@
           "heading": false
         },
         {
-          "term": "polygon associated",
+          "term": "starting exponents",
           "heading": false
         },
         {
-          "term": "starting exponents",
+          "term": "polygon associated",
           "heading": false
         },
         {
@@ -3005,16 +3005,16 @@
       "heading": false
     },
     {
-      "term": "ordered monomial",
-      "heading": false
-    },
-    {
       "term": "multivariate grid-based",
       "heading": false
     },
     {
       "term": "grid-based summation",
       "heading": true
+    },
+    {
+      "term": "ordered monomial",
+      "heading": false
     },
     {
       "term": "grid-based subset",

@@ -738,7 +738,7 @@
           "heading": false
         },
         {
-          "term": "polytope decompositions",
+          "term": "tube contains",
           "heading": false
         }
       ],
@@ -919,19 +919,19 @@
       "heading": false
     },
     {
-      "term": "polytope decomposition",
-      "heading": true
-    },
-    {
-      "term": "boundary del",
-      "heading": false
-    },
-    {
       "term": "otimes hom",
       "heading": false
     },
     {
+      "term": "polytope decomposition",
+      "heading": true
+    },
+    {
       "term": "ocite turaev",
+      "heading": false
+    },
+    {
+      "term": "boundary del",
       "heading": false
     }
   ],

@@ -184,12 +184,12 @@
           "heading": false
         },
         {
-          "term": "two-dimensional soliton",
-          "heading": false
-        },
-        {
           "term": "skyrme-faddeev model",
           "heading": true
+        },
+        {
+          "term": "two-dimensional soliton",
+          "heading": false
         },
         {
           "term": "solitons stacked",
@@ -280,11 +280,11 @@
           "heading": true
         },
         {
-          "term": "white circles",
+          "term": "optimum value",
           "heading": false
         },
         {
-          "term": "optimum value",
+          "term": "white circles",
           "heading": false
         },
         {
@@ -354,15 +354,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "energy soliton",
-      "heading": false
-    },
-    {
       "term": "charge solitons",
       "heading": true
     },
     {
-      "term": "soliton solutions",
+      "term": "energy soliton",
       "heading": false
     },
     {
@@ -372,6 +368,10 @@
     {
       "term": "hopf charge",
       "heading": true
+    },
+    {
+      "term": "soliton solutions",
+      "heading": false
     },
     {
       "term": "energy minima",

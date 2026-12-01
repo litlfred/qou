@@ -136,6 +136,20 @@ EP  - 606
 DO  - 10.2307/2045438
 ER  - 
 
+TY  - JOUR
+ID  - adams-balazs-jay2026
+AU  - Adams, Daniel
+AU  - Balázs, Márton
+AU  - Jay, Jessica
+TI  - Second class particle behaviour in blocking ASEP
+T2  - ALEA Latin American Journal of Probability and Mathematical Statistics
+PY  - 2026
+DA  - 2026
+VL  - 23
+DO  - 10.30757/ALEA.v23-15
+UR  - https://arxiv.org/abs/2305.16769
+ER  - 
+
 TY  - BOOK
 ID  - adamsloustaunau1994
 AU  - Adams, W.
@@ -657,6 +671,23 @@ TI  - Algebraic constructions in the category of vector bundles
 PY  - 2011
 DA  - 2011
 UR  - https://arxiv.org/abs/1101.0956
+ER  - 
+
+TY  - JOUR
+ID  - ardila-beck-hosten-pfeifle-seashore2011
+AU  - Ardila, Federico
+AU  - Beck, Matthias
+AU  - Hoşten, Serkan
+AU  - Pfeifle, Julian
+AU  - Seashore, Kim
+TI  - Root polytopes and growth series of root lattices
+T2  - SIAM Journal on Discrete Mathematics
+PY  - 2011
+DA  - 2011
+VL  - 25
+SP  - 360
+EP  - 378
+UR  - https://arxiv.org/abs/0809.5123
 ER  - 
 
 TY  - JOUR
@@ -1235,6 +1266,22 @@ UR  - https://arxiv.org/abs/1507.06276
 ER  - 
 
 TY  - JOUR
+ID  - balazs-bowen2018
+AU  - Balázs, Márton
+AU  - Bowen, Ross
+TI  - Product blocking measures and a particle system proof of the Jacobi triple product
+T2  - Annales de l'Institut Henri Poincaré, Probabilités et Statistiques
+PY  - 2018
+DA  - 2018
+VL  - 54
+IS  - 1
+SP  - 514
+EP  - 528
+DO  - 10.1214/16-AIHP813
+UR  - https://arxiv.org/abs/1606.00639
+ER  - 
+
+TY  - JOUR
 ID  - ballantine2024
 AU  - BALLANTINE, CRISTINA
 AU  - FEIGON, BROOKE
@@ -1438,6 +1485,34 @@ EP  - 917
 ER  - 
 
 TY  - JOUR
+ID  - bazhanov-mangazeev-sergeev2008
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Quantum geometry of 3-dimensional lattices
+T2  - Journal of Statistical Mechanics: Theory and Experiment
+PY  - 2008
+DA  - 2008
+SP  - P07004
+DO  - 10.1088/1742-5468/2008/07/P07004
+UR  - https://arxiv.org/abs/0801.0129
+ER  - 
+
+TY  - CPAPER
+ID  - bazhanov-mangazeev-sergeev2010
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Quantum geometry of 3-dimensional lattices and tetrahedron equation
+T2  - XVIth International Congress on Mathematical Physics
+PY  - 2010
+DA  - 2010
+PB  - World Scientific
+DO  - 10.1142/9789814304634_0001
+UR  - https://arxiv.org/abs/0911.3693
+ER  - 
+
+TY  - JOUR
 ID  - beale-kato-majda1984
 AU  - Beale, J. Thomas
 AU  - Kato, Tosio
@@ -1475,6 +1550,16 @@ PY  - 2005
 DA  - 2005
 DO  - 10.4310/jdg/1143593746
 UR  - https://doi.org/10.4310/jdg/1143593746
+ER  - 
+
+TY  - BOOK
+ID  - beck-robins2015
+AU  - Beck, Matthias
+AU  - Robins, Sinai
+TI  - Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra
+PY  - 2015
+DA  - 2015
+PB  - Springer
 ER  - 
 
 TY  - JOUR
@@ -2547,6 +2632,17 @@ DO  - 10.1016/0029-5582(58)90136-6
 UR  - https://doi.org/10.1016/0029-5582(58)90136-6
 ER  - 
 
+TY  - JOUR
+ID  - bloch-kerr-vanhove2016
+AU  - Bloch, Spencer
+AU  - Kerr, Matt
+AU  - Vanhove, Pierre
+TI  - Local mirror symmetry and the sunset Feynman integral
+PY  - 2016
+DA  - 2016
+UR  - https://arxiv.org/abs/1601.08181
+ER  - 
+
 TY  - BOOK
 ID  - bloch2000
 AU  - Bloch, Spencer J.
@@ -2965,6 +3061,35 @@ SP  - 3090
 EP  - 3103
 DO  - 10.1103/PhysRevD.22.3090
 UR  - https://doi.org/10.1103/PhysRevD.22.3090
+ER  - 
+
+TY  - JOUR
+ID  - bramson-mountford2002
+AU  - Bramson, Maury
+AU  - Mountford, Thomas
+TI  - Stationary blocking measures for one-dimensional nonzero mean exclusion processes
+T2  - The Annals of Probability
+PY  - 2002
+DA  - 2002
+VL  - 30
+IS  - 3
+SP  - 1082
+EP  - 1130
+ER  - 
+
+TY  - JOUR
+ID  - bramson-liggett2005
+AU  - Bramson, Maury
+AU  - Liggett, Thomas M.
+TI  - Exclusion processes in higher dimensions: stationary measures and convergence
+T2  - The Annals of Probability
+PY  - 2005
+DA  - 2005
+VL  - 33
+IS  - 6
+SP  - 2255
+EP  - 2313
+DO  - 10.1214/009117905000000341
 ER  - 
 
 TY  - JOUR
@@ -4297,6 +4422,30 @@ DA  - 1976
 PB  - Academic Press
 ER  - 
 
+TY  - CHAP
+ID  - conway-sloane1991
+AU  - Conway, John H.
+AU  - Sloane, N. J. A.
+TI  - The cell structures of certain lattices
+T2  - Miscellanea Mathematica
+PY  - 1991
+DA  - 1991
+PB  - Springer
+ER  - 
+
+TY  - JOUR
+ID  - conway-sloane1997
+AU  - Conway, John H.
+AU  - Sloane, N. J. A.
+TI  - Low-dimensional lattices. VII. Coordination sequences
+T2  - Proceedings of the Royal Society of London. Series A
+PY  - 1997
+DA  - 1997
+VL  - 453
+SP  - 2369
+EP  - 2389
+ER  - 
+
 TY  - THES
 ID  - cook2021
 AU  - Cook, Joseph
@@ -4403,6 +4552,17 @@ SP  - 424
 EP  - 432
 DO  - 10.1016/0003-4916(63)90023-X
 UR  - https://doi.org/10.1016/0003-4916(63)90023-X
+ER  - 
+
+TY  - BOOK
+ID  - cox-little-schenck2011
+AU  - Cox, David A.
+AU  - Little, John B.
+AU  - Schenck, Henry K.
+TI  - Toric Varieties
+PY  - 2011
+DA  - 2011
+PB  - American Mathematical Society
 ER  - 
 
 TY  - JOUR
@@ -6609,6 +6769,21 @@ UR  - https://doi.org/10.1017/CBO9780511626272
 ER  - 
 
 TY  - JOUR
+ID  - fock-goncharov2009
+AU  - Fock, Vladimir V.
+AU  - Goncharov, Alexander B.
+TI  - Cluster ensembles, quantization and the dilogarithm
+T2  - Annales scientifiques de l'École normale supérieure
+PY  - 2009
+DA  - 2009
+VL  - 42
+IS  - 6
+SP  - 865
+EP  - 930
+UR  - https://arxiv.org/abs/math/0311245
+ER  - 
+
+TY  - JOUR
 ID  - fomin1994
 AU  - Fomin, Sergey
 TI  - Duality of graded graphs
@@ -8137,6 +8312,21 @@ DO  - 10.1103/PhysRevLett.105.151605
 UR  - https://arxiv.org/abs/1006.5703
 ER  - 
 
+TY  - JOUR
+ID  - goncharov-kenyon2013
+AU  - Goncharov, Alexander B.
+AU  - Kenyon, Richard
+TI  - Dimers and cluster integrable systems
+T2  - Annales scientifiques de l'École normale supérieure
+PY  - 2013
+DA  - 2013
+VL  - 46
+IS  - 5
+SP  - 747
+EP  - 813
+UR  - https://arxiv.org/abs/1107.5588
+ER  - 
+
 TY  - BOOK
 ID  - gonshor1986
 AU  - Gonshor, Harry
@@ -8698,6 +8888,19 @@ VL  - 150
 SP  - 117
 EP  - 149
 UR  - https://arxiv.org/abs/math/0407155
+ER  - 
+
+TY  - JOUR
+ID  - guttmann2010
+AU  - Guttmann, Anthony J.
+TI  - Lattice Green functions in all dimensions
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2010
+DA  - 2010
+VL  - 43
+SP  - 305205
+DO  - 10.1088/1751-8113/43/30/305205
+UR  - https://arxiv.org/abs/1004.1435
 ER  - 
 
 TY  - JOUR
@@ -10413,6 +10616,23 @@ UR  - https://arxiv.org/abs/q-alg/9504020
 ER  - 
 
 TY  - JOUR
+ID  - kashaev-korepanov-sergeev1998
+AU  - Kashaev, R. M.
+AU  - Korepanov, I. G.
+AU  - Sergeev, S. M.
+TI  - Functional tetrahedron equation
+T2  - Theoretical and Mathematical Physics
+PY  - 1998
+DA  - 1998
+VL  - 117
+IS  - 3
+SP  - 1402
+EP  - 1413
+DO  - 10.1007/BF02557179
+UR  - https://arxiv.org/abs/solv-int/9801015
+ER  - 
+
+TY  - JOUR
 ID  - kashaev-tirkkonen2014
 AU  - Kashaev, R. M.
 AU  - Tirkkonen, O.
@@ -10762,6 +10982,17 @@ DO  - 10.1080/00927879708825957
 UR  - https://doi.org/10.1080/00927879708825957
 ER  - 
 
+TY  - CHAP
+ID  - keller2011
+AU  - Keller, Bernhard
+TI  - On cluster theory and quantum dilogarithm identities
+T2  - Representations of Algebras and Related Topics
+PY  - 2011
+DA  - 2011
+PB  - European Mathematical Society
+UR  - https://arxiv.org/abs/1102.4148
+ER  - 
+
 TY  - BOOK
 ID  - kelly1982
 AU  - Kelly, G. M.
@@ -10783,6 +11014,27 @@ DA  - 1899
 VL  - 34
 SP  - 413
 EP  - 414
+ER  - 
+
+TY  - JOUR
+ID  - kenyon2012
+AU  - Kenyon, Richard
+TI  - The Laplacian on planar graphs and graphs on surfaces
+PY  - 2012
+DA  - 2012
+UR  - https://arxiv.org/abs/1203.1256
+ER  - 
+
+TY  - JOUR
+ID  - kenyon-pemantle2014
+AU  - Kenyon, Richard
+AU  - Pemantle, Robin
+TI  - Principal minors and rhombus tilings
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2014
+DA  - 2014
+VL  - 47
+UR  - https://arxiv.org/abs/1404.1354
 ER  - 
 
 TY  - JOUR
@@ -11486,6 +11738,19 @@ UR  - https://arxiv.org/abs/2108.04184
 ER  - 
 
 TY  - JOUR
+ID  - koutschan2013
+AU  - Koutschan, Christoph
+TI  - Lattice Green's functions of the higher-dimensional face-centered cubic lattices
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2013
+DA  - 2013
+VL  - 46
+SP  - 125005
+DO  - 10.1088/1751-8113/46/12/125005
+UR  - https://arxiv.org/abs/1108.2164
+ER  - 
+
+TY  - JOUR
 ID  - kragh2002vortexatom
 AU  - Kragh, Helge
 TI  - The Vortex Atom: A Victorian Theory of Everything
@@ -11699,6 +11964,8 @@ VL  - 9
 IS  - 6
 SP  - 1401
 EP  - 1418
+DO  - 10.2140/ant.2015.9.1401
+UR  - https://arxiv.org/abs/1103.3475
 ER  - 
 
 TY  - JOUR
@@ -17098,6 +17365,17 @@ TI  - SL2 tilting modules in the mixed case
 PY  - 2023
 DA  - 2023
 UR  - https://arxiv.org/abs/2105.07724
+ER  - 
+
+TY  - BOOK
+ID  - swart2026
+AU  - Swart, Jan M.
+TI  - A Course in Interacting Particle Systems
+PY  - 2026
+DA  - 2026
+PB  - Cambridge University Press
+DO  - 10.1017/9781009843485
+UR  - https://arxiv.org/abs/1703.10007
 ER  - 
 
 TY  - BOOK

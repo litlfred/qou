@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "hochschild homology",
+          "term": "times cdga",
           "heading": false
         },
         {
-          "term": "times cdga",
+          "term": "hochschild homology",
           "heading": false
         },
         {
@@ -708,11 +708,11 @@
           "heading": false
         },
         {
-          "term": "limits textstyle",
+          "term": "bullet mbox",
           "heading": false
         },
         {
-          "term": "bullet mbox",
+          "term": "limits textstyle",
           "heading": false
         },
         {
@@ -764,11 +764,11 @@
           "heading": false
         },
         {
-          "term": "factorizing cover",
+          "term": "xymatrix cdga",
           "heading": false
         },
         {
-          "term": "xymatrix cdga",
+          "term": "factorizing cover",
           "heading": false
         }
       ],
@@ -1185,7 +1185,7 @@
       "heading": false
     },
     {
-      "term": "pushout scriptstyle",
+      "term": "bullet mathop",
       "heading": false
     },
     {
@@ -1193,7 +1193,7 @@
       "heading": false
     },
     {
-      "term": "bullet mathop",
+      "term": "pushout scriptstyle",
       "heading": false
     },
     {

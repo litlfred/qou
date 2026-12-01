@@ -1478,7 +1478,7 @@
           "heading": false
         },
         {
-          "term": "mcmullen cite",
+          "term": "norm cite",
           "heading": false
         },
         {
@@ -1845,12 +1845,12 @@
           "heading": false
         },
         {
-          "term": "alexander",
-          "heading": true
-        },
-        {
           "term": "end array",
           "heading": false
+        },
+        {
+          "term": "alexander",
+          "heading": true
         },
         {
           "term": "heusener",

@@ -191,11 +191,11 @@
           "heading": false
         },
         {
-          "term": "seifert ﬁbered",
+          "term": "borel transform",
           "heading": false
         },
         {
-          "term": "borel transform",
+          "term": "seifert ﬁbered",
           "heading": false
         },
         {
@@ -343,12 +343,12 @@
           "heading": false
         },
         {
-          "term": "borel transform",
-          "heading": true
-        },
-        {
           "term": "mathrm hskip",
           "heading": false
+        },
+        {
+          "term": "borel transform",
+          "heading": true
         },
         {
           "term": "sqrt zeta",
@@ -451,11 +451,11 @@
           "heading": false
         },
         {
-          "term": "negatives",
+          "term": "chern-simons values",
           "heading": false
         },
         {
-          "term": "chern-simons values",
+          "term": "negatives",
           "heading": false
         },
         {

@@ -97,11 +97,11 @@
           "heading": false
         },
         {
-          "term": "decomposition maps",
+          "term": "h-modules",
           "heading": false
         },
         {
-          "term": "h-modules",
+          "term": "decomposition maps",
           "heading": false
         }
       ],
@@ -228,15 +228,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "k-algebra",
+          "heading": false
+        },
+        {
           "term": "chx",
           "heading": false
         },
         {
           "term": "prd",
-          "heading": false
-        },
-        {
-          "term": "k-algebra",
           "heading": false
         },
         {

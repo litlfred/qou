@@ -162,11 +162,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cayley graphs",
+          "term": "sanming zhou",
           "heading": false
         },
         {
-          "term": "sanming zhou",
+          "term": "cayley graphs",
           "heading": false
         },
         {
@@ -329,11 +329,11 @@
           "heading": false
         },
         {
-          "term": "nonempty normal",
+          "term": "cap mathrm",
           "heading": false
         },
         {
-          "term": "cap mathrm",
+          "term": "nonempty normal",
           "heading": false
         },
         {
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "sans-serif mathrm",
+          "term": "overline mathrm",
           "heading": false
         },
         {
-          "term": "overline mathrm",
+          "term": "sans-serif mathrm",
           "heading": false
         },
         {
@@ -633,11 +633,11 @@
           "heading": false
         },
         {
-          "term": "normal cayley",
+          "term": "largest eigenvalue",
           "heading": false
         },
         {
-          "term": "largest eigenvalue",
+          "term": "normal cayley",
           "heading": false
         },
         {
@@ -715,7 +715,7 @@
       "heading": false
     },
     {
-      "term": "nonnormal cayley",
+      "term": "subseteq mathrm",
       "heading": false
     }
   ],

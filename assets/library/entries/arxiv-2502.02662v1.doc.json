@@ -320,11 +320,11 @@
           "heading": false
         },
         {
-          "term": "gromov-witten",
+          "term": "universit",
           "heading": false
         },
         {
-          "term": "universit",
+          "term": "gromov-witten",
           "heading": false
         },
         {
@@ -359,11 +359,11 @@
           "heading": false
         },
         {
-          "term": "gromov-witten theory",
+          "term": "string theory",
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "gromov-witten theory",
           "heading": false
         },
         {
@@ -571,7 +571,7 @@
           "heading": false
         },
         {
-          "term": "relative gromov-witten",
+          "term": "string coupling",
           "heading": false
         }
       ],
@@ -907,11 +907,11 @@
           "heading": true
         },
         {
-          "term": "fieldtostring",
+          "term": "gamma rangle",
           "heading": false
         },
         {
-          "term": "gamma rangle",
+          "term": "fieldtostring",
           "heading": false
         },
         {
@@ -1143,7 +1143,7 @@
           "heading": false
         },
         {
-          "term": "gromov-witten theory",
+          "term": "subrule",
           "heading": false
         }
       ],
@@ -1479,11 +1479,11 @@
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "double hurwitz",
           "heading": false
         },
         {
-          "term": "double hurwitz",
+          "term": "hep-th",
           "heading": false
         },
         {
@@ -1565,8 +1565,8 @@
       "heading": false
     },
     {
-      "term": "dual string",
-      "heading": true
+      "term": "full yang-mills",
+      "heading": false
     }
   ],
   "pageLabels": [

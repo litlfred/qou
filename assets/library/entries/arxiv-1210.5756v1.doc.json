@@ -232,7 +232,7 @@
           "heading": false
         },
         {
-          "term": "congruent circular",
+          "term": "convex body",
           "heading": false
         }
       ],
@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "vectors",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -591,11 +591,11 @@
           "heading": false
         },
         {
-          "term": "means triangle",
+          "term": "angular radius",
           "heading": false
         },
         {
-          "term": "angular radius",
+          "term": "means triangle",
           "heading": false
         },
         {
@@ -662,7 +662,7 @@
           "heading": false
         },
         {
-          "term": "face-centered cubic",
+          "term": "regular tetrahedra",
           "heading": false
         }
       ],

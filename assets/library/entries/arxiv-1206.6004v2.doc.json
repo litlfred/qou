@@ -701,7 +701,7 @@
           "heading": false
         },
         {
-          "term": "polygon edges",
+          "term": "phi left",
           "heading": false
         },
         {
@@ -709,7 +709,7 @@
           "heading": false
         },
         {
-          "term": "phi left",
+          "term": "mathrm frac",
           "heading": false
         }
       ],
@@ -982,12 +982,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "bring curve",
-      "heading": true
-    },
-    {
       "term": "pmatrix zeta",
       "heading": false
+    },
+    {
+      "term": "bring curve",
+      "heading": true
     },
     {
       "term": "dye curve",
@@ -1002,11 +1002,11 @@
       "heading": false
     },
     {
-      "term": "klein curve",
+      "term": "begin pmatrix",
       "heading": false
     },
     {
-      "term": "begin pmatrix",
+      "term": "klein curve",
       "heading": false
     },
     {

@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "euclidean response",
+          "term": "angle averaged",
           "heading": false
         },
         {
-          "term": "angle averaged",
+          "term": "euclidean response",
           "heading": false
         },
         {
@@ -1320,11 +1320,11 @@
           "heading": false
         },
         {
-          "term": "coupled cluster",
+          "term": "continuum qmc",
           "heading": false
         },
         {
-          "term": "continuum qmc",
+          "term": "coupled cluster",
           "heading": false
         },
         {
@@ -1830,7 +1830,7 @@
           "heading": false
         },
         {
-          "term": "tau hbar",
+          "term": "frac mathcal",
           "heading": false
         }
       ],
@@ -2021,11 +2021,11 @@
           "heading": false
         },
         {
-          "term": "transition probability",
+          "term": "acceptance rate",
           "heading": false
         },
         {
-          "term": "acceptance rate",
+          "term": "transition probability",
           "heading": false
         },
         {
@@ -2866,11 +2866,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "url org",
+          "term": "url doi",
           "heading": false
         },
         {
-          "term": "url doi",
+          "term": "url org",
           "heading": false
         },
         {
@@ -2922,7 +2922,7 @@
           "heading": false
         },
         {
-          "term": "variational monte",
+          "term": "monte carlo",
           "heading": false
         },
         {
@@ -2930,7 +2930,7 @@
           "heading": false
         },
         {
-          "term": "monte carlo",
+          "term": "variational monte",
           "heading": false
         },
         {
@@ -3118,11 +3118,11 @@
           "heading": false
         },
         {
-          "term": "conﬁguration",
+          "term": "short-time",
           "heading": false
         },
         {
-          "term": "short-time",
+          "term": "conﬁguration",
           "heading": false
         },
         {
@@ -3194,11 +3194,11 @@
           "heading": false
         },
         {
-          "term": "green function",
+          "term": "short-time",
           "heading": false
         },
         {
-          "term": "short-time",
+          "term": "green function",
           "heading": false
         },
         {
@@ -3545,11 +3545,11 @@
           "heading": false
         },
         {
-          "term": "rij",
+          "term": "total isospin",
           "heading": false
         },
         {
-          "term": "total isospin",
+          "term": "rij",
           "heading": false
         },
         {
@@ -3800,12 +3800,12 @@
       "heading": false
     },
     {
-      "term": "pimc calculations",
-      "heading": true
-    },
-    {
       "term": "mathcal delta",
       "heading": false
+    },
+    {
+      "term": "pimc calculations",
+      "heading": true
     },
     {
       "term": "frac mathcal",

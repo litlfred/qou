@@ -207,11 +207,11 @@
           "heading": false
         },
         {
-          "term": "mini",
+          "term": "regularity",
           "heading": false
         },
         {
-          "term": "regularity",
+          "term": "mini",
           "heading": false
         },
         {
@@ -613,11 +613,11 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "rho big",
           "heading": false
         },
         {
-          "term": "rho big",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -960,12 +960,12 @@
       "heading": false
     },
     {
-      "term": "distortion below",
-      "heading": true
-    },
-    {
       "term": "frac eta",
       "heading": false
+    },
+    {
+      "term": "distortion below",
+      "heading": true
     },
     {
       "term": "frac epsilon",

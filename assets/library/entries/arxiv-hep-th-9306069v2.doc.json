@@ -333,11 +333,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "brownian motion",
+          "term": "horizon",
           "heading": true
         },
         {
-          "term": "horizon",
+          "term": "brownian motion",
           "heading": true
         },
         {

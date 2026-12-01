@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "main-knot-cusp",
+          "term": "twist reduced",
           "heading": false
         },
         {
-          "term": "twist reduced",
+          "term": "main-knot-cusp",
           "heading": false
         },
         {
@@ -905,11 +905,11 @@
           "heading": false
         },
         {
-          "term": "cone angle",
+          "term": "cone deformation",
           "heading": false
         },
         {
-          "term": "cone deformation",
+          "term": "cone angle",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "white faces",
+          "term": "circle packing",
           "heading": false
         },
         {
-          "term": "circle packing",
+          "term": "white faces",
           "heading": false
         },
         {
@@ -1149,7 +1149,7 @@
           "heading": false
         },
         {
-          "term": "along white",
+          "term": "andreev label",
           "heading": false
         }
       ],
@@ -1261,11 +1261,11 @@
           "heading": true
         },
         {
-          "term": "rectangles tiling",
+          "term": "circle tangency",
           "heading": false
         },
         {
-          "term": "circle tangency",
+          "term": "rectangles tiling",
           "heading": false
         },
         {
