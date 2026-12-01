@@ -42,6 +42,7 @@ import HeckeTemperleyLieb.MarkovTraceClassicalLimit
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.SpecificLimits.Basic
+import QOU.Core.QStep
 
 namespace QOU.QBeta.E0WeightAllWords
 
@@ -247,8 +248,7 @@ the skein difference `h · T_β`, the one canonical tower operation of order `1`
 -/
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- **Order 0.** No function with a non-zero limit at `q → 1⁺` is `w` on `q > 1`. This covers
 the Markov stabilisation tower `z_Dⁿ`, `z_D/(1 − z_D)` and the levels and partial sums of
 `Σ_{k ≥ 2} q⁻ᵏ` (prereg T2, T3). -/

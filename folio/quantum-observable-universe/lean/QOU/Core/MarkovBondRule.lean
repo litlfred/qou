@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import HeckeTemperleyLieb.MarkovNormalisation
+import QOU.Core.QStep
 
 /-!
 # The bond rule and the mirror cancellation (convention D)
@@ -85,8 +86,7 @@ noncomputable def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- `h = q - q⁻¹`, the coefficient carried by a neutron-neutron bond letter
     (`σ_g - h·I`, whose eigenvalues are those of `σ_g⁻¹`). -/
-noncomputable def hq (q : R) : R := q - q⁻¹
-
+noncomputable def hq (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The leading flavour split `f = (q-1)²(1 - q⁻⁴)/3` — `Δm/M_N`, the
     proton-neutron mass split (`conj:flavor-split-aether-mass`). -/
 noncomputable def flavorSplit (q : R) : R := (q - 1) ^ 2 * (1 - q⁻¹ ^ 4) / 3

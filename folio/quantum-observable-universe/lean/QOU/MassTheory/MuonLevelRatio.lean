@@ -6,6 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.Core.QStep
 
 /-!
 # The muon/electron ratio from a jet-level weight: an upper bound, so CAL-2 is not derived
@@ -48,8 +49,7 @@ open Finset
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : F) : F := 1 - q⁻¹
-
+def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd q⁻¹
 /-- The q-integer `[k]_u = Σ_{i<k} uⁱ` (same as `LevelWeightOrder.qInt`). -/
 def qIntGeo (u : F) (k : ℕ) : F := ∑ i ∈ range k, u ^ i
 
