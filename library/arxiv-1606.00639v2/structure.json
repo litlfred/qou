@@ -1,0 +1,633 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1606.00639v2",
+ "source": {
+  "file": "arxiv-1606.00639v2.pdf",
+  "sha256": "2797fddb31cd1d6012e45d8c64d998ad63987130890deea9a3a49c5a0f8c0242",
+  "bytes": 265053,
+  "pages": 18,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1606.00639",
+   "version": "2",
+   "primary_class": "math.PR",
+   "stamp_date": "8 Dec 2016"
+  },
+  "doi": null,
+  "title": "Product blocking measures and a particle system proof of the Jacobi triple product M\u00e1rton Bal\u00e1zs\u2217 Ross Bowen \u2020",
+  "authors_raw": "December 9, 2016",
+  "title_lines": [
+   "Product blocking measures and a particle system",
+   "proof of the Jacobi triple product",
+   "M\u00e1rton Bal\u00e1zs\u2217 Ross Bowen \u2020"
+  ],
+  "abstract": "We review product form blocking measures in the general fram ework of nearest neighbor asymmetric one dimensional misanthrop e processes. This class includes exclusion, zero range, bricklayers, an d many other models. We characterize the cases when such measures exist i n in\ufb01nite volume, and when \ufb01nite boundaries need to be added. By lookin g at inter-particle distances, we extend the construction to so me 0-1 valued particle systems e.g., q-ASEP and the Katz-Lebowitz-Spohn process, even outside the misanthrope class. Along the way we provide a ful l ergodic decomposition of the product blocking measure into compone nts that are characterized by a non-trivial conserved quantity. Substi tuting in sim- ple exclusion and zero range has an interesting consequence : a purely probabilistic proof of the Jacobi triple product, a famous i dentity that mostly occurs in number theory and the combinatorics of part itions. Sur- prisingly, here it follows very naturally from the exclusio n \u2013 zero range correspondence.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.08",
+   "CreationDate": "D:20161208225850-05'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Product blocking measures and a particle system proof of the Jacobi triple product M\u00e1rton Bal\u00e1zs\u2217 Ross Bowen \u2020",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Product blocking measures and a particle system proof of the Jacobi triple product M\u00e1rton Bal\u00e1zs\u2217 Ross Bowen \u2020",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "The models",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Results",
+   "page": 5,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "Models we directly cover",
+   "page": 7,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric simple exclusion",
+   "page": 7,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric K-exclusion",
+   "page": 7,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric rate one zero range process",
+   "page": 7,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric independent walkers",
+   "page": 8,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric q-zero range process",
+   "page": 8,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "An asymmetric are-you-alone process",
+   "page": 8,
+   "source": "outline",
+   "number": "4.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric bricklayers",
+   "page": 8,
+   "source": "outline",
+   "number": "4.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Models we first stand up and then cover",
+   "page": 9,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric simple exclusion",
+   "page": 10,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric q-simple exclusion",
+   "page": 10,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Asymmetric Katz-Lebowitz-Spohn process",
+   "page": 10,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "General proofs",
+   "page": 10,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "ASEP, ZRP, and the Jacobi triple product",
+   "page": 14,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The con\ufb01guration Ln(z). The arrow indicates the move z \u2192 z\u22123,\u22122",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "9"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1337,
+   "n_words": 205,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 3742,
+   "n_words": 620,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-the-models",
+   "number": "2",
+   "title": "The models",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 5,
+   "n_chars": 6345,
+   "n_words": 1396,
+   "label_start": "2",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-002-3-results",
+   "number": "3",
+   "title": "Results",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 7,
+   "n_chars": 6072,
+   "n_words": 1225,
+   "label_start": "5",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-003-4-models-we-directly-cover",
+   "number": "4",
+   "title": "Models we directly cover",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 114,
+   "n_words": 19,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-004-41-asymmetric-simple-exclusion",
+   "number": "4.1",
+   "title": "Asymmetric simple exclusion",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 819,
+   "n_words": 152,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-42-asymmetric-k-exclusion",
+   "number": "4.2",
+   "title": "Asymmetric K-exclusion",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 829,
+   "n_words": 151,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-006-43-asymmetric-rate-one-zero-range-process",
+   "number": "4.3",
+   "title": "Asymmetric rate one zero range process",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 881,
+   "n_words": 176,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-44-asymmetric-independent-walkers",
+   "number": "4.4",
+   "title": "Asymmetric independent walkers",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 357,
+   "n_words": 70,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-45-asymmetric-q-zero-range-process",
+   "number": "4.5",
+   "title": "Asymmetric q-zero range process",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 354,
+   "n_words": 77,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-009-46-an-asymmetric-are-you-alone-process",
+   "number": "4.6",
+   "title": "An asymmetric are-you-alone process",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 983,
+   "n_words": 248,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-010-47-asymmetric-bricklayers",
+   "number": "4.7",
+   "title": "Asymmetric bricklayers",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 814,
+   "n_words": 182,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-011-5-models-we-first-stand-up-and-then-cover",
+   "number": "5",
+   "title": "Models we first stand up and then cover",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2839,
+   "n_words": 636,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-012-51-asymmetric-simple-exclusion",
+   "number": "5.1",
+   "title": "Asymmetric simple exclusion",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 236,
+   "n_words": 49,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-013-52-asymmetric-q-simple-exclusion",
+   "number": "5.2",
+   "title": "Asymmetric q-simple exclusion",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 381,
+   "n_words": 67,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-014-53-asymmetric-katz-lebowitz-spohn-process",
+   "number": "5.3",
+   "title": "Asymmetric Katz-Lebowitz-Spohn process",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 785,
+   "n_words": 143,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-015-6-general-proofs",
+   "number": "6",
+   "title": "General proofs",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 14,
+   "n_chars": 7850,
+   "n_words": 1633,
+   "label_start": "10",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-016-7-asep-zrp-and-the-jacobi-triple-product",
+   "number": "7",
+   "title": "ASEP, ZRP, and the Jacobi triple product",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 18,
+   "n_chars": 9861,
+   "n_words": 1904,
+   "label_start": "14",
+   "label_end": "18"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 17,
+  "toc_inferred_entries": 0,
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 18,
+  "chars_total": 44599,
+  "furniture_lines_stripped": 0
+ }
+}

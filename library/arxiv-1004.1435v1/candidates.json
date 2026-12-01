@@ -1,0 +1,96 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1004.1435v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "64563939c4b47f4ac638db5e6fa3ba16db03ae523b844c33c6ce6da987e5f0e6",
+  "file": "arxiv-1004.1435v1.pdf"
+ },
+ "provenance": {
+  "title": "Lattice Green functions in all dimensions-version 9/4",
+  "authors": "Anthony J Guttmann",
+  "arxiv": {
+   "id": "1004.1435",
+   "version": "1",
+   "primary_class": "math-ph",
+   "stamp_date": "8 Apr 2010"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "equation",
+   "source_kind": "equation",
+   "number": "22",
+   "name": null,
+   "statement": "3D f.c.c. lattice Green function: P_fcc(z) = [F(−3, 0; 1/2, 1, 1, 1; z)]² (22), F a Heun function; structure function λ_fcc(k) = (cos k1 cos k2 + cos k2 cos k3 + cos k1 cos k3)/3 (§1.1); the ODEs are in Joyce [34].",
+   "section_file": "sections/sec-003-13-properties-of-lgfs-for-d-4.md",
+   "pages": "7-8",
+   "claim_domain": "math",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[34]",
+     "locator": "Joyce (LGF ODEs)"
+    }
+   ],
+   "formalization_candidate": true,
+   "formalization_note": "Cited result for the M_tower mass-formula fronts. Escalate per cited-result-escalation: Lean named hypothesis whose doc comment says \"Cited result: <claim_id>\", then a proof; never sorry/axiom.",
+   "route_to": "formalizer",
+   "block_id": "equ-f12-22",
+   "block_iri": "library/arxiv-1004.1435v1/blocks/equ-f12-22",
+   "claim_id": "arxiv-1004.1435v1#equation:22",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "cited_for": "F8",
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "Not stated: Mathlib has no Heun functions.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+  },
+  {
+   "kind": "display",
+   "source_kind": "display",
+   "number": "p4-watson",
+   "name": null,
+   "statement": "Watson integrals P(0;1) = (2π)⁻³∫∫∫ dk/(1−λ(k)) (§1.1, unnumbered display, p. 4). Correct values: P_fcc = 9Γ(1/3)⁶/(2^{14/3}π⁴) ≈ 1.344661183165144, P_bcc = Γ(1/4)⁴/(4π³) ≈ 1.393203929685677, P_diamond = 3Γ(1/3)⁶/(2^{8/3}π⁴) = (4/3)P_fcc ≈ 1.792881577553526, P_sc = √6/(32π³)·Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24) ≈ 1.516386059151978. ERRATUM: the closed forms printed in v1 for diamond, b.c.c., f.c.c. and the Glasser–Zucker s.c. form are wrong (the decimals printed beside them are right); see the errata[] of folio/references/guttmann2010.json.",
+   "section_file": "sections/sec-001-11-watson-integrals-z1.md",
+   "pages": "4-5",
+   "claim_domain": "math",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[26]",
+     "locator": "Glasser–Zucker"
+    },
+    {
+     "marker": "[11]",
+     "locator": "Borwein–Zucker"
+    }
+   ],
+   "formalization_candidate": true,
+   "formalization_note": "Cited result for the M_tower mass-formula fronts. Escalate per cited-result-escalation: Lean named hypothesis whose doc comment says \"Cited result: <claim_id>\", then a proof; never sorry/axiom.",
+   "route_to": "formalizer",
+   "block_id": "dis-f12-p4-watson",
+   "block_iri": "library/arxiv-1004.1435v1/blocks/dis-f12-p4-watson",
+   "claim_id": "arxiv-1004.1435v1#display:p4-watson",
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:WatsonFCC"
+   ],
+   "needs_lean_proof": true,
+   "cited_for": "F8",
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "Named hypothesis, corrected form (v1 misprints the prefactor).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+  }
+ ]
+}
