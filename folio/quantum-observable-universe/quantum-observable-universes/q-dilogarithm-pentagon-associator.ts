@@ -7,7 +7,7 @@ export default remark({
   tags: ["dilogarithm", "pentagon-identity", "associator", "monoidal"],
   uses: [
     "def:q-dilogarithm",
-    "prop:phi-q-aj-machinery-identification",
+    "conj:phi-q-aj-machinery-identification",
     "prop:dilog-pentagon-is-associator",
     "prop:q-dilogarithm-unique",
   ],

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification",
+  "@id": "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:phi-q-aj-machinery-identification",
-  "kind": "proposition",
+  "label": "conj:phi-q-aj-machinery-identification",
+  "kind": "conjecture",
   "title": "$\\Phi_q$ / $\\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-quantum-langlands-dual",

@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Type-B folded crystal combinatorics: $c(\\lambda) + c(\\lambda^T) = 0$ summand-by-summand",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crystal-basis-resolves-mass-tower-open-problems",
     "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation"
   ],
   "cites": [

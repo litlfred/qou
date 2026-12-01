@@ -13,5 +13,5 @@ export default proposition({
   // rem:confinement-curvature-rank dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
-  uses: ["prop:mass-tower-coefficient-stratification"],
+  uses: ["conj:mass-tower-coefficient-stratification"],
 });
