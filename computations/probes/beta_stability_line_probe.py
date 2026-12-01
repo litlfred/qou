@@ -251,6 +251,10 @@ def main() -> int:
         wb.add_assertion("scored_rows_nonempty", computed=str(len(scored) > 0), expected="True", tolerance="0")
         for k, v in {
             "wired_terms": wired,
+            # Owner 2026-12-01 (#10765) "Keep + flag (Rec.)": the scored line keeps the ruled twist.
+            "status_flag": ("ruled, not derived: the isospin twist kappa*T(T+1) is the ruled full twist "
+                            "(#9685/#9706); the derived braid twist (IsospinTwistWrithe, #9747) is "
+                            "about 1/540 too small (diagnostic_1overA_twist_UNSCORED)"),
             "n_scored": len(scored), "n_agree": agree,
             "beta_minus_side": f"{agree_pos}/{len(pos)}",
             "beta_plus_side": f"{agree_neg}/{len(neg)}",

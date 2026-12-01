@@ -2,6 +2,8 @@
 
 Owner, 2026-12-01 (~14:38Z, card answer relayed by the M_tower lead): *"Wire twist, regenerate (Rec.)"*. The ruling is recorded in `docs/coordination/owner-rulings.md`. It closes the precondition (a) of bean qou-cd2y.
 
+> **Status flag (owner, 2026-12-01, #10765: *"Keep + flag (Rec.)"*):** the scored β line is **ruled, not derived**. Its isospin twist κT(T+1) is the ruled full twist; the derived braid twist is about 1/540 too small (addendum below). The witness carries the same flag (`status_flag`). The derivation of the symmetry energy is open (owner: *"need derivation"*).
+
 ## Change
 
 `computations/mass_table_comprehensive.py` adds three **unscored** columns:
