@@ -21,8 +21,10 @@ Algebraic facts (generic commutative ring or field, AGENTS.md §7c):
   value qdim V₂ / qdim(V₁)² = 3/4.
 
 Archimedean facts (ℝ, after the substrate wall):
-* `scalar_specialisation`: the Markov state applied to `massK0` is `towerMassS`, the scalar mass
-  of `def:mass-tower-colour-fidelity` (definitional).
+* `scalar_specialisation`, `towerMassS_eq_markov_slotMapS`: the Markov state applied to
+  `slotMapS q x = massK0 q x` (the S-form slot map on `Σ_k [V_k] ⊗ x_k`) is `towerMassS`, the
+  scalar mass of `def:mass-tower-colour-fidelity`, with no change of value (definitional).
+* `massK0_vacuum`: the vacuum has K₀-valued mass zero.
 * `markovState_eq_qdim`: the Markov state is the quantum dimension normalised by δ^k.
 * `markovState_zero`: it is a state (φ[V₀] = 1).
 * `markovState_not_multiplicative`: it is additive but NOT a ring state (φ[V₁]² ≠ φ[V₂] + φ[V₀]).
@@ -106,6 +108,18 @@ theorem q_one_states_differ :
 noncomputable def massK0 (q : ℝ) (x : ℕ → ℝ) : ℕ → ℝ :=
   fun k => slotF q (x k) - slotF q 1
 
+/-- The vacuum-subtracted slot map of form S, applied coefficientwise to an element
+`Σ_k [V_k] ⊗ a_k` of K₀ ⊗ (slot arguments). -/
+noncomputable def slotMapS (q : ℝ) (a : ℕ → ℝ) : ℕ → ℝ :=
+  fun k => slotF q (a k) - slotF q 1
+
+/-- The K₀-valued mass is the slot map applied to `Σ_k [V_k] ⊗ x_k(W)`. -/
+theorem massK0_eq_slotMapS (q : ℝ) (x : ℕ → ℝ) : massK0 q x = slotMapS q x := rfl
+
+/-- The vacuum `x_k = 1` for all k has K₀-valued mass zero. -/
+theorem massK0_vacuum (q : ℝ) : massK0 q (fun _ => 1) = 0 := by
+  funext k; simp [massK0]
+
 /-- A state applied to an element of K₀ ⊗ ℝ. -/
 noncomputable def stateApply (φ m : ℕ → ℝ) : ℝ := ∑' k, φ k * m k
 
@@ -114,6 +128,12 @@ noncomputable def markovState (q : ℝ) : ℕ → ℝ := colourWeight q
 
 theorem scalar_specialisation (q : ℝ) (x : ℕ → ℝ) :
     stateApply (markovState q) (massK0 q x) = towerMassS q x := rfl
+
+/-- **Restatement of `def:mass-tower-colour-fidelity`.** The scalar mass is
+`φ_Markov ∘ (slot map S)` applied to `Σ_k [V_k] ⊗ x_k(W)`; it is equal, not merely
+equivalent, to the current scalar definition `towerMassS`. -/
+theorem towerMassS_eq_markov_slotMapS (q : ℝ) (x : ℕ → ℝ) :
+    towerMassS q x = stateApply (markovState q) (slotMapS q x) := rfl
 
 theorem qi_two {R : Type*} [CommRing R] (δ : R) : qi δ 2 = δ := by simp [qi]
 

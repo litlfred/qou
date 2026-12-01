@@ -13,7 +13,7 @@ $$
 
 *Its coefficient on $[V_k]$ is the colour-$k$ slot. A* state *is an additive map $\varphi : K_0 \otimes \mathbb R \to \mathbb R$ with $\varphi[V_0] = 1$, and the scalar mass in the state $\varphi$ is $\varphi(\mathbf M(W))$.*
 
-The scalar mass of the colour–fidelity tower is the Markov state applied to $\mathbf M(W)$:
+Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The scalar mass of the colour–fidelity tower is the Markov state applied to $\mathbf M(W)$:
 
 $$
   \mathcal M(W) = \varphi_{\mathrm{M}}\bigl(\mathbf M(W)\bigr),
@@ -21,4 +21,4 @@ $$
   \varphi_{\mathrm{M}}[V_k] = \tau(P_k) = \frac{[k+1]_q}{[2]_q^{\,k}},
 $$
 
-with the vacuum subtracted as in that definition. The vector $\mathbf M(W)$ carries the colour slots separately; passing to a number is the choice of a state, and the states and the axioms that force them are classified in the proposition that follows.
+so that $\mathcal M = \varphi_{\mathrm M} \circ S$ on $\sum_k [V_k] \otimes x_k(W)$. This is the same number as the scalar definition, not a modification of it. The Molien colour measure enters only inside $f$ ([assumed principles](#rem:mtower-assumed-principles), item 11); the outer weights are those of the Markov state. The vector $\mathbf M(W)$ carries the colour slots separately; passing to a number is the choice of a state, and the states and the axioms that force them are classified in the proposition that follows.
