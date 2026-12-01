@@ -22,6 +22,12 @@
 
 import Mathlib.Analysis.SpecialFunctions.Stirling
 
+/-!
+# StirlingUpperBound
+
+Explicit Stirling upper bound for factorials.
+-/
+
 namespace QOU.Mathlib.Borel
 
 open Stirling Real

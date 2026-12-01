@@ -1,4 +1,4 @@
-import MathlibExt.GaussianTailBound
+import QOU.Transcendental.MathlibExt.GaussianTailBound
 import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 /-!

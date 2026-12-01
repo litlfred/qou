@@ -41,8 +41,14 @@ positive-sum shape estimate**; no oscillatory analysis remains.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadPhaseAlgebra
-import MathlibExt.ComplexGaussianSumNonCancellation
+import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
 import Mathlib.Analysis.Real.Pi.Bounds
+
+/-!
+# WhiteheadLemma4Reduction
+
+Reduction of the Whitehead link saddle non-cancellation bound to chirped Gaussian sums.
+-/
 
 namespace QOU.Knot.FigureEightVolume
 

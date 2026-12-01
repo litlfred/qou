@@ -25,7 +25,13 @@ approximations is what turns a contradiction into "finitely many solutions", and
 remaining piece of Roth's theorem that is not bookkeeping.
 -/
 import MathlibExt.RothAuxiliaryInt
-import MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothContradiction
+
+/-!
+# RothIntegerChain
+
+Integer auxiliary-polynomial transport along a real embedding `K →+* ℝ`.
+-/
 
 open NumberField Finset
 

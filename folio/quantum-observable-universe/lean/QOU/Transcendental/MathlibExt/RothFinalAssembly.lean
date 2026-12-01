@@ -27,8 +27,8 @@ produces.
 `δ`, the approximation excess, is not a slack — it is the budget the other three are paid out of,
 which is what `slack_pos` says.
 -/
-import MathlibExt.RothIntegerChain
-import MathlibExt.RothNormalisation
+import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothNormalisation
 import MathlibExt.RothSiegelBound
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Algebraic.Integral

@@ -39,7 +39,7 @@
   -- Ref: [leitner2026] QOU/MathlibExt/CorrectedTrapezoid.lean   (the one-cell rule)
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean       (where logSinc enters)
 -/
-import MathlibExt.CorrectedTrapezoid
+import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
 
 namespace QOU.MathlibExt
 

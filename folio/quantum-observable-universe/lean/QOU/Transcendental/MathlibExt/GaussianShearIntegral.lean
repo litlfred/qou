@@ -48,6 +48,12 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Pi
 
+/-!
+# GaussianShearIntegral
+
+Two-dimensional sheared Gaussian integral identity.
+-/
+
 namespace QOU.MathlibExt
 
 open Complex Real MeasureTheory

@@ -40,6 +40,12 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Calculus.MeanValue
 
+/-!
+# SinCubeBounds
+
+Cubic lower and upper Taylor bounds for `sin` near `0`.
+-/
+
 namespace QOU.MathlibExt
 
 open Real

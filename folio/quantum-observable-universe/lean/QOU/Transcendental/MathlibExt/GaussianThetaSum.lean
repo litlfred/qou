@@ -87,6 +87,12 @@
 -/
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
+/-!
+# GaussianThetaSum
+
+Jacobi theta transformation identity for shifted discrete Gaussian sums.
+-/
+
 namespace QOU.MathlibExt
 
 open Complex Real
