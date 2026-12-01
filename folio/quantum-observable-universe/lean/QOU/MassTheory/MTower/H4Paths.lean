@@ -26,6 +26,7 @@ set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
 
 namespace QOU.MTower.H4Paths
 
@@ -267,7 +268,8 @@ theorem jm_Q4_L4 : act (hh q) (Q4 q) L4 = (q⁻¹) ^ 2 • Q4 q := by
   unfold Q4 P3 P4
   rw [act_sub, act_smul, act_smul, X3_L4 q hq h2 h3 h4, act_eigen (hh q) q (X4 q) (X4_right q hq)]
   funext k
-  simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+  simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, L4, List.length_cons,
+    List.length_nil]
   field_simp
   ring
 

@@ -28,6 +28,7 @@ set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
 
 namespace QOU.MTower.H4Integral
 
