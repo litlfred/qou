@@ -1,4 +1,4 @@
-Each named choice below, numbered N1 to N27, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each named choice below, numbered N1 to N28, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **28** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -41,6 +41,10 @@ Each named choice below, numbered N1 to N27, is adopted rather than derived. Its
 **Gravity.**
 
 27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac12\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
+
+**Gluon colour.**
+
+28. **N28**: the gluon octet is visible to the mass trace. The mass trace kills the colour block $(2,1,1)$ of $H_4(q)$ and keeps $(3,1)$, so the gluon block is $(3,1)$ ([gluon models](#rem:gluon-model-comparison)).
 
 **Cited premises.** These are published results used as inputs, not choices.
 
