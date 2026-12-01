@@ -129,4 +129,5 @@ export const annexes: Record<string, string> = {
   "appendix-surreals": "I",
   "appendix-formalisation-notes": "0",
   notation: "0",
+  "appendix-classical-results": "0",
 };
