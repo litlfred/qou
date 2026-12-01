@@ -87,3 +87,24 @@ Residual premise **R-TL (general n)**, split into two cited parts:
 
 **Owner PDF uploads needed:** Turaev Ch. XII (essential); Jimbo 1986 and Du (optional, for
 residual ii).
+
+## Bounded Mathlib attempt at the universal form (lead, 2026-12-01)
+
+Lean: `f12n_tl_category.lean` (namespace `F12nTLCat`). lean-direct exit 0, standard axioms only,
+no sorry. It uses Mathlib's `ExactPairing` / `tensorLeftHomEquiv`.
+
+- `evaluation_unique` and `coevaluation_unique`: in **any** monoidal category, the cap of a
+  duality is determined by its cup, and the cup by its cap.
+- Consequence: for a monoidal functor F, the pair (F V₁, F cup) already fixes F cap.
+- This is the uniqueness half of EO Thm "turaev1" on the generating morphisms. It is the
+  categorical form of `F12nTL.cup_forced`.
+
+**Stalled, so it stays the residual. R-TL (scoped):**
+
+- **Statement:** Rep U_q(sl₂) ≃ Karoubi(TL(−[2])) at generic q, where TL(δ) is the free rigid
+  monoidal category on one self-dual object with loop value δ.
+- **Its existence half** says every pair (W, Φ) with loop −[2] extends to a tensor functor.
+- **Why it stalled:** Mathlib has `Idempotents.Karoubi` and `FreeMonoidalCategory`, but no free
+  rigid or pivotal category and no Temperley–Lieb / Kauffman-skein category. Building TL with
+  planar-matching hom-spaces, its composition and the loop quotient is a library-scale
+  formalisation, not a probe.
