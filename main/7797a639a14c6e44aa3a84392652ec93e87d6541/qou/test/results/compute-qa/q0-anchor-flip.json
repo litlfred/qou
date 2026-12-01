@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-anchor-flip",
+  "node": "Task_Staleness",
+  "title": "q0-anchor flip detector (strict)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 1.7,
+  "output_sha256": "d137ef15700c440f740c9c736903d26ac4fb88c70b75e85fb536aae6cbff6427",
+  "output_head": "======================================================================\nq\u2080-anchor consistency audit \u2014 muon/proton flip detector\n======================================================================\n  Q0_OK               : 1934\n  Q0_AMBIGUOUS        : 24\n  Q0_AMBIGUOUS_NO_REASON: 11\n  Q0_INDEPENDENT      : 340\n  Q0_INDEPENDENT_NO_REASON: 6\n  Q0_COMPARISON       : 57\n  Q0_COMPARISON_NO_REASON: 0\n  Q0_COMPARISON_NO_VALUES: 7\n  Q0_ANCHOR_MISSING   : 1403\n  Q0_VALUE_MISSING    : 118\n  Q0_AUDIT_EXEMPT     : 100",
+  "counts": {
+    "pass": 1
+  }
+}
