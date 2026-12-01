@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-01T21:05:13Z
+updated_at: 2026-12-01T21:08:38Z
 ---
 
 Standard-Model / eightfold-way derivation and physics-claim scope audits.
@@ -16,3 +16,5 @@ Standard-Model / eightfold-way derivation and physics-claim scope audits.
 
 
 - **2026-12-01:** Added child Epic **`qou-ijm3`** (*Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions*) with children `qou-spgf`, `qou-aspu`, `qou-h8wz`, `qou-94jv`, `qou-bb5h`.
+
+- **2026-12-01 (`16:05 EST`):** Added Child F **`qou-1ltn`** (`S13`, Section 5 `Q_EM` projection & DEC Reeb Hodge-star Maxwell/Poynting) under Epic **`qou-ijm3`**.

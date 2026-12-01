@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-01T21:05:11Z
-updated_at: 2026-12-01T21:05:12Z
+updated_at: 2026-12-01T21:08:38Z
 parent: qou-0uga
 ---
 
@@ -31,3 +31,5 @@ parent: qou-0uga
 - **Child C (`qou-h8wz`, `in-progress`):** SU_q(2) spin-network electrodynamics from QOU axioms (Kirchhoff current law, 3D q-cross product & Right-Hand Rule, Tellegen gyrator / Faraday-Lenz & Hopf-Ampere law)
 - **Child D (`qou-94jv`, `in-progress`):** Non-abelian SU_q(2) loop rerouting on K_3 / K_4 (beta_1 = 1, 3 skein cycles) vs classical Kirchhoff concavity (D(4) <= 3 D(2)) against AME2020 super-pairwise binding
 - **Child E (`qou-bb5h`, `todo`):** Endpoint gamma-gamma pair-production confinement re-scoped onto two-layer q-dependent confinement & Hopf meson sigma_0^{+-2}
+
+- **Child F (`qou-1ltn`, `in-progress`, `S13`):** Section 5 of quantum-networks-and-entanglement (SU_q(2) x H_4(q) projection onto Q_EM = T_3 + Y/2 & DEC Reeb Hodge-star discrete Maxwell / Poynting / continuum wave limit)
