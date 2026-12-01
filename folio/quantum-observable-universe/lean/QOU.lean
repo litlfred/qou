@@ -5,8 +5,8 @@ import QOU.BringsSurface.QGenericBaseReal
 import QOU.BringsSurface.TwistSignTorsor
 import BraidKnotOctonion.CoveringDegreeRamification
 import MathlibExt.GermStabiliserCyclic
-import QOU.BringsSurface.ChartStep
-import QOU.BringsSurface.IdentityTheorem
+import QOU.Transcendental.BringsSurface.ChartStep
+import QOU.Transcendental.BringsSurface.IdentityTheorem
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CycleCountSwap
@@ -249,7 +249,7 @@ import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.ThetaQcdFramingCp
-import QOU.StandardModel.StrongCPWritheCancellationAndStringTension
+import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
 -- is entailed by Q (GMN at I3=0 pins Y uniquely, so it discriminates nothing);
@@ -752,9 +752,11 @@ import QOU.BringsSurface.QuaternionConjugationOrientation
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringLatticeSpan
+import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.QuaternionicElectroweak
+import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.MassTheory.ArchimedeanUniverse
 import QOU.LiftingDescent.PAdicQuantumGroups
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics
@@ -1310,12 +1312,14 @@ import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.DepthFiltrationRewriteExclusion
 import MathlibExt.EndSemisimple
 import QOU.BringsSurface.zeta5_residue_monodromy
+import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal
 import QOU.BringsSurface.JointGaloisBraidDischarged
 import QOU.BringsSurface.JointGaloisBraidFigure8
 
 import QOU.MassTheory.BorromeanQuark
 import QOU.MassTheory.SkeinMassLinkingCommRing
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeBloch
 import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
 import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
@@ -1382,7 +1386,7 @@ import HeckeTemperleyLieb.SchurInvariantFormProportional
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.GaugeGroupThreeScale
 import QOU.MassTheory.GramDetRatioCongruence
-import QOU.MassTheory.SchwingerMeasureShape
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.ShellCapacitySelfSquare
@@ -1980,7 +1984,7 @@ import QOU.MassTheory.BlockMeasureBindingFormArchimedean
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.RelativeReebDatum
-import QOU.MassTheory.SegmentCollisionDatum
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
@@ -1989,7 +1993,7 @@ import BraidKnotOctonion.DepthOneHookClassification
 import BraidKnotOctonion.BringConjugationChirality
 import BraidKnotOctonion.BringCoverTower
 import BraidKnotOctonion.BringDescendingTower
-import QOU.BringsSurface.BringUTContactChirality
+import QOU.Transcendental.BringsSurface.BringUTContactChirality
 import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.LagrangianKZIdentification
@@ -2057,9 +2061,13 @@ import QOU.Core.HopfTraceFormula
 import QOU.Core.ExteriorQuotientNormalisation
 import QOU.StandardModel.OctonionCubeRootPhase
 import QOU.StandardModel.ColourTripletCommutant
+import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
+import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
@@ -2235,7 +2243,7 @@ import QOU.Transcendental.MassTheory.DilogPartBAECapstone
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.MassTheory.GradedBindingFunctionalPairTerm
 import QOU.MassTheory.UICPerBlockLogPairTerm
-import QOU.EightfoldWay.MesonKaonPionSchwingerBridge
+import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
@@ -2294,6 +2302,7 @@ import QOU.MassTheory.QuarkAntiquarkProduction
 import QOU.BraidsAndKnots.InterfaceComposition
 import QOU.Core.Intent
 import QOU.StandardModel.QuaternionicSpectralResolvents
+import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
 import QOU.Observations.ElectronShellCapacity
 import QOU.BringsSurface.QVonMangoldtFunction
 import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4

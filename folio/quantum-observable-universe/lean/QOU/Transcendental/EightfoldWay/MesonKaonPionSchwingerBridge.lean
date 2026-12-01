@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 import QOU.EightfoldWay.MesonThreeByFourCharacterization
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
-import QOU.MassTheory.SchwingerMeasureShape
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape
 
 /-!
 # Archimedean `m_K / m_π` Schwinger Proper-Time Decomposition, Dashen Sign Obstruction, and `§3b-cond` Bridge (`ℝ`)
