@@ -14,6 +14,10 @@ import json
 from pathlib import Path
 
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 import sympy as sp
 
 mp.mp.dps = 80
@@ -65,7 +69,7 @@ r_m2 = {k: sp.simplify(1 - T["pi0"] / v) for k, v in
 assert sp.simplify(r_m2["C_average"] - (h ** 2 / 4) / (1 + h ** 2 / 2)) == 0
 
 # numbers
-q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357873607281")
+q0 = +Q_MP  # proton pin (registry)
 mpc, mp0 = mp.mpf("139.57039"), mp.mpf("134.9768")
 r_exp = 1 - mp0 ** 2 / mpc ** 2
 

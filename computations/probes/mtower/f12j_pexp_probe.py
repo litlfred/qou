@@ -6,6 +6,12 @@ Run from the repository root:
 """
 import sympy as sp
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 
 qs, t, x, b = sp.symbols("q t x b", positive=True)
 hs = qs - 1 / qs
@@ -27,7 +33,7 @@ u3 = B[3] - 3 * u2; u4 = B[4] - 6 * u2 - 4 * u3
 check("chain B_A = (A-1)b forces u3 = -u2 exactly", z(u3 + u2))
 check("chain B_A = (A-1)b forces u4 = +u2 exactly", z(u4 - u2))
 BS = {"2H": mp.mpf("0.34543843"), "3H": mp.mpf("0.69087685"), "3He": mp.mpf("0.81675202"), "4He": mp.mpf("1.1621904")}
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "3He": mp.mpf("7.718043"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry, AME2020
 for lab, d in (("S-chart (F12f, cell P, K=4)", BS), ("AME (diagnostic only)", AME)):
     for three in ("3H", "3He"):
         U2 = d["2H"]; U3 = d[three] - 3 * U2; U4 = d["4He"] - 6 * U2 - 4 * U3
@@ -43,7 +49,7 @@ psi = lambda k: 1 / (qs ** k - qs ** -k)  # psi^k(ch M(-1)) = Sum_m q^(-k(2m+1))
 check("psi^k(ch M(-1)) = Sum_m q^-k(2m+1) = 1/(h [k])", all(z(psi(k) - 1 / (hs * bq(k))) for k in range(1, 8)))
 print("  so f = h ln lambda_x(ch M(-1)) = Sum_k (-1)^(k+1) x^k / (k [k])  (fermionic PE; Adams psi^k gives 1/[k])")
 mp.mp.dps = 60
-q = mp.mpf("1.1099785827513808"); h = q - 1 / q
+q = +Q_MP; h = q - 1 / q
 E = lambda y: mp.fprod(1 + y * q ** (-(2 * m + 1)) for m in range(4000))
 fser = lambda y: mp.fsum((-1) ** (k + 1) * y ** k / (k * (q ** k - q ** -k) / h) for k in range(1, 3000))
 check("numerically f(x) = h ln E(x) = Sum (-1)^(k+1) x^k/(k[k]) at x = 0.3, 0.8", all(abs(h * mp.log(E(y)) - fser(y)) < mp.mpf(10) ** -40 for y in (mp.mpf("0.3"), mp.mpf("0.8"))))

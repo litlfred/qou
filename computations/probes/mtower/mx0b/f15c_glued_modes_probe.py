@@ -8,9 +8,15 @@ B(A) = F(L_A) - A F(M). mpmath, 50 digits, no float64. AME ratios are comparison
 """
 import itertools
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[4] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
+from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,  # noqa: E402
+                              AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
 
 mp.mp.dps = 50
-q = mp.mpf("1.109978582751380807591669")
+q = +Q_MP  # proton pin (registry)
 h = q - 1 / q
 q2 = q ** 2
 
@@ -59,7 +65,7 @@ def F(L):
     ev = mp.eigsy(L, eigvals_only=True)
     return mp.fsum(f(ev[i]) for i in range(L.rows))
 
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry
 print(f"q0 = {mp.nstr(q, 25)};  AME 3H/2H = {mp.nstr(AME['3H']/AME['2H'], 6)}, 4He/2H = {mp.nstr(AME['4He']/AME['2H'], 6)}")
 print("columns: N, k, l (0-based), c, B2, B3/B2, B4/B2, u3, u4")
 best3 = best4 = (mp.mpf(0), None)

@@ -11,9 +11,13 @@ Run from the repository root:
     python3 computations/probes/mtower/f12e_stokes_orientation_probe.py
 """
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 mp.mp.dps = 60
-q = mp.mpf("1.1099785827513808")  # proton pin, qou_substrate.constants.Q
+q = +Q_MP  # proton pin (registry)
 p = q ** -2
 NT = 4000  # product/series truncation; p^NT is far below 1e-60
 
