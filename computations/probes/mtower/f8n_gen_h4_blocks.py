@@ -73,13 +73,13 @@ def emit():
     o = []
     o.append("/-! ## Block eigenvalues `c_λ = Σ_boxes q^{2·content}` -/\n")
     for lam in ORDERB:
-        o.append(f"def {NAME[lam]} : R := {P(C[lam])}")
+        o.append(f"def {NAME[lam]} (q qi : R) : R := {P(C[lam])}")
     o.append("")
     for lam in ["31", "211"]:
         vs = vecs(lam)
         o.append(f"/-! ## `N_{lam} = Π_{{μ ≠ {lam}}} (T − c_μ)(1)`, step by step -/\n")
         for n, (mu, v) in enumerate(vs, start=1):
-            o.append(f"def N{lam}_{n} : Fin 24 → R := ![{', '.join(P(x) for x in v)}]")
+            o.append(f"set_option maxHeartbeats 4000000 in\ndef N{lam}_{n} (q qi : R) : Fin 24 → R := ![{', '.join(P(x) for x in v)}]")
         o.append("")
         prev = "e0"
         for n, (mu, v) in enumerate(vs, start=1):
@@ -109,10 +109,10 @@ def emit():
     PB = psi_basis()
     o.append("/-! ## The involution `ψ : σ ↦ h − σ` on the basis -/\n")
     for j in range(24):
-        o.append(f"def PB{j} : Fin 24 → R := ![{', '.join(lean_h(x) for x in PB[j])}]")
-    o.append("\ndef PB : Fin 24 → Fin 24 → R := ![" + ", ".join(("PB0" if j == 0 else f"PB{j} q qi") for j in range(24)) + "]\n")
+        o.append(f"set_option maxHeartbeats 4000000 in\ndef PB{j} (q qi : R) : Fin 24 → R := ![{', '.join(lean_h(x) for x in PB[j])}]")
+    o.append("\ndef PB : Fin 24 → Fin 24 → R := ![" + ", ".join(f"PB{j} q qi" for j in range(24)) + "]\n")
     for j in range(24):
-        pb = "PB0" if j == 0 else f"PB{j} q qi"
+        pb = f"PB{j} q qi"
         hb = "set_option maxHeartbeats 2000000 in\n" if len(WORD[ORDER[j]]) >= 4 else ""
         o.append(f"{hb}theorem psiBasis_{j} : psiBasis (q - qi) {j} = {pb} := by\n"
                  f"  funext k; fin_cases k <;> simp [psiBasis, psiAct, PB{j}, ms, ms0, ms1, ms2, e0, word] <;> ring\n")
