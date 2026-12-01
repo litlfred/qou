@@ -191,4 +191,72 @@ theorem turning_limit_pos (hq : 1 < q) : 0 < 4 * Real.arctan q - π := by
   rw [Real.arctan_one] at this
   linarith
 
+/-! ### Grounded direct-rung class (H4)
+
+Each rail edge `v_k v_{k+1}` (conductance `1`, half-angle `π/4`) bounds a face whose other edges
+are the rungs to ground at its ends (conductance `m²`, half-angle `arctan m²`) and ground–ground
+edges. Isoradial face closure (`Σ θ = (n − 2)π/2` over the face's `n` edges, each `θ < π/2`)
+needs `π/4 + 2 arctan m² ≥ π/2`. This fails whenever `m⁴ + 2m² < 1`
+(`direct_rung_closure_fails`), in particular for `1 < q ≤ 3/2`, which contains `q₀`
+(`direct_rung_closure_fails_q`). -/
+
+theorem direct_rung_closure_fails {x : ℝ} (hx : 0 ≤ x) (h : x ^ 2 + 2 * x < 1) :
+    Real.arctan 1 + 2 * Real.arctan x < π / 2 := by
+  have hxx : x * x < 1 := by nlinarith
+  have hsum := Real.arctan_add hxx
+  have hden : 0 < 1 - x * x := by linarith
+  have hy : (x + x) / (1 - x * x) < 1 := by
+    rw [div_lt_one hden]; nlinarith
+  have h1 : (1 : ℝ) * ((x + x) / (1 - x * x)) < 1 := by linarith
+  have := Real.arctan_add_arctan_lt_pi_div_two h1
+  rw [← hsum] at this
+  linarith
+
+theorem direct_rung_closure_fails_q (hq : 1 < q) (hq2 : q ≤ 3 / 2) :
+    Real.arctan 1 + 2 * Real.arctan (q + q⁻¹ - 2) < π / 2 := by
+  have hq0 : 0 < q := by linarith
+  have hm : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+  have hm0 : 0 ≤ q + q⁻¹ - 2 := by rw [hm]; positivity
+  have hm1 : q + q⁻¹ - 2 ≤ 1 / 4 := by
+    rw [hm, div_le_iff₀ hq0]; nlinarith
+  apply direct_rung_closure_fails hm0
+  nlinarith
+
+/-! ### The strip angle (K4)
+
+The critical rectangular strip of `KenyonChainKron.lean` (K4) needs `2 tan² θ = [2] − 2`. For
+`q > 1` the root `t = √(([2] − 2)/2) > 0` exists (`stripTan_pos`, `stripTan_mass`), and the angle
+`θ = arctan t` has `cos² θ = 2/[2] = 1/cosh(ln q)` (`cos_sq_stripAngle`): `cos² θ = sin Π(λ)`,
+with `Π` the angle of parallelism of the block's item 3 (`sin Π(λ) = sech λ`). -/
+
+/-- `t = √(([2] − 2)/2)`. -/
+noncomputable def stripTan (q : ℝ) : ℝ := Real.sqrt ((q + q⁻¹ - 2) / 2)
+
+theorem stripTan_mass (hq : 1 < q) : 2 * stripTan q ^ 2 = q + q⁻¹ - 2 := by
+  have h := unknot_series_nonneg (show 0 < q by linarith)
+  rw [stripTan, Real.sq_sqrt (by linarith)]; ring
+
+theorem stripTan_pos (hq : 1 < q) : 0 < stripTan q := by
+  have hq0 : 0 < q := by linarith
+  have hm : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+  apply Real.sqrt_pos.mpr
+  rw [hm]
+  have : 0 < q - 1 := by linarith
+  positivity
+
+theorem cos_sq_stripAngle (hq : 1 < q) :
+    Real.cos (Real.arctan (stripTan q)) ^ 2 = 2 / (q + q⁻¹) ∧
+      Real.cos (Real.arctan (stripTan q)) ^ 2 = 1 / Real.cosh (Real.log q) := by
+  have hq0 : 0 < q := by linarith
+  have hsum : 0 < q + q⁻¹ := by positivity
+  have h1 : Real.cos (Real.arctan (stripTan q)) ^ 2 = 2 / (q + q⁻¹) := by
+    rw [Real.cos_sq_arctan]
+    have := stripTan_mass hq
+    rw [show stripTan q ^ 2 = (q + q⁻¹ - 2) / 2 by linarith]
+    have hden : (1 + (q + q⁻¹ - 2) / 2) = (q + q⁻¹) / 2 := by ring
+    rw [hden, one_div_div]
+  refine ⟨h1, ?_⟩
+  rw [h1, Real.cosh_log hq0]
+  field_simp
+
 end QOU.MassTheory.MTower.KenyonChainKron

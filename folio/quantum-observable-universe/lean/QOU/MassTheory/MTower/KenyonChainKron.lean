@@ -33,6 +33,14 @@ So `tan² α_k tan² α_{k+1} − 1 = [2][2k+3]/([k][k+1])`: F3c's flat-strip te
 `tan α_{k−1} tan α_k = 1` fails by an exact, sign-definite amount. The real (`q > 1`) consequences
 are in `KenyonChainKronReal.lean` (§7c split).
 
+**K4 (a critical planar graph that realises the chain).** The `(n+4) × 3` box of the square grid
+with Kenyon's critical weights `cot θ` (horizontal) and `tan θ` (vertical), every vertex off the
+middle row grounded: its Dirichlet Laplacian on the middle row, times `tan θ`, is `T` exactly when
+`2 tan² θ = [2] − 2` (`strip_dirichlet_eq_ladder`). Every kept vertex is a critical interior
+vertex (`strip_angle_sum`) and no vertex is eliminated. The mass `m²` is the transverse Dirichlet
+coupling `2 tan² θ` (K2). The angle has `cos² θ = 2/[2] = sech(ln q)` (`cos_sq_stripAngle` in
+`KenyonChainKronReal.lean`).
+
 No `sorry`, no axiom.
 -/
 
@@ -164,5 +172,118 @@ theorem one_add_tan_sq_step (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k :
   rw [t]; field_simp; ring
 
 end Field
+
+/-! ### K4 — the critical rectangular strip realises the chain
+
+The box `V = Fin (n+4) × Fin 3` (columns × rows) of the square grid, with conductance `a` on
+horizontal edges and `b` on vertical ones. Every vertex off the middle row, and the two end
+columns, is grounded; the kept vertices are the middle-row sites `(k+1, 1)`, `k : Fin (n+2)`.
+With Kenyon's critical weights `a = cot θ`, `b = tan θ` (the rectangular isoradial embedding of
+`ℤ²`, rhombus angles `π − 2θ` and `2θ`, summing to `2π` at every vertex: `strip_angle_sum`), the
+Dirichlet Laplacian on the kept row is `tan θ⁻¹ · T` exactly when `2 tan² θ = [2] − 2`
+(`strip_dirichlet_eq_ladder`). No vertex is eliminated, and every kept vertex is a critical
+interior vertex. -/
+
+section Strip
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Square-grid conductances on the `(n+4) × 3` box. -/
+def stripC (n : ℕ) (a b : K) (x y : Fin (n + 4) × Fin 3) : K :=
+  if x.2 = y.2 ∧ ((x.1 : ℕ) + 1 = y.1 ∨ (y.1 : ℕ) + 1 = x.1) then a
+  else if x.1 = y.1 ∧ ((x.2 : ℕ) + 1 = y.2 ∨ (y.2 : ℕ) + 1 = x.2) then b else 0
+
+/-- The square-grid box as a network (`a, b ≥ 0`). -/
+def strip (n : ℕ) (a b : K) (ha : 0 ≤ a) (hb : 0 ≤ b) : Network (Fin (n + 4) × Fin 3) K where
+  c := stripC n a b
+  symm x y := by
+    have e1 : (x.2 = y.2 ∧ ((x.1 : ℕ) + 1 = y.1 ∨ (y.1 : ℕ) + 1 = x.1)) ↔
+        (y.2 = x.2 ∧ ((y.1 : ℕ) + 1 = x.1 ∨ (x.1 : ℕ) + 1 = y.1)) :=
+      ⟨fun h => ⟨h.1.symm, h.2.symm⟩, fun h => ⟨h.1.symm, h.2.symm⟩⟩
+    have e2 : (x.1 = y.1 ∧ ((x.2 : ℕ) + 1 = y.2 ∨ (y.2 : ℕ) + 1 = x.2)) ↔
+        (y.1 = x.1 ∧ ((y.2 : ℕ) + 1 = x.2 ∨ (x.2 : ℕ) + 1 = y.2)) :=
+      ⟨fun h => ⟨h.1.symm, h.2.symm⟩, fun h => ⟨h.1.symm, h.2.symm⟩⟩
+    unfold stripC
+    rw [if_congr e1 rfl rfl, if_congr e2 rfl rfl]
+  nonneg x y := by unfold stripC; split_ifs <;> first | assumption | exact le_rfl
+
+/-- The kept site `k` of the chain is the middle-row vertex `(k+1, 1)`. -/
+def keep (n : ℕ) (k : Fin (n + 2)) : Fin (n + 4) × Fin 3 := (⟨k + 1, by omega⟩, 1)
+
+/-- Conductances from a kept vertex, as four point masses. -/
+theorem stripC_keep (n : ℕ) (a b : K) (k : Fin (n + 2)) (z : Fin (n + 4) × Fin 3) :
+    stripC n a b (keep n k) z =
+      (if z = (⟨k, by omega⟩, 1) then a else 0) + (if z = (⟨k + 2, by omega⟩, 1) then a else 0) +
+      (if z = (⟨k + 1, by omega⟩, 0) then b else 0) +
+      (if z = (⟨k + 1, by omega⟩, 2) then b else 0) := by
+  obtain ⟨⟨i, hi⟩, ⟨r, hr⟩⟩ := z
+  obtain ⟨k, hk⟩ := k
+  simp only [stripC, keep, Prod.mk.injEq, Fin.ext_iff, Fin.val_one]
+  have h1 : ((1 : Fin 3) : ℕ) = 1 := rfl
+  have h0 : ((0 : Fin 3) : ℕ) = 0 := rfl
+  have h2 : ((2 : Fin 3) : ℕ) = 2 := rfl
+  simp only [h0, h2]
+  by_cases e1 : 1 = r ∧ (k + 1 + 1 = i ∨ i + 1 = k + 1)
+  · rw [if_pos e1]
+    rcases e1 with ⟨rfl, e | e⟩
+    · have : i ≠ k := by omega
+      simp [e.symm]
+      intro h; exact absurd h (by omega)
+    · have : i ≠ k + 2 := by omega
+      simp [show i = k by omega]
+  · rw [if_neg e1]
+    by_cases e2 : k + 1 = i ∧ (1 + 1 = r ∨ r + 1 = 1)
+    · rw [if_pos e2]
+      rcases e2 with ⟨rfl, e | e⟩
+      · simp [← e]
+      · simp [show r = 0 by omega]
+    · rw [if_neg e2]
+      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      ring
+
+theorem stripC_sum_keep (n : ℕ) (a b : K) (k : Fin (n + 2)) :
+    ∑ z, stripC n a b (keep n k) z = 2 * a + 2 * b := by
+  simp only [stripC_keep, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  ring
+
+theorem stripC_keep_keep (n : ℕ) (a b : K) (k l : Fin (n + 2)) :
+    stripC n a b (keep n k) (keep n l) =
+      if (k : ℕ) + 1 = l ∨ (l : ℕ) + 1 = k then a else 0 := by
+  obtain ⟨k, hk⟩ := k
+  obtain ⟨l, hl⟩ := l
+  simp only [stripC, keep, Fin.ext_iff, true_and]
+  have : ¬ ((k + 1 = l + 1) ∧ (((1 : Fin 3) : ℕ) + 1 = (1 : Fin 3) ∨
+      ((1 : Fin 3) : ℕ) + 1 = (1 : Fin 3))) := by
+    rintro ⟨-, h | h⟩ <;> exact absurd h (by decide)
+  by_cases e : k + 1 + 1 = l + 1 ∨ l + 1 + 1 = k + 1
+  · rw [if_pos e, if_pos (by omega)]
+  · rw [if_neg e, if_neg this, if_neg (by omega)]
+
+/-- **K4.** The Dirichlet Laplacian of the square-grid box on its middle row, scaled by `t`,
+is the ladder with diagonal `t (2a + 2b)` and coupling `t a`. With `a = t⁻¹`, `b = t` and
+`2t² = [2] − 2` it is the colour ladder `T` (diagonal `[2] = q + q⁻¹`, off-diagonal `−1`). -/
+theorem strip_dirichlet_eq_ladder (n : ℕ) (q t : K) (ht : 0 < t)
+    (hmass : 2 * t ^ 2 = q + q⁻¹ - 2) (k l : Fin (n + 2)) :
+    t * (strip n t⁻¹ t (inv_nonneg.mpr ht.le) ht.le).lapM (keep n k) (keep n l) =
+      ladder (q + q⁻¹) n k l := by
+  have ht0 : t ≠ 0 := ht.ne'
+  simp only [Network.lapM, strip, stripC_sum_keep, stripC_keep_keep, ladder]
+  by_cases hkl : k = l
+  · subst hkl
+    simp only [if_true]
+    rw [if_neg (by omega)]
+    linear_combination hmass + 2 * mul_inv_cancel₀ ht0
+  · have hne : keep n k ≠ keep n l := by
+      intro h; apply hkl; ext
+      have := congrArg (fun x => (x.1 : ℕ)) h
+      simp [keep] at this; exact this
+    rw [if_neg hne, if_neg hkl]
+    split_ifs <;> field_simp <;> ring
+
+/-- Kenyon's criticality at a middle-row vertex: two horizontal rhombi of angle `π − 2θ` and two
+vertical rhombi of angle `2θ` fill `2π`. -/
+theorem strip_angle_sum (θ p : K) : 2 * (p - 2 * θ) + 2 * (2 * θ) = 2 * p := by ring
+
+end Strip
 
 end QOU.MassTheory.MTower.KenyonChainKron
