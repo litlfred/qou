@@ -7,8 +7,7 @@ export default conjecture({
     validation: "not_checked",
   },
   title: "The lepton generation weight is the fibre-functor trace (the Koide condition)",
-  uses: ["prop:spin-labels", "lem:su2-emergence-dagger-unitarity"],
-  cites: ["bichon-derijdt-vaes2006"],
+  uses: ["prop:spin-labels", "lem:su2-emergence-dagger-unitarity", "prop:transcription-fibre-rank-two"],
   tags: ["koide", "tau-lepton", "fibre-functor", "conditional", "schur-weyl"],
   authorNotes: [
     {
