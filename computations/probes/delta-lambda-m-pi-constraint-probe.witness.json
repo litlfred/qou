@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-08-24T10:56:49.950051+00:00",
+  "computedAt": "2026-12-01T19:05:57.276789+00:00",
   "computation": "delta-lambda-m-pi-constraint-probe",
   "scriptFile": "delta_lambda_m_pi_constraint_probe.py",
   "description": "Probes whether m_\u03c0 as CAL-3 tightens the \u0394_\u03bb closure problem. Sets up joint 2-equation system (pion + proton) at H_3 level: 2 equations, 3 unknowns \u2192 rank 2 system with 1 free parameter. Tests whether uniform \u0394_\u03bb reproduces m_p/m_\u03c0 ratio.",
@@ -14,21 +14,21 @@
   },
   "data": {
     "h3_meson_coefficients": {
-      "(3,)": 0.7768723799228004,
-      "(2, 1)": 0.3378039453859716,
-      "(1, 1, 1)": 0.012161784677551997
+      "(3,)": 0.5117893980040354,
+      "(2, 1)": 0.2870688185627086,
+      "(1, 1, 1)": 0.01846102057488102
     },
     "h3_proton_coefficients": {
       "(3,)": 0.5742823959732429,
       "(2, 1)": 0.5078374320593602,
       "(1, 1, 1)": -0.016813599440214322
     },
-    "meson_coeff_sum": 1.126838109986324,
+    "meson_coeff_sum": 0.817319237141625,
     "proton_coeff_sum": 1.0653062285923887,
-    "det_sym_std": 0.20053001533236836,
+    "det_sym_std": 0.09504724470417475,
     "ratio_mp_mpi_pdg": 6.722572670535635,
-    "ratio_coeff_sums": 0.9453942133757953,
-    "uniform_delta_miss_pct": 85.93701757186852
+    "ratio_coeff_sums": 1.3034150919022018,
+    "uniform_delta_miss_pct": 80.6113647887372
   },
   "assertions": [
     {
@@ -41,9 +41,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "f93b548b1747",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptHash": "6f3796ff1231",
+  "scriptCommitSha": "a6524972ad2a02359b902c2a538e277e6abf3c7d",
+  "commitSha": "158afd8e1e13281df5bd8428269ef8d4c0d4cf12",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

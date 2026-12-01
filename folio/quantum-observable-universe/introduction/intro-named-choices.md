@@ -1,4 +1,4 @@
-Each named choice below, numbered N1 to N28, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **28** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each active named choice below, numbered within N1 to N28 (with N14 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -18,7 +18,7 @@ Each named choice below, numbered N1 to N28, is adopted rather than derived. Its
 **States.**
 
 13. **N13**: mass and binding are the Markov trace at $z_D$ ([Markov-trace selection](#prop:markov-trace-frobenius-selection)).
-14. **N14**: the lepton generation weight is taken after $\tau$ ([Koide conjecture](#conj:koide-fibre-generation-weight)).
+14. **N14** *(retired — derived)*: the lepton generation weight is the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$, the unique cyclic trace on post-$\tau$ generation endomorphisms, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-$\tau$ generation-layer assignment as an explicit structural premise.
 15. **N15**: the scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)).
 
 **The mass tower** ([assumed principles](#rem:mtower-assumed-principles), items 1 to 10).

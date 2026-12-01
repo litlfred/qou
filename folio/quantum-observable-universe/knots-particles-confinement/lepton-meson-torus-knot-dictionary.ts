@@ -39,6 +39,15 @@ export default proposition({
         "by more than coincidence is no longer implied by the table.",
     },
     {
+      kind: "note",
+      date: "2026-12-01",
+      body:
+        "Meson word rewrite (owner ruling \"Rewrite all\", 2026-12-01): the meson word is now the Hopf " +
+        "class sigma_0^{±2} (2 crossings, #10764), not the 6-crossing word M_+. The label sums " +
+        "(pi = 3+3, K = 3+5) are labels and are not crossing counts of the meson word. The proof's " +
+        "duality table (62% symmetric share, lowest weight) was for the former word and is replaced.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-08-02",
       body:

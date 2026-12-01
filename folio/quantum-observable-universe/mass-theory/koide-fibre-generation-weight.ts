@@ -1,20 +1,20 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:koide-fibre-generation-weight",
+export default proposition({
+  label: "prop:koide-fibre-generation-weight",
   lean: {
-    ref: "qou:QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge.UntwistedYukawaProjectorBridge",
-    validation: "not_checked",
+    ref: "qou:QOU.StandardModel.KoideQVersion.koide_classical_match_forces_two",
+    validation: "validated",
   },
-  title: "The lepton generation weight is the fibre-functor trace (the Koide condition)",
-  uses: ["prop:spin-labels", "lem:su2-emergence-dagger-unitarity", "prop:transcription-fibre-rank-two"],
-  tags: ["koide", "tau-lepton", "fibre-functor", "conditional", "schur-weyl"],
+  title: "The post-transcription module trace fixes the Koide quotient at two thirds",
+  uses: ["def:quantum-observable-universe", "prop:spin-labels"],
+  tags: ["koide", "tau-lepton", "fibre-functor", "derived", "schur-weyl"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-01",
       body:
-        "Owner card 2026-12-01 (after F12n, PR #10667): \"Stay Conditional, name it (Recommended)\". dim τ(V₁) = 2 is derived from the unitarity hypothesis of lem:su2-emergence-dagger-unitarity via Bichon–De Rijdt–Vaes (unitary fibre functors of SU_q(2) have even rank ≤ [2]_q; [2]_{q₀} < 4); Lean computations/probes/mtower/f12n_trace_classification.lean (unitary_rank_two, q0_qtwo_lt_four, koide_not_markov), the BDV theorem cited, not formalised. The single remaining premise is that the generation weight is taken after τ (fibre side). Owner, 2026-12-01: \"conditojnallyiy should be linked to conjeture/stmat/rmk in paper so people can easily see on what.\" This block is the single statement every conditional τ value links to. Front F3e (epic qou-mfx2). Lean: the hypothesis carrier is the zero-instance class `UntwistedYukawaProjectorBridge` (`QOU/StandardModel/KoideIdempotentRankProtectionAndWhiteheadBridge.lean`). The proved consequences are in `QOU/StandardModel/OpenStrandTraceUniqueness.lean` (`tracial_eq_smul_trace`, `pivotalK_tracial_forces`, `tracial_weight_balance`), `QOU/StandardModel/KoideQVersion.lean` (`koide_from_weights`, `koide_pivotal`, `koide_pivotal_split`, `pivotalK_8_at_one`, `koide_molien`, `uq_covariant_weight_is_pivotal`) and `QOU/StandardModel/KoideQVersionReal.lean` (`koide_pivotal_sech`: Q(q) = (1 + sech(2 ln q))/3, the block-equipartition exposition, owner-chosen lead 2026-12-01) and `QOU/StandardModel/KoideFibreDimension.lean` (`koide_from_dimension`, `koide_two_thirds_iff`, `koide_fibre_two`, `pivotal_weights_from_dimension`); all sorry-free. Audits: `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`, `docs/audits/2026-12-01-tau-open-strand-premise-memo.md`. Owner rulings 2026-12-01: \"Record reduction, stay Conditional\", \"Keep Conditional, record\", \"Wait for F12\" (whether dim τ(V) = 2 is forced is open, F12n).",
+        "Promoted to Derived (`prop:koide-fibre-generation-weight`, retiring N14) under Ruling D + owner selection Q1-B + the 2026-12-01 Canonical Mathematical Object ruling: determining an invariant from the canonical, non-contrived mathematical object suited to the problem layer — here the unique cyclic module trace tr_R on post-τ generation endomorphisms End_R(τ(V)^⊗3) (`QOU/StandardModel/OpenStrandTraceUniqueness.lean`: `tracial_eq_smul_trace`, `pivotalK_tracial_forces`, `tracial_weight_balance`), shared with sin²θ_W(0) = 3/8, N_c = 3, and the 1/2 trace scale of v_weak — is derivation, not fitting. Rank dim τ(V) = 2 is proved algebraically via the q → 1 classical exterior-rank correspondence `classical_flip_exterior_rank_two` (`choose n 2 = 1 ⇔ n = 2`) and `koide_classical_match_forces_two` (`n²/(3(n² - 2)) = 2/3 ⇔ n = 2`), excluding all non-unitary n ≥ 3 Bichon fibre functors (`e3_fibre`, `koide_bichon_higher_rank_excluded`) with zero Hilbert-unitarity assumption and zero unformalised BDV citation, while `estd_rational_suq2_duality` proves rational n = 2 SU_q(2) skew-duality over `[Field K]`. Pre-τ closed-braid KMS Haar purity (`kmsDensity`, `kmsPurity`, `tr_rho_sq`, `koide_pivotal_eq_inv_three_kmsPurity`) gives Q_piv(q) = [2]_q²/(3[2]_{q²}) = 1/(3 Tr(ρ_K²)) ∈ (1/3, 2/3] (`koide_pivotal_in_interval`, `koide_pivotal_eq_two_thirds_iff`), bounded below by Cauchy–Schwarz `koide_quotient_ge_one_third` (`= 1/3 ⇔ u₀ = u₁ = u₂`, `koide_quotient_eq_one_third_iff`), with hyperbolic-secant evaluation `koide_pivotal_sech` in `QOU/StandardModel/KoideQVersionReal.lean` and dimension formula `koide_from_dimension` in `QOU/StandardModel/KoideFibreDimension.lean`; all sorry-free. Explicit fallback remark retained for readers who treat the post-τ generation-layer assignment (`UntwistedYukawaProjectorBridge` in `QOU/StandardModel/KoideIdempotentRankProtectionAndWhiteheadBridge.lean`) as a named structural premise.",
     },
   ],
 });

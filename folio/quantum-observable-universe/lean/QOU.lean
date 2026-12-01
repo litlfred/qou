@@ -2306,7 +2306,6 @@ import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.InformationTheory.GradedGodelCompletenessAndInnerOuterCA
 import QOU.Core.OntologicalTranscriptionAndCountingTower
-import QOU.Core.FunctorialQOUModelsAndNaturality
 import QOU.Observations.LocalInfinitesimalJetAndHaloRigidity
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
@@ -2566,3 +2565,4 @@ import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
 import QOU.MassTheory.MTower.H4Octet
+import QOU.Core.FunctorialQOUModelsAndNaturality
