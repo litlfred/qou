@@ -54,6 +54,16 @@ theorem port_cluster (ι : A →ₐ[𝕜] B) (τ : B →ₗ[𝕜] 𝕜) (τ₃ :
     rhat τ₃ dag X = rhat τ₃ dag Y := by
   rw [condExp_unique ι τ hnd hX (condExp_of_factor ι τ c hfac), rhat_smul τ₃ dag Y hc]
 
+/-- Per-strand ports are degenerate: when the slot algebra is the scalars (a single strand carries no braid
+letter), the conditional expectation is a scalar `c • 1`, and its paired fidelity is `1` whatever the word. -/
+theorem rhat_scalar (τ₃ : A →ₗ[𝕜] 𝕜) (dag : A →ₗ[𝕜] A) (h1 : τ₃ 1 = 1) (hd : dag 1 = 1)
+    {c : 𝕜} (hc : c ≠ 0) : rhat τ₃ dag (c • (1 : A)) = 1 := by
+  rw [rhat_smul τ₃ dag 1 hc]
+  unfold rhat
+  rw [hd, one_mul, h1]
+  norm_num
+
 end F9d
 
 #print axioms F9d.port_cluster
+#print axioms F9d.rhat_scalar

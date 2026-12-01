@@ -71,3 +71,26 @@ every denominator divides a power of q·[2].
   have no proven per-port bound; they are reported as truncations, flagged.
 
 Anti-fit discipline holds: AME is a diagnostic only, and nothing is chosen by binding.
+
+## Addendum (2026-12-01, before any granularity computation): port granularity, orientation × ports, Ursell
+
+Lead relays: the owner asked for "more slots", "Multi-argument polylogs --> per strand (pair?)", and the Ursell
+hierarchy. The owner's rule #10604 applies: formalise first, and add no new selection.
+
+* **Per-strand port.** A single strand carries no braid letter, so its slot algebra is the scalars. Lean
+  (`f9d_port_cluster.lean`, `rhat_scalar`): E(W) = c·1 and R̂ = 1 for every word. The per-strand port is
+  identically trivial, so it gives no u₃ and no u₄. Multi-argument per-strand functionals belong to F18 and are not
+  built here.
+* **Per-pair port.** Adjacent strand pairs (0,1) and (1,2) of each nucleon. The slot algebra is TL_2 = ⟨1, e⟩ at
+  k = 1; the TL route is the F9d code with 2-strand slots. Cluster decomposition follows from `port_cluster`,
+  because the slot sits inside one nucleon.
+  * At k ≥ 2 the pair channel of strands (0,1) is the path label j₂ of the block basis. Pair (1,2) needs a recoupling,
+    so the k ≥ 2 per-pair port is attempted only if cheap; otherwise it is reported as not done.
+* **Orientation × ports (F17).** f(R̂_i) instead of f(1/R̂_i) is already the B_R column of the report. Both are
+  monotone in R̂_i, so the sign pattern is orientation-independent. Only magnitudes and ratios change. Reported,
+  not adopted.
+* **Ursell.** u(S) = Σ_{T⊆S} (−1)^{|S|−|T|} B(T). Here B(T) is the port binding of the sub-nucleus on T, with the
+  coupler restricted by cable deletion. It is computed per colour k and per polylog order n, in both L and S form.
+  * Reported: whether u₄ > u₃ > 0 occurs for any derived coupler and granularity.
+  * Reported: whether |u_s/u₂| tracks a power of q.
+  * Nothing is fitted.
