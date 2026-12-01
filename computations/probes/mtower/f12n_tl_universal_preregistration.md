@@ -29,3 +29,25 @@ Here E ∈ GL_n(ℂ) is the cap, and X is any cup.
 - The Lean above proves the finite-dimensional content of "determined by the cup/cap": the cup
   is forced by the cap (T1), and the gauge freedom is exactly congruence and scaling (T2, T3).
   It does not construct the free monoidal category.
+
+## Results (2026-12-01)
+
+Lean: `f12n_tl_universal.lean` (namespace `F12nTL`). lean-direct exit 0, standard axioms only, no
+sorry.
+
+| claim | status | Lean |
+|---|---|---|
+| T1 | proved | `cup_forced` |
+| T2 | proved | `zigzag_gauge`, `loop_gauge`, `U_gauge` (via `kron_col`, `kron_row`: U is a cup column times a cap row, and P ⊗ P acts on each) |
+| T3 | proved | `U_scale`, `loop_scale` |
+| T4 | proved | `F12nBDV.TL_relation` (#10681) with `U_gauge` |
+
+What the proved parts give:
+
+- The cap E fixes the cup.
+- A change of basis acts on E by congruence, which conjugates every TL operator by P ⊗ P.
+- So the TL representation, and with it the rank, the loop value and every trace on its image, is
+  a function of the congruence-and-scaling class of E.
+
+P-TL in its universal-property form stays cited. That form says TL(δ) is the free rigid monoidal
+category on a self-dual object of dimension δ, and Rep U_q(sl₂) is its idempotent completion.
