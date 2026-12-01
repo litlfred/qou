@@ -935,7 +935,7 @@ import BraidKnotOctonion.JonesMobiusDiagonal
 import HeckeTemperleyLieb.HeckeGenPolyReduction
 import QOU.InformationTheory.HeckeLogDecomposition
 import QOU.InformationTheory.JetHorizon
-import QOU.Nuclear.DeltaCouplingSubstrateForm
+import QOU.Transcendental.Nuclear.DeltaCouplingSubstrateForm
 -- Migrated from content-tree extract
 -- (`quantum-observable-universes/categorical-dq-squared-proof.lean`).
 -- See `AUDIT-REPORT.md §P3` for the open non-vanishing direction.
@@ -1071,7 +1071,7 @@ import QOU.Transcendental.QCalculus.LiTwoNegOne
 import QOU.Nuclear.FiveTwoDiscriminant
 import QOU.Nuclear.FiveTwoCutAvoidance
 import QOU.Nuclear.FiveTwoDeformedSaddle
-import QOU.Nuclear.FiveTwoCurveDeriv
+import QOU.Transcendental.Nuclear.FiveTwoCurveDeriv
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
 import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
@@ -1146,7 +1146,7 @@ import QOU.Nuclear.StokesSymmetryConstantQZero
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.RouteCM3CategoryIdentification
 import QOU.Nuclear.UDeformFamilyPruning
-import QOU.Nuclear.NewtonRealityInvariance
+import QOU.Transcendental.Nuclear.NewtonRealityInvariance
 import MathlibExt.QBesselContiguityRecurrence
 import QOU.Nuclear.QBesselBarCovariance
 import QOU.Nuclear.QBesselQuadraticActionTerm
@@ -1962,8 +1962,8 @@ import QOU.MassTheory.FigureEightGluingFromMonodromy
 import QOU.MassTheory.FiveTwoGluingFromFareyWord
 import QOU.MassTheory.AffineCumulantSecondDifference
 import QOU.MassTheory.FiveTwoAPolynomialFromFareyWord
-import QOU.Nuclear.FloorRemainderFromDerivedShapeFields
-import QOU.Nuclear.PretzelRemainderFromPtolemy
+import QOU.Transcendental.Nuclear.FloorRemainderFromDerivedShapeFields
+import QOU.Transcendental.Nuclear.PretzelRemainderFromPtolemy
 import QOU.Nuclear.PretzelLevelTwoBlockFactorization
 import QOU.Transcendental.MassTheory.VolumeTranscendental
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
@@ -2093,7 +2093,7 @@ import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.Transcendental.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Nuclear.EntangledLeptonPairTrace
-import QOU.Nuclear.LogTraceAdditiveEnergy
+import QOU.Transcendental.Nuclear.LogTraceAdditiveEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ElectronChargeSectorTrace
@@ -2477,3 +2477,27 @@ import QOU.Transcendental.MassTheory.TropicalClassTransportReal
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
 import QOU.Transcendental.BraidKnotOctonion.CechSimplicialComparison
 import QOU.Transcendental.MassTheory.TwoBodyInterfaceBondReal
+
+-- Batch W3d Nuclear / Confinement / ToricConicOpt transcendental strangulation (qou-dk7p)
+import QOU.Nuclear.MBetaV21Spectrum
+import QOU.Nuclear.OptionELevelAcceptanceTest
+import QOU.Nuclear.StrandWeightSplit
+import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
+import QOU.Transcendental.ToricConicOpt.EDMultiplierReal
+import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
+import QOU.Transcendental.Confinement.MostowRigidityReal
+import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
+import QOU.Transcendental.Confinement.WedderburnMassFormulaReal
+import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
+import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal
+import QOU.Transcendental.Nuclear.NucleonSplitSingleElementReal
+import QOU.Transcendental.Nuclear.E0WeightAllWordsReal
+import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal
+import QOU.Transcendental.Nuclear.OptionELevelAcceptanceTestReal
+import QOU.Transcendental.Nuclear.StrandWeightSplitReal
+import QOU.Transcendental.Nuclear.LogFormUniqueness
+import QOU.Transcendental.Nuclear.MeromorphicSameOrder
+import QOU.Transcendental.Nuclear.N1FactorUniqueness
+import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb
+import QOU.Transcendental.Nuclear.TwoChannelTotalBindingFloor
