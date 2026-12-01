@@ -1,0 +1,79 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-01T18:34:15.220502+00:00",
+  "commitSha": "84fe88de8669d89a2b9dfbbb44a068780dd68d3d",
+  "assertions": [
+    {
+      "name": "route1_count_cancels_in_M",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "symmetry-energy-routes",
+  "scriptFile": "symmetry_energy_routes_probe.py",
+  "scriptHash": "a0a0fb5f356c",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/symmetry_energy/symmetry_energy_routes_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/symmetry_energy/symmetry_energy_routes_probe.py"
+  },
+  "description": "Symmetry-energy derivation routes (block multiplicity; non-gamma-gamma words): what each gives per T^2/A, with no fitted constant. Classical value is comparison only.",
+  "data": {
+    "alpha_MeV": "3.7444596599416103248",
+    "kappa_MeV": "0.78139923625138140735",
+    "route1_in_M_per_T2_over_A_MeV": "0",
+    "route1_assumed_logcount_per_T2_over_A_MeV": "2.4963064399610735498",
+    "route1_assumed_status": "ASSUMED energy map B += alpha ln(count); not derived",
+    "route2_braid_bound_per_T2_over_A_MeV": "0.17364427472252920163",
+    "route2_writhe_needed": {
+      "16": {
+        "writhe_needed": "16600.989",
+        "writhe_needed_per_nucleon": "1037.56",
+        "chain_writhe_max": 15
+      },
+      "56": {
+        "writhe_needed": "58986.492",
+        "writhe_needed_per_nucleon": "1053.33",
+        "chain_writhe_max": 55
+      },
+      "120": {
+        "writhe_needed": "126803.3",
+        "writhe_needed_per_nucleon": "1056.69",
+        "chain_writhe_max": 119
+      },
+      "208": {
+        "writhe_needed": "220051.41",
+        "writhe_needed_per_nucleon": "1057.94",
+        "chain_writhe_max": 207
+      }
+    },
+    "comparison_classical_per_T2_over_A_MeV": "92.0",
+    "comparison_status": "4 a_sym with a_sym ~ 23 MeV (Weizsaecker, fitted): comparison only, never fed back",
+    "ratio_classical_over_route1_assumed": "36.85444965",
+    "ratio_classical_over_route2_bound": "529.8187927"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -159,4 +159,19 @@ theorem palatini_trace_reversal (R : Type*) [CommRing R] [Invertible (2 : R)] [M
   have e2 : (⅟2 : R) * ⅟2 * 4 = 1 := by linear_combination (1 + 2 * ⅟2) * h2
   rw [e1, e2, one_smul, neg_sub]
 
+/-- **The Palatini density in frame components is `4 · Scal`.** Contracting the free indices of
+`palatini_contraction` (`f = a`, summed) gives `Σ_{a,b,c,d,m,n} ε_{abcd} ε^{abmn} R^{cd}_{mn}
+= 8 Scal − 4 Scal = 4 Scal`. This is the Palatini side of the comparison with the categorical gravity
+term; it says nothing about `R_∫`. -/
+theorem palatini_density_eq_four_scal (R : Type*) [CommRing R] [Invertible (2 : R)] [Module R A]
+    (hA : ∀ c d m n, Rm d c m n = -Rm c d m n)
+    (hB : ∀ c d m n, Rm c d n m = -Rm c d m n) :
+    ∑ a, epsEpsR Rm a a = (4 : ℤ) • scal Rm := by
+  simp only [palatini_contraction Rm R hA hB, Finset.sum_sub_distrib, ← Finset.sum_smul,
+    ← Finset.smul_sum]
+  have hk : ∑ a : Fin 4, 2 * kron a a = 8 := by decide
+  have hr : ∑ a, ric Rm a a = scal Rm := rfl
+  rw [hk, hr]
+  abel
+
 end QOU.Gravity.PalatiniTraceReversal

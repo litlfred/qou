@@ -1,4 +1,4 @@
-Each named choice below, numbered N1 to N26, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **26** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each named choice below, numbered N1 to N27, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -38,8 +38,12 @@ Each named choice below, numbered N1 to N26, is adopted rather than derived. Its
 
 26. **N26**: the number of closure components equals the number of constituents, with the fewest crossings. Applied to the [meson](#def:categorical-meson) (a quark and an antiquark), it selects the Hopf class $\sigma_0^{\pm 2}$.
 
+**Gravity.**
+
+27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
+
 **Cited premises.** These are published results used as inputs, not choices.
 
-- **Fibre functors.** for $q$ not a root of unity, the fibre functors on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ are classified by non-degenerate bilinear forms \cite{etingof-ostrik2004} \cite{bichon2003}.
+- **Fibre functors.** For $q$ not a root of unity, the fibre functors on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ are classified by non-degenerate bilinear forms \cite{etingof-ostrik2004} \cite{bichon2003}.
 - **Temperley–Lieb.** $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ is the idempotent completion of the Temperley–Lieb category.
-- **Unitary duality.** the unitary fibre functors are those of \cite{bichon-derijdt-vaes2006}, used in [rank two from unitarity](#prop:transcription-fibre-rank-two).
+- **Unitary duality.** The unitary fibre functors are those of \cite{bichon-derijdt-vaes2006}, used in [rank two from unitarity](#prop:transcription-fibre-rank-two).

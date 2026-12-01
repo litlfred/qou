@@ -577,3 +577,12 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - **TRAP** inside `first | ring | linear_combination …`, `ring` does NOT fail when it can't close the goal (falls back to `ring_nf`, "Try this: ring_nf"), so later alternatives never run. Use `ring1`.
 - **TRAP** entrywise `fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_*]` on 6x6..8x8 triple products exceeds 200000 heartbeats per declaration; `set_option maxHeartbeats 4000000 in` fixed it (8x8: ~110 s).
 - **TRAP** `simp [Matrix.diagonal]` unfolds to `vecHead fun i j => if …`; use `Matrix.diagonal_apply` (+ `Matrix.vecMul, dotProduct`).
+
+## 2026-12-01 — SymmetryEnergyShape.lean (new, untracked), /home/user/qou
+- STABLE: the restore was already present (root mathlib 3744 oleans, gap+refresh addon markers). The reported
+  "Mathlib.olean does not exist" means a bare `import Mathlib`, NOT a missing cache: the partial cache never
+  ships the top-level `Mathlib.olean`, and formalizer.md BP003a bans bare `import Mathlib` anyway. Fix = narrow the imports; don't fetch.
+- TRAP: `ring` over a generic `[Field K]` failing with leftover `4⁻¹ * 2` vs `2⁻¹` = the statement is FALSE in char 2
+  (`x / 2 = 0` there). Machine-checked counterexample at ZMod 2 (needs `import Mathlib.Algebra.Field.ZMod`; `decide` gets stuck
+  on field division, so use `norm_num [h2, h4]` + `rw [h4, div_zero]`). Fixing it needs `[CharZero K]`, which is a statement change.
+- STABLE: `#print axioms` on a scratch copy works with `ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0` from a scratchpad cwd.

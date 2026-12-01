@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T18:13:26.313412+00:00",
-  "commitSha": "c8027dfd935c7045a673041d786cd23425d2a03e",
+  "computedAt": "2026-12-01T18:29:44.395546+00:00",
+  "commitSha": "5d107c9605b41f93bec8b81ee89c66618124d9d0",
   "assertions": [
     {
       "name": "scored_rows_nonempty",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "beta-stability-line",
   "scriptFile": "beta_stability_line_probe.py",
-  "scriptHash": "1c343766d4a8",
-  "scriptCommitSha": "1305a65e8f31246811c9e96e25fa83a00e04d8fd",
+  "scriptHash": "2f1205c384e5",
+  "scriptCommitSha": "fd246e3630634d1812eaf4ec8df590a7302ef972",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,6 +45,7 @@
       "B_twist_MeV",
       "E_EM_MeV"
     ],
+    "status_flag": "ruled, not derived: the isospin twist kappa*T(T+1) is the ruled full twist (#9685/#9706); the derived braid twist (IsospinTwistWrithe, #9747) is about 1/540 too small (diagnostic_1overA_twist_UNSCORED)",
     "n_scored": 2240,
     "n_agree": 1504,
     "beta_minus_side": "842/1009",
