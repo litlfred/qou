@@ -1,11 +1,11 @@
 ---
 # qou-bb5h
 title: Endpoint gamma-gamma pair-production confinement re-scoped onto two-layer q-dependent confinement & Hopf meson sigma_0^{+-2}
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-01T21:05:12Z
-updated_at: 2026-12-01T21:19:43Z
+updated_at: 2026-12-01T22:32:52Z
 parent: qou-ijm3
 ---
 
@@ -20,3 +20,6 @@ Re-scope `#10153` (endpoint $\gamma\gamma$ pair-production & rerouting confineme
 
 
 - **2026-12-01T21:17Z:** Claimed (`in-progress`) by **`S06`** (`ws16-stalled-prs`) following `PR #10815` landing.
+
+
+- **2026-12-01T22:28Z (`merge-steward`):** Completed and landed on `origin/main` via **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**, `merge` — Child E: `GammaGammaEndpointSelection.lean` + `prop:gamma-gamma-endpoint-selection` endpoint $\gamma\gamma$ confinement & Hopf meson $\sigma_0^{\pm 2}$ (superseded draft `#10153` closed)).

@@ -8,8 +8,8 @@ tags:
     - constructive
     - lean-cleanup
 created_at: 2026-11-29T14:25:21Z
-updated_at: 2026-11-29T14:25:21Z
-parent: qou-b86f
+updated_at: 2026-12-01T22:32:55Z
+parent: qou-ifwe
 ---
 
 Owner, 2026-11-29 (verbatim): "lets try to clean up all the lean.  (uner matlib-contrib i guess)". Reading taken: move Lean that is generic mathematics (no QOU physics content) out of QOU/ and the sibling libraries into the MathlibExt library, which is the mathlib-contrib layer, with a narrative QA block per new file.
@@ -32,3 +32,6 @@ The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lr
 - A done: PR #10386 (issue #10383). Moved BorelSingularity, FiveTwoRogersReflection, FiveTwoAbelFiveTerm to QOU/Transcendental/MathlibExt; scratch files to the fsh-guts branch. Lean-direct 81/81 ok.
 - B: QOU/MathlibExt/{PL,OctonionDerivations} are compat shims, not misplaced (moving them would leak). Remaining naming question on an owner card: 285/342 files, 3955 decls in QOU.* namespaces.
 - C: the 2026-11-24 module map is fully applied (0 modules still at an old path the map moves). 64 pure-math files sit in lib QOU by that map; moving them needs a new classification (owner call).
+
+
+- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.

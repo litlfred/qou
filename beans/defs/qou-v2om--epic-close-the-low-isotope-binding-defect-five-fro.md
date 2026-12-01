@@ -7,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-08-26T03:37:39Z
-updated_at: 2026-11-28T11:26:00Z
+updated_at: 2026-12-01T22:32:54Z
 parent: qou-10v9
 ---
 
@@ -85,3 +85,13 @@ Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16,
 - Remaining open for this epic: combining $S^{[A,A,A]}_{\mathrm{col}}$ with $\mathrm{SU}(4)$ spin-isospin Wigner $[4]$ space-exchange weighting (for the remaining $\sim 1.75\text{–}1.99\times$ $\alpha$-cluster jump to $12.72\times$) and W6 absolute scale normalization.
 
 2026-11-28 (merge-steward, epic kept in-progress per bean-coordination/Rule-13a: 219 open child beans + AlphaQuartetPauliWignerSaturationHypothesis): exploratory `AlphaQuartetPauliWignerSaturation` (citing ruled `T3` valence + proton-pinned 80-dps witness, `5/5` green, division-free `CommRing` Lean) landed on `origin/main` in PR #9999 (`8fcfa9e031cb68e47bfbd05cb31fbaa2fbf60c3d`).
+
+
+- **2026-12-01T22:28Z (`merge-steward`):** Completed 6-PR collision/networks/scorecard/confinement wave + `qou-private#6`:
+  1. **`litlfred/qou-private#6`** (`dc17d28b05a1` -> **`37f1a6428ecc9fd4c9a37a66182d19381f0485f3`**): 8 full-PDF/eprint archive files.
+  2. **`PR #10821`** (`7778a7907a52` -> **`3ca236a3c0882847f2f7d7d82db540ad5f11dbf4`**): Child A `qou-spgf` `completed` (`ElectricalCollisionSaddle` + `FusionResonance` + Networks §4 + 3D visualizer).
+  3. **`PR #10822`** (`16b6735abccf` -> **`f5e98e9b0446f520ca8384fb6cfc4b33e40c3de9`**): Child B `qou-aspu` `completed` (`BovierKramersResistanceAndCanonicalPenalty` + 5 L1 KG packages).
+  4. **`PR #10823`** (`d5ec38cf65c4` -> **`7a0f9abd6b793dbfa8ed7ab21d29db369b817555`**): `ACCURACY.md` Category 6 §3.7a-c + `m_tau/m_e` `Derived` promotion.
+  5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).
+  6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.
+  7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\sigma_0^{\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!

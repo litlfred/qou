@@ -1,7 +1,6 @@
 ---
 # qou-ifwe
-$schema: bean/1.0.0
-title: 'Constructive strata: isolate choice, Zorn, excluded middle and noncomputable defs'
+title: Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R
 status: in-progress
 type: milestone
 priority: high
@@ -9,7 +8,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-11-29T17:05:00Z
+updated_at: 2026-12-01T22:32:57Z
 ---
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
@@ -33,3 +32,8 @@ Report and per-declaration CSV: /mnt/project-files/constructive-strata-2026-11-2
 The ℝ side of S3 (15,836) goes away with qou-dk7p items 1, 4 and 5, not here.
 
 Nothing here is a ruling on content. Each child that edits an existing file waits on the owner's go (ASK-FIRST rule 2026-09-07).
+
+
+## 2026-12-01 (`17:07 EST`) — Owner Milestone Consolidation (`qou-ifwe` + `qou-b86f`)
+- Consolidated milestone **`qou-b86f`** (*Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R*) into **`qou-ifwe`** (12 child bean(s) re-parented: ['qou-w8fg', 'qou-g48s', 'qou-wka6', 'qou-a2ea', 'qou-vipn', 'qou-xd62', 'qou-n730', 'qou-yn6b', 'qou-5h99', 'qou-u1xy', 'qou-gp24', 'qou-dfrg']).
+- Owner directive: **prioritize work on open constructive & divided-power gaps** (`priority: high`).
