@@ -22,6 +22,13 @@ divisors, a single `∇_b Scal ≠ 0` forces `c = −½` (`c_eq_neg_half`).
   (`δ(t•1) = d(t)•1`), the categorical contracted Bianchi identity `δ R = ½ d(tr R)•1` taken as a HYPOTHESIS, and
   `δ T = 0`, the categorical Einstein equation `R + c tr(R)•1 = T` gives `(½ + c) d(tr R) = 0`. Whether that hypothesis holds
   for `R_∫` is open: the corpus defines no divergence on `End(A)`.
+
+## Related routes
+
+* `prop:palatini-trace-reversal` (`QOU/Gravity/PalatiniTraceReversal.lean`: `palatini_contraction`,
+  `palatini_trace_reversal`; #10767, #10779) derives the same `−½` from the ε–ε contraction of the Palatini four-form,
+  with the frame variation as a stated hypothesis. This file is the independent Bianchi route.
+* The pairing form of the conservation premise is in `QOU/Gravity/StressEnergyConservation.lean` (#10783).
 -/
 
 namespace QOU.Gravity.EinsteinBianchiHalf
