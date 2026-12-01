@@ -1,0 +1,174 @@
+"""Coloured Reshetikhin-Turaev traces J_k of Hecke words in the fusion (path) basis.
+
+Front F7 (epic qou-mfx2), 2026-11-30: the derived colour-fidelity mass tower needs the coloured traces
+J_k(W) and J_k(W^dag W) up to high colour k. The F6b engine (computations/probes/mtower/f6b_colour_tower_probe.py,
+used by F2c/F10h/F11b) traces rho_k(W) on all of V_k^(x)n, so its cost grows like (k+1)^(2n); at n = 4 it stops near
+k = 4. This engine computes the same invariant on the multiplicity spaces of V_k^(x)n:
+
+    QT_k(T) = Sum_J [J+1] tr_{M_J}(rho(T)),     M_J = paths (k, j_2, ..., j_n = J), j_(i+1) in j_i (x) k,
+
+with sigma_0 diagonal (eigenvalue lambda(j_2) of the braiding on the channel j_2 of V_k (x) V_k), and sigma_g (g >= 1)
+acting on the label j_(g+1) through the orthogonal q-6j recoupling matrix U:
+    sigma_g = U diag(lambda(c)) U^T,
+    U[e, c] = (-1)^((a + 2k + J)/2) sqrt([e+1][c+1]) {a k e; k J c}_q,   a = j_g, J = j_(g+2),
+with the quantum Racah formula. All labels are doubled spins (j = 2s). lambda(c) = (-1)^((2k-c)/2) q^(c(c+2)/4)
+up to one scalar, which cancels in the unframed invariant (the framing scalars A, B below are computed from the same
+lambda, exactly as F6b's framing(k)).
+
+The unframed invariant is assembled as in F6b (J = a^n b^(Sum sg) W_k on lifted words):
+    J_k(W) = A^n tr( Prod_letters (alpha B rho(sigma_g) + beta B^-1 rho(sigma_g^-1)) ),
+    Hecke letter s_g + d = alpha sigma_g + beta sigma_g^-1, beta = -d/h, alpha = 1 - beta,
+    kp = QT(sigma_0; n=2)/QT(1; n=1), km = QT(sigma_0^-1; 2)/QT(1; 1), A = 1/sqrt(kp km), B = sqrt(km/kp).
+
+Arithmetic: python-flint arb balls at ctx.prec bits (no float64); every returned value carries its error radius.
+The engine is cross-checked against F6b at k = 1, 2, 3 by computations/mtower_colour_fidelity.py.
+"""
+from functools import lru_cache
+
+from flint import arb, arb_mat, ctx
+
+ctx.prec = 360          # ~108 decimal digits; results are converted to mpmath at COMPUTE_DPS
+
+_Q = None
+
+
+def set_q(q_decimal: str):
+    """Set q from a decimal string (the 50+ digit proton pin, loaded by the caller)."""
+    global _Q
+    _Q = arb(q_decimal)
+    qint.cache_clear(); qfact.cache_clear(); sixj.cache_clear(); lam.cache_clear()
+    _ops.cache_clear(); _paths.cache_clear(); framing.cache_clear()
+
+
+def Q():
+    return _Q
+
+
+@lru_cache(maxsize=None)
+def qint(m: int):
+    """[m] = (q^m - q^-m)/(q - q^-1)."""
+    q = _Q
+    return (q ** m - q ** (-m)) / (q - 1 / q)
+
+
+@lru_cache(maxsize=None)
+def qfact(m: int):
+    out = arb(1)
+    for i in range(1, m + 1):
+        out *= qint(i)
+    return out
+
+
+def _tri(a, b, c):
+    return (a + b + c) % 2 == 0 and abs(a - b) <= c <= a + b
+
+
+def _delta(a, b, c):
+    return (qfact((a + b - c) // 2) * qfact((a - b + c) // 2) * qfact((-a + b + c) // 2)
+            / qfact((a + b + c) // 2 + 1)).sqrt()
+
+
+@lru_cache(maxsize=None)
+def sixj(j1, j2, j3, j4, j5, j6):
+    """Quantum 6j symbol {j1 j2 j3; j4 j5 j6}_q, doubled labels (Racah formula with q-factorials)."""
+    if not (_tri(j1, j2, j3) and _tri(j1, j5, j6) and _tri(j4, j2, j6) and _tri(j4, j5, j3)):
+        return arb(0)
+    a1 = (j1 + j2 + j3) // 2; a2 = (j1 + j5 + j6) // 2; a3 = (j4 + j2 + j6) // 2; a4 = (j4 + j5 + j3) // 2
+    b1 = (j1 + j2 + j4 + j5) // 2; b2 = (j2 + j3 + j5 + j6) // 2; b3 = (j3 + j1 + j6 + j4) // 2
+    s = arb(0)
+    for t in range(max(a1, a2, a3, a4), min(b1, b2, b3) + 1):
+        term = qfact(t + 1) / (qfact(t - a1) * qfact(t - a2) * qfact(t - a3) * qfact(t - a4)
+                               * qfact(b1 - t) * qfact(b2 - t) * qfact(b3 - t))
+        s += -term if t % 2 else term
+    return _delta(j1, j2, j3) * _delta(j1, j5, j6) * _delta(j4, j2, j6) * _delta(j4, j5, j3) * s
+
+
+@lru_cache(maxsize=None)
+def lam(k: int, c: int, sign: int):
+    """Braiding eigenvalue on the channel c of V_k (x) V_k, up to a k-dependent scalar; sign = -1 inverts."""
+    v = _Q ** (arb(c * (c + 2)) / 4)
+    if ((2 * k - c) // 2) % 2:
+        v = -v
+    return v if sign == 1 else 1 / v
+
+
+@lru_cache(maxsize=None)
+def _paths(k: int, n: int):
+    """Paths (j_1 = k, ..., j_n) grouped by the final label J: {J: [path, ...]}."""
+    ps = [(k,)]
+    for _ in range(n - 1):
+        ps = [p + (j,) for p in ps for j in range(abs(p[-1] - k), p[-1] + k + 1, 2)]
+    out = {}
+    for p in ps:
+        out.setdefault(p[-1], []).append(p)
+    return out
+
+
+@lru_cache(maxsize=None)
+def _ops(k: int, n: int, g: int, sign: int):
+    """{J: dense arb_mat of rho(sigma_g^sign) on M_J}."""
+    out = {}
+    for J, plist in _paths(k, n).items():
+        idx = {p: i for i, p in enumerate(plist)}
+        d = len(plist)
+        Mx = arb_mat(d, d)
+        if g == 0:
+            for i, p in enumerate(plist):
+                Mx[i, i] = lam(k, p[1], sign)
+        else:
+            for i, p in enumerate(plist):
+                a, e, Jr = p[g - 1], p[g], p[g + 1]
+                # every e' with (a, e', Jr) admissible: same path except label g
+                for e2 in range(abs(a - k), a + k + 1, 2):
+                    if not _tri(e2, k, Jr):
+                        continue
+                    p2 = p[:g] + (e2,) + p[g + 1:]
+                    if p2 not in idx:
+                        continue
+                    val = arb(0)
+                    for c in range(0, 2 * k + 1, 2):
+                        if not _tri(a, c, Jr):
+                            continue
+                        ph = -1 if ((a + 2 * k + Jr) // 2) % 2 else 1
+                        u1 = ph * (qint(e2 + 1) * qint(c + 1)).sqrt() * sixj(a, k, e2, k, Jr, c)
+                        u0 = ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, k, e, k, Jr, c)
+                        val += u1 * lam(k, c, sign) * u0
+                    Mx[idx[p2], i] = val
+        out[J] = Mx
+    return out
+
+
+def qtrace(k: int, n: int, letters):
+    """Sum_J [J+1] tr_{M_J}(Prod_i L_i), letters = [(g, coeff_plus, coeff_minus)] meaning
+    coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right."""
+    tot = arb(0)
+    for J, plist in _paths(k, n).items():
+        d = len(plist)
+        P = None
+        for g, cp, cm in letters:
+            Op = _ops(k, n, g, 1)[J]; Om = _ops(k, n, g, -1)[J]
+            L = Op * cp + Om * cm
+            P = L if P is None else P * L
+        tr = arb(d) if P is None else sum((P[i, i] for i in range(d)), arb(0))
+        tot += qint(J + 1) * tr
+    return tot
+
+
+@lru_cache(maxsize=None)
+def framing(k: int):
+    w1 = qtrace(k, 1, [])
+    kp = qtrace(k, 2, [(0, arb(1), arb(0))]) / w1
+    km = qtrace(k, 2, [(0, arb(0), arb(1))]) / w1
+    return 1 / (kp * km).sqrt(), (km / kp).sqrt()
+
+
+def J_hecke(word, k: int, n: int, h):
+    """Unframed coloured trace of a Hecke word [(c, d, g)] (c = 1, d an arb), F6b normalisation
+    (J(unknot) = [k+1]); h = q - 1/q as an arb."""
+    A, B = framing(k)
+    letters = []
+    for c, d, g in word:
+        beta = -d / h
+        alpha = 1 - beta
+        letters.append((g, alpha * B, beta / B))
+    return A ** n * qtrace(k, n, letters)
