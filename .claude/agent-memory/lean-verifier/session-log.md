@@ -566,3 +566,7 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   Leaked `/tmp/tmp.O08o4KCZvm` (1.85 GB, 3697 mathlib oleans) also lacks `Mathlib.olean` — re-confirms
   the aggregator is never cached. Verified via scratch copy with narrowed imports
   (`BigOperators.Group.Finset` + `Data.Real.Basic` + `Tactic`): EXIT 0, std-3 axioms, 156 s wall (cold oleans).
+
+## 2026-12-01 — f12f_ladder_fuchsian.lean probe (Mathlib.Tactic only)
+- TRAP: root `.lake/` ABSENT, but per-paper `folio/quantum-observable-universe/lean/.lake/packages/mathlib` held **6996** Mathlib oleans (full set, mtime today, written by the SessionStart bg `lake build`, which was mid-run on MathlibExt). `scripts/verify-lean-direct.sh` only globs ROOT `.lake/packages`, so it would find no Mathlib. No 1.7 GB restore needed: set `LEAN_PATH` to each per-paper `.lake/packages/*/.lake/build/lib/lean` and run `lean -DautoImplicit=false -s 65536` directly. 2.9 s wall.
+- Error seen: `field_simp` now closes `a*b = c*d` field goals outright; a trailing `ring` errors `No goals to be solved`.
