@@ -388,6 +388,8 @@ export default chapter({
         // the only one that does not split the `meson-scale-independence`
         // statement / calibration / proof triple.
         "pion-mass-hyperbolic-threshold",
+        "gamma-gamma-endpoint-selection",
+        "gamma-gamma-endpoint-selection-proof",
       ],
     }),
   ],
