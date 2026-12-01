@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 import QOU.MassTheory.MassTowerOpenProblemsClasses
 import ToricConicOpt.TypeBFoldedCrystalCombinatorics
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.BlochWignerMathlibFiller
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.BraidKnotOctonion.CatalanValueBounds
