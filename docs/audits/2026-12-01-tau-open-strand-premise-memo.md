@@ -100,3 +100,29 @@ Under the owner's "only reduce fittings, do not add" rule, (a) is not available.
 - the classical symmetries do not decide.
 
 The positive results are new and exact: the q-version of 2/3, Q(q) = [2]_q²/(3[2]_{q²}); its split −(q²−1)²/(3(q⁴+1)); and the collapse at q = 1. They are worth stating in the paper as the precise form of the Koide condition, by card.
+
+## Owner decision
+
+Owner card answer (2026-12-01): *"Keep Conditional, record (Recommended)"*. The τ row stays Conditional; this memo and `KoideQVersion.lean` are the record. Nothing is added.
+
+## 7. Fibre-functor test (lead, from the owner's "push the states viewpoint … categorically")
+
+Lean: `QOU/StandardModel/KoideFibreDimension.lean` (sorry-free).
+
+- **Q depends only on the dimension d assigned to V₁.** A multiplicative dimension state gives the sectors of V₁^⊗3 = V_{3/2} ⊕ 2V_{1/2} the weights (d³ − 2d, 2d). Hence (`koide_from_dimension`)
+
+  Q = d²/(3(d² − 2)),
+
+  and Q = 2/3 ⇔ d² = 4 (`koide_two_thirds_iff`).
+- **Three states, one formula:**
+  - **The paper's fibre functor τ** (`ex:terminal-morphism-brings`: exact, faithful, monoidal, into Vect_k), with dim τ(V_{1/2}) = 2 (`prop:spin-labels`), gives **Q = 2/3** (`koide_fibre_two`). Its dimension state is the ordinary trace on End_Vect(τ(V₁^⊗3)) = M₈. That trace is tracial there, and it is the unique tracial state there (`tracial_eq_smul_trace`).
+  - **The pivotal dimension d = [2]_q** reproduces the corpus K₈(q) weights (`pivotal_weights_from_dimension`), and with them the q-Koide.
+  - **A Bichon / Etingof–Ostrik fibre functor with dim n** gives n²/(3(n² − 2)), which equals 2/3 only for n = 2.
+- **What this settles.** dim τ(V) = 2 is exactly the condition for 2/3, and the paper's τ has it. One caveat: `lem:su2-emergence-dagger-unitarity` states "dim τ(V) = 2 is a hypothesis of this statement, not a conclusion."
+- **What it does not settle: which side the generation weight lives on.**
+  - The corpus has two canonical states. The category-side pivotal state is defined on End_C(V^⊗3) and is the one the mass formula uses. The fibre-side τ-dimension state is defined on End_Vect(τ(V^⊗3)).
+  - The pivotal state does not extend to a trace on the fibre side (`pivotalK_tracial_forces`).
+  - So Koide is not "uniquely forced among all traces". It is forced once the generation weight is taken on the fibre (post-τ, Vect) side.
+  - **The existing structure that could license that** is the paper's layering, in which observables are post-τ (the "Observable / archimedean (post-τ functor)" layer). The question for the owner is whether that existing layering covers the generation norm. If it does, nothing is added and the row can leave Conditional, with dim τ(V) = 2 as its one cited hypothesis. If it does not, the row stays Conditional.
+
+Owner card answer (2026-12-01, on §7): *"Wait for F12 (Recommended)"*. The row stays Conditional until F12m's classification of states shows whether dim τ(V) = 2 is forced.

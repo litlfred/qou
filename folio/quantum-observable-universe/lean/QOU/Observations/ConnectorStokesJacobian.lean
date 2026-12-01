@@ -4,6 +4,7 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Order.Filter.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Core.QStep
 
 /-!
 # The Stokes Jacobian `F(q) = q / (ln q)²` of the CAL-2 relation
@@ -43,8 +44,7 @@ open Real Filter Topology Finset
 noncomputable def stokesJacobian (q : ℝ) : ℝ := q / (Real.log q) ^ 2
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - 1 / q
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd (1 / q)
 /-! ## Item 1: the chain rule -/
 
 /-- **Chain rule.** For `q > 1`, `d/dℏ [−Vol / (−log(1 − ℏ))]` at `ℏ = 1 − 1/q`

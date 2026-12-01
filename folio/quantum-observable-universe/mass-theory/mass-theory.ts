@@ -643,6 +643,9 @@ export default chapter({
         "mtower-gamma-gamma-bond",
         "mass-tower-colour-fidelity",
         "mtower-assumed-principles",
+        "mass-tower-su-q2-valued",
+        "mass-states-classification",
+        "mass-roles-as-states",
         "mass-tower-colour-fidelity-vs-endomorphism",
         "mtower-derivation-gap",
       ],
@@ -761,6 +764,7 @@ export default chapter({
           title: "The lepton mass tower",
           label: "sec:phi-q-lepton-mass-tower",
           blocks: [
+            "koide-fibre-generation-weight",
             "lepton-mass-tower-canonical",
             "lepton-bring-surface-h3-3channel",
             "conj-lepton-tower-h-n-plus-1-branching",

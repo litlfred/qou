@@ -1,5 +1,7 @@
 The functional $\mathrm{Li}_2^q$ in [the mass endomorphism tower](#conj:mass-endomorphism-tower) is not derived from [the mass identity](#def:mass-identity). The proof of that proposition introduces it through a chosen flow integral, not from the holonomy of the word. The results of this section narrow the gap without closing it. The tower ratios and their pairing fidelity are derived ([telescoping](#prop:mtower-pairing-telescope)). The tower term $-\mathrm{Li}_2^q(-x)$ is the symmetric Jackson integral of $\ln(1+t)/t$ and a trace-log on $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)). This is conditional on bar covariance of the slot functional, which is conjectural ([Verma origin](#conj:mtower-verma-origin)).
 
+The slot values form one mass with values in the representation ring of $U_q(\mathfrak{sl}_2)$ ([the $K_0$-valued mass](#def:mass-tower-su-q2-valued)); the states that collapse it to a scalar, and the axioms that force them, are classified in [the classification of states](#prop:mass-states-classification).
+
 No form of the slot sum is carried as the mass formula. The carried form is to be derived, not chosen or fitted, from four requirements:
 
 1. invariance under framed Markov moves and conjugation, which leads to coloured traces ([framed colour tower](#prop:mtower-framed-colour-tower));

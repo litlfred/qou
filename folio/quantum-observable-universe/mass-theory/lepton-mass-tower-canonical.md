@@ -24,4 +24,4 @@ The symmetric $\mathrm{Li}_2^q$ tower lacks the $1/\hbar$ Kashaev blow-up requir
 **Faddeev $\Phi_q$ probe.**
 Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\hbar$ enhancement but fails to reproduce CODATA on isolated single-knot inputs: the $4_1$ evaluation diverges near the $\Phi_q$ convergence radius, while the two-strand backup $T(2,5)$ evaluation undershoots.
 
-The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by itself; generation scaling requires the $4_1$ Higgs period coupling (for $m_\mu$) and the conditional $Q = 2/3$ Koide singlet--doublet equipartition resolvent (for $m_\tau$).
+The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by itself; generation scaling requires the $4_1$ Higgs period coupling (for $m_\mu$) and the [conditional $Q = 2/3$ Koide singlet--doublet equipartition resolvent](#conj:koide-fibre-generation-weight) (for $m_\tau$).

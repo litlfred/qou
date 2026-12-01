@@ -19,8 +19,8 @@ $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
 ([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 
-$\mathfrak{Q}_\beta$ is the **measured proxy for CAL-2** ($P_{\mathrm{skew}}^{\beta}$);
-it is **not** a fourth calibration. Because the modulus is overdetermined,
+$\mathfrak{Q}_\beta$ is the measured proxy for CAL-2, a calibration cross-check
+([calibration inputs](#rem:calibration-inputs)). Because the modulus is overdetermined,
 $\mathfrak{Q}_\beta$ and the lepton ratio $m_\mu/m_\mathfrak{e}$ are
 alternative handles on the *same* CAL-2 — whichever is used to pin $q_0$,
 the other becomes a cross-check prediction. In the
@@ -96,7 +96,7 @@ The calibration map is:
 |------------------|-------------|------|
 | $\mathrm{alt}$ ($\lambda = (1^3)$) | CAL-2: $P_{\mathrm{skew}}^{\beta}$ (proxy $m_\mu/m_e$) $\mapsto q_0$ | Sets the deformation scale (alt is the "antisymmetric" / antimatter channel; $q_0 = 1$ collapses it). |
 | $\mathrm{std}$ ($\lambda = (2,1)$) | CAL-1: $m_e$ | Sets the leptonic mass quantum (std is the 2-dimensional "matter" channel where $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$). |
-| $\mathrm{sym}$ ($\lambda = (3)$) | CAL-3: $P_{\mathrm{avg}}^{\pi}$ (proxy $m_{\pi^{\pm}}$) | Sets the chiral / Goldstone scale (sym is the "all crossings positive" / hadronic channel). The pion mass is the pseudo-Goldstone boson of broken chiral $\mathrm{SU}(2)_A$; its mass encodes the chiral condensate $\langle\bar{q}q\rangle^{1/3} \approx 240\;\mathrm{MeV}$ which is absent from $(m_e, q_0)$. $\mathfrak{Q}_\beta(n)$ is the **measured proxy for CAL-2** ($P_{\mathrm{skew}}^{\beta}$); when $q_0$ is pinned by the alternative anchor $m_\mu/m_e$, the relation $\mathfrak{Q}_\beta = m_e \lvert q_0^2 - 2q_0 - 1\rvert(q_0+1)/(2q_0^3) \approx 0.784\;\mathrm{MeV}$ (0.17% miss) makes it a cross-check on the same modulus, not a fourth input. |
+| $\mathrm{sym}$ ($\lambda = (3)$) | CAL-3: $P_{\mathrm{avg}}^{\pi}$ (proxy $m_{\pi^{\pm}}$) | Sets the chiral / Goldstone scale (sym is the "all crossings positive" / hadronic channel). The pion mass is the pseudo-Goldstone boson of broken chiral $\mathrm{SU}(2)_A$; its mass encodes the chiral condensate $\langle\bar{q}q\rangle^{1/3} \approx 240\;\mathrm{MeV}$ which is absent from $(m_e, q_0)$. $\mathfrak{Q}_\beta(n)$ is the measured proxy for CAL-2, a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). |
 
 This is the meaning of "aligned to (co)homology": the three
 calibrations correspond bijectively to the three irreducible

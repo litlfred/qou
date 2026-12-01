@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # The chain trace factor: `tr₂(σ + d) = z + d`, and why the canonical `L` is a sum
@@ -57,8 +58,7 @@ noncomputable def wMinus (q : ℝ) : ℝ := 1 / (qint3 q + 1)
 noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke parameter `h = q - q⁻¹`; the quadratic relation is `σ - σ⁻¹ = h`. -/
-noncomputable def heckeH (q : ℝ) : ℝ := q - q⁻¹
-
+noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The interface correction `δ = (q - 1)² (1 - q⁻⁴) / 3` of the `pn` offset. -/
 noncomputable def deltaPN (q : ℝ) : ℝ := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
@@ -135,7 +135,7 @@ theorem mirror_pos {q : ℝ} (hq : 0 < q) : 0 < markovZ q - heckeH q := by
   positivity
 
 theorem heckeH_nonneg {q : ℝ} (hq : 1 ≤ q) : 0 ≤ heckeH q := by
-  unfold heckeH
+  unfold heckeH QOU.Core.QStep.stepTwo
   have hq0 : 0 < q := by linarith
   have : q - q⁻¹ = (q ^ 2 - 1) / q := by
     field_simp
