@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-01T09:46:02Z
+updated_at: 2026-12-01T18:10:36Z
 parent: qou-s028
 ---
 
@@ -91,3 +91,6 @@ Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sb
 - Sibling module QStepIdentities (dPlus/dMinus/hStep) is in the held 19.
 - Held 19 (need restructured libs MathlibExt…BraidKnotOctonion, no current oleans): branch claude/q-step-lean-migration-rest-2026-12-01; owner V1 build running in background (log scratchpad v1.log).
 - Infra: restored lake cache predates the Q3 restructure; 7 libs have no/partial oleans here.
+
+
+2026-12-01: U2 part 2 merged (#10751, c8027dfd935): the 18 held modules now use QOU.Core.QStep. Verified with lean-direct after building the restructured libs; 9 unfolding importers compile. nsi_q_deformed_kernel and ElectroweakBringSchwingerBridge dropped (main rewrote them). Open: about 22 local step defs remain in libs below QOU (HeckeTemperleyLieb, BraidKnotOctonion, MathlibExt) that cannot import QOU.Core.QStep; relocation is an owner decision. Step (1) of the conjecture stays OPEN.
