@@ -446,7 +446,8 @@ theorem cgj_intertwines_two :
     rcases c with c | c <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
       simp [Rep.tensor, Rep.dsum, irrep, irrepE, irrepF, irrepKp, irrepKm, cgj, mul_apply,
         Fintype.sum_prod_type, Fin.sum_univ_succ, kroneckerMap_apply, diagonal_apply,
-        one_apply, h1, h2, h3] <;> (try field_simp) <;> (try ring1)
+        one_apply, h1, h2, h3] <;> (try field_simp) <;> (try ring1) <;>
+      (try simp [Finset.filter_singleton, Fin.ext_iff])
 
 end S4
 
