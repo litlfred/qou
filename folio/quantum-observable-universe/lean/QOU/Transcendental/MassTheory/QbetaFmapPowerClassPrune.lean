@@ -53,7 +53,7 @@ the proofs.
 -- Ref: [leitner2026] docs/scope/2026-07-06-qbeta-fmap-power-class-pincer-scope.md §4.2–4.3
 -/
 import Mathlib.Tactic
-import QOU.MassTheory.ComplexVolumeZeta4Partner
+import QOU.Transcendental.MassTheory.ComplexVolumeZeta4Partner
 
 namespace QOU.Mass.QbetaFmapPowerClassPrune
 

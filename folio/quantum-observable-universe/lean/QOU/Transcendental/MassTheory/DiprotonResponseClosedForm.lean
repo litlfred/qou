@@ -1,4 +1,4 @@
-import QOU.MassTheory.DiprotonSecondOrder
+import QOU.Transcendental.MassTheory.DiprotonSecondOrder
 
 /-!
 # The γγ-selected diproton response in closed form — and it is FOURTH order, not second

@@ -285,8 +285,10 @@ theorem linearLayout_family_not_hasBulk
     (hL : ∀ A, LinearLayout (G A)) (hc : ∀ A, Chained (G A)) :
     ¬ CoordinationBulkCriterion.HasBulk (fun A : ℝ => (surface (G ⌊A⌋₊) : ℝ)) := by
   rintro ⟨hdiv, _⟩
-  obtain ⟨A, hA3, hA2⟩ :=
-    ((hdiv.eventually_ge_atTop 3).and (Filter.eventually_ge_atTop (2 : ℝ))).exists
+  obtain ⟨A₀, hA₀⟩ := hdiv 3
+  let A : ℝ := max A₀ 2
+  have hA3 : (3 : ℝ) ≤ (surface (G ⌊A⌋₊) : ℝ) := hA₀ A (le_max_left _ _)
+  have hA2 : (2 : ℝ) ≤ A := le_max_right _ _
   have hfloor : 2 ≤ ⌊A⌋₊ := Nat.le_floor (by exact_mod_cast hA2)
   rw [surface_eq_two (G ⌊A⌋₊) (hL _) (hc _) hfloor] at hA3
   norm_num at hA3

@@ -1,4 +1,4 @@
-import QOU.MassTheory.ChainTraceFactor
+import QOU.Transcendental.MassTheory.ChainTraceFactorReal
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 

@@ -1,5 +1,5 @@
 import QOU.MassTheory.GammaGammaSelectionTen
-import QOU.Nuclear.SingleCrossingAlwaysBinds
+import QOU.Transcendental.Nuclear.SingleCrossingAlwaysBinds
 
 /-!
 # Why the γγ-selected bond can unbind: the single-crossing obstruction is vacuous on γγ words

@@ -1,4 +1,4 @@
-import QOU.MassTheory.DiprotonResponseClosedForm
+import QOU.Transcendental.MassTheory.DiprotonResponseClosedForm
 
 /-!
 # A γγ vertex at a two-nucleon interface must borrow, and a borrowed vertex cannot carry

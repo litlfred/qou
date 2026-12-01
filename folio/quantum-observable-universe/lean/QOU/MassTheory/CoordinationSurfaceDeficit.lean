@@ -1,6 +1,13 @@
 import QOU.MassTheory.CoordinationSaturation
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
 
 /-!
 # QOU.Mass.CoordinationSurfaceDeficit — the boundary deficit of a bounded-degree bond count
@@ -52,8 +59,8 @@ And the ratio the data can be checked against is scale-free:
 ## Scope — what is proved and what is assumed
 
 * **Proved:** the handshake decomposition, the per-nucleon split, the SEMF shape under the
-  surface law, approach from below, the `A → ∞` limit, and the scale-free ratio. All exact,
-  no fit, `ε, k, k', c` free.
+  surface law, approach from below, the `A → ∞` dominance bound (`perNucleon_rationalSurface_plateau_dominance`
+  and `perNucleon_tendsto_plateau`), and the scale-free ratio. All exact, no fit, `ε, k, k', c` free.
 * **Assumed (hypothesis, not proved here):** that the coordination graph is a compact 3-D
   packing whose surface count obeys `A_surf = c·A^{2/3}`. That is standard packing geometry
   and is *stated as a hypothesis* everywhere it is used; proving an isoperimetric bound for
@@ -67,9 +74,7 @@ And the ratio the data can be checked against is scale-free:
   `computations/probes/coordination_surface_deficit_probe.py` measures what ratio the AME data
   want and compares; it does not search on it.
 
-Ground ring `ℝ` (§7c: archimedean — real powers `A^(2/3)` and an order claim).
-
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/CoordinationSaturation.lean
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean
 -- Ref: [leitner2026] docs/audits/2026-09-04-normalised-law-residual-shape.md
 -/
 
@@ -140,18 +145,101 @@ theorem surfaceToVolume_ratio (ε k k' c : ℝ) (hε : ε ≠ 0) (hk : k ≠ 0) 
     (ε * c * (k - k') / 2) / (ε * k / 2) = c * (k - k') / k := by
   field_simp
 
-/-- **The limit recovers saturation.** Under the surface law, `B/A → ε·k/2` as `A → ∞`: this
-file refines `CoordinationSaturation.bounded_degree_saturates` (which is the plateau itself)
-by giving the `A^(−1/3)` approach to it, and does not contradict it. -/
+/-- **Ordered-field rational-power plateau dominance (`perNucleon_rationalSurface_plateau_dominance`):**
+Over every ordered field `K`, for any surface count `Asurf : K → K` obeying `(Asurf A) ^ q = c * A ^ p`
+with `p < q` (`0 ≤ c`, `0 ≤ Asurf A` for `0 < A`), the boundary deficit `(ε * (k - k') / 2) * (Asurf A / A)`
+is smaller than any tolerance `δ > 0` for all sufficiently large `A ≥ A₀`, recovering the uniform-degree
+plateau `ε * k / 2` purely by polynomial degree dominance without filters or topology (`qou-dk7p`). -/
+theorem perNucleon_rationalSurface_plateau_dominance
+    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (ε k k' c : K) (_hc : 0 ≤ c) {p q : ℕ} (hpq : p < q)
+    (Asurf : K → K) (hsurf : ∀ A : K, 0 < A → 0 ≤ Asurf A ∧ (Asurf A) ^ q = c * A ^ p) :
+    ∀ δ : K, 0 < δ → ∃ A₀ : K, 0 < A₀ ∧ ∀ A : K, A₀ ≤ A →
+      |(ε * k / 2 - (ε * (k - k') / 2) * (Asurf A / A)) - ε * k / 2| < δ := by
+  intro δ hδ
+  have hq_pos : 0 < q := by omega
+  have hqp_pos : 1 ≤ q - p := by omega
+  let C : K := |ε * (k - k') / 2|
+  let η : K := δ / (C + 1)
+  have hC_nn : 0 ≤ C := abs_nonneg _
+  have hC1_pos : 0 < C + 1 := by linarith
+  have hη_pos : 0 < η := div_pos hδ hC1_pos
+  have hηq_pos : 0 < η ^ q := pow_pos hη_pos q
+  refine ⟨max 1 (c / η ^ q + 1), by positivity, fun A hA => ?_⟩
+  have hA1 : (1 : K) ≤ A := le_trans (le_max_left _ _) hA
+  have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
+  have hAc : c / η ^ q < A := by
+    have : c / η ^ q + 1 ≤ A := le_trans (le_max_right _ _) hA
+    linarith
+  obtain ⟨hS_nn, hS_pow⟩ := hsurf A hApos
+  have hfrac_nn : 0 ≤ Asurf A / A := div_nonneg hS_nn hApos.le
+  have hAp_le : A ≤ A ^ (q - p) := le_self_pow₀ hA1 (by omega)
+  have hAq_eq : A ^ q = A ^ p * A ^ (q - p) := by
+    rw [← pow_add, Nat.add_sub_of_le (le_of_lt hpq)]
+  have hfrac_pow : (Asurf A / A) ^ q < η ^ q := by
+    rw [div_pow, hS_pow, hAq_eq, mul_comm c (A ^ p),
+      mul_div_mul_left _ _ (pow_ne_zero p hApos.ne')]
+    have hA_qp_pos : 0 < A ^ (q - p) := pow_pos hApos (q - p)
+    rw [div_lt_iff₀ hA_qp_pos]
+    have hc_lt : c < η ^ q * A := (div_lt_iff₀' hηq_pos).mp hAc
+    calc c < η ^ q * A := hc_lt
+      _ ≤ η ^ q * A ^ (q - p) := mul_le_mul_of_nonneg_left hAp_le hηq_pos.le
+  have hfrac_lt : Asurf A / A < η := by
+    by_contra hge
+    push_neg at hge
+    have hpow_le : η ^ q ≤ (Asurf A / A) ^ q := pow_le_pow_left₀ hη_pos.le hge q
+    linarith
+  have hsimp : (ε * k / 2 - (ε * (k - k') / 2) * (Asurf A / A)) - ε * k / 2 =
+      -((ε * (k - k') / 2) * (Asurf A / A)) := by ring
+  rw [hsimp, abs_neg, abs_mul, abs_of_nonneg hfrac_nn]
+  calc C * (Asurf A / A)
+      ≤ C * η := mul_le_mul_of_nonneg_left hfrac_lt.le hC_nn
+    _ < (C + 1) * η := mul_lt_mul_of_pos_right (by linarith) hη_pos
+    _ = δ := mul_div_cancel₀ δ hC1_pos.ne'
+
+/-- **The limit recovers saturation (explicit `δ`-`A₀` dominance, zero `Filter`/`Tendsto`).**
+Under the surface law, `B/A` approaches `ε·k/2` within any `δ > 0` for all `A ≥ A₀`: this file
+refines `CoordinationSaturation.bounded_degree_saturates` (which is the plateau itself) by giving
+the `A^(−1/3)` approach to it, and does not contradict it. -/
 theorem perNucleon_tendsto_plateau (ε k k' c : ℝ) :
-    Filter.Tendsto
-      (fun A : ℝ => ε * k / 2 - (ε * c * (k - k') / 2) * A ^ (-(1 : ℝ) / 3))
-      Filter.atTop (nhds (ε * k / 2)) := by
-  have hrpow : Filter.Tendsto (fun A : ℝ => A ^ (-(1 : ℝ) / 3)) Filter.atTop (nhds 0) := by
-    have h := tendsto_rpow_neg_atTop (y := (1 : ℝ) / 3) (by norm_num)
-    simpa [neg_div] using h
-  have := ((hrpow.const_mul (ε * c * (k - k') / 2)).const_sub (ε * k / 2))
-  simpa using this
+    ∀ δ : ℝ, 0 < δ → ∃ A₀ : ℝ, 0 < A₀ ∧ ∀ A : ℝ, A₀ ≤ A →
+      |(ε * k / 2 - (ε * c * (k - k') / 2) * A ^ (-(1 : ℝ) / 3)) - ε * k / 2| < δ := by
+  intro δ hδ
+  let C : ℝ := |ε * c * (k - k') / 2|
+  let η : ℝ := δ / (C + 1)
+  have hC_nn : 0 ≤ C := abs_nonneg _
+  have hC1_pos : 0 < C + 1 := by linarith
+  have hη_pos : 0 < η := div_pos hδ hC1_pos
+  have hη3_pos : 0 < η ^ 3 := pow_pos hη_pos 3
+  refine ⟨max 1 ((η ^ 3)⁻¹ + 1), by positivity, fun A hA => ?_⟩
+  have hA1 : (1 : ℝ) ≤ A := le_trans (le_max_left _ _) hA
+  have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
+  have hA_gt : (η ^ 3)⁻¹ < A := by
+    have : (η ^ 3)⁻¹ + 1 ≤ A := le_trans (le_max_right _ _) hA
+    linarith
+  let u : ℝ := A ^ (-(1 : ℝ) / 3)
+  have hu_pos : 0 < u := Real.rpow_pos_of_pos hApos _
+  have hu3 : u ^ (3 : ℕ) = A⁻¹ := by
+    dsimp only [u]
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hApos.le]
+    norm_num
+    exact Real.rpow_neg_one A
+  have hu3_lt : u ^ 3 < η ^ 3 := by
+    rw [hu3]
+    exact inv_lt_of_inv_lt₀ hη3_pos hA_gt
+  have hu_lt : u < η := by
+    by_contra hge
+    push_neg at hge
+    have hpow_le : η ^ 3 ≤ u ^ 3 := pow_le_pow_left₀ hη_pos.le hge 3
+    linarith
+  have hsimp : (ε * k / 2 - (ε * c * (k - k') / 2) * u) - ε * k / 2 =
+      -((ε * c * (k - k') / 2) * u) := by ring
+  change |(ε * k / 2 - (ε * c * (k - k') / 2) * u) - ε * k / 2| < δ
+  rw [hsimp, abs_neg, abs_mul, abs_of_pos hu_pos]
+  calc C * u
+      ≤ C * η := mul_le_mul_of_nonneg_left hu_lt.le hC_nn
+    _ < (C + 1) * η := mul_lt_mul_of_pos_right (by linarith) hη_pos
+    _ = δ := mul_div_cancel₀ δ hC1_pos.ne'
 
 /-- **Exact bond-count boundary deficit and zero-deficit reduction (`qou-v0yw`).**
 When `A = Aint + Asurf`, the deficit `k * A / 2 - bondCount k k' Aint Asurf` equals

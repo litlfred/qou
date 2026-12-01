@@ -52,7 +52,7 @@ closure-normalisation convention that `ClosureNormalisationDefect` formalises.
 
 Ground ring `ℝ` (§7c: archimedean — `Real.log`).
 -/
-import QOU.MassTheory.ClosureNormalisationDefect
+import QOU.Transcendental.MassTheory.ClosureNormalisationDefect
 import Mathlib.Tactic
 
 namespace QOU.Mass.SpuriousClosureBinding
