@@ -28,8 +28,8 @@ Owner, verbatim (2026-11-30): *"Keep alternatives as backups in flagged in audit
 
 | area | backup | ruling / status | why not chosen |
 |---|---|---|---|
-| vacuum form | **F**, unsubtracted Σ_k w_k f(x_k) | owner card "D = −S, masses ≥ 0 (Recommended)" | violates piece-locality: M_F(unknot) = [2]² f(1) ≠ 0 (Lean `vacuum_forced_zero`, F10k #10550) |
-| vacuum form | **S** = Σ_k w_k (f(x_k) − f(1)), **the bound one** | same card | satisfies piece-locality, but every mass is ≤ 0. Positivity (chosen, not derived) selects D = −S. With bond-by-bond binding, S binds (B_S = B_F > 0), while D gives every nucleus negative binding (B_D = −B_F). The sign of the functional is open (F10i #10532) |
+| vacuum form | **D** = Σ_k w_k (f(1) − f(x_k)) ≥ 0 | owner-rulings 2026-12-01 "switch the scored vacuum form to S" (supersedes "D = −S, masses ≥ 0") | satisfies piece-locality; its sign is opposite to the stretch principle (binding grows with excess resistance). D = −S flips every binding (Lean `towerMassS_eq_neg_D`) |
+| vacuum form | **F**, unsubtracted Σ_k w_k f(x_k) | same | violates piece-locality: M_F(unknot) = [2]² f(1) ≠ 0 (Lean `vacuum_forced_zero`, F10k #10550) |
 | binding unit | **E₀** = 4.2275 MeV, tower-summed | owner rulings 2026-11-30 (#10528): unit Q_β(n), CAL-2 | posited, not derived; shown as an unscored alternative in the provisional row |
 | binding unit | **m_e** (CAL-1) | same | a calibration with no derivation for this role; shown unscored |
 | fidelity chart | **dagger σ† = σ⁻¹** (a unitary dagger) | owner on F10l: "Keep, flag presentation-dependent (Recommended)" | not an involution at real q > 1: a linear map with σ† = σ⁻¹ forces h = 0 (Lean `unitary_dagger_obstruction`, #10551); it exists only at \|q\| = 1 with bar on scalars |
@@ -39,4 +39,4 @@ Owner, verbatim (2026-11-30): *"Keep alternatives as backups in flagged in audit
 | level reading | **top-block only** | F10k #10550 | violates per-level additivity (A1) |
 | slot statistic | **bosonic** −h Σ ln(1 − xK) = Li₂^q(x) = −f(−x) | **superseded by P+** (owner "Adopt P+ (Recommended)", F12e #10554) | the bosonic product turns negative past x = q₀ (Lean `bosonic_factor_neg`), violating P+ (the slot product is positive for every positive fugacity). Exclusion is derived |
 
-The fidelity alternatives of #10551 are marked as backups here, and the chart in use is the presentation-dependent R̂ (def:mass-tower-colour-fidelity).
+The scored vacuum form is S = Σ_k w_k (f(x_k) − f(1)) ≤ 0 (owner-rulings 2026-12-01); every ruled-but-underived principle is listed as relaxable in rem:mtower-assumed-principles. The fidelity alternatives of #10551 are marked as backups here, and the chart in use is the presentation-dependent R̂ (def:mass-tower-colour-fidelity).
