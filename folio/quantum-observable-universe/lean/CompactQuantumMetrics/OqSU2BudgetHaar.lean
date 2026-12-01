@@ -60,25 +60,25 @@ end Generic
 
 section Haar
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {R : Type*} [CommRing R] (q : Rˣ)
 
-theorem haarState_cartan_eq_neg_square (s : Kˣ) (cinv : K)
-    (a : OqSU2 K q) (ha : compactStar q a = a) :
-    haarState q
+theorem haarStateUnits_cartan_eq_neg_square (uSq : ℕ → Rˣ) (s : Rˣ) (cinv : R)
+    (a : OqSU2 R q) (ha : compactStar q a = a) :
+    haarStateUnits q uSq
         (leftInvOp q (cinv • ((counit q).toLinearMap - (diagCharAlgHom q (s ^ 2)).toLinearMap)) a *
           leftInvOp q (cinv • ((counit q).toLinearMap -
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a) =
-      -haarState q
+      -haarStateUnits q uSq
         (compactStar q (torusScaleAlgHom q s⁻¹ s (leftInvOp q (cinv • ((counit q).toLinearMap -
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a)) *
           torusScaleAlgHom q s⁻¹ s (leftInvOp q (cinv • ((counit q).toLinearMap -
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a)) :=
   zeroWeight_cartan_eq_neg_square q _ s cinv a ha
 
-theorem haarState_field_pair_eq_neg_square (s0 sp sm : K) (s : Kˣ) (hs : s ^ 2 = q⁻¹)
-    (a : OqSU2 K q) (ha : compactStar q a = a) :
-    haarState q (field q s0 sp sm a * field q s0 sm sp a) =
-      -haarState q (compactStar q (torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) *
+theorem haarStateUnits_field_pair_eq_neg_square (uSq : ℕ → Rˣ) (s0 sp sm : R) (s : Rˣ)
+    (hs : s ^ 2 = q⁻¹) (a : OqSU2 R q) (ha : compactStar q a = a) :
+    haarStateUnits q uSq (field q s0 sp sm a * field q s0 sm sp a) =
+      -haarStateUnits q uSq (compactStar q (torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) *
           torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) :=
   zeroWeight_field_pair_eq_neg_square q _ s0 sp sm s hs a ha
 

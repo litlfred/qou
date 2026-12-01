@@ -82,7 +82,7 @@ variable {n : ℕ}
 /-- Squared Euclidean length. -/
 def e2 (v : Fin n → ℝ) : ℝ := ∑ i, v i ^ 2
 
-theorem e2_nonneg (v : Fin n → ℝ) : 0 ≤ e2 v := Finset.sum_nonneg fun i _ => sq_nonneg _
+theorem e2_nonneg (v : Fin n → ℝ) : 0 ≤ e2 v := Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 theorem e2_sub_comm (u v : Fin n → ℝ) : e2 (u - v) = e2 (v - u) := by
   unfold e2; congr 1; funext i; simp only [Pi.sub_apply]; ring
@@ -90,10 +90,13 @@ theorem e2_sub_comm (u v : Fin n → ℝ) : e2 (u - v) = e2 (v - u) := by
 theorem e2_self (u : Fin n → ℝ) : e2 (u - u) = 0 := by simp [e2]
 
 theorem sq_le_e2 (v : Fin n → ℝ) (i : Fin n) : v i ^ 2 ≤ e2 v :=
-  Finset.single_le_sum (f := fun j => v j ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
+  Finset.single_le_sum (f := fun j => v j ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
 
-theorem abs_le_sqrt_e2 (v : Fin n → ℝ) (i : Fin n) : |v i| ≤ Real.sqrt (e2 v) :=
-  Real.abs_le_sqrt (sq_le_e2 v i)
+/-- Coordinate bound from squared Euclidean length without square roots. -/
+theorem abs_le_of_e2_le {r : ℝ} (hr : 0 ≤ r) (v : Fin n → ℝ) (hv : e2 v ≤ r ^ 2) (i : Fin n) :
+    |v i| ≤ r := by
+  have hsq : v i ^ 2 ≤ r ^ 2 := (sq_le_e2 v i).trans hv
+  exact abs_le.mpr ⟨by nlinarith, by nlinarith⟩
 
 /-- **Apollonius.** -/
 theorem apollonius (a b c : Fin n → ℝ) :
@@ -299,9 +302,10 @@ theorem exists_fine (M : ℝ) (S : GTri Ω) (hB : S.Bounded M) (hR : Reach G U�
 
 /-! ### Small stars -/
 
-/-- Every point of the star of `w` is within `√M` of `P_w` in each coordinate. -/
-theorem abs_sub_le_of_mem_fam {M : ℝ} (hB : S.Bounded M) {w : S.T.V} {x : Ω}
-    (hx : x ∈ S.T.fam w) (i : Fin n) : |x.1 i - S.P w i| ≤ Real.sqrt M := by
+/-- Every point of the star of `w` is within `r` of `P_w` in each coordinate once
+every edge has squared length at most `r ^ 2`. -/
+theorem abs_sub_le_of_mem_fam {r : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) {w : S.T.V} {x : Ω}
+    (hx : x ∈ S.T.fam w) (i : Fin n) : |x.1 i - S.P w i| ≤ r := by
   set q := S.T.H.symm x
   have hqx : S.T.H q = x := S.T.H.apply_symm_apply x
   obtain ⟨hq0, hq1, f, hf, hqf⟩ := q.2
@@ -313,26 +317,25 @@ theorem abs_sub_le_of_mem_fam {M : ℝ} (hB : S.Bounded M) {w : S.T.V} {x : Ω}
   rw [e]
   calc |∑ u, q.1 u * (S.P u i - S.P w i)| ≤ ∑ u, |q.1 u * (S.P u i - S.P w i)| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ u, q.1 u * Real.sqrt M := by
+    _ ≤ ∑ u, q.1 u * r := by
         refine Finset.sum_le_sum fun u _ => ?_
         rw [abs_mul, abs_of_nonneg (hq0 u)]
         by_cases hu : 0 < q.1 u
         · refine mul_le_mul_of_nonneg_left ?_ (hq0 u)
-          refine (abs_le_sqrt_e2 (S.P u - S.P w) i).trans ?_
-          exact Real.sqrt_le_sqrt (hB f hf u (hqf u hu) w hw)
+          exact abs_le_of_e2_le hr (S.P u - S.P w) (hB f hf u (hqf u hu) w hw) i
         · have : q.1 u = 0 := le_antisymm (not_lt.1 hu) (hq0 u)
           simp [this]
-    _ = Real.sqrt M := by rw [← Finset.sum_mul, hq1, one_mul]
+    _ = r := by rw [← Finset.sum_mul, hq1, one_mul]
 
-/-- **Two points of one star are less than `δ` apart once `2√M < δ`.** -/
-theorem dist_lt_of_mem_fam {M δ : ℝ} (hB : S.Bounded M) (hδ : 2 * Real.sqrt M < δ) {w : S.T.V}
-    {x y : Ω} (hx : x ∈ S.T.fam w) (hy : y ∈ S.T.fam w) : dist x y < δ := by
+/-- **Two points of one star are less than `δ` apart once `e2 ≤ r ^ 2` and `2 * r < δ`.** -/
+theorem dist_lt_of_mem_fam {r δ : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) (hδ : 2 * r < δ)
+    {w : S.T.V} {x y : Ω} (hx : x ∈ S.T.fam w) (hy : y ∈ S.T.fam w) : dist x y < δ := by
   have hδ0 : 0 < δ := lt_of_le_of_lt (by positivity) hδ
   rw [Subtype.dist_eq, dist_pi_lt_iff hδ0]
   intro i
   rw [Real.dist_eq]
-  have h1 := S.abs_sub_le_of_mem_fam hB hx i
-  have h2 := S.abs_sub_le_of_mem_fam hB hy i
+  have h1 := S.abs_sub_le_of_mem_fam hr hB hx i
+  have h2 := S.abs_sub_le_of_mem_fam hr hB hy i
   calc |x.1 i - y.1 i| = |(x.1 i - S.P w i) - (y.1 i - S.P w i)| := by ring_nf
     _ ≤ |x.1 i - S.P w i| + |y.1 i - S.P w i| := abs_sub _ _
     _ < δ := by linarith
