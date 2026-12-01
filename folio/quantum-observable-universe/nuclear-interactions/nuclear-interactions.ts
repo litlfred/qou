@@ -118,6 +118,8 @@ export default chapter({
         "isospin-singlet-binds-more-two-nucleon-reading",
         "isospin-singlet-binds-more-proof",
         "markov-stabilisation-needs-a-fresh-generator",
+        "cauchy-log-uniqueness",
+        "cauchy-log-uniqueness-proof",
         "binding-functional-is-the-log",
         "nucleon-pair-isospin-channel",
         "isospin-selection-class-inhabited",
