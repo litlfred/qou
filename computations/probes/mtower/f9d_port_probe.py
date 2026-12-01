@@ -157,7 +157,8 @@ def run(label):
 def main():
     print(f"q0 = {e(q, 25)}")
     G3, t3 = gram3()
-    print("== (d) slot Gram on TL_3: det =", e(mp.det(G3), 15), " ([3]/[2]^k check: [3] =", e(qi(3), 15), ")")
+    print("== (d) slot Gram on TL_3: det =", e(mp.det(G3), 15), " (nonzero: E_i is unique; that E_i has only [2]^-1"
+          " denominators, via left/right Pimsner-Popa partial traces, is NOT checked here)")
     print("   two-sided Markov check: max |tau_n(shifted u v) - tau_3(u v)| over slots, n = 9:",
           e(max(abs(gram_n(9, i)[x, y] - tau(slot_basis(0)[x] + slot_basis(0)[y], 3))
                 for i in range(3) for x in range(5) for y in range(5)), 5))
