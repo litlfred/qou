@@ -1,7 +1,8 @@
 The structure does not come alone; it comes as a family. The
 everyday operations of calculus have a deformation: the full
 derivative and its projection onto the internal time-flow combine
-into a one-parameter family of first-order operators,
+into a one-parameter family of first-order operators on the
+non-commutative de Rham complex $\Omega^\bullet(A)$ of the aether object $A$,
 
 $$
   d_q = q^{-1} d + (1 - q^{-1})\,\pi_V \circ d,

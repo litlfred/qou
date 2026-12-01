@@ -59,11 +59,20 @@ export default chapter({
       blocks: [
         "intro-substrate-parameter",
         "intro-particles-as-knots",
-        "intro-gg-hadron-highlights",
-        "intro-eightfold-status",
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
         "intro-sm-26-parameters",
+      ],
+    }),
+    section({
+      // Owner, 2026-12-01 (#10666): "table 4 5 is heavy to lead.. put in
+      // "for phsyciscs". put AFTER table 6". The γγ hadron and Eightfold
+      // tables follow the Standard Model parameter table.
+      title: "For physicists",
+      label: "sec:introduction-for-physicists",
+      blocks: [
+        "intro-gg-hadron-highlights",
+        "intro-eightfold-status",
       ],
     }),
     section({
