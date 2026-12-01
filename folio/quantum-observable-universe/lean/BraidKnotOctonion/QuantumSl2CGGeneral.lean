@@ -354,4 +354,151 @@ theorem col_Km_R (J : ℕ) (m : ℤ) :
   linear_combination (norm := module) (qz q (m + 1) * a) • xv J (m + 1) -
     (q ^ (m + 1) * qz q (J - m) * b) • yv J m
 
+/-! ### Out of range, the columns vanish -/
+
+theorem colL_out (J : ℕ) {a : ℤ} (h : a < 0 ∨ (J : ℤ) + 1 < a) : colL (q := q) J a = 0 := by
+  simp only [colL, xv, yv]
+  rw [ev_out (by omega), ev_out (N := J) (a := a - 1) (by omega), tv_zero_left, tv_zero_left,
+    smul_zero, add_zero]
+
+theorem colR_out (J : ℕ) {a : ℤ} (h : a < 0 ∨ (J : ℤ) - 1 < a) : colR (q := q) J a = 0 := by
+  simp only [colR, xv, yv]
+  rcases h with h | h
+  · rw [ev_out (N := J) (a := a) (by omega), tv_zero_left, smul_zero, sub_zero]
+    rcases (show a = -1 ∨ a < -1 by omega) with e | e
+    · subst e; simp [qz_zero]
+    · rw [ev_out (by omega), tv_zero_left, smul_zero]
+  · rw [ev_out (N := J) (a := a + 1) (by omega), tv_zero_left, smul_zero, zero_sub, neg_eq_zero]
+    rcases (show a = J ∨ (J : ℤ) < a by omega) with e | e
+    · subst e; simp [qz_zero]
+    · rw [ev_out (by omega), tv_zero_left, smul_zero]
+
+/-! ### The CG matrix for `j = n + 1` -/
+
+/-- Sum against an integer-indexed basis vector. -/
+theorem sum_ev (N : ℕ) (g : ℤ → 𝕜) (a : ℤ) :
+    ∑ m : Fin (N + 1), g m * ev N a m = if 0 ≤ a ∧ a ≤ N then g a else 0 := by
+  split_ifs with h
+  · rw [sum_supp N a.toNat _ (fun c hc => by simp [ev]; omega), dif_pos (by omega)]
+    simp [ev, Int.toNat_of_nonneg h.1]
+  · exact Finset.sum_eq_zero (fun c _ => by simp [ev]; omega)
+
+variable (q)
+
+/-- The CG matrix `V_{n+2} ⊕ V_n → V_{n+1} ⊗ V₁`, columns `colL`, `colR`. -/
+noncomputable def cgG (n : ℕ) : Matrix (Fin (n + 2) × Fin 2) (Fin (n + 3) ⊕ Fin (n + 1)) 𝕜 :=
+  fun p c => Sum.elim (fun m : Fin (n + 3) => colL (q := q) (n + 1) m p)
+    (fun m : Fin (n + 1) => colR (q := q) (n + 1) m p) c
+
+variable {q}
+
+theorem cgG_inl (n : ℕ) (a : ℤ) :
+    cgG q n *ᵥ Sum.elim (ev (n + 2) a) (0 : Fin (n + 1) → 𝕜) = colL (q := q) (n + 1) a := by
+  funext p
+  simp only [mulVec, dotProduct, Fintype.sum_sum_type, cgG, Sum.elim_inl, Sum.elim_inr,
+    Pi.zero_apply, mul_zero, Finset.sum_const_zero, add_zero]
+  rw [sum_ev (n + 2) (fun m => colL (q := q) (n + 1) m p) a]
+  split_ifs with h
+  · rfl
+  · rw [colL_out (n + 1) (by push_cast; omega)]; rfl
+
+theorem cgG_inr (n : ℕ) (a : ℤ) :
+    cgG q n *ᵥ Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n a) = colR (q := q) (n + 1) a := by
+  funext p
+  simp only [mulVec, dotProduct, Fintype.sum_sum_type, cgG, Sum.elim_inl, Sum.elim_inr,
+    Pi.zero_apply, mul_zero, Finset.sum_const_zero, zero_add]
+  rw [sum_ev n (fun m => colR (q := q) (n + 1) m p) a]
+  split_ifs with h
+  · rfl
+  · rw [colR_out (n + 1) (by push_cast; omega)]; rfl
+
+theorem single_inl (n : ℕ) (m : Fin (n + 3)) :
+    (Pi.single (Sum.inl m) (1 : 𝕜) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜) =
+      Sum.elim (ev (n + 2) m) (0 : Fin (n + 1) → 𝕜) := by
+  funext c; rcases c with c | c <;> simp [Pi.single_apply, ev, Fin.ext_iff, eq_comm]
+
+theorem single_inr (n : ℕ) (m : Fin (n + 1)) :
+    (Pi.single (Sum.inr m) (1 : 𝕜) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜) =
+      Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n m) := by
+  funext c; rcases c with c | c <;> simp [Pi.single_apply, ev, Fin.ext_iff, eq_comm]
+
+theorem fromBlocks_elim_l {ι κ : Type*} [Fintype ι] [Fintype κ] (A : Matrix ι ι 𝕜)
+    (D : Matrix κ κ 𝕜) (v : ι → 𝕜) :
+    fromBlocks A 0 0 D *ᵥ Sum.elim v (0 : κ → 𝕜) = Sum.elim (A *ᵥ v) (0 : κ → 𝕜) := by
+  rw [fromBlocks_mulVec]; funext c; rcases c with c | c <;> simp
+
+theorem fromBlocks_elim_r {ι κ : Type*} [Fintype ι] [Fintype κ] (A : Matrix ι ι 𝕜)
+    (D : Matrix κ κ 𝕜) (v : κ → 𝕜) :
+    fromBlocks A 0 0 D *ᵥ Sum.elim (0 : ι → 𝕜) v = Sum.elim (0 : ι → 𝕜) (D *ᵥ v) := by
+  rw [fromBlocks_mulVec]; funext c; rcases c with c | c <;> simp
+
+theorem elim_smul_l {ι κ : Type*} (c : 𝕜) (v : ι → 𝕜) :
+    Sum.elim (c • v) (0 : κ → 𝕜) = c • Sum.elim v (0 : κ → 𝕜) := by
+  funext x; rcases x with x | x <;> simp
+
+theorem elim_smul_r {ι κ : Type*} (c : 𝕜) (v : κ → 𝕜) :
+    Sum.elim (0 : ι → 𝕜) (c • v) = c • Sum.elim (0 : ι → 𝕜) v := by
+  funext x; rcases x with x | x <;> simp
+
+/-- `V_{n+2} ⊕ V_n`. -/
+noncomputable abbrev SG (n : ℕ) := Rep.dsum (irrep q hq hq1 (n + 2)) (irrep q hq hq1 n)
+
+/-- **S4, every `j ≥ 1`.** The CG matrix intertwines `Δ(E)`. -/
+theorem cgG_E (n : ℕ) : (TJ hq hq1 (n + 1)).E * cgG q n = cgG q n * (SG hq hq1 n).E := by
+  apply ext_of_mulVec_single
+  intro c
+  rw [← mulVec_mulVec, ← mulVec_mulVec]
+  rcases c with m | m
+  · rw [single_inl, cgG_inl, col_E_L hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepE q (n + 2)) 0 0 (irrepE q n) *ᵥ _)
+    rw [fromBlocks_elim_l, irrepE_ev, elim_smul_l, mulVec_smul, cgG_inl]
+    push_cast; ring_nf
+  · rw [single_inr, cgG_inr, col_E_R hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepE q (n + 2)) 0 0 (irrepE q n) *ᵥ _)
+    rw [fromBlocks_elim_r, irrepE_ev, elim_smul_r, mulVec_smul, cgG_inr]
+    push_cast; ring_nf
+
+/-- **S4, every `j ≥ 1`.** The CG matrix intertwines `Δ(F)`. -/
+theorem cgG_F (n : ℕ) : (TJ hq hq1 (n + 1)).F * cgG q n = cgG q n * (SG hq hq1 n).F := by
+  apply ext_of_mulVec_single
+  intro c
+  rw [← mulVec_mulVec, ← mulVec_mulVec]
+  rcases c with m | m
+  · rw [single_inl, cgG_inl, col_F_L hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepF q (n + 2)) 0 0 (irrepF q n) *ᵥ _)
+    rw [fromBlocks_elim_l, irrepF_ev, elim_smul_l, mulVec_smul, cgG_inl]
+  · rw [single_inr, cgG_inr, col_F_R hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepF q (n + 2)) 0 0 (irrepF q n) *ᵥ _)
+    rw [fromBlocks_elim_r, irrepF_ev, elim_smul_r, mulVec_smul, cgG_inr]
+
+/-- **S4, every `j ≥ 1`.** The CG matrix intertwines `Δ(Kp)`. -/
+theorem cgG_Kp (n : ℕ) : (TJ hq hq1 (n + 1)).Kp * cgG q n = cgG q n * (SG hq hq1 n).Kp := by
+  apply ext_of_mulVec_single
+  intro c
+  rw [← mulVec_mulVec, ← mulVec_mulVec]
+  rcases c with m | m
+  · rw [single_inl, cgG_inl, col_Kp_L hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepKp q (n + 2)) 0 0 (irrepKp q n) *ᵥ _)
+    rw [fromBlocks_elim_l, irrepKp_ev hq, elim_smul_l, mulVec_smul, cgG_inl]
+    push_cast; ring_nf
+  · rw [single_inr, cgG_inr, col_Kp_R hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepKp q (n + 2)) 0 0 (irrepKp q n) *ᵥ _)
+    rw [fromBlocks_elim_r, irrepKp_ev hq, elim_smul_r, mulVec_smul, cgG_inr]
+    push_cast; ring_nf
+
+/-- **S4, every `j ≥ 1`.** The CG matrix intertwines `Δ(Km)`. -/
+theorem cgG_Km (n : ℕ) : (TJ hq hq1 (n + 1)).Km * cgG q n = cgG q n * (SG hq hq1 n).Km := by
+  apply ext_of_mulVec_single
+  intro c
+  rw [← mulVec_mulVec, ← mulVec_mulVec]
+  rcases c with m | m
+  · rw [single_inl, cgG_inl, col_Km_L hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepKm q (n + 2)) 0 0 (irrepKm q n) *ᵥ _)
+    rw [fromBlocks_elim_l, irrepKm_ev hq, elim_smul_l, mulVec_smul, cgG_inl]
+    push_cast; ring_nf
+  · rw [single_inr, cgG_inr, col_Km_R hq hq1]
+    show _ = cgG q n *ᵥ (fromBlocks (irrepKm q (n + 2)) 0 0 (irrepKm q n) *ᵥ _)
+    rw [fromBlocks_elim_r, irrepKm_ev hq, elim_smul_r, mulVec_smul, cgG_inr]
+    push_cast; ring_nf
+
 end QOU.Mass.QuantumSl2
