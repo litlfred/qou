@@ -32,7 +32,7 @@ form, so `B(3) < 3 B(2)` and `B(4) < 6 B(2)` (`ContactSpectralFunctional.lean`,
 level contributes `(A − 1) Σ_j ln(1 + A μ_j)`, which is again concave in `A`.
 
 **G2 in detail.** The grid is `N ∈ {2,3,4,6}`, all pairs `k ≤ l`, and
-`c ∈ {10⁻³, …, 10²}`; that is 228 configurations. Over the WHOLE grid the largest
+`c ∈ {10⁻³, …, 10²}`; that is 240 configurations. Over the WHOLE grid the largest
 `B(3)/B(2)` is **2.99968** and the largest `B(4)/B(2)` is **5.99872**. Both maxima come from the
 smallest coupling, `c = 10⁻³`, where the ratios approach the pairwise values 3 and 6 from below.
 The four-body part `u₄` changes sign at large `c`. Measured (AME): `³H/²H = 3.813`,
