@@ -10,8 +10,8 @@ CAL-1 has two roles:
 
 | Role | Type | Status |
 |---|---|---|
-| Unit of mass (MeV $\leftrightarrow$ natural units) | dimensional convention | **unit choice** |
-| Numerical value $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2}) / \hbar_q^2 \approx 112$ | dimensionless | **cohomologically derived** |
+| Unit of mass (MeV $\leftrightarrow$ natural units) | dimensional convention | :refterm[calibration]{#estimate-status-calibration} (unit) |
+| Numerical value $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2}) / \hbar_q^2 \approx 112$ | dimensionless | :refterm[derived]{#estimate-status-derived} |
 
 The framework requires the conversion factor $m_e(\text{MeV})/m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV. This is a unit choice, not a fundamental constant.
 
@@ -35,7 +35,7 @@ The paragraph above argues that the muon is the *structurally* preferred anchor.
 
 | Layer | Pins $q_0$ on | $q_0$ | Status of $m_\mu$ |
 |---|---|---|---|
-| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- CAL-2 proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | anchor input (on hold); exact *by construction* |
+| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- CAL-2 proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | :refterm[calibration]{#estimate-status-calibration} (on hold); :refterm[by construction]{#estimate-status-by-construction} |
 | Active (Physical-Observations proton pin) | $m_p/m_e$ | $1.1099785827513808\ldots$ | computed, :refterm[conditional]{#estimate-status-conditional} on the muon-ratio relation, :refterm[discrepant]{#estimate-status-discrepant} ($+211.21\;\mathrm{ppb}$, $+9.70\sigma$) |
 
 The two differ by $\approx 11.6$ ppb — the $\mu$–$p$ tension itself. Production compute takes the experimental pin, for one reason: $m_p/m_e$ is known to $0.017$ ppb against the muon ratio's $22$ ppb, so pinning there puts the unavoidable theory residual where it costs least. Anchoring on the muon instead would leave the proton wrong by $\approx 1.4 \times 10^{4}\,\sigma$; anchoring on the proton leaves the muon wrong by $9.5\sigma$. Neither is a free choice, and the arithmetic — not a preference — selects the second.
@@ -61,10 +61,10 @@ The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $
 
 | CAL | Pinned quantity | Cohomological derivation candidate | Status |
 |---|---|---|---|
-| CAL-1 | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | **unit-choice + derived** |
-| CAL-2 | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | **proton pin active; $\Delta_{\mu p}$ open** |
-| CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | **genuine input** |
-| *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | **open** |
+| CAL-1 | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | :refterm[calibration]{#estimate-status-calibration} (unit) and :refterm[derived]{#estimate-status-derived} (value) |
+| CAL-2 | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | :refterm[calibration]{#estimate-status-calibration} (proton pin); $\Delta_{\mu p}$ :refterm[open]{#estimate-status-open} |
+| CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | :refterm[calibration]{#estimate-status-calibration} |
+| *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | :refterm[open]{#estimate-status-open} |
 
 ## Scope exclusions
 

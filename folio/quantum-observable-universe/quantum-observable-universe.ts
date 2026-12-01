@@ -37,11 +37,18 @@ export default paper({
     "a summary of how the model's mass, charge, $\\beta$-decay and binding values " +
     "compare with experiment.\n\n" +
     "This monograph develops the mathematical framework of the Quantum Observable " +
-    "Universe (QOU): a rigid braided monoidal category equipped with a " +
-    "Frobenius--Hopf object $A$ and a fibre functor $\\tau$ whose differential " +
-    "geometry is governed by a substrate parameter $q$.  Every observable passes " +
-    "through a five-step categorical trace pipeline: from the categorical action " +
-    "$\\mathfrak{S}_q = \\mathrm{tr}(\\Phi)$, to the Iwahori--Hecke quotient " +
+    "Universe (QOU): a rigid braided monoidal category $\\mathbf{C}$ equipped with a " +
+    "Frobenius--Hopf object $A \\in \\mathbf{C}$ and a fibre functor " +
+    "$\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ whose differential " +
+    "geometry is governed by a substrate parameter $q$.  The dynamics is carried by one " +
+    "endomorphism of $A$, the categorical Lagrangian " +
+    "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, " +
+    "built from the categorical Dirac operator " +
+    "$\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ " +
+    "and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace " +
+    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$.  " +
+    "Every observable passes through a five-step categorical trace pipeline: from " +
+    "$\\mathfrak{S}_q$, to the Iwahori--Hecke quotient " +
     "$H_n(q)$ and its Jones--Markov trace, to hyperbolic knot complements embedded " +
     "in the genus-four Bring surface $\\Sigma_4$ ($\\chi = -6$), to Archimedean " +
     "period evaluations at the substrate parameter $q_0$, and finally to " +

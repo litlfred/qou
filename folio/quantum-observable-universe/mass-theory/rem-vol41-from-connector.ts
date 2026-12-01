@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:vol41-from-connector",
-  title: "Why $\\mathrm{Vol}(4_1)$ appears in $m_\\mu/m_e$",
+  title: "The electron–muon connector is a figure-eight monodromy",
   interprets: "rem:calibration-inputs",
   uses: ["rem:calibration-inputs", "rem:cal2-carrier-stokes-relation", "def:photon"],
   lean: { ref: "qou:QOU.Observations.ConnectorVol41Chain.PuncturedTorusBundleCitations.vol_bundle_g" },
