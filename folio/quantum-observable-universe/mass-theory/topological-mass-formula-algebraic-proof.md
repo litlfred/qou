@@ -14,7 +14,7 @@
 This proves the displayed identity, which is a definition of
 $\mathfrak{m}_{\mathrm{alg}}$ together with the claim that its only pre-$\tau$
 input is algebraic. The tower terms $\Phi_q(|\hat V_i|)$ of the
-[unified knot mass formula](#thm:knot-mass-formula-unified) are not used: they
+[unified knot mass formula](#conj:knot-mass-formula-unified) are not used: they
 contain an absolute value and are themselves archimedean.
 
 The identification of $\Phi_1(\beta)$ with the hyperbolic volume

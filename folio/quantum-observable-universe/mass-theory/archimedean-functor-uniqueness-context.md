@@ -1,5 +1,5 @@
 The two hypotheses of the
-[archimedean functor uniqueness theorem](#prop:archimedean-functor-uniqueness)
+[archimedean functor uniqueness conjecture](#conj:archimedean-functor-uniqueness)
 are its only unproved inputs; both are well-established results in the
 literature (on the dilogarithm, the Bloch group and the Suslin map) and
 enter as cited inputs.

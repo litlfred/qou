@@ -471,7 +471,7 @@
         "tbl:alpha-shift-torus-knot-table-data"
       ]
     },
-    "prop:archimedean-functor-uniqueness": {
+    "conj:archimedean-functor-uniqueness": {
       "derived": [],
       "declared": [
         "conj:dilogarithm-archimedean-limit"
@@ -884,7 +884,7 @@
         "rem:recursive-atom-knot-atlas-registry"
       ]
     },
-    "prop:reeb-bundle-complement-equals-volume": {
+    "conj:reeb-bundle-complement-equals-volume": {
       "derived": [],
       "declared": [
         "conj:mass-volume-factorization"
