@@ -266,10 +266,6 @@
    "real-completion",
    "transcendental-function"
   ],
-  "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
   "QOU/LiftingDescent/MultiplicativeIntegralCurvature.lean": [
    "analysis",
    "transcendental-function"

@@ -2440,3 +2440,4 @@ import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
+import QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace
