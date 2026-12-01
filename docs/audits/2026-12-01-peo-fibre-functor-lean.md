@@ -1,4 +1,4 @@
-# P-EO: fibre functors on Rep U_q(sl₂) — the finite core is Lean-proved; the residual is Turaev's universal property
+# P-EO: fibre functors on Rep U_q(sl₂) — the finite core is Lean-proved; the residual is P-TL (Turaev's universal property)
 
 2026-12-01. Owner, verbatim (relayed by the lead): *"Three premises remain cited --> start lean proof"*.
 Pre-registered in `computations/probes/mtower/peo_preregistration.md`.
@@ -27,12 +27,12 @@ The sources:
 | tr = −(q + q⁻¹) ⇔ q² + tr·q + 1 = 0 (q ≠ 0): EO's form ⇔ Bichon's form | **proved** | `main_eq_iff` |
 | tr(E⁻¹Eᵗ) is invariant under E ↦ MᵗEM | **proved** | `gauge_invariant` |
 | EO's standard E = [[0,1],[−q,0]] gives −(q + q⁻¹) | **proved** | `standard_solution` |
-| **P-EO-T (Turaev's universal property).** For q not a root of unity, tensor functors Rep → D ↔ (W, Φ: W → W*) with loop −(q + q⁻¹); a fibre functor is fixed by its value on V and the cup/cap | **cited** (EO Thm "turaev1", Turaev Ch. XII) | named premise |
+| **P-TL (Turaev's universal property; F20's name, called P-EO-T in the pre-registration).** For q not a root of unity, tensor functors Rep → D ↔ (W, Φ: W → W*) with loop −(q + q⁻¹); a fibre functor is fixed by its value on V and the cup/cap | **cited** (EO Thm "turaev1", Turaev Ch. XII) | named premise |
 | The fibre functor ↔ EO's |I| = 1 module category | **cited** (EO's proof of Thm "main") | — |
 
 ## What is now true
 
-- P-EO reduces to one sharply named, category-level premise, P-EO-T: Turaev's universal property, or
+- P-EO reduces to one sharply named, category-level premise, P-TL (F20's name; P-EO-T in the pre-registration): Turaev's universal property, or
   equivalently the presentation of the Temperley–Lieb / Rep U_q(sl₂) category by V, the cup, the cap,
   the zigzags and the loop value.
 - Everything downstream of P-EO-T is proved:
@@ -43,7 +43,24 @@ The sources:
 
 ## Not done
 
-- A Lean proof of P-EO-T needs the free pivotal (Temperley–Lieb) category and its universal property.
+- A Lean proof of P-TL needs the free pivotal (Temperley–Lieb) category and its universal property.
   Mathlib has neither, so this is the genuine gap.
-- F20 is to supply the exact statement and Lean API used downstream. This file's names are standalone and
-  can be aligned to that API.
+- F20's statement (verbatim from F20's message): *"every fibre functor … on Rep U_q(sl₂) is isomorphic to F_E for
+  some finite-dimensional V and some nondegenerate bilinear form E on V with Tr(E(Eᵗ)⁻¹) = −q − q⁻¹. F_E
+  sends V₁ ↦ V, cap ↦ E and cup ↦ E⁻¹."* Its trace is the same number as ours (Lean `f20_form`):
+  tr(E(Eᵗ)⁻¹) = tr((E(Eᵗ)⁻¹)ᵗ) = tr(E⁻¹Eᵗ).
+
+## Relation to the Lean already on main (F12n, #10681, #10697)
+
+These probe files cannot import each other, so the overlap is listed rather than shared.
+
+| This file (field K, any finite index) | Already on main (ℂ, Fin n) | New here? |
+|---|---|---|
+| `loop_eq` | `F12nBDV.loop_eq_trace` | no (generalised) |
+| `zigzag_inv` | `F12nTL.cup_forced` | no (generalised) |
+| `zig1_eq`, `zig2_eq`, `zigzag_iff`: the zigzag composites as contractions, both directions | `F12nBDV.zigzag_left/right` (one direction, entrywise) | **yes** (the ⇔) |
+| `main_eq_iff`: EO's form ⇔ Bichon's quadratic | — | **yes** |
+| `f20_form`: tr(E(Eᵗ)⁻¹) = tr(E⁻¹Eᵗ) | — | **yes** |
+| `gauge_invariant`: tr(E⁻¹Eᵗ) under E ↦ MᵗEM | `F12nTL.loop_gauge` (P, Q form) | partly (congruence form) |
+| `standard_solution` | `F12nBDV.standard_E_satisfies` (ℝ) | no (generalised) |
+
