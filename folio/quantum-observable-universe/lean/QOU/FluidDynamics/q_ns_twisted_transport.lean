@@ -1,5 +1,6 @@
 import QOU.FluidDynamics.q_ns_triad_noncomm
 import CompactQuantumMetrics.OqSU2HaarState
+import CompactQuantumMetrics.HaarMomentKernel
 
 /-!
 # QOU.FluidDynamics.q_ns_twisted_transport

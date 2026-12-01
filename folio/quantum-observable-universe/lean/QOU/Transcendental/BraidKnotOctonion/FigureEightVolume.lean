@@ -86,7 +86,8 @@ theorem kashaev_factor_eq (N j : ℕ) :
 theorem evalRoot_figureEight_eq_sum {N : ℕ} (hN : N ≠ 0) :
     evalRoot hN (kashaevRoot N) (aeval_kashaevRoot_cyclotomic hN) (figureEight (R := ℤ)) =
       ((∑ k ∈ Finset.range N, kashaevProd N k : ℝ) : ℂ) := by
-  rw [evalRoot_figureEight_field]
+  have h1 := evalRoot_q_mul_qInv hN (aeval_kashaevRoot_cyclotomic hN)
+  rw [evalRoot_figureEight, eq_inv_of_mul_eq_one_right h1]
   push_cast
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [kashaevProd, poch, poch, ← Finset.prod_mul_distrib]

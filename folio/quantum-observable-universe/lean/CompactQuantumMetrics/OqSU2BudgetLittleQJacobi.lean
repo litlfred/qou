@@ -1,5 +1,6 @@
 import CompactQuantumMetrics.OqSU2BudgetAllDirections
 import CompactQuantumMetrics.OqSU2HaarState
+import CompactQuantumMetrics.HaarMomentKernel
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
 /-!
