@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T17:03:32Z
+updated_at: 2026-12-01T17:09:15Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,11 +48,11 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T17:03:32Z` — Dec 01 Swarm Revival @ `origin/main` `e7dcc5b480faa4e5b8d9dc33fa43e145fe689efe`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T17:09:15Z` — Dec 01 Swarm Revival @ `origin/main` `78887122bafe6a2f04f1a264579e02ee6d669258`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `e7dcc5b480faa4e5b8d9dc33fa43e145fe689efe` (landed `#10725..#10742` `303->149` + `#10730` `e7dcc5b480fa` unblocking `check:l1-complete` / `Site publish`)
-- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `149` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **`origin/main` Tip:** `78887122bafe6a2f04f1a264579e02ee6d669258` (landed `#10725..#10742` `303->149`, `#10730` + `#10744` `8be9776657ed` unblocking `Site publish` & restoring `/en/beans/` + `/en/qa/` + redirects, and `#10743` `78887122bafe` Batch W2c `149->124`)
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `124` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)

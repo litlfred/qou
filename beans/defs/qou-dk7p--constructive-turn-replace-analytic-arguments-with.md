@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-01T16:59:33Z
+updated_at: 2026-12-01T17:09:15Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -66,3 +66,5 @@ Transcendental-boundary items surfaced today (stay outside R): Faddeev's noncomp
 Progress update (post-merge, 2026-12-01): Strangler baseline cut in half from 303 -> 282 (#10725) -> 258 (#10735) -> 235 (#10736) -> 211 (#10738) -> 186 (#10740) -> 175 (#10739, c613e247981f) -> 150 (#10741, 3dfa11f37745; new 77 -> 75, gone 0).
 
 Progress update (post-merge, 2026-12-01): PR #10742 (ab2c2ce13b27) closed qou-5ufw (3,544-line [CommRing k] / TruncQ N Sl2HeckeAndMassTrace.lean, 0 [Coev], + ChenMultiplicativeIntegralBridge split shrinking baseline 150 -> 149).
+
+Progress update (post-merge, 2026-12-01): Batch W2c landed in PR #10743 (78887122bafe), shrinking transcendental-boundary baseline by -25 from 149 -> 124 (including ArchimedeanTraceBridge.lean; new 75, gone 0).
