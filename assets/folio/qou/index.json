@@ -113773,6 +113773,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/biggs1993.json",
+          "bytes": 458,
+          "size": "458 B"
+        },
+        {
           "path": "references/bijnens-2013.json",
           "bytes": 987,
           "size": "987 B"
@@ -115301,6 +115306,11 @@
           "path": "references/epelbaum2008.json",
           "bytes": 615,
           "size": "615 B"
+        },
+        {
+          "path": "references/eppstein2003.json",
+          "bytes": 495,
+          "size": "495 B"
         },
         {
           "path": "references/epstein1966.json",
@@ -119176,6 +119186,11 @@
           "path": "references/riley1972.json",
           "bytes": 693,
           "size": "693 B"
+        },
+        {
+          "path": "references/ringel-youngs1968.json",
+          "bytes": 548,
+          "size": "548 B"
         },
         {
           "path": "references/rivin1994.json",

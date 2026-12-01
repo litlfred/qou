@@ -2685,6 +2685,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0005038"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/biggs1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Algebraic Graph Theory",
+      "dcterms:creator": [
+        "Biggs, Norman"
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:publisher": "Cambridge University Press",
+      "bibo:doi": "10.1017/CBO9780511608704"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bijnens-2013",
       "@type": [
         "fabio:Work",
@@ -7820,6 +7834,21 @@
       ],
       "dcterms:issued": "2008",
       "dcterms:identifier": "https://arxiv.org/abs/0811.1338"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/eppstein2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dynamic generators of topologically embedded graphs",
+      "dcterms:creator": [
+        "Eppstein, David"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2003)",
+      "bibo:pages": "599-608",
+      "dcterms:identifier": "https://arxiv.org/abs/cs/0207082"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/epstein1966",
@@ -20713,6 +20742,24 @@
       "bibo:pages": "217-242",
       "bibo:doi": "10.1112/plms/s3-24.2.217",
       "dcterms:identifier": "https://doi.org/10.1112/plms/s3-24.2.217"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ringel-youngs1968",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Solution of the Heawood map-coloring problem",
+      "dcterms:creator": [
+        "Ringel, Gerhard",
+        "Youngs, J. W. T."
+      ],
+      "dcterms:issued": "1968",
+      "dcterms:isPartOf": "Proceedings of the National Academy of Sciences of the USA",
+      "bibo:volume": "60",
+      "bibo:issue": "2",
+      "bibo:pages": "438-445",
+      "bibo:doi": "10.1073/pnas.60.2.438"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rivin2005",

@@ -4238,6 +4238,29 @@
     "note": "Theorem 1.1: the Lawrence–Krammer representation of $B_n$ is faithful for all n (braid groups are linear). Lawrence's construction realises this as a summand of the Jones representation at generic parameters. Cited by conj:gauge-hecke-realization for literature context: Burau (a Hecke summand) is unfaithful for n ≥ 5, LKB is faithful — the conjecture's open residue is faithfulness at the substrate specialisation and the groupoid-vs-braid mismatch. Uploaded library/arxiv-math-0005038v1/0005038v1.pdf."
   },
   {
+    "id": "biggs1993",
+    "type": "book",
+    "title": "Algebraic Graph Theory",
+    "author": [
+      {
+        "family": "Biggs",
+        "given": "Norman"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/CBO9780511608704",
+    "edition": "2",
+    "publisher-place": "Cambridge",
+    "collection-title": "Cambridge Mathematical Library"
+  },
+  {
     "id": "bijnens-2013",
     "type": "paper-conference",
     "title": "Chiral Perturbation Theory and Mesons",
@@ -12503,6 +12526,27 @@
     },
     "URL": "https://arxiv.org/abs/0811.1338",
     "note": "PDF library/arxiv-0811.1338v1/"
+  },
+  {
+    "id": "eppstein2003",
+    "type": "paper-conference",
+    "title": "Dynamic generators of topologically embedded graphs",
+    "author": [
+      {
+        "family": "Eppstein",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2003)",
+    "page": "599-608",
+    "URL": "https://arxiv.org/abs/cs/0207082"
   },
   {
     "id": "epstein1966",
@@ -34442,6 +34486,33 @@
     "URL": "https://doi.org/10.1112/plms/s3-24.2.217",
     "series": "3",
     "note": "Parabolic SL_2 representations of two-bridge and low-crossing knot groups; metadata verified via OpenAlex/CrossRef (DOI 10.1112/plms/s3-24.2.217)."
+  },
+  {
+    "id": "ringel-youngs1968",
+    "type": "article-journal",
+    "title": "Solution of the Heawood map-coloring problem",
+    "author": [
+      {
+        "family": "Ringel",
+        "given": "Gerhard"
+      },
+      {
+        "family": "Youngs",
+        "given": "J. W. T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the National Academy of Sciences of the USA",
+    "volume": "60",
+    "issue": "2",
+    "page": "438-445",
+    "DOI": "10.1073/pnas.60.2.438"
   },
   {
     "id": "rivin2005",

@@ -3315,6 +3315,16 @@ DO  - 10.1090/S0894-0347-00-00361-1
 UR  - https://arxiv.org/abs/math/0005038
 ER  - 
 
+TY  - BOOK
+ID  - biggs1993
+AU  - Biggs, Norman
+TI  - Algebraic Graph Theory
+PY  - 1993
+DA  - 1993
+PB  - Cambridge University Press
+DO  - 10.1017/CBO9780511608704
+ER  - 
+
 TY  - CPAPER
 ID  - bijnens-2013
 AU  - Bijnens, Johan
@@ -8791,6 +8801,18 @@ TI  - Modern theory of nuclear forces
 PY  - 2008
 DA  - 2008
 UR  - https://arxiv.org/abs/0811.1338
+ER  - 
+
+TY  - CPAPER
+ID  - eppstein2003
+AU  - Eppstein, David
+TI  - Dynamic generators of topologically embedded graphs
+T2  - Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2003)
+PY  - 2003
+DA  - 2003
+SP  - 599
+EP  - 608
+UR  - https://arxiv.org/abs/cs/0207082
 ER  - 
 
 TY  - JOUR
@@ -22815,6 +22837,21 @@ SP  - 217
 EP  - 242
 DO  - 10.1112/plms/s3-24.2.217
 UR  - https://doi.org/10.1112/plms/s3-24.2.217
+ER  - 
+
+TY  - JOUR
+ID  - ringel-youngs1968
+AU  - Ringel, Gerhard
+AU  - Youngs, J. W. T.
+TI  - Solution of the Heawood map-coloring problem
+T2  - Proceedings of the National Academy of Sciences of the USA
+PY  - 1968
+DA  - 1968
+VL  - 60
+IS  - 2
+SP  - 438
+EP  - 445
+DO  - 10.1073/pnas.60.2.438
 ER  - 
 
 TY  - JOUR
