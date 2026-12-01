@@ -26,7 +26,7 @@ export default paper({
     // xcolor of that name. Each bold span is short, since inline mathematics
     // does not break across lines.
     "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ " +
-    "(see the [work plan](https://litlfred.github.io/qou/en/cat-harness/beans/)), with its " +
+    "(see the [work plan](https://litlfred.github.io/qou/en/beans/)), with its " +
     "[source on GitHub](https://github.com/litlfred/qou).  " +
     "$\\textbf{All definitions are provisional}$, and " +
     "$\\textbf{the material is in a state of flux}$: " +
