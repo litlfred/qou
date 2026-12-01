@@ -1,0 +1,32 @@
+== (1) cluster expansion: complete-graph Ursell, B2 = u2, B3 = 3u2+u3, B4 = 6u2+4u3+u4 ==
+  PASS chain B_A = (A-1)b forces u3 = -u2 exactly
+  PASS chain B_A = (A-1)b forces u4 = +u2 exactly
+   S-chart (F12f, cell P, K=4) using  3H: u3/u2 =      -1.0   u4/u2 =   1.36439
+   S-chart (F12f, cell P, K=4) using 3He: u3/u2 = -0.635608   u4/u2 = -0.0931775
+         AME (diagnostic only) using  3H: u3/u2 =  0.812788   u4/u2 =   3.46849
+         AME (diagnostic only) using 3He: u3/u2 =   0.46946   u4/u2 =    4.8418
+  PLog Z(t) = Sum_k mu(k)/k ln Z(t^k) needs Z_A (e.g. e^(beta B_A)); beta is not derived -> carries a free parameter.
+
+== (2) colour sum as plethysm; E as the lambda-ring exponential of the Verma character ==
+  PASS Sum_k [k+1] t^k = PE[(q + q^-1) t] = 1/((1 - q t)(1 - t/q)), to t^7
+  PASS tau(P_k) = [k+1]/[2]^k = PE coefficient at t = 1/[2]  (F12c)
+  PASS psi^k(ch M(-1)) = Sum_m q^-k(2m+1) = 1/(h [k])
+  so f = h ln lambda_x(ch M(-1)) = Sum_k (-1)^(k+1) x^k / (k [k])  (fermionic PE; Adams psi^k gives 1/[k])
+  PASS numerically f(x) = h ln E(x) = Sum (-1)^(k+1) x^k/(k[k]) at x = 0.3, 0.8
+
+== (3) integrality: Witt coordinates vs ghost components ==
+  PASS Lambda^1(ch M) = q^-1/(p;p)_1: integral q^-1 series to order 60
+  PASS Lambda^2(ch M) = q^-4/(p;p)_2: integral q^-1 series to order 60
+  PASS Lambda^3(ch M) = q^-9/(p;p)_3: integral q^-1 series to order 60
+  PASS Lambda^4(ch M) = q^-16/(p;p)_4: integral q^-1 series to order 60
+  PASS Lambda^5(ch M) = q^-25/(p;p)_5: integral q^-1 series to order 60
+  PASS ghost psi^13 = 1/(q^13 - q^-13) has the cyclotomic factor Phi_26(q) in its denominator (13-obstruction)
+  product form E = prod(1 + x q^-(2m+1)): every factor is in Z[q^-1][x]; the infinite product lives in the
+  q^-1-adic completion Z[[q^-1]][[x]], not in the localised base ring.
+
+== (4) formal-group assembly ==
+  PASS f(x (+)_f y) = f(x) + f(y) at (0.3, 0.7): (+)_f assembly is interaction-free
+  PASS f(x (+)_f y) = f(x) + f(y) at (0.5, 0.9): (+)_f assembly is interaction-free
+  x-assembly at (0.5, 0.7, 0.9): 2-body splay f(xy)-f(x)-f(y) = -0.7306447899; connected 3-body = 0.81709709;  ratio 3-body/2-body = -1.11832
+
+  PASS 14  FAIL 0
