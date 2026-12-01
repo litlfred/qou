@@ -7,10 +7,15 @@ Probe only; no paper content changed.
 
 ## Result
 
-`computations/probes/mtower/f16u_tl_alln_injective.lean`, theorem **`F16uTL.TL_injective`**:
+Library module `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Injective.lean`
+(imports F20's `RTL.Rho` and `RTL.Triangular`), theorems **`RTL.rho_linearIndependent`** (functions of (x, y), F20’s requested form) and **`RTL.Inj.rho_linearIndependent`** (matrices):
 
-> For every n ∈ ℕ and every q ≠ 0 in any field 𝕜, the family d ↦ ρ(d), over all TL_n diagrams d
-> (F18's planar matchings), is linearly independent.
+> `∀ q ≠ 0, ∀ n, LinearIndependent 𝕜 (fun d : TLDiagram n n => RTL.rho q d)`.
+> For every n and every q ≠ 0 in any field 𝕜, F20's matrices ρ(d), over all TL_n diagrams d
+> (F18's planar matchings), are linearly independent.
+
+Built with `lean -o` into `.lake/build/lib/lean/HeckeTemperleyLieb/RTL/`, as F20 specified. A standalone probe version (`F16uTL.TL_injective`, with its own
+copy of ρ) was used first; it is superseded and removed.
 
 - lean-direct: no errors.
 - `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` for `TL_injective` and its
@@ -26,15 +31,8 @@ Probe only; no paper content changed.
     definition.
   - The "Jones normal form spans, dim = Catalan" input is not needed for injectivity. It is only
     needed to identify the diagram algebra with the generators-and-relations presentation.
-- **ρ is defined here.** I built it from F18's `arcs` with the formula agreed with F20, because
-  F20's step-2 ρ is not on main.
-  - The `#eval` sanity check at n = 2 matches F20's U = X·E entry by entry, and gives 1 on the
-    identity diagram.
-  - When F20's ρ lands, the bridge is the one-line identity ρ_F20 = ρ_F16u, by `rfl` if the
-    definitions agree.
-- **Labels.** They are functions ℕ → Bool. ρ(d) only reads labels at indices < n, so independence
-  as functions of (Fin n → Bool) labels follows. That restriction corollary is not written out
-  here.
+- **ρ is F20's** (`RTL.rho`, `Fin 2` labels via `wordAt`). The theorem is stated directly on
+  those matrices, so no bridge lemma is needed.
 
 ## Proof outline
 
